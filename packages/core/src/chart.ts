@@ -30,6 +30,17 @@ import {
   type RashiIndex,
   type SevenGraha,
 } from './zodiac.ts';
+import {
+  buildAllShodashavargas,
+  type VargaChart,
+  type VargaId,
+} from './vargas.ts';
+import { calculatePanchanga, type PanchangaResult } from './panchanga.ts';
+import { calculateBhavaChalit, type BhavaChalitResult } from './chalit.ts';
+import {
+  calculateVimshottariMahadashas,
+  type VimshottariSummary,
+} from './dasha.ts';
 
 export interface EnrichedGraha extends PlanetPosition {
   readonly signIndex: RashiIndex;
@@ -40,14 +51,12 @@ export interface EnrichedGraha extends PlanetPosition {
   readonly dignity: BaseDignity;
   readonly isCombust: boolean;
   readonly isGandanta: boolean;
+  readonly isVargottama: boolean;
 }
 
 export interface AstrologicalDayInfo {
-  /** Номер календарного дня недели по григорианскому UT/локалу (0=Вс..6=Сб) */
   readonly calendarWeekday: number;
-  /** Астрологический день недели (Вара) от восхода Солнца (0=Вс/Рави..6=Сб/Шани) */
   readonly varaWeekday: number;
-  /** True, если рождение произошло до локального восхода Солнца (сутки ещё предыдущие!) */
   readonly isBeforeSunrise: boolean;
   readonly varaLord: SevenGraha;
 }
@@ -73,6 +82,7 @@ export interface BasicChartResult {
     readonly nakshatra: NakshatraInfo;
     readonly pada: 1 | 2 | 3 | 4;
     readonly isGandanta: boolean;
+    readonly isVargottama: boolean;
   };
   readonly houses: HousesResult;
   readonly grahas: Record<CelestialBody, EnrichedGraha>;
@@ -83,15 +93,18 @@ export interface BasicChartResult {
   readonly astrologicalDay: AstrologicalDayInfo;
 }
 
-/**
- * Вычисляет астрологический день (Вара) с учётом правила «сутки начинаются на восходе».
- */
+export interface FullChartResult extends BasicChartResult {
+  readonly vargas: Record<VargaId, VargaChart>;
+  readonly panchanga: PanchangaResult;
+  readonly chalit: BhavaChalitResult;
+  readonly vimshottari: VimshottariSummary;
+}
+
 function computeAstrologicalDay(
   jdUt: number,
   localMidnightJdUt: number,
   sunriseJdUt: number | null,
 ): AstrologicalDayInfo {
-  // JD 0.0 is Monday noon -> floor(JD + 1.5) % 7 gives 0=Sunday..6=Saturday
   const calendarWeekday = ((Math.floor(localMidnightJdUt + 0.5 + 1.5) % 7) + 7) % 7;
   const isBeforeSunrise = sunriseJdUt !== null && jdUt < sunriseJdUt;
   const varaWeekday = isBeforeSunrise
@@ -105,6 +118,39 @@ function computeAstrologicalDay(
   };
 }
 
+/**
+ * Конвертирует локальную дату/время + смещение UTC (в минутах) в UtDateTime для эфемерид.
+ */
+export function localToUtDateTime(
+  localDateTime: string,
+  utcOffsetMinutes: number,
+  calendar: UtDateTime['calendar'] = 'auto',
+): UtDateTime {
+  const [datePart = '2000-01-01', timePart = '12:00:00'] = localDateTime.split('T');
+  const [yStr = '2000', mStr = '1', dStr = '1'] = datePart.split('-');
+  const [hStr = '12', minStr = '0', sStr = '0'] = timePart.split(':');
+
+  const year = parseInt(yStr, 10);
+  const month = parseInt(mStr, 10);
+  const day = parseInt(dStr, 10);
+  const localHours =
+    (parseInt(hStr, 10) || 0) +
+    (parseInt(minStr, 10) || 0) / 60 +
+    (parseFloat(sStr) || 0) / 3600;
+
+  // Shift hours by -utcOffsetMinutes; swisseph swe_julday accepts out-of-range hourDecimal seamlessly!
+  return {
+    year,
+    month,
+    day,
+    hourDecimal: localHours - utcOffsetMinutes / 60,
+    calendar,
+  };
+}
+
+/**
+ * Быстрый расчёт базового ядра карты (Fast-пайплайн).
+ */
 export function calculateBasicChart(
   provider: EphemerisProvider,
   utDateTime: UtDateTime,
@@ -118,18 +164,20 @@ export function calculateBasicChart(
   const lagnaSign = getRashiIndex(houses.ascendant);
   const lagnaNak = getNakshatraPosition(houses.ascendant);
 
-  // Raw positions for all 9 grahas
-  const rawPositions: Record<CelestialBody, PlanetPosition> = {} as Record<
-    CelestialBody,
-    PlanetPosition
-  >;
+  const rawPositions = {} as Record<CelestialBody, PlanetPosition>;
+  const rawLongitudes = {} as Record<CelestialBody, number>;
   for (const body of ALL_GRAHAS) {
-    rawPositions[body] = provider.calcPlanet(jdUt, body, config, observer);
+    const pos = provider.calcPlanet(jdUt, body, config, observer);
+    rawPositions[body] = pos;
+    rawLongitudes[body] = pos.longitude;
   }
 
   const sunLon = rawPositions.Sun.longitude;
   const grahas = {} as Record<CelestialBody, EnrichedGraha>;
   const sevenSigns = {} as Record<SevenGraha, RashiIndex>;
+
+  const navamshaSign = (lon: number) =>
+    ((((Math.floor(lon / 30) % 12) * 9 + Math.min(8, Math.floor(((lon % 30) * 9) / 30))) % 12) + 12) % 12;
 
   for (const body of ALL_GRAHAS) {
     const pos = rawPositions[body];
@@ -151,6 +199,7 @@ export function calculateBasicChart(
       dignity: getBaseDignity(body, pos.longitude),
       isCombust: isCombust(body, pos.longitude, sunLon, pos.isRetrograde),
       isGandanta: isGandanta(pos.longitude),
+      isVargottama: signIndex === navamshaSign(pos.longitude),
     };
   }
 
@@ -158,7 +207,6 @@ export function calculateBasicChart(
   const panchadhaMaitri = computePanchadhaMaitri(sevenSigns);
   const functionalNature = computeFunctionalNature(lagnaSign);
 
-  // Local solar midnight JD (approximate, used as sunrise search anchor)
   const localSolarMidnightJd =
     Math.floor(jdUt + observer.longitude / 360 + 0.5) -
     0.5 -
@@ -185,6 +233,7 @@ export function calculateBasicChart(
       nakshatra: lagnaNak.nakshatra,
       pada: lagnaNak.pada,
       isGandanta: isGandanta(houses.ascendant),
+      isVargottama: lagnaSign === navamshaSign(houses.ascendant),
     },
     houses,
     grahas,
@@ -193,6 +242,70 @@ export function calculateBasicChart(
     functionalNature,
     sunRiseSet,
     astrologicalDay,
+  };
+}
+
+/**
+ * Полный расчёт карты v0.1: Натал + 16 Шодашаварг + Панчанга (с Гуликой/Манди) + Бхава-чалит + Вимшоттари.
+ */
+export function calculateFullChart(
+  provider: EphemerisProvider,
+  utDateTime: UtDateTime,
+  observer: GeoCoordinates,
+  config: CalculationConfig = PRESET_CLASSIC_RU,
+): FullChartResult {
+  const basic = calculateBasicChart(provider, utDateTime, observer, config);
+
+  const grahaLongitudes = {} as Record<CelestialBody, number>;
+  const wholeSignHouses = {} as Record<CelestialBody, number>;
+  for (const body of ALL_GRAHAS) {
+    grahaLongitudes[body] = basic.grahas[body].longitude;
+    wholeSignHouses[body] = basic.grahas[body].wholeSignHouse;
+  }
+
+  const panchanga = calculatePanchanga(
+    provider,
+    basic.jdUt,
+    basic.grahas.Sun.longitude,
+    basic.grahas.Moon.longitude,
+    observer,
+    config,
+    basic.sunRiseSet,
+    basic.astrologicalDay.varaWeekday,
+    basic.astrologicalDay.isBeforeSunrise,
+  );
+
+  const vargas = buildAllShodashavargas(
+    basic.lagna.longitude,
+    grahaLongitudes,
+    config.vargaVariants,
+    {
+      gulikaLon: panchanga.gulika?.longitude ?? null,
+      mandiLon: panchanga.mandi?.longitude ?? null,
+    },
+  );
+
+  const chalit = calculateBhavaChalit(
+    provider,
+    basic.jdUt,
+    observer,
+    config,
+    grahaLongitudes,
+    wholeSignHouses,
+  );
+
+  const vimshottari = calculateVimshottariMahadashas(
+    basic.jdUt,
+    basic.grahas.Moon.longitude,
+    config.dashaYearLength,
+  );
+
+  return {
+    ...basic,
+    vargas,
+    panchanga,
+    chalit,
+    vimshottari,
   };
 }
 

@@ -14,6 +14,9 @@
     "@jyotish/core": "workspace:*",
     "@jyotish/ephemeris-interface": "workspace:*",
     "@jyotish/ephemeris-swisseph-wasm": "workspace:*",
+    "@jyotish/geo": "workspace:*",
+    "dexie": "^4.0.11",
+    "lucide-react": "^0.475.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
@@ -21,6 +24,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",
-    "vite": "^6.2.5"
+    "vite": "^6.2.5",
+    "vite-plugin-pwa": "^0.21.2"
   }
 }

@@ -1,28 +1,28 @@
 import type {
-  BasicChartResult,
   CalculationConfig,
+  FullChartResult,
   GeoCoordinates,
   UtDateTime,
 } from '@jyotish/core';
 import type { WorkerRequest, WorkerResponse } from '../worker/ephemeris.worker.ts';
 
-export interface ComputeBasicResponse {
+export interface ComputeFullResponse {
   version: string;
   computeMs: number;
-  result: BasicChartResult;
+  result: FullChartResult;
 }
 
 /**
  * Server-Ready граница вычислений (ComputeService).
- * Сейчас исполняет расчёты в локальном Web Worker; в будущем PRO-модули могут
- * прозрачно маршрутизироваться в серверный RPC без изменений в UI.
+ * Открытые расчёты исполняются локально в Web Worker; будущие PRO-модули
+ * (серверная авто-ректификация, PDF, ИИ) могут маршрутизироваться в серверный RPC.
  */
 export interface ComputeService {
-  calcBasicChart(
+  calcFullChart(
     ut: UtDateTime,
     observer: GeoCoordinates,
     config: CalculationConfig,
-  ): Promise<ComputeBasicResponse>;
+  ): Promise<ComputeFullResponse>;
   dispose(): void;
 }
 
@@ -32,7 +32,7 @@ export class LocalWorkerComputeService implements ComputeService {
   private pending = new Map<
     number,
     {
-      resolve: (val: ComputeBasicResponse) => void;
+      resolve: (val: ComputeFullResponse) => void;
       reject: (err: Error) => void;
     }
   >();
@@ -68,18 +68,18 @@ export class LocalWorkerComputeService implements ComputeService {
     return this.worker;
   }
 
-  calcBasicChart(
+  calcFullChart(
     ut: UtDateTime,
     observer: GeoCoordinates,
     config: CalculationConfig,
-  ): Promise<ComputeBasicResponse> {
+  ): Promise<ComputeFullResponse> {
     const worker = this.ensureWorker();
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
       const req: WorkerRequest = {
         id,
-        type: 'calc_basic',
+        type: 'calc_full',
         ut,
         observer,
         config,

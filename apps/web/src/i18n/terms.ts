@@ -1,0 +1,197 @@
+import type { BaseDignity, CelestialBody, PanchadhaRelation, RashiIndex } from '@jyotish/core';
+import { RASHIS } from '@jyotish/core';
+
+export type Locale = 'ru' | 'en';
+export type TerminologyStyle = 'localized' | 'sanskrit' | 'dual';
+
+interface GrahaTerms {
+  ru: string;
+  en: string;
+  sanskritRu: string;
+  sanskritEn: string;
+  shortEn: string;
+  shortRu: string;
+  shortSanskrit: string;
+}
+
+export const GRAHA_TERMS: Record<CelestialBody, GrahaTerms> = {
+  Sun: { ru: 'Солнце', en: 'Sun', sanskritRu: 'Сурья', sanskritEn: 'Surya', shortEn: 'Su', shortRu: 'Сл', shortSanskrit: 'Sy' },
+  Moon: { ru: 'Луна', en: 'Moon', sanskritRu: 'Чандра', sanskritEn: 'Chandra', shortEn: 'Mo', shortRu: 'Лн', shortSanskrit: 'Ch' },
+  Mars: { ru: 'Марс', en: 'Mars', sanskritRu: 'Мангала', sanskritEn: 'Mangala', shortEn: 'Ma', shortRu: 'Мр', shortSanskrit: 'Mg' },
+  Mercury: { ru: 'Меркурий', en: 'Mercury', sanskritRu: 'Будха', sanskritEn: 'Budha', shortEn: 'Me', shortRu: 'Ме', shortSanskrit: 'Bu' },
+  Jupiter: { ru: 'Юпитер', en: 'Jupiter', sanskritRu: 'Гуру', sanskritEn: 'Guru', shortEn: 'Ju', shortRu: 'Юп', shortSanskrit: 'Gu' },
+  Venus: { ru: 'Венера', en: 'Venus', sanskritRu: 'Шукра', sanskritEn: 'Shukra', shortEn: 'Ve', shortRu: 'Ве', shortSanskrit: 'Sk' },
+  Saturn: { ru: 'Сатурн', en: 'Saturn', sanskritRu: 'Шани', sanskritEn: 'Shani', shortEn: 'Sa', shortRu: 'Ст', shortSanskrit: 'Sn' },
+  Rahu: { ru: 'Раху', en: 'Rahu', sanskritRu: 'Раху', sanskritEn: 'Rahu', shortEn: 'Ra', shortRu: 'Ра', shortSanskrit: 'Ra' },
+  Ketu: { ru: 'Кету', en: 'Ketu', sanskritRu: 'Кету', sanskritEn: 'Ketu', shortEn: 'Ke', shortRu: 'Ке', shortSanskrit: 'Ke' },
+};
+
+export function formatGrahaName(
+  body: CelestialBody,
+  locale: Locale,
+  style: TerminologyStyle,
+): string {
+  const t = GRAHA_TERMS[body];
+  const loc = locale === 'ru' ? t.ru : t.en;
+  const sk = locale === 'ru' ? t.sanskritRu : t.sanskritEn;
+  if (style === 'localized' || loc === sk) return loc;
+  if (style === 'sanskrit') return sk;
+  return `${loc} (${sk})`;
+}
+
+export function formatGrahaShort(
+  body: CelestialBody,
+  locale: Locale,
+  style: TerminologyStyle,
+): string {
+  const t = GRAHA_TERMS[body];
+  if (style === 'sanskrit') return t.shortSanskrit;
+  return locale === 'ru' ? t.shortRu : t.shortEn;
+}
+
+export function formatRashiName(
+  signIndex: RashiIndex,
+  locale: Locale,
+  style: TerminologyStyle,
+): string {
+  const r = RASHIS[signIndex]!;
+  const loc = locale === 'ru' ? r.ru : r.en;
+  const sk = r.sanskrit;
+  if (style === 'localized') return loc;
+  if (style === 'sanskrit') return sk;
+  return `${loc} (${sk})`;
+}
+
+export function formatDignity(dignity: BaseDignity, locale: Locale): string {
+  const map: Record<BaseDignity, [string, string]> = {
+    exalted: ['Экзальтация ↑', 'Exalted ↑'],
+    moolatrikona: ['Мулатрикона', 'Moolatrikona'],
+    own: ['Свой знак', 'Own Sign'],
+    debilitated: ['Падение ↓', 'Debilitated ↓'],
+    neutral: ['Обычное', 'Neutral'],
+  };
+  return map[dignity][locale === 'ru' ? 0 : 1];
+}
+
+export function formatPanchadha(rel: PanchadhaRelation, locale: Locale): string {
+  const map: Record<PanchadhaRelation, [string, string]> = {
+    great_friend: ['Большой друг (Адхимитра)', 'Great Friend (Adhimitra)'],
+    friend: ['Друг (Митра)', 'Friend (Mitra)'],
+    neutral: ['Нейтрал (Сама)', 'Neutral (Sama)'],
+    enemy: ['Враг (Шатру)', 'Enemy (Shatru)'],
+    great_enemy: ['Большой враг (Адхишатру)', 'Great Enemy (Adhishatru)'],
+  };
+  return map[rel][locale === 'ru' ? 0 : 1];
+}
+
+export const UI_TEXT = {
+  ru: {
+    appTitle: 'Jyotish Workbench',
+    subtitle: 'Ведическая астрология · Offline PWA',
+    newChart: 'Новая карта',
+    chartsDb: 'База карт',
+    chartsTab: 'Карты',
+    tableTab: 'Грахи и Панчанга',
+    dashaTab: 'Вимшоттари',
+    settingsTab: 'Настройки',
+    northStyle: 'Северный',
+    southStyle: 'Южный',
+    layersLabel: 'Слои:',
+    layerDegrees: 'Градусы',
+    layerStatuses: 'Статусы',
+    layerUpagrahas: 'Гулика/Манди',
+    layerChalit: 'Сдвиг Чалит*',
+    anonymize: 'Анонимно',
+    askAi: 'Задай вопрос ИИ',
+    shareLink: 'Ссылка',
+    printA4: 'Печать / PDF',
+    importJhd: 'Импорт .jhd',
+    exportJhd: 'Экспорт .jhd',
+    exportJson: 'Бэкап JSON',
+    saveChart: 'Сохранить карту',
+    buildChart: 'Построить',
+    searchCityPlaceholder: 'Город рождения (напр. Москва, Mumbai)...',
+    searchOsm: 'Искать в OpenStreetMap',
+    presetClassic: 'Классика (Astro.Expert / Vedic-Horo)',
+    presetJhora: 'JHora / SJC (True Chitrapaksha)',
+    lagna: 'Лагна',
+    ayanamsha: 'Аянамша',
+    panchanga: 'Панчанга рождения',
+    tithi: 'Титхи',
+    vara: 'Вара',
+    nakshatra: 'Накшатра',
+    yoga: 'Йога',
+    karana: 'Карана',
+    sunrise: 'Восход / Закат',
+    polarWarning: 'Полярные сутки: применена аппроксимация LMT 06:00/18:00',
+    preSunriseNote: 'Рождение до восхода: астрологический день (Вара) относится к предыдущим суткам.',
+    inspectorEmpty: 'Нажмите на любую граху на карте или в таблице — здесь откроется досье (достоинства, Панчадха-майтри, роль для Лагны и пояснения).',
+    copiedAiToast: 'Паспорт карты скопирован — вставьте его (Cmd+V / Ctrl+V) в чат ИИ.',
+    copiedLinkToast: 'Ссылка на карту скопирована в буфер обмена.',
+  },
+  en: {
+    appTitle: 'Jyotish Workbench',
+    subtitle: 'Vedic Astrology · Offline PWA',
+    newChart: 'New Chart',
+    chartsDb: 'Saved Charts',
+    chartsTab: 'Charts',
+    tableTab: 'Grahas & Panchanga',
+    dashaTab: 'Vimshottari',
+    settingsTab: 'Settings',
+    northStyle: 'North',
+    southStyle: 'South',
+    layersLabel: 'Layers:',
+    layerDegrees: 'Degrees',
+    layerStatuses: 'Statuses',
+    layerUpagrahas: 'Gulika/Mandi',
+    layerChalit: 'Chalit Shift*',
+    anonymize: 'Anonymize',
+    askAi: 'Ask AI',
+    shareLink: 'Share Link',
+    printA4: 'Print / PDF',
+    importJhd: 'Import .jhd',
+    exportJhd: 'Export .jhd',
+    exportJson: 'JSON Backup',
+    saveChart: 'Save Chart',
+    buildChart: 'Calculate',
+    searchCityPlaceholder: 'Birth city (e.g. Moscow, Mumbai, London)...',
+    searchOsm: 'Search OpenStreetMap',
+    presetClassic: 'Classic (Astro.Expert / Vedic-Horo)',
+    presetJhora: 'JHora / SJC (True Chitrapaksha)',
+    lagna: 'Lagna',
+    ayanamsha: 'Ayanamsha',
+    panchanga: 'Birth Panchanga',
+    tithi: 'Tithi',
+    vara: 'Vara',
+    nakshatra: 'Nakshatra',
+    yoga: 'Yoga',
+    karana: 'Karana',
+    sunrise: 'Sunrise / Sunset',
+    polarWarning: 'Polar day/night: 06:00/18:00 LMT fallback applied',
+    preSunriseNote: 'Pre-sunrise birth: astrological day (Vara) belongs to the previous weekday.',
+    inspectorEmpty: 'Click any graha on the chart or in the table to inspect dignity, Panchadha Maitri, functional role for this Lagna, and classical explanations.',
+    copiedAiToast: 'Chart passport copied — paste it (Cmd+V / Ctrl+V) into your AI chat.',
+    copiedLinkToast: 'Shareable chart link copied to clipboard.',
+  },
+} as const;
+
+export const TERM_EXPLANATIONS = {
+  ru: {
+    vargottama: 'Варготтама (▫): планета занимает один и тот же знак в D-1 (Раши) и D-9 (Навамше). Классика (БПХШ, Пхаладипика) рассматривает это как значительное усиление устойчивости и чистоты плодов грахи.',
+    combust: 'Сожжение / Аста (^): близость к Солнцу в пределах орбиса Сурья-Сиддханты. Внешние проявления грахи могут подавляться или требовать большей осознанности, но внутренняя сила (особенно в D-9 и при экзальтации) сохраняется.',
+    gandanta: 'Ганданта: пограничные 3°20\' на стыке водного и огненного знака/накшатры (Рак–Лев, Скорпион–Стрелец, Рыбы–Овен). Узел повышенной кармической чувствительности, требующий внимания при анализе дома и даш.',
+    stationary: 'Стационарность (S): планета замедлилась в точке разворота (ретро ↔ директ). В практике джйотиш считается фактором высокой концентрации и акцентированности её энергий.',
+    chalitShift: 'Сдвиг в Бхава-чалит (*): по системе Шрипати планета попадает в соседний дом относительно знаковой карты (Раши). В классике йоги смотрят по Раши (D-1), а бытовое распределение дел дома уточняют по Бхава-чалит.',
+    presetClassic: 'Золотой дефолт: Standard Lahiri + True Nodes + видимый восход Солнца + 365.2425 дней в году Вимшоттари + 7 Чара-карак. Совпадает 1-в-1 с Astro.Expert и Vedic-Horo.ru.',
+    presetJhora: 'Пресет JHora / SJC: True Chitrapaksha (ровно 180° от звезды Спика/Читра) + геометрический восход без рефракции + 360° солнечный год + 8 Чара-карак.',
+  },
+  en: {
+    vargottama: 'Vargottama (▫): planet occupies the same sign in D-1 (Rashi) and D-9 (Navamsha). Classically (BPHS, Phaladeepika) confers strong stability and purity of results.',
+    combust: 'Combust / Asta (^): close proximity to the Sun within Surya Siddhanta orbs. External significations may be subdued, though inner dignity (D-9, exaltation) remains intact.',
+    gandanta: 'Gandanta: junction 3°20\' between Water and Fire signs/nakshatras (Cancer–Leo, Scorpio–Sagittarius, Pisces–Aries). A sensitive karmic knot warranting careful house/dasha review.',
+    stationary: 'Stationary (S): planet nearly halted at its retrograde/direct station. Practiced as a marker of intense focus and prominence.',
+    chalitShift: 'Bhava Chalit Shift (*): under Sripati cusps the planet shifts into an adjacent house relative to Whole Sign Rashi. Yogas are judged in Rashi (D-1), while mundane house affairs are cross-checked in Bhava Chalit.',
+    presetClassic: 'Classic Default: Standard Lahiri + True Nodes + apparent sunrise + 365.2425-day Vimshottari year + 7 Chara Karakas. Matches Astro.Expert & Vedic-Horo.ru.',
+    presetJhora: 'JHora / SJC Preset: True Chitrapaksha (exact 180° from Spica/Chitra) + geometric Hindu sunrise without refraction + 360° solar year + 8 Chara Karakas.',
+  },
+} as const;

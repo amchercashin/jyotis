@@ -1,20 +1,19 @@
 import { SwissEphemerisWasmProvider } from '@jyotish/ephemeris-swisseph-wasm';
 import {
-  calculateBasicChart,
-  type BasicChartResult,
+  calculateFullChart,
   type CalculationConfig,
+  type FullChartResult,
   type GeoCoordinates,
   type UtDateTime,
 } from '@jyotish/core';
 
-export type WorkerRequest =
-  | {
-      id: number;
-      type: 'calc_basic';
-      ut: UtDateTime;
-      observer: GeoCoordinates;
-      config: CalculationConfig;
-    };
+export type WorkerRequest = {
+  id: number;
+  type: 'calc_full';
+  ut: UtDateTime;
+  observer: GeoCoordinates;
+  config: CalculationConfig;
+};
 
 export type WorkerResponse =
   | {
@@ -22,7 +21,7 @@ export type WorkerResponse =
       ok: true;
       version: string;
       computeMs: number;
-      result: BasicChartResult;
+      result: FullChartResult;
     }
   | {
       id: number;
@@ -49,7 +48,7 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   try {
     const provider = await getProvider();
     const t0 = performance.now();
-    const result = calculateBasicChart(
+    const result = calculateFullChart(
       provider,
       req.ut,
       req.observer,
