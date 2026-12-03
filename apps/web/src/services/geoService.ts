@@ -1,6 +1,7 @@
 import tzlookup from 'tz-lookup';
 import {
   normalizeCityQuery,
+  resolveIanaByIsoRegion,
   resolveTimezone,
   scoreCityMatch,
   type CityRecord,
@@ -30,7 +31,7 @@ export function loadTzDatabase(): Promise<TzDatabase> {
     tzDbPromise = fetchGunzipJson<TzDatabase>(
       `${import.meta.env.BASE_URL}geo/tz-transitions.json.gz`,
     ).catch((err) => {
-      tzDbPromise = null; // Prevent permanent promise poisoning on transient failure
+      tzDbPromise = null;
       throw err;
     });
   }
@@ -41,15 +42,22 @@ export async function resolveHistoricalTimezone(
   ianaId: string,
   localDateTime: string,
   longitude?: number,
+  regionCode?: string,
 ): Promise<TimezoneResolution> {
   const tzDb = await loadTzDatabase();
-  return resolveTimezone(tzDb, ianaId, localDateTime, longitude);
+  return resolveTimezone(tzDb, ianaId, localDateTime, longitude, regionCode);
 }
 
 /**
- * Офлайн-определение IANA-таймзоны по координатам (для OSM и ручного ввода широты/долготы).
+ * Офлайн-определение IANA-таймзоны по координатам (с приоритетом точного ISO 3166-2 региона).
  */
-export function lookupTimezoneByCoords(latitude: number, longitude: number): string {
+export function lookupTimezoneByCoords(
+  latitude: number,
+  longitude: number,
+  regionCode?: string,
+): string {
+  const byRegion = resolveIanaByIsoRegion(regionCode);
+  if (byRegion) return byRegion;
   try {
     return tzlookup(latitude, longitude);
   } catch {
@@ -60,8 +68,7 @@ export function lookupTimezoneByCoords(latitude: number, longitude: number): str
 let citiesIndexPromise: Promise<number> | null = null;
 
 /**
- * Разовая индексация 37k городов в IndexedDB внутри выделенного Web Worker (0 фризов UI).
- * При ошибке промис сбрасывается для повторной попытки.
+ * Разовая индексация 42k городов (включая райцентры и ПГТ РФ/СНГ) в IndexedDB внутри Web Worker.
  */
 export function ensureOfflineCitiesIndexed(): Promise<number> {
   if (!citiesIndexPromise) {
@@ -95,10 +102,6 @@ export function ensureOfflineCitiesIndexed(): Promise<number> {
   return citiesIndexPromise;
 }
 
-/**
- * Поиск по офлайн-базе городов через multi-entry индекс *tokens БЕЗ алфавитного обрезания limit(80).
- * Находит «мо» -> Москва, «сан» -> Санкт-Петербург, «ленинград» -> Санкт-Петербург, «Тюмень» -> Тюмень.
- */
 export async function searchOfflineCities(
   rawQuery: string,
   limit = 12,
@@ -109,7 +112,6 @@ export async function searchOfflineCities(
     return db.cities.orderBy('population').reverse().limit(limit).toArray();
   }
 
-  // Query ALL token prefix matches (no premature alphabetical limit!), then rank by relevance + population
   const matches = await db.cities.where('tokens').startsWith(q).toArray();
   const seen = new Map<number, IndexedCityRow>();
   for (const row of matches) {
@@ -133,6 +135,7 @@ export interface OsmSearchResult {
   latitude: number;
   longitude: number;
   countryCode: string;
+  regionCode?: string;
   ianaTimezone: string;
 }
 
@@ -154,17 +157,24 @@ export async function searchOnlineOsm(query: string): Promise<OsmSearchResult[]>
     display_name: string;
     lat: string;
     lon: string;
-    address?: { country_code?: string };
+    address?: {
+      country_code?: string;
+      'ISO3166-2-lvl4'?: string;
+      'ISO3166-2-lvl3'?: string;
+    };
   }[];
   return items.map((it) => {
     const latitude = parseFloat(it.lat);
     const longitude = parseFloat(it.lon);
+    const regionCode =
+      it.address?.['ISO3166-2-lvl4'] || it.address?.['ISO3166-2-lvl3'] || undefined;
     return {
       name: it.display_name.split(',').slice(0, 2).join(', '),
       latitude,
       longitude,
       countryCode: (it.address?.country_code ?? '').toUpperCase(),
-      ianaTimezone: lookupTimezoneByCoords(latitude, longitude),
+      ...(regionCode ? { regionCode } : {}),
+      ianaTimezone: lookupTimezoneByCoords(latitude, longitude, regionCode),
     };
   });
 }

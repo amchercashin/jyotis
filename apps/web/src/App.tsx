@@ -18,7 +18,7 @@ import {
   type FullChartResult,
   type SavedChartRecord,
 } from '@jyotish/core';
-import type { CityRecord, TimezoneResolution } from '@jyotish/geo';
+import { formatOffsetSeconds, type CityRecord, type TimezoneResolution } from '@jyotish/geo';
 import {
   Database,
   Download,
@@ -83,30 +83,23 @@ const PRESET_MAP: Record<string, CalculationConfig> = {
 };
 
 function formatOffsetStr(minutes: number): string {
-  const sign = minutes >= 0 ? '+' : '-';
-  const abs = Math.abs(Math.round(minutes));
-  const hh = String(Math.floor(abs / 60)).padStart(2, '0');
-  const mm = String(abs % 60).padStart(2, '0');
-  return `UTC${sign}${hh}:${mm}`;
+  return `UTC${formatOffsetSeconds(Math.round(minutes * 60), true)}`;
 }
 
 function formatOffsetHm(minutes: number): string {
-  const sign = minutes >= 0 ? '+' : '-';
-  const abs = Math.abs(Math.round(minutes));
-  const hh = String(Math.floor(abs / 60)).padStart(2, '0');
-  const mm = String(abs % 60).padStart(2, '0');
-  return `${sign}${hh}:${mm}`;
+  return formatOffsetSeconds(Math.round(minutes * 60), true);
 }
 
 function parseOffsetHm(raw: string): number | null {
   const clean = raw.trim().replace(/^utc/i, '').trim();
-  const match = clean.match(/^([+-])?(\d{1,2})(?::(\d{2}))?$/);
+  const match = clean.match(/^([+-])?(\d{1,2})(?::(\d{2}))?(?::(\d{2}))?$/);
   if (!match) return null;
   const sign = match[1] === '-' ? -1 : 1;
   const h = parseInt(match[2]!, 10);
   const m = match[3] ? parseInt(match[3], 10) : 0;
-  if (h > 14 || m > 59) return null;
-  const total = sign * (h * 60 + m);
+  const s = match[4] ? parseInt(match[4], 10) : 0;
+  if (h > 14 || m > 59 || s > 59) return null;
+  const total = sign * (h * 60 + m + s / 60);
   return total >= -840 && total <= 840 ? total : null;
 }
 
@@ -206,6 +199,7 @@ export function App() {
   const [calendar, setCalendar] = useState<CalendarSystem>('auto');
   const [locationName, setLocationName] = useState('Москва, RU');
   const [countryCode, setCountryCode] = useState<string | undefined>('RU');
+  const [regionCode, setRegionCode] = useState<string | undefined>('RU-MOW');
   const [elevationMeters, setElevationMeters] = useState<number | undefined>(156);
   const [latitude, setLatitude] = useState(55.7522);
   const [longitude, setLongitude] = useState(37.6156);
@@ -288,6 +282,7 @@ export function App() {
         setCalendar('auto');
         setLocationName(shared.loc);
         setCountryCode(undefined);
+        setRegionCode(shared.rc);
         setElevationMeters(undefined);
         setLatitude(shared.lat);
         setLongitude(shared.lon);
@@ -315,6 +310,7 @@ export function App() {
     setCalendar(rec.calendar ?? 'auto');
     setLocationName(rec.locationName);
     setCountryCode(rec.countryCode);
+    setRegionCode(rec.regionCode);
     setElevationMeters(rec.coordinates.elevationMeters);
     setLatitude(rec.coordinates.latitude);
     setLongitude(rec.coordinates.longitude);
@@ -338,23 +334,26 @@ export function App() {
       try {
         let effectiveOffset = utcOffsetMinutes;
 
-        if (!isManualOffset && ianaTimezone && ianaTimezone !== 'UTC') {
+        if (ianaTimezone && ianaTimezone !== 'UTC') {
           try {
             const tzRes = await resolveHistoricalTimezone(
               ianaTimezone,
               localDateTimeIso,
               longitude,
+              regionCode,
             );
             if (seq !== calcSeqRef.current) return;
             setTzResolution(tzRes);
-            effectiveOffset = tzRes.utcOffsetMinutes;
-            if (tzRes.utcOffsetMinutes !== utcOffsetMinutes) {
-              setUtcOffsetMinutes(tzRes.utcOffsetMinutes);
+            if (!isManualOffset) {
+              effectiveOffset = tzRes.utcOffsetMinutes;
+              if (Math.abs(tzRes.utcOffsetMinutes - utcOffsetMinutes) > 1e-6) {
+                setUtcOffsetMinutes(tzRes.utcOffsetMinutes);
+              }
             }
           } catch {
             // Keep existing offset if tzdb fails
           }
-        } else if (isManualOffset) {
+        } else {
           setTzResolution(null);
         }
 
@@ -397,6 +396,7 @@ export function App() {
     localDateTimeIso,
     calendar,
     ianaTimezone,
+    regionCode,
     utcOffsetMinutes,
     isManualOffset,
     latitude,
@@ -429,6 +429,7 @@ export function App() {
       : `${city.nameEn}, ${city.country}`;
     setLocationName(display);
     setCountryCode(city.country);
+    setRegionCode(city.regionCode);
     setElevationMeters(undefined);
     setLatitude(city.latitude);
     setLongitude(city.longitude);
@@ -447,6 +448,7 @@ export function App() {
         const first = results[0];
         setLocationName(first.name);
         setCountryCode(first.countryCode || undefined);
+        setRegionCode(first.regionCode);
         setElevationMeters(undefined);
         setLatitude(Number(first.latitude.toFixed(4)));
         setLongitude(Number(first.longitude.toFixed(4)));
@@ -456,8 +458,8 @@ export function App() {
         setCityQuery('');
         showToast(
           locale === 'ru'
-            ? `Загружено из OSM: ${first.name} (${first.ianaTimezone})`
-            : `Loaded from OSM: ${first.name} (${first.ianaTimezone})`,
+            ? `Загружено из OSM: ${first.name} (${first.ianaTimezone}${first.regionCode ? ` · ${first.regionCode}` : ''})`
+            : `Loaded from OSM: ${first.name} (${first.ianaTimezone}${first.regionCode ? ` · ${first.regionCode}` : ''})`,
         );
       } else {
         showToast(locale === 'ru' ? 'В OpenStreetMap ничего не найдено' : 'No OSM results found');
@@ -472,6 +474,7 @@ export function App() {
   const handleManualCoordsChange = (nextLat: number, nextLon: number) => {
     setLatitude(nextLat);
     setLongitude(nextLon);
+    setRegionCode(undefined);
     if (!isManualOffset && Number.isFinite(nextLat) && Number.isFinite(nextLon)) {
       const tz = lookupTimezoneByCoords(nextLat, nextLon);
       if (tz && tz !== 'UTC') {
@@ -496,6 +499,7 @@ export function App() {
       calendar,
       locationName,
       ...(countryCode ? { countryCode } : {}),
+      ...(regionCode ? { regionCode } : {}),
       coordinates: {
         latitude,
         longitude,
@@ -670,10 +674,15 @@ export function App() {
   const sunriseStr = res ? jdToLocalTimeStr(res.sunRiseSet.sunriseJdUt, utcOffsetMinutes) : '—';
   const sunsetStr = res ? jdToLocalTimeStr(res.sunRiseSet.sunsetJdUt, utcOffsetMinutes) : '—';
 
-  const tzHistoricalNote = tzResolution
+  const tzExplanation = tzResolution
     ? locale === 'ru'
-      ? tzResolution.historicalNote
-      : tzResolution.historicalNoteEn ?? tzResolution.historicalNote
+      ? tzResolution.explanationRu
+      : tzResolution.explanationEn
+    : undefined;
+  const tzSourceLabel = tzResolution
+    ? locale === 'ru'
+      ? tzResolution.sourceLabelRu
+      : tzResolution.sourceLabelEn
     : undefined;
 
   return (
@@ -1049,7 +1058,7 @@ export function App() {
 
             <div className="field city-dropdown">
               <label>
-                {locale === 'ru' ? 'Город рождения (офлайн 37k)' : 'Birth City (37k offline)'}
+                {locale === 'ru' ? 'Город рождения (офлайн 42k)' : 'Birth City (42k offline)'}
               </label>
               <input
                 className="input"
@@ -1100,7 +1109,7 @@ export function App() {
                     >
                       <span>{c.nameRu ? `${c.nameRu} (${c.nameEn})` : c.nameEn}</span>
                       <span className="city-option-meta">
-                        {c.country} · {c.ianaTimezone.split('/').pop()}
+                        {c.regionCode ? c.regionCode : c.country} · {c.ianaTimezone.split('/').pop()}
                       </span>
                     </button>
                   ))}
@@ -1183,7 +1192,7 @@ export function App() {
                   }
                   onClick={() => {
                     setIsManualOffset(true);
-                    setUtcOffsetMinutes(Math.round(longitude * 4));
+                    setUtcOffsetMinutes(Math.round(longitude * 240) / 60);
                   }}
                 >
                   {t.lmtBtn}
@@ -1206,31 +1215,78 @@ export function App() {
               </div>
             </div>
 
-            {tzResolution?.isAmbiguousDst && tzResolution.ambiguousOffsets && (
-              <div className="notice-warn">
-                <div>{tzHistoricalNote}</div>
-                <div style={{ display: 'flex', gap: 6, marginTop: 5, flexWrap: 'wrap' }}>
-                  {tzResolution.ambiguousOffsets.map((opt) => (
-                    <button
-                      key={`${opt.utcOffsetMinutes}-${opt.isDst}`}
-                      type="button"
-                      className={`btn ${utcOffsetMinutes === opt.utcOffsetMinutes ? 'btn-active' : ''}`}
-                      style={{ padding: '3px 7px', fontSize: 11.5 }}
-                      onClick={() => {
-                        setIsManualOffset(true);
-                        setUtcOffsetMinutes(opt.utcOffsetMinutes);
-                      }}
-                    >
-                      {formatOffsetStr(opt.utcOffsetMinutes)}{' '}
-                      ({opt.isDst ? t.summerTime : t.winterTime})
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+            {/* Transparent UTC Offset Explanation Card (v0.1.4) */}
+            {(tzExplanation || isManualOffset) && (
+              <div
+                className={`tz-explain-card tabular ${
+                  tzResolution &&
+                  (tzResolution.isAmbiguousDst ||
+                    tzResolution.isNonExistentGap ||
+                    tzResolution.sourceType === 'regional_override' ||
+                    tzResolution.sourceType === 'city_lmt' ||
+                    Boolean(tzResolution.alternatives?.length))
+                    ? 'is-warn'
+                    : ''
+                }`}
+              >
+                {isManualOffset && (
+                  <div style={{ fontWeight: 600, marginBottom: tzExplanation ? 4 : 0 }}>
+                    {locale === 'ru'
+                      ? `Задано вручную: ${formatOffsetStr(utcOffsetMinutes)}`
+                      : `Manual offset: ${formatOffsetStr(utcOffsetMinutes)}`}
+                    {tzResolution &&
+                      Math.abs(tzResolution.utcOffsetMinutes - utcOffsetMinutes) > 1e-4 && (
+                        <span style={{ fontWeight: 400, opacity: 0.85 }}>
+                          {locale === 'ru'
+                            ? ` (авто: ${formatOffsetStr(tzResolution.utcOffsetMinutes)})`
+                            : ` (auto: ${formatOffsetStr(tzResolution.utcOffsetMinutes)})`}
+                        </span>
+                      )}
+                  </div>
+                )}
 
-            {tzResolution && !tzResolution.isAmbiguousDst && tzHistoricalNote && (
-              <div className="notice-warn">{tzHistoricalNote}</div>
+                {tzExplanation && <div>{tzExplanation}</div>}
+
+                {tzSourceLabel && (
+                  <div className="tz-explain-source">
+                    <span>
+                      {locale === 'ru' ? 'Источник: ' : 'Source: '}
+                      {tzSourceLabel}
+                    </span>
+                    {!anonymize && regionCode && <span>{regionCode}</span>}
+                  </div>
+                )}
+
+                {tzResolution?.alternatives && tzResolution.alternatives.length > 0 && (
+                  <div className="tz-explain-actions">
+                    {tzResolution.alternatives.map((alt) => {
+                      const isCurrent =
+                        Math.abs(utcOffsetMinutes - alt.utcOffsetMinutes) < 1 / 120;
+                      const isAutoValue =
+                        Math.abs(tzResolution.utcOffsetMinutes - alt.utcOffsetMinutes) < 1 / 120;
+                      return (
+                        <button
+                          key={`${alt.utcOffsetSeconds}-${alt.labelEn}`}
+                          type="button"
+                          className={`btn ${isCurrent ? 'btn-active' : ''}`}
+                          style={{ padding: '3px 7px', fontSize: 11.2 }}
+                          onClick={() => {
+                            if (isAutoValue) {
+                              setIsManualOffset(false);
+                              setUtcOffsetMinutes(alt.utcOffsetMinutes);
+                            } else {
+                              setIsManualOffset(true);
+                              setUtcOffsetMinutes(alt.utcOffsetMinutes);
+                            }
+                          }}
+                        >
+                          {locale === 'ru' ? alt.labelRu : alt.labelEn}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             )}
 
             {!anonymize && (

@@ -8,6 +8,7 @@ export interface IndexedCityRow {
   aliases: string[];
   tokens: string[];
   country: string;
+  regionCode?: string;
   latitude: number;
   longitude: number;
   ianaTimezone: string;
@@ -50,6 +51,7 @@ const DEMO_CHARTS: readonly SavedChartRecord[] = [
     calendar: 'auto',
     locationName: 'Москва, RU',
     countryCode: 'RU',
+    regionCode: 'RU-MOW',
     coordinates: { latitude: 55.7522, longitude: 37.6156, elevationMeters: 156 },
     ianaTimezone: 'Europe/Moscow',
     utcOffsetMinutes: 240,
@@ -161,6 +163,11 @@ export class IndexedDbChartRepository implements ChartRepository {
         ? { countryCode: record.countryCode }
         : existing?.countryCode !== undefined
           ? { countryCode: existing.countryCode }
+          : {}),
+      ...(record.regionCode !== undefined
+        ? { regionCode: record.regionCode }
+        : existing?.regionCode !== undefined
+          ? { regionCode: existing.regionCode }
           : {}),
     };
     // Clear deletedAt if saving an active record

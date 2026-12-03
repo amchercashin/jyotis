@@ -367,6 +367,48 @@ textarea {
   margin: 6px 0 9px;
 }
 
+/* Transparent Timezone Explanation Card (v0.1.4) */
+.tz-explain-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 2.5px solid var(--accent);
+  color: var(--ink-secondary);
+  border-radius: 0 7px 7px 0;
+  padding: 7px 9px;
+  font-size: 11.6px;
+  line-height: 1.4;
+  margin: 6px 0 9px;
+}
+
+.tz-explain-card.is-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  border-left-color: var(--warn-ink);
+  color: var(--warn-ink);
+}
+
+.tz-explain-source {
+  margin-top: 4px;
+  font-size: 10.6px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tz-explain-card.is-warn .tz-explain-source {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.tz-explain-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
 /* Saved charts list */
 .saved-list {
   display: flex;

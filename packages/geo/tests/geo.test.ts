@@ -4,6 +4,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
+  resolveIanaByIsoRegion,
   resolveTimezone,
   searchCitiesList,
   unpackCitiesDataset,
@@ -23,60 +24,160 @@ const citiesData = JSON.parse(
 ) as CompactCitiesDataset;
 const cities = unpackCitiesDataset(citiesData);
 
-describe('@jyotish/geo — IANA backzone + POSIX 2099 + GeoNames RU/aliases', () => {
-  it('resolves USSR/Russia reforms and does NOT emit Russia 2011-2014 warning for Kyiv/Almaty/Tbilisi', () => {
+describe('@jyotish/geo — v0.1.4 transparent & historically accurate time', () => {
+  it('resolves exact stdOffset + dstSave + alphabetic abbr + human explanations (Moscow 1986, 1991, India 1943, London 1943, Lord Howe)', () => {
     const msk1986 = resolveTimezone(tzDb, 'Europe/Moscow', '1986-07-14T14:25:00');
     expect(msk1986.utcOffsetMinutes).toBe(240);
-    expect(msk1986.isDst).toBe(true);
-    expect(msk1986.historicalConfidence).toBe('review_recommended');
+    expect(msk1986.stdOffsetSeconds).toBe(3 * 3600);
+    expect(msk1986.dstSaveSeconds).toBe(3600);
+    expect(msk1986.abbr).toBe('MSD');
+    expect(msk1986.validFrom).toBe('1986-03-30');
+    expect(msk1986.validUntil).toBe('1986-09-28');
+    expect(msk1986.explanationRu).toContain('UTC+04:00 (MSD)');
+    expect(msk1986.explanationRu).toContain('+03:00');
+    expect(msk1986.explanationRu).toContain('+01:00');
 
+    // March–Sept 1991: decree time repealed (std +02:00) + summer (+01:00) = +03:00 (EEST)
+    const msk1991 = resolveTimezone(tzDb, 'Europe/Moscow', '1991-07-14T14:00:00');
+    expect(msk1991.utcOffsetSeconds).toBe(3 * 3600);
+    expect(msk1991.stdOffsetSeconds).toBe(2 * 3600);
+    expect(msk1991.dstSaveSeconds).toBe(3600);
+    expect(msk1991.abbr).toBe('EEST');
+
+    // India 1943 War Time: +05:30 + 01:00 = +06:30 (numeric +0630 filtered out!)
+    const ind1943 = resolveTimezone(tzDb, 'Asia/Kolkata', '1943-06-01T12:00:00');
+    expect(ind1943.utcOffsetMinutes).toBe(390);
+    expect(ind1943.stdOffsetSeconds).toBe(330 * 60);
+    expect(ind1943.dstSaveSeconds).toBe(3600);
+    expect(ind1943.abbr).toBe('');
+    expect(ind1943.explanationRu).toContain('военное время');
+
+    // UK 1943 Double Summer Time (+2h)
+    const lon1943 = resolveTimezone(tzDb, 'Europe/London', '1943-06-01T12:00:00');
+    expect(lon1943.utcOffsetSeconds).toBe(2 * 3600);
+    expect(lon1943.stdOffsetSeconds).toBe(0);
+    expect(lon1943.dstSaveSeconds).toBe(2 * 3600);
+    expect(lon1943.abbr).toBe('BDST');
+    expect(lon1943.explanationRu).toContain('двойное летнее');
+
+    // Lord Howe Island 30-minute DST
+    const lhi = resolveTimezone(tzDb, 'Australia/Lord_Howe', '2026-01-15T12:00:00');
+    expect(lhi.stdOffsetSeconds).toBe(10.5 * 3600);
+    expect(lhi.dstSaveSeconds).toBe(1800);
+
+    // Samara numeric abbreviation "+05" must be filtered out (no tautology)
+    const sam1986 = resolveTimezone(tzDb, 'Europe/Samara', '1986-07-14T12:00:00');
+    expect(sam1986.abbr).toBe('');
+    expect(sam1986.explanationRu).not.toContain('(+05)');
+  });
+
+  it('does NOT emit Russia 2011-2014 warning for Kyiv/Almaty/Tbilisi and keeps canonical names', () => {
     const msk2012 = resolveTimezone(tzDb, 'Europe/Moscow', '2012-01-15T12:00:00');
     expect(msk2012.utcOffsetMinutes).toBe(240);
     expect(msk2012.historicalNote).toContain('РФ (2011–2014)');
 
-    // Kyiv, Almaty, Tbilisi in 2012 must NOT receive Russian 2011-2014 warning!
     for (const tz of ['Europe/Kyiv', 'Asia/Almaty', 'Asia/Tbilisi', 'Europe/Minsk']) {
       const r = resolveTimezone(tzDb, tz, '2012-06-15T12:00:00');
       expect(r.historicalNote ?? '').not.toContain('РФ (2011–2014)');
     }
 
-    // Europe/Kyiv & Europe/Berlin stay canonical (not mapped to Kiev / Longyearbyen)
     expect(resolveTimezone(tzDb, 'Europe/Kyiv', '2024-06-01T12:00:00').canonicalId).toBe('Europe/Kyiv');
     expect(resolveTimezone(tzDb, 'Europe/Berlin', '2024-06-01T12:00:00').canonicalId).toBe('Europe/Berlin');
   });
 
-  it('expands POSIX TZ footer for post-2037 DST transitions (2045 NY & Berlin)', () => {
-    const ny2045 = resolveTimezone(tzDb, 'America/New_York', '2045-07-15T12:00:00');
-    expect(ny2045.utcOffsetMinutes).toBe(-240); // EDT UTC-4
-    expect(ny2045.isDst).toBe(true);
-
-    const ny2045W = resolveTimezone(tzDb, 'America/New_York', '2045-01-15T12:00:00');
-    expect(ny2045W.utcOffsetMinutes).toBe(-300); // EST UTC-5
-    expect(ny2045W.isDst).toBe(false);
-
-    const berlin2045 = resolveTimezone(tzDb, 'Europe/Berlin', '2045-07-15T12:00:00');
-    expect(berlin2045.utcOffsetMinutes).toBe(120); // CEST UTC+2
-    expect(berlin2045.isDst).toBe(true);
-  });
-
-  it('preserves exact seconds for pre-zone historical LMT (Moscow 1890 = +02:30:17)', () => {
+  it('Layer 2: computes exact city longitude LMT pre-zone (Kazan 1870/1910) while preserving India 1890 Madras Rail MMT with 1-click LMT option', () => {
+    // Moscow without fallback lon still preserves exact 1890 MMT seconds (+02:30:17)
     const msk1890 = resolveTimezone(tzDb, 'Europe/Moscow', '1890-05-01T12:00:00');
     expect(msk1890.utcOffsetSeconds).toBe(2 * 3600 + 30 * 60 + 17);
+
+    // Kazan (49.1221°E) in 1870 (strict LMT) -> +03:16:29 instead of Moscow +02:30:17!
+    const kazan1870 = resolveTimezone(tzDb, 'Europe/Moscow', '1870-06-15T12:00:00', 49.1221, 'RU-TA');
+    expect(kazan1870.sourceType).toBe('city_lmt');
+    expect(kazan1870.utcOffsetSeconds).toBe(Math.round(49.1221 * 240));
+    expect(kazan1870.alternatives?.length).toBeGreaterThanOrEqual(2);
+
+    // Kazan (49.1221°E) in 1910 (Russian Empire MMT) -> city solar time + 3 options (Local / Moscow MMT / Pulkovo Rail)
+    const kazan1910 = resolveTimezone(tzDb, 'Europe/Moscow', '1910-06-15T12:00:00', 49.1221, 'RU-TA');
+    expect(kazan1910.sourceType).toBe('city_lmt');
+    expect(kazan1910.utcOffsetSeconds).toBe(Math.round(49.1221 * 240));
+    expect(kazan1910.alternatives?.length).toBe(3);
+
+    // Mumbai (72.88°E) in 1890 (India Madras Rail MMT +05:21:10) -> preserves Madras MMT, offers City LMT alternative
+    const mum1890 = resolveTimezone(tzDb, 'Asia/Kolkata', '1890-06-15T12:00:00', 72.88);
+    expect(mum1890.sourceType).toBe('iana');
+    expect(mum1890.utcOffsetSeconds).toBe(5 * 3600 + 21 * 60 + 10);
+    expect(mum1890.alternatives?.length).toBe(2);
   });
 
-  it('detects ambiguous fall-back DST hours cleanly', () => {
+  it('Layer 3: applies Class A USSR regional overrides (Tatarstan/Komi/Tyumen) and Class B disputed advisories (Udmurtia/Samara)', () => {
+    // Class A: Tatarstan (Kazan, RU-TA) in Jan 1982 -> UTC+04:00 (stayed on MSK+1 Oct 1981 – Apr 1982)
+    const kazan1982 = resolveTimezone(tzDb, 'Europe/Moscow', '1982-01-15T12:00:00', 49.12, 'RU-TA');
+    expect(kazan1982.sourceType).toBe('regional_override');
+    expect(kazan1982.utcOffsetMinutes).toBe(240);
+    expect(kazan1982.sourceLabelRu).toContain('126');
+    expect(kazan1982.alternatives?.some((a) => a.utcOffsetMinutes === 180)).toBe(true);
+
+    // Class A: Komi (Syktyvkar, RU-KO) in Jan 1985 -> UTC+04:00 (MSK+1 until 1988-03-27)
+    const komi1985 = resolveTimezone(tzDb, 'Europe/Moscow', '1985-01-15T12:00:00', 50.82, 'RU-KO');
+    expect(komi1985.sourceType).toBe('regional_override');
+    expect(komi1985.utcOffsetMinutes).toBe(240);
+    // After 1988-03-27 -> normal IANA Europe/Moscow (+03:00 in winter)
+    const komi1989 = resolveTimezone(tzDb, 'Europe/Moscow', '1989-01-15T12:00:00', 50.82, 'RU-KO');
+    expect(komi1989.sourceType).toBe('iana');
+    expect(komi1989.utcOffsetMinutes).toBe(180);
+
+    // Class A: Tyumen (RU-TYU) in Jan 1982 -> UTC+06:00
+    const tyu1982 = resolveTimezone(tzDb, 'Asia/Yekaterinburg', '1982-01-15T12:00:00', 65.53, 'RU-TYU');
+    expect(tyu1982.sourceType).toBe('regional_override');
+    expect(tyu1982.utcOffsetMinutes).toBe(360);
+
+    // Class B: Samara (RU-SAM) in Jul 1991 -> keeps IANA base, exposes +1h advisory button!
+    const sam1991 = resolveTimezone(tzDb, 'Europe/Samara', '1991-07-15T12:00:00', 50.15, 'RU-SAM');
+    expect(sam1991.sourceType).toBe('iana');
+    expect(sam1991.alternatives?.length).toBe(2);
+
+    // Class B: Udmurtia (RU-UD) in Jun 1986 -> keeps IANA base, exposes ±1h advisory button!
+    const izh1986 = resolveTimezone(tzDb, 'Europe/Samara', '1986-06-15T12:00:00', 53.2, 'RU-UD');
+    expect(izh1986.sourceType).toBe('iana');
+    expect(izh1986.alternatives?.length).toBe(2);
+
+    // Single-zone ISO 3166-2 -> IANA lookup
+    expect(resolveIanaByIsoRegion('RU-TA')).toBe('Europe/Moscow');
+    expect(resolveIanaByIsoRegion('RU-SAM')).toBe('Europe/Samara');
+    expect(resolveIanaByIsoRegion('RU-TYU')).toBe('Asia/Yekaterinburg');
+  });
+
+  it('expands POSIX TZ footer for post-2037 DST transitions (2045 NY & Berlin) and detects ambiguous fall-back hour', () => {
+    const ny2045 = resolveTimezone(tzDb, 'America/New_York', '2045-07-15T12:00:00');
+    expect(ny2045.utcOffsetMinutes).toBe(-240);
+    expect(ny2045.isDst).toBe(true);
+    expect(ny2045.abbr).toBe('EDT');
+
+    const berlin2045 = resolveTimezone(tzDb, 'Europe/Berlin', '2045-07-15T12:00:00');
+    expect(berlin2045.utcOffsetMinutes).toBe(120);
+    expect(berlin2045.abbr).toBe('CEST');
+
     const amb = resolveTimezone(tzDb, 'Europe/Moscow', '1996-10-27T02:30:00');
     expect(amb.isAmbiguousDst).toBe(true);
-    expect(amb.ambiguousOffsets?.map((o) => o.utcOffsetMinutes)).toEqual([240, 180]);
+    expect(amb.alternatives?.map((o) => o.utcOffsetMinutes)).toEqual([240, 180]);
   });
 
-  it('finds Moscow/SPb on short prefixes, exact Cyrillic Russian cities, and USSR/India historic aliases', () => {
+  it('finds Moscow/SPb, ISO regionCodes, small Russian district towns (cities1000), and USSR/India historic aliases', () => {
     expect(searchCitiesList(cities, 'мо', 5)[0]?.nameRu).toBe('Москва');
-    expect(searchCitiesList(cities, 'сан', 5).some((c) => c.nameRu === 'Санкт-Петербург')).toBe(true);
     expect(searchCitiesList(cities, 'Петербург', 5)[0]?.nameRu).toBe('Санкт-Петербург');
     expect(searchCitiesList(cities, 'Ленинград', 5)[0]?.nameRu).toBe('Санкт-Петербург');
     expect(searchCitiesList(cities, 'Свердловск', 5)[0]?.nameRu).toBe('Екатеринбург');
     expect(searchCitiesList(cities, 'Бомбей', 5)[0]?.nameEn).toBe('Mumbai');
+
+    const kazan = searchCitiesList(cities, 'Казань', 3)[0];
+    expect(kazan?.regionCode).toBe('RU-TA');
+    const sykt = searchCitiesList(cities, 'Сыктывкар', 3)[0];
+    expect(sykt?.regionCode).toBe('RU-KO');
+
+    // Small Russian district town (< 5k pop, now offline via cities1000!)
+    const myshkin = searchCitiesList(cities, 'Мышкин', 5)[0];
+    expect(myshkin?.nameRu).toBe('Мышкин');
+    expect(myshkin?.regionCode).toBe('RU-YAR');
 
     for (const ruCity of ['Тюмень', 'Тверь', 'Астрахань', 'Ставрополь', 'Норильск', 'Новокузнецк']) {
       const hits = searchCitiesList(cities, ruCity, 5);

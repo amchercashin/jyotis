@@ -17,6 +17,8 @@ export interface SavedChartRecord {
   readonly calendar: CalendarSystem;
   readonly locationName: string;
   readonly countryCode?: string;
+  /** ISO 3166-2 region code (e.g. 'RU-TA', 'RU-KO') for regional historical timezone rules */
+  readonly regionCode?: string;
   readonly coordinates: GeoCoordinates;
   readonly ianaTimezone: string;
   readonly utcOffsetMinutes: number;
@@ -277,6 +279,7 @@ export interface SharedChartPayload {
   dt: string;
   tz: number;
   ia: string;
+  rc?: string;
   lat: number;
   lon: number;
   loc: string;
@@ -288,7 +291,7 @@ const ISO_DT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/;
 export function encodeChartToHash(
   record: Pick<
     SavedChartRecord,
-    'name' | 'localDateTime' | 'utcOffsetMinutes' | 'ianaTimezone' | 'coordinates' | 'locationName' | 'presetId'
+    'name' | 'localDateTime' | 'utcOffsetMinutes' | 'ianaTimezone' | 'regionCode' | 'coordinates' | 'locationName' | 'presetId'
   >,
   anonymize = false,
 ): string {
@@ -300,6 +303,7 @@ export function encodeChartToHash(
     dt: record.localDateTime,
     tz: record.utcOffsetMinutes,
     ia: anonymize ? 'UTC' : record.ianaTimezone,
+    ...(!anonymize && record.regionCode ? { rc: record.regionCode } : {}),
     lat: Number(record.coordinates.latitude.toFixed(precision)),
     lon: Number(record.coordinates.longitude.toFixed(precision)),
     loc: anonymize ? 'Обезличено' : record.locationName,

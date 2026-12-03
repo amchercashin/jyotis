@@ -4,6 +4,8 @@ export interface CityRecord {
   readonly nameEn: string;
   readonly aliases: readonly string[];
   readonly country: string;
+  /** ISO 3166-2 region code (e.g. 'RU-TA', 'RU-KO', 'US-CA') for regional timezone accuracy */
+  readonly regionCode?: string;
   readonly latitude: number;
   readonly longitude: number;
   readonly ianaTimezone: string;
@@ -12,7 +14,8 @@ export interface CityRecord {
 
 export interface CompactCitiesDataset {
   readonly tzs: readonly string[];
-  /** [nameRu, nameEn, country, lat, lon, tzIdx, pop, aliasesPipe?] */
+  readonly regs?: readonly string[];
+  /** [nameRu, nameEn, country, lat, lon, tzIdx, pop, aliasesPipe?, regIdx?] */
   readonly cities: readonly (readonly [
     string,
     string,
@@ -22,21 +25,28 @@ export interface CompactCitiesDataset {
     number,
     number,
     string?,
+    number?,
   ])[];
 }
 
 export function unpackCitiesDataset(data: CompactCitiesDataset): CityRecord[] {
-  return data.cities.map((c, idx) => ({
-    id: idx + 1,
-    nameRu: c[0],
-    nameEn: c[1],
-    aliases: c[7] ? c[7].split('|').filter(Boolean) : [],
-    country: c[2],
-    latitude: c[3],
-    longitude: c[4],
-    ianaTimezone: data.tzs[c[5]] ?? 'UTC',
-    population: c[6],
-  }));
+  const regs = data.regs;
+  return data.cities.map((c, idx) => {
+    const regIdx = c[8];
+    const regionCode = regIdx && regs?.[regIdx] ? regs[regIdx] : undefined;
+    return {
+      id: idx + 1,
+      nameRu: c[0],
+      nameEn: c[1],
+      aliases: c[7] ? c[7].split('|').filter(Boolean) : [],
+      country: c[2],
+      ...(regionCode ? { regionCode } : {}),
+      latitude: c[3],
+      longitude: c[4],
+      ianaTimezone: data.tzs[c[5]] ?? 'UTC',
+      population: c[6],
+    };
+  });
 }
 
 export function normalizeCityQuery(q: string): string {
@@ -67,8 +77,7 @@ export function buildCitySearchTokens(
 /**
  * Вычисляет релевантность города для поискового запроса с учётом совпадения и населения:
  * 5-миллионный «Санкт-Петербург» (совпадение по слову «петербург») выше 33-тысячного «Петербург» (США),
- * а «Москва» на «мо» и «Санкт-Петербург» на «Ленинград» всегда на 1-м месте.
- * Возвращает -1, если город не подходит под запрос.
+ * а «Ставрополь» (текущее имя) выше «Тольятти» (исторический алиас «Ставрополь»).
  */
 export function scoreCityMatch(
   city: Pick<CityRecord, 'nameRu' | 'nameEn' | 'aliases' | 'population'>,

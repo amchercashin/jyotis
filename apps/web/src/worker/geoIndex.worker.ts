@@ -5,7 +5,7 @@ import {
 } from '@jyotish/geo';
 import { db, type IndexedCityRow } from '../services/chartDb.ts';
 
-export const CITIES_DATASET_VERSION = 'geonames-cities5000-altv2-v2';
+export const CITIES_DATASET_VERSION = 'geonames-cities1000-iso-v3';
 
 export type GeoWorkerRequest = {
   type: 'index_cities';
@@ -47,6 +47,7 @@ self.onmessage = async (event: MessageEvent<GeoWorkerRequest>) => {
       aliases: [...c.aliases],
       tokens: buildCitySearchTokens(c.nameRu, c.nameEn, c.aliases),
       country: c.country,
+      ...(c.regionCode ? { regionCode: c.regionCode } : {}),
       latitude: c.latitude,
       longitude: c.longitude,
       ianaTimezone: c.ianaTimezone,

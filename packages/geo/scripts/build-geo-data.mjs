@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 /**
- * Builds two production-grade offline datasets for @jyotish/geo:
+ * Builds two production-grade offline datasets for @jyotish/geo (v0.1.4):
+ *
  * 1. packages/geo/data/tz-transitions.json.gz
  *    - Official IANA tzdata compiled WITH backzone (PACKRATDATA=backzone)
- *    - Parses TZif v2/v3 POSIX TZ footer to expand DST transitions all the way to 2099
- *    - Preserves historical pre-zone LMT offsets to exact seconds
- *    - Canonicalizes zone names using official zone1970.tab priority
+ *    - Combines binary TZif v2/v3 transitions + raw IANA Zone STDOFF definitions so every transition
+ *      knows its EXACT stdOffset and dstSave (e.g. +60m regular DST, +120m double/war time, +30m Lord Howe)
+ *    - Extracts alphabetic timezone abbreviations (LMT, MMT, MSK, MSD, IST, CET, CEST...) while filtering
+ *      out tautological numeric abbreviations (+04, +05)
+ *    - Expands POSIX TZ footer transitions through 2099
  *
  * 2. packages/geo/data/cities.json.gz
- *    - GeoNames cities5000 (world >= 15k + RU/CIS/India >= 5k), filtering out PPLX city districts
- *    - Official Russian names from alternateNamesV2.txt (isolanguage === 'ru', isPreferredName priority)
- *    - Historic USSR/India search aliases (Ленинград, Свердловск, Куйбышев, Горький, Бомбей, Мадрас...)
+ *    - GeoNames cities1000 (RU/CIS >= 1k pop so all district centers/PGT work offline; India >= 5k; World >= 15k)
+ *    - Filters out PPLX urban districts; maps GeoNames admin1Code -> ISO 3166-2 regionCode (e.g. RU-TA, RU-KO)
+ *    - Validates single-zone Russian regions against canonical IANA zones
+ *    - Streams official alternateNamesV2.zip for verified Cyrillic RU names & historic USSR/India aliases
  */
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -27,7 +31,7 @@ const OUT_DIR = path.resolve(__dirname, '../data');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 // ============================================================
-// PART 1: IANA tzdata WITH backzone + POSIX footer -> 2099
+// PART 1: IANA tzdata WITH backzone + raw STDOFF + abbrs + POSIX -> 2099
 // ============================================================
 const tzRawDir = path.join(SRC_DIR, 'tzdata-raw');
 const tzCompiledDir = path.join(SRC_DIR, 'tz-compiled');
@@ -41,7 +45,6 @@ const tzVersion = fs.existsSync(path.join(tzRawDir, 'version'))
   ? fs.readFileSync(path.join(tzRawDir, 'version'), 'utf8').trim()
   : 'unknown';
 
-// Read canonical zone names from zone1970.tab so Europe/Kyiv & Europe/Berlin stay canonical
 const canonicalZone1970 = new Set();
 const z1970Path = path.join(tzRawDir, 'zone1970.tab');
 if (fs.existsSync(z1970Path)) {
@@ -73,7 +76,7 @@ if (fs.existsSync(backwardPath)) {
   fs.writeFileSync(backwardFilteredPath, filteredLines.join('\n'));
 }
 
-const zicInputs = [
+const sourceFiles = [
   'africa',
   'antarctica',
   'asia',
@@ -83,16 +86,158 @@ const zicInputs = [
   'southamerica',
   'etcetera',
   'backzone',
-  'backward-filtered',
-]
+];
+
+const zicInputs = [...sourceFiles, 'backward-filtered']
   .map((f) => path.join(tzRawDir, f))
   .filter((f) => fs.existsSync(f));
 
 execFileSync('/usr/sbin/zic', ['-b', 'fat', '-d', tzCompiledDir, ...zicInputs]);
 
-// Parse POSIX TZ string like "EST5EDT,M3.2.0,M11.1.0" or "CET-1CEST,M3.5.0,M10.5.0/3"
+// --- Parse raw IANA Zone STDOFF intervals for exact stdOffset vs dstSave decomposition ---
+const MONTH_MAP = {
+  Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6,
+  Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12,
+};
+
+function parseIanaSignedTimeSec(str) {
+  const clean = str.trim();
+  const m = clean.match(/^([+-]?)(\d+)(?::(\d+))?(?::(\d+))?(?:\.\d+)?$/);
+  if (!m) return 0;
+  const sign = m[1] === '-' ? -1 : 1;
+  return sign * (parseInt(m[2], 10) * 3600 + parseInt(m[3] || '0', 10) * 60 + parseInt(m[4] || '0', 10));
+}
+
+function parseUntilUtcSec(tokens, stdOffSec) {
+  if (!tokens || tokens.length === 0) return Infinity;
+  const year = parseInt(tokens[0], 10);
+  if (Number.isNaN(year)) return Infinity;
+  const month = tokens[1] && MONTH_MAP[tokens[1].slice(0, 3)] ? MONTH_MAP[tokens[1].slice(0, 3)] : 1;
+  let day = 1;
+  if (tokens[2]) {
+    const dm = tokens[2].match(/^(\d+)/);
+    if (dm) day = parseInt(dm[1], 10);
+  }
+  let timeSec = 0;
+  let suffix = 'w';
+  if (tokens[3]) {
+    const tm = tokens[3].match(/^([+-]?\d+(?::\d+){0,2})([usgwz]?)$/i);
+    if (tm) {
+      timeSec = parseIanaSignedTimeSec(tm[1]);
+      suffix = (tm[2] || 'w').toLowerCase();
+    }
+  }
+  const baseUtc = Math.floor(Date.UTC(year, month - 1, day) / 1000) + timeSec;
+  if (suffix === 'u' || suffix === 'g' || suffix === 'z') return baseUtc;
+  return baseUtc - stdOffSec;
+}
+
+/** @type {Map<string, { stdOffSec: number; untilUtcSec: number }[]>} */
+const rawZoneStdoffs = new Map();
+/** @type {Map<string, string>} */
+const rawLinks = new Map();
+
+for (const fname of sourceFiles.concat(['backward-filtered'])) {
+  const full = path.join(tzRawDir, fname);
+  if (!fs.existsSync(full)) continue;
+  const lines = fs.readFileSync(full, 'utf8').split('\n');
+  let currentZone = null;
+
+  for (const rawLine of lines) {
+    const noComment = rawLine.replace(/#.*$/, '').trimEnd();
+    if (!noComment.trim()) {
+      currentZone = null;
+      continue;
+    }
+
+    if (/^Link\s+/.test(noComment)) {
+      currentZone = null;
+      const parts = noComment.trim().split(/\s+/);
+      if (parts[1] && parts[2]) rawLinks.set(parts[2], parts[1]);
+      continue;
+    }
+
+    if (/^Zone\s+/.test(noComment)) {
+      const parts = noComment.trim().split(/\s+/);
+      currentZone = parts[1];
+      const stdOffSec = parseIanaSignedTimeSec(parts[2]);
+      const untilTokens = parts.slice(5);
+      const entry = { stdOffSec, untilUtcSec: parseUntilUtcSec(untilTokens, stdOffSec) };
+      rawZoneStdoffs.set(currentZone, [entry]);
+      if (untilTokens.length === 0) currentZone = null;
+      continue;
+    }
+
+    if (currentZone && /^\s+/.test(noComment)) {
+      const parts = noComment.trim().split(/\s+/);
+      if (parts.length >= 3) {
+        const stdOffSec = parseIanaSignedTimeSec(parts[0]);
+        const untilTokens = parts.slice(3);
+        const list = rawZoneStdoffs.get(currentZone);
+        if (list) {
+          list.push({ stdOffSec, untilUtcSec: parseUntilUtcSec(untilTokens, stdOffSec) });
+        }
+        if (untilTokens.length === 0) currentZone = null;
+      }
+      continue;
+    }
+
+    currentZone = null;
+  }
+}
+
+function getZoneStdoffIntervals(zoneName) {
+  let curr = zoneName;
+  for (let hop = 0; hop < 8; hop++) {
+    const found = rawZoneStdoffs.get(curr);
+    if (found) return found;
+    const next = rawLinks.get(curr);
+    if (!next) break;
+    curr = next;
+  }
+  return null;
+}
+
+function lookupStdOffSec(intervals, ts, totalOffSec, isDst) {
+  if (!isDst) return totalOffSec;
+  if (!intervals || intervals.length === 0) return totalOffSec - 3600;
+  // Probe slightly inside the interval (+3600s) to avoid wall-clock boundary jitter around UNTIL
+  const probe = ts + 3600;
+  for (const seg of intervals) {
+    if (probe < seg.untilUtcSec) {
+      const diff = totalOffSec - seg.stdOffSec;
+      // Sanity: valid DST save is typically 15m..180m (allow negative only if non-zero)
+      if (diff !== 0 && Math.abs(diff) <= 3 * 3600) {
+        return seg.stdOffSec;
+      }
+    }
+  }
+  return totalOffSec - 3600;
+}
+
+// Keep only human-readable alphabetic abbreviations (LMT, MMT, MSK, MSD, IST, CET, CEST, EST, EDT...)
+// Filter out tautological numeric abbreviations like "+04", "-03", "+0630"
+function cleanAbbr(raw) {
+  if (!raw) return '';
+  const trimmed = raw.trim().replace(/^<|>$/g, '');
+  if (/^[+-]?\d{1,4}$/.test(trimmed)) return '';
+  return trimmed;
+}
+
+const abbrList = [''];
+const abbrMap = new Map([['', 0]]);
+function getAbbrIdx(raw) {
+  const clean = cleanAbbr(raw);
+  let idx = abbrMap.get(clean);
+  if (idx === undefined) {
+    idx = abbrList.length;
+    abbrList.push(clean);
+    abbrMap.set(clean, idx);
+  }
+  return idx;
+}
+
 function parsePosixOffsetSec(str) {
-  // Note: POSIX sign is INVERTED relative to ISO UTC offset! ("EST5" means UTC-5, "CET-1" means UTC+1)
   const m = str.match(/^([+-]?)(\d+)(?::(\d+))?(?::(\d+))?$/);
   if (!m) return null;
   const sign = m[1] === '-' ? 1 : -1;
@@ -111,7 +256,6 @@ function parseRuleTimeSec(str) {
 }
 
 function nthWeekdayUtcSec(year, month, week, dow, timeSec, wallOffsetSec) {
-  // month: 1..12, week: 1..5 (5 = last occurrence in month), dow: 0=Sun..6=Sat
   const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
   let day;
   if (week === 5) {
@@ -134,13 +278,16 @@ function expandPosixFooter(footer, lastTransitionTs, endYear = 2099) {
   if (parts.length !== 3) return [];
 
   const tzPart = parts[0];
-  const mTz = tzPart.match(/^(?:<[^>]+>|[A-Za-z]+)([+-]?\d+(?::\d+){0,2})(?:<[^>]+>|[A-Za-z]+)([+-]?\d+(?::\d+){0,2})?$/);
+  const mTz = tzPart.match(/^(<[^>]+>|[A-Za-z]+)([+-]?\d+(?::\d+){0,2})(<[^>]+>|[A-Za-z]+)([+-]?\d+(?::\d+){0,2})?$/);
   if (!mTz) return [];
 
-  const stdOffSec = parsePosixOffsetSec(mTz[1]);
+  const stdAbbr = cleanAbbr(mTz[1]);
+  const stdOffSec = parsePosixOffsetSec(mTz[2]);
   if (stdOffSec === null) return [];
-  const dstOffSec = mTz[2] ? parsePosixOffsetSec(mTz[2]) : stdOffSec + 3600;
+  const dstAbbr = cleanAbbr(mTz[3]);
+  const dstOffSec = mTz[4] ? parsePosixOffsetSec(mTz[4]) : stdOffSec + 3600;
   if (dstOffSec === null) return [];
+  const dstSaveMin = Math.round((dstOffSec - stdOffSec) / 60);
 
   const mStart = parts[1].match(/^M(\d+)\.(\d+)\.(\d+)(?:\/(.+))?$/);
   const mEnd = parts[2].match(/^M(\d+)\.(\d+)\.(\d+)(?:\/(.+))?$/);
@@ -160,8 +307,8 @@ function expandPosixFooter(footer, lastTransitionTs, endYear = 2099) {
     const tStart = nthWeekdayUtcSec(y, sM, sW, sD, sTime, stdOffSec);
     const tEnd = nthWeekdayUtcSec(y, eM, eW, eD, eTime, dstOffSec);
     const pair = [
-      { ts: tStart, offSec: dstOffSec, dst: 1 },
-      { ts: tEnd, offSec: stdOffSec, dst: 0 },
+      { ts: tStart, offSec: dstOffSec, dstSaveMin, abbr: dstAbbr },
+      { ts: tEnd, offSec: stdOffSec, dstSaveMin: 0, abbr: stdAbbr },
     ].sort((a, b) => a.ts - b.ts);
     for (const item of pair) {
       if (item.ts > lastTransitionTs + 3600) {
@@ -172,7 +319,7 @@ function expandPosixFooter(footer, lastTransitionTs, endYear = 2099) {
   return extra;
 }
 
-function parseTzif(buf) {
+function parseTzif(buf, zoneName) {
   if (buf.subarray(0, 4).toString('ascii') !== 'TZif') return null;
   const ver = buf[4];
   let off = 20;
@@ -219,47 +366,71 @@ function parseTzif(buf) {
     typeIdx.push(buf[off++]);
   }
 
-  const types = [];
+  const rawTypes = [];
   for (let i = 0; i < typecnt; i++) {
     const gmtoffSec = buf.readInt32BE(off); off += 4;
     const isdst = buf[off++];
-    off += 1; // abbrind
-    types.push([gmtoffSec, isdst]);
+    const abbrind = buf[off++];
+    rawTypes.push({ gmtoffSec, isdst, abbrind });
   }
 
-  // Skip abbrs, leap seconds, std/ut indicators to reach POSIX TZ footer
+  const abbrBuf = buf.subarray(off, off + charcnt);
+  function readAbbr(idx) {
+    let end = idx;
+    while (end < abbrBuf.length && abbrBuf[end] !== 0) end++;
+    return abbrBuf.subarray(idx, end).toString('ascii');
+  }
+
+  const types = rawTypes.map((tp) => ({
+    gmtoffSec: tp.gmtoffSec,
+    isdst: tp.isdst,
+    abbr: readAbbr(tp.abbrind),
+  }));
+
   off += charcnt + leapcnt * (use64 ? 12 : 8) + stdcnt + utcnt;
   const footer = use64 && off < buf.length ? buf.subarray(off).toString('ascii').trim() : '';
 
   const MIN_TS = -5364662400; // 1800-01-01
   const MAX_TS = 4102444800; // 2100-01-01
+  const stdIntervals = getZoneStdoffIntervals(zoneName);
 
-  let initType = types[0] ?? [0, 0];
+  const computeSaveMin = (ts, tp) => {
+    if (!tp.isdst) return 0;
+    const stdOff = lookupStdOffSec(stdIntervals, ts, tp.gmtoffSec, tp.isdst);
+    const saveMin = Math.round((tp.gmtoffSec - stdOff) / 60);
+    return saveMin !== 0 ? saveMin : 60;
+  };
+
+  let initTp = types[0] ?? { gmtoffSec: 0, isdst: 0, abbr: '' };
+  let initSaveMin = computeSaveMin(MIN_TS - 86400, initTp);
   const filteredTimes = [];
   const filteredOffsetsSec = [];
-  const filteredDst = [];
+  const filteredDstSaveMin = [];
+  const filteredAbbrIdx = [];
 
   for (let i = 0; i < times.length; i++) {
     const t = times[i];
-    const tp = types[typeIdx[i]] ?? initType;
+    const tp = types[typeIdx[i]] ?? initTp;
     if (t < MIN_TS) {
-      initType = tp;
+      initTp = tp;
+      initSaveMin = computeSaveMin(t, tp);
       continue;
     }
     if (t > MAX_TS) break;
     filteredTimes.push(t);
-    filteredOffsetsSec.push(tp[0]);
-    filteredDst.push(tp[1]);
+    filteredOffsetsSec.push(tp.gmtoffSec);
+    filteredDstSaveMin.push(computeSaveMin(t, tp));
+    filteredAbbrIdx.push(getAbbrIdx(tp.abbr));
   }
 
-  // Expand POSIX TZ footer transitions through 2099
   const lastTs = filteredTimes.length > 0 ? filteredTimes[filteredTimes.length - 1] : 0;
   const extra = expandPosixFooter(footer, lastTs, 2099);
   for (const e of extra) {
     if (e.ts <= MAX_TS) {
       filteredTimes.push(e.ts);
       filteredOffsetsSec.push(e.offSec);
-      filteredDst.push(e.dst);
+      filteredDstSaveMin.push(e.dstSaveMin);
+      filteredAbbrIdx.push(getAbbrIdx(e.abbr));
     }
   }
 
@@ -271,10 +442,11 @@ function parseTzif(buf) {
   }
 
   return {
-    i: initType, // [initOffsetSec, initIsDst]
+    i: [initTp.gmtoffSec, initSaveMin, getAbbrIdx(initTp.abbr)],
     t: deltas,
     o: filteredOffsetsSec,
-    d: filteredDst,
+    d: filteredDstSaveMin, // 0 = std, 60 = +1h DST, 120 = +2h double/war, 30 = +30m (Lord Howe), etc.
+    a: filteredAbbrIdx,
   };
 }
 
@@ -286,14 +458,13 @@ function walkTz(dir, prefix = '') {
     if (entry.isDirectory()) {
       walkTz(full, name);
     } else {
-      const parsed = parseTzif(fs.readFileSync(full));
+      const parsed = parseTzif(fs.readFileSync(full), name);
       if (parsed) rawZones.set(name, parsed);
     }
   }
 }
 walkTz(tzCompiledDir);
 
-// Prefer official zone1970.tab canonical names over deprecated aliases (e.g. Europe/Kyiv > Europe/Kiev, Europe/Berlin > Arctic/Longyearbyen)
 const sigToCanonical = new Map();
 const zones = {};
 const aliases = {};
@@ -319,27 +490,101 @@ for (const name of sortedNames) {
   }
 }
 
-const tzPayload = { version: tzVersion, unit: 'seconds', zones, aliases };
+const tzPayload = {
+  version: tzVersion,
+  format: 'v2-stdoff-abbr',
+  unit: 'seconds',
+  abbrs: abbrList,
+  zones,
+  aliases,
+};
 const tzJson = Buffer.from(JSON.stringify(tzPayload), 'utf8');
 const tzGz = zlib.gzipSync(tzJson, { level: 9 });
 fs.writeFileSync(path.join(OUT_DIR, 'tz-transitions.json.gz'), tzGz);
 console.log(
-  `Built tz-transitions.json.gz (${tzVersion}, POSIX->2099, sec-exact LMT): ${Object.keys(zones).length} canonical zones + ${Object.keys(aliases).length} aliases | ${(tzGz.length / 1024).toFixed(1)} KB gzip`,
+  `Built tz-transitions.json.gz (${tzVersion}, v2-stdoff-abbr, POSIX->2099): ${Object.keys(zones).length} canonical zones + ${Object.keys(aliases).length} aliases + ${abbrList.length} abbrs | ${(tzGz.length / 1024).toFixed(1)} KB gzip`,
 );
 
 // ============================================================
-// PART 2: GeoNames cities5000 + official alternateNamesV2 (ru + historic aliases)
+// PART 2: GeoNames cities1000 (RU/CIS >= 1k, India >= 5k, World >= 15k) + ISO 3166-2 regions
 // ============================================================
-const cities5000Txt = path.join(SRC_DIR, 'cities5000.txt');
-if (!fs.existsSync(cities5000Txt)) {
-  execFileSync('unzip', ['-o', path.join(SRC_DIR, 'cities5000.zip'), '-d', SRC_DIR]);
+const cities1000Txt = path.join(SRC_DIR, 'cities1000.txt');
+if (!fs.existsSync(cities1000Txt)) {
+  execFileSync('unzip', ['-o', path.join(SRC_DIR, 'cities1000.zip'), '-d', SRC_DIR]);
 }
 
-const EXTENDED_5K_COUNTRIES = new Set([
-  'RU', 'BY', 'UA', 'KZ', 'UZ', 'AM', 'GE', 'AZ', 'KG', 'TJ', 'MD', 'IN',
+const RU_CIS_1K_COUNTRIES = new Set([
+  'RU', 'BY', 'UA', 'KZ', 'UZ', 'AM', 'GE', 'AZ', 'KG', 'TJ', 'MD', 'TM',
 ]);
+const INDIA_5K_COUNTRIES = new Set(['IN']);
 
-// Guaranteed historic/common aliases for USSR & India
+// Complete verified mapping of all 83 GeoNames RU admin1 codes -> ISO 3166-2 codes
+const GEONAMES_RU_ADMIN1_TO_ISO = {
+  '01': 'RU-AD', '03': 'RU-AL', '04': 'RU-ALT', '05': 'RU-AMU', '06': 'RU-ARK',
+  '07': 'RU-AST', '08': 'RU-BA', '09': 'RU-BEL', '10': 'RU-BRY', '11': 'RU-BU',
+  '12': 'RU-CE', '13': 'RU-CHE', '15': 'RU-CHU', '16': 'RU-CU', '17': 'RU-DA',
+  '19': 'RU-IN', '20': 'RU-IRK', '21': 'RU-IVA', '22': 'RU-KB', '23': 'RU-KGD',
+  '24': 'RU-KL', '25': 'RU-KLU', '27': 'RU-KC', '28': 'RU-KR', '29': 'RU-KEM',
+  '30': 'RU-KHA', '31': 'RU-KK', '32': 'RU-KHM', '33': 'RU-KIR', '34': 'RU-KO',
+  '37': 'RU-KOS', '38': 'RU-KDA', '40': 'RU-KGN', '41': 'RU-KRS', '42': 'RU-LEN',
+  '43': 'RU-LIP', '44': 'RU-MAG', '45': 'RU-ME', '46': 'RU-MO', '47': 'RU-MOS',
+  '48': 'RU-MOW', '49': 'RU-MUR', '50': 'RU-NEN', '51': 'RU-NIZ', '52': 'RU-NGR',
+  '53': 'RU-NVS', '54': 'RU-OMS', '55': 'RU-ORE', '56': 'RU-ORL', '57': 'RU-PNZ',
+  '59': 'RU-PRI', '60': 'RU-PSK', '61': 'RU-ROS', '62': 'RU-RYA', '63': 'RU-SA',
+  '64': 'RU-SAK', '65': 'RU-SAM', '66': 'RU-SPE', '67': 'RU-SAR', '68': 'RU-SE',
+  '69': 'RU-SMO', '70': 'RU-STA', '71': 'RU-SVE', '72': 'RU-TAM', '73': 'RU-TA',
+  '75': 'RU-TOM', '76': 'RU-TUL', '77': 'RU-TVE', '78': 'RU-TYU', '79': 'RU-TY',
+  '80': 'RU-UD', '81': 'RU-ULY', '83': 'RU-VLA', '84': 'RU-VGG', '85': 'RU-VLG',
+  '86': 'RU-VOR', '87': 'RU-YAN', '88': 'RU-YAR', '89': 'RU-YEV', '90': 'RU-PER',
+  '91': 'RU-KYA', '92': 'RU-KAM', '93': 'RU-ZAB',
+};
+
+// Canonical single-timezone mapping for 81 single-zone Russian subjects (corrects occasional GeoNames border glitches!)
+// Excludes multi-zone subjects: RU-SA (Yakutia), RU-SAK (Sakhalin/Kurils)
+const SINGLE_ZONE_RU_ISO_TO_IANA = {
+  'RU-KGD': 'Europe/Kaliningrad',
+  'RU-AD': 'Europe/Moscow', 'RU-ARK': 'Europe/Moscow', 'RU-BEL': 'Europe/Moscow',
+  'RU-BRY': 'Europe/Moscow', 'RU-CE': 'Europe/Moscow', 'RU-CU': 'Europe/Moscow',
+  'RU-DA': 'Europe/Moscow', 'RU-IN': 'Europe/Moscow', 'RU-IVA': 'Europe/Moscow',
+  'RU-KB': 'Europe/Moscow', 'RU-KC': 'Europe/Moscow', 'RU-KDA': 'Europe/Moscow',
+  'RU-KL': 'Europe/Moscow', 'RU-KLU': 'Europe/Moscow', 'RU-KO': 'Europe/Moscow',
+  'RU-KOS': 'Europe/Moscow', 'RU-KR': 'Europe/Moscow', 'RU-KRS': 'Europe/Moscow',
+  'RU-LEN': 'Europe/Moscow', 'RU-LIP': 'Europe/Moscow', 'RU-ME': 'Europe/Moscow',
+  'RU-MO': 'Europe/Moscow', 'RU-MOS': 'Europe/Moscow', 'RU-MOW': 'Europe/Moscow',
+  'RU-MUR': 'Europe/Moscow', 'RU-NEN': 'Europe/Moscow', 'RU-NGR': 'Europe/Moscow',
+  'RU-NIZ': 'Europe/Moscow', 'RU-ORL': 'Europe/Moscow', 'RU-PNZ': 'Europe/Moscow',
+  'RU-PSK': 'Europe/Moscow', 'RU-ROS': 'Europe/Moscow', 'RU-RYA': 'Europe/Moscow',
+  'RU-SE': 'Europe/Moscow', 'RU-SMO': 'Europe/Moscow', 'RU-SPE': 'Europe/Moscow',
+  'RU-STA': 'Europe/Moscow', 'RU-TA': 'Europe/Moscow', 'RU-TAM': 'Europe/Moscow',
+  'RU-TUL': 'Europe/Moscow', 'RU-TVE': 'Europe/Moscow', 'RU-VLA': 'Europe/Moscow',
+  'RU-VLG': 'Europe/Moscow', 'RU-VOR': 'Europe/Moscow', 'RU-YAR': 'Europe/Moscow',
+  'RU-KIR': 'Europe/Kirov',
+  'RU-VGG': 'Europe/Volgograd',
+  'RU-AST': 'Europe/Astrakhan',
+  'RU-SAM': 'Europe/Samara',
+  'RU-UD': 'Europe/Samara',
+  'RU-SAR': 'Europe/Saratov',
+  'RU-ULY': 'Europe/Ulyanovsk',
+  'RU-BA': 'Asia/Yekaterinburg', 'RU-CHE': 'Asia/Yekaterinburg',
+  'RU-KGN': 'Asia/Yekaterinburg', 'RU-KHM': 'Asia/Yekaterinburg',
+  'RU-ORE': 'Asia/Yekaterinburg', 'RU-PER': 'Asia/Yekaterinburg',
+  'RU-SVE': 'Asia/Yekaterinburg', 'RU-TYU': 'Asia/Yekaterinburg',
+  'RU-YAN': 'Asia/Yekaterinburg',
+  'RU-OMS': 'Asia/Omsk',
+  'RU-NVS': 'Asia/Novosibirsk',
+  'RU-AL': 'Asia/Barnaul', 'RU-ALT': 'Asia/Barnaul',
+  'RU-TOM': 'Asia/Tomsk',
+  'RU-KEM': 'Asia/Novokuznetsk',
+  'RU-KK': 'Asia/Krasnoyarsk', 'RU-KYA': 'Asia/Krasnoyarsk', 'RU-TY': 'Asia/Krasnoyarsk',
+  'RU-BU': 'Asia/Irkutsk', 'RU-IRK': 'Asia/Irkutsk',
+  'RU-ZAB': 'Asia/Chita',
+  'RU-AMU': 'Asia/Yakutsk',
+  'RU-KHA': 'Asia/Vladivostok', 'RU-PRI': 'Asia/Vladivostok', 'RU-YEV': 'Asia/Vladivostok',
+  'RU-MAG': 'Asia/Magadan',
+  'RU-KAM': 'Asia/Kamchatka',
+  'RU-CHU': 'Asia/Anadyr',
+};
+
 const GUARANTEED_ALIASES = {
   '498817': ['Ленинград', 'Петроград', 'Leningrad'],
   '1486209': ['Свердловск', 'Sverdlovsk'],
@@ -354,6 +599,7 @@ const GUARANTEED_ALIASES = {
   '554234': ['Кёнигсберг', 'Konigsberg'],
   '548408': ['Орджоникидзе'],
   '540075': ['Загорск'],
+  '491422': ['Жданов', 'Мариуполь'],
   '1275339': ['Бомбей', 'Bombay'],
   '1264527': ['Мадрас', 'Madras'],
   '1275004': ['Калькутта', 'Calcutta'],
@@ -362,29 +608,50 @@ const GUARANTEED_ALIASES = {
 };
 
 const rawCityMap = new Map();
-for (const line of fs.readFileSync(cities5000Txt, 'utf8').split('\n')) {
+let correctedBorderTzs = 0;
+
+for (const line of fs.readFileSync(cities1000Txt, 'utf8').split('\n')) {
   if (!line) continue;
   const cols = line.split('\t');
   if (cols.length < 18) continue;
   const featureCode = cols[7];
-  // Filter out city districts/suburbs (PPLX)
   if (featureCode === 'PPLX') continue;
 
   const country = cols[8];
   const pop = parseInt(cols[14], 10) || 0;
-  if (pop < 15000 && !EXTENDED_5K_COUNTRIES.has(country)) continue;
+  const keep =
+    (RU_CIS_1K_COUNTRIES.has(country) && pop >= 1000) ||
+    (INDIA_5K_COUNTRIES.has(country) && pop >= 5000) ||
+    pop >= 15000;
+  if (!keep) continue;
 
   const geonameId = cols[0];
   const nameEn = cols[1];
   const lat = Math.round(parseFloat(cols[4]) * 10000) / 10000;
   const lon = Math.round(parseFloat(cols[5]) * 10000) / 10000;
-  const tz = cols[17];
+  const admin1 = cols[10] || '';
+  let tz = cols[17];
   if (!tz || Number.isNaN(lat) || Number.isNaN(lon)) continue;
+
+  let regionCode = '';
+  if (country === 'RU') {
+    regionCode = GEONAMES_RU_ADMIN1_TO_ISO[admin1] ?? '';
+    const canonicalTz = SINGLE_ZONE_RU_ISO_TO_IANA[regionCode];
+    if (canonicalTz && tz !== canonicalTz) {
+      tz = canonicalTz;
+      correctedBorderTzs++;
+    }
+  } else if (country === 'US' && admin1 && /^[A-Z]{2}$/.test(admin1)) {
+    regionCode = `US-${admin1}`;
+  } else if (country === 'IN' && admin1) {
+    regionCode = `IN-${admin1}`;
+  }
 
   rawCityMap.set(geonameId, {
     geonameId,
     nameEn,
     country,
+    regionCode,
     lat,
     lon,
     tz,
@@ -394,9 +661,10 @@ for (const line of fs.readFileSync(cities5000Txt, 'utf8').split('\n')) {
   });
 }
 
-console.log(`Selected ${rawCityMap.size} cities from cities5000 (filtered PPLX). Streaming alternateNamesV2.zip...`);
+console.log(
+  `Selected ${rawCityMap.size} cities from cities1000 (corrected ${correctedBorderTzs} border-zone RU cities). Streaming alternateNamesV2.zip...`,
+);
 
-// Stream alternateNamesV2.txt directly out of zip without extracting 700MB to disk
 await new Promise((resolve, reject) => {
   const unzip = spawn('unzip', ['-p', path.join(SRC_DIR, 'alternateNamesV2.zip'), 'alternateNamesV2.txt'], {
     stdio: ['ignore', 'pipe', 'inherit'],
@@ -416,7 +684,7 @@ await new Promise((resolve, reject) => {
     const isHistoric = cols[7] === '1';
 
     if (lang === 'ru') {
-      if (!/[А-ЯЁа-яё]/.test(name)) return; // ignore Latin transliterations mistagged as 'ru'
+      if (!/[А-ЯЁа-яё]/.test(name)) return;
       if (isHistoric) {
         entry.aliases.add(name);
       } else {
@@ -442,6 +710,18 @@ function getTzIdx(tz) {
   return idx;
 }
 
+const regIndexMap = new Map([['', 0]]);
+const regList = [''];
+function getRegIdx(rc) {
+  let idx = regIndexMap.get(rc);
+  if (idx === undefined) {
+    idx = regList.length;
+    regList.push(rc);
+    regIndexMap.set(rc, idx);
+  }
+  return idx;
+}
+
 const cities = [];
 for (const entry of rawCityMap.values()) {
   let nameRu = '';
@@ -454,15 +734,18 @@ for (const entry of rawCityMap.values()) {
     nameRu = entry.ruCandidates[0].name;
   }
 
-  // Keep only distinct aliases (up to 4) not duplicating primary names
   const aliasList = Array.from(entry.aliases)
     .filter((a) => a !== nameRu && a !== entry.nameEn)
     .slice(0, 4);
 
   const tzIdx = getTzIdx(entry.tz);
-  // Tuple: [nameRu, nameEn, country, lat, lon, tzIdx, pop, aliasesStr (pipe-separated, omitted if empty)]
-  if (aliasList.length > 0) {
-    cities.push([nameRu, entry.nameEn, entry.country, entry.lat, entry.lon, tzIdx, entry.pop, aliasList.join('|')]);
+  const regIdx = getRegIdx(entry.regionCode);
+  const aliasStr = aliasList.join('|');
+  // Tuple: [nameRu, nameEn, country, lat, lon, tzIdx, pop, aliasesStr?, regIdx?]
+  if (regIdx > 0) {
+    cities.push([nameRu, entry.nameEn, entry.country, entry.lat, entry.lon, tzIdx, entry.pop, aliasStr, regIdx]);
+  } else if (aliasStr) {
+    cities.push([nameRu, entry.nameEn, entry.country, entry.lat, entry.lon, tzIdx, entry.pop, aliasStr]);
   } else {
     cities.push([nameRu, entry.nameEn, entry.country, entry.lat, entry.lon, tzIdx, entry.pop]);
   }
@@ -470,19 +753,11 @@ for (const entry of rawCityMap.values()) {
 
 cities.sort((a, b) => b[6] - a[6]);
 
-const citiesPayload = { tzs: tzList, cities };
+const citiesPayload = { tzs: tzList, regs: regList, cities };
 const citiesJson = Buffer.from(JSON.stringify(citiesPayload), 'utf8');
 const citiesGz = zlib.gzipSync(citiesJson, { level: 9 });
 fs.writeFileSync(path.join(OUT_DIR, 'cities.json.gz'), citiesGz);
 
 console.log(
-  `Built cities.json.gz: ${cities.length} cities (${cities.filter((c) => c[0]).length} with official RU name, ${cities.filter((c) => c[7]).length} with historic aliases) | ${(citiesGz.length / 1024).toFixed(1)} KB gzip`,
+  `Built cities.json.gz: ${cities.length} cities (${cities.filter((c) => c[0]).length} RU names, ${cities.filter((c) => c[8]).length} with ISO regionCode, ${cities.filter((c) => c[7]).length} with aliases) | ${(citiesGz.length / 1024).toFixed(1)} KB gzip`,
 );
-
-// Spot-check previously broken Russian cities!
-const spotChecks = ['Тюмень', 'Тверь', 'Астрахань', 'Ставрополь', 'Норильск', 'Новокузнецк', 'Улан-Удэ', 'Череповец', 'Благовещенск', 'Нальчик'];
-const foundSpot = spotChecks.map((target) => {
-  const hit = cities.find((c) => c[0] === target);
-  return `${target}:${hit ? 'OK' : 'MISSING'}`;
-});
-console.log('RU spot checks:', foundSpot.join(' | '));
