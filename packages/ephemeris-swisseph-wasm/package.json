@@ -1,0 +1,19 @@
+{
+  "name": "@jyotish/ephemeris-swisseph-wasm",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./wasm": "./wasm/swisseph.mjs"
+  },
+  "dependencies": {
+    "@jyotish/ephemeris-interface": "workspace:*"
+  },
+  "scripts": {
+    "build:wasm": "bash ./scripts/build-wasm.sh",
+    "typecheck": "tsc --noEmit"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "jyotish-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:wasm": "bash packages/ephemeris-swisseph-wasm/scripts/build-wasm.sh",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "verify:ephemeris": "node tools/verify/verify-ephemeris.mjs",
+    "dev:web": "pnpm --filter @jyotish/web dev",
+    "build:web": "pnpm --filter @jyotish/web build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}
