@@ -585,6 +585,22 @@ const SINGLE_ZONE_RU_ISO_TO_IANA = {
   'RU-CHU': 'Asia/Anadyr',
 };
 
+const GEONAMES_IN_ADMIN1_TO_ISO = {
+  '16': 'IN-MH', // Maharashtra (Mumbai / Bombay)
+  '28': 'IN-WB', // West Bengal (Kolkata / Calcutta)
+};
+
+const GEONAMES_CN_ADMIN1_TO_ISO = {
+  '05': 'CN-JL', // Jilin
+  '06': 'CN-QH', // Qinghai
+  '08': 'CN-HL', // Heilongjiang (Harbin)
+  '13': 'CN-XJ', // Xinjiang (Urumqi / Kashgar)
+  '14': 'CN-XZ', // Tibet (Xizang)
+  '15': 'CN-GS', // Gansu
+  '32': 'CN-SC', // Sichuan
+  '33': 'CN-CQ', // Chongqing
+};
+
 const GUARANTEED_ALIASES = {
   '498817': ['Ленинград', 'Петроград', 'Leningrad'],
   '1486209': ['Свердловск', 'Sverdlovsk'],
@@ -644,7 +660,9 @@ for (const line of fs.readFileSync(cities1000Txt, 'utf8').split('\n')) {
   } else if (country === 'US' && admin1 && /^[A-Z]{2}$/.test(admin1)) {
     regionCode = `US-${admin1}`;
   } else if (country === 'IN' && admin1) {
-    regionCode = `IN-${admin1}`;
+    regionCode = GEONAMES_IN_ADMIN1_TO_ISO[admin1] ?? `IN-${admin1}`;
+  } else if (country === 'CN' && admin1) {
+    regionCode = GEONAMES_CN_ADMIN1_TO_ISO[admin1] ?? '';
   }
 
   rawCityMap.set(geonameId, {

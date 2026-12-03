@@ -110,6 +110,33 @@ const RU_1991_1992_DISPUTED = new Set([
   'RU-SAM', 'RU-SAR', 'RU-AST', 'RU-VGG', 'RU-KIR', 'RU-TA', 'RU-UD', 'RU-CE',
 ]);
 
+// Крупные зоны США, где IANA применяет DST до федерального Uniform Time Act (1966)
+const US_PRE_1967_DST_ZONES = new Set([
+  'America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles',
+  'America/Detroit', 'America/Indiana/Indianapolis', 'America/Kentucky/Louisville',
+  'America/Menominee', 'America/Boise', 'America/Anchorage',
+]);
+
+// Крупные зоны Канады, где DST до 1970 часто зависел от провинции/муниципалитета
+const CA_PRE_1970_DST_ZONES = new Set([
+  'America/Toronto', 'America/Montreal', 'America/Winnipeg', 'America/Edmonton',
+  'America/Vancouver', 'America/Halifax', 'America/St_Johns', 'America/Moncton',
+]);
+
+// Исторические пояса Китайской Республики (1918–1949) для регионов вне +08:00
+const CN_1918_1949_BELTS: Readonly<
+  Record<string, { offsetSec: number; nameRu: string; nameEn: string }>
+> = {
+  'CN-HL': { offsetSec: 8.5 * 3600, nameRu: 'Чанбайское (+08:30)', nameEn: 'Changbai (+08:30)' },
+  'CN-JL': { offsetSec: 8.5 * 3600, nameRu: 'Чанбайское (+08:30)', nameEn: 'Changbai (+08:30)' },
+  'CN-SC': { offsetSec: 7 * 3600, nameRu: 'Ганьсу-Сычуань (+07:00)', nameEn: 'Gansu-Sichuan (+07:00)' },
+  'CN-CQ': { offsetSec: 7 * 3600, nameRu: 'Ганьсу-Сычуань (+07:00)', nameEn: 'Gansu-Sichuan (+07:00)' },
+  'CN-GS': { offsetSec: 7 * 3600, nameRu: 'Ганьсу-Сычуань (+07:00)', nameEn: 'Gansu-Sichuan (+07:00)' },
+  'CN-QH': { offsetSec: 7 * 3600, nameRu: 'Ганьсу-Сычуань (+07:00)', nameEn: 'Gansu-Sichuan (+07:00)' },
+  'CN-XZ': { offsetSec: 6 * 3600, nameRu: 'Тибет / Синьцзян (+06:00)', nameEn: 'Tibet / Xinjiang (+06:00)' },
+  'CN-XJ': { offsetSec: 5.5 * 3600, nameRu: 'Куньлуньское (+05:30)', nameEn: 'Kunlun (+05:30)' },
+};
+
 export interface RegionalRuleEvaluation {
   readonly kind: 'override' | 'advisory';
   readonly offsetSeconds?: number;
@@ -139,9 +166,8 @@ export function evaluateRegionalRule(
   baseStdSec: number,
   baseDstSaveSec: number,
 ): RegionalRuleEvaluation | null {
-  if (!regionCode) return null;
-  const rc = regionCode.toUpperCase();
-  const rName = RU_REGION_NAMES[rc] ?? { ru: rc, en: rc };
+  const rc = regionCode ? regionCode.toUpperCase() : '';
+  const rName = rc ? (RU_REGION_NAMES[rc] ?? { ru: rc, en: rc }) : { ru: '', en: '' };
 
   // === КЛАСС A: Бесспорные постановления Совмина СССР ===
 
@@ -250,6 +276,7 @@ export function evaluateRegionalRule(
 
   // 5. Поволжье и регионы с локальными исключениями при реформе декретного времени 1991–1992
   if (
+    rc &&
     RU_1991_1992_DISPUTED.has(rc) &&
     localDateStr >= '1991-03-31' &&
     localDateStr < '1992-03-29'
@@ -264,6 +291,200 @@ export function evaluateRegionalRule(
       alternativeOffsetSeconds: altOff,
       alternativeLabelRu: 'Вариант +1 ч (с декретным)',
       alternativeLabelEn: '+1h variant (with decree time)',
+    };
+  }
+
+  // === КЛАСС B (МИР): Глобальные исторические «слепые пятна» IANA tzdb ===
+
+  // 6. США (1919–1966, кроме обязательного федерального War Time 1942-02-09 – 1945-09-30)
+  const isUsZone = rc.startsWith('US-') || US_PRE_1967_DST_ZONES.has(canonicalIanaId);
+  const isUsWarTime = localDateStr >= '1942-02-09' && localDateStr <= '1945-09-30';
+  if (
+    isUsZone &&
+    !isUsWarTime &&
+    localDateStr >= '1919-01-01' &&
+    localDateStr < '1967-01-01' &&
+    baseDstSaveSec > 0
+  ) {
+    return {
+      kind: 'advisory',
+      sourceLabelRu: `IANA ${canonicalIanaId} (США до Uniform Time Act 1966)`,
+      sourceLabelEn: `IANA ${canonicalIanaId} (US pre-1966 Uniform Time Act)`,
+      noteRu:
+        'США до 1967 года: единого федерального закона о летнем времени не было — штаты и города решали индивидуально. Если в месте рождения часы не переводили, выберите стандартное время ниже.',
+      noteEn:
+        'US prior to 1967: before the Uniform Time Act of 1966, states and towns opted into DST independently. Switch to standard time below if DST was not observed locally.',
+      alternativeOffsetSeconds: baseStdSec,
+      alternativeLabelRu: 'Без летнего (−1 ч)',
+      alternativeLabelEn: 'No DST (−1h)',
+    };
+  }
+
+  // 7. Канада (1919–1969, кроме военного времени 1942–1945)
+  const isCaZone = rc.startsWith('CA-') || CA_PRE_1970_DST_ZONES.has(canonicalIanaId);
+  if (
+    isCaZone &&
+    !isUsWarTime &&
+    localDateStr >= '1919-01-01' &&
+    localDateStr < '1970-01-01' &&
+    baseDstSaveSec > 0
+  ) {
+    return {
+      kind: 'advisory',
+      sourceLabelRu: `IANA ${canonicalIanaId} (Канада до 1970)`,
+      sourceLabelEn: `IANA ${canonicalIanaId} (Canada pre-1970)`,
+      noteRu:
+        'Канада до 1970 года: переход на летнее время часто определялся на уровне провинций и муниципалитетов. При сомнениях сверьте вариант без летнего времени.',
+      noteEn:
+        'Canada prior to 1970: DST observance often varied by province or municipality. Compare standard time below if unsure.',
+      alternativeOffsetSeconds: baseStdSec,
+      alternativeLabelRu: 'Без летнего (−1 ч)',
+      alternativeLabelEn: 'No DST (−1h)',
+    };
+  }
+
+  // 8. Индия — Бомбей / Махараштра (1906–1955): параллельное Bombay Time (+04:51)
+  if (
+    canonicalIanaId === 'Asia/Kolkata' &&
+    rc === 'IN-MH' &&
+    localDateStr >= '1906-01-01' &&
+    localDateStr <= '1955-12-31'
+  ) {
+    return {
+      kind: 'advisory',
+      sourceLabelRu: 'IANA Asia/Kolkata · Махараштра / Бомбей',
+      sourceLabelEn: 'IANA Asia/Kolkata · Maharashtra / Bombay',
+      noteRu:
+        'Бомбей (1906–1955): параллельно с IST (+05:30) муниципалитет и часть учреждений Бомбея официально использовали Bombay Time (+04:51) вплоть до 1955 года.',
+      noteEn:
+        'Bombay (1906–1955): alongside IST (+05:30), Bombay officially retained local Bombay Time (+04:51) in many civic records until 1955.',
+      alternativeOffsetSeconds: 4 * 3600 + 51 * 60,
+      alternativeLabelRu: 'Bombay Time',
+      alternativeLabelEn: 'Bombay Time',
+    };
+  }
+
+  // 9. Индия — Калькутта / Зап. Бенгалия (1906–1948): параллельное Calcutta Time (+05:53:20)
+  if (
+    canonicalIanaId === 'Asia/Kolkata' &&
+    rc === 'IN-WB' &&
+    localDateStr >= '1906-01-01' &&
+    localDateStr <= '1948-12-31'
+  ) {
+    return {
+      kind: 'advisory',
+      sourceLabelRu: 'IANA Asia/Kolkata · Зап. Бенгалия / Калькутта',
+      sourceLabelEn: 'IANA Asia/Kolkata · West Bengal / Calcutta',
+      noteRu:
+        'Калькутта (1906–1948): параллельно с IST (+05:30) в Калькутте официально применялось местное Calcutta Time (+05:53:20) вплоть до 1948 года.',
+      noteEn:
+        'Calcutta (1906–1948): alongside IST (+05:30), Calcutta officially used local Calcutta Time (+05:53:20) until 1948.',
+      alternativeOffsetSeconds: 5 * 3600 + 53 * 60 + 20,
+      alternativeLabelRu: 'Calcutta Time',
+      alternativeLabelEn: 'Calcutta Time',
+    };
+  }
+
+  // 10. Китай — Синьцзян (с 1949 по наст. время): двойной стандарт Пекин (+08:00) vs Синьцзян (+06:00)
+  if (
+    (rc === 'CN-XJ' || canonicalIanaId === 'Asia/Urumqi') &&
+    localDateStr >= '1949-10-01'
+  ) {
+    const isBeijing = baseOffsetSec >= 7 * 3600;
+    const altOff = isBeijing ? 6 * 3600 : 8 * 3600;
+    return {
+      kind: 'advisory',
+      sourceLabelRu: `IANA ${canonicalIanaId} · Синьцзян`,
+      sourceLabelEn: `IANA ${canonicalIanaId} · Xinjiang`,
+      noteRu:
+        'Синьцзян (Китай): официально действует пекинское время (+08:00), однако в быту и на местах широко используется время Синьцзяна (+06:00). Уточните, по каким часам записано рождение.',
+      noteEn:
+        'Xinjiang (China): Beijing Time (+08:00) is official nationwide, while Xinjiang Time (+06:00) is widely used locally. Verify which clock was recorded.',
+      alternativeOffsetSeconds: altOff,
+      alternativeLabelRu: isBeijing ? 'Время Синьцзяна' : 'Пекинское время',
+      alternativeLabelEn: isBeijing ? 'Xinjiang Time' : 'Beijing Time',
+    };
+  }
+
+  // 11. Китайская Республика (1918–1949): эпоха 5 часовых поясов
+  if (
+    (canonicalIanaId === 'Asia/Shanghai' || canonicalIanaId === 'Asia/Urumqi') &&
+    rc &&
+    rc in CN_1918_1949_BELTS &&
+    localDateStr >= '1918-01-01' &&
+    localDateStr < '1949-10-01'
+  ) {
+    const belt = CN_1918_1949_BELTS[rc]!;
+    if (belt.offsetSec !== baseOffsetSec) {
+      return {
+        kind: 'advisory',
+        sourceLabelRu: `IANA ${canonicalIanaId} (Китай 1918–1949 · 5 поясов)`,
+        sourceLabelEn: `IANA ${canonicalIanaId} (China 1918–1949 · 5 zones)`,
+        noteRu: `Китай (1918–1949): до введения единого пекинского времени в 1949 году страна делилась на 5 часовых поясов; для данного региона действовал пояс ${belt.nameRu}.`,
+        noteEn: `China (1918–1949): prior to 1949 unification China used 5 standard zones; this region belonged to ${belt.nameEn}.`,
+        alternativeOffsetSeconds: belt.offsetSec,
+        alternativeLabelRu: belt.nameRu.split(' (')[0]!,
+        alternativeLabelEn: belt.nameEn.split(' (')[0]!,
+      };
+    }
+  }
+
+  // 12. Европа в годы Второй мировой (Франция 1940–1942, Италия 1943–1945, Германия 1945–1949)
+  if (
+    canonicalIanaId === 'Europe/Paris' &&
+    localDateStr >= '1940-06-14' &&
+    localDateStr <= '1942-11-11'
+  ) {
+    return {
+      kind: 'advisory',
+      sourceLabelRu: 'IANA Europe/Paris (Франция 1940–1942)',
+      sourceLabelEn: 'IANA Europe/Paris (France 1940–1942)',
+      noteRu:
+        'Франция (1940–1942): оккупированная зона (Париж) и Свободная зона (Виши) жили с разницей в 1 час. Если рождение было на юге (Свободная зона), проверьте вариант −1 ч.',
+      noteEn:
+        'France (1940–1942): Occupied Zone (Paris) and Free Zone (Vichy) differed by 1 hour. For southern France births, check the −1h option.',
+      alternativeOffsetSeconds: baseOffsetSec - 3600,
+      alternativeLabelRu: 'Свободная зона (−1 ч)',
+      alternativeLabelEn: 'Free Zone (−1h)',
+    };
+  }
+
+  if (
+    canonicalIanaId === 'Europe/Rome' &&
+    localDateStr >= '1943-09-10' &&
+    localDateStr <= '1945-05-02'
+  ) {
+    const altOff = baseDstSaveSec > 0 ? baseStdSec : baseOffsetSec + 3600;
+    return {
+      kind: 'advisory',
+      sourceLabelRu: 'IANA Europe/Rome (Италия 1943–1945)',
+      sourceLabelEn: 'IANA Europe/Rome (Italy 1943–1945)',
+      noteRu:
+        'Италия (1943–1945): в годы разделения страны север и юг переводили стрелки по разным правилам. При сомнениях сверьте альтернативный вариант.',
+      noteEn:
+        'Italy (1943–1945): northern and southern Italy followed different wartime clock rules. Compare the alternative offset if needed.',
+      alternativeOffsetSeconds: altOff,
+      alternativeLabelRu: baseDstSaveSec > 0 ? 'Без летнего (−1 ч)' : 'Военное летнее (+1 ч)',
+      alternativeLabelEn: baseDstSaveSec > 0 ? 'Standard (−1h)' : 'Wartime DST (+1h)',
+    };
+  }
+
+  if (
+    canonicalIanaId === 'Europe/Berlin' &&
+    localDateStr >= '1945-05-08' &&
+    localDateStr <= '1949-10-02'
+  ) {
+    return {
+      kind: 'advisory',
+      sourceLabelRu: 'IANA Europe/Berlin (Германия 1945–1949)',
+      sourceLabelEn: 'IANA Europe/Berlin (Germany 1945–1949)',
+      noteRu:
+        'Германия (1945–1949): Берлин и советская зона оккупации в ряде периодов опережали западные зоны на 1 час (включая двойное летнее время 1947). Проверьте вариант для западной зоны.',
+      noteEn:
+        'Germany (1945–1949): Berlin / Soviet zone occasionally ran 1 hour ahead of the Western occupation zones. Check the −1h option for West Germany births.',
+      alternativeOffsetSeconds: baseOffsetSec - 3600,
+      alternativeLabelRu: 'Западная зона (−1 ч)',
+      alternativeLabelEn: 'Western Zone (−1h)',
     };
   }
 

@@ -179,9 +179,55 @@ describe('@jyotish/geo — v0.1.4 transparent & historically accurate time', () 
     expect(myshkin?.nameRu).toBe('Мышкин');
     expect(myshkin?.regionCode).toBe('RU-YAR');
 
+    // Global ISO 3166-2 region codes for India (Bombay/Calcutta) and China (Xinjiang/Chongqing)
+    expect(searchCitiesList(cities, 'Mumbai', 3)[0]?.regionCode).toBe('IN-MH');
+    expect(searchCitiesList(cities, 'Kolkata', 3)[0]?.regionCode).toBe('IN-WB');
+    expect(searchCitiesList(cities, 'Ürümqi', 3)[0]?.regionCode).toBe('CN-XJ');
+
     for (const ruCity of ['Тюмень', 'Тверь', 'Астрахань', 'Ставрополь', 'Норильск', 'Новокузнецк']) {
       const hits = searchCitiesList(cities, ruCity, 5);
       expect(hits[0]?.nameRu).toBe(ruCity);
     }
+  });
+
+  it('Layer 3 (Global Class B): surfaces transparent 1-click advisories for US pre-1967, Canada pre-1970, Bombay/Calcutta, China/Xinjiang, and WWII Europe', () => {
+    // US (Miami, FL) summer 1955 -> IANA gives EDT (-4h), Class B offers Standard (-5h) because Uniform Time Act was 1966
+    const miami1955 = resolveTimezone(tzDb, 'America/New_York', '1955-07-15T12:00:00', -80.19, 'US-FL');
+    expect(miami1955.utcOffsetMinutes).toBe(-240);
+    expect(miami1955.alternatives?.map((a) => a.utcOffsetMinutes)).toEqual([-240, -300]);
+    expect(miami1955.explanationRu).toContain('1967');
+
+    // US summer 1943 (federal mandatory WWII War Time) -> NO pre-1967 opt-out advisory!
+    const ny1943 = resolveTimezone(tzDb, 'America/New_York', '1943-07-15T12:00:00', -74.0, 'US-NY');
+    expect(ny1943.alternatives).toBeUndefined();
+
+    // Canada summer 1955 -> offers No-DST option
+    const toronto1955 = resolveTimezone(tzDb, 'America/Toronto', '1955-07-15T12:00:00', -79.38);
+    expect(toronto1955.alternatives?.length).toBe(2);
+
+    // India: Bombay (IN-MH) 1935 -> IST (+05:30) + Bombay Time (+04:51) button!
+    const bombay1935 = resolveTimezone(tzDb, 'Asia/Kolkata', '1935-06-15T12:00:00', 72.88, 'IN-MH');
+    expect(bombay1935.utcOffsetMinutes).toBe(330);
+    expect(bombay1935.alternatives?.some((a) => a.utcOffsetSeconds === 4 * 3600 + 51 * 60)).toBe(true);
+
+    // India: Calcutta (IN-WB) 1935 -> IST (+05:30) + Calcutta Time (+05:53:20) button!
+    const calc1935 = resolveTimezone(tzDb, 'Asia/Kolkata', '1935-06-15T12:00:00', 88.36, 'IN-WB');
+    expect(calc1935.alternatives?.some((a) => a.utcOffsetSeconds === 5 * 3600 + 53 * 60 + 20)).toBe(true);
+
+    // China: Xinjiang (CN-XJ) in 2000 -> Beijing (+08:00) + Xinjiang (+06:00) button!
+    const urumqi2000 = resolveTimezone(tzDb, 'Asia/Urumqi', '2000-06-15T12:00:00', 87.6, 'CN-XJ');
+    expect(urumqi2000.alternatives?.some((a) => a.utcOffsetMinutes === 480)).toBe(true);
+
+    // China: Chongqing (CN-CQ) in 1935 -> 5-zone era Gansu-Sichuan (+07:00) button!
+    const chongqing1935 = resolveTimezone(tzDb, 'Asia/Shanghai', '1935-06-15T12:00:00', 106.55, 'CN-CQ');
+    expect(chongqing1935.alternatives?.some((a) => a.utcOffsetMinutes === 420)).toBe(true);
+
+    // WWII Europe: France 1941, Italy 1944, Germany 1946
+    const paris1941 = resolveTimezone(tzDb, 'Europe/Paris', '1941-06-15T12:00:00');
+    expect(paris1941.alternatives?.length).toBe(2);
+    const rome1944 = resolveTimezone(tzDb, 'Europe/Rome', '1944-06-15T12:00:00');
+    expect(rome1944.alternatives?.length).toBe(2);
+    const berlin1946 = resolveTimezone(tzDb, 'Europe/Berlin', '1946-06-15T12:00:00');
+    expect(berlin1946.alternatives?.length).toBe(2);
   });
 });

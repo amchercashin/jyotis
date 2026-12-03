@@ -5,7 +5,7 @@ import {
 } from '@jyotish/geo';
 import { db, type IndexedCityRow } from '../services/chartDb.ts';
 
-export const CITIES_DATASET_VERSION = 'geonames-cities1000-iso-v3';
+export const CITIES_DATASET_VERSION = 'geonames-cities1000-iso-v4';
 
 export type GeoWorkerRequest = {
   type: 'index_cities';
