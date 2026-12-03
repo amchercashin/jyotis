@@ -2,6 +2,7 @@ export interface CityRecord {
   readonly id: number;
   readonly nameRu: string;
   readonly nameEn: string;
+  readonly aliases: readonly string[];
   readonly country: string;
   readonly latitude: number;
   readonly longitude: number;
@@ -11,8 +12,17 @@ export interface CityRecord {
 
 export interface CompactCitiesDataset {
   readonly tzs: readonly string[];
-  /** [nameRu, nameEn, country, lat, lon, tzIdx, pop] */
-  readonly cities: readonly (readonly [string, string, string, number, number, number, number])[];
+  /** [nameRu, nameEn, country, lat, lon, tzIdx, pop, aliasesPipe?] */
+  readonly cities: readonly (readonly [
+    string,
+    string,
+    string,
+    number,
+    number,
+    number,
+    number,
+    string?,
+  ])[];
 }
 
 export function unpackCitiesDataset(data: CompactCitiesDataset): CityRecord[] {
@@ -20,6 +30,7 @@ export function unpackCitiesDataset(data: CompactCitiesDataset): CityRecord[] {
     id: idx + 1,
     nameRu: c[0],
     nameEn: c[1],
+    aliases: c[7] ? c[7].split('|').filter(Boolean) : [],
     country: c[2],
     latitude: c[3],
     longitude: c[4],
@@ -33,8 +44,64 @@ export function normalizeCityQuery(q: string): string {
 }
 
 /**
- * Быстрый префиксный + подстрочный поиск по распакованному списку городов (отсортирован по населению).
+ * Разбивает названия и исторические алиасы города на поисковые токены (слова + полная строка)
+ * для мгновенного префиксного поиска без пропусков («мо» -> Москва, «петербург» / «ленинград» -> Санкт-Петербург).
  */
+export function buildCitySearchTokens(
+  nameRu: string,
+  nameEn: string,
+  aliases: readonly string[],
+): string[] {
+  const tokenSet = new Set<string>();
+  const sources = [nameRu, nameEn, ...aliases].filter(Boolean);
+  for (const src of sources) {
+    const norm = normalizeCityQuery(src);
+    if (norm) tokenSet.add(norm);
+    for (const part of norm.split(/[\s\-/,()]+/)) {
+      if (part.length >= 2) tokenSet.add(part);
+    }
+  }
+  return Array.from(tokenSet);
+}
+
+/**
+ * Вычисляет релевантность города для поискового запроса с учётом совпадения и населения:
+ * 5-миллионный «Санкт-Петербург» (совпадение по слову «петербург») выше 33-тысячного «Петербург» (США),
+ * а «Москва» на «мо» и «Санкт-Петербург» на «Ленинград» всегда на 1-м месте.
+ * Возвращает -1, если город не подходит под запрос.
+ */
+export function scoreCityMatch(
+  city: Pick<CityRecord, 'nameRu' | 'nameEn' | 'aliases' | 'population'>,
+  normalizedQuery: string,
+): number {
+  const q = normalizedQuery;
+  const ru = city.nameRu ? normalizeCityQuery(city.nameRu) : '';
+  const en = normalizeCityQuery(city.nameEn);
+  const aliasNorms = city.aliases.map(normalizeCityQuery);
+
+  let bonus = -1;
+  if (ru === q || en === q) {
+    bonus = 4.5;
+  } else if (aliasNorms.some((a) => a === q)) {
+    bonus = 3.2;
+  } else if (ru.startsWith(q) || en.startsWith(q)) {
+    bonus = 2.6;
+  } else if (aliasNorms.some((a) => a.startsWith(q))) {
+    bonus = 2.1;
+  } else {
+    const tokens = buildCitySearchTokens(city.nameRu, city.nameEn, city.aliases);
+    if (tokens.some((tok) => tok === q)) {
+      bonus = 2.3;
+    } else if (tokens.some((tok) => tok.startsWith(q))) {
+      bonus = 1.6;
+    } else if (ru.includes(q) || en.includes(q) || aliasNorms.some((a) => a.includes(q))) {
+      bonus = 0.0;
+    }
+  }
+  if (bonus < 0) return -1;
+  return bonus + Math.log10(Math.max(city.population, 100)) * 2;
+}
+
 export function searchCitiesList(
   cities: readonly CityRecord[],
   rawQuery: string,
@@ -43,24 +110,15 @@ export function searchCitiesList(
   const q = normalizeCityQuery(rawQuery);
   if (!q) return cities.slice(0, limit);
 
-  const prefixMatches: CityRecord[] = [];
-  const containsMatches: CityRecord[] = [];
-
+  const scored: { city: CityRecord; score: number }[] = [];
   for (let i = 0; i < cities.length; i++) {
     const city = cities[i]!;
-    const ru = city.nameRu ? normalizeCityQuery(city.nameRu) : '';
-    const en = normalizeCityQuery(city.nameEn);
-
-    if (ru.startsWith(q) || en.startsWith(q)) {
-      prefixMatches.push(city);
-      if (prefixMatches.length >= limit) break;
-    } else if (
-      containsMatches.length < limit &&
-      (ru.includes(q) || en.includes(q))
-    ) {
-      containsMatches.push(city);
+    const score = scoreCityMatch(city, q);
+    if (score >= 0) {
+      scored.push({ city, score });
     }
   }
 
-  return [...prefixMatches, ...containsMatches].slice(0, limit);
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((s) => s.city);
 }

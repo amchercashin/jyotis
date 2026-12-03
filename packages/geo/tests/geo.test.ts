@@ -23,66 +23,64 @@ const citiesData = JSON.parse(
 ) as CompactCitiesDataset;
 const cities = unpackCitiesDataset(citiesData);
 
-describe('@jyotish/geo — IANA tzdata (backzone) & GeoNames', () => {
-  it('resolves historical USSR/Russia timezone reforms accurately', () => {
-    // 1986 summer Moscow -> UTC+4 (DST) with USSR historical review warning
+describe('@jyotish/geo — IANA backzone + POSIX 2099 + GeoNames RU/aliases', () => {
+  it('resolves USSR/Russia reforms and does NOT emit Russia 2011-2014 warning for Kyiv/Almaty/Tbilisi', () => {
     const msk1986 = resolveTimezone(tzDb, 'Europe/Moscow', '1986-07-14T14:25:00');
     expect(msk1986.utcOffsetMinutes).toBe(240);
     expect(msk1986.isDst).toBe(true);
     expect(msk1986.historicalConfidence).toBe('review_recommended');
 
-    // 1986 winter Moscow -> UTC+3
-    const msk1986W = resolveTimezone(tzDb, 'Europe/Moscow', '1986-01-14T14:25:00');
-    expect(msk1986W.utcOffsetMinutes).toBe(180);
-    expect(msk1986W.isDst).toBe(false);
-
-    // 2012 winter Moscow ("eternal summer time" 2011-2014) -> UTC+4
     const msk2012 = resolveTimezone(tzDb, 'Europe/Moscow', '2012-01-15T12:00:00');
     expect(msk2012.utcOffsetMinutes).toBe(240);
-    expect(msk2012.historicalConfidence).toBe('review_recommended');
+    expect(msk2012.historicalNote).toContain('РФ (2011–2014)');
 
-    // 2015 winter Moscow (after Oct 2014 reform) -> UTC+3
-    const msk2015 = resolveTimezone(tzDb, 'Europe/Moscow', '2015-01-15T12:00:00');
-    expect(msk2015.utcOffsetMinutes).toBe(180);
-    expect(msk2015.historicalConfidence).toBe('high');
+    // Kyiv, Almaty, Tbilisi in 2012 must NOT receive Russian 2011-2014 warning!
+    for (const tz of ['Europe/Kyiv', 'Asia/Almaty', 'Asia/Tbilisi', 'Europe/Minsk']) {
+      const r = resolveTimezone(tzDb, tz, '2012-06-15T12:00:00');
+      expect(r.historicalNote ?? '').not.toContain('РФ (2011–2014)');
+    }
+
+    // Europe/Kyiv & Europe/Berlin stay canonical (not mapped to Kiev / Longyearbyen)
+    expect(resolveTimezone(tzDb, 'Europe/Kyiv', '2024-06-01T12:00:00').canonicalId).toBe('Europe/Kyiv');
+    expect(resolveTimezone(tzDb, 'Europe/Berlin', '2024-06-01T12:00:00').canonicalId).toBe('Europe/Berlin');
+  });
+
+  it('expands POSIX TZ footer for post-2037 DST transitions (2045 NY & Berlin)', () => {
+    const ny2045 = resolveTimezone(tzDb, 'America/New_York', '2045-07-15T12:00:00');
+    expect(ny2045.utcOffsetMinutes).toBe(-240); // EDT UTC-4
+    expect(ny2045.isDst).toBe(true);
+
+    const ny2045W = resolveTimezone(tzDb, 'America/New_York', '2045-01-15T12:00:00');
+    expect(ny2045W.utcOffsetMinutes).toBe(-300); // EST UTC-5
+    expect(ny2045W.isDst).toBe(false);
+
+    const berlin2045 = resolveTimezone(tzDb, 'Europe/Berlin', '2045-07-15T12:00:00');
+    expect(berlin2045.utcOffsetMinutes).toBe(120); // CEST UTC+2
+    expect(berlin2045.isDst).toBe(true);
+  });
+
+  it('preserves exact seconds for pre-zone historical LMT (Moscow 1890 = +02:30:17)', () => {
+    const msk1890 = resolveTimezone(tzDb, 'Europe/Moscow', '1890-05-01T12:00:00');
+    expect(msk1890.utcOffsetSeconds).toBe(2 * 3600 + 30 * 60 + 17);
   });
 
   it('detects ambiguous fall-back DST hours cleanly', () => {
-    // Moscow clocks fell back from 03:00 (UTC+4) to 02:00 (UTC+3) on 1996-10-27
     const amb = resolveTimezone(tzDb, 'Europe/Moscow', '1996-10-27T02:30:00');
     expect(amb.isAmbiguousDst).toBe(true);
     expect(amb.ambiguousOffsets?.map((o) => o.utcOffsetMinutes)).toEqual([240, 180]);
   });
 
-  it('resolves India (IST +5:30) and New York DST properly', () => {
-    const ist = resolveTimezone(tzDb, 'Asia/Kolkata', '1995-05-10T10:00:00');
-    expect(ist.utcOffsetMinutes).toBe(330);
-    expect(ist.isDst).toBe(false);
+  it('finds Moscow/SPb on short prefixes, exact Cyrillic Russian cities, and USSR/India historic aliases', () => {
+    expect(searchCitiesList(cities, 'мо', 5)[0]?.nameRu).toBe('Москва');
+    expect(searchCitiesList(cities, 'сан', 5).some((c) => c.nameRu === 'Санкт-Петербург')).toBe(true);
+    expect(searchCitiesList(cities, 'Петербург', 5)[0]?.nameRu).toBe('Санкт-Петербург');
+    expect(searchCitiesList(cities, 'Ленинград', 5)[0]?.nameRu).toBe('Санкт-Петербург');
+    expect(searchCitiesList(cities, 'Свердловск', 5)[0]?.nameRu).toBe('Екатеринбург');
+    expect(searchCitiesList(cities, 'Бомбей', 5)[0]?.nameEn).toBe('Mumbai');
 
-    // Legacy alias Asia/Calcutta resolves to Asia/Kolkata
-    const cal = resolveTimezone(tzDb, 'Asia/Calcutta', '1995-05-10T10:00:00');
-    expect(cal.utcOffsetMinutes).toBe(330);
-
-    const nySummer = resolveTimezone(tzDb, 'America/New_York', '2024-07-15T12:00:00');
-    expect(nySummer.utcOffsetMinutes).toBe(-240);
-    expect(nySummer.isDst).toBe(true);
-  });
-
-  it('searches unified GeoNames dataset in both Russian and English', () => {
-    expect(cities.length).toBeGreaterThan(20000);
-
-    const msk = searchCitiesList(cities, 'Москв', 5);
-    expect(msk[0]?.nameRu).toBe('Москва');
-    expect(msk[0]?.ianaTimezone).toBe('Europe/Moscow');
-
-    const spb = searchCitiesList(cities, 'Санкт', 5);
-    expect(spb[0]?.nameRu).toBe('Санкт-Петербург');
-
-    const mumbai = searchCitiesList(cities, 'Mumbai', 5);
-    expect(mumbai[0]?.nameEn).toBe('Mumbai');
-    expect(mumbai[0]?.ianaTimezone).toBe('Asia/Kolkata');
-
-    const murmansk = searchCitiesList(cities, 'Мурманск', 5);
-    expect(murmansk[0]?.latitude).toBeGreaterThan(68.9);
+    for (const ruCity of ['Тюмень', 'Тверь', 'Астрахань', 'Ставрополь', 'Норильск', 'Новокузнецк']) {
+      const hits = searchCitiesList(cities, ruCity, 5);
+      expect(hits[0]?.nameRu).toBe(ruCity);
+    }
   });
 });

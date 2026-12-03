@@ -73,7 +73,7 @@ describe('@jyotish/core + SwissEphemerisWasmProvider', () => {
     // 2024-05-14 was Tuesday (2); 02:00 Moscow (UTC+3) = 2024-05-13 23:00 UT (before Moscow sunrise ~01:15 UT)
     const ut = { year: 2024, month: 5, day: 13, hourDecimal: 23.0 };
     const moscow = { latitude: 55.7558, longitude: 37.6173 };
-    const chart = calculateBasicChart(provider, ut, moscow, PRESET_CLASSIC_RU);
+    const chart = calculateBasicChart(provider, ut, moscow, PRESET_CLASSIC_RU, 180);
 
     expect(chart.sunRiseSet.polarCondition).toBe('normal');
     expect(chart.astrologicalDay.isBeforeSunrise).toBe(true);

@@ -45,13 +45,14 @@ export type DashaYearLength =
 export type CalendarSystem = 'auto' | 'gregorian' | 'julian';
 
 export interface VargaVariants {
-  D2: 'parashara' | 'kashinatha' | 'somanatha';
+  D2: 'parashara' | 'kashinatha' | 'somanatha' | 'parivritti';
   D3: 'parashara' | 'jagannatha' | 'somanatha';
   D24: 'parashara_direct' | 'even_reverse';
   D30: 'parashara' | 'parivritti';
 }
 
-export type GulikaMandiRule = 'parashara_end' | 'middle_of_part' | 'start_of_part';
+export type GulikaRule = 'parashara_end' | 'middle_of_part' | 'start_of_part';
+export type MandiRule = 'bphs_ghati' | 'middle_of_part' | 'start_of_part' | 'parashara_end';
 
 export interface CalculationConfig {
   /** 'classic_ru' (совпадает с Astro.Expert / Vedic-Horo) | 'jhora_sjc' | 'custom' */
@@ -66,7 +67,10 @@ export interface CalculationConfig {
   arudhaException: 'parashara_standard' | 'no_exception';
   dashaYearLength: DashaYearLength;
   vargaVariants: VargaVariants;
-  gulikaMandiRule: GulikaMandiRule;
+  gulikaRule: GulikaRule;
+  mandiRule: MandiRule;
+  /** Учитывать ли 5/7/9 граха-дришти для Кету (вкл. по умолчанию; в части школ БПХШ выкл.) */
+  ketuAspects?: boolean;
 }
 
 /**
@@ -89,7 +93,9 @@ export const PRESET_CLASSIC_RU: CalculationConfig = {
     D24: 'parashara_direct',
     D30: 'parashara',
   },
-  gulikaMandiRule: 'parashara_end',
+  gulikaRule: 'parashara_end',
+  mandiRule: 'bphs_ghati',
+  ketuAspects: true,
 };
 
 /**
@@ -98,7 +104,7 @@ export const PRESET_CLASSIC_RU: CalculationConfig = {
 export const PRESET_JHORA_SJC: CalculationConfig = {
   presetId: 'jhora_sjc',
   ayanamsha: 'lahiri_true_chitrapaksha',
-  nodeType: 'true',
+  nodeType: 'mean',
   coordinateFrame: 'geocentric',
   sunriseMode: 'center_no_refraction',
   polarFallback: 'lmt_6am',
@@ -112,14 +118,16 @@ export const PRESET_JHORA_SJC: CalculationConfig = {
     D24: 'parashara_direct',
     D30: 'parashara',
   },
-  gulikaMandiRule: 'middle_of_part',
+  gulikaRule: 'middle_of_part',
+  mandiRule: 'bphs_ghati',
+  ketuAspects: true,
 };
 
 export interface UtDateTime {
   year: number;
   month: number; // 1..12
   day: number; // 1..31
-  hourDecimal: number; // 0..24 UT
+  hourDecimal: number; // 0..24 UT (can overflow/underflow cleanly in swe_julday)
   calendar?: CalendarSystem;
 }
 
@@ -128,6 +136,8 @@ export interface GeoCoordinates {
   longitude: number; // -180..+180 (East positive)
   elevationMeters?: number;
 }
+
+export type EphemerisSource = 'swieph' | 'moshier';
 
 export interface PlanetPosition {
   body: CelestialBody;
@@ -143,18 +153,14 @@ export interface PlanetPosition {
   speedLat: number;
   isRetrograde: boolean;
   isStationary: boolean;
+  ephemerisSource: EphemerisSource;
 }
 
 export interface HousesResult {
-  /** Сидерическая долгота Лагны (Асцендента) [0, 360) */
   ascendant: number;
-  /** Сидерическая долгота MC [0, 360) */
   mc: number;
-  /** ARMC в градусах */
   armc: number;
-  /** Сидерическая долгота Vertex [0, 360) */
   vertex: number;
-  /** Сидерические куспиды 12 домов (индексы 0..11 соответствуют 1..12 дому) */
   cusps: readonly [
     number,
     number,
@@ -180,11 +186,6 @@ export interface SunRiseSet {
   usedFallback: boolean;
 }
 
-/**
- * Изолированный контракт поставщика астрономических эфемерид.
- * Позволяет использовать Swiss Ephemeris WASM на старте и без изменений в core/UI
- * подменить его на коммерческую лицензию, серверный провайдер или NASA JPL DE440.
- */
 export interface EphemerisProvider {
   readonly id: string;
   readonly version: string;
@@ -212,9 +213,6 @@ export interface EphemerisProvider {
   dispose?(): void;
 }
 
-/**
- * Server-Ready граница проверки прав и будущих PRO-функций.
- */
 export type FeatureKey =
   | 'core'
   | 'pro.auto_rectification'
@@ -237,6 +235,6 @@ export class LocalOpenEntitlementProvider implements EntitlementProvider {
     return feature === 'core';
   }
   async refresh(): Promise<void> {
-    // No-op in local-first open mode (zero network requests).
+    // No-op in local-first open mode.
   }
 }

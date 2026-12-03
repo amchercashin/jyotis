@@ -1,4 +1,5 @@
 import type {
+  BasicChartResult,
   CalculationConfig,
   FullChartResult,
   GeoCoordinates,
@@ -6,23 +7,29 @@ import type {
 } from '@jyotish/core';
 import type { WorkerRequest, WorkerResponse } from '../worker/ephemeris.worker.ts';
 
-export interface ComputeFullResponse {
+export interface ComputeResponse<T> {
   version: string;
   computeMs: number;
-  result: FullChartResult;
+  result: T;
 }
 
 /**
  * Server-Ready граница вычислений (ComputeService).
- * Открытые расчёты исполняются локально в Web Worker; будущие PRO-модули
- * (серверная авто-ректификация, PDF, ИИ) могут маршрутизироваться в серверный RPC.
+ * Поддерживает Fast (calcBasicChart) и Full (calcFullChart) пайплайны и устойчив к падениям воркера.
  */
 export interface ComputeService {
+  calcBasicChart(
+    ut: UtDateTime,
+    observer: GeoCoordinates,
+    config: CalculationConfig,
+    utcOffsetMinutes: number,
+  ): Promise<ComputeResponse<BasicChartResult>>;
   calcFullChart(
     ut: UtDateTime,
     observer: GeoCoordinates,
     config: CalculationConfig,
-  ): Promise<ComputeFullResponse>;
+    utcOffsetMinutes: number,
+  ): Promise<ComputeResponse<FullChartResult>>;
   dispose(): void;
 }
 
@@ -32,7 +39,7 @@ export class LocalWorkerComputeService implements ComputeService {
   private pending = new Map<
     number,
     {
-      resolve: (val: ComputeFullResponse) => void;
+      resolve: (val: ComputeResponse<unknown>) => void;
       reject: (err: Error) => void;
     }
   >();
@@ -59,8 +66,12 @@ export class LocalWorkerComputeService implements ComputeService {
         }
       };
       this.worker.onerror = (e) => {
+        // Terminate & clear dead worker so subsequent calls recreate a healthy worker!
+        this.worker?.terminate();
+        this.worker = null;
+        const err = new Error(e.message || 'Ephemeris worker crashed');
         for (const entry of this.pending.values()) {
-          entry.reject(new Error(e.message || 'Worker error'));
+          entry.reject(err);
         }
         this.pending.clear();
       };
@@ -68,29 +79,60 @@ export class LocalWorkerComputeService implements ComputeService {
     return this.worker;
   }
 
-  calcFullChart(
+  private dispatch<T>(
+    type: 'calc_basic' | 'calc_full',
     ut: UtDateTime,
     observer: GeoCoordinates,
     config: CalculationConfig,
-  ): Promise<ComputeFullResponse> {
+    utcOffsetMinutes: number,
+  ): Promise<ComputeResponse<T>> {
     const worker = this.ensureWorker();
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
+      this.pending.set(id, {
+        resolve: resolve as (val: ComputeResponse<unknown>) => void,
+        reject,
+      });
       const req: WorkerRequest = {
         id,
-        type: 'calc_full',
+        type,
         ut,
         observer,
         config,
+        utcOffsetMinutes,
       };
       worker.postMessage(req);
     });
   }
 
+  calcBasicChart(
+    ut: UtDateTime,
+    observer: GeoCoordinates,
+    config: CalculationConfig,
+    utcOffsetMinutes: number,
+  ): Promise<ComputeResponse<BasicChartResult>> {
+    return this.dispatch('calc_basic', ut, observer, config, utcOffsetMinutes);
+  }
+
+  calcFullChart(
+    ut: UtDateTime,
+    observer: GeoCoordinates,
+    config: CalculationConfig,
+    utcOffsetMinutes: number,
+  ): Promise<ComputeResponse<FullChartResult>> {
+    return this.dispatch('calc_full', ut, observer, config, utcOffsetMinutes);
+  }
+
   dispose(): void {
     this.worker?.terminate();
     this.worker = null;
+    const err = new Error('ComputeService disposed');
+    for (const entry of this.pending.values()) {
+      entry.reject(err);
+    }
     this.pending.clear();
   }
 }
+
+/** Shared singleton avoids double WASM worker creation in React 19 StrictMode. */
+export const sharedComputeService = new LocalWorkerComputeService();

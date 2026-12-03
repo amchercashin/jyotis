@@ -211,6 +211,7 @@ describe('@jyotish/core v0.1 — Vargas, Vimshottari, Panchanga, Chalit, Formats
     );
     const decodedAnon = decodeChartFromHash(anonHash);
     expect(decodedAnon?.n).toBe('Натив');
-    expect(decodedAnon?.loc).toBe('Europe/Moscow');
+    expect(decodedAnon?.loc).toBe('Обезличено');
+    expect(decodedAnon?.lat).toBe(55.8); // rounded to 0.1° for privacy
   });
 });

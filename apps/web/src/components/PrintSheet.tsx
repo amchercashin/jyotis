@@ -1,0 +1,256 @@
+import {
+  ALL_GRAHAS,
+  findActiveVimshottariChain,
+  formatDms,
+  type FullChartResult,
+} from '@jyotish/core';
+import {
+  UI_TEXT,
+  formatDignity,
+  formatGrahaName,
+  formatRashiName,
+  type Locale,
+  type TerminologyStyle,
+} from '../i18n/terms.ts';
+import {
+  VedicChartSvg,
+  type ChartLayers,
+  type ChartStyle,
+  type ChartViewId,
+} from './VedicChartSvg.tsx';
+
+interface PrintSheetProps {
+  chart: FullChartResult;
+  title: string;
+  birthDate: string;
+  birthTime: string;
+  offsetStr: string;
+  placeStr: string;
+  anonymize: boolean;
+  leftVarga: ChartViewId;
+  rightVarga: ChartViewId;
+  chartStyle: ChartStyle;
+  layers: ChartLayers;
+  locale: Locale;
+  terminology: TerminologyStyle;
+  nowJdUt: number;
+  sunriseStr: string;
+  sunsetStr: string;
+}
+
+/**
+ * Выделенный A4-лист для печати / сохранения в PDF.
+ * Всегда смонтирован в DOM с классом .print-only, поэтому печатается одинаково чётко
+ * из светлой и тёмной темы (Graphite), с любой вкладки и с телефона.
+ */
+export function PrintSheet({
+  chart,
+  title,
+  birthDate,
+  birthTime,
+  offsetStr,
+  placeStr,
+  anonymize,
+  leftVarga,
+  rightVarga,
+  chartStyle,
+  layers,
+  locale,
+  terminology,
+  nowJdUt,
+  sunriseStr,
+  sunsetStr,
+}: PrintSheetProps) {
+  const t = UI_TEXT[locale];
+  const activeChain = findActiveVimshottariChain(
+    chart.jdUt,
+    chart.grahas.Moon.longitude,
+    nowJdUt,
+    chart.config.dashaYearLength,
+    3,
+    chart.utcOffsetMinutes,
+  );
+
+  const leftLagnaSign =
+    leftVarga === 'CHALIT' ? chart.lagna.signIndex : chart.vargas[leftVarga].lagnaSign;
+  const rightLagnaSign =
+    rightVarga === 'CHALIT' ? chart.lagna.signIndex : chart.vargas[rightVarga].lagnaSign;
+
+  return (
+    <div className="print-only print-sheet tabular">
+      {/* Header */}
+      <div className="print-header">
+        <div>
+          <strong style={{ fontSize: '13.5pt' }}>{title}</strong>
+          <div style={{ fontSize: '8.5pt', color: '#444', marginTop: '2pt' }}>
+            {t.ayanamsha}: {chart.config.ayanamsha} ({formatDms(chart.ayanamshaDeg)}) ·{' '}
+            {chart.config.nodeType === 'true' ? 'True Nodes' : 'Mean Nodes'} · {t.lagna}:{' '}
+            {formatRashiName(chart.lagna.signIndex, locale, terminology)}{' '}
+            {formatDms(chart.lagna.degreeInSign)}
+          </div>
+        </div>
+        <div style={{ textAlign: 'right', fontSize: '9pt', color: '#333' }}>
+          <div>
+            {birthDate} {birthTime} ({offsetStr})
+          </div>
+          {!anonymize && <div style={{ color: '#555' }}>{placeStr}</div>}
+        </div>
+      </div>
+
+      {/* Two charts side-by-side */}
+      <div className="print-charts-grid">
+        <div className="print-chart-box">
+          <div className="print-chart-caption">
+            <strong>{leftVarga === 'CHALIT' ? t.chalitChartLabel : leftVarga}</strong>
+            <span>
+              {t.lagna}: {formatRashiName(leftLagnaSign, locale, terminology)}
+              {leftVarga === 'D1' ? ` ${formatDms(chart.lagna.degreeInSign)}` : ''}
+            </span>
+          </div>
+          <div className="print-svg-frame">
+            <VedicChartSvg
+              chart={chart}
+              varga={leftVarga}
+              style={chartStyle}
+              layers={layers}
+              locale={locale}
+              terminology={terminology}
+              selectedGraha={null}
+              onSelectGraha={() => {}}
+            />
+          </div>
+        </div>
+
+        <div className="print-chart-box">
+          <div className="print-chart-caption">
+            <strong>{rightVarga === 'CHALIT' ? t.chalitChartLabel : rightVarga}</strong>
+            <span>
+              {t.lagna}: {formatRashiName(rightLagnaSign, locale, terminology)}
+            </span>
+          </div>
+          <div className="print-svg-frame">
+            <VedicChartSvg
+              chart={chart}
+              varga={rightVarga}
+              style={chartStyle}
+              layers={layers}
+              locale={locale}
+              terminology={terminology}
+              selectedGraha={null}
+              onSelectGraha={() => {}}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Compact Panchanga strip */}
+      <div className="print-panchanga">
+        <div>
+          <span className="print-k">{t.tithi}:</span> {chart.panchanga.tithi[locale]}
+        </div>
+        <div>
+          <span className="print-k">{t.vara}:</span> {chart.panchanga.vara[locale]} (
+          {chart.panchanga.vara.sanskrit})
+        </div>
+        <div>
+          <span className="print-k">{t.nakshatra}:</span>{' '}
+          {chart.panchanga.nakshatra.info[locale]} ({chart.panchanga.nakshatra.pada})
+        </div>
+        <div>
+          <span className="print-k">{t.yoga} / {t.karana}:</span>{' '}
+          {chart.panchanga.yoga[locale]} / {chart.panchanga.karana[locale]}
+        </div>
+        <div>
+          <span className="print-k">{t.sunrise}:</span> {sunriseStr} / {sunsetStr}
+        </div>
+        {chart.panchanga.gulika && (
+          <div>
+            <span className="print-k">Gk / Md:</span>{' '}
+            {formatRashiName(chart.panchanga.gulika.signIndex, locale, terminology)}{' '}
+            {formatDms(chart.panchanga.gulika.degreeInSign)}
+            {chart.panchanga.mandi
+              ? ` · ${formatRashiName(chart.panchanga.mandi.signIndex, locale, terminology)} ${formatDms(chart.panchanga.mandi.degreeInSign)}`
+              : ''}
+          </div>
+        )}
+      </div>
+
+      {/* Grahas Table */}
+      <table className="print-table">
+        <thead>
+          <tr>
+            <th>{locale === 'ru' ? 'Граха' : 'Graha'}</th>
+            <th>D-1</th>
+            <th>{locale === 'ru' ? 'Градусы' : 'Deg'}</th>
+            <th>{locale === 'ru' ? 'Дом' : 'H'}</th>
+            <th>{locale === 'ru' ? 'Чалит' : 'Ch'}</th>
+            <th>D-9</th>
+            <th>D-10</th>
+            <th>{t.nakshatra}</th>
+            <th>{locale === 'ru' ? 'Статус' : 'Status'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ALL_GRAHAS.map((body) => {
+            const g = chart.grahas[body];
+            const chalitH = chart.chalit.grahaChalitHouse[body];
+            const shifted = chalitH !== g.wholeSignHouse;
+            const statuses = [
+              g.dignity !== 'neutral' ? formatDignity(g.dignity, locale) : '',
+              g.isVargottama ? '▫' : '',
+              g.isRetrograde && body !== 'Rahu' && body !== 'Ketu' ? 'R' : '',
+              g.isStationary ? 'S' : '',
+              g.isCombust ? '^' : '',
+              g.isGandanta ? t.badgeGandantaShort : '',
+            ]
+              .filter(Boolean)
+              .join(' ');
+            return (
+              <tr key={body}>
+                <td>
+                  <strong>{formatGrahaName(body, locale, terminology)}</strong>
+                </td>
+                <td>{formatRashiName(g.signIndex, locale, terminology)}</td>
+                <td>{formatDms(g.degreeInSign)}</td>
+                <td>{g.wholeSignHouse}</td>
+                <td>
+                  {chalitH}
+                  {shifted ? '*' : ''}
+                </td>
+                <td>{formatRashiName(chart.vargas.D9.grahas[body].signIndex, locale, terminology)}</td>
+                <td>{formatRashiName(chart.vargas.D10.grahas[body].signIndex, locale, terminology)}</td>
+                <td>
+                  {g.nakshatra[locale]} ({g.pada})
+                </td>
+                <td>{statuses || '—'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      {/* Vimshottari Mahadashas (all 10) */}
+      <div className="print-dasha-block">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4pt' }}>
+          <strong style={{ fontSize: '9pt' }}>{t.printDashaHeading}</strong>
+          {activeChain.length > 0 && (
+            <span style={{ fontSize: '8pt', color: '#333' }}>
+              {locale === 'ru' ? 'Сейчас: ' : 'Now: '}
+              {activeChain.map((p) => formatGrahaName(p.lord, locale, terminology)).join(' → ')} (
+              {activeChain[activeChain.length - 1]!.startDate} —{' '}
+              {activeChain[activeChain.length - 1]!.endDate})
+            </span>
+          )}
+        </div>
+        <div className="print-dasha-grid">
+          {chart.vimshottari.mahadashas.map((md) => (
+            <div key={`${md.lord}-${md.rawStartJd}`}>
+              <strong>{formatGrahaName(md.lord, locale, terminology)}:</strong> {md.startDate} —{' '}
+              {md.endDate}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

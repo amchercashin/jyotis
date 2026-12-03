@@ -2,9 +2,11 @@ import type {
   CalculationConfig,
   EphemerisProvider,
   GeoCoordinates,
-  SunRiseSet,
+  GulikaRule,
+  MandiRule,
 } from '@jyotish/ephemeris-interface';
 import {
+  getDegreeInSign,
   getNakshatraPosition,
   getRashiIndex,
   normalizeLongitude,
@@ -81,16 +83,27 @@ const VARA_NAMES: readonly { en: string; ru: string; sanskrit: string; lord: Sev
   { en: 'Saturday', ru: 'Суббота', sanskrit: 'Шанивара', lord: 'Saturn' },
 ];
 
+// BPHS Ch. 3 Mandi rising ghatis (out of 30 ghatis = day/night span) by Vara (0=Sun..6=Sat)
+const BPHS_MANDI_DAY_GHATIS = [26, 22, 18, 14, 10, 6, 2] as const;
+const BPHS_MANDI_NIGHT_GHATIS = [10, 6, 2, 26, 22, 18, 14] as const;
+
+export interface UpagrahaPosition {
+  readonly jdUt: number;
+  readonly longitude: number;
+  readonly signIndex: RashiIndex;
+  readonly degreeInSign: number;
+}
+
 export interface PanchangaResult {
   readonly tithi: {
-    readonly number: number; // 1..30
+    readonly number: number;
     readonly paksha: 'shukla' | 'krishna';
     readonly en: string;
     readonly ru: string;
     readonly remainingFraction: number;
   };
   readonly vara: {
-    readonly weekday: number; // 0..6 (from sunrise)
+    readonly weekday: number;
     readonly en: string;
     readonly ru: string;
     readonly sanskrit: string;
@@ -103,28 +116,26 @@ export interface PanchangaResult {
     readonly remainingFraction: number;
   };
   readonly yoga: {
-    readonly number: number; // 1..27
+    readonly number: number;
     readonly en: string;
     readonly ru: string;
     readonly remainingFraction: number;
   };
   readonly karana: {
-    readonly number: number; // 1..60 half-tithi index
+    readonly number: number;
     readonly en: string;
     readonly ru: string;
     readonly isFixed: boolean;
   };
   readonly isDayBirth: boolean;
-  readonly gulika: {
-    readonly jdUt: number;
-    readonly longitude: number;
-    readonly signIndex: RashiIndex;
-  } | null;
-  readonly mandi: {
-    readonly jdUt: number;
-    readonly longitude: number;
-    readonly signIndex: RashiIndex;
-  } | null;
+  readonly gulika: UpagrahaPosition | null;
+  readonly mandi: UpagrahaPosition | null;
+}
+
+export interface AstrologicalSunInterval {
+  readonly isDayBirth: boolean;
+  readonly intervalStartJd: number | null;
+  readonly intervalEndJd: number | null;
 }
 
 function getKarana(halfTithiIndex: number): { en: string; ru: string; isFixed: boolean } {
@@ -136,14 +147,19 @@ function getKarana(halfTithiIndex: number): { en: string; ru: string; isFixed: b
   return { en, ru, isFixed: false };
 }
 
+function resolvePartFraction(saturnPart: number, rule: GulikaRule | Exclude<MandiRule, 'bphs_ghati'>): number {
+  if (rule === 'start_of_part') return (saturnPart - 1) / 8;
+  if (rule === 'middle_of_part') return (saturnPart - 0.5) / 8;
+  return saturnPart / 8; // parashara_end
+}
+
 export function calculatePanchanga(
   provider: EphemerisProvider,
-  jdUt: number,
   sunLon: number,
   moonLon: number,
   observer: GeoCoordinates,
   config: CalculationConfig,
-  sunRiseSet: SunRiseSet,
+  sunInterval: AstrologicalSunInterval,
   varaWeekday: number,
   isBeforeSunrise: boolean,
 ): PanchangaResult {
@@ -178,61 +194,31 @@ export function calculatePanchanga(
   const karanaInfo = getKarana(halfTithiIdx);
 
   const varaMeta = VARA_NAMES[varaWeekday]!;
+  const { isDayBirth, intervalStartJd, intervalEndJd } = sunInterval;
 
-  // Determine day/night interval for Gulika & Mandi (BPHS Ch. 3)
-  let isDayBirth = true;
-  let intervalStart: number | null = null;
-  let intervalEnd: number | null = null;
+  let gulika: UpagrahaPosition | null = null;
+  let mandi: UpagrahaPosition | null = null;
 
-  if (sunRiseSet.sunriseJdUt !== null && sunRiseSet.sunsetJdUt !== null) {
-    if (jdUt >= sunRiseSet.sunriseJdUt && jdUt < sunRiseSet.sunsetJdUt) {
-      isDayBirth = true;
-      intervalStart = sunRiseSet.sunriseJdUt;
-      intervalEnd = sunRiseSet.sunsetJdUt;
-    } else if (jdUt >= sunRiseSet.sunsetJdUt) {
-      isDayBirth = false;
-      intervalStart = sunRiseSet.sunsetJdUt;
-      const nextDayRise = provider.calcSunRiseSet(
-        sunRiseSet.sunsetJdUt,
-        observer,
-        config,
-      ).sunriseJdUt;
-      intervalEnd = nextDayRise ?? sunRiseSet.sunriseJdUt + 1.0;
-    } else {
-      // Pre-sunrise birth: belongs to previous astrological night (prevSunset -> todaySunrise)
-      isDayBirth = false;
-      const prevDay = provider.calcSunRiseSet(
-        sunRiseSet.sunriseJdUt - 1.25,
-        observer,
-        config,
-      );
-      intervalStart = prevDay.sunsetJdUt ?? sunRiseSet.sunsetJdUt - 1.0;
-      intervalEnd = sunRiseSet.sunriseJdUt;
-    }
-  }
-
-  let gulika: PanchangaResult['gulika'] = null;
-  let mandi: PanchangaResult['mandi'] = null;
-
-  if (intervalStart !== null && intervalEnd !== null && intervalEnd > intervalStart) {
-    // 1-based Saturn part (1..7 out of 8 equal parts)
+  if (
+    intervalStartJd !== null &&
+    intervalEndJd !== null &&
+    intervalEndJd > intervalStartJd
+  ) {
+    const duration = intervalEndJd - intervalStartJd;
     const saturnPart = isDayBirth
       ? 7 - varaWeekday
       : ((3 - varaWeekday + 7) % 7) || 7;
-    const duration = intervalEnd - intervalStart;
 
-    const gulikaFrac =
-      config.gulikaMandiRule === 'start_of_part'
-        ? (saturnPart - 1) / 8
-        : config.gulikaMandiRule === 'middle_of_part'
-          ? (saturnPart - 0.5) / 8
-          : saturnPart / 8;
+    const gulikaFrac = resolvePartFraction(saturnPart, config.gulikaRule);
+    const mandiFrac =
+      config.mandiRule === 'bphs_ghati'
+        ? (isDayBirth
+            ? BPHS_MANDI_DAY_GHATIS[varaWeekday]!
+            : BPHS_MANDI_NIGHT_GHATIS[varaWeekday]!) / 30
+        : resolvePartFraction(saturnPart, config.mandiRule);
 
-    // Mandi starts at the beginning of Saturn's segment (classical JHora/BPHS distinction)
-    const mandiFrac = (saturnPart - 1) / 8;
-
-    const gulikaJd = intervalStart + duration * gulikaFrac;
-    const mandiJd = intervalStart + duration * mandiFrac;
+    const gulikaJd = intervalStartJd + duration * gulikaFrac;
+    const mandiJd = intervalStartJd + duration * mandiFrac;
 
     const gulikaLon = provider.calcHouses(gulikaJd, observer, config).ascendant;
     const mandiLon = provider.calcHouses(mandiJd, observer, config).ascendant;
@@ -241,11 +227,13 @@ export function calculatePanchanga(
       jdUt: gulikaJd,
       longitude: gulikaLon,
       signIndex: getRashiIndex(gulikaLon),
+      degreeInSign: getDegreeInSign(gulikaLon),
     };
     mandi = {
       jdUt: mandiJd,
       longitude: mandiLon,
       signIndex: getRashiIndex(mandiLon),
+      degreeInSign: getDegreeInSign(mandiLon),
     };
   }
 

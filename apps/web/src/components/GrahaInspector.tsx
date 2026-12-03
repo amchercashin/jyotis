@@ -6,6 +6,7 @@ import {
   type FullChartResult,
   type SevenGraha,
 } from '@jyotish/core';
+import { X } from 'lucide-react';
 import {
   TERM_EXPLANATIONS,
   UI_TEXT,
@@ -22,6 +23,7 @@ interface GrahaInspectorProps {
   selectedGraha: CelestialBody | null;
   locale: Locale;
   terminology: TerminologyStyle;
+  onClose?: () => void;
 }
 
 export function GrahaInspector({
@@ -29,27 +31,39 @@ export function GrahaInspector({
   selectedGraha,
   locale,
   terminology,
+  onClose,
 }: GrahaInspectorProps) {
   const t = UI_TEXT[locale];
   const ex = TERM_EXPLANATIONS[locale];
 
   if (!selectedGraha) {
+    const presetTitle =
+      chart.config.presetId === 'jhora_sjc'
+        ? t.presetJhora
+        : chart.config.presetId === 'classic_ru'
+          ? t.presetClassic
+          : t.presetCustom;
+    const presetDesc =
+      chart.config.presetId === 'jhora_sjc'
+        ? ex.presetJhora
+        : chart.config.presetId === 'classic_ru'
+          ? ex.presetClassic
+          : ex.presetCustom;
+
     return (
       <div>
         <div className="panel-title">
-          {locale === 'ru' ? 'Инспектор и пояснения' : 'Inspector & Explanations'}
+          <span>{locale === 'ru' ? 'Инспектор и пояснения' : 'Inspector & Explanations'}</span>
         </div>
         <p style={{ fontSize: 12.8, color: 'var(--muted)', margin: '0 0 10px' }}>
           {t.inspectorEmpty}
         </p>
 
         <div className="panel-title" style={{ marginTop: 14 }}>
-          {locale === 'ru' ? 'Функционально для Лагны' : 'Functional Nature for Lagna'}
+          <span>{locale === 'ru' ? 'Функционально для Лагны' : 'Functional Nature for Lagna'}</span>
         </div>
-        <div className="inspector-kv">
-          <span style={{ color: 'var(--muted)' }}>
-            {locale === 'ru' ? 'Йогакарака' : 'Yogakaraka'}
-          </span>
+        <div className="inspector-kv tabular">
+          <span style={{ color: 'var(--muted)' }}>{t.badgeYogakaraka}</span>
           <strong>
             {chart.functionalNature.yogakarakas.length > 0
               ? chart.functionalNature.yogakarakas
@@ -75,15 +89,33 @@ export function GrahaInspector({
           <span>
             {formatGrahaName(chart.functionalNature.badhakesha, locale, terminology)}
           </span>
+          {chart.panchanga.gulika && (
+            <>
+              <span style={{ color: 'var(--muted)' }}>
+                {locale === 'ru' ? 'Гулика (Гк)' : 'Gulika (Gk)'}
+              </span>
+              <span>
+                {formatRashiName(chart.panchanga.gulika.signIndex, locale, terminology)}{' '}
+                {formatDms(chart.panchanga.gulika.degreeInSign)}
+              </span>
+            </>
+          )}
+          {chart.panchanga.mandi && (
+            <>
+              <span style={{ color: 'var(--muted)' }}>
+                {locale === 'ru' ? 'Манди (Мд)' : 'Mandi (Md)'}
+              </span>
+              <span>
+                {formatRashiName(chart.panchanga.mandi.signIndex, locale, terminology)}{' '}
+                {formatDms(chart.panchanga.mandi.degreeInSign)}
+              </span>
+            </>
+          )}
         </div>
 
         <div className="explain-card">
-          <strong>
-            {chart.config.presetId === 'jhora_sjc' ? t.presetJhora : t.presetClassic}
-          </strong>
-          <div style={{ marginTop: 4 }}>
-            {chart.config.presetId === 'jhora_sjc' ? ex.presetJhora : ex.presetClassic}
-          </div>
+          <strong>{presetTitle}</strong>
+          <div style={{ marginTop: 4 }}>{presetDesc}</div>
         </div>
       </div>
     );
@@ -112,20 +144,36 @@ export function GrahaInspector({
     <div className="tabular">
       <div className="panel-title">
         <span>{formatGrahaName(selectedGraha, locale, terminology)}</span>
-        <span style={{ fontSize: 11, fontWeight: 500 }}>
-          {locale === 'ru' ? 'Досье грахи' : 'Graha Dossier'}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <span style={{ fontSize: 11, fontWeight: 500, textTransform: 'none' }}>
+            {locale === 'ru' ? 'Досье грахи' : 'Graha Dossier'}
+          </span>
+          {onClose && (
+            <button
+              type="button"
+              className="btn btn-icon"
+              style={{ padding: '2px 5px' }}
+              onClick={onClose}
+              aria-label={t.close}
+              title={t.close}
+            >
+              <X size={14} />
+            </button>
+          )}
+        </div>
       </div>
 
-      <div style={{ marginBottom: 8 }}>
-        {isYogakaraka && <span className="badge benefic">Йогакарака</span>}
-        {isBadhakesha && <span className="badge warn">Бадхакеша</span>}
-        {isMaraka && <span className="badge">Марака</span>}
-        {g.isVargottama && <span className="badge benefic">Варготтама ▫</span>}
-        {g.isRetrograde && <span className="badge">Ретро R</span>}
-        {g.isStationary && <span className="badge warn">Стац. S</span>}
-        {g.isCombust && <span className="badge malefic">Сожжена ^</span>}
-        {g.isGandanta && <span className="badge malefic">Ганданта</span>}
+      <div style={{ marginBottom: 8, display: 'flex', flexWrap: 'wrap', gap: 3 }}>
+        {isYogakaraka && <span className="badge benefic">{t.badgeYogakaraka}</span>}
+        {isBadhakesha && <span className="badge warn">{t.badgeBadhakesha}</span>}
+        {isMaraka && <span className="badge">{t.badgeMaraka}</span>}
+        {g.isVargottama && <span className="badge benefic">{t.badgeVargottama}</span>}
+        {g.isRetrograde && selectedGraha !== 'Rahu' && selectedGraha !== 'Ketu' && (
+          <span className="badge">{t.badgeRetro}</span>
+        )}
+        {g.isStationary && <span className="badge warn">{t.badgeStationary}</span>}
+        {g.isCombust && <span className="badge malefic">{t.badgeCombust}</span>}
+        {g.isGandanta && <span className="badge malefic">{t.badgeGandanta}</span>}
       </div>
 
       <div className="inspector-kv">
@@ -134,16 +182,22 @@ export function GrahaInspector({
           {formatRashiName(g.signIndex, locale, terminology)} {formatDms(g.degreeInSign)}
         </strong>
 
-        <span style={{ color: 'var(--muted)' }}>{locale === 'ru' ? 'Дом Раши / Чалит' : 'Rashi / Chalit'}</span>
+        <span style={{ color: 'var(--muted)' }}>
+          {locale === 'ru' ? 'Дом Раши / Чалит' : 'Rashi / Chalit'}
+        </span>
         <span>
           {g.wholeSignHouse} / {chalitHouse}
           {chalitHouse !== g.wholeSignHouse ? ' *' : ''}
         </span>
 
-        <span style={{ color: 'var(--muted)' }}>{locale === 'ru' ? 'Диспозитор' : 'Dispositor'}</span>
+        <span style={{ color: 'var(--muted)' }}>
+          {locale === 'ru' ? 'Диспозитор' : 'Dispositor'}
+        </span>
         <span>{formatGrahaName(dispositor, locale, terminology)}</span>
 
-        <span style={{ color: 'var(--muted)' }}>{locale === 'ru' ? 'Достоинство' : 'Dignity'}</span>
+        <span style={{ color: 'var(--muted)' }}>
+          {locale === 'ru' ? 'Достоинство' : 'Dignity'}
+        </span>
         <span>{formatDignity(g.dignity, locale)}</span>
 
         {relationToDispositor && (
@@ -155,12 +209,15 @@ export function GrahaInspector({
           </>
         )}
 
-        <span style={{ color: 'var(--muted)' }}>{locale === 'ru' ? 'Накшатра' : 'Nakshatra'}</span>
+        <span style={{ color: 'var(--muted)' }}>{t.nakshatra}</span>
         <span>
-          {locale === 'ru' ? g.nakshatra.ru : g.nakshatra.en} (п.{g.pada})
+          {g.nakshatra[locale]} ({t.padaShort}
+          {g.pada})
         </span>
 
-        <span style={{ color: 'var(--muted)' }}>{locale === 'ru' ? 'Управитель накшатры' : 'Nakshatra Lord'}</span>
+        <span style={{ color: 'var(--muted)' }}>
+          {locale === 'ru' ? 'Управитель накшатры' : 'Nakshatra Lord'}
+        </span>
         <span>{formatGrahaName(g.nakshatra.lord, locale, terminology)}</span>
 
         <span style={{ color: 'var(--muted)' }}>D-9 / D-10</span>
@@ -179,7 +236,10 @@ export function GrahaInspector({
         )}
 
         <span style={{ color: 'var(--muted)' }}>{locale === 'ru' ? 'Скорость' : 'Speed'}</span>
-        <span>{g.speedLon.toFixed(3)}°/д</span>
+        <span>
+          {g.speedLon.toFixed(3)}
+          {t.degPerDay}
+        </span>
       </div>
 
       {/* Contextual Explanations Layer */}

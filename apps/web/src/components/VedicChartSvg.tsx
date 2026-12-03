@@ -1,11 +1,13 @@
+import { useId } from 'react';
 import type {
   CelestialBody,
   FullChartResult,
   RashiIndex,
   VargaId,
 } from '@jyotish/core';
-import { ALL_GRAHAS, SHODASHAVARGAS } from '@jyotish/core';
+import { ALL_GRAHAS, SHODASHAVARGAS, getVargaSignDignity } from '@jyotish/core';
 import {
+  UI_TEXT,
   formatGrahaShort,
   formatRashiName,
   type Locale,
@@ -13,6 +15,7 @@ import {
 } from '../i18n/terms.ts';
 
 export type ChartStyle = 'north' | 'south';
+export type ChartViewId = VargaId | 'CHALIT';
 
 export interface ChartLayers {
   degrees: boolean;
@@ -32,7 +35,7 @@ interface CellItem {
 
 interface VedicChartSvgProps {
   chart: FullChartResult;
-  varga: VargaId;
+  varga: ChartViewId;
   style: ChartStyle;
   layers: ChartLayers;
   locale: Locale;
@@ -42,7 +45,10 @@ interface VedicChartSvgProps {
   compact?: boolean;
 }
 
-function getAspectOffsets(body: CelestialBody): readonly { offset: number; label: string }[] {
+function getAspectOffsets(
+  body: CelestialBody,
+  ketuAspects: boolean,
+): readonly { offset: number; label: string }[] {
   switch (body) {
     case 'Mars':
       return [
@@ -52,12 +58,19 @@ function getAspectOffsets(body: CelestialBody): readonly { offset: number; label
       ];
     case 'Jupiter':
     case 'Rahu':
-    case 'Ketu':
       return [
         { offset: 4, label: '5' },
         { offset: 6, label: '7' },
         { offset: 8, label: '9' },
       ];
+    case 'Ketu':
+      return ketuAspects
+        ? [
+            { offset: 4, label: '5' },
+            { offset: 6, label: '7' },
+            { offset: 8, label: '9' },
+          ]
+        : [];
     case 'Saturn':
       return [
         { offset: 2, label: '3' },
@@ -72,11 +85,10 @@ function getAspectOffsets(body: CelestialBody): readonly { offset: number; label
 interface NorthHouseGeom {
   house: number;
   points: string;
-  shape: 'diamond' | 'wide_tri' | 'tall_tri';
+  shape: 'diamond' | 'wide_tri_top' | 'wide_tri_bottom' | 'tall_tri_left' | 'tall_tri_right';
   cx: number;
   cy: number;
   boxW: number;
-  boxH: number;
   signX: number;
   signY: number;
   badgeX: number;
@@ -84,18 +96,18 @@ interface NorthHouseGeom {
 }
 
 const NORTH_HOUSES: readonly NorthHouseGeom[] = [
-  { house: 1, points: '200,8 104,104 200,200 296,104', shape: 'diamond', cx: 200, cy: 96, boxW: 126, boxH: 92, signX: 200, signY: 184, badgeX: 200, badgeY: 24 },
-  { house: 2, points: '8,8 200,8 104,104', shape: 'wide_tri', cx: 104, cy: 40, boxW: 120, boxH: 50, signX: 104, signY: 91, badgeX: 174, badgeY: 22 },
-  { house: 3, points: '8,8 8,200 104,104', shape: 'tall_tri', cx: 43, cy: 104, boxW: 62, boxH: 112, signX: 88, signY: 108, badgeX: 20, badgeY: 36 },
-  { house: 4, points: '8,200 104,104 200,200 104,296', shape: 'diamond', cx: 98, cy: 200, boxW: 120, boxH: 98, signX: 180, signY: 204, badgeX: 26, badgeY: 204 },
-  { house: 5, points: '8,200 8,392 104,296', shape: 'tall_tri', cx: 43, cy: 296, boxW: 62, boxH: 112, signX: 88, signY: 300, badgeX: 20, badgeY: 374 },
-  { house: 6, points: '8,392 200,392 104,296', shape: 'wide_tri', cx: 104, cy: 360, boxW: 120, boxH: 50, signX: 104, signY: 316, badgeX: 174, badgeY: 384 },
-  { house: 7, points: '200,200 104,296 200,392 296,296', shape: 'diamond', cx: 200, cy: 304, boxW: 126, boxH: 92, signX: 200, signY: 224, badgeX: 200, badgeY: 382 },
-  { house: 8, points: '200,392 392,392 296,296', shape: 'wide_tri', cx: 296, cy: 360, boxW: 120, boxH: 50, signX: 296, signY: 316, badgeX: 226, badgeY: 384 },
-  { house: 9, points: '392,392 392,200 296,296', shape: 'tall_tri', cx: 357, cy: 296, boxW: 62, boxH: 112, signX: 312, signY: 300, badgeX: 380, badgeY: 374 },
-  { house: 10, points: '200,200 296,104 392,200 296,296', shape: 'diamond', cx: 302, cy: 200, boxW: 120, boxH: 98, signX: 220, signY: 204, badgeX: 374, badgeY: 204 },
-  { house: 11, points: '392,8 392,200 296,104', shape: 'tall_tri', cx: 357, cy: 104, boxW: 62, boxH: 112, signX: 312, signY: 108, badgeX: 380, badgeY: 36 },
-  { house: 12, points: '200,8 392,8 296,104', shape: 'wide_tri', cx: 296, cy: 40, boxW: 120, boxH: 50, signX: 296, signY: 91, badgeX: 226, badgeY: 22 },
+  { house: 1, points: '200,8 104,104 200,200 296,104', shape: 'diamond', cx: 200, cy: 96, boxW: 122, signX: 200, signY: 184, badgeX: 200, badgeY: 26 },
+  { house: 2, points: '8,8 200,8 104,104', shape: 'wide_tri_top', cx: 104, cy: 38, boxW: 150, signX: 104, signY: 92, badgeX: 104, badgeY: 79 },
+  { house: 3, points: '8,8 8,200 104,104', shape: 'tall_tri_left', cx: 36, cy: 104, boxW: 66, signX: 88, signY: 108, badgeX: 22, badgeY: 44 },
+  { house: 4, points: '8,200 104,104 200,200 104,296', shape: 'diamond', cx: 98, cy: 200, boxW: 118, signX: 180, signY: 204, badgeX: 28, badgeY: 204 },
+  { house: 5, points: '8,200 8,392 104,296', shape: 'tall_tri_left', cx: 36, cy: 296, boxW: 66, signX: 88, signY: 300, badgeX: 22, badgeY: 366 },
+  { house: 6, points: '8,392 200,392 104,296', shape: 'wide_tri_bottom', cx: 104, cy: 362, boxW: 150, signX: 104, signY: 315, badgeX: 104, badgeY: 329 },
+  { house: 7, points: '200,200 104,296 200,392 296,296', shape: 'diamond', cx: 200, cy: 304, boxW: 122, signX: 200, signY: 224, badgeX: 200, badgeY: 380 },
+  { house: 8, points: '200,392 392,392 296,296', shape: 'wide_tri_bottom', cx: 296, cy: 362, boxW: 150, signX: 296, signY: 315, badgeX: 296, badgeY: 329 },
+  { house: 9, points: '392,392 392,200 296,296', shape: 'tall_tri_right', cx: 364, cy: 296, boxW: 66, signX: 312, signY: 300, badgeX: 378, badgeY: 366 },
+  { house: 10, points: '200,200 296,104 392,200 296,296', shape: 'diamond', cx: 302, cy: 200, boxW: 118, signX: 220, signY: 204, badgeX: 372, badgeY: 204 },
+  { house: 11, points: '392,8 392,200 296,104', shape: 'tall_tri_right', cx: 364, cy: 104, boxW: 66, signX: 312, signY: 108, badgeX: 378, badgeY: 44 },
+  { house: 12, points: '200,8 392,8 296,104', shape: 'wide_tri_top', cx: 296, cy: 38, boxW: 150, signX: 296, signY: 92, badgeX: 296, badgeY: 79 },
 ];
 
 // South Indian fixed sign grid: [signIndex, col (0..3), row (0..3)]
@@ -114,71 +126,287 @@ const SOUTH_SIGNS: readonly [RashiIndex, number, number][] = [
   [10, 0, 1],
 ];
 
-function computeCellLayout(
-  count: number,
-  shape: 'diamond' | 'wide_tri' | 'tall_tri' | 'square',
+interface PositionedItem {
+  item: CellItem;
+  x: number;
+  y: number;
+  fontSize: number;
+  textAnchor: 'start' | 'middle' | 'end';
+  showDeg: boolean;
+  hitW: number;
+  hitH: number;
+}
+
+/**
+ * Размещает грахи в любой ячейке (ромб, квадрат, широкий или высокий треугольник),
+ * математически гарантируя отсутствие вылета текста за диагональные рёбра треугольников.
+ */
+function layoutItemsForShape(
+  items: readonly CellItem[],
+  cx: number,
+  cy: number,
+  boxW: number,
+  shape: NorthHouseGeom['shape'] | 'square',
   wantDegrees: boolean,
   compact: boolean,
-): { cols: number; fontSize: number; lineHeight: number; showDeg: boolean } {
-  if (shape === 'wide_tri') {
-    if (count <= 2) return { cols: count, fontSize: 11.5, lineHeight: 14, showDeg: wantDegrees && !compact };
-    if (count <= 4) return { cols: 2, fontSize: 10, lineHeight: 13, showDeg: wantDegrees && !compact && count <= 3 };
-    return { cols: 3, fontSize: 8.6, lineHeight: 11.5, showDeg: false };
+): { positioned: PositionedItem[]; compressed: boolean } {
+  const count = items.length;
+  if (count === 0) return { positioned: [], compressed: false };
+
+  // 1. Wide triangles (Houses 2, 6, 8, 12): trapezoidal rows from wide base toward narrow apex
+  if (shape === 'wide_tri_top' || shape === 'wide_tri_bottom') {
+    const isTop = shape === 'wide_tri_top';
+    const baseY = isTop ? 8 : 392;
+    const dir = isTop ? 1 : -1;
+
+    const showDeg = wantDegrees && !compact && count <= 3;
+    const compressed = wantDegrees && !showDeg;
+    const fontSize = count <= 2 ? 11 : count <= 4 ? 9.6 : count <= 6 ? 8.8 : 8.1;
+    const lineHeight = count <= 4 ? 13 : 11.4;
+
+    // Distribute items across trapezoidal rows: widest row closest to horizontal outer wall
+    let rowCapacities: number[];
+    if (count <= 2) rowCapacities = [count];
+    else if (count === 3) rowCapacities = [2, 1];
+    else if (count === 4) rowCapacities = [3, 1];
+    else if (count === 5) rowCapacities = [3, 2];
+    else if (count === 6) rowCapacities = [4, 2];
+    else if (count === 7) rowCapacities = [4, 3];
+    else rowCapacities = [4, 3, count - 7];
+
+    const rows: CellItem[][] = [];
+    let cursor = 0;
+    for (const cap of rowCapacities) {
+      if (cursor >= count) break;
+      rows.push(items.slice(cursor, cursor + cap));
+      cursor += cap;
+    }
+
+    const startDist = rows.length === 1 ? 26 : 19;
+    const positioned: PositionedItem[] = [];
+    rows.forEach((rowItems, rIdx) => {
+      const distFromBase = startDist + rIdx * lineHeight;
+      const y = baseY + dir * distFromBase + (isTop ? fontSize * 0.3 : fontSize * 0.2);
+      // Exact safe horizontal width inside 45° triangle at distance distFromBase from outer wall
+      const safeSpan = Math.max(44, 192 - 2 * distFromBase - 24);
+      const colW = safeSpan / rowItems.length;
+      rowItems.forEach((item, cIdx) => {
+        const x = cx - safeSpan / 2 + colW * (cIdx + 0.5);
+        positioned.push({
+          item,
+          x,
+          y,
+          fontSize,
+          textAnchor: 'middle',
+          showDeg,
+          hitW: Math.max(24, colW),
+          hitH: Math.max(16, lineHeight),
+        });
+      });
+    });
+    return { positioned, compressed };
   }
-  if (shape === 'tall_tri') {
-    if (count <= 2) return { cols: 1, fontSize: 11.5, lineHeight: 15, showDeg: wantDegrees && !compact };
-    if (count <= 4) return { cols: 1, fontSize: 10, lineHeight: 13.5, showDeg: wantDegrees && !compact && count <= 3 };
-    return { cols: 2, fontSize: 8.4, lineHeight: 11.5, showDeg: false };
+
+  // 2. Tall triangles (Houses 3, 5, 9, 11): vertical base column near outer wall + optional short inner column
+  if (shape === 'tall_tri_left' || shape === 'tall_tri_right') {
+    const isLeft = shape === 'tall_tri_left';
+    const anchor: 'start' | 'end' = isLeft ? 'start' : 'end';
+    const outerX = isLeft ? 14 : 386;
+    const innerX = isLeft ? 44 : 356;
+
+    const showDeg = wantDegrees && !compact && count <= 4;
+    const compressed = wantDegrees && !showDeg;
+
+    if (count <= 5) {
+      const fontSize = count <= 2 ? 11 : count <= 4 ? 9.8 : 9.0;
+      const lineHeight = count <= 3 ? 15 : 13;
+      const startY = cy - ((count - 1) * lineHeight) / 2 + fontSize * 0.35;
+      return {
+        compressed,
+        positioned: items.map((item, idx) => ({
+          item,
+          x: outerX,
+          y: startY + idx * lineHeight,
+          fontSize,
+          textAnchor: anchor,
+          showDeg,
+          hitW: 48,
+          hitH: Math.max(16, lineHeight),
+        })),
+      };
+    }
+
+    // Stellium (6–9 items): 5 items in outer long column, remaining 1–4 in inner shorter column
+    const col1Items = items.slice(0, 5);
+    const col2Items = items.slice(5);
+    const fontSize = 8.4;
+    const lineHeight = 12.2;
+    const positioned: PositionedItem[] = [];
+
+    const startY1 = cy - ((col1Items.length - 1) * lineHeight) / 2 + fontSize * 0.35;
+    col1Items.forEach((item, idx) => {
+      positioned.push({
+        item,
+        x: outerX,
+        y: startY1 + idx * lineHeight,
+        fontSize,
+        textAnchor: anchor,
+        showDeg: false,
+        hitW: 28,
+        hitH: 14,
+      });
+    });
+
+    const startY2 = cy - ((col2Items.length - 1) * lineHeight) / 2 + fontSize * 0.35;
+    col2Items.forEach((item, idx) => {
+      positioned.push({
+        item,
+        x: innerX,
+        y: startY2 + idx * lineHeight,
+        fontSize,
+        textAnchor: anchor,
+        showDeg: false,
+        hitW: 26,
+        hitH: 14,
+      });
+    });
+
+    return { positioned, compressed };
   }
+
+  // 3. Square (South Indian) & Diamond (North Indian houses 1, 4, 7, 10)
+  let cols = 1;
+  let fontSize = 12;
+  let lineHeight = 16;
+  let showDeg = wantDegrees && !compact;
+
   if (shape === 'square') {
-    if (count <= 2) return { cols: 1, fontSize: 12.5, lineHeight: 16.5, showDeg: wantDegrees && !compact };
-    if (count <= 4) return { cols: 2, fontSize: 10.5, lineHeight: 15, showDeg: wantDegrees && !compact && count <= 2 };
-    if (count <= 6) return { cols: 2, fontSize: 9.4, lineHeight: 14, showDeg: false };
-    return { cols: 2, fontSize: 8.6, lineHeight: 12.8, showDeg: false };
+    if (count <= 2) {
+      cols = 1;
+      fontSize = 12;
+      lineHeight = 16.5;
+      showDeg = wantDegrees && !compact;
+    } else if (count <= 4) {
+      cols = 2;
+      fontSize = 10.2;
+      lineHeight = 14.5;
+      showDeg = wantDegrees && !compact && count <= 2;
+    } else if (count <= 6) {
+      cols = 2;
+      fontSize = 9.2;
+      lineHeight = 13.5;
+      showDeg = false;
+    } else {
+      cols = 2;
+      fontSize = 8.4;
+      lineHeight = 12.4;
+      showDeg = false;
+    }
+  } else {
+    // Diamond
+    if (count <= 2) {
+      cols = 1;
+      fontSize = 12;
+      lineHeight = 16.5;
+      showDeg = wantDegrees && !compact;
+    } else if (count <= 4) {
+      cols = 2;
+      fontSize = 10.5;
+      lineHeight = 14.8;
+      showDeg = wantDegrees && !compact && count <= 3;
+    } else if (count <= 6) {
+      cols = 2;
+      fontSize = 9.5;
+      lineHeight = 13.4;
+      showDeg = false;
+    } else {
+      cols = 3;
+      fontSize = 8.4;
+      lineHeight = 12.2;
+      showDeg = false;
+    }
   }
-  // diamond (spacious width)
-  if (count <= 2) return { cols: 1, fontSize: 12.5, lineHeight: 16.5, showDeg: wantDegrees && !compact };
-  if (count <= 4) return { cols: 2, fontSize: 11, lineHeight: 15, showDeg: wantDegrees && !compact };
-  if (count <= 6) return { cols: 2, fontSize: 9.8, lineHeight: 13.5, showDeg: false };
-  return { cols: 3, fontSize: 8.8, lineHeight: 12.5, showDeg: false };
+
+  const compressed = wantDegrees && !showDeg;
+  const rows = Math.ceil(count / cols);
+  const colW = boxW / cols;
+  const startY = cy - ((rows - 1) * lineHeight) / 2 + fontSize * 0.35;
+
+  const positioned: PositionedItem[] = items.map((item, idx) => {
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    return {
+      item,
+      x: cx - boxW / 2 + colW * (col + 0.5),
+      y: startY + row * lineHeight,
+      fontSize,
+      textAnchor: 'middle',
+      showDeg,
+      hitW: Math.max(26, colW),
+      hitH: Math.max(16, lineHeight),
+    };
+  });
+
+  return { positioned, compressed };
+}
+
+function wrapTwoLines(text: string, maxChars: number): [string] | [string, string] {
+  if (text.length <= maxChars) return [text];
+  const words = text.split(/\s+/);
+  let line1 = '';
+  let splitIdx = 0;
+  for (let i = 0; i < words.length; i++) {
+    const cand = line1 ? `${line1} ${words[i]}` : words[i]!;
+    if (cand.length > maxChars && line1.length > 0) break;
+    line1 = cand;
+    splitIdx = i + 1;
+  }
+  const line2 = words.slice(splitIdx).join(' ');
+  return line2 ? [line1, line2] : [line1];
 }
 
 function buildItemsBySign(
   chart: FullChartResult,
-  varga: VargaId,
+  view: ChartViewId,
   layers: ChartLayers,
   locale: Locale,
   terminology: TerminologyStyle,
-): Map<RashiIndex, CellItem[]> {
+): { itemsBySign: Map<RashiIndex, CellItem[]>; lagnaSign: RashiIndex } {
   const map = new Map<RashiIndex, CellItem[]>();
-  const vargaChart = chart.vargas[varga];
+  const isChalit = view === 'CHALIT';
+  const isD1 = view === 'D1';
+  const vargaChart = isChalit ? chart.vargas.D1 : chart.vargas[view];
+  const lagnaSign = vargaChart.lagnaSign;
 
   for (const body of ALL_GRAHAS) {
-    const signIndex = vargaChart.grahas[body].signIndex;
     const g = chart.grahas[body];
+    const chalitHouse = chart.chalit.grahaChalitHouse[body];
+    const signIndex: RashiIndex = isChalit
+      ? (((lagnaSign + chalitHouse - 1) % 12) as RashiIndex)
+      : vargaChart.grahas[body].signIndex;
     const degInt = Math.floor(g.degreeInSign);
+
+    // P0 1.5 fix: in divisional charts (D-2..D-60), compute sign-only dignity in that varga!
+    const dignity =
+      isD1 || isChalit ? g.dignity : getVargaSignDignity(body, signIndex);
 
     const statusParts: string[] = [];
     if (layers.statuses) {
       if (g.isRetrograde && body !== 'Rahu' && body !== 'Ketu') statusParts.push('R');
-      if (g.isStationary) statusParts.push('S');
-      if (g.isCombust) statusParts.push('^');
-      if (g.dignity === 'exalted') statusParts.push('↑');
-      if (g.dignity === 'debilitated') statusParts.push('↓');
-      if (g.isVargottama) statusParts.push('▫');
+      if ((isD1 || isChalit) && g.isStationary) statusParts.push('S');
+      if ((isD1 || isChalit) && g.isCombust) statusParts.push('^');
+      if (dignity === 'exalted') statusParts.push('↑');
+      if (dignity === 'debilitated') statusParts.push('↓');
+      if ((isD1 || view === 'D9') && g.isVargottama) statusParts.push('▫');
     }
-    if (
-      layers.chalitShift &&
-      varga === 'D1' &&
-      chart.chalit.grahaChalitHouse[body] !== g.wholeSignHouse
-    ) {
+    if (layers.chalitShift && isD1 && chalitHouse !== g.wholeSignHouse) {
       statusParts.push('*');
     }
 
     const tone: CellItem['tone'] =
-      g.dignity === 'exalted' || g.dignity === 'own' || g.dignity === 'moolatrikona'
+      dignity === 'exalted' || dignity === 'own' || dignity === 'moolatrikona'
         ? 'benefic'
-        : g.dignity === 'debilitated' || g.isCombust
+        : dignity === 'debilitated' || ((isD1 || isChalit) && g.isCombust)
           ? 'malefic'
           : 'default';
 
@@ -187,35 +415,47 @@ function buildItemsBySign(
       key: body,
       body,
       label: formatGrahaShort(body, locale, terminology),
-      ...(varga === 'D1' ? { degText: `${String(degInt).padStart(2, '0')}°` } : {}),
+      ...(isD1 || isChalit ? { degText: `${String(degInt).padStart(2, '0')}°` } : {}),
       ...(statusParts.length > 0 ? { statusText: statusParts.join('') } : {}),
       tone,
     });
     map.set(signIndex, list);
   }
 
-  if (layers.upagrahas) {
-    if (vargaChart.gulikaSign !== undefined) {
-      const list = map.get(vargaChart.gulikaSign) ?? [];
+  if (layers.upagrahas && !isChalit) {
+    const gSign = vargaChart.gulikaSign;
+    const mSign = vargaChart.mandiSign;
+    if (gSign !== undefined && mSign !== undefined && gSign === mSign) {
+      const list = map.get(gSign) ?? [];
       list.push({
-        key: 'gulika',
-        label: locale === 'ru' ? 'Гк' : 'Gk',
+        key: 'gulika-mandi',
+        label: locale === 'ru' ? 'Гк/Мд' : 'Gk/Md',
         tone: 'upagraha',
       });
-      map.set(vargaChart.gulikaSign, list);
-    }
-    if (vargaChart.mandiSign !== undefined && vargaChart.mandiSign !== vargaChart.gulikaSign) {
-      const list = map.get(vargaChart.mandiSign) ?? [];
-      list.push({
-        key: 'mandi',
-        label: locale === 'ru' ? 'Мд' : 'Md',
-        tone: 'upagraha',
-      });
-      map.set(vargaChart.mandiSign, list);
+      map.set(gSign, list);
+    } else {
+      if (gSign !== undefined) {
+        const list = map.get(gSign) ?? [];
+        list.push({
+          key: 'gulika',
+          label: locale === 'ru' ? 'Гк' : 'Gk',
+          tone: 'upagraha',
+        });
+        map.set(gSign, list);
+      }
+      if (mSign !== undefined) {
+        const list = map.get(mSign) ?? [];
+        list.push({
+          key: 'mandi',
+          label: locale === 'ru' ? 'Мд' : 'Md',
+          tone: 'upagraha',
+        });
+        map.set(mSign, list);
+      }
     }
   }
 
-  return map;
+  return { itemsBySign: map, lagnaSign };
 }
 
 export function VedicChartSvg({
@@ -229,18 +469,37 @@ export function VedicChartSvg({
   onSelectGraha,
   compact = false,
 }: VedicChartSvgProps) {
-  const vargaChart = chart.vargas[varga];
-  const lagnaSign = vargaChart.lagnaSign;
-  const itemsBySign = buildItemsBySign(chart, varga, layers, locale, terminology);
-  const vargaMeta = SHODASHAVARGAS.find((v) => v.id === varga)!;
+  const clipId = useId();
+  const t = UI_TEXT[locale];
+  const isChalit = varga === 'CHALIT';
+  const vargaMeta = isChalit
+    ? {
+        id: 'Chalit',
+        ru: 'Бхава-чалит',
+        en: 'Bhava Chalit',
+        domainRu: t.chalitDomain,
+        domainEn: t.chalitDomain,
+      }
+    : SHODASHAVARGAS.find((v) => v.id === varga)!;
+
+  const { itemsBySign, lagnaSign } = buildItemsBySign(
+    chart,
+    varga,
+    layers,
+    locale,
+    terminology,
+  );
 
   // Compute aspected signs when a graha is selected
   const selectedSign: RashiIndex | null = selectedGraha
-    ? vargaChart.grahas[selectedGraha].signIndex
+    ? isChalit
+      ? (((lagnaSign + chart.chalit.grahaChalitHouse[selectedGraha] - 1) % 12) as RashiIndex)
+      : chart.vargas[varga].grahas[selectedGraha].signIndex
     : null;
   const aspectMap = new Map<RashiIndex, string>();
+  const ketuAspects = chart.config.ketuAspects !== false;
   if (selectedGraha && selectedSign !== null) {
-    for (const asp of getAspectOffsets(selectedGraha)) {
+    for (const asp of getAspectOffsets(selectedGraha, ketuAspects)) {
       const targetSign = ((selectedSign + asp.offset) % 12) as RashiIndex;
       aspectMap.set(targetSign, asp.label);
     }
@@ -254,100 +513,310 @@ export function VedicChartSvg({
     return 'var(--ink)';
   };
 
-  const renderItemsInBox = (
+  // Cycle or select planet when user taps anywhere inside a house/sign polygon
+  const handleCellClick = (items: readonly CellItem[], e: React.MouseEvent) => {
+    const grahas = items.filter((it): it is CellItem & { body: CelestialBody } => Boolean(it.body));
+    if (grahas.length === 0) {
+      onSelectGraha(null);
+      return;
+    }
+    e.stopPropagation();
+    const currIdx = selectedGraha
+      ? grahas.findIndex((g) => g.body === selectedGraha)
+      : -1;
+    const next = grahas[(currIdx + 1) % grahas.length]!;
+    onSelectGraha(next.body);
+  };
+
+  let anyCompressed = false;
+  const wantDeg = layers.degrees && (varga === 'D1' || isChalit);
+
+  const renderPositioned = (
     items: readonly CellItem[],
     cx: number,
     cy: number,
     boxW: number,
-    shape: 'diamond' | 'wide_tri' | 'tall_tri' | 'square',
+    shape: NorthHouseGeom['shape'] | 'square',
   ) => {
-    if (items.length === 0) return null;
-    const { cols, fontSize, lineHeight, showDeg } = computeCellLayout(
-      items.length,
+    const { positioned, compressed } = layoutItemsForShape(
+      items,
+      cx,
+      cy,
+      boxW,
       shape,
-      layers.degrees && varga === 'D1',
+      wantDeg,
       compact,
     );
-    const rows = Math.ceil(items.length / cols);
-    const colW = boxW / cols;
-    const startY = cy - ((rows - 1) * lineHeight) / 2 + fontSize * 0.35;
+    if (compressed) anyCompressed = true;
 
-    return items.map((item, idx) => {
-      const col = idx % cols;
-      const row = Math.floor(idx / cols);
-      const x = cx - boxW / 2 + colW * (col + 0.5);
-      const y = startY + row * lineHeight;
+    return positioned.map(({ item, x, y, fontSize, textAnchor, showDeg, hitW, hitH }) => {
       const isSelected = item.body !== undefined && item.body === selectedGraha;
-
       const textParts = [item.label];
       if (item.statusText) textParts.push(item.statusText);
       if (showDeg && item.degText) textParts.push(item.degText);
 
+      const hitX =
+        textAnchor === 'start'
+          ? x - 2
+          : textAnchor === 'end'
+            ? x - hitW + 2
+            : x - hitW / 2;
+
       return (
-        <text
+        <g
           key={item.key}
-          x={x}
-          y={y}
-          textAnchor="middle"
-          fontSize={fontSize}
-          fontWeight={isSelected ? 700 : 600}
-          fill={getItemColor(item, isSelected)}
-          style={{
-            cursor: item.body ? 'pointer' : 'default',
-            userSelect: 'none',
-            textDecoration: isSelected ? 'underline' : 'none',
-          }}
+          style={{ cursor: item.body ? 'pointer' : 'default' }}
           onClick={(e) => {
             if (!item.body) return;
             e.stopPropagation();
             onSelectGraha(item.body === selectedGraha ? null : item.body);
           }}
         >
-          {textParts.join(' ')}
-        </text>
+          {item.body && (
+            <rect
+              x={hitX}
+              y={y - hitH * 0.72}
+              width={hitW}
+              height={hitH}
+              fill="transparent"
+            />
+          )}
+          <text
+            x={x}
+            y={y}
+            textAnchor={textAnchor}
+            fontSize={fontSize}
+            fontWeight={isSelected ? 700 : 600}
+            fill={getItemColor(item, isSelected)}
+            style={{
+              userSelect: 'none',
+              textDecoration: isSelected ? 'underline' : 'none',
+            }}
+          >
+            {textParts.join(' ')}
+          </text>
+        </g>
       );
     });
   };
 
-  if (style === 'south') {
-    const cell = 96;
-    const pad = 8;
-    return (
+  const titleText = `${vargaMeta.id} · ${locale === 'ru' ? vargaMeta.ru : vargaMeta.en}`;
+  const lagnaFullText = `${t.lagna}: ${formatRashiName(lagnaSign, locale, terminology)}`;
+  const domainText = locale === 'ru' ? vargaMeta.domainRu : vargaMeta.domainEn;
+  const lagnaLines = wrapTwoLines(lagnaFullText, 24);
+  const domainLines = wrapTwoLines(domainText, 26);
+
+  const svgNode =
+    style === 'south' ? (
+      (() => {
+        const cell = 96;
+        const pad = 8;
+        return (
+          <svg
+            viewBox="0 0 400 400"
+            width="100%"
+            height="100%"
+            role="img"
+            aria-label={titleText}
+            onClick={() => onSelectGraha(null)}
+            style={{ display: 'block', fontVariantNumeric: 'tabular-nums' }}
+          >
+            <defs>
+              <clipPath id={clipId}>
+                <rect x={pad + cell + 6} y={pad + cell + 6} width={cell * 2 - 12} height={cell * 2 - 12} />
+              </clipPath>
+            </defs>
+
+            <rect
+              x={pad}
+              y={pad}
+              width={cell * 4}
+              height={cell * 4}
+              fill="var(--surface)"
+              stroke="var(--border-strong)"
+              strokeWidth={1.3}
+              vectorEffect="non-scaling-stroke"
+            />
+
+            {SOUTH_SIGNS.map(([signIndex, col, row]) => {
+              const x = pad + col * cell;
+              const y = pad + row * cell;
+              const isOwn = selectedSign === signIndex;
+              const aspectLabel = aspectMap.get(signIndex);
+              const isLagna = signIndex === lagnaSign;
+              const items = itemsBySign.get(signIndex) ?? [];
+
+              return (
+                <g key={signIndex} onClick={(e) => handleCellClick(items, e)}>
+                  <rect
+                    x={x}
+                    y={y}
+                    width={cell}
+                    height={cell}
+                    fill={
+                      isOwn
+                        ? 'var(--accent-soft)'
+                        : aspectLabel
+                          ? 'var(--drishti-fill)'
+                          : 'transparent'
+                    }
+                    stroke="var(--border-strong)"
+                    strokeWidth={1}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  {isLagna && (
+                    <>
+                      <line
+                        x1={x}
+                        y1={y + 18}
+                        x2={x + 18}
+                        y2={y}
+                        stroke="var(--accent)"
+                        strokeWidth={1.3}
+                        vectorEffect="non-scaling-stroke"
+                      />
+                      <line
+                        x1={x}
+                        y1={y + 23}
+                        x2={x + 23}
+                        y2={y}
+                        stroke="var(--accent)"
+                        strokeWidth={1}
+                        vectorEffect="non-scaling-stroke"
+                      />
+                      <text
+                        x={x + 23}
+                        y={y + 12}
+                        fontSize={8}
+                        fontWeight={700}
+                        fill="var(--accent)"
+                        style={{ userSelect: 'none' }}
+                      >
+                        {t.lagnaShort}
+                      </text>
+                    </>
+                  )}
+                  <text
+                    x={x + cell - 6}
+                    y={y + 13}
+                    textAnchor="end"
+                    fontSize={9}
+                    fill="var(--muted)"
+                    opacity={0.75}
+                    style={{ userSelect: 'none' }}
+                  >
+                    {signIndex + 1}
+                  </text>
+                  {aspectLabel && (
+                    <text
+                      x={x + 6}
+                      y={y + cell - 6}
+                      fontSize={8.5}
+                      fontWeight={700}
+                      fill="var(--drishti-stroke)"
+                      style={{ userSelect: 'none' }}
+                    >
+                      {aspectLabel}↗
+                    </text>
+                  )}
+                  {renderPositioned(items, x + cell / 2, y + cell / 2 + 5, cell - 10, 'square')}
+                </g>
+              );
+            })}
+
+            {/* Center 2x2 info box with strict clipPath & 2-line wrapping */}
+            <rect
+              x={pad + cell}
+              y={pad + cell}
+              width={cell * 2}
+              height={cell * 2}
+              fill="var(--bg)"
+              stroke="var(--border-strong)"
+              strokeWidth={1}
+              vectorEffect="non-scaling-stroke"
+            />
+            <g clipPath={`url(#${clipId})`} style={{ userSelect: 'none' }}>
+              <text
+                x={200}
+                y={158}
+                textAnchor="middle"
+                fontSize={titleText.length > 20 ? 12.5 : 14.5}
+                fontWeight={700}
+                fill="var(--ink)"
+              >
+                {titleText}
+              </text>
+              <text
+                x={200}
+                y={180}
+                textAnchor="middle"
+                fontSize={10.5}
+                fill="var(--ink-secondary)"
+              >
+                {lagnaLines.map((ln, idx) => (
+                  <tspan key={idx} x={200} dy={idx === 0 ? 0 : 13}>
+                    {ln}
+                  </tspan>
+                ))}
+              </text>
+              <text
+                x={200}
+                y={lagnaLines.length > 1 ? 215 : 206}
+                textAnchor="middle"
+                fontSize={9.6}
+                fill="var(--muted)"
+              >
+                {domainLines.map((ln, idx) => (
+                  <tspan key={idx} x={200} dy={idx === 0 ? 0 : 12}>
+                    {ln}
+                  </tspan>
+                ))}
+              </text>
+              <text
+                x={200}
+                y={254}
+                textAnchor="middle"
+                fontSize={9.2}
+                fill="var(--muted)"
+                opacity={0.85}
+              >
+                {chart.panchanga.tithi[locale]}
+              </text>
+            </g>
+          </svg>
+        );
+      })()
+    ) : (
       <svg
         viewBox="0 0 400 400"
         width="100%"
         height="100%"
         role="img"
-        aria-label={`${vargaMeta.id} ${vargaMeta.ru}`}
+        aria-label={titleText}
         onClick={() => onSelectGraha(null)}
         style={{ display: 'block', fontVariantNumeric: 'tabular-nums' }}
       >
         <rect
-          x={pad}
-          y={pad}
-          width={cell * 4}
-          height={cell * 4}
+          x={8}
+          y={8}
+          width={384}
+          height={384}
           fill="var(--surface)"
           stroke="var(--border-strong)"
           strokeWidth={1.3}
           vectorEffect="non-scaling-stroke"
         />
 
-        {SOUTH_SIGNS.map(([signIndex, col, row]) => {
-          const x = pad + col * cell;
-          const y = pad + row * cell;
+        {NORTH_HOUSES.map((h) => {
+          const signIndex = ((lagnaSign + h.house - 1) % 12) as RashiIndex;
           const isOwn = selectedSign === signIndex;
           const aspectLabel = aspectMap.get(signIndex);
-          const isLagna = signIndex === lagnaSign;
           const items = itemsBySign.get(signIndex) ?? [];
 
           return (
-            <g key={signIndex}>
-              <rect
-                x={x}
-                y={y}
-                width={cell}
-                height={cell}
+            <g key={h.house} onClick={(e) => handleCellClick(items, e)}>
+              <polygon
+                points={h.points}
                 fill={
                   isOwn
                     ? 'var(--accent-soft)'
@@ -357,184 +826,58 @@ export function VedicChartSvg({
                 }
                 stroke="var(--border-strong)"
                 strokeWidth={1}
+                strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
               />
-              {isLagna && (
-                <>
-                  <line
-                    x1={x}
-                    y1={y + 18}
-                    x2={x + 18}
-                    y2={y}
-                    stroke="var(--accent)"
-                    strokeWidth={1.3}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                  <line
-                    x1={x}
-                    y1={y + 23}
-                    x2={x + 23}
-                    y2={y}
-                    stroke="var(--accent)"
-                    strokeWidth={1}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </>
-              )}
+              {/* Muted sign number (1..12) tucked in inner corner */}
               <text
-                x={x + cell - 6}
-                y={y + 13}
-                textAnchor="end"
-                fontSize={9}
+                x={h.signX}
+                y={h.signY}
+                textAnchor="middle"
+                fontSize={9.5}
+                fontWeight={500}
                 fill="var(--muted)"
-                opacity={0.75}
+                opacity={0.78}
+                style={{ userSelect: 'none' }}
               >
                 {signIndex + 1}
               </text>
               {aspectLabel && (
                 <text
-                  x={x + 7}
-                  y={y + cell - 6}
-                  fontSize={8.5}
+                  x={h.badgeX}
+                  y={h.badgeY}
+                  textAnchor="middle"
+                  fontSize={8.4}
                   fontWeight={700}
                   fill="var(--drishti-stroke)"
+                  style={{ userSelect: 'none' }}
                 >
                   {aspectLabel}↗
                 </text>
               )}
-              {renderItemsInBox(items, x + cell / 2, y + cell / 2 + 4, cell - 10, 'square')}
+              {renderPositioned(items, h.cx, h.cy, h.boxW, h.shape)}
             </g>
           );
         })}
-
-        {/* Center 2x2 info box */}
-        <rect
-          x={pad + cell}
-          y={pad + cell}
-          width={cell * 2}
-          height={cell * 2}
-          fill="var(--bg)"
-          stroke="var(--border-strong)"
-          strokeWidth={1}
-          vectorEffect="non-scaling-stroke"
-        />
-        <text
-          x={200}
-          y={172}
-          textAnchor="middle"
-          fontSize={16}
-          fontWeight={700}
-          fill="var(--ink)"
-        >
-          {vargaMeta.id} · {locale === 'ru' ? vargaMeta.ru : vargaMeta.en}
-        </text>
-        <text
-          x={200}
-          y={194}
-          textAnchor="middle"
-          fontSize={11}
-          fill="var(--muted)"
-        >
-          {locale === 'ru' ? 'Лагна: ' : 'Lagna: '}
-          {formatRashiName(lagnaSign, locale, terminology)}
-        </text>
-        <text
-          x={200}
-          y={214}
-          textAnchor="middle"
-          fontSize={10}
-          fill="var(--muted)"
-        >
-          {locale === 'ru' ? vargaMeta.domainRu : vargaMeta.domainEn}
-        </text>
-        <text
-          x={200}
-          y={236}
-          textAnchor="middle"
-          fontSize={9.5}
-          fill="var(--muted)"
-          opacity={0.8}
-        >
-          {chart.panchanga.tithi[locale]}
-        </text>
       </svg>
     );
-  }
 
-  // North Indian Diamond Style
   return (
-    <svg
-      viewBox="0 0 400 400"
-      width="100%"
-      height="100%"
-      role="img"
-      aria-label={`${vargaMeta.id} ${vargaMeta.ru}`}
-      onClick={() => onSelectGraha(null)}
-      style={{ display: 'block', fontVariantNumeric: 'tabular-nums' }}
-    >
-      <rect
-        x={8}
-        y={8}
-        width={384}
-        height={384}
-        fill="var(--surface)"
-        stroke="var(--border-strong)"
-        strokeWidth={1.3}
-        vectorEffect="non-scaling-stroke"
-      />
-
-      {NORTH_HOUSES.map((h) => {
-        const signIndex = ((lagnaSign + h.house - 1) % 12) as RashiIndex;
-        const isOwn = selectedSign === signIndex;
-        const aspectLabel = aspectMap.get(signIndex);
-        const items = itemsBySign.get(signIndex) ?? [];
-
-        return (
-          <g key={h.house}>
-            <polygon
-              points={h.points}
-              fill={
-                isOwn
-                  ? 'var(--accent-soft)'
-                  : aspectLabel
-                    ? 'var(--drishti-fill)'
-                    : 'transparent'
-              }
-              stroke="var(--border-strong)"
-              strokeWidth={1}
-              strokeLinejoin="round"
-              vectorEffect="non-scaling-stroke"
-            />
-            {/* Muted sign number (1..12) tucked in inner corner */}
-            <text
-              x={h.signX}
-              y={h.signY}
-              textAnchor="middle"
-              fontSize={9.5}
-              fontWeight={500}
-              fill="var(--muted)"
-              opacity={0.78}
-              style={{ userSelect: 'none' }}
-            >
-              {signIndex + 1}
-            </text>
-            {aspectLabel && (
-              <text
-                x={h.badgeX}
-                y={h.badgeY}
-                textAnchor="middle"
-                fontSize={8.5}
-                fontWeight={700}
-                fill="var(--drishti-stroke)"
-                style={{ userSelect: 'none' }}
-              >
-                {aspectLabel}↗
-              </text>
-            )}
-            {renderItemsInBox(items, h.cx, h.cy, h.boxW, h.shape)}
-          </g>
-        );
-      })}
-    </svg>
+    <div style={{ width: '100%' }}>
+      {svgNode}
+      {anyCompressed && (
+        <div
+          className="no-print"
+          style={{
+            fontSize: 10.8,
+            color: 'var(--muted)',
+            textAlign: 'center',
+            marginTop: 4,
+          }}
+        >
+          {t.stelliumCompressedHint}
+        </div>
+      )}
+    </div>
   );
 }

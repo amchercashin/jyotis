@@ -1,23 +1,45 @@
 import { SwissEphemerisWasmProvider } from '@jyotish/ephemeris-swisseph-wasm';
+import wasmAssetUrl from '@jyotish/ephemeris-swisseph-wasm/wasm/swisseph.wasm?url';
 import {
+  calculateBasicChart,
   calculateFullChart,
+  type BasicChartResult,
   type CalculationConfig,
   type FullChartResult,
   type GeoCoordinates,
   type UtDateTime,
 } from '@jyotish/core';
 
-export type WorkerRequest = {
-  id: number;
-  type: 'calc_full';
-  ut: UtDateTime;
-  observer: GeoCoordinates;
-  config: CalculationConfig;
-};
+export type WorkerRequest =
+  | {
+      id: number;
+      type: 'calc_basic';
+      ut: UtDateTime;
+      observer: GeoCoordinates;
+      config: CalculationConfig;
+      utcOffsetMinutes: number;
+    }
+  | {
+      id: number;
+      type: 'calc_full';
+      ut: UtDateTime;
+      observer: GeoCoordinates;
+      config: CalculationConfig;
+      utcOffsetMinutes: number;
+    };
 
 export type WorkerResponse =
   | {
       id: number;
+      type: 'calc_basic';
+      ok: true;
+      version: string;
+      computeMs: number;
+      result: BasicChartResult;
+    }
+  | {
+      id: number;
+      type: 'calc_full';
       ok: true;
       version: string;
       computeMs: number;
@@ -37,11 +59,18 @@ function getProvider(): Promise<SwissEphemerisWasmProvider> {
       /\/$/,
       '',
     );
+    const resolvedWasmUrl = new URL(wasmAssetUrl, self.location.origin).href;
     const provider = new SwissEphemerisWasmProvider({
-      wasmUrl: `${base}/wasm/swisseph.wasm`,
+      wasmUrl: resolvedWasmUrl,
       epheBaseUrl: `${base}/ephe`,
     });
-    providerPromise = provider.init().then(() => provider);
+    providerPromise = provider
+      .init()
+      .then(() => provider)
+      .catch((err) => {
+        providerPromise = null; // Prevent permanent promise poisoning
+        throw err;
+      });
   }
   return providerPromise;
 }
@@ -51,27 +80,44 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   try {
     const provider = await getProvider();
     const t0 = performance.now();
-    const result = calculateFullChart(
-      provider,
-      req.ut,
-      req.observer,
-      req.config,
-    );
-    const computeMs = performance.now() - t0;
-    const response: WorkerResponse = {
-      id: req.id,
-      ok: true,
-      version: provider.version,
-      computeMs,
-      result,
-    };
-    self.postMessage(response);
+    if (req.type === 'calc_basic') {
+      const result = calculateBasicChart(
+        provider,
+        req.ut,
+        req.observer,
+        req.config,
+        req.utcOffsetMinutes,
+      );
+      self.postMessage({
+        id: req.id,
+        type: 'calc_basic',
+        ok: true,
+        version: provider.version,
+        computeMs: performance.now() - t0,
+        result,
+      } satisfies WorkerResponse);
+    } else {
+      const result = calculateFullChart(
+        provider,
+        req.ut,
+        req.observer,
+        req.config,
+        req.utcOffsetMinutes,
+      );
+      self.postMessage({
+        id: req.id,
+        type: 'calc_full',
+        ok: true,
+        version: provider.version,
+        computeMs: performance.now() - t0,
+        result,
+      } satisfies WorkerResponse);
+    }
   } catch (err) {
-    const response: WorkerResponse = {
+    self.postMessage({
       id: req.id,
       ok: false,
       error: err instanceof Error ? err.message : String(err),
-    };
-    self.postMessage(response);
+    } satisfies WorkerResponse);
   }
 };

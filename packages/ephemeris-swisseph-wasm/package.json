@@ -7,7 +7,8 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./wasm": "./wasm/swisseph.mjs"
+    "./wasm": "./wasm/swisseph.mjs",
+    "./wasm/swisseph.wasm": "./wasm/swisseph.wasm"
   },
   "dependencies": {
     "@jyotish/ephemeris-interface": "workspace:*"

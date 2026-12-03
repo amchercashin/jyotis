@@ -39,17 +39,17 @@ export const SHODASHAVARGAS: readonly VargaMeta[] = [
   { id: 'D3', division: 3, en: 'Drekkana', ru: 'Дреккана', sanskrit: 'Drekkāṇa', domainRu: 'Братья/сёстры, смелость, усилия', domainEn: 'Siblings, courage, initiative' },
   { id: 'D4', division: 4, en: 'Chaturthamsha', ru: 'Чатуртхамша', sanskrit: 'Caturthāṁśa', domainRu: 'Недвижимость, дом, удача', domainEn: 'Property, home, fortune' },
   { id: 'D7', division: 7, en: 'Saptamsha', ru: 'Саптамша', sanskrit: 'Saptāṁśa', domainRu: 'Дети и творческое продолжение', domainEn: 'Children & progeny' },
-  { id: 'D9', division: 9, en: 'Navamsha', ru: 'Навамша', sanskrit: 'Navāṁśa', domainRu: 'Брак, дхарма, внутренняя сила грах', domainEn: 'Marriage, dharma, inner strength' },
+  { id: 'D9', division: 9, en: 'Navamsha', ru: 'Навамша', sanskrit: 'Navāṁśa', domainRu: 'Брак, дхарма, внутренняя сила', domainEn: 'Marriage, dharma, inner strength' },
   { id: 'D10', division: 10, en: 'Dashamsha', ru: 'Дашамша', sanskrit: 'Daśāṁśa', domainRu: 'Карьера, статус, профессия', domainEn: 'Career, status, achievement' },
   { id: 'D12', division: 12, en: 'Dwadashamsha', ru: 'Двадашамша', sanskrit: 'Dvādaśāṁśa', domainRu: 'Родители и родовая линия', domainEn: 'Parents & ancestry' },
   { id: 'D16', division: 16, en: 'Shodashamsha', ru: 'Шодашамша', sanskrit: 'Ṣoḍaśāṁśa', domainRu: 'Транспорт, комфорт, счастье', domainEn: 'Vehicles, comforts, happiness' },
   { id: 'D20', division: 20, en: 'Vimshamsha', ru: 'Вимшамша', sanskrit: 'Viṁśāṁśa', domainRu: 'Духовная практика и упасана', domainEn: 'Spiritual practice & devotion' },
   { id: 'D24', division: 24, en: 'Chaturvimshamsha', ru: 'Сиддхамша', sanskrit: 'Caturviṁśāṁśa', domainRu: 'Образование, знания, учёность', domainEn: 'Education, learning, scholarship' },
   { id: 'D27', division: 27, en: 'Saptavimshamsha', ru: 'Бхамша', sanskrit: 'Saptaviṁśāṁśa', domainRu: 'Физическая сила и уязвимости', domainEn: 'Physical strength & vulnerabilities' },
-  { id: 'D30', division: 30, en: 'Trimshamsha', ru: 'Тримшамша', sanskrit: 'Triṁśāṁśa', domainRu: 'Испытания, скрытые слабости, злоключения', domainEn: 'Adversities, evils, hidden challenges' },
+  { id: 'D30', division: 30, en: 'Trimshamsha', ru: 'Тримшамша', sanskrit: 'Triṁśāṁśa', domainRu: 'Испытания и скрытые слабости', domainEn: 'Adversities & hidden challenges' },
   { id: 'D40', division: 40, en: 'Khavedamsha', ru: 'Кхаведамша', sanskrit: 'Khavedāṁśa', domainRu: 'Материнская линия, тонкая удача', domainEn: 'Maternal lineage, auspiciousness' },
   { id: 'D45', division: 45, en: 'Akshavedamsha', ru: 'Акшаведамша', sanskrit: 'Akṣavedāṁśa', domainRu: 'Отцовская линия, характер', domainEn: 'Paternal lineage, character' },
-  { id: 'D60', division: 60, en: 'Shashtiamsha', ru: 'Шаштиамша', sanskrit: 'Ṣaṣṭyāṁśa', domainRu: 'Прошлая карма, тончайшая ректификация', domainEn: 'Past karma, fine rectification' },
+  { id: 'D60', division: 60, en: 'Shashtiamsha', ru: 'Шаштиамша', sanskrit: 'Ṣaṣṭyāṁśa', domainRu: 'Прошлая карма, ректификация', domainEn: 'Past karma, fine rectification' },
 ] as const;
 
 const DEFAULT_VARGA_VARIANTS: VargaVariants = {
@@ -63,25 +63,26 @@ function mod12(n: number): RashiIndex {
   return (((n % 12) + 12) % 12) as RashiIndex;
 }
 
-// Kashinatha Hora mapping: [daySign (odd 1st half / even 2nd half), nightSign]
+/**
+ * Kashinatha Hora (P.V.R. Narasimha Rao / SJC): [dayStrongSign (divabali), nightStrongSign (ratribali)].
+ * Day-strong signs: Leo(4), Virgo(5), Libra(6), Scorpio(7), Aquarius(10), Pisces(11).
+ * Night-strong signs: Aries(0), Taurus(1), Gemini(2), Cancer(3), Sagittarius(8), Capricorn(9).
+ */
 const KASHINATHA_D2_BY_SIGN: readonly [RashiIndex, RashiIndex][] = [
-  [0, 7], // Aries -> Aries / Scorpio
-  [6, 1], // Taurus -> Libra / Taurus
-  [5, 2], // Gemini -> Virgo / Gemini
-  [4, 3], // Cancer -> Leo / Cancer
-  [4, 3], // Leo -> Leo / Cancer
-  [5, 2], // Virgo -> Virgo / Gemini
-  [6, 1], // Libra -> Libra / Taurus
-  [0, 7], // Scorpio -> Aries / Scorpio
-  [8, 11], // Sagittarius -> Sagittarius / Pisces
-  [10, 9], // Capricorn -> Aquarius / Capricorn
-  [10, 9], // Aquarius -> Aquarius / Capricorn
-  [8, 11], // Pisces -> Sagittarius / Pisces
+  [7, 0], // Aries -> Scorpio (day) / Aries (night)
+  [6, 1], // Taurus -> Libra (day) / Taurus (night)
+  [5, 2], // Gemini -> Virgo (day) / Gemini (night)
+  [4, 3], // Cancer -> Leo (day) / Cancer (night)
+  [4, 3], // Leo -> Leo (day) / Cancer (night)
+  [5, 2], // Virgo -> Virgo (day) / Gemini (night)
+  [6, 1], // Libra -> Libra (day) / Taurus (night)
+  [7, 0], // Scorpio -> Scorpio (day) / Aries (night)
+  [11, 8], // Sagittarius -> Pisces (day) / Sagittarius (night)
+  [10, 9], // Capricorn -> Aquarius (day) / Capricorn (night)
+  [10, 9], // Aquarius -> Aquarius (day) / Capricorn (night)
+  [11, 8], // Pisces -> Pisces (day) / Sagittarius (night)
 ];
 
-/**
- * Вычисляет знак (0..11) в заданной дробной карте (Шодашаварга) по сидерической долготе.
- */
 export function calcVargaSign(
   longitude: number,
   varga: VargaId,
@@ -104,6 +105,11 @@ export function calcVargaSign(
         return isOdd ? pair[part]! : pair[1 - part]!;
       }
       if (variants.D2 === 'somanatha') {
+        // Somanatha Hora: odd signs forward from Aries (0,1; 2,3; ...), even signs backward from Pisces (11,10; 9,8; ...)
+        const seq = Math.floor(sign / 2) * 2 + part;
+        return isOdd ? mod12(seq) : mod12(11 - seq);
+      }
+      if (variants.D2 === 'parivritti') {
         return mod12(sign * 2 + part);
       }
       // Classic Parashara (BPHS): Leo (4) & Cancer (3)
@@ -114,12 +120,13 @@ export function calcVargaSign(
     case 'D3': {
       const part = Math.min(2, Math.floor(deg / 10));
       if (variants.D3 === 'jagannatha') {
-        // Starts from the movable sign of the same element (0, 9, 6, 3)
-        const start = sign % 3 === 0 ? sign : sign % 3 === 1 ? mod12(sign + 8) : mod12(sign + 4);
+        const start =
+          sign % 3 === 0 ? sign : sign % 3 === 1 ? mod12(sign + 8) : mod12(sign + 4);
         return mod12(start + part * 4);
       }
       if (variants.D3 === 'somanatha') {
-        const seq = sign * 3 + part;
+        // Somanatha Drekkana: odd signs forward from Aries (0,1,2; 3,4,5; ...), even signs backward from Pisces (11,10,9; 8,7,6; ...)
+        const seq = Math.floor(sign / 2) * 3 + part;
         return isOdd ? mod12(seq) : mod12(11 - seq);
       }
       // Classic Parashara: 1st / 5th / 9th from sign
@@ -153,26 +160,26 @@ export function calcVargaSign(
 
     case 'D16': {
       const part = Math.min(15, Math.floor((deg * 16) / 30));
-      const start = (sign % 3) * 4; // Movable->Aries(0), Fixed->Leo(4), Dual->Sag(8)
+      const start = (sign % 3) * 4;
       return mod12(start + part);
     }
 
     case 'D20': {
       const part = Math.min(19, Math.floor(deg / 1.5));
-      const starts = [0, 8, 4] as const; // Movable->Aries, Fixed->Sag, Dual->Leo
+      const starts = [0, 8, 4] as const;
       return mod12(starts[sign % 3]! + part);
     }
 
     case 'D24': {
       const part = Math.min(23, Math.floor(deg / 1.25));
-      if (isOdd) return mod12(4 + part); // Leo forward
-      if (variants.D24 === 'even_reverse') return mod12(3 - part); // Cancer reverse
-      return mod12(3 + part); // Cancer forward (standard BPHS)
+      if (isOdd) return mod12(4 + part);
+      if (variants.D24 === 'even_reverse') return mod12(3 - part);
+      return mod12(3 + part);
     }
 
     case 'D27': {
       const part = Math.min(26, Math.floor((deg * 27) / 30));
-      const start = (sign % 4) * 3; // Fire->0, Earth->3, Air->6, Water->9
+      const start = (sign % 4) * 3;
       return mod12(start + part);
     }
 
@@ -181,19 +188,18 @@ export function calcVargaSign(
         const part = Math.min(29, Math.floor(deg));
         return mod12(sign * 30 + part);
       }
-      // Classic Parashara unequal Trimshamsha
       if (isOdd) {
-        if (deg < 5) return 0; // Aries (Mars)
-        if (deg < 10) return 10; // Aquarius (Saturn)
-        if (deg < 18) return 8; // Sagittarius (Jupiter)
-        if (deg < 25) return 2; // Gemini (Mercury)
-        return 6; // Libra (Venus)
+        if (deg < 5) return 0;
+        if (deg < 10) return 10;
+        if (deg < 18) return 8;
+        if (deg < 25) return 2;
+        return 6;
       }
-      if (deg < 5) return 1; // Taurus (Venus)
-      if (deg < 12) return 5; // Virgo (Mercury)
-      if (deg < 20) return 11; // Pisces (Jupiter)
-      if (deg < 25) return 9; // Capricorn (Saturn)
-      return 7; // Scorpio (Mars)
+      if (deg < 5) return 1;
+      if (deg < 12) return 5;
+      if (deg < 20) return 11;
+      if (deg < 25) return 9;
+      return 7;
     }
 
     case 'D40': {
@@ -243,22 +249,22 @@ export function buildVargaChart(
     grahas[body] = { signIndex, house };
   }
 
-  const chart: VargaChart = {
+  const gulikaSign =
+    upagrahas?.gulikaLon !== undefined && upagrahas.gulikaLon !== null
+      ? calcVargaSign(upagrahas.gulikaLon, varga, variants)
+      : undefined;
+  const mandiSign =
+    upagrahas?.mandiLon !== undefined && upagrahas.mandiLon !== null
+      ? calcVargaSign(upagrahas.mandiLon, varga, variants)
+      : undefined;
+
+  return {
     id: varga,
     lagnaSign,
     grahas,
+    ...(gulikaSign !== undefined ? { gulikaSign } : {}),
+    ...(mandiSign !== undefined ? { mandiSign } : {}),
   };
-
-  if (upagrahas?.gulikaLon !== undefined && upagrahas.gulikaLon !== null) {
-    return {
-      ...chart,
-      gulikaSign: calcVargaSign(upagrahas.gulikaLon, varga, variants),
-      ...(upagrahas.mandiLon !== undefined && upagrahas.mandiLon !== null
-        ? { mandiSign: calcVargaSign(upagrahas.mandiLon, varga, variants) }
-        : {}),
-    };
-  }
-  return chart;
 }
 
 export function buildAllShodashavargas(

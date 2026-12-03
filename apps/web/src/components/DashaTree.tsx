@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   expandVimshottariSubPeriods,
+  findActiveVimshottariChain,
   type DashaPeriod,
   type VimshottariSummary,
 } from '@jyotish/core';
@@ -14,6 +15,7 @@ import {
 interface DashaTreeProps {
   vimshottari: VimshottariSummary;
   birthJdUt: number;
+  moonLongitude: number;
   nowJdUt: number;
   locale: Locale;
   terminology: TerminologyStyle;
@@ -27,6 +29,7 @@ const LEVEL_NAMES = {
 function DashaNode({
   period,
   birthJdUt,
+  utcOffsetMinutes,
   nowJdUt,
   locale,
   terminology,
@@ -34,6 +37,7 @@ function DashaNode({
 }: {
   period: DashaPeriod;
   birthJdUt: number;
+  utcOffsetMinutes: number;
   nowJdUt: number;
   locale: Locale;
   terminology: TerminologyStyle;
@@ -43,7 +47,9 @@ function DashaNode({
   const [expanded, setExpanded] = useState(defaultExpanded);
   const canExpand = period.level < 5;
   const children =
-    expanded && canExpand ? expandVimshottariSubPeriods(period, birthJdUt) : [];
+    expanded && canExpand
+      ? expandVimshottariSubPeriods(period, birthJdUt, utcOffsetMinutes)
+      : [];
 
   return (
     <div>
@@ -51,22 +57,20 @@ function DashaNode({
         className={`dasha-row tabular ${isNow ? 'active-now' : ''}`}
         onClick={() => canExpand && setExpanded((e) => !e)}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+        <div className="dasha-title">
           {canExpand ? (
             expanded ? (
-              <ChevronDown size={14} />
+              <ChevronDown size={14} style={{ flexShrink: 0 }} />
             ) : (
-              <ChevronRight size={14} />
+              <ChevronRight size={14} style={{ flexShrink: 0 }} />
             )
           ) : (
-            <span style={{ width: 14, display: 'inline-block' }} />
+            <span style={{ width: 14, display: 'inline-block', flexShrink: 0 }} />
           )}
           <span>{formatGrahaName(period.lord, locale, terminology)}</span>
-          <span style={{ fontSize: 11, color: 'var(--muted)' }}>
-            {LEVEL_NAMES[locale][period.level]}
-          </span>
+          <span className="dasha-level">{LEVEL_NAMES[locale][period.level]}</span>
         </div>
-        <span style={{ fontSize: 12, color: 'var(--ink-secondary)' }}>
+        <span className="dasha-dates">
           {period.startDate} — {period.endDate}
         </span>
       </div>
@@ -77,6 +81,7 @@ function DashaNode({
               key={`${ch.level}-${ch.lord}-${ch.rawStartJd}`}
               period={ch}
               birthJdUt={birthJdUt}
+              utcOffsetMinutes={utcOffsetMinutes}
               nowJdUt={nowJdUt}
               locale={locale}
               terminology={terminology}
@@ -94,6 +99,7 @@ function DashaNode({
 export function DashaTree({
   vimshottari,
   birthJdUt,
+  moonLongitude,
   nowJdUt,
   locale,
   terminology,
@@ -101,8 +107,45 @@ export function DashaTree({
   const balYears = Math.floor(vimshottari.balanceYears);
   const balMonths = Math.floor((vimshottari.balanceYears - balYears) * 12);
 
+  const activeChain = useMemo(
+    () =>
+      findActiveVimshottariChain(
+        birthJdUt,
+        moonLongitude,
+        nowJdUt,
+        vimshottari.yearLength,
+        3,
+        vimshottari.utcOffsetMinutes,
+      ),
+    [
+      birthJdUt,
+      moonLongitude,
+      nowJdUt,
+      vimshottari.yearLength,
+      vimshottari.utcOffsetMinutes,
+    ],
+  );
+
   return (
     <div>
+      {activeChain.length > 0 && (
+        <div
+          className="explain-card tabular"
+          style={{ marginTop: 0, marginBottom: 10, display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}
+        >
+          <strong>{locale === 'ru' ? 'Сейчас:' : 'Active now:'}</strong>
+          <span>
+            {activeChain
+              .map((p) => formatGrahaName(p.lord, locale, terminology))
+              .join(' → ')}
+          </span>
+          <span style={{ color: 'var(--muted)', fontSize: 11.5 }}>
+            ({activeChain[activeChain.length - 1]!.startDate} —{' '}
+            {activeChain[activeChain.length - 1]!.endDate})
+          </span>
+        </div>
+      )}
+
       <div
         style={{
           fontSize: 12,
@@ -126,9 +169,13 @@ export function DashaTree({
           </strong>
         </span>
         <span>
-          {locale === 'ru'
-            ? `Год = ${vimshottari.daysPerYear} дн. · Нажмите на строку для раскрытия до 5 уровня`
-            : `Year = ${vimshottari.daysPerYear}d · Click any period to expand up to level 5`}
+          {vimshottari.yearLength === 'solar_360_deg'
+            ? locale === 'ru'
+              ? '360° солнечн. год · Нажмите для раскрытия (5 ур.)'
+              : '360° solar year · Click to expand (5 levels)'
+            : locale === 'ru'
+              ? `Год = ${vimshottari.daysPerYear} дн. · Нажмите для раскрытия (5 ур.)`
+              : `Year = ${vimshottari.daysPerYear}d · Click to expand (5 levels)`}
         </span>
       </div>
 
@@ -137,6 +184,7 @@ export function DashaTree({
           key={`${md.lord}-${md.rawStartJd}`}
           period={md}
           birthJdUt={birthJdUt}
+          utcOffsetMinutes={vimshottari.utcOffsetMinutes}
           nowJdUt={nowJdUt}
           locale={locale}
           terminology={terminology}

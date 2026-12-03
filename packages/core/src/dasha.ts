@@ -1,5 +1,10 @@
-import type { CelestialBody, DashaYearLength } from '@jyotish/ephemeris-interface';
-import { getNakshatraPosition } from './zodiac.ts';
+import type {
+  CalculationConfig,
+  CelestialBody,
+  DashaYearLength,
+  EphemerisProvider,
+} from '@jyotish/ephemeris-interface';
+import { getNakshatraPosition, normalizeLongitude } from './zodiac.ts';
 
 export const VIMSHOTTARI_ORDER: readonly CelestialBody[] = [
   'Ketu',
@@ -36,17 +41,22 @@ export function getDashaDaysPerYear(yearLength: DashaYearLength): number {
     case 'savana_360_days':
       return 360.0;
     case 'solar_360_deg':
-      // Mean tropical/sidereal solar year approximation (360° Sun transit)
       return 365.25636;
   }
 }
 
 /**
- * Чистая математическая конвертация JD (UT) -> ISO-дата/время YYYY-MM-DD (без DOM/Date-сдвигов).
+ * Конвертирует JD (UT) в локальную дату и время (YYYY-MM-DD и YYYY-MM-DD HH:MM) с учётом utcOffsetMinutes.
  */
-export function jdUtToIsoDate(jdUt: number): string {
-  const z = Math.floor(jdUt + 0.5);
-  const f = jdUt + 0.5 - z;
+export function jdUtToLocalDateTime(
+  jdUt: number,
+  utcOffsetMinutes = 0,
+): { date: string; dateTime: string } {
+  const localJd = jdUt + utcOffsetMinutes / 1440;
+  // Round to nearest minute so 23:59:59.8 doesn't display as 23:60
+  const roundedJd = Math.round((localJd + 0.5) * 1440) / 1440 - 0.5;
+  const z = Math.floor(roundedJd + 0.5);
+  const f = roundedJd + 0.5 - z;
   let a = z;
   if (z >= 2299161) {
     const alpha = Math.floor((z - 1867216.25) / 36524.25);
@@ -62,7 +72,44 @@ export function jdUtToIsoDate(jdUt: number): string {
   const month = e < 14 ? e - 1 : e - 13;
   const year = month > 2 ? c - 4716 : c - 4715;
 
-  return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const totalMin = Math.round(f * 1440) % 1440;
+  const hh = Math.floor(totalMin / 60);
+  const mm = totalMin % 60;
+
+  const date = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const dateTime = `${date} ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+  return { date, dateTime };
+}
+
+export function jdUtToIsoDate(jdUt: number, utcOffsetMinutes = 0): string {
+  return jdUtToLocalDateTime(jdUt, utcOffsetMinutes).date;
+}
+
+/**
+ * Точный расчёт даты через N солнечных (360° сидерического Солнца, Саурамана) лет от birthJdUt.
+ * Решает SunLon(t) == SunLon(birth) + 360 * deltaYears методом Ньютона (сходимость < 1 сек за 4 итерации).
+ */
+function solveSolar360Jd(
+  provider: EphemerisProvider,
+  config: CalculationConfig,
+  birthJdUt: number,
+  birthSunLon: number,
+  deltaSolarYears: number,
+): number {
+  const meanYear = 365.256363;
+  let jd = birthJdUt + deltaSolarYears * meanYear;
+  const targetLon = normalizeLongitude(birthSunLon + deltaSolarYears * 360);
+
+  for (let iter = 0; iter < 5; iter++) {
+    const sun = provider.calcPlanet(jd, 'Sun', config);
+    let diff = targetLon - sun.longitude;
+    if (diff > 180) diff -= 360;
+    if (diff < -180) diff += 360;
+    if (Math.abs(diff) < 1e-6) break;
+    const speed = sun.speedLon > 0.5 ? sun.speedLon : 0.9856;
+    jd += diff / speed;
+  }
+  return jd;
 }
 
 export type DashaLevel = 1 | 2 | 3 | 4 | 5;
@@ -70,13 +117,14 @@ export type DashaLevel = 1 | 2 | 3 | 4 | 5;
 export interface DashaPeriod {
   readonly level: DashaLevel;
   readonly lord: CelestialBody;
-  /** Фактическое начало периода (обрезано по дате рождения, если период шёл при рождении) */
   readonly startJd: number;
-  /** Необрезанное математическое начало периода (нужно для точного деления подпериодов) */
   readonly rawStartJd: number;
   readonly endJd: number;
+  /** Форматированная дата (для уровней 1–3 YYYY-MM-DD, для уровней 4–5 YYYY-MM-DD HH:MM) */
   readonly startDate: string;
   readonly endDate: string;
+  readonly startDateTime: string;
+  readonly endDateTime: string;
   readonly durationDays: number;
 }
 
@@ -85,6 +133,8 @@ export interface VimshottariSummary {
   readonly balanceFraction: number;
   readonly balanceYears: number;
   readonly daysPerYear: number;
+  readonly yearLength: DashaYearLength;
+  readonly utcOffsetMinutes: number;
   readonly mahadashas: readonly DashaPeriod[];
 }
 
@@ -94,27 +144,32 @@ function buildPeriod(
   rawStartJd: number,
   endJd: number,
   clipMinJd: number,
+  utcOffsetMinutes: number,
 ): DashaPeriod {
   const startJd = Math.max(rawStartJd, clipMinJd);
+  const s = jdUtToLocalDateTime(startJd, utcOffsetMinutes);
+  const e = jdUtToLocalDateTime(endJd, utcOffsetMinutes);
+  const includeTime = level >= 4;
   return {
     level,
     lord,
     startJd,
     rawStartJd,
     endJd,
-    startDate: jdUtToIsoDate(startJd),
-    endDate: jdUtToIsoDate(endJd),
+    startDate: includeTime ? s.dateTime : s.date,
+    endDate: includeTime ? e.dateTime : e.date,
+    startDateTime: s.dateTime,
+    endDateTime: e.dateTime,
     durationDays: endJd - startJd,
   };
 }
 
-/**
- * Рассчитывает список Махадаш (120-летний цикл от рождения) по положению Луны (или иной точки).
- */
 export function calculateVimshottariMahadashas(
   birthJdUt: number,
   referenceLon: number,
   yearLength: DashaYearLength = 'tropical_365_2425',
+  utcOffsetMinutes = 0,
+  solarContext?: { provider: EphemerisProvider; config: CalculationConfig; birthSunLon: number },
 ): VimshottariSummary {
   const daysPerYear = getDashaDaysPerYear(yearLength);
   const nak = getNakshatraPosition(referenceLon);
@@ -127,14 +182,29 @@ export function calculateVimshottariMahadashas(
   const startIdx = VIMSHOTTARI_ORDER.indexOf(birthLord);
   const mahadashas: DashaPeriod[] = [];
 
-  let cursor = birthJdUt - elapsedYears * daysPerYear;
-  // Generate full 9 Mahadashas (plus 10th wrapping period to cover full 120 years from birth)
+  const useExactSolar = yearLength === 'solar_360_deg' && solarContext !== undefined;
+  const yearsOffsetToJd = (deltaYears: number): number =>
+    useExactSolar
+      ? solveSolar360Jd(
+          solarContext.provider,
+          solarContext.config,
+          birthJdUt,
+          solarContext.birthSunLon,
+          deltaYears,
+        )
+      : birthJdUt + deltaYears * daysPerYear;
+
+  let yearCursor = -elapsedYears;
+  let jdCursor = yearsOffsetToJd(yearCursor);
+
   for (let i = 0; i < 10; i++) {
     const lord = VIMSHOTTARI_ORDER[(startIdx + i) % 9]!;
-    const durationDays = VIMSHOTTARI_YEARS[lord] * daysPerYear;
-    const endJd = cursor + durationDays;
-    mahadashas.push(buildPeriod(1, lord, cursor, endJd, birthJdUt));
-    cursor = endJd;
+    yearCursor += VIMSHOTTARI_YEARS[lord];
+    const endJd = yearsOffsetToJd(yearCursor);
+    mahadashas.push(
+      buildPeriod(1, lord, jdCursor, endJd, birthJdUt, utcOffsetMinutes),
+    );
+    jdCursor = endJd;
   }
 
   return {
@@ -142,17 +212,16 @@ export function calculateVimshottariMahadashas(
     balanceFraction,
     balanceYears,
     daysPerYear,
+    yearLength,
+    utcOffsetMinutes,
     mahadashas,
   };
 }
 
-/**
- * Разворачивает дочерние подпериоды для любого периода уровня 1..4 (до 5-го уровня Прана-даши).
- * Корректно сохраняет пропорции необрезанного родительского периода и отсекает всё до рождения.
- */
 export function expandVimshottariSubPeriods(
   parent: DashaPeriod,
   birthJdUt: number,
+  utcOffsetMinutes = 0,
 ): DashaPeriod[] {
   if (parent.level >= 5) return [];
   const nextLevel = (parent.level + 1) as DashaLevel;
@@ -163,38 +232,48 @@ export function expandVimshottariSubPeriods(
   let cursor = parent.rawStartJd;
   for (let i = 0; i < 9; i++) {
     const lord = VIMSHOTTARI_ORDER[(startIdx + i) % 9]!;
-    const childDuration = (rawDuration * VIMSHOTTARI_YEARS[lord]) / VIMSHOTTARI_TOTAL_YEARS;
+    const childDuration =
+      (rawDuration * VIMSHOTTARI_YEARS[lord]) / VIMSHOTTARI_TOTAL_YEARS;
     const endJd = cursor + childDuration;
     if (endJd > birthJdUt + 1e-9) {
-      children.push(buildPeriod(nextLevel, lord, cursor, endJd, birthJdUt));
+      children.push(
+        buildPeriod(nextLevel, lord, cursor, endJd, birthJdUt, utcOffsetMinutes),
+      );
     }
     cursor = endJd;
   }
   return children;
 }
 
-/**
- * Находит точную цепочку активных периодов Вимшоттари (до заданной глубины 1..5) на целевую JD.
- */
 export function findActiveVimshottariChain(
   birthJdUt: number,
   referenceLon: number,
   targetJdUt: number,
   yearLength: DashaYearLength = 'tropical_365_2425',
   depth: DashaLevel = 5,
+  utcOffsetMinutes = 0,
 ): DashaPeriod[] {
-  const summary = calculateVimshottariMahadashas(birthJdUt, referenceLon, yearLength);
-  const chain: DashaPeriod[] = [];
+  if (targetJdUt < birthJdUt - 1e-9) return [];
 
+  const summary = calculateVimshottariMahadashas(
+    birthJdUt,
+    referenceLon,
+    yearLength,
+    utcOffsetMinutes,
+  );
+  const lastEnd = summary.mahadashas[summary.mahadashas.length - 1]?.endJd ?? birthJdUt;
+  if (targetJdUt >= lastEnd) return [];
+
+  const chain: DashaPeriod[] = [];
   let currentList: readonly DashaPeriod[] = summary.mahadashas;
   for (let level = 1; level <= depth; level++) {
-    const found =
-      currentList.find((p) => targetJdUt >= p.startJd && targetJdUt < p.endJd) ??
-      currentList[currentList.length - 1];
+    const found = currentList.find(
+      (p) => targetJdUt >= p.startJd - 1e-9 && targetJdUt < p.endJd,
+    );
     if (!found) break;
     chain.push(found);
     if (level < depth) {
-      currentList = expandVimshottariSubPeriods(found, birthJdUt);
+      currentList = expandVimshottariSubPeriods(found, birthJdUt, utcOffsetMinutes);
     }
   }
   return chain;

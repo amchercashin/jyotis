@@ -225,6 +225,56 @@ export function getBaseDignity(body: CelestialBody, longitude: number): BaseDign
   }
 }
 
+/**
+ * Достоинство грахи в дробной карте (D-2…D-60) исключительно по знаку самой варги
+ * (без градусной Мулатриконы и без переноса достоинства из D-1).
+ */
+export function getVargaSignDignity(
+  body: CelestialBody,
+  sign: RashiIndex,
+): 'exalted' | 'own' | 'debilitated' | 'neutral' {
+  switch (body) {
+    case 'Sun':
+      if (sign === 0) return 'exalted';
+      if (sign === 6) return 'debilitated';
+      if (sign === 4) return 'own';
+      return 'neutral';
+    case 'Moon':
+      if (sign === 1) return 'exalted';
+      if (sign === 7) return 'debilitated';
+      if (sign === 3) return 'own';
+      return 'neutral';
+    case 'Mars':
+      if (sign === 9) return 'exalted';
+      if (sign === 3) return 'debilitated';
+      if (sign === 0 || sign === 7) return 'own';
+      return 'neutral';
+    case 'Mercury':
+      if (sign === 5) return 'exalted';
+      if (sign === 11) return 'debilitated';
+      if (sign === 2) return 'own';
+      return 'neutral';
+    case 'Jupiter':
+      if (sign === 3) return 'exalted';
+      if (sign === 9) return 'debilitated';
+      if (sign === 8 || sign === 11) return 'own';
+      return 'neutral';
+    case 'Venus':
+      if (sign === 11) return 'exalted';
+      if (sign === 5) return 'debilitated';
+      if (sign === 1 || sign === 6) return 'own';
+      return 'neutral';
+    case 'Saturn':
+      if (sign === 6) return 'exalted';
+      if (sign === 0) return 'debilitated';
+      if (sign === 9 || sign === 10) return 'own';
+      return 'neutral';
+    case 'Rahu':
+    case 'Ketu':
+      return 'neutral';
+  }
+}
+
 export type SevenGraha =
   | 'Sun'
   | 'Moon'

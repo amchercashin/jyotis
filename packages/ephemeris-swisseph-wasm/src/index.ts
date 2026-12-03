@@ -3,6 +3,7 @@ import type {
   CalculationConfig,
   CelestialBody,
   EphemerisProvider,
+  EphemerisSource,
   GeoCoordinates,
   HousesResult,
   PlanetPosition,
@@ -136,15 +137,10 @@ interface SweEmscriptenModule {
 }
 
 export interface SwissEphemerisWasmOptions {
-  /** Custom URL/path to swisseph.wasm (useful in browser/Vite workers). */
   wasmUrl?: string;
-  /** Pre-loaded .se1 / seleapsec.txt binary buffers to mount into /ephe. */
   ephemerisFiles?: Record<string, Uint8Array>;
-  /** Async loader for .se1 files in browser environments (e.g. fetch from /ephe/<name>). */
   loadEphemerisFile?: (filename: string) => Promise<Uint8Array>;
-  /** Base URL for browser fetch if loadEphemerisFile is not provided. */
   epheBaseUrl?: string;
-  /** Filesystem directory containing .se1 files in Node.js (defaults to package ephe/ dir). */
   nodeEpheDir?: string;
 }
 
@@ -156,7 +152,6 @@ function normalizeDeg(deg: number): number {
 function resolveCalendarFlag(dt: UtDateTime): number {
   if (dt.calendar === 'julian') return SE_JUL_CAL;
   if (dt.calendar === 'gregorian') return SE_GREG_CAL;
-  // Standard Gregorian reform cutoff: 1582-10-15
   if (
     dt.year < 1582 ||
     (dt.year === 1582 && (dt.month < 10 || (dt.month === 10 && dt.day < 15)))
@@ -173,10 +168,10 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
 
   private mod: SweEmscriptenModule | null = null;
   private initialized = false;
+  private initPromise: Promise<void> | null = null;
   private currentSidMode: number | null = null;
   private readonly options: SwissEphemerisWasmOptions;
 
-  // Reusable WASM heap scratch buffers (single-threaded, zero GC churn)
   private xxPtr = 0;
   private serrPtr = 0;
   private cuspsPtr = 0;
@@ -188,9 +183,37 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
     this.options = options;
   }
 
-  async init(): Promise<void> {
-    if (this.initialized) return;
+  init(): Promise<void> {
+    if (this.initialized) return Promise.resolve();
+    if (this.initPromise) return this.initPromise;
 
+    this.initPromise = this.doInit().catch((err) => {
+      this.cleanupBuffers();
+      this.mod = null;
+      this.initialized = false;
+      this.initPromise = null;
+      throw err;
+    });
+    return this.initPromise;
+  }
+
+  private cleanupBuffers(): void {
+    if (!this.mod) return;
+    if (this.xxPtr) this.mod._free(this.xxPtr);
+    if (this.serrPtr) this.mod._free(this.serrPtr);
+    if (this.cuspsPtr) this.mod._free(this.cuspsPtr);
+    if (this.ascmcPtr) this.mod._free(this.ascmcPtr);
+    if (this.tretPtr) this.mod._free(this.tretPtr);
+    if (this.xazPtr) this.mod._free(this.xazPtr);
+    this.xxPtr = 0;
+    this.serrPtr = 0;
+    this.cuspsPtr = 0;
+    this.ascmcPtr = 0;
+    this.tretPtr = 0;
+    this.xazPtr = 0;
+  }
+
+  private async doInit(): Promise<void> {
     const factoryModule = await import('../wasm/swisseph.mjs');
     const createModule = factoryModule.default as (
       opts?: Record<string, unknown>,
@@ -203,7 +226,6 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
     const mod = await createModule(locateFile ? { locateFile } : {});
     this.mod = mod;
 
-    // Allocate scratch buffers
     this.xxPtr = mod._malloc(6 * 8);
     this.serrPtr = mod._malloc(256);
     this.cuspsPtr = mod._malloc(13 * 8);
@@ -211,14 +233,12 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
     this.tretPtr = mod._malloc(8);
     this.xazPtr = mod._malloc(3 * 8);
 
-    // Mount /ephe and load .se1 files into Emscripten MEMFS
     if (!mod.FS.analyzePath('/ephe').exists) {
       mod.FS.mkdir('/ephe');
     }
 
     await this.mountEphemerisFiles(mod);
 
-    // Set ephe path in Swiss Ephemeris
     const pathStr = '/ephe';
     const pathLen = mod.lengthBytesUTF8(pathStr) + 1;
     const pathPtr = mod._malloc(pathLen);
@@ -229,7 +249,6 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       mod._free(pathPtr);
     }
 
-    // Read Swiss Ephemeris version string
     mod._jyotish_swe_version(this.serrPtr);
     this.version = mod.UTF8ToString(this.serrPtr);
     this.initialized = true;
@@ -275,7 +294,6 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       return;
     }
 
-    // Node.js fallback: read bundled .se1 files from package ephe/ directory
     const isNode =
       typeof process !== 'undefined' &&
       typeof process.versions === 'object' &&
@@ -350,6 +368,7 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
         speedLat: -rahu.speedLat,
         isRetrograde: rahu.isRetrograde,
         isStationary: rahu.isStationary,
+        ephemerisSource: rahu.ephemerisSource,
       };
     }
 
@@ -421,6 +440,8 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
     const isStationary =
       stationaryThreshold !== undefined &&
       Math.abs(speedLon) <= stationaryThreshold;
+    const ephemerisSource: EphemerisSource =
+      (retFlag & SEFLG_SWIEPH) !== 0 ? 'swieph' : 'moshier';
 
     return {
       body,
@@ -431,6 +452,7 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       speedLat,
       isRetrograde: speedLon < 0,
       isStationary,
+      ephemerisSource,
     };
   }
 
@@ -444,10 +466,10 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
 
     const hsysChar =
       config.houseSystem === 'sripati'
-        ? 'O' // Porphyry midpoints (Sripati Bhava Madhyas)
+        ? 'O'
         : config.houseSystem === 'equal_mid'
-          ? 'V' // Vehlow equal (Asc in middle)
-          : 'W'; // Whole Sign
+          ? 'V'
+          : 'W';
 
     const iflag = SEFLG_SIDEREAL;
     const ret = mod._jyotish_swe_houses_ex(
@@ -467,7 +489,6 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
     const cuspsBase = this.cuspsPtr >> 3;
     const ascmcBase = this.ascmcPtr >> 3;
 
-    // cusps[1..12] in Swiss Ephemeris are 1-indexed
     const cusps = [
       normalizeDeg(mod.HEAPF64[cuspsBase + 1]!),
       normalizeDeg(mod.HEAPF64[cuspsBase + 2]!),
@@ -492,6 +513,51 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
     };
   }
 
+  private rawRiseSet(
+    mod: SweEmscriptenModule,
+    jdUtSearchStart: number,
+    lon: number,
+    lat: number,
+    alt: number,
+    rsmiModifier: number,
+  ): { riseCode: number; sunriseVal: number; setCode: number; sunsetVal: number } {
+    const atpress = 1013.25;
+    const attemp = 15.0;
+
+    const riseCode = mod._jyotish_swe_rise_trans(
+      jdUtSearchStart,
+      SE_SUN,
+      SEFLG_SWIEPH,
+      SE_CALC_RISE | rsmiModifier,
+      lon,
+      lat,
+      alt,
+      atpress,
+      attemp,
+      this.tretPtr,
+      this.serrPtr,
+    );
+    const sunriseVal = mod.HEAPF64[this.tretPtr >> 3]!;
+
+    const setSearchStart = riseCode === 0 ? sunriseVal : jdUtSearchStart;
+    const setCode = mod._jyotish_swe_rise_trans(
+      setSearchStart,
+      SE_SUN,
+      SEFLG_SWIEPH,
+      SE_CALC_SET | rsmiModifier,
+      lon,
+      lat,
+      alt,
+      atpress,
+      attemp,
+      this.tretPtr,
+      this.serrPtr,
+    );
+    const sunsetVal = mod.HEAPF64[this.tretPtr >> 3]!;
+
+    return { riseCode, sunriseVal, setCode, sunsetVal };
+  }
+
   calcSunRiseSet(
     jdUtSearchStart: number,
     observer: GeoCoordinates,
@@ -507,44 +573,19 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
     }
 
     const alt = observer.elevationMeters ?? 0;
-    const atpress = 1013.25;
-    const attemp = 15.0;
-
-    const riseCode = mod._jyotish_swe_rise_trans(
+    const primary = this.rawRiseSet(
+      mod,
       jdUtSearchStart,
-      SE_SUN,
-      SEFLG_SWIEPH,
-      SE_CALC_RISE | rsmiModifier,
       observer.longitude,
       observer.latitude,
       alt,
-      atpress,
-      attemp,
-      this.tretPtr,
-      this.serrPtr,
+      rsmiModifier,
     );
-    const sunriseVal = mod.HEAPF64[this.tretPtr >> 3]!;
 
-    const setSearchStart = riseCode === 0 ? sunriseVal : jdUtSearchStart;
-    const setCode = mod._jyotish_swe_rise_trans(
-      setSearchStart,
-      SE_SUN,
-      SEFLG_SWIEPH,
-      SE_CALC_SET | rsmiModifier,
-      observer.longitude,
-      observer.latitude,
-      alt,
-      atpress,
-      attemp,
-      this.tretPtr,
-      this.serrPtr,
-    );
-    const sunsetVal = mod.HEAPF64[this.tretPtr >> 3]!;
-
-    if (riseCode === 0 && setCode === 0) {
+    if (primary.riseCode === 0 && primary.setCode === 0) {
       return {
-        sunriseJdUt: sunriseVal,
-        sunsetJdUt: sunsetVal,
+        sunriseJdUt: primary.sunriseVal,
+        sunsetJdUt: primary.sunsetVal,
         polarCondition: 'normal',
         usedFallback: false,
       };
@@ -568,8 +609,8 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
         observer.longitude,
         observer.latitude,
         alt,
-        atpress,
-        attemp,
+        1013.25,
+        15.0,
         mod.HEAPF64[base]!,
         mod.HEAPF64[base + 1]!,
         mod.HEAPF64[base + 2]!,
@@ -579,36 +620,62 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       polarCondition = apparentAlt >= 0 ? 'polar_day' : 'polar_night';
     }
 
+    if (config.polarFallback === 'nearest_latitude') {
+      const sign = observer.latitude >= 0 ? 1 : -1;
+      for (let absLat = Math.floor(Math.abs(observer.latitude) * 2) / 2 - 0.5; absLat >= 60; absLat -= 0.5) {
+        const res = this.rawRiseSet(
+          mod,
+          jdUtSearchStart,
+          observer.longitude,
+          sign * absLat,
+          alt,
+          rsmiModifier,
+        );
+        if (res.riseCode === 0 && res.setCode === 0) {
+          return {
+            sunriseJdUt: res.sunriseVal,
+            sunsetJdUt: res.sunsetVal,
+            polarCondition,
+            usedFallback: true,
+          };
+        }
+      }
+    }
+
     if (config.polarFallback === 'lmt_6am') {
-      // Approximate 06:00 and 18:00 Local Mean Time
-      const lmtMidnightJd = Math.floor(jdUtSearchStart + 0.5) - 0.5 - observer.longitude / 360;
+      // First LMT 06:00 strictly >= jdUtSearchStart (fixes Eastern Hemisphere -1 day shift!)
+      const solarDay = Math.floor(
+        jdUtSearchStart + observer.longitude / 360 + 0.5 + 1e-7,
+      );
+      let sunriseJdUt = solarDay - 0.5 - observer.longitude / 360 + 0.25;
+      if (sunriseJdUt < jdUtSearchStart - 1e-7) {
+        sunriseJdUt += 1.0;
+      }
       return {
-        sunriseJdUt: lmtMidnightJd + 0.25,
-        sunsetJdUt: lmtMidnightJd + 0.75,
+        sunriseJdUt,
+        sunsetJdUt: sunriseJdUt + 0.5,
         polarCondition,
         usedFallback: true,
       };
     }
 
     return {
-      sunriseJdUt: riseCode === 0 ? sunriseVal : null,
-      sunsetJdUt: setCode === 0 ? sunsetVal : null,
+      sunriseJdUt: primary.riseCode === 0 ? primary.sunriseVal : null,
+      sunsetJdUt: primary.setCode === 0 ? primary.sunsetVal : null,
       polarCondition,
       usedFallback: false,
     };
   }
 
   dispose(): void {
-    if (!this.mod || !this.initialized) return;
-    this.mod._jyotish_swe_close();
-    this.mod._free(this.xxPtr);
-    this.mod._free(this.serrPtr);
-    this.mod._free(this.cuspsPtr);
-    this.mod._free(this.ascmcPtr);
-    this.mod._free(this.tretPtr);
-    this.mod._free(this.xazPtr);
+    if (!this.mod) return;
+    if (this.initialized) {
+      this.mod._jyotish_swe_close();
+    }
+    this.cleanupBuffers();
     this.mod = null;
     this.initialized = false;
+    this.initPromise = null;
     this.currentSidMode = null;
   }
 }

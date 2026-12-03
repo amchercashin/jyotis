@@ -4,6 +4,7 @@ import {
   type GeoCoordinates,
 } from '@jyotish/ephemeris-interface';
 import { RASHIS } from './zodiac.ts';
+import { findActiveVimshottariChain } from './dasha.ts';
 import type { FullChartResult } from './chart.ts';
 
 export const STORAGE_SCHEMA_VERSION = 1;
@@ -12,14 +13,12 @@ export interface SavedChartRecord {
   readonly id: string;
   readonly schemaVersion: number;
   readonly name: string;
-  /** Локальная дата и время без смещения: "1986-07-14T14:25:00" */
   readonly localDateTime: string;
   readonly calendar: CalendarSystem;
   readonly locationName: string;
   readonly countryCode?: string;
   readonly coordinates: GeoCoordinates;
   readonly ianaTimezone: string;
-  /** Смещение от UTC в минутах (например, Москва летом 1986 = +240) */
   readonly utcOffsetMinutes: number;
   readonly isManualOffset: boolean;
   readonly historicalNote?: string;
@@ -28,74 +27,103 @@ export interface SavedChartRecord {
   readonly presetId: string;
   readonly createdAt: string;
   readonly updatedAt: string;
+  readonly deletedAt?: string;
 }
 
 export interface ParsedJhdData {
   readonly name: string;
-  readonly localDateTime: string; // YYYY-MM-DDTHH:MM:SS
+  readonly localDateTime: string;
   readonly utcOffsetMinutes: number;
   readonly coordinates: GeoCoordinates;
   readonly locationName: string;
   readonly countryName: string;
 }
 
-/**
- * Конвертирует формат JHora ±DD.MMSS (градусы/часы + минуты/секунды в десятичной записи) в обычное десятичное число.
- * Пример: -37.3700 -> -37.616666..., 14.2530 -> 14.425
- */
 export function parseJhdSexagesimal(raw: string): number {
   const trimmed = raw.trim();
+  if (!/^[+-]?\d+(?:\.\d+)?$/.test(trimmed)) {
+    throw new Error(`Invalid JHD sexagesimal value: "${raw}"`);
+  }
   const sign = trimmed.startsWith('-') ? -1 : 1;
   const unsigned = trimmed.replace(/^[+-]/, '');
   const [intPart = '0', fracPart = ''] = unsigned.split('.');
   const padded = fracPart.padEnd(6, '0');
-  const d = parseInt(intPart, 10) || 0;
-  const m = parseInt(padded.slice(0, 2), 10) || 0;
-  const s = parseInt(padded.slice(2, 4), 10) || 0;
-  const sub = parseInt(padded.slice(4, 6), 10) || 0;
+  const d = parseInt(intPart, 10);
+  const m = parseInt(padded.slice(0, 2), 10);
+  const s = parseInt(padded.slice(2, 4), 10);
+  const sub = parseInt(padded.slice(4, 6), 10);
   return sign * (d + m / 60 + (s + sub / 100) / 3600);
 }
 
 export function formatJhdSexagesimal(value: number): string {
   const sign = value < 0 ? '-' : '';
-  const abs = Math.abs(value);
-  const d = Math.floor(abs);
-  const mFloat = (abs - d) * 60;
-  const m = Math.floor(mFloat);
-  const s = Math.round((mFloat - m) * 60);
-  if (s === 60) {
-    return `${sign}${d}.${String(m + 1).padStart(2, '0')}00`;
-  }
+  const totalSec = Math.round(Math.abs(value) * 3600);
+  const d = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
   return `${sign}${d}.${String(m).padStart(2, '0')}${String(s).padStart(2, '0')}`;
 }
 
-/**
- * Парсер файлов .jhd (Jagannatha Hora).
- * Учитывает инвертированные знаки часового пояса и долготы в JHora (Восток = минус!).
- */
+function addOneGregorianDay(
+  year: number,
+  month: number,
+  day: number,
+): [number, number, number] {
+  const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const daysInMonth = [31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  let y = year;
+  let m = month;
+  let d = day + 1;
+  if (d > daysInMonth[m - 1]!) {
+    d = 1;
+    m += 1;
+    if (m > 12) {
+      m = 1;
+      y += 1;
+    }
+  }
+  return [y, m, d];
+}
+
 export function parseJhdFile(content: string, fallbackName = 'JHora Chart'): ParsedJhdData {
   const lines = content.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
   if (lines.length < 7) {
     throw new Error('Invalid .jhd file: expected at least 7 lines');
   }
 
-  const month = parseInt(lines[0]!.trim(), 10);
-  const day = parseInt(lines[1]!.trim(), 10);
-  const year = parseInt(lines[2]!.trim(), 10);
-  const timeHours = parseJhdSexagesimal(lines[3]!);
+  let month = parseInt(lines[0]!.trim(), 10);
+  let day = parseInt(lines[1]!.trim(), 10);
+  let year = parseInt(lines[2]!.trim(), 10);
+  if (
+    !Number.isInteger(month) || month < 1 || month > 12 ||
+    !Number.isInteger(day) || day < 1 || day > 31 ||
+    !Number.isInteger(year) || year < 1 || year > 9999
+  ) {
+    throw new Error(`Invalid .jhd date: ${lines[2]}-${lines[0]}-${lines[1]}`);
+  }
 
-  // JHora stores East offsets as NEGATIVE (e.g. -5.3000 for UTC+5:30)
+  const timeHours = parseJhdSexagesimal(lines[3]!);
   const jhoraTzHours = parseJhdSexagesimal(lines[4]!);
   const utcOffsetMinutes = Math.round(-jhoraTzHours * 60);
+  if (utcOffsetMinutes < -840 || utcOffsetMinutes > 840) {
+    throw new Error(`Invalid .jhd timezone offset: ${utcOffsetMinutes} min`);
+  }
 
-  // JHora stores East longitude as NEGATIVE (e.g. -37.3700 for 37°37'E)
   const jhoraLon = parseJhdSexagesimal(lines[5]!);
   const longitude = -jhoraLon;
   const latitude = parseJhdSexagesimal(lines[6]!);
+  if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+    throw new Error(`Invalid .jhd coordinates: lat=${latitude}, lon=${longitude}`);
+  }
   const elevationMeters = lines[7] ? parseFloat(lines[7].trim()) || 0 : 0;
 
-  const totalSec = Math.round(timeHours * 3600);
-  const hh = Math.floor(totalSec / 3600) % 24;
+  let totalSec = Math.round(timeHours * 3600);
+  if (totalSec < 0) totalSec = 0;
+  if (totalSec >= 86400) {
+    [year, month, day] = addOneGregorianDay(year, month, day);
+    totalSec -= 86400;
+  }
+  const hh = Math.floor(totalSec / 3600);
   const mm = Math.floor((totalSec % 3600) / 60);
   const ss = totalSec % 60;
 
@@ -103,6 +131,7 @@ export function parseJhdFile(content: string, fallbackName = 'JHora Chart'): Par
     `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}T` +
     `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
 
+  // Handle both JHora v7 (12-13 lines) and v8 (14+ lines) city/country layout
   const locationName = (lines[12] ?? '').trim();
   const countryName = (lines[13] ?? '').trim();
 
@@ -116,9 +145,6 @@ export function parseJhdFile(content: string, fallbackName = 'JHora Chart'): Par
   };
 }
 
-/**
- * Экспорт карты в формат .jhd, совместимый с Jagannatha Hora.
- */
 export function serializeToJhd(data: {
   localDateTime: string;
   utcOffsetMinutes: number;
@@ -135,7 +161,6 @@ export function serializeToJhd(data: {
     (parseInt(minStr, 10) || 0) / 60 +
     (parseInt(sStr, 10) || 0) / 3600;
 
-  // Invert signs for JHora convention (East = negative)
   const jhoraTz = formatJhdSexagesimal(-data.utcOffsetMinutes / 60);
   const jhoraLon = formatJhdSexagesimal(-data.coordinates.longitude);
   const jhoraLat = formatJhdSexagesimal(data.coordinates.latitude);
@@ -161,7 +186,7 @@ export function serializeToJhd(data: {
   ].join('\r\n');
 }
 
-// Pure ES2023 Base64url (zero DOM/Node Buffer dependencies!)
+// Pure ES2023 Base64url (zero DOM/Node Buffer dependencies)
 const B64_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
 function utf8ToBytes(str: string): Uint8Array {
@@ -238,6 +263,7 @@ function decodeBase64Url(str: string): Uint8Array {
     const c1 = B64_CHARS.indexOf(clean[i + 1]!);
     const c2 = i + 2 < clean.length ? B64_CHARS.indexOf(clean[i + 2]!) : -1;
     const c3 = i + 3 < clean.length ? B64_CHARS.indexOf(clean[i + 3]!) : -1;
+    if (c0 < 0 || c1 < 0) throw new Error('Invalid base64url');
     out.push((c0 << 2) | (c1 >> 4));
     if (c2 >= 0) out.push(((c1 & 15) << 4) | (c2 >> 2));
     if (c3 >= 0) out.push(((c2 & 3) << 6) | c3);
@@ -247,15 +273,17 @@ function decodeBase64Url(str: string): Uint8Array {
 
 export interface SharedChartPayload {
   v: 1;
-  n: string; // name
-  dt: string; // localDateTime
-  tz: number; // utcOffsetMinutes
-  ia: string; // ianaTimezone
+  n: string;
+  dt: string;
+  tz: number;
+  ia: string;
   lat: number;
   lon: number;
   loc: string;
-  p: string; // presetId
+  p: string;
 }
+
+const ISO_DT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/;
 
 export function encodeChartToHash(
   record: Pick<
@@ -264,15 +292,17 @@ export function encodeChartToHash(
   >,
   anonymize = false,
 ): string {
+  // In anonymized mode, round coordinates to 0.1° (~11 km, preserves Lagna within ~2' while protecting exact hospital/address)
+  const precision = anonymize ? 1 : 4;
   const payload: SharedChartPayload = {
     v: 1,
     n: anonymize ? 'Натив' : record.name,
     dt: record.localDateTime,
     tz: record.utcOffsetMinutes,
-    ia: record.ianaTimezone,
-    lat: Number(record.coordinates.latitude.toFixed(4)),
-    lon: Number(record.coordinates.longitude.toFixed(4)),
-    loc: anonymize ? record.ianaTimezone : record.locationName,
+    ia: anonymize ? 'UTC' : record.ianaTimezone,
+    lat: Number(record.coordinates.latitude.toFixed(precision)),
+    lon: Number(record.coordinates.longitude.toFixed(precision)),
+    loc: anonymize ? 'Обезличено' : record.locationName,
     p: record.presetId,
   };
   return `chart=${encodeBase64Url(utf8ToBytes(JSON.stringify(payload)))}`;
@@ -283,17 +313,44 @@ export function decodeChartFromHash(hash: string): SharedChartPayload | null {
   const match = clean.match(/(?:^|&)chart=([A-Za-z0-9_-]+)/);
   if (!match?.[1]) return null;
   try {
-    const parsed = JSON.parse(bytesToUtf8(decodeBase64Url(match[1]))) as SharedChartPayload;
-    if (parsed.v !== 1 || !parsed.dt || typeof parsed.lat !== 'number') return null;
-    return parsed;
+    const p = JSON.parse(bytesToUtf8(decodeBase64Url(match[1]))) as Partial<SharedChartPayload>;
+    if (
+      p.v !== 1 ||
+      typeof p.n !== 'string' ||
+      typeof p.dt !== 'string' ||
+      !ISO_DT_RE.test(p.dt) ||
+      typeof p.lat !== 'number' || !Number.isFinite(p.lat) || p.lat < -90 || p.lat > 90 ||
+      typeof p.lon !== 'number' || !Number.isFinite(p.lon) || p.lon < -180 || p.lon > 180 ||
+      typeof p.tz !== 'number' || !Number.isFinite(p.tz) || p.tz < -840 || p.tz > 840 ||
+      typeof p.ia !== 'string' ||
+      typeof p.loc !== 'string' ||
+      typeof p.p !== 'string'
+    ) {
+      return null;
+    }
+    return p as SharedChartPayload;
   } catch {
     return null;
   }
 }
 
-/**
- * ChartContextSerializer: собирает выверенный паспорт карты для копирования в буфер и вопроса внешнему ИИ.
- */
+const DIGNITY_LABEL = {
+  ru: {
+    exalted: 'Экзальтация',
+    moolatrikona: 'Мулатрикона',
+    own: 'Свой знак',
+    debilitated: 'Падение',
+    neutral: '',
+  },
+  en: {
+    exalted: 'Exalted',
+    moolatrikona: 'Moolatrikona',
+    own: 'Own Sign',
+    debilitated: 'Debilitated',
+    neutral: '',
+  },
+} as const;
+
 export function serializeChartForAi(
   chart: FullChartResult,
   meta: {
@@ -301,70 +358,126 @@ export function serializeChartForAi(
     localDateTime: string;
     locationName: string;
     utcOffsetMinutes: number;
+    locale?: 'ru' | 'en';
+    nowJdUt?: number;
     anonymize?: boolean;
     questionTemplate?: string;
   },
 ): string {
-  const displayName = meta.anonymize ? 'Натив (обезличено)' : meta.name;
-  const displayPlace = meta.anonymize
-    ? `UTC${meta.utcOffsetMinutes >= 0 ? '+' : ''}${(meta.utcOffsetMinutes / 60).toFixed(2)}`
-    : meta.locationName;
+  const lang = meta.locale ?? 'ru';
+  const ru = lang === 'ru';
+  const displayName = meta.anonymize
+    ? ru ? 'Натив (обезличено)' : 'Native (Anonymized)'
+    : meta.name;
+  const offSign = meta.utcOffsetMinutes >= 0 ? '+' : '-';
+  const offAbs = Math.abs(meta.utcOffsetMinutes);
+  const offStr = `UTC${offSign}${String(Math.floor(offAbs / 60)).padStart(2, '0')}:${String(offAbs % 60).padStart(2, '0')}`;
+  const displayPlace = meta.anonymize ? offStr : `${meta.locationName} (${offStr})`;
 
   const fmtDeg = (d: number) => {
-    const deg = Math.floor(d);
-    const min = Math.floor((d - deg) * 60);
+    const totalMin = Math.round(d * 60);
+    const deg = Math.floor(totalMin / 60);
+    const min = totalMin % 60;
     return `${String(deg).padStart(2, '0')}°${String(min).padStart(2, '0')}'`;
   };
 
+  const rName = (idx: number) => (ru ? RASHIS[idx]!.ru : RASHIS[idx]!.en);
+
   const lines: string[] = [
-    `# Паспорт карты Джйотиш (точные расчёты Swiss Ephemeris)`,
-    `- **Карта:** ${displayName}`,
-    `- **Дата/время (локал):** ${meta.localDateTime} (${displayPlace})`,
-    `- **Настройки:** пресет \`${chart.config.presetId}\`, аянамша \`${chart.config.ayanamsha}\` (${fmtDeg(chart.ayanamshaDeg)}), узлы \`${chart.config.nodeType}\`, год даш \`${chart.config.dashaYearLength}\``,
-    `- **Лагна (D-1):** ${RASHIS[chart.lagna.signIndex]!.ru} ${fmtDeg(chart.lagna.degreeInSign)} (${chart.lagna.nakshatra.ru} п.${chart.lagna.pada})`,
-    `- **Навамша-лагна (D-9):** ${RASHIS[chart.vargas.D9.lagnaSign]!.ru} | **Дашамша-лагна (D-10):** ${RASHIS[chart.vargas.D10.lagnaSign]!.ru}`,
-    `- **Панчанга:** ${chart.panchanga.tithi.ru}, ${chart.panchanga.vara.ru} (${chart.panchanga.vara.sanskrit}), ${chart.panchanga.nakshatra.info.ru} п.${chart.panchanga.nakshatra.pada}, йога ${chart.panchanga.yoga.ru}, карана ${chart.panchanga.karana.ru}`,
-    `- **Функционально для Лагны:** Йогакарака: ${chart.functionalNature.yogakarakas.join(', ') || 'нет'} | Мараки: ${chart.functionalNature.marakas.join(', ')} | Бадхакеша (${chart.functionalNature.badhakaHouse}-й дом): ${chart.functionalNature.badhakesha}`,
-    ``,
-    `## Положения грах (D-1 / Бхава-чалит / D-9 / D-10)`,
-    `| Граха | Знак D-1 | Градусы | Дом | Чалит | D-9 | D-10 | Накшатра (пада) | Статусы |`,
-    `| --- | --- | --- | --- | --- | --- | --- | --- | --- |`,
+    ru
+      ? `# Паспорт карты Джйотиш (точные расчёты Swiss Ephemeris)`
+      : `# Jyotish Chart Passport (Verified Swiss Ephemeris Calculations)`,
+    `- **${ru ? 'Карта' : 'Chart'}:** ${displayName}`,
+    `- **${ru ? 'Дата/время' : 'Date/Time'}:** ${meta.localDateTime} · ${displayPlace}`,
+    `- **${ru ? 'Настройки' : 'Settings'}:** preset \`${chart.config.presetId}\`, ayanamsha \`${chart.config.ayanamsha}\` (${fmtDeg(chart.ayanamshaDeg)}), nodes \`${chart.config.nodeType}\`, dasha year \`${chart.config.dashaYearLength}\``,
+    `- **${ru ? 'Лагна (D-1)' : 'Lagna (D-1)'}:** ${rName(chart.lagna.signIndex)} ${fmtDeg(chart.lagna.degreeInSign)} (${chart.lagna.nakshatra[lang]} p.${chart.lagna.pada})`,
+    `- **D-9 Lagna:** ${rName(chart.vargas.D9.lagnaSign)} | **D-10 Lagna:** ${rName(chart.vargas.D10.lagnaSign)}`,
+    `- **${ru ? 'Панчанга' : 'Panchanga'}:** ${chart.panchanga.tithi[lang]}, ${chart.panchanga.vara[lang]} (${chart.panchanga.vara.sanskrit}), ${chart.panchanga.nakshatra.info[lang]} p.${chart.panchanga.nakshatra.pada}, ${chart.panchanga.yoga[lang]}, ${chart.panchanga.karana[lang]}`,
+    `- **${ru ? 'Функционально' : 'Functional'}:** Yogakaraka: ${chart.functionalNature.yogakarakas.join(', ') || (ru ? 'нет' : 'none')} | Marakas: ${chart.functionalNature.marakas.join(', ')} | Badhakesha (H${chart.functionalNature.badhakaHouse}): ${chart.functionalNature.badhakesha}`,
   ];
+
+  if (chart.panchanga.gulika || chart.panchanga.mandi) {
+    const parts: string[] = [];
+    if (chart.panchanga.gulika) {
+      parts.push(`Gulika: ${rName(chart.panchanga.gulika.signIndex)} ${fmtDeg(chart.panchanga.gulika.degreeInSign)}`);
+    }
+    if (chart.panchanga.mandi) {
+      parts.push(`Mandi: ${rName(chart.panchanga.mandi.signIndex)} ${fmtDeg(chart.panchanga.mandi.degreeInSign)}`);
+    }
+    lines.push(`- **${ru ? 'Упаграхи' : 'Upagrahas'}:** ${parts.join(' | ')}`);
+  }
+
+  if (chart.planetaryWars.length > 0) {
+    lines.push(
+      `- **${ru ? 'Граха-юддха (планетная война)' : 'Graha Yuddha (Planetary War)'}:** ${chart.planetaryWars
+        .map((w) => `${w.winner} > ${w.loser} (Δ${w.separationDeg.toFixed(2)}°)`)
+        .join('; ')}`,
+    );
+  }
+
+  lines.push(
+    '',
+    ru ? `## Положения грах (D-1 / Чалит / D-9 / D-10)` : `## Graha Placements (D-1 / Chalit / D-9 / D-10)`,
+    ru
+      ? `| Граха | Знак D-1 | Град. | Дом | Чалит | D-9 | D-10 | Накшатра | Статусы |`
+      : `| Graha | D-1 Sign | Deg | H | Ch | D-9 | D-10 | Nakshatra | Status |`,
+    `| --- | --- | --- | --- | --- | --- | --- | --- | --- |`,
+  );
 
   for (const body of ALL_GRAHAS) {
     const g = chart.grahas[body];
     const chalitH = chart.chalit.grahaChalitHouse[body];
-    const d9Sign = RASHIS[chart.vargas.D9.grahas[body].signIndex]!.ru;
-    const d10Sign = RASHIS[chart.vargas.D10.grahas[body].signIndex]!.ru;
+    const d9Sign = rName(chart.vargas.D9.grahas[body].signIndex);
+    const d10Sign = rName(chart.vargas.D10.grahas[body].signIndex);
     const flags = [
-      g.isRetrograde ? 'R' : '',
+      g.isRetrograde && body !== 'Rahu' && body !== 'Ketu' ? 'R' : '',
       g.isStationary ? 'S' : '',
-      g.isCombust ? 'Сожж.' : '',
-      g.isGandanta ? 'Ганданта' : '',
-      g.isVargottama ? 'Варготтама' : '',
-      g.dignity !== 'neutral' ? g.dignity : '',
+      g.isCombust ? (ru ? 'Сожж.' : 'Combust') : '',
+      g.isGandanta ? (ru ? 'Ганданта' : 'Gandanta') : '',
+      g.isVargottama ? (ru ? 'Варготтама' : 'Vargottama') : '',
+      DIGNITY_LABEL[lang][g.dignity],
     ]
       .filter(Boolean)
       .join(', ');
     lines.push(
-      `| ${body} | ${RASHIS[g.signIndex]!.ru} | ${fmtDeg(g.degreeInSign)} | ${g.wholeSignHouse} | ${chalitH}${chalitH !== g.wholeSignHouse ? '*' : ''} | ${d9Sign} | ${d10Sign} | ${g.nakshatra.ru} (${g.pada}) | ${flags || '—'} |`,
+      `| ${body} | ${rName(g.signIndex)} | ${fmtDeg(g.degreeInSign)} | ${g.wholeSignHouse} | ${chalitH}${chalitH !== g.wholeSignHouse ? '*' : ''} | ${d9Sign} | ${d10Sign} | ${g.nakshatra[lang]} (${g.pada}) | ${flags || '—'} |`,
     );
   }
 
-  lines.push('', '## Вимшоттари-даша (Махадаши)');
+  if (meta.nowJdUt !== undefined) {
+    const active = findActiveVimshottariChain(
+      chart.jdUt,
+      chart.grahas.Moon.longitude,
+      meta.nowJdUt,
+      chart.config.dashaYearLength,
+      3,
+      chart.utcOffsetMinutes,
+    );
+    if (active.length > 0) {
+      lines.push(
+        '',
+        ru ? '## Текущие активные периоды Вимшоттари' : '## Active Vimshottari Periods (Now)',
+        ...active.map(
+          (p) =>
+            `- **L${p.level} ${p.lord}:** ${p.startDate} — ${p.endDate}`,
+        ),
+      );
+    }
+  }
+
+  lines.push('', ru ? '## Вимшоттари-даша (Махадаши)' : '## Vimshottari Mahadashas');
   for (const md of chart.vimshottari.mahadashas) {
     lines.push(`- **${md.lord}:** ${md.startDate} — ${md.endDate}`);
   }
 
-  if (meta.questionTemplate) {
-    lines.push('', '## Запрос', meta.questionTemplate);
-  } else {
-    lines.push(
-      '',
-      '## Запрос',
-      'Опирайся строго на приведённые выше расчётные положения (не пересчитывай карту самостоятельно) и указывай ссылки на классические трактаты джйотиш (БПХШ, Пхаладипика, Саравали) там, где приводишь правила.',
-    );
-  }
+  lines.push(
+    '',
+    ru ? '## Запрос' : '## Question',
+    meta.questionTemplate ??
+      (ru
+        ? 'Опирайся строго на приведённые выше расчётные положения (не пересчитывай карту самостоятельно) и указывай ссылки на классические трактаты джйотиш (БПХШ, Пхаладипика, Саравали) там, где приводишь правила.'
+        : 'Rely strictly on the verified positions above (do not recalculate the chart) and cite classical Jyotish treatises (BPHS, Phaladeepika, Saravali) whenever referencing rules.'),
+  );
 
   return lines.join('\n');
 }

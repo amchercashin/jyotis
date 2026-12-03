@@ -5,8 +5,8 @@ export interface IndexedCityRow {
   id: number;
   nameRu: string;
   nameEn: string;
-  nameRuLower: string;
-  nameEnLower: string;
+  aliases: string[];
+  tokens: string[];
   country: string;
   latitude: number;
   longitude: number;
@@ -29,6 +29,11 @@ class JyotishDatabase extends Dexie {
     this.version(1).stores({
       charts: 'id, name, updatedAt, *tags',
       cities: 'id, nameRuLower, nameEnLower, population',
+      meta: 'key',
+    });
+    this.version(2).stores({
+      charts: 'id, name, updatedAt, deletedAt, *tags',
+      cities: 'id, *tokens, population',
       meta: 'key',
     });
   }
@@ -76,55 +81,158 @@ const DEMO_CHARTS: readonly SavedChartRecord[] = [
   },
 ];
 
-export async function ensureSeedCharts(): Promise<SavedChartRecord[]> {
-  const existing = await db.charts.orderBy('updatedAt').reverse().toArray();
-  if (existing.length > 0) return existing;
-
-  const seededFlag = await db.meta.get('seeded_v1');
-  if (!seededFlag) {
-    await db.charts.bulkPut([...DEMO_CHARTS]);
-    await db.meta.put({ key: 'seeded_v1', value: 'true' });
-    return db.charts.orderBy('updatedAt').reverse().toArray();
+export function createChartId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
   }
-  return [];
+  return `chart-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export async function saveChartRecord(record: SavedChartRecord): Promise<void> {
-  await db.charts.put({
-    ...record,
-    schemaVersion: STORAGE_SCHEMA_VERSION,
-    updatedAt: new Date().toISOString(),
-  });
+/**
+ * Server-Ready абстракция хранилища карт (IndexedDB сейчас → E2EE SyncingRepository в PRO).
+ */
+export interface ChartRepository {
+  list(): Promise<SavedChartRecord[]>;
+  getById(id: string): Promise<SavedChartRecord | undefined>;
+  save(record: SavedChartRecord): Promise<SavedChartRecord>;
+  softDelete(id: string): Promise<void>;
+  restore(record: SavedChartRecord): Promise<void>;
+  exportJson(): Promise<string>;
+  importJson(rawJson: string): Promise<number>;
 }
 
-export async function deleteChartRecord(id: string): Promise<void> {
-  await db.charts.delete(id);
+const ISO_DT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/;
+
+function isValidSavedChartRecord(c: unknown): c is SavedChartRecord {
+  if (!c || typeof c !== 'object') return false;
+  const r = c as Partial<SavedChartRecord>;
+  return (
+    typeof r.id === 'string' && r.id.length > 0 &&
+    typeof r.name === 'string' &&
+    typeof r.localDateTime === 'string' && ISO_DT_RE.test(r.localDateTime) &&
+    typeof r.utcOffsetMinutes === 'number' && Number.isFinite(r.utcOffsetMinutes) &&
+    r.utcOffsetMinutes >= -840 && r.utcOffsetMinutes <= 840 &&
+    r.coordinates !== undefined &&
+    typeof r.coordinates.latitude === 'number' && Number.isFinite(r.coordinates.latitude) &&
+    r.coordinates.latitude >= -90 && r.coordinates.latitude <= 90 &&
+    typeof r.coordinates.longitude === 'number' && Number.isFinite(r.coordinates.longitude) &&
+    r.coordinates.longitude >= -180 && r.coordinates.longitude <= 180
+  );
 }
 
-export async function exportAllChartsJson(): Promise<string> {
-  const charts = await db.charts.toArray();
-  return JSON.stringify(
-    {
+export class IndexedDbChartRepository implements ChartRepository {
+  async list(): Promise<SavedChartRecord[]> {
+    const all = await db.charts.orderBy('updatedAt').reverse().toArray();
+    const active = all.filter((c) => !c.deletedAt);
+    if (active.length > 0) return active;
+
+    const seededFlag = await db.meta.get('seeded_v1');
+    if (!seededFlag) {
+      await db.charts.bulkPut([...DEMO_CHARTS]);
+      await db.meta.put({ key: 'seeded_v1', value: 'true' });
+      return db.charts.orderBy('updatedAt').reverse().toArray();
+    }
+    return [];
+  }
+
+  async getById(id: string): Promise<SavedChartRecord | undefined> {
+    return db.charts.get(id);
+  }
+
+  async save(record: SavedChartRecord): Promise<SavedChartRecord> {
+    const existing = await db.charts.get(record.id);
+    const merged: SavedChartRecord = {
+      ...existing,
+      ...record,
       schemaVersion: STORAGE_SCHEMA_VERSION,
-      exportedAt: new Date().toISOString(),
-      charts,
-    },
-    null,
-    2,
-  );
+      createdAt: existing?.createdAt ?? record.createdAt ?? new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      tags: record.tags ?? existing?.tags ?? [],
+      coordinates: {
+        latitude: record.coordinates.latitude,
+        longitude: record.coordinates.longitude,
+        ...(record.coordinates.elevationMeters !== undefined
+          ? { elevationMeters: record.coordinates.elevationMeters }
+          : existing?.coordinates.elevationMeters !== undefined
+            ? { elevationMeters: existing.coordinates.elevationMeters }
+            : {}),
+      },
+      ...(record.countryCode !== undefined
+        ? { countryCode: record.countryCode }
+        : existing?.countryCode !== undefined
+          ? { countryCode: existing.countryCode }
+          : {}),
+    };
+    // Clear deletedAt if saving an active record
+    const { deletedAt: _drop, ...clean } = merged;
+    await db.charts.put(clean);
+    return clean;
+  }
+
+  async softDelete(id: string): Promise<void> {
+    const existing = await db.charts.get(id);
+    if (!existing) return;
+    await db.charts.put({
+      ...existing,
+      deletedAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+  }
+
+  async restore(record: SavedChartRecord): Promise<void> {
+    const { deletedAt: _drop, ...clean } = record;
+    await db.charts.put({
+      ...clean,
+      updatedAt: new Date().toISOString(),
+    });
+  }
+
+  async exportJson(): Promise<string> {
+    const charts = await this.list();
+    return JSON.stringify(
+      {
+        schemaVersion: STORAGE_SCHEMA_VERSION,
+        exportedAt: new Date().toISOString(),
+        charts,
+      },
+      null,
+      2,
+    );
+  }
+
+  async importJson(rawJson: string): Promise<number> {
+    const parsed = JSON.parse(rawJson) as {
+      schemaVersion?: number;
+      charts?: unknown[];
+    };
+    if (!Array.isArray(parsed.charts)) {
+      throw new Error('Некорректный JSON-бэкап: отсутствует массив charts');
+    }
+    const valid: SavedChartRecord[] = [];
+    for (const item of parsed.charts) {
+      if (isValidSavedChartRecord(item)) {
+        const { deletedAt: _drop, ...clean } = item;
+        valid.push({
+          ...clean,
+          schemaVersion: STORAGE_SCHEMA_VERSION,
+          calendar: clean.calendar ?? 'auto',
+          locationName: clean.locationName ?? '',
+          ianaTimezone: clean.ianaTimezone ?? 'UTC',
+          isManualOffset: Boolean(clean.isManualOffset),
+          tags: Array.isArray(clean.tags) ? clean.tags.map(String) : [],
+          notes: typeof clean.notes === 'string' ? clean.notes : '',
+          presetId: typeof clean.presetId === 'string' ? clean.presetId : 'classic_ru',
+          createdAt: clean.createdAt ?? new Date().toISOString(),
+          updatedAt: clean.updatedAt ?? new Date().toISOString(),
+        });
+      }
+    }
+    if (valid.length === 0) {
+      throw new Error('В JSON-файле не найдено ни одной корректной карты');
+    }
+    await db.charts.bulkPut(valid);
+    return valid.length;
+  }
 }
 
-export async function importChartsJson(rawJson: string): Promise<number> {
-  const parsed = JSON.parse(rawJson) as {
-    schemaVersion?: number;
-    charts?: SavedChartRecord[];
-  };
-  if (!Array.isArray(parsed.charts)) {
-    throw new Error('Некорректный JSON-бэкап: отсутствует массив charts');
-  }
-  const valid = parsed.charts.filter(
-    (c) => c && typeof c.id === 'string' && typeof c.localDateTime === 'string',
-  );
-  await db.charts.bulkPut(valid);
-  return valid.length;
-}
+export const chartRepository: ChartRepository = new IndexedDbChartRepository();

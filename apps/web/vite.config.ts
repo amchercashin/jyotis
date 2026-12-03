@@ -10,25 +10,23 @@ const EPHE_SRC = path.resolve(
   __dirname,
   '../../packages/ephemeris-swisseph-wasm/ephe',
 );
-const WASM_SRC = path.resolve(
-  __dirname,
-  '../../packages/ephemeris-swisseph-wasm/wasm/swisseph.wasm',
-);
 const GEO_SRC = path.resolve(__dirname, '../../packages/geo/data');
 
+const BASE_PATH = process.env.VITE_BASE_PATH ?? '/';
+
 /**
- * Serves /wasm/swisseph.wasm, /ephe/*, and /geo/* in dev and copies them into dist/ on build.
+ * Serves /ephe/* and /geo/* under BASE_PATH in dev and copies them to dist/ on build.
+ * swisseph.wasm is imported directly via Vite ?url asset (no duplicate 403 KB copy!).
  */
 function staticDataAssetsPlugin(): Plugin {
+  const basePrefix = BASE_PATH.replace(/\/$/, '');
   return {
     name: 'jyotish-static-assets',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const cleanUrl = (req.url ?? '').split('?')[0] ?? '';
-        if (cleanUrl === '/wasm/swisseph.wasm') {
-          res.setHeader('Content-Type', 'application/wasm');
-          fs.createReadStream(WASM_SRC).pipe(res);
-          return;
+        let cleanUrl = (req.url ?? '').split('?')[0] ?? '';
+        if (basePrefix && cleanUrl.startsWith(basePrefix)) {
+          cleanUrl = cleanUrl.slice(basePrefix.length);
         }
         if (cleanUrl.startsWith('/ephe/')) {
           const filename = path.basename(cleanUrl);
@@ -43,7 +41,6 @@ function staticDataAssetsPlugin(): Plugin {
           const filename = path.basename(cleanUrl);
           const full = path.join(GEO_SRC, filename);
           if (fs.existsSync(full)) {
-            // Serve raw .gz bytes without Content-Encoding so client DecompressionStream works identically offline & online
             res.setHeader('Content-Type', 'application/octet-stream');
             fs.createReadStream(full).pipe(res);
             return;
@@ -55,13 +52,10 @@ function staticDataAssetsPlugin(): Plugin {
     closeBundle() {
       const distDir = path.resolve(__dirname, 'dist');
       const distEphe = path.join(distDir, 'ephe');
-      const distWasm = path.join(distDir, 'wasm');
       const distGeo = path.join(distDir, 'geo');
       fs.mkdirSync(distEphe, { recursive: true });
-      fs.mkdirSync(distWasm, { recursive: true });
       fs.mkdirSync(distGeo, { recursive: true });
 
-      fs.copyFileSync(WASM_SRC, path.join(distWasm, 'swisseph.wasm'));
       for (const file of fs.readdirSync(EPHE_SRC)) {
         fs.copyFileSync(path.join(EPHE_SRC, file), path.join(distEphe, file));
       }
@@ -72,8 +66,6 @@ function staticDataAssetsPlugin(): Plugin {
   };
 }
 
-const BASE_PATH = process.env.VITE_BASE_PATH ?? '/';
-
 export default defineConfig({
   base: BASE_PATH,
   plugins: [
@@ -81,10 +73,10 @@ export default defineConfig({
     staticDataAssetsPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
       manifest: {
         name: 'Jyotish Workbench — Ведическая астрология',
         short_name: 'Jyotish',
+        lang: 'ru',
         description:
           'Профессиональное офлайн-приложение по джйотиш с точностью Swiss Ephemeris, 16 варгами, Вимшоттари и первоисточниками.',
         start_url: BASE_PATH,
@@ -94,19 +86,59 @@ export default defineConfig({
         display: 'standalone',
         icons: [
           {
+            src: 'icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: 'icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: 'icon-maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+          {
             src: 'icon.svg',
             sizes: 'any',
             type: 'image/svg+xml',
-            purpose: 'any maskable',
+            purpose: 'any',
           },
         ],
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,svg,wasm,se1,txt,gz}'],
+        // Keep core app shell, wasm, ephe, and tiny 36KB tzdb in precache;
+        // cities.json.gz (930KB) is served via CacheFirst runtime cache and stored in IndexedDB!
+        globPatterns: ['**/*.{js,css,html,svg,png,wasm,se1,txt}', 'geo/tz-transitions.json.gz'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/geo\/cities\.json\.gz$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'jyotish-cities-dataset',
+              expiration: { maxEntries: 2, maxAgeSeconds: 60 * 60 * 24 * 90 },
+            },
+          },
+        ],
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom'],
+          storage: ['dexie', 'tz-lookup'],
+        },
+      },
+    },
+  },
   worker: {
     format: 'es',
   },

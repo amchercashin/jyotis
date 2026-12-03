@@ -8,10 +8,11 @@ import {
 import { getRashiIndex, normalizeLongitude, type RashiIndex } from './zodiac.ts';
 
 export interface ChalitHouseSpan {
-  readonly house: number; // 1..12
-  readonly bhavaMadhya: number; // house center (Sripati / Porphyry cusp)
-  readonly sandhiStart: number; // start boundary of house
-  readonly sandhiEnd: number; // end boundary of house
+  readonly house: number;
+  readonly bhavaMadhya: number;
+  readonly sandhiStart: number;
+  readonly sandhiEnd: number;
+  readonly spanDeg: number;
   readonly madhyaSign: RashiIndex;
 }
 
@@ -19,6 +20,8 @@ export interface BhavaChalitResult {
   readonly houses: readonly ChalitHouseSpan[];
   readonly grahaChalitHouse: Record<CelestialBody, number>;
   readonly shiftedGrahas: readonly CelestialBody[];
+  /** True для высоких широт, где один из квадрантных домов Шрипати сжат < 5° */
+  readonly hasDegenerateHouses: boolean;
 }
 
 function forwardArc(fromDeg: number, toDeg: number): number {
@@ -35,9 +38,6 @@ function isInForwardArc(pointDeg: number, startDeg: number, endDeg: number): boo
   return offset < span;
 }
 
-/**
- * Расчёт Бхава-чалит по системе Шрипати (Porphyry Bhava Madhyas + Sandhi midpoints).
- */
 export function calculateBhavaChalit(
   provider: EphemerisProvider,
   jdUt: number,
@@ -53,15 +53,22 @@ export function calculateBhavaChalit(
   const madhyas = sripati.cusps;
 
   const houses: ChalitHouseSpan[] = [];
+  let minSpan = 360;
   for (let i = 0; i < 12; i++) {
     const prev = madhyas[(i + 11) % 12]!;
     const curr = madhyas[i]!;
     const next = madhyas[(i + 1) % 12]!;
+    const sandhiStart = circularMidpoint(prev, curr);
+    const sandhiEnd = circularMidpoint(curr, next);
+    const spanDeg = forwardArc(sandhiStart, sandhiEnd);
+    if (spanDeg < minSpan) minSpan = spanDeg;
+
     houses.push({
       house: i + 1,
       bhavaMadhya: curr,
-      sandhiStart: circularMidpoint(prev, curr),
-      sandhiEnd: circularMidpoint(curr, next),
+      sandhiStart,
+      sandhiEnd,
+      spanDeg,
       madhyaSign: getRashiIndex(curr),
     });
   }
@@ -88,5 +95,6 @@ export function calculateBhavaChalit(
     houses,
     grahaChalitHouse,
     shiftedGrahas,
+    hasDegenerateHouses: minSpan < 5,
   };
 }
