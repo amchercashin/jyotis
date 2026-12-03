@@ -70,6 +70,14 @@ export interface SensitivityLayerReport {
   readonly detailEn: string;
 }
 
+export interface TzAlternativeImpact {
+  readonly labelRu: string;
+  readonly labelEn: string;
+  readonly deltaUtMinutes: number;
+  readonly changesD1: boolean;
+  readonly changesD9: boolean;
+}
+
 export interface SensitivityAssessment {
   readonly corridorMinutes: number;
   readonly riskLevel: SensitivityRiskLevel;
@@ -79,12 +87,19 @@ export interface SensitivityAssessment {
   readonly summaryEn: string;
   readonly dashaDriftDays: number;
   readonly layers: readonly SensitivityLayerReport[];
+  readonly tzImpact?: TzAlternativeImpact;
 }
 
 export interface TzUncertaintyContext {
   readonly isAmbiguousDst?: boolean;
   readonly hasAlternatives?: boolean;
   readonly isRegionalOverride?: boolean;
+  /** Текущее смещение UTC в минутах (для точечной проверки эффекта альтернативного пояса) */
+  readonly currentOffsetMinutes?: number;
+  /** Первая значимая альтернатива часового пояса (отличная от текущего смещения) */
+  readonly alternativeOffsetMinutes?: number;
+  readonly alternativeLabelRu?: string;
+  readonly alternativeLabelEn?: string;
 }
 
 function searchBoundary<T>(
@@ -349,16 +364,56 @@ export function formatMinutesCompact(min: number, locale: 'ru' | 'en'): string {
   const abs = Math.abs(min);
   if (abs < 1) {
     const sec = Math.max(1, Math.round(abs * 60));
-    return locale === 'ru' ? `${sec}с` : `${sec}s`;
+    return locale === 'ru' ? `${sec} сек` : `${sec} sec`;
   }
   if (abs < 60) {
     const val = abs < 10 ? abs.toFixed(1).replace(/\.0$/, '') : String(Math.round(abs));
-    return locale === 'ru' ? `${val}м` : `${val}m`;
+    return locale === 'ru' ? `${val} мин` : `${val} min`;
   }
   const h = Math.floor(abs / 60);
   const m = Math.round(abs % 60);
-  if (m === 0) return locale === 'ru' ? `${h}ч` : `${h}h`;
-  return locale === 'ru' ? `${h}ч ${m}м` : `${h}h ${m}m`;
+  if (m === 0) return locale === 'ru' ? `${h} ч` : `${h} h`;
+  return locale === 'ru' ? `${h} ч ${m} мин` : `${h} h ${m} min`;
+}
+
+function formatSignedNearest(w: LayerWindow<unknown>, locale: 'ru' | 'en'): string {
+  if (w.prev !== null && (w.next === null || w.prev.minutes <= w.next.minutes)) {
+    return `−${formatMinutesCompact(w.prev.minutes, locale)}`;
+  }
+  if (w.next !== null) {
+    return `+${formatMinutesCompact(w.next.minutes, locale)}`;
+  }
+  return '';
+}
+
+function evaluateTzAlternativeImpact(
+  s: ChartSensitivity,
+  tzCtx?: TzUncertaintyContext,
+): TzAlternativeImpact | undefined {
+  if (
+    !tzCtx ||
+    tzCtx.currentOffsetMinutes === undefined ||
+    tzCtx.alternativeOffsetMinutes === undefined
+  ) {
+    return undefined;
+  }
+  // UT = Local - Offset => switching from currentOffset to altOffset shifts UT by -(altOffset - currentOffset)
+  const deltaUtMinutes = -(tzCtx.alternativeOffsetMinutes - tzCtx.currentOffsetMinutes);
+  if (Math.abs(deltaUtMinutes) < 0.5) return undefined;
+
+  const absDt = Math.abs(deltaUtMinutes);
+  const checkWindow = (w: LayerWindow<unknown>): boolean => {
+    const bound = deltaUtMinutes > 0 ? w.next : w.prev;
+    return bound !== null && absDt >= bound.minutes;
+  };
+
+  return {
+    labelRu: tzCtx.alternativeLabelRu ?? 'альтернативный пояс',
+    labelEn: tzCtx.alternativeLabelEn ?? 'alternative offset',
+    deltaUtMinutes: Math.round(deltaUtMinutes),
+    changesD1: checkWindow(s.d1Lagna),
+    changesD9: checkWindow(s.d9Lagna),
+  };
 }
 
 function classifyDistance(
@@ -408,6 +463,7 @@ export function assessChartSensitivity(
         : 'stable';
 
   const dashaDriftDays = Math.round(s.dashaShiftDaysPerMin * corridorMinutes);
+  const tzImpact = evaluateTzAlternativeImpact(s, tzCtx);
 
   // Determine overall risk without false positives
   const hasCriticalChange =
@@ -420,7 +476,7 @@ export function assessChartSensitivity(
     d1Status === 'edge' ||
     d9Status === 'changes' ||
     d10Status === 'changes' ||
-    Boolean(tzCtx?.hasAlternatives && !tzCtx?.isRegionalOverride);
+    Boolean(tzCtx?.hasAlternatives && !tzCtx?.isRegionalOverride && (tzImpact?.changesD1 ?? true));
 
   const riskLevel: SensitivityRiskLevel = hasCriticalChange
     ? 'high'
@@ -462,12 +518,12 @@ export function assessChartSensitivity(
       nearestMinutes: moonNearest,
       detailRu:
         s.moonNakshatra.nearestMinutes !== null && s.moonNakshatra.nearestMinutes <= 180
-          ? `Смена накшатры (Махадаши) через ${formatMinutesCompact(s.moonNakshatra.nearestMinutes, 'ru')} · дрейф даш ±${dashaDriftDays} дн.`
-          : `Накшатра стабильна · дрейф даш ±${dashaDriftDays} дн.`,
+          ? `Накшатра через ${formatMinutesCompact(s.moonNakshatra.nearestMinutes, 'ru')} · дрейф ±${dashaDriftDays} дн.`
+          : `Накшатра стабильна · дрейф ±${dashaDriftDays} дн.`,
       detailEn:
         s.moonNakshatra.nearestMinutes !== null && s.moonNakshatra.nearestMinutes <= 180
-          ? `Nakshatra (Mahadasha) shifts in ${formatMinutesCompact(s.moonNakshatra.nearestMinutes, 'en')} · dasha drift ±${dashaDriftDays}d`
-          : `Nakshatra stable · dasha drift ±${dashaDriftDays}d`,
+          ? `Nakshatra in ${formatMinutesCompact(s.moonNakshatra.nearestMinutes, 'en')} · drift ±${dashaDriftDays}d`
+          : `Nakshatra stable · drift ±${dashaDriftDays}d`,
     },
     {
       id: 'chalit',
@@ -507,12 +563,15 @@ export function assessChartSensitivity(
 
   if (riskLevel === 'high') {
     if (d1Status === 'changes' && s.d1Lagna.nearestMinutes !== null) {
+      const signedRu = formatSignedNearest(s.d1Lagna, 'ru');
+      const signedEn = formatSignedNearest(s.d1Lagna, 'en');
       const mRu = formatMinutesCompact(s.d1Lagna.nearestMinutes, 'ru');
       const mEn = formatMinutesCompact(s.d1Lagna.nearestMinutes, 'en');
-      badgeRu = `Пограничная D-1 (${mRu})`;
-      badgeEn = `Borderline D-1 (${mEn})`;
-      summaryRu = `Лагна D-1 меняется при сдвиге на ${mRu} (внутри коридора ±${corridorMinutes}м) — это меняет все 12 домов и Лагнеша. Перед серьёзным разбором настоятельно рекомендуется ректификация.`;
-      summaryEn = `D-1 Lagna changes within ${mEn} (inside ±${corridorMinutes}m corridor), shifting all 12 houses and Lagnesha. Rectification is strongly recommended before interpretation.`;
+      badgeRu = `D-1 на границе (${signedRu})`;
+      badgeEn = `D-1 borderline (${signedEn})`;
+      summaryRu = `Лагна D-1 сменится при сдвиге на ${signedRu} (внутри коридора ±${corridorMinutes} мин) — это меняет все 12 домов и Лагнеша. Перед серьёзным разбором рекомендуется ректификация.`;
+      summaryEn = `D-1 Lagna changes at ${signedEn} (within ±${corridorMinutes} min), shifting all 12 houses and Lagnesha. Rectification is strongly recommended (nearest edge: ${mEn}).`;
+      void mRu;
     } else if (moonStatus === 'changes' && moonNearest !== null) {
       const mRu = formatMinutesCompact(moonNearest, 'ru');
       const mEn = formatMinutesCompact(moonNearest, 'en');
@@ -535,37 +594,37 @@ export function assessChartSensitivity(
     }
   } else if (riskLevel === 'medium') {
     if (d9Status === 'changes' && s.d9Lagna.nearestMinutes !== null) {
-      const mRu = formatMinutesCompact(s.d9Lagna.nearestMinutes, 'ru');
-      const mEn = formatMinutesCompact(s.d9Lagna.nearestMinutes, 'en');
-      badgeRu = `D-1 стабильна · D-9 (${mRu})`;
-      badgeEn = `D-1 stable · D-9 (${mEn})`;
-      summaryRu = `Базовая карта D-1 и Вимшоттари устойчивы в коридоре ±${corridorMinutes}м, но Лагна D-9 меняется через ${mRu}. Для анализа D-9/D-10 желательна ректификация.`;
-      summaryEn = `Base D-1 and Vimshottari are stable within ±${corridorMinutes}m, while D-9 Lagna shifts in ${mEn}. Rectification is advisable for D-9/D-10 analysis.`;
+      const signedRu = formatSignedNearest(s.d9Lagna, 'ru');
+      const signedEn = formatSignedNearest(s.d9Lagna, 'en');
+      badgeRu = `D-1 стабильна · D-9 (${signedRu})`;
+      badgeEn = `D-1 stable · D-9 (${signedEn})`;
+      summaryRu = `Базовая карта D-1 и Вимшоттари устойчивы в коридоре ±${corridorMinutes} мин, но Лагна D-9 меняется при сдвиге ${signedRu}. Для анализа D-9/D-10 желательна ректификация.`;
+      summaryEn = `Base D-1 and Vimshottari are stable within ±${corridorMinutes} min, while D-9 Lagna shifts at ${signedEn}. Rectification is advisable for D-9/D-10 analysis.`;
     } else if (d10Status === 'changes' && s.d10Lagna.nearestMinutes !== null) {
-      const mRu = formatMinutesCompact(s.d10Lagna.nearestMinutes, 'ru');
-      const mEn = formatMinutesCompact(s.d10Lagna.nearestMinutes, 'en');
-      badgeRu = `D-1/D-9 стабильны · D-10 (${mRu})`;
-      badgeEn = `D-1/D-9 stable · D-10 (${mEn})`;
-      summaryRu = `D-1, D-9 и Вимшоттари устойчивы в коридоре ±${corridorMinutes}м, но карта карьеры D-10 меняется через ${mRu}.`;
-      summaryEn = `D-1, D-9, and Vimshottari are stable within ±${corridorMinutes}m, while career chart D-10 shifts in ${mEn}.`;
+      const signedRu = formatSignedNearest(s.d10Lagna, 'ru');
+      const signedEn = formatSignedNearest(s.d10Lagna, 'en');
+      badgeRu = `D-1/D-9 стабильны · D-10 (${signedRu})`;
+      badgeEn = `D-1/D-9 stable · D-10 (${signedEn})`;
+      summaryRu = `D-1, D-9 и Вимшоттари устойчивы в коридоре ±${corridorMinutes} мин, но карта карьеры D-10 меняется при сдвиге ${signedRu}.`;
+      summaryEn = `D-1, D-9, and Vimshottari are stable within ±${corridorMinutes} min, while career chart D-10 shifts at ${signedEn}.`;
     } else if (d1Status === 'edge' && s.d1Lagna.nearestMinutes !== null) {
-      const mRu = formatMinutesCompact(s.d1Lagna.nearestMinutes, 'ru');
-      const mEn = formatMinutesCompact(s.d1Lagna.nearestMinutes, 'en');
-      badgeRu = `D-1 близко к краю (${mRu})`;
-      badgeEn = `D-1 near edge (${mEn})`;
-      summaryRu = `Лагна D-1 удерживается в коридоре ±${corridorMinutes}м, но граница знака совсем рядом (${mRu}). При малейших сомнениях в бирке лучше уточнить время.`;
-      summaryEn = `D-1 Lagna holds within ±${corridorMinutes}m, though the sign boundary is close (${mEn}). Verify birth time if uncertain.`;
+      const signedRu = formatSignedNearest(s.d1Lagna, 'ru');
+      const signedEn = formatSignedNearest(s.d1Lagna, 'en');
+      badgeRu = `D-1 близко к краю (${signedRu})`;
+      badgeEn = `D-1 near edge (${signedEn})`;
+      summaryRu = `Лагна D-1 удерживается в коридоре ±${corridorMinutes} мин, но граница знака совсем рядом (${signedRu}). При сомнениях в бирке лучше уточнить время.`;
+      summaryEn = `D-1 Lagna holds within ±${corridorMinutes} min, though the sign boundary is close (${signedEn}). Verify birth time if uncertain.`;
     } else {
       badgeRu = 'Проверьте часовой пояс';
       badgeEn = 'Verify timezone';
-      summaryRu = `Сама карта устойчива в коридоре ±${corridorMinutes}м, но для выбранной даты и региона есть историческая развилка по часовому поясу — проверьте варианты под полем UTC.`;
-      summaryEn = `Chart layers are stable within ±${corridorMinutes}m, though this date/region has a historical timezone ambiguity — review options under UTC.`;
+      summaryRu = `Сама карта устойчива в коридоре ±${corridorMinutes} мин, но для выбранной даты есть историческая развилка по часовому поясу, меняющая знак D-1 — сверьте варианты под UTC.`;
+      summaryEn = `Chart layers are stable within ±${corridorMinutes} min, though this date has a historical timezone alternative that shifts D-1 — review options under UTC.`;
     }
   } else {
-    badgeRu = `Устойчива (±${corridorMinutes}м)`;
-    badgeEn = `Stable (±${corridorMinutes}m)`;
-    summaryRu = `В коридоре ±${corridorMinutes}м устойчивы и D-1, и D-9, и D-10, и Вимшоттари-даша, и дома Чалит. Данных с бирки достаточно для уверенного разбора (ректификация нужна лишь для D-60).`;
-    summaryEn = `D-1, D-9, D-10, Vimshottari, and Bhava Chalit all remain stable within ±${corridorMinutes}m. Birth record precision is sufficient for standard analysis (rectification only needed for D-60).`;
+    badgeRu = `Устойчива (±${corridorMinutes} мин)`;
+    badgeEn = `Stable (±${corridorMinutes} min)`;
+    summaryRu = `В коридоре ±${corridorMinutes} мин устойчивы D-1, D-9, D-10, Вимшоттари-даша и Восход. Данных с бирки достаточно для уверенного разбора (ректификация нужна лишь для D-60).`;
+    summaryEn = `D-1, D-9, D-10, Vimshottari, and sunrise all remain stable within ±${corridorMinutes} min. Birth record precision is sufficient for standard analysis (rectification only needed for D-60).`;
   }
 
   return {
@@ -577,5 +636,6 @@ export function assessChartSensitivity(
     summaryEn,
     dashaDriftDays,
     layers,
+    ...(tzImpact ? { tzImpact } : {}),
   };
 }

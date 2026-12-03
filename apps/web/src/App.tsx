@@ -179,7 +179,7 @@ export function App() {
   const [mobileSection, setMobileSection] = useState<MobileSection>('charts');
   const [selectedGraha, setSelectedGraha] = useState<CelestialBody | null>(null);
   const [showChalitCusps, setShowChalitCusps] = useState(false);
-  const [timeCorridorMin, setTimeCorridorMin] = useState(10);
+  const [timeCorridorMin, setTimeCorridorMin] = useState(5);
 
   // Modals & menus
   const [aiModalOpen, setAiModalOpen] = useState(false);
@@ -1464,24 +1464,37 @@ export function App() {
                   {birthDate} {birthTime} ({formatOffsetStr(utcOffsetMinutes)})
                   {displayPlace ? ` · ${displayPlace}` : ''}
                 </span>
-                {res && (
-                  <SensitivityPopover
-                    sensitivity={res.sensitivity}
-                    corridorMinutes={timeCorridorMin}
-                    onChangeCorridor={setTimeCorridorMin}
-                    tzUncertainty={
-                      tzResolution
-                        ? {
-                            isAmbiguousDst: tzResolution.isAmbiguousDst,
-                            hasAlternatives: Boolean(tzResolution.alternatives?.length),
-                            isRegionalOverride: tzResolution.sourceType === 'regional_override',
-                          }
-                        : undefined
-                    }
-                    locale={locale}
-                    terminology={terminology}
-                  />
-                )}
+                {res && (() => {
+                  const otherTzAlt = tzResolution?.alternatives?.find(
+                    (a) => Math.abs(a.utcOffsetMinutes - utcOffsetMinutes) >= 1,
+                  );
+                  return (
+                    <SensitivityPopover
+                      sensitivity={res.sensitivity}
+                      corridorMinutes={timeCorridorMin}
+                      onChangeCorridor={setTimeCorridorMin}
+                      tzUncertainty={
+                        tzResolution
+                          ? {
+                              isAmbiguousDst: tzResolution.isAmbiguousDst,
+                              hasAlternatives: Boolean(tzResolution.alternatives?.length),
+                              isRegionalOverride: tzResolution.sourceType === 'regional_override',
+                              currentOffsetMinutes: utcOffsetMinutes,
+                              ...(otherTzAlt
+                                ? {
+                                    alternativeOffsetMinutes: otherTzAlt.utcOffsetMinutes,
+                                    alternativeLabelRu: otherTzAlt.labelRu,
+                                    alternativeLabelEn: otherTzAlt.labelEn,
+                                  }
+                                : {}),
+                            }
+                          : undefined
+                      }
+                      locale={locale}
+                      terminology={terminology}
+                    />
+                  );
+                })()}
               </div>
 
               <div className="chip-group">

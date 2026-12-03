@@ -15,7 +15,11 @@ import {
 } from '../i18n/terms.ts';
 import { InfoPopover } from './InfoPopover.tsx';
 
-const CORRIDOR_PRESETS = [2, 5, 10, 30, 60] as const;
+const CORRIDOR_PRESETS = [
+  { min: 2, labelRu: 'Точно ±2 мин', labelEn: 'Exact ±2 min' },
+  { min: 5, labelRu: 'Бирка ±5 мин', labelEn: 'Record ±5 min' },
+  { min: 15, labelRu: 'Примерно ±15 мин', labelEn: 'Approx ±15 min' },
+] as const;
 
 interface SensitivityPopoverProps {
   sensitivity: ChartSensitivity;
@@ -57,7 +61,13 @@ export function SensitivityPopover({
     const n = w.next
       ? `+${formatMinutesCompact(w.next.minutes, locale)} (${formatRashiName(w.next.toValue, locale, terminology)})`
       : `>+${formatMinutesCompact(w.maxSearchMin, locale)}`;
-    return `${p} · ${n}`;
+    return (
+      <>
+        <span style={{ whiteSpace: 'nowrap' }}>{p}</span>
+        {' · '}
+        <span style={{ whiteSpace: 'nowrap' }}>{n}</span>
+      </>
+    );
   };
 
   const chalitInCorridor = sensitivity.chalitShifts.filter(
@@ -82,7 +92,7 @@ export function SensitivityPopover({
         .slice(0, 3)
         .map(
           (c) =>
-            `${formatGrahaName(c.body, locale, terminology)} (${formatMinutesCompact(c.minutes, locale)})`,
+            `${formatGrahaName(c.body, locale, terminology)} (${c.direction === 'prev' ? '−' : '+'}${formatMinutesCompact(c.minutes, locale)})`,
         )
         .join(', ');
       return chalitInCorridor.length > 3
@@ -103,7 +113,7 @@ export function SensitivityPopover({
           : `Chart stability: ${badgeText}. Click for details`
       }
       align="right"
-      width={360}
+      width={376}
       triggerClassName={`sens-pill risk-${assessment.riskLevel}`}
       trigger={
         <>
@@ -117,23 +127,25 @@ export function SensitivityPopover({
         <p className="sens-summary">{ru ? assessment.summaryRu : assessment.summaryEn}</p>
 
         <div className="sens-corridor-bar">
-          <span style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600 }}>
-            {ru ? 'Точность бирки:' : 'Time corridor:'}
-          </span>
-          <div className="chip-group">
-            {CORRIDOR_PRESETS.map((m) => (
+          <div className="chip-group" style={{ width: '100%', justifyContent: 'space-between' }}>
+            {CORRIDOR_PRESETS.map((p) => (
               <button
-                key={m}
+                key={p.min}
                 type="button"
-                className={`chip ${corridorMinutes === m ? 'active' : ''}`}
-                style={{ padding: '2px 6px', fontSize: 11 }}
-                onClick={() => onChangeCorridor(m)}
+                className={`chip ${corridorMinutes === p.min ? 'active' : ''}`}
+                style={{ flex: 1, padding: '3px 6px', fontSize: 11.2, textAlign: 'center' }}
+                onClick={() => onChangeCorridor(p.min)}
               >
-                ±{m}
-                {ru ? 'м' : 'm'}
+                {ru ? p.labelRu : p.labelEn}
               </button>
             ))}
           </div>
+        </div>
+
+        <div style={{ fontSize: 10.8, color: 'var(--muted)', marginBottom: 6 }}>
+          {ru
+            ? 'Сдвиг времени раньше (−) / позже (+) до смены слоя:'
+            : 'Time shift earlier (−) / later (+) until layer changes:'}
         </div>
 
         <div className="sens-rows">
@@ -149,6 +161,21 @@ export function SensitivityPopover({
             </div>
           ))}
         </div>
+
+        {assessment.tzImpact && (
+          <div className="explain-card" style={{ marginTop: 9, fontSize: 11.4 }}>
+            <strong>
+              {ru ? 'Спорный часовой пояс:' : 'Timezone alternative:'}
+            </strong>{' '}
+            {ru
+              ? assessment.tzImpact.changesD1
+                ? `вариант «${assessment.tzImpact.labelRu}» меняет знак Лагны D-1 — перепроверьте пояс под полем UTC.`
+                : `при варианте «${assessment.tzImpact.labelRu}» знак Лагны D-1 сохраняется${assessment.tzImpact.changesD9 ? ' (меняется D-9)' : ''}.`
+              : assessment.tzImpact.changesD1
+                ? `"${assessment.tzImpact.labelEn}" changes the D-1 Lagna sign — verify timezone under UTC.`
+                : `under "${assessment.tzImpact.labelEn}", D-1 Lagna stays unchanged${assessment.tzImpact.changesD9 ? ' (D-9 changes)' : ''}.`}
+          </div>
+        )}
 
         <div className="sens-footnote">
           {ru

@@ -332,6 +332,29 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     const lowAssess = assessChartSensitivity(stable.sensitivity, 2);
     expect(lowAssess.riskLevel).toBe('low');
 
+    // Targeted timezone alternative impact: in center of wide Libra (±85m), a -1h offset (+60m UT) does NOT change D-1!
+    const tzSafeAssess = assessChartSensitivity(stable.sensitivity, 2, {
+      hasAlternatives: true,
+      currentOffsetMinutes: 240,
+      alternativeOffsetMinutes: 180,
+      alternativeLabelRu: 'Базовая IANA (+03:00)',
+    });
+    expect(tzSafeAssess.tzImpact?.deltaUtMinutes).toBe(60);
+    expect(tzSafeAssess.tzImpact?.changesD1).toBe(false);
+    expect(tzSafeAssess.tzImpact?.changesD9).toBe(true);
+    expect(tzSafeAssess.riskLevel).toBe('low');
+
+    // Whereas an alternative +2h earlier shifts UT by -120m and DOES change D-1 -> escalates to medium
+    const tzRiskyAssess = assessChartSensitivity(stable.sensitivity, 2, {
+      hasAlternatives: true,
+      currentOffsetMinutes: 240,
+      alternativeOffsetMinutes: 360,
+      alternativeLabelRu: 'Спорный пояс (+06:00)',
+    });
+    expect(tzRiskyAssess.tzImpact?.deltaUtMinutes).toBe(-120);
+    expect(tzRiskyAssess.tzImpact?.changesD1).toBe(true);
+    expect(tzRiskyAssess.riskLevel).toBe('medium');
+
     // 3. Birth 5 minutes before sunrise (Moscow 1986-07-14 sunrise is ~05:03:55) -> high risk on ±10m
     const nearSunrise = calculateFullChart(
       provider,
