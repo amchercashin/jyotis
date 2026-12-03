@@ -66,6 +66,8 @@ import { GrahaInspector } from './components/GrahaInspector.tsx';
 import { AskAiModal, safeCopyText } from './components/AskAiModal.tsx';
 import { CalcSettingsModal } from './components/CalcSettingsModal.tsx';
 import { PrintSheet } from './components/PrintSheet.tsx';
+import { InfoPopover } from './components/InfoPopover.tsx';
+import { SensitivityPopover } from './components/SensitivityPopover.tsx';
 
 type Theme = 'paper' | 'graphite';
 type CenterTab = 'table' | 'dasha' | 'notes';
@@ -177,6 +179,7 @@ export function App() {
   const [mobileSection, setMobileSection] = useState<MobileSection>('charts');
   const [selectedGraha, setSelectedGraha] = useState<CelestialBody | null>(null);
   const [showChalitCusps, setShowChalitCusps] = useState(false);
+  const [timeCorridorMin, setTimeCorridorMin] = useState(10);
 
   // Modals & menus
   const [aiModalOpen, setAiModalOpen] = useState(false);
@@ -684,6 +687,39 @@ export function App() {
       ? tzResolution.sourceLabelRu
       : tzResolution.sourceLabelEn
     : undefined;
+
+  const tzCompactSummary = useMemo(() => {
+    const ru = locale === 'ru';
+    if (isManualOffset) {
+      return ru
+        ? `Задано вручную (${formatOffsetStr(utcOffsetMinutes)})`
+        : `Manual (${formatOffsetStr(utcOffsetMinutes)})`;
+    }
+    if (!tzResolution) return undefined;
+    if (tzResolution.isAmbiguousDst) {
+      return ru ? 'Неоднозначный час перевода стрелок' : 'Ambiguous fall-back DST hour';
+    }
+    if (tzResolution.isNonExistentGap) {
+      return ru ? 'Пропущенный час перевода стрелок' : 'Spring-forward DST gap';
+    }
+    if (tzResolution.sourceType === 'regional_override') {
+      return ru ? `Уточнено: ${tzResolution.sourceLabelRu}` : `Regional: ${tzResolution.sourceLabelEn}`;
+    }
+    if (tzResolution.sourceType === 'city_lmt') {
+      return ru ? `LMT по долготе города` : `City longitude LMT`;
+    }
+    const abbrPart = tzResolution.abbr ? `${tzResolution.abbr} · ` : '';
+    if (tzResolution.dstSaveSeconds !== 0) {
+      const stdStr = formatOffsetSeconds(tzResolution.stdOffsetSeconds, false);
+      const dstStr = formatOffsetSeconds(tzResolution.dstSaveSeconds, false);
+      return ru
+        ? `${abbrPart}${stdStr} + летнее ${dstStr}`
+        : `${abbrPart}${stdStr} + DST ${dstStr}`;
+    }
+    return ru
+      ? `${abbrPart}стандартный пояс`
+      : `${abbrPart}standard offset`;
+  }, [isManualOffset, tzResolution, utcOffsetMinutes, locale]);
 
   return (
     <div className="app-shell">
@@ -1215,10 +1251,10 @@ export function App() {
               </div>
             </div>
 
-            {/* Transparent UTC Offset Explanation Card (v0.1.4) */}
-            {(tzExplanation || isManualOffset) && (
+            {/* Compact UTC Summary + ⓘ Explanation Popover (v0.1.6) */}
+            {(tzCompactSummary || isManualOffset) && (
               <div
-                className={`tz-explain-card tabular ${
+                className={`tz-compact-bar tabular ${
                   tzResolution &&
                   (tzResolution.isAmbiguousDst ||
                     tzResolution.isNonExistentGap ||
@@ -1229,33 +1265,37 @@ export function App() {
                     : ''
                 }`}
               >
-                {isManualOffset && (
-                  <div style={{ fontWeight: 600, marginBottom: tzExplanation ? 4 : 0 }}>
-                    {locale === 'ru'
-                      ? `Задано вручную: ${formatOffsetStr(utcOffsetMinutes)}`
-                      : `Manual offset: ${formatOffsetStr(utcOffsetMinutes)}`}
-                    {tzResolution &&
-                      Math.abs(tzResolution.utcOffsetMinutes - utcOffsetMinutes) > 1e-4 && (
-                        <span style={{ fontWeight: 400, opacity: 0.85 }}>
+                <div className="tz-compact-line">
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {tzCompactSummary}
+                  </span>
+                  {tzExplanation && (
+                    <InfoPopover
+                      title={locale === 'ru' ? 'Как определён часовой пояс' : 'How UTC Offset Was Determined'}
+                      ariaLabel={locale === 'ru' ? 'Подробнее о часовом поясе' : 'Timezone details'}
+                      align="left"
+                      width={310}
+                    >
+                      {isManualOffset && tzResolution && (
+                        <p style={{ fontWeight: 600 }}>
                           {locale === 'ru'
-                            ? ` (авто: ${formatOffsetStr(tzResolution.utcOffsetMinutes)})`
-                            : ` (auto: ${formatOffsetStr(tzResolution.utcOffsetMinutes)})`}
-                        </span>
+                            ? `Задано вручную: ${formatOffsetStr(utcOffsetMinutes)} (авто: ${formatOffsetStr(tzResolution.utcOffsetMinutes)})`
+                            : `Manual: ${formatOffsetStr(utcOffsetMinutes)} (auto: ${formatOffsetStr(tzResolution.utcOffsetMinutes)})`}
+                        </p>
                       )}
-                  </div>
-                )}
-
-                {tzExplanation && <div>{tzExplanation}</div>}
-
-                {tzSourceLabel && (
-                  <div className="tz-explain-source">
-                    <span>
-                      {locale === 'ru' ? 'Источник: ' : 'Source: '}
-                      {tzSourceLabel}
-                    </span>
-                    {!anonymize && regionCode && <span>{regionCode}</span>}
-                  </div>
-                )}
+                      <p>{tzExplanation}</p>
+                      {tzSourceLabel && (
+                        <div className="tz-explain-source">
+                          <span>
+                            {locale === 'ru' ? 'Источник: ' : 'Source: '}
+                            {tzSourceLabel}
+                          </span>
+                          {!anonymize && regionCode && <span>{regionCode}</span>}
+                        </div>
+                      )}
+                    </InfoPopover>
+                  )}
+                </div>
 
                 {tzResolution?.alternatives && tzResolution.alternatives.length > 0 && (
                   <div className="tz-explain-actions">
@@ -1269,7 +1309,7 @@ export function App() {
                           key={`${alt.utcOffsetSeconds}-${alt.labelEn}`}
                           type="button"
                           className={`btn ${isCurrent ? 'btn-active' : ''}`}
-                          style={{ padding: '3px 7px', fontSize: 11.2 }}
+                          style={{ padding: '2px 7px', fontSize: 11 }}
                           onClick={() => {
                             if (isAutoValue) {
                               setIsManualOffset(false);
@@ -1424,6 +1464,24 @@ export function App() {
                   {birthDate} {birthTime} ({formatOffsetStr(utcOffsetMinutes)})
                   {displayPlace ? ` · ${displayPlace}` : ''}
                 </span>
+                {res && (
+                  <SensitivityPopover
+                    sensitivity={res.sensitivity}
+                    corridorMinutes={timeCorridorMin}
+                    onChangeCorridor={setTimeCorridorMin}
+                    tzUncertainty={
+                      tzResolution
+                        ? {
+                            isAmbiguousDst: tzResolution.isAmbiguousDst,
+                            hasAlternatives: Boolean(tzResolution.alternatives?.length),
+                            isRegionalOverride: tzResolution.sourceType === 'regional_override',
+                          }
+                        : undefined
+                    }
+                    locale={locale}
+                    terminology={terminology}
+                  />
+                )}
               </div>
 
               <div className="chip-group">
@@ -1597,13 +1655,6 @@ export function App() {
                 </span>
               </div>
 
-              {res.sunRiseSet.polarCondition !== 'normal' && (
-                <div className="notice-warn">{t.polarWarning}</div>
-              )}
-              {res.panchanga.vara.isBeforeSunrise && (
-                <div className="notice-warn">{t.preSunriseNote}</div>
-              )}
-
               <div className="panchanga-grid tabular">
                 <div className="panchanga-cell">
                   <div className="panchanga-k">{t.tithi}</div>
@@ -1614,7 +1665,21 @@ export function App() {
                   </div>
                 </div>
                 <div className="panchanga-cell">
-                  <div className="panchanga-k">{t.vara}</div>
+                  <div className="panchanga-k" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
+                    <span>{t.vara}</span>
+                    {res.panchanga.vara.isBeforeSunrise && (
+                      <InfoPopover
+                        title={locale === 'ru' ? 'Рождение до восхода' : 'Pre-sunrise birth'}
+                        ariaLabel={t.preSunriseNote}
+                        triggerText={locale === 'ru' ? 'до восхода' : 'pre-sunrise'}
+                        triggerClassName="info-pill-btn warn"
+                        align="left"
+                        width={270}
+                      >
+                        <p>{t.preSunriseNote}</p>
+                      </InfoPopover>
+                    )}
+                  </div>
                   <div className="panchanga-v">{res.panchanga.vara[locale]}</div>
                   <div className="panchanga-sub">
                     {res.panchanga.vara.sanskrit} (
@@ -1639,7 +1704,21 @@ export function App() {
                   <div className="panchanga-sub">{res.panchanga.karana[locale]}</div>
                 </div>
                 <div className="panchanga-cell">
-                  <div className="panchanga-k">{t.sunrise}</div>
+                  <div className="panchanga-k" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
+                    <span>{t.sunrise}</span>
+                    {res.sunRiseSet.polarCondition !== 'normal' && (
+                      <InfoPopover
+                        title={locale === 'ru' ? 'Полярные сутки' : 'Polar day/night'}
+                        ariaLabel={t.polarWarning}
+                        triggerText={locale === 'ru' ? 'полярн.' : 'polar'}
+                        triggerClassName="info-pill-btn warn"
+                        align="right"
+                        width={270}
+                      >
+                        <p>{t.polarWarning}</p>
+                      </InfoPopover>
+                    )}
+                  </div>
                   <div className="panchanga-v">
                     {sunriseStr} / {sunsetStr}
                   </div>

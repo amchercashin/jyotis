@@ -3,6 +3,7 @@ import { SwissEphemerisWasmProvider } from '@jyotish/ephemeris-swisseph-wasm';
 import {
   PRESET_CLASSIC_RU,
   PRESET_JHORA_SJC,
+  assessChartSensitivity,
   calcVargaSign,
   calculateFullChart,
   decodeChartFromHash,
@@ -301,5 +302,57 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     expect(gandhi.grahas.Moon.signIndex).toBe(3); // Cancer 28°16'
     expect(gandhi.grahas.Rahu.signIndex).toBe(3); // Cancer 12°08' (Mean Node)
     expect(gandhi.grahas.Rahu.degreeInSign).toBeCloseTo(12.14, 1);
+  });
+
+  it('v0.1.6 Chart Sensitivity engine detects borderline D-1, stable mid-sign, near-sunrise, and avoids false positives at polar latitudes', () => {
+    // 1. Borderline D-1: Moscow 1986-07-14 14:25 (Libra 00°08' -> Virgo just ~1–2 min earlier!)
+    const borderline = calculateFullChart(
+      provider,
+      localToUtDateTime('1986-07-14T14:25:00', 240),
+      { latitude: 55.7522, longitude: 37.6156 },
+      PRESET_CLASSIC_RU,
+      240,
+    );
+    expect(borderline.sensitivity.d1Lagna.prev).not.toBeNull();
+    expect(borderline.sensitivity.d1Lagna.prev!.minutes).toBeLessThan(3);
+    expect(borderline.sensitivity.d1Lagna.prev!.toValue).toBe(5); // Virgo
+    const highAssess = assessChartSensitivity(borderline.sensitivity, 10);
+    expect(highAssess.riskLevel).toBe('high');
+
+    // 2. Stable center of slow sign Libra: Moscow 1986-07-14 15:50 -> D-1 window > ±60 min!
+    const stable = calculateFullChart(
+      provider,
+      localToUtDateTime('1986-07-14T15:50:00', 240),
+      { latitude: 55.7522, longitude: 37.6156 },
+      PRESET_CLASSIC_RU,
+      240,
+    );
+    expect(stable.sensitivity.d1Lagna.nearestMinutes).toBeGreaterThan(60);
+    // In a tight ±2m corridor, all layers should be stable ('low' risk)
+    const lowAssess = assessChartSensitivity(stable.sensitivity, 2);
+    expect(lowAssess.riskLevel).toBe('low');
+
+    // 3. Birth 5 minutes before sunrise (Moscow 1986-07-14 sunrise is ~05:03:55) -> high risk on ±10m
+    const nearSunrise = calculateFullChart(
+      provider,
+      localToUtDateTime('1986-07-14T04:59:00', 240),
+      { latitude: 55.7522, longitude: 37.6156 },
+      PRESET_CLASSIC_RU,
+      240,
+    );
+    expect(nearSunrise.sensitivity.nearestSunriseMin).not.toBeNull();
+    expect(Math.abs(nearSunrise.sensitivity.nearestSunriseMin!)).toBeLessThan(7);
+    expect(assessChartSensitivity(nearSunrise.sensitivity, 10).riskLevel).toBe('high');
+
+    // 4. Polar latitude (Murmansk winter): no false sunrise or Chalit crash
+    const polar = calculateFullChart(
+      provider,
+      localToUtDateTime('1990-12-22T12:00:00', 180),
+      { latitude: 68.97, longitude: 33.07 },
+      PRESET_CLASSIC_RU,
+      180,
+    );
+    expect(polar.sensitivity.nearestSunriseMin).toBeNull(); // fallback sunrise must NOT trigger false alert!
+    expect(polar.sensitivity.chalitDegenerate).toBe(polar.chalit.hasDegenerateHouses);
   });
 });

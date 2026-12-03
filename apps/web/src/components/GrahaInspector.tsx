@@ -17,6 +17,7 @@ import {
   type Locale,
   type TerminologyStyle,
 } from '../i18n/terms.ts';
+import { InfoPopover } from './InfoPopover.tsx';
 
 interface GrahaInspectorProps {
   chart: FullChartResult;
@@ -55,11 +56,11 @@ export function GrahaInspector({
         <div className="panel-title">
           <span>{locale === 'ru' ? 'Инспектор и пояснения' : 'Inspector & Explanations'}</span>
         </div>
-        <p style={{ fontSize: 12.8, color: 'var(--muted)', margin: '0 0 10px' }}>
+        <p style={{ fontSize: 12.6, color: 'var(--muted)', margin: '0 0 10px' }}>
           {t.inspectorEmpty}
         </p>
 
-        <div className="panel-title" style={{ marginTop: 14 }}>
+        <div className="panel-title" style={{ marginTop: 12 }}>
           <span>{locale === 'ru' ? 'Функционально для Лагны' : 'Functional Nature for Lagna'}</span>
         </div>
         <div className="inspector-kv tabular">
@@ -113,9 +114,26 @@ export function GrahaInspector({
           )}
         </div>
 
-        <div className="explain-card">
-          <strong>{presetTitle}</strong>
-          <div style={{ marginTop: 4 }}>{presetDesc}</div>
+        <div
+          style={{
+            marginTop: 10,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 8,
+            fontSize: 12,
+            color: 'var(--muted)',
+          }}
+        >
+          <span>{presetTitle}</span>
+          <InfoPopover
+            title={presetTitle}
+            ariaLabel={locale === 'ru' ? 'Подробнее о пресете расчёта' : 'Calculation preset details'}
+            align="right"
+            width={290}
+          >
+            <p>{presetDesc}</p>
+          </InfoPopover>
         </div>
       </div>
     );
@@ -163,20 +181,65 @@ export function GrahaInspector({
         </div>
       </div>
 
-      <div style={{ marginBottom: 8, display: 'flex', flexWrap: 'wrap', gap: 3 }}>
+      {/* Clickable status badges with ⓘ popovers instead of bulky explanation walls */}
+      <div style={{ marginBottom: 8, display: 'flex', flexWrap: 'wrap', gap: 4 }}>
         {isYogakaraka && <span className="badge benefic">{t.badgeYogakaraka}</span>}
         {isBadhakesha && <span className="badge warn">{t.badgeBadhakesha}</span>}
         {isMaraka && <span className="badge">{t.badgeMaraka}</span>}
-        {g.isVargottama && <span className="badge benefic">{t.badgeVargottama}</span>}
         {g.isRetrograde && selectedGraha !== 'Rahu' && selectedGraha !== 'Ketu' && (
           <span className="badge">{t.badgeRetro}</span>
         )}
-        {g.isStationary && <span className="badge warn">{t.badgeStationary}</span>}
-        {g.isCombust && <span className="badge malefic">{t.badgeCombust}</span>}
-        {g.isGandanta && <span className="badge malefic">{t.badgeGandanta}</span>}
+        {g.isVargottama && (
+          <InfoPopover
+            title={t.badgeVargottama}
+            ariaLabel={t.badgeVargottama}
+            triggerText={t.badgeVargottama}
+            triggerClassName="info-pill-btn benefic"
+            align="right"
+            width={280}
+          >
+            <p>{ex.vargottama}</p>
+          </InfoPopover>
+        )}
+        {g.isStationary && (
+          <InfoPopover
+            title={t.badgeStationary}
+            ariaLabel={t.badgeStationary}
+            triggerText={t.badgeStationary}
+            triggerClassName="info-pill-btn warn"
+            align="right"
+            width={280}
+          >
+            <p>{ex.stationary}</p>
+          </InfoPopover>
+        )}
+        {g.isCombust && (
+          <InfoPopover
+            title={t.badgeCombust}
+            ariaLabel={t.badgeCombust}
+            triggerText={t.badgeCombust}
+            triggerClassName="info-pill-btn malefic"
+            align="right"
+            width={280}
+          >
+            <p>{ex.combust}</p>
+          </InfoPopover>
+        )}
+        {g.isGandanta && (
+          <InfoPopover
+            title={t.badgeGandanta}
+            ariaLabel={t.badgeGandanta}
+            triggerText={t.badgeGandanta}
+            triggerClassName="info-pill-btn malefic"
+            align="right"
+            width={280}
+          >
+            <p>{ex.gandanta}</p>
+          </InfoPopover>
+        )}
       </div>
 
-      <div className="inspector-kv">
+      <div className="inspector-kv" style={{ borderBottom: 'none', paddingBottom: 0 }}>
         <span style={{ color: 'var(--muted)' }}>{locale === 'ru' ? 'Знак D-1' : 'D-1 Sign'}</span>
         <strong>
           {formatRashiName(g.signIndex, locale, terminology)} {formatDms(g.degreeInSign)}
@@ -185,9 +248,21 @@ export function GrahaInspector({
         <span style={{ color: 'var(--muted)' }}>
           {locale === 'ru' ? 'Дом Раши / Чалит' : 'Rashi / Chalit'}
         </span>
-        <span>
-          {g.wholeSignHouse} / {chalitHouse}
-          {chalitHouse !== g.wholeSignHouse ? ' *' : ''}
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+          <span>
+            {g.wholeSignHouse} / {chalitHouse}
+            {chalitHouse !== g.wholeSignHouse ? ' *' : ''}
+          </span>
+          {chalitHouse !== g.wholeSignHouse && (
+            <InfoPopover
+              title={t.layerChalit}
+              ariaLabel={t.layerChalit}
+              align="right"
+              width={280}
+            >
+              <p>{ex.chalitShift}</p>
+            </InfoPopover>
+          )}
         </span>
 
         <span style={{ color: 'var(--muted)' }}>
@@ -241,15 +316,6 @@ export function GrahaInspector({
           {t.degPerDay}
         </span>
       </div>
-
-      {/* Contextual Explanations Layer */}
-      {g.isVargottama && <div className="explain-card">{ex.vargottama}</div>}
-      {g.isCombust && <div className="explain-card">{ex.combust}</div>}
-      {g.isGandanta && <div className="explain-card">{ex.gandanta}</div>}
-      {g.isStationary && <div className="explain-card">{ex.stationary}</div>}
-      {chalitHouse !== g.wholeSignHouse && (
-        <div className="explain-card">{ex.chalitShift}</div>
-      )}
     </div>
   );
 }

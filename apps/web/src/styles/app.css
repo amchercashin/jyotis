@@ -367,29 +367,38 @@ textarea {
   margin: 6px 0 9px;
 }
 
-/* Transparent Timezone Explanation Card (v0.1.4) */
-.tz-explain-card {
+/* Compact UTC Summary Bar + InfoPopover (ⓘ) + Chart Sensitivity (v0.1.6) */
+.tz-compact-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 7px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-left: 2.5px solid var(--accent);
+  font-size: 11.5px;
   color: var(--ink-secondary);
-  border-radius: 0 7px 7px 0;
-  padding: 7px 9px;
-  font-size: 11.6px;
-  line-height: 1.4;
-  margin: 6px 0 9px;
+  margin: 5px 0 9px;
 }
 
-.tz-explain-card.is-warn {
+.tz-compact-bar.is-warn {
   background: var(--warn-bg);
   border-color: var(--warn-border);
-  border-left-color: var(--warn-ink);
   color: var(--warn-ink);
 }
 
+.tz-compact-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
 .tz-explain-source {
-  margin-top: 4px;
-  font-size: 10.6px;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--border);
+  font-size: 10.8px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -397,16 +406,281 @@ textarea {
   flex-wrap: wrap;
 }
 
-.tz-explain-card.is-warn .tz-explain-source {
-  color: inherit;
-  opacity: 0.85;
-}
-
 .tz-explain-actions {
   display: flex;
   gap: 5px;
-  margin-top: 6px;
   flex-wrap: wrap;
+}
+
+/* InfoPopover (ⓘ) */
+.info-popover-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.info-circle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.info-circle-btn:hover,
+.info-circle-btn[aria-expanded='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.info-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-secondary);
+  font-size: 11.2px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.info-pill-btn:hover,
+.info-pill-btn[aria-expanded='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.info-pill-btn.benefic {
+  color: var(--benefic);
+  background: var(--benefic-soft);
+  border-color: transparent;
+}
+
+.info-pill-btn.malefic {
+  color: var(--malefic);
+  background: var(--malefic-soft);
+  border-color: transparent;
+}
+
+.info-pill-btn.warn {
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+.info-circle-icon {
+  opacity: 0.82;
+  flex-shrink: 0;
+}
+
+.info-popover-card {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 60;
+  max-width: calc(100vw - 24px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  padding: 10px 12px;
+  font-size: 12.2px;
+  font-weight: 400;
+  line-height: 1.44;
+  text-align: left;
+  white-space: normal;
+}
+
+.info-popover-card.align-left {
+  left: 0;
+}
+
+.info-popover-card.align-right {
+  right: 0;
+}
+
+.info-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.info-popover-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+  border-radius: 4px;
+}
+
+.info-popover-close:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.info-popover-body p {
+  margin: 0 0 6px;
+}
+
+.info-popover-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Chart Sensitivity Pill & Panel */
+.sens-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.12s, border-color 0.12s;
+}
+
+.sens-pill.risk-low {
+  background: var(--benefic-soft);
+  color: var(--benefic);
+  border-color: rgba(31, 107, 75, 0.28);
+}
+
+.sens-pill.risk-medium {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-color: var(--warn-border);
+}
+
+.sens-pill.risk-high {
+  background: var(--malefic-soft);
+  color: var(--malefic);
+  border-color: rgba(166, 58, 58, 0.34);
+}
+
+.sens-pill:hover {
+  filter: brightness(0.96);
+}
+
+.sens-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sens-dot.risk-low {
+  background: var(--benefic);
+}
+
+.sens-dot.risk-medium {
+  background: var(--drishti-stroke);
+}
+
+.sens-dot.risk-high {
+  background: var(--malefic);
+}
+
+.sens-summary {
+  margin: 0 0 9px;
+  color: var(--ink-secondary);
+  font-size: 12px;
+}
+
+.sens-corridor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sens-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sens-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.6px;
+}
+
+.sens-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.sens-row-detail {
+  color: var(--ink-secondary);
+  text-align: right;
+  font-size: 11.2px;
+}
+
+.sens-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.sens-glyph.ok {
+  color: var(--benefic);
+  background: var(--benefic-soft);
+}
+
+.sens-glyph.edge {
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+}
+
+.sens-glyph.changes {
+  color: var(--malefic);
+  background: var(--malefic-soft);
+}
+
+.sens-footnote {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 10.8px;
+  color: var(--muted);
 }
 
 /* Saved charts list */
@@ -916,6 +1190,21 @@ textarea {
   .data-table td:first-child,
   .data-table th:first-child {
     box-shadow: 4px 0 6px -4px rgba(0, 0, 0, 0.14);
+  }
+  .info-popover-card,
+  .info-popover-card.align-left,
+  .info-popover-card.align-right {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 72px;
+    width: auto !important;
+    max-width: 420px;
+    margin: 0 auto;
+    max-height: 68dvh;
+    overflow-y: auto;
+    z-index: 75;
   }
 }
 

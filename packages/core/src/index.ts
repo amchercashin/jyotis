@@ -3,6 +3,7 @@ export * from './vargas.ts';
 export * from './panchanga.ts';
 export * from './chalit.ts';
 export * from './dasha.ts';
+export * from './sensitivity.ts';
 export * from './formats.ts';
 export * from './chart.ts';
 export {

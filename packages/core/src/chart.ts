@@ -47,6 +47,10 @@ import {
   calculateVimshottariMahadashas,
   type VimshottariSummary,
 } from './dasha.ts';
+import {
+  calculateChartSensitivity,
+  type ChartSensitivity,
+} from './sensitivity.ts';
 
 export interface EnrichedGraha extends PlanetPosition {
   readonly signIndex: RashiIndex;
@@ -107,6 +111,7 @@ export interface FullChartResult extends BasicChartResult {
   readonly panchanga: PanchangaResult;
   readonly chalit: BhavaChalitResult;
   readonly vimshottari: VimshottariSummary;
+  readonly sensitivity: ChartSensitivity;
 }
 
 /**
@@ -319,9 +324,11 @@ export function calculateFullChart(
   );
 
   const grahaLongitudes = {} as Record<CelestialBody, number>;
+  const grahaSpeeds = {} as Record<CelestialBody, number>;
   const wholeSignHouses = {} as Record<CelestialBody, number>;
   for (const body of ALL_GRAHAS) {
     grahaLongitudes[body] = basic.grahas[body].longitude;
+    grahaSpeeds[body] = basic.grahas[body].speedLon;
     wholeSignHouses[body] = basic.grahas[body].wholeSignHouse;
   }
 
@@ -365,12 +372,29 @@ export function calculateFullChart(
       : undefined,
   );
 
+  const sensitivity = calculateChartSensitivity(
+    provider,
+    basic.jdUt,
+    observer,
+    config,
+    basic.lagna.longitude,
+    basic.grahas.Moon.longitude,
+    basic.grahas.Moon.speedLon,
+    grahaLongitudes,
+    grahaSpeeds,
+    wholeSignHouses,
+    chalit,
+    basic.sunRiseSet,
+    basic.sunInterval,
+  );
+
   return {
     ...basic,
     vargas,
     panchanga,
     chalit,
     vimshottari,
+    sensitivity,
   };
 }
 
