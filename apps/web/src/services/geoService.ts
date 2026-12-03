@@ -28,7 +28,9 @@ let tzDbPromise: Promise<TzDatabase> | null = null;
 
 export function loadTzDatabase(): Promise<TzDatabase> {
   if (!tzDbPromise) {
-    tzDbPromise = fetchGunzipJson<TzDatabase>('/geo/tz-transitions.json.gz');
+    tzDbPromise = fetchGunzipJson<TzDatabase>(
+      `${import.meta.env.BASE_URL}geo/tz-transitions.json.gz`,
+    );
   }
   return tzDbPromise;
 }
@@ -56,7 +58,9 @@ export function ensureOfflineCitiesIndexed(): Promise<void> {
         const count = await db.cities.count();
         if (count > 10000) return;
       }
-      const dataset = await fetchGunzipJson<CompactCitiesDataset>('/geo/cities.json.gz');
+      const dataset = await fetchGunzipJson<CompactCitiesDataset>(
+        `${import.meta.env.BASE_URL}geo/cities.json.gz`,
+      );
       const unpacked = unpackCitiesDataset(dataset);
       const rows: IndexedCityRow[] = unpacked.map((c) => ({
         id: c.id,

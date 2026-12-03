@@ -72,7 +72,10 @@ function staticDataAssetsPlugin(): Plugin {
   };
 }
 
+const BASE_PATH = process.env.VITE_BASE_PATH ?? '/';
+
 export default defineConfig({
+  base: BASE_PATH,
   plugins: [
     react(),
     staticDataAssetsPlugin(),
@@ -84,6 +87,8 @@ export default defineConfig({
         short_name: 'Jyotish',
         description:
           'Профессиональное офлайн-приложение по джйотиш с точностью Swiss Ephemeris, 16 варгами, Вимшоттари и первоисточниками.',
+        start_url: BASE_PATH,
+        scope: BASE_PATH,
         theme_color: '#2D4A3E',
         background_color: '#FAF8F4',
         display: 'standalone',

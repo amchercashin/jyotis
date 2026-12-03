@@ -33,7 +33,10 @@ let providerPromise: Promise<SwissEphemerisWasmProvider> | null = null;
 
 function getProvider(): Promise<SwissEphemerisWasmProvider> {
   if (!providerPromise) {
-    const base = new URL('/', self.location.href).href.replace(/\/$/, '');
+    const base = new URL(import.meta.env.BASE_URL, self.location.origin).href.replace(
+      /\/$/,
+      '',
+    );
     const provider = new SwissEphemerisWasmProvider({
       wasmUrl: `${base}/wasm/swisseph.wasm`,
       epheBaseUrl: `${base}/ephe`,

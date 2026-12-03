@@ -516,7 +516,7 @@ export function App() {
       {/* TOP BAR */}
       <header className="topbar">
         <div className="brand">
-          <img src="/icon.svg" alt="" className="brand-mark" />
+          <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="brand-mark" />
           <div>
             <div className="brand-title">{t.appTitle}</div>
             <div className="brand-sub">
