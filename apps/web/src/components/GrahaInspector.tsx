@@ -2,9 +2,12 @@ import {
   RASHIS,
   SEVEN_GRAHAS,
   formatDms,
+  getVargaSignDignity,
+  type BaseDignity,
   type CelestialBody,
   type FullChartResult,
   type SevenGraha,
+  type VargaId,
 } from '@jyotish/core';
 import { X } from 'lucide-react';
 import {
@@ -18,18 +21,29 @@ import {
   type TerminologyStyle,
 } from '../i18n/terms.ts';
 import { InfoPopover } from './InfoPopover.tsx';
+import type { ChartViewId } from './VedicChartSvg.tsx';
 
 interface GrahaInspectorProps {
   chart: FullChartResult;
   selectedGraha: CelestialBody | null;
+  focusVarga?: ChartViewId;
   locale: Locale;
   terminology: TerminologyStyle;
   onClose?: () => void;
 }
 
+function shortDignityTag(dignity: BaseDignity, locale: Locale): { text: string; tone: string } | null {
+  if (dignity === 'exalted') return { text: locale === 'ru' ? 'экз. ↑' : 'exalt ↑', tone: 'benefic' };
+  if (dignity === 'moolatrikona') return { text: locale === 'ru' ? 'мулатр.' : 'moola', tone: 'benefic' };
+  if (dignity === 'own') return { text: locale === 'ru' ? 'свой' : 'own', tone: 'benefic' };
+  if (dignity === 'debilitated') return { text: locale === 'ru' ? 'пад. ↓' : 'debil ↓', tone: 'malefic' };
+  return null;
+}
+
 export function GrahaInspector({
   chart,
   selectedGraha,
+  focusVarga,
   locale,
   terminology,
   onClose,
@@ -158,6 +172,65 @@ export function GrahaInspector({
       ? chart.panchadhaMaitri[selectedGraha as SevenGraha][dispositor as SevenGraha]
       : null;
 
+  // Cross-layer vertical slice: D-1 -> Moon (Chandra) -> D-9 -> active 4th varga (default D-10)
+  const moonSign = chart.grahas.Moon.signIndex;
+  const moonHouse = ((g.signIndex - moonSign + 12) % 12) + 1;
+  const d9Sign = chart.vargas.D9.grahas[selectedGraha].signIndex;
+  const d9House = ((d9Sign - chart.vargas.D9.lagnaSign + 12) % 12) + 1;
+  const d9Dig = getVargaSignDignity(selectedGraha, d9Sign);
+
+  const fourthVargaId: VargaId =
+    focusVarga &&
+    focusVarga !== 'D1' &&
+    focusVarga !== 'D9' &&
+    focusVarga !== 'CHANDRA' &&
+    focusVarga !== 'SURYA' &&
+    focusVarga !== 'CHALIT'
+      ? focusVarga
+      : 'D10';
+  const fvChart = chart.vargas[fourthVargaId];
+  const fvSign = fvChart.grahas[selectedGraha].signIndex;
+  const fvHouse = ((fvSign - fvChart.lagnaSign + 12) % 12) + 1;
+  const fvDig = getVargaSignDignity(selectedGraha, fvSign);
+
+  const d1DigTag = shortDignityTag(g.dignity, locale);
+  const d9DigTag = shortDignityTag(d9Dig, locale);
+  const fvDigTag = shortDignityTag(fvDig, locale);
+  const houseUnit = locale === 'ru' ? 'д' : 'H';
+
+  const xrayItems = [
+    {
+      id: 'D-1',
+      label: locale === 'ru' ? 'D-1 Раши' : 'D-1 Rashi',
+      house: `${g.wholeSignHouse}${houseUnit}`,
+      sign: formatRashiName(g.signIndex, locale, terminology),
+      tag: d1DigTag,
+    },
+    {
+      id: 'CHANDRA',
+      label: locale === 'ru' ? 'От Луны ☾' : 'From Moon ☾',
+      house: `${moonHouse}${houseUnit}`,
+      sign: formatRashiName(g.signIndex, locale, terminology),
+      tag: null,
+    },
+    {
+      id: 'D-9',
+      label: locale === 'ru' ? 'D-9 Навамша' : 'D-9 Navamsha',
+      house: `${d9House}${houseUnit}`,
+      sign: formatRashiName(d9Sign, locale, terminology),
+      tag: g.isVargottama
+        ? { text: locale === 'ru' ? 'варготт. ▫' : 'vargott. ▫', tone: 'benefic' }
+        : d9DigTag,
+    },
+    {
+      id: fourthVargaId,
+      label: fourthVargaId.replace(/^D/, 'D-'),
+      house: `${fvHouse}${houseUnit}`,
+      sign: formatRashiName(fvSign, locale, terminology),
+      tag: fvDigTag,
+    },
+  ];
+
   return (
     <div className="tabular">
       <div className="panel-title">
@@ -239,6 +312,22 @@ export function GrahaInspector({
         )}
       </div>
 
+      {/* Cross-layer X-ray strip: D-1 -> Moon -> D-9 -> 4th lens */}
+      <div className="xray-grid" aria-label={locale === 'ru' ? 'Срез грахи по слоям' : 'Graha across layers'}>
+        {xrayItems.map((it) => (
+          <div key={it.id} className="xray-cell">
+            <div className="xray-head">
+              <span className="xray-label">{it.label}</span>
+              <strong className="xray-house">{it.house}</strong>
+            </div>
+            <div className="xray-val">
+              <span>{it.sign}</span>
+              {it.tag && <span className={`xray-tag ${it.tag.tone}`}>{it.tag.text}</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+
       <div className="inspector-kv" style={{ borderBottom: 'none', paddingBottom: 0 }}>
         <span style={{ color: 'var(--muted)' }}>{locale === 'ru' ? 'Знак D-1' : 'D-1 Sign'}</span>
         <strong>
@@ -294,12 +383,6 @@ export function GrahaInspector({
           {locale === 'ru' ? 'Управитель накшатры' : 'Nakshatra Lord'}
         </span>
         <span>{formatGrahaName(g.nakshatra.lord, locale, terminology)}</span>
-
-        <span style={{ color: 'var(--muted)' }}>D-9 / D-10</span>
-        <span>
-          {formatRashiName(chart.vargas.D9.grahas[selectedGraha].signIndex, locale, terminology)} ·{' '}
-          {formatRashiName(chart.vargas.D10.grahas[selectedGraha].signIndex, locale, terminology)}
-        </span>
 
         {ruledHouses.length > 0 && (
           <>

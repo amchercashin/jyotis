@@ -15,13 +15,79 @@ import {
 } from '../i18n/terms.ts';
 
 export type ChartStyle = 'north' | 'south';
-export type ChartViewId = VargaId | 'CHALIT';
+export type ChartViewId = VargaId | 'CHANDRA' | 'SURYA' | 'CHALIT';
 
 export interface ChartLayers {
   degrees: boolean;
   statuses: boolean;
   upagrahas: boolean;
   chalitShift: boolean;
+  moonHouses: boolean;
+}
+
+export function getChartViewLagnaSign(chart: FullChartResult, view: ChartViewId): RashiIndex {
+  if (view === 'CHANDRA') return chart.grahas.Moon.signIndex;
+  if (view === 'SURYA') return chart.grahas.Sun.signIndex;
+  if (view === 'CHALIT') return chart.lagna.signIndex;
+  return chart.vargas[view].lagnaSign;
+}
+
+export function getChartViewShortTab(view: ChartViewId, locale: Locale): string {
+  if (view === 'CHANDRA') return locale === 'ru' ? 'Луна' : 'Moon';
+  if (view === 'SURYA') return locale === 'ru' ? 'Солнце' : 'Sun';
+  if (view === 'CHALIT') return locale === 'ru' ? 'Чалит' : 'Chalit';
+  return view.replace(/^D/, 'D-');
+}
+
+export function getChartViewMeta(view: ChartViewId, locale: Locale): {
+  id: string;
+  ru: string;
+  en: string;
+  domainRu: string;
+  domainEn: string;
+  refLabel: string;
+  cornerMark: string;
+} {
+  const t = UI_TEXT[locale];
+  if (view === 'CHANDRA') {
+    return {
+      id: locale === 'ru' ? 'Луна' : 'Moon',
+      ru: 'Чандра-лагна',
+      en: 'Chandra Lagna',
+      domainRu: UI_TEXT.ru.chandraDomain,
+      domainEn: UI_TEXT.en.chandraDomain,
+      refLabel: t.chandraRef,
+      cornerMark: locale === 'ru' ? 'Лн' : 'Mo',
+    };
+  }
+  if (view === 'SURYA') {
+    return {
+      id: locale === 'ru' ? 'Солнце' : 'Sun',
+      ru: 'Сурья-лагна',
+      en: 'Surya Lagna',
+      domainRu: UI_TEXT.ru.suryaDomain,
+      domainEn: UI_TEXT.en.suryaDomain,
+      refLabel: t.suryaRef,
+      cornerMark: locale === 'ru' ? 'Сл' : 'Su',
+    };
+  }
+  if (view === 'CHALIT') {
+    return {
+      id: 'Chalit',
+      ru: 'Бхава-чалит',
+      en: 'Bhava Chalit',
+      domainRu: UI_TEXT.ru.chalitDomain,
+      domainEn: UI_TEXT.en.chalitDomain,
+      refLabel: t.lagna,
+      cornerMark: t.lagnaShort,
+    };
+  }
+  const v = SHODASHAVARGAS.find((item) => item.id === view)!;
+  return {
+    ...v,
+    refLabel: t.lagna,
+    cornerMark: t.lagnaShort,
+  };
 }
 
 interface CellItem {
@@ -93,21 +159,24 @@ interface NorthHouseGeom {
   signY: number;
   badgeX: number;
   badgeY: number;
+  moonX: number;
+  moonY: number;
+  moonAnchor: 'start' | 'middle' | 'end';
 }
 
 const NORTH_HOUSES: readonly NorthHouseGeom[] = [
-  { house: 1, points: '200,8 104,104 200,200 296,104', shape: 'diamond', cx: 200, cy: 96, boxW: 122, signX: 200, signY: 184, badgeX: 200, badgeY: 26 },
-  { house: 2, points: '8,8 200,8 104,104', shape: 'wide_tri_top', cx: 104, cy: 38, boxW: 150, signX: 104, signY: 92, badgeX: 104, badgeY: 79 },
-  { house: 3, points: '8,8 8,200 104,104', shape: 'tall_tri_left', cx: 36, cy: 104, boxW: 66, signX: 88, signY: 108, badgeX: 22, badgeY: 44 },
-  { house: 4, points: '8,200 104,104 200,200 104,296', shape: 'diamond', cx: 98, cy: 200, boxW: 118, signX: 180, signY: 204, badgeX: 28, badgeY: 204 },
-  { house: 5, points: '8,200 8,392 104,296', shape: 'tall_tri_left', cx: 36, cy: 296, boxW: 66, signX: 88, signY: 300, badgeX: 22, badgeY: 366 },
-  { house: 6, points: '8,392 200,392 104,296', shape: 'wide_tri_bottom', cx: 104, cy: 362, boxW: 150, signX: 104, signY: 315, badgeX: 104, badgeY: 329 },
-  { house: 7, points: '200,200 104,296 200,392 296,296', shape: 'diamond', cx: 200, cy: 304, boxW: 122, signX: 200, signY: 224, badgeX: 200, badgeY: 380 },
-  { house: 8, points: '200,392 392,392 296,296', shape: 'wide_tri_bottom', cx: 296, cy: 362, boxW: 150, signX: 296, signY: 315, badgeX: 296, badgeY: 329 },
-  { house: 9, points: '392,392 392,200 296,296', shape: 'tall_tri_right', cx: 364, cy: 296, boxW: 66, signX: 312, signY: 300, badgeX: 378, badgeY: 366 },
-  { house: 10, points: '200,200 296,104 392,200 296,296', shape: 'diamond', cx: 302, cy: 200, boxW: 118, signX: 220, signY: 204, badgeX: 372, badgeY: 204 },
-  { house: 11, points: '392,8 392,200 296,104', shape: 'tall_tri_right', cx: 364, cy: 104, boxW: 66, signX: 312, signY: 108, badgeX: 378, badgeY: 44 },
-  { house: 12, points: '200,8 392,8 296,104', shape: 'wide_tri_top', cx: 296, cy: 38, boxW: 150, signX: 296, signY: 92, badgeX: 296, badgeY: 79 },
+  { house: 1, points: '200,8 104,104 200,200 296,104', shape: 'diamond', cx: 200, cy: 96, boxW: 122, signX: 200, signY: 184, badgeX: 200, badgeY: 26, moonX: 282, moonY: 107, moonAnchor: 'end' },
+  { house: 2, points: '8,8 200,8 104,104', shape: 'wide_tri_top', cx: 104, cy: 38, boxW: 150, signX: 104, signY: 92, badgeX: 104, badgeY: 79, moonX: 23, moonY: 19, moonAnchor: 'start' },
+  { house: 3, points: '8,8 8,200 104,104', shape: 'tall_tri_left', cx: 36, cy: 104, boxW: 66, signX: 88, signY: 108, badgeX: 22, badgeY: 44, moonX: 12, moonY: 173, moonAnchor: 'start' },
+  { house: 4, points: '8,200 104,104 200,200 104,296', shape: 'diamond', cx: 98, cy: 200, boxW: 118, signX: 180, signY: 204, badgeX: 28, badgeY: 204, moonX: 104, moonY: 125, moonAnchor: 'middle' },
+  { house: 5, points: '8,200 8,392 104,296', shape: 'tall_tri_left', cx: 36, cy: 296, boxW: 66, signX: 88, signY: 300, badgeX: 22, badgeY: 366, moonX: 12, moonY: 233, moonAnchor: 'start' },
+  { house: 6, points: '8,392 200,392 104,296', shape: 'wide_tri_bottom', cx: 104, cy: 362, boxW: 150, signX: 104, signY: 315, badgeX: 104, badgeY: 329, moonX: 23, moonY: 387, moonAnchor: 'start' },
+  { house: 7, points: '200,200 104,296 200,392 296,296', shape: 'diamond', cx: 200, cy: 304, boxW: 122, signX: 200, signY: 224, badgeX: 200, badgeY: 380, moonX: 282, moonY: 299, moonAnchor: 'end' },
+  { house: 8, points: '200,392 392,392 296,296', shape: 'wide_tri_bottom', cx: 296, cy: 362, boxW: 150, signX: 296, signY: 315, badgeX: 296, badgeY: 329, moonX: 377, moonY: 387, moonAnchor: 'end' },
+  { house: 9, points: '392,392 392,200 296,296', shape: 'tall_tri_right', cx: 364, cy: 296, boxW: 66, signX: 312, signY: 300, badgeX: 378, badgeY: 366, moonX: 388, moonY: 233, moonAnchor: 'end' },
+  { house: 10, points: '200,200 296,104 392,200 296,296', shape: 'diamond', cx: 302, cy: 200, boxW: 118, signX: 220, signY: 204, badgeX: 372, badgeY: 204, moonX: 296, moonY: 125, moonAnchor: 'middle' },
+  { house: 11, points: '392,8 392,200 296,104', shape: 'tall_tri_right', cx: 364, cy: 104, boxW: 66, signX: 312, signY: 108, badgeX: 378, badgeY: 44, moonX: 388, moonY: 173, moonAnchor: 'end' },
+  { house: 12, points: '200,8 392,8 296,104', shape: 'wide_tri_top', cx: 296, cy: 38, boxW: 150, signX: 296, signY: 92, badgeX: 296, badgeY: 79, moonX: 377, moonY: 19, moonAnchor: 'end' },
 ];
 
 // South Indian fixed sign grid: [signIndex, col (0..3), row (0..3)]
@@ -375,8 +444,10 @@ function buildItemsBySign(
   const map = new Map<RashiIndex, CellItem[]>();
   const isChalit = view === 'CHALIT';
   const isD1 = view === 'D1';
-  const vargaChart = isChalit ? chart.vargas.D1 : chart.vargas[view];
-  const lagnaSign = vargaChart.lagnaSign;
+  const isRashiRotated = view === 'CHANDRA' || view === 'SURYA';
+  const isRashiBase = isD1 || isRashiRotated || isChalit;
+  const vargaChart = isRashiBase ? chart.vargas.D1 : chart.vargas[view];
+  const lagnaSign = getChartViewLagnaSign(chart, view);
 
   for (const body of ALL_GRAHAS) {
     const g = chart.grahas[body];
@@ -387,17 +458,16 @@ function buildItemsBySign(
     const degInt = Math.floor(g.degreeInSign);
 
     // P0 1.5 fix: in divisional charts (D-2..D-60), compute sign-only dignity in that varga!
-    const dignity =
-      isD1 || isChalit ? g.dignity : getVargaSignDignity(body, signIndex);
+    const dignity = isRashiBase ? g.dignity : getVargaSignDignity(body, signIndex);
 
     const statusParts: string[] = [];
     if (layers.statuses) {
       if (g.isRetrograde && body !== 'Rahu' && body !== 'Ketu') statusParts.push('R');
-      if ((isD1 || isChalit) && g.isStationary) statusParts.push('S');
-      if ((isD1 || isChalit) && g.isCombust) statusParts.push('^');
+      if (isRashiBase && g.isStationary) statusParts.push('S');
+      if (isRashiBase && g.isCombust) statusParts.push('^');
       if (dignity === 'exalted') statusParts.push('↑');
       if (dignity === 'debilitated') statusParts.push('↓');
-      if ((isD1 || view === 'D9') && g.isVargottama) statusParts.push('▫');
+      if ((isRashiBase || view === 'D9') && g.isVargottama) statusParts.push('▫');
     }
     if (layers.chalitShift && isD1 && chalitHouse !== g.wholeSignHouse) {
       statusParts.push('*');
@@ -406,7 +476,7 @@ function buildItemsBySign(
     const tone: CellItem['tone'] =
       dignity === 'exalted' || dignity === 'own' || dignity === 'moolatrikona'
         ? 'benefic'
-        : dignity === 'debilitated' || ((isD1 || isChalit) && g.isCombust)
+        : dignity === 'debilitated' || (isRashiBase && g.isCombust)
           ? 'malefic'
           : 'default';
 
@@ -415,7 +485,7 @@ function buildItemsBySign(
       key: body,
       body,
       label: formatGrahaShort(body, locale, terminology),
-      ...(isD1 || isChalit ? { degText: `${String(degInt).padStart(2, '0')}°` } : {}),
+      ...(isRashiBase ? { degText: `${String(degInt).padStart(2, '0')}°` } : {}),
       ...(statusParts.length > 0 ? { statusText: statusParts.join('') } : {}),
       tone,
     });
@@ -472,15 +542,11 @@ export function VedicChartSvg({
   const clipId = useId();
   const t = UI_TEXT[locale];
   const isChalit = varga === 'CHALIT';
-  const vargaMeta = isChalit
-    ? {
-        id: 'Chalit',
-        ru: 'Бхава-чалит',
-        en: 'Bhava Chalit',
-        domainRu: t.chalitDomain,
-        domainEn: t.chalitDomain,
-      }
-    : SHODASHAVARGAS.find((v) => v.id === varga)!;
+  const isRashiRotated = varga === 'CHANDRA' || varga === 'SURYA';
+  const isRashiBase = varga === 'D1' || isRashiRotated || isChalit;
+  const vargaMeta = getChartViewMeta(varga, locale);
+  const showMoonOverlay = layers.moonHouses && (varga === 'D1' || isChalit);
+  const moonSignIndex = chart.grahas.Moon.signIndex;
 
   const { itemsBySign, lagnaSign } = buildItemsBySign(
     chart,
@@ -494,7 +560,9 @@ export function VedicChartSvg({
   const selectedSign: RashiIndex | null = selectedGraha
     ? isChalit
       ? (((lagnaSign + chart.chalit.grahaChalitHouse[selectedGraha] - 1) % 12) as RashiIndex)
-      : chart.vargas[varga].grahas[selectedGraha].signIndex
+      : isRashiRotated
+        ? chart.vargas.D1.grahas[selectedGraha].signIndex
+        : chart.vargas[varga].grahas[selectedGraha].signIndex
     : null;
   const aspectMap = new Map<RashiIndex, string>();
   const ketuAspects = chart.config.ketuAspects !== false;
@@ -529,7 +597,7 @@ export function VedicChartSvg({
   };
 
   let anyCompressed = false;
-  const wantDeg = layers.degrees && (varga === 'D1' || isChalit);
+  const wantDeg = layers.degrees && isRashiBase;
 
   const renderPositioned = (
     items: readonly CellItem[],
@@ -601,7 +669,7 @@ export function VedicChartSvg({
   };
 
   const titleText = `${vargaMeta.id} · ${locale === 'ru' ? vargaMeta.ru : vargaMeta.en}`;
-  const lagnaFullText = `${t.lagna}: ${formatRashiName(lagnaSign, locale, terminology)}`;
+  const lagnaFullText = `${vargaMeta.refLabel}: ${formatRashiName(lagnaSign, locale, terminology)}`;
   const domainText = locale === 'ru' ? vargaMeta.domainRu : vargaMeta.domainEn;
   const lagnaLines = wrapTwoLines(lagnaFullText, 24);
   const domainLines = wrapTwoLines(domainText, 26);
@@ -644,6 +712,8 @@ export function VedicChartSvg({
               const isOwn = selectedSign === signIndex;
               const aspectLabel = aspectMap.get(signIndex);
               const isLagna = signIndex === lagnaSign;
+              const moonHouseNum = ((signIndex - moonSignIndex + 12) % 12) + 1;
+              const isMoonSign = showMoonOverlay && moonHouseNum === 1;
               const items = itemsBySign.get(signIndex) ?? [];
 
               return (
@@ -658,7 +728,9 @@ export function VedicChartSvg({
                         ? 'var(--accent-soft)'
                         : aspectLabel
                           ? 'var(--drishti-fill)'
-                          : 'transparent'
+                          : isMoonSign
+                            ? 'var(--moon-soft)'
+                            : 'transparent'
                     }
                     stroke="var(--border-strong)"
                     strokeWidth={1}
@@ -692,7 +764,7 @@ export function VedicChartSvg({
                         fill="var(--accent)"
                         style={{ userSelect: 'none' }}
                       >
-                        {t.lagnaShort}
+                        {vargaMeta.cornerMark}
                       </text>
                     </>
                   )}
@@ -717,6 +789,20 @@ export function VedicChartSvg({
                       style={{ userSelect: 'none' }}
                     >
                       {aspectLabel}↗
+                    </text>
+                  )}
+                  {showMoonOverlay && (
+                    <text
+                      x={x + cell - 5}
+                      y={y + cell - 6}
+                      textAnchor="end"
+                      fontSize={isMoonSign ? 9 : 8.2}
+                      fontWeight={isMoonSign ? 700 : 600}
+                      fill="var(--moon-layer)"
+                      opacity={isMoonSign ? 1 : 0.85}
+                      style={{ userSelect: 'none' }}
+                    >
+                      ☾{moonHouseNum}
                     </text>
                   )}
                   {renderPositioned(items, x + cell / 2, y + cell / 2 + 5, cell - 10, 'square')}
@@ -811,6 +897,8 @@ export function VedicChartSvg({
           const signIndex = ((lagnaSign + h.house - 1) % 12) as RashiIndex;
           const isOwn = selectedSign === signIndex;
           const aspectLabel = aspectMap.get(signIndex);
+          const moonHouseNum = ((signIndex - moonSignIndex + 12) % 12) + 1;
+          const isMoonSign = showMoonOverlay && moonHouseNum === 1;
           const items = itemsBySign.get(signIndex) ?? [];
 
           return (
@@ -822,7 +910,9 @@ export function VedicChartSvg({
                     ? 'var(--accent-soft)'
                     : aspectLabel
                       ? 'var(--drishti-fill)'
-                      : 'transparent'
+                      : isMoonSign
+                        ? 'var(--moon-soft)'
+                        : 'transparent'
                 }
                 stroke="var(--border-strong)"
                 strokeWidth={1}
@@ -853,6 +943,20 @@ export function VedicChartSvg({
                   style={{ userSelect: 'none' }}
                 >
                   {aspectLabel}↗
+                </text>
+              )}
+              {showMoonOverlay && (
+                <text
+                  x={h.moonX}
+                  y={h.moonY}
+                  textAnchor={h.moonAnchor}
+                  fontSize={isMoonSign ? 9 : 8.1}
+                  fontWeight={isMoonSign ? 700 : 600}
+                  fill="var(--moon-layer)"
+                  opacity={isMoonSign ? 1 : 0.85}
+                  style={{ userSelect: 'none' }}
+                >
+                  ☾{moonHouseNum}
                 </text>
               )}
               {renderPositioned(items, h.cx, h.cy, h.boxW, h.shape)}

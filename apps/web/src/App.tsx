@@ -29,6 +29,8 @@ import {
   Link2,
   Moon,
   MoreHorizontal,
+  PanelLeftClose,
+  PanelLeftOpen,
   Printer,
   Save,
   SlidersHorizontal,
@@ -48,6 +50,7 @@ import {
   searchOnlineOsm,
 } from './services/geoService.ts';
 import {
+  TERM_EXPLANATIONS,
   UI_TEXT,
   formatDignity,
   formatGrahaName,
@@ -57,6 +60,9 @@ import {
 } from './i18n/terms.ts';
 import {
   VedicChartSvg,
+  getChartViewLagnaSign,
+  getChartViewMeta,
+  getChartViewShortTab,
   type ChartLayers,
   type ChartStyle,
   type ChartViewId,
@@ -72,6 +78,53 @@ import { SensitivityPopover } from './components/SensitivityPopover.tsx';
 type Theme = 'paper' | 'graphite';
 type CenterTab = 'table' | 'dasha' | 'notes';
 type MobileSection = 'charts' | 'table' | 'dasha' | 'db';
+type ChartLayoutMode = '2' | '2x2';
+type ChartSlotsTuple = [ChartViewId, ChartViewId, ChartViewId, ChartViewId];
+
+const DEFAULT_CHART_SLOTS: ChartSlotsTuple = ['D1', 'D9', 'CHANDRA', 'D10'];
+const MOBILE_SLOT_ORDER = [0, 2, 1, 3] as const;
+const VALID_CHART_VIEWS = new Set<string>([
+  'CHANDRA',
+  'SURYA',
+  'CHALIT',
+  ...SHODASHAVARGAS.map((v) => v.id),
+]);
+const PRIORITY_VARGA_ORDER = ['D10', 'D7', 'D12', 'D4', 'D2', 'D3', 'D60'] as const;
+const REFINING_VARGAS = [
+  ...PRIORITY_VARGA_ORDER.map((id) => SHODASHAVARGAS.find((v) => v.id === id)!),
+  ...SHODASHAVARGAS.filter(
+    (v) => v.id !== 'D1' && v.id !== 'D9' && !(PRIORITY_VARGA_ORDER as readonly string[]).includes(v.id),
+  ),
+];
+
+function loadSavedChartLayout(): ChartLayoutMode {
+  try {
+    const raw = window.localStorage.getItem('jyotish_chart_layout');
+    if (raw === '2' || raw === '2x2') return raw;
+  } catch {
+    // ignore storage errors
+  }
+  return '2x2';
+}
+
+function loadSavedChartSlots(): ChartSlotsTuple {
+  try {
+    const raw = window.localStorage.getItem('jyotish_chart_slots');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (
+        Array.isArray(parsed) &&
+        parsed.length === 4 &&
+        parsed.every((v) => typeof v === 'string' && VALID_CHART_VIEWS.has(v))
+      ) {
+        return parsed as ChartSlotsTuple;
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_CHART_SLOTS;
+}
 
 interface ToastState {
   message: string;
@@ -162,16 +215,26 @@ export function App() {
   const [locale, setLocale] = useState<Locale>('ru');
   const [terminology, setTerminology] = useState<TerminologyStyle>('localized');
   const [chartStyle, setChartStyle] = useState<ChartStyle>('north');
-  const [leftVarga, setLeftVarga] = useState<ChartViewId>('D1');
-  const [rightVarga, setRightVarga] = useState<ChartViewId>('D9');
+  const [chartLayout, setChartLayout] = useState<ChartLayoutMode>(() =>
+    typeof window !== 'undefined' ? loadSavedChartLayout() : '2x2',
+  );
+  const [chartSlots, setChartSlots] = useState<ChartSlotsTuple>(() =>
+    typeof window !== 'undefined' ? loadSavedChartSlots() : DEFAULT_CHART_SLOTS,
+  );
+  const [mobileSlotIdx, setMobileSlotIdx] = useState<0 | 1 | 2 | 3>(0);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [layers, setLayers] = useState<ChartLayers>({
     degrees: true,
     statuses: true,
     upagrahas: false,
     chalitShift: true,
+    moonHouses: false,
   });
   const [isNarrowScreen, setIsNarrowScreen] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 430,
+  );
+  const [isMobileViewport, setIsMobileViewport] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth <= 820,
   );
   const [compactOverride, setCompactOverride] = useState<boolean | null>(null);
   const [anonymize, setAnonymize] = useState(false);
@@ -258,10 +321,37 @@ export function App() {
   }, [theme]);
 
   useEffect(() => {
-    const onResize = () => setIsNarrowScreen(window.innerWidth < 430);
+    const onResize = () => {
+      setIsNarrowScreen(window.innerWidth < 430);
+      setIsMobileViewport(window.innerWidth <= 820);
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('jyotish_chart_layout', chartLayout);
+    } catch {
+      // ignore
+    }
+  }, [chartLayout]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('jyotish_chart_slots', JSON.stringify(chartSlots));
+    } catch {
+      // ignore
+    }
+  }, [chartSlots]);
+
+  const setChartSlot = (idx: 0 | 1 | 2 | 3, view: ChartViewId) => {
+    setChartSlots((prev) => {
+      const next: ChartSlotsTuple = [...prev] as ChartSlotsTuple;
+      next[idx] = view;
+      return next;
+    });
+  };
 
   useEffect(() => {
     setOffsetText(formatOffsetHm(utcOffsetMinutes));
@@ -663,16 +753,50 @@ export function App() {
     );
   });
 
-  const leftLagnaSign = res
-    ? leftVarga === 'CHALIT'
-      ? res.lagna.signIndex
-      : res.vargas[leftVarga].lagnaSign
-    : 0;
-  const rightLagnaSign = res
-    ? rightVarga === 'CHALIT'
-      ? res.lagna.signIndex
-      : res.vargas[rightVarga].lagnaSign
-    : 0;
+  const leftVarga = chartSlots[0];
+  const rightVarga = chartSlots[1];
+  const activeFourthVarga = chartSlots[3];
+  const d1Meta = SHODASHAVARGAS.find((v) => v.id === 'D1')!;
+  const d9Meta = SHODASHAVARGAS.find((v) => v.id === 'D9')!;
+
+  const renderChartOptions = () => (
+    <>
+      <optgroup label={t.coreChartsGroup}>
+        <option value="D1">
+          D1 · {locale === 'ru' ? d1Meta.ru : d1Meta.en}
+        </option>
+        <option value="CHANDRA">{t.chandraChartLabel}</option>
+        <option value="D9">
+          D9 · {locale === 'ru' ? d9Meta.ru : d9Meta.en}
+        </option>
+        <option value="CHALIT">{t.chalitChartLabel}</option>
+        <option value="SURYA">{t.suryaChartLabel}</option>
+      </optgroup>
+      <optgroup label={t.vargaChartsGroup}>
+        {REFINING_VARGAS.map((v) => (
+          <option key={v.id} value={v.id}>
+            {v.id} · {locale === 'ru' ? `${v.ru} (${v.domainRu.split(',')[0]})` : `${v.en} (${v.domainEn.split(',')[0]})`}
+          </option>
+        ))}
+      </optgroup>
+    </>
+  );
+
+  const formatSlotRefCaption = (chartRes: FullChartResult, view: ChartViewId) => {
+    const meta = getChartViewMeta(view, locale);
+    const refSign = getChartViewLagnaSign(chartRes, view);
+    const signStr = formatRashiName(refSign, locale, terminology);
+    if (view === 'D1' || view === 'CHALIT') {
+      return `${meta.refLabel}: ${signStr} ${formatDms(chartRes.lagna.degreeInSign)}`;
+    }
+    if (view === 'CHANDRA') {
+      return `${signStr} ${formatDms(chartRes.grahas.Moon.degreeInSign)}`;
+    }
+    if (view === 'SURYA') {
+      return `${signStr} ${formatDms(chartRes.grahas.Sun.degreeInSign)}`;
+    }
+    return `${meta.refLabel}: ${signStr}`;
+  };
 
   const sunriseStr = res ? jdToLocalTimeStr(res.sunRiseSet.sunriseJdUt, utcOffsetMinutes) : '—';
   const sunsetStr = res ? jdToLocalTimeStr(res.sunRiseSet.sunsetJdUt, utcOffsetMinutes) : '—';
@@ -1025,24 +1149,40 @@ export function App() {
 
       {/* MAIN 3-COLUMN WORKSPACE */}
       <div
-        className="workspace no-print"
+        className={`workspace no-print ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}
         onClick={() => {
           if (mobileMenuOpen) setMobileMenuOpen(false);
         }}
       >
         {/* LEFT SIDEBAR: Birth Form & Saved Charts DB */}
-        <aside className={`sidebar-col ${mobileSection !== 'db' ? 'mobile-hide' : ''}`}>
+        <aside
+          className={`sidebar-col ${mobileSection !== 'db' ? 'mobile-hide' : ''} ${
+            sidebarCollapsed ? 'desktop-collapsed' : ''
+          }`}
+        >
           <div className="panel" style={{ marginBottom: 14 }}>
             <div className="panel-title">
               <span>{locale === 'ru' ? 'Данные карты' : 'Birth Data'}</span>
-              <button
-                type="button"
-                className="btn"
-                style={{ padding: '3px 7px', fontSize: 11.5 }}
-                onClick={handleNewChart}
-              >
-                + {t.newChart}
-              </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ padding: '3px 7px', fontSize: 11.5 }}
+                  onClick={handleNewChart}
+                >
+                  + {t.newChart}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-icon desktop-only"
+                  style={{ padding: '3px 5px' }}
+                  onClick={() => setSidebarCollapsed(true)}
+                  title={t.collapseSidebar}
+                  aria-label={t.collapseSidebar}
+                >
+                  <PanelLeftClose size={14} />
+                </button>
+              </div>
             </div>
 
             <div className="field">
@@ -1459,6 +1599,18 @@ export function App() {
           <section className={`panel ${mobileSection !== 'charts' ? 'mobile-hide' : ''}`}>
             <div className="chart-toolbar">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                {sidebarCollapsed && (
+                  <button
+                    type="button"
+                    className="btn desktop-only"
+                    style={{ padding: '3px 8px', fontSize: 11.8 }}
+                    onClick={() => setSidebarCollapsed(false)}
+                    title={t.expandSidebar}
+                  >
+                    <PanelLeftOpen size={14} />
+                    <span>{t.expandSidebar}</span>
+                  </button>
+                )}
                 <strong style={{ fontSize: 15 }}>{displayChartTitle}</strong>
                 <span className="tabular" style={{ fontSize: 12.5, color: 'var(--muted)' }}>
                   {birthDate} {birthTime} ({formatOffsetStr(utcOffsetMinutes)})
@@ -1497,26 +1649,45 @@ export function App() {
                 })()}
               </div>
 
-              <div className="chip-group">
-                <button
-                  type="button"
-                  className={`chip ${chartStyle === 'north' ? 'active' : ''}`}
-                  onClick={() => setChartStyle('north')}
-                >
-                  {t.northStyle}
-                </button>
-                <button
-                  type="button"
-                  className={`chip ${chartStyle === 'south' ? 'active' : ''}`}
-                  onClick={() => setChartStyle('south')}
-                >
-                  {t.southStyle}
-                </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <div className="chip-group desktop-only" role="group" aria-label="Chart grid layout">
+                  <button
+                    type="button"
+                    className={`chip ${chartLayout === '2' ? 'active' : ''}`}
+                    onClick={() => setChartLayout('2')}
+                  >
+                    {t.layout2}
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${chartLayout === '2x2' ? 'active' : ''}`}
+                    onClick={() => setChartLayout('2x2')}
+                  >
+                    {t.layout2x2}
+                  </button>
+                </div>
+
+                <div className="chip-group">
+                  <button
+                    type="button"
+                    className={`chip ${chartStyle === 'north' ? 'active' : ''}`}
+                    onClick={() => setChartStyle('north')}
+                  >
+                    {t.northStyle}
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${chartStyle === 'south' ? 'active' : ''}`}
+                    onClick={() => setChartStyle('south')}
+                  >
+                    {t.southStyle}
+                  </button>
+                </div>
               </div>
             </div>
 
             {/* LAYER TOGGLES BAR */}
-            <div className="layers-bar" style={{ marginBottom: 12 }}>
+            <div className="layers-bar" style={{ marginBottom: 10 }}>
               <span
                 style={{
                   fontSize: 11.5,
@@ -1535,6 +1706,7 @@ export function App() {
                   ['statuses', t.layerStatuses],
                   ['upagrahas', t.layerUpagrahas],
                   ['chalitShift', t.layerChalit],
+                  ['moonHouses', t.layerMoonHouses],
                 ] as const
               ).map(([key, label]) => (
                 <button
@@ -1555,6 +1727,19 @@ export function App() {
               >
                 {t.compactLabel}
               </button>
+              <InfoPopover
+                title={locale === 'ru' ? 'Слои поверх карты' : 'Chart Overlays'}
+                ariaLabel={locale === 'ru' ? 'Пояснение слоёв карты' : 'Chart overlay explanation'}
+                align="left"
+                width={310}
+              >
+                <p style={{ marginBottom: 6 }}>
+                  <strong>{t.layerMoonHouses}:</strong> {TERM_EXPLANATIONS[locale].moonOverlay}
+                </p>
+                <p>
+                  <strong>{t.layerChalit}:</strong> {TERM_EXPLANATIONS[locale].chalitShift}
+                </p>
+              </InfoPopover>
             </div>
 
             {calcState.error && (
@@ -1575,82 +1760,68 @@ export function App() {
             )}
 
             {res && (
-              <div className="charts-pair">
-                {/* LEFT CHART SLOT (default D-1) */}
-                <div className="chart-card">
-                  <div className="chart-card-head">
-                    <select
-                      className="select"
-                      style={{ width: 'auto', padding: '4px 8px', fontSize: 12.5, fontWeight: 600 }}
-                      value={leftVarga}
-                      onChange={(e) => setLeftVarga(e.target.value as ChartViewId)}
-                      aria-label="Left chart varga"
-                    >
-                      {SHODASHAVARGAS.map((v) => (
-                        <option key={v.id} value={v.id}>
-                          {v.id} · {locale === 'ru' ? v.ru : v.en}
-                        </option>
-                      ))}
-                      <option value="CHALIT">{t.chalitChartLabel}</option>
-                    </select>
-                    <span className="tabular" style={{ fontSize: 12, color: 'var(--muted)' }}>
-                      {t.lagna}: {formatRashiName(leftLagnaSign, locale, terminology)}
-                      {leftVarga === 'D1' || leftVarga === 'CHALIT'
-                        ? ` ${formatDms(res.lagna.degreeInSign)}`
-                        : ''}
-                    </span>
-                  </div>
-                  <div className="chart-svg-wrap">
-                    <VedicChartSvg
-                      chart={res}
-                      varga={leftVarga}
-                      style={chartStyle}
-                      layers={layers}
-                      locale={locale}
-                      terminology={terminology}
-                      selectedGraha={selectedGraha}
-                      onSelectGraha={setSelectedGraha}
-                      compact={compactCharts}
-                    />
-                  </div>
+              <>
+                {/* MOBILE 1-TAP CHART SWITCHER: Triad (D-1 | Moon | D-9) + 4th lens */}
+                <div className="mobile-chart-tabs" role="tablist" aria-label={t.chartsTab}>
+                  {MOBILE_SLOT_ORDER.map((slotIdx) => {
+                    const viewId = chartSlots[slotIdx];
+                    const active = mobileSlotIdx === slotIdx;
+                    return (
+                      <button
+                        key={slotIdx}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        className={`mobile-chart-tab ${active ? 'active' : ''}`}
+                        onClick={() => setMobileSlotIdx(slotIdx)}
+                      >
+                        {getChartViewShortTab(viewId, locale)}
+                      </button>
+                    );
+                  })}
                 </div>
 
-                {/* RIGHT CHART SLOT (default D-9) */}
-                <div className="chart-card">
-                  <div className="chart-card-head">
-                    <select
-                      className="select"
-                      style={{ width: 'auto', padding: '4px 8px', fontSize: 12.5, fontWeight: 600 }}
-                      value={rightVarga}
-                      onChange={(e) => setRightVarga(e.target.value as ChartViewId)}
-                      aria-label="Right chart varga"
-                    >
-                      {SHODASHAVARGAS.map((v) => (
-                        <option key={v.id} value={v.id}>
-                          {v.id} · {locale === 'ru' ? v.ru : v.en}
-                        </option>
-                      ))}
-                      <option value="CHALIT">{t.chalitChartLabel}</option>
-                    </select>
-                    <span className="tabular" style={{ fontSize: 12, color: 'var(--muted)' }}>
-                      {t.lagna}: {formatRashiName(rightLagnaSign, locale, terminology)}
-                    </span>
-                  </div>
-                  <div className="chart-svg-wrap">
-                    <VedicChartSvg
-                      chart={res}
-                      varga={rightVarga}
-                      style={chartStyle}
-                      layers={layers}
-                      locale={locale}
-                      terminology={terminology}
-                      selectedGraha={selectedGraha}
-                      onSelectGraha={setSelectedGraha}
-                      compact={compactCharts}
-                    />
-                  </div>
+                <div className={`charts-pair ${chartLayout === '2x2' ? 'grid-2x2' : 'grid-2'}`}>
+                  {(isMobileViewport
+                    ? [mobileSlotIdx]
+                    : chartLayout === '2x2'
+                      ? ([0, 1, 2, 3] as const)
+                      : ([0, 1] as const)
+                  ).map((slotIdx) => {
+                    const viewId = chartSlots[slotIdx];
+                    return (
+                      <div key={slotIdx} className="chart-card">
+                        <div className="chart-card-head">
+                          <select
+                            className="select chart-slot-select"
+                            value={viewId}
+                            onChange={(e) => setChartSlot(slotIdx, e.target.value as ChartViewId)}
+                            aria-label={`Chart slot ${slotIdx + 1}`}
+                          >
+                            {renderChartOptions()}
+                          </select>
+                          <span className="tabular chart-slot-ref">
+                            {formatSlotRefCaption(res, viewId)}
+                          </span>
+                        </div>
+                        <div className="chart-svg-wrap">
+                          <VedicChartSvg
+                            chart={res}
+                            varga={viewId}
+                            style={chartStyle}
+                            layers={layers}
+                            locale={locale}
+                            terminology={terminology}
+                            selectedGraha={selectedGraha}
+                            onSelectGraha={setSelectedGraha}
+                            compact={compactCharts}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-              </div>
+              </>
             )}
           </section>
 
@@ -2014,6 +2185,7 @@ export function App() {
               <GrahaInspector
                 chart={res}
                 selectedGraha={selectedGraha}
+                focusVarga={activeFourthVarga}
                 locale={locale}
                 terminology={terminology}
                 onClose={() => setSelectedGraha(null)}
@@ -2039,6 +2211,7 @@ export function App() {
             <GrahaInspector
               chart={res}
               selectedGraha={selectedGraha}
+              focusVarga={activeFourthVarga}
               locale={locale}
               terminology={terminology}
               onClose={() => setSelectedGraha(null)}

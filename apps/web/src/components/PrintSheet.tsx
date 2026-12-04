@@ -14,6 +14,8 @@ import {
 } from '../i18n/terms.ts';
 import {
   VedicChartSvg,
+  getChartViewLagnaSign,
+  getChartViewMeta,
   type ChartLayers,
   type ChartStyle,
   type ChartViewId,
@@ -71,10 +73,10 @@ export function PrintSheet({
     chart.utcOffsetMinutes,
   );
 
-  const leftLagnaSign =
-    leftVarga === 'CHALIT' ? chart.lagna.signIndex : chart.vargas[leftVarga].lagnaSign;
-  const rightLagnaSign =
-    rightVarga === 'CHALIT' ? chart.lagna.signIndex : chart.vargas[rightVarga].lagnaSign;
+  const leftLagnaSign = getChartViewLagnaSign(chart, leftVarga);
+  const rightLagnaSign = getChartViewLagnaSign(chart, rightVarga);
+  const leftMeta = getChartViewMeta(leftVarga, locale);
+  const rightMeta = getChartViewMeta(rightVarga, locale);
 
   return (
     <div className="print-only print-sheet tabular">
@@ -101,9 +103,9 @@ export function PrintSheet({
       <div className="print-charts-grid">
         <div className="print-chart-box">
           <div className="print-chart-caption">
-            <strong>{leftVarga === 'CHALIT' ? t.chalitChartLabel : leftVarga}</strong>
+            <strong>{leftMeta.id} · {locale === 'ru' ? leftMeta.ru : leftMeta.en}</strong>
             <span>
-              {t.lagna}: {formatRashiName(leftLagnaSign, locale, terminology)}
+              {leftMeta.refLabel}: {formatRashiName(leftLagnaSign, locale, terminology)}
               {leftVarga === 'D1' ? ` ${formatDms(chart.lagna.degreeInSign)}` : ''}
             </span>
           </div>
@@ -123,9 +125,9 @@ export function PrintSheet({
 
         <div className="print-chart-box">
           <div className="print-chart-caption">
-            <strong>{rightVarga === 'CHALIT' ? t.chalitChartLabel : rightVarga}</strong>
+            <strong>{rightMeta.id} · {locale === 'ru' ? rightMeta.ru : rightMeta.en}</strong>
             <span>
-              {t.lagna}: {formatRashiName(rightLagnaSign, locale, terminology)}
+              {rightMeta.refLabel}: {formatRashiName(rightLagnaSign, locale, terminology)}
             </span>
           </div>
           <div className="print-svg-frame">
