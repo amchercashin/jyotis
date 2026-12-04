@@ -16,7 +16,7 @@ import {
 } from '@jyotish/core';
 import { Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
 import { UI_TEXT, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
-import type { ChartStyle } from './VedicChartSvg.tsx';
+import type { ChartLayers, ChartStyle } from './VedicChartSvg.tsx';
 
 interface CalcSettingsModalProps {
   open: boolean;
@@ -27,6 +27,8 @@ interface CalcSettingsModalProps {
   onChangeCalendar: (cal: CalendarSystem) => void;
   chartStyle: ChartStyle;
   onChangeChartStyle: (s: ChartStyle) => void;
+  layers: ChartLayers;
+  onToggleLayer: (key: keyof ChartLayers) => void;
   theme: 'paper' | 'graphite';
   onChangeTheme: (th: 'paper' | 'graphite') => void;
   locale: Locale;
@@ -44,6 +46,8 @@ export function CalcSettingsModal({
   onChangeCalendar,
   chartStyle,
   onChangeChartStyle,
+  layers,
+  onToggleLayer,
   theme,
   onChangeTheme,
   locale,
@@ -185,6 +189,30 @@ export function CalcSettingsModal({
                 <option value="sanskrit">{ru ? 'Санскрит' : 'Sanskrit'}</option>
                 <option value="dual">{ru ? 'Оба' : 'Dual'}</option>
               </select>
+            </div>
+
+            <div className="settings-layers-row">
+              <span className="settings-inline-label">{ru ? 'Подписи на карте:' : 'Chart markers:'}</span>
+              {(
+                [
+                  ['degrees', t.layerDegrees],
+                  ['statuses', t.layerStatuses],
+                  ['upagrahas', ru ? 'Гулика/Манди (Гк/Мд)' : 'Gulika/Mandi (Gk/Md)'],
+                  ['chalitShift', ru ? 'Сдвиг Чалит (*)' : 'Chalit Shift (*)'],
+                ] as const
+              ).map(([key, label]) => (
+                <label
+                  key={key}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, cursor: 'pointer' }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={layers[key]}
+                    onChange={() => onToggleLayer(key)}
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
             </div>
           </div>
 

@@ -81,7 +81,6 @@ import { SensitivityPopover } from './components/SensitivityPopover.tsx';
 type Theme = 'paper' | 'graphite';
 type CenterTab = 'table' | 'dasha' | 'panchanga' | 'notes';
 type MobileSection = 'charts' | 'table' | 'dasha' | 'db';
-type ChartLayoutMode = '2' | '2x2';
 type DrawerTab = 'input' | 'db' | null;
 type ChartSlotsTuple = [ChartViewId, ChartViewId, ChartViewId, ChartViewId];
 
@@ -100,16 +99,6 @@ const REFINING_VARGAS = [
     (v) => v.id !== 'D1' && v.id !== 'D9' && !(PRIORITY_VARGA_ORDER as readonly string[]).includes(v.id),
   ),
 ];
-
-function loadSavedChartLayout(): ChartLayoutMode {
-  try {
-    const raw = window.localStorage.getItem('jyotish_chart_layout');
-    if (raw === '2' || raw === '2x2') return raw;
-  } catch {
-    // ignore storage errors
-  }
-  return '2x2';
-}
 
 function loadSavedChartSlots(): ChartSlotsTuple {
   try {
@@ -219,9 +208,6 @@ export function App() {
   const [locale, setLocale] = useState<Locale>('ru');
   const [terminology, setTerminology] = useState<TerminologyStyle>('localized');
   const [chartStyle, setChartStyle] = useState<ChartStyle>('north');
-  const [chartLayout, setChartLayout] = useState<ChartLayoutMode>(() =>
-    typeof window !== 'undefined' ? loadSavedChartLayout() : '2x2',
-  );
   const [chartSlots, setChartSlots] = useState<ChartSlotsTuple>(() =>
     typeof window !== 'undefined' ? loadSavedChartSlots() : DEFAULT_CHART_SLOTS,
   );
@@ -241,7 +227,6 @@ export function App() {
   const [isMobileViewport, setIsMobileViewport] = useState(
     () => typeof window !== 'undefined' && window.innerWidth <= 820,
   );
-  const [compactOverride, setCompactOverride] = useState<boolean | null>(null);
   const [anonymize, setAnonymize] = useState(false);
   const [centerTab, setCenterTab] = useState<CenterTab>('table');
   const [mobileSection, setMobileSection] = useState<MobileSection>('charts');
@@ -304,7 +289,9 @@ export function App() {
   const jhdInputRef = useRef<HTMLInputElement>(null);
   const jsonInputRef = useRef<HTMLInputElement>(null);
   const t = UI_TEXT[locale];
-  const compactCharts = compactOverride ?? isNarrowScreen;
+  const compactCharts = isNarrowScreen;
+  const toggleLayer = (key: keyof ChartLayers) =>
+    setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
 
   const showToast = (message: string, opts?: { undoLabel?: string; onUndo?: () => void; ms?: number }) => {
     if (toastTimerRef.current !== null) {
@@ -342,14 +329,6 @@ export function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [activeDrawer, drawerPinned]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem('jyotish_chart_layout', chartLayout);
-    } catch {
-      // ignore
-    }
-  }, [chartLayout]);
 
   useEffect(() => {
     try {
@@ -892,58 +871,6 @@ export function App() {
     );
   };
 
-  const renderLayersPopover = (align: 'left' | 'right' = 'left') => (
-    <InfoPopover
-      title={locale === 'ru' ? 'Слои поверх карты' : 'Chart Overlays'}
-      ariaLabel={t.layersBtn}
-      align={align}
-      width={300}
-      triggerClassName="btn layer-chip-btn"
-      trigger={
-        <>
-          <Layers size={12.5} />
-          <span>{t.layersBtn}</span>
-          {layers.moonHouses && <span style={{ color: 'var(--moon-layer)' }}>☾</span>}
-        </>
-      }
-    >
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 8 }}>
-        {(
-          [
-            ['degrees', t.layerDegrees],
-            ['statuses', t.layerStatuses],
-            ['upagrahas', t.layerUpagrahas],
-            ['chalitShift', t.layerChalit],
-            ['moonHouses', t.layerMoonHouses],
-          ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            className={`btn layer-chip-btn ${layers[key] ? 'btn-active' : ''}`}
-            onClick={() => setLayers((prev) => ({ ...prev, [key]: !prev[key] }))}
-          >
-            {label}
-          </button>
-        ))}
-        <button
-          type="button"
-          className={`btn layer-chip-btn ${compactCharts ? 'btn-active' : ''}`}
-          onClick={() => setCompactOverride(!compactCharts)}
-        >
-          {t.compactLabel}
-        </button>
-      </div>
-      <p style={{ fontSize: 11.3, color: 'var(--muted)', marginBottom: 5 }}>
-        <strong>{t.layerMoonHouses}:</strong> {TERM_EXPLANATIONS[locale].moonOverlay}
-      </p>
-      <p style={{ fontSize: 11.3, color: 'var(--muted)', marginBottom: 5 }}>
-        <strong>{t.layerChalit}:</strong> {TERM_EXPLANATIONS[locale].chalitShift}
-      </p>
-      <p style={{ fontSize: 11, color: 'var(--muted)' }}>{t.stelliumCompressedHint}</p>
-    </InfoPopover>
-  );
-
   return (
     <div className="app-shell">
       {/* Hidden file inputs */}
@@ -1138,16 +1065,16 @@ export function App() {
         />
       )}
 
-      {/* MAIN WIDESCREEN WORKSPACE */}
+      {/* MAIN WIDESCREEN WORKSPACE (pure 2x2 on desktop, 1-tap tabs on mobile) */}
       <div
-        className={`workspace no-print ${chartLayout === '2x2' ? 'layout-2x2' : 'layout-2'} ${
+        className={`workspace no-print layout-2x2 ${
           activeDrawer && drawerPinned ? 'drawer-pinned' : ''
         }`}
         onClick={() => {
           if (mobileMenuOpen) setMobileMenuOpen(false);
         }}
       >
-        {/* DESKTOP 56px LABELED ACTIVITY RAIL */}
+        {/* DESKTOP 56px LABELED ACTIVITY RAIL — Single unified action center */}
         <nav className="activity-rail desktop-only no-print" aria-label="Workspace navigation">
           <div
             className="rail-brand"
@@ -1163,7 +1090,7 @@ export function App() {
             aria-label={locale === 'ru' ? 'Данные карты' : 'Birth Data'}
             aria-pressed={activeDrawer === 'input'}
           >
-            <PenLine size={17} />
+            <PenLine size={16.5} />
             <span>{t.railInput}</span>
           </button>
 
@@ -1174,7 +1101,7 @@ export function App() {
             aria-label={t.chartsDb}
             aria-pressed={activeDrawer === 'db'}
           >
-            <Database size={17} />
+            <Database size={16.5} />
             <span>{t.railDb}</span>
             <span className="rail-count tabular">{savedCharts.length}</span>
           </button>
@@ -1188,8 +1115,57 @@ export function App() {
             }}
             aria-label={t.newChart}
           >
-            <Plus size={17} />
+            <Plus size={16.5} />
             <span>{t.railNew}</span>
+          </button>
+
+          <div className="rail-divider" />
+
+          <button
+            type="button"
+            className="rail-btn rail-ai-btn"
+            onClick={() => setAiModalOpen(true)}
+            disabled={!res}
+            title={t.askAi}
+            aria-label={t.askAi}
+          >
+            <Sparkles size={16.5} />
+            <span>{t.railAi}</span>
+          </button>
+
+          <button
+            type="button"
+            className={`rail-btn ${anonymize ? 'active' : ''}`}
+            onClick={() => setAnonymize((a) => !a)}
+            title={t.anonymize}
+            aria-label={t.anonymize}
+            aria-pressed={anonymize}
+          >
+            {anonymize ? <EyeOff size={16.5} /> : <Eye size={16.5} />}
+            <span>{t.railAnon}</span>
+          </button>
+
+          <button
+            type="button"
+            className="rail-btn"
+            onClick={() => void handleShareLink()}
+            title={t.shareLink}
+            aria-label={t.shareLink}
+          >
+            <Link2 size={16.5} />
+            <span>{t.railShare}</span>
+          </button>
+
+          <button
+            type="button"
+            className="rail-btn"
+            onClick={() => window.print()}
+            disabled={!res}
+            title={t.printA4}
+            aria-label={t.printA4}
+          >
+            <Printer size={16.5} />
+            <span>{t.railPrint}</span>
           </button>
 
           <div className="rail-spacer" />
@@ -1198,9 +1174,10 @@ export function App() {
             type="button"
             className={`rail-btn ${calcConfig.presetId === 'custom' ? 'has-dot' : ''}`}
             onClick={() => setSettingsModalOpen(true)}
+            title={t.calcSettingsTitle}
             aria-label={t.calcSettingsTitle}
           >
-            <SlidersHorizontal size={17} />
+            <SlidersHorizontal size={16.5} />
             <span>{t.railSettings}</span>
           </button>
 
@@ -1706,45 +1683,17 @@ export function App() {
 
         {/* CENTER PURE CHARTS STAGE (0px vertical header chrome on desktop!) */}
         <section className={`charts-stage ${mobileSection !== 'charts' ? 'mobile-hide' : ''}`}>
-          {/* Mobile-only chart header & quick style/layers bar */}
-          <div className="panel mobile-only-block" style={{ marginBottom: 8 }}>
-            <div className="chart-toolbar" style={{ marginBottom: 6 }}>
+          {/* Mobile-only compact chart title & sensitivity bar */}
+          <div className="panel mobile-only-block" style={{ marginBottom: 8, padding: '8px 10px' }}>
+            <div className="chart-toolbar" style={{ marginBottom: 0 }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-                <strong style={{ fontSize: 14.5 }}>{displayChartTitle}</strong>
+                <strong style={{ fontSize: 14.2 }}>{displayChartTitle}</strong>
                 <span className="tabular chart-meta-inline">
                   {birthDate} {birthTime} ({formatOffsetStr(utcOffsetMinutes)})
                   {displayPlace ? ` · ${displayPlace}` : ''}
                 </span>
               </div>
               {renderSensitivityBadge()}
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                {renderLayersPopover('left')}
-                <button
-                  type="button"
-                  className={`btn layer-chip-btn ${layers.moonHouses ? 'btn-active' : ''}`}
-                  onClick={() => setLayers((prev) => ({ ...prev, moonHouses: !prev.moonHouses }))}
-                >
-                  {t.layerMoonHouses}
-                </button>
-              </div>
-              <div className="chip-group compact-chips">
-                <button
-                  type="button"
-                  className={`chip ${chartStyle === 'north' ? 'active' : ''}`}
-                  onClick={() => setChartStyle('north')}
-                >
-                  {t.northStyle}
-                </button>
-                <button
-                  type="button"
-                  className={`chip ${chartStyle === 'south' ? 'active' : ''}`}
-                  onClick={() => setChartStyle('south')}
-                >
-                  {t.southStyle}
-                </button>
-              </div>
             </div>
           </div>
 
@@ -1771,25 +1720,35 @@ export function App() {
                   })}
                 </div>
 
-                <div className={`charts-pair ${chartLayout === '2x2' ? 'grid-2x2' : 'grid-2'}`}>
-                  {(isMobileViewport
-                    ? [mobileSlotIdx]
-                    : chartLayout === '2x2'
-                      ? ([0, 1, 2, 3] as const)
-                      : ([0, 1] as const)
-                  ).map((slotIdx) => {
+                <div className="charts-pair grid-2x2">
+                  {(isMobileViewport ? [mobileSlotIdx] : ([0, 1, 2, 3] as const)).map((slotIdx) => {
                     const viewId = chartSlots[slotIdx];
+                    const supportsMoonOverlay = viewId === 'D1' || viewId === 'CHALIT';
                     return (
                       <div key={slotIdx} className="chart-card">
                         <div className="chart-card-head">
-                          <select
-                            className="select chart-slot-select"
-                            value={viewId}
-                            onChange={(e) => setChartSlot(slotIdx, e.target.value as ChartViewId)}
-                            aria-label={`Chart slot ${slotIdx + 1}`}
-                          >
-                            {renderChartOptions()}
-                          </select>
+                          <div className="chart-card-head-left">
+                            <select
+                              className="select chart-slot-select"
+                              value={viewId}
+                              onChange={(e) => setChartSlot(slotIdx, e.target.value as ChartViewId)}
+                              aria-label={`Chart slot ${slotIdx + 1}`}
+                            >
+                              {renderChartOptions()}
+                            </select>
+                            {supportsMoonOverlay && (
+                              <button
+                                type="button"
+                                className={`chart-moon-btn ${layers.moonHouses ? 'active' : ''}`}
+                                onClick={() => toggleLayer('moonHouses')}
+                                title={TERM_EXPLANATIONS[locale].moonOverlay}
+                                aria-label={t.layerMoonHouses}
+                                aria-pressed={layers.moonHouses}
+                              >
+                                ☾
+                              </button>
+                            )}
+                          </div>
                           <span className="tabular chart-slot-ref">
                             {formatSlotRefCaption(res, viewId)}
                           </span>
@@ -1818,122 +1777,45 @@ export function App() {
 
         {/* RIGHT ANALYTICS PANE (Independently scrollable beside fixed 2x2 charts!) */}
         <div className="right-pane">
-          {/* COMPACT DESKTOP CONTEXT & ACTIONS HEADER */}
-          <section className="panel context-card desktop-only">
-            <div className="context-top-row">
+          {/* QUIET FRAMELESS 1-LINE STATUS BAR (no duplicate card box or buttons!) */}
+          <div className="right-meta-strip desktop-only">
+            {!(activeDrawer === 'input' && drawerPinned) ? (
               <button
                 type="button"
-                className="context-title-btn"
+                className="right-meta-title-btn"
                 onClick={() => setActiveDrawer('input')}
-                title={locale === 'ru' ? 'Редактировать данные рождения' : 'Edit birth data'}
+                title={locale === 'ru' ? 'Открыть данные рождения' : 'Open birth data'}
               >
-                <strong className="context-title">{displayChartTitle}</strong>
-                <PenLine size={12.5} className="context-edit-ico" />
+                <strong>{displayChartTitle}</strong>
+                <span className="tabular right-meta-date">
+                  {birthDate} {birthTime.slice(0, 5)}
+                  {displayPlace ? ` · ${displayPlace}` : ''}
+                </span>
               </button>
-
-              <div className="context-actions">
-                <button
-                  type="button"
-                  className="btn btn-primary context-ai-btn"
-                  onClick={() => setAiModalOpen(true)}
-                  disabled={!res}
-                  title={t.askAi}
-                >
-                  <Sparkles size={13} />
-                  <span>{locale === 'ru' ? 'ИИ' : 'AI'}</span>
-                </button>
-                <button
-                  type="button"
-                  className={`btn btn-icon context-icon-btn ${anonymize ? 'btn-active' : ''}`}
-                  onClick={() => setAnonymize((a) => !a)}
-                  title={t.anonymize}
-                  aria-label={t.anonymize}
-                >
-                  {anonymize ? <EyeOff size={13.5} /> : <Eye size={13.5} />}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-icon context-icon-btn"
-                  onClick={() => void handleShareLink()}
-                  title={t.shareLink}
-                  aria-label={t.shareLink}
-                >
-                  <Link2 size={13.5} />
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-icon context-icon-btn"
-                  onClick={() => window.print()}
-                  disabled={!res}
-                  title={t.printA4}
-                  aria-label={t.printA4}
-                >
-                  <Printer size={13.5} />
-                </button>
-              </div>
-            </div>
-
-            <div className="context-meta-row tabular">
-              <span className="chart-meta-inline">
-                {birthDate} {birthTime} ({formatOffsetStr(utcOffsetMinutes)})
-                {displayPlace ? ` · ${displayPlace}` : ''}
-              </span>
-            </div>
-
-            <div className="context-controls-row">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
-                {renderSensitivityBadge()}
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
-                {renderLayersPopover('right')}
-                <button
-                  type="button"
-                  className={`btn layer-chip-btn ${layers.moonHouses ? 'btn-active' : ''}`}
-                  onClick={() => setLayers((prev) => ({ ...prev, moonHouses: !prev.moonHouses }))}
-                  title={TERM_EXPLANATIONS[locale].moonOverlay}
-                  aria-label={t.layerMoonHouses}
-                >
-                  ☾
-                </button>
-                <div className="chip-group compact-chips" role="group" aria-label="Chart grid layout">
-                  <button
-                    type="button"
-                    className={`chip ${chartLayout === '2' ? 'active' : ''}`}
-                    onClick={() => setChartLayout('2')}
-                  >
-                    {t.layout2}
-                  </button>
-                  <button
-                    type="button"
-                    className={`chip ${chartLayout === '2x2' ? 'active' : ''}`}
-                    onClick={() => setChartLayout('2x2')}
-                  >
-                    {t.layout2x2}
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {calcState.error && (
-              <div
-                className="notice-warn"
-                style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', marginBottom: 0 }}
-              >
-                {calcState.error}
-              </div>
+            ) : (
+              <span className="right-meta-spacer" />
             )}
-            {res?.ephemerisSource === 'moshier' && (
-              <div className="notice-warn" style={{ marginBottom: 0 }}>
-                {t.moshierWarning}
-              </div>
-            )}
-            {res?.chalit.hasDegenerateHouses && (
-              <div className="notice-warn" style={{ marginBottom: 0 }}>
-                {t.degenerateChalitWarning}
-              </div>
-            )}
-          </section>
+            <div style={{ flexShrink: 0 }}>{renderSensitivityBadge()}</div>
+          </div>
+
+          {calcState.error && (
+            <div
+              className="notice-warn"
+              style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', margin: 0 }}
+            >
+              {calcState.error}
+            </div>
+          )}
+          {res?.ephemerisSource === 'moshier' && (
+            <div className="notice-warn" style={{ margin: 0 }}>
+              {t.moshierWarning}
+            </div>
+          )}
+          {res?.chalit.hasDegenerateHouses && (
+            <div className="notice-warn" style={{ margin: 0 }}>
+              {t.degenerateChalitWarning}
+            </div>
+          )}
 
           {/* GRAHA INSPECTOR */}
           <aside
@@ -2359,6 +2241,8 @@ export function App() {
         onChangeCalendar={setCalendar}
         chartStyle={chartStyle}
         onChangeChartStyle={setChartStyle}
+        layers={layers}
+        onToggleLayer={toggleLayer}
         theme={theme}
         onChangeTheme={setTheme}
         locale={locale}
