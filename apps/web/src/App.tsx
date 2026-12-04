@@ -29,8 +29,10 @@ import {
   Link2,
   Moon,
   MoreHorizontal,
-  PanelLeftClose,
-  PanelLeftOpen,
+  PenLine,
+  Pin,
+  PinOff,
+  Plus,
   Printer,
   Save,
   SlidersHorizontal,
@@ -39,6 +41,7 @@ import {
   Table2,
   Timer,
   Trash2,
+  X,
 } from 'lucide-react';
 import { sharedComputeService } from './services/computeService.ts';
 import { chartRepository, createChartId } from './services/chartDb.ts';
@@ -76,9 +79,10 @@ import { InfoPopover } from './components/InfoPopover.tsx';
 import { SensitivityPopover } from './components/SensitivityPopover.tsx';
 
 type Theme = 'paper' | 'graphite';
-type CenterTab = 'table' | 'dasha' | 'notes';
+type CenterTab = 'table' | 'dasha' | 'panchanga' | 'notes';
 type MobileSection = 'charts' | 'table' | 'dasha' | 'db';
 type ChartLayoutMode = '2' | '2x2';
+type DrawerTab = 'input' | 'db' | null;
 type ChartSlotsTuple = [ChartViewId, ChartViewId, ChartViewId, ChartViewId];
 
 const DEFAULT_CHART_SLOTS: ChartSlotsTuple = ['D1', 'D9', 'CHANDRA', 'D10'];
@@ -222,7 +226,8 @@ export function App() {
     typeof window !== 'undefined' ? loadSavedChartSlots() : DEFAULT_CHART_SLOTS,
   );
   const [mobileSlotIdx, setMobileSlotIdx] = useState<0 | 1 | 2 | 3>(0);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [activeDrawer, setActiveDrawer] = useState<DrawerTab>(null);
+  const [drawerPinned, setDrawerPinned] = useState(false);
   const [layers, setLayers] = useState<ChartLayers>({
     degrees: true,
     statuses: true,
@@ -328,6 +333,15 @@ export function App() {
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  useEffect(() => {
+    if (!activeDrawer || drawerPinned) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveDrawer(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeDrawer, drawerPinned]);
 
   useEffect(() => {
     try {
@@ -845,6 +859,91 @@ export function App() {
       : `${abbrPart}standard offset`;
   }, [isManualOffset, tzResolution, utcOffsetMinutes, locale]);
 
+  const renderSensitivityBadge = () => {
+    if (!res) return null;
+    const otherTzAlt = tzResolution?.alternatives?.find(
+      (a) => Math.abs(a.utcOffsetMinutes - utcOffsetMinutes) >= 1,
+    );
+    return (
+      <SensitivityPopover
+        sensitivity={res.sensitivity}
+        corridorMinutes={timeCorridorMin}
+        onChangeCorridor={setTimeCorridorMin}
+        tzUncertainty={
+          tzResolution
+            ? {
+                isAmbiguousDst: tzResolution.isAmbiguousDst,
+                hasAlternatives: Boolean(tzResolution.alternatives?.length),
+                isRegionalOverride: tzResolution.sourceType === 'regional_override',
+                currentOffsetMinutes: utcOffsetMinutes,
+                ...(otherTzAlt
+                  ? {
+                      alternativeOffsetMinutes: otherTzAlt.utcOffsetMinutes,
+                      alternativeLabelRu: otherTzAlt.labelRu,
+                      alternativeLabelEn: otherTzAlt.labelEn,
+                    }
+                  : {}),
+              }
+            : undefined
+        }
+        locale={locale}
+        terminology={terminology}
+      />
+    );
+  };
+
+  const renderLayersPopover = (align: 'left' | 'right' = 'left') => (
+    <InfoPopover
+      title={locale === 'ru' ? 'Слои поверх карты' : 'Chart Overlays'}
+      ariaLabel={t.layersBtn}
+      align={align}
+      width={300}
+      triggerClassName="btn layer-chip-btn"
+      trigger={
+        <>
+          <Layers size={12.5} />
+          <span>{t.layersBtn}</span>
+          {layers.moonHouses && <span style={{ color: 'var(--moon-layer)' }}>☾</span>}
+        </>
+      }
+    >
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 8 }}>
+        {(
+          [
+            ['degrees', t.layerDegrees],
+            ['statuses', t.layerStatuses],
+            ['upagrahas', t.layerUpagrahas],
+            ['chalitShift', t.layerChalit],
+            ['moonHouses', t.layerMoonHouses],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            className={`btn layer-chip-btn ${layers[key] ? 'btn-active' : ''}`}
+            onClick={() => setLayers((prev) => ({ ...prev, [key]: !prev[key] }))}
+          >
+            {label}
+          </button>
+        ))}
+        <button
+          type="button"
+          className={`btn layer-chip-btn ${compactCharts ? 'btn-active' : ''}`}
+          onClick={() => setCompactOverride(!compactCharts)}
+        >
+          {t.compactLabel}
+        </button>
+      </div>
+      <p style={{ fontSize: 11.3, color: 'var(--muted)', marginBottom: 5 }}>
+        <strong>{t.layerMoonHouses}:</strong> {TERM_EXPLANATIONS[locale].moonOverlay}
+      </p>
+      <p style={{ fontSize: 11.3, color: 'var(--muted)', marginBottom: 5 }}>
+        <strong>{t.layerChalit}:</strong> {TERM_EXPLANATIONS[locale].chalitShift}
+      </p>
+      <p style={{ fontSize: 11, color: 'var(--muted)' }}>{t.stelliumCompressedHint}</p>
+    </InfoPopover>
+  );
+
   return (
     <div className="app-shell">
       {/* Hidden file inputs */}
@@ -871,62 +970,16 @@ export function App() {
         }}
       />
 
-      {/* TOP BAR (1-row compact on mobile + overflow popover) */}
-      <header className="topbar no-print">
+      {/* MOBILE-ONLY TOP BAR (0px vertical chrome on desktop!) */}
+      <header className="topbar mobile-topbar no-print">
         <div className="brand">
           <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="brand-mark" />
           <div style={{ minWidth: 0 }}>
             <div className="brand-title">{t.appTitle}</div>
-            <div className="brand-sub">
-              {t.subtitle}
-              {calcState.version ? ` · Swe ${calcState.version}` : ''}
-              {calcState.computeMs !== undefined ? ` · ${calcState.computeMs.toFixed(1)} ms` : ''}
-            </div>
           </div>
         </div>
 
         <div className="topbar-actions">
-          <select
-            className="select mobile-hide"
-            style={{ width: 'auto', padding: '5px 8px', fontSize: 12.5 }}
-            value={calcConfig.presetId}
-            onChange={(e) => {
-              const id = e.target.value;
-              if (id === 'custom') {
-                setSettingsModalOpen(true);
-              } else if (id in PRESET_MAP) {
-                setCalcConfig({ ...PRESET_MAP[id]! });
-              }
-            }}
-            aria-label="Calculation preset"
-          >
-            <option value="classic_ru">{t.presetClassic}</option>
-            <option value="jhora_sjc">{t.presetJhora}</option>
-            {calcConfig.presetId === 'custom' && (
-              <option value="custom">{t.presetCustom}</option>
-            )}
-          </select>
-
-          <button
-            type="button"
-            className={`btn btn-icon mobile-hide ${calcConfig.presetId === 'custom' ? 'btn-active' : ''}`}
-            onClick={() => setSettingsModalOpen(true)}
-            title={t.calcSettingsTitle}
-            aria-label={t.calcSettingsTitle}
-          >
-            <SlidersHorizontal size={14} />
-          </button>
-
-          <button
-            type="button"
-            className={`btn mobile-hide ${anonymize ? 'btn-active' : ''}`}
-            onClick={() => setAnonymize((a) => !a)}
-            title={t.anonymize}
-          >
-            {anonymize ? <EyeOff size={14} /> : <Eye size={14} />}
-            <span>{t.anonymize}</span>
-          </button>
-
           <button
             type="button"
             className="btn btn-primary"
@@ -937,70 +990,8 @@ export function App() {
             <span>{t.askAi}</span>
           </button>
 
-          <button type="button" className="btn mobile-hide" onClick={() => void handleShareLink()}>
-            <Link2 size={14} />
-            <span>{t.shareLink}</span>
-          </button>
-
-          <button
-            type="button"
-            className="btn mobile-hide"
-            onClick={() => window.print()}
-            disabled={!res}
-          >
-            <Printer size={14} />
-            <span>{t.printA4}</span>
-          </button>
-
-          <div className="chip-group mobile-hide">
-            <button
-              type="button"
-              className={`chip ${locale === 'ru' ? 'active' : ''}`}
-              onClick={() => setLocale('ru')}
-            >
-              RU
-            </button>
-            <button
-              type="button"
-              className={`chip ${locale === 'en' ? 'active' : ''}`}
-              onClick={() => setLocale('en')}
-            >
-              EN
-            </button>
-          </div>
-
-          <select
-            className="select mobile-hide"
-            style={{ width: 'auto', padding: '4px 7px', fontSize: 12 }}
-            value={terminology}
-            onChange={(e) => setTerminology(e.target.value as TerminologyStyle)}
-            aria-label="Terminology style"
-          >
-            <option value="localized">{locale === 'ru' ? 'Привычные' : 'English'}</option>
-            <option value="sanskrit">{locale === 'ru' ? 'Санскрит' : 'Sanskrit'}</option>
-            <option value="dual">{locale === 'ru' ? 'Оба' : 'Dual'}</option>
-          </select>
-
-          <button
-            type="button"
-            className="btn btn-icon mobile-hide"
-            onClick={() => setTheme((th) => (th === 'paper' ? 'graphite' : 'paper'))}
-            aria-label="Toggle theme"
-            title={
-              theme === 'paper'
-                ? locale === 'ru'
-                  ? 'Тёмная «Графит»'
-                  : 'Dark Graphite'
-                : locale === 'ru'
-                  ? 'Светлая «Тёплая бумага»'
-                  : 'Warm Paper'
-            }
-          >
-            {theme === 'paper' ? <Moon size={15} /> : <Sun size={15} />}
-          </button>
-
           {/* Mobile single overflow menu button */}
-          <div className="overflow-anchor mobile-only">
+          <div className="overflow-anchor">
             <button
               type="button"
               className={`btn btn-icon ${mobileMenuOpen ? 'btn-active' : ''}`}
@@ -1147,45 +1138,136 @@ export function App() {
         />
       )}
 
-      {/* MAIN WORKSPACE */}
+      {/* MAIN WIDESCREEN WORKSPACE */}
       <div
         className={`workspace no-print ${chartLayout === '2x2' ? 'layout-2x2' : 'layout-2'} ${
-          sidebarCollapsed ? 'sidebar-collapsed' : ''
-        } ${sidebarCollapsed && chartLayout === '2x2' ? 'cockpit-split' : ''}`}
+          activeDrawer && drawerPinned ? 'drawer-pinned' : ''
+        }`}
         onClick={() => {
           if (mobileMenuOpen) setMobileMenuOpen(false);
         }}
       >
-        {/* LEFT SIDEBAR: Birth Form & Saved Charts DB */}
+        {/* DESKTOP 56px LABELED ACTIVITY RAIL */}
+        <nav className="activity-rail desktop-only no-print" aria-label="Workspace navigation">
+          <div
+            className="rail-brand"
+            title={`${t.appTitle} · ${t.subtitle}${calcState.version ? ` · Swe ${calcState.version}` : ''}`}
+          >
+            <img src={`${import.meta.env.BASE_URL}icon.svg`} alt={t.appTitle} className="brand-mark" />
+          </div>
+
+          <button
+            type="button"
+            className={`rail-btn ${activeDrawer === 'input' ? 'active' : ''}`}
+            onClick={() => setActiveDrawer((d) => (d === 'input' ? null : 'input'))}
+            aria-label={locale === 'ru' ? 'Данные карты' : 'Birth Data'}
+            aria-pressed={activeDrawer === 'input'}
+          >
+            <PenLine size={17} />
+            <span>{t.railInput}</span>
+          </button>
+
+          <button
+            type="button"
+            className={`rail-btn ${activeDrawer === 'db' ? 'active' : ''}`}
+            onClick={() => setActiveDrawer((d) => (d === 'db' ? null : 'db'))}
+            aria-label={t.chartsDb}
+            aria-pressed={activeDrawer === 'db'}
+          >
+            <Database size={17} />
+            <span>{t.railDb}</span>
+            <span className="rail-count tabular">{savedCharts.length}</span>
+          </button>
+
+          <button
+            type="button"
+            className="rail-btn"
+            onClick={() => {
+              handleNewChart();
+              setActiveDrawer('input');
+            }}
+            aria-label={t.newChart}
+          >
+            <Plus size={17} />
+            <span>{t.railNew}</span>
+          </button>
+
+          <div className="rail-spacer" />
+
+          <button
+            type="button"
+            className={`rail-btn ${calcConfig.presetId === 'custom' ? 'has-dot' : ''}`}
+            onClick={() => setSettingsModalOpen(true)}
+            aria-label={t.calcSettingsTitle}
+          >
+            <SlidersHorizontal size={17} />
+            <span>{t.railSettings}</span>
+          </button>
+
+          {calcState.version && (
+            <div
+              className="rail-meta tabular"
+              title={`Swiss Ephemeris WASM ${calcState.version}${calcState.computeMs !== undefined ? ` · ${calcState.computeMs.toFixed(1)} ms` : ''}`}
+            >
+              Swe
+            </div>
+          )}
+        </nav>
+
+        {/* CLICK-AWAY BACKDROP FOR UNPINNED DESKTOP DRAWER */}
+        {activeDrawer && !drawerPinned && (
+          <div
+            className="drawer-backdrop desktop-only"
+            onClick={() => setActiveDrawer(null)}
+            aria-hidden="true"
+          />
+        )}
+
+        {/* SEPARATE INPUT / DATABASE DRAWER (Overlay or Pinned on desktop; full section on mobile) */}
         <aside
           className={`sidebar-col ${mobileSection !== 'db' ? 'mobile-hide' : ''} ${
-            sidebarCollapsed ? 'desktop-collapsed' : ''
+            activeDrawer
+              ? drawerPinned
+                ? 'drawer-pinned-open'
+                : 'drawer-overlay-open'
+              : 'desktop-closed'
           }`}
         >
-          <div className="panel" style={{ marginBottom: 14 }}>
-            <div className="panel-title">
-              <span>{locale === 'ru' ? 'Данные карты' : 'Birth Data'}</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                <button
-                  type="button"
-                  className="btn"
-                  style={{ padding: '3px 7px', fontSize: 11.5 }}
-                  onClick={handleNewChart}
-                >
-                  + {t.newChart}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-icon desktop-only"
-                  style={{ padding: '3px 5px' }}
-                  onClick={() => setSidebarCollapsed(true)}
-                  title={t.collapseSidebar}
-                  aria-label={t.collapseSidebar}
-                >
-                  <PanelLeftClose size={14} />
-                </button>
+          {(isMobileViewport || activeDrawer === 'input') && (
+            <div className="panel drawer-panel" style={{ marginBottom: isMobileViewport ? 14 : 0 }}>
+              <div className="panel-title">
+                <span>{locale === 'ru' ? 'Данные карты' : 'Birth Data'}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ padding: '2px 7px', fontSize: 11.2 }}
+                    onClick={handleNewChart}
+                  >
+                    + {t.newChart}
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn btn-icon desktop-only ${drawerPinned ? 'btn-active' : ''}`}
+                    style={{ padding: '3px 5px' }}
+                    onClick={() => setDrawerPinned((p) => !p)}
+                    title={drawerPinned ? t.unpinPanel : t.pinPanel}
+                    aria-label={drawerPinned ? t.unpinPanel : t.pinPanel}
+                  >
+                    {drawerPinned ? <PinOff size={13.5} /> : <Pin size={13.5} />}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-icon desktop-only"
+                    style={{ padding: '3px 5px' }}
+                    onClick={() => setActiveDrawer(null)}
+                    title={t.close}
+                    aria-label={t.close}
+                  >
+                    <X size={13.5} />
+                  </button>
+                </div>
               </div>
-            </div>
 
             <div className="field">
               <label>{locale === 'ru' ? 'Имя / название' : 'Name'}</label>
@@ -1503,18 +1585,44 @@ export function App() {
               </button>
             </div>
           </div>
+          )}
 
-          {/* SAVED CHARTS LIST */}
-          <div className="panel">
-            <div className="panel-title">
-              <span>
-                {t.chartsDb} ({savedCharts.length})
-              </span>
-              <div style={{ display: 'flex', gap: 4 }}>
+          {/* SAVED CHARTS LIST (separate drawer on desktop; below form on mobile) */}
+          {(isMobileViewport || activeDrawer === 'db') && (
+            <div className="panel drawer-panel drawer-db-panel">
+              <div className="panel-title">
+                <span>
+                  {t.chartsDb} ({savedCharts.length})
+                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <button
+                    type="button"
+                    className={`btn btn-icon desktop-only ${drawerPinned ? 'btn-active' : ''}`}
+                    style={{ padding: '3px 5px' }}
+                    onClick={() => setDrawerPinned((p) => !p)}
+                    title={drawerPinned ? t.unpinPanel : t.pinPanel}
+                    aria-label={drawerPinned ? t.unpinPanel : t.pinPanel}
+                  >
+                    {drawerPinned ? <PinOff size={13.5} /> : <Pin size={13.5} />}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-icon desktop-only"
+                    style={{ padding: '3px 5px' }}
+                    onClick={() => setActiveDrawer(null)}
+                    title={t.close}
+                    aria-label={t.close}
+                  >
+                    <X size={13.5} />
+                  </button>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 8 }}>
                 <button
                   type="button"
                   className="btn"
-                  style={{ padding: '3px 6px', fontSize: 11 }}
+                  style={{ padding: '3px 7px', fontSize: 11.2 }}
                   onClick={() => jhdInputRef.current?.click()}
                   title={t.importJhd}
                 >
@@ -1523,7 +1631,7 @@ export function App() {
                 <button
                   type="button"
                   className="btn"
-                  style={{ padding: '3px 6px', fontSize: 11 }}
+                  style={{ padding: '3px 7px', fontSize: 11.2 }}
                   onClick={() => void handleExportJson()}
                   title={t.exportJson}
                 >
@@ -1532,237 +1640,115 @@ export function App() {
                 <button
                   type="button"
                   className="btn"
-                  style={{ padding: '3px 6px', fontSize: 11 }}
+                  style={{ padding: '3px 7px', fontSize: 11.2 }}
                   onClick={() => jsonInputRef.current?.click()}
                   title={t.importJson}
                 >
                   ↑ JSON
                 </button>
               </div>
-            </div>
 
-            <input
-              className="input"
-              style={{ marginBottom: 8, padding: '5px 8px', fontSize: 12.5 }}
-              placeholder={
-                locale === 'ru' ? 'Поиск по имени, городу, тегам...' : 'Search name, city, tags...'
-              }
-              value={dbFilter}
-              onChange={(e) => setDbFilter(e.target.value)}
-            />
+              <input
+                className="input"
+                style={{ marginBottom: 8, padding: '5px 8px', fontSize: 12.5 }}
+                placeholder={
+                  locale === 'ru' ? 'Поиск по имени, городу, тегам...' : 'Search name, city, tags...'
+                }
+                value={dbFilter}
+                onChange={(e) => setDbFilter(e.target.value)}
+              />
 
-            <div className="saved-list">
-              {filteredSaved.map((c) => (
-                <div
-                  key={c.id}
-                  className={`saved-item ${c.id === activeId ? 'active' : ''}`}
-                  onClick={() => {
-                    loadChartIntoEditor(c);
-                    switchMobileSection('charts');
-                  }}
-                >
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div className="saved-item-name">{anonymize ? t.native : c.name}</div>
-                    <div className="saved-item-sub tabular">
-                      {c.localDateTime.replace('T', ' ').slice(0, 16)}
-                      {!anonymize && c.locationName ? ` · ${c.locationName}` : ` · ${formatOffsetStr(c.utcOffsetMinutes)}`}
-                    </div>
-                    {!anonymize && c.tags.length > 0 && (
-                      <div className="saved-tags">
-                        {c.tags.slice(0, 3).map((tag) => (
-                          <span key={tag} className="tag-pill">
-                            #{tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-icon"
-                    style={{ border: 'none', background: 'transparent', padding: 4 }}
-                    aria-label={locale === 'ru' ? 'Удалить карту' : 'Delete chart'}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      void handleDeleteChart(c);
+              <div className="saved-list">
+                {filteredSaved.map((c) => (
+                  <div
+                    key={c.id}
+                    className={`saved-item ${c.id === activeId ? 'active' : ''}`}
+                    onClick={() => {
+                      loadChartIntoEditor(c);
+                      switchMobileSection('charts');
+                      if (!drawerPinned) setActiveDrawer(null);
                     }}
                   >
-                    <Trash2 size={13} color="var(--muted)" />
-                  </button>
-                </div>
-              ))}
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div className="saved-item-name">{anonymize ? t.native : c.name}</div>
+                      <div className="saved-item-sub tabular">
+                        {c.localDateTime.replace('T', ' ').slice(0, 16)}
+                        {!anonymize && c.locationName ? ` · ${c.locationName}` : ` · ${formatOffsetStr(c.utcOffsetMinutes)}`}
+                      </div>
+                      {!anonymize && c.tags.length > 0 && (
+                        <div className="saved-tags">
+                          {c.tags.slice(0, 3).map((tag) => (
+                            <span key={tag} className="tag-pill">
+                              #{tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-icon"
+                      style={{ border: 'none', background: 'transparent', padding: 4 }}
+                      aria-label={locale === 'ru' ? 'Удалить карту' : 'Delete chart'}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void handleDeleteChart(c);
+                      }}
+                    >
+                      <Trash2 size={13} color="var(--muted)" />
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </aside>
 
-        {/* CENTER COCKPIT */}
-        <main className="center-stack">
-          {/* SVG CHARTS PANEL */}
-          <section className={`panel charts-panel ${mobileSection !== 'charts' ? 'mobile-hide' : ''}`}>
-            <div className="chart-toolbar">
-              <div className="chart-title-line">
-                {sidebarCollapsed && (
-                  <button
-                    type="button"
-                    className="btn btn-icon desktop-only"
-                    style={{ padding: '3px 5px', flexShrink: 0 }}
-                    onClick={() => setSidebarCollapsed(false)}
-                    title={t.expandSidebar}
-                    aria-label={t.expandSidebar}
-                  >
-                    <PanelLeftOpen size={14} />
-                  </button>
-                )}
-                <strong style={{ fontSize: 14.2, whiteSpace: 'nowrap', flexShrink: 0 }}>
-                  {displayChartTitle}
-                </strong>
+        {/* CENTER PURE CHARTS STAGE (0px vertical header chrome on desktop!) */}
+        <section className={`charts-stage ${mobileSection !== 'charts' ? 'mobile-hide' : ''}`}>
+          {/* Mobile-only chart header & quick style/layers bar */}
+          <div className="panel mobile-only-block" style={{ marginBottom: 8 }}>
+            <div className="chart-toolbar" style={{ marginBottom: 6 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+                <strong style={{ fontSize: 14.5 }}>{displayChartTitle}</strong>
                 <span className="tabular chart-meta-inline">
                   {birthDate} {birthTime} ({formatOffsetStr(utcOffsetMinutes)})
                   {displayPlace ? ` · ${displayPlace}` : ''}
                 </span>
               </div>
-
-              {res && (() => {
-                const otherTzAlt = tzResolution?.alternatives?.find(
-                  (a) => Math.abs(a.utcOffsetMinutes - utcOffsetMinutes) >= 1,
-                );
-                return (
-                  <SensitivityPopover
-                    sensitivity={res.sensitivity}
-                    corridorMinutes={timeCorridorMin}
-                    onChangeCorridor={setTimeCorridorMin}
-                    tzUncertainty={
-                      tzResolution
-                        ? {
-                            isAmbiguousDst: tzResolution.isAmbiguousDst,
-                            hasAlternatives: Boolean(tzResolution.alternatives?.length),
-                            isRegionalOverride: tzResolution.sourceType === 'regional_override',
-                            currentOffsetMinutes: utcOffsetMinutes,
-                            ...(otherTzAlt
-                              ? {
-                                  alternativeOffsetMinutes: otherTzAlt.utcOffsetMinutes,
-                                  alternativeLabelRu: otherTzAlt.labelRu,
-                                  alternativeLabelEn: otherTzAlt.labelEn,
-                                }
-                              : {}),
-                          }
-                        : undefined
-                    }
-                    locale={locale}
-                    terminology={terminology}
-                  />
-                );
-              })()}
+              {renderSensitivityBadge()}
             </div>
-
-            {/* SINGLE COMPACT CONTROLS ROW: Layers (left) + Layout & Style switches (right) */}
-            <div className="charts-controls-row">
-              <div className="layers-bar">
-                <span
-                  title={t.layersLabel}
-                  style={{
-                    color: 'var(--muted)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    marginRight: 1,
-                  }}
-                >
-                  <Layers size={13} />
-                </span>
-                {(
-                  [
-                    ['degrees', t.layerDegrees],
-                    ['statuses', t.layerStatuses],
-                    ['upagrahas', t.layerUpagrahas],
-                    ['chalitShift', t.layerChalit],
-                    ['moonHouses', t.layerMoonHouses],
-                  ] as const
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`btn layer-chip-btn ${layers[key] ? 'btn-active' : ''}`}
-                    onClick={() => setLayers((prev) => ({ ...prev, [key]: !prev[key] }))}
-                  >
-                    {label}
-                  </button>
-                ))}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                {renderLayersPopover('left')}
                 <button
                   type="button"
-                  className={`btn layer-chip-btn ${compactCharts ? 'btn-active' : ''}`}
-                  onClick={() => setCompactOverride(!compactCharts)}
+                  className={`btn layer-chip-btn ${layers.moonHouses ? 'btn-active' : ''}`}
+                  onClick={() => setLayers((prev) => ({ ...prev, moonHouses: !prev.moonHouses }))}
                 >
-                  {t.compactLabel}
+                  {t.layerMoonHouses}
                 </button>
-                <InfoPopover
-                  title={locale === 'ru' ? 'Слои поверх карты' : 'Chart Overlays'}
-                  ariaLabel={locale === 'ru' ? 'Пояснение слоёв карты' : 'Chart overlay explanation'}
-                  align="left"
-                  width={310}
-                >
-                  <p style={{ marginBottom: 6 }}>
-                    <strong>{t.layerMoonHouses}:</strong> {TERM_EXPLANATIONS[locale].moonOverlay}
-                  </p>
-                  <p>
-                    <strong>{t.layerChalit}:</strong> {TERM_EXPLANATIONS[locale].chalitShift}
-                  </p>
-                </InfoPopover>
               </div>
-
-              <div className="chart-mode-switches">
-                <div className="chip-group compact-chips desktop-only" role="group" aria-label="Chart grid layout">
-                  <button
-                    type="button"
-                    className={`chip ${chartLayout === '2' ? 'active' : ''}`}
-                    onClick={() => setChartLayout('2')}
-                  >
-                    {t.layout2}
-                  </button>
-                  <button
-                    type="button"
-                    className={`chip ${chartLayout === '2x2' ? 'active' : ''}`}
-                    onClick={() => setChartLayout('2x2')}
-                  >
-                    {t.layout2x2}
-                  </button>
-                </div>
-
-                <div className="chip-group compact-chips">
-                  <button
-                    type="button"
-                    className={`chip ${chartStyle === 'north' ? 'active' : ''}`}
-                    onClick={() => setChartStyle('north')}
-                  >
-                    {t.northStyle}
-                  </button>
-                  <button
-                    type="button"
-                    className={`chip ${chartStyle === 'south' ? 'active' : ''}`}
-                    onClick={() => setChartStyle('south')}
-                  >
-                    {t.southStyle}
-                  </button>
-                </div>
+              <div className="chip-group compact-chips">
+                <button
+                  type="button"
+                  className={`chip ${chartStyle === 'north' ? 'active' : ''}`}
+                  onClick={() => setChartStyle('north')}
+                >
+                  {t.northStyle}
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${chartStyle === 'south' ? 'active' : ''}`}
+                  onClick={() => setChartStyle('south')}
+                >
+                  {t.southStyle}
+                </button>
               </div>
             </div>
+          </div>
 
-            {calcState.error && (
-              <div
-                className="notice-warn"
-                style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)' }}
-              >
-                {calcState.error}
-              </div>
-            )}
-
-            {res?.ephemerisSource === 'moshier' && (
-              <div className="notice-warn">{t.moshierWarning}</div>
-            )}
-
-            {res?.chalit.hasDegenerateHouses && (
-              <div className="notice-warn">{t.degenerateChalitWarning}</div>
-            )}
-
+          <div className="panel charts-panel">
             {res && (
               <>
                 {/* MOBILE 1-TAP CHART SWITCHER: Triad (D-1 | Moon | D-9) + 4th lens */}
@@ -1827,128 +1813,161 @@ export function App() {
                 </div>
               </>
             )}
+          </div>
+        </section>
+
+        {/* RIGHT ANALYTICS PANE (Independently scrollable beside fixed 2x2 charts!) */}
+        <div className="right-pane">
+          {/* COMPACT DESKTOP CONTEXT & ACTIONS HEADER */}
+          <section className="panel context-card desktop-only">
+            <div className="context-top-row">
+              <button
+                type="button"
+                className="context-title-btn"
+                onClick={() => setActiveDrawer('input')}
+                title={locale === 'ru' ? 'Редактировать данные рождения' : 'Edit birth data'}
+              >
+                <strong className="context-title">{displayChartTitle}</strong>
+                <PenLine size={12.5} className="context-edit-ico" />
+              </button>
+
+              <div className="context-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary context-ai-btn"
+                  onClick={() => setAiModalOpen(true)}
+                  disabled={!res}
+                  title={t.askAi}
+                >
+                  <Sparkles size={13} />
+                  <span>{locale === 'ru' ? 'ИИ' : 'AI'}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-icon context-icon-btn ${anonymize ? 'btn-active' : ''}`}
+                  onClick={() => setAnonymize((a) => !a)}
+                  title={t.anonymize}
+                  aria-label={t.anonymize}
+                >
+                  {anonymize ? <EyeOff size={13.5} /> : <Eye size={13.5} />}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-icon context-icon-btn"
+                  onClick={() => void handleShareLink()}
+                  title={t.shareLink}
+                  aria-label={t.shareLink}
+                >
+                  <Link2 size={13.5} />
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-icon context-icon-btn"
+                  onClick={() => window.print()}
+                  disabled={!res}
+                  title={t.printA4}
+                  aria-label={t.printA4}
+                >
+                  <Printer size={13.5} />
+                </button>
+              </div>
+            </div>
+
+            <div className="context-meta-row tabular">
+              <span className="chart-meta-inline">
+                {birthDate} {birthTime} ({formatOffsetStr(utcOffsetMinutes)})
+                {displayPlace ? ` · ${displayPlace}` : ''}
+              </span>
+            </div>
+
+            <div className="context-controls-row">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
+                {renderSensitivityBadge()}
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+                {renderLayersPopover('right')}
+                <button
+                  type="button"
+                  className={`btn layer-chip-btn ${layers.moonHouses ? 'btn-active' : ''}`}
+                  onClick={() => setLayers((prev) => ({ ...prev, moonHouses: !prev.moonHouses }))}
+                  title={TERM_EXPLANATIONS[locale].moonOverlay}
+                  aria-label={t.layerMoonHouses}
+                >
+                  ☾
+                </button>
+                <div className="chip-group compact-chips" role="group" aria-label="Chart grid layout">
+                  <button
+                    type="button"
+                    className={`chip ${chartLayout === '2' ? 'active' : ''}`}
+                    onClick={() => setChartLayout('2')}
+                  >
+                    {t.layout2}
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${chartLayout === '2x2' ? 'active' : ''}`}
+                    onClick={() => setChartLayout('2x2')}
+                  >
+                    {t.layout2x2}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {calcState.error && (
+              <div
+                className="notice-warn"
+                style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', marginBottom: 0 }}
+              >
+                {calcState.error}
+              </div>
+            )}
+            {res?.ephemerisSource === 'moshier' && (
+              <div className="notice-warn" style={{ marginBottom: 0 }}>
+                {t.moshierWarning}
+              </div>
+            )}
+            {res?.chalit.hasDegenerateHouses && (
+              <div className="notice-warn" style={{ marginBottom: 0 }}>
+                {t.degenerateChalitWarning}
+              </div>
+            )}
           </section>
 
-          {/* PANCHANGA STRIP */}
-          {res && (
-            <section
-              className={`panel panchanga-panel ${
-                mobileSection !== 'charts' && mobileSection !== 'table' ? 'mobile-hide' : ''
-              }`}
-            >
-              <div className="panel-title">
-                <span>{t.panchanga}</span>
-                <span className="tabular" style={{ fontWeight: 500, fontSize: 11.5 }}>
-                  {t.ayanamsha}: {formatDms(res.ayanamshaDeg)} ({res.config.ayanamsha})
-                </span>
-              </div>
-
-              <div className="panchanga-grid tabular">
-                <div className="panchanga-cell">
-                  <div className="panchanga-k">{t.tithi}</div>
-                  <div className="panchanga-v">{res.panchanga.tithi[locale]}</div>
-                  <div className="panchanga-sub">
-                    {(res.panchanga.tithi.remainingFraction * 100).toFixed(0)}%{' '}
-                    {locale === 'ru' ? 'ост.' : 'left'}
-                  </div>
-                </div>
-                <div className="panchanga-cell">
-                  <div className="panchanga-k" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
-                    <span>{t.vara}</span>
-                    {res.panchanga.vara.isBeforeSunrise && (
-                      <InfoPopover
-                        title={locale === 'ru' ? 'Рождение до восхода' : 'Pre-sunrise birth'}
-                        ariaLabel={t.preSunriseNote}
-                        triggerText={locale === 'ru' ? 'до восхода' : 'pre-sunrise'}
-                        triggerClassName="info-pill-btn warn"
-                        align="left"
-                        width={270}
-                      >
-                        <p>{t.preSunriseNote}</p>
-                      </InfoPopover>
-                    )}
-                  </div>
-                  <div className="panchanga-v">{res.panchanga.vara[locale]}</div>
-                  <div className="panchanga-sub">
-                    {res.panchanga.vara.sanskrit} (
-                    {formatGrahaName(res.panchanga.vara.lord, locale, terminology)})
-                  </div>
-                </div>
-                <div className="panchanga-cell">
-                  <div className="panchanga-k">{t.nakshatra}</div>
-                  <div className="panchanga-v">
-                    {res.panchanga.nakshatra.info[locale]} ({res.panchanga.nakshatra.pada})
-                  </div>
-                  <div className="panchanga-sub">
-                    {formatGrahaName(res.panchanga.nakshatra.info.lord, locale, terminology)} ·{' '}
-                    {(res.panchanga.nakshatra.remainingFraction * 100).toFixed(0)}%
-                  </div>
-                </div>
-                <div className="panchanga-cell">
-                  <div className="panchanga-k">
-                    {t.yoga} / {t.karana}
-                  </div>
-                  <div className="panchanga-v">{res.panchanga.yoga[locale]}</div>
-                  <div className="panchanga-sub">{res.panchanga.karana[locale]}</div>
-                </div>
-                <div className="panchanga-cell">
-                  <div className="panchanga-k" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
-                    <span>{t.sunrise}</span>
-                    {res.sunRiseSet.polarCondition !== 'normal' && (
-                      <InfoPopover
-                        title={locale === 'ru' ? 'Полярные сутки' : 'Polar day/night'}
-                        ariaLabel={t.polarWarning}
-                        triggerText={locale === 'ru' ? 'полярн.' : 'polar'}
-                        triggerClassName="info-pill-btn warn"
-                        align="right"
-                        width={270}
-                      >
-                        <p>{t.polarWarning}</p>
-                      </InfoPopover>
-                    )}
-                  </div>
-                  <div className="panchanga-v">
-                    {sunriseStr} / {sunsetStr}
-                  </div>
-                  <div className="panchanga-sub">
-                    {res.panchanga.isDayBirth
-                      ? locale === 'ru'
-                        ? 'Дневное рождение'
-                        : 'Day birth'
-                      : locale === 'ru'
-                        ? 'Ночное рождение'
-                        : 'Night birth'}
-                  </div>
-                </div>
-              </div>
-
-              {res.planetaryWars.length > 0 && (
-                <div className="notice-warn" style={{ marginTop: 8, marginBottom: 0 }}>
-                  <strong>
-                    {locale === 'ru'
-                      ? 'Граха-юддха (планетная война):'
-                      : 'Graha Yuddha (Planetary War):'}
-                  </strong>{' '}
-                  {res.planetaryWars
-                    .map(
-                      (w) =>
-                        `${formatGrahaName(w.winner, locale, terminology)} ${t.beats} ${formatGrahaName(w.loser, locale, terminology)} (Δ${w.separationDeg.toFixed(2)}°)`,
-                    )
-                    .join(' · ')}
-                </div>
+          {/* GRAHA INSPECTOR */}
+          <aside
+            className={`inspector-col ${
+              mobileSection === 'db' || selectedGraha !== null ? 'mobile-hide' : ''
+            }`}
+          >
+            <div className="panel inspector-panel">
+              {res ? (
+                <GrahaInspector
+                  chart={res}
+                  selectedGraha={selectedGraha}
+                  focusVarga={activeFourthVarga}
+                  locale={locale}
+                  terminology={terminology}
+                  onClose={() => setSelectedGraha(null)}
+                />
+              ) : (
+                <p style={{ color: 'var(--muted)', fontSize: 13 }}>
+                  {locale === 'ru' ? 'Загрузка эфемерид...' : 'Loading ephemeris...'}
+                </p>
               )}
-            </section>
-          )}
+            </div>
+          </aside>
 
-          {/* TABBED DETAILS: GRAHAS TABLE / VIMSHOTTARI / NOTES */}
+          {/* TABBED DETAILS: GRAHAS / VIMSHOTTARI / PANCHANGA / NOTES */}
           {res && (
             <section
               className={`panel tabs-panel ${
                 mobileSection !== 'table' && mobileSection !== 'dasha' ? 'mobile-hide' : ''
               }`}
             >
-              <div className="chart-toolbar">
-                <div className="chip-group">
+              <div className="chart-toolbar" style={{ marginBottom: 8 }}>
+                <div className="chip-group compact-chips">
                   <button
                     type="button"
                     className={`chip ${centerTab === 'table' ? 'active' : ''}`}
@@ -1971,20 +1990,27 @@ export function App() {
                   </button>
                   <button
                     type="button"
+                    className={`chip ${centerTab === 'panchanga' ? 'active' : ''}`}
+                    onClick={() => setCenterTab('panchanga')}
+                  >
+                    {t.panchangaTab}
+                  </button>
+                  <button
+                    type="button"
                     className={`chip ${centerTab === 'notes' ? 'active' : ''}`}
                     onClick={() => setCenterTab('notes')}
                   >
-                    {locale === 'ru' ? 'Заметки' : 'Notes'}
+                    {t.notesTab}
                   </button>
                 </div>
                 {selectedGraha && (
                   <button
                     type="button"
                     className="btn"
-                    style={{ padding: '3px 8px', fontSize: 11.5 }}
+                    style={{ padding: '2px 7px', fontSize: 11.2 }}
                     onClick={() => setSelectedGraha(null)}
                   >
-                    {locale === 'ru' ? 'Сбросить выбор' : 'Clear selection'}
+                    {locale === 'ru' ? 'Сбросить' : 'Clear'}
                   </button>
                 )}
               </div>
@@ -2149,6 +2175,110 @@ export function App() {
                 />
               )}
 
+              {centerTab === 'panchanga' && (
+                <div>
+                  <div
+                    className="tabular"
+                    style={{ fontSize: 11.5, color: 'var(--muted)', marginBottom: 8 }}
+                  >
+                    {t.ayanamsha}: {formatDms(res.ayanamshaDeg)} ({res.config.ayanamsha})
+                  </div>
+                  <div className="panchanga-grid tabular">
+                    <div className="panchanga-cell">
+                      <div className="panchanga-k">{t.tithi}</div>
+                      <div className="panchanga-v">{res.panchanga.tithi[locale]}</div>
+                      <div className="panchanga-sub">
+                        {(res.panchanga.tithi.remainingFraction * 100).toFixed(0)}%{' '}
+                        {locale === 'ru' ? 'ост.' : 'left'}
+                      </div>
+                    </div>
+                    <div className="panchanga-cell">
+                      <div className="panchanga-k" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
+                        <span>{t.vara}</span>
+                        {res.panchanga.vara.isBeforeSunrise && (
+                          <InfoPopover
+                            title={locale === 'ru' ? 'Рождение до восхода' : 'Pre-sunrise birth'}
+                            ariaLabel={t.preSunriseNote}
+                            triggerText={locale === 'ru' ? 'до восхода' : 'pre-sunrise'}
+                            triggerClassName="info-pill-btn warn"
+                            align="left"
+                            width={270}
+                          >
+                            <p>{t.preSunriseNote}</p>
+                          </InfoPopover>
+                        )}
+                      </div>
+                      <div className="panchanga-v">{res.panchanga.vara[locale]}</div>
+                      <div className="panchanga-sub">
+                        {res.panchanga.vara.sanskrit} (
+                        {formatGrahaName(res.panchanga.vara.lord, locale, terminology)})
+                      </div>
+                    </div>
+                    <div className="panchanga-cell">
+                      <div className="panchanga-k">{t.nakshatra}</div>
+                      <div className="panchanga-v">
+                        {res.panchanga.nakshatra.info[locale]} ({res.panchanga.nakshatra.pada})
+                      </div>
+                      <div className="panchanga-sub">
+                        {formatGrahaName(res.panchanga.nakshatra.info.lord, locale, terminology)} ·{' '}
+                        {(res.panchanga.nakshatra.remainingFraction * 100).toFixed(0)}%
+                      </div>
+                    </div>
+                    <div className="panchanga-cell">
+                      <div className="panchanga-k">
+                        {t.yoga} / {t.karana}
+                      </div>
+                      <div className="panchanga-v">{res.panchanga.yoga[locale]}</div>
+                      <div className="panchanga-sub">{res.panchanga.karana[locale]}</div>
+                    </div>
+                    <div className="panchanga-cell">
+                      <div className="panchanga-k" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
+                        <span>{t.sunrise}</span>
+                        {res.sunRiseSet.polarCondition !== 'normal' && (
+                          <InfoPopover
+                            title={locale === 'ru' ? 'Полярные сутки' : 'Polar day/night'}
+                            ariaLabel={t.polarWarning}
+                            triggerText={locale === 'ru' ? 'полярн.' : 'polar'}
+                            triggerClassName="info-pill-btn warn"
+                            align="right"
+                            width={270}
+                          >
+                            <p>{t.polarWarning}</p>
+                          </InfoPopover>
+                        )}
+                      </div>
+                      <div className="panchanga-v">
+                        {sunriseStr} / {sunsetStr}
+                      </div>
+                      <div className="panchanga-sub">
+                        {res.panchanga.isDayBirth
+                          ? locale === 'ru'
+                            ? 'Дневное рождение'
+                            : 'Day birth'
+                          : locale === 'ru'
+                            ? 'Ночное рождение'
+                            : 'Night birth'}
+                      </div>
+                    </div>
+                  </div>
+                  {res.planetaryWars.length > 0 && (
+                    <div className="notice-warn" style={{ marginTop: 8, marginBottom: 0 }}>
+                      <strong>
+                        {locale === 'ru'
+                          ? 'Граха-юддха (планетная война):'
+                          : 'Graha Yuddha (Planetary War):'}
+                      </strong>{' '}
+                      {res.planetaryWars
+                        .map(
+                          (w) =>
+                            `${formatGrahaName(w.winner, locale, terminology)} ${t.beats} ${formatGrahaName(w.loser, locale, terminology)} (Δ${w.separationDeg.toFixed(2)}°)`,
+                        )
+                        .join(' · ')}
+                    </div>
+                  )}
+                </div>
+              )}
+
               {centerTab === 'notes' && (
                 <div>
                   <textarea
@@ -2176,31 +2306,7 @@ export function App() {
               )}
             </section>
           )}
-        </main>
-
-        {/* RIGHT INSPECTOR COLUMN (Desktop + overview on mobile when no graha selected) */}
-        <aside
-          className={`inspector-col ${
-            mobileSection === 'db' || selectedGraha !== null ? 'mobile-hide' : ''
-          }`}
-        >
-          <div className="panel inspector-panel">
-            {res ? (
-              <GrahaInspector
-                chart={res}
-                selectedGraha={selectedGraha}
-                focusVarga={activeFourthVarga}
-                locale={locale}
-                terminology={terminology}
-                onClose={() => setSelectedGraha(null)}
-              />
-            ) : (
-              <p style={{ color: 'var(--muted)', fontSize: 13 }}>
-                {locale === 'ru' ? 'Загрузка эфемерид...' : 'Loading ephemeris...'}
-              </p>
-            )}
-          </div>
-        </aside>
+        </div>
       </div>
 
       {/* MOBILE BOTTOM SHEET FOR SELECTED GRAHA INSPECTOR */}
@@ -2251,7 +2357,14 @@ export function App() {
         onChangeConfig={setCalcConfig}
         calendar={calendar}
         onChangeCalendar={setCalendar}
+        chartStyle={chartStyle}
+        onChangeChartStyle={setChartStyle}
+        theme={theme}
+        onChangeTheme={setTheme}
         locale={locale}
+        onChangeLocale={setLocale}
+        terminology={terminology}
+        onChangeTerminology={setTerminology}
       />
 
       {/* MOBILE BOTTOM NAVIGATION */}

@@ -14,8 +14,9 @@ import {
   type SunriseMode,
   type VargaVariants,
 } from '@jyotish/core';
-import { SlidersHorizontal, X } from 'lucide-react';
-import { UI_TEXT, type Locale } from '../i18n/terms.ts';
+import { Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
+import { UI_TEXT, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
+import type { ChartStyle } from './VedicChartSvg.tsx';
 
 interface CalcSettingsModalProps {
   open: boolean;
@@ -24,7 +25,14 @@ interface CalcSettingsModalProps {
   onChangeConfig: (next: CalculationConfig) => void;
   calendar: CalendarSystem;
   onChangeCalendar: (cal: CalendarSystem) => void;
+  chartStyle: ChartStyle;
+  onChangeChartStyle: (s: ChartStyle) => void;
+  theme: 'paper' | 'graphite';
+  onChangeTheme: (th: 'paper' | 'graphite') => void;
   locale: Locale;
+  onChangeLocale: (loc: Locale) => void;
+  terminology: TerminologyStyle;
+  onChangeTerminology: (term: TerminologyStyle) => void;
 }
 
 export function CalcSettingsModal({
@@ -34,7 +42,14 @@ export function CalcSettingsModal({
   onChangeConfig,
   calendar,
   onChangeCalendar,
+  chartStyle,
+  onChangeChartStyle,
+  theme,
+  onChangeTheme,
   locale,
+  onChangeLocale,
+  terminology,
+  onChangeTerminology,
 }: CalcSettingsModalProps) {
   const t = UI_TEXT[locale];
   const ru = locale === 'ru';
@@ -81,7 +96,7 @@ export function CalcSettingsModal({
         <div className="modal-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
             <SlidersHorizontal size={16} color="var(--accent)" />
-            <strong>{t.calcSettingsTitle}</strong>
+            <strong>{ru ? 'Настройки вида и расчёта' : 'Display & Calculation Settings'}</strong>
           </div>
           <button
             type="button"
@@ -94,6 +109,85 @@ export function CalcSettingsModal({
         </div>
 
         <div className="modal-body">
+          {/* Display & Interface preferences */}
+          <div className="settings-section-bar">
+            <div className="settings-inline-item">
+              <span className="settings-inline-label">{ru ? 'Стиль карты' : 'Chart Style'}</span>
+              <div className="chip-group compact-chips">
+                <button
+                  type="button"
+                  className={`chip ${chartStyle === 'north' ? 'active' : ''}`}
+                  onClick={() => onChangeChartStyle('north')}
+                >
+                  {t.northStyle}
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${chartStyle === 'south' ? 'active' : ''}`}
+                  onClick={() => onChangeChartStyle('south')}
+                >
+                  {t.southStyle}
+                </button>
+              </div>
+            </div>
+
+            <div className="settings-inline-item">
+              <span className="settings-inline-label">{ru ? 'Тема' : 'Theme'}</span>
+              <div className="chip-group compact-chips">
+                <button
+                  type="button"
+                  className={`chip ${theme === 'paper' ? 'active' : ''}`}
+                  onClick={() => onChangeTheme('paper')}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                >
+                  <Sun size={12} /> {ru ? 'Светлая' : 'Light'}
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${theme === 'graphite' ? 'active' : ''}`}
+                  onClick={() => onChangeTheme('graphite')}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                >
+                  <Moon size={12} /> {ru ? 'Тёмная' : 'Dark'}
+                </button>
+              </div>
+            </div>
+
+            <div className="settings-inline-item">
+              <span className="settings-inline-label">{ru ? 'Язык' : 'Language'}</span>
+              <div className="chip-group compact-chips">
+                <button
+                  type="button"
+                  className={`chip ${locale === 'ru' ? 'active' : ''}`}
+                  onClick={() => onChangeLocale('ru')}
+                >
+                  RU
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${locale === 'en' ? 'active' : ''}`}
+                  onClick={() => onChangeLocale('en')}
+                >
+                  EN
+                </button>
+              </div>
+            </div>
+
+            <div className="settings-inline-item">
+              <span className="settings-inline-label">{ru ? 'Термины' : 'Terms'}</span>
+              <select
+                className="select"
+                style={{ width: 'auto', padding: '3px 7px', fontSize: 12 }}
+                value={terminology}
+                onChange={(e) => onChangeTerminology(e.target.value as TerminologyStyle)}
+              >
+                <option value="localized">{ru ? 'Привычные' : 'Common'}</option>
+                <option value="sanskrit">{ru ? 'Санскрит' : 'Sanskrit'}</option>
+                <option value="dual">{ru ? 'Оба' : 'Dual'}</option>
+              </select>
+            </div>
+          </div>
+
           {/* Quick Presets */}
           <div className="field">
             <label>{ru ? 'Быстрый пресет школы' : 'School Preset'}</label>

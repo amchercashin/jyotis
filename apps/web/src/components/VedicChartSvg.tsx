@@ -540,7 +540,6 @@ export function VedicChartSvg({
   compact = false,
 }: VedicChartSvgProps) {
   const clipId = useId();
-  const t = UI_TEXT[locale];
   const isChalit = varga === 'CHALIT';
   const isRashiRotated = varga === 'CHANDRA' || varga === 'SURYA';
   const isRashiBase = varga === 'D1' || isRashiRotated || isChalit;
@@ -596,7 +595,6 @@ export function VedicChartSvg({
     onSelectGraha(next.body);
   };
 
-  let anyCompressed = false;
   const wantDeg = layers.degrees && isRashiBase;
 
   const renderPositioned = (
@@ -606,7 +604,7 @@ export function VedicChartSvg({
     boxW: number,
     shape: NorthHouseGeom['shape'] | 'square',
   ) => {
-    const { positioned, compressed } = layoutItemsForShape(
+    const { positioned } = layoutItemsForShape(
       items,
       cx,
       cy,
@@ -615,7 +613,6 @@ export function VedicChartSvg({
       wantDeg,
       compact,
     );
-    if (compressed) anyCompressed = true;
 
     return positioned.map(({ item, x, y, fontSize, textAnchor, showDeg, hitW, hitH }) => {
       const isSelected = item.body !== undefined && item.body === selectedGraha;
@@ -966,22 +963,5 @@ export function VedicChartSvg({
       </svg>
     );
 
-  return (
-    <div style={{ width: '100%' }}>
-      {svgNode}
-      {anyCompressed && (
-        <div
-          className="no-print"
-          style={{
-            fontSize: 10.8,
-            color: 'var(--muted)',
-            textAlign: 'center',
-            marginTop: 4,
-          }}
-        >
-          {t.stelliumCompressedHint}
-        </div>
-      )}
-    </div>
-  );
+  return <div style={{ width: '100%' }}>{svgNode}</div>;
 }
