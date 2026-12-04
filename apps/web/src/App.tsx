@@ -1147,9 +1147,11 @@ export function App() {
         />
       )}
 
-      {/* MAIN 3-COLUMN WORKSPACE */}
+      {/* MAIN WORKSPACE */}
       <div
-        className={`workspace no-print ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}
+        className={`workspace no-print ${chartLayout === '2x2' ? 'layout-2x2' : 'layout-2'} ${
+          sidebarCollapsed ? 'sidebar-collapsed' : ''
+        } ${sidebarCollapsed && chartLayout === '2x2' ? 'cockpit-split' : ''}`}
         onClick={() => {
           if (mobileMenuOpen) setMobileMenuOpen(false);
         }}
@@ -1596,61 +1598,119 @@ export function App() {
         {/* CENTER COCKPIT */}
         <main className="center-stack">
           {/* SVG CHARTS PANEL */}
-          <section className={`panel ${mobileSection !== 'charts' ? 'mobile-hide' : ''}`}>
+          <section className={`panel charts-panel ${mobileSection !== 'charts' ? 'mobile-hide' : ''}`}>
             <div className="chart-toolbar">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <div className="chart-title-line">
                 {sidebarCollapsed && (
                   <button
                     type="button"
-                    className="btn desktop-only"
-                    style={{ padding: '3px 8px', fontSize: 11.8 }}
+                    className="btn btn-icon desktop-only"
+                    style={{ padding: '3px 5px', flexShrink: 0 }}
                     onClick={() => setSidebarCollapsed(false)}
                     title={t.expandSidebar}
+                    aria-label={t.expandSidebar}
                   >
                     <PanelLeftOpen size={14} />
-                    <span>{t.expandSidebar}</span>
                   </button>
                 )}
-                <strong style={{ fontSize: 15 }}>{displayChartTitle}</strong>
-                <span className="tabular" style={{ fontSize: 12.5, color: 'var(--muted)' }}>
+                <strong style={{ fontSize: 14.2, whiteSpace: 'nowrap', flexShrink: 0 }}>
+                  {displayChartTitle}
+                </strong>
+                <span className="tabular chart-meta-inline">
                   {birthDate} {birthTime} ({formatOffsetStr(utcOffsetMinutes)})
                   {displayPlace ? ` · ${displayPlace}` : ''}
                 </span>
-                {res && (() => {
-                  const otherTzAlt = tzResolution?.alternatives?.find(
-                    (a) => Math.abs(a.utcOffsetMinutes - utcOffsetMinutes) >= 1,
-                  );
-                  return (
-                    <SensitivityPopover
-                      sensitivity={res.sensitivity}
-                      corridorMinutes={timeCorridorMin}
-                      onChangeCorridor={setTimeCorridorMin}
-                      tzUncertainty={
-                        tzResolution
-                          ? {
-                              isAmbiguousDst: tzResolution.isAmbiguousDst,
-                              hasAlternatives: Boolean(tzResolution.alternatives?.length),
-                              isRegionalOverride: tzResolution.sourceType === 'regional_override',
-                              currentOffsetMinutes: utcOffsetMinutes,
-                              ...(otherTzAlt
-                                ? {
-                                    alternativeOffsetMinutes: otherTzAlt.utcOffsetMinutes,
-                                    alternativeLabelRu: otherTzAlt.labelRu,
-                                    alternativeLabelEn: otherTzAlt.labelEn,
-                                  }
-                                : {}),
-                            }
-                          : undefined
-                      }
-                      locale={locale}
-                      terminology={terminology}
-                    />
-                  );
-                })()}
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                <div className="chip-group desktop-only" role="group" aria-label="Chart grid layout">
+              {res && (() => {
+                const otherTzAlt = tzResolution?.alternatives?.find(
+                  (a) => Math.abs(a.utcOffsetMinutes - utcOffsetMinutes) >= 1,
+                );
+                return (
+                  <SensitivityPopover
+                    sensitivity={res.sensitivity}
+                    corridorMinutes={timeCorridorMin}
+                    onChangeCorridor={setTimeCorridorMin}
+                    tzUncertainty={
+                      tzResolution
+                        ? {
+                            isAmbiguousDst: tzResolution.isAmbiguousDst,
+                            hasAlternatives: Boolean(tzResolution.alternatives?.length),
+                            isRegionalOverride: tzResolution.sourceType === 'regional_override',
+                            currentOffsetMinutes: utcOffsetMinutes,
+                            ...(otherTzAlt
+                              ? {
+                                  alternativeOffsetMinutes: otherTzAlt.utcOffsetMinutes,
+                                  alternativeLabelRu: otherTzAlt.labelRu,
+                                  alternativeLabelEn: otherTzAlt.labelEn,
+                                }
+                              : {}),
+                          }
+                        : undefined
+                    }
+                    locale={locale}
+                    terminology={terminology}
+                  />
+                );
+              })()}
+            </div>
+
+            {/* SINGLE COMPACT CONTROLS ROW: Layers (left) + Layout & Style switches (right) */}
+            <div className="charts-controls-row">
+              <div className="layers-bar">
+                <span
+                  title={t.layersLabel}
+                  style={{
+                    color: 'var(--muted)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    marginRight: 1,
+                  }}
+                >
+                  <Layers size={13} />
+                </span>
+                {(
+                  [
+                    ['degrees', t.layerDegrees],
+                    ['statuses', t.layerStatuses],
+                    ['upagrahas', t.layerUpagrahas],
+                    ['chalitShift', t.layerChalit],
+                    ['moonHouses', t.layerMoonHouses],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`btn layer-chip-btn ${layers[key] ? 'btn-active' : ''}`}
+                    onClick={() => setLayers((prev) => ({ ...prev, [key]: !prev[key] }))}
+                  >
+                    {label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className={`btn layer-chip-btn ${compactCharts ? 'btn-active' : ''}`}
+                  onClick={() => setCompactOverride(!compactCharts)}
+                >
+                  {t.compactLabel}
+                </button>
+                <InfoPopover
+                  title={locale === 'ru' ? 'Слои поверх карты' : 'Chart Overlays'}
+                  ariaLabel={locale === 'ru' ? 'Пояснение слоёв карты' : 'Chart overlay explanation'}
+                  align="left"
+                  width={310}
+                >
+                  <p style={{ marginBottom: 6 }}>
+                    <strong>{t.layerMoonHouses}:</strong> {TERM_EXPLANATIONS[locale].moonOverlay}
+                  </p>
+                  <p>
+                    <strong>{t.layerChalit}:</strong> {TERM_EXPLANATIONS[locale].chalitShift}
+                  </p>
+                </InfoPopover>
+              </div>
+
+              <div className="chart-mode-switches">
+                <div className="chip-group compact-chips desktop-only" role="group" aria-label="Chart grid layout">
                   <button
                     type="button"
                     className={`chip ${chartLayout === '2' ? 'active' : ''}`}
@@ -1667,7 +1727,7 @@ export function App() {
                   </button>
                 </div>
 
-                <div className="chip-group">
+                <div className="chip-group compact-chips">
                   <button
                     type="button"
                     className={`chip ${chartStyle === 'north' ? 'active' : ''}`}
@@ -1684,62 +1744,6 @@ export function App() {
                   </button>
                 </div>
               </div>
-            </div>
-
-            {/* LAYER TOGGLES BAR */}
-            <div className="layers-bar" style={{ marginBottom: 10 }}>
-              <span
-                style={{
-                  fontSize: 11.5,
-                  color: 'var(--muted)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 4,
-                  marginRight: 2,
-                }}
-              >
-                <Layers size={13} /> {t.layersLabel}
-              </span>
-              {(
-                [
-                  ['degrees', t.layerDegrees],
-                  ['statuses', t.layerStatuses],
-                  ['upagrahas', t.layerUpagrahas],
-                  ['chalitShift', t.layerChalit],
-                  ['moonHouses', t.layerMoonHouses],
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`btn ${layers[key] ? 'btn-active' : ''}`}
-                  style={{ padding: '3px 8px', fontSize: 11.5 }}
-                  onClick={() => setLayers((prev) => ({ ...prev, [key]: !prev[key] }))}
-                >
-                  {label}
-                </button>
-              ))}
-              <button
-                type="button"
-                className={`btn ${compactCharts ? 'btn-active' : ''}`}
-                style={{ padding: '3px 8px', fontSize: 11.5 }}
-                onClick={() => setCompactOverride(!compactCharts)}
-              >
-                {t.compactLabel}
-              </button>
-              <InfoPopover
-                title={locale === 'ru' ? 'Слои поверх карты' : 'Chart Overlays'}
-                ariaLabel={locale === 'ru' ? 'Пояснение слоёв карты' : 'Chart overlay explanation'}
-                align="left"
-                width={310}
-              >
-                <p style={{ marginBottom: 6 }}>
-                  <strong>{t.layerMoonHouses}:</strong> {TERM_EXPLANATIONS[locale].moonOverlay}
-                </p>
-                <p>
-                  <strong>{t.layerChalit}:</strong> {TERM_EXPLANATIONS[locale].chalitShift}
-                </p>
-              </InfoPopover>
             </div>
 
             {calcState.error && (
@@ -1828,7 +1832,7 @@ export function App() {
           {/* PANCHANGA STRIP */}
           {res && (
             <section
-              className={`panel ${
+              className={`panel panchanga-panel ${
                 mobileSection !== 'charts' && mobileSection !== 'table' ? 'mobile-hide' : ''
               }`}
             >
@@ -1939,7 +1943,7 @@ export function App() {
           {/* TABBED DETAILS: GRAHAS TABLE / VIMSHOTTARI / NOTES */}
           {res && (
             <section
-              className={`panel ${
+              className={`panel tabs-panel ${
                 mobileSection !== 'table' && mobileSection !== 'dasha' ? 'mobile-hide' : ''
               }`}
             >
@@ -2180,7 +2184,7 @@ export function App() {
             mobileSection === 'db' || selectedGraha !== null ? 'mobile-hide' : ''
           }`}
         >
-          <div className="panel" style={{ position: 'sticky', top: 68 }}>
+          <div className="panel inspector-panel">
             {res ? (
               <GrahaInspector
                 chart={res}

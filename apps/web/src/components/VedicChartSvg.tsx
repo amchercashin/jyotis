@@ -681,7 +681,7 @@ export function VedicChartSvg({
         const pad = 8;
         return (
           <svg
-            viewBox="0 0 400 400"
+            viewBox="6 6 388 388"
             width="100%"
             height="100%"
             role="img"
@@ -874,7 +874,7 @@ export function VedicChartSvg({
       })()
     ) : (
       <svg
-        viewBox="0 0 400 400"
+        viewBox="6 6 388 388"
         width="100%"
         height="100%"
         role="img"
