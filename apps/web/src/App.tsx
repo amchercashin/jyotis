@@ -1737,16 +1737,21 @@ export function App() {
                               {renderChartOptions()}
                             </select>
                             {supportsMoonOverlay && (
-                              <button
-                                type="button"
-                                className={`chart-moon-btn ${layers.moonHouses ? 'active' : ''}`}
-                                onClick={() => toggleLayer('moonHouses')}
-                                title={TERM_EXPLANATIONS[locale].moonOverlay}
-                                aria-label={t.layerMoonHouses}
-                                aria-pressed={layers.moonHouses}
-                              >
-                                ☾
-                              </button>
+                              <span className="chart-moon-wrap">
+                                <button
+                                  type="button"
+                                  className={`chart-moon-btn ${layers.moonHouses ? 'active' : ''}`}
+                                  onClick={() => toggleLayer('moonHouses')}
+                                  aria-label={t.layerMoonHouses}
+                                  aria-pressed={layers.moonHouses}
+                                >
+                                  ☾
+                                </button>
+                                <span className="fast-tooltip" role="tooltip">
+                                  <strong>{t.layerMoonHouses}</strong>
+                                  <span>{TERM_EXPLANATIONS[locale].moonOverlay}</span>
+                                </span>
+                              </span>
                             )}
                           </div>
                           <span className="tabular chart-slot-ref">
