@@ -9,6 +9,7 @@ import type { DetectedYoga } from '@jyotish/rules';
 import { ALL_GRAHAS, SHODASHAVARGAS, getVargaSignDignity } from '@jyotish/core';
 import {
   UI_TEXT,
+  formatGrahaName,
   formatGrahaShort,
   formatRashiName,
   type Locale,
@@ -120,7 +121,7 @@ interface VedicChartSvgProps {
   yogaCountBySign?: ReadonlyMap<RashiIndex, number>;
 }
 
-function getAspectOffsets(
+export function getAspectOffsets(
   body: CelestialBody,
   ketuAspects: boolean,
 ): readonly { offset: number; label: string }[] {
@@ -601,6 +602,48 @@ export function VedicChartSvg({
     }
   }
 
+  const formatAspectOrdinalEn = (label: string): string => {
+    const n = parseInt(label, 10);
+    if (n === 1) return '1st house';
+    if (n === 2) return '2nd house';
+    if (n === 3) return '3rd house';
+    return `${label}th house`;
+  };
+
+  const selectedGrahaName = selectedGraha
+    ? formatGrahaName(selectedGraha, locale, terminology)
+    : null;
+
+  const getCellTooltip = (
+    isOwn: boolean,
+    aspectLabel: string | undefined,
+    isMoonSign: boolean,
+    isYogaSign: boolean,
+  ): string | null => {
+    if (isYogaSign && activeYoga) {
+      const yogaTitle = locale === 'ru' ? activeYoga.nameRu : activeYoga.nameEn;
+      return locale === 'ru'
+        ? `Дом участвует в йоге «${yogaTitle}»`
+        : `House involved in ${yogaTitle}`;
+    }
+    if (isOwn && selectedGrahaName) {
+      return locale === 'ru'
+        ? `${selectedGrahaName}: дом выбранной грахи`
+        : `${selectedGrahaName}: selected graha's house`;
+    }
+    if (aspectLabel && selectedGrahaName) {
+      return locale === 'ru'
+        ? `Аспект (${selectedGrahaName}): ${aspectLabel}-й дом от неё · граха-дришти`
+        : `Aspect (${selectedGrahaName}): ${formatAspectOrdinalEn(aspectLabel)} from it · Graha Drishti`;
+    }
+    if (isMoonSign) {
+      return locale === 'ru'
+        ? 'Знак Луны (Чандра-лагна)'
+        : 'Moon sign (Chandra Lagna)';
+    }
+    return null;
+  };
+
   const getItemColor = (item: CellItem, isSelected: boolean) => {
     if (isSelected) return 'var(--accent)';
     if (item.tone === 'benefic') return 'var(--benefic)';
@@ -668,6 +711,20 @@ export function VedicChartSvg({
             ? x - pillW + 3
             : x - pillW / 2;
 
+      const grahaTooltip = item.body
+        ? (() => {
+            const fullName = formatGrahaName(item.body, locale, terminology);
+            if (isSelected) {
+              return locale === 'ru'
+                ? `${fullName} (выбрана) — нажмите ещё раз, чтобы снять подсветку`
+                : `${fullName} (selected) — click again to clear highlight`;
+            }
+            return locale === 'ru'
+              ? `${fullName} — нажмите, чтобы подсветить дом и аспекты (дришти)`
+              : `${fullName} — click to highlight house and aspects (drishti)`;
+          })()
+        : null;
+
       return (
         <g
           key={item.key}
@@ -678,6 +735,7 @@ export function VedicChartSvg({
             onSelectGraha(item.body === selectedGraha ? null : item.body);
           }}
         >
+          {grahaTooltip && <title>{grahaTooltip}</title>}
           {isYogaGraha && (
             <rect
               x={pillX}
@@ -850,9 +908,11 @@ export function VedicChartSvg({
               const isMoonSign = showMoonOverlay && moonHouseNum === 1;
               const items = itemsBySign.get(signIndex) ?? [];
               const houseYogas = showYogaMarkers ? (yogaCountBySign?.get(signIndex) ?? 0) : 0;
+              const cellTooltip = getCellTooltip(isOwn, aspectLabel, isMoonSign, isYogaSign);
 
               return (
                 <g key={signIndex} onClick={(e) => handleCellClick(items, e)}>
+                  {cellTooltip && <title>{cellTooltip}</title>}
                   <rect
                     x={x}
                     y={y}
@@ -1057,9 +1117,11 @@ export function VedicChartSvg({
           const isMoonSign = showMoonOverlay && moonHouseNum === 1;
           const items = itemsBySign.get(signIndex) ?? [];
           const houseYogas = showYogaMarkers ? (yogaCountBySign?.get(signIndex) ?? 0) : 0;
+          const cellTooltip = getCellTooltip(isOwn, aspectLabel, isMoonSign, isYogaSign);
 
           return (
             <g key={h.house} onClick={(e) => handleCellClick(items, e)}>
+              {cellTooltip && <title>{cellTooltip}</title>}
               <polygon
                 points={h.points}
                 fill={

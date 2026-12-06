@@ -2395,6 +2395,260 @@ input[type='time'] {
   font-weight: 700;
 }
 
+.chart-legend-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.chart-legend-btn:hover,
+.chart-legend-btn[aria-expanded='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* First-use contextual chart highlight hint (dismissible forever) */
+.chart-highlight-hint {
+  margin: 0 0 9px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.chart-highlight-hint-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chart-highlight-swatches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.chart-highlight-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.6px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chart-highlight-dismiss {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.chart-highlight-dismiss:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chart-highlight-hint-sub {
+  margin: 5px 0 0;
+  font-size: 11.2px;
+  line-height: 1.38;
+  color: var(--muted);
+}
+
+/* Permanent Chart Legend Popover (ⓘ) */
+.legend-popover-content {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 11.8px;
+  line-height: 1.4;
+}
+
+.legend-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.legend-section-title {
+  font-size: 10.4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--muted);
+}
+
+.legend-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.legend-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 18px;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.legend-swatch.own {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+}
+
+.legend-swatch.drishti {
+  background: var(--drishti-fill);
+  border: 1px solid var(--drishti-stroke);
+  color: var(--drishti-stroke);
+}
+
+.legend-swatch.moon {
+  background: var(--moon-soft);
+  border: 1px solid var(--moon-layer);
+  color: var(--moon-layer);
+}
+
+.legend-swatch.yoga {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-ink);
+  color: var(--warn-ink);
+}
+
+.legend-desc {
+  color: var(--ink-secondary);
+}
+
+.legend-desc strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legend-tones {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.legend-tone-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--ink-secondary);
+}
+
+.legend-tone {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.legend-tone.benefic {
+  color: var(--benefic);
+}
+
+.legend-tone.malefic {
+  color: var(--malefic);
+}
+
+.legend-tone.neutral {
+  color: var(--ink);
+}
+
+.legend-tone.muted {
+  color: var(--muted);
+}
+
+.legend-glyphs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  color: var(--ink-secondary);
+}
+
+.legend-glyphs code {
+  display: inline-block;
+  min-width: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-right: 3px;
+  text-align: center;
+}
+
+.legend-foot {
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Inline aspects (drishti) chips inside Graha Inspector */
+.drishti-inline-list {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.drishti-inline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--drishti-fill);
+  color: var(--ink);
+  font-size: 11.4px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.drishti-inline-arrow {
+  color: var(--drishti-stroke);
+  font-weight: 700;
+}
+
 /* Per-chart compact Yoga count pill (✦ N) & Active Yoga banner */
 .chart-yoga-pill {
   display: inline-flex;
@@ -2999,7 +3253,8 @@ input[type='time'] {
   .chart-slot-ref {
     font-size: 10.4px;
   }
-  .chart-moon-btn {
+  .chart-moon-btn,
+  .chart-legend-btn {
     width: 20px;
     height: 20px;
     font-size: 11px;

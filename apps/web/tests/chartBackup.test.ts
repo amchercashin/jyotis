@@ -102,9 +102,17 @@ describe('uiPrefs', () => {
       drawerPinned: true,
       enDateFormatOverride: 'ymd-dash' as const,
       clockFormatOverrides: { ru: '24h' as const, en: '12h' as const },
+      dismissedHints: { chartHighlight: true },
     };
     saveUiPrefs(custom);
     expect(loadUiPrefs()).toEqual(custom);
+
+    // Legacy prefs JSON without dismissedHints falls back cleanly
+    store.set(
+      'jyotish_ui_prefs_v1',
+      JSON.stringify({ theme: 'graphite', locale: 'ru', drawerPinned: true }),
+    );
+    expect(loadUiPrefs().dismissedHints).toEqual({ chartHighlight: false });
 
     // Legacy separate date/clock format keys migrate smoothly when missing from jyotish_ui_prefs_v1
     store.clear();

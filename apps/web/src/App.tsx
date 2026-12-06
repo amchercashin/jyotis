@@ -122,6 +122,7 @@ const CalcSettingsModal = lazy(loadCalcSettingsModal);
 const PrintSheet = lazy(loadPrintSheet);
 const JyotishpediaModal = lazy(loadJyotishpediaModal);
 
+import { ChartLegendPopover } from './components/ChartLegendPopover.tsx';
 import { ChartYogasPopover } from './components/ChartYogasPopover.tsx';
 import { DateInput, TimeInput } from './components/DateTimeInputs.tsx';
 import { GrahaInspector, type InspectorYogaChip } from './components/GrahaInspector.tsx';
@@ -148,6 +149,7 @@ import {
   loadUiPrefs,
   saveUiPrefs,
   type ClockFormatOverrides,
+  type DismissedHints,
   type Theme,
 } from './services/uiPrefs.ts';
 import {
@@ -370,6 +372,9 @@ export function App() {
   const [clockFormatOverrides, setClockFormatOverrides] = useState<ClockFormatOverrides>(
     initialPrefs.clockFormatOverrides,
   );
+  const [dismissedHints, setDismissedHints] = useState<DismissedHints>(
+    initialPrefs.dismissedHints,
+  );
   const [formResetSeq, setFormResetSeq] = useState(0);
   const [layers, setLayers] = useState<ChartLayers>(initialPrefs.layers);
   const [viewport, setViewport] = useState<{ width: number; height: number }>(() =>
@@ -555,6 +560,7 @@ export function App() {
       desktopLayout,
       enDateFormatOverride,
       clockFormatOverrides,
+      dismissedHints,
     });
   }, [
     theme,
@@ -568,6 +574,7 @@ export function App() {
     desktopLayout,
     enDateFormatOverride,
     clockFormatOverrides,
+    dismissedHints,
   ]);
 
   // Track background DE441 ephemeris upgrade (cold start fast Moshier -> silent 0.001" DE441)
@@ -1973,6 +1980,10 @@ export function App() {
     </div>
   );
 
+  const handleDismissChartHighlightHint = () => {
+    setDismissedHints((prev) => (prev.chartHighlight ? prev : { ...prev, chartHighlight: true }));
+  };
+
   const renderInspectorPanel = () => (
     <div className="panel inspector-panel">
       {res ? (
@@ -1986,6 +1997,8 @@ export function App() {
           onSelectGraha={setSelectedGraha}
           onClose={() => setSelectedGraha(null)}
           grahaYogas={selectedGrahaYogaChips}
+          showChartHighlightHint={!dismissedHints.chartHighlight}
+          onDismissChartHighlightHint={handleDismissChartHighlightHint}
         />
       ) : (
         <p style={{ color: 'var(--muted)', fontSize: 13 }}>
@@ -3289,6 +3302,15 @@ export function App() {
                                 </button>
                               </HoverTooltip>
                             )}
+                            {(isMobileViewport || slotIdx === 0) && (
+                              <ChartLegendPopover
+                                locale={locale}
+                                ketuAspects={res.config.ketuAspects !== false}
+                                retroStyle={retroStyle}
+                                align="left"
+                                triggerClassName="chart-legend-btn"
+                              />
+                            )}
                             {isYogaLens && slotYogas.length > 0 && (
                               <ChartYogasPopover
                                 chartLabel={getChartViewShortTab(viewId, locale)}
@@ -3692,6 +3714,8 @@ export function App() {
                 onSelectGraha={setSelectedGraha}
                 onClose={() => setSelectedGraha(null)}
                 grahaYogas={selectedGrahaYogaChips}
+                showChartHighlightHint={!dismissedHints.chartHighlight}
+                onDismissChartHighlightHint={handleDismissChartHighlightHint}
               />
             </div>
           </div>

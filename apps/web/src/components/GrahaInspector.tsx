@@ -29,7 +29,7 @@ import {
   type TerminologyStyle,
 } from '../i18n/terms.ts';
 import { Term } from './Term.tsx';
-import type { ChartViewId } from './VedicChartSvg.tsx';
+import { getAspectOffsets, type ChartViewId } from './VedicChartSvg.tsx';
 
 export interface InspectorYogaChip {
   readonly id: string;
@@ -49,6 +49,8 @@ interface GrahaInspectorProps {
   onSelectGraha?: (body: CelestialBody | null) => void;
   onClose?: () => void;
   grahaYogas?: readonly InspectorYogaChip[];
+  showChartHighlightHint?: boolean;
+  onDismissChartHighlightHint?: () => void;
 }
 
 const TEMP_FRIEND_HOUSES = new Set([2, 3, 4, 10, 11, 12]);
@@ -63,6 +65,8 @@ export function GrahaInspector({
   onSelectGraha,
   onClose,
   grahaYogas,
+  showChartHighlightHint = false,
+  onDismissChartHighlightHint,
 }: GrahaInspectorProps) {
   const t = UI_TEXT[locale];
   const ru = locale === 'ru';
@@ -352,6 +356,12 @@ export function GrahaInspector({
     ? `Накшатрой ${g.nakshatra.ru} управляет ${nakLordName} — в этой карте стоит в ${nakLordInfo.wholeSignHouse}-м доме (${formatRashiName(nakLordInfo.signIndex, locale, terminology)}).`
     : `${g.nakshatra.en} is ruled by ${nakLordName}, placed in House ${nakLordInfo.wholeSignHouse} (${formatRashiName(nakLordInfo.signIndex, locale, terminology)}).`;
 
+  const ketuAspects = chart.config.ketuAspects !== false;
+  const drishtiTargets = getAspectOffsets(selectedGraha, ketuAspects).map((asp) => ({
+    label: asp.label,
+    house: ((g.wholeSignHouse - 1 + asp.offset) % 12) + 1,
+  }));
+
   const xrayItems = [
     {
       id: 'D-1',
@@ -419,6 +429,39 @@ export function GrahaInspector({
           {formatGrahaReferenceSubtitle(selectedGraha, locale, terminology)}
         </div>
       </div>
+
+      {showChartHighlightHint && (
+        <div className="chart-highlight-hint" role="note">
+          <div className="chart-highlight-hint-top">
+            <div className="chart-highlight-swatches">
+              <span className="chart-highlight-key">
+                <span className="legend-swatch own" aria-hidden="true" />
+                <span>{ru ? 'Дом грахи' : "Graha's house"}</span>
+              </span>
+              <span className="chart-highlight-key">
+                <span className="legend-swatch drishti tabular" aria-hidden="true">
+                  7↗
+                </span>
+                <span>{ru ? 'Аспекты (дришти)' : 'Aspects (drishti)'}</span>
+              </span>
+            </div>
+            {onDismissChartHighlightHint && (
+              <button
+                type="button"
+                className="chart-highlight-dismiss"
+                onClick={onDismissChartHighlightHint}
+              >
+                {ru ? 'Понятно' : 'Got it'}
+              </button>
+            )}
+          </div>
+          <p className="chart-highlight-hint-sub">
+            {ru
+              ? 'Подсветка работает сразу на всех картах. Повторный клик снимает выбор; полная легенда — в ⓘ.'
+              : 'Synced across all visible charts. Click again to clear; full legend lives under ⓘ.'}
+          </p>
+        </div>
+      )}
 
       {/* Uniform clickable status pills (Portal-powered, zero clipping!) */}
       <div style={{ marginBottom: 8, display: 'flex', flexWrap: 'wrap', gap: 4 }}>
@@ -664,6 +707,26 @@ export function GrahaInspector({
             <span>{ruledHouses.join(', ')}</span>
           </div>
         )}
+
+        <div className="inspector-kv-row">
+          <span style={{ color: 'var(--muted)' }}>
+            <Term id="concept.drishti">{ru ? 'Аспекты (дришти)' : 'Aspects (Drishti)'}</Term>
+          </span>
+          <span className="drishti-inline-list">
+            {drishtiTargets.length > 0 ? (
+              drishtiTargets.map((item) => (
+                <span key={item.label} className="drishti-inline-chip">
+                  {ru ? `${item.house}${houseUnit}` : `${houseUnit}${item.house}`}{' '}
+                  <span className="drishti-inline-arrow">{item.label}↗</span>
+                </span>
+              ))
+            ) : (
+              <span style={{ color: 'var(--muted)' }}>
+                {ru ? 'Откл. в настройках' : 'Disabled in settings'}
+              </span>
+            )}
+          </span>
+        </div>
 
         <div className="inspector-kv-row">
           <span style={{ color: 'var(--muted)' }}>

@@ -7,6 +7,11 @@ export type Theme = 'paper' | 'graphite';
 
 export type ClockFormatOverrides = Partial<Record<Locale, ClockFormat>>;
 
+export interface DismissedHints {
+  /** Контекстная мини-легенда подсветки домов при первом клике по грахе */
+  chartHighlight: boolean;
+}
+
 export interface UiPrefs {
   theme: Theme;
   locale: Locale;
@@ -19,6 +24,7 @@ export interface UiPrefs {
   desktopLayout: DesktopLayoutPreference;
   enDateFormatOverride: DateFormatId | null;
   clockFormatOverrides: ClockFormatOverrides;
+  dismissedHints: DismissedHints;
 }
 
 const UI_PREFS_KEY = 'jyotish_ui_prefs_v1';
@@ -46,6 +52,9 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
   desktopLayout: 'studio',
   enDateFormatOverride: null,
   clockFormatOverrides: {},
+  dismissedHints: {
+    chartHighlight: false,
+  },
 };
 
 function sanitizeEnDateFormat(raw: unknown): DateFormatId | null {
@@ -137,6 +146,14 @@ export function loadUiPrefs(): UiPrefs {
       }
     }
 
+    const rawHints = obj?.dismissedHints;
+    const dismissedHints: DismissedHints = {
+      chartHighlight:
+        typeof rawHints?.chartHighlight === 'boolean'
+          ? rawHints.chartHighlight
+          : DEFAULT_UI_PREFS.dismissedHints.chartHighlight,
+    };
+
     return {
       theme,
       locale,
@@ -149,6 +166,7 @@ export function loadUiPrefs(): UiPrefs {
       desktopLayout,
       enDateFormatOverride,
       clockFormatOverrides,
+      dismissedHints,
     };
   } catch {
     return DEFAULT_UI_PREFS;
