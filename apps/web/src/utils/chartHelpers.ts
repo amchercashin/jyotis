@@ -15,6 +15,7 @@ import {
   type ChartViewId,
 } from '../components/VedicChartSvg.tsx';
 import {
+  UI_TEXT,
   formatRashiName,
   type Locale,
   type TerminologyStyle,
@@ -230,4 +231,25 @@ export function formatSlotRefCaption(
     return `${signStr} ${formatDms(chartRes.grahas.Sun.degreeInSign)}`;
   }
   return `${meta.refLabel}: ${signStr}`;
+}
+
+/**
+ * Builds a clean, privacy-safe document title used by browsers as the default PDF filename
+ * during print / Save as PDF.
+ */
+export function buildPrintDocumentTitle(
+  title: string,
+  birthDate: string,
+  anonymize: boolean,
+  locale: Locale,
+): string {
+  const safeBase = (anonymize ? UI_TEXT[locale].nativeAnon : title)
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const label = safeBase || UI_TEXT[locale].native;
+  const datePart = birthDate.trim();
+  return datePart
+    ? `${label} (${datePart}) — ${UI_TEXT[locale].appTitle}`
+    : `${label} — ${UI_TEXT[locale].appTitle}`;
 }

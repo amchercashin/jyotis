@@ -1,10 +1,20 @@
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import {
   ALL_GRAHAS,
+  RASHIS,
+  assessChartSensitivity,
+  expandVimshottariSubPeriods,
   findActiveVimshottariChainFromSummary,
   formatDms,
+  formatMinutesCompact,
+  type CalendarSystem,
+  type DashaPeriod,
   type FullChartResult,
+  type RashiIndex,
+  type TzUncertaintyContext,
 } from '@jyotish/core';
+import { formatSourceRef } from '@jyotish/knowledge/sources';
+import type { ChartYogaReport, DetectedYoga, YogaCategory, YogaLens } from '@jyotish/rules';
 import {
   UI_TEXT,
   formatAyanamshaName,
@@ -18,25 +28,29 @@ import {
   type RetrogradeStyle,
   type TerminologyStyle,
 } from '../i18n/terms.ts';
+import { formatSlotRefCaption, type ChartSlotsTuple } from '../utils/chartHelpers.ts';
+import {
+  planPrintContinuationPages,
+  resolvePrintExtraVarga,
+  type PrintBlock,
+} from '../utils/printLayout.ts';
 import {
   VedicChartSvg,
-  getChartViewLagnaSign,
   getChartViewMeta,
   type ChartLayers,
   type ChartStyle,
-  type ChartViewId,
 } from './VedicChartSvg.tsx';
 
-interface PrintSheetProps {
+export interface PrintSheetProps {
   chart: FullChartResult;
   title: string;
   birthDate: string;
   birthTime: string;
+  calendar?: CalendarSystem;
   offsetStr: string;
   placeStr: string;
   anonymize: boolean;
-  leftVarga: ChartViewId;
-  rightVarga: ChartViewId;
+  chartSlots: ChartSlotsTuple;
   chartStyle: ChartStyle;
   retroStyle: RetrogradeStyle;
   layers: ChartLayers;
@@ -45,25 +59,63 @@ interface PrintSheetProps {
   nowJdUt: number;
   sunriseStr: string;
   sunsetStr: string;
+  yogaReport?: ChartYogaReport | null;
+  yogaCountByLensSign?: Record<YogaLens, ReadonlyMap<RashiIndex, number>>;
+  notes?: string;
+  timeCorridorMin?: number;
+  tzUncertainty?: TzUncertaintyContext | undefined;
+  showChalitCusps?: boolean;
 }
 
 const NOOP_SELECT_GRAHA = () => {};
 
+const CATEGORY_LABEL: Record<YogaCategory, { readonly ru: string; readonly en: string }> = {
+  mahapurusha: { ru: 'Махапуруша', en: 'Mahapurusha' },
+  raja: { ru: 'Раджа', en: 'Raja' },
+  dhana: { ru: 'Дхана', en: 'Dhana' },
+  chandra: { ru: 'Лунная ☾', en: 'Lunar ☾' },
+  parivartana: { ru: 'Обмен ⇄', en: 'Exchange ⇄' },
+  bhanga: { ru: 'Отмена', en: 'Bhanga' },
+  sambandha: { ru: 'Связь', en: 'Link' },
+  dosha: { ru: 'Вызов', en: 'Dosha' },
+  varga_feature: { ru: 'D-9', en: 'D-9' },
+};
+
+const LENS_SHORT: Record<YogaLens, { readonly ru: string; readonly en: string }> = {
+  D1: { ru: 'D-1', en: 'D-1' },
+  CHANDRA: { ru: '☾', en: '☾' },
+  D9: { ru: 'D-9', en: 'D-9' },
+};
+
+function formatDashaDurationYears(period: DashaPeriod, daysPerYear: number, locale: Locale): string {
+  const years = Math.max(0, period.durationDays / (daysPerYear || 365.2425));
+  const rounded = years >= 10 ? years.toFixed(0) : years.toFixed(1).replace(/\.0$/, '');
+  return `${rounded}${locale === 'ru' ? 'г' : 'y'}`;
+}
+
+function formatCompactDeg(degInSign: number): string {
+  const d = Math.floor(degInSign);
+  const m = Math.floor((degInSign - d) * 60);
+  return `${String(d).padStart(2, '0')}°${String(m).padStart(2, '0')}'`;
+}
+
 /**
- * Выделенный A4-лист для печати / сохранения в PDF.
- * Всегда смонтирован в DOM с классом .print-only, поэтому печатается одинаково чётко
- * из светлой и тёмной темы (Graphite), с любой вкладки и с телефона.
+ * Выделенный многостраничный A4-комплект для печати / сохранения в PDF.
+ * - Лист 1 (фиксированная геометрия): шапка паспорта + все 4 карты (2×2) + Панчанга + таблица грах + микро-легенда.
+ * - Лист 2+ (детерминированная упаковка в целое число листов): Вимшоттари (Махадаши + активные Антардаши),
+ *   функциональная природа + устойчивость ко времени, куспиды Шрипати (при сдвигах), классические йоги и заметки.
+ * Всегда смонтирован с классом .print-only, поэтому печатается чётко из светлой и тёмной темы, с любой вкладки и с телефона.
  */
 export const PrintSheet = memo(function PrintSheet({
   chart,
   title,
   birthDate,
   birthTime,
+  calendar = 'auto',
   offsetStr,
   placeStr,
   anonymize,
-  leftVarga,
-  rightVarga,
+  chartSlots,
   chartStyle,
   retroStyle,
   layers,
@@ -72,207 +124,829 @@ export const PrintSheet = memo(function PrintSheet({
   nowJdUt,
   sunriseStr,
   sunsetStr,
+  yogaReport = null,
+  yogaCountByLensSign,
+  notes = '',
+  timeCorridorMin = 5,
+  tzUncertainty,
+  showChalitCusps = false,
 }: PrintSheetProps) {
   const t = UI_TEXT[locale];
-  const activeChain = findActiveVimshottariChainFromSummary(
-    chart.vimshottari,
-    chart.jdUt,
-    nowJdUt,
-    3,
+  const ru = locale === 'ru';
+
+  const mahadashas = chart.vimshottari?.mahadashas ?? [];
+  const activeChain = useMemo(
+    () =>
+      mahadashas.length > 0
+        ? findActiveVimshottariChainFromSummary(chart.vimshottari, chart.jdUt, nowJdUt, 3)
+        : [],
+    [chart.vimshottari, chart.jdUt, nowJdUt, mahadashas.length],
   );
 
-  const leftLagnaSign = getChartViewLagnaSign(chart, leftVarga);
-  const rightLagnaSign = getChartViewLagnaSign(chart, rightVarga);
-  const leftMeta = getChartViewMeta(leftVarga, locale);
-  const rightMeta = getChartViewMeta(rightVarga, locale);
-  const formatChartRefDeg = (varga: ChartViewId): string => {
-    if (varga === 'D1' || varga === 'CHALIT') return ` ${formatDms(chart.lagna.degreeInSign)}`;
-    if (varga === 'CHANDRA') return ` ${formatDms(chart.grahas.Moon.degreeInSign)}`;
-    if (varga === 'SURYA') return ` ${formatDms(chart.grahas.Sun.degreeInSign)}`;
-    return '';
+  const activeMahadasha = activeChain[0] ?? null;
+  const activeAntardasha = activeChain[1] ?? null;
+
+  const activeAntardashas = useMemo(
+    () =>
+      activeMahadasha
+        ? expandVimshottariSubPeriods(
+            activeMahadasha,
+            chart.jdUt,
+            chart.vimshottari.utcOffsetMinutes,
+          )
+        : [],
+    [activeMahadasha, chart.jdUt, chart.vimshottari?.utcOffsetMinutes],
+  );
+
+  const hasChalitData =
+    !chart.chalit.hasDegenerateHouses && chart.chalit.houses.length === 12;
+  const includeChalitCusps =
+    hasChalitData && (showChalitCusps || chartSlots.includes('CHALIT'));
+
+  const extraVarga = useMemo(() => resolvePrintExtraVarga(chartSlots), [chartSlots]);
+  const extraVargaLabel = extraVarga.replace(/^D/, 'D-');
+
+  const hasSensitivity = Boolean(chart.sensitivity?.d1Lagna);
+  const sensitivityAssessment = useMemo(
+    () =>
+      hasSensitivity
+        ? assessChartSensitivity(chart.sensitivity, timeCorridorMin, tzUncertainty)
+        : null,
+    [hasSensitivity, chart.sensitivity, timeCorridorMin, tzUncertainty],
+  );
+
+  const continuationPages = useMemo(
+    () =>
+      planPrintContinuationPages({
+        hasActiveAntardashas: activeAntardashas.length > 0,
+        includeChalitCusps,
+        yogaReport,
+        notes,
+        anonymize,
+        locale,
+      }),
+    [activeAntardashas.length, includeChalitCusps, yogaReport, notes, anonymize, locale],
+  );
+
+  const totalPages = 1 + continuationPages.length;
+
+  const balYears = chart.vimshottari ? Math.floor(chart.vimshottari.balanceYears) : 0;
+  const balMonths = chart.vimshottari
+    ? Math.floor((chart.vimshottari.balanceYears - balYears) * 12)
+    : 0;
+
+  const lagnaLord = RASHIS[chart.lagna.signIndex]!.lord;
+  const fn = chart.functionalNature;
+
+  const calendarBadge =
+    calendar === 'julian' ? (ru ? ' · юлиан.' : ' · Julian') : '';
+
+  const retroLegendToken =
+    retroStyle === 'rx' ? '℞' : retroStyle === 'index_r' ? 'ᴿ' : '(R)';
+
+  const legendItems = [
+    ru ? '↑ экз.' : '↑ exalt',
+    ru ? '↓ пад.' : '↓ debil',
+    ru ? '▫ варготтама' : '▫ vargottama',
+    ru ? '^ сожж.' : '^ combust',
+    ru ? 'S стац.' : 'S stat.',
+    ru ? '* сдвиг Чалит' : '* Chalit shift',
+    `${retroLegendToken} ${ru ? 'ретро' : 'retro'}`,
+  ];
+  if (layers.moonHouses) {
+    legendItems.push(ru ? '☾ от Луны' : '☾ from Moon');
+  }
+  if (layers.upagrahas) {
+    legendItems.push(ru ? 'Gk/Md упаграхи' : 'Gk/Md upagrahas');
+  }
+  if (layers.yogaMarkers) {
+    legendItems.push(ru ? '✦ йога' : '✦ yoga');
+  }
+
+  const pageLabel = (n: number) =>
+    `${ru ? 'Стр.' : 'Page'} ${n} / ${totalPages}`;
+
+  const renderYogaCard = (yoga: DetectedYoga) => {
+    const name = ru ? yoga.nameRu : yoga.nameEn;
+    const explanation = ru ? yoga.explanationRu : yoga.explanationEn;
+    const sourceText = yoga.sources.map((s) => formatSourceRef(s, locale)).join(' · ');
+    return (
+      <article key={yoga.id} className="print-yoga-card">
+        <div className="print-yoga-head">
+          <div className="print-yoga-name-wrap">
+            <strong className="print-yoga-name">{name}</strong>
+            <span className="print-yoga-lens">{LENS_SHORT[yoga.lens][locale]}</span>
+          </div>
+          <div className="print-yoga-tags">
+            <span className="print-tag">{CATEGORY_LABEL[yoga.category][locale]}</span>
+            {yoga.strength === 'modified' && (
+              <span className="print-tag">{ru ? 'с огов.' : 'mod.'}</span>
+            )}
+            {yoga.strength === 'cancelled' && (
+              <span className="print-tag">{ru ? 'отмен.' : 'canc.'}</span>
+            )}
+          </div>
+        </div>
+        <div className="print-yoga-formula">{explanation}</div>
+        {(yoga.modifiers.length > 0 || sourceText) && (
+          <div className="print-yoga-foot">
+            {yoga.modifiers.length > 0 && (
+              <span>
+                {yoga.modifiers
+                  .map(
+                    (m) =>
+                      `${m.impact === 'boost' ? '↑ ' : m.impact === 'cancel' ? '✓ ' : '↓ '}${ru ? m.labelRu : m.labelEn}`,
+                  )
+                  .join(' · ')}
+              </span>
+            )}
+            {sourceText && <span className="print-yoga-src">{sourceText}</span>}
+          </div>
+        )}
+      </article>
+    );
+  };
+
+  const renderBlock = (block: PrintBlock, key: string) => {
+    switch (block.kind) {
+      case 'dasha': {
+        const yearRule =
+          chart.vimshottari?.yearLength === 'solar_360_deg'
+            ? ru
+              ? '360° солн.'
+              : '360° solar'
+            : `${chart.vimshottari?.daysPerYear ?? 365.2425} ${ru ? 'дн.' : 'd'}`;
+
+        const renderMahaTable = (items: readonly DashaPeriod[], heading: string) => (
+          <div className="print-subbox">
+            <div className="print-subbox-title">{heading}</div>
+            <table className="print-mini-table">
+              <thead>
+                <tr>
+                  <th>{ru ? 'Граха' : 'Lord'}</th>
+                  <th>{ru ? 'Период' : 'Period'}</th>
+                  <th style={{ textAlign: 'right' }}>{ru ? 'Срок' : 'Span'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((md) => {
+                  const isActive =
+                    activeMahadasha !== null &&
+                    md.lord === activeMahadasha.lord &&
+                    md.rawStartJd === activeMahadasha.rawStartJd;
+                  return (
+                    <tr
+                      key={`${md.lord}-${md.rawStartJd}`}
+                      className={isActive ? 'is-active' : undefined}
+                    >
+                      <td>
+                        {isActive ? '● ' : ''}
+                        <strong>{formatGrahaName(md.lord, locale, terminology)}</strong>
+                      </td>
+                      <td>
+                        {md.startDate} — {md.endDate}
+                      </td>
+                      <td style={{ textAlign: 'right' }}>
+                        {formatDashaDurationYears(
+                          md,
+                          chart.vimshottari.daysPerYear,
+                          locale,
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        );
+
+        return (
+          <section key={key} className="print-section print-dasha-section">
+            <div className="print-section-head">
+              <div className="print-section-title-group">
+                <strong className="print-section-title">
+                  {activeAntardashas.length > 0
+                    ? ru
+                      ? 'Вимшоттари-даша'
+                      : 'Vimshottari Dasha'
+                    : t.printDashaHeading}
+                </strong>
+                {chart.vimshottari?.birthLord && (
+                  <span className="print-section-meta">
+                    {ru ? 'Баланс:' : 'Balance:'}{' '}
+                    {formatGrahaName(chart.vimshottari.birthLord, locale, terminology)}{' '}
+                    {balYears}
+                    {ru ? 'г ' : 'y '}
+                    {balMonths}
+                    {ru ? 'м' : 'm'} · {yearRule}
+                  </span>
+                )}
+              </div>
+              {activeChain.length > 0 && (
+                <span className="print-active-dasha">
+                  <strong>{ru ? 'Сейчас:' : 'Now:'}</strong>{' '}
+                  {activeChain
+                    .map((p) => formatGrahaName(p.lord, locale, terminology))
+                    .join(' → ')}{' '}
+                  ({activeChain[activeChain.length - 1]!.startDate} —{' '}
+                  {activeChain[activeChain.length - 1]!.endDate})
+                </span>
+              )}
+            </div>
+
+            {activeAntardashas.length > 0 && activeMahadasha ? (
+              <div className="print-dasha-split">
+                {renderMahaTable(
+                  mahadashas,
+                  ru ? 'Махадаши (120-летний цикл)' : 'Mahadashas (120-Year Cycle)',
+                )}
+                <div className="print-subbox">
+                  <div className="print-subbox-title">
+                    {ru ? 'Антардаши · Махадаша ' : 'Antardashas · '}
+                    {formatGrahaName(activeMahadasha.lord, locale, terminology)}
+                    {!ru ? ' MD' : ''}
+                  </div>
+                  <table className="print-mini-table">
+                    <thead>
+                      <tr>
+                        <th>{ru ? 'Подпериод' : 'Sub-period'}</th>
+                        <th>{ru ? 'Период' : 'Period'}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {activeAntardashas.map((ad) => {
+                        const isActive =
+                          activeAntardasha !== null &&
+                          ad.lord === activeAntardasha.lord &&
+                          ad.rawStartJd === activeAntardasha.rawStartJd;
+                        return (
+                          <tr
+                            key={`${ad.lord}-${ad.rawStartJd}`}
+                            className={isActive ? 'is-active' : undefined}
+                          >
+                            <td>
+                              {isActive ? '● ' : ''}
+                              <strong>
+                                {formatGrahaName(activeMahadasha.lord, locale, terminology)} /{' '}
+                                {formatGrahaName(ad.lord, locale, terminology)}
+                              </strong>
+                            </td>
+                            <td>
+                              {ad.startDate} — {ad.endDate}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : (
+              <div className="print-dasha-split">
+                {renderMahaTable(
+                  mahadashas.slice(0, 5),
+                  ru ? 'Махадаши (1–5)' : 'Mahadashas (1–5)',
+                )}
+                {renderMahaTable(
+                  mahadashas.slice(5),
+                  ru ? 'Махадаши (6–10)' : 'Mahadashas (6–10)',
+                )}
+              </div>
+            )}
+          </section>
+        );
+      }
+
+      case 'structure': {
+        const shiftedSummary = chart.chalit.hasDegenerateHouses
+          ? ru
+            ? 'вырождены (высокая широта)'
+            : 'degenerate (high latitude)'
+          : chart.chalit.shiftedGrahas.length > 0
+            ? chart.chalit.shiftedGrahas
+                .map(
+                  (b) =>
+                    `${formatGrahaName(b, locale, terminology)} ${chart.grahas[b].wholeSignHouse}→${chart.chalit.grahaChalitHouse[b]}`,
+                )
+                .join(', ')
+            : ru
+              ? 'все грахи совпадают с D-1'
+              : 'all grahas match D-1';
+
+        const formatNearest = (mins: number | null, fallbackMax: number) =>
+          mins === null
+            ? `>${formatMinutesCompact(fallbackMax, locale)}`
+            : `±${formatMinutesCompact(mins, locale)}`;
+
+        return (
+          <section key={key} className="print-section print-struct-strip">
+            <div className="print-subbox">
+              <div className="print-subbox-title">
+                {ru ? 'Функциональная природа (от Лагны)' : 'Functional Nature (from Lagna)'}
+              </div>
+              <div className="print-kv-list">
+                <div>
+                  <span className="print-k">{ru ? 'Лагнеш:' : 'Lagnesha:'}</span>{' '}
+                  {formatGrahaName(lagnaLord, locale, terminology)} ·{' '}
+                  <span className="print-k">{t.badgeYogakaraka}:</span>{' '}
+                  {fn.yogakarakas.length > 0
+                    ? fn.yogakarakas.map((g) => formatGrahaName(g, locale, terminology)).join(', ')
+                    : '—'}
+                </div>
+                <div>
+                  <span className="print-k">
+                    {t.badgeBadhakesha} ({fn.badhakaHouse}
+                    {ru ? 'д' : 'H'}):
+                  </span>{' '}
+                  {formatGrahaName(fn.badhakesha, locale, terminology)} ·{' '}
+                  <span className="print-k">{ru ? 'Мараки:' : 'Marakas:'}</span>{' '}
+                  {fn.marakas.map((g) => formatGrahaName(g, locale, terminology)).join(', ')}
+                </div>
+                <div>
+                  <span className="print-k">{ru ? 'Сдвиги Чалит:' : 'Chalit shifts:'}</span>{' '}
+                  {shiftedSummary}
+                </div>
+              </div>
+            </div>
+
+            <div className="print-subbox">
+              <div className="print-subbox-title">
+                <span>
+                  {ru
+                    ? `Устойчивость (±${timeCorridorMin} мин)`
+                    : `Stability (±${timeCorridorMin} min)`}
+                </span>
+                {sensitivityAssessment && (
+                  <span className="print-sens-badge">
+                    {sensitivityAssessment.riskLevel === 'low'
+                      ? '✓ '
+                      : sensitivityAssessment.riskLevel === 'medium'
+                        ? '~ '
+                        : '! '}
+                    {ru ? sensitivityAssessment.badgeRu : sensitivityAssessment.badgeEn}
+                  </span>
+                )}
+              </div>
+              {sensitivityAssessment ? (
+                <div className="print-kv-list">
+                  <div>
+                    <span className="print-k">D-1:</span>{' '}
+                    {formatNearest(
+                      chart.sensitivity.d1Lagna.nearestMinutes,
+                      chart.sensitivity.d1Lagna.maxSearchMin,
+                    )}{' '}
+                    · <span className="print-k">D-9:</span>{' '}
+                    {formatNearest(
+                      chart.sensitivity.d9Lagna.nearestMinutes,
+                      chart.sensitivity.d9Lagna.maxSearchMin,
+                    )}{' '}
+                    · <span className="print-k">D-10:</span>{' '}
+                    {formatNearest(
+                      chart.sensitivity.d10Lagna.nearestMinutes,
+                      chart.sensitivity.d10Lagna.maxSearchMin,
+                    )}
+                  </div>
+                  <div>
+                    <span className="print-k">{ru ? 'Сдвиг Даши:' : 'Dasha drift:'}</span> ±
+                    {sensitivityAssessment.dashaDriftDays.toFixed(1)} {ru ? 'дн.' : 'd'}
+                    {sensitivityAssessment.tzImpact && (
+                      <>
+                        {' '}
+                        · <span className="print-k">{ru ? 'Пояс:' : 'TZ:'}</span>{' '}
+                        {ru
+                          ? sensitivityAssessment.tzImpact.labelRu
+                          : sensitivityAssessment.tzImpact.labelEn}
+                      </>
+                    )}
+                  </div>
+                  <div className="print-muted-line">
+                    {ru ? sensitivityAssessment.summaryRu : sensitivityAssessment.summaryEn}
+                  </div>
+                </div>
+              ) : (
+                <div className="print-muted-line">—</div>
+              )}
+            </div>
+          </section>
+        );
+      }
+
+      case 'chalitCusps': {
+        const renderCuspsHalf = (houses: typeof chart.chalit.houses) => (
+          <table className="print-mini-table">
+            <thead>
+              <tr>
+                <th>{ru ? 'Дом' : 'H'}</th>
+                <th>{ru ? 'Сандхи (нач.)' : 'Sandhi (start)'}</th>
+                <th>{ru ? 'Мадхья (центр)' : 'Madhya (mid)'}</th>
+                <th style={{ textAlign: 'right' }}>{ru ? 'Шир.' : 'Span'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {houses.map((h) => {
+                const sStart = (Math.floor(h.sandhiStart / 30) % 12) as RashiIndex;
+                return (
+                  <tr key={h.house}>
+                    <td>
+                      <strong>{h.house}</strong>
+                    </td>
+                    <td>
+                      {formatRashiName(sStart, locale, terminology)}{' '}
+                      {formatCompactDeg(h.sandhiStart % 30)}
+                    </td>
+                    <td>
+                      {formatRashiName(h.madhyaSign, locale, terminology)}{' '}
+                      {formatCompactDeg(h.bhavaMadhya % 30)}
+                    </td>
+                    <td style={{ textAlign: 'right' }}>{h.spanDeg.toFixed(1)}°</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        );
+
+        return (
+          <section key={key} className="print-section print-chalit-block">
+            <div className="print-section-head">
+              <strong className="print-section-title">
+                {ru ? 'Куспиды Бхава-чалит (Шрипати)' : 'Sripati Bhava Chalit Cusps'}
+              </strong>
+              <span className="print-section-meta">
+                {ru
+                  ? 'Границы домов для проверки сдвигов (*)'
+                  : 'House boundaries verifying Chalit shifts (*)'}
+              </span>
+            </div>
+            <div className="print-dasha-split">
+              <div className="print-subbox">{renderCuspsHalf(chart.chalit.houses.slice(0, 6))}</div>
+              <div className="print-subbox">{renderCuspsHalf(chart.chalit.houses.slice(6, 12))}</div>
+            </div>
+          </section>
+        );
+      }
+
+      case 'yogas': {
+        const headingText = block.continued
+          ? ru
+            ? `Классические йоги (продолжение)`
+            : `Classical Yogas (cont.)`
+          : ru
+            ? `Классические йоги (${block.totalMajorCount})`
+            : `Classical Yogas (${block.totalMajorCount})`;
+
+        return (
+          <section key={key} className="print-section print-yogas-section">
+            <div className="print-section-head">
+              <strong className="print-section-title">✦ {headingText}</strong>
+              {!block.continued && !block.emptyNotice && (
+                <span className="print-section-meta">
+                  {ru ? 'D-1 · Чандра (☾) · Навамша D-9' : 'D-1 · Chandra (☾) · Navamsha D-9'}
+                </span>
+              )}
+            </div>
+            {block.emptyNotice ? (
+              <div className="print-muted-box">
+                {ru
+                  ? 'Классические йоги из базового корпуса не обнаружены.'
+                  : 'No classical yogas from the core corpus were detected.'}
+              </div>
+            ) : (
+              <div className={`print-yogas-rows ${block.dense ? 'is-dense' : ''}`}>
+                {block.rows.map((row, rowIdx) => (
+                  <div
+                    key={`${row[0].id}-${rowIdx}`}
+                    className={`print-yoga-row ${row.length === 1 ? 'is-single' : ''}`}
+                  >
+                    {renderYogaCard(row[0])}
+                    {row[1] && renderYogaCard(row[1])}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        );
+      }
+
+      case 'sambandha': {
+        return (
+          <section key={key} className="print-section print-sambandha-box">
+            <div className="print-subbox-title" style={{ marginBottom: '2pt' }}>
+              {ru
+                ? `Связи планет · Самбандха (${block.items.length})`
+                : `Planetary Links · Sambandha (${block.items.length})`}
+            </div>
+            <div className="print-sambandha-list">
+              {block.items.map((item) => {
+                const name = ru ? item.nameRu : item.nameEn;
+                const houses =
+                  item.houses.length > 0
+                    ? ` (${item.houses.map((h) => (ru ? `${h}д` : `H${h}`)).join('/')})`
+                    : '';
+                return (
+                  <span key={item.id} className="print-sambandha-item">
+                    {name}
+                    {houses}
+                  </span>
+                );
+              })}
+            </div>
+          </section>
+        );
+      }
+
+      case 'notes': {
+        return (
+          <section key={key} className="print-section print-notes-section">
+            <div className="print-section-head">
+              <strong className="print-section-title">
+                {block.continued
+                  ? ru
+                    ? 'Заметки консультации (продолжение)'
+                    : 'Consultation Notes (cont.)'
+                  : ru
+                    ? 'Заметки консультации'
+                    : 'Consultation Notes'}
+              </strong>
+            </div>
+            <div className="print-notes-box">
+              {block.paragraphs.map((para, pIdx) => (
+                <p key={pIdx} className="print-notes-para">
+                  {para}
+                </p>
+              ))}
+            </div>
+          </section>
+        );
+      }
+
+      case 'blankNotes': {
+        return (
+          <section key={key} className="print-section print-blank-notes">
+            <div className="print-section-head">
+              <strong className="print-section-title">
+                {ru ? 'Заметки консультации' : 'Consultation Notes'}
+              </strong>
+            </div>
+            <div className="print-ruled-lines" aria-hidden="true">
+              {Array.from({ length: block.lineCount }, (_, idx) => (
+                <div key={idx} className="print-ruled-line" />
+              ))}
+            </div>
+          </section>
+        );
+      }
+    }
   };
 
   return (
     <div className="print-only print-sheet tabular">
-      {/* Header */}
-      <div className="print-header">
-        <div>
-          <strong style={{ fontSize: '13.5pt' }}>{title}</strong>
-          <div style={{ fontSize: '8.5pt', color: '#444', marginTop: '2pt' }}>
-            {t.ayanamsha}: {formatAyanamshaName(chart.config.ayanamsha)} ({formatDms(chart.ayanamshaDeg)}) ·{' '}
-            {chart.config.nodeType === 'true' ? t.nodesTrue : t.nodesMean} · {t.lagna}:{' '}
-            {formatRashiName(chart.lagna.signIndex, locale, terminology)}{' '}
-            {formatDms(chart.lagna.degreeInSign)}
+      {/* ==================== PAGE 1: NATAL FOLIO (FIXED 1-PAGE A4 GEOMETRY) ==================== */}
+      <section className="print-page print-page-charts" data-print-page="1">
+        {/* Header */}
+        <header className="print-header">
+          <div className="print-header-left">
+            <div className="print-title">{title}</div>
+            <div className="print-meta-line">
+              {t.ayanamsha}: {formatAyanamshaName(chart.config.ayanamsha)} (
+              {formatDms(chart.ayanamshaDeg)}) ·{' '}
+              {chart.config.nodeType === 'true' ? t.nodesTrue : t.nodesMean} · {t.lagna}:{' '}
+              <strong>
+                {formatRashiName(chart.lagna.signIndex, locale, terminology)}{' '}
+                {formatDms(chart.lagna.degreeInSign)}
+              </strong>{' '}
+              ({chart.lagna.nakshatra[locale]}, {chart.lagna.pada})
+              {chart.ephemerisSource === 'moshier' && (
+                <span> · {ru ? 'Moshier' : 'Moshier'}</span>
+              )}
+            </div>
           </div>
-        </div>
-        <div style={{ textAlign: 'right', fontSize: '9pt', color: '#333' }}>
-          <div>
-            {birthDate} {birthTime} ({offsetStr})
+          <div className="print-header-right">
+            <div className="print-birth-line">
+              {birthDate} {birthTime} ({offsetStr})
+              {calendarBadge}
+            </div>
+            {!anonymize && placeStr && <div className="print-place-line">{placeStr}</div>}
           </div>
-          {!anonymize && <div style={{ color: '#555' }}>{placeStr}</div>}
-        </div>
-      </div>
+        </header>
 
-      {/* Two charts side-by-side */}
-      <div className="print-charts-grid">
-        <div className="print-chart-box">
-          <div className="print-chart-caption">
-            <strong>{leftMeta.id} · {locale === 'ru' ? leftMeta.ru : leftMeta.en}</strong>
-            <span>
-              {leftMeta.refLabel}: {formatRashiName(leftLagnaSign, locale, terminology)}
-              {formatChartRefDeg(leftVarga)}
-            </span>
-          </div>
-          <div className="print-svg-frame">
-            <VedicChartSvg
-              chart={chart}
-              varga={leftVarga}
-              style={chartStyle}
-              retroStyle={retroStyle}
-              layers={layers}
-              locale={locale}
-              terminology={terminology}
-              selectedGraha={null}
-              onSelectGraha={NOOP_SELECT_GRAHA}
-            />
-          </div>
-        </div>
+        {/* All 4 Charts in 2×2 Grid */}
+        <div className="print-charts-grid">
+          {([0, 1, 2, 3] as const).map((slotIdx) => {
+            const viewId = chartSlots[slotIdx];
+            const meta = getChartViewMeta(viewId, locale);
+            const isYogaLens = viewId === 'D1' || viewId === 'CHANDRA' || viewId === 'D9';
+            const yogaCounts =
+              layers.yogaMarkers && isYogaLens && yogaCountByLensSign
+                ? yogaCountByLensSign[viewId]
+                : undefined;
 
-        <div className="print-chart-box">
-          <div className="print-chart-caption">
-            <strong>{rightMeta.id} · {locale === 'ru' ? rightMeta.ru : rightMeta.en}</strong>
-            <span>
-              {rightMeta.refLabel}: {formatRashiName(rightLagnaSign, locale, terminology)}
-              {formatChartRefDeg(rightVarga)}
-            </span>
-          </div>
-          <div className="print-svg-frame">
-            <VedicChartSvg
-              chart={chart}
-              varga={rightVarga}
-              style={chartStyle}
-              retroStyle={retroStyle}
-              layers={layers}
-              locale={locale}
-              terminology={terminology}
-              selectedGraha={null}
-              onSelectGraha={NOOP_SELECT_GRAHA}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Compact Panchanga strip */}
-      <div className="print-panchanga">
-        <div>
-          <span className="print-k">{t.tithi}:</span> {chart.panchanga.tithi[locale]}
-        </div>
-        <div>
-          <span className="print-k">{t.vara}:</span>{' '}
-          {formatVaraName(chart.panchanga.vara, locale, terminology)} (
-          {formatVaraCounterpart(chart.panchanga.vara, locale, terminology)})
-        </div>
-        <div>
-          <span className="print-k">{t.nakshatra}:</span>{' '}
-          {chart.panchanga.nakshatra.info[locale]} ({chart.panchanga.nakshatra.pada})
-        </div>
-        <div>
-          <span className="print-k">{t.yoga} / {t.karana}:</span>{' '}
-          {chart.panchanga.yoga[locale]} / {chart.panchanga.karana[locale]}
-        </div>
-        <div>
-          <span className="print-k">{t.sunrise}:</span> {sunriseStr} / {sunsetStr}
-        </div>
-        {chart.panchanga.gulika && (
-          <div>
-            <span className="print-k">Gk / Md:</span>{' '}
-            {formatRashiName(chart.panchanga.gulika.signIndex, locale, terminology)}{' '}
-            {formatDms(chart.panchanga.gulika.degreeInSign)}
-            {chart.panchanga.mandi
-              ? ` · ${formatRashiName(chart.panchanga.mandi.signIndex, locale, terminology)} ${formatDms(chart.panchanga.mandi.degreeInSign)}`
-              : ''}
-          </div>
-        )}
-      </div>
-
-      {/* Grahas Table */}
-      <table className="print-table">
-        <thead>
-          <tr>
-            <th>{locale === 'ru' ? 'Граха' : 'Graha'}</th>
-            <th>D-1</th>
-            <th>{locale === 'ru' ? 'Градусы' : 'Deg'}</th>
-            <th>{locale === 'ru' ? 'Дом' : 'H'}</th>
-            <th>{locale === 'ru' ? 'Чалит' : 'Ch'}</th>
-            <th>D-9</th>
-            <th>D-10</th>
-            <th>{t.nakshatra}</th>
-            <th>{locale === 'ru' ? 'Статус' : 'Status'}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {ALL_GRAHAS.map((body) => {
-            const g = chart.grahas[body];
-            const chalitH = chart.chalit.grahaChalitHouse[body];
-            const shifted = chalitH !== g.wholeSignHouse;
-            const statuses = [
-              g.dignity !== 'neutral' ? formatDignity(g.dignity, locale, terminology) : '',
-              g.isVargottama ? '▫' : '',
-              g.isRetrograde && body !== 'Rahu' && body !== 'Ketu'
-                ? formatRetroTableBadge(retroStyle)
-                : '',
-              g.isStationary ? 'S' : '',
-              g.isCombust ? '^' : '',
-              g.isGandanta ? t.badgeGandantaShort : '',
-            ]
-              .filter(Boolean)
-              .join(' ');
             return (
-              <tr key={body}>
-                <td>
-                  <strong>{formatGrahaName(body, locale, terminology)}</strong>
-                </td>
-                <td>{formatRashiName(g.signIndex, locale, terminology)}</td>
-                <td>{formatDms(g.degreeInSign)}</td>
-                <td>{g.wholeSignHouse}</td>
-                <td>
-                  {chalitH}
-                  {shifted ? '*' : ''}
-                </td>
-                <td>{formatRashiName(chart.vargas.D9.grahas[body].signIndex, locale, terminology)}</td>
-                <td>{formatRashiName(chart.vargas.D10.grahas[body].signIndex, locale, terminology)}</td>
-                <td>
-                  {g.nakshatra[locale]} ({g.pada})
-                </td>
-                <td>{statuses || '—'}</td>
-              </tr>
+              <div key={`${slotIdx}-${viewId}`} className="print-chart-box">
+                <div className="print-chart-caption">
+                  <strong className="print-chart-caption-title">
+                    {meta.id} · {ru ? meta.ru : meta.en}
+                  </strong>
+                  <span className="print-chart-caption-ref">
+                    {formatSlotRefCaption(chart, viewId, locale, terminology)}
+                  </span>
+                </div>
+                <div className="print-svg-frame">
+                  <VedicChartSvg
+                    chart={chart}
+                    varga={viewId}
+                    style={chartStyle}
+                    retroStyle={retroStyle}
+                    layers={layers}
+                    locale={locale}
+                    terminology={terminology}
+                    selectedGraha={null}
+                    onSelectGraha={NOOP_SELECT_GRAHA}
+                    {...(yogaCounts ? { yogaCountBySign: yogaCounts } : {})}
+                  />
+                </div>
+              </div>
             );
           })}
-        </tbody>
-      </table>
+        </div>
 
-      {/* Vimshottari Mahadashas (all 10) */}
-      <div className="print-dasha-block">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4pt' }}>
-          <strong style={{ fontSize: '9pt' }}>{t.printDashaHeading}</strong>
-          {activeChain.length > 0 && (
-            <span style={{ fontSize: '8pt', color: '#333' }}>
-              {locale === 'ru' ? 'Сейчас: ' : 'Now: '}
-              {activeChain.map((p) => formatGrahaName(p.lord, locale, terminology)).join(' → ')} (
-              {activeChain[activeChain.length - 1]!.startDate} —{' '}
-              {activeChain[activeChain.length - 1]!.endDate})
-            </span>
+        {/* Compact Panchanga Strip */}
+        <div className="print-panchanga">
+          <div className="print-panchanga-grid">
+            <div>
+              <span className="print-k">{t.tithi}:</span> {chart.panchanga.tithi[locale]} (
+              {(chart.panchanga.tithi.remainingFraction * 100).toFixed(0)}%)
+            </div>
+            <div>
+              <span className="print-k">{t.vara}:</span>{' '}
+              {formatVaraName(chart.panchanga.vara, locale, terminology)} (
+              {formatVaraCounterpart(chart.panchanga.vara, locale, terminology)})
+              {chart.panchanga.vara.isBeforeSunrise && (
+                <span> · {ru ? 'до восх.' : 'pre-sun'}</span>
+              )}
+            </div>
+            <div>
+              <span className="print-k">{t.nakshatra}:</span>{' '}
+              {chart.panchanga.nakshatra.info[locale]} ({chart.panchanga.nakshatra.pada}) ·{' '}
+              {formatGrahaName(chart.panchanga.nakshatra.info.lord, locale, terminology)}
+            </div>
+            <div>
+              <span className="print-k">
+                {t.yoga} / {t.karana}:
+              </span>{' '}
+              {chart.panchanga.yoga[locale]} / {chart.panchanga.karana[locale]}
+            </div>
+            <div>
+              <span className="print-k">{t.sunrise}:</span> {sunriseStr} / {sunsetStr} ·{' '}
+              {chart.panchanga.isDayBirth ? (ru ? 'День' : 'Day') : ru ? 'Ночь' : 'Night'}
+            </div>
+            <div>
+              {chart.panchanga.gulika ? (
+                <>
+                  <span className="print-k">Gk / Md:</span>{' '}
+                  {formatRashiName(chart.panchanga.gulika.signIndex, locale, terminology)}{' '}
+                  {formatCompactDeg(chart.panchanga.gulika.degreeInSign)}
+                  {chart.panchanga.mandi
+                    ? ` · ${formatRashiName(chart.panchanga.mandi.signIndex, locale, terminology)} ${formatCompactDeg(chart.panchanga.mandi.degreeInSign)}`
+                    : ''}
+                </>
+              ) : (
+                <>
+                  <span className="print-k">{ru ? 'Баланс даши:' : 'Dasha bal.:'}</span>{' '}
+                  {chart.vimshottari?.birthLord
+                    ? `${formatGrahaName(chart.vimshottari.birthLord, locale, terminology)} ${balYears}${ru ? 'г' : 'y'} ${balMonths}${ru ? 'м' : 'm'}`
+                    : '—'}
+                </>
+              )}
+            </div>
+          </div>
+
+          {chart.planetaryWars.length > 0 && (
+            <div className="print-war-line">
+              <span className="print-k">
+                {ru ? 'Граха-юддха:' : 'Graha Yuddha:'}
+              </span>{' '}
+              {chart.planetaryWars
+                .map(
+                  (w) =>
+                    `${formatGrahaName(w.winner, locale, terminology)} ${t.beats} ${formatGrahaName(w.loser, locale, terminology)} (Δ${w.separationDeg.toFixed(2)}°)`,
+                )
+                .join(' · ')}
+            </div>
           )}
         </div>
-        <div className="print-dasha-grid">
-          {chart.vimshottari.mahadashas.map((md) => (
-            <div key={`${md.lord}-${md.rawStartJd}`}>
-              <strong>{formatGrahaName(md.lord, locale, terminology)}:</strong> {md.startDate} —{' '}
-              {md.endDate}
+
+        {/* Grahas Table */}
+        <table className="print-table">
+          <thead>
+            <tr>
+              <th>{ru ? 'Граха' : 'Graha'}</th>
+              <th>D-1</th>
+              <th>{ru ? 'Градусы' : 'Deg'}</th>
+              <th>{ru ? 'Дом' : 'H'}</th>
+              <th>{ru ? 'Чалит' : 'Ch'}</th>
+              <th>D-9</th>
+              <th>{extraVargaLabel}</th>
+              <th>{t.nakshatra}</th>
+              <th>{ru ? 'Статус' : 'Status'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ALL_GRAHAS.map((body) => {
+              const g = chart.grahas[body];
+              const chalitH = chart.chalit.grahaChalitHouse[body];
+              const shifted = chalitH !== g.wholeSignHouse;
+              const statuses = [
+                g.dignity !== 'neutral' ? formatDignity(g.dignity, locale, terminology) : '',
+                g.isVargottama ? '▫' : '',
+                g.isRetrograde && body !== 'Rahu' && body !== 'Ketu'
+                  ? formatRetroTableBadge(retroStyle)
+                  : '',
+                g.isStationary ? 'S' : '',
+                g.isCombust ? '^' : '',
+                g.isGandanta ? t.badgeGandantaShort : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+              return (
+                <tr key={body}>
+                  <td>
+                    <strong>{formatGrahaName(body, locale, terminology)}</strong>
+                  </td>
+                  <td>{formatRashiName(g.signIndex, locale, terminology)}</td>
+                  <td>{formatDms(g.degreeInSign)}</td>
+                  <td>{g.wholeSignHouse}</td>
+                  <td>
+                    {chalitH}
+                    {shifted ? '*' : ''}
+                  </td>
+                  <td>
+                    {formatRashiName(chart.vargas.D9.grahas[body].signIndex, locale, terminology)}
+                  </td>
+                  <td>
+                    {formatRashiName(
+                      chart.vargas[extraVarga].grahas[body].signIndex,
+                      locale,
+                      terminology,
+                    )}
+                  </td>
+                  <td>
+                    {g.nakshatra[locale]} ({g.pada})
+                  </td>
+                  <td className="print-status-cell">{statuses || '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+
+        {/* Page 1 Footer with self-explanatory symbol legend */}
+        <footer className="print-footer">
+          <span className="print-legend-line">{legendItems.join(' · ')}</span>
+          <span className="print-page-num">
+            {t.appTitle} · {pageLabel(1)}
+          </span>
+        </footer>
+      </section>
+
+      {/* ==================== PAGE 2+: ANALYTICAL CONTINUATION SHEETS ==================== */}
+      {continuationPages.map((page) => (
+        <section
+          key={page.pageNumber}
+          className="print-page print-page-analytics"
+          data-print-page={page.pageNumber}
+        >
+          <header className="print-running-header">
+            <div className="print-running-left">
+              <strong>{title}</strong>
+              <span>
+                {' '}
+                · {birthDate} {birthTime.slice(0, 5)} ({offsetStr})
+                {calendarBadge}
+                {!anonymize && placeStr ? ` · ${placeStr}` : ''}
+              </span>
             </div>
-          ))}
-        </div>
-      </div>
+            <div className="print-running-right">
+              {t.lagna}: {formatRashiName(chart.lagna.signIndex, locale, terminology)}{' '}
+              {formatDms(chart.lagna.degreeInSign)}
+            </div>
+          </header>
+
+          <div className="print-page-body">
+            {page.blocks.map((block, bIdx) =>
+              renderBlock(block, `${page.pageNumber}-${block.kind}-${bIdx}`),
+            )}
+          </div>
+
+          <footer className="print-footer">
+            <span>
+              {t.appTitle} · {title}
+            </span>
+            <span className="print-page-num">{pageLabel(page.pageNumber)}</span>
+          </footer>
+        </section>
+      ))}
     </div>
   );
 });

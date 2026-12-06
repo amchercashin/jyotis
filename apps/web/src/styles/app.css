@@ -4919,7 +4919,7 @@ input[type='time'] {
   }
 }
 
-/* Dedicated A4 Print Sheet (always mounted, shown only in @media print) */
+/* Dedicated Multi-Page A4 Print Sheet (mounted silently, shown only in @media print) */
 .print-only {
   display: none;
 }
@@ -4927,10 +4927,10 @@ input[type='time'] {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm 11mm;
+    margin: 9mm 10mm;
   }
 
-  /* Force crisp black-on-white tokens even when app is in dark Graphite theme! */
+  /* Force crisp black-on-white tokens even when app is in dark Graphite theme */
   :root,
   [data-theme='paper'],
   [data-theme='graphite'] {
@@ -4938,12 +4938,12 @@ input[type='time'] {
     --surface: #ffffff !important;
     --surface-2: #f4f4f4 !important;
     --border: #cccccc !important;
-    --border-strong: #444444 !important;
+    --border-strong: #333333 !important;
     --ink: #111111 !important;
     --ink-secondary: #333333 !important;
     --muted: #555555 !important;
     --accent: #111111 !important;
-    --accent-soft: #f0f0f0 !important;
+    --accent-soft: #efefef !important;
     --drishti-fill: transparent !important;
     --drishti-stroke: #333333 !important;
     --moon-layer: #222222 !important;
@@ -4964,7 +4964,10 @@ input[type='time'] {
     background: #ffffff !important;
     color: #111111 !important;
     min-height: 0 !important;
+    height: auto !important;
     overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .topbar,
@@ -4972,6 +4975,8 @@ input[type='time'] {
   .mobile-nav,
   .modal-backdrop,
   .mobile-sheet-backdrop,
+  .info-popover-card,
+  .hover-tooltip,
   .toast,
   .no-print {
     display: none !important;
@@ -4982,93 +4987,571 @@ input[type='time'] {
   }
 
   .print-sheet {
+    display: block;
     color: #111111;
     background: #ffffff;
-    font-size: 9pt;
-    line-height: 1.3;
+    font-size: 8.5pt;
+    line-height: 1.28;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
+  .print-page {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 264mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .print-page + .print-page {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  /* Page 1: Header */
   .print-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    border-bottom: 1.2pt solid #222222;
-    padding-bottom: 5pt;
-    margin-bottom: 8pt;
+    gap: 6mm;
+    border-bottom: 1.1pt solid #222222;
+    padding-bottom: 2.2mm;
+    margin-bottom: 3mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
+  .print-header-left {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .print-header-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .print-title {
+    font-size: 12.5pt;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .print-meta-line {
+    font-size: 7.4pt;
+    color: #444444;
+    margin-top: 0.9mm;
+    line-height: 1.25;
+  }
+
+  .print-birth-line {
+    font-size: 8.6pt;
+    font-weight: 600;
+    color: #111111;
+    white-space: nowrap;
+  }
+
+  .print-place-line {
+    font-size: 7.5pt;
+    color: #555555;
+    margin-top: 0.6mm;
+    max-width: 72mm;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Page 1: 2x2 Four-Chart Grid */
   .print-charts-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10pt;
-    margin-bottom: 8pt;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.4mm 4.4mm;
+    margin-bottom: 3.2mm;
   }
 
   .print-chart-box {
-    border: 0.6pt solid #bbbbbb;
-    border-radius: 4pt;
-    padding: 5pt;
+    border: 0.6pt solid #bdbdbd;
+    border-radius: 3pt;
+    padding: 1.5mm 2.2mm 1.8mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    min-width: 0;
   }
 
   .print-chart-caption {
     display: flex;
     justify-content: space-between;
-    font-size: 8.2pt;
-    margin-bottom: 3pt;
+    align-items: baseline;
+    gap: 2mm;
+    font-size: 7.7pt;
+    line-height: 1.2;
+    margin-bottom: 1.2mm;
+  }
+
+  .print-chart-caption-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .print-chart-caption-ref {
+    color: #444444;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 7.3pt;
   }
 
   .print-svg-frame {
-    width: 100%;
-    max-width: 78mm;
+    width: 75.5mm;
+    height: 75.5mm;
     margin: 0 auto;
   }
 
+  .print-svg-frame > div,
+  .print-svg-frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Page 1: Panchanga Strip */
   .print-panchanga {
+    padding: 1.8mm 2.6mm;
+    border: 0.5pt solid #cccccc;
+    border-radius: 3pt;
+    font-size: 7.4pt;
+    line-height: 1.28;
+    margin-bottom: 3mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-panchanga-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3pt 10pt;
-    padding: 5pt 7pt;
-    border: 0.6pt solid #cccccc;
-    border-radius: 4pt;
-    font-size: 8pt;
-    margin-bottom: 8pt;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1mm 3.5mm;
+  }
+
+  .print-panchanga-grid > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .print-war-line {
+    margin-top: 1.3mm;
+    padding-top: 1.2mm;
+    border-top: 0.4pt dashed #bbbbbb;
+    font-size: 7.3pt;
   }
 
   .print-k {
     font-weight: 700;
-    color: #444444;
+    color: #333333;
   }
 
+  /* Page 1: Grahas Table */
   .print-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 8pt;
-    margin-bottom: 8pt;
+    font-size: 7.5pt;
+    line-height: 1.22;
+    margin-bottom: 2.5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .print-table th,
   .print-table td {
     text-align: left;
-    padding: 3pt 4pt;
-    border-bottom: 0.5pt solid #cccccc;
+    padding: 1.9pt 3pt;
+    border-bottom: 0.45pt solid #d4d4d4;
     white-space: nowrap;
   }
 
   .print-table th {
-    border-bottom: 1pt solid #333333;
-    font-size: 7.5pt;
+    border-bottom: 0.9pt solid #333333;
+    background: #f5f5f5;
+    font-size: 6.9pt;
     text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #333333;
   }
 
-  .print-dasha-block {
-    border-top: 0.8pt solid #444444;
-    padding-top: 5pt;
+  .print-table .print-status-cell {
+    font-size: 7.1pt;
+    white-space: normal;
   }
 
-  .print-dasha-grid {
+  /* Page 2+: Running Header & Section Layout */
+  .print-running-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4mm;
+    border-bottom: 0.8pt solid #444444;
+    padding-bottom: 1.6mm;
+    margin-bottom: 3.5mm;
+    font-size: 7.6pt;
+    color: #333333;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-running-left {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .print-running-right {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  .print-page-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2.8mm;
+  }
+
+  .print-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4mm;
+    margin-bottom: 1.4mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-section-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 3mm;
+    flex-wrap: wrap;
+  }
+
+  .print-section-title {
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #111111;
+  }
+
+  .print-section-meta {
+    font-size: 7.2pt;
+    color: #555555;
+  }
+
+  .print-active-dasha {
+    font-size: 7.4pt;
+    color: #222222;
+    white-space: nowrap;
+  }
+
+  .print-dasha-split,
+  .print-struct-strip {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2.5pt 8pt;
-    font-size: 7.8pt;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.8mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-subbox {
+    border: 0.5pt solid #cccccc;
+    border-radius: 3pt;
+    padding: 1.4mm 2.2mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    min-width: 0;
+  }
+
+  .print-subbox-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2mm;
+    font-size: 7.3pt;
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 1mm;
+  }
+
+  .print-sens-badge {
+    font-size: 6.9pt;
+    font-weight: 700;
+    padding: 0.4pt 3pt;
+    border: 0.5pt solid #999999;
+    border-radius: 2pt;
+    background: #f4f4f4;
+    white-space: nowrap;
+  }
+
+  .print-kv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7mm;
+    font-size: 7.1pt;
+    line-height: 1.24;
+  }
+
+  .print-muted-line {
+    font-size: 7pt;
+    color: #555555;
+    line-height: 1.25;
+  }
+
+  .print-muted-box {
+    border: 0.5pt solid #d4d4d4;
+    border-radius: 3pt;
+    padding: 2mm 2.8mm;
+    font-size: 7.4pt;
+    color: #555555;
+  }
+
+  /* Compact tables on Page 2+ (Dashas, Chalit Cusps) */
+  .print-mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7pt;
+    line-height: 1.18;
+  }
+
+  .print-mini-table th,
+  .print-mini-table td {
+    text-align: left;
+    padding: 1.25pt 2.4pt;
+    border-bottom: 0.4pt solid #dcdcdc;
+    white-space: nowrap;
+  }
+
+  .print-mini-table th {
+    border-bottom: 0.75pt solid #444444;
+    font-size: 6.5pt;
+    text-transform: uppercase;
+    color: #444444;
+    background: #f6f6f6;
+  }
+
+  .print-mini-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .print-mini-table tbody tr.is-active td {
+    background: #efefef;
+    font-weight: 600;
+  }
+
+  /* Classical Yogas 2-column compact cards */
+  .print-yogas-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8mm;
+  }
+
+  .print-yogas-rows.is-dense {
+    gap: 1.3mm;
+  }
+
+  .print-yoga-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-yoga-card {
+    border: 0.5pt solid #c8c8c8;
+    border-radius: 3pt;
+    padding: 1.4mm 2mm;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7mm;
+    min-width: 0;
+  }
+
+  .print-yogas-rows.is-dense .print-yoga-card {
+    padding: 1mm 1.8mm;
+    gap: 0.45mm;
+  }
+
+  .print-yoga-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.8mm;
+  }
+
+  .print-yoga-name-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 1.4mm;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .print-yoga-name {
+    font-size: 7.5pt;
+    line-height: 1.18;
+    color: #111111;
+  }
+
+  .print-yogas-rows.is-dense .print-yoga-name {
+    font-size: 7.1pt;
+    line-height: 1.15;
+  }
+
+  .print-yoga-lens {
+    font-size: 6.4pt;
+    font-weight: 600;
+    color: #444444;
+    border: 0.4pt solid #bbbbbb;
+    border-radius: 2pt;
+    padding: 0 2.2pt;
+    white-space: nowrap;
+  }
+
+  .print-yoga-tags {
+    display: flex;
+    gap: 0.8mm;
+    flex-shrink: 0;
+  }
+
+  .print-tag {
+    font-size: 6.3pt;
+    color: #333333;
+    background: #f3f3f3;
+    border: 0.4pt solid #cccccc;
+    border-radius: 2pt;
+    padding: 0.2pt 2.2pt;
+    white-space: nowrap;
+  }
+
+  .print-yoga-formula {
+    font-size: 7pt;
+    line-height: 1.24;
+    color: #222222;
+  }
+
+  .print-yogas-rows.is-dense .print-yoga-formula {
+    font-size: 6.65pt;
+    line-height: 1.18;
+  }
+
+  .print-yoga-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.8mm 2mm;
+    font-size: 6.4pt;
+    line-height: 1.18;
+    color: #555555;
+  }
+
+  .print-yogas-rows.is-dense .print-yoga-foot {
+    font-size: 6.1pt;
+    line-height: 1.14;
+  }
+
+  .print-yoga-src {
+    margin-left: auto;
+    font-style: italic;
+  }
+
+  /* Sambandha compact box */
+  .print-sambandha-box {
+    border: 0.5pt solid #cccccc;
+    border-radius: 3pt;
+    padding: 1.6mm 2.4mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sambandha-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 3.5mm;
+    font-size: 7.1pt;
+    line-height: 1.3;
+    color: #222222;
+  }
+
+  .print-sambandha-item::before {
+    content: '· ';
+    color: #777777;
+  }
+
+  /* Consultation Notes */
+  .print-notes-box {
+    border: 0.5pt solid #cccccc;
+    border-radius: 3pt;
+    padding: 2mm 2.8mm;
+    font-size: 7.9pt;
+    line-height: 1.38;
+    color: #111111;
+  }
+
+  .print-notes-para {
+    margin: 0 0 1.6mm;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-notes-para:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Quiet handwritten ruled notes area when notes are empty & room remains */
+  .print-blank-notes {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-ruled-lines {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .print-ruled-line {
+    height: 7.5mm;
+    border-bottom: 0.45pt dotted #c8c8c8;
+  }
+
+  /* Page Footer pinned cleanly to the bottom of every sheet */
+  .print-footer {
+    margin-top: auto;
+    padding-top: 1.8mm;
+    border-top: 0.45pt solid #cccccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4mm;
+    font-size: 6.8pt;
+    color: #555555;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-legend-line {
+    min-width: 0;
+  }
+
+  .print-page-num {
+    white-space: nowrap;
+    font-weight: 600;
+    color: #333333;
+    flex-shrink: 0;
   }
 }

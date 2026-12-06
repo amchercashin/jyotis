@@ -8,6 +8,7 @@ import {
   type CelestialBody,
   type RashiIndex,
   type SavedChartRecord,
+  type TzUncertaintyContext,
 } from '@jyotish/core';
 import { formatOffsetSeconds } from '@jyotish/geo/format';
 import { KNOWLEDGE_COUNTS } from '@jyotish/knowledge/meta';
@@ -55,6 +56,7 @@ import {
   lookupTimezoneByCoords,
 } from './services/geoService.ts';
 import {
+  buildPrintDocumentTitle,
   downloadTextFile,
   formatOffsetStr,
   getLocalTodayDateStr,
@@ -713,14 +715,32 @@ export function App() {
   };
 
   const handlePrint = () => {
-    if (printReady) {
+    const triggerPrint = () => {
+      const prevTitle = document.title;
+      document.title = buildPrintDocumentTitle(
+        displayChartTitle,
+        editor.birthDate,
+        anonymize,
+        locale,
+      );
       window.print();
+      window.setTimeout(() => {
+        if (document.title !== prevTitle) {
+          document.title = UI_TEXT[locale].pageTitle;
+        }
+      }, 300);
+    };
+
+    if (printReady) {
+      triggerPrint();
       return;
     }
     void loadPrintSheet()
       .then(() => {
         setPrintReady(true);
-        window.setTimeout(() => window.print(), 60);
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => triggerPrint());
+        });
       })
       .catch(() => {
         showToast(
@@ -803,6 +823,27 @@ export function App() {
   const displayChartTitle = anonymize ? t.nativeAnon : editor.chartName;
   const displayPlace = anonymize ? '' : editor.locationName;
 
+  // Keep PDF filename clean and privacy-safe even when invoked directly via Cmd+P / Ctrl+P
+  useEffect(() => {
+    const onBeforePrint = () => {
+      document.title = buildPrintDocumentTitle(
+        displayChartTitle,
+        editor.birthDate,
+        anonymize,
+        locale,
+      );
+    };
+    const onAfterPrint = () => {
+      document.title = UI_TEXT[locale].pageTitle;
+    };
+    window.addEventListener('beforeprint', onBeforePrint);
+    window.addEventListener('afterprint', onAfterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', onBeforePrint);
+      window.removeEventListener('afterprint', onAfterPrint);
+    };
+  }, [displayChartTitle, editor.birthDate, anonymize, locale]);
+
   const filteredSaved = useMemo(() => {
     const q = dbFilter.trim().toLowerCase();
     if (!q) return savedCharts;
@@ -870,38 +911,39 @@ export function App() {
     return ru ? `${abbrPart}стандартный пояс` : `${abbrPart}standard offset`;
   }, [editor.isManualOffset, editor.utcOffsetMinutes, tzResolution, locale]);
 
-  const sensitivityBadge = useMemo(() => {
-    if (!res) return null;
-    const otherTzAlt = tzResolution?.alternatives?.find(
+  const tzUncertainty = useMemo<TzUncertaintyContext | undefined>(() => {
+    if (!tzResolution) return undefined;
+    const otherTzAlt = tzResolution.alternatives?.find(
       (a) => Math.abs(a.utcOffsetMinutes - editor.utcOffsetMinutes) >= 1,
     );
+    return {
+      isAmbiguousDst: tzResolution.isAmbiguousDst,
+      hasAlternatives: Boolean(tzResolution.alternatives?.length),
+      isRegionalOverride: tzResolution.sourceType === 'regional_override',
+      currentOffsetMinutes: editor.utcOffsetMinutes,
+      ...(otherTzAlt
+        ? {
+            alternativeOffsetMinutes: otherTzAlt.utcOffsetMinutes,
+            alternativeLabelRu: otherTzAlt.labelRu,
+            alternativeLabelEn: otherTzAlt.labelEn,
+          }
+        : {}),
+    };
+  }, [tzResolution, editor.utcOffsetMinutes]);
+
+  const sensitivityBadge = useMemo(() => {
+    if (!res) return null;
     return (
       <SensitivityPopover
         sensitivity={res.sensitivity}
         corridorMinutes={timeCorridorMin}
         onChangeCorridor={setTimeCorridorMin}
-        tzUncertainty={
-          tzResolution
-            ? {
-                isAmbiguousDst: tzResolution.isAmbiguousDst,
-                hasAlternatives: Boolean(tzResolution.alternatives?.length),
-                isRegionalOverride: tzResolution.sourceType === 'regional_override',
-                currentOffsetMinutes: editor.utcOffsetMinutes,
-                ...(otherTzAlt
-                  ? {
-                      alternativeOffsetMinutes: otherTzAlt.utcOffsetMinutes,
-                      alternativeLabelRu: otherTzAlt.labelRu,
-                      alternativeLabelEn: otherTzAlt.labelEn,
-                    }
-                  : {}),
-              }
-            : undefined
-        }
+        tzUncertainty={tzUncertainty}
         locale={locale}
         terminology={terminology}
       />
     );
-  }, [res, tzResolution, editor.utcOffsetMinutes, timeCorridorMin, locale, terminology]);
+  }, [res, tzUncertainty, timeCorridorMin, locale, terminology]);
 
   const termContextValue = useMemo(
     () => ({
@@ -984,11 +1026,11 @@ export function App() {
                 title={displayChartTitle}
                 birthDate={editor.birthDate}
                 birthTime={editor.birthTime}
+                calendar={editor.calendar}
                 offsetStr={formatOffsetStr(editor.utcOffsetMinutes)}
                 placeStr={displayPlace}
                 anonymize={anonymize}
-                leftVarga={prefs.chartSlots[0]}
-                rightVarga={prefs.chartSlots[1]}
+                chartSlots={prefs.chartSlots}
                 chartStyle={prefs.chartStyle}
                 retroStyle={prefs.retroStyle}
                 layers={prefs.layers}
@@ -997,6 +1039,12 @@ export function App() {
                 nowJdUt={nowJd}
                 sunriseStr={sunriseStr}
                 sunsetStr={sunsetStr}
+                yogaReport={yogaReport}
+                yogaCountByLensSign={yogaCountByLensSign}
+                notes={editor.notes}
+                timeCorridorMin={timeCorridorMin}
+                tzUncertainty={tzUncertainty}
+                showChalitCusps={showChalitCusps}
               />
             </Suspense>
           </ChunkErrorBoundary>
