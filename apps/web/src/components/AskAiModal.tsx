@@ -243,11 +243,10 @@ export function AskAiModal({
             </label>
             <textarea
               ref={textareaRef}
-              className="textarea tabular"
+              className="textarea tabular ai-passport-textarea"
               rows={11}
               readOnly
               value={passport}
-              style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: 11.5 }}
             />
           </div>
         </div>

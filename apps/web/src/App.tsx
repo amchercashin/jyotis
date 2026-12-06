@@ -1626,7 +1626,7 @@ export function App() {
               />
             </div>
 
-            <div className="row-2">
+            <div className="row-2 row-2-datetime">
               <div className="field">
                 <label>{locale === 'ru' ? 'Дата' : 'Date'}</label>
                 <input
@@ -1770,7 +1770,7 @@ export function App() {
                   <span style={{ fontWeight: 400 }}>({ianaTimezone})</span>
                 )}
               </label>
-              <div style={{ display: 'flex', gap: 5 }}>
+              <div className="utc-input-row">
                 <input
                   className="input tabular"
                   type="text"
@@ -1837,7 +1837,7 @@ export function App() {
                 }`}
               >
                 <div className="tz-compact-line">
-                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {tzCompactSummary}
                   </span>
                   {tzExplanation && (
@@ -1879,7 +1879,7 @@ export function App() {
                         <button
                           key={`${alt.utcOffsetSeconds}-${alt.labelEn}`}
                           type="button"
-                          className={`btn ${isCurrent ? 'btn-active' : ''}`}
+                          className={`btn btn-wrap ${isCurrent ? 'btn-active' : ''}`}
                           style={{ padding: '2px 7px', fontSize: 11 }}
                           onClick={() => {
                             if (isAutoValue) {
@@ -2019,8 +2019,7 @@ export function App() {
               )}
 
               <input
-                className="input"
-                style={{ marginBottom: 8, padding: '5px 8px', fontSize: 12.5 }}
+                className="input db-filter-input"
                 placeholder={
                   locale === 'ru' ? 'Поиск по имени, городу, тегам...' : 'Search name, city, tags...'
                 }
@@ -2437,7 +2436,7 @@ export function App() {
                   <div style={{ marginTop: 10 }}>
                     <button
                       type="button"
-                      className="btn"
+                      className="btn btn-wrap"
                       style={{ padding: '4px 9px', fontSize: 11.5 }}
                       onClick={() => setShowChalitCusps((v) => !v)}
                     >

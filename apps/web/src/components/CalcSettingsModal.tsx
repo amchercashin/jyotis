@@ -232,14 +232,14 @@ export function CalcSettingsModal({
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               <button
                 type="button"
-                className={`btn ${config.presetId === 'classic_ru' ? 'btn-active' : ''}`}
+                className={`btn btn-wrap ${config.presetId === 'classic_ru' ? 'btn-active' : ''}`}
                 onClick={() => onChangeConfig({ ...PRESET_CLASSIC_RU })}
               >
                 {t.presetClassic}
               </button>
               <button
                 type="button"
-                className={`btn ${config.presetId === 'jhora_sjc' ? 'btn-active' : ''}`}
+                className={`btn btn-wrap ${config.presetId === 'jhora_sjc' ? 'btn-active' : ''}`}
                 onClick={() => onChangeConfig({ ...PRESET_JHORA_SJC })}
               >
                 {t.presetJhora}
@@ -482,11 +482,10 @@ export function CalcSettingsModal({
               </span>
             </label>
 
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5 }}>
+            <label style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: 6, fontSize: 12.5, maxWidth: '100%' }}>
               <span>{ru ? 'Чара-караки:' : 'Chara Karakas:'}</span>
               <select
-                className="select"
-                style={{ width: 'auto', padding: '3px 7px', fontSize: 12 }}
+                className="select select-compact"
                 value={config.charaKarakaScheme}
                 onChange={(e) => updateCustom({ charaKarakaScheme: e.target.value === '8' ? 8 : 7 })}
               >

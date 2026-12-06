@@ -3,6 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      /* iOS/iPadOS only: stop Safari and standalone PWA from auto-zooming when a form field gets
+         focus. Focus zoom sticks after blur and introduces horizontal scroll, and can trigger even
+         on 16px controls when the page rests below 100% (Safari page zoom or shrink-to-fit).
+         iOS Safari still permits deliberate pinch-zoom; Android honours maximum-scale and would
+         lose pinch-zoom, so Android and desktop keep the plain viewport. */
+      (function () {
+        var ua = navigator.userAgent;
+        if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+          var meta = document.querySelector('meta[name="viewport"]');
+          if (meta) {
+            var content = meta.getAttribute('content') || '';
+            if (!/maximum-scale/i.test(content)) {
+              meta.setAttribute('content', content + ', maximum-scale=1');
+            }
+          }
+        }
+      })();
+    </script>
     <meta name="theme-color" content="#FAF8F4" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
