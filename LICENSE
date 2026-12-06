@@ -22,7 +22,7 @@ SOFTWARE.
 
 ---
 Note on package-level licensing (Open Core):
-- packages/ephemeris-interface, packages/core, packages/rules, packages/geo,
-  and apps/web are licensed under the MIT License above.
+- packages/ephemeris-interface, packages/core, packages/knowledge, packages/rules,
+  packages/geo, and apps/web are licensed under the MIT License above.
 - packages/ephemeris-swisseph-wasm wraps the free Swiss Ephemeris C library
   and is separately licensed under GNU AGPLv3 (see its own LICENSE file).

@@ -17,9 +17,7 @@ const ABBREV_END_RE =
 
 export function extractSourceSentence(notes: string): string {
   const cleaned = notes.replace(/^(Источник|Source):\s*/i, '').trim();
-  const re = /\.\s+/g;
-  let match: RegExpExecArray | null;
-  while ((match = re.exec(cleaned)) !== null) {
+  for (const match of cleaned.matchAll(/\.\s+/g)) {
     const endIdx = match.index + 1;
     const prefix = cleaned.slice(0, endIdx);
     if (ABBREV_END_RE.test(prefix)) continue;

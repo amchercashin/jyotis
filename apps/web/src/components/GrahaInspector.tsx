@@ -537,7 +537,7 @@ export function GrahaInspector({
       </div>
 
       {/* Cross-layer X-ray strip: D-1 -> Moon -> D-9 -> 4th lens */}
-      <div className="xray-grid" aria-label={ru ? 'Срез грахи по слоям' : 'Graha across layers'}>
+      <div className="xray-grid" role="group" aria-label={ru ? 'Срез грахи по слоям' : 'Graha across layers'}>
         {xrayItems.map((it) => (
           <div key={it.id} className="xray-cell">
             <div className="xray-head">

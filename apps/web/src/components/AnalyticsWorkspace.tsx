@@ -322,7 +322,6 @@ export function AnalyticsWorkspace({
             <DashaTree
               vimshottari={chart.vimshottari}
               birthJdUt={chart.jdUt}
-              moonLongitude={chart.grahas.Moon.longitude}
               nowJdUt={nowJd}
               locale={locale}
               terminology={terminology}

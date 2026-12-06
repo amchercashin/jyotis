@@ -299,7 +299,9 @@ describe('AppUpdaterController browser behaviors', () => {
       serviceWorker: {
         controller: null,
         addEventListener: (type: string, cb: () => void) => {
-          (swListeners[type] ??= []).push(cb);
+          const list = swListeners[type] ?? [];
+          list.push(cb);
+          swListeners[type] = list;
         },
         getRegistration: vi.fn(async () => undefined),
       },

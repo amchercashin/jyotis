@@ -23,7 +23,8 @@ flowchart TB
 
     subgraph Worker["Web Worker (Fast 1–3ms / Full debounce 150ms)"]
         Core["@jyotish/core (Pure TS: варги, даши, Аштакаварга, Джаймини)"]
-        Rules["@jyotish/rules (TS-детекторы + YAML-каталог шлок)"]
+        Rules["@jyotish/rules (TS-детекторы йог и самбандх)"]
+        Knowledge["@jyotish/knowledge (TS-справочник: 142 термина, 7 трактатов)"]
         Mods["AstroModule Registry (Варшапхала, Прашна, Мухурта, Совместимость)"]
         Iface["@jyotish/ephemeris-interface (MIT)"]
         SweWasm["@jyotish/ephemeris-swisseph-wasm (свой Docker/Emscripten билд, AGPLv3)"]
@@ -75,8 +76,9 @@ jyotis/
 │   │   │   └── serializer/         # ChartContextSerializer (паспорт карты для ИИ и печати)
 │   │   └── tests/
 │   │       └── golden/             # Золотые тесты против JHora и pyswisseph
-│   ├── rules/                      # [MIT/Apache-2.0] TS-детекторы йог + YAML-каталог знаний и шлок
-│   └── geo/                        # [MIT/Apache-2.0] Сборщик чанков GeoNames + IANA tzdata (backzone)
+│   ├── knowledge/                  # [MIT] Двуязычный TS-справочник терминов, шкал и трактатов (Джйотишпедия)
+│   ├── rules/                      # [MIT] TS-детекторы йог и самбандх с модификаторами бханга/усиление
+│   └── geo/                        # [MIT] Сборщик чанков GeoNames (42k городов) + IANA tzdata (backzone)
 ├── apps/
 │   └── web/                        # [MIT/Apache-2.0] React + TS + Vite + PWA + Dexie
 └── tools/
@@ -86,7 +88,7 @@ jyotis/
 
 **Как работает лицензирование на практике:**
 - Пока публичный сайт собирается с бесплатным `ephemeris-swisseph-wasm`, *собранный дистрибутив* распространяется под **AGPLv3** (требования Swiss Ephemeris полностью соблюдены).
-- При этом исходный код `core`, `rules`, `geo` и `apps/web` остаётся под пермиссивной лицензией (**MIT / Apache-2.0**), а сторонние контрибуции принимаются под ту же пермиссивную лицензию.
+- При этом исходный код `core`, `knowledge`, `rules`, `geo` и `apps/web` остаётся под пермиссивной лицензией **MIT**, а сторонние контрибуции принимаются под ту же пермиссивную лицензию.
 - При запуске коммерческого PRO-слоя (отдельный приватный репозиторий плагинов) достаточно либо купить разовую коммерческую лицензию Swiss Ephemeris у Astrodienst (код не меняется), либо подключить альтернативный `EphemerisProvider` поверх открытых данных NASA **JPL DE440**.
 
 ---
@@ -213,11 +215,13 @@ export interface EphemerisProvider {
 
 ---
 
-## 6. Гибридная архитектура `@jyotish/rules` (TS-логика + YAML-знания)
+## 6. Модульная архитектура `@jyotish/knowledge` и `@jyotish/rules` (строгий TypeScript)
 
-Вместо хрупкого DSL в YAML логика и знания строго разделены:
-- **Логика детекции и оценки модификаторов** пишется на строгом **TypeScript** (`packages/rules/src/detectors/neechabhanga.ts`, `gajakesari.ts`, …) — легко отлаживать сложные многоуровневые ветвления (*Ничабханга*, *Випарита Раджа*, *Паривартана*) и покрывать юнит-тестами.
-- **Каталог знаний и первоисточников** хранится в **YAML** (удобно ревьюить экспертам) с обязательным указанием **издания трактата (`edition`)**, так как нумерация глав и шлок в разных изданиях БПХШ отличается.
+Вместо хрупкого DSL логика детекции и структурированная база знаний строго разделены по двум изоморфным пакетам без DOM-зависимостей:
+- **`@jyotish/rules`** (`packages/rules/src/detectors/d1Yogas.ts`, `chandraYogas.ts`, `d9Features.ts`) — детекция йог и связей с жёстким разделением по линзам (`D-1`, `CHANDRA`, `D-9`), расчётом модификаторов (*бханга* / *усиление*) и поддержкой терминологии (`localized` / `sanskrit`).
+- **`@jyotish/knowledge`** (`packages/knowledge/src/entries/*` и `treatises.ts`) — типобезопасный двуязычный каталог (142 статьи, 7 классических трактатов с обязательным полем `edition`, шкалы достоинств, Панчадха-майтри и Родден). Лениво подгружается в браузере (подпути `@jyotish/knowledge/sources` и `@jyotish/knowledge/meta` не тянут основной корпус в стартовый бандл).
+
+Пример структуры метаданных (исходный концепт, реализованный в `packages/knowledge/src/entries/yogas.ts`):
 
 ```yaml
 id: gajakesari_yoga

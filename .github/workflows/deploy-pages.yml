@@ -30,6 +30,7 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
 
@@ -37,6 +38,8 @@ jobs:
         env:
           VITE_BASE_PATH: /jyotis/
         run: pnpm build:web
+
+      - run: pnpm check:bundle
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

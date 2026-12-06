@@ -113,7 +113,7 @@ export function YogasPanel({
               <article
                 key={yoga.id}
                 tabIndex={0}
-                aria-pressed={isActive}
+                aria-current={isActive ? 'true' : undefined}
                 className={`yoga-card tone-${yoga.tone} ${isActive ? 'active' : ''}`}
                 onMouseEnter={() => onHoverYoga(yoga)}
                 onMouseLeave={() => onHoverYoga(null)}

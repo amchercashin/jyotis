@@ -719,28 +719,9 @@ export const VedicChartSvg = memo(function VedicChartSvg({
           })()
         : null;
 
-      return (
-        <g
-          key={item.key}
-          role={item.body ? 'button' : undefined}
-          tabIndex={item.body ? 0 : undefined}
-          aria-label={grahaTooltip ?? undefined}
-          aria-pressed={item.body ? isSelected : undefined}
-          style={{ cursor: item.body ? 'pointer' : 'default' }}
-          onClick={(e) => {
-            if (!item.body) return;
-            e.stopPropagation();
-            onSelectGraha(item.body === selectedGraha ? null : item.body);
-          }}
-          onKeyDown={(e) => {
-            if (!item.body) return;
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              e.stopPropagation();
-              onSelectGraha(item.body === selectedGraha ? null : item.body);
-            }
-          }}
-        >
+      const body = item.body;
+      const inner = (
+        <>
           {grahaTooltip && <title>{grahaTooltip}</title>}
           {isYogaGraha && (
             <rect
@@ -755,7 +736,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
               vectorEffect="non-scaling-stroke"
             />
           )}
-          {item.body && (
+          {body && (
             <rect
               x={hitX}
               y={y - hitH * 0.72}
@@ -800,6 +781,38 @@ export const VedicChartSvg = memo(function VedicChartSvg({
               `${item.label}${tail}`
             )}
           </text>
+        </>
+      );
+
+      if (!body) {
+        return (
+          <g key={item.key} style={{ cursor: 'default' }}>
+            {inner}
+          </g>
+        );
+      }
+
+      return (
+        <g
+          key={item.key}
+          role="button"
+          tabIndex={0}
+          aria-label={grahaTooltip ?? undefined}
+          aria-pressed={isSelected}
+          style={{ cursor: 'pointer' }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelectGraha(body === selectedGraha ? null : body);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              e.stopPropagation();
+              onSelectGraha(body === selectedGraha ? null : body);
+            }
+          }}
+        >
+          {inner}
         </g>
       );
     });
@@ -812,7 +825,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
     if (pairwise.length === 0) return null;
 
     return (
-      <g style={{ pointerEvents: 'none' }} aria-hidden="true">
+      <g style={{ pointerEvents: 'none' }}>
         {pairwise.map((link, idx) => {
           const p1 = signCenter(link.fromSign);
           const p2 = signCenter(link.toSign);

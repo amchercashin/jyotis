@@ -25,7 +25,6 @@ const LEVEL_TERM_IDS = [
 interface DashaTreeProps {
   vimshottari: VimshottariSummary;
   birthJdUt: number;
-  moonLongitude: number;
   nowJdUt: number;
   locale: Locale;
   terminology: TerminologyStyle;
@@ -64,43 +63,53 @@ const DashaNode = memo(function DashaNode({
     [expanded, canExpand, period, birthJdUt, utcOffsetMinutes],
   );
 
-  return (
-    <div>
-      <div
-        role={canExpand ? 'button' : undefined}
-        tabIndex={canExpand ? 0 : undefined}
-        aria-expanded={canExpand ? expanded : undefined}
-        className={`dasha-row tabular ${isNow ? 'active-now' : ''}`}
-        onClick={() => canExpand && setExpanded((e) => !e)}
-        onKeyDown={(e) => {
-          if (!canExpand || e.target !== e.currentTarget) return;
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            setExpanded((prev) => !prev);
-          }
-        }}
-      >
-        <div className="dasha-title">
-          {canExpand ? (
-            expanded ? (
-              <ChevronDown size={14} style={{ flexShrink: 0 }} />
-            ) : (
-              <ChevronRight size={14} style={{ flexShrink: 0 }} />
-            )
+  const rowContent = (
+    <>
+      <div className="dasha-title">
+        {canExpand ? (
+          expanded ? (
+            <ChevronDown size={14} style={{ flexShrink: 0 }} />
           ) : (
-            <span style={{ width: 14, display: 'inline-block', flexShrink: 0 }} />
-          )}
-          <span>{formatGrahaName(period.lord, locale, terminology)}</span>
-          <span className="dasha-level">
-            <Term id={LEVEL_TERM_IDS[period.level] ?? 'dasha.mahadasha'}>
-              {LEVEL_NAMES[locale][period.level]}
-            </Term>
-          </span>
-        </div>
-        <span className="dasha-dates">
-          {period.startDate} — {period.endDate}
+            <ChevronRight size={14} style={{ flexShrink: 0 }} />
+          )
+        ) : (
+          <span style={{ width: 14, display: 'inline-block', flexShrink: 0 }} />
+        )}
+        <span>{formatGrahaName(period.lord, locale, terminology)}</span>
+        <span className="dasha-level">
+          <Term id={LEVEL_TERM_IDS[period.level] ?? 'dasha.mahadasha'}>
+            {LEVEL_NAMES[locale][period.level]}
+          </Term>
         </span>
       </div>
+      <span className="dasha-dates">
+        {period.startDate} — {period.endDate}
+      </span>
+    </>
+  );
+
+  return (
+    <div>
+      {canExpand ? (
+        <div
+          role="button"
+          tabIndex={0}
+          aria-expanded={expanded}
+          className={`dasha-row tabular ${isNow ? 'active-now' : ''}`}
+          onClick={() => setExpanded((e) => !e)}
+          onKeyDown={(e) => {
+            if (e.target !== e.currentTarget) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setExpanded((prev) => !prev);
+            }
+          }}
+        >
+          {rowContent}
+        </div>
+      ) : (
+        <div className={`dasha-row tabular ${isNow ? 'active-now' : ''}`}>{rowContent}</div>
+      )}
       {expanded && children.length > 0 && (
         <div className="dasha-children">
           {children.map((ch) => (
@@ -126,7 +135,6 @@ const DashaNode = memo(function DashaNode({
 export const DashaTree = memo(function DashaTree({
   vimshottari,
   birthJdUt,
-  moonLongitude,
   nowJdUt,
   locale,
   terminology,

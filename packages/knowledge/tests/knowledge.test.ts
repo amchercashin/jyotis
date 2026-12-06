@@ -86,5 +86,11 @@ describe('@jyotish/knowledge integrity', () => {
 
     const byDd = searchKnowledge(ALL_KNOWLEDGE_ENTRIES, 'dd', 'all', 'en');
     expect(byDd.some((e) => e.id === 'rodden.dd')).toBe(true);
+
+    // English nakshatra lord search (added in Phase 1.2)
+    const bySaturnEn = searchKnowledge(ALL_KNOWLEDGE_ENTRIES, 'saturn', 'nakshatras', 'en');
+    expect(bySaturnEn.some((e) => e.id === 'nakshatra.7')).toBe(true); // Pushya
+    expect(bySaturnEn.some((e) => e.id === 'nakshatra.16')).toBe(true); // Anuradha
+    expect(bySaturnEn.some((e) => e.id === 'nakshatra.25')).toBe(true); // Uttara Bhadrapada
   });
 });

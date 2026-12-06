@@ -33,12 +33,24 @@ interface SensitivityPopoverProps {
 function StatusGlyph({ status, locale }: { status: LayerStabilityStatus; locale: Locale }) {
   const ru = locale === 'ru';
   if (status === 'stable') {
-    return <span className="sens-glyph ok" aria-label={ru ? 'стабильно' : 'stable'}>✓</span>;
+    return (
+      <span role="img" className="sens-glyph ok" aria-label={ru ? 'стабильно' : 'stable'}>
+        ✓
+      </span>
+    );
   }
   if (status === 'edge') {
-    return <span className="sens-glyph edge" aria-label={ru ? 'на границе' : 'edge'}>~</span>;
+    return (
+      <span role="img" className="sens-glyph edge" aria-label={ru ? 'на границе' : 'edge'}>
+        ~
+      </span>
+    );
   }
-  return <span className="sens-glyph changes" aria-label={ru ? 'меняется' : 'changes'}>✕</span>;
+  return (
+    <span role="img" className="sens-glyph changes" aria-label={ru ? 'меняется' : 'changes'}>
+      ✕
+    </span>
+  );
 }
 
 export function SensitivityPopover({

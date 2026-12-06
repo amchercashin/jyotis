@@ -1,18 +1,28 @@
 {
   "name": "jyotish-monorepo",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=12"
+  },
   "scripts": {
     "build:wasm": "bash packages/ephemeris-swisseph-wasm/scripts/build-wasm.sh",
+    "lint": "biome lint .",
+    "format:check": "biome format .",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "verify:ephemeris": "node tools/verify/verify-ephemeris.mjs",
     "dev:web": "pnpm --filter @jyotish/web dev",
-    "build:web": "pnpm --filter @jyotish/web build"
+    "build:web": "pnpm --filter @jyotish/web build",
+    "check:bundle": "node tools/verify/check-bundle-budget.mjs"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^22.15.0",
+    "happy-dom": "^21.0.4",
     "typescript": "^5.8.2",
     "vitest": "^3.1.1"
   }

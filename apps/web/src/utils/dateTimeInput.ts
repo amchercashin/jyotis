@@ -204,7 +204,7 @@ export function detectClockFormat(appLocale: Locale, browserLocale?: string): Cl
   }
 }
 
-function useJulianLeapRule(year: number, month: number, calendar: CalendarSystem): boolean {
+function usesJulianLeapRule(year: number, month: number, calendar: CalendarSystem): boolean {
   if (calendar === 'julian') return true;
   if (calendar === 'gregorian') return false;
   // 'auto': Julian before Oct 15, 1582 (matches SwissEphemerisWasmProvider.resolveCalendarFlag)
@@ -216,7 +216,7 @@ export function isLeapYear(
   calendar: CalendarSystem = 'gregorian',
   month = 2,
 ): boolean {
-  if (useJulianLeapRule(year, month, calendar)) {
+  if (usesJulianLeapRule(year, month, calendar)) {
     return year % 4 === 0;
   }
   return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;

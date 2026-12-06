@@ -19,6 +19,7 @@ import {
   type RashiIndex,
   type SevenGraha,
 } from '@jyotish/core';
+import { getKnowledgeEntry } from '@jyotish/knowledge';
 import { evaluateChartYogas } from '../src/index.ts';
 
 function makeMockChart(
@@ -296,5 +297,131 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     );
     expect(conjKem?.strength).toBe('cancelled');
     expect(conjKem?.modifiers.map((m) => m.code)).toEqual(['bhanga_conj_moon']);
+  });
+
+  it('covers Raja, Viparita Raja, Guru-Chandala, Graha Yuddha, Sunapha/Anapha/Durudhara, Chandra Adhi, Neecha Bhanga dispositor/exaltation rules, D-9 boost/drop/Parivartana, Sambandha & Sanskrit terminology', () => {
+    // 1. Raja Yoga (9th & 10th lords conjunct), Viparita Raja (6th lord in 8th), Guru-Chandala, Graha Yuddha (<1°), Tight Conjunction & Mutual Aspect
+    // Aries Lagna (0°):
+    // 9th lord Jupiter + 10th lord Saturn conjunct in Leo (H5) with Rahu -> Raja + Guru-Chandala + Tight Conjunction
+    // 6th lord Mercury in Scorpio (H8) -> Viparita Raja (Harsha)
+    // Mars & Venus within 0.4° in Aquarius (H11) -> Graha Yuddha + Mutual Aspect with Leo (H5)!
+    const chart1 = makeMockChart(10, {
+      Jupiter: 135.0, // Leo H5 (9th lord)
+      Saturn: 137.0,  // Leo H5 (10th lord) -> Raja (9-10)
+      Rahu: 140.0,    // Leo H5 -> Guru-Chandala!
+      Ketu: 320.0,    // Aquarius H11
+      Mercury: 225.0, // Scorpio H8 (6th lord in 8th -> Viparita Raja!)
+      Moon: 227.5,    // Scorpio H8 (Δ2.5° from Mercury -> Tight Conjunction, not shadowed by named 2-planet yogas!)
+      Mars: 315.0,    // Aquarius H11
+      Venus: 315.4,   // Aquarius H11 -> Graha Yuddha (Δ0.4° < 1°)
+      Sun: 45.0,      // Taurus H2 -> Mutual 7th Aspect with Mercury in Scorpio H8!
+    });
+
+    const report1 = evaluateChartYogas(chart1);
+    expect(report1.byLens.D1.some((y) => y.category === 'raja')).toBe(true);
+    expect(report1.byLens.D1.some((y) => y.knowledgeId === 'yoga.viparita_raja')).toBe(true);
+    expect(report1.byLens.D1.some((y) => y.knowledgeId === 'yoga.guru_chandala')).toBe(true);
+    expect(report1.byLens.D1.some((y) => y.knowledgeId === 'status.graha_yuddha')).toBe(true);
+    expect(
+      report1.byLens.D1.some((y) => y.knowledgeId === 'yoga.sambandha_tight_conjunction'),
+    ).toBe(true);
+    expect(
+      report1.byLens.D1.some((y) => y.knowledgeId === 'yoga.sambandha_mutual_aspect'),
+    ).toBe(true);
+
+    // Verify Sanskrit terminology mode flows into yoga explanations
+    const sanskritReport = evaluateChartYogas(chart1, 'sanskrit');
+    const rajaSk = sanskritReport.byLens.D1.find((y) => y.category === 'raja');
+    expect(rajaSk).toBeDefined();
+    expect(rajaSk!.explanationRu).toMatch(/Гуру|Шани/);
+    expect(rajaSk!.explanationEn).toMatch(/Guru|Shani/);
+
+    // 2. Lunar flanking yogas: Sunapha (2nd only), Anapha (12th only), Durudhara (both 2nd & 12th), Chandra Adhi (benefics in 6/7/8 from Moon)
+    const sunaphaChart = makeMockChart(10, {
+      Moon: 15,      // Aries
+      Mars: 45,      // Taurus (2nd from Moon)
+      Mercury: 165,  // Virgo (6th from Moon)
+      Jupiter: 195,  // Libra (7th from Moon)
+      Venus: 225,    // Scorpio (8th from Moon -> Chandra Adhi with 3 benefics!)
+      Saturn: 135,   // Leo
+      Sun: 345,      // Pisces (12th from Moon — excluded from Anapha/Durudhara!)
+    });
+    const sunaphaRep = evaluateChartYogas(sunaphaChart);
+    expect(sunaphaRep.byLens.CHANDRA.some((y) => y.id === 'chandra_sunapha')).toBe(true);
+    expect(sunaphaRep.byLens.CHANDRA.some((y) => y.id === 'chandra_anapha')).toBe(false);
+    expect(sunaphaRep.byLens.CHANDRA.some((y) => y.id === 'chandra_durudhara')).toBe(false);
+    expect(sunaphaRep.byLens.CHANDRA.some((y) => y.id === 'chandra_adhi')).toBe(true);
+
+    const anaphaChart = makeMockChart(10, {
+      Moon: 15,      // Aries
+      Mars: 345,     // Pisces (12th from Moon)
+      Sun: 45,       // Taurus (excluded)
+      Mercury: 135,
+      Jupiter: 165,
+      Venus: 195,
+      Saturn: 225,
+    });
+    const anaphaRep = evaluateChartYogas(anaphaChart);
+    expect(anaphaRep.byLens.CHANDRA.some((y) => y.id === 'chandra_anapha')).toBe(true);
+    expect(anaphaRep.byLens.CHANDRA.some((y) => y.id === 'chandra_durudhara')).toBe(false);
+
+    const durudharaChart = makeMockChart(10, {
+      Moon: 15,      // Aries
+      Mars: 45,      // Taurus (2nd from Moon)
+      Venus: 345,    // Pisces (12th from Moon) -> Durudhara!
+      Mercury: 135,
+      Jupiter: 165,
+      Saturn: 225,
+    });
+    const durudharaRep = evaluateChartYogas(durudharaChart);
+    expect(durudharaRep.byLens.CHANDRA.some((y) => y.id === 'chandra_durudhara')).toBe(true);
+
+    // 3. Neecha Bhanga via dispositor conjunction + exaltation-sign lord in kendra
+    // Sun debilitated in Libra (sign 6, 195°).
+    // Dispositor Venus conjunct Sun in Libra (sign 6, 198°) -> dispositor_conjunct!
+    // Exaltation sign of Sun is Aries (sign 0), whose lord is Mars -> Mars in Cancer (H4 kendra from Aries Lagna) -> exalt_lord_kendra!
+    const nbChart = makeMockChart(10, {
+      Sun: 195,     // Libra (debilitated)
+      Venus: 198,   // Libra (dispositor conjunct Sun!)
+      Mars: 105,    // Cancer (H4 kendra; lord of Sun's exaltation sign Aries!)
+      Saturn: 135,  // Leo (not kendra, isolates Mars rule)
+      Moon: 165,
+      Mercury: 255,
+      Jupiter: 315,
+    });
+    const nbRep = evaluateChartYogas(nbChart);
+    const nbSun = nbRep.byLens.D1.find((y) => y.id === 'd1_neecha_bhanga_Sun');
+    expect(nbSun).toBeDefined();
+    expect(nbSun!.explanationEn).toContain('conjunct dispositor Venus');
+    expect(nbSun!.explanationEn).toContain('exaltation-sign lord Mars in a kendra');
+
+    // 4. D-9 features: D-9 boost, D-9 drop (strong in D-1 -> debilitated in D-9), and D-9 Parivartana
+    // Sun exalted in Aries 18° (Aries 16°40'-20° -> D9 Virgo; wait Libra is 6th pada of Aries: 6*3.333 = 20°..23°20' -> Sun at 21° Aries is exalted in D1 and debilitated in D9 Libra!)
+    // Mars in Cancer (debilitated in D1) -> Cancer 20°-23°20' is D9 Capricorn (exalted in D9 -> D-9 boost!)
+    // Jupiter in Aries 11° (D9 Cancer = sign 3, Moon's sign) & Moon in Aries 28° (D9 Sagittarius = sign 8, Jupiter's sign) -> D-9 Parivartana!
+    const d9Chart = makeMockChart(10, {
+      Sun: 21.5,     // Aries (exalted D1) -> Libra (debilitated D9 -> d9_drop_Sun)
+      Mars: 111.5,   // Cancer (debilitated D1) -> Capricorn (exalted D9 -> d9_boost_Mars)
+      Jupiter: 11.5, // Aries -> Cancer in D9 (Moon's sign)
+      Moon: 28.5,    // Aries -> Sagittarius in D9 (Jupiter's sign) -> D-9 Parivartana!
+    });
+    const d9Rep = evaluateChartYogas(d9Chart);
+    expect(d9Rep.byLens.D9.some((y) => y.id === 'd9_drop_Sun')).toBe(true);
+    expect(d9Rep.byLens.D9.some((y) => y.id === 'd9_boost_Mars')).toBe(true);
+    expect(
+      d9Rep.byLens.D9.some(
+        (y) => y.category === 'parivartana' && y.grahas.includes('Moon') && y.grahas.includes('Jupiter'),
+      ),
+    ).toBe(true);
+
+    // 5. Every emitted knowledgeId across all reports MUST resolve in @jyotish/knowledge!
+    for (const rep of [report1, sunaphaRep, anaphaRep, durudharaRep, nbRep, d9Rep]) {
+      for (const y of rep.all) {
+        expect(
+          getKnowledgeEntry(y.knowledgeId),
+          `Missing knowledge entry for ${y.id} -> ${y.knowledgeId}`,
+        ).toBeDefined();
+      }
+    }
   });
 });
