@@ -6,9 +6,12 @@ import {
 } from '@jyotish/core';
 import {
   UI_TEXT,
+  formatAyanamshaName,
   formatDignity,
   formatGrahaName,
   formatRashiName,
+  formatVaraCounterpart,
+  formatVaraName,
   type Locale,
   type TerminologyStyle,
 } from '../i18n/terms.ts';
@@ -85,8 +88,8 @@ export function PrintSheet({
         <div>
           <strong style={{ fontSize: '13.5pt' }}>{title}</strong>
           <div style={{ fontSize: '8.5pt', color: '#444', marginTop: '2pt' }}>
-            {t.ayanamsha}: {chart.config.ayanamsha} ({formatDms(chart.ayanamshaDeg)}) ·{' '}
-            {chart.config.nodeType === 'true' ? 'True Nodes' : 'Mean Nodes'} · {t.lagna}:{' '}
+            {t.ayanamsha}: {formatAyanamshaName(chart.config.ayanamsha)} ({formatDms(chart.ayanamshaDeg)}) ·{' '}
+            {chart.config.nodeType === 'true' ? t.nodesTrue : t.nodesMean} · {t.lagna}:{' '}
             {formatRashiName(chart.lagna.signIndex, locale, terminology)}{' '}
             {formatDms(chart.lagna.degreeInSign)}
           </div>
@@ -151,8 +154,9 @@ export function PrintSheet({
           <span className="print-k">{t.tithi}:</span> {chart.panchanga.tithi[locale]}
         </div>
         <div>
-          <span className="print-k">{t.vara}:</span> {chart.panchanga.vara[locale]} (
-          {chart.panchanga.vara.sanskrit})
+          <span className="print-k">{t.vara}:</span>{' '}
+          {formatVaraName(chart.panchanga.vara, locale, terminology)} (
+          {formatVaraCounterpart(chart.panchanga.vara, locale, terminology)})
         </div>
         <div>
           <span className="print-k">{t.nakshatra}:</span>{' '}
@@ -198,7 +202,7 @@ export function PrintSheet({
             const chalitH = chart.chalit.grahaChalitHouse[body];
             const shifted = chalitH !== g.wholeSignHouse;
             const statuses = [
-              g.dignity !== 'neutral' ? formatDignity(g.dignity, locale) : '',
+              g.dignity !== 'neutral' ? formatDignity(g.dignity, locale, terminology) : '',
               g.isVargottama ? '▫' : '',
               g.isRetrograde && body !== 'Rahu' && body !== 'Ketu' ? 'R' : '',
               g.isStationary ? 'S' : '',

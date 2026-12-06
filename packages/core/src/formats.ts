@@ -1,6 +1,9 @@
 import {
   ALL_GRAHAS,
+  type AyanamshaId,
   type CalendarSystem,
+  type CelestialBody,
+  type DashaYearLength,
   type GeoCoordinates,
 } from '@jyotish/ephemeris-interface';
 import { RASHIS } from './zodiac.ts';
@@ -294,19 +297,20 @@ export function encodeChartToHash(
     'name' | 'localDateTime' | 'utcOffsetMinutes' | 'ianaTimezone' | 'regionCode' | 'coordinates' | 'locationName' | 'presetId'
   >,
   anonymize = false,
+  locale: 'ru' | 'en' = 'ru',
 ): string {
   // In anonymized mode, round coordinates to 0.1° (~11 km, preserves Lagna within ~2' while protecting exact hospital/address)
   const precision = anonymize ? 1 : 4;
   const payload: SharedChartPayload = {
     v: 1,
-    n: anonymize ? 'Натив' : record.name,
+    n: anonymize ? (locale === 'ru' ? 'Натив' : 'Native') : record.name,
     dt: record.localDateTime,
     tz: record.utcOffsetMinutes,
     ia: anonymize ? 'UTC' : record.ianaTimezone,
     ...(!anonymize && record.regionCode ? { rc: record.regionCode } : {}),
     lat: Number(record.coordinates.latitude.toFixed(precision)),
     lon: Number(record.coordinates.longitude.toFixed(precision)),
-    loc: anonymize ? 'Обезличено' : record.locationName,
+    loc: anonymize ? (locale === 'ru' ? 'Обезличено' : 'Anonymized') : record.locationName,
     p: record.presetId,
   };
   return `chart=${encodeBase64Url(utf8ToBytes(JSON.stringify(payload)))}`;
@@ -338,21 +342,81 @@ export function decodeChartFromHash(hash: string): SharedChartPayload | null {
   }
 }
 
+const GRAHA_LABEL: Record<
+  CelestialBody,
+  { ru: string; en: string; sanskritRu: string; sanskritEn: string }
+> = {
+  Sun: { ru: 'Солнце', en: 'Sun', sanskritRu: 'Сурья', sanskritEn: 'Surya' },
+  Moon: { ru: 'Луна', en: 'Moon', sanskritRu: 'Чандра', sanskritEn: 'Chandra' },
+  Mars: { ru: 'Марс', en: 'Mars', sanskritRu: 'Мангала', sanskritEn: 'Mangala' },
+  Mercury: { ru: 'Меркурий', en: 'Mercury', sanskritRu: 'Будха', sanskritEn: 'Budha' },
+  Jupiter: { ru: 'Юпитер', en: 'Jupiter', sanskritRu: 'Гуру', sanskritEn: 'Guru' },
+  Venus: { ru: 'Венера', en: 'Venus', sanskritRu: 'Шукра', sanskritEn: 'Shukra' },
+  Saturn: { ru: 'Сатурн', en: 'Saturn', sanskritRu: 'Шани', sanskritEn: 'Shani' },
+  Rahu: { ru: 'Раху', en: 'Rahu', sanskritRu: 'Раху', sanskritEn: 'Rahu' },
+  Ketu: { ru: 'Кету', en: 'Ketu', sanskritRu: 'Кету', sanskritEn: 'Ketu' },
+};
+
 const DIGNITY_LABEL = {
   ru: {
-    exalted: 'Экзальтация',
-    moolatrikona: 'Мулатрикона',
-    own: 'Свой знак',
-    debilitated: 'Падение',
-    neutral: '',
+    localized: {
+      exalted: 'Экзальтация',
+      moolatrikona: 'Мулатрикона',
+      own: 'Свой знак',
+      debilitated: 'Падение',
+      neutral: '',
+    },
+    sanskrit: {
+      exalted: 'Учча',
+      moolatrikona: 'Мулатрикона',
+      own: 'Свакшетра',
+      debilitated: 'Нича',
+      neutral: '',
+    },
   },
   en: {
-    exalted: 'Exalted',
-    moolatrikona: 'Moolatrikona',
-    own: 'Own Sign',
-    debilitated: 'Debilitated',
-    neutral: '',
+    localized: {
+      exalted: 'Exalted',
+      moolatrikona: 'Moolatrikona',
+      own: 'Own Sign',
+      debilitated: 'Debilitated',
+      neutral: '',
+    },
+    sanskrit: {
+      exalted: 'Uccha',
+      moolatrikona: 'Moolatrikona',
+      own: 'Svakshetra',
+      debilitated: 'Neecha',
+      neutral: '',
+    },
   },
+} as const;
+
+const AYANAMSHA_LABEL: Record<AyanamshaId, string> = {
+  lahiri_standard: 'Standard Lahiri',
+  lahiri_true_chitrapaksha: 'True Chitrapaksha',
+  raman: 'B.V. Raman',
+  krishnamurti: 'Krishnamurti (KP)',
+  pushya_paksha: 'Pushya Paksha',
+  fagan_bradley: 'Fagan / Bradley',
+};
+
+const DASHA_YEAR_LABEL: Record<DashaYearLength, { ru: string; en: string }> = {
+  tropical_365_2425: { ru: '365.2425 дн.', en: '365.2425 days' },
+  solar_360_deg: { ru: '360° солнечн.', en: '360° solar' },
+  savana_360_days: { ru: '360 дн. (Савана)', en: '360 days (Savana)' },
+  sidereal_365_25636: { ru: '365.25636 дн.', en: '365.25636 days' },
+};
+
+const PRESET_LABEL: Record<string, { ru: string; en: string }> = {
+  classic_ru: { ru: 'Классика (Astro.Expert / Vedic-Horo)', en: 'Classic (Astro.Expert / Vedic-Horo)' },
+  jhora_sjc: { ru: 'JHora / SJC', en: 'JHora / SJC' },
+  custom: { ru: 'Пользовательский', en: 'Custom' },
+};
+
+const DASHA_LEVEL_LABEL = {
+  ru: ['', 'Махадаша', 'Антардаша', 'Пратьянтардаша', 'Сукшмадаша', 'Пранадаша'],
+  en: ['', 'Mahadasha', 'Antardasha', 'Pratyantardasha', 'Sookshmadasha', 'Pranadasha'],
 } as const;
 
 export function serializeChartForAi(
@@ -363,12 +427,14 @@ export function serializeChartForAi(
     locationName: string;
     utcOffsetMinutes: number;
     locale?: 'ru' | 'en';
+    terminology?: 'localized' | 'sanskrit';
     nowJdUt?: number;
     anonymize?: boolean;
     questionTemplate?: string;
   },
 ): string {
   const lang = meta.locale ?? 'ru';
+  const style = meta.terminology ?? 'localized';
   const ru = lang === 'ru';
   const displayName = meta.anonymize
     ? ru ? 'Натив (обезличено)' : 'Native (Anonymized)'
@@ -385,7 +451,31 @@ export function serializeChartForAi(
     return `${String(deg).padStart(2, '0')}°${String(min).padStart(2, '0')}'`;
   };
 
-  const rName = (idx: number) => (ru ? RASHIS[idx]!.ru : RASHIS[idx]!.en);
+  const gName = (body: CelestialBody) => {
+    const g = GRAHA_LABEL[body];
+    if (style === 'sanskrit') return ru ? g.sanskritRu : g.sanskritEn;
+    return ru ? g.ru : g.en;
+  };
+
+  const rName = (idx: number) => {
+    const r = RASHIS[idx]!;
+    if (style === 'sanskrit') return ru ? r.sanskritRu : r.sanskritEn;
+    return ru ? r.ru : r.en;
+  };
+
+  const presetLabel = (PRESET_LABEL[chart.config.presetId] ?? PRESET_LABEL.custom)![lang];
+  const ayanamshaLabel = AYANAMSHA_LABEL[chart.config.ayanamsha];
+  const nodesLabel =
+    chart.config.nodeType === 'true'
+      ? ru ? 'Истинные узлы' : 'True Nodes'
+      : ru ? 'Средние узлы' : 'Mean Nodes';
+  const dashaYearLabel = DASHA_YEAR_LABEL[chart.config.dashaYearLength][lang];
+  const padaPrefix = ru ? 'п.' : 'p.';
+  const varaSanskrit = ru ? chart.panchanga.vara.sanskritRu : chart.panchanga.vara.sanskritEn;
+  const varaDisplay =
+    style === 'sanskrit'
+      ? `${varaSanskrit} (${chart.panchanga.vara[lang]})`
+      : `${chart.panchanga.vara[lang]} (${varaSanskrit})`;
 
   const lines: string[] = [
     ru
@@ -393,20 +483,30 @@ export function serializeChartForAi(
       : `# Jyotish Chart Passport (Verified Swiss Ephemeris Calculations)`,
     `- **${ru ? 'Карта' : 'Chart'}:** ${displayName}`,
     `- **${ru ? 'Дата/время' : 'Date/Time'}:** ${meta.localDateTime} · ${displayPlace}`,
-    `- **${ru ? 'Настройки' : 'Settings'}:** preset \`${chart.config.presetId}\`, ayanamsha \`${chart.config.ayanamsha}\` (${fmtDeg(chart.ayanamshaDeg)}), nodes \`${chart.config.nodeType}\`, dasha year \`${chart.config.dashaYearLength}\``,
-    `- **${ru ? 'Лагна (D-1)' : 'Lagna (D-1)'}:** ${rName(chart.lagna.signIndex)} ${fmtDeg(chart.lagna.degreeInSign)} (${chart.lagna.nakshatra[lang]} p.${chart.lagna.pada})`,
-    `- **D-9 Lagna:** ${rName(chart.vargas.D9.lagnaSign)} | **D-10 Lagna:** ${rName(chart.vargas.D10.lagnaSign)}`,
-    `- **${ru ? 'Панчанга' : 'Panchanga'}:** ${chart.panchanga.tithi[lang]}, ${chart.panchanga.vara[lang]} (${chart.panchanga.vara.sanskrit}), ${chart.panchanga.nakshatra.info[lang]} p.${chart.panchanga.nakshatra.pada}, ${chart.panchanga.yoga[lang]}, ${chart.panchanga.karana[lang]}`,
-    `- **${ru ? 'Функционально' : 'Functional'}:** Yogakaraka: ${chart.functionalNature.yogakarakas.join(', ') || (ru ? 'нет' : 'none')} | Marakas: ${chart.functionalNature.marakas.join(', ')} | Badhakesha (H${chart.functionalNature.badhakaHouse}): ${chart.functionalNature.badhakesha}`,
+    ru
+      ? `- **Настройки:** пресет «${presetLabel}», аянамша ${ayanamshaLabel} (${fmtDeg(chart.ayanamshaDeg)}), ${nodesLabel}, год даши ${dashaYearLabel}`
+      : `- **Settings:** preset "${presetLabel}", ayanamsha ${ayanamshaLabel} (${fmtDeg(chart.ayanamshaDeg)}), ${nodesLabel}, dasha year ${dashaYearLabel}`,
+    `- **${ru ? 'Лагна (D-1)' : 'Lagna (D-1)'}:** ${rName(chart.lagna.signIndex)} ${fmtDeg(chart.lagna.degreeInSign)} (${chart.lagna.nakshatra[lang]} ${padaPrefix}${chart.lagna.pada})`,
+    ru
+      ? `- **D-9 Лагна:** ${rName(chart.vargas.D9.lagnaSign)} | **D-10 Лагна:** ${rName(chart.vargas.D10.lagnaSign)}`
+      : `- **D-9 Lagna:** ${rName(chart.vargas.D9.lagnaSign)} | **D-10 Lagna:** ${rName(chart.vargas.D10.lagnaSign)}`,
+    `- **${ru ? 'Панчанга' : 'Panchanga'}:** ${chart.panchanga.tithi[lang]}, ${varaDisplay}, ${chart.panchanga.nakshatra.info[lang]} ${padaPrefix}${chart.panchanga.nakshatra.pada}, ${chart.panchanga.yoga[lang]}, ${chart.panchanga.karana[lang]}`,
+    ru
+      ? `- **Функционально:** Йогакарака: ${chart.functionalNature.yogakarakas.map(gName).join(', ') || 'нет'} | Мараки: ${chart.functionalNature.marakas.map(gName).join(', ')} | Бадхакеша (${chart.functionalNature.badhakaHouse}-й дом): ${gName(chart.functionalNature.badhakesha)}`
+      : `- **Functional:** Yogakaraka: ${chart.functionalNature.yogakarakas.map(gName).join(', ') || 'none'} | Marakas: ${chart.functionalNature.marakas.map(gName).join(', ')} | Badhakesha (House ${chart.functionalNature.badhakaHouse}): ${gName(chart.functionalNature.badhakesha)}`,
   ];
 
   if (chart.panchanga.gulika || chart.panchanga.mandi) {
     const parts: string[] = [];
     if (chart.panchanga.gulika) {
-      parts.push(`Gulika: ${rName(chart.panchanga.gulika.signIndex)} ${fmtDeg(chart.panchanga.gulika.degreeInSign)}`);
+      parts.push(
+        `${ru ? 'Гулика' : 'Gulika'}: ${rName(chart.panchanga.gulika.signIndex)} ${fmtDeg(chart.panchanga.gulika.degreeInSign)}`,
+      );
     }
     if (chart.panchanga.mandi) {
-      parts.push(`Mandi: ${rName(chart.panchanga.mandi.signIndex)} ${fmtDeg(chart.panchanga.mandi.degreeInSign)}`);
+      parts.push(
+        `${ru ? 'Манди' : 'Mandi'}: ${rName(chart.panchanga.mandi.signIndex)} ${fmtDeg(chart.panchanga.mandi.degreeInSign)}`,
+      );
     }
     lines.push(`- **${ru ? 'Упаграхи' : 'Upagrahas'}:** ${parts.join(' | ')}`);
   }
@@ -414,7 +514,7 @@ export function serializeChartForAi(
   if (chart.planetaryWars.length > 0) {
     lines.push(
       `- **${ru ? 'Граха-юддха (планетная война)' : 'Graha Yuddha (Planetary War)'}:** ${chart.planetaryWars
-        .map((w) => `${w.winner} > ${w.loser} (Δ${w.separationDeg.toFixed(2)}°)`)
+        .map((w) => `${gName(w.winner)} > ${gName(w.loser)} (Δ${w.separationDeg.toFixed(2)}°)`)
         .join('; ')}`,
     );
   }
@@ -439,12 +539,12 @@ export function serializeChartForAi(
       g.isCombust ? (ru ? 'Сожж.' : 'Combust') : '',
       g.isGandanta ? (ru ? 'Ганданта' : 'Gandanta') : '',
       g.isVargottama ? (ru ? 'Варготтама' : 'Vargottama') : '',
-      DIGNITY_LABEL[lang][g.dignity],
+      DIGNITY_LABEL[lang][style][g.dignity],
     ]
       .filter(Boolean)
       .join(', ');
     lines.push(
-      `| ${body} | ${rName(g.signIndex)} | ${fmtDeg(g.degreeInSign)} | ${g.wholeSignHouse} | ${chalitH}${chalitH !== g.wholeSignHouse ? '*' : ''} | ${d9Sign} | ${d10Sign} | ${g.nakshatra[lang]} (${g.pada}) | ${flags || '—'} |`,
+      `| ${gName(body)} | ${rName(g.signIndex)} | ${fmtDeg(g.degreeInSign)} | ${g.wholeSignHouse} | ${chalitH}${chalitH !== g.wholeSignHouse ? '*' : ''} | ${d9Sign} | ${d10Sign} | ${g.nakshatra[lang]} (${g.pada}) | ${flags || '—'} |`,
     );
   }
 
@@ -463,7 +563,7 @@ export function serializeChartForAi(
         ru ? '## Текущие активные периоды Вимшоттари' : '## Active Vimshottari Periods (Now)',
         ...active.map(
           (p) =>
-            `- **L${p.level} ${p.lord}:** ${p.startDate} — ${p.endDate}`,
+            `- **${DASHA_LEVEL_LABEL[lang][p.level]} — ${gName(p.lord)}:** ${p.startDate} — ${p.endDate}`,
         ),
       );
     }
@@ -471,7 +571,7 @@ export function serializeChartForAi(
 
   lines.push('', ru ? '## Вимшоттари-даша (Махадаши)' : '## Vimshottari Mahadashas');
   for (const md of chart.vimshottari.mahadashas) {
-    lines.push(`- **${md.lord}:** ${md.startDate} — ${md.endDate}`);
+    lines.push(`- **${gName(md.lord)}:** ${md.startDate} — ${md.endDate}`);
   }
 
   lines.push(

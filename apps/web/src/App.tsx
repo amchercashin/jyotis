@@ -62,9 +62,12 @@ import {
 import {
   TERM_EXPLANATIONS,
   UI_TEXT,
+  formatAyanamshaName,
   formatDignity,
   formatGrahaName,
   formatRashiName,
+  formatVaraCounterpart,
+  formatVaraName,
   type Locale,
   type TerminologyStyle,
 } from './i18n/terms.ts';
@@ -376,6 +379,11 @@ export function App() {
       meta.setAttribute('content', theme === 'graphite' ? '#121417' : '#FAF8F4');
     }
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = UI_TEXT[locale].pageTitle;
+  }, [locale]);
 
   useEffect(() => {
     saveUiPrefs({
@@ -717,9 +725,8 @@ export function App() {
   }, [cityQuery, cityDropdownOpen]);
 
   const handleSelectCity = (city: CityRecord) => {
-    const display = city.nameRu
-      ? `${city.nameRu}, ${city.country}`
-      : `${city.nameEn}, ${city.country}`;
+    const cityLabel = locale === 'ru' ? (city.nameRu || city.nameEn) : city.nameEn;
+    const display = `${cityLabel}, ${city.country}`;
     setLocationName(display);
     setCountryCode(city.country);
     setRegionCode(city.regionCode);
@@ -954,7 +961,7 @@ export function App() {
   const handleImportJson = async (file: File) => {
     try {
       const hadOwnBefore = storageHealth.ownCount > 0;
-      const result = await chartRepository.importJson(await file.text());
+      const result = await chartRepository.importJson(await file.text(), locale);
       const list = await chartRepository.list();
       setStorageError(null);
       setSavedCharts(list);
@@ -1034,7 +1041,7 @@ export function App() {
   };
 
   const handleShareLink = async () => {
-    const hash = encodeChartToHash(buildCurrentRecord(), anonymize);
+    const hash = encodeChartToHash(buildCurrentRecord(), anonymize, locale);
     const url = `${window.location.origin}${window.location.pathname}#${hash}`;
     const ok = await safeCopyText(url);
     showToast(ok ? t.copiedLinkToast : t.clipboardErrorToast);
@@ -1280,16 +1287,24 @@ export function App() {
 
                 <div className="overflow-row">
                   <span>{locale === 'ru' ? 'Термины' : 'Terms'}</span>
-                  <select
-                    className="select"
-                    style={{ width: 'auto', padding: '4px 7px', fontSize: 12 }}
-                    value={terminology}
-                    onChange={(e) => setTerminology(e.target.value as TerminologyStyle)}
-                  >
-                    <option value="localized">{locale === 'ru' ? 'Привычные' : 'English'}</option>
-                    <option value="sanskrit">{locale === 'ru' ? 'Санскрит' : 'Sanskrit'}</option>
-                    <option value="dual">{locale === 'ru' ? 'Оба' : 'Dual'}</option>
-                  </select>
+                  <div className="chip-group">
+                    <button
+                      type="button"
+                      className={`chip ${terminology === 'localized' ? 'active' : ''}`}
+                      title={t.termsLocalizedHint}
+                      onClick={() => setTerminology('localized')}
+                    >
+                      {t.termsLocalized}
+                    </button>
+                    <button
+                      type="button"
+                      className={`chip ${terminology === 'sanskrit' ? 'active' : ''}`}
+                      title={t.termsSanskritHint}
+                      onClick={() => setTerminology('sanskrit')}
+                    >
+                      {t.termsSanskrit}
+                    </button>
+                  </div>
                 </div>
 
                 <div className="overflow-row">
@@ -2398,7 +2413,7 @@ export function App() {
                                       g.dignity === 'debilitated' ? 'malefic' : 'benefic'
                                     }`}
                                   >
-                                    {formatDignity(g.dignity, locale)}
+                                    {formatDignity(g.dignity, locale, terminology)}
                                   </span>
                                 )}
                                 {g.isVargottama && <span className="badge benefic">▫</span>}
@@ -2453,7 +2468,7 @@ export function App() {
                               return (
                                 <tr key={h.house} style={{ cursor: 'default' }}>
                                   <td>
-                                    <strong>H{h.house}</strong>
+                                    <strong>{h.house}</strong>
                                   </td>
                                   <td>
                                     {formatRashiName(sStart, locale, terminology)}{' '}
@@ -2504,7 +2519,8 @@ export function App() {
                     className="tabular"
                     style={{ fontSize: 11.5, color: 'var(--muted)', marginBottom: 8 }}
                   >
-                    {t.ayanamsha}: {formatDms(res.ayanamshaDeg)} ({res.config.ayanamsha})
+                    {t.ayanamsha}: {formatDms(res.ayanamshaDeg)} (
+                    {formatAyanamshaName(res.config.ayanamsha)})
                   </div>
                   <div className="panchanga-grid tabular">
                     <div className="panchanga-cell">
@@ -2531,9 +2547,11 @@ export function App() {
                           </InfoPopover>
                         )}
                       </div>
-                      <div className="panchanga-v">{res.panchanga.vara[locale]}</div>
+                      <div className="panchanga-v">
+                        {formatVaraName(res.panchanga.vara, locale, terminology)}
+                      </div>
                       <div className="panchanga-sub">
-                        {res.panchanga.vara.sanskrit} (
+                        {formatVaraCounterpart(res.panchanga.vara, locale, terminology)} (
                         {formatGrahaName(res.panchanga.vara.lord, locale, terminology)})
                       </div>
                     </div>
@@ -2670,6 +2688,7 @@ export function App() {
             anonymize={anonymize}
             onToggleAnonymize={() => setAnonymize((a) => !a)}
             locale={locale}
+            terminology={terminology}
             onToast={(msg) => showToast(msg)}
           />
         </Suspense>

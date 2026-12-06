@@ -1,29 +1,37 @@
-import type { BaseDignity, CelestialBody, PanchadhaRelation, RashiIndex } from '@jyotish/core';
+import type {
+  AyanamshaId,
+  BaseDignity,
+  CelestialBody,
+  PanchadhaRelation,
+  PanchangaResult,
+  RashiIndex,
+} from '@jyotish/core';
 import { RASHIS } from '@jyotish/core';
 
 export type Locale = 'ru' | 'en';
-export type TerminologyStyle = 'localized' | 'sanskrit' | 'dual';
+export type TerminologyStyle = 'localized' | 'sanskrit';
 
-interface GrahaTerms {
-  ru: string;
-  en: string;
-  sanskritRu: string;
-  sanskritEn: string;
-  shortEn: string;
-  shortRu: string;
-  shortSanskrit: string;
+export interface GrahaTerms {
+  /** Universal 2-letter Latin chart code (Vedic-Horo / JHora / international standard) */
+  readonly code: string;
+  readonly ru: string;
+  readonly en: string;
+  readonly sanskritRu: string;
+  readonly sanskritEn: string;
+  readonly iast: string;
+  readonly devanagari: string;
 }
 
 export const GRAHA_TERMS: Record<CelestialBody, GrahaTerms> = {
-  Sun: { ru: 'Солнце', en: 'Sun', sanskritRu: 'Сурья', sanskritEn: 'Surya', shortEn: 'Su', shortRu: 'Сл', shortSanskrit: 'Sy' },
-  Moon: { ru: 'Луна', en: 'Moon', sanskritRu: 'Чандра', sanskritEn: 'Chandra', shortEn: 'Mo', shortRu: 'Лн', shortSanskrit: 'Ch' },
-  Mars: { ru: 'Марс', en: 'Mars', sanskritRu: 'Мангала', sanskritEn: 'Mangala', shortEn: 'Ma', shortRu: 'Мр', shortSanskrit: 'Mg' },
-  Mercury: { ru: 'Меркурий', en: 'Mercury', sanskritRu: 'Будха', sanskritEn: 'Budha', shortEn: 'Me', shortRu: 'Ме', shortSanskrit: 'Bu' },
-  Jupiter: { ru: 'Юпитер', en: 'Jupiter', sanskritRu: 'Гуру', sanskritEn: 'Guru', shortEn: 'Ju', shortRu: 'Юп', shortSanskrit: 'Gu' },
-  Venus: { ru: 'Венера', en: 'Venus', sanskritRu: 'Шукра', sanskritEn: 'Shukra', shortEn: 'Ve', shortRu: 'Ве', shortSanskrit: 'Sk' },
-  Saturn: { ru: 'Сатурн', en: 'Saturn', sanskritRu: 'Шани', sanskritEn: 'Shani', shortEn: 'Sa', shortRu: 'Ст', shortSanskrit: 'Sn' },
-  Rahu: { ru: 'Раху', en: 'Rahu', sanskritRu: 'Раху', sanskritEn: 'Rahu', shortEn: 'Ra', shortRu: 'Ра', shortSanskrit: 'Ra' },
-  Ketu: { ru: 'Кету', en: 'Ketu', sanskritRu: 'Кету', sanskritEn: 'Ketu', shortEn: 'Ke', shortRu: 'Ке', shortSanskrit: 'Ke' },
+  Sun: { code: 'Su', ru: 'Солнце', en: 'Sun', sanskritRu: 'Сурья', sanskritEn: 'Surya', iast: 'Sūrya', devanagari: 'सूर्य' },
+  Moon: { code: 'Mo', ru: 'Луна', en: 'Moon', sanskritRu: 'Чандра', sanskritEn: 'Chandra', iast: 'Candra', devanagari: 'चन्द्र' },
+  Mars: { code: 'Ma', ru: 'Марс', en: 'Mars', sanskritRu: 'Мангала', sanskritEn: 'Mangala', iast: 'Maṅgala', devanagari: 'मङ्गल' },
+  Mercury: { code: 'Me', ru: 'Меркурий', en: 'Mercury', sanskritRu: 'Будха', sanskritEn: 'Budha', iast: 'Budha', devanagari: 'बुध' },
+  Jupiter: { code: 'Ju', ru: 'Юпитер', en: 'Jupiter', sanskritRu: 'Гуру', sanskritEn: 'Guru', iast: 'Guru', devanagari: 'गुरु' },
+  Venus: { code: 'Ve', ru: 'Венера', en: 'Venus', sanskritRu: 'Шукра', sanskritEn: 'Shukra', iast: 'Śukra', devanagari: 'शुक्र' },
+  Saturn: { code: 'Sa', ru: 'Сатурн', en: 'Saturn', sanskritRu: 'Шани', sanskritEn: 'Shani', iast: 'Śani', devanagari: 'शनि' },
+  Rahu: { code: 'Ra', ru: 'Раху', en: 'Rahu', sanskritRu: 'Раху', sanskritEn: 'Rahu', iast: 'Rāhu', devanagari: 'राहु' },
+  Ketu: { code: 'Ke', ru: 'Кету', en: 'Ketu', sanskritRu: 'Кету', sanskritEn: 'Ketu', iast: 'Ketu', devanagari: 'केतु' },
 };
 
 export function formatGrahaName(
@@ -32,21 +40,57 @@ export function formatGrahaName(
   style: TerminologyStyle,
 ): string {
   const t = GRAHA_TERMS[body];
-  const loc = locale === 'ru' ? t.ru : t.en;
-  const sk = locale === 'ru' ? t.sanskritRu : t.sanskritEn;
-  if (style === 'localized' || loc === sk) return loc;
-  if (style === 'sanskrit') return sk;
-  return `${loc} (${sk})`;
+  if (style === 'sanskrit') {
+    return locale === 'ru' ? t.sanskritRu : t.sanskritEn;
+  }
+  return locale === 'ru' ? t.ru : t.en;
 }
 
-export function formatGrahaShort(
+/**
+ * Always returns the universal 2-letter Latin abbreviation (Su, Mo, Ma, Me, Ju, Ve, Sa, Ra, Ke)
+ * used across JHora, Vedic-Horo.ru, Astro.Expert, and international Jyotish practice.
+ */
+export function formatGrahaShort(body: CelestialBody): string {
+  return GRAHA_TERMS[body].code;
+}
+
+/**
+ * Deduplicated scholarly reference subtitle for the Graha Inspector header:
+ * e.g. RU localized Saturn -> "Шани · Śani · शनि", EN localized Saturn -> "Śani · शनि".
+ */
+export function formatGrahaReferenceSubtitle(
   body: CelestialBody,
   locale: Locale,
   style: TerminologyStyle,
 ): string {
   const t = GRAHA_TERMS[body];
-  if (style === 'sanskrit') return t.shortSanskrit;
-  return locale === 'ru' ? t.shortRu : t.shortEn;
+  const parts: string[] = [];
+
+  if (locale === 'ru') {
+    const counterpart = style === 'localized' ? t.sanskritRu : t.ru;
+    const primary = style === 'localized' ? t.ru : t.sanskritRu;
+    if (counterpart !== primary) {
+      parts.push(counterpart);
+    }
+    parts.push(t.iast, t.devanagari);
+  } else {
+    if (style === 'sanskrit') {
+      if (t.en !== t.sanskritEn) {
+        parts.push(t.en);
+      }
+      if (t.iast !== t.sanskritEn) {
+        parts.push(t.iast);
+      }
+      parts.push(t.devanagari);
+    } else {
+      if (t.iast !== t.en) {
+        parts.push(t.iast);
+      }
+      parts.push(t.devanagari);
+    }
+  }
+
+  return parts.join(' · ');
 }
 
 export function formatRashiName(
@@ -55,38 +99,206 @@ export function formatRashiName(
   style: TerminologyStyle,
 ): string {
   const r = RASHIS[signIndex]!;
-  const loc = locale === 'ru' ? r.ru : r.en;
-  const sk = r.sanskrit;
-  if (style === 'localized') return loc;
-  if (style === 'sanskrit') return sk;
-  return `${loc} (${sk})`;
+  if (style === 'sanskrit') {
+    return locale === 'ru' ? r.sanskritRu : r.sanskritEn;
+  }
+  return locale === 'ru' ? r.ru : r.en;
 }
 
-export function formatDignity(dignity: BaseDignity, locale: Locale): string {
-  const map: Record<BaseDignity, [string, string]> = {
-    exalted: ['Экзальтация ↑', 'Exalted ↑'],
-    moolatrikona: ['Мулатрикона', 'Moolatrikona'],
-    own: ['Свой знак', 'Own Sign'],
-    debilitated: ['Падение ↓', 'Debilitated ↓'],
-    neutral: ['Обычное', 'Neutral'],
-  };
-  return map[dignity][locale === 'ru' ? 0 : 1];
+/**
+ * Compact companion line for the Inspector sign row (counterpart + Devanagari):
+ * e.g. RU localized Libra -> "Тула · तुला", EN localized Libra -> "Tulā · तुला".
+ */
+export function formatRashiReferenceSub(
+  signIndex: RashiIndex,
+  locale: Locale,
+  style: TerminologyStyle,
+): string {
+  const r = RASHIS[signIndex]!;
+  if (locale === 'ru') {
+    const counterpart = style === 'localized' ? r.sanskritRu : r.ru;
+    return `${counterpart} · ${r.devanagari}`;
+  }
+  const counterpart = style === 'localized' ? r.iast : r.en;
+  return `${counterpart} · ${r.devanagari}`;
 }
 
-export function formatPanchadha(rel: PanchadhaRelation, locale: Locale): string {
-  const map: Record<PanchadhaRelation, [string, string]> = {
-    great_friend: ['Большой друг (Адхимитра)', 'Great Friend (Adhimitra)'],
-    friend: ['Друг (Митра)', 'Friend (Mitra)'],
-    neutral: ['Нейтрал (Сама)', 'Neutral (Sama)'],
-    enemy: ['Враг (Шатру)', 'Enemy (Shatru)'],
-    great_enemy: ['Большой враг (Адхишатру)', 'Great Enemy (Adhishatru)'],
-  };
-  return map[rel][locale === 'ru' ? 0 : 1];
+interface TermEntry {
+  readonly ru: string;
+  readonly en: string;
+  readonly sanskritRu: string;
+  readonly sanskritEn: string;
+  readonly devanagari: string;
+}
+
+const DIGNITY_TERMS: Record<BaseDignity, TermEntry & { readonly arrow: string }> = {
+  exalted: { ru: 'Экзальтация', en: 'Exalted', sanskritRu: 'Учча', sanskritEn: 'Uccha', devanagari: 'उच्च', arrow: ' ↑' },
+  moolatrikona: { ru: 'Мулатрикона', en: 'Moolatrikona', sanskritRu: 'Мулатрикона', sanskritEn: 'Moolatrikona', devanagari: 'मूलत्रिकोण', arrow: '' },
+  own: { ru: 'Свой знак', en: 'Own Sign', sanskritRu: 'Свакшетра', sanskritEn: 'Svakshetra', devanagari: 'स्वक्षेत्र', arrow: '' },
+  debilitated: { ru: 'Падение', en: 'Debilitated', sanskritRu: 'Нича', sanskritEn: 'Neecha', devanagari: 'नीच', arrow: ' ↓' },
+  neutral: { ru: 'Обычное', en: 'Neutral', sanskritRu: 'Сама', sanskritEn: 'Sama', devanagari: 'सम', arrow: '' },
+};
+
+export function formatDignity(
+  dignity: BaseDignity,
+  locale: Locale,
+  style: TerminologyStyle = 'localized',
+): string {
+  const d = DIGNITY_TERMS[dignity];
+  const base =
+    style === 'sanskrit'
+      ? locale === 'ru'
+        ? d.sanskritRu
+        : d.sanskritEn
+      : locale === 'ru'
+        ? d.ru
+        : d.en;
+  return `${base}${d.arrow}`;
+}
+
+export function formatDignityReferenceSub(
+  dignity: BaseDignity,
+  locale: Locale,
+  style: TerminologyStyle,
+): string {
+  const d = DIGNITY_TERMS[dignity];
+  const primary =
+    style === 'sanskrit'
+      ? locale === 'ru'
+        ? d.sanskritRu
+        : d.sanskritEn
+      : locale === 'ru'
+        ? d.ru
+        : d.en;
+  const counterpart =
+    style === 'sanskrit'
+      ? locale === 'ru'
+        ? d.ru
+        : d.en
+      : locale === 'ru'
+        ? d.sanskritRu
+        : d.sanskritEn;
+  return counterpart !== primary ? `${counterpart} · ${d.devanagari}` : d.devanagari;
+}
+
+export function formatDignityShortTag(
+  dignity: BaseDignity,
+  locale: Locale,
+  style: TerminologyStyle,
+): { text: string; tone: string } | null {
+  if (dignity === 'exalted') {
+    const text =
+      style === 'sanskrit'
+        ? locale === 'ru'
+          ? 'учча ↑'
+          : 'uccha ↑'
+        : locale === 'ru'
+          ? 'экз. ↑'
+          : 'exalt ↑';
+    return { text, tone: 'benefic' };
+  }
+  if (dignity === 'moolatrikona') {
+    return { text: locale === 'ru' ? 'мулатр.' : 'moola', tone: 'benefic' };
+  }
+  if (dignity === 'own') {
+    const text =
+      style === 'sanskrit'
+        ? locale === 'ru'
+          ? 'свакш.'
+          : 'svaksh.'
+        : locale === 'ru'
+          ? 'свой'
+          : 'own';
+    return { text, tone: 'benefic' };
+  }
+  if (dignity === 'debilitated') {
+    const text =
+      style === 'sanskrit'
+        ? locale === 'ru'
+          ? 'нича ↓'
+          : 'neecha ↓'
+        : locale === 'ru'
+          ? 'пад. ↓'
+          : 'debil ↓';
+    return { text, tone: 'malefic' };
+  }
+  return null;
+}
+
+const PANCHADHA_TERMS: Record<PanchadhaRelation, TermEntry> = {
+  great_friend: { ru: 'Большой друг', en: 'Great Friend', sanskritRu: 'Адхимитра', sanskritEn: 'Adhimitra', devanagari: 'अधिमित्र' },
+  friend: { ru: 'Друг', en: 'Friend', sanskritRu: 'Митра', sanskritEn: 'Mitra', devanagari: 'मित्र' },
+  neutral: { ru: 'Нейтрал', en: 'Neutral', sanskritRu: 'Сама', sanskritEn: 'Sama', devanagari: 'सम' },
+  enemy: { ru: 'Враг', en: 'Enemy', sanskritRu: 'Шатру', sanskritEn: 'Shatru', devanagari: 'शत्रु' },
+  great_enemy: { ru: 'Большой враг', en: 'Great Enemy', sanskritRu: 'Адхишатру', sanskritEn: 'Adhishatru', devanagari: 'अधिशत्रु' },
+};
+
+export function formatPanchadha(
+  rel: PanchadhaRelation,
+  locale: Locale,
+  style: TerminologyStyle = 'localized',
+): string {
+  const p = PANCHADHA_TERMS[rel];
+  if (style === 'sanskrit') {
+    return locale === 'ru' ? p.sanskritRu : p.sanskritEn;
+  }
+  return locale === 'ru' ? p.ru : p.en;
+}
+
+export function formatPanchadhaReferenceSub(
+  rel: PanchadhaRelation,
+  locale: Locale,
+  style: TerminologyStyle,
+): string {
+  const p = PANCHADHA_TERMS[rel];
+  const counterpart =
+    style === 'sanskrit'
+      ? locale === 'ru'
+        ? p.ru
+        : p.en
+      : locale === 'ru'
+        ? p.sanskritRu
+        : p.sanskritEn;
+  return `${counterpart} · ${p.devanagari}`;
+}
+
+export function formatVaraName(
+  vara: PanchangaResult['vara'],
+  locale: Locale,
+  style: TerminologyStyle,
+): string {
+  const sk = locale === 'ru' ? vara.sanskritRu : vara.sanskritEn;
+  const loc = locale === 'ru' ? vara.ru : vara.en;
+  return style === 'sanskrit' ? sk : loc;
+}
+
+export function formatVaraCounterpart(
+  vara: PanchangaResult['vara'],
+  locale: Locale,
+  style: TerminologyStyle,
+): string {
+  const sk = locale === 'ru' ? vara.sanskritRu : vara.sanskritEn;
+  const loc = locale === 'ru' ? vara.ru : vara.en;
+  return style === 'sanskrit' ? loc : sk;
+}
+
+const AYANAMSHA_NAMES: Record<AyanamshaId, string> = {
+  lahiri_standard: 'Standard Lahiri',
+  lahiri_true_chitrapaksha: 'True Chitrapaksha',
+  raman: 'B.V. Raman',
+  krishnamurti: 'Krishnamurti (KP)',
+  pushya_paksha: 'Pushya Paksha',
+  fagan_bradley: 'Fagan / Bradley',
+};
+
+export function formatAyanamshaName(id: AyanamshaId): string {
+  return AYANAMSHA_NAMES[id];
 }
 
 export const UI_TEXT = {
   ru: {
     appTitle: 'Jyotish Workbench',
+    pageTitle: 'Jyotish Workbench — Ведическая астрология',
     subtitle: 'Ведическая астрология · Offline PWA',
     newChart: 'Новая карта',
     chartsDb: 'База карт',
@@ -111,10 +323,14 @@ export const UI_TEXT = {
     layersBtn: 'Слои',
     northStyle: 'Северный',
     southStyle: 'Южный',
+    termsLocalized: 'Привычные',
+    termsSanskrit: 'Санскрит',
+    termsLocalizedHint: 'Сатурн, Весы',
+    termsSanskritHint: 'Шани, Тула',
     layersLabel: 'Слои:',
     layerDegrees: 'Градусы',
     layerStatuses: 'Статусы',
-    layerUpagrahas: 'Гк/Мд',
+    layerUpagrahas: 'Gk/Md',
     layerChalit: 'Чалит*',
     layerMoonHouses: 'От Луны ☾',
     compactLabel: 'Компактно',
@@ -148,8 +364,10 @@ export const UI_TEXT = {
     presetCustom: 'Пользовательские настройки',
     calcSettingsTitle: 'Параметры расчёта',
     lagna: 'Лагна',
-    lagnaShort: 'Лг',
+    lagnaShort: 'As',
     ayanamsha: 'Аянамша',
+    nodesTrue: 'Истинные узлы',
+    nodesMean: 'Средние узлы',
     panchanga: 'Панчанга рождения',
     tithi: 'Титхи',
     vara: 'Вара',
@@ -164,7 +382,7 @@ export const UI_TEXT = {
     moshierWarning: 'Эфемериды Moshier (даты вне 1800–2100 гг., точность ~1″; вне ядра Swiss Ephemeris).',
     degenerateChalitWarning: 'Высокая широта: дома Шрипати вырождены (< 5°). Для анализа используйте знаковую карту Раши (D-1).',
     stelliumCompressedHint: 'В переполненных домах градусы скрыты ради читаемости — нажмите на дом или граху для деталей.',
-    inspectorEmpty: 'Нажмите на любую граху на карте или в таблице — откроется досье (достоинства, Панчадха-майтри, роль для Лагны и классические пояснения).',
+    inspectorEmpty: 'Нажмите на любую граху на карте или в таблице — откроется досье (достоинства, Панчадха-майтри, роль для Лагны, санскрит и классические пояснения).',
     copiedAiToast: 'Паспорт карты скопирован — вставьте (Cmd+V / Ctrl+V) в чат ИИ.',
     copiedLinkToast: 'Ссылка на карту скопирована в буфер обмена.',
     clipboardErrorToast: 'Буфер обмена недоступен — скопируйте текст вручную.',
@@ -203,6 +421,7 @@ export const UI_TEXT = {
   },
   en: {
     appTitle: 'Jyotish Workbench',
+    pageTitle: 'Jyotish Workbench — Vedic Astrology',
     subtitle: 'Vedic Astrology · Offline PWA',
     newChart: 'New Chart',
     chartsDb: 'Saved Charts',
@@ -227,6 +446,10 @@ export const UI_TEXT = {
     layersBtn: 'Layers',
     northStyle: 'North',
     southStyle: 'South',
+    termsLocalized: 'Common',
+    termsSanskrit: 'Sanskrit',
+    termsLocalizedHint: 'Saturn, Libra',
+    termsSanskritHint: 'Shani, Tula',
     layersLabel: 'Layers:',
     layerDegrees: 'Degrees',
     layerStatuses: 'Statuses',
@@ -266,6 +489,8 @@ export const UI_TEXT = {
     lagna: 'Lagna',
     lagnaShort: 'As',
     ayanamsha: 'Ayanamsha',
+    nodesTrue: 'True Nodes',
+    nodesMean: 'Mean Nodes',
     panchanga: 'Birth Panchanga',
     tithi: 'Tithi',
     vara: 'Vara',
@@ -280,7 +505,7 @@ export const UI_TEXT = {
     moshierWarning: 'Moshier ephemeris fallback (dates outside 1800–2100, ~1″ precision).',
     degenerateChalitWarning: 'High latitude: degenerate Sripati houses (< 5°). Prefer Whole Sign Rashi (D-1).',
     stelliumCompressedHint: 'Degrees are hidden in crowded houses for clarity — click a house or graha to inspect.',
-    inspectorEmpty: 'Click any graha on the chart or in the table to inspect dignity, Panchadha Maitri, functional role for this Lagna, and classical explanations.',
+    inspectorEmpty: 'Click any graha on the chart or in the table to inspect dignity, Panchadha Maitri, functional role for this Lagna, Sanskrit originals, and classical explanations.',
     copiedAiToast: 'Chart passport copied — paste (Cmd+V / Ctrl+V) into your AI chat.',
     copiedLinkToast: 'Shareable chart link copied to clipboard.',
     clipboardErrorToast: 'Clipboard unavailable — copy the text manually.',

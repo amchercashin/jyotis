@@ -3,7 +3,6 @@ import {
   SEVEN_GRAHAS,
   formatDms,
   getVargaSignDignity,
-  type BaseDignity,
   type CelestialBody,
   type FullChartResult,
   type SevenGraha,
@@ -14,9 +13,15 @@ import {
   TERM_EXPLANATIONS,
   UI_TEXT,
   formatDignity,
+  formatDignityReferenceSub,
+  formatDignityShortTag,
   formatGrahaName,
+  formatGrahaReferenceSubtitle,
+  formatGrahaShort,
   formatPanchadha,
+  formatPanchadhaReferenceSub,
   formatRashiName,
+  formatRashiReferenceSub,
   type Locale,
   type TerminologyStyle,
 } from '../i18n/terms.ts';
@@ -30,14 +35,6 @@ interface GrahaInspectorProps {
   locale: Locale;
   terminology: TerminologyStyle;
   onClose?: () => void;
-}
-
-function shortDignityTag(dignity: BaseDignity, locale: Locale): { text: string; tone: string } | null {
-  if (dignity === 'exalted') return { text: locale === 'ru' ? 'экз. ↑' : 'exalt ↑', tone: 'benefic' };
-  if (dignity === 'moolatrikona') return { text: locale === 'ru' ? 'мулатр.' : 'moola', tone: 'benefic' };
-  if (dignity === 'own') return { text: locale === 'ru' ? 'свой' : 'own', tone: 'benefic' };
-  if (dignity === 'debilitated') return { text: locale === 'ru' ? 'пад. ↓' : 'debil ↓', tone: 'malefic' };
-  return null;
 }
 
 export function GrahaInspector({
@@ -107,7 +104,7 @@ export function GrahaInspector({
           {chart.panchanga.gulika && (
             <>
               <span style={{ color: 'var(--muted)' }}>
-                {locale === 'ru' ? 'Гулика (Гк)' : 'Gulika (Gk)'}
+                {locale === 'ru' ? 'Гулика (Gk)' : 'Gulika (Gk)'}
               </span>
               <span>
                 {formatRashiName(chart.panchanga.gulika.signIndex, locale, terminology)}{' '}
@@ -118,7 +115,7 @@ export function GrahaInspector({
           {chart.panchanga.mandi && (
             <>
               <span style={{ color: 'var(--muted)' }}>
-                {locale === 'ru' ? 'Манди (Мд)' : 'Mandi (Md)'}
+                {locale === 'ru' ? 'Манди (Md)' : 'Mandi (Md)'}
               </span>
               <span>
                 {formatRashiName(chart.panchanga.mandi.signIndex, locale, terminology)}{' '}
@@ -193,10 +190,14 @@ export function GrahaInspector({
   const fvHouse = ((fvSign - fvChart.lagnaSign + 12) % 12) + 1;
   const fvDig = getVargaSignDignity(selectedGraha, fvSign);
 
-  const d1DigTag = shortDignityTag(g.dignity, locale);
-  const d9DigTag = shortDignityTag(d9Dig, locale);
-  const fvDigTag = shortDignityTag(fvDig, locale);
+  const d1DigTag = formatDignityShortTag(g.dignity, locale, terminology);
+  const d9DigTag = formatDignityShortTag(d9Dig, locale, terminology);
+  const fvDigTag = formatDignityShortTag(fvDig, locale, terminology);
   const houseUnit = locale === 'ru' ? 'д' : 'H';
+  const nakRefSub =
+    g.nakshatra.iast !== g.nakshatra[locale]
+      ? `${g.nakshatra.iast} · ${g.nakshatra.devanagari}`
+      : g.nakshatra.devanagari;
 
   const xrayItems = [
     {
@@ -233,24 +234,32 @@ export function GrahaInspector({
 
   return (
     <div className="tabular">
-      <div className="panel-title">
-        <span>{formatGrahaName(selectedGraha, locale, terminology)}</span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ fontSize: 11, fontWeight: 500, textTransform: 'none' }}>
-            {locale === 'ru' ? 'Досье грахи' : 'Graha Dossier'}
-          </span>
-          {onClose && (
-            <button
-              type="button"
-              className="btn btn-icon"
-              style={{ padding: '2px 5px' }}
-              onClick={onClose}
-              aria-label={t.close}
-              title={t.close}
-            >
-              <X size={14} />
-            </button>
-          )}
+      <div className="inspector-graha-head">
+        <div className="inspector-graha-top">
+          <div className="inspector-graha-title">
+            <strong>{formatGrahaName(selectedGraha, locale, terminology)}</strong>
+            <span className="inspector-code-pill">{formatGrahaShort(selectedGraha)}</span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--muted)' }}>
+              {locale === 'ru' ? 'Досье грахи' : 'Graha Dossier'}
+            </span>
+            {onClose && (
+              <button
+                type="button"
+                className="btn btn-icon"
+                style={{ padding: '2px 5px' }}
+                onClick={onClose}
+                aria-label={t.close}
+                title={t.close}
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="inspector-graha-sub">
+          {formatGrahaReferenceSubtitle(selectedGraha, locale, terminology)}
         </div>
       </div>
 
@@ -330,14 +339,19 @@ export function GrahaInspector({
 
       <div className="inspector-kv" style={{ borderBottom: 'none', paddingBottom: 0 }}>
         <span style={{ color: 'var(--muted)' }}>{locale === 'ru' ? 'Знак D-1' : 'D-1 Sign'}</span>
-        <strong>
-          {formatRashiName(g.signIndex, locale, terminology)} {formatDms(g.degreeInSign)}
-        </strong>
+        <span className="inspector-val-stack">
+          <strong>
+            {formatRashiName(g.signIndex, locale, terminology)} {formatDms(g.degreeInSign)}
+          </strong>
+          <span className="inspector-ref-sub">
+            {formatRashiReferenceSub(g.signIndex, locale, terminology)}
+          </span>
+        </span>
 
         <span style={{ color: 'var(--muted)' }}>
           {locale === 'ru' ? 'Дом Раши / Чалит' : 'Rashi / Chalit'}
         </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, justifyContent: 'flex-end' }}>
           <span>
             {g.wholeSignHouse} / {chalitHouse}
             {chalitHouse !== g.wholeSignHouse ? ' *' : ''}
@@ -362,21 +376,34 @@ export function GrahaInspector({
         <span style={{ color: 'var(--muted)' }}>
           {locale === 'ru' ? 'Достоинство' : 'Dignity'}
         </span>
-        <span>{formatDignity(g.dignity, locale)}</span>
+        <span className="inspector-val-stack">
+          <span>{formatDignity(g.dignity, locale, terminology)}</span>
+          <span className="inspector-ref-sub">
+            {formatDignityReferenceSub(g.dignity, locale, terminology)}
+          </span>
+        </span>
 
         {relationToDispositor && (
           <>
             <span style={{ color: 'var(--muted)' }}>
               {locale === 'ru' ? 'Панчадха к диспозитору' : 'Panchadha to Lord'}
             </span>
-            <span>{formatPanchadha(relationToDispositor, locale)}</span>
+            <span className="inspector-val-stack">
+              <span>{formatPanchadha(relationToDispositor, locale, terminology)}</span>
+              <span className="inspector-ref-sub">
+                {formatPanchadhaReferenceSub(relationToDispositor, locale, terminology)}
+              </span>
+            </span>
           </>
         )}
 
         <span style={{ color: 'var(--muted)' }}>{t.nakshatra}</span>
-        <span>
-          {g.nakshatra[locale]} ({t.padaShort}
-          {g.pada})
+        <span className="inspector-val-stack">
+          <span>
+            {g.nakshatra[locale]} ({t.padaShort}
+            {g.pada})
+          </span>
+          <span className="inspector-ref-sub">{nakRefSub}</span>
         </span>
 
         <span style={{ color: 'var(--muted)' }}>

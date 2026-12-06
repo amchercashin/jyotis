@@ -1,12 +1,16 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SwissEphemerisWasmProvider } from '@jyotish/ephemeris-swisseph-wasm';
 import {
+  NAKSHATRAS,
   PRESET_CLASSIC_RU,
   PRESET_JHORA_SJC,
+  RASHIS,
+  SHODASHAVARGAS,
   assessChartSensitivity,
   calcVargaSign,
   calculateFullChart,
   decodeChartFromHash,
+  encodeChartToHash,
   expandVimshottariSubPeriods,
   findActiveVimshottariChain,
   formatDms,
@@ -14,6 +18,7 @@ import {
   getVargaSignDignity,
   localToUtDateTime,
   parseJhdFile,
+  serializeChartForAi,
 } from '../src/index.ts';
 
 describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
@@ -423,5 +428,121 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     } finally {
       progressive.dispose();
     }
+  });
+
+  it('Terminology & i18n integrity: complete Sanskrit/IAST/Devanagari metadata & zero cross-script leaks', () => {
+    const cyrillicRe = /[А-Яа-яЁё]/;
+    const devanagariRe = /[\u0900-\u097F]/;
+
+    // All 12 Rashis have clean EN Sanskrit (no Cyrillic), IAST, and Devanagari
+    expect(RASHIS).toHaveLength(12);
+    for (const r of RASHIS) {
+      expect(r.sanskritRu).toMatch(cyrillicRe);
+      expect(r.sanskritEn).not.toMatch(cyrillicRe);
+      expect(r.iast.length).toBeGreaterThan(0);
+      expect(r.devanagari).toMatch(devanagariRe);
+    }
+
+    // All 27 Nakshatras & 16 Shodashavargas carry Devanagari originals
+    expect(NAKSHATRAS).toHaveLength(27);
+    for (const n of NAKSHATRAS) {
+      expect(n.en).not.toMatch(cyrillicRe);
+      expect(n.ru).toMatch(cyrillicRe);
+      expect(n.devanagari).toMatch(devanagariRe);
+    }
+    expect(SHODASHAVARGAS).toHaveLength(16);
+    for (const v of SHODASHAVARGAS) {
+      expect(v.devanagari).toMatch(devanagariRe);
+    }
+
+    const chart = calculateFullChart(
+      provider,
+      localToUtDateTime('1986-07-14T14:25:00', 240),
+      { latitude: 55.7522, longitude: 37.6156 },
+      PRESET_CLASSIC_RU,
+      240,
+    );
+
+    // Vara carries non-Cyrillic sanskritEn & Devanagari
+    expect(chart.panchanga.vara.sanskritEn).toBe('Somavara');
+    expect(chart.panchanga.vara.sanskritRu).toBe('Сомавара');
+    expect(chart.panchanga.vara.devanagari).toMatch(devanagariRe);
+
+    // EN AI passports (both localized & sanskrit) must contain ZERO Cyrillic characters
+    const enCommon = serializeChartForAi(chart, {
+      name: 'Test Native',
+      localDateTime: '1986-07-14T14:25:00',
+      locationName: 'Moscow, RU',
+      utcOffsetMinutes: 240,
+      locale: 'en',
+      terminology: 'localized',
+      nowJdUt: chart.jdUt + 365.2425 * 40,
+      anonymize: true,
+    });
+    expect(enCommon).not.toMatch(cyrillicRe);
+    expect(enCommon).toContain('Native (Anonymized)');
+    expect(enCommon).toContain('Monday (Somavara)');
+    expect(enCommon).toContain('| Saturn |');
+    expect(enCommon).toContain('Standard Lahiri');
+    expect(enCommon).not.toContain('lahiri_standard');
+
+    const enSanskrit = serializeChartForAi(chart, {
+      name: 'Test Native',
+      localDateTime: '1986-07-14T14:25:00',
+      locationName: 'Moscow, RU',
+      utcOffsetMinutes: 240,
+      locale: 'en',
+      terminology: 'sanskrit',
+      nowJdUt: chart.jdUt + 365.2425 * 40,
+    });
+    expect(enSanskrit).not.toMatch(cyrillicRe);
+    expect(enSanskrit).toContain('Somavara (Monday)');
+    expect(enSanskrit).toContain('| Shani |');
+    expect(enSanskrit).toContain('Tula');
+
+    // RU AI passports use Russian planet names & human settings (no raw Sun/Saturn/lahiri_standard)
+    const ruCommon = serializeChartForAi(chart, {
+      name: 'Иван',
+      localDateTime: '1986-07-14T14:25:00',
+      locationName: 'Москва, RU',
+      utcOffsetMinutes: 240,
+      locale: 'ru',
+      terminology: 'localized',
+      nowJdUt: chart.jdUt + 365.2425 * 40,
+    });
+    expect(ruCommon).toContain('| Сатурн |');
+    expect(ruCommon).not.toContain('| Saturn |');
+    expect(ruCommon).not.toContain('lahiri_standard');
+    expect(ruCommon).toContain('Понедельник (Сомавара)');
+
+    const ruSanskrit = serializeChartForAi(chart, {
+      name: 'Иван',
+      localDateTime: '1986-07-14T14:25:00',
+      locationName: 'Москва, RU',
+      utcOffsetMinutes: 240,
+      locale: 'ru',
+      terminology: 'sanskrit',
+    });
+    expect(ruSanskrit).toContain('| Шани |');
+    expect(ruSanskrit).toContain('Тула');
+    expect(ruSanskrit).toContain('Сомавара (Понедельник)');
+
+    // Anonymized URL hash respects EN locale
+    const enHash = encodeChartToHash(
+      {
+        name: 'Secret',
+        localDateTime: '1986-07-14T14:25:00',
+        utcOffsetMinutes: 240,
+        ianaTimezone: 'Europe/Moscow',
+        coordinates: { latitude: 55.7558, longitude: 37.6173 },
+        locationName: 'Moscow',
+        presetId: 'classic_ru',
+      },
+      true,
+      'en',
+    );
+    const decodedEn = decodeChartFromHash(enHash);
+    expect(decodedEn?.n).toBe('Native');
+    expect(decodedEn?.loc).toBe('Anonymized');
   });
 });

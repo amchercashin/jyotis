@@ -57,7 +57,7 @@ export function getChartViewMeta(view: ChartViewId, locale: Locale): {
       domainRu: UI_TEXT.ru.chandraDomain,
       domainEn: UI_TEXT.en.chandraDomain,
       refLabel: t.chandraRef,
-      cornerMark: locale === 'ru' ? 'Лн' : 'Mo',
+      cornerMark: 'Mo',
     };
   }
   if (view === 'SURYA') {
@@ -68,12 +68,12 @@ export function getChartViewMeta(view: ChartViewId, locale: Locale): {
       domainRu: UI_TEXT.ru.suryaDomain,
       domainEn: UI_TEXT.en.suryaDomain,
       refLabel: t.suryaRef,
-      cornerMark: locale === 'ru' ? 'Сл' : 'Su',
+      cornerMark: 'Su',
     };
   }
   if (view === 'CHALIT') {
     return {
-      id: 'Chalit',
+      id: locale === 'ru' ? 'Чалит' : 'Chalit',
       ru: 'Бхава-чалит',
       en: 'Bhava Chalit',
       domainRu: UI_TEXT.ru.chalitDomain,
@@ -438,8 +438,6 @@ function buildItemsBySign(
   chart: FullChartResult,
   view: ChartViewId,
   layers: ChartLayers,
-  locale: Locale,
-  terminology: TerminologyStyle,
 ): { itemsBySign: Map<RashiIndex, CellItem[]>; lagnaSign: RashiIndex } {
   const map = new Map<RashiIndex, CellItem[]>();
   const isChalit = view === 'CHALIT';
@@ -484,7 +482,7 @@ function buildItemsBySign(
     list.push({
       key: body,
       body,
-      label: formatGrahaShort(body, locale, terminology),
+      label: formatGrahaShort(body),
       ...(isRashiBase ? { degText: `${String(degInt).padStart(2, '0')}°` } : {}),
       ...(statusParts.length > 0 ? { statusText: statusParts.join('') } : {}),
       tone,
@@ -499,7 +497,7 @@ function buildItemsBySign(
       const list = map.get(gSign) ?? [];
       list.push({
         key: 'gulika-mandi',
-        label: locale === 'ru' ? 'Гк/Мд' : 'Gk/Md',
+        label: 'Gk/Md',
         tone: 'upagraha',
       });
       map.set(gSign, list);
@@ -508,7 +506,7 @@ function buildItemsBySign(
         const list = map.get(gSign) ?? [];
         list.push({
           key: 'gulika',
-          label: locale === 'ru' ? 'Гк' : 'Gk',
+          label: 'Gk',
           tone: 'upagraha',
         });
         map.set(gSign, list);
@@ -517,7 +515,7 @@ function buildItemsBySign(
         const list = map.get(mSign) ?? [];
         list.push({
           key: 'mandi',
-          label: locale === 'ru' ? 'Мд' : 'Md',
+          label: 'Md',
           tone: 'upagraha',
         });
         map.set(mSign, list);
@@ -547,13 +545,7 @@ export function VedicChartSvg({
   const showMoonOverlay = layers.moonHouses && (varga === 'D1' || isChalit);
   const moonSignIndex = chart.grahas.Moon.signIndex;
 
-  const { itemsBySign, lagnaSign } = buildItemsBySign(
-    chart,
-    varga,
-    layers,
-    locale,
-    terminology,
-  );
+  const { itemsBySign, lagnaSign } = buildItemsBySign(chart, varga, layers);
 
   // Compute aspected signs when a graha is selected
   const selectedSign: RashiIndex | null = selectedGraha

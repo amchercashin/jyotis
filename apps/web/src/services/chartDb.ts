@@ -133,7 +133,7 @@ export interface ChartRepository {
   softDelete(id: string): Promise<void>;
   restore(record: SavedChartRecord): Promise<void>;
   exportJson(): Promise<string>;
-  importJson(rawJson: string): Promise<ImportJsonResult>;
+  importJson(rawJson: string, locale?: 'ru' | 'en'): Promise<ImportJsonResult>;
 }
 
 const ISO_DT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/;
@@ -160,21 +160,34 @@ function isValidSavedChartRecord(c: unknown): c is SavedChartRecord {
 /**
  * Чистый парсер и валидатор JSON-бэкапа карт (тестируется без IndexedDB).
  */
-export function parseChartsBackupJson(rawJson: string): ParsedChartsBackup {
+export function parseChartsBackupJson(
+  rawJson: string,
+  locale: 'ru' | 'en' = 'ru',
+): ParsedChartsBackup {
   let raw: unknown;
   try {
     raw = JSON.parse(rawJson);
   } catch {
-    throw new Error('Некорректный JSON-файл бэкапа');
+    throw new Error(
+      locale === 'ru' ? 'Некорректный JSON-файл бэкапа' : 'Invalid JSON backup file',
+    );
   }
 
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    throw new Error('Некорректный JSON-бэкап: ожидается объект с массивом charts');
+    throw new Error(
+      locale === 'ru'
+        ? 'Некорректный JSON-бэкап: ожидается объект с массивом charts'
+        : 'Invalid JSON backup: expected an object with a charts array',
+    );
   }
 
   const parsed = raw as { schemaVersion?: unknown; charts?: unknown };
   if (!Array.isArray(parsed.charts)) {
-    throw new Error('Некорректный JSON-бэкап: отсутствует массив charts');
+    throw new Error(
+      locale === 'ru'
+        ? 'Некорректный JSON-бэкап: отсутствует массив charts'
+        : 'Invalid JSON backup: missing charts array',
+    );
   }
 
   const valid: SavedChartRecord[] = [];
@@ -207,7 +220,11 @@ export function parseChartsBackupJson(rawJson: string): ParsedChartsBackup {
   }
 
   if (valid.length === 0) {
-    throw new Error('В JSON-файле не найдено ни одной корректной карты');
+    throw new Error(
+      locale === 'ru'
+        ? 'В JSON-файле не найдено ни одной корректной карты'
+        : 'No valid charts found in the JSON file',
+    );
   }
 
   return { valid, skipped };
@@ -304,8 +321,8 @@ export class IndexedDbChartRepository implements ChartRepository {
     );
   }
 
-  async importJson(rawJson: string): Promise<ImportJsonResult> {
-    const { valid, skipped } = parseChartsBackupJson(rawJson);
+  async importJson(rawJson: string, locale: 'ru' | 'en' = 'ru'): Promise<ImportJsonResult> {
+    const { valid, skipped } = parseChartsBackupJson(rawJson, locale);
 
     return db.transaction('rw', [db.charts, db.meta], async () => {
       let added = 0;

@@ -7,25 +7,30 @@ export interface RashiInfo {
   readonly number: number; // 1..12
   readonly en: string;
   readonly ru: string;
+  /** Cyrillic Sanskrit transliteration (alias of sanskritRu for backward compatibility) */
   readonly sanskrit: string;
+  readonly sanskritRu: string;
+  readonly sanskritEn: string;
+  readonly iast: string;
+  readonly devanagari: string;
   readonly lord: CelestialBody;
   readonly element: 'fire' | 'earth' | 'air' | 'water';
   readonly modality: 'movable' | 'fixed' | 'dual';
 }
 
 export const RASHIS: readonly RashiInfo[] = [
-  { index: 0, number: 1, en: 'Aries', ru: 'Овен', sanskrit: 'Меша', lord: 'Mars', element: 'fire', modality: 'movable' },
-  { index: 1, number: 2, en: 'Taurus', ru: 'Телец', sanskrit: 'Вришабха', lord: 'Venus', element: 'earth', modality: 'fixed' },
-  { index: 2, number: 3, en: 'Gemini', ru: 'Близнецы', sanskrit: 'Митхуна', lord: 'Mercury', element: 'air', modality: 'dual' },
-  { index: 3, number: 4, en: 'Cancer', ru: 'Рак', sanskrit: 'Карка', lord: 'Moon', element: 'water', modality: 'movable' },
-  { index: 4, number: 5, en: 'Leo', ru: 'Лев', sanskrit: 'Симха', lord: 'Sun', element: 'fire', modality: 'fixed' },
-  { index: 5, number: 6, en: 'Virgo', ru: 'Дева', sanskrit: 'Канья', lord: 'Mercury', element: 'earth', modality: 'dual' },
-  { index: 6, number: 7, en: 'Libra', ru: 'Весы', sanskrit: 'Тула', lord: 'Venus', element: 'air', modality: 'movable' },
-  { index: 7, number: 8, en: 'Scorpio', ru: 'Скорпион', sanskrit: 'Вришчика', lord: 'Mars', element: 'water', modality: 'fixed' },
-  { index: 8, number: 9, en: 'Sagittarius', ru: 'Стрелец', sanskrit: 'Дхану', lord: 'Jupiter', element: 'fire', modality: 'dual' },
-  { index: 9, number: 10, en: 'Capricorn', ru: 'Козерог', sanskrit: 'Макара', lord: 'Saturn', element: 'earth', modality: 'movable' },
-  { index: 10, number: 11, en: 'Aquarius', ru: 'Водолей', sanskrit: 'Кумбха', lord: 'Saturn', element: 'air', modality: 'fixed' },
-  { index: 11, number: 12, en: 'Pisces', ru: 'Рыбы', sanskrit: 'Мина', lord: 'Jupiter', element: 'water', modality: 'dual' },
+  { index: 0, number: 1, en: 'Aries', ru: 'Овен', sanskrit: 'Меша', sanskritRu: 'Меша', sanskritEn: 'Mesha', iast: 'Meṣa', devanagari: 'मेष', lord: 'Mars', element: 'fire', modality: 'movable' },
+  { index: 1, number: 2, en: 'Taurus', ru: 'Телец', sanskrit: 'Вришабха', sanskritRu: 'Вришабха', sanskritEn: 'Vrishabha', iast: 'Vṛṣabha', devanagari: 'वृषभ', lord: 'Venus', element: 'earth', modality: 'fixed' },
+  { index: 2, number: 3, en: 'Gemini', ru: 'Близнецы', sanskrit: 'Митхуна', sanskritRu: 'Митхуна', sanskritEn: 'Mithuna', iast: 'Mithuna', devanagari: 'मिथुन', lord: 'Mercury', element: 'air', modality: 'dual' },
+  { index: 3, number: 4, en: 'Cancer', ru: 'Рак', sanskrit: 'Карка', sanskritRu: 'Карка', sanskritEn: 'Karka', iast: 'Karka', devanagari: 'कर्क', lord: 'Moon', element: 'water', modality: 'movable' },
+  { index: 4, number: 5, en: 'Leo', ru: 'Лев', sanskrit: 'Симха', sanskritRu: 'Симха', sanskritEn: 'Simha', iast: 'Siṁha', devanagari: 'सिंह', lord: 'Sun', element: 'fire', modality: 'fixed' },
+  { index: 5, number: 6, en: 'Virgo', ru: 'Дева', sanskrit: 'Канья', sanskritRu: 'Канья', sanskritEn: 'Kanya', iast: 'Kanyā', devanagari: 'कन्या', lord: 'Mercury', element: 'earth', modality: 'dual' },
+  { index: 6, number: 7, en: 'Libra', ru: 'Весы', sanskrit: 'Тула', sanskritRu: 'Тула', sanskritEn: 'Tula', iast: 'Tulā', devanagari: 'तुला', lord: 'Venus', element: 'air', modality: 'movable' },
+  { index: 7, number: 8, en: 'Scorpio', ru: 'Скорпион', sanskrit: 'Вришчика', sanskritRu: 'Вришчика', sanskritEn: 'Vrishchika', iast: 'Vṛścika', devanagari: 'वृश्चिक', lord: 'Mars', element: 'water', modality: 'fixed' },
+  { index: 8, number: 9, en: 'Sagittarius', ru: 'Стрелец', sanskrit: 'Дхану', sanskritRu: 'Дхану', sanskritEn: 'Dhanu', iast: 'Dhanu', devanagari: 'धनु', lord: 'Jupiter', element: 'fire', modality: 'dual' },
+  { index: 9, number: 10, en: 'Capricorn', ru: 'Козерог', sanskrit: 'Макара', sanskritRu: 'Макара', sanskritEn: 'Makara', iast: 'Makara', devanagari: 'मकर', lord: 'Saturn', element: 'earth', modality: 'movable' },
+  { index: 10, number: 11, en: 'Aquarius', ru: 'Водолей', sanskrit: 'Кумбха', sanskritRu: 'Кумбха', sanskritEn: 'Kumbha', iast: 'Kumbha', devanagari: 'कुम्भ', lord: 'Saturn', element: 'air', modality: 'fixed' },
+  { index: 11, number: 12, en: 'Pisces', ru: 'Рыбы', sanskrit: 'Мина', sanskritRu: 'Мина', sanskritEn: 'Meena', iast: 'Mīna', devanagari: 'मीन', lord: 'Jupiter', element: 'water', modality: 'dual' },
 ] as const;
 
 export interface NakshatraInfo {
@@ -33,6 +38,8 @@ export interface NakshatraInfo {
   readonly number: number; // 1..27
   readonly en: string;
   readonly ru: string;
+  readonly iast: string;
+  readonly devanagari: string;
   readonly lord: CelestialBody;
 }
 
@@ -48,42 +55,44 @@ const VIMSHOTTARI_CYCLE: readonly CelestialBody[] = [
   'Mercury',
 ];
 
-const NAKSHATRA_NAMES: readonly [string, string][] = [
-  ['Ashwini', 'Ашвини'],
-  ['Bharani', 'Бхарани'],
-  ['Krittika', 'Криттика'],
-  ['Rohini', 'Рохини'],
-  ['Mrigashira', 'Мригашира'],
-  ['Ardra', 'Ардра'],
-  ['Punarvasu', 'Пунарвасу'],
-  ['Pushya', 'Пушья'],
-  ['Ashlesha', 'Ашлеша'],
-  ['Magha', 'Магха'],
-  ['Purva Phalguni', 'Пурва Пхалгуни'],
-  ['Uttara Phalguni', 'Уттара Пхалгуни'],
-  ['Hasta', 'Хаста'],
-  ['Chitra', 'Читра'],
-  ['Swati', 'Свати'],
-  ['Vishakha', 'Вишакха'],
-  ['Anuradha', 'Анурадха'],
-  ['Jyeshtha', 'Джйештха'],
-  ['Mula', 'Мула'],
-  ['Purva Ashadha', 'Пурва Ашадха'],
-  ['Uttara Ashadha', 'Уттара Ашадха'],
-  ['Shravana', 'Шравана'],
-  ['Dhanishta', 'Дхаништха'],
-  ['Shatabhisha', 'Шатабхиша'],
-  ['Purva Bhadrapada', 'Пурва Бхадрапада'],
-  ['Uttara Bhadrapada', 'Уттара Бхадрапада'],
-  ['Revati', 'Ревати'],
+const NAKSHATRA_NAMES: readonly [string, string, string, string][] = [
+  ['Ashwini', 'Ашвини', 'Aśvinī', 'अश्विनी'],
+  ['Bharani', 'Бхарани', 'Bharaṇī', 'भरणी'],
+  ['Krittika', 'Криттика', 'Kṛttikā', 'कृत्तिका'],
+  ['Rohini', 'Рохини', 'Rohiṇī', 'रोहिणी'],
+  ['Mrigashira', 'Мригашира', 'Mṛgaśirā', 'मृगशिरा'],
+  ['Ardra', 'Ардра', 'Ārdrā', 'आर्द्रा'],
+  ['Punarvasu', 'Пунарвасу', 'Punarvasu', 'पुनर्वसु'],
+  ['Pushya', 'Пушья', 'Puṣya', 'पुष्य'],
+  ['Ashlesha', 'Ашлеша', 'Āśleṣā', 'आश्लेषा'],
+  ['Magha', 'Магха', 'Maghā', 'मघा'],
+  ['Purva Phalguni', 'Пурва Пхалгуни', 'Pūrva Phalgunī', 'पूर्व फाल्गुनी'],
+  ['Uttara Phalguni', 'Уттара Пхалгуни', 'Uttara Phalgunī', 'उत्तर फाल्गुनी'],
+  ['Hasta', 'Хаста', 'Hasta', 'हस्त'],
+  ['Chitra', 'Читра', 'Citrā', 'चित्रा'],
+  ['Swati', 'Свати', 'Svātī', 'स्वाती'],
+  ['Vishakha', 'Вишакха', 'Viśākhā', 'विशाखा'],
+  ['Anuradha', 'Анурадха', 'Anurādhā', 'अनुराधा'],
+  ['Jyeshtha', 'Джйештха', 'Jyeṣṭhā', 'ज्येष्ठा'],
+  ['Mula', 'Мула', 'Mūla', 'मूल'],
+  ['Purva Ashadha', 'Пурва Ашадха', 'Pūrvāṣāḍhā', 'पूर्वाषाढा'],
+  ['Uttara Ashadha', 'Уттара Ашадха', 'Uttarāṣāḍhā', 'उत्तराषाढा'],
+  ['Shravana', 'Шравана', 'Śravaṇa', 'श्रवण'],
+  ['Dhanishta', 'Дхаништха', 'Dhaniṣṭhā', 'धनिष्ठा'],
+  ['Shatabhisha', 'Шатабхиша', 'Śatabhiṣā', 'शतभिषा'],
+  ['Purva Bhadrapada', 'Пурва Бхадрапада', 'Pūrva Bhādrapadā', 'पूर्व भाद्रपदा'],
+  ['Uttara Bhadrapada', 'Уттара Бхадрапада', 'Uttara Bhādrapadā', 'उत्तर भाद्रपदा'],
+  ['Revati', 'Ревати', 'Revatī', 'रेवती'],
 ];
 
 export const NAKSHATRAS: readonly NakshatraInfo[] = NAKSHATRA_NAMES.map(
-  ([en, ru], index) => ({
+  ([en, ru, iast, devanagari], index) => ({
     index,
     number: index + 1,
     en,
     ru,
+    iast,
+    devanagari,
     lord: VIMSHOTTARI_CYCLE[index % 9]!,
   }),
 );

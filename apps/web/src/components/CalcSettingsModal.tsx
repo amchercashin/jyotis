@@ -181,16 +181,24 @@ export function CalcSettingsModal({
 
             <div className="settings-inline-item">
               <span className="settings-inline-label">{ru ? 'Термины' : 'Terms'}</span>
-              <select
-                className="select"
-                style={{ width: 'auto', padding: '3px 7px', fontSize: 12 }}
-                value={terminology}
-                onChange={(e) => onChangeTerminology(e.target.value as TerminologyStyle)}
-              >
-                <option value="localized">{ru ? 'Привычные' : 'Common'}</option>
-                <option value="sanskrit">{ru ? 'Санскрит' : 'Sanskrit'}</option>
-                <option value="dual">{ru ? 'Оба' : 'Dual'}</option>
-              </select>
+              <div className="chip-group compact-chips">
+                <button
+                  type="button"
+                  className={`chip ${terminology === 'localized' ? 'active' : ''}`}
+                  title={t.termsLocalizedHint}
+                  onClick={() => onChangeTerminology('localized')}
+                >
+                  {t.termsLocalized}
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${terminology === 'sanskrit' ? 'active' : ''}`}
+                  title={t.termsSanskritHint}
+                  onClick={() => onChangeTerminology('sanskrit')}
+                >
+                  {t.termsSanskrit}
+                </button>
+              </div>
             </div>
 
             <div className="settings-layers-row">
@@ -199,7 +207,7 @@ export function CalcSettingsModal({
                 [
                   ['degrees', t.layerDegrees],
                   ['statuses', t.layerStatuses],
-                  ['upagrahas', ru ? 'Гулика/Манди (Гк/Мд)' : 'Gulika/Mandi (Gk/Md)'],
+                  ['upagrahas', ru ? 'Гулика/Манди (Gk/Md)' : 'Gulika/Mandi (Gk/Md)'],
                   ['chalitShift', ru ? 'Сдвиг Чалит (*)' : 'Chalit Shift (*)'],
                 ] as const
               ).map(([key, label]) => (
@@ -482,8 +490,12 @@ export function CalcSettingsModal({
                 value={config.charaKarakaScheme}
                 onChange={(e) => updateCustom({ charaKarakaScheme: e.target.value === '8' ? 8 : 7 })}
               >
-                <option value="7">7 (БПХШ / Astro.Expert)</option>
-                <option value="8">8 (с Раху / SJC)</option>
+                <option value="7">
+                  {ru ? '7 (БПХШ / Astro.Expert)' : '7 (BPHS / Astro.Expert)'}
+                </option>
+                <option value="8">
+                  {ru ? '8 (с Раху / SJC)' : '8 (with Rahu / SJC)'}
+                </option>
               </select>
             </label>
           </div>

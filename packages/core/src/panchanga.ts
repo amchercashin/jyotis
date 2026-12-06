@@ -73,14 +73,23 @@ const MOVABLE_KARANAS: readonly [string, string][] = [
   ['Vishti (Bhadra)', 'Вишти (Бхадра)'],
 ];
 
-const VARA_NAMES: readonly { en: string; ru: string; sanskrit: string; lord: SevenGraha }[] = [
-  { en: 'Sunday', ru: 'Воскресенье', sanskrit: 'Равивара', lord: 'Sun' },
-  { en: 'Monday', ru: 'Понедельник', sanskrit: 'Сомавара', lord: 'Moon' },
-  { en: 'Tuesday', ru: 'Вторник', sanskrit: 'Мангалавара', lord: 'Mars' },
-  { en: 'Wednesday', ru: 'Среда', sanskrit: 'Будхавара', lord: 'Mercury' },
-  { en: 'Thursday', ru: 'Четверг', sanskrit: 'Гурувара', lord: 'Jupiter' },
-  { en: 'Friday', ru: 'Пятница', sanskrit: 'Шукравара', lord: 'Venus' },
-  { en: 'Saturday', ru: 'Суббота', sanskrit: 'Шанивара', lord: 'Saturn' },
+const VARA_NAMES: readonly {
+  en: string;
+  ru: string;
+  sanskrit: string;
+  sanskritRu: string;
+  sanskritEn: string;
+  iast: string;
+  devanagari: string;
+  lord: SevenGraha;
+}[] = [
+  { en: 'Sunday', ru: 'Воскресенье', sanskrit: 'Равивара', sanskritRu: 'Равивара', sanskritEn: 'Ravivara', iast: 'Ravivāra', devanagari: 'रविवार', lord: 'Sun' },
+  { en: 'Monday', ru: 'Понедельник', sanskrit: 'Сомавара', sanskritRu: 'Сомавара', sanskritEn: 'Somavara', iast: 'Somavāra', devanagari: 'सोमवार', lord: 'Moon' },
+  { en: 'Tuesday', ru: 'Вторник', sanskrit: 'Мангалавара', sanskritRu: 'Мангалавара', sanskritEn: 'Mangalavara', iast: 'Maṅgalavāra', devanagari: 'मङ्गलवार', lord: 'Mars' },
+  { en: 'Wednesday', ru: 'Среда', sanskrit: 'Будхавара', sanskritRu: 'Будхавара', sanskritEn: 'Budhavara', iast: 'Budhavāra', devanagari: 'बुधवार', lord: 'Mercury' },
+  { en: 'Thursday', ru: 'Четверг', sanskrit: 'Гурувара', sanskritRu: 'Гурувара', sanskritEn: 'Guruvara', iast: 'Guruvāra', devanagari: 'गुरुवार', lord: 'Jupiter' },
+  { en: 'Friday', ru: 'Пятница', sanskrit: 'Шукравара', sanskritRu: 'Шукравара', sanskritEn: 'Shukravara', iast: 'Śukravāra', devanagari: 'शुक्रवार', lord: 'Venus' },
+  { en: 'Saturday', ru: 'Суббота', sanskrit: 'Шанивара', sanskritRu: 'Шанивара', sanskritEn: 'Shanivara', iast: 'Śanivāra', devanagari: 'शनिवार', lord: 'Saturn' },
 ];
 
 // BPHS Ch. 3 Mandi rising ghatis (out of 30 ghatis = day/night span) by Vara (0=Sun..6=Sat)
@@ -107,6 +116,10 @@ export interface PanchangaResult {
     readonly en: string;
     readonly ru: string;
     readonly sanskrit: string;
+    readonly sanskritRu: string;
+    readonly sanskritEn: string;
+    readonly iast: string;
+    readonly devanagari: string;
     readonly lord: SevenGraha;
     readonly isBeforeSunrise: boolean;
   };
@@ -250,6 +263,10 @@ export function calculatePanchanga(
       en: varaMeta.en,
       ru: varaMeta.ru,
       sanskrit: varaMeta.sanskrit,
+      sanskritRu: varaMeta.sanskritRu,
+      sanskritEn: varaMeta.sanskritEn,
+      iast: varaMeta.iast,
+      devanagari: varaMeta.devanagari,
       lord: varaMeta.lord,
       isBeforeSunrise,
     },

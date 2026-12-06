@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { serializeChartForAi, type FullChartResult } from '@jyotish/core';
 import { Check, Copy, ExternalLink, Eye, EyeOff, Share2, Sparkles, X } from 'lucide-react';
-import { UI_TEXT, type Locale } from '../i18n/terms.ts';
+import { UI_TEXT, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
 import { safeCopyText } from '../services/clipboard.ts';
 
 export { safeCopyText };
@@ -20,6 +20,7 @@ interface AskAiModalProps {
   anonymize: boolean;
   onToggleAnonymize: () => void;
   locale: Locale;
+  terminology: TerminologyStyle;
   onToast: (msg: string) => void;
 }
 
@@ -41,7 +42,7 @@ const TEMPLATES: Record<
     labelRu: 'Карьера (D-10)',
     labelEn: 'Career (D-10)',
     textRu:
-      'Проанализируй профессиональную реализацию, 10-й дом, Аматъякараку / управителей кендр и карту Дашамша (D-10). Какие направления деятельности, форматы работы (найм/бизнес/исследования) и периоды даш наиболее перспективны? Используй строго приведённые положения без пересчёта.',
+      'Проанализируй профессиональную реализацию, 10-й дом, Аматьякараку / управителей кендр и карту Дашамша (D-10). Какие направления деятельности, форматы работы (найм/бизнес/исследования) и периоды даш наиболее перспективны? Используй строго приведённые положения без пересчёта.',
     textEn:
       'Analyze career trajectory, 10th house, kendra lords, and Dashamsha (D-10). What domains, work styles, and dasha periods are most favorable? Use strictly the verified positions above without recalculating.',
   },
@@ -72,6 +73,7 @@ export function AskAiModal({
   anonymize,
   onToggleAnonymize,
   locale,
+  terminology,
   onToast,
 }: AskAiModalProps) {
   const [templateId, setTemplateId] = useState<PromptTemplateId>('general');
@@ -109,11 +111,12 @@ export function AskAiModal({
       serializeChartForAi(chart, {
         ...meta,
         locale,
+        terminology,
         nowJdUt,
         anonymize,
         ...(questionTemplate ? { questionTemplate } : {}),
       }),
-    [chart, meta, locale, nowJdUt, anonymize, questionTemplate],
+    [chart, meta, locale, terminology, nowJdUt, anonymize, questionTemplate],
   );
 
   if (!open) return null;
@@ -180,8 +183,8 @@ export function AskAiModal({
         <div className="modal-body">
           <p style={{ margin: '0 0 10px', fontSize: 12.5, color: 'var(--ink-secondary)' }}>
             {locale === 'ru'
-              ? 'Готовый проверенный Markdown-паспорт карты (Swiss Ephemeris + текущая даша + Д-1/Чалит/Д-9/Д-10). Вставьте его в любой ИИ-чат — модель не ошибётся в расчёте положений.'
-              : 'Verified Markdown chart passport (Swiss Ephemeris + active dasha + D-1/Chalit/D-9/D-10). Paste it into any AI chat so the model never miscalculates positions.'}
+              ? 'Готовый проверенный Markdown-паспорт карты (Swiss Ephemeris + текущая даша + D-1 / Чалит / D-9 / D-10). Вставьте его в любой ИИ-чат — модель не ошибётся в расчёте положений.'
+              : 'Verified Markdown chart passport (Swiss Ephemeris + active dasha + D-1 / Chalit / D-9 / D-10). Paste it into any AI chat so the model never miscalculates positions.'}
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>

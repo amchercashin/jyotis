@@ -64,9 +64,7 @@ export function loadUiPrefs(): UiPrefs {
           ? 'en'
           : 'ru';
     const terminology: TerminologyStyle =
-      obj?.terminology === 'sanskrit' || obj?.terminology === 'dual'
-        ? obj.terminology
-        : 'localized';
+      obj?.terminology === 'sanskrit' ? 'sanskrit' : 'localized';
     const chartStyle: ChartStyle = obj?.chartStyle === 'south' ? 'south' : 'north';
     const rawLayers = obj?.layers;
     const layers: ChartLayers = {

@@ -29,27 +29,28 @@ export interface VargaMeta {
   readonly en: string;
   readonly ru: string;
   readonly sanskrit: string;
+  readonly devanagari: string;
   readonly domainRu: string;
   readonly domainEn: string;
 }
 
 export const SHODASHAVARGAS: readonly VargaMeta[] = [
-  { id: 'D1', division: 1, en: 'Rashi', ru: 'Раши (Натал)', sanskrit: 'Rāśi', domainRu: 'Общая судьба, тело, личность', domainEn: 'Overall life, body, self' },
-  { id: 'D2', division: 2, en: 'Hora', ru: 'Хора', sanskrit: 'Horā', domainRu: 'Богатство и ресурсы', domainEn: 'Wealth & resources' },
-  { id: 'D3', division: 3, en: 'Drekkana', ru: 'Дреккана', sanskrit: 'Drekkāṇa', domainRu: 'Братья/сёстры, смелость, усилия', domainEn: 'Siblings, courage, initiative' },
-  { id: 'D4', division: 4, en: 'Chaturthamsha', ru: 'Чатуртхамша', sanskrit: 'Caturthāṁśa', domainRu: 'Недвижимость, дом, удача', domainEn: 'Property, home, fortune' },
-  { id: 'D7', division: 7, en: 'Saptamsha', ru: 'Саптамша', sanskrit: 'Saptāṁśa', domainRu: 'Дети и творческое продолжение', domainEn: 'Children & progeny' },
-  { id: 'D9', division: 9, en: 'Navamsha', ru: 'Навамша', sanskrit: 'Navāṁśa', domainRu: 'Брак, дхарма, внутренняя сила', domainEn: 'Marriage, dharma, inner strength' },
-  { id: 'D10', division: 10, en: 'Dashamsha', ru: 'Дашамша', sanskrit: 'Daśāṁśa', domainRu: 'Карьера, статус, профессия', domainEn: 'Career, status, achievement' },
-  { id: 'D12', division: 12, en: 'Dwadashamsha', ru: 'Двадашамша', sanskrit: 'Dvādaśāṁśa', domainRu: 'Родители и родовая линия', domainEn: 'Parents & ancestry' },
-  { id: 'D16', division: 16, en: 'Shodashamsha', ru: 'Шодашамша', sanskrit: 'Ṣoḍaśāṁśa', domainRu: 'Транспорт, комфорт, счастье', domainEn: 'Vehicles, comforts, happiness' },
-  { id: 'D20', division: 20, en: 'Vimshamsha', ru: 'Вимшамша', sanskrit: 'Viṁśāṁśa', domainRu: 'Духовная практика и упасана', domainEn: 'Spiritual practice & devotion' },
-  { id: 'D24', division: 24, en: 'Chaturvimshamsha', ru: 'Сиддхамша', sanskrit: 'Caturviṁśāṁśa', domainRu: 'Образование, знания, учёность', domainEn: 'Education, learning, scholarship' },
-  { id: 'D27', division: 27, en: 'Saptavimshamsha', ru: 'Бхамша', sanskrit: 'Saptaviṁśāṁśa', domainRu: 'Физическая сила и уязвимости', domainEn: 'Physical strength & vulnerabilities' },
-  { id: 'D30', division: 30, en: 'Trimshamsha', ru: 'Тримшамша', sanskrit: 'Triṁśāṁśa', domainRu: 'Испытания и скрытые слабости', domainEn: 'Adversities & hidden challenges' },
-  { id: 'D40', division: 40, en: 'Khavedamsha', ru: 'Кхаведамша', sanskrit: 'Khavedāṁśa', domainRu: 'Материнская линия, тонкая удача', domainEn: 'Maternal lineage, auspiciousness' },
-  { id: 'D45', division: 45, en: 'Akshavedamsha', ru: 'Акшаведамша', sanskrit: 'Akṣavedāṁśa', domainRu: 'Отцовская линия, характер', domainEn: 'Paternal lineage, character' },
-  { id: 'D60', division: 60, en: 'Shashtiamsha', ru: 'Шаштиамша', sanskrit: 'Ṣaṣṭyāṁśa', domainRu: 'Прошлая карма, ректификация', domainEn: 'Past karma, fine rectification' },
+  { id: 'D1', division: 1, en: 'Rashi', ru: 'Раши (Натал)', sanskrit: 'Rāśi', devanagari: 'राशि', domainRu: 'Общая судьба, тело, личность', domainEn: 'Overall life, body, self' },
+  { id: 'D2', division: 2, en: 'Hora', ru: 'Хора', sanskrit: 'Horā', devanagari: 'होरा', domainRu: 'Богатство и ресурсы', domainEn: 'Wealth & resources' },
+  { id: 'D3', division: 3, en: 'Drekkana', ru: 'Дреккана', sanskrit: 'Drekkāṇa', devanagari: 'द्रेक्काण', domainRu: 'Братья/сёстры, смелость, усилия', domainEn: 'Siblings, courage, initiative' },
+  { id: 'D4', division: 4, en: 'Chaturthamsha', ru: 'Чатуртхамша', sanskrit: 'Caturthāṁśa', devanagari: 'चतुर्थांश', domainRu: 'Недвижимость, дом, удача', domainEn: 'Property, home, fortune' },
+  { id: 'D7', division: 7, en: 'Saptamsha', ru: 'Саптамша', sanskrit: 'Saptāṁśa', devanagari: 'सप्तांश', domainRu: 'Дети и творческое продолжение', domainEn: 'Children & progeny' },
+  { id: 'D9', division: 9, en: 'Navamsha', ru: 'Навамша', sanskrit: 'Navāṁśa', devanagari: 'नवांश', domainRu: 'Брак, дхарма, внутренняя сила', domainEn: 'Marriage, dharma, inner strength' },
+  { id: 'D10', division: 10, en: 'Dashamsha', ru: 'Дашамша', sanskrit: 'Daśāṁśa', devanagari: 'दशांश', domainRu: 'Карьера, статус, профессия', domainEn: 'Career, status, achievement' },
+  { id: 'D12', division: 12, en: 'Dwadashamsha', ru: 'Двадашамша', sanskrit: 'Dvādaśāṁśa', devanagari: 'द्वादशांश', domainRu: 'Родители и родовая линия', domainEn: 'Parents & ancestry' },
+  { id: 'D16', division: 16, en: 'Shodashamsha', ru: 'Шодашамша', sanskrit: 'Ṣoḍaśāṁśa', devanagari: 'षोडशांश', domainRu: 'Транспорт, комфорт, счастье', domainEn: 'Vehicles, comforts, happiness' },
+  { id: 'D20', division: 20, en: 'Vimshamsha', ru: 'Вимшамша', sanskrit: 'Viṁśāṁśa', devanagari: 'विंशांश', domainRu: 'Духовная практика и упасана', domainEn: 'Spiritual practice & devotion' },
+  { id: 'D24', division: 24, en: 'Siddhamsha', ru: 'Сиддхамша', sanskrit: 'Caturviṁśāṁśa', devanagari: 'चतुर्विंशांश', domainRu: 'Образование, знания, учёность', domainEn: 'Education, learning, scholarship' },
+  { id: 'D27', division: 27, en: 'Bhamsha', ru: 'Бхамша', sanskrit: 'Saptaviṁśāṁśa', devanagari: 'सप्तविंशांश', domainRu: 'Физическая сила и уязвимости', domainEn: 'Physical strength & vulnerabilities' },
+  { id: 'D30', division: 30, en: 'Trimshamsha', ru: 'Тримшамша', sanskrit: 'Triṁśāṁśa', devanagari: 'त्रिंशांश', domainRu: 'Испытания и скрытые слабости', domainEn: 'Adversities & hidden challenges' },
+  { id: 'D40', division: 40, en: 'Khavedamsha', ru: 'Кхаведамша', sanskrit: 'Khavedāṁśa', devanagari: 'खवेदांश', domainRu: 'Материнская линия, тонкая удача', domainEn: 'Maternal lineage, auspiciousness' },
+  { id: 'D45', division: 45, en: 'Akshavedamsha', ru: 'Акшаведамша', sanskrit: 'Akṣavedāṁśa', devanagari: 'अक्षवेदांश', domainRu: 'Отцовская линия, характер', domainEn: 'Paternal lineage, character' },
+  { id: 'D60', division: 60, en: 'Shashtiamsha', ru: 'Шаштиамша', sanskrit: 'Ṣaṣṭyāṁśa', devanagari: 'षष्ट्यंश', domainRu: 'Прошлая карма, ректификация', domainEn: 'Past karma, fine rectification' },
 ] as const;
 
 const DEFAULT_VARGA_VARIANTS: VargaVariants = {
