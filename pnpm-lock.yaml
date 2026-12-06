@@ -32,6 +32,12 @@ importers:
       '@jyotish/geo':
         specifier: workspace:*
         version: link:../../packages/geo
+      '@jyotish/knowledge':
+        specifier: workspace:*
+        version: link:../../packages/knowledge
+      '@jyotish/rules':
+        specifier: workspace:*
+        version: link:../../packages/rules
       dexie:
         specifier: ^4.0.11
         version: 4.4.7
@@ -83,6 +89,17 @@ importers:
         version: link:../ephemeris-interface
 
   packages/geo: {}
+
+  packages/knowledge: {}
+
+  packages/rules:
+    dependencies:
+      '@jyotish/core':
+        specifier: workspace:*
+        version: link:../core
+      '@jyotish/knowledge':
+        specifier: workspace:*
+        version: link:../knowledge
 
 packages:
 

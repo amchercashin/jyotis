@@ -11,6 +11,7 @@ export interface UiPrefs {
   retroStyle: RetrogradeStyle;
   layers: ChartLayers;
   drawerPinned: boolean;
+  termHints: boolean;
 }
 
 const UI_PREFS_KEY = 'jyotish_ui_prefs_v1';
@@ -27,8 +28,10 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
     upagrahas: false,
     chalitShift: true,
     moonHouses: false,
+    yogaMarkers: false,
   },
   drawerPinned: false,
+  termHints: true,
 };
 
 function getSafeStorage(): Storage | null {
@@ -79,10 +82,12 @@ export function loadUiPrefs(): UiPrefs {
       upagrahas: typeof rawLayers?.upagrahas === 'boolean' ? rawLayers.upagrahas : DEFAULT_UI_PREFS.layers.upagrahas,
       chalitShift: typeof rawLayers?.chalitShift === 'boolean' ? rawLayers.chalitShift : DEFAULT_UI_PREFS.layers.chalitShift,
       moonHouses: typeof rawLayers?.moonHouses === 'boolean' ? rawLayers.moonHouses : DEFAULT_UI_PREFS.layers.moonHouses,
+      yogaMarkers: typeof rawLayers?.yogaMarkers === 'boolean' ? rawLayers.yogaMarkers : false,
     };
     const drawerPinned = typeof obj?.drawerPinned === 'boolean' ? obj.drawerPinned : false;
+    const termHints = typeof obj?.termHints === 'boolean' ? obj.termHints : true;
 
-    return { theme, locale, terminology, chartStyle, retroStyle, layers, drawerPinned };
+    return { theme, locale, terminology, chartStyle, retroStyle, layers, drawerPinned, termHints };
   } catch {
     return DEFAULT_UI_PREFS;
   }

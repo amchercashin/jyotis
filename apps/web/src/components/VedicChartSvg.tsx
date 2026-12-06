@@ -5,6 +5,7 @@ import type {
   RashiIndex,
   VargaId,
 } from '@jyotish/core';
+import type { DetectedYoga } from '@jyotish/rules';
 import { ALL_GRAHAS, SHODASHAVARGAS, getVargaSignDignity } from '@jyotish/core';
 import {
   UI_TEXT,
@@ -24,6 +25,7 @@ export interface ChartLayers {
   upagrahas: boolean;
   chalitShift: boolean;
   moonHouses: boolean;
+  yogaMarkers?: boolean;
 }
 
 export function getChartViewLagnaSign(chart: FullChartResult, view: ChartViewId): RashiIndex {
@@ -112,6 +114,10 @@ interface VedicChartSvgProps {
   selectedGraha: CelestialBody | null;
   onSelectGraha: (body: CelestialBody | null) => void;
   compact?: boolean;
+  /** Активная подсвечиваемая йога/связь (отображается только если совпадает с линзой этой карты) */
+  highlightedYoga?: DetectedYoga | null;
+  /** Опциональная карта количества йог по знакам для тихих угловых микро-меток (когда включён слой yogaMarkers) */
+  yogaCountBySign?: ReadonlyMap<RashiIndex, number>;
 }
 
 function getAspectOffsets(
@@ -541,6 +547,8 @@ export function VedicChartSvg({
   selectedGraha,
   onSelectGraha,
   compact = false,
+  highlightedYoga = null,
+  yogaCountBySign,
 }: VedicChartSvgProps) {
   const clipId = useId();
   const isChalit = varga === 'CHALIT';
@@ -549,6 +557,30 @@ export function VedicChartSvg({
   const vargaMeta = getChartViewMeta(varga, locale);
   const showMoonOverlay = layers.moonHouses && (varga === 'D1' || isChalit);
   const moonSignIndex = chart.grahas.Moon.signIndex;
+
+  const activeYoga =
+    highlightedYoga && highlightedYoga.lens === varga ? highlightedYoga : null;
+  const yogaSignSet = new Set<RashiIndex>(activeYoga ? activeYoga.signs : []);
+  const yogaGrahaSet = new Set<CelestialBody>(activeYoga ? activeYoga.grahas : []);
+  const yogaToneFill = activeYoga
+    ? activeYoga.tone === 'benefic'
+      ? 'var(--benefic-soft)'
+      : activeYoga.tone === 'malefic'
+        ? 'var(--malefic-soft)'
+        : activeYoga.tone === 'warn'
+          ? 'var(--warn-bg)'
+          : 'var(--accent-soft)'
+    : 'transparent';
+  const yogaToneStroke = activeYoga
+    ? activeYoga.tone === 'benefic'
+      ? 'var(--benefic)'
+      : activeYoga.tone === 'malefic'
+        ? 'var(--malefic)'
+        : activeYoga.tone === 'warn'
+          ? 'var(--drishti-stroke)'
+          : 'var(--accent)'
+    : 'var(--accent)';
+  const showYogaMarkers = Boolean(layers.yogaMarkers) && Boolean(yogaCountBySign && yogaCountBySign.size > 0);
 
   const { itemsBySign, lagnaSign } = buildItemsBySign(chart, varga, layers);
 
@@ -613,10 +645,14 @@ export function VedicChartSvg({
 
     return positioned.map(({ item, x, y, fontSize, textAnchor, showDeg, hitW, hitH }) => {
       const isSelected = item.body !== undefined && item.body === selectedGraha;
+      const isYogaGraha = item.body !== undefined && yogaGrahaSet.has(item.body);
       const tailParts: string[] = [];
       if (item.statusText) tailParts.push(item.statusText);
       if (showDeg && item.degText) tailParts.push(item.degText);
       const tail = tailParts.length > 0 ? ` ${tailParts.join(' ')}` : '';
+      const approxLen =
+        (item.isRetro ? item.label.length + (retroStyle === 'parentheses' ? 2 : 1) : item.label.length) +
+        tail.length;
 
       const hitX =
         textAnchor === 'start'
@@ -624,6 +660,13 @@ export function VedicChartSvg({
           : textAnchor === 'end'
             ? x - hitW + 2
             : x - hitW / 2;
+      const pillW = Math.min(hitW + 4, Math.max(22, approxLen * fontSize * 0.62 + 8));
+      const pillX =
+        textAnchor === 'start'
+          ? x - 3
+          : textAnchor === 'end'
+            ? x - pillW + 3
+            : x - pillW / 2;
 
       return (
         <g
@@ -635,6 +678,19 @@ export function VedicChartSvg({
             onSelectGraha(item.body === selectedGraha ? null : item.body);
           }}
         >
+          {isYogaGraha && (
+            <rect
+              x={pillX}
+              y={y - fontSize * 0.92}
+              width={pillW}
+              height={fontSize * 1.28}
+              rx={4}
+              fill="var(--surface)"
+              stroke={yogaToneStroke}
+              strokeWidth={1.25}
+              vectorEffect="non-scaling-stroke"
+            />
+          )}
           {item.body && (
             <rect
               x={hitX}
@@ -649,8 +705,8 @@ export function VedicChartSvg({
             y={y}
             textAnchor={textAnchor}
             fontSize={fontSize}
-            fontWeight={isSelected ? 700 : 600}
-            fill={getItemColor(item, isSelected)}
+            fontWeight={isSelected || isYogaGraha ? 700 : 600}
+            fill={isYogaGraha ? yogaToneStroke : getItemColor(item, isSelected)}
             style={{
               userSelect: 'none',
               textDecoration: isSelected ? 'underline' : 'none',
@@ -683,6 +739,66 @@ export function VedicChartSvg({
         </g>
       );
     });
+  };
+
+  // Single-focus curved connection arc between two signs when a pairwise yoga is highlighted
+  const renderYogaLinksOverlay = (signCenter: (sign: RashiIndex) => { x: number; y: number }) => {
+    if (!activeYoga || activeYoga.links.length === 0) return null;
+    const pairwise = activeYoga.links.filter((l) => l.fromSign !== l.toSign);
+    if (pairwise.length === 0) return null;
+
+    return (
+      <g style={{ pointerEvents: 'none' }} aria-hidden="true">
+        {pairwise.map((link, idx) => {
+          const p1 = signCenter(link.fromSign);
+          const p2 = signCenter(link.toSign);
+          const mx = (p1.x + p2.x) / 2;
+          const my = (p1.y + p2.y) / 2;
+          // Gently bow curve toward chart center (200, 200) for clean readability
+          const cx = mx + (200 - mx) * 0.24;
+          const cy = my + (200 - my) * 0.24;
+          const badgeX = 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x;
+          const badgeY = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y;
+
+          return (
+            <g key={`${link.kind}-${idx}`}>
+              <path
+                d={`M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`}
+                fill="none"
+                stroke={yogaToneStroke}
+                strokeWidth={1.6}
+                strokeDasharray="4 3"
+                opacity={0.85}
+                vectorEffect="non-scaling-stroke"
+              />
+              <circle cx={p1.x} cy={p1.y} r={3} fill={yogaToneStroke} opacity={0.85} />
+              <circle cx={p2.x} cy={p2.y} r={3} fill={yogaToneStroke} opacity={0.85} />
+              <rect
+                x={badgeX - 10}
+                y={badgeY - 8.5}
+                width={20}
+                height={17}
+                rx={8.5}
+                fill="var(--surface)"
+                stroke={yogaToneStroke}
+                strokeWidth={1.2}
+                vectorEffect="non-scaling-stroke"
+              />
+              <text
+                x={badgeX}
+                y={badgeY + 3.5}
+                textAnchor="middle"
+                fontSize={10}
+                fontWeight={700}
+                fill={yogaToneStroke}
+              >
+                {link.glyph}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+    );
   };
 
   const titleText = `${vargaMeta.id} · ${locale === 'ru' ? vargaMeta.ru : vargaMeta.en}`;
@@ -727,11 +843,13 @@ export function VedicChartSvg({
               const x = pad + col * cell;
               const y = pad + row * cell;
               const isOwn = selectedSign === signIndex;
+              const isYogaSign = yogaSignSet.has(signIndex);
               const aspectLabel = aspectMap.get(signIndex);
               const isLagna = signIndex === lagnaSign;
               const moonHouseNum = ((signIndex - moonSignIndex + 12) % 12) + 1;
               const isMoonSign = showMoonOverlay && moonHouseNum === 1;
               const items = itemsBySign.get(signIndex) ?? [];
+              const houseYogas = showYogaMarkers ? (yogaCountBySign?.get(signIndex) ?? 0) : 0;
 
               return (
                 <g key={signIndex} onClick={(e) => handleCellClick(items, e)}>
@@ -741,16 +859,18 @@ export function VedicChartSvg({
                     width={cell}
                     height={cell}
                     fill={
-                      isOwn
-                        ? 'var(--accent-soft)'
-                        : aspectLabel
-                          ? 'var(--drishti-fill)'
-                          : isMoonSign
-                            ? 'var(--moon-soft)'
-                            : 'transparent'
+                      isYogaSign
+                        ? yogaToneFill
+                        : isOwn
+                          ? 'var(--accent-soft)'
+                          : aspectLabel
+                            ? 'var(--drishti-fill)'
+                            : isMoonSign
+                              ? 'var(--moon-soft)'
+                              : 'transparent'
                     }
-                    stroke="var(--border-strong)"
-                    strokeWidth={1}
+                    stroke={isYogaSign ? yogaToneStroke : 'var(--border-strong)'}
+                    strokeWidth={isYogaSign ? 1.6 : 1}
                     vectorEffect="non-scaling-stroke"
                   />
                   {isLagna && (
@@ -822,9 +942,27 @@ export function VedicChartSvg({
                       ☾{moonHouseNum}
                     </text>
                   )}
+                  {houseYogas > 0 && !aspectLabel && (
+                    <text
+                      x={x + 6}
+                      y={y + cell - 6}
+                      fontSize={8.5}
+                      fontWeight={700}
+                      fill="var(--drishti-stroke)"
+                      opacity={0.85}
+                      style={{ userSelect: 'none' }}
+                    >
+                      ✦
+                    </text>
+                  )}
                   {renderPositioned(items, x + cell / 2, y + cell / 2 + 5, cell - 10, 'square')}
                 </g>
               );
+            })}
+
+            {renderYogaLinksOverlay((sign) => {
+              const found = SOUTH_SIGNS.find(([s]) => s === sign)!;
+              return { x: pad + found[1] * cell + cell / 2, y: pad + found[2] * cell + cell / 2 };
             })}
 
             {/* Center 2x2 info box with strict clipPath & 2-line wrapping */}
@@ -913,26 +1051,30 @@ export function VedicChartSvg({
         {NORTH_HOUSES.map((h) => {
           const signIndex = ((lagnaSign + h.house - 1) % 12) as RashiIndex;
           const isOwn = selectedSign === signIndex;
+          const isYogaSign = yogaSignSet.has(signIndex);
           const aspectLabel = aspectMap.get(signIndex);
           const moonHouseNum = ((signIndex - moonSignIndex + 12) % 12) + 1;
           const isMoonSign = showMoonOverlay && moonHouseNum === 1;
           const items = itemsBySign.get(signIndex) ?? [];
+          const houseYogas = showYogaMarkers ? (yogaCountBySign?.get(signIndex) ?? 0) : 0;
 
           return (
             <g key={h.house} onClick={(e) => handleCellClick(items, e)}>
               <polygon
                 points={h.points}
                 fill={
-                  isOwn
-                    ? 'var(--accent-soft)'
-                    : aspectLabel
-                      ? 'var(--drishti-fill)'
-                      : isMoonSign
-                        ? 'var(--moon-soft)'
-                        : 'transparent'
+                  isYogaSign
+                    ? yogaToneFill
+                    : isOwn
+                      ? 'var(--accent-soft)'
+                      : aspectLabel
+                        ? 'var(--drishti-fill)'
+                        : isMoonSign
+                          ? 'var(--moon-soft)'
+                          : 'transparent'
                 }
-                stroke="var(--border-strong)"
-                strokeWidth={1}
+                stroke={isYogaSign ? yogaToneStroke : 'var(--border-strong)'}
+                strokeWidth={isYogaSign ? 1.6 : 1}
                 strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
               />
@@ -976,9 +1118,29 @@ export function VedicChartSvg({
                   ☾{moonHouseNum}
                 </text>
               )}
+              {houseYogas > 0 && !aspectLabel && (
+                <text
+                  x={h.badgeX}
+                  y={h.badgeY}
+                  textAnchor="middle"
+                  fontSize={8.5}
+                  fontWeight={700}
+                  fill="var(--drishti-stroke)"
+                  opacity={0.85}
+                  style={{ userSelect: 'none' }}
+                >
+                  ✦
+                </text>
+              )}
               {renderPositioned(items, h.cx, h.cy, h.boxW, h.shape)}
             </g>
           );
+        })}
+
+        {renderYogaLinksOverlay((sign) => {
+          const houseNum = ((sign - lagnaSign + 12) % 12) + 1;
+          const geom = NORTH_HOUSES[houseNum - 1]!;
+          return { x: geom.cx, y: geom.cy };
         })}
       </svg>
     );

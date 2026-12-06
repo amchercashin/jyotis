@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { serializeChartForAi, type FullChartResult } from '@jyotish/core';
+import { formatSourceRef } from '@jyotish/knowledge';
+import { evaluateChartYogas } from '@jyotish/rules';
 import { Check, Copy, ExternalLink, Eye, EyeOff, Share2, Sparkles, X } from 'lucide-react';
 import { UI_TEXT, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
 import { safeCopyText } from '../services/clipboard.ts';
@@ -106,6 +108,18 @@ export function AskAiModal({
     return locale === 'ru' ? tpl.textRu : tpl.textEn;
   }, [templateId, customQuestion, locale]);
 
+  const yogasSummary = useMemo(() => {
+    const report = evaluateChartYogas(chart);
+    return report.all
+      .filter((y) => y.category !== 'sambandha')
+      .map((y) => {
+        const name = locale === 'ru' ? y.nameRu : y.nameEn;
+        const exp = locale === 'ru' ? y.explanationRu : y.explanationEn;
+        const src = y.sources.map((s) => formatSourceRef(s, locale)).join(', ');
+        return `**${name}** [${y.lens}]: ${exp}${src ? ` (${src})` : ''}`;
+      });
+  }, [chart, locale]);
+
   const passport = useMemo(
     () =>
       serializeChartForAi(chart, {
@@ -114,9 +128,10 @@ export function AskAiModal({
         terminology,
         nowJdUt,
         anonymize,
+        yogasSummary,
         ...(questionTemplate ? { questionTemplate } : {}),
       }),
-    [chart, meta, locale, terminology, nowJdUt, anonymize, questionTemplate],
+    [chart, meta, locale, terminology, nowJdUt, anonymize, yogasSummary, questionTemplate],
   );
 
   if (!open) return null;

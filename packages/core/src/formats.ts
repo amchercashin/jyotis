@@ -431,6 +431,8 @@ export function serializeChartForAi(
     nowJdUt?: number;
     anonymize?: boolean;
     questionTemplate?: string;
+    /** Необязательный список верифицированных йог со ссылками (из @jyotish/rules) */
+    yogasSummary?: readonly string[];
   },
 ): string {
   const lang = meta.locale ?? 'ru';
@@ -572,6 +574,14 @@ export function serializeChartForAi(
   lines.push('', ru ? '## Вимшоттари-даша (Махадаши)' : '## Vimshottari Mahadashas');
   for (const md of chart.vimshottari.mahadashas) {
     lines.push(`- **${gName(md.lord)}:** ${md.startDate} — ${md.endDate}`);
+  }
+
+  if (meta.yogasSummary && meta.yogasSummary.length > 0) {
+    lines.push(
+      '',
+      ru ? '## Верифицированные йоги и связи карты' : '## Verified Yogas & Planetary Links',
+      ...meta.yogasSummary.map((line) => `- ${line}`),
+    );
   }
 
   lines.push(

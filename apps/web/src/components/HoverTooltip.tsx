@@ -1,0 +1,145 @@
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { createPortal } from 'react-dom';
+import { computePopoverLayout, type PopoverLayoutResult } from '../utils/popoverPosition.ts';
+
+interface HoverTooltipProps {
+  /** Заголовок тултипа */
+  title?: string;
+  /** Содержимое тултипа */
+  content: ReactNode;
+  /** Предпочтительная ширина на десктопе */
+  width?: number;
+  /** Задержка показа при наведении (мс) */
+  delayMs?: number;
+  children: ReactNode;
+}
+
+/**
+ * Быстрый десктопный hover/focus-тултип в React Portal.
+ * Никогда не обрезается контейнерами overflow и не выходит за края viewport.
+ * На сенсорных устройствах (pointer: coarse / hover: none) не мешает тапу.
+ */
+export function HoverTooltip({
+  title,
+  content,
+  width = 256,
+  delayMs = 260,
+  children,
+}: HoverTooltipProps) {
+  const [visible, setVisible] = useState(false);
+  const [layout, setLayout] = useState<PopoverLayoutResult | null>(null);
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const tipRef = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<number | null>(null);
+
+  const clearTimer = useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  const canHover = () =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: hover)').matches;
+
+  const scheduleShow = useCallback(() => {
+    if (!canHover()) return;
+    clearTimer();
+    timerRef.current = window.setTimeout(() => {
+      setVisible(true);
+      timerRef.current = null;
+    }, delayMs);
+  }, [clearTimer, delayMs]);
+
+  const hideNow = useCallback(() => {
+    clearTimer();
+    setVisible(false);
+  }, [clearTimer]);
+
+  useEffect(() => () => clearTimer(), [clearTimer]);
+
+  const reposition = useCallback(() => {
+    if (typeof window === 'undefined' || !anchorRef.current) return;
+    const rect = anchorRef.current.getBoundingClientRect();
+    const measuredHeight = tipRef.current?.offsetHeight ?? 84;
+    const next = computePopoverLayout({
+      anchor: rect,
+      preferredWidth: width,
+      measuredHeight,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+      preferredAlign: 'center',
+      preferredSide: 'bottom',
+      gap: 6,
+      padding: 10,
+    });
+    if (next.isAnchorOffscreen) {
+      setVisible(false);
+      return;
+    }
+    setLayout(next);
+  }, [width]);
+
+  useLayoutEffect(() => {
+    if (!visible) {
+      setLayout(null);
+      return;
+    }
+    reposition();
+    window.addEventListener('resize', reposition);
+    window.addEventListener('scroll', reposition, true);
+    return () => {
+      window.removeEventListener('resize', reposition);
+      window.removeEventListener('scroll', reposition, true);
+    };
+  }, [visible, reposition]);
+
+  return (
+    <span
+      ref={anchorRef}
+      className="hover-tooltip-anchor"
+      onMouseEnter={scheduleShow}
+      onMouseLeave={hideNow}
+      onFocus={scheduleShow}
+      onBlur={hideNow}
+    >
+      {children}
+      {visible &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            ref={tipRef}
+            role="tooltip"
+            className="portal-hover-tooltip no-print"
+            style={
+              layout
+                ? {
+                    top: layout.top,
+                    left: layout.left,
+                    width: layout.width,
+                  }
+                : {
+                    top: -9999,
+                    left: -9999,
+                    width,
+                    visibility: 'hidden',
+                  }
+            }
+          >
+            {title && <strong>{title}</strong>}
+            <span>{content}</span>
+          </div>,
+          document.body,
+        )}
+    </span>
+  );
+}

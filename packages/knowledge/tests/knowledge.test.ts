@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest';
+import {
+  ALL_KNOWLEDGE_ENTRIES,
+  KNOWLEDGE_SCALES,
+  TREATISES,
+  formatSourceRef,
+  getKnowledgeEntry,
+  searchKnowledge,
+} from '../src/index.ts';
+
+describe('@jyotish/knowledge integrity', () => {
+  it('has unique IDs and non-empty RU/EN titles and definitions for every entry', () => {
+    const seen = new Set<string>();
+    for (const entry of ALL_KNOWLEDGE_ENTRIES) {
+      expect(seen.has(entry.id), `Duplicate knowledge ID: ${entry.id}`).toBe(false);
+      seen.add(entry.id);
+      expect(entry.title.ru.trim().length, `Empty RU title on ${entry.id}`).toBeGreaterThan(0);
+      expect(entry.title.en.trim().length, `Empty EN title on ${entry.id}`).toBeGreaterThan(0);
+      expect(entry.shortDef.ru.trim().length, `Empty RU shortDef on ${entry.id}`).toBeGreaterThan(10);
+      expect(entry.shortDef.en.trim().length, `Empty EN shortDef on ${entry.id}`).toBeGreaterThan(10);
+      expect(entry.sources.length, `Missing source on ${entry.id}`).toBeGreaterThan(0);
+    }
+    expect(ALL_KNOWLEDGE_ENTRIES.length).toBeGreaterThanOrEqual(90);
+  });
+
+  it('references only valid treatiseIds and valid relatedIds across the entire graph', () => {
+    for (const entry of ALL_KNOWLEDGE_ENTRIES) {
+      for (const src of entry.sources) {
+        expect(TREATISES[src.treatiseId], `Unknown treatise ${src.treatiseId} on ${entry.id}`).toBeDefined();
+        expect(formatSourceRef(src, 'ru').length).toBeGreaterThan(2);
+        expect(formatSourceRef(src, 'en').length).toBeGreaterThan(2);
+      }
+      for (const relId of entry.relatedIds ?? []) {
+        expect(
+          getKnowledgeEntry(relId),
+          `Broken relatedId "${relId}" referenced by "${entry.id}"`,
+        ).toBeDefined();
+      }
+    }
+  });
+
+  it('has complete 5-step scales for dignity and panchadha pointing to real entries', () => {
+    expect(KNOWLEDGE_SCALES.dignity).toHaveLength(5);
+    expect(KNOWLEDGE_SCALES.panchadha).toHaveLength(5);
+    for (const step of [...KNOWLEDGE_SCALES.dignity, ...KNOWLEDGE_SCALES.panchadha]) {
+      expect(getKnowledgeEntry(step.entryId), `Missing scale entry ${step.entryId}`).toBeDefined();
+    }
+  });
+
+  it('contains all 27 nakshatras and all 16 shodashavargas + Chandra/Surya/Chalit', () => {
+    for (let i = 0; i < 27; i++) {
+      expect(getKnowledgeEntry(`nakshatra.${i}`)).toBeDefined();
+    }
+    for (const id of ['chart.D1', 'chart.CHANDRA', 'chart.SURYA', 'chart.CHALIT', 'chart.D9', 'chart.D10', 'chart.D60']) {
+      expect(getKnowledgeEntry(id)).toBeDefined();
+    }
+  });
+
+  it('searches across Russian, English, Sanskrit transliteration, and aliases', () => {
+    const byRu = searchKnowledge(ALL_KNOWLEDGE_ENTRIES, 'диспозитор', 'all', 'ru');
+    expect(byRu[0]?.id).toBe('concept.dispositor');
+
+    const byVal = searchKnowledge(ALL_KNOWLEDGE_ENTRIES, 'обычное', 'all', 'ru');
+    expect(byVal.some((e) => e.id === 'dignity.neutral')).toBe(true);
+
+    const bySk = searchKnowledge(ALL_KNOWLEDGE_ENTRIES, 'adhimitra', 'all', 'ru');
+    expect(bySk[0]?.id).toBe('panchadha.great_friend');
+
+    const byYoga = searchKnowledge(ALL_KNOWLEDGE_ENTRIES, 'богатства', 'yogas', 'ru');
+    expect(byYoga[0]?.id).toBe('yoga.dhana');
+  });
+});

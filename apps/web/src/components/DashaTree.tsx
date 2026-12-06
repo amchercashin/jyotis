@@ -11,6 +11,16 @@ import {
   type Locale,
   type TerminologyStyle,
 } from '../i18n/terms.ts';
+import { Term } from './Term.tsx';
+
+const LEVEL_TERM_IDS = [
+  '',
+  'dasha.mahadasha',
+  'dasha.antardasha',
+  'dasha.pratyantardasha',
+  'dasha.sookshmadasha',
+  'dasha.pranadasha',
+] as const;
 
 interface DashaTreeProps {
   vimshottari: VimshottariSummary;
@@ -68,7 +78,11 @@ function DashaNode({
             <span style={{ width: 14, display: 'inline-block', flexShrink: 0 }} />
           )}
           <span>{formatGrahaName(period.lord, locale, terminology)}</span>
-          <span className="dasha-level">{LEVEL_NAMES[locale][period.level]}</span>
+          <span className="dasha-level">
+            <Term id={LEVEL_TERM_IDS[period.level] ?? 'dasha.mahadasha'}>
+              {LEVEL_NAMES[locale][period.level]}
+            </Term>
+          </span>
         </div>
         <span className="dasha-dates">
           {period.startDate} — {period.endDate}
@@ -159,7 +173,10 @@ export function DashaTree({
         className="tabular"
       >
         <span>
-          {locale === 'ru' ? 'Баланс при рождении: ' : 'Balance at birth: '}
+          <Term id="dasha.balance">
+            {locale === 'ru' ? 'Баланс при рождении' : 'Balance at birth'}
+          </Term>
+          {': '}
           <strong>
             {formatGrahaName(vimshottari.birthLord, locale, terminology)}{' '}
             {balYears}

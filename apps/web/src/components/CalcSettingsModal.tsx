@@ -16,6 +16,7 @@ import {
 } from '@jyotish/core';
 import { Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
 import { UI_TEXT, type Locale, type RetrogradeStyle, type TerminologyStyle } from '../i18n/terms.ts';
+import { Term } from './Term.tsx';
 import type { ChartLayers, ChartStyle } from './VedicChartSvg.tsx';
 
 interface CalcSettingsModalProps {
@@ -37,6 +38,8 @@ interface CalcSettingsModalProps {
   onChangeLocale: (loc: Locale) => void;
   terminology: TerminologyStyle;
   onChangeTerminology: (term: TerminologyStyle) => void;
+  termHints: boolean;
+  onChangeTermHints: (enabled: boolean) => void;
   storageSection?: ReactNode;
 }
 
@@ -59,6 +62,8 @@ export function CalcSettingsModal({
   onChangeLocale,
   terminology,
   onChangeTerminology,
+  termHints,
+  onChangeTermHints,
   storageSection,
 }: CalcSettingsModalProps) {
   const t = UI_TEXT[locale];
@@ -255,6 +260,7 @@ export function CalcSettingsModal({
                   ['statuses', t.layerStatuses],
                   ['upagrahas', ru ? 'Гулика/Манди (Gk/Md)' : 'Gulika/Mandi (Gk/Md)'],
                   ['chalitShift', ru ? 'Сдвиг Чалит (*)' : 'Chalit Shift (*)'],
+                  ['yogaMarkers', ru ? 'Метки йог на домах (✦)' : 'House yoga dots (✦)'],
                 ] as const
               ).map(([key, label]) => (
                 <label
@@ -263,12 +269,22 @@ export function CalcSettingsModal({
                 >
                   <input
                     type="checkbox"
-                    checked={layers[key]}
+                    checked={Boolean(layers[key])}
                     onChange={() => onToggleLayer(key)}
                   />
                   <span>{label}</span>
                 </label>
               ))}
+              <label
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, cursor: 'pointer' }}
+              >
+                <input
+                  type="checkbox"
+                  checked={termHints}
+                  onChange={(e) => onChangeTermHints(e.target.checked)}
+                />
+                <span>{ru ? 'Подсказки терминов (пунктир)' : 'Term hints (dotted underline)'}</span>
+              </label>
             </div>
           </div>
 
@@ -301,7 +317,7 @@ export function CalcSettingsModal({
           <div className="settings-grid">
             {/* Ayanamsha */}
             <div className="field">
-              <label>{t.ayanamsha}</label>
+              <label><Term id="concept.ayanamsha">{t.ayanamsha}</Term></label>
               <select
                 className="select"
                 value={config.ayanamsha}
@@ -322,7 +338,7 @@ export function CalcSettingsModal({
 
             {/* Lunar Nodes */}
             <div className="field">
-              <label>{ru ? 'Лунные узлы (Раху / Кету)' : 'Lunar Nodes (Rahu / Ketu)'}</label>
+              <label><Term id="concept.lunar_nodes">{ru ? 'Лунные узлы (Раху / Кету)' : 'Lunar Nodes (Rahu / Ketu)'}</Term></label>
               <select
                 className="select"
                 value={config.nodeType}
@@ -375,7 +391,7 @@ export function CalcSettingsModal({
 
             {/* Dasha Year Length */}
             <div className="field">
-              <label>{ru ? 'Длина года Вимшоттари' : 'Vimshottari Year Length'}</label>
+              <label><Term id="dasha.year_length">{ru ? 'Длина года Вимшоттари' : 'Vimshottari Year Length'}</Term></label>
               <select
                 className="select"
                 value={config.dashaYearLength}
@@ -411,7 +427,7 @@ export function CalcSettingsModal({
 
             {/* Gulika & Mandi */}
             <div className="field">
-              <label>{ru ? 'Правило расчёта Гулики' : 'Gulika Calculation Rule'}</label>
+              <label><Term id="concept.gulika">{ru ? 'Правило расчёта Гулики' : 'Gulika Calculation Rule'}</Term></label>
               <select
                 className="select"
                 value={config.gulikaRule}
@@ -430,7 +446,7 @@ export function CalcSettingsModal({
             </div>
 
             <div className="field">
-              <label>{ru ? 'Правило расчёта Манди' : 'Mandi Calculation Rule'}</label>
+              <label><Term id="concept.mandi">{ru ? 'Правило расчёта Манди' : 'Mandi Calculation Rule'}</Term></label>
               <select
                 className="select"
                 value={config.mandiRule}
@@ -453,7 +469,7 @@ export function CalcSettingsModal({
 
             {/* Varga Variants */}
             <div className="field">
-              <label>{ru ? 'Вариант D-2 (Хора)' : 'D-2 (Hora) Method'}</label>
+              <label><Term id="chart.D2">{ru ? 'Вариант D-2 (Хора)' : 'D-2 (Hora) Method'}</Term></label>
               <select
                 className="select"
                 value={config.vargaVariants.D2}
@@ -467,7 +483,7 @@ export function CalcSettingsModal({
             </div>
 
             <div className="field">
-              <label>{ru ? 'Вариант D-3 (Дреккана)' : 'D-3 (Drekkana) Method'}</label>
+              <label><Term id="chart.D3">{ru ? 'Вариант D-3 (Дреккана)' : 'D-3 (Drekkana) Method'}</Term></label>
               <select
                 className="select"
                 value={config.vargaVariants.D3}
@@ -480,7 +496,10 @@ export function CalcSettingsModal({
             </div>
 
             <div className="field">
-              <label>{ru ? 'Вариант D-24 / D-30' : 'D-24 / D-30 Method'}</label>
+              <label>
+                <Term id="chart.D24">D-24</Term> / <Term id="chart.D30">D-30</Term>{' '}
+                {ru ? 'вариант' : 'Method'}
+              </label>
               <div className="row-2">
                 <select
                   className="select"
@@ -528,10 +547,11 @@ export function CalcSettingsModal({
               </span>
             </label>
 
-            <label style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: 6, fontSize: 12.5, maxWidth: '100%' }}>
-              <span>{ru ? 'Чара-караки:' : 'Chara Karakas:'}</span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: 6, fontSize: 12.5, maxWidth: '100%' }}>
+              <Term id="concept.chara_karakas">{ru ? 'Чара-караки:' : 'Chara Karakas:'}</Term>
               <select
                 className="select select-compact"
+                aria-label={ru ? 'Чара-караки' : 'Chara Karakas'}
                 value={config.charaKarakaScheme}
                 onChange={(e) => updateCustom({ charaKarakaScheme: e.target.value === '8' ? 8 : 7 })}
               >
@@ -542,7 +562,7 @@ export function CalcSettingsModal({
                   {ru ? '8 (с Раху / SJC)' : '8 (with Rahu / SJC)'}
                 </option>
               </select>
-            </label>
+            </div>
           </div>
 
           {storageSection && (

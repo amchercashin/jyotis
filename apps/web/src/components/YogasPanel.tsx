@@ -1,0 +1,196 @@
+import { useState } from 'react';
+import { formatSourceRef } from '@jyotish/knowledge';
+import type { ChartYogaReport, DetectedYoga, YogaCategory, YogaLens } from '@jyotish/rules';
+import { BookOpen, Eye, Sparkles } from 'lucide-react';
+import type { Locale } from '../i18n/terms.ts';
+
+interface YogasPanelProps {
+  report: ChartYogaReport;
+  locale: Locale;
+  activeYogaId: string | null;
+  lensFilter: YogaLens | 'all';
+  onChangeLensFilter: (lens: YogaLens | 'all') => void;
+  onHoverYoga: (yoga: DetectedYoga | null) => void;
+  onPinYoga: (yoga: DetectedYoga | null) => void;
+  onShowOnChart?: (yoga: DetectedYoga) => void;
+  onOpenPedia: (knowledgeId: string) => void;
+}
+
+const CATEGORY_TAG: Record<YogaCategory, { readonly ru: string; readonly en: string }> = {
+  mahapurusha: { ru: 'Махапуруша', en: 'Mahapurusha' },
+  raja: { ru: 'Раджа', en: 'Raja' },
+  dhana: { ru: 'Богатство · Дхана', en: 'Wealth · Dhana' },
+  chandra: { ru: 'Лунная ☾', en: 'Lunar ☾' },
+  parivartana: { ru: 'Обмен ⇄', en: 'Exchange ⇄' },
+  bhanga: { ru: 'Отмена · Бханга', en: 'Cancellation' },
+  sambandha: { ru: 'Связь', en: 'Link' },
+  dosha: { ru: 'Вызов / Доша', en: 'Challenge' },
+  varga_feature: { ru: 'Навамша D-9', en: 'Navamsha D-9' },
+};
+
+const LENS_LABELS: Record<YogaLens | 'all', { readonly ru: string; readonly en: string }> = {
+  all: { ru: 'Все', en: 'All' },
+  D1: { ru: 'D-1', en: 'D-1' },
+  CHANDRA: { ru: 'Луна ☾', en: 'Moon ☾' },
+  D9: { ru: 'D-9', en: 'D-9' },
+};
+
+export function YogasPanel({
+  report,
+  locale,
+  activeYogaId,
+  lensFilter,
+  onChangeLensFilter,
+  onHoverYoga,
+  onPinYoga,
+  onShowOnChart,
+  onOpenPedia,
+}: YogasPanelProps) {
+  const ru = locale === 'ru';
+  const [showSambandha, setShowSambandha] = useState(true);
+
+  const rawList = lensFilter === 'all' ? report.all : report.byLens[lensFilter];
+  const visible = showSambandha
+    ? rawList
+    : rawList.filter((y) => y.category !== 'sambandha');
+
+  const countFor = (l: YogaLens | 'all') =>
+    l === 'all' ? report.all.length : report.byLens[l].length;
+
+  return (
+    <div className="yogas-panel">
+      <div className="yogas-toolbar">
+        <div className="chip-group compact-chips" role="tablist">
+          {(['all', 'D1', 'CHANDRA', 'D9'] as const).map((lens) => (
+            <button
+              key={lens}
+              type="button"
+              role="tab"
+              aria-selected={lensFilter === lens}
+              className={`chip ${lensFilter === lens ? 'active' : ''}`}
+              onClick={() => onChangeLensFilter(lens)}
+            >
+              {LENS_LABELS[lens][locale]} ({countFor(lens)})
+            </button>
+          ))}
+        </div>
+
+        <label className="yogas-sambandha-toggle">
+          <input
+            type="checkbox"
+            checked={showSambandha}
+            onChange={(e) => setShowSambandha(e.target.checked)}
+          />
+          <span>{ru ? 'Связи' : 'Links'}</span>
+        </label>
+      </div>
+
+      <p className="yogas-hint">
+        <Sparkles size={12} style={{ flexShrink: 0 }} />
+        <span>
+          {ru
+            ? 'Нажмите или наведите на карточку — нужные дома, планеты и связи подсветятся на соответствующей карте.'
+            : 'Hover or click any card to highlight its houses, planets, and links directly on the matching chart.'}
+        </span>
+      </p>
+
+      {visible.length === 0 ? (
+        <div className="yogas-empty">
+          {ru
+            ? 'В этой линзе классические йоги из базового корпуса не обнаружены.'
+            : 'No classical yogas from the core corpus were detected in this chart lens.'}
+        </div>
+      ) : (
+        <div className="yogas-list">
+          {visible.map((yoga) => {
+            const isActive = activeYogaId === yoga.id;
+            const name = ru ? yoga.nameRu : yoga.nameEn;
+            const explanation = ru ? yoga.explanationRu : yoga.explanationEn;
+            const summary = ru ? yoga.summaryRu : yoga.summaryEn;
+            return (
+              <article
+                key={yoga.id}
+                className={`yoga-card tone-${yoga.tone} ${isActive ? 'active' : ''}`}
+                onMouseEnter={() => onHoverYoga(yoga)}
+                onMouseLeave={() => onHoverYoga(null)}
+                onClick={() => onPinYoga(isActive ? null : yoga)}
+              >
+                <div className="yoga-card-head">
+                  <div className="yoga-card-title-wrap">
+                    <strong className="yoga-card-title">{name}</strong>
+                    <span className="yoga-lens-tag">{LENS_LABELS[yoga.lens][locale]}</span>
+                  </div>
+                  <div className="yoga-card-badges">
+                    <span className={`badge ${yoga.tone === 'benefic' ? 'benefic' : yoga.tone === 'malefic' ? 'malefic' : yoga.tone === 'warn' ? 'warn' : ''}`}>
+                      {CATEGORY_TAG[yoga.category][locale]}
+                    </span>
+                    {yoga.strength === 'modified' && (
+                      <span className="badge warn">
+                        {ru ? 'с оговоркой' : 'modified'}
+                      </span>
+                    )}
+                    {yoga.strength === 'cancelled' && (
+                      <span className="badge">
+                        {ru ? 'отменена' : 'cancelled'}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="yoga-card-formula">{explanation}</div>
+                {summary && <div className="yoga-card-summary">{summary}</div>}
+
+                {yoga.modifiers.length > 0 && (
+                  <div className="yoga-mods">
+                    {yoga.modifiers.map((m) => (
+                      <span
+                        key={m.code}
+                        className={`yoga-mod-pill impact-${m.impact}`}
+                      >
+                        {m.impact === 'boost' ? '↑ ' : m.impact === 'cancel' ? '✓ ' : '· '}
+                        {ru ? m.labelRu : m.labelEn}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div className="yoga-card-foot">
+                  <span className="yoga-source-text">
+                    {yoga.reliability === 'classical_shloka' ? '🏛 ' : '🧭 '}
+                    {yoga.sources.map((s) => formatSourceRef(s, locale)).join(' · ')}
+                  </span>
+                  <div className="yoga-card-actions">
+                    {onShowOnChart && (
+                      <button
+                        type="button"
+                        className="yoga-foot-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onShowOnChart(yoga);
+                        }}
+                      >
+                        <Eye size={11.5} />
+                        <span>{ru ? 'На карте' : 'Highlight'}</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="yoga-foot-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenPedia(yoga.knowledgeId);
+                      }}
+                    >
+                      <BookOpen size={11.5} />
+                      <span>{ru ? 'Подробнее' : 'Details'}</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

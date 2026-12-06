@@ -16,10 +16,13 @@ import {
   type CalendarSystem,
   type CelestialBody,
   type FullChartResult,
+  type RashiIndex,
   type SavedChartRecord,
 } from '@jyotish/core';
 import { formatOffsetSeconds, type CityRecord, type TimezoneResolution } from '@jyotish/geo';
+import { evaluateChartYogas, type DetectedYoga, type YogaLens } from '@jyotish/rules';
 import {
+  BookOpen,
   Database,
   Download,
   Eye,
@@ -90,15 +93,23 @@ const loadCalcSettingsModal = () =>
   import('./components/CalcSettingsModal.tsx').then((m) => ({ default: m.CalcSettingsModal }));
 const loadPrintSheet = () =>
   import('./components/PrintSheet.tsx').then((m) => ({ default: m.PrintSheet }));
+const loadJyotishpediaModal = () =>
+  import('./components/JyotishpediaModal.tsx').then((m) => ({ default: m.JyotishpediaModal }));
 
 const DashaTree = lazy(loadDashaTree);
 const AskAiModal = lazy(loadAskAiModal);
 const CalcSettingsModal = lazy(loadCalcSettingsModal);
 const PrintSheet = lazy(loadPrintSheet);
+const JyotishpediaModal = lazy(loadJyotishpediaModal);
 
-import { GrahaInspector } from './components/GrahaInspector.tsx';
+import { ChartYogasPopover } from './components/ChartYogasPopover.tsx';
+import { GrahaInspector, type InspectorYogaChip } from './components/GrahaInspector.tsx';
+import { HoverTooltip } from './components/HoverTooltip.tsx';
 import { InfoPopover } from './components/InfoPopover.tsx';
 import { SensitivityPopover } from './components/SensitivityPopover.tsx';
+import { Term } from './components/Term.tsx';
+import { TermContextProvider } from './components/TermContext.tsx';
+import { YogasPanel } from './components/YogasPanel.tsx';
 import { StorageStatusCard } from './components/StorageStatusCard.tsx';
 import { StorageBackupBanner } from './components/StorageBackupBanner.tsx';
 import { PwaInstallModal } from './components/PwaInstallModal.tsx';
@@ -107,7 +118,7 @@ import { usePwaInstall } from './hooks/usePwaInstall.ts';
 import { useStorageHealth } from './hooks/useStorageHealth.ts';
 import { loadUiPrefs, saveUiPrefs, type Theme } from './services/uiPrefs.ts';
 
-type CenterTab = 'table' | 'dasha' | 'panchanga' | 'notes';
+type CenterTab = 'table' | 'yogas' | 'dasha' | 'panchanga' | 'notes';
 type MobileSection = 'charts' | 'table' | 'dasha' | 'db';
 type DrawerTab = 'input' | 'db' | null;
 type ChartSlotsTuple = [ChartViewId, ChartViewId, ChartViewId, ChartViewId];
@@ -247,6 +258,7 @@ export function App() {
   const [mobileSlotIdx, setMobileSlotIdx] = useState<0 | 1 | 2 | 3>(0);
   const [activeDrawer, setActiveDrawer] = useState<DrawerTab>(null);
   const [drawerPinned, setDrawerPinned] = useState(initialPrefs.drawerPinned);
+  const [termHints, setTermHints] = useState(initialPrefs.termHints);
   const [layers, setLayers] = useState<ChartLayers>(initialPrefs.layers);
   const [isNarrowScreen, setIsNarrowScreen] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 430,
@@ -258,6 +270,9 @@ export function App() {
   const [centerTab, setCenterTab] = useState<CenterTab>('table');
   const [mobileSection, setMobileSection] = useState<MobileSection>('charts');
   const [selectedGraha, setSelectedGraha] = useState<CelestialBody | null>(null);
+  const [pinnedYoga, setPinnedYoga] = useState<DetectedYoga | null>(null);
+  const [hoveredYoga, setHoveredYoga] = useState<DetectedYoga | null>(null);
+  const [yogaLensFilter, setYogaLensFilter] = useState<YogaLens | 'all'>('all');
   const [showChalitCusps, setShowChalitCusps] = useState(false);
   const [timeCorridorMin, setTimeCorridorMin] = useState(5);
 
@@ -265,6 +280,8 @@ export function App() {
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
   const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [pediaOpen, setPediaOpen] = useState(false);
+  const [pediaTermId, setPediaTermId] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Toast with optional Undo
@@ -397,8 +414,9 @@ export function App() {
       retroStyle,
       layers,
       drawerPinned,
+      termHints,
     });
-  }, [theme, locale, terminology, chartStyle, retroStyle, layers, drawerPinned]);
+  }, [theme, locale, terminology, chartStyle, retroStyle, layers, drawerPinned, termHints]);
 
   // Track background DE441 ephemeris upgrade (cold start fast Moshier -> silent 0.001" DE441)
   useEffect(() => {
@@ -574,6 +592,8 @@ export function App() {
     setTagsInput(rec.tags.join(', '));
     setNotes(rec.notes);
     setSelectedGraha(null);
+    setPinnedYoga(null);
+    setHoveredYoga(null);
   };
 
   const localDateTimeIso = `${birthDate}T${birthTime.length === 5 ? `${birthTime}:00` : birthTime}`;
@@ -856,6 +876,8 @@ export function App() {
     setNotes('');
     setIsManualOffset(false);
     setSelectedGraha(null);
+    setPinnedYoga(null);
+    setHoveredYoga(null);
   };
 
   const handleDeleteChart = async (rec: SavedChartRecord) => {
@@ -1070,6 +1092,71 @@ export function App() {
 
   const res = calcState.result;
   const nowJd = useMemo(() => nowAsJdUt(), []);
+  const yogaReport = useMemo(() => (res ? evaluateChartYogas(res) : null), [res]);
+  const activeYoga = hoveredYoga ?? pinnedYoga;
+
+  const yogaCountByLensSign = useMemo(() => {
+    const result: Record<YogaLens, Map<RashiIndex, number>> = {
+      D1: new Map(),
+      CHANDRA: new Map(),
+      D9: new Map(),
+    };
+    if (!yogaReport) return result;
+    for (const lens of ['D1', 'CHANDRA', 'D9'] as const) {
+      const m = result[lens];
+      for (const y of yogaReport.byLens[lens]) {
+        if (y.category === 'sambandha') continue;
+        for (const s of y.signs) {
+          m.set(s, (m.get(s) ?? 0) + 1);
+        }
+      }
+    }
+    return result;
+  }, [yogaReport]);
+
+  const openPedia = (termId?: string) => {
+    setPediaTermId(termId ?? null);
+    setPediaOpen(true);
+  };
+
+  const handleShowYogaOnChart = (yoga: DetectedYoga) => {
+    setPinnedYoga(yoga);
+    setHoveredYoga(null);
+    const existingSlot = chartSlots.findIndex((s) => s === yoga.lens);
+    if (existingSlot >= 0) {
+      if (isMobileViewport) {
+        setMobileSlotIdx(existingSlot as 0 | 1 | 2 | 3);
+      }
+    } else {
+      setChartSlot(3, yoga.lens);
+      if (isMobileViewport) setMobileSlotIdx(3);
+    }
+    if (isMobileViewport) {
+      setSelectedGraha(null);
+      switchMobileSection('charts');
+    }
+  };
+
+  const selectedGrahaYogaChips = useMemo<InspectorYogaChip[]>(() => {
+    if (!selectedGraha || !yogaReport) return [];
+    return yogaReport.all
+      .filter((y) => y.grahas.includes(selectedGraha))
+      .slice(0, 8)
+      .map((y) => ({
+        id: y.id,
+        label: `${locale === 'ru' ? y.nameRu : y.nameEn}${y.lens !== 'D1' ? ` (${y.lens === 'CHANDRA' ? '☾' : 'D-9'})` : ''}`,
+        tone: y.tone,
+        active: pinnedYoga?.id === y.id,
+        onClick: () => {
+          if (pinnedYoga?.id === y.id) {
+            setPinnedYoga(null);
+          } else {
+            handleShowYogaOnChart(y);
+          }
+        },
+      }));
+  }, [selectedGraha, yogaReport, locale, pinnedYoga]);
+
   const displayChartTitle = anonymize ? t.nativeAnon : chartName;
   const displayPlace = anonymize ? '' : locationName;
   const birthYear = parseInt(birthDate.slice(0, 4), 10) || 2000;
@@ -1211,6 +1298,15 @@ export function App() {
   };
 
   return (
+    <TermContextProvider
+      value={{
+        locale,
+        terminology,
+        termHints,
+        openPedia,
+        selectGraha: setSelectedGraha,
+      }}
+    >
     <div className="app-shell">
       {/* Hidden file inputs */}
       <input
@@ -1358,6 +1454,19 @@ export function App() {
                     </span>
                   </button>
                 </div>
+
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ width: '100%', justifyContent: 'flex-start' }}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openPedia();
+                  }}
+                >
+                  <BookOpen size={14} />
+                  <span>{t.pediaTitle}</span>
+                </button>
 
                 <button
                   type="button"
@@ -1571,6 +1680,17 @@ export function App() {
           </button>
 
           <div className="rail-spacer" />
+
+          <button
+            type="button"
+            className={`rail-btn ${pediaOpen ? 'active' : ''}`}
+            onClick={() => openPedia()}
+            title={t.pediaTitle}
+            aria-label={t.pediaTitle}
+          >
+            <BookOpen size={16.5} />
+            <span>{t.railPedia}</span>
+          </button>
 
           <button
             type="button"
@@ -2174,6 +2294,11 @@ export function App() {
                   {(isMobileViewport ? [mobileSlotIdx] : ([0, 1, 2, 3] as const)).map((slotIdx) => {
                     const viewId = chartSlots[slotIdx];
                     const supportsMoonOverlay = viewId === 'D1' || viewId === 'CHALIT';
+                    const isYogaLens = viewId === 'D1' || viewId === 'CHANDRA' || viewId === 'D9';
+                    const slotYogas = isYogaLens && yogaReport ? yogaReport.byLens[viewId] : [];
+                    const slotMajorCount = slotYogas.filter((y) => y.category !== 'sambandha').length;
+                    const slotActiveYoga =
+                      activeYoga && activeYoga.lens === viewId ? activeYoga : null;
                     return (
                       <div key={slotIdx} className="chart-card">
                         <div className="chart-card-head">
@@ -2187,7 +2312,11 @@ export function App() {
                               {renderChartOptions()}
                             </select>
                             {supportsMoonOverlay && (
-                              <span className="chart-moon-wrap">
+                              <HoverTooltip
+                                title={t.layerMoonHouses}
+                                content={TERM_EXPLANATIONS[locale].moonOverlay}
+                                width={256}
+                              >
                                 <button
                                   type="button"
                                   className={`chart-moon-btn ${layers.moonHouses ? 'active' : ''}`}
@@ -2197,11 +2326,24 @@ export function App() {
                                 >
                                   ☾
                                 </button>
-                                <span className="fast-tooltip" role="tooltip">
-                                  <strong>{t.layerMoonHouses}</strong>
-                                  <span>{TERM_EXPLANATIONS[locale].moonOverlay}</span>
-                                </span>
-                              </span>
+                              </HoverTooltip>
+                            )}
+                            {isYogaLens && slotYogas.length > 0 && (
+                              <ChartYogasPopover
+                                chartLabel={getChartViewShortTab(viewId, locale)}
+                                yogas={slotYogas}
+                                majorCount={slotMajorCount}
+                                pinnedYogaId={pinnedYoga?.id ?? null}
+                                hasActiveYoga={Boolean(slotActiveYoga)}
+                                locale={locale}
+                                onHoverYoga={setHoveredYoga}
+                                onPinYoga={setPinnedYoga}
+                                onOpenAll={() => {
+                                  setYogaLensFilter(viewId);
+                                  setCenterTab('yogas');
+                                  if (isMobileViewport) switchMobileSection('table', 'yogas');
+                                }}
+                              />
                             )}
                           </div>
                           <span className="tabular chart-slot-ref">
@@ -2220,7 +2362,29 @@ export function App() {
                             selectedGraha={selectedGraha}
                             onSelectGraha={setSelectedGraha}
                             compact={compactCharts}
+                            highlightedYoga={activeYoga}
+                            {...(isYogaLens ? { yogaCountBySign: yogaCountByLensSign[viewId] } : {})}
                           />
+                          {slotActiveYoga && (
+                            <div className={`chart-active-yoga-bar tone-${slotActiveYoga.tone}`}>
+                              <span className="chart-active-yoga-text">
+                                ✦ {locale === 'ru' ? slotActiveYoga.nameRu : slotActiveYoga.nameEn}
+                              </span>
+                              {pinnedYoga?.id === slotActiveYoga.id && (
+                                <button
+                                  type="button"
+                                  className="chart-active-yoga-clear"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setPinnedYoga(null);
+                                  }}
+                                  aria-label={t.close}
+                                >
+                                  <X size={11} />
+                                </button>
+                              )}
+                            </div>
+                          )}
                         </div>
                       </div>
                     );
@@ -2312,7 +2476,9 @@ export function App() {
                   locale={locale}
                   terminology={terminology}
                   retroStyle={retroStyle}
+                  onSelectGraha={setSelectedGraha}
                   onClose={() => setSelectedGraha(null)}
+                  grahaYogas={selectedGrahaYogaChips}
                 />
               ) : (
                 <p style={{ color: 'var(--muted)', fontSize: 13 }}>
@@ -2343,6 +2509,17 @@ export function App() {
                   </button>
                   <button
                     type="button"
+                    className={`chip ${centerTab === 'yogas' ? 'active' : ''}`}
+                    onClick={() => {
+                      setCenterTab('yogas');
+                      setMobileSection('table');
+                    }}
+                  >
+                    ✦ {t.yogasTab}
+                    {yogaReport ? ` (${yogaReport.all.length})` : ''}
+                  </button>
+                  <button
+                    type="button"
                     className={`chip ${centerTab === 'dasha' ? 'active' : ''}`}
                     onClick={() => {
                       setCenterTab('dasha');
@@ -2366,12 +2543,15 @@ export function App() {
                     {t.notesTab}
                   </button>
                 </div>
-                {selectedGraha && (
+                {(selectedGraha || pinnedYoga) && (
                   <button
                     type="button"
                     className="btn"
                     style={{ padding: '2px 7px', fontSize: 11.2 }}
-                    onClick={() => setSelectedGraha(null)}
+                    onClick={() => {
+                      setSelectedGraha(null);
+                      setPinnedYoga(null);
+                    }}
                   >
                     {locale === 'ru' ? 'Сбросить' : 'Clear'}
                   </button>
@@ -2384,14 +2564,14 @@ export function App() {
                     <table className="data-table">
                       <thead>
                         <tr>
-                          <th>{locale === 'ru' ? 'Граха' : 'Graha'}</th>
-                          <th>D-1</th>
+                          <th><Term id="concept.graha">{locale === 'ru' ? 'Граха' : 'Graha'}</Term></th>
+                          <th><Term id="chart.D1">D-1</Term></th>
                           <th>{locale === 'ru' ? 'Градусы' : 'Deg'}</th>
-                          <th>{locale === 'ru' ? 'Дом' : 'H'}</th>
-                          <th>{locale === 'ru' ? 'Чалит' : 'Ch'}</th>
-                          <th>D-9</th>
-                          <th>D-10</th>
-                          <th>{t.nakshatra}</th>
+                          <th><Term id="concept.bhava">{locale === 'ru' ? 'Дом' : 'H'}</Term></th>
+                          <th><Term id="concept.bhava_chalit">{locale === 'ru' ? 'Чалит' : 'Ch'}</Term></th>
+                          <th><Term id="chart.D9">D-9</Term></th>
+                          <th><Term id="chart.D10">D-10</Term></th>
+                          <th><Term id="concept.nakshatra">{t.nakshatra}</Term></th>
                           <th>{locale === 'ru' ? 'Статус' : 'Status'}</th>
                         </tr>
                       </thead>
@@ -2488,9 +2668,9 @@ export function App() {
                           <thead>
                             <tr>
                               <th>{locale === 'ru' ? 'Дом' : 'House'}</th>
-                              <th>{locale === 'ru' ? 'Начало (Сандхи)' : 'Start (Sandhi)'}</th>
-                              <th>{locale === 'ru' ? 'Середина (Мадхья)' : 'Midpoint (Madhya)'}</th>
-                              <th>{locale === 'ru' ? 'Конец (Сандхи)' : 'End (Sandhi)'}</th>
+                              <th><Term id="concept.sandhi">{locale === 'ru' ? 'Начало (Сандхи)' : 'Start (Sandhi)'}</Term></th>
+                              <th><Term id="concept.madhya">{locale === 'ru' ? 'Середина (Мадхья)' : 'Midpoint (Madhya)'}</Term></th>
+                              <th><Term id="concept.sandhi">{locale === 'ru' ? 'Конец (Сандхи)' : 'End (Sandhi)'}</Term></th>
                               <th>{locale === 'ru' ? 'Ширина' : 'Span'}</th>
                             </tr>
                           </thead>
@@ -2527,6 +2707,25 @@ export function App() {
                 </>
               )}
 
+              {centerTab === 'yogas' && yogaReport && (
+                <YogasPanel
+                  report={yogaReport}
+                  locale={locale}
+                  activeYogaId={pinnedYoga?.id ?? null}
+                  lensFilter={yogaLensFilter}
+                  onChangeLensFilter={setYogaLensFilter}
+                  onHoverYoga={setHoveredYoga}
+                  onPinYoga={(y) => {
+                    setPinnedYoga(y);
+                    if (y && !chartSlots.includes(y.lens)) {
+                      setChartSlot(3, y.lens);
+                    }
+                  }}
+                  onShowOnChart={handleShowYogaOnChart}
+                  onOpenPedia={(id) => openPedia(id)}
+                />
+              )}
+
               {centerTab === 'dasha' && (
                 <Suspense
                   fallback={
@@ -2552,12 +2751,12 @@ export function App() {
                     className="tabular"
                     style={{ fontSize: 11.5, color: 'var(--muted)', marginBottom: 8 }}
                   >
-                    {t.ayanamsha}: {formatDms(res.ayanamshaDeg)} (
+                    <Term id="concept.ayanamsha">{t.ayanamsha}</Term>: {formatDms(res.ayanamshaDeg)} (
                     {formatAyanamshaName(res.config.ayanamsha)})
                   </div>
                   <div className="panchanga-grid tabular">
                     <div className="panchanga-cell">
-                      <div className="panchanga-k">{t.tithi}</div>
+                      <div className="panchanga-k"><Term id="panchanga.tithi">{t.tithi}</Term></div>
                       <div className="panchanga-v">{res.panchanga.tithi[locale]}</div>
                       <div className="panchanga-sub">
                         {(res.panchanga.tithi.remainingFraction * 100).toFixed(0)}%{' '}
@@ -2566,7 +2765,7 @@ export function App() {
                     </div>
                     <div className="panchanga-cell">
                       <div className="panchanga-k" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
-                        <span>{t.vara}</span>
+                        <Term id="panchanga.vara">{t.vara}</Term>
                         {res.panchanga.vara.isBeforeSunrise && (
                           <InfoPopover
                             title={locale === 'ru' ? 'Рождение до восхода' : 'Pre-sunrise birth'}
@@ -2589,9 +2788,12 @@ export function App() {
                       </div>
                     </div>
                     <div className="panchanga-cell">
-                      <div className="panchanga-k">{t.nakshatra}</div>
+                      <div className="panchanga-k"><Term id="concept.nakshatra">{t.nakshatra}</Term></div>
                       <div className="panchanga-v">
-                        {res.panchanga.nakshatra.info[locale]} ({res.panchanga.nakshatra.pada})
+                        <Term id={`nakshatra.${res.panchanga.nakshatra.info.index}`}>
+                          {res.panchanga.nakshatra.info[locale]}
+                        </Term>{' '}
+                        ({res.panchanga.nakshatra.pada})
                       </div>
                       <div className="panchanga-sub">
                         {formatGrahaName(res.panchanga.nakshatra.info.lord, locale, terminology)} ·{' '}
@@ -2600,7 +2802,8 @@ export function App() {
                     </div>
                     <div className="panchanga-cell">
                       <div className="panchanga-k">
-                        {t.yoga} / {t.karana}
+                        <Term id="panchanga.yoga">{t.yoga}</Term> /{' '}
+                        <Term id="panchanga.karana">{t.karana}</Term>
                       </div>
                       <div className="panchanga-v">{res.panchanga.yoga[locale]}</div>
                       <div className="panchanga-sub">{res.panchanga.karana[locale]}</div>
@@ -2638,9 +2841,12 @@ export function App() {
                   {res.planetaryWars.length > 0 && (
                     <div className="notice-warn" style={{ marginTop: 8, marginBottom: 0 }}>
                       <strong>
-                        {locale === 'ru'
-                          ? 'Граха-юддха (планетная война):'
-                          : 'Graha Yuddha (Planetary War):'}
+                        <Term id="status.graha_yuddha">
+                          {locale === 'ru'
+                            ? 'Граха-юддха (планетная война)'
+                            : 'Graha Yuddha (Planetary War)'}
+                        </Term>
+                        :
                       </strong>{' '}
                       {res.planetaryWars
                         .map(
@@ -2699,7 +2905,9 @@ export function App() {
               locale={locale}
               terminology={terminology}
               retroStyle={retroStyle}
+              onSelectGraha={setSelectedGraha}
               onClose={() => setSelectedGraha(null)}
+              grahaYogas={selectedGrahaYogaChips}
             />
           </div>
         </div>
@@ -2749,6 +2957,8 @@ export function App() {
             onChangeLocale={setLocale}
             terminology={terminology}
             onChangeTerminology={setTerminology}
+            termHints={termHints}
+            onChangeTermHints={setTermHints}
             storageSection={
               storageHealth.status ? (
                 <StorageStatusCard
@@ -2772,6 +2982,18 @@ export function App() {
                 />
               ) : undefined
             }
+          />
+        </Suspense>
+      )}
+
+      {pediaOpen && (
+        <Suspense fallback={null}>
+          <JyotishpediaModal
+            open={pediaOpen}
+            initialTermId={pediaTermId}
+            onClose={() => setPediaOpen(false)}
+            locale={locale}
+            terminology={terminology}
           />
         </Suspense>
       )}
@@ -2870,5 +3092,6 @@ export function App() {
         </div>
       )}
     </div>
+    </TermContextProvider>
   );
 }
