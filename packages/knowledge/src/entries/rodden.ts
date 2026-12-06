@@ -1,0 +1,297 @@
+import type { KnowledgeEntry, KnowledgeScaleStep } from '../types.ts';
+
+const RODDEN_STD_REF = {
+  ru: 'Шкала достоверности Лоис Родден (Rodden Rating · Astro-Databank / Astrodienst, с 1979 г.)',
+  en: 'Lois Rodden Rating System (Astro-Databank / Astrodienst, est. 1979)',
+} as const;
+
+export const RODDEN_SCALE_STEPS: readonly KnowledgeScaleStep[] = [
+  {
+    entryId: 'rodden.aa',
+    shortLabel: { ru: 'AA', en: 'AA' },
+    sanskritLabel: { ru: 'AA', en: 'AA' },
+    tone: 'benefic',
+  },
+  {
+    entryId: 'rodden.a',
+    shortLabel: { ru: 'A', en: 'A' },
+    sanskritLabel: { ru: 'A', en: 'A' },
+    tone: 'benefic',
+  },
+  {
+    entryId: 'rodden.b',
+    shortLabel: { ru: 'B', en: 'B' },
+    sanskritLabel: { ru: 'B', en: 'B' },
+    tone: 'neutral',
+  },
+  {
+    entryId: 'rodden.c',
+    shortLabel: { ru: 'C', en: 'C' },
+    sanskritLabel: { ru: 'C', en: 'C' },
+    tone: 'neutral',
+  },
+  {
+    entryId: 'rodden.dd',
+    shortLabel: { ru: 'DD', en: 'DD' },
+    sanskritLabel: { ru: 'DD', en: 'DD' },
+    tone: 'warn',
+  },
+  {
+    entryId: 'rodden.rect',
+    shortLabel: { ru: 'Рект.', en: 'Rect' },
+    sanskritLabel: { ru: 'Рект.', en: 'Rect' },
+    tone: 'warn',
+  },
+  {
+    entryId: 'rodden.x',
+    shortLabel: { ru: 'X', en: 'X' },
+    sanskritLabel: { ru: 'X', en: 'X' },
+    tone: 'malefic',
+  },
+];
+
+export const RODDEN_ENTRIES: readonly KnowledgeEntry[] = [
+  {
+    id: 'concept.rodden_scale',
+    kind: 'concept',
+    category: 'core',
+    level: 'basic',
+    reliability: 'heuristic',
+    title: {
+      ru: 'Шкала достоверности Родден (AA–DD)',
+      en: 'Rodden Rating Scale (AA–DD)',
+    },
+    shortDef: {
+      ru: 'Международный стандарт оценки надёжности времени рождения, созданный Лоис Родден для базы Astro-Databank (Astro.com). Помогает сразу отличить карту по бирке из роддома (AA) от биографической записи (B) или спорной ректификации (DD).',
+      en: 'The international reliability standard for birth-time sources created by Lois Rodden for Astro-Databank (Astro.com). Lets you immediately separate birth-certificate charts (AA) from biographical quotes (B) or disputed rectifications (DD).',
+    },
+    details: {
+      ru: 'В мировой астрологии (Astro-Databank, Jagannatha Hora, исследовательские школы) шкала Родден — главный стандарт честной работы с известными картами. Принцип присвоения прост: оценивается НЕ популярность версии, а качество первоисточника.\n\n• AA (Accurate) — точная запись из свидетельства о рождении, роддома или официального реестра.\n• A (From memory) — время назвал сам человек, его родители или врач-акушер.\n• B (Biography) — время опубликовано в авторитетной биографии или автобиографии.\n• C (Caution) — приближённое или традиционное время без проверяемого документа (часто классика XIX века).\n• DD (Dirty Data) — противоречивые или недокументированные версии; для работы требуется ректификация.\n• Рект. (Rectified) — время, подобранное астрологами по датам жизненных событий без официальной записи.\n• X (No time) — время рождения неизвестно вообще (такие фигуры сознательно не включены в библиотеку).',
+      en: 'Across global astrology (Astro-Databank, Jagannatha Hora, research schools), the Rodden Rating is the standard way to document birth-time provenance. It grades the primary source rather than how popular a chart is:\n\n• AA (Accurate) — quoted directly from a birth certificate, hospital log, or civil registry.\n• A (From memory) — quoted by the native, a parent, or attending physician.\n• B (Biography) — published in an authoritative biography or autobiography.\n• C (Caution) — approximate or traditional time without a verifiable primary record.\n• DD (Dirty Data) — conflicting or undocumented sources; requires rectification.\n• Rect (Rectified) — working time inferred from life events without an official record.\n• X (No time) — birth time unknown (deliberately excluded from our library).',
+    },
+    howToRead: {
+      ru: 'В джйотиш точность времени критична: Лагна D-1 меняется примерно раз в 2 часа, Навамша (D-9) — каждые ~13 минут, Дашамша (D-10) — каждые ~12 минут, а ошибка на 10 минут сдвигает даты Вимшоттари-даши на недели и месяцы. Для изучения тонких варг выбирайте фильтр «Только AA/A», а на картах DD и «Рект.» всегда проверяйте индикатор устойчивости в шапке и заметку с альтернативными версиями.',
+      en: 'Birth-time precision is critical in Jyotish: D-1 Lagna changes roughly every 2 hours, D-9 Navamsha every ~13 minutes, and D-10 Dasamsha every ~12 minutes, while a 10-minute error shifts Vimshottari Dasha dates by weeks or months. Use the "AA/A only" filter for strict divisional-chart study, and on DD / Rect charts always check the chart stability badge and Notes tab for competing rectifications.',
+    },
+    scaleGroup: 'rodden',
+    sources: [],
+    standardRef: RODDEN_STD_REF,
+    relatedIds: ['rodden.aa', 'rodden.dd', 'concept.lagna', 'chart.D9', 'chart.D10'],
+    aliases: [
+      'родден',
+      'шкала родден',
+      'рейтинг родден',
+      'rodden',
+      'rodden rating',
+      'astrodatabank',
+      'astro-databank',
+      'достоверность',
+      'aa',
+      'dd',
+      'бирка',
+    ],
+  },
+  {
+    id: 'rodden.aa',
+    kind: 'rodden',
+    category: 'core',
+    level: 'basic',
+    reliability: 'heuristic',
+    title: {
+      ru: 'Рейтинг AA — Свидетельство / бирка',
+      en: 'Rating AA — Birth Certificate / Record',
+    },
+    shortDef: {
+      ru: 'Высшая степень достоверности по шкале Родден: время взято напрямую из свидетельства о рождении, выписки роддома или официального государственного реестра.',
+      en: 'Highest reliability tier on the Rodden scale: birth time is quoted directly from a birth certificate, hospital record, or official civil registry.',
+    },
+    details: {
+      ru: 'Статус AA (Accurate) означает документально зафиксированный первоисточник. Это золотой стандарт для учебного разбора в джйотиш: на таких картах можно уверенно проверять не только D-1 (Раши), но и дробные карты D-9 / D-10, точные даты Вимшоттари-даш и пограничные положения грах.',
+      en: 'AA (Accurate) signifies a verified primary document. It is the gold standard for Jyotish study, allowing confident examination of D-1, D-9, D-10, exact Vimshottari Dasha timing, and sensitive cusps.',
+    },
+    howToRead: {
+      ru: 'Даже с биркой AA стоит глянуть на индикатор устойчивости карты: в роддомах время иногда округляют до 5 минут (например, у Стива Джобса при рейтинге AA Лагна стоит в 4.6 мин от границы знака).',
+      en: 'Even with AA records, check the sensitivity meter: hospitals occasionally round times to 5-minute marks (for instance, Steve Jobs’s AA chart sits 4.6 min from a Lagna sign change).',
+    },
+    scaleGroup: 'rodden',
+    scaleOrder: 1,
+    sources: [],
+    standardRef: RODDEN_STD_REF,
+    relatedIds: ['concept.rodden_scale', 'rodden.a', 'concept.lagna', 'chart.D9'],
+    aliases: ['aa', 'аа', 'бирка', 'свидетельство', 'accurate', 'rodden aa'],
+  },
+  {
+    id: 'rodden.a',
+    kind: 'rodden',
+    category: 'core',
+    level: 'basic',
+    reliability: 'heuristic',
+    title: {
+      ru: 'Рейтинг A — Со слов натива или семьи',
+      en: 'Rating A — From Native or Family',
+    },
+    shortDef: {
+      ru: 'Высокая достоверность: официальной копии бирки в публичном доступе нет, но точное время назвал сам человек, его родители, дневниковая запись семьи или врач-акушер.',
+      en: 'High reliability: no public copy of the birth certificate is on file, but the time was stated directly by the native, a parent, family diary, or attending doctor.',
+    },
+    details: {
+      ru: 'Статус A (From memory) широко применяется для надёжного разбора карт D-1, йог и основных периодов даш. Типичный допуск погрешности памяти — около ±5–15 минут, поэтому для тонких варг (D-9, D-10, D-60) астрологи иногда проводят микро-ректификацию.',
+      en: 'Rating A (From memory) is widely trusted for D-1 analysis, yogas, and primary dasha timelines. Because memory carries a typical ±5–15 minute tolerance, practitioners sometimes fine-tune minutes for D-9/D-10/D-60.',
+    },
+    howToRead: {
+      ru: 'Проверяйте расстояние до смены D-9 в индикаторе устойчивости карты и уточняйте исторический часовой пояс (как в кейсе Уоррена Баффетта с CST −06:00).',
+      en: 'Check distance to the nearest D-9 cusp in the stability meter and verify historical timezone rules (such as Warren Buffett’s 1930 Omaha CST −06:00).',
+    },
+    scaleGroup: 'rodden',
+    scaleOrder: 2,
+    sources: [],
+    standardRef: RODDEN_STD_REF,
+    relatedIds: ['concept.rodden_scale', 'rodden.aa', 'rodden.b', 'chart.D9'],
+    aliases: ['rodden a', 'рейтинг a', 'со слов семьи'],
+  },
+  {
+    id: 'rodden.b',
+    kind: 'rodden',
+    category: 'core',
+    level: 'basic',
+    reliability: 'heuristic',
+    title: {
+      ru: 'Рейтинг B — Авторитетная биография',
+      en: 'Rating B — Authoritative Biography',
+    },
+    shortDef: {
+      ru: 'Время рождения опубликовано в серьёзной биографии или автобиографии (например, биография Илона Маска Уолтера Айзексона со слов Мэй Маск), но оригинал документа не предъявлен.',
+      en: 'Birth time comes from an authoritative biography or autobiography (such as Walter Isaacson’s biography of Elon Musk quoting Maye Musk), without a verified primary certificate.',
+    },
+    details: {
+      ru: 'Статус B (Biography) обычно даёт надёжную карту D-1 (Раши) и общую картину домов и даш, если Лагна не стоит в самом начале или конце знака. Однако тонкие границы D-9 / D-10 требуют аккуратной проверки по событиям жизни.',
+      en: 'Rating B (Biography) generally gives a dependable D-1 Rashi chart and dasha overview when Lagna is safely away from sign boundaries, while D-9/D-10 cusps warrant event verification.',
+    },
+    howToRead: {
+      ru: 'Опирайтесь прежде всего на D-1, Лунную карту (Чандра-лагну) и крупные Махадаши; при пограничной D-9 воспринимайте дробную карту как гипотезу.',
+      en: 'Focus primarily on D-1, Chandra Lagna, and major Mahadashas; treat borderline D-9/D-10 placements as working hypotheses.',
+    },
+    scaleGroup: 'rodden',
+    scaleOrder: 3,
+    sources: [],
+    standardRef: RODDEN_STD_REF,
+    relatedIds: ['concept.rodden_scale', 'rodden.a', 'rodden.c'],
+    aliases: ['rodden b', 'рейтинг b', 'биография', 'biography'],
+  },
+  {
+    id: 'rodden.c',
+    kind: 'rodden',
+    category: 'core',
+    level: 'basic',
+    reliability: 'heuristic',
+    title: {
+      ru: 'Рейтинг C — Традиция / приблизительно',
+      en: 'Rating C — Caution / Traditional',
+    },
+    shortDef: {
+      ru: 'Осторожность (Caution): первоисточник времени не подтверждён документально либо указан приближённо, но карта десятилетиями закреплена в классическом консенсусе школ джйотиш.',
+      en: 'Caution: the primary source is unverified or approximate, yet the chart is established in classical Jyotish textbook consensus (e.g., B.V. Raman’s Notable Horoscopes).',
+    },
+    details: {
+      ru: 'Многие великие фигуры XIX века (Махатма Ганди, Шри Ауробиндо, Ошо) имеют статус C: в ту эпоху точные часы в роддомах не фиксировали, а время передавалось через семейные гороскопы и канонические сборники (Б.В. Раман, JHora). Знак Лагны (D-1) у таких карт обычно общепризнан, а минуты могут различаться в пределах 15–30 мин.',
+      en: 'Many 19th-century icons (Mahatma Gandhi, Sri Aurobindo, Osho) carry rating C: exact hospital clock records did not exist, and times survived through family horoscopes and classic textbooks. The D-1 Lagna sign is typically well-agreed, while exact minutes vary.',
+    },
+    howToRead: {
+      ru: 'Такие карты отлично подходят для изучения классических йог в D-1, Луны и Чандра-лагны; не стройте жёстких выводов по точным минутам D-9/D-60.',
+      en: 'Great for studying classic D-1 yogas, Moon placements, and Chandra Lagna; avoid rigid conclusions based on exact minutes in D-9/D-60.',
+    },
+    scaleGroup: 'rodden',
+    scaleOrder: 4,
+    sources: [],
+    standardRef: RODDEN_STD_REF,
+    relatedIds: ['concept.rodden_scale', 'rodden.b', 'rodden.dd'],
+    aliases: ['rodden c', 'рейтинг c', 'caution', 'традиция'],
+  },
+  {
+    id: 'rodden.dd',
+    kind: 'rodden',
+    category: 'core',
+    level: 'basic',
+    reliability: 'heuristic',
+    title: {
+      ru: 'Рейтинг DD — Спорные данные / без бирки',
+      en: 'Rating DD — Dirty Data / Conflicting',
+    },
+    shortDef: {
+      ru: 'Dirty Data — официального документального времени нет или в источниках ходят противоречивые версии. В библиотеке показана наиболее популярная рабочая версия джйотиш (консенсус ведущих школ).',
+      en: 'Dirty Data — no verified official record exists or competing times circulate. Our library shows the most widely studied working Jyotish consensus and flags alternatives in Notes.',
+    },
+    details: {
+      ru: 'Статус DD не означает «неправильная карта» — он честно предупреждает, что время не подтверждено биркой и является предметом ректификации. Например, у Владимира Путина версия 09:30 (Весы) — самый частый рабочий консенсус, но D-9 стоит на самой границе (0.1 мин), а часть школ рассматривает другие Лагны. У Нарендры Моди школа К.Н. Рао использует 11:00 (Скорпион), но есть альтернатива Весы.',
+      en: 'DD does not necessarily mean a chart is wrong — it honestly warns that no primary document exists and rectification is debated. For example, Vladimir Putin’s 09:30 (Libra) is the main working consensus yet sits 0.1 min from a D-9 boundary, while Narendra Modi’s 11:00 (Scorpio, K.N. Rao consensus) has a minority Libra camp.',
+    },
+    howToRead: {
+      ru: 'Обязательно откройте вкладку «Заметки» — там указано, откуда взято время и какие есть альтернативные Лагны. Независимо от времени рождения, положения планет в знаках и накшатрах (а часто и Лунная карта) остаются надёжной опорой.',
+      en: 'Always read the Notes tab to see where the time came from and what alternative Lagnas exist. Regardless of exact birth time, planetary sign placements (and usually Chandra Lagna) remain reliable anchors.',
+    },
+    scaleGroup: 'rodden',
+    scaleOrder: 5,
+    sources: [],
+    standardRef: RODDEN_STD_REF,
+    relatedIds: ['concept.rodden_scale', 'rodden.rect', 'rodden.c', 'chart.CHANDRA'],
+    aliases: ['dd', 'дд', 'dirty data', 'спорное время', 'без бирки', 'rodden dd'],
+  },
+  {
+    id: 'rodden.rect',
+    kind: 'rodden',
+    category: 'core',
+    level: 'basic',
+    reliability: 'heuristic',
+    title: {
+      ru: 'Ректификация — Время по событиям жизни',
+      en: 'Rectified — Time Inferred from Life Events',
+    },
+    shortDef: {
+      ru: 'Неофициальное время, подобранное астрологами методом ректификации (по датам ключевых событий, дашам и транзитам) при отсутствии открытого документа.',
+      en: 'An unverified working time reconstructed by astrologers via birth-time rectification (matching life events, dashas, and transits) where no public record exists.',
+    },
+    details: {
+      ru: 'Ректификация — мощный инструмент практикующего астролога, но любая ректифицированная карта без исходного временного коридора остаётся гипотезой конкретной школы. Мы выделяем такие карты отдельным статусом «Рект.», чтобы они не смешивались с документальными AA/A.',
+      en: 'Rectification is a core skill of practicing astrologers, yet without a documented time window any rectified chart remains a school’s hypothesis. We mark these explicitly as Rect so they are never confused with AA/A records.',
+    },
+    howToRead: {
+      ru: 'Относитесь к дому и Лагне как к проверяемой рабочей модели: сверяйте главные вехи биографии по дереву Вимшоттари-даш и при желании тестируйте альтернативные варианты времени во «Вводе».',
+      en: 'Treat the Lagna and houses as a testable hypothesis: cross-check biographical milestones against the Vimshottari Dasha tree and experiment with alternative times in Birth Data.',
+    },
+    scaleGroup: 'rodden',
+    scaleOrder: 6,
+    sources: [],
+    standardRef: RODDEN_STD_REF,
+    relatedIds: ['concept.rodden_scale', 'rodden.dd', 'concept.lagna', 'chart.D9'],
+    aliases: ['рект', 'ректификация', 'rect', 'rectified', 'rectification'],
+  },
+  {
+    id: 'rodden.x',
+    kind: 'rodden',
+    category: 'core',
+    level: 'basic',
+    reliability: 'heuristic',
+    title: {
+      ru: 'Рейтинг X — Время рождения неизвестно',
+      en: 'Rating X — Birth Time Unknown',
+    },
+    shortDef: {
+      ru: 'Известна только дата (и обычно место) рождения без времени суток. Лагну, дома и дробные карты построить невозможно — доступны лишь знаки планет и ориентировочное положение Луны.',
+      en: 'Only the date (and usually place) of birth is known with no time of day. Lagna, houses, and divisional charts cannot be reliably cast — only planetary signs and approximate Moon position.',
+    },
+    details: {
+      ru: 'По этой причине в библиотеке Jyotish Workbench сознательно нет ряда очень известных фигур (например, Марка Цукерберга, Джеффа Безоса, Юрия Гагарина, Александра Пушкина): любые «точные» минуты для них в интернете являются вымыслом.',
+      en: 'For this reason, Jyotish Workbench intentionally omits several famous figures (such as Mark Zuckerberg, Jeff Bezos, Yuri Gagarin, Alexander Pushkin): any "exact" birth times circulating online for them are purely speculative.',
+    },
+    howToRead: {
+      ru: 'Если у вашего клиента неизвестно время (статус X), стройте анализ на знаковых положениях планет, Сурья-лагне (от Солнца) и, если Луна не меняла знак в этот день, на Чандра-лагне.',
+      en: 'When a client’s birth time is unknown (X), base analysis on planetary signs, Surya Lagna (from Sun), and Chandra Lagna if the Moon stayed in one sign all day.',
+    },
+    scaleGroup: 'rodden',
+    scaleOrder: 7,
+    sources: [],
+    standardRef: RODDEN_STD_REF,
+    relatedIds: ['concept.rodden_scale', 'rodden.dd', 'chart.SURYA', 'chart.CHANDRA'],
+    aliases: ['rodden x', 'рейтинг x', 'неизвестно', 'no time', 'без времени'],
+  },
+];

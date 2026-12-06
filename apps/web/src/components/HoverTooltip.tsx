@@ -18,6 +18,8 @@ interface HoverTooltipProps {
   width?: number;
   /** Задержка показа при наведении (мс) */
   delayMs?: number;
+  /** Отключить показ (например, пока открыт кликовый поповер) */
+  disabled?: boolean;
   children: ReactNode;
 }
 
@@ -31,6 +33,7 @@ export function HoverTooltip({
   content,
   width = 256,
   delayMs = 260,
+  disabled = false,
   children,
 }: HoverTooltipProps) {
   const [visible, setVisible] = useState(false);
@@ -52,18 +55,22 @@ export function HoverTooltip({
     window.matchMedia('(hover: hover)').matches;
 
   const scheduleShow = useCallback(() => {
-    if (!canHover()) return;
+    if (disabled || !canHover()) return;
     clearTimer();
     timerRef.current = window.setTimeout(() => {
       setVisible(true);
       timerRef.current = null;
     }, delayMs);
-  }, [clearTimer, delayMs]);
+  }, [clearTimer, delayMs, disabled]);
 
   const hideNow = useCallback(() => {
     clearTimer();
     setVisible(false);
   }, [clearTimer]);
+
+  useEffect(() => {
+    if (disabled) hideNow();
+  }, [disabled, hideNow]);
 
   useEffect(() => () => clearTimer(), [clearTimer]);
 
@@ -111,9 +118,11 @@ export function HoverTooltip({
       onMouseLeave={hideNow}
       onFocus={scheduleShow}
       onBlur={hideNow}
+      onPointerDown={hideNow}
     >
       {children}
       {visible &&
+        !disabled &&
         typeof document !== 'undefined' &&
         createPortal(
           <div

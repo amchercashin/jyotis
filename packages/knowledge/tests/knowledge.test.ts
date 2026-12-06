@@ -18,7 +18,10 @@ describe('@jyotish/knowledge integrity', () => {
       expect(entry.title.en.trim().length, `Empty EN title on ${entry.id}`).toBeGreaterThan(0);
       expect(entry.shortDef.ru.trim().length, `Empty RU shortDef on ${entry.id}`).toBeGreaterThan(10);
       expect(entry.shortDef.en.trim().length, `Empty EN shortDef on ${entry.id}`).toBeGreaterThan(10);
-      expect(entry.sources.length, `Missing source on ${entry.id}`).toBeGreaterThan(0);
+      expect(
+        entry.sources.length > 0 || Boolean(entry.standardRef),
+        `Missing source or standardRef on ${entry.id}`,
+      ).toBe(true);
     }
     expect(ALL_KNOWLEDGE_ENTRIES.length).toBeGreaterThanOrEqual(90);
   });
@@ -39,10 +42,15 @@ describe('@jyotish/knowledge integrity', () => {
     }
   });
 
-  it('has complete 5-step scales for dignity and panchadha pointing to real entries', () => {
+  it('has complete scales for dignity (5), panchadha (5), and rodden (7) pointing to real entries', () => {
     expect(KNOWLEDGE_SCALES.dignity).toHaveLength(5);
     expect(KNOWLEDGE_SCALES.panchadha).toHaveLength(5);
-    for (const step of [...KNOWLEDGE_SCALES.dignity, ...KNOWLEDGE_SCALES.panchadha]) {
+    expect(KNOWLEDGE_SCALES.rodden).toHaveLength(7);
+    for (const step of [
+      ...KNOWLEDGE_SCALES.dignity,
+      ...KNOWLEDGE_SCALES.panchadha,
+      ...KNOWLEDGE_SCALES.rodden,
+    ]) {
       expect(getKnowledgeEntry(step.entryId), `Missing scale entry ${step.entryId}`).toBeDefined();
     }
   });
@@ -68,5 +76,11 @@ describe('@jyotish/knowledge integrity', () => {
 
     const byYoga = searchKnowledge(ALL_KNOWLEDGE_ENTRIES, 'богатства', 'yogas', 'ru');
     expect(byYoga[0]?.id).toBe('yoga.dhana');
+
+    const byRodden = searchKnowledge(ALL_KNOWLEDGE_ENTRIES, 'родден', 'all', 'ru');
+    expect(byRodden[0]?.id).toBe('concept.rodden_scale');
+
+    const byDd = searchKnowledge(ALL_KNOWLEDGE_ENTRIES, 'dd', 'all', 'en');
+    expect(byDd.some((e) => e.id === 'rodden.dd')).toBe(true);
   });
 });

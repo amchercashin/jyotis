@@ -1,4 +1,5 @@
 import type { KnowledgeEntry, KnowledgeScaleStep, ScaleGroupId } from '../types.ts';
+import { RODDEN_SCALE_STEPS } from './rodden.ts';
 
 export const VALUE_ENTRIES: readonly KnowledgeEntry[] = [
   // --- 5-step Base Dignity scale ---
@@ -232,4 +233,5 @@ export const KNOWLEDGE_SCALES: Record<ScaleGroupId, readonly KnowledgeScaleStep[
     { entryId: 'panchadha.enemy', shortLabel: { ru: 'Враг', en: 'Enemy' }, sanskritLabel: { ru: 'Шатру', en: 'Shatru' }, tone: 'warn' },
     { entryId: 'panchadha.great_enemy', shortLabel: { ru: 'Б. враг', en: 'Gr. Enemy' }, sanskritLabel: { ru: 'Адхишатру', en: 'Adhishatru' }, tone: 'malefic' },
   ],
+  rodden: RODDEN_SCALE_STEPS,
 };

@@ -52,7 +52,8 @@ export type KnowledgeKind =
   | 'panchanga'
   | 'dasha'
   | 'nakshatra'
-  | 'yoga';
+  | 'yoga'
+  | 'rodden';
 
 export type KnowledgeCategory =
   | 'core'
@@ -71,7 +72,7 @@ export type ReliabilityTier =
   | 'school_commentary'
   | 'heuristic';
 
-export type ScaleGroupId = 'dignity' | 'panchadha';
+export type ScaleGroupId = 'dignity' | 'panchadha' | 'rodden';
 
 export interface KnowledgeScaleStep {
   readonly entryId: string;
@@ -97,6 +98,8 @@ export interface KnowledgeEntry {
   readonly scaleGroup?: ScaleGroupId;
   readonly scaleOrder?: number;
   readonly sources: readonly SourceRef[];
+  /** Методологический стандарт или не-санскритский источник (например, шкала Лоис Родден / Astro-Databank) */
+  readonly standardRef?: LocalizedText;
   readonly relatedIds?: readonly string[];
   readonly aliases?: readonly string[];
 }

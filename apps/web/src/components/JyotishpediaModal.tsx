@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import {
   ALL_KNOWLEDGE_ENTRIES,
   CATEGORY_LABELS,
@@ -290,16 +290,28 @@ export function JyotishpediaModal({
                       ? ru
                         ? '🏛 Классическая шлока'
                         : '🏛 Classical Shloka'
-                      : ru
-                        ? '🧭 Традиция / школа'
-                        : '🧭 School Commentary'}
+                      : selectedEntry.reliability === 'heuristic'
+                        ? ru
+                          ? '📐 Стандарт / методология'
+                          : '📐 Standard / Methodology'
+                        : ru
+                          ? '🧭 Традиция / школа'
+                          : '🧭 School Commentary'}
                   </span>
                 </div>
 
                 <p className="pedia-lead">{selectedEntry.shortDef[locale]}</p>
 
                 {selectedEntry.scaleGroup && (
-                  <div className="term-scale-bar" style={{ margin: '10px 0 12px' }}>
+                  <div
+                    className="term-scale-bar"
+                    style={
+                      {
+                        margin: '10px 0 12px',
+                        '--scale-cols': getKnowledgeScale(selectedEntry.scaleGroup).length,
+                      } as CSSProperties
+                    }
+                  >
                     {getKnowledgeScale(selectedEntry.scaleGroup).map((step) => {
                       const active = step.entryId === selectedEntry.id;
                       const label =
@@ -331,7 +343,7 @@ export function JyotishpediaModal({
                   </div>
                 )}
 
-                {selectedEntry.sources.length > 0 && (
+                {selectedEntry.sources.length > 0 ? (
                   <div style={{ marginTop: 14 }}>
                     <div className="pedia-section-h">
                       {ru ? 'Опора на первоисточники' : 'Classical Sources'}
@@ -359,7 +371,16 @@ export function JyotishpediaModal({
                       })}
                     </div>
                   </div>
-                )}
+                ) : selectedEntry.standardRef ? (
+                  <div style={{ marginTop: 14 }}>
+                    <div className="pedia-section-h">
+                      {ru ? 'Стандарт и методология' : 'Standard & Methodology'}
+                    </div>
+                    <div className="pedia-source-card" style={{ cursor: 'default' }}>
+                      <strong>📐 {selectedEntry.standardRef[locale]}</strong>
+                    </div>
+                  </div>
+                ) : null}
 
                 {(selectedEntry.relatedIds?.length ?? 0) > 0 && (
                   <div style={{ marginTop: 14 }}>

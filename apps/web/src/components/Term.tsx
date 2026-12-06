@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import {
   TREATISES,
   formatSourceRef,
@@ -7,6 +7,7 @@ import {
   type KnowledgeEntry,
 } from '@jyotish/knowledge';
 import { ArrowLeft, ArrowRight, BookOpen, Info } from 'lucide-react';
+import { HoverTooltip } from './HoverTooltip.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
 import { useTermContext } from './TermContext.tsx';
 
@@ -29,6 +30,13 @@ export interface TermProps {
   tone?: 'default' | 'benefic' | 'malefic' | 'warn';
   /** Показывать ли микро-иконку ⓘ внутри badge */
   showBadgeIcon?: boolean;
+  /** Быстрый десктопный hover-тултип на триггере (автоматически скрывается при открытии поповера) */
+  hoverTip?: {
+    readonly title?: string;
+    readonly content: ReactNode;
+    readonly delayMs?: number;
+    readonly width?: number;
+  };
   align?: 'left' | 'right' | 'center';
   width?: number;
   className?: string;
@@ -54,6 +62,7 @@ export function Term({
   variant = 'inline',
   tone = 'default',
   showBadgeIcon = false,
+  hoverTip,
   align = 'left',
   width = 330,
   className,
@@ -63,9 +72,10 @@ export function Term({
   const [history, setHistory] = useState<string[]>([id]);
 
   const currentId = history[history.length - 1] ?? id;
-  const entry = getKnowledgeEntry(currentId) ?? getKnowledgeEntry(id);
+  const rootEntry = getKnowledgeEntry(id);
+  const entry = getKnowledgeEntry(currentId) ?? rootEntry;
 
-  if (!entry) {
+  if (!entry || !rootEntry) {
     return <span className={className}>{children}</span>;
   }
 
@@ -153,14 +163,14 @@ export function Term({
     </div>
   );
 
-  return (
+  const popoverNode = (
     <InfoPopover
       open={open}
       onOpenChange={handleOpenChange}
       ariaLabel={
         ru
-          ? `Пояснение термина: ${entry.title.ru}`
-          : `Term explanation: ${entry.title.en}`
+          ? `Пояснение термина: ${rootEntry.title.ru}`
+          : `Term explanation: ${rootEntry.title.en}`
       }
       headerContent={headerContent}
       footerContent={footerContent}
@@ -171,7 +181,7 @@ export function Term({
         variant === 'badge' ? (
           <>
             <span>{children}</span>
-            {showBadgeIcon && <Info size={11.5} className="info-circle-icon" />}
+            {showBadgeIcon && <Info size={10.5} className="info-circle-icon" />}
           </>
         ) : (
           <>{children}</>
@@ -184,6 +194,7 @@ export function Term({
         {scaleSteps && (
           <div
             className="term-scale-bar"
+            style={{ '--scale-cols': scaleSteps.length } as CSSProperties}
             role="list"
             aria-label={ru ? 'Шкала градаций' : 'Scale tiers'}
           >
@@ -222,14 +233,18 @@ export function Term({
           <p className="term-pop-tip">{entry.howToRead[locale]}</p>
         )}
 
-        {entry.sources.length > 0 && (
+        {entry.sources.length > 0 ? (
           <div className="term-sources-line">
             <span className="term-source-badge" title={TREATISES[entry.sources[0]!.treatiseId].edition}>
               {entry.reliability === 'classical_shloka' ? '🏛' : '🧭'}{' '}
               {entry.sources.map((s) => formatSourceRef(s, locale)).join(' · ')}
             </span>
           </div>
-        )}
+        ) : entry.standardRef ? (
+          <div className="term-sources-line">
+            <span className="term-source-badge">📐 {entry.standardRef[locale]}</span>
+          </div>
+        ) : null}
 
         {relatedEntries.length > 0 && (
           <div className="term-related-row">
@@ -249,4 +264,20 @@ export function Term({
       </div>
     </InfoPopover>
   );
+
+  if (hoverTip) {
+    return (
+      <HoverTooltip
+        {...(hoverTip.title !== undefined ? { title: hoverTip.title } : {})}
+        content={hoverTip.content}
+        delayMs={hoverTip.delayMs ?? 150}
+        width={hoverTip.width ?? 250}
+        disabled={open}
+      >
+        {popoverNode}
+      </HoverTooltip>
+    );
+  }
+
+  return popoverNode;
 }

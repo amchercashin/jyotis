@@ -5,10 +5,14 @@ import {
   calculateFullChart,
   localToUtDateTime,
 } from '@jyotish/core';
+import { getKnowledgeEntry } from '@jyotish/knowledge';
 import {
   FAMOUS_CHARTS,
   FAMOUS_CHARTS_BY_ID,
   famousChartToSavedRecord,
+  formatRoddenLabel,
+  getRoddenKnowledgeId,
+  getRoddenQuickTip,
   getRoddenTooltip,
   matchesFamousQuery,
 } from '../src/data/famousCharts.ts';
@@ -52,7 +56,14 @@ describe('FAMOUS_CHARTS dataset integrity & astronomical verification', () => {
       expect(c.tagsEn.length).toBeGreaterThan(0);
       expect(getRoddenTooltip(c.rodden, 'ru').length).toBeGreaterThan(10);
       expect(getRoddenTooltip(c.rodden, 'en').length).toBeGreaterThan(10);
+      expect(getKnowledgeEntry(getRoddenKnowledgeId(c.rodden))).toBeDefined();
+      expect(formatRoddenLabel(c.rodden, 'ru').length).toBeGreaterThan(0);
+      expect(getRoddenQuickTip(c.rodden, 'ru').title.length).toBeGreaterThan(4);
+      expect(getRoddenQuickTip(c.rodden, 'en').title.length).toBeGreaterThan(4);
     }
+    expect(getKnowledgeEntry('concept.rodden_scale')).toBeDefined();
+    expect(formatRoddenLabel('Rect', 'ru')).toBe('Рект.');
+    expect(formatRoddenLabel('Rect', 'en')).toBe('Rect');
   });
 
   it('matches calculated Standard Lahiri D-1 Lagna sign for every library chart', () => {

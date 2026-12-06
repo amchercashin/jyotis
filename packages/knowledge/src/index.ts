@@ -5,6 +5,7 @@ import { CHART_AND_VARGA_ENTRIES } from './entries/chartsAndVargas.ts';
 import { PANCHANGA_AND_DASHA_ENTRIES } from './entries/panchangaDasha.ts';
 import { NAKSHATRA_ENTRIES } from './entries/nakshatras.ts';
 import { YOGA_ENTRIES } from './entries/yogas.ts';
+import { RODDEN_ENTRIES } from './entries/rodden.ts';
 import type { KnowledgeEntry, ScaleGroupId } from './types.ts';
 
 export * from './types.ts';
@@ -20,6 +21,7 @@ export const ALL_KNOWLEDGE_ENTRIES: readonly KnowledgeEntry[] = [
   ...PANCHANGA_AND_DASHA_ENTRIES,
   ...NAKSHATRA_ENTRIES,
   ...YOGA_ENTRIES,
+  ...RODDEN_ENTRIES,
 ];
 
 const ENTRY_MAP = new Map<string, KnowledgeEntry>(

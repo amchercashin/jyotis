@@ -1106,6 +1106,100 @@ export function buildStarterDemoCharts(locale: 'ru' | 'en' = 'ru'): SavedChartRe
   });
 }
 
+export function getRoddenKnowledgeId(rodden: RoddenRating): string {
+  switch (rodden) {
+    case 'AA':
+      return 'rodden.aa';
+    case 'A':
+      return 'rodden.a';
+    case 'B':
+      return 'rodden.b';
+    case 'C':
+      return 'rodden.c';
+    case 'DD':
+      return 'rodden.dd';
+    case 'Rect':
+      return 'rodden.rect';
+  }
+}
+
+export function formatRoddenLabel(rodden: RoddenRating, locale: 'ru' | 'en'): string {
+  if (rodden === 'Rect') return locale === 'ru' ? 'Рект.' : 'Rect';
+  return rodden;
+}
+
+export function getRoddenQuickTip(
+  rodden: RoddenRating,
+  locale: 'ru' | 'en',
+): { readonly title: string; readonly body: string } {
+  if (locale === 'ru') {
+    switch (rodden) {
+      case 'AA':
+        return {
+          title: 'AA · Свидетельство / бирка',
+          body: 'Высшая точность (шкала Родден). Нажмите для всей шкалы и справки.',
+        };
+      case 'A':
+        return {
+          title: 'A · Со слов натива или семьи',
+          body: 'Высокая надёжность (шкала Родден). Нажмите для всей шкалы и справки.',
+        };
+      case 'B':
+        return {
+          title: 'B · Авторитетная биография',
+          body: 'Опубликовано в биографии без копии бирки. Нажмите для подробностей.',
+        };
+      case 'C':
+        return {
+          title: 'C · Традиция / приблизительно',
+          body: 'Классический консенсус без документа. Нажмите для подробностей.',
+        };
+      case 'DD':
+        return {
+          title: 'DD · Без официальной бирки',
+          body: 'Рабочий консенсус джйотиш, есть споры ректификации. Нажмите для шкалы.',
+        };
+      case 'Rect':
+        return {
+          title: 'Рект. · Ректификация по событиям',
+          body: 'Неофициальное время, подобранное астрологами. Нажмите для шкалы.',
+        };
+    }
+  }
+  switch (rodden) {
+    case 'AA':
+      return {
+        title: 'AA · Birth Certificate / Record',
+        body: 'Highest accuracy (Rodden scale). Click to view full scale & guide.',
+      };
+    case 'A':
+      return {
+        title: 'A · From Native or Family',
+        body: 'High reliability (Rodden scale). Click to view full scale & guide.',
+      };
+    case 'B':
+      return {
+        title: 'B · Authoritative Biography',
+        body: 'Published in a biography without certificate copy. Click for details.',
+      };
+    case 'C':
+      return {
+        title: 'C · Traditional / Caution',
+        body: 'Classic textbook consensus without primary record. Click for details.',
+      };
+    case 'DD':
+      return {
+        title: 'DD · Conflicting / No Record',
+        body: 'Working Jyotish consensus; rectifications vary. Click for full scale.',
+      };
+    case 'Rect':
+      return {
+        title: 'Rect · Rectified from Events',
+        body: 'Unverified working time inferred from life events. Click for scale.',
+      };
+  }
+}
+
 export function getRoddenTooltip(rodden: RoddenRating, locale: 'ru' | 'en'): string {
   if (locale === 'ru') {
     switch (rodden) {

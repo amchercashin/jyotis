@@ -59,9 +59,9 @@ import { safeCopyText } from './services/clipboard.ts';
 import { DEMO_CHARTS, chartRepository, createChartId } from './services/chartDb.ts';
 import {
   FAMOUS_CHARTS,
+  FAMOUS_CHARTS_BY_ID,
   FAMOUS_CHART_CATEGORIES,
   famousChartToSavedRecord,
-  getRoddenTooltip,
   matchesFamousQuery,
   type FamousChartCategory,
   type FamousChartEntry,
@@ -120,6 +120,7 @@ import { InfoPopover } from './components/InfoPopover.tsx';
 import { SensitivityPopover } from './components/SensitivityPopover.tsx';
 import { Term } from './components/Term.tsx';
 import { TermContextProvider } from './components/TermContext.tsx';
+import { RoddenBadge } from './components/RoddenBadge.tsx';
 import { YogasPanel } from './components/YogasPanel.tsx';
 import { StorageStatusCard } from './components/StorageStatusCard.tsx';
 import { StorageBackupBanner } from './components/StorageBackupBanner.tsx';
@@ -2262,48 +2263,56 @@ export function App() {
                   />
 
                   <div className="saved-list">
-                    {filteredSaved.map((c) => (
-                      <div
-                        key={c.id}
-                        className={`saved-item ${c.id === activeId ? 'active' : ''}`}
-                        onClick={() => {
-                          loadChartIntoEditor(c);
-                          switchMobileSection('charts');
-                          if (!drawerPinned) setActiveDrawer(null);
-                        }}
-                      >
-                        <div style={{ minWidth: 0, flex: 1 }}>
-                          <div className="saved-item-name">{anonymize ? t.native : c.name}</div>
-                          <div className="saved-item-sub tabular">
-                            {c.localDateTime.replace('T', ' ').slice(0, 16)}
-                            {!anonymize && c.locationName
-                              ? ` · ${c.locationName}`
-                              : ` · ${formatOffsetStr(c.utcOffsetMinutes)}`}
-                          </div>
-                          {!anonymize && c.tags.length > 0 && (
-                            <div className="saved-tags">
-                              {c.tags.slice(0, 3).map((tag) => (
-                                <span key={tag} className="tag-pill">
-                                  #{tag}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                        <button
-                          type="button"
-                          className="btn btn-icon"
-                          style={{ border: 'none', background: 'transparent', padding: 4 }}
-                          aria-label={locale === 'ru' ? 'Удалить карту' : 'Delete chart'}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            void handleDeleteChart(c);
+                    {filteredSaved.map((c) => {
+                      const libEntry = !anonymize ? FAMOUS_CHARTS_BY_ID.get(c.id) : undefined;
+                      return (
+                        <div
+                          key={c.id}
+                          className={`saved-item ${c.id === activeId ? 'active' : ''}`}
+                          onClick={() => {
+                            loadChartIntoEditor(c);
+                            switchMobileSection('charts');
+                            if (!drawerPinned) setActiveDrawer(null);
                           }}
                         >
-                          <Trash2 size={13} color="var(--muted)" />
-                        </button>
-                      </div>
-                    ))}
+                          <div style={{ minWidth: 0, flex: 1 }}>
+                            <div className="lib-item-head">
+                              <span className="saved-item-name">
+                                {anonymize ? t.native : c.name}
+                              </span>
+                              {libEntry && <RoddenBadge entry={libEntry} locale={locale} />}
+                            </div>
+                            <div className="saved-item-sub tabular">
+                              {c.localDateTime.replace('T', ' ').slice(0, 16)}
+                              {!anonymize && c.locationName
+                                ? ` · ${c.locationName}`
+                                : ` · ${formatOffsetStr(c.utcOffsetMinutes)}`}
+                            </div>
+                            {!anonymize && c.tags.length > 0 && (
+                              <div className="saved-tags">
+                                {c.tags.slice(0, 3).map((tag) => (
+                                  <span key={tag} className="tag-pill">
+                                    #{tag}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            className="btn btn-icon"
+                            style={{ border: 'none', background: 'transparent', padding: 4 }}
+                            aria-label={locale === 'ru' ? 'Удалить карту' : 'Delete chart'}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              void handleDeleteChart(c);
+                            }}
+                          >
+                            <Trash2 size={13} color="var(--muted)" />
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 </>
               ) : (
@@ -2326,15 +2335,45 @@ export function App() {
                         {locale === 'ru' ? cat.labelRu : cat.labelEn}
                       </button>
                     ))}
-                    <button
-                      type="button"
-                      className={`lib-filter-pill lib-verified-toggle ${libraryOnlyVerified ? 'active' : ''}`}
-                      title={t.onlyVerifiedTooltip}
-                      aria-pressed={libraryOnlyVerified}
-                      onClick={() => setLibraryOnlyVerified((v) => !v)}
-                    >
-                      {t.onlyVerifiedFilter}
-                    </button>
+                    <span className="lib-verified-group">
+                      <HoverTooltip
+                        title={t.onlyVerifiedFilter}
+                        content={t.onlyVerifiedTooltip}
+                        delayMs={150}
+                        width={240}
+                      >
+                        <button
+                          type="button"
+                          className={`lib-filter-pill ${libraryOnlyVerified ? 'active' : ''}`}
+                          aria-pressed={libraryOnlyVerified}
+                          onClick={() => setLibraryOnlyVerified((v) => !v)}
+                        >
+                          {t.onlyVerifiedFilter}
+                        </button>
+                      </HoverTooltip>
+                      <Term
+                        id="concept.rodden_scale"
+                        variant="badge"
+                        showBadgeIcon
+                        className="rodden-scale-info-btn"
+                        hoverTip={{
+                          title:
+                            locale === 'ru'
+                              ? 'Шкала достоверности Родден (AA–DD)'
+                              : 'Rodden Rating Scale (AA–DD)',
+                          content:
+                            locale === 'ru'
+                              ? 'Международный стандарт оценки точности времени рождения. Нажмите, чтобы увидеть всю шкалу и открыть справку в Джйотишпедии.'
+                              : 'International standard for birth-time source reliability. Click to view all tiers and open Jyotishpedia.',
+                          delayMs: 140,
+                          width: 265,
+                        }}
+                        align="right"
+                        width={356}
+                      >
+                        {locale === 'ru' ? 'Шкала' : 'Scale'}
+                      </Term>
+                    </span>
                   </div>
 
                   <div className="saved-list lib-list">
@@ -2356,12 +2395,7 @@ export function App() {
                             <div style={{ minWidth: 0, flex: 1 }}>
                               <div className="lib-item-head">
                                 <span className="saved-item-name">{entryName}</span>
-                                <span
-                                  className={`rodden-badge rodden-${entry.reliability}`}
-                                  title={getRoddenTooltip(entry.rodden, locale)}
-                                >
-                                  {entry.rodden}
-                                </span>
+                                <RoddenBadge entry={entry} locale={locale} />
                               </div>
                               <div className="saved-item-sub tabular">
                                 {entry.localDateTime.slice(0, 10)} · {lagnaLabel} · {entryPlace}

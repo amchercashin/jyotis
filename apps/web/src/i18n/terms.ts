@@ -446,7 +446,7 @@ export const UI_TEXT = {
     inMyCharts: 'Уже в «Моих картах»',
     addedToMyChartsToast: 'Добавлено в «Мои карты»',
     libraryEmpty: 'По фильтру ничего не найдено',
-    libraryFooterHint: 'Клик по карте открывает разбор без добавления в вашу базу. Подробности и источник — во вкладке «Заметки».',
+    libraryFooterHint: 'Клик по карте открывает разбор без добавления в вашу базу. Нажмите на метку AA/DD для расшифровки шкалы.',
   },
   en: {
     appTitle: 'Jyotish Workbench',
@@ -582,7 +582,7 @@ export const UI_TEXT = {
     inMyCharts: 'Already in My Charts',
     addedToMyChartsToast: 'Added to My Charts',
     libraryEmpty: 'No matching charts found',
-    libraryFooterHint: 'Click any chart to inspect it without cluttering your saved list. Source & notes open in the Notes tab.',
+    libraryFooterHint: 'Click any chart to inspect without cluttering your saved list. Tap any AA/DD badge for the full reliability scale.',
   },
 } as const;
 
