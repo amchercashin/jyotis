@@ -1,4 +1,3 @@
-import tzlookup from 'tz-lookup';
 import {
   normalizeCityQuery,
   resolveIanaByIsoRegion,
@@ -10,6 +9,15 @@ import {
 } from '@jyotish/geo';
 import { db, type IndexedCityRow } from './chartDb.ts';
 import type { GeoWorkerResponse } from '../worker/geoIndex.worker.ts';
+
+let tzLookupPromise: Promise<(lat: number, lon: number) => string> | null = null;
+
+function loadTzLookup(): Promise<(lat: number, lon: number) => string> {
+  if (!tzLookupPromise) {
+    tzLookupPromise = import('tz-lookup').then((m) => m.default);
+  }
+  return tzLookupPromise;
+}
 
 async function fetchGunzipJson<T>(url: string): Promise<T> {
   const resp = await fetch(url);
@@ -50,15 +58,17 @@ export async function resolveHistoricalTimezone(
 
 /**
  * Офлайн-определение IANA-таймзоны по координатам (с приоритетом точного ISO 3166-2 региона).
+ * Пакет tz-lookup (~72 KB) загружается лениво только при реальном вызове, не замедляя первый старт PWA.
  */
-export function lookupTimezoneByCoords(
+export async function lookupTimezoneByCoords(
   latitude: number,
   longitude: number,
   regionCode?: string,
-): string {
+): Promise<string> {
   const byRegion = resolveIanaByIsoRegion(regionCode);
   if (byRegion) return byRegion;
   try {
+    const tzlookup = await loadTzLookup();
     return tzlookup(latitude, longitude);
   } catch {
     return 'UTC';
@@ -163,18 +173,20 @@ export async function searchOnlineOsm(query: string): Promise<OsmSearchResult[]>
       'ISO3166-2-lvl3'?: string;
     };
   }[];
-  return items.map((it) => {
-    const latitude = parseFloat(it.lat);
-    const longitude = parseFloat(it.lon);
-    const regionCode =
-      it.address?.['ISO3166-2-lvl4'] || it.address?.['ISO3166-2-lvl3'] || undefined;
-    return {
-      name: it.display_name.split(',').slice(0, 2).join(', '),
-      latitude,
-      longitude,
-      countryCode: (it.address?.country_code ?? '').toUpperCase(),
-      ...(regionCode ? { regionCode } : {}),
-      ianaTimezone: lookupTimezoneByCoords(latitude, longitude, regionCode),
-    };
-  });
+  return Promise.all(
+    items.map(async (it) => {
+      const latitude = parseFloat(it.lat);
+      const longitude = parseFloat(it.lon);
+      const regionCode =
+        it.address?.['ISO3166-2-lvl4'] || it.address?.['ISO3166-2-lvl3'] || undefined;
+      return {
+        name: it.display_name.split(',').slice(0, 2).join(', '),
+        latitude,
+        longitude,
+        countryCode: (it.address?.country_code ?? '').toUpperCase(),
+        ...(regionCode ? { regionCode } : {}),
+        ianaTimezone: await lookupTimezoneByCoords(latitude, longitude, regionCode),
+      };
+    }),
+  );
 }

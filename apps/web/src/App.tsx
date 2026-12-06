@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALL_GRAHAS,
   LocalOpenEntitlementProvider,
@@ -43,7 +43,13 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { sharedComputeService } from './services/computeService.ts';
+import { sharedComputeService, type EpheStatusSnapshot } from './services/computeService.ts';
+import {
+  finishBootScreen,
+  registerServiceWorkerDeferred,
+  reportBootProgress,
+} from './services/bootProgress.ts';
+import { safeCopyText } from './services/clipboard.ts';
 import { chartRepository, createChartId } from './services/chartDb.ts';
 import {
   ensureOfflineCitiesIndexed,
@@ -70,11 +76,21 @@ import {
   type ChartStyle,
   type ChartViewId,
 } from './components/VedicChartSvg.tsx';
-import { DashaTree } from './components/DashaTree.tsx';
+const loadDashaTree = () =>
+  import('./components/DashaTree.tsx').then((m) => ({ default: m.DashaTree }));
+const loadAskAiModal = () =>
+  import('./components/AskAiModal.tsx').then((m) => ({ default: m.AskAiModal }));
+const loadCalcSettingsModal = () =>
+  import('./components/CalcSettingsModal.tsx').then((m) => ({ default: m.CalcSettingsModal }));
+const loadPrintSheet = () =>
+  import('./components/PrintSheet.tsx').then((m) => ({ default: m.PrintSheet }));
+
+const DashaTree = lazy(loadDashaTree);
+const AskAiModal = lazy(loadAskAiModal);
+const CalcSettingsModal = lazy(loadCalcSettingsModal);
+const PrintSheet = lazy(loadPrintSheet);
+
 import { GrahaInspector } from './components/GrahaInspector.tsx';
-import { AskAiModal, safeCopyText } from './components/AskAiModal.tsx';
-import { CalcSettingsModal } from './components/CalcSettingsModal.tsx';
-import { PrintSheet } from './components/PrintSheet.tsx';
 import { InfoPopover } from './components/InfoPopover.tsx';
 import { SensitivityPopover } from './components/SensitivityPopover.tsx';
 
@@ -203,9 +219,25 @@ export function App() {
   const entitlements = useMemo(() => new LocalOpenEntitlementProvider(), []);
   void entitlements;
 
-  // UI preferences
-  const [theme, setTheme] = useState<Theme>('paper');
-  const [locale, setLocale] = useState<Locale>('ru');
+  // UI preferences (hydrated from localStorage to match inline boot screen without FOUC)
+  const [theme, setTheme] = useState<Theme>(() => {
+    try {
+      const saved = window.localStorage.getItem('jyotish_theme');
+      if (saved === 'paper' || saved === 'graphite') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'paper';
+  });
+  const [locale, setLocale] = useState<Locale>(() => {
+    try {
+      const saved = window.localStorage.getItem('jyotish_locale');
+      if (saved === 'ru' || saved === 'en') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'ru';
+  });
   const [terminology, setTerminology] = useState<TerminologyStyle>('localized');
   const [chartStyle, setChartStyle] = useState<ChartStyle>('north');
   const [chartSlots, setChartSlots] = useState<ChartSlotsTuple>(() =>
@@ -284,7 +316,20 @@ export function App() {
     computeMs?: number;
     result?: FullChartResult;
   }>({ loading: true });
+  const [epheStatus, setEpheStatus] = useState<EpheStatusSnapshot>(() =>
+    sharedComputeService.getEpheStatus(),
+  );
+  const [epheUpgradeGen, setEpheUpgradeGen] = useState(0);
+  const [epheSyncBanner, setEpheSyncBanner] = useState<'hidden' | 'loading' | 'done'>('hidden');
+  const [printReady, setPrintReady] = useState(false);
+
   const calcSeqRef = useRef(0);
+  const isFirstCalcRef = useRef(true);
+  const lastEpheGenRef = useRef(0);
+  const prevEpheStatusRef = useRef<EpheStatusSnapshot['status']>(epheStatus.status);
+  const bootDismissedRef = useRef(false);
+  const deferredTasksStartedRef = useRef(false);
+  const manualTzSeqRef = useRef(0);
 
   const jhdInputRef = useRef<HTMLInputElement>(null);
   const jsonInputRef = useRef<HTMLInputElement>(null);
@@ -310,7 +355,59 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem('jyotish_theme', theme);
+    } catch {
+      // ignore
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'graphite' ? '#121417' : '#FAF8F4');
+    }
   }, [theme]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('jyotish_locale', locale);
+    } catch {
+      // ignore
+    }
+  }, [locale]);
+
+  // Track background DE441 ephemeris upgrade (cold start fast Moshier -> silent 0.001" DE441)
+  useEffect(() => {
+    let hideTimer: number | null = null;
+    const unsubscribe = sharedComputeService.onEpheStatus((snap) => {
+      const prev = prevEpheStatusRef.current;
+      prevEpheStatusRef.current = snap.status;
+      setEpheStatus(snap);
+
+      if (snap.status === 'loading') {
+        if (hideTimer !== null) {
+          window.clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+        setEpheSyncBanner('loading');
+      } else if (snap.status === 'ready') {
+        if (prev === 'loading') {
+          setEpheUpgradeGen((g) => g + 1);
+          setEpheSyncBanner('done');
+          hideTimer = window.setTimeout(() => {
+            setEpheSyncBanner('hidden');
+            hideTimer = null;
+          }, 1800);
+        } else {
+          setEpheSyncBanner('hidden');
+        }
+      } else if (snap.status === 'error') {
+        setEpheSyncBanner('hidden');
+      }
+    });
+    return () => {
+      unsubscribe();
+      if (hideTimer !== null) window.clearTimeout(hideTimer);
+    };
+  }, []);
 
   useEffect(() => {
     const onResize = () => {
@@ -350,12 +447,8 @@ export function App() {
     setOffsetText(formatOffsetHm(utcOffsetMinutes));
   }, [utcOffsetMinutes]);
 
-  // Seed IndexedDB + start background GeoNames worker indexing + check URL hash share
+  // Seed IndexedDB + check URL hash share (city indexing deferred until after first chart paints!)
   useEffect(() => {
-    ensureOfflineCitiesIndexed()
-      .then(() => setCitiesIndexing(false))
-      .catch(() => setCitiesIndexing(false));
-
     chartRepository.list().then((list) => {
       setSavedCharts(list);
       const shared = decodeChartFromHash(window.location.hash);
@@ -387,6 +480,45 @@ export function App() {
     });
   }, []);
 
+  // Run low-priority background tasks (SW registration, PrintSheet preload, 42k cities indexing)
+  // ONLY AFTER first chart is painted and DE441 upgrade settles (or after 4.5s max wait).
+  useEffect(() => {
+    if (!calcState.result || deferredTasksStartedRef.current) return;
+
+    const runDeferred = () => {
+      if (deferredTasksStartedRef.current) return;
+      deferredTasksStartedRef.current = true;
+
+      registerServiceWorkerDeferred();
+      void loadPrintSheet().then(() => setPrintReady(true));
+
+      const startCities = () => {
+        ensureOfflineCitiesIndexed()
+          .then(() => setCitiesIndexing(false))
+          .catch(() => setCitiesIndexing(false));
+      };
+
+      const ric = (
+        window as Window & {
+          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        }
+      ).requestIdleCallback;
+      if (typeof ric === 'function') {
+        ric(startCities, { timeout: 2500 });
+      } else {
+        window.setTimeout(startCities, 650);
+      }
+    };
+
+    if (epheStatus.status === 'ready' || epheStatus.status === 'error') {
+      const tId = window.setTimeout(runDeferred, 120);
+      return () => window.clearTimeout(tId);
+    }
+
+    const fallbackId = window.setTimeout(runDeferred, 4500);
+    return () => window.clearTimeout(fallbackId);
+  }, [calcState.result, epheStatus.status]);
+
   const loadChartIntoEditor = (rec: SavedChartRecord) => {
     const { date, time } = splitIsoLocal(rec.localDateTime);
     setActiveId(rec.id);
@@ -403,7 +535,10 @@ export function App() {
     setIanaTimezone(rec.ianaTimezone);
     setUtcOffsetMinutes(rec.utcOffsetMinutes);
     setIsManualOffset(rec.isManualOffset);
-    setCalcConfig({ ...(PRESET_MAP[rec.presetId] ?? PRESET_CLASSIC_RU) });
+    const nextCfg = { ...(PRESET_MAP[rec.presetId] ?? PRESET_CLASSIC_RU) };
+    setCalcConfig((prev) =>
+      JSON.stringify(prev) === JSON.stringify(nextCfg) ? prev : nextCfg,
+    );
     setTagsInput(rec.tags.join(', '));
     setNotes(rec.notes);
     setSelectedGraha(null);
@@ -411,16 +546,44 @@ export function App() {
 
   const localDateTimeIso = `${birthDate}T${birthTime.length === 5 ? `${birthTime}:00` : birthTime}`;
 
-  // Unified debounced TZ resolution + WASM calculation (eliminates double compute + drops stale responses)
+  // Unified TZ resolution + WASM calculation:
+  // - Initial cold render runs with 0ms delay and resolves tzdb in parallel (no serial waterfall!)
+  // - Subsequent edits use 120ms debounce + instant in-memory tzdb lookup
+  // - Background DE441 mount silently upgrades accuracy to 0.001" with 0ms delay
   useEffect(() => {
     if (!birthDate || !birthTime) return;
     const seq = ++calcSeqRef.current;
+    const isInitial = isFirstCalcRef.current;
+    const isEpheUpgrade = epheUpgradeGen !== lastEpheGenRef.current;
+    lastEpheGenRef.current = epheUpgradeGen;
+    const delayMs = !bootDismissedRef.current || isInitial || isEpheUpgrade ? 0 : 120;
 
-    const timer = window.setTimeout(async () => {
+    const runCalc = async () => {
+      isFirstCalcRef.current = false;
       try {
         let effectiveOffset = utcOffsetMinutes;
 
-        if (ianaTimezone && ianaTimezone !== 'UTC') {
+        if (isInitial) {
+          // Parallel TZ resolution on first render: never block initial chart on tz-transitions.json.gz!
+          if (ianaTimezone && ianaTimezone !== 'UTC') {
+            void resolveHistoricalTimezone(
+              ianaTimezone,
+              localDateTimeIso,
+              longitude,
+              regionCode,
+            )
+              .then((tzRes) => {
+                if (seq !== calcSeqRef.current) return;
+                setTzResolution(tzRes);
+                if (!isManualOffset && Math.abs(tzRes.utcOffsetMinutes - utcOffsetMinutes) > 1e-6) {
+                  setUtcOffsetMinutes(tzRes.utcOffsetMinutes);
+                }
+              })
+              .catch(() => {});
+          } else {
+            setTzResolution(null);
+          }
+        } else if (ianaTimezone && ianaTimezone !== 'UTC') {
           try {
             const tzRes = await resolveHistoricalTimezone(
               ianaTimezone,
@@ -444,10 +607,16 @@ export function App() {
         }
 
         if (seq !== calcSeqRef.current) return;
-        setCalcState((prev) => {
-          const { error: _drop, ...rest } = prev;
-          return { ...rest, loading: true };
-        });
+        if (!isEpheUpgrade) {
+          setCalcState((prev) => {
+            const { error: _drop, ...rest } = prev;
+            return { ...rest, loading: true };
+          });
+        }
+
+        if (!bootDismissedRef.current) {
+          reportBootProgress(0.94, 'calc');
+        }
 
         const ut = localToUtDateTime(localDateTimeIso, effectiveOffset, calendar);
         const res = await sharedComputeService.calcFullChart(
@@ -468,14 +637,31 @@ export function App() {
           computeMs: res.computeMs,
           result: res.result,
         });
+        if (!bootDismissedRef.current) {
+          bootDismissedRef.current = true;
+          finishBootScreen();
+        }
       } catch (err) {
         if (seq !== calcSeqRef.current) return;
         setCalcState({
           loading: false,
           error: err instanceof Error ? err.message : String(err),
         });
+        if (!bootDismissedRef.current) {
+          bootDismissedRef.current = true;
+          finishBootScreen();
+        }
       }
-    }, 120);
+    };
+
+    if (delayMs === 0) {
+      void runCalc();
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      void runCalc();
+    }, delayMs);
 
     return () => window.clearTimeout(timer);
   }, [
@@ -489,6 +675,7 @@ export function App() {
     longitude,
     elevationMeters,
     calcConfig,
+    epheUpgradeGen,
   ]);
 
   // City search effect
@@ -562,10 +749,12 @@ export function App() {
     setLongitude(nextLon);
     setRegionCode(undefined);
     if (!isManualOffset && Number.isFinite(nextLat) && Number.isFinite(nextLon)) {
-      const tz = lookupTimezoneByCoords(nextLat, nextLon);
-      if (tz && tz !== 'UTC') {
-        setIanaTimezone(tz);
-      }
+      const seq = ++manualTzSeqRef.current;
+      void lookupTimezoneByCoords(nextLat, nextLon).then((tz) => {
+        if (seq === manualTzSeqRef.current && tz && tz !== 'UTC') {
+          setIanaTimezone(tz);
+        }
+      });
     }
   };
 
@@ -652,7 +841,7 @@ export function App() {
     try {
       const text = await file.text();
       const parsed = parseJhdFile(text, file.name);
-      const detectedTz = lookupTimezoneByCoords(
+      const detectedTz = await lookupTimezoneByCoords(
         parsed.coordinates.latitude,
         parsed.coordinates.longitude,
       );
@@ -721,6 +910,17 @@ export function App() {
     const url = `${window.location.origin}${window.location.pathname}#${hash}`;
     const ok = await safeCopyText(url);
     showToast(ok ? t.copiedLinkToast : t.clipboardErrorToast);
+  };
+
+  const handlePrint = () => {
+    if (printReady) {
+      window.print();
+      return;
+    }
+    void loadPrintSheet().then(() => {
+      setPrintReady(true);
+      window.setTimeout(() => window.print(), 60);
+    });
   };
 
   const switchMobileSection = (sec: MobileSection, tab?: CenterTab) => {
@@ -1031,7 +1231,7 @@ export function App() {
                   disabled={!res}
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    window.print();
+                    handlePrint();
                   }}
                 >
                   <Printer size={14} />
@@ -1043,26 +1243,28 @@ export function App() {
         </div>
       </header>
 
-      {/* DEDICATED PRINT-ONLY A4 SUMMARY */}
-      {res && (
-        <PrintSheet
-          chart={res}
-          title={displayChartTitle}
-          birthDate={birthDate}
-          birthTime={birthTime}
-          offsetStr={formatOffsetStr(utcOffsetMinutes)}
-          placeStr={displayPlace}
-          anonymize={anonymize}
-          leftVarga={leftVarga}
-          rightVarga={rightVarga}
-          chartStyle={chartStyle}
-          layers={layers}
-          locale={locale}
-          terminology={terminology}
-          nowJdUt={nowJd}
-          sunriseStr={sunriseStr}
-          sunsetStr={sunsetStr}
-        />
+      {/* DEDICATED PRINT-ONLY A4 SUMMARY (loaded lazily after first chart paints) */}
+      {res && printReady && (
+        <Suspense fallback={null}>
+          <PrintSheet
+            chart={res}
+            title={displayChartTitle}
+            birthDate={birthDate}
+            birthTime={birthTime}
+            offsetStr={formatOffsetStr(utcOffsetMinutes)}
+            placeStr={displayPlace}
+            anonymize={anonymize}
+            leftVarga={leftVarga}
+            rightVarga={rightVarga}
+            chartStyle={chartStyle}
+            layers={layers}
+            locale={locale}
+            terminology={terminology}
+            nowJdUt={nowJd}
+            sunriseStr={sunriseStr}
+            sunsetStr={sunsetStr}
+          />
+        </Suspense>
       )}
 
       {/* MAIN WIDESCREEN WORKSPACE (pure 2x2 on desktop, 1-tap tabs on mobile) */}
@@ -1159,7 +1361,7 @@ export function App() {
           <button
             type="button"
             className="rail-btn"
-            onClick={() => window.print()}
+            onClick={handlePrint}
             disabled={!res}
             title={t.printA4}
             aria-label={t.printA4}
@@ -1811,11 +2013,13 @@ export function App() {
               {calcState.error}
             </div>
           )}
-          {res?.ephemerisSource === 'moshier' && (
-            <div className="notice-warn" style={{ margin: 0 }}>
-              {t.moshierWarning}
-            </div>
-          )}
+          {res?.ephemerisSource === 'moshier' &&
+            epheStatus.status !== 'loading' &&
+            epheStatus.status !== 'idle' && (
+              <div className="notice-warn" style={{ margin: 0 }}>
+                {t.moshierWarning}
+              </div>
+            )}
           {res?.chalit.hasDegenerateHouses && (
             <div className="notice-warn" style={{ margin: 0 }}>
               {t.degenerateChalitWarning}
@@ -2052,14 +2256,22 @@ export function App() {
               )}
 
               {centerTab === 'dasha' && (
-                <DashaTree
-                  vimshottari={res.vimshottari}
-                  birthJdUt={res.jdUt}
-                  moonLongitude={res.grahas.Moon.longitude}
-                  nowJdUt={nowJd}
-                  locale={locale}
-                  terminology={terminology}
-                />
+                <Suspense
+                  fallback={
+                    <p style={{ color: 'var(--muted)', fontSize: 13 }}>
+                      {locale === 'ru' ? 'Загрузка Вимшоттари…' : 'Loading Vimshottari…'}
+                    </p>
+                  }
+                >
+                  <DashaTree
+                    vimshottari={res.vimshottari}
+                    birthJdUt={res.jdUt}
+                    moonLongitude={res.grahas.Moon.longitude}
+                    nowJdUt={nowJd}
+                    locale={locale}
+                    terminology={terminology}
+                  />
+                </Suspense>
               )}
 
               {centerTab === 'panchanga' && (
@@ -2217,44 +2429,50 @@ export function App() {
         </div>
       )}
 
-      {/* MODALS */}
-      {res && (
-        <AskAiModal
-          open={aiModalOpen}
-          onClose={() => setAiModalOpen(false)}
-          chart={res}
-          meta={{
-            name: chartName,
-            localDateTime: localDateTimeIso,
-            locationName,
-            utcOffsetMinutes,
-          }}
-          nowJdUt={nowJd}
-          anonymize={anonymize}
-          onToggleAnonymize={() => setAnonymize((a) => !a)}
-          locale={locale}
-          onToast={(msg) => showToast(msg)}
-        />
+      {/* MODALS (code-split: loaded on demand, never blocking initial PWA startup) */}
+      {res && aiModalOpen && (
+        <Suspense fallback={null}>
+          <AskAiModal
+            open={aiModalOpen}
+            onClose={() => setAiModalOpen(false)}
+            chart={res}
+            meta={{
+              name: chartName,
+              localDateTime: localDateTimeIso,
+              locationName,
+              utcOffsetMinutes,
+            }}
+            nowJdUt={nowJd}
+            anonymize={anonymize}
+            onToggleAnonymize={() => setAnonymize((a) => !a)}
+            locale={locale}
+            onToast={(msg) => showToast(msg)}
+          />
+        </Suspense>
       )}
 
-      <CalcSettingsModal
-        open={settingsModalOpen}
-        onClose={() => setSettingsModalOpen(false)}
-        config={calcConfig}
-        onChangeConfig={setCalcConfig}
-        calendar={calendar}
-        onChangeCalendar={setCalendar}
-        chartStyle={chartStyle}
-        onChangeChartStyle={setChartStyle}
-        layers={layers}
-        onToggleLayer={toggleLayer}
-        theme={theme}
-        onChangeTheme={setTheme}
-        locale={locale}
-        onChangeLocale={setLocale}
-        terminology={terminology}
-        onChangeTerminology={setTerminology}
-      />
+      {settingsModalOpen && (
+        <Suspense fallback={null}>
+          <CalcSettingsModal
+            open={settingsModalOpen}
+            onClose={() => setSettingsModalOpen(false)}
+            config={calcConfig}
+            onChangeConfig={setCalcConfig}
+            calendar={calendar}
+            onChangeCalendar={setCalendar}
+            chartStyle={chartStyle}
+            onChangeChartStyle={setChartStyle}
+            layers={layers}
+            onToggleLayer={toggleLayer}
+            theme={theme}
+            onChangeTheme={setTheme}
+            locale={locale}
+            onChangeLocale={setLocale}
+            terminology={terminology}
+            onChangeTerminology={setTerminology}
+          />
+        </Suspense>
+      )}
 
       {/* MOBILE BOTTOM NAVIGATION */}
       <nav className="mobile-nav no-print" aria-label="Mobile navigation">
@@ -2291,6 +2509,28 @@ export function App() {
           <span>{t.inputAndDb}</span>
         </button>
       </nav>
+
+      {/* QUIET BACKGROUND DE441 EPHEMERIS UPGRADE PILL (cold first launch only) */}
+      {res && epheSyncBanner !== 'hidden' && (
+        <div
+          className={`ephe-sync-pill no-print tabular ${epheSyncBanner === 'done' ? 'is-done' : ''}`}
+          role="status"
+          aria-live="polite"
+        >
+          <span className="ephe-sync-glyph" aria-hidden="true">
+            {epheSyncBanner === 'done' ? '✓' : '✦'}
+          </span>
+          <span>
+            {epheSyncBanner === 'done'
+              ? locale === 'ru'
+                ? 'Эфемериды DE441 готовы'
+                : 'DE441 ephemeris ready'
+              : locale === 'ru'
+                ? `Уточнение DE441 · ${Math.round((epheStatus.fraction ?? 0) * 100)}%`
+                : `Refining DE441 · ${Math.round((epheStatus.fraction ?? 0) * 100)}%`}
+          </span>
+        </div>
+      )}
 
       {/* TOAST WITH OPTIONAL UNDO */}
       {toast && (

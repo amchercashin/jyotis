@@ -11,6 +11,7 @@ import type {
   SunRiseSet,
   UtDateTime,
 } from '@jyotish/ephemeris-interface';
+import createSwissEphemerisModule from '../wasm/swisseph.mjs';
 
 // Swiss Ephemeris constants verified against swephexp.h
 const SE_SUN = 0;
@@ -136,12 +137,70 @@ interface SweEmscriptenModule {
   _jyotish_swe_close(): void;
 }
 
+export interface WasmLoadProgress {
+  stage: 'wasm_fetch' | 'wasm_compile' | 'ephe_fetch' | 'ready';
+  loaded?: number;
+  total?: number;
+  fraction: number;
+}
+
 export interface SwissEphemerisWasmOptions {
   wasmUrl?: string;
+  wasmBytes?: ArrayBuffer | Uint8Array;
+  wasmRawBytesHint?: number;
   ephemerisFiles?: Record<string, Uint8Array>;
   loadEphemerisFile?: (filename: string) => Promise<Uint8Array>;
   epheBaseUrl?: string;
   nodeEpheDir?: string;
+  deferEphemerisMount?: boolean;
+  onProgress?: (progress: WasmLoadProgress) => void;
+}
+
+async function fetchWithProgress(
+  url: string,
+  onChunk?: (loaded: number, total: number) => void,
+  rawBytesHint = 412_400,
+): Promise<Uint8Array> {
+  const resp = await fetch(url);
+  if (!resp.ok) {
+    throw new Error(`Failed to fetch ${url}: HTTP ${resp.status}`);
+  }
+  const encoding = resp.headers.get('content-encoding');
+  const contentLength = Number(resp.headers.get('content-length') || 0);
+  // Under gzip/br Content-Encoding, streamed chunks are decompressed while Content-Length is compressed.
+  const expectedTotal =
+    encoding && encoding !== 'identity'
+      ? Math.max(rawBytesHint, contentLength)
+      : contentLength || rawBytesHint;
+
+  if (!resp.body || typeof resp.body.getReader !== 'function' || !onChunk) {
+    const buf = new Uint8Array(await resp.arrayBuffer());
+    onChunk?.(buf.byteLength, buf.byteLength);
+    return buf;
+  }
+
+  const reader = resp.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let loaded = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) {
+      chunks.push(value);
+      loaded += value.byteLength;
+      onChunk(loaded, Math.max(expectedTotal, loaded));
+    }
+  }
+
+  const combined = new Uint8Array(loaded);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  onChunk(loaded, loaded);
+  return combined;
 }
 
 function normalizeDeg(deg: number): number {
@@ -168,9 +227,14 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
 
   private mod: SweEmscriptenModule | null = null;
   private initialized = false;
+  private epheFilesMounted = false;
   private initPromise: Promise<void> | null = null;
   private currentSidMode: number | null = null;
   private readonly options: SwissEphemerisWasmOptions;
+
+  get hasSwissEphemerisFiles(): boolean {
+    return this.epheFilesMounted;
+  }
 
   private xxPtr = 0;
   private serrPtr = 0;
@@ -213,17 +277,85 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
     this.xazPtr = 0;
   }
 
+  private setEphePath(mod: SweEmscriptenModule): void {
+    const pathStr = '/ephe';
+    const pathLen = mod.lengthBytesUTF8(pathStr) + 1;
+    const pathPtr = mod._malloc(pathLen);
+    try {
+      mod.stringToUTF8(pathStr, pathPtr, pathLen);
+      mod._jyotish_swe_set_ephe_path(pathPtr);
+    } finally {
+      mod._free(pathPtr);
+    }
+  }
+
   private async doInit(): Promise<void> {
-    const factoryModule = await import('../wasm/swisseph.mjs');
-    const createModule = factoryModule.default as (
+    const createModule = createSwissEphemerisModule as (
       opts?: Record<string, unknown>,
     ) => Promise<SweEmscriptenModule>;
 
-    const locateFile = this.options.wasmUrl
-      ? (path: string) => (path.endsWith('.wasm') ? this.options.wasmUrl! : path)
-      : undefined;
+    let mod: SweEmscriptenModule;
+    let preloadedBytes: Uint8Array | null = null;
 
-    const mod = await createModule(locateFile ? { locateFile } : {});
+    if (this.options.wasmBytes) {
+      preloadedBytes =
+        this.options.wasmBytes instanceof Uint8Array
+          ? this.options.wasmBytes
+          : new Uint8Array(this.options.wasmBytes);
+    } else if (this.options.wasmUrl && typeof fetch === 'function') {
+      preloadedBytes = await fetchWithProgress(
+        this.options.wasmUrl,
+        (loaded, total) => {
+          this.options.onProgress?.({
+            stage: 'wasm_fetch',
+            loaded,
+            total,
+            fraction: total > 0 ? Math.min(1, loaded / total) : 0,
+          });
+        },
+        this.options.wasmRawBytesHint ?? 412_400,
+      );
+    }
+
+    const wasmApi = (
+      globalThis as unknown as {
+        WebAssembly?: {
+          compile?: (bytes: Uint8Array) => Promise<unknown>;
+          instantiate?: (module: unknown, imports: Record<string, unknown>) => Promise<unknown>;
+        };
+      }
+    ).WebAssembly;
+
+    if (
+      preloadedBytes &&
+      typeof wasmApi?.compile === 'function' &&
+      typeof wasmApi?.instantiate === 'function'
+    ) {
+      const compileFn = wasmApi.compile.bind(wasmApi);
+      const instantiateFn = wasmApi.instantiate.bind(wasmApi);
+      this.options.onProgress?.({ stage: 'wasm_compile', fraction: 0.2 });
+      const wasmBuffer = new Uint8Array(preloadedBytes);
+      const compiledModule = await compileFn(wasmBuffer);
+      this.options.onProgress?.({ stage: 'wasm_compile', fraction: 0.85 });
+      mod = await createModule({
+        instantiateWasm(
+          imports: Record<string, unknown>,
+          receiveInstance: (inst: unknown) => void,
+        ) {
+          void instantiateFn(compiledModule, imports).then((inst) => {
+            receiveInstance(inst);
+          });
+          return {};
+        },
+      });
+      this.options.onProgress?.({ stage: 'wasm_compile', fraction: 1 });
+    } else {
+      const locateFile = this.options.wasmUrl
+        ? (path: string) => (path.endsWith('.wasm') ? this.options.wasmUrl! : path)
+        : undefined;
+      mod = await createModule(locateFile ? { locateFile } : {});
+    }
+
     this.mod = mod;
 
     this.xxPtr = mod._malloc(6 * 8);
@@ -237,21 +369,34 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       mod.FS.mkdir('/ephe');
     }
 
-    await this.mountEphemerisFiles(mod);
-
-    const pathStr = '/ephe';
-    const pathLen = mod.lengthBytesUTF8(pathStr) + 1;
-    const pathPtr = mod._malloc(pathLen);
-    try {
-      mod.stringToUTF8(pathStr, pathPtr, pathLen);
-      mod._jyotish_swe_set_ephe_path(pathPtr);
-    } finally {
-      mod._free(pathPtr);
+    if (!this.options.deferEphemerisMount || this.options.ephemerisFiles) {
+      await this.mountEphemerisFiles(mod);
     }
+
+    this.setEphePath(mod);
 
     mod._jyotish_swe_version(this.serrPtr);
     this.version = mod.UTF8ToString(this.serrPtr);
     this.initialized = true;
+    this.options.onProgress?.({ stage: 'ready', fraction: 1 });
+  }
+
+  /**
+   * Hot-mounts Swiss Ephemeris .se1 files into an already-initialized WASM instance,
+   * seamlessly upgrading from built-in Moshier (~0.1-1") to full JPL DE441 (0.001").
+   */
+  mountEphemerisData(files: Record<string, Uint8Array>): void {
+    const mod = this.ensureInit();
+    if (!mod.FS.analyzePath('/ephe').exists) {
+      mod.FS.mkdir('/ephe');
+    }
+    for (const [name, bytes] of Object.entries(files)) {
+      mod.FS.writeFile(`/ephe/${name}`, bytes);
+    }
+    mod._jyotish_swe_close();
+    this.setEphePath(mod);
+    this.currentSidMode = null;
+    this.epheFilesMounted = true;
   }
 
   private async mountEphemerisFiles(mod: SweEmscriptenModule): Promise<void> {
@@ -259,6 +404,7 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       for (const [name, bytes] of Object.entries(this.options.ephemerisFiles)) {
         mod.FS.writeFile(`/ephe/${name}`, bytes);
       }
+      this.epheFilesMounted = true;
       return;
     }
 
@@ -272,6 +418,7 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       for (const [filename, bytes] of entries) {
         mod.FS.writeFile(`/ephe/${filename}`, bytes);
       }
+      this.epheFilesMounted = true;
       return;
     }
 
@@ -291,6 +438,7 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       for (const [filename, bytes] of entries) {
         mod.FS.writeFile(`/ephe/${filename}`, bytes);
       }
+      this.epheFilesMounted = true;
       return;
     }
 
@@ -312,6 +460,7 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
         const bytes = await fs.readFile(fullPath);
         mod.FS.writeFile(`/ephe/${filename}`, new Uint8Array(bytes));
       }
+      this.epheFilesMounted = true;
     }
   }
 
@@ -675,6 +824,7 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
     this.cleanupBuffers();
     this.mod = null;
     this.initialized = false;
+    this.epheFilesMounted = false;
     this.initPromise = null;
     this.currentSidMode = null;
   }

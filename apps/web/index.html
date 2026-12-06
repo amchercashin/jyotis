@@ -3,14 +3,495 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#2D4A3E" />
+    <meta name="theme-color" content="#FAF8F4" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <title>Jyotish Workbench — Ведическая астрология</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('jyotish_theme');
+          if (t === 'graphite' || t === 'paper') {
+            document.documentElement.setAttribute('data-theme', t);
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', t === 'graphite' ? '#121417' : '#FAF8F4');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style id="jyotish-boot-css">
+      :root,
+      [data-theme='paper'] {
+        --jb-bg: #faf8f4;
+        --jb-ink: #1c201e;
+        --jb-muted: #6c726d;
+        --jb-accent: #26493c;
+        --jb-gold: #b87c24;
+        --jb-line: rgba(38, 73, 60, 0.16);
+        --jb-star-off: rgba(38, 73, 60, 0.18);
+      }
+      [data-theme='graphite'] {
+        --jb-bg: #121417;
+        --jb-ink: #eae7e1;
+        --jb-muted: #8a929e;
+        --jb-accent: #7ab79d;
+        --jb-gold: #d9a559;
+        --jb-line: rgba(122, 183, 157, 0.18);
+        --jb-star-off: rgba(122, 183, 157, 0.2);
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--jb-bg);
+        color: var(--jb-ink);
+      }
+      #jyotish-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+        background: var(--jb-bg);
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        transition: opacity 280ms ease-out, transform 280ms ease-out;
+      }
+      #jyotish-boot.jb-done {
+        opacity: 0;
+        transform: scale(1.015);
+        pointer-events: none;
+      }
+      .jb-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        max-width: 280px;
+        opacity: 0;
+        transform: translateY(4px);
+        animation: jb-reveal 220ms ease-out 70ms forwards;
+      }
+      @keyframes jb-reveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .jb-mandala {
+        width: 172px;
+        height: 172px;
+        display: block;
+        overflow: visible;
+      }
+      .jb-ghost {
+        fill: none;
+        stroke: var(--jb-line);
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+      }
+      .jb-kundali {
+        fill: none;
+        stroke: var(--jb-accent);
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: stroke-dashoffset 180ms ease-out;
+      }
+      .jb-arc-bg {
+        fill: none;
+        stroke: var(--jb-line);
+        stroke-width: 1.4;
+      }
+      .jb-arc {
+        fill: none;
+        stroke: var(--jb-accent);
+        stroke-width: 2.3;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 160ms ease-out;
+      }
+      .jb-ticks {
+        stroke: var(--jb-line);
+        stroke-width: 1;
+      }
+      .jb-star {
+        fill: var(--jb-star-off);
+        transition: fill 220ms ease, opacity 220ms ease;
+      }
+      .jb-star.lit {
+        fill: var(--jb-gold);
+      }
+      .jb-graha {
+        fill: var(--jb-gold);
+        opacity: 0;
+        transition: opacity 260ms ease;
+      }
+      .jb-graha.lit {
+        opacity: 0.92;
+      }
+      .jb-lagna {
+        fill: var(--jb-gold);
+        opacity: 0.35;
+        transition: opacity 240ms ease;
+      }
+      .jb-lagna.lit {
+        opacity: 1;
+      }
+      .jb-orb {
+        fill: var(--jb-gold);
+      }
+      .jb-orb-halo {
+        fill: var(--jb-gold);
+        opacity: 0.22;
+      }
+      .jb-title {
+        margin: 16px 0 4px;
+        font-size: 16.5px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--jb-ink);
+      }
+      .jb-stage {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--jb-muted);
+        min-height: 18px;
+      }
+      .jb-meta {
+        margin-top: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+        font-variant-numeric: tabular-nums;
+        color: var(--jb-muted);
+      }
+      .jb-pct {
+        font-weight: 600;
+        color: var(--jb-accent);
+      }
+      .jb-dot {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--jb-gold);
+        opacity: 0.65;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #jyotish-boot,
+        .jb-card,
+        .jb-kundali,
+        .jb-arc {
+          transition: none !important;
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="jyotish-boot" role="status" aria-live="polite" aria-label="Загрузка Jyotish Workbench">
+      <div class="jb-card">
+        <svg class="jb-mandala" viewBox="0 0 200 200" aria-hidden="true">
+          <!-- Outer 27-Nakshatra ring (populated synchronously by inline boot script) -->
+          <g id="jb-nakshatras"></g>
+          <!-- 12 Rashi ticks -->
+          <g id="jb-rashi-ticks" class="jb-ticks"></g>
+          <!-- Ecliptic progress track -->
+          <circle class="jb-arc-bg" cx="100" cy="100" r="76" />
+          <circle
+            id="jb-arc"
+            class="jb-arc"
+            cx="100"
+            cy="100"
+            r="76"
+            transform="rotate(-90 100 100)"
+            stroke-dasharray="477.52"
+            stroke-dashoffset="463"
+          />
+          <!-- Transiting Surya bead riding the tip of the ecliptic progress arc -->
+          <g id="jb-orb-wrap" transform="rotate(10.8 100 100)">
+            <circle class="jb-orb-halo" cx="100" cy="24" r="6.5" />
+            <circle class="jb-orb" cx="100" cy="24" r="3" />
+          </g>
+
+          <!-- North Indian Kundali ghost geometry (mirrors app icon.svg) -->
+          <g class="jb-ghost">
+            <rect x="56" y="56" width="88" height="88" />
+            <polygon points="100,56 144,100 100,144 56,100" />
+            <line x1="56" y1="56" x2="144" y2="144" />
+            <line x1="144" y1="56" x2="56" y2="144" />
+          </g>
+
+          <!-- Progressively drawn Kundali strokes -->
+          <path
+            id="jb-k-box"
+            class="jb-kundali"
+            d="M56 56 H144 V144 H56 Z"
+            stroke-dasharray="352"
+            stroke-dashoffset="352"
+          />
+          <path
+            id="jb-k-dia"
+            class="jb-kundali"
+            d="M100 56 L144 100 L100 144 L56 100 Z"
+            stroke-dasharray="249"
+            stroke-dashoffset="249"
+          />
+          <path
+            id="jb-k-d1"
+            class="jb-kundali"
+            d="M56 56 L144 144"
+            stroke-dasharray="124.5"
+            stroke-dashoffset="124.5"
+          />
+          <path
+            id="jb-k-d2"
+            class="jb-kundali"
+            d="M144 56 L56 144"
+            stroke-dasharray="124.5"
+            stroke-dashoffset="124.5"
+          />
+
+          <!-- Navagraha celestial points inside the Kundali -->
+          <g id="jb-grahas">
+            <circle id="jb-lagna" class="jb-lagna" cx="100" cy="77" r="3.4" />
+            <circle class="jb-graha" cx="78" cy="67" r="2.2" />
+            <circle class="jb-graha" cx="66" cy="78" r="2.1" />
+            <circle class="jb-graha" cx="77" cy="100" r="2.5" />
+            <circle class="jb-graha" cx="66" cy="122" r="2.1" />
+            <circle class="jb-graha" cx="78" cy="133" r="2.2" />
+            <circle class="jb-graha" cx="100" cy="123" r="2.5" />
+            <circle class="jb-graha" cx="122" cy="133" r="2.2" />
+            <circle class="jb-graha" cx="123" cy="100" r="2.5" />
+          </g>
+        </svg>
+
+        <div class="jb-title">Jyotish Workbench</div>
+        <p id="jb-stage" class="jb-stage">Подготовка пространства…</p>
+        <div class="jb-meta">
+          <span id="jb-pct" class="jb-pct">3%</span>
+          <span class="jb-dot" aria-hidden="true"></span>
+          <span id="jb-nak-count">0 / 27 накшатр</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var NS = 'http://www.w3.org/2000/svg';
+        var bootEl = document.getElementById('jyotish-boot');
+        if (!bootEl) return;
+
+        var isEn = false;
+        try {
+          isEn = localStorage.getItem('jyotish_locale') === 'en';
+        } catch (e) {}
+
+        var LABELS = isEn
+          ? {
+              shell: 'Opening workspace…',
+              wasm: 'Loading ephemeris engine…',
+              compile: 'Initializing Swiss Ephemeris…',
+              calc: 'Casting natal chart…',
+              ready: 'Chart ready',
+              nak: 'nakshatras',
+            }
+          : {
+              shell: 'Подготовка пространства…',
+              wasm: 'Загрузка ядра эфемерид…',
+              compile: 'Настройка Swiss Ephemeris…',
+              calc: 'Построение карты неба…',
+              ready: 'Карта готова',
+              nak: 'накшатр',
+            };
+
+        var nakGroup = document.getElementById('jb-nakshatras');
+        var tickGroup = document.getElementById('jb-rashi-ticks');
+        var stars = [];
+        for (var i = 0; i < 27; i++) {
+          var ang = ((i * 360) / 27 - 90) * (Math.PI / 180);
+          var c = document.createElementNS(NS, 'circle');
+          c.setAttribute('cx', (100 + 88 * Math.cos(ang)).toFixed(2));
+          c.setAttribute('cy', (100 + 88 * Math.sin(ang)).toFixed(2));
+          c.setAttribute('r', i % 9 === 0 ? '2.2' : '1.45');
+          c.setAttribute('class', 'jb-star');
+          nakGroup.appendChild(c);
+          stars.push(c);
+        }
+        for (var r = 0; r < 12; r++) {
+          var ra = (r * 30 - 90) * (Math.PI / 180);
+          var inner = r % 3 === 0 ? 70 : 72;
+          var ln = document.createElementNS(NS, 'line');
+          ln.setAttribute('x1', (100 + inner * Math.cos(ra)).toFixed(2));
+          ln.setAttribute('y1', (100 + inner * Math.sin(ra)).toFixed(2));
+          ln.setAttribute('x2', (100 + 76 * Math.cos(ra)).toFixed(2));
+          ln.setAttribute('y2', (100 + 76 * Math.sin(ra)).toFixed(2));
+          tickGroup.appendChild(ln);
+        }
+
+        var arc = document.getElementById('jb-arc');
+        var orbWrap = document.getElementById('jb-orb-wrap');
+        var kBox = document.getElementById('jb-k-box');
+        var kDia = document.getElementById('jb-k-dia');
+        var kD1 = document.getElementById('jb-k-d1');
+        var kD2 = document.getElementById('jb-k-d2');
+        var lagnaDot = document.getElementById('jb-lagna');
+        var grahaDots = Array.prototype.slice.call(bootEl.querySelectorAll('.jb-graha'));
+        var stageEl = document.getElementById('jb-stage');
+        var pctEl = document.getElementById('jb-pct');
+        var nakEl = document.getElementById('jb-nak-count');
+
+        var CIRC = 477.52;
+        var startedAt = performance.now();
+        var current = 0.03;
+        var handedOff = false;
+        var finished = false;
+        var rafId = 0;
+
+        var previewParam = '';
+        try {
+          previewParam = new URLSearchParams(location.search).get('previewBoot') || '';
+        } catch (e) {}
+        var previewLoop = previewParam === 'loop';
+        var previewMs = previewLoop
+          ? 4500
+          : previewParam
+            ? Math.max(1500, Math.min(20000, (parseFloat(previewParam) || 4.5) * 1000))
+            : 0;
+        var realDone = false;
+
+        function clamp01(v) {
+          return v < 0 ? 0 : v > 1 ? 1 : v;
+        }
+
+        function resetVisuals() {
+          current = 0;
+          for (var i = 0; i < 27; i++) stars[i].classList.remove('lit');
+          lagnaDot.classList.remove('lit');
+          for (var g = 0; g < grahaDots.length; g++) grahaDots[g].classList.remove('lit');
+        }
+
+        function render(p, stageKey) {
+          var v = clamp01(p);
+          if (v > current) current = v;
+          else v = current;
+
+          arc.setAttribute('stroke-dashoffset', (CIRC * (1 - v)).toFixed(2));
+          orbWrap.setAttribute('transform', 'rotate(' + (v * 360).toFixed(1) + ' 100 100)');
+
+          var boxP = clamp01(v / 0.42);
+          var diaP = clamp01((v - 0.22) / 0.48);
+          var d1P = clamp01((v - 0.48) / 0.36);
+          var d2P = clamp01((v - 0.56) / 0.36);
+          kBox.setAttribute('stroke-dashoffset', (352 * (1 - boxP)).toFixed(1));
+          kDia.setAttribute('stroke-dashoffset', (249 * (1 - diaP)).toFixed(1));
+          kD1.setAttribute('stroke-dashoffset', (124.5 * (1 - d1P)).toFixed(1));
+          kD2.setAttribute('stroke-dashoffset', (124.5 * (1 - d2P)).toFixed(1));
+
+          var litStars = Math.round(v * 27);
+          for (var i = 0; i < 27; i++) {
+            if (i < litStars) stars[i].classList.add('lit');
+          }
+          if (v >= 0.14) lagnaDot.classList.add('lit');
+          var litGrahas = Math.floor(clamp01((v - 0.15) / 0.8) * grahaDots.length);
+          for (var g = 0; g < grahaDots.length; g++) {
+            if (g < litGrahas) grahaDots[g].classList.add('lit');
+          }
+
+          if (stageKey && LABELS[stageKey]) {
+            stageEl.textContent = LABELS[stageKey];
+          }
+          pctEl.textContent = Math.round(v * 100) + '%';
+          nakEl.textContent = litStars + ' / 27 ' + LABELS.nak;
+        }
+
+        function dismissNow() {
+          if (finished) return;
+          finished = true;
+          handedOff = true;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          render(1, 'ready');
+          var elapsed = performance.now() - startedAt;
+          // Warm cached launch (< 220ms): dismiss immediately without holding splash
+          var holdMs = elapsed < 220 && !previewMs ? 0 : 180;
+          setTimeout(function () {
+            bootEl.classList.add('jb-done');
+            setTimeout(function () {
+              if (bootEl.parentNode) bootEl.parentNode.removeChild(bootEl);
+              var css = document.getElementById('jyotish-boot-css');
+              if (css && css.parentNode) css.parentNode.removeChild(css);
+            }, 300);
+          }, holdMs);
+        }
+
+        function stageForPreview(v) {
+          if (v < 0.24) return 'shell';
+          if (v < 0.76) return 'wasm';
+          if (v < 0.91) return 'compile';
+          return v < 0.995 ? 'calc' : 'ready';
+        }
+
+        function tick() {
+          if (finished) return;
+          var elapsed = performance.now() - startedAt;
+          if (previewMs > 0) {
+            var raw = elapsed / previewMs;
+            if (previewLoop && raw >= 1.18) {
+              startedAt = performance.now();
+              resetVisuals();
+              raw = 0;
+            }
+            var eased = raw >= 1 ? 1 : 1 - Math.pow(1 - raw, 1.35);
+            render(Math.max(0.02, eased), stageForPreview(eased));
+            if (!previewLoop && raw >= 1 && realDone) {
+              dismissNow();
+              return;
+            }
+            rafId = requestAnimationFrame(tick);
+            return;
+          }
+          if (handedOff) return;
+          // Smooth asymptotic glide from 3% -> 24% while core JS bundle downloads
+          var p = 0.03 + 0.21 * (1 - Math.exp(-elapsed / 1200));
+          render(p, 'shell');
+          rafId = requestAnimationFrame(tick);
+        }
+        if (previewLoop) {
+          bootEl.style.cursor = 'pointer';
+          bootEl.addEventListener('click', dismissNow, { once: true });
+        }
+        render(0.03, 'shell');
+        rafId = requestAnimationFrame(tick);
+
+        window.__jyotishBoot = {
+          setProgress: function (fraction, stageKey) {
+            if (finished || previewMs > 0) return;
+            handedOff = true;
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+            render(fraction, stageKey);
+          },
+          done: function () {
+            realDone = true;
+            if (previewMs > 0) return;
+            dismissNow();
+          },
+        };
+      })();
+    </script>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

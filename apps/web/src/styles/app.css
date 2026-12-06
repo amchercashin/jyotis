@@ -1822,6 +1822,74 @@ textarea {
   }
 }
 
+/* Quiet background DE441 ephemeris upgrade pill (first cold launch only) */
+.ephe-sync-pill {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  animation: ephe-pill-in 200ms ease-out;
+}
+
+.ephe-sync-pill.is-done {
+  border-color: var(--benefic);
+  color: var(--benefic);
+}
+
+.ephe-sync-glyph {
+  color: var(--drishti-stroke);
+  font-size: 12px;
+  line-height: 1;
+  animation: ephe-pulse 1.5s ease-in-out infinite;
+}
+
+.ephe-sync-pill.is-done .ephe-sync-glyph {
+  color: var(--benefic);
+  animation: none;
+}
+
+@keyframes ephe-pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ephe-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 820px) {
+  .ephe-sync-pill {
+    right: 10px;
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+}
+
 /* Dedicated A4 Print Sheet (always mounted, shown only in @media print) */
 .print-only {
   display: none;

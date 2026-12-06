@@ -378,4 +378,50 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     expect(polar.sensitivity.nearestSunriseMin).toBeNull(); // fallback sunrise must NOT trigger false alert!
     expect(polar.sensitivity.chalitDegenerate).toBe(polar.chalit.hasDegenerateHouses);
   });
+
+  it('Progressive boot: deferEphemerisMount starts with Moshier and hot-mounts DE441 to exact match', async () => {
+    const fs = await import('node:fs/promises');
+    const path = await import('node:path');
+    const { fileURLToPath } = await import('node:url');
+
+    const epheDir = path.resolve(
+      path.dirname(fileURLToPath(import.meta.url)),
+      '../../ephemeris-swisseph-wasm/ephe',
+    );
+    const progressive = new SwissEphemerisWasmProvider({ deferEphemerisMount: true });
+    await progressive.init();
+
+    try {
+      expect(progressive.hasSwissEphemerisFiles).toBe(false);
+      const ut = localToUtDateTime('1986-07-14T14:25:00', 240);
+      const obs = { latitude: 55.7522, longitude: 37.6156, elevationMeters: 156 };
+
+      const fast = calculateFullChart(progressive, ut, obs, PRESET_CLASSIC_RU, 240);
+      expect(fast.ephemerisSource).toBe('moshier');
+
+      const [sepl, semo, leap] = await Promise.all([
+        fs.readFile(path.join(epheDir, 'sepl_18.se1')),
+        fs.readFile(path.join(epheDir, 'semo_18.se1')),
+        fs.readFile(path.join(epheDir, 'seleapsec.txt')),
+      ]);
+      progressive.mountEphemerisData({
+        'sepl_18.se1': new Uint8Array(sepl),
+        'semo_18.se1': new Uint8Array(semo),
+        'seleapsec.txt': new Uint8Array(leap),
+      });
+      expect(progressive.hasSwissEphemerisFiles).toBe(true);
+
+      const upgraded = calculateFullChart(progressive, ut, obs, PRESET_CLASSIC_RU, 240);
+      const reference = calculateFullChart(provider, ut, obs, PRESET_CLASSIC_RU, 240);
+
+      expect(upgraded.ephemerisSource).toBe('swieph');
+      expect(upgraded.lagna.longitude).toBeCloseTo(reference.lagna.longitude, 9);
+      expect(upgraded.grahas.Moon.longitude).toBeCloseTo(reference.grahas.Moon.longitude, 9);
+      expect(upgraded.grahas.Rahu.longitude).toBeCloseTo(reference.grahas.Rahu.longitude, 9);
+      // Fast Moshier preview matches Moon within 1 arcsec and Lagna identically
+      expect(Math.abs(fast.grahas.Moon.longitude - reference.grahas.Moon.longitude) * 3600).toBeLessThan(1);
+    } finally {
+      progressive.dispose();
+    }
+  });
 });

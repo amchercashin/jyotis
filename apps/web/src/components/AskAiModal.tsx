@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { serializeChartForAi, type FullChartResult } from '@jyotish/core';
 import { Check, Copy, ExternalLink, Eye, EyeOff, Share2, Sparkles, X } from 'lucide-react';
 import { UI_TEXT, type Locale } from '../i18n/terms.ts';
+import { safeCopyText } from '../services/clipboard.ts';
+
+export { safeCopyText };
 
 interface AskAiModalProps {
   open: boolean;
@@ -59,31 +62,6 @@ const TEMPLATES: Record<
       'Analyze the active Vimshottari period (Mahadasha → Antardasha → Pratyantardasha): house lordships, placements, mutual relationship (6/8, 2/12, kendra/trikona), and practical guidance for the coming year. Rely strictly on the passport above.',
   },
 };
-
-export async function safeCopyText(text: string): Promise<boolean> {
-  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // Fall through to execCommand fallback
-    }
-  }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    return ok;
-  } catch {
-    return false;
-  }
-}
 
 export function AskAiModal({
   open,

@@ -5,7 +5,14 @@ import type {
   GeoCoordinates,
   UtDateTime,
 } from '@jyotish/core';
-import type { WorkerRequest, WorkerResponse } from '../worker/ephemeris.worker.ts';
+import type { WasmLoadProgress } from '@jyotish/ephemeris-swisseph-wasm';
+import type {
+  EpheUpgradeStatus,
+  WorkerMessage,
+  WorkerRequest,
+} from '../worker/ephemeris.worker.ts';
+
+export type { EpheUpgradeStatus, WasmLoadProgress };
 
 export interface ComputeResponse<T> {
   version: string;
@@ -13,11 +20,21 @@ export interface ComputeResponse<T> {
   result: T;
 }
 
+export interface EpheStatusSnapshot {
+  status: EpheUpgradeStatus;
+  fraction?: number;
+}
+
 /**
  * Server-Ready граница вычислений (ComputeService).
- * Поддерживает Fast (calcBasicChart) и Full (calcFullChart) пайплайны и устойчив к падениям воркера.
+ * Поддерживает Fast (calcBasicChart) и Full (calcFullChart) пайплайны,
+ * ранний прогрев WASM, потоковый прогресс загрузки и фоновый апгрейд DE441 .se1.
  */
 export interface ComputeService {
+  warmup(): void;
+  getEpheStatus(): EpheStatusSnapshot;
+  onBootProgress(listener: (progress: WasmLoadProgress) => void): () => void;
+  onEpheStatus(listener: (snapshot: EpheStatusSnapshot) => void): () => void;
   calcBasicChart(
     ut: UtDateTime,
     observer: GeoCoordinates,
@@ -36,10 +53,16 @@ export interface ComputeService {
 export class LocalWorkerComputeService implements ComputeService {
   private worker: Worker | null = null;
   private nextId = 1;
+  private warmedUp = false;
+  private lastBootProgress: WasmLoadProgress | null = null;
+  private epheStatus: EpheStatusSnapshot = { status: 'idle' };
+  private bootListeners = new Set<(progress: WasmLoadProgress) => void>();
+  private epheListeners = new Set<(snapshot: EpheStatusSnapshot) => void>();
+
   private pending = new Map<
     number,
     {
-      resolve: (val: ComputeResponse<unknown>) => void;
+      resolve: (val: unknown) => void;
       reject: (err: Error) => void;
     }
   >();
@@ -50,17 +73,43 @@ export class LocalWorkerComputeService implements ComputeService {
         new URL('../worker/ephemeris.worker.ts', import.meta.url),
         { type: 'module' },
       );
-      this.worker.onmessage = (e: MessageEvent<WorkerResponse>) => {
+      this.worker.onmessage = (e: MessageEvent<WorkerMessage>) => {
         const msg = e.data;
+        if ('event' in msg) {
+          if (msg.event === 'progress') {
+            this.lastBootProgress = msg.progress;
+            for (const cb of this.bootListeners) {
+              cb(msg.progress);
+            }
+          } else if (msg.event === 'ephe_status') {
+            const snap: EpheStatusSnapshot =
+              msg.fraction !== undefined
+                ? { status: msg.status, fraction: msg.fraction }
+                : { status: msg.status };
+            this.epheStatus = snap;
+            for (const cb of this.epheListeners) {
+              cb(snap);
+            }
+          }
+          return;
+        }
+
         const entry = this.pending.get(msg.id);
         if (!entry) return;
         this.pending.delete(msg.id);
         if (msg.ok) {
-          entry.resolve({
-            version: msg.version,
-            computeMs: msg.computeMs,
-            result: msg.result,
-          });
+          if (msg.type === 'warmup') {
+            entry.resolve({
+              version: msg.version,
+              hasSwissEphemeris: msg.hasSwissEphemeris,
+            });
+          } else {
+            entry.resolve({
+              version: msg.version,
+              computeMs: msg.computeMs,
+              result: msg.result,
+            });
+          }
         } else {
           entry.reject(new Error(msg.error));
         }
@@ -69,6 +118,7 @@ export class LocalWorkerComputeService implements ComputeService {
         // Terminate & clear dead worker so subsequent calls recreate a healthy worker!
         this.worker?.terminate();
         this.worker = null;
+        this.warmedUp = false;
         const err = new Error(e.message || 'Ephemeris worker crashed');
         for (const entry of this.pending.values()) {
           entry.reject(err);
@@ -79,6 +129,45 @@ export class LocalWorkerComputeService implements ComputeService {
     return this.worker;
   }
 
+  warmup(): void {
+    if (this.warmedUp || typeof Worker === 'undefined') return;
+    this.warmedUp = true;
+    const worker = this.ensureWorker();
+    const id = this.nextId++;
+    const req: WorkerRequest = { id, type: 'warmup' };
+    this.pending.set(id, {
+      resolve: () => {},
+      reject: () => {
+        this.warmedUp = false;
+      },
+    });
+    worker.postMessage(req);
+  }
+
+  getEpheStatus(): EpheStatusSnapshot {
+    return this.epheStatus;
+  }
+
+  onBootProgress(listener: (progress: WasmLoadProgress) => void): () => void {
+    this.bootListeners.add(listener);
+    if (this.lastBootProgress) {
+      listener(this.lastBootProgress);
+    }
+    return () => {
+      this.bootListeners.delete(listener);
+    };
+  }
+
+  onEpheStatus(listener: (snapshot: EpheStatusSnapshot) => void): () => void {
+    this.epheListeners.add(listener);
+    if (this.epheStatus.status !== 'idle') {
+      listener(this.epheStatus);
+    }
+    return () => {
+      this.epheListeners.delete(listener);
+    };
+  }
+
   private dispatch<T>(
     type: 'calc_basic' | 'calc_full',
     ut: UtDateTime,
@@ -87,10 +176,11 @@ export class LocalWorkerComputeService implements ComputeService {
     utcOffsetMinutes: number,
   ): Promise<ComputeResponse<T>> {
     const worker = this.ensureWorker();
+    this.warmedUp = true;
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
       this.pending.set(id, {
-        resolve: resolve as (val: ComputeResponse<unknown>) => void,
+        resolve: resolve as (val: unknown) => void,
         reject,
       });
       const req: WorkerRequest = {
@@ -126,6 +216,7 @@ export class LocalWorkerComputeService implements ComputeService {
   dispose(): void {
     this.worker?.terminate();
     this.worker = null;
+    this.warmedUp = false;
     const err = new Error('ComputeService disposed');
     for (const entry of this.pending.values()) {
       entry.reject(err);

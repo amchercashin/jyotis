@@ -8,7 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./wasm": "./wasm/swisseph.mjs",
-    "./wasm/swisseph.wasm": "./wasm/swisseph.wasm"
+    "./wasm/swisseph.wasm": "./wasm/swisseph.wasm",
+    "./ephe/*": "./ephe/*"
   },
   "dependencies": {
     "@jyotish/ephemeris-interface": "workspace:*"

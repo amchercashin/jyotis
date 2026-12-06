@@ -6,17 +6,14 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const EPHE_SRC = path.resolve(
-  __dirname,
-  '../../packages/ephemeris-swisseph-wasm/ephe',
-);
 const GEO_SRC = path.resolve(__dirname, '../../packages/geo/data');
 
 const BASE_PATH = process.env.VITE_BASE_PATH ?? '/';
 
 /**
- * Serves /ephe/* and /geo/* under BASE_PATH in dev and copies them to dist/ on build.
- * swisseph.wasm is imported directly via Vite ?url asset (no duplicate 403 KB copy!).
+ * Serves /geo/* under BASE_PATH in dev and copies them to dist/ on build.
+ * swisseph.wasm and DE441 .se1 ephemeris files are imported directly via Vite ?url assets
+ * (immutable content hashes, zero duplication, zero Workbox ?__WB_REVISION__ double downloads!).
  */
 function staticDataAssetsPlugin(): Plugin {
   const basePrefix = BASE_PATH.replace(/\/$/, '');
@@ -27,15 +24,6 @@ function staticDataAssetsPlugin(): Plugin {
         let cleanUrl = (req.url ?? '').split('?')[0] ?? '';
         if (basePrefix && cleanUrl.startsWith(basePrefix)) {
           cleanUrl = cleanUrl.slice(basePrefix.length);
-        }
-        if (cleanUrl.startsWith('/ephe/')) {
-          const filename = path.basename(cleanUrl);
-          const full = path.join(EPHE_SRC, filename);
-          if (fs.existsSync(full)) {
-            res.setHeader('Content-Type', 'application/octet-stream');
-            fs.createReadStream(full).pipe(res);
-            return;
-          }
         }
         if (cleanUrl.startsWith('/geo/')) {
           const filename = path.basename(cleanUrl);
@@ -51,14 +39,9 @@ function staticDataAssetsPlugin(): Plugin {
     },
     closeBundle() {
       const distDir = path.resolve(__dirname, 'dist');
-      const distEphe = path.join(distDir, 'ephe');
       const distGeo = path.join(distDir, 'geo');
-      fs.mkdirSync(distEphe, { recursive: true });
       fs.mkdirSync(distGeo, { recursive: true });
 
-      for (const file of fs.readdirSync(EPHE_SRC)) {
-        fs.copyFileSync(path.join(EPHE_SRC, file), path.join(distEphe, file));
-      }
       for (const file of fs.readdirSync(GEO_SRC)) {
         fs.copyFileSync(path.join(GEO_SRC, file), path.join(distGeo, file));
       }
@@ -73,6 +56,8 @@ export default defineConfig({
     staticDataAssetsPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Registered manually right after first chart paints so SW install never competes with cold boot!
+      injectRegister: false,
       manifest: {
         name: 'Jyotish Workbench — Ведическая астрология',
         short_name: 'Jyotish',
@@ -112,11 +97,22 @@ export default defineConfig({
         ],
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        // Keep core app shell, wasm, ephe, and tiny 36KB tzdb in precache;
-        // cities.json.gz (930KB) is served via CacheFirst runtime cache and stored in IndexedDB!
-        globPatterns: ['**/*.{js,css,html,svg,png,wasm,se1,txt}', 'geo/tz-transitions.json.gz'],
+        // Keep SW precache lean: core app shell, wasm, and tiny 41KB tzdb.
+        // Heavy DE441 .se1 (2.03 MB) and cities.json.gz (1.1 MB) use CacheFirst runtime caches
+        // populated by workers after first paint — zero duplicate downloads & instant offline reuse!
+        globPatterns: ['**/*.{js,css,html,wasm}', 'apple-touch-icon.png', 'geo/tz-transitions.json.gz'],
         runtimeCaching: [
+          {
+            urlPattern: /\/assets\/.*\.se1$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'jyotish-ephe-dataset',
+              expiration: { maxEntries: 6, maxAgeSeconds: 60 * 60 * 24 * 365 },
+            },
+          },
           {
             urlPattern: /\/geo\/cities\.json\.gz$/,
             handler: 'CacheFirst',
@@ -132,9 +128,18 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom'],
-          storage: ['dexie', 'tz-lookup'],
+        manualChunks(id) {
+          if (
+            id.includes('/node_modules/react/') ||
+            id.includes('/node_modules/react-dom/') ||
+            id.includes('/node_modules/scheduler/')
+          ) {
+            return 'react';
+          }
+          if (id.includes('/node_modules/dexie/')) {
+            return 'dexie';
+          }
+          return undefined;
         },
       },
     },
