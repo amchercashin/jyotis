@@ -14,7 +14,7 @@ interface AppVersionCardProps {
   onCheckUpdates: () => Promise<void>;
   onApplyUpdate: () => void;
   onSaveAndUpdate: () => Promise<void>;
-  onForceRefreshCache: () => Promise<void>;
+  onForceRefreshCache: () => Promise<boolean | void>;
 }
 
 function formatBuildDate(iso: string, locale: Locale): string {
@@ -48,11 +48,25 @@ export function AppVersionCard({
 }: AppVersionCardProps) {
   const ru = locale === 'ru';
   const [confirmCacheReset, setConfirmCacheReset] = useState(false);
+  const [savingBeforeUpdate, setSavingBeforeUpdate] = useState(false);
 
   const checking = snapshot.status === 'checking' || snapshot.status === 'downloading';
   const applying = snapshot.status === 'applying';
-  const busy = checking || applying;
+  const busy = checking || applying || savingBeforeUpdate;
+  const isOffline =
+    snapshot.status === 'offline' ||
+    (typeof navigator !== 'undefined' && navigator.onLine === false);
   const hasUpdate = snapshot.updateAvailable || snapshot.updatedInOtherTab;
+
+  const handleSaveAndUpdate = async () => {
+    if (busy) return;
+    setSavingBeforeUpdate(true);
+    try {
+      await onSaveAndUpdate();
+    } finally {
+      setSavingBeforeUpdate(false);
+    }
+  };
 
   const tone = hasUpdate ? 'warn' : snapshot.status === 'error' ? 'danger' : 'ok';
 
@@ -139,15 +153,26 @@ export function AppVersionCard({
       <div className="storage-card-actions">
         {hasUpdate && (
           hasUnsavedEdits ? (
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={busy}
-              onClick={() => void onSaveAndUpdate()}
-            >
-              <Save size={13} />
-              <span>{ru ? 'Сохранить карту и обновить' : 'Save chart & Update'}</span>
-            </button>
+            <>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={busy}
+                onClick={() => void handleSaveAndUpdate()}
+              >
+                <Save size={13} />
+                <span>{ru ? 'Сохранить карту и обновить' : 'Save chart & Update'}</span>
+              </button>
+              <button
+                type="button"
+                className="btn"
+                disabled={busy}
+                onClick={onApplyUpdate}
+              >
+                <RefreshCw size={13} />
+                <span>{ru ? 'Обновить без сохранения' : 'Update without saving'}</span>
+              </button>
+            </>
           ) : (
             <button
               type="button"
@@ -175,12 +200,16 @@ export function AppVersionCard({
           <button
             type="button"
             className="btn"
-            disabled={busy}
+            disabled={busy || isOffline}
             onClick={() => setConfirmCacheReset(true)}
             title={
-              ru
-                ? 'Сбросить только кэш интерфейса и Service Worker, если браузер застрял на старой версии. Ваши карты и настройки сохранятся.'
-                : 'Clear only the app-shell cache & Service Worker if the browser is stuck on an old build. Your saved charts and preferences stay safe.'
+              isOffline
+                ? ru
+                  ? 'Сброс кэша оболочки недоступен без интернета, чтобы не потерять офлайн-доступ.'
+                  : 'Refreshing app-shell cache requires an internet connection to preserve offline access.'
+                : ru
+                  ? 'Сбросить только кэш интерфейса и Service Worker, если браузер застрял на старой версии. Ваши карты и настройки сохранятся.'
+                  : 'Clear only the app-shell cache & Service Worker if the browser is stuck on an old build. Your saved charts and preferences stay safe.'
             }
           >
             <RotateCcw size={13} />
@@ -189,20 +218,24 @@ export function AppVersionCard({
         ) : (
           <div className="app-cache-confirm">
             <span>
-              {hasUnsavedEdits
+              {isOffline
                 ? ru
-                  ? 'Есть несохранённые правки в открытой карте — сначала сохраните карту или подтвердите перезагрузку:'
-                  : 'Active chart has unsaved edits — save first or confirm reload:'
-                : ru
-                  ? 'Очистит только кэш оболочки; ваши карты и настройки останутся на месте.'
-                  : 'Clears only the app-shell cache; your charts and preferences remain untouched.'}
+                  ? 'Нет подключения к сети — сброс кэша оболочки сейчас недоступен (офлайн-режим защищён).'
+                  : 'Offline — refreshing shell cache is disabled to protect offline access.'
+                : hasUnsavedEdits
+                  ? ru
+                    ? 'Есть несохранённые правки в открытой карте — сначала сохраните карту или подтвердите перезагрузку:'
+                    : 'Active chart has unsaved edits — save first or confirm reload:'
+                  : ru
+                    ? 'Очистит только кэш оболочки; ваши карты и настройки останутся на месте.'
+                    : 'Clears only the app-shell cache; your charts and preferences remain untouched.'}
             </span>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className="btn btn-primary"
                 style={{ padding: '3px 9px', fontSize: 11.6 }}
-                disabled={busy}
+                disabled={busy || isOffline}
                 onClick={() => void onForceRefreshCache()}
               >
                 {ru ? 'Перезагрузить кэш' : 'Reload shell cache'}

@@ -316,4 +316,50 @@ describe('AppUpdaterController browser behaviors', () => {
     expect(reload).not.toHaveBeenCalled();
     expect(ctrl.getSnapshot().updatedInOtherTab).toBe(false);
   });
+
+  it('refuses forceRefreshAppShell and applyUpdate fallback while offline so offline PWA is never bricked', async () => {
+    const unregister = vi.fn(async () => true);
+    const deleteCache = vi.fn(async () => true);
+    const reload = vi.fn();
+
+    vi.stubGlobal('window', {
+      location: {
+        origin: 'https://amchercashin.github.io',
+        href: 'https://amchercashin.github.io/jyotis/',
+        reload,
+      },
+      addEventListener: vi.fn(),
+      setTimeout,
+      clearTimeout,
+      setInterval: vi.fn(),
+    });
+    vi.stubGlobal('navigator', {
+      onLine: false,
+      serviceWorker: {
+        getRegistration: vi.fn(async () => ({
+          scope: 'https://amchercashin.github.io/',
+          unregister,
+        })),
+      },
+    });
+    vi.stubGlobal('caches', {
+      keys: vi.fn(async () => ['workbox-precache-v2-https://amchercashin.github.io/']),
+      delete: deleteCache,
+    });
+
+    const ctrl = new AppUpdaterController();
+    const ok = await ctrl.forceRefreshAppShell();
+
+    expect(ok).toBe(false);
+    expect(ctrl.getSnapshot().status).toBe('offline');
+    expect(unregister).not.toHaveBeenCalled();
+    expect(deleteCache).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+
+    await ctrl.applyUpdate();
+    expect(ctrl.getSnapshot().status).toBe('offline');
+    expect(unregister).not.toHaveBeenCalled();
+    expect(deleteCache).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+  });
 });

@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { gzipSync } from 'node:zlib';
 import {
   DEMO_CHARTS,
   isUntouchedDemoChart,
   parseChartsBackupJson,
 } from '../src/services/chartDb.ts';
 import { DEFAULT_UI_PREFS, loadUiPrefs, saveUiPrefs } from '../src/services/uiPrefs.ts';
+import { decodeMaybeGzipJson } from '../src/utils/gzipJson.ts';
 
 describe('parseChartsBackupJson', () => {
   it('parses valid charts and strips deletedAt', () => {
@@ -65,6 +67,49 @@ describe('parseChartsBackupJson', () => {
     expect(() => parseChartsBackupJson('[]')).toThrow(/charts/);
     expect(() => parseChartsBackupJson('{}')).toThrow(/charts/);
     expect(() => parseChartsBackupJson(JSON.stringify({ charts: [] }))).toThrow(/корректной/);
+  });
+
+  it('strips untrusted keys and rejects impossible calendar dates', () => {
+    const raw = JSON.stringify({
+      charts: [
+        {
+          id: 'bad-date',
+          name: 'Impossible',
+          localDateTime: '9999-99-99T99:99:99',
+          utcOffsetMinutes: 0,
+          coordinates: { latitude: 0, longitude: 0 },
+        },
+        {
+          id: 'clean-1',
+          name: 'Clean',
+          localDateTime: '1990-05-12T10:15:00',
+          utcOffsetMinutes: 180,
+          coordinates: { latitude: 55.75, longitude: 37.61, extraField: 999 },
+          injectedProp: 'evil',
+        },
+      ],
+    });
+    const parsed = parseChartsBackupJson(raw);
+    expect(parsed.skipped).toBe(1);
+    expect(parsed.valid).toHaveLength(1);
+    expect('injectedProp' in (parsed.valid[0] as unknown as Record<string, unknown>)).toBe(false);
+    expect('extraField' in (parsed.valid[0]!.coordinates as unknown as Record<string, unknown>)).toBe(
+      false,
+    );
+  });
+});
+
+describe('decodeMaybeGzipJson', () => {
+  it('decodes both raw gzip payloads and already-decompressed UTF-8 JSON payloads', async () => {
+    const payload = { ok: true, cities: ['Москва', 'London'] };
+    const jsonBytes = Buffer.from(JSON.stringify(payload), 'utf8');
+    const gzBytes = gzipSync(jsonBytes);
+
+    const gzResp = new Response(new Uint8Array(gzBytes));
+    const plainResp = new Response(new Uint8Array(jsonBytes));
+
+    expect(await decodeMaybeGzipJson<typeof payload>(gzResp)).toEqual(payload);
+    expect(await decodeMaybeGzipJson<typeof payload>(plainResp)).toEqual(payload);
   });
 });
 

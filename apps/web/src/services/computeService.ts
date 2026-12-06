@@ -32,6 +32,7 @@ export interface EpheStatusSnapshot {
  */
 export interface ComputeService {
   warmup(): void;
+  retryEphemerisUpgrade(): void;
   getEpheStatus(): EpheStatusSnapshot;
   onBootProgress(listener: (progress: WasmLoadProgress) => void): () => void;
   onEpheStatus(listener: (snapshot: EpheStatusSnapshot) => void): () => void;
@@ -119,6 +120,10 @@ export class LocalWorkerComputeService implements ComputeService {
         this.worker?.terminate();
         this.worker = null;
         this.warmedUp = false;
+        this.epheStatus = { status: 'error' };
+        for (const cb of this.epheListeners) {
+          cb(this.epheStatus);
+        }
         const err = new Error(e.message || 'Ephemeris worker crashed');
         for (const entry of this.pending.values()) {
           entry.reject(err);
@@ -140,6 +145,19 @@ export class LocalWorkerComputeService implements ComputeService {
       reject: () => {
         this.warmedUp = false;
       },
+    });
+    worker.postMessage(req);
+  }
+
+  retryEphemerisUpgrade(): void {
+    if (typeof Worker === 'undefined') return;
+    if (this.epheStatus.status === 'ready' || this.epheStatus.status === 'loading') return;
+    const worker = this.ensureWorker();
+    const id = this.nextId++;
+    const req: WorkerRequest = { id, type: 'retry_ephe' };
+    this.pending.set(id, {
+      resolve: () => {},
+      reject: () => {},
     });
     worker.postMessage(req);
   }

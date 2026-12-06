@@ -449,6 +449,8 @@ export function App() {
   const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
   const [cityActiveIdx, setCityActiveIdx] = useState(0);
   const [citiesIndexing, setCitiesIndexing] = useState(true);
+  const [citiesError, setCitiesError] = useState<string | null>(null);
+  const [citiesRetrySeq, setCitiesRetrySeq] = useState(0);
   const [osmSearching, setOsmSearching] = useState(false);
 
   // Calculation state + sequence guard against stale worker replies
@@ -606,8 +608,15 @@ export function App() {
         setEpheSyncBanner('hidden');
       }
     });
+    const onOnline = () => {
+      if (prevEpheStatusRef.current === 'error') {
+        sharedComputeService.retryEphemerisUpgrade();
+      }
+    };
+    window.addEventListener('online', onOnline);
     return () => {
       unsubscribe();
+      window.removeEventListener('online', onOnline);
       if (hideTimer !== null) window.clearTimeout(hideTimer);
     };
   }, []);
@@ -775,8 +784,16 @@ export function App() {
 
       const startCities = () => {
         ensureOfflineCitiesIndexed()
-          .then(() => setCitiesIndexing(false))
-          .catch(() => setCitiesIndexing(false));
+          .then(() => {
+            setCitiesIndexing(false);
+            setCitiesError(null);
+          })
+          .catch((err) => {
+            const msg = err instanceof Error ? err.message : String(err);
+            console.warn('[geo] Offline cities indexing failed:', msg);
+            setCitiesIndexing(false);
+            setCitiesError(msg);
+          });
       };
 
       const ric = (
@@ -973,13 +990,20 @@ export function App() {
           setCityResults(res);
           setCityActiveIdx(0);
           setCitiesIndexing(false);
+          setCitiesError(null);
         }
       })
-      .catch(() => {});
+      .catch((err) => {
+        if (!active) return;
+        const msg = err instanceof Error ? err.message : String(err);
+        console.warn('[geo] Offline city search failed:', msg);
+        setCitiesIndexing(false);
+        setCitiesError(msg);
+      });
     return () => {
       active = false;
     };
-  }, [cityQuery, cityDropdownOpen]);
+  }, [cityQuery, cityDropdownOpen, citiesRetrySeq]);
 
   const handleSelectCity = (city: CityRecord) => {
     const cityLabel = locale === 'ru' ? (city.nameRu || city.nameEn) : city.nameEn;
@@ -1227,6 +1251,13 @@ export function App() {
 
   const handleImportJhd = async (file: File) => {
     try {
+      if (file.size > 1024 * 1024) {
+        throw new Error(
+          locale === 'ru'
+            ? 'Файл .jhd слишком большой (максимум 1 МБ)'
+            : '.jhd file is too large (max 1 MB)',
+        );
+      }
       const text = await file.text();
       const parsed = parseJhdFile(text, file.name);
       const detectedTz = await lookupTimezoneByCoords(
@@ -1298,6 +1329,13 @@ export function App() {
 
   const handleImportJson = async (file: File) => {
     try {
+      if (file.size > 10 * 1024 * 1024) {
+        throw new Error(
+          locale === 'ru'
+            ? 'Файл бэкапа слишком большой (максимум 10 МБ)'
+            : 'Backup file is too large (max 10 MB)',
+        );
+      }
       const hadOwnBefore = storageHealth.ownCount > 0;
       const result = await chartRepository.importJson(await file.text(), locale);
       const list = await chartRepository.list();
@@ -2669,9 +2707,30 @@ export function App() {
               />
               {cityDropdownOpen && (
                 <div className="city-results">
-                  {citiesIndexing && cityResults.length === 0 && (
+                  {citiesIndexing && cityResults.length === 0 && !citiesError && (
                     <div className="city-option" style={{ color: 'var(--muted)', cursor: 'default' }}>
                       <span>{t.indexingCities}</span>
+                    </div>
+                  )}
+                  {citiesError && cityResults.length === 0 && (
+                    <div className="city-option" style={{ color: 'var(--malefic)', cursor: 'default' }}>
+                      <span>
+                        {locale === 'ru'
+                          ? 'Офлайн-база городов недоступна'
+                          : 'Offline city index unavailable'}
+                      </span>
+                      <button
+                        type="button"
+                        className="field-micro-action"
+                        onPointerDown={(e) => {
+                          e.preventDefault();
+                          setCitiesError(null);
+                          setCitiesIndexing(true);
+                          setCitiesRetrySeq((s) => s + 1);
+                        }}
+                      >
+                        {locale === 'ru' ? 'Повторить' : 'Retry'}
+                      </button>
                     </div>
                   )}
                   {cityResults.map((c, idx) => (
@@ -3437,7 +3496,11 @@ export function App() {
               epheStatus.status !== 'loading' &&
               epheStatus.status !== 'idle' && (
                 <div className="notice-warn" style={{ margin: 0 }}>
-                  {t.moshierWarning}
+                  {epheStatus.status === 'error' && birthYear >= 1800 && birthYear <= 2100
+                    ? locale === 'ru'
+                      ? 'Эфемериды Moshier (офлайн-режим, точность ~1″ — файлы Swiss Ephemeris DE441 загрузятся автоматически при появлении сети).'
+                      : 'Moshier ephemeris fallback (offline mode, ~1″ precision — Swiss Ephemeris DE441 files will download automatically when back online).'
+                    : t.moshierWarning}
                 </div>
               )}
             {res?.chalit.hasDegenerateHouses && (
@@ -3814,7 +3877,16 @@ export function App() {
                   onCheckUpdates={handleCheckForUpdates}
                   onApplyUpdate={() => void sharedAppUpdater.applyUpdate()}
                   onSaveAndUpdate={handleSaveAndApplyUpdate}
-                  onForceRefreshCache={() => sharedAppUpdater.forceRefreshAppShell()}
+                  onForceRefreshCache={async () => {
+                    const ok = await sharedAppUpdater.forceRefreshAppShell();
+                    if (!ok && typeof navigator !== 'undefined' && navigator.onLine === false) {
+                      showToast(
+                        locale === 'ru'
+                          ? 'Нет сети — сброс кэша оболочки отключён, чтобы сохранить офлайн-доступ'
+                          : 'Offline — shell cache refresh is disabled to protect offline access',
+                      );
+                    }
+                  }}
                 />
               }
             />

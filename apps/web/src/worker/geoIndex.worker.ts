@@ -10,6 +10,7 @@ import {
   CITIES_V4_BASELINE_HASH,
   buildCitiesDatasetVersionTag,
 } from '../services/buildInfo.ts';
+import { decodeMaybeGzipJson } from '../utils/gzipJson.ts';
 
 export { CITIES_DATASET_VERSION, buildCitiesDatasetVersionTag };
 
@@ -53,13 +54,7 @@ self.onmessage = async (event: MessageEvent<GeoWorkerRequest>) => {
     if (!resp.ok) {
       throw new Error(`Failed to fetch cities dataset: HTTP ${resp.status}`);
     }
-    if (!resp.body || typeof DecompressionStream === 'undefined') {
-      throw new Error('Browser lacks DecompressionStream("gzip")');
-    }
-
-    const decompressed = resp.body.pipeThrough(new DecompressionStream('gzip'));
-    const text = await new Response(decompressed).text();
-    const dataset = JSON.parse(text) as CompactCitiesDataset;
+    const dataset = await decodeMaybeGzipJson<CompactCitiesDataset>(resp);
     const unpacked = unpackCitiesDataset(dataset);
 
     const rows: IndexedCityRow[] = unpacked.map((c) => ({

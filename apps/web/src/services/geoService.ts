@@ -9,6 +9,7 @@ import {
 } from '@jyotish/geo';
 import { db, type IndexedCityRow } from './chartDb.ts';
 import { APP_BUILD_INFO, buildCitiesDatasetVersionTag } from './buildInfo.ts';
+import { decodeMaybeGzipJson } from '../utils/gzipJson.ts';
 import type { GeoWorkerResponse } from '../worker/geoIndex.worker.ts';
 
 let tzLookupPromise: Promise<(lat: number, lon: number) => string> | null = null;
@@ -25,12 +26,7 @@ async function fetchGunzipJson<T>(url: string): Promise<T> {
   if (!resp.ok) {
     throw new Error(`Failed to fetch ${url}: HTTP ${resp.status}`);
   }
-  if (!resp.body || typeof DecompressionStream === 'undefined') {
-    throw new Error('Browser does not support DecompressionStream("gzip")');
-  }
-  const decompressed = resp.body.pipeThrough(new DecompressionStream('gzip'));
-  const text = await new Response(decompressed).text();
-  return JSON.parse(text) as T;
+  return decodeMaybeGzipJson<T>(resp);
 }
 
 let tzDbPromise: Promise<TzDatabase> | null = null;
@@ -157,6 +153,8 @@ export interface OsmSearchResult {
 
 let lastOsmRequestMs = 0;
 
+const OSM_FETCH_TIMEOUT_MS = 10_000;
+
 export async function searchOnlineOsm(query: string): Promise<OsmSearchResult[]> {
   const now = Date.now();
   if (now - lastOsmRequestMs < 1100) {
@@ -165,9 +163,17 @@ export async function searchOnlineOsm(query: string): Promise<OsmSearchResult[]>
   lastOsmRequestMs = Date.now();
 
   const url = `https://nominatim.openstreetmap.org/search?format=json&limit=6&addressdetails=1&q=${encodeURIComponent(query)}`;
-  const resp = await fetch(url, {
-    headers: { Accept: 'application/json' },
-  });
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), OSM_FETCH_TIMEOUT_MS) : null;
+  let resp: Response;
+  try {
+    resp = await fetch(url, {
+      headers: { Accept: 'application/json' },
+      ...(controller ? { signal: controller.signal } : {}),
+    });
+  } finally {
+    if (timeoutId !== null) clearTimeout(timeoutId);
+  }
   if (!resp.ok) throw new Error(`OSM HTTP ${resp.status}`);
   const items = (await resp.json()) as {
     display_name: string;
@@ -179,10 +185,24 @@ export async function searchOnlineOsm(query: string): Promise<OsmSearchResult[]>
       'ISO3166-2-lvl3'?: string;
     };
   }[];
+  const validItems = items
+    .map((it) => ({
+      it,
+      latitude: parseFloat(it.lat),
+      longitude: parseFloat(it.lon),
+    }))
+    .filter(
+      ({ latitude, longitude }) =>
+        Number.isFinite(latitude) &&
+        Number.isFinite(longitude) &&
+        latitude >= -90 &&
+        latitude <= 90 &&
+        longitude >= -180 &&
+        longitude <= 180,
+    );
+
   return Promise.all(
-    items.map(async (it) => {
-      const latitude = parseFloat(it.lat);
-      const longitude = parseFloat(it.lon);
+    validItems.map(async ({ it, latitude, longitude }) => {
       const regionCode =
         it.address?.['ISO3166-2-lvl4'] || it.address?.['ISO3166-2-lvl3'] || undefined;
       return {

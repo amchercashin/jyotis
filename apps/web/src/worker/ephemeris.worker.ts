@@ -22,6 +22,10 @@ export type WorkerRequest =
     }
   | {
       id: number;
+      type: 'retry_ephe';
+    }
+  | {
+      id: number;
       type: 'calc_basic';
       ut: UtDateTime;
       observer: GeoCoordinates;
@@ -320,7 +324,10 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   const req = event.data;
   try {
     const provider = await getProvider();
-    if (req.type === 'warmup') {
+    if (!provider.hasSwissEphemerisFiles && !epheUpgradeStarted) {
+      scheduleBackgroundEphemerisUpgrade(provider);
+    }
+    if (req.type === 'warmup' || req.type === 'retry_ephe') {
       self.postMessage({
         id: req.id,
         type: 'warmup',

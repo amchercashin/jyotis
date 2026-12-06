@@ -290,15 +290,41 @@ export interface ChartRepository {
   importJson(rawJson: string, locale?: 'ru' | 'en'): Promise<ImportJsonResult>;
 }
 
-const ISO_DT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/;
+const ISO_DT_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/;
+const MAX_BACKUP_JSON_BYTES = 10 * 1024 * 1024;
+const MAX_BACKUP_CHARTS = 5000;
+const MAX_NAME_LEN = 200;
+const MAX_LOCATION_LEN = 300;
+const MAX_NOTES_LEN = 20_000;
+const MAX_NOTE_HIST_LEN = 2000;
+const MAX_TAGS_COUNT = 50;
+const MAX_TAG_LEN = 64;
+
+function isValidIsoLocalDateTime(value: string): boolean {
+  const m = ISO_DT_RE.exec(value);
+  if (!m) return false;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const hour = Number(m[4]);
+  const minute = Number(m[5]);
+  const second = m[6] ? Number(m[6]) : 0;
+  if (year < 1 || year > 9999) return false;
+  if (month < 1 || month > 12) return false;
+  if (day < 1 || day > 31) return false;
+  if (hour < 0 || hour > 23) return false;
+  if (minute < 0 || minute > 59) return false;
+  if (second < 0 || second > 59) return false;
+  return true;
+}
 
 function isValidSavedChartRecord(c: unknown): c is SavedChartRecord {
   if (!c || typeof c !== 'object' || Array.isArray(c)) return false;
   const r = c as Partial<SavedChartRecord>;
   return (
-    typeof r.id === 'string' && r.id.length > 0 &&
+    typeof r.id === 'string' && r.id.length > 0 && r.id.length <= 160 &&
     typeof r.name === 'string' &&
-    typeof r.localDateTime === 'string' && ISO_DT_RE.test(r.localDateTime) &&
+    typeof r.localDateTime === 'string' && isValidIsoLocalDateTime(r.localDateTime) &&
     typeof r.utcOffsetMinutes === 'number' && Number.isFinite(r.utcOffsetMinutes) &&
     r.utcOffsetMinutes >= -840 && r.utcOffsetMinutes <= 840 &&
     r.coordinates !== undefined &&
@@ -318,6 +344,14 @@ export function parseChartsBackupJson(
   rawJson: string,
   locale: 'ru' | 'en' = 'ru',
 ): ParsedChartsBackup {
+  if (rawJson.length > MAX_BACKUP_JSON_BYTES) {
+    throw new Error(
+      locale === 'ru'
+        ? 'Файл бэкапа слишком большой (максимум 10 МБ)'
+        : 'Backup file is too large (max 10 MB)',
+    );
+  }
+
   let raw: unknown;
   try {
     raw = JSON.parse(rawJson);
@@ -344,6 +378,14 @@ export function parseChartsBackupJson(
     );
   }
 
+  if (parsed.charts.length > MAX_BACKUP_CHARTS) {
+    throw new Error(
+      locale === 'ru'
+        ? `Слишком много карт в бэкапе (максимум ${MAX_BACKUP_CHARTS})`
+        : `Too many charts in backup (max ${MAX_BACKUP_CHARTS})`,
+    );
+  }
+
   const valid: SavedChartRecord[] = [];
   let skipped = 0;
 
@@ -352,25 +394,65 @@ export function parseChartsBackupJson(
       skipped += 1;
       continue;
     }
-    const { deletedAt: _drop, seedFingerprint: rawSeedFp, ...clean } = item;
     const nowIso = new Date().toISOString();
+    const rawElev = item.coordinates.elevationMeters;
+    const elevationMeters =
+      typeof rawElev === 'number' && Number.isFinite(rawElev) && rawElev >= -500 && rawElev <= 12000
+        ? rawElev
+        : undefined;
+    const countryCode =
+      typeof item.countryCode === 'string' && item.countryCode.trim().length > 0
+        ? item.countryCode.trim().slice(0, 8)
+        : undefined;
+    const regionCode =
+      typeof item.regionCode === 'string' && item.regionCode.trim().length > 0
+        ? item.regionCode.trim().slice(0, 16)
+        : undefined;
+    const historicalNote =
+      typeof item.historicalNote === 'string' && item.historicalNote.length > 0
+        ? item.historicalNote.slice(0, MAX_NOTE_HIST_LEN)
+        : undefined;
+    const tags = Array.isArray(item.tags)
+      ? item.tags
+          .map((t) => String(t).trim().slice(0, MAX_TAG_LEN))
+          .filter(Boolean)
+          .slice(0, MAX_TAGS_COUNT)
+      : [];
+
+    // Explicit property whitelist — never spread untrusted keys into IndexedDB.
     const normalized: SavedChartRecord = {
-      ...clean,
+      id: item.id.trim(),
       schemaVersion: STORAGE_SCHEMA_VERSION,
+      name: item.name.slice(0, MAX_NAME_LEN),
+      localDateTime: item.localDateTime,
       calendar:
-        clean.calendar === 'gregorian' || clean.calendar === 'julian' ? clean.calendar : 'auto',
-      locationName: typeof clean.locationName === 'string' ? clean.locationName : '',
+        item.calendar === 'gregorian' || item.calendar === 'julian' ? item.calendar : 'auto',
+      locationName:
+        typeof item.locationName === 'string' ? item.locationName.slice(0, MAX_LOCATION_LEN) : '',
+      ...(countryCode !== undefined ? { countryCode } : {}),
+      ...(regionCode !== undefined ? { regionCode } : {}),
+      coordinates: {
+        latitude: item.coordinates.latitude,
+        longitude: item.coordinates.longitude,
+        ...(elevationMeters !== undefined ? { elevationMeters } : {}),
+      },
       ianaTimezone:
-        typeof clean.ianaTimezone === 'string' && clean.ianaTimezone.length > 0
-          ? clean.ianaTimezone
+        typeof item.ianaTimezone === 'string' && item.ianaTimezone.length > 0
+          ? item.ianaTimezone.slice(0, 80)
           : 'UTC',
-      isManualOffset: Boolean(clean.isManualOffset),
-      tags: Array.isArray(clean.tags) ? clean.tags.map(String) : [],
-      notes: typeof clean.notes === 'string' ? clean.notes : '',
-      presetId: typeof clean.presetId === 'string' ? clean.presetId : 'classic_ru',
-      createdAt: typeof clean.createdAt === 'string' ? clean.createdAt : nowIso,
-      updatedAt: typeof clean.updatedAt === 'string' ? clean.updatedAt : nowIso,
+      utcOffsetMinutes: item.utcOffsetMinutes,
+      isManualOffset: Boolean(item.isManualOffset),
+      ...(historicalNote !== undefined ? { historicalNote } : {}),
+      tags,
+      notes: typeof item.notes === 'string' ? item.notes.slice(0, MAX_NOTES_LEN) : '',
+      presetId:
+        typeof item.presetId === 'string' && item.presetId.length > 0
+          ? item.presetId.slice(0, 64)
+          : 'classic_ru',
+      createdAt: typeof item.createdAt === 'string' ? item.createdAt.slice(0, 40) : nowIso,
+      updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt.slice(0, 40) : nowIso,
     };
+    const rawSeedFp = (item as { seedFingerprint?: unknown }).seedFingerprint;
     const validSeedFp =
       typeof rawSeedFp === 'string' && rawSeedFp === computeChartSeedFingerprint(normalized)
         ? rawSeedFp
@@ -439,35 +521,36 @@ export class IndexedDbChartRepository implements ChartRepository {
   async save(record: SavedChartRecord): Promise<SavedChartRecord> {
     return db.transaction('rw', [db.charts, db.meta], async () => {
       const existing = await db.charts.get(record.id);
-      const merged: SavedChartRecord = {
-        ...existing,
-        ...record,
+      const nowIso = new Date().toISOString();
+      // Preserve ONLY existing.createdAt; all chart & geo fields come strictly from `record`
+      // so clearing regionCode / countryCode / elevationMeters / historicalNote never leaks stale values.
+      const clean: SavedChartRecord = {
+        id: record.id,
         schemaVersion: STORAGE_SCHEMA_VERSION,
-        createdAt: existing?.createdAt ?? record.createdAt ?? new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        tags: record.tags ?? existing?.tags ?? [],
+        name: record.name,
+        localDateTime: record.localDateTime,
+        calendar: record.calendar ?? 'auto',
+        locationName: record.locationName,
+        ...(record.countryCode !== undefined ? { countryCode: record.countryCode } : {}),
+        ...(record.regionCode !== undefined ? { regionCode: record.regionCode } : {}),
         coordinates: {
           latitude: record.coordinates.latitude,
           longitude: record.coordinates.longitude,
           ...(record.coordinates.elevationMeters !== undefined
             ? { elevationMeters: record.coordinates.elevationMeters }
-            : existing?.coordinates.elevationMeters !== undefined
-              ? { elevationMeters: existing.coordinates.elevationMeters }
-              : {}),
+            : {}),
         },
-        ...(record.countryCode !== undefined
-          ? { countryCode: record.countryCode }
-          : existing?.countryCode !== undefined
-            ? { countryCode: existing.countryCode }
-            : {}),
-        ...(record.regionCode !== undefined
-          ? { regionCode: record.regionCode }
-          : existing?.regionCode !== undefined
-            ? { regionCode: existing.regionCode }
-            : {}),
+        ianaTimezone: record.ianaTimezone,
+        utcOffsetMinutes: record.utcOffsetMinutes,
+        isManualOffset: record.isManualOffset,
+        ...(record.historicalNote !== undefined ? { historicalNote: record.historicalNote } : {}),
+        tags: [...(record.tags ?? [])],
+        notes: record.notes,
+        presetId: record.presetId,
+        createdAt: existing?.createdAt ?? record.createdAt ?? nowIso,
+        updatedAt: nowIso,
       };
       // Clear deletedAt and seedFingerprint — any user save promotes the record to user-owned.
-      const { deletedAt: _drop, seedFingerprint: _dropSeed, ...clean } = merged;
       await db.charts.put(clean);
       await db.meta.put({ key: 'seeded_v1', value: 'true' });
       await db.meta.put({ key: 'seeded_v2', value: 'true' });

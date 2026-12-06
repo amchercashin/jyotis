@@ -318,7 +318,13 @@ export class AppUpdaterController {
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!this.hadControllerAtBoot || this.reloading) return;
+        if (!this.hadControllerAtBoot) {
+          // Cold first-visit clients.claim(): record controller ownership without reloading,
+          // so any subsequent cross-tab activation during session 1 is detected cleanly.
+          this.hadControllerAtBoot = true;
+          return;
+        }
+        if (this.reloading) return;
         if (this.applyingBySelf) {
           this.reloadPageNow(true);
           return;
@@ -539,10 +545,25 @@ export class AppUpdaterController {
   }
 
   async checkForUpdates(opts: { manual?: boolean } = {}): Promise<AppUpdateSnapshot> {
-    if (this.checkInFlight) return this.checkInFlight;
+    const manual = Boolean(opts.manual);
+    if (this.checkInFlight) {
+      if (manual) {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          return this.emit({ status: 'offline', error: undefined });
+        }
+        if (!this.snapshot.updateAvailable) {
+          this.emit({ status: 'checking', error: undefined });
+        }
+        const snap = await this.checkInFlight;
+        if (snap.status === 'idle' && !snap.updateAvailable && !snap.updatedInOtherTab) {
+          return this.emit({ status: 'up_to_date', error: undefined });
+        }
+        return snap;
+      }
+      return this.checkInFlight;
+    }
 
     const run = async (): Promise<AppUpdateSnapshot> => {
-      const manual = Boolean(opts.manual);
       this.lastCheckAtMs = Date.now();
 
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -718,7 +739,14 @@ export class AppUpdaterController {
       }
     }
 
-    // Fallback for wedged SW / HTTP-cached sw.js (e.g. Safari) or non-SW environments
+    // Fallback for wedged SW / HTTP-cached sw.js (e.g. Safari) or non-SW environments.
+    // NEVER clear SW + precache while offline — that would destroy the working offline PWA!
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      this.applyingBySelf = false;
+      this.emit({ status: 'offline', error: undefined });
+      return;
+    }
+
     await this.forceRefreshAppShell();
   }
 
@@ -726,9 +754,15 @@ export class AppUpdaterController {
    * Safe escape hatch: unregisters ONLY this app's Service Worker and removes ONLY this app's
    * Workbox precache bucket, refreshes index.html in HTTP cache, and reloads.
    * NEVER touches IndexedDB (saved charts, cities), localStorage (settings), or sibling apps.
+   * Aborts cleanly when offline so the cached offline PWA is never bricked.
    */
-  async forceRefreshAppShell(): Promise<void> {
-    if (this.reloading) return;
+  async forceRefreshAppShell(): Promise<boolean> {
+    if (this.reloading) return false;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      this.applyingBySelf = false;
+      this.emit({ status: 'offline', error: undefined });
+      return false;
+    }
     this.applyingBySelf = true;
     this.emit({ status: 'applying', error: undefined });
 
@@ -760,6 +794,7 @@ export class AppUpdaterController {
     }
 
     this.reloadPageNow(true);
+    return true;
   }
 
   private reloadPageNow(broadcast = false): void {
