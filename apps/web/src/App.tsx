@@ -25,12 +25,14 @@ import {
   BookOpen,
   BookmarkPlus,
   Check,
+  Columns4,
   Database,
   Download,
   Eye,
   EyeOff,
   FileUp,
   Layers,
+  LayoutGrid,
   Link2,
   Moon,
   MoreHorizontal,
@@ -128,6 +130,10 @@ import { PwaInstallModal } from './components/PwaInstallModal.tsx';
 import { PwaUpdateBanner } from './components/PwaUpdateBanner.tsx';
 import { usePwaInstall } from './hooks/usePwaInstall.ts';
 import { useStorageHealth } from './hooks/useStorageHealth.ts';
+import {
+  resolveWorkspaceLayout,
+  type DesktopLayoutPreference,
+} from './services/layoutMode.ts';
 import { loadUiPrefs, saveUiPrefs, type Theme } from './services/uiPrefs.ts';
 
 type CenterTab = 'table' | 'yogas' | 'dasha' | 'panchanga' | 'notes';
@@ -275,15 +281,18 @@ export function App() {
   const [activeDrawer, setActiveDrawer] = useState<DrawerTab>(null);
   const [drawerPinned, setDrawerPinned] = useState(initialPrefs.drawerPinned);
   const [termHints, setTermHints] = useState(initialPrefs.termHints);
-  const [layers, setLayers] = useState<ChartLayers>(initialPrefs.layers);
-  const [isNarrowScreen, setIsNarrowScreen] = useState(
-    () => typeof window !== 'undefined' && window.innerWidth < 430,
+  const [desktopLayout, setDesktopLayout] = useState<DesktopLayoutPreference>(
+    initialPrefs.desktopLayout,
   );
-  const [isMobileViewport, setIsMobileViewport] = useState(
-    () => typeof window !== 'undefined' && window.innerWidth <= 820,
+  const [layers, setLayers] = useState<ChartLayers>(initialPrefs.layers);
+  const [viewport, setViewport] = useState<{ width: number; height: number }>(() =>
+    typeof window !== 'undefined'
+      ? { width: window.innerWidth, height: window.innerHeight }
+      : { width: 1440, height: 900 },
   );
   const [anonymize, setAnonymize] = useState(false);
   const [centerTab, setCenterTab] = useState<CenterTab>('table');
+  const [extraTab, setExtraTab] = useState<'panchanga' | 'yogas' | 'notes'>('panchanga');
   const [mobileSection, setMobileSection] = useState<MobileSection>('charts');
   const [selectedGraha, setSelectedGraha] = useState<CelestialBody | null>(null);
   const [pinnedYoga, setPinnedYoga] = useState<DetectedYoga | null>(null);
@@ -370,6 +379,19 @@ export function App() {
   const jhdInputRef = useRef<HTMLInputElement>(null);
   const jsonInputRef = useRef<HTMLInputElement>(null);
   const t = UI_TEXT[locale];
+  const layout = useMemo(
+    () =>
+      resolveWorkspaceLayout(
+        viewport.width,
+        viewport.height,
+        desktopLayout,
+        Boolean(activeDrawer && drawerPinned),
+      ),
+    [viewport.width, viewport.height, desktopLayout, activeDrawer, drawerPinned],
+  );
+  const isNarrowScreen = layout.isNarrowScreen;
+  const isMobileViewport = layout.isMobileViewport;
+  const effectiveDrawerPinned = Boolean(activeDrawer && drawerPinned && layout.canPinDrawer);
   const compactCharts = isNarrowScreen;
   const toggleLayer = (key: keyof ChartLayers) =>
     setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -437,8 +459,9 @@ export function App() {
       layers,
       drawerPinned,
       termHints,
+      desktopLayout,
     });
-  }, [theme, locale, terminology, chartStyle, retroStyle, layers, drawerPinned, termHints]);
+  }, [theme, locale, terminology, chartStyle, retroStyle, layers, drawerPinned, termHints, desktopLayout]);
 
   // Track background DE441 ephemeris upgrade (cold start fast Moshier -> silent 0.001" DE441)
   useEffect(() => {
@@ -477,21 +500,24 @@ export function App() {
 
   useEffect(() => {
     const onResize = () => {
-      setIsNarrowScreen(window.innerWidth < 430);
-      setIsMobileViewport(window.innerWidth <= 820);
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
     };
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+    };
   }, []);
 
   useEffect(() => {
-    if (!activeDrawer || drawerPinned) return;
+    if (!activeDrawer || effectiveDrawerPinned) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActiveDrawer(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [activeDrawer, drawerPinned]);
+  }, [activeDrawer, effectiveDrawerPinned]);
 
   useEffect(() => {
     try {
@@ -907,7 +933,7 @@ export function App() {
     const existingSaved = savedCharts.find((c) => c.id === entry.id);
     loadChartIntoEditor(existingSaved ?? famousChartToSavedRecord(entry, locale));
     switchMobileSection('charts');
-    if (!drawerPinned) setActiveDrawer(null);
+    if (!effectiveDrawerPinned) setActiveDrawer(null);
   };
 
   const handleNewChart = () => {
@@ -1353,6 +1379,421 @@ export function App() {
     );
   };
 
+  const renderGrahasTableContent = () => {
+    if (!res) return null;
+    return (
+      <>
+        <div className="table-wrap tabular">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th><Term id="concept.graha">{locale === 'ru' ? 'Граха' : 'Graha'}</Term></th>
+                <th><Term id="chart.D1">D-1</Term></th>
+                <th>{locale === 'ru' ? 'Градусы' : 'Deg'}</th>
+                <th><Term id="concept.bhava">{locale === 'ru' ? 'Дом' : 'H'}</Term></th>
+                <th><Term id="concept.bhava_chalit">{locale === 'ru' ? 'Чалит' : 'Ch'}</Term></th>
+                <th><Term id="chart.D9">D-9</Term></th>
+                <th><Term id="chart.D10">D-10</Term></th>
+                <th><Term id="concept.nakshatra">{t.nakshatra}</Term></th>
+                <th>{locale === 'ru' ? 'Статус' : 'Status'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ALL_GRAHAS.map((body) => {
+                const g = res.grahas[body];
+                const chalitH = res.chalit.grahaChalitHouse[body];
+                const shifted = chalitH !== g.wholeSignHouse;
+                return (
+                  <tr
+                    key={body}
+                    className={selectedGraha === body ? 'selected' : ''}
+                    onClick={() => setSelectedGraha(selectedGraha === body ? null : body)}
+                  >
+                    <td style={{ fontWeight: 600 }}>
+                      {formatGrahaName(body, locale, terminology)}
+                    </td>
+                    <td>{formatRashiName(g.signIndex, locale, terminology)}</td>
+                    <td>{formatDms(g.degreeInSign)}</td>
+                    <td>{g.wholeSignHouse}</td>
+                    <td>
+                      {chalitH}
+                      {shifted && (
+                        <span style={{ color: 'var(--warn-ink)', fontWeight: 700 }}>*</span>
+                      )}
+                    </td>
+                    <td>
+                      {formatRashiName(res.vargas.D9.grahas[body].signIndex, locale, terminology)}
+                    </td>
+                    <td>
+                      {formatRashiName(res.vargas.D10.grahas[body].signIndex, locale, terminology)}
+                    </td>
+                    <td>
+                      {g.nakshatra[locale]} ({g.pada})
+                    </td>
+                    <td>
+                      {g.dignity !== 'neutral' && (
+                        <span
+                          className={`badge ${
+                            g.dignity === 'debilitated' ? 'malefic' : 'benefic'
+                          }`}
+                        >
+                          {formatDignity(g.dignity, locale, terminology)}
+                        </span>
+                      )}
+                      {g.isVargottama && <span className="badge benefic">▫</span>}
+                      {g.isRetrograde && body !== 'Rahu' && body !== 'Ketu' && (
+                        <span className="badge">{formatRetroTableBadge(retroStyle)}</span>
+                      )}
+                      {g.isStationary && <span className="badge warn">S</span>}
+                      {g.isCombust && <span className="badge malefic">^</span>}
+                      {g.isGandanta && (
+                        <span className="badge malefic">{t.badgeGandantaShort}</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Collapsible Sripati Bhava Chalit Cusps Table */}
+        <div style={{ marginTop: 10 }}>
+          <button
+            type="button"
+            className="btn btn-wrap"
+            style={{ padding: '4px 9px', fontSize: 11.5 }}
+            onClick={() => setShowChalitCusps((v) => !v)}
+          >
+            {showChalitCusps
+              ? locale === 'ru'
+                ? '▾ Скрыть куспиды Шрипати (Мадхья / Сандхи)'
+                : '▾ Hide Sripati Cusps (Madhya / Sandhi)'
+              : locale === 'ru'
+                ? '▸ Куспиды Бхава-чалит (Шрипати)'
+                : '▸ Sripati Bhava Chalit Cusps'}
+          </button>
+          {showChalitCusps && (
+            <div className="table-wrap tabular" style={{ marginTop: 8 }}>
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>{locale === 'ru' ? 'Дом' : 'House'}</th>
+                    <th><Term id="concept.sandhi">{locale === 'ru' ? 'Начало (Сандхи)' : 'Start (Sandhi)'}</Term></th>
+                    <th><Term id="concept.madhya">{locale === 'ru' ? 'Середина (Мадхья)' : 'Midpoint (Madhya)'}</Term></th>
+                    <th><Term id="concept.sandhi">{locale === 'ru' ? 'Конец (Сандхи)' : 'End (Sandhi)'}</Term></th>
+                    <th>{locale === 'ru' ? 'Ширина' : 'Span'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {res.chalit.houses.map((h) => {
+                    const sStart = (Math.floor(h.sandhiStart / 30) % 12) as 0;
+                    const sEnd = (Math.floor(h.sandhiEnd / 30) % 12) as 0;
+                    return (
+                      <tr key={h.house} style={{ cursor: 'default' }}>
+                        <td>
+                          <strong>{h.house}</strong>
+                        </td>
+                        <td>
+                          {formatRashiName(sStart, locale, terminology)}{' '}
+                          {formatDms(h.sandhiStart % 30)}
+                        </td>
+                        <td>
+                          {formatRashiName(h.madhyaSign, locale, terminology)}{' '}
+                          {formatDms(h.bhavaMadhya % 30)}
+                        </td>
+                        <td>
+                          {formatRashiName(sEnd, locale, terminology)}{' '}
+                          {formatDms(h.sandhiEnd % 30)}
+                        </td>
+                        <td>{h.spanDeg.toFixed(1)}°</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </>
+    );
+  };
+
+  const renderDashaContent = () => {
+    if (!res) return null;
+    return (
+      <div className="dasha-tree-wrap">
+        <Suspense
+          fallback={
+            <p style={{ color: 'var(--muted)', fontSize: 13 }}>
+              {locale === 'ru' ? 'Загрузка Вимшоттари…' : 'Loading Vimshottari…'}
+            </p>
+          }
+        >
+          <DashaTree
+            vimshottari={res.vimshottari}
+            birthJdUt={res.jdUt}
+            moonLongitude={res.grahas.Moon.longitude}
+            nowJdUt={nowJd}
+            locale={locale}
+            terminology={terminology}
+          />
+        </Suspense>
+      </div>
+    );
+  };
+
+  const renderYogasContent = () => {
+    if (!yogaReport) return null;
+    return (
+      <YogasPanel
+        report={yogaReport}
+        locale={locale}
+        activeYogaId={pinnedYoga?.id ?? null}
+        lensFilter={yogaLensFilter}
+        onChangeLensFilter={setYogaLensFilter}
+        onHoverYoga={setHoveredYoga}
+        onPinYoga={(y) => {
+          setPinnedYoga(y);
+          if (y && !chartSlots.includes(y.lens)) {
+            setChartSlot(3, y.lens);
+          }
+        }}
+        onShowOnChart={handleShowYogaOnChart}
+        onOpenPedia={(id) => openPedia(id)}
+      />
+    );
+  };
+
+  const renderPanchangaContent = () => {
+    if (!res) return null;
+    return (
+      <div>
+        <div className="tabular" style={{ fontSize: 11.5, color: 'var(--muted)', marginBottom: 8 }}>
+          <Term id="concept.ayanamsha">{t.ayanamsha}</Term>: {formatDms(res.ayanamshaDeg)} (
+          {formatAyanamshaName(res.config.ayanamsha)})
+        </div>
+        <div className="panchanga-grid tabular">
+          <div className="panchanga-cell">
+            <div className="panchanga-k">
+              <Term id="panchanga.tithi">{t.tithi}</Term>
+            </div>
+            <div className="panchanga-v">{res.panchanga.tithi[locale]}</div>
+            <div className="panchanga-sub">
+              {(res.panchanga.tithi.remainingFraction * 100).toFixed(0)}%{' '}
+              {locale === 'ru' ? 'ост.' : 'left'}
+            </div>
+          </div>
+          <div className="panchanga-cell">
+            <div
+              className="panchanga-k"
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}
+            >
+              <Term id="panchanga.vara">{t.vara}</Term>
+              {res.panchanga.vara.isBeforeSunrise && (
+                <InfoPopover
+                  title={locale === 'ru' ? 'Рождение до восхода' : 'Pre-sunrise birth'}
+                  ariaLabel={t.preSunriseNote}
+                  triggerText={locale === 'ru' ? 'до восхода' : 'pre-sunrise'}
+                  triggerClassName="info-pill-btn warn"
+                  align="left"
+                  width={270}
+                >
+                  <p>{t.preSunriseNote}</p>
+                </InfoPopover>
+              )}
+            </div>
+            <div className="panchanga-v">
+              {formatVaraName(res.panchanga.vara, locale, terminology)}
+            </div>
+            <div className="panchanga-sub">
+              {formatVaraCounterpart(res.panchanga.vara, locale, terminology)} (
+              {formatGrahaName(res.panchanga.vara.lord, locale, terminology)})
+            </div>
+          </div>
+          <div className="panchanga-cell">
+            <div className="panchanga-k">
+              <Term id="concept.nakshatra">{t.nakshatra}</Term>
+            </div>
+            <div className="panchanga-v">
+              <Term id={`nakshatra.${res.panchanga.nakshatra.info.index}`}>
+                {res.panchanga.nakshatra.info[locale]}
+              </Term>{' '}
+              ({res.panchanga.nakshatra.pada})
+            </div>
+            <div className="panchanga-sub">
+              {formatGrahaName(res.panchanga.nakshatra.info.lord, locale, terminology)} ·{' '}
+              {(res.panchanga.nakshatra.remainingFraction * 100).toFixed(0)}%
+            </div>
+          </div>
+          <div className="panchanga-cell">
+            <div className="panchanga-k">
+              <Term id="panchanga.yoga">{t.yoga}</Term> /{' '}
+              <Term id="panchanga.karana">{t.karana}</Term>
+            </div>
+            <div className="panchanga-v">{res.panchanga.yoga[locale]}</div>
+            <div className="panchanga-sub">{res.panchanga.karana[locale]}</div>
+          </div>
+          <div className="panchanga-cell">
+            <div
+              className="panchanga-k"
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}
+            >
+              <span>{t.sunrise}</span>
+              {res.sunRiseSet.polarCondition !== 'normal' && (
+                <InfoPopover
+                  title={locale === 'ru' ? 'Полярные сутки' : 'Polar day/night'}
+                  ariaLabel={t.polarWarning}
+                  triggerText={locale === 'ru' ? 'полярн.' : 'polar'}
+                  triggerClassName="info-pill-btn warn"
+                  align="right"
+                  width={270}
+                >
+                  <p>{t.polarWarning}</p>
+                </InfoPopover>
+              )}
+            </div>
+            <div className="panchanga-v">
+              {sunriseStr} / {sunsetStr}
+            </div>
+            <div className="panchanga-sub">
+              {res.panchanga.isDayBirth
+                ? locale === 'ru'
+                  ? 'Дневное рождение'
+                  : 'Day birth'
+                : locale === 'ru'
+                  ? 'Ночное рождение'
+                  : 'Night birth'}
+            </div>
+          </div>
+        </div>
+        {res.planetaryWars.length > 0 && (
+          <div className="notice-warn" style={{ marginTop: 8, marginBottom: 0 }}>
+            <strong>
+              <Term id="status.graha_yuddha">
+                {locale === 'ru'
+                  ? 'Граха-юддха (планетная война)'
+                  : 'Graha Yuddha (Planetary War)'}
+              </Term>
+              :
+            </strong>{' '}
+            {res.planetaryWars
+              .map(
+                (w) =>
+                  `${formatGrahaName(w.winner, locale, terminology)} ${t.beats} ${formatGrahaName(w.loser, locale, terminology)} (Δ${w.separationDeg.toFixed(2)}°)`,
+              )
+              .join(' · ')}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const renderNotesContent = () => (
+    <div>
+      <textarea
+        className="textarea"
+        rows={8}
+        disabled={anonymize}
+        placeholder={
+          locale === 'ru'
+            ? 'Рабочие заметки по карте (хранятся только на вашем устройстве в IndexedDB)...'
+            : 'Consultation notes (stored locally in IndexedDB)...'
+        }
+        value={anonymize ? '••••••' : notes}
+        onChange={(e) => setNotes(e.target.value)}
+      />
+      <div style={{ marginTop: 8 }}>
+        <button type="button" className="btn btn-primary" onClick={() => void handleSaveChart()}>
+          <Save size={14} /> {t.saveChart}
+        </button>
+      </div>
+    </div>
+  );
+
+  const renderInspectorPanel = () => (
+    <div className="panel inspector-panel">
+      {res ? (
+        <GrahaInspector
+          chart={res}
+          selectedGraha={selectedGraha}
+          focusVarga={activeFourthVarga}
+          locale={locale}
+          terminology={terminology}
+          retroStyle={retroStyle}
+          onSelectGraha={setSelectedGraha}
+          onClose={() => setSelectedGraha(null)}
+          grahaYogas={selectedGrahaYogaChips}
+        />
+      ) : (
+        <p style={{ color: 'var(--muted)', fontSize: 13 }}>
+          {locale === 'ru' ? 'Загрузка эфемерид...' : 'Loading ephemeris...'}
+        </p>
+      )}
+    </div>
+  );
+
+  const renderPanchangaNotesPanel = () => (
+    <section className="panel extra-panel">
+      <div className="chart-toolbar" style={{ marginBottom: 8 }}>
+        <div className="chip-group compact-chips">
+          <button
+            type="button"
+            className={`chip ${extraTab === 'panchanga' ? 'active' : ''}`}
+            onClick={() => setExtraTab('panchanga')}
+          >
+            {t.panchangaTab}
+          </button>
+          <button
+            type="button"
+            className={`chip ${extraTab === 'yogas' ? 'active' : ''}`}
+            onClick={() => setExtraTab('yogas')}
+          >
+            ✦ {t.yogasTab}
+            {yogaReport ? ` (${yogaReport.all.length})` : ''}
+          </button>
+          <button
+            type="button"
+            className={`chip ${extraTab === 'notes' ? 'active' : ''}`}
+            onClick={() => setExtraTab('notes')}
+          >
+            {t.notesTab}
+            {!anonymize && notes.trim().length > 0 && (
+              <span className="chip-note-dot" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+        {extraTab === 'yogas' && pinnedYoga && (
+          <button
+            type="button"
+            className="btn"
+            style={{ padding: '2px 7px', fontSize: 11.2 }}
+            onClick={() => setPinnedYoga(null)}
+          >
+            {locale === 'ru' ? 'Сбросить' : 'Clear'}
+          </button>
+        )}
+      </div>
+      {extraTab === 'panchanga' && renderPanchangaContent()}
+      {extraTab === 'yogas' && renderYogasContent()}
+      {extraTab === 'notes' && renderNotesContent()}
+    </section>
+  );
+
+  const renderDedicatedDashaPanel = () => (
+    <section className="panel dasha-panel">
+      <div className="panel-title">
+        <span>
+          {t.dashaTab} {t.dashaLevels}
+        </span>
+      </div>
+      {renderDashaContent()}
+    </section>
+  );
+
+  const effectivePrimaryTab: Exclude<CenterTab, 'dasha'> =
+    centerTab === 'dasha' ? 'table' : centerTab;
+
   return (
     <TermContextProvider
       value={{
@@ -1630,10 +2071,13 @@ export function App() {
         </Suspense>
       )}
 
-      {/* MAIN WIDESCREEN WORKSPACE (pure 2x2 on desktop, 1-tap tabs on mobile) */}
+      {/* MAIN ADAPTIVE WORKSPACE (2x2 Studio, 3-col Ultrawide, 1x4 Panorama, Portrait Stack, Mobile) */}
       <div
-        className={`workspace no-print layout-2x2 ${
-          activeDrawer && drawerPinned ? 'drawer-pinned' : ''
+        data-layout-mode={layout.mode}
+        className={`workspace no-print ${
+          layout.effectivePanorama ? 'layout-panorama' : 'layout-2x2'
+        } ${layout.splitAnalytics ? 'analytics-split' : ''} ${
+          effectiveDrawerPinned ? 'drawer-pinned' : ''
         }`}
         onClick={() => {
           if (mobileMenuOpen) setMobileMenuOpen(false);
@@ -1737,6 +2181,32 @@ export function App() {
 
           <div className="rail-spacer" />
 
+          {layout.canToggleDesktopLayout && (
+            <button
+              type="button"
+              className={`rail-btn rail-layout-btn ${desktopLayout === 'panorama' ? 'active' : ''}`}
+              onClick={() =>
+                setDesktopLayout((m) => (m === 'studio' ? 'panorama' : 'studio'))
+              }
+              title={
+                desktopLayout === 'panorama' ? t.switchToStudioHint : t.switchToPanoramaHint
+              }
+              aria-label={
+                desktopLayout === 'panorama' ? t.switchToStudioHint : t.switchToPanoramaHint
+              }
+              aria-pressed={desktopLayout === 'panorama'}
+            >
+              {desktopLayout === 'panorama' ? (
+                <Columns4 size={16.5} />
+              ) : (
+                <LayoutGrid size={16.5} />
+              )}
+              <span>
+                {desktopLayout === 'panorama' ? t.railLayout1x4 : t.railLayout2x2}
+              </span>
+            </button>
+          )}
+
           <button
             type="button"
             className={`rail-btn ${pediaOpen ? 'active' : ''}`}
@@ -1770,7 +2240,7 @@ export function App() {
         </nav>
 
         {/* CLICK-AWAY BACKDROP FOR UNPINNED DESKTOP DRAWER */}
-        {activeDrawer && !drawerPinned && (
+        {activeDrawer && !effectiveDrawerPinned && (
           <div
             className="drawer-backdrop desktop-only"
             onClick={() => setActiveDrawer(null)}
@@ -1782,7 +2252,7 @@ export function App() {
         <aside
           className={`sidebar-col ${mobileSection !== 'db' ? 'mobile-hide' : ''} ${
             activeDrawer
-              ? drawerPinned
+              ? effectiveDrawerPinned
                 ? 'drawer-pinned-open'
                 : 'drawer-overlay-open'
               : 'desktop-closed'
@@ -1801,16 +2271,18 @@ export function App() {
                   >
                     + {t.newChart}
                   </button>
-                  <button
-                    type="button"
-                    className={`btn btn-icon desktop-only ${drawerPinned ? 'btn-active' : ''}`}
-                    style={{ padding: '3px 5px' }}
-                    onClick={() => setDrawerPinned((p) => !p)}
-                    title={drawerPinned ? t.unpinPanel : t.pinPanel}
-                    aria-label={drawerPinned ? t.unpinPanel : t.pinPanel}
-                  >
-                    {drawerPinned ? <PinOff size={13.5} /> : <Pin size={13.5} />}
-                  </button>
+                  {layout.canPinDrawer && (
+                    <button
+                      type="button"
+                      className={`btn btn-icon desktop-only ${drawerPinned ? 'btn-active' : ''}`}
+                      style={{ padding: '3px 5px' }}
+                      onClick={() => setDrawerPinned((p) => !p)}
+                      title={drawerPinned ? t.unpinPanel : t.pinPanel}
+                      aria-label={drawerPinned ? t.unpinPanel : t.pinPanel}
+                    >
+                      {drawerPinned ? <PinOff size={13.5} /> : <Pin size={13.5} />}
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="btn btn-icon desktop-only"
@@ -2152,16 +2624,18 @@ export function App() {
                     : `${t.libraryTab} (${FAMOUS_CHARTS.length})`}
                 </span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <button
-                    type="button"
-                    className={`btn btn-icon desktop-only ${drawerPinned ? 'btn-active' : ''}`}
-                    style={{ padding: '3px 5px' }}
-                    onClick={() => setDrawerPinned((p) => !p)}
-                    title={drawerPinned ? t.unpinPanel : t.pinPanel}
-                    aria-label={drawerPinned ? t.unpinPanel : t.pinPanel}
-                  >
-                    {drawerPinned ? <PinOff size={13.5} /> : <Pin size={13.5} />}
-                  </button>
+                  {layout.canPinDrawer && (
+                    <button
+                      type="button"
+                      className={`btn btn-icon desktop-only ${drawerPinned ? 'btn-active' : ''}`}
+                      style={{ padding: '3px 5px' }}
+                      onClick={() => setDrawerPinned((p) => !p)}
+                      title={drawerPinned ? t.unpinPanel : t.pinPanel}
+                      aria-label={drawerPinned ? t.unpinPanel : t.pinPanel}
+                    >
+                      {drawerPinned ? <PinOff size={13.5} /> : <Pin size={13.5} />}
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="btn btn-icon desktop-only"
@@ -2272,7 +2746,7 @@ export function App() {
                           onClick={() => {
                             loadChartIntoEditor(c);
                             switchMobileSection('charts');
-                            if (!drawerPinned) setActiveDrawer(null);
+                            if (!effectiveDrawerPinned) setActiveDrawer(null);
                           }}
                         >
                           <div style={{ minWidth: 0, flex: 1 }}>
@@ -2433,8 +2907,10 @@ export function App() {
           )}
         </aside>
 
-        {/* CENTER PURE CHARTS STAGE (0px vertical header chrome on desktop!) */}
-        <section className={`charts-stage ${mobileSection !== 'charts' ? 'mobile-hide' : ''}`}>
+        {/* CENTERED ADAPTIVE WORKSPACE CANVAS (keeps rail & drawer anchored cleanly at left edge) */}
+        <div className="workspace-canvas">
+          {/* CENTER PURE CHARTS STAGE (0px vertical header chrome on desktop!) */}
+          <section className={`charts-stage ${mobileSection !== 'charts' ? 'mobile-hide' : ''}`}>
           {/* Mobile-only compact chart title & sensitivity bar */}
           <div className="panel mobile-only-block" style={{ marginBottom: 8, padding: '8px 10px' }}>
             <div className="chart-toolbar" style={{ marginBottom: 0 }}>
@@ -2549,6 +3025,7 @@ export function App() {
                                 onOpenAll={() => {
                                   setYogaLensFilter(viewId);
                                   setCenterTab('yogas');
+                                  setExtraTab('yogas');
                                   if (isMobileViewport) switchMobileSection('table', 'yogas');
                                 }}
                               />
@@ -2603,526 +3080,345 @@ export function App() {
           </div>
         </section>
 
-        {/* RIGHT ANALYTICS PANE (Independently scrollable beside fixed 2x2 charts!) */}
+        {/* RIGHT / BOTTOM ANALYTICS PANE */}
         <div className="right-pane">
-          {/* QUIET FRAMELESS 1-LINE STATUS BAR (no duplicate card box or buttons!) */}
-          <div className="right-meta-strip desktop-only">
-            {!(activeDrawer === 'input' && drawerPinned) ? (
-              <button
-                type="button"
-                className="right-meta-title-btn"
-                onClick={() => setActiveDrawer('input')}
-                title={locale === 'ru' ? 'Открыть данные рождения' : 'Open birth data'}
+          <div className="right-pane-header">
+            {/* QUIET FRAMELESS 1-LINE STATUS BAR */}
+            <div className="right-meta-strip desktop-only">
+              {!(activeDrawer === 'input' && effectiveDrawerPinned) ? (
+                <button
+                  type="button"
+                  className="right-meta-title-btn"
+                  onClick={() => setActiveDrawer('input')}
+                  title={locale === 'ru' ? 'Открыть данные рождения' : 'Open birth data'}
+                >
+                  <strong>{displayChartTitle}</strong>
+                  <span className="tabular right-meta-date">
+                    {birthDate} {birthTime.slice(0, 5)}
+                    {displayPlace ? ` · ${displayPlace}` : ''}
+                  </span>
+                </button>
+              ) : (
+                <span className="right-meta-spacer" />
+              )}
+              <div style={{ flexShrink: 0 }}>{renderSensitivityBadge()}</div>
+            </div>
+
+            {!isMobileViewport && storageError && (
+              <div
+                className="notice-warn"
+                style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', margin: 0 }}
               >
-                <strong>{displayChartTitle}</strong>
-                <span className="tabular right-meta-date">
-                  {birthDate} {birthTime.slice(0, 5)}
-                  {displayPlace ? ` · ${displayPlace}` : ''}
-                </span>
-              </button>
-            ) : (
-              <span className="right-meta-spacer" />
+                {locale === 'ru'
+                  ? 'Локальная база браузера недоступна — сохранённые карты могут не сохраниться после закрытия вкладки.'
+                  : 'Local browser storage is unavailable — saved charts may not persist after closing this tab.'}
+              </div>
             )}
-            <div style={{ flexShrink: 0 }}>{renderSensitivityBadge()}</div>
+            {!isMobileViewport && storageHealth.showReminder && (
+              <StorageBackupBanner
+                reason={storageHealth.reminderReason}
+                ownCount={storageHealth.ownCount}
+                unbackedCount={storageHealth.unbackedCount}
+                canShowInstallGuide={pwaInstall.canShowInstallGuide}
+                locale={locale}
+                onDownloadBackup={() => void handleExportJson()}
+                onOpenInstall={handleOpenInstall}
+                onSnooze={storageHealth.snoozeReminder}
+              />
+            )}
+            {calcState.error && (
+              <div
+                className="notice-warn"
+                style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', margin: 0 }}
+              >
+                {calcState.error}
+              </div>
+            )}
+            {res?.ephemerisSource === 'moshier' &&
+              epheStatus.status !== 'loading' &&
+              epheStatus.status !== 'idle' && (
+                <div className="notice-warn" style={{ margin: 0 }}>
+                  {t.moshierWarning}
+                </div>
+              )}
+            {res?.chalit.hasDegenerateHouses && (
+              <div className="notice-warn" style={{ margin: 0 }}>
+                {t.degenerateChalitWarning}
+              </div>
+            )}
           </div>
 
-          {!isMobileViewport && storageError && (
-            <div
-              className="notice-warn"
-              style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', margin: 0 }}
-            >
-              {locale === 'ru'
-                ? 'Локальная база браузера недоступна — сохранённые карты могут не сохраниться после закрытия вкладки.'
-                : 'Local browser storage is unavailable — saved charts may not persist after closing this tab.'}
-            </div>
-          )}
-          {!isMobileViewport && storageHealth.showReminder && (
-            <StorageBackupBanner
-              reason={storageHealth.reminderReason}
-              ownCount={storageHealth.ownCount}
-              unbackedCount={storageHealth.unbackedCount}
-              canShowInstallGuide={pwaInstall.canShowInstallGuide}
-              locale={locale}
-              onDownloadBackup={() => void handleExportJson()}
-              onOpenInstall={handleOpenInstall}
-              onSnooze={storageHealth.snoozeReminder}
-            />
-          )}
-          {calcState.error && (
-            <div
-              className="notice-warn"
-              style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', margin: 0 }}
-            >
-              {calcState.error}
-            </div>
-          )}
-          {res?.ephemerisSource === 'moshier' &&
-            epheStatus.status !== 'loading' &&
-            epheStatus.status !== 'idle' && (
-              <div className="notice-warn" style={{ margin: 0 }}>
-                {t.moshierWarning}
-              </div>
-            )}
-          {res?.chalit.hasDegenerateHouses && (
-            <div className="notice-warn" style={{ margin: 0 }}>
-              {t.degenerateChalitWarning}
-            </div>
-          )}
-
-          {/* GRAHA INSPECTOR */}
-          <aside
-            className={`inspector-col ${
-              mobileSection === 'db' || selectedGraha !== null ? 'mobile-hide' : ''
-            }`}
-          >
-            <div className="panel inspector-panel">
-              {res ? (
-                <GrahaInspector
-                  chart={res}
-                  selectedGraha={selectedGraha}
-                  focusVarga={activeFourthVarga}
-                  locale={locale}
-                  terminology={terminology}
-                  retroStyle={retroStyle}
-                  onSelectGraha={setSelectedGraha}
-                  onClose={() => setSelectedGraha(null)}
-                  grahaYogas={selectedGrahaYogaChips}
-                />
-              ) : (
-                <p style={{ color: 'var(--muted)', fontSize: 13 }}>
-                  {locale === 'ru' ? 'Загрузка эфемерид...' : 'Loading ephemeris...'}
-                </p>
-              )}
-            </div>
-          </aside>
-
-          {/* TABBED DETAILS: GRAHAS / VIMSHOTTARI / PANCHANGA / NOTES */}
-          {res && (
-            <section
-              className={`panel tabs-panel ${
-                mobileSection !== 'table' && mobileSection !== 'dasha' ? 'mobile-hide' : ''
-              }`}
-            >
-              <div className="chart-toolbar" style={{ marginBottom: 8 }}>
-                <div className="chip-group compact-chips">
-                  <button
-                    type="button"
-                    className={`chip ${centerTab === 'table' ? 'active' : ''}`}
-                    onClick={() => {
-                      setCenterTab('table');
-                      setMobileSection('table');
-                    }}
-                  >
-                    {t.tableTab}
-                  </button>
-                  <button
-                    type="button"
-                    className={`chip ${centerTab === 'yogas' ? 'active' : ''}`}
-                    onClick={() => {
-                      setCenterTab('yogas');
-                      setMobileSection('table');
-                    }}
-                  >
-                    ✦ {t.yogasTab}
-                    {yogaReport ? ` (${yogaReport.all.length})` : ''}
-                  </button>
-                  <button
-                    type="button"
-                    className={`chip ${centerTab === 'dasha' ? 'active' : ''}`}
-                    onClick={() => {
-                      setCenterTab('dasha');
-                      setMobileSection('dasha');
-                    }}
-                  >
-                    {t.dashaTab} {t.dashaLevels}
-                  </button>
-                  <button
-                    type="button"
-                    className={`chip ${centerTab === 'panchanga' ? 'active' : ''}`}
-                    onClick={() => setCenterTab('panchanga')}
-                  >
-                    {t.panchangaTab}
-                  </button>
-                  <button
-                    type="button"
-                    className={`chip ${centerTab === 'notes' ? 'active' : ''}`}
-                    onClick={() => setCenterTab('notes')}
-                  >
-                    {t.notesTab}
-                    {!anonymize && notes.trim().length > 0 && (
-                      <span className="chip-note-dot" aria-hidden="true" />
-                    )}
-                  </button>
-                </div>
-                {(selectedGraha || pinnedYoga) && (
-                  <button
-                    type="button"
-                    className="btn"
-                    style={{ padding: '2px 7px', fontSize: 11.2 }}
-                    onClick={() => {
-                      setSelectedGraha(null);
-                      setPinnedYoga(null);
-                    }}
-                  >
-                    {locale === 'ru' ? 'Сбросить' : 'Clear'}
-                  </button>
-                )}
-              </div>
-
-              {centerTab === 'table' && (
-                <>
-                  <div className="table-wrap tabular">
-                    <table className="data-table">
-                      <thead>
-                        <tr>
-                          <th><Term id="concept.graha">{locale === 'ru' ? 'Граха' : 'Graha'}</Term></th>
-                          <th><Term id="chart.D1">D-1</Term></th>
-                          <th>{locale === 'ru' ? 'Градусы' : 'Deg'}</th>
-                          <th><Term id="concept.bhava">{locale === 'ru' ? 'Дом' : 'H'}</Term></th>
-                          <th><Term id="concept.bhava_chalit">{locale === 'ru' ? 'Чалит' : 'Ch'}</Term></th>
-                          <th><Term id="chart.D9">D-9</Term></th>
-                          <th><Term id="chart.D10">D-10</Term></th>
-                          <th><Term id="concept.nakshatra">{t.nakshatra}</Term></th>
-                          <th>{locale === 'ru' ? 'Статус' : 'Status'}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {ALL_GRAHAS.map((body) => {
-                          const g = res.grahas[body];
-                          const chalitH = res.chalit.grahaChalitHouse[body];
-                          const shifted = chalitH !== g.wholeSignHouse;
-                          return (
-                            <tr
-                              key={body}
-                              className={selectedGraha === body ? 'selected' : ''}
-                              onClick={() =>
-                                setSelectedGraha(selectedGraha === body ? null : body)
-                              }
-                            >
-                              <td style={{ fontWeight: 600 }}>
-                                {formatGrahaName(body, locale, terminology)}
-                              </td>
-                              <td>{formatRashiName(g.signIndex, locale, terminology)}</td>
-                              <td>{formatDms(g.degreeInSign)}</td>
-                              <td>{g.wholeSignHouse}</td>
-                              <td>
-                                {chalitH}
-                                {shifted && (
-                                  <span style={{ color: 'var(--warn-ink)', fontWeight: 700 }}>
-                                    *
-                                  </span>
-                                )}
-                              </td>
-                              <td>
-                                {formatRashiName(
-                                  res.vargas.D9.grahas[body].signIndex,
-                                  locale,
-                                  terminology,
-                                )}
-                              </td>
-                              <td>
-                                {formatRashiName(
-                                  res.vargas.D10.grahas[body].signIndex,
-                                  locale,
-                                  terminology,
-                                )}
-                              </td>
-                              <td>
-                                {g.nakshatra[locale]} ({g.pada})
-                              </td>
-                              <td>
-                                {g.dignity !== 'neutral' && (
-                                  <span
-                                    className={`badge ${
-                                      g.dignity === 'debilitated' ? 'malefic' : 'benefic'
-                                    }`}
-                                  >
-                                    {formatDignity(g.dignity, locale, terminology)}
-                                  </span>
-                                )}
-                                {g.isVargottama && <span className="badge benefic">▫</span>}
-                                {g.isRetrograde && body !== 'Rahu' && body !== 'Ketu' && (
-                                  <span className="badge">{formatRetroTableBadge(retroStyle)}</span>
-                                )}
-                                {g.isStationary && <span className="badge warn">S</span>}
-                                {g.isCombust && <span className="badge malefic">^</span>}
-                                {g.isGandanta && (
-                                  <span className="badge malefic">{t.badgeGandantaShort}</span>
-                                )}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  {/* Collapsible Sripati Bhava Chalit Cusps Table */}
-                  <div style={{ marginTop: 10 }}>
-                    <button
-                      type="button"
-                      className="btn btn-wrap"
-                      style={{ padding: '4px 9px', fontSize: 11.5 }}
-                      onClick={() => setShowChalitCusps((v) => !v)}
-                    >
-                      {showChalitCusps
-                        ? locale === 'ru'
-                          ? '▾ Скрыть куспиды Шрипати (Мадхья / Сандхи)'
-                          : '▾ Hide Sripati Cusps (Madhya / Sandhi)'
-                        : locale === 'ru'
-                          ? '▸ Куспиды Бхава-чалит (Шрипати)'
-                          : '▸ Sripati Bhava Chalit Cusps'}
-                    </button>
-                    {showChalitCusps && (
-                      <div className="table-wrap tabular" style={{ marginTop: 8 }}>
-                        <table className="data-table">
-                          <thead>
-                            <tr>
-                              <th>{locale === 'ru' ? 'Дом' : 'House'}</th>
-                              <th><Term id="concept.sandhi">{locale === 'ru' ? 'Начало (Сандхи)' : 'Start (Sandhi)'}</Term></th>
-                              <th><Term id="concept.madhya">{locale === 'ru' ? 'Середина (Мадхья)' : 'Midpoint (Madhya)'}</Term></th>
-                              <th><Term id="concept.sandhi">{locale === 'ru' ? 'Конец (Сандхи)' : 'End (Sandhi)'}</Term></th>
-                              <th>{locale === 'ru' ? 'Ширина' : 'Span'}</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {res.chalit.houses.map((h) => {
-                              const sStart = (Math.floor(h.sandhiStart / 30) % 12) as 0;
-                              const sEnd = (Math.floor(h.sandhiEnd / 30) % 12) as 0;
-                              return (
-                                <tr key={h.house} style={{ cursor: 'default' }}>
-                                  <td>
-                                    <strong>{h.house}</strong>
-                                  </td>
-                                  <td>
-                                    {formatRashiName(sStart, locale, terminology)}{' '}
-                                    {formatDms(h.sandhiStart % 30)}
-                                  </td>
-                                  <td>
-                                    {formatRashiName(h.madhyaSign, locale, terminology)}{' '}
-                                    {formatDms(h.bhavaMadhya % 30)}
-                                  </td>
-                                  <td>
-                                    {formatRashiName(sEnd, locale, terminology)}{' '}
-                                    {formatDms(h.sandhiEnd % 30)}
-                                  </td>
-                                  <td>{h.spanDeg.toFixed(1)}°</td>
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
-                  </div>
-                </>
-              )}
-
-              {centerTab === 'yogas' && yogaReport && (
-                <YogasPanel
-                  report={yogaReport}
-                  locale={locale}
-                  activeYogaId={pinnedYoga?.id ?? null}
-                  lensFilter={yogaLensFilter}
-                  onChangeLensFilter={setYogaLensFilter}
-                  onHoverYoga={setHoveredYoga}
-                  onPinYoga={(y) => {
-                    setPinnedYoga(y);
-                    if (y && !chartSlots.includes(y.lens)) {
-                      setChartSlot(3, y.lens);
-                    }
-                  }}
-                  onShowOnChart={handleShowYogaOnChart}
-                  onOpenPedia={(id) => openPedia(id)}
-                />
-              )}
-
-              {centerTab === 'dasha' && (
-                <Suspense
-                  fallback={
-                    <p style={{ color: 'var(--muted)', fontSize: 13 }}>
-                      {locale === 'ru' ? 'Загрузка Вимшоттари…' : 'Loading Vimshottari…'}
-                    </p>
-                  }
+          <div className="analytics-grid">
+            {!layout.splitAnalytics ? (
+              <>
+                {/* SINGLE-COLUMN ANALYTICS: Inspector on top + 5-tab panel below */}
+                <aside
+                  className={`inspector-col ${
+                    mobileSection === 'db' ||
+                    (selectedGraha !== null &&
+                      !(layout.isMobileLandscape && mobileSection === 'charts'))
+                      ? 'mobile-hide'
+                      : ''
+                  }`}
                 >
-                  <DashaTree
-                    vimshottari={res.vimshottari}
-                    birthJdUt={res.jdUt}
-                    moonLongitude={res.grahas.Moon.longitude}
-                    nowJdUt={nowJd}
-                    locale={locale}
-                    terminology={terminology}
-                  />
-                </Suspense>
-              )}
+                  {renderInspectorPanel()}
+                </aside>
 
-              {centerTab === 'panchanga' && (
-                <div>
-                  <div
-                    className="tabular"
-                    style={{ fontSize: 11.5, color: 'var(--muted)', marginBottom: 8 }}
+                {res && (
+                  <section
+                    className={`panel tabs-panel ${
+                      mobileSection !== 'table' && mobileSection !== 'dasha' ? 'mobile-hide' : ''
+                    }`}
                   >
-                    <Term id="concept.ayanamsha">{t.ayanamsha}</Term>: {formatDms(res.ayanamshaDeg)} (
-                    {formatAyanamshaName(res.config.ayanamsha)})
-                  </div>
-                  <div className="panchanga-grid tabular">
-                    <div className="panchanga-cell">
-                      <div className="panchanga-k"><Term id="panchanga.tithi">{t.tithi}</Term></div>
-                      <div className="panchanga-v">{res.panchanga.tithi[locale]}</div>
-                      <div className="panchanga-sub">
-                        {(res.panchanga.tithi.remainingFraction * 100).toFixed(0)}%{' '}
-                        {locale === 'ru' ? 'ост.' : 'left'}
+                    <div className="chart-toolbar" style={{ marginBottom: 8 }}>
+                      <div className="chip-group compact-chips">
+                        <button
+                          type="button"
+                          className={`chip ${centerTab === 'table' ? 'active' : ''}`}
+                          onClick={() => {
+                            setCenterTab('table');
+                            setMobileSection('table');
+                          }}
+                        >
+                          {t.tableTab}
+                        </button>
+                        <button
+                          type="button"
+                          className={`chip ${centerTab === 'yogas' ? 'active' : ''}`}
+                          onClick={() => {
+                            setCenterTab('yogas');
+                            setMobileSection('table');
+                          }}
+                        >
+                          ✦ {t.yogasTab}
+                          {yogaReport ? ` (${yogaReport.all.length})` : ''}
+                        </button>
+                        <button
+                          type="button"
+                          className={`chip ${centerTab === 'dasha' ? 'active' : ''}`}
+                          onClick={() => {
+                            setCenterTab('dasha');
+                            setMobileSection('dasha');
+                          }}
+                        >
+                          {t.dashaTab} {t.dashaLevels}
+                        </button>
+                        <button
+                          type="button"
+                          className={`chip ${centerTab === 'panchanga' ? 'active' : ''}`}
+                          onClick={() => setCenterTab('panchanga')}
+                        >
+                          {t.panchangaTab}
+                        </button>
+                        <button
+                          type="button"
+                          className={`chip ${centerTab === 'notes' ? 'active' : ''}`}
+                          onClick={() => setCenterTab('notes')}
+                        >
+                          {t.notesTab}
+                          {!anonymize && notes.trim().length > 0 && (
+                            <span className="chip-note-dot" aria-hidden="true" />
+                          )}
+                        </button>
                       </div>
+                      {(selectedGraha || pinnedYoga) && (
+                        <button
+                          type="button"
+                          className="btn"
+                          style={{ padding: '2px 7px', fontSize: 11.2 }}
+                          onClick={() => {
+                            setSelectedGraha(null);
+                            setPinnedYoga(null);
+                          }}
+                        >
+                          {locale === 'ru' ? 'Сбросить' : 'Clear'}
+                        </button>
+                      )}
                     </div>
-                    <div className="panchanga-cell">
-                      <div className="panchanga-k" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
-                        <Term id="panchanga.vara">{t.vara}</Term>
-                        {res.panchanga.vara.isBeforeSunrise && (
-                          <InfoPopover
-                            title={locale === 'ru' ? 'Рождение до восхода' : 'Pre-sunrise birth'}
-                            ariaLabel={t.preSunriseNote}
-                            triggerText={locale === 'ru' ? 'до восхода' : 'pre-sunrise'}
-                            triggerClassName="info-pill-btn warn"
-                            align="left"
-                            width={270}
-                          >
-                            <p>{t.preSunriseNote}</p>
-                          </InfoPopover>
-                        )}
-                      </div>
-                      <div className="panchanga-v">
-                        {formatVaraName(res.panchanga.vara, locale, terminology)}
-                      </div>
-                      <div className="panchanga-sub">
-                        {formatVaraCounterpart(res.panchanga.vara, locale, terminology)} (
-                        {formatGrahaName(res.panchanga.vara.lord, locale, terminology)})
-                      </div>
-                    </div>
-                    <div className="panchanga-cell">
-                      <div className="panchanga-k"><Term id="concept.nakshatra">{t.nakshatra}</Term></div>
-                      <div className="panchanga-v">
-                        <Term id={`nakshatra.${res.panchanga.nakshatra.info.index}`}>
-                          {res.panchanga.nakshatra.info[locale]}
-                        </Term>{' '}
-                        ({res.panchanga.nakshatra.pada})
-                      </div>
-                      <div className="panchanga-sub">
-                        {formatGrahaName(res.panchanga.nakshatra.info.lord, locale, terminology)} ·{' '}
-                        {(res.panchanga.nakshatra.remainingFraction * 100).toFixed(0)}%
-                      </div>
-                    </div>
-                    <div className="panchanga-cell">
-                      <div className="panchanga-k">
-                        <Term id="panchanga.yoga">{t.yoga}</Term> /{' '}
-                        <Term id="panchanga.karana">{t.karana}</Term>
-                      </div>
-                      <div className="panchanga-v">{res.panchanga.yoga[locale]}</div>
-                      <div className="panchanga-sub">{res.panchanga.karana[locale]}</div>
-                    </div>
-                    <div className="panchanga-cell">
-                      <div className="panchanga-k" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
-                        <span>{t.sunrise}</span>
-                        {res.sunRiseSet.polarCondition !== 'normal' && (
-                          <InfoPopover
-                            title={locale === 'ru' ? 'Полярные сутки' : 'Polar day/night'}
-                            ariaLabel={t.polarWarning}
-                            triggerText={locale === 'ru' ? 'полярн.' : 'polar'}
-                            triggerClassName="info-pill-btn warn"
-                            align="right"
-                            width={270}
-                          >
-                            <p>{t.polarWarning}</p>
-                          </InfoPopover>
-                        )}
-                      </div>
-                      <div className="panchanga-v">
-                        {sunriseStr} / {sunsetStr}
-                      </div>
-                      <div className="panchanga-sub">
-                        {res.panchanga.isDayBirth
-                          ? locale === 'ru'
-                            ? 'Дневное рождение'
-                            : 'Day birth'
-                          : locale === 'ru'
-                            ? 'Ночное рождение'
-                            : 'Night birth'}
-                      </div>
-                    </div>
-                  </div>
-                  {res.planetaryWars.length > 0 && (
-                    <div className="notice-warn" style={{ marginTop: 8, marginBottom: 0 }}>
-                      <strong>
-                        <Term id="status.graha_yuddha">
-                          {locale === 'ru'
-                            ? 'Граха-юддха (планетная война)'
-                            : 'Graha Yuddha (Planetary War)'}
-                        </Term>
-                        :
-                      </strong>{' '}
-                      {res.planetaryWars
-                        .map(
-                          (w) =>
-                            `${formatGrahaName(w.winner, locale, terminology)} ${t.beats} ${formatGrahaName(w.loser, locale, terminology)} (Δ${w.separationDeg.toFixed(2)}°)`,
-                        )
-                        .join(' · ')}
-                    </div>
-                  )}
-                </div>
-              )}
 
-              {centerTab === 'notes' && (
-                <div>
-                  <textarea
-                    className="textarea"
-                    rows={8}
-                    disabled={anonymize}
-                    placeholder={
-                      locale === 'ru'
-                        ? 'Рабочие заметки по карте (хранятся только на вашем устройстве в IndexedDB)...'
-                        : 'Consultation notes (stored locally in IndexedDB)...'
-                    }
-                    value={anonymize ? '••••••' : notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                  />
-                  <div style={{ marginTop: 8 }}>
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={() => void handleSaveChart()}
-                    >
-                      <Save size={14} /> {t.saveChart}
-                    </button>
+                    {centerTab === 'table' && renderGrahasTableContent()}
+                    {centerTab === 'yogas' && renderYogasContent()}
+                    {centerTab === 'dasha' && renderDashaContent()}
+                    {centerTab === 'panchanga' && renderPanchangaContent()}
+                    {centerTab === 'notes' && renderNotesContent()}
+                  </section>
+                )}
+              </>
+            ) : layout.mode === 'panorama-3col' ? (
+              <>
+                {/* PANORAMA 3-COLUMN BOTTOM DOCK: Primary Tabs | Dedicated Vimshottari | Dedicated Inspector */}
+                {res && (
+                  <div className="analytics-col analytics-col-primary">
+                    <section className="panel tabs-panel">
+                      <div className="chart-toolbar" style={{ marginBottom: 8 }}>
+                        <div className="chip-group compact-chips">
+                          <button
+                            type="button"
+                            className={`chip ${effectivePrimaryTab === 'table' ? 'active' : ''}`}
+                            onClick={() => setCenterTab('table')}
+                          >
+                            {t.tableTab}
+                          </button>
+                          <button
+                            type="button"
+                            className={`chip ${effectivePrimaryTab === 'yogas' ? 'active' : ''}`}
+                            onClick={() => setCenterTab('yogas')}
+                          >
+                            ✦ {t.yogasTab}
+                            {yogaReport ? ` (${yogaReport.all.length})` : ''}
+                          </button>
+                          <button
+                            type="button"
+                            className={`chip ${effectivePrimaryTab === 'panchanga' ? 'active' : ''}`}
+                            onClick={() => setCenterTab('panchanga')}
+                          >
+                            {t.panchangaTab}
+                          </button>
+                          <button
+                            type="button"
+                            className={`chip ${effectivePrimaryTab === 'notes' ? 'active' : ''}`}
+                            onClick={() => setCenterTab('notes')}
+                          >
+                            {t.notesTab}
+                            {!anonymize && notes.trim().length > 0 && (
+                              <span className="chip-note-dot" aria-hidden="true" />
+                            )}
+                          </button>
+                        </div>
+                        {(selectedGraha || pinnedYoga) && (
+                          <button
+                            type="button"
+                            className="btn"
+                            style={{ padding: '2px 7px', fontSize: 11.2 }}
+                            onClick={() => {
+                              setSelectedGraha(null);
+                              setPinnedYoga(null);
+                            }}
+                          >
+                            {locale === 'ru' ? 'Сбросить' : 'Clear'}
+                          </button>
+                        )}
+                      </div>
+                      {effectivePrimaryTab === 'table' && renderGrahasTableContent()}
+                      {effectivePrimaryTab === 'yogas' && renderYogasContent()}
+                      {effectivePrimaryTab === 'panchanga' && renderPanchangaContent()}
+                      {effectivePrimaryTab === 'notes' && renderNotesContent()}
+                    </section>
                   </div>
+                )}
+
+                {res && (
+                  <div className="analytics-col analytics-col-dasha">
+                    {renderDedicatedDashaPanel()}
+                  </div>
+                )}
+
+                <aside className="analytics-col analytics-col-inspector inspector-col">
+                  {renderInspectorPanel()}
+                </aside>
+              </>
+            ) : layout.mode === 'panorama-4col' ? (
+              <>
+                {/* PANORAMA 4-COLUMN BOTTOM DOCK: Grahas Table | Vimshottari | Inspector | Panchanga & Notes */}
+                {res && (
+                  <div className="analytics-col analytics-col-primary">
+                    <section className="panel tabs-panel">
+                      <div className="panel-title">
+                        <span>{t.tableTab}</span>
+                        {selectedGraha && (
+                          <button
+                            type="button"
+                            className="btn"
+                            style={{ padding: '2px 7px', fontSize: 11.2, textTransform: 'none', letterSpacing: 0 }}
+                            onClick={() => setSelectedGraha(null)}
+                          >
+                            {locale === 'ru' ? 'Сбросить' : 'Clear'}
+                          </button>
+                        )}
+                      </div>
+                      {renderGrahasTableContent()}
+                    </section>
+                  </div>
+                )}
+
+                {res && (
+                  <div className="analytics-col analytics-col-dasha">
+                    {renderDedicatedDashaPanel()}
+                  </div>
+                )}
+
+                <aside className="analytics-col analytics-col-inspector inspector-col">
+                  {renderInspectorPanel()}
+                </aside>
+
+                {res && (
+                  <div className="analytics-col analytics-col-extra">
+                    {renderPanchangaNotesPanel()}
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                {/* STUDIO 3-COLUMN & WIDE PORTRAIT SPLIT: Col 1 (Table + Panchanga/Notes) | Col 2 (Inspector + Vimshottari) */}
+                {res && (
+                  <div className="analytics-col analytics-col-primary">
+                    <section className="panel tabs-panel">
+                      <div className="panel-title">
+                        <span>{t.tableTab}</span>
+                        {selectedGraha && (
+                          <button
+                            type="button"
+                            className="btn"
+                            style={{ padding: '2px 7px', fontSize: 11.2, textTransform: 'none', letterSpacing: 0 }}
+                            onClick={() => setSelectedGraha(null)}
+                          >
+                            {locale === 'ru' ? 'Сбросить' : 'Clear'}
+                          </button>
+                        )}
+                      </div>
+                      {renderGrahasTableContent()}
+                    </section>
+                    {renderPanchangaNotesPanel()}
+                  </div>
+                )}
+
+                <div className="analytics-col analytics-col-secondary">
+                  <aside className="inspector-col">{renderInspectorPanel()}</aside>
+                  {res && renderDedicatedDashaPanel()}
                 </div>
-              )}
-            </section>
-          )}
+              </>
+            )}
+          </div>
+        </div>
         </div>
       </div>
 
       {/* MOBILE BOTTOM SHEET FOR SELECTED GRAHA INSPECTOR */}
-      {res && selectedGraha && (
-        <div
-          className="mobile-sheet-backdrop no-print"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setSelectedGraha(null)}
-        >
-          <div className="mobile-sheet" onClick={(e) => e.stopPropagation()}>
-            <GrahaInspector
-              chart={res}
-              selectedGraha={selectedGraha}
-              focusVarga={activeFourthVarga}
-              locale={locale}
-              terminology={terminology}
-              retroStyle={retroStyle}
-              onSelectGraha={setSelectedGraha}
-              onClose={() => setSelectedGraha(null)}
-              grahaYogas={selectedGrahaYogaChips}
-            />
+      {res &&
+        selectedGraha &&
+        isMobileViewport &&
+        !(layout.isMobileLandscape && mobileSection === 'charts') && (
+          <div
+            className="mobile-sheet-backdrop no-print"
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setSelectedGraha(null)}
+          >
+            <div className="mobile-sheet" onClick={(e) => e.stopPropagation()}>
+              <GrahaInspector
+                chart={res}
+                selectedGraha={selectedGraha}
+                focusVarga={activeFourthVarga}
+                locale={locale}
+                terminology={terminology}
+                retroStyle={retroStyle}
+                onSelectGraha={setSelectedGraha}
+                onClose={() => setSelectedGraha(null)}
+                grahaYogas={selectedGrahaYogaChips}
+              />
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
       {/* MODALS (code-split: loaded on demand, never blocking initial PWA startup) */}
       {res && aiModalOpen && (
@@ -3170,6 +3466,8 @@ export function App() {
             onChangeTerminology={setTerminology}
             termHints={termHints}
             onChangeTermHints={setTermHints}
+            desktopLayout={desktopLayout}
+            onChangeDesktopLayout={setDesktopLayout}
             storageSection={
               storageHealth.status ? (
                 <StorageStatusCard

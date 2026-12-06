@@ -1,5 +1,6 @@
 import type { Locale, RetrogradeStyle, TerminologyStyle } from '../i18n/terms.ts';
 import type { ChartLayers, ChartStyle } from '../components/VedicChartSvg.tsx';
+import type { DesktopLayoutPreference } from './layoutMode.ts';
 
 export type Theme = 'paper' | 'graphite';
 
@@ -12,6 +13,7 @@ export interface UiPrefs {
   layers: ChartLayers;
   drawerPinned: boolean;
   termHints: boolean;
+  desktopLayout: DesktopLayoutPreference;
 }
 
 const UI_PREFS_KEY = 'jyotish_ui_prefs_v1';
@@ -32,6 +34,7 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
   },
   drawerPinned: false,
   termHints: true,
+  desktopLayout: 'studio',
 };
 
 function getSafeStorage(): Storage | null {
@@ -86,8 +89,20 @@ export function loadUiPrefs(): UiPrefs {
     };
     const drawerPinned = typeof obj?.drawerPinned === 'boolean' ? obj.drawerPinned : false;
     const termHints = typeof obj?.termHints === 'boolean' ? obj.termHints : true;
+    const desktopLayout: DesktopLayoutPreference =
+      obj?.desktopLayout === 'panorama' ? 'panorama' : 'studio';
 
-    return { theme, locale, terminology, chartStyle, retroStyle, layers, drawerPinned, termHints };
+    return {
+      theme,
+      locale,
+      terminology,
+      chartStyle,
+      retroStyle,
+      layers,
+      drawerPinned,
+      termHints,
+      desktopLayout,
+    };
   } catch {
     return DEFAULT_UI_PREFS;
   }

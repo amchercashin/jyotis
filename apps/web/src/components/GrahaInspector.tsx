@@ -96,74 +96,80 @@ export function GrahaInspector({
           </Term>
         </div>
         <div className="inspector-kv tabular">
-          <span style={{ color: 'var(--muted)' }}>
-            <Term id="concept.yogakaraka">{t.badgeYogakaraka}</Term>
-          </span>
-          <strong>
-            {chart.functionalNature.yogakarakas.length > 0
-              ? chart.functionalNature.yogakarakas.map((g, idx) => (
-                  <span key={g}>
-                    {idx > 0 ? ', ' : ''}
-                    {onSelectGraha ? (
-                      <button
-                        type="button"
-                        className="inspector-jump-link"
-                        onClick={() => onSelectGraha(g)}
-                      >
-                        {formatGrahaName(g, locale, terminology)}
-                      </button>
-                    ) : (
-                      formatGrahaName(g, locale, terminology)
-                    )}
-                  </span>
-                ))
-              : ru
-                ? 'Нет'
-                : 'None'}
-          </strong>
-          <span style={{ color: 'var(--muted)' }}>
-            <Term id="concept.maraka">{ru ? 'Мараки (2, 7)' : 'Marakas (2, 7)'}</Term>
-          </span>
-          <span>
-            {chart.functionalNature.marakas.map((g, idx) => (
-              <span key={g}>
-                {idx > 0 ? ', ' : ''}
-                {onSelectGraha ? (
-                  <button
-                    type="button"
-                    className="inspector-jump-link"
-                    onClick={() => onSelectGraha(g)}
-                  >
-                    {formatGrahaName(g, locale, terminology)}
-                  </button>
-                ) : (
-                  formatGrahaName(g, locale, terminology)
-                )}
-              </span>
-            ))}
-          </span>
-          <span style={{ color: 'var(--muted)' }}>
-            <Term id="concept.badhakesha">
-              {ru
-                ? `Бадхакеша (${chart.functionalNature.badhakaHouse}-й дом)`
-                : `Badhakesha (House ${chart.functionalNature.badhakaHouse})`}
-            </Term>
-          </span>
-          <span>
-            {onSelectGraha ? (
-              <button
-                type="button"
-                className="inspector-jump-link"
-                onClick={() => onSelectGraha(chart.functionalNature.badhakesha)}
-              >
-                {formatGrahaName(chart.functionalNature.badhakesha, locale, terminology)}
-              </button>
-            ) : (
-              formatGrahaName(chart.functionalNature.badhakesha, locale, terminology)
-            )}
-          </span>
+          <div className="inspector-kv-row">
+            <span style={{ color: 'var(--muted)' }}>
+              <Term id="concept.yogakaraka">{t.badgeYogakaraka}</Term>
+            </span>
+            <strong>
+              {chart.functionalNature.yogakarakas.length > 0
+                ? chart.functionalNature.yogakarakas.map((g, idx) => (
+                    <span key={g}>
+                      {idx > 0 ? ', ' : ''}
+                      {onSelectGraha ? (
+                        <button
+                          type="button"
+                          className="inspector-jump-link"
+                          onClick={() => onSelectGraha(g)}
+                        >
+                          {formatGrahaName(g, locale, terminology)}
+                        </button>
+                      ) : (
+                        formatGrahaName(g, locale, terminology)
+                      )}
+                    </span>
+                  ))
+                : ru
+                  ? 'Нет'
+                  : 'None'}
+            </strong>
+          </div>
+          <div className="inspector-kv-row">
+            <span style={{ color: 'var(--muted)' }}>
+              <Term id="concept.maraka">{ru ? 'Мараки (2, 7)' : 'Marakas (2, 7)'}</Term>
+            </span>
+            <span>
+              {chart.functionalNature.marakas.map((g, idx) => (
+                <span key={g}>
+                  {idx > 0 ? ', ' : ''}
+                  {onSelectGraha ? (
+                    <button
+                      type="button"
+                      className="inspector-jump-link"
+                      onClick={() => onSelectGraha(g)}
+                    >
+                      {formatGrahaName(g, locale, terminology)}
+                    </button>
+                  ) : (
+                    formatGrahaName(g, locale, terminology)
+                  )}
+                </span>
+              ))}
+            </span>
+          </div>
+          <div className="inspector-kv-row">
+            <span style={{ color: 'var(--muted)' }}>
+              <Term id="concept.badhakesha">
+                {ru
+                  ? `Бадхакеша (${chart.functionalNature.badhakaHouse}-й дом)`
+                  : `Badhakesha (House ${chart.functionalNature.badhakaHouse})`}
+              </Term>
+            </span>
+            <span>
+              {onSelectGraha ? (
+                <button
+                  type="button"
+                  className="inspector-jump-link"
+                  onClick={() => onSelectGraha(chart.functionalNature.badhakesha)}
+                >
+                  {formatGrahaName(chart.functionalNature.badhakesha, locale, terminology)}
+                </button>
+              ) : (
+                formatGrahaName(chart.functionalNature.badhakesha, locale, terminology)
+              )}
+            </span>
+          </div>
           {chart.panchanga.gulika && (
-            <>
+            <div className="inspector-kv-row">
               <span style={{ color: 'var(--muted)' }}>
                 <Term id="concept.gulika">{ru ? 'Гулика (Gk)' : 'Gulika (Gk)'}</Term>
               </span>
@@ -171,10 +177,10 @@ export function GrahaInspector({
                 {formatRashiName(chart.panchanga.gulika.signIndex, locale, terminology)}{' '}
                 {formatDms(chart.panchanga.gulika.degreeInSign)}
               </span>
-            </>
+            </div>
           )}
           {chart.panchanga.mandi && (
-            <>
+            <div className="inspector-kv-row">
               <span style={{ color: 'var(--muted)' }}>
                 <Term id="concept.mandi">{ru ? 'Манди (Md)' : 'Mandi (Md)'}</Term>
               </span>
@@ -182,7 +188,7 @@ export function GrahaInspector({
                 {formatRashiName(chart.panchanga.mandi.signIndex, locale, terminology)}{' '}
                 {formatDms(chart.panchanga.mandi.degreeInSign)}
               </span>
-            </>
+            </div>
           )}
         </div>
 
@@ -500,79 +506,87 @@ export function GrahaInspector({
       </div>
 
       <div className="inspector-kv" style={{ borderBottom: 'none', paddingBottom: 0 }}>
-        <span style={{ color: 'var(--muted)' }}>
-          <Term id="concept.rashi">{ru ? 'Знак D-1' : 'D-1 Sign'}</Term>
-        </span>
-        <span className="inspector-val-stack">
-          <strong>
-            {signName} {formatDms(g.degreeInSign)}
-          </strong>
-          <span className="inspector-ref-sub">
-            {formatRashiReferenceSub(g.signIndex, locale, terminology)}
+        <div className="inspector-kv-row">
+          <span style={{ color: 'var(--muted)' }}>
+            <Term id="concept.rashi">{ru ? 'Знак D-1' : 'D-1 Sign'}</Term>
           </span>
-        </span>
-
-        <span style={{ color: 'var(--muted)' }}>
-          <Term id="concept.bhava_chalit">{ru ? 'Дом Раши / Чалит' : 'Rashi / Chalit'}</Term>
-        </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, justifyContent: 'flex-end' }}>
-          <span>
-            {g.wholeSignHouse} / {chalitHouse}
+          <span className="inspector-val-stack">
+            <strong>
+              {signName} {formatDms(g.degreeInSign)}
+            </strong>
+            <span className="inspector-ref-sub">
+              {formatRashiReferenceSub(g.signIndex, locale, terminology)}
+            </span>
           </span>
-          {chalitHouse !== g.wholeSignHouse && (
-            <Term
-              id="status.chalit_shift"
-              variant="badge"
-              tone="warn"
-              showBadgeIcon
-              contextNote={
-                ru
-                  ? `В Раши (D-1) — ${g.wholeSignHouse}-й дом, по куспидам Шрипати (Чалит) — ${chalitHouse}-й дом.`
-                  : `House ${g.wholeSignHouse} in Rashi (D-1), shifting to House ${chalitHouse} in Sripati Bhava Chalit.`
-              }
-            >
-              *
-            </Term>
-          )}
-        </span>
+        </div>
 
-        <span style={{ color: 'var(--muted)' }}>
-          <Term id="concept.dispositor">{ru ? 'Диспозитор' : 'Dispositor'}</Term>
-        </span>
-        <span>
-          <Term
-            id="concept.dispositor"
-            align="right"
-            contextNote={dispositorContext}
-            {...(onSelectGraha && dispositor !== selectedGraha
-              ? {
-                  action: {
-                    label: ru ? `Досье: ${dispositorName}` : `Inspect ${dispositorName}`,
-                    onClick: () => onSelectGraha(dispositor),
-                  },
+        <div className="inspector-kv-row">
+          <span style={{ color: 'var(--muted)' }}>
+            <Term id="concept.bhava_chalit">{ru ? 'Дом Раши / Чалит' : 'Rashi / Chalit'}</Term>
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, justifyContent: 'flex-end' }}>
+            <span>
+              {g.wholeSignHouse} / {chalitHouse}
+            </span>
+            {chalitHouse !== g.wholeSignHouse && (
+              <Term
+                id="status.chalit_shift"
+                variant="badge"
+                tone="warn"
+                showBadgeIcon
+                contextNote={
+                  ru
+                    ? `В Раши (D-1) — ${g.wholeSignHouse}-й дом, по куспидам Шрипати (Чалит) — ${chalitHouse}-й дом.`
+                    : `House ${g.wholeSignHouse} in Rashi (D-1), shifting to House ${chalitHouse} in Sripati Bhava Chalit.`
                 }
-              : {})}
-          >
-            {dispositorName}
-          </Term>
-        </span>
+              >
+                *
+              </Term>
+            )}
+          </span>
+        </div>
 
-        <span style={{ color: 'var(--muted)' }}>
-          <Term id="concept.dignity">{ru ? 'Достоинство' : 'Dignity'}</Term>
-        </span>
-        <span className="inspector-val-stack">
+        <div className="inspector-kv-row">
+          <span style={{ color: 'var(--muted)' }}>
+            <Term id="concept.dispositor">{ru ? 'Диспозитор' : 'Dispositor'}</Term>
+          </span>
           <span>
-            <Term id={`dignity.${g.dignity}`} align="right" contextNote={dignityContext}>
-              {formatDignity(g.dignity, locale, terminology)}
+            <Term
+              id="concept.dispositor"
+              align="right"
+              contextNote={dispositorContext}
+              {...(onSelectGraha && dispositor !== selectedGraha
+                ? {
+                    action: {
+                      label: ru ? `Досье: ${dispositorName}` : `Inspect ${dispositorName}`,
+                      onClick: () => onSelectGraha(dispositor),
+                    },
+                  }
+                : {})}
+            >
+              {dispositorName}
             </Term>
           </span>
-          <span className="inspector-ref-sub">
-            {formatDignityReferenceSub(g.dignity, locale, terminology)}
+        </div>
+
+        <div className="inspector-kv-row">
+          <span style={{ color: 'var(--muted)' }}>
+            <Term id="concept.dignity">{ru ? 'Достоинство' : 'Dignity'}</Term>
           </span>
-        </span>
+          <span className="inspector-val-stack">
+            <span>
+              <Term id={`dignity.${g.dignity}`} align="right" contextNote={dignityContext}>
+                {formatDignity(g.dignity, locale, terminology)}
+              </Term>
+            </span>
+            <span className="inspector-ref-sub">
+              {formatDignityReferenceSub(g.dignity, locale, terminology)}
+            </span>
+          </span>
+        </div>
 
         {relationToDispositor && (
-          <>
+          <div className="inspector-kv-row">
             <span style={{ color: 'var(--muted)' }}>
               <Term id="concept.panchadha_maitri">
                 {ru ? 'Панчадха к диспозитору' : 'Panchadha to Lord'}
@@ -592,68 +606,74 @@ export function GrahaInspector({
                 {formatPanchadhaReferenceSub(relationToDispositor, locale, terminology)}
               </span>
             </span>
-          </>
+          </div>
         )}
 
-        <span style={{ color: 'var(--muted)' }}>
-          <Term id="concept.nakshatra">{t.nakshatra}</Term>
-        </span>
-        <span className="inspector-val-stack">
-          <span>
-            <Term id={`nakshatra.${g.nakshatra.index}`} align="right">
-              {g.nakshatra[locale]}
-            </Term>{' '}
-            (
-            <Term id="concept.pada" align="right">
-              {t.padaShort}
-              {g.pada}
-            </Term>
-            )
+        <div className="inspector-kv-row">
+          <span style={{ color: 'var(--muted)' }}>
+            <Term id="concept.nakshatra">{t.nakshatra}</Term>
           </span>
-          <span className="inspector-ref-sub">{nakRefSub}</span>
-        </span>
+          <span className="inspector-val-stack">
+            <span>
+              <Term id={`nakshatra.${g.nakshatra.index}`} align="right">
+                {g.nakshatra[locale]}
+              </Term>{' '}
+              (
+              <Term id="concept.pada" align="right">
+                {t.padaShort}
+                {g.pada}
+              </Term>
+              )
+            </span>
+            <span className="inspector-ref-sub">{nakRefSub}</span>
+          </span>
+        </div>
 
-        <span style={{ color: 'var(--muted)' }}>
-          <Term id="concept.nakshatra_lord">
-            {ru ? 'Управитель накшатры' : 'Nakshatra Lord'}
-          </Term>
-        </span>
-        <span>
-          <Term
-            id="concept.nakshatra_lord"
-            align="right"
-            contextNote={nakLordContext}
-            {...(onSelectGraha && g.nakshatra.lord !== selectedGraha
-              ? {
-                  action: {
-                    label: ru ? `Досье: ${nakLordName}` : `Inspect ${nakLordName}`,
-                    onClick: () => onSelectGraha(g.nakshatra.lord),
-                  },
-                }
-              : {})}
-          >
-            {nakLordName}
-          </Term>
-        </span>
+        <div className="inspector-kv-row">
+          <span style={{ color: 'var(--muted)' }}>
+            <Term id="concept.nakshatra_lord">
+              {ru ? 'Управитель накшатры' : 'Nakshatra Lord'}
+            </Term>
+          </span>
+          <span>
+            <Term
+              id="concept.nakshatra_lord"
+              align="right"
+              contextNote={nakLordContext}
+              {...(onSelectGraha && g.nakshatra.lord !== selectedGraha
+                ? {
+                    action: {
+                      label: ru ? `Досье: ${nakLordName}` : `Inspect ${nakLordName}`,
+                      onClick: () => onSelectGraha(g.nakshatra.lord),
+                    },
+                  }
+                : {})}
+            >
+              {nakLordName}
+            </Term>
+          </span>
+        </div>
 
         {ruledHouses.length > 0 && (
-          <>
+          <div className="inspector-kv-row">
             <span style={{ color: 'var(--muted)' }}>
               <Term id="concept.house_lordship">
                 {ru ? 'Управляет домами' : 'Rules Houses'}
               </Term>
             </span>
             <span>{ruledHouses.join(', ')}</span>
-          </>
+          </div>
         )}
 
-        <span style={{ color: 'var(--muted)' }}>
-          <Term id="concept.graha_speed">{ru ? 'Скорость' : 'Speed'}</Term>
-        </span>
-        <span>
-          {g.speedLon.toFixed(3)}
-          {t.degPerDay}
-        </span>
+        <div className="inspector-kv-row">
+          <span style={{ color: 'var(--muted)' }}>
+            <Term id="concept.graha_speed">{ru ? 'Скорость' : 'Speed'}</Term>
+          </span>
+          <span>
+            {g.speedLon.toFixed(3)}
+            {t.degPerDay}
+          </span>
+        </div>
       </div>
 
       {/* Connected Yogas & Sambandha for this planet (wired in Stage 2) */}

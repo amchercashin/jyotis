@@ -18,6 +18,7 @@ import { Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
 import { UI_TEXT, type Locale, type RetrogradeStyle, type TerminologyStyle } from '../i18n/terms.ts';
 import { Term } from './Term.tsx';
 import type { ChartLayers, ChartStyle } from './VedicChartSvg.tsx';
+import type { DesktopLayoutPreference } from '../services/layoutMode.ts';
 
 interface CalcSettingsModalProps {
   open: boolean;
@@ -40,6 +41,8 @@ interface CalcSettingsModalProps {
   onChangeTerminology: (term: TerminologyStyle) => void;
   termHints: boolean;
   onChangeTermHints: (enabled: boolean) => void;
+  desktopLayout: DesktopLayoutPreference;
+  onChangeDesktopLayout: (layout: DesktopLayoutPreference) => void;
   storageSection?: ReactNode;
 }
 
@@ -64,6 +67,8 @@ export function CalcSettingsModal({
   onChangeTerminology,
   termHints,
   onChangeTermHints,
+  desktopLayout,
+  onChangeDesktopLayout,
   storageSection,
 }: CalcSettingsModalProps) {
   const t = UI_TEXT[locale];
@@ -248,6 +253,28 @@ export function CalcSettingsModal({
                   onClick={() => onChangeRetroStyle('rx')}
                 >
                   Sa&#8201;℞
+                </button>
+              </div>
+            </div>
+
+            <div className="settings-inline-item desktop-only">
+              <span className="settings-inline-label">{t.desktopLayoutLabel}</span>
+              <div className="chip-group compact-chips">
+                <button
+                  type="button"
+                  className={`chip ${desktopLayout === 'studio' ? 'active' : ''}`}
+                  title={t.switchToStudioHint}
+                  onClick={() => onChangeDesktopLayout('studio')}
+                >
+                  {t.layoutStudioLabel}
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${desktopLayout === 'panorama' ? 'active' : ''}`}
+                  title={t.switchToPanoramaHint}
+                  onClick={() => onChangeDesktopLayout('panorama')}
+                >
+                  {t.layoutPanoramaLabel}
                 </button>
               </div>
             </div>
