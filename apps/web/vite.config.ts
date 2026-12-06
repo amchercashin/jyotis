@@ -55,10 +55,11 @@ export default defineConfig({
     react(),
     staticDataAssetsPlugin(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       // Registered manually right after first chart paints so SW install never competes with cold boot!
       injectRegister: false,
       manifest: {
+        id: BASE_PATH,
         name: 'Jyotish Workbench — Ведическая астрология',
         short_name: 'Jyotish',
         lang: 'ru',
@@ -97,8 +98,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        skipWaiting: true,
-        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // Keep SW precache lean: core app shell, wasm, and tiny 41KB tzdb.
         // Heavy DE441 .se1 (2.03 MB) and cities.json.gz (1.1 MB) use CacheFirst runtime caches

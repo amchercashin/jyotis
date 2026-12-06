@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import {
   PRESET_CLASSIC_RU,
   PRESET_JHORA_SJC,
@@ -35,6 +35,7 @@ interface CalcSettingsModalProps {
   onChangeLocale: (loc: Locale) => void;
   terminology: TerminologyStyle;
   onChangeTerminology: (term: TerminologyStyle) => void;
+  storageSection?: ReactNode;
 }
 
 export function CalcSettingsModal({
@@ -54,6 +55,7 @@ export function CalcSettingsModal({
   onChangeLocale,
   terminology,
   onChangeTerminology,
+  storageSection,
 }: CalcSettingsModalProps) {
   const t = UI_TEXT[locale];
   const ru = locale === 'ru';
@@ -485,6 +487,15 @@ export function CalcSettingsModal({
               </select>
             </label>
           </div>
+
+          {storageSection && (
+            <div className="settings-storage-section">
+              <div className="settings-storage-heading">
+                {ru ? 'Локальное хранение карт и бэкап' : 'Local Chart Storage & Backup'}
+              </div>
+              {storageSection}
+            </div>
+          )}
         </div>
 
         <div className="modal-foot">

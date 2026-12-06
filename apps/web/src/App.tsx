@@ -36,6 +36,7 @@ import {
   Printer,
   Save,
   SlidersHorizontal,
+  Smartphone,
   Sparkles,
   Sun,
   Table2,
@@ -93,8 +94,14 @@ const PrintSheet = lazy(loadPrintSheet);
 import { GrahaInspector } from './components/GrahaInspector.tsx';
 import { InfoPopover } from './components/InfoPopover.tsx';
 import { SensitivityPopover } from './components/SensitivityPopover.tsx';
+import { StorageStatusCard } from './components/StorageStatusCard.tsx';
+import { StorageBackupBanner } from './components/StorageBackupBanner.tsx';
+import { PwaInstallModal } from './components/PwaInstallModal.tsx';
+import { PwaUpdateBanner } from './components/PwaUpdateBanner.tsx';
+import { usePwaInstall } from './hooks/usePwaInstall.ts';
+import { useStorageHealth } from './hooks/useStorageHealth.ts';
+import { loadUiPrefs, saveUiPrefs, type Theme } from './services/uiPrefs.ts';
 
-type Theme = 'paper' | 'graphite';
 type CenterTab = 'table' | 'dasha' | 'panchanga' | 'notes';
 type MobileSection = 'charts' | 'table' | 'dasha' | 'db';
 type DrawerTab = 'input' | 'db' | null;
@@ -210,8 +217,11 @@ function downloadTextFile(filename: string, content: string, mime = 'text/plain;
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+  // Delay revoking so Safari / iOS standalone PWA finishes reading the Blob before release
+  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
 export function App() {
@@ -220,39 +230,18 @@ export function App() {
   void entitlements;
 
   // UI preferences (hydrated from localStorage to match inline boot screen without FOUC)
-  const [theme, setTheme] = useState<Theme>(() => {
-    try {
-      const saved = window.localStorage.getItem('jyotish_theme');
-      if (saved === 'paper' || saved === 'graphite') return saved;
-    } catch {
-      // ignore storage errors
-    }
-    return 'paper';
-  });
-  const [locale, setLocale] = useState<Locale>(() => {
-    try {
-      const saved = window.localStorage.getItem('jyotish_locale');
-      if (saved === 'ru' || saved === 'en') return saved;
-    } catch {
-      // ignore storage errors
-    }
-    return 'ru';
-  });
-  const [terminology, setTerminology] = useState<TerminologyStyle>('localized');
-  const [chartStyle, setChartStyle] = useState<ChartStyle>('north');
+  const [initialPrefs] = useState(loadUiPrefs);
+  const [theme, setTheme] = useState<Theme>(initialPrefs.theme);
+  const [locale, setLocale] = useState<Locale>(initialPrefs.locale);
+  const [terminology, setTerminology] = useState<TerminologyStyle>(initialPrefs.terminology);
+  const [chartStyle, setChartStyle] = useState<ChartStyle>(initialPrefs.chartStyle);
   const [chartSlots, setChartSlots] = useState<ChartSlotsTuple>(() =>
     typeof window !== 'undefined' ? loadSavedChartSlots() : DEFAULT_CHART_SLOTS,
   );
   const [mobileSlotIdx, setMobileSlotIdx] = useState<0 | 1 | 2 | 3>(0);
   const [activeDrawer, setActiveDrawer] = useState<DrawerTab>(null);
-  const [drawerPinned, setDrawerPinned] = useState(false);
-  const [layers, setLayers] = useState<ChartLayers>({
-    degrees: true,
-    statuses: true,
-    upagrahas: false,
-    chalitShift: true,
-    moonHouses: false,
-  });
+  const [drawerPinned, setDrawerPinned] = useState(initialPrefs.drawerPinned);
+  const [layers, setLayers] = useState<ChartLayers>(initialPrefs.layers);
   const [isNarrowScreen, setIsNarrowScreen] = useState(
     () => typeof window !== 'undefined' && window.innerWidth < 430,
   );
@@ -269,6 +258,7 @@ export function App() {
   // Modals & menus
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Toast with optional Undo
@@ -277,6 +267,7 @@ export function App() {
 
   // Saved charts database state
   const [savedCharts, setSavedCharts] = useState<SavedChartRecord[]>([]);
+  const [storageError, setStorageError] = useState<string | null>(null);
   const [dbFilter, setDbFilter] = useState('');
 
   // Active editable chart form state
@@ -353,13 +344,33 @@ export function App() {
     }, opts?.ms ?? 3500);
   };
 
+  // PWA install prompt & storage protection / backup health
+  const onPwaInstalledRef = useRef<() => void>(() => {});
+  const pwaInstall = usePwaInstall(() => onPwaInstalledRef.current());
+  const storageHealth = useStorageHealth({
+    savedCharts,
+    platform: pwaInstall.platform,
+    standalone: pwaInstall.standalone,
+    storageError,
+    locale,
+  });
+
+  onPwaInstalledRef.current = () => {
+    void storageHealth.requestStorageProtection().then((next) => {
+      showToast(
+        next === 'protected'
+          ? locale === 'ru'
+            ? 'Приложение установлено, защита хранилища включена'
+            : 'App installed and persistent storage enabled'
+          : locale === 'ru'
+            ? 'Приложение установлено'
+            : 'App installed',
+      );
+    });
+  };
+
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    try {
-      window.localStorage.setItem('jyotish_theme', theme);
-    } catch {
-      // ignore
-    }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
       meta.setAttribute('content', theme === 'graphite' ? '#121417' : '#FAF8F4');
@@ -367,12 +378,15 @@ export function App() {
   }, [theme]);
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem('jyotish_locale', locale);
-    } catch {
-      // ignore
-    }
-  }, [locale]);
+    saveUiPrefs({
+      theme,
+      locale,
+      terminology,
+      chartStyle,
+      layers,
+      drawerPinned,
+    });
+  }, [theme, locale, terminology, chartStyle, layers, drawerPinned]);
 
   // Track background DE441 ephemeris upgrade (cold start fast Moshier -> silent 0.001" DE441)
   useEffect(() => {
@@ -449,35 +463,41 @@ export function App() {
 
   // Seed IndexedDB + check URL hash share (city indexing deferred until after first chart paints!)
   useEffect(() => {
-    chartRepository.list().then((list) => {
-      setSavedCharts(list);
-      const shared = decodeChartFromHash(window.location.hash);
-      if (shared) {
-        const { date, time } = splitIsoLocal(shared.dt);
-        setActiveId(createChartId());
-        setChartName(shared.n);
-        setBirthDate(date);
-        setBirthTime(time);
-        setCalendar('auto');
-        setLocationName(shared.loc);
-        setCountryCode(undefined);
-        setRegionCode(shared.rc);
-        setElevationMeters(undefined);
-        setLatitude(shared.lat);
-        setLongitude(shared.lon);
-        setIanaTimezone(shared.ia);
-        setUtcOffsetMinutes(shared.tz);
-        setIsManualOffset(true);
-        setCalcConfig({ ...(PRESET_MAP[shared.p] ?? PRESET_CLASSIC_RU) });
-        setTagsInput('');
-        setNotes('');
-        return;
-      }
-      const first = list[0];
-      if (first) {
-        loadChartIntoEditor(first);
-      }
-    });
+    chartRepository
+      .list()
+      .then((list) => {
+        setStorageError(null);
+        setSavedCharts(list);
+        const shared = decodeChartFromHash(window.location.hash);
+        if (shared) {
+          const { date, time } = splitIsoLocal(shared.dt);
+          setActiveId(createChartId());
+          setChartName(shared.n);
+          setBirthDate(date);
+          setBirthTime(time);
+          setCalendar('auto');
+          setLocationName(shared.loc);
+          setCountryCode(undefined);
+          setRegionCode(shared.rc);
+          setElevationMeters(undefined);
+          setLatitude(shared.lat);
+          setLongitude(shared.lon);
+          setIanaTimezone(shared.ia);
+          setUtcOffsetMinutes(shared.tz);
+          setIsManualOffset(true);
+          setCalcConfig({ ...(PRESET_MAP[shared.p] ?? PRESET_CLASSIC_RU) });
+          setTagsInput('');
+          setNotes('');
+          return;
+        }
+        const first = list[0];
+        if (first) {
+          loadChartIntoEditor(first);
+        }
+      })
+      .catch((err) => {
+        setStorageError(err instanceof Error ? err.message : String(err));
+      });
   }, []);
 
   // Run low-priority background tasks (SW registration, PrintSheet preload, 42k cities indexing)
@@ -793,14 +813,26 @@ export function App() {
   };
 
   const handleSaveChart = async () => {
-    const saved = await chartRepository.save(buildCurrentRecord());
-    const list = await chartRepository.list();
-    setSavedCharts(list);
-    showToast(
-      locale === 'ru'
-        ? `Карта «${saved.name}» сохранена локально`
-        : `Saved "${saved.name}" locally`,
-    );
+    try {
+      const saved = await chartRepository.save(buildCurrentRecord());
+      const list = await chartRepository.list();
+      setStorageError(null);
+      setSavedCharts(list);
+      showToast(
+        locale === 'ru'
+          ? `Карта «${saved.name}» сохранена локально`
+          : `Saved "${saved.name}" locally`,
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setStorageError(msg);
+      showToast(
+        locale === 'ru'
+          ? `Не удалось сохранить карту: ${msg}`
+          : `Failed to save chart: ${msg}`,
+        { ms: 5000 },
+      );
+    }
   };
 
   const handleNewChart = () => {
@@ -816,25 +848,36 @@ export function App() {
   };
 
   const handleDeleteChart = async (rec: SavedChartRecord) => {
-    await chartRepository.softDelete(rec.id);
-    const list = await chartRepository.list();
-    setSavedCharts(list);
-    if (rec.id === activeId && list[0]) {
-      loadChartIntoEditor(list[0]);
+    try {
+      await chartRepository.softDelete(rec.id);
+      const list = await chartRepository.list();
+      setStorageError(null);
+      setSavedCharts(list);
+      if (rec.id === activeId && list[0]) {
+        loadChartIntoEditor(list[0]);
+      }
+      showToast(`${t.deletedToast}: «${rec.name}»`, {
+        undoLabel: t.undo,
+        ms: 5200,
+        onUndo: () => {
+          void (async () => {
+            try {
+              await chartRepository.restore(rec);
+              const refreshed = await chartRepository.list();
+              setSavedCharts(refreshed);
+              loadChartIntoEditor(rec);
+              showToast(t.restoredToast);
+            } catch (undoErr) {
+              showToast(undoErr instanceof Error ? undoErr.message : String(undoErr));
+            }
+          })();
+        },
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setStorageError(msg);
+      showToast(msg, { ms: 5000 });
     }
-    showToast(`${t.deletedToast}: «${rec.name}»`, {
-      undoLabel: t.undo,
-      ms: 5200,
-      onUndo: () => {
-        void (async () => {
-          await chartRepository.restore(rec);
-          const refreshed = await chartRepository.list();
-          setSavedCharts(refreshed);
-          loadChartIntoEditor(rec);
-          showToast(t.restoredToast);
-        })();
-      },
-    });
   };
 
   const handleImportJhd = async (file: File) => {
@@ -890,19 +933,104 @@ export function App() {
   };
 
   const handleExportJson = async () => {
-    const json = await chartRepository.exportJson();
-    downloadTextFile(`jyotish-backup-${getLocalTodayDateStr()}.json`, json, 'application/json');
+    try {
+      const json = await chartRepository.exportJson();
+      downloadTextFile(
+        `jyotish-backup-${getLocalTodayDateStr()}.json`,
+        json,
+        'application/json;charset=utf-8',
+      );
+      storageHealth.recordBackupExport();
+      showToast(
+        locale === 'ru'
+          ? 'JSON-бэкап карт сохранён'
+          : 'JSON chart backup downloaded',
+      );
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'JSON export error', { ms: 5000 });
+    }
   };
 
   const handleImportJson = async (file: File) => {
     try {
-      const count = await chartRepository.importJson(await file.text());
+      const hadOwnBefore = storageHealth.ownCount > 0;
+      const result = await chartRepository.importJson(await file.text());
       const list = await chartRepository.list();
+      setStorageError(null);
       setSavedCharts(list);
-      showToast(locale === 'ru' ? `Импортировано карт: ${count}` : `Imported ${count} charts`);
+      storageHealth.recordBackupImport(hadOwnBefore);
+
+      // Если активная карта была обновлена импортом, обновим редактор; если база была без своих карт — откроем первую импортированную.
+      const updatedActive = result.records.find((r) => r.id === activeId);
+      if (updatedActive) {
+        loadChartIntoEditor(updatedActive);
+      } else if (!hadOwnBefore && result.records[0]) {
+        loadChartIntoEditor(result.records[0]);
+      }
+
+      const details =
+        locale === 'ru'
+          ? [
+              result.added > 0 ? `новых: ${result.added}` : '',
+              result.updated > 0 ? `обновлено: ${result.updated}` : '',
+              result.skipped > 0 ? `пропущено: ${result.skipped}` : '',
+            ]
+              .filter(Boolean)
+              .join(', ')
+          : [
+              result.added > 0 ? `${result.added} added` : '',
+              result.updated > 0 ? `${result.updated} updated` : '',
+              result.skipped > 0 ? `${result.skipped} skipped` : '',
+            ]
+              .filter(Boolean)
+              .join(', ');
+
+      showToast(
+        locale === 'ru'
+          ? `Импортировано карт: ${result.imported}${details ? ` (${details})` : ''}`
+          : `Imported ${result.imported} chart(s)${details ? ` (${details})` : ''}`,
+        { ms: 4500 },
+      );
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'JSON import error');
+      showToast(err instanceof Error ? err.message : 'JSON import error', { ms: 5000 });
     }
+  };
+
+  const handleRequestStorageProtection = async () => {
+    const next = await storageHealth.requestStorageProtection();
+    if (next === 'protected') {
+      showToast(
+        locale === 'ru'
+          ? 'Защита от автоочистки включена'
+          : 'Persistent storage enabled',
+      );
+    } else if (!pwaInstall.standalone) {
+      showToast(
+        locale === 'ru'
+          ? 'Браузер не включил защиту. Установка как приложения (PWA) или закладка помогает — держите JSON-бэкап.'
+          : 'Browser did not grant persistence. Installing as a PWA or bookmarking helps — keep a JSON backup.',
+        { ms: 5200 },
+      );
+    } else {
+      showToast(
+        locale === 'ru'
+          ? 'Браузер не подтвердил защиту — держите свежий JSON-бэкап.'
+          : 'Browser did not confirm persistence — keep a fresh JSON backup.',
+        { ms: 4800 },
+      );
+    }
+  };
+
+  const handleOpenInstall = () => {
+    if (pwaInstall.canNativeInstall && pwaInstall.platform !== 'ios') {
+      void pwaInstall.promptNativeInstall().then((outcome) => {
+        if (outcome === null) {
+          setInstallModalOpen(true);
+        }
+      });
+      return;
+    }
+    setInstallModalOpen(true);
   };
 
   const handleShareLink = async () => {
@@ -1088,7 +1216,7 @@ export function App() {
       <input
         ref={jsonInputRef}
         type="file"
-        accept=".json"
+        accept=".json,application/json"
         style={{ display: 'none' }}
         onChange={(e) => {
           const f = e.target.files?.[0];
@@ -1224,6 +1352,29 @@ export function App() {
                   <span>{t.shareLink}</span>
                 </button>
 
+                {pwaInstall.canShowInstallGuide && (
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ width: '100%', justifyContent: 'flex-start' }}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleOpenInstall();
+                    }}
+                  >
+                    <Smartphone size={14} />
+                    <span>
+                      {pwaInstall.platform === 'ios'
+                        ? locale === 'ru'
+                          ? 'На экран «Домой»'
+                          : 'Add to Home Screen'
+                        : locale === 'ru'
+                          ? 'Установить приложение'
+                          : 'Install App'}
+                    </span>
+                  </button>
+                )}
+
                 <button
                   type="button"
                   className="btn"
@@ -1298,7 +1449,9 @@ export function App() {
 
           <button
             type="button"
-            className={`rail-btn ${activeDrawer === 'db' ? 'active' : ''}`}
+            className={`rail-btn ${activeDrawer === 'db' ? 'active' : ''} ${
+              storageHealth.showReminder || storageError ? 'has-dot' : ''
+            }`}
             onClick={() => setActiveDrawer((d) => (d === 'db' ? null : 'db'))}
             aria-label={t.chartsDb}
             aria-pressed={activeDrawer === 'db'}
@@ -1814,18 +1967,41 @@ export function App() {
                   onClick={() => void handleExportJson()}
                   title={t.exportJson}
                 >
-                  ↓ JSON
+                  ↓ {locale === 'ru' ? 'Бэкап' : 'Backup'}
                 </button>
                 <button
                   type="button"
                   className="btn"
                   style={{ padding: '3px 7px', fontSize: 11.2 }}
                   onClick={() => jsonInputRef.current?.click()}
-                  title={t.importJson}
+                  title={
+                    locale === 'ru'
+                      ? 'Импорт JSON-бэкапа (добавляет новые и обновляет совпадающие карты)'
+                      : 'Import JSON backup (adds new and updates matching charts)'
+                  }
                 >
-                  ↑ JSON
+                  ↑ {locale === 'ru' ? 'Восст.' : 'Restore'}
                 </button>
               </div>
+
+              {storageHealth.status && (
+                <StorageStatusCard
+                  variant="compact"
+                  status={storageHealth.status}
+                  standalone={pwaInstall.standalone}
+                  canNativeInstall={pwaInstall.canNativeInstall}
+                  canShowInstallGuide={pwaInstall.canShowInstallGuide}
+                  totalChartsCount={savedCharts.length}
+                  ownChartsCount={storageHealth.ownCount}
+                  unbackedCount={storageHealth.unbackedCount}
+                  lastBackupAt={storageHealth.lastBackupAt}
+                  locale={locale}
+                  onRequestProtection={() => void handleRequestStorageProtection()}
+                  onOpenInstall={handleOpenInstall}
+                  onExportBackup={() => void handleExportJson()}
+                  onImportBackup={() => jsonInputRef.current?.click()}
+                />
+              )}
 
               <input
                 className="input"
@@ -1898,6 +2074,32 @@ export function App() {
               {renderSensitivityBadge()}
             </div>
           </div>
+
+          {isMobileViewport && storageError && (
+            <div
+              className="notice-warn"
+              style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', margin: '0 0 8px' }}
+            >
+              {locale === 'ru'
+                ? 'Локальная база браузера недоступна — сохранённые карты могут не сохраниться после закрытия вкладки.'
+                : 'Local browser storage is unavailable — saved charts may not persist after closing this tab.'}
+            </div>
+          )}
+
+          {isMobileViewport && storageHealth.showReminder && (
+            <div style={{ marginBottom: 8 }}>
+              <StorageBackupBanner
+                reason={storageHealth.reminderReason}
+                ownCount={storageHealth.ownCount}
+                unbackedCount={storageHealth.unbackedCount}
+                canShowInstallGuide={pwaInstall.canShowInstallGuide}
+                locale={locale}
+                onDownloadBackup={() => void handleExportJson()}
+                onOpenInstall={handleOpenInstall}
+                onSnooze={storageHealth.snoozeReminder}
+              />
+            </div>
+          )}
 
           <div className="panel charts-panel">
             {res && (
@@ -2005,6 +2207,28 @@ export function App() {
             <div style={{ flexShrink: 0 }}>{renderSensitivityBadge()}</div>
           </div>
 
+          {!isMobileViewport && storageError && (
+            <div
+              className="notice-warn"
+              style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', margin: 0 }}
+            >
+              {locale === 'ru'
+                ? 'Локальная база браузера недоступна — сохранённые карты могут не сохраниться после закрытия вкладки.'
+                : 'Local browser storage is unavailable — saved charts may not persist after closing this tab.'}
+            </div>
+          )}
+          {!isMobileViewport && storageHealth.showReminder && (
+            <StorageBackupBanner
+              reason={storageHealth.reminderReason}
+              ownCount={storageHealth.ownCount}
+              unbackedCount={storageHealth.unbackedCount}
+              canShowInstallGuide={pwaInstall.canShowInstallGuide}
+              locale={locale}
+              onDownloadBackup={() => void handleExportJson()}
+              onOpenInstall={handleOpenInstall}
+              onSnooze={storageHealth.snoozeReminder}
+            />
+          )}
           {calcState.error && (
             <div
               className="notice-warn"
@@ -2470,9 +2694,46 @@ export function App() {
             onChangeLocale={setLocale}
             terminology={terminology}
             onChangeTerminology={setTerminology}
+            storageSection={
+              storageHealth.status ? (
+                <StorageStatusCard
+                  variant="full"
+                  status={storageHealth.status}
+                  standalone={pwaInstall.standalone}
+                  canNativeInstall={pwaInstall.canNativeInstall}
+                  canShowInstallGuide={pwaInstall.canShowInstallGuide}
+                  totalChartsCount={savedCharts.length}
+                  ownChartsCount={storageHealth.ownCount}
+                  unbackedCount={storageHealth.unbackedCount}
+                  lastBackupAt={storageHealth.lastBackupAt}
+                  locale={locale}
+                  onRequestProtection={() => void handleRequestStorageProtection()}
+                  onOpenInstall={() => {
+                    setSettingsModalOpen(false);
+                    handleOpenInstall();
+                  }}
+                  onExportBackup={() => void handleExportJson()}
+                  onImportBackup={() => jsonInputRef.current?.click()}
+                />
+              ) : undefined
+            }
           />
         </Suspense>
       )}
+
+      <PwaInstallModal
+        open={installModalOpen}
+        onClose={() => setInstallModalOpen(false)}
+        platform={pwaInstall.platform}
+        macSafari={pwaInstall.macSafari}
+        canNativeInstall={pwaInstall.canNativeInstall}
+        ownChartsCount={storageHealth.ownCount}
+        locale={locale}
+        onNativeInstall={() => void pwaInstall.promptNativeInstall()}
+        onExportBackup={() => void handleExportJson()}
+      />
+
+      <PwaUpdateBanner locale={locale} />
 
       {/* MOBILE BOTTOM NAVIGATION */}
       <nav className="mobile-nav no-print" aria-label="Mobile navigation">
@@ -2502,7 +2763,9 @@ export function App() {
         </button>
         <button
           type="button"
-          className={`mobile-nav-btn ${mobileSection === 'db' ? 'active' : ''}`}
+          className={`mobile-nav-btn ${mobileSection === 'db' ? 'active' : ''} ${
+            storageHealth.showReminder || storageError ? 'has-dot' : ''
+          }`}
           onClick={() => switchMobileSection('db')}
         >
           <Database size={18} />

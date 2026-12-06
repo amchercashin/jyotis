@@ -42,7 +42,7 @@ class JyotishDatabase extends Dexie {
 
 export const db = new JyotishDatabase();
 
-const DEMO_CHARTS: readonly SavedChartRecord[] = [
+export const DEMO_CHARTS: readonly SavedChartRecord[] = [
   {
     id: 'demo-moscow-1986',
     schemaVersion: STORAGE_SCHEMA_VERSION,
@@ -83,11 +83,44 @@ const DEMO_CHARTS: readonly SavedChartRecord[] = [
   },
 ];
 
+const DEMO_CHARTS_BY_ID = new Map<string, SavedChartRecord>(
+  DEMO_CHARTS.map((c) => [c.id, c]),
+);
+
+/**
+ * Возвращает true только для исходной нетронутой демо-карты.
+ * Если пользователь отредактировал демо-карту и сохранил под себя, она считается его картой.
+ */
+export function isUntouchedDemoChart(record: SavedChartRecord): boolean {
+  const demo = DEMO_CHARTS_BY_ID.get(record.id);
+  if (!demo) return false;
+  return (
+    record.name === demo.name &&
+    record.localDateTime === demo.localDateTime &&
+    record.locationName === demo.locationName &&
+    record.notes === demo.notes &&
+    record.updatedAt === demo.updatedAt
+  );
+}
+
 export function createChartId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
   }
   return `chart-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export interface ImportJsonResult {
+  imported: number;
+  added: number;
+  updated: number;
+  skipped: number;
+  records: SavedChartRecord[];
+}
+
+export interface ParsedChartsBackup {
+  valid: SavedChartRecord[];
+  skipped: number;
 }
 
 /**
@@ -100,13 +133,13 @@ export interface ChartRepository {
   softDelete(id: string): Promise<void>;
   restore(record: SavedChartRecord): Promise<void>;
   exportJson(): Promise<string>;
-  importJson(rawJson: string): Promise<number>;
+  importJson(rawJson: string): Promise<ImportJsonResult>;
 }
 
 const ISO_DT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/;
 
 function isValidSavedChartRecord(c: unknown): c is SavedChartRecord {
-  if (!c || typeof c !== 'object') return false;
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return false;
   const r = c as Partial<SavedChartRecord>;
   return (
     typeof r.id === 'string' && r.id.length > 0 &&
@@ -115,11 +148,69 @@ function isValidSavedChartRecord(c: unknown): c is SavedChartRecord {
     typeof r.utcOffsetMinutes === 'number' && Number.isFinite(r.utcOffsetMinutes) &&
     r.utcOffsetMinutes >= -840 && r.utcOffsetMinutes <= 840 &&
     r.coordinates !== undefined &&
+    r.coordinates !== null &&
+    typeof r.coordinates === 'object' &&
     typeof r.coordinates.latitude === 'number' && Number.isFinite(r.coordinates.latitude) &&
     r.coordinates.latitude >= -90 && r.coordinates.latitude <= 90 &&
     typeof r.coordinates.longitude === 'number' && Number.isFinite(r.coordinates.longitude) &&
     r.coordinates.longitude >= -180 && r.coordinates.longitude <= 180
   );
+}
+
+/**
+ * Чистый парсер и валидатор JSON-бэкапа карт (тестируется без IndexedDB).
+ */
+export function parseChartsBackupJson(rawJson: string): ParsedChartsBackup {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(rawJson);
+  } catch {
+    throw new Error('Некорректный JSON-файл бэкапа');
+  }
+
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('Некорректный JSON-бэкап: ожидается объект с массивом charts');
+  }
+
+  const parsed = raw as { schemaVersion?: unknown; charts?: unknown };
+  if (!Array.isArray(parsed.charts)) {
+    throw new Error('Некорректный JSON-бэкап: отсутствует массив charts');
+  }
+
+  const valid: SavedChartRecord[] = [];
+  let skipped = 0;
+
+  for (const item of parsed.charts) {
+    if (!isValidSavedChartRecord(item)) {
+      skipped += 1;
+      continue;
+    }
+    const { deletedAt: _drop, ...clean } = item;
+    const nowIso = new Date().toISOString();
+    valid.push({
+      ...clean,
+      schemaVersion: STORAGE_SCHEMA_VERSION,
+      calendar:
+        clean.calendar === 'gregorian' || clean.calendar === 'julian' ? clean.calendar : 'auto',
+      locationName: typeof clean.locationName === 'string' ? clean.locationName : '',
+      ianaTimezone:
+        typeof clean.ianaTimezone === 'string' && clean.ianaTimezone.length > 0
+          ? clean.ianaTimezone
+          : 'UTC',
+      isManualOffset: Boolean(clean.isManualOffset),
+      tags: Array.isArray(clean.tags) ? clean.tags.map(String) : [],
+      notes: typeof clean.notes === 'string' ? clean.notes : '',
+      presetId: typeof clean.presetId === 'string' ? clean.presetId : 'classic_ru',
+      createdAt: typeof clean.createdAt === 'string' ? clean.createdAt : nowIso,
+      updatedAt: typeof clean.updatedAt === 'string' ? clean.updatedAt : nowIso,
+    });
+  }
+
+  if (valid.length === 0) {
+    throw new Error('В JSON-файле не найдено ни одной корректной карты');
+  }
+
+  return { valid, skipped };
 }
 
 export class IndexedDbChartRepository implements ChartRepository {
@@ -130,8 +221,10 @@ export class IndexedDbChartRepository implements ChartRepository {
 
     const seededFlag = await db.meta.get('seeded_v1');
     if (!seededFlag) {
-      await db.charts.bulkPut([...DEMO_CHARTS]);
-      await db.meta.put({ key: 'seeded_v1', value: 'true' });
+      await db.transaction('rw', [db.charts, db.meta], async () => {
+        await db.charts.bulkPut([...DEMO_CHARTS]);
+        await db.meta.put({ key: 'seeded_v1', value: 'true' });
+      });
       return db.charts.orderBy('updatedAt').reverse().toArray();
     }
     return [];
@@ -142,38 +235,41 @@ export class IndexedDbChartRepository implements ChartRepository {
   }
 
   async save(record: SavedChartRecord): Promise<SavedChartRecord> {
-    const existing = await db.charts.get(record.id);
-    const merged: SavedChartRecord = {
-      ...existing,
-      ...record,
-      schemaVersion: STORAGE_SCHEMA_VERSION,
-      createdAt: existing?.createdAt ?? record.createdAt ?? new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      tags: record.tags ?? existing?.tags ?? [],
-      coordinates: {
-        latitude: record.coordinates.latitude,
-        longitude: record.coordinates.longitude,
-        ...(record.coordinates.elevationMeters !== undefined
-          ? { elevationMeters: record.coordinates.elevationMeters }
-          : existing?.coordinates.elevationMeters !== undefined
-            ? { elevationMeters: existing.coordinates.elevationMeters }
+    return db.transaction('rw', [db.charts, db.meta], async () => {
+      const existing = await db.charts.get(record.id);
+      const merged: SavedChartRecord = {
+        ...existing,
+        ...record,
+        schemaVersion: STORAGE_SCHEMA_VERSION,
+        createdAt: existing?.createdAt ?? record.createdAt ?? new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        tags: record.tags ?? existing?.tags ?? [],
+        coordinates: {
+          latitude: record.coordinates.latitude,
+          longitude: record.coordinates.longitude,
+          ...(record.coordinates.elevationMeters !== undefined
+            ? { elevationMeters: record.coordinates.elevationMeters }
+            : existing?.coordinates.elevationMeters !== undefined
+              ? { elevationMeters: existing.coordinates.elevationMeters }
+              : {}),
+        },
+        ...(record.countryCode !== undefined
+          ? { countryCode: record.countryCode }
+          : existing?.countryCode !== undefined
+            ? { countryCode: existing.countryCode }
             : {}),
-      },
-      ...(record.countryCode !== undefined
-        ? { countryCode: record.countryCode }
-        : existing?.countryCode !== undefined
-          ? { countryCode: existing.countryCode }
-          : {}),
-      ...(record.regionCode !== undefined
-        ? { regionCode: record.regionCode }
-        : existing?.regionCode !== undefined
-          ? { regionCode: existing.regionCode }
-          : {}),
-    };
-    // Clear deletedAt if saving an active record
-    const { deletedAt: _drop, ...clean } = merged;
-    await db.charts.put(clean);
-    return clean;
+        ...(record.regionCode !== undefined
+          ? { regionCode: record.regionCode }
+          : existing?.regionCode !== undefined
+            ? { regionCode: existing.regionCode }
+            : {}),
+      };
+      // Clear deletedAt if saving an active record
+      const { deletedAt: _drop, ...clean } = merged;
+      await db.charts.put(clean);
+      await db.meta.put({ key: 'seeded_v1', value: 'true' });
+      return clean;
+    });
   }
 
   async softDelete(id: string): Promise<void> {
@@ -198,6 +294,7 @@ export class IndexedDbChartRepository implements ChartRepository {
     const charts = await this.list();
     return JSON.stringify(
       {
+        app: 'jyotish-workbench',
         schemaVersion: STORAGE_SCHEMA_VERSION,
         exportedAt: new Date().toISOString(),
         charts,
@@ -207,38 +304,30 @@ export class IndexedDbChartRepository implements ChartRepository {
     );
   }
 
-  async importJson(rawJson: string): Promise<number> {
-    const parsed = JSON.parse(rawJson) as {
-      schemaVersion?: number;
-      charts?: unknown[];
-    };
-    if (!Array.isArray(parsed.charts)) {
-      throw new Error('Некорректный JSON-бэкап: отсутствует массив charts');
-    }
-    const valid: SavedChartRecord[] = [];
-    for (const item of parsed.charts) {
-      if (isValidSavedChartRecord(item)) {
-        const { deletedAt: _drop, ...clean } = item;
-        valid.push({
-          ...clean,
-          schemaVersion: STORAGE_SCHEMA_VERSION,
-          calendar: clean.calendar ?? 'auto',
-          locationName: clean.locationName ?? '',
-          ianaTimezone: clean.ianaTimezone ?? 'UTC',
-          isManualOffset: Boolean(clean.isManualOffset),
-          tags: Array.isArray(clean.tags) ? clean.tags.map(String) : [],
-          notes: typeof clean.notes === 'string' ? clean.notes : '',
-          presetId: typeof clean.presetId === 'string' ? clean.presetId : 'classic_ru',
-          createdAt: clean.createdAt ?? new Date().toISOString(),
-          updatedAt: clean.updatedAt ?? new Date().toISOString(),
-        });
+  async importJson(rawJson: string): Promise<ImportJsonResult> {
+    const { valid, skipped } = parseChartsBackupJson(rawJson);
+
+    return db.transaction('rw', [db.charts, db.meta], async () => {
+      let added = 0;
+      let updated = 0;
+      for (const rec of valid) {
+        const existing = await db.charts.get(rec.id);
+        if (existing && !existing.deletedAt) {
+          updated += 1;
+        } else {
+          added += 1;
+        }
       }
-    }
-    if (valid.length === 0) {
-      throw new Error('В JSON-файле не найдено ни одной корректной карты');
-    }
-    await db.charts.bulkPut(valid);
-    return valid.length;
+      await db.charts.bulkPut(valid);
+      await db.meta.put({ key: 'seeded_v1', value: 'true' });
+      return {
+        imported: valid.length,
+        added,
+        updated,
+        skipped,
+        records: valid,
+      };
+    });
   }
 }
 

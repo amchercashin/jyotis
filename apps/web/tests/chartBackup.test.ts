@@ -1,0 +1,109 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  DEMO_CHARTS,
+  isUntouchedDemoChart,
+  parseChartsBackupJson,
+} from '../src/services/chartDb.ts';
+import { DEFAULT_UI_PREFS, loadUiPrefs, saveUiPrefs } from '../src/services/uiPrefs.ts';
+
+describe('parseChartsBackupJson', () => {
+  it('parses valid charts and strips deletedAt', () => {
+    const raw = JSON.stringify({
+      app: 'jyotish-workbench',
+      schemaVersion: 1,
+      exportedAt: '2026-12-06T12:00:00Z',
+      charts: [
+        {
+          id: 'chart-1',
+          name: 'Алиса',
+          localDateTime: '1991-08-24T09:30:00',
+          utcOffsetMinutes: 180,
+          coordinates: { latitude: 55.75, longitude: 37.61 },
+          deletedAt: '2026-12-01T00:00:00Z',
+        },
+      ],
+    });
+    const parsed = parseChartsBackupJson(raw);
+    expect(parsed.valid).toHaveLength(1);
+    expect(parsed.skipped).toBe(0);
+    expect(parsed.valid[0]!.id).toBe('chart-1');
+    expect(parsed.valid[0]!.deletedAt).toBeUndefined();
+    expect(parsed.valid[0]!.calendar).toBe('auto');
+    expect(parsed.valid[0]!.ianaTimezone).toBe('UTC');
+  });
+
+  it('skips malformed entries while keeping valid charts', () => {
+    const raw = JSON.stringify({
+      charts: [
+        null,
+        { id: '', name: 'bad' },
+        {
+          id: 'ok-1',
+          name: 'Ок',
+          localDateTime: '1986-07-14T14:25',
+          utcOffsetMinutes: 240,
+          coordinates: { latitude: 55.75, longitude: 37.61 },
+        },
+        {
+          id: 'bad-coords',
+          name: 'Bad',
+          localDateTime: '1986-07-14T14:25:00',
+          utcOffsetMinutes: 240,
+          coordinates: { latitude: 120, longitude: 37.61 },
+        },
+      ],
+    });
+    const parsed = parseChartsBackupJson(raw);
+    expect(parsed.valid).toHaveLength(1);
+    expect(parsed.valid[0]!.id).toBe('ok-1');
+    expect(parsed.skipped).toBe(3);
+  });
+
+  it('throws clear errors on null, non-object, invalid JSON, or empty charts', () => {
+    expect(() => parseChartsBackupJson('not json')).toThrow(/JSON/);
+    expect(() => parseChartsBackupJson('null')).toThrow(/charts/);
+    expect(() => parseChartsBackupJson('[]')).toThrow(/charts/);
+    expect(() => parseChartsBackupJson('{}')).toThrow(/charts/);
+    expect(() => parseChartsBackupJson(JSON.stringify({ charts: [] }))).toThrow(/корректной/);
+  });
+});
+
+describe('isUntouchedDemoChart', () => {
+  it('returns true for built-in demo records and false once modified or custom', () => {
+    expect(isUntouchedDemoChart(DEMO_CHARTS[0]!)).toBe(true);
+    expect(isUntouchedDemoChart(DEMO_CHARTS[1]!)).toBe(true);
+    expect(isUntouchedDemoChart({ ...DEMO_CHARTS[0]!, name: 'Изменённая' })).toBe(false);
+    expect(isUntouchedDemoChart({ ...DEMO_CHARTS[0]!, id: 'custom-uuid' })).toBe(false);
+  });
+});
+
+describe('uiPrefs', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('saves and restores valid UI preferences and falls back safely on invalid JSON', () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        store.set(k, v);
+      },
+    });
+
+    expect(loadUiPrefs()).toEqual(DEFAULT_UI_PREFS);
+
+    const custom = {
+      ...DEFAULT_UI_PREFS,
+      theme: 'graphite' as const,
+      locale: 'en' as const,
+      chartStyle: 'south' as const,
+      drawerPinned: true,
+    };
+    saveUiPrefs(custom);
+    expect(loadUiPrefs()).toEqual(custom);
+
+    store.set('jyotish_ui_prefs_v1', '{broken');
+    expect(loadUiPrefs()).toEqual(DEFAULT_UI_PREFS);
+  });
+});

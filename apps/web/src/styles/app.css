@@ -356,6 +356,11 @@ textarea {
   background: var(--drishti-stroke);
 }
 
+.rail-btn.has-dot:has(.rail-count)::after {
+  right: auto;
+  left: 7px;
+}
+
 .rail-count {
   position: absolute;
   top: 3px;
@@ -416,7 +421,8 @@ textarea {
 }
 
 .drawer-db-panel .saved-list {
-  max-height: calc(100dvh - 156px);
+  max-height: calc(100dvh - 216px);
+  min-height: 160px;
 }
 
 /* Desktop Widescreen 2x2 Full-Height Cockpit & 2-Card Mode */
@@ -1564,6 +1570,412 @@ textarea {
   gap: 4px 12px;
 }
 
+.settings-storage-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.settings-storage-heading {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* Local Storage Status & Backup Card */
+.storage-card {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.storage-card.compact {
+  margin-bottom: 8px;
+}
+
+.storage-card.full {
+  padding: 11px 12px;
+}
+
+.storage-card.tone-warn {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+}
+
+.storage-card.tone-danger {
+  border-color: rgba(166, 58, 58, 0.4);
+  background: var(--malefic-soft);
+}
+
+.storage-card-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+}
+
+.storage-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.storage-card.full .storage-icon {
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+}
+
+.storage-icon.tone-ok {
+  background: var(--benefic-soft);
+  color: var(--benefic);
+}
+
+.storage-icon.tone-warn {
+  background: rgba(184, 124, 36, 0.16);
+  color: var(--warn-ink);
+}
+
+.storage-icon.tone-danger {
+  background: var(--malefic-soft);
+  color: var(--malefic);
+}
+
+.storage-card-titles {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.storage-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  font-size: 11.8px;
+  line-height: 1.25;
+}
+
+.storage-card.full .storage-card-title-row {
+  font-size: 13px;
+}
+
+.storage-card-sub {
+  font-size: 10.8px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.storage-chevron {
+  color: var(--muted);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.storage-mode-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.storage-status-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.storage-status-badge.tone-ok {
+  background: var(--benefic-soft);
+  color: var(--benefic);
+}
+
+.storage-status-badge.tone-warn {
+  background: rgba(184, 124, 36, 0.16);
+  color: var(--warn-ink);
+}
+
+.storage-status-badge.tone-danger {
+  background: var(--malefic-soft);
+  color: var(--malefic);
+}
+
+.storage-card-body {
+  padding: 0 8px 8px;
+  border-top: 1px solid var(--border);
+  margin-top: 2px;
+  padding-top: 7px;
+}
+
+.storage-card-lead {
+  margin: 0 0 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.storage-card-detail {
+  margin: 0;
+  font-size: 11.4px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.storage-card-ios-note {
+  margin: 6px 0 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--warn-border);
+  background: var(--surface);
+  font-size: 11.2px;
+  line-height: 1.4;
+  color: var(--warn-ink);
+}
+
+.storage-full-top {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.storage-full-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.storage-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.storage-privacy-note {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 11.2px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Backup Reminder Banner */
+.backup-banner {
+  border-radius: 9px;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-bg);
+  padding: 9px 11px;
+  color: var(--ink);
+}
+
+.backup-banner-row {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.backup-banner-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: rgba(184, 124, 36, 0.16);
+  color: var(--warn-ink);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.backup-banner-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.backup-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.6px;
+  color: var(--ink);
+}
+
+.backup-banner-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+  border-radius: 4px;
+}
+
+.backup-banner-close:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.backup-banner-content p {
+  margin: 3px 0 0;
+  font-size: 11.8px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.backup-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* PWA Install Modal */
+.install-lead {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.46;
+  color: var(--ink-secondary);
+}
+
+.install-ios-transfer {
+  border-radius: 8px;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-bg);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.install-ios-transfer-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12.6px;
+  color: var(--warn-ink);
+  margin-bottom: 4px;
+}
+
+.install-ios-transfer p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.install-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.install-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 12.6px;
+}
+
+.install-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.install-step-sub {
+  margin-top: 2px;
+  font-size: 11.8px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.install-native-box {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.install-native-box p {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+/* PWA Update Banner */
+.pwa-update-banner {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  z-index: 82;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+  font-size: 12.4px;
+  max-width: calc(100vw - 24px);
+}
+
+.pwa-update-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.pwa-update-text {
+  font-weight: 500;
+}
+
 /* Mobile Bottom Sheet for Graha Inspector */
 .mobile-sheet-backdrop {
   display: none;
@@ -1761,9 +2173,26 @@ textarea {
     font-weight: 600;
     padding: 4px 2px;
     cursor: pointer;
+    position: relative;
+  }
+  .mobile-nav-btn.has-dot::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: calc(50% - 14px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--drishti-stroke);
   }
   .mobile-nav-btn.active {
     color: var(--accent);
+  }
+  .pwa-update-banner {
+    top: calc(8px + env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    justify-content: space-between;
   }
   .mobile-sheet-backdrop {
     display: flex;
