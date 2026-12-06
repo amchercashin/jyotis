@@ -1,8 +1,11 @@
 import type { Locale, RetrogradeStyle, TerminologyStyle } from '../i18n/terms.ts';
 import type { ChartLayers, ChartStyle } from '../components/VedicChartSvg.tsx';
+import type { ClockFormat, DateFormatId } from '../utils/dateTimeInput.ts';
 import type { DesktopLayoutPreference } from './layoutMode.ts';
 
 export type Theme = 'paper' | 'graphite';
+
+export type ClockFormatOverrides = Partial<Record<Locale, ClockFormat>>;
 
 export interface UiPrefs {
   theme: Theme;
@@ -14,9 +17,15 @@ export interface UiPrefs {
   drawerPinned: boolean;
   termHints: boolean;
   desktopLayout: DesktopLayoutPreference;
+  enDateFormatOverride: DateFormatId | null;
+  clockFormatOverrides: ClockFormatOverrides;
 }
 
 const UI_PREFS_KEY = 'jyotish_ui_prefs_v1';
+const LEGACY_EN_DATE_FORMAT_KEY = 'jyotish_en_date_format';
+const LEGACY_CLOCK_FORMAT_KEY = 'jyotish_clock_format';
+
+const VALID_EN_DATE_FORMATS = new Set<DateFormatId>(['dmy-slash', 'mdy-slash', 'ymd-dash']);
 
 export const DEFAULT_UI_PREFS: UiPrefs = {
   theme: 'paper',
@@ -35,7 +44,24 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
   drawerPinned: false,
   termHints: true,
   desktopLayout: 'studio',
+  enDateFormatOverride: null,
+  clockFormatOverrides: {},
 };
+
+function sanitizeEnDateFormat(raw: unknown): DateFormatId | null {
+  return typeof raw === 'string' && VALID_EN_DATE_FORMATS.has(raw as DateFormatId)
+    ? (raw as DateFormatId)
+    : null;
+}
+
+function sanitizeClockOverrides(raw: unknown): ClockFormatOverrides {
+  if (!raw || typeof raw !== 'object') return {};
+  const src = raw as Record<string, unknown>;
+  const out: ClockFormatOverrides = {};
+  if (src.ru === '24h' || src.ru === '12h') out.ru = src.ru;
+  if (src.en === '24h' || src.en === '12h') out.en = src.en;
+  return out;
+}
 
 function getSafeStorage(): Storage | null {
   try {
@@ -92,6 +118,25 @@ export function loadUiPrefs(): UiPrefs {
     const desktopLayout: DesktopLayoutPreference =
       obj?.desktopLayout === 'panorama' ? 'panorama' : 'studio';
 
+    const enDateFormatOverride =
+      obj && 'enDateFormatOverride' in obj
+        ? sanitizeEnDateFormat(obj.enDateFormatOverride)
+        : sanitizeEnDateFormat(ls.getItem(LEGACY_EN_DATE_FORMAT_KEY));
+
+    let clockFormatOverrides: ClockFormatOverrides;
+    if (obj && 'clockFormatOverrides' in obj) {
+      clockFormatOverrides = sanitizeClockOverrides(obj.clockFormatOverrides);
+    } else {
+      try {
+        const legacyClockRaw = ls.getItem(LEGACY_CLOCK_FORMAT_KEY);
+        clockFormatOverrides = legacyClockRaw
+          ? sanitizeClockOverrides(JSON.parse(legacyClockRaw))
+          : {};
+      } catch {
+        clockFormatOverrides = {};
+      }
+    }
+
     return {
       theme,
       locale,
@@ -102,6 +147,8 @@ export function loadUiPrefs(): UiPrefs {
       drawerPinned,
       termHints,
       desktopLayout,
+      enDateFormatOverride,
+      clockFormatOverrides,
     };
   } catch {
     return DEFAULT_UI_PREFS;

@@ -123,6 +123,7 @@ const PrintSheet = lazy(loadPrintSheet);
 const JyotishpediaModal = lazy(loadJyotishpediaModal);
 
 import { ChartYogasPopover } from './components/ChartYogasPopover.tsx';
+import { DateInput, TimeInput } from './components/DateTimeInputs.tsx';
 import { GrahaInspector, type InspectorYogaChip } from './components/GrahaInspector.tsx';
 import { HoverTooltip } from './components/HoverTooltip.tsx';
 import { InfoPopover } from './components/InfoPopover.tsx';
@@ -143,7 +144,19 @@ import {
   resolveWorkspaceLayout,
   type DesktopLayoutPreference,
 } from './services/layoutMode.ts';
-import { loadUiPrefs, saveUiPrefs, type Theme } from './services/uiPrefs.ts';
+import {
+  loadUiPrefs,
+  saveUiPrefs,
+  type ClockFormatOverrides,
+  type Theme,
+} from './services/uiPrefs.ts';
+import {
+  cycleEnDateFormatId,
+  detectClockFormat,
+  detectDateFormatId,
+  type ClockFormat,
+  type DateFormatId,
+} from './utils/dateTimeInput.ts';
 
 type CenterTab = 'table' | 'yogas' | 'dasha' | 'panchanga' | 'notes';
 type MobileSection = 'charts' | 'table' | 'dasha' | 'db';
@@ -351,6 +364,13 @@ export function App() {
   const [desktopLayout, setDesktopLayout] = useState<DesktopLayoutPreference>(
     initialPrefs.desktopLayout,
   );
+  const [enDateFormatOverride, setEnDateFormatOverride] = useState<DateFormatId | null>(
+    initialPrefs.enDateFormatOverride,
+  );
+  const [clockFormatOverrides, setClockFormatOverrides] = useState<ClockFormatOverrides>(
+    initialPrefs.clockFormatOverrides,
+  );
+  const [formResetSeq, setFormResetSeq] = useState(0);
   const [layers, setLayers] = useState<ChartLayers>(initialPrefs.layers);
   const [viewport, setViewport] = useState<{ width: number; height: number }>(() =>
     typeof window !== 'undefined'
@@ -533,8 +553,22 @@ export function App() {
       drawerPinned,
       termHints,
       desktopLayout,
+      enDateFormatOverride,
+      clockFormatOverrides,
     });
-  }, [theme, locale, terminology, chartStyle, retroStyle, layers, drawerPinned, termHints, desktopLayout]);
+  }, [
+    theme,
+    locale,
+    terminology,
+    chartStyle,
+    retroStyle,
+    layers,
+    drawerPinned,
+    termHints,
+    desktopLayout,
+    enDateFormatOverride,
+    clockFormatOverrides,
+  ]);
 
   // Track background DE441 ephemeris upgrade (cold start fast Moshier -> silent 0.001" DE441)
   useEffect(() => {
@@ -762,6 +796,7 @@ export function App() {
   const loadChartIntoEditor = (rec: SavedChartRecord) => {
     const { date, time } = splitIsoLocal(rec.localDateTime);
     setActiveId(rec.id);
+    setFormResetSeq((s) => s + 1);
     setChartName(rec.name);
     setBirthDate(date);
     setBirthTime(time);
@@ -1119,6 +1154,7 @@ export function App() {
     const nextDate = getLocalTodayDateStr();
     const nextTime = getLocalNowTimeStr();
     setActiveId(nextId);
+    setFormResetSeq((s) => s + 1);
     setChartName(t.newChart);
     setBirthDate(nextDate);
     setBirthTime(nextTime);
@@ -1438,6 +1474,19 @@ export function App() {
   const displayChartTitle = anonymize ? t.nativeAnon : chartName;
   const displayPlace = anonymize ? '' : locationName;
   const birthYear = parseInt(birthDate.slice(0, 4), 10) || 2000;
+  const effectiveDateFormatId: DateFormatId =
+    locale === 'ru' ? 'dmy-dot' : (enDateFormatOverride ?? detectDateFormatId('en'));
+  const effectiveClockFormat: ClockFormat =
+    clockFormatOverrides[locale] ?? detectClockFormat(locale);
+
+  const handleCycleEnDateFormat = () => {
+    setEnDateFormatOverride(cycleEnDateFormatId(effectiveDateFormatId));
+  };
+
+  const handleToggleClockFormat = () => {
+    const next: ClockFormat = effectiveClockFormat === '24h' ? '12h' : '24h';
+    setClockFormatOverrides((prev) => ({ ...prev, [locale]: next }));
+  };
 
   const filteredSaved = savedCharts.filter((c) => {
     const q = dbFilter.trim().toLowerCase();
@@ -2535,26 +2584,25 @@ export function App() {
               />
             </div>
 
-            <div className="row-2 row-2-datetime">
-              <div className="field">
-                <label>{locale === 'ru' ? 'Дата' : 'Date'}</label>
-                <input
-                  className="input tabular"
-                  type="date"
-                  value={birthDate}
-                  onChange={(e) => setBirthDate(e.target.value)}
-                />
-              </div>
-              <div className="field">
-                <label>{locale === 'ru' ? 'Время' : 'Time'}</label>
-                <input
-                  className="input tabular"
-                  type="time"
-                  step={1}
-                  value={birthTime}
-                  onChange={(e) => setBirthTime(e.target.value)}
-                />
-              </div>
+            <div className={`row-2 row-2-datetime date-time-row ${effectiveClockFormat === '12h' ? 'is-12h' : ''}`}>
+              <DateInput
+                value={birthDate}
+                onChange={setBirthDate}
+                locale={locale}
+                calendar={calendar}
+                resetKey={`${activeId}:${formResetSeq}`}
+                dateFormatId={effectiveDateFormatId}
+                onCycleDateFormat={handleCycleEnDateFormat}
+                onSwitchToJulian={() => setCalendar('julian')}
+              />
+              <TimeInput
+                value={birthTime}
+                onChange={setBirthTime}
+                locale={locale}
+                resetKey={`${activeId}:${formResetSeq}`}
+                clockFormat={effectiveClockFormat}
+                onToggleClockFormat={handleToggleClockFormat}
+              />
             </div>
 
             {birthYear < 1925 && (

@@ -100,9 +100,19 @@ describe('uiPrefs', () => {
       chartStyle: 'south' as const,
       retroStyle: 'rx' as const,
       drawerPinned: true,
+      enDateFormatOverride: 'ymd-dash' as const,
+      clockFormatOverrides: { ru: '24h' as const, en: '12h' as const },
     };
     saveUiPrefs(custom);
     expect(loadUiPrefs()).toEqual(custom);
+
+    // Legacy separate date/clock format keys migrate smoothly when missing from jyotish_ui_prefs_v1
+    store.clear();
+    store.set('jyotish_en_date_format', 'mdy-slash');
+    store.set('jyotish_clock_format', JSON.stringify({ en: '12h' }));
+    const migrated = loadUiPrefs();
+    expect(migrated.enDateFormatOverride).toBe('mdy-slash');
+    expect(migrated.clockFormatOverrides).toEqual({ en: '12h' });
 
     // Legacy 'dual' terminology & unknown retroStyle migrate safely to defaults
     store.set(

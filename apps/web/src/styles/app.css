@@ -960,6 +960,248 @@ input[type='time'] {
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 }
 
+.date-time-row {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.date-time-row.is-12h {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+}
+
+@media (min-width: 821px) {
+  .drawer-pinned-open .date-time-row {
+    gap: 6px;
+  }
+
+  .drawer-pinned-open .masked-input {
+    padding: 6px 4px 6px 7px;
+    font-size: 12.2px;
+  }
+
+  .drawer-pinned-open .date-picker-trigger {
+    width: 23px;
+    margin-right: 1px;
+  }
+
+  .drawer-pinned-open .meridiem-toggle {
+    margin-right: 2px;
+    padding: 1px;
+  }
+
+  .drawer-pinned-open .meridiem-btn {
+    padding: 2px 3px;
+    font-size: 9.5px;
+  }
+}
+
+.date-time-row .field {
+  min-width: 0;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+
+.field-label-row label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.field-format-hint {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  opacity: 0.78;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.field-format-toggle {
+  border: none;
+  background: transparent;
+  padding: 0 3px;
+  margin: -1px -3px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  transition: color 0.12s, background 0.12s;
+}
+
+.field-format-toggle:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+
+.masked-input-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 33px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.masked-input-wrap:focus-within {
+  border-color: var(--accent);
+}
+
+.masked-input-wrap.is-error {
+  border-color: var(--malefic);
+  background: var(--malefic-soft);
+}
+
+.masked-input-wrap.is-error:focus-within {
+  border-color: var(--malefic);
+}
+
+.masked-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 6px 6px 6px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.masked-input::placeholder {
+  color: var(--muted);
+  opacity: 0.56;
+}
+
+.masked-input:focus {
+  outline: none;
+}
+
+.date-picker-trigger {
+  position: relative;
+  flex-shrink: 0;
+  width: 26px;
+  height: 28px;
+  margin-right: 2px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: color 0.12s, background 0.12s;
+  overflow: hidden;
+}
+
+.date-picker-trigger:hover {
+  color: var(--accent);
+  background: var(--surface-2);
+}
+
+.date-picker-native-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+}
+
+.date-picker-native-overlay::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.meridiem-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1px;
+  margin-right: 3px;
+  padding: 1.5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.meridiem-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  border-radius: 3.5px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.meridiem-btn:hover {
+  color: var(--ink);
+}
+
+.meridiem-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.field-micro-hint {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 15px;
+  margin-top: 2.5px;
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.field-micro-hint.is-error {
+  color: var(--malefic);
+  font-weight: 500;
+}
+
+.field-micro-action {
+  border: none;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.field-micro-action:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 .city-dropdown {
   position: relative;
 }
@@ -3757,6 +3999,7 @@ input[type='time'] {
   .select-compact,
   .db-filter-input,
   .chart-slot-select,
+  .masked-input,
   .ai-passport-textarea {
     font-size: 16px;
   }
@@ -4024,6 +4267,18 @@ input[type='time'] {
   }
   .pedia-mobile-back {
     display: inline-flex;
+  }
+  .masked-input {
+    font-size: 16px;
+    padding: 7px 6px 7px 9px;
+  }
+  .date-picker-trigger {
+    width: 32px;
+    height: 32px;
+  }
+  .meridiem-btn {
+    padding: 3px 5px;
+    font-size: 11px;
   }
 }
 
@@ -4318,7 +4573,8 @@ input[type='time'] {
 }
 
 @media (max-width: 360px) {
-  .row-2-datetime {
+  .row-2-datetime,
+  .date-time-row {
     grid-template-columns: minmax(0, 1fr);
   }
   .dasha-dates {
