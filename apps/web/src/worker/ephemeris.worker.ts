@@ -243,6 +243,21 @@ function scheduleBackgroundEphemerisUpgrade(provider: SwissEphemerisWasmProvider
           fileMap[name] = bytes;
         }
 
+        // Prune obsolete hashed .se1 entries from Cache Storage after ephemeris upgrades
+        if (cache) {
+          const activeUrls = new Set(assets.filter((a) => isHttpUrl(a.url)).map((a) => a.url));
+          void cache
+            .keys()
+            .then((keys) =>
+              Promise.all(
+                keys
+                  .filter((req) => !activeUrls.has(req.url))
+                  .map((req) => cache.delete(req)),
+              ),
+            )
+            .catch(() => {});
+        }
+
         provider.mountEphemerisData(fileMap);
         self.postMessage({
           event: 'ephe_status',

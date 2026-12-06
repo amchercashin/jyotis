@@ -4,12 +4,19 @@ import {
   type CompactCitiesDataset,
 } from '@jyotish/geo';
 import { db, type IndexedCityRow } from '../services/chartDb.ts';
+import {
+  APP_BUILD_INFO,
+  CITIES_DATASET_VERSION,
+  CITIES_V4_BASELINE_HASH,
+  buildCitiesDatasetVersionTag,
+} from '../services/buildInfo.ts';
 
-export const CITIES_DATASET_VERSION = 'geonames-cities1000-iso-v4';
+export { CITIES_DATASET_VERSION, buildCitiesDatasetVersionTag };
 
 export type GeoWorkerRequest = {
   type: 'index_cities';
   url: string;
+  expectedVersion?: string;
 };
 
 export type GeoWorkerResponse =
@@ -18,10 +25,25 @@ export type GeoWorkerResponse =
 
 self.onmessage = async (event: MessageEvent<GeoWorkerRequest>) => {
   try {
+    const expectedVersion =
+      event.data.expectedVersion ?? buildCitiesDatasetVersionTag(APP_BUILD_INFO.citiesHash);
+    const baselineV4Tag = buildCitiesDatasetVersionTag(CITIES_V4_BASELINE_HASH);
     const marker = await db.meta.get('cities_dataset_version');
-    if (marker?.value === CITIES_DATASET_VERSION) {
+
+    if (marker?.value === expectedVersion) {
       const count = await db.cities.count();
       if (count > 20000) {
+        self.postMessage({ ok: true, count, skipped: true } satisfies GeoWorkerResponse);
+        return;
+      }
+    } else if (
+      marker?.value === CITIES_DATASET_VERSION &&
+      expectedVersion === baselineV4Tag
+    ) {
+      // Seamless upgrade from pre-hash v4 marker when cities.json.gz bytes are unchanged
+      const count = await db.cities.count();
+      if (count > 20000) {
+        await db.meta.put({ key: 'cities_dataset_version', value: expectedVersion });
         self.postMessage({ ok: true, count, skipped: true } satisfies GeoWorkerResponse);
         return;
       }
@@ -61,7 +83,7 @@ self.onmessage = async (event: MessageEvent<GeoWorkerRequest>) => {
     }
     await db.meta.put({
       key: 'cities_dataset_version',
-      value: CITIES_DATASET_VERSION,
+      value: expectedVersion,
     });
 
     self.postMessage({

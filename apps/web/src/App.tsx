@@ -20,6 +20,7 @@ import {
   type SavedChartRecord,
 } from '@jyotish/core';
 import { formatOffsetSeconds, type CityRecord, type TimezoneResolution } from '@jyotish/geo';
+import { ALL_KNOWLEDGE_ENTRIES, TREATISE_LIST } from '@jyotish/knowledge';
 import { evaluateChartYogas, type DetectedYoga, type YogaLens } from '@jyotish/rules';
 import {
   BookOpen,
@@ -58,7 +59,13 @@ import {
   reportBootProgress,
 } from './services/bootProgress.ts';
 import { safeCopyText } from './services/clipboard.ts';
-import { DEMO_CHARTS, chartRepository, createChartId } from './services/chartDb.ts';
+import {
+  DEMO_CHARTS,
+  chartRepository,
+  createChartId,
+  isUntouchedDemoChart,
+} from './services/chartDb.ts';
+import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.ts';
 import {
   FAMOUS_CHARTS,
   FAMOUS_CHARTS_BY_ID,
@@ -128,6 +135,8 @@ import { StorageStatusCard } from './components/StorageStatusCard.tsx';
 import { StorageBackupBanner } from './components/StorageBackupBanner.tsx';
 import { PwaInstallModal } from './components/PwaInstallModal.tsx';
 import { PwaUpdateBanner } from './components/PwaUpdateBanner.tsx';
+import { AppVersionCard } from './components/AppVersionCard.tsx';
+import { ChunkErrorBoundary } from './components/ChunkErrorBoundary.tsx';
 import { usePwaInstall } from './hooks/usePwaInstall.ts';
 import { useStorageHealth } from './hooks/useStorageHealth.ts';
 import {
@@ -144,6 +153,64 @@ type ChartSlotsTuple = [ChartViewId, ChartViewId, ChartViewId, ChartViewId];
 
 const INITIAL_DEMO = DEMO_CHARTS[0]!;
 const INITIAL_DEMO_DT = splitIsoLocal(INITIAL_DEMO.localDateTime);
+
+function makeEditorDraftSignature(fields: {
+  id: string;
+  name: string;
+  birthDate: string;
+  birthTime: string;
+  calendar: CalendarSystem;
+  locationName: string;
+  latitude: number;
+  longitude: number;
+  ianaTimezone: string;
+  utcOffsetMinutes: number;
+  isManualOffset: boolean;
+  presetId: string;
+  tagsInput: string;
+  notes: string;
+}): string {
+  return JSON.stringify([
+    fields.id,
+    fields.name.trim(),
+    fields.birthDate,
+    fields.birthTime.length === 5 ? `${fields.birthTime}:00` : fields.birthTime,
+    fields.calendar,
+    fields.locationName,
+    Number(fields.latitude.toFixed(5)),
+    Number(fields.longitude.toFixed(5)),
+    fields.ianaTimezone,
+    fields.isManualOffset,
+    fields.isManualOffset ? Number(fields.utcOffsetMinutes.toFixed(2)) : null,
+    fields.presetId,
+    fields.tagsInput
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .join(','),
+    fields.notes,
+  ]);
+}
+
+function makeRecordDraftSignature(rec: SavedChartRecord): string {
+  const { date, time } = splitIsoLocal(rec.localDateTime);
+  return makeEditorDraftSignature({
+    id: rec.id,
+    name: rec.name,
+    birthDate: date,
+    birthTime: time,
+    calendar: rec.calendar ?? 'auto',
+    locationName: rec.locationName,
+    latitude: rec.coordinates.latitude,
+    longitude: rec.coordinates.longitude,
+    ianaTimezone: rec.ianaTimezone,
+    utcOffsetMinutes: rec.utcOffsetMinutes,
+    isManualOffset: rec.isManualOffset,
+    presetId: rec.presetId,
+    tagsInput: rec.tags.join(', '),
+    notes: rec.notes,
+  });
+}
 
 const DEFAULT_CHART_SLOTS: ChartSlotsTuple = ['D1', 'D9', 'CHANDRA', 'D10'];
 const MOBILE_SLOT_ORDER = [0, 2, 1, 3] as const;
@@ -344,6 +411,12 @@ export function App() {
   const [calcConfig, setCalcConfig] = useState<CalculationConfig>(() => ({ ...PRESET_CLASSIC_RU }));
   const [tagsInput, setTagsInput] = useState(INITIAL_DEMO.tags.join(', '));
   const [notes, setNotes] = useState(INITIAL_DEMO.notes);
+  const [savedDraftSignature, setSavedDraftSignature] = useState<string>(() =>
+    makeRecordDraftSignature(INITIAL_DEMO),
+  );
+  const [updateSnapshot, setUpdateSnapshot] = useState<AppUpdateSnapshot>(() =>
+    sharedAppUpdater.getSnapshot(),
+  );
 
   // City search dropdown
   const [cityQuery, setCityQuery] = useState('');
@@ -539,6 +612,53 @@ export function App() {
     setOffsetText(formatOffsetHm(utcOffsetMinutes));
   }, [utcOffsetMinutes]);
 
+  // Start cross-browser SW/version update monitoring immediately on mount
+  useEffect(() => {
+    sharedAppUpdater.init();
+    return sharedAppUpdater.subscribe(setUpdateSnapshot);
+  }, []);
+
+  const currentDraftSignature = useMemo(
+    () =>
+      makeEditorDraftSignature({
+        id: activeId,
+        name: chartName,
+        birthDate,
+        birthTime,
+        calendar,
+        locationName,
+        latitude,
+        longitude,
+        ianaTimezone,
+        utcOffsetMinutes,
+        isManualOffset,
+        presetId: calcConfig.presetId,
+        tagsInput,
+        notes,
+      }),
+    [
+      activeId,
+      chartName,
+      birthDate,
+      birthTime,
+      calendar,
+      locationName,
+      latitude,
+      longitude,
+      ianaTimezone,
+      utcOffsetMinutes,
+      isManualOffset,
+      calcConfig.presetId,
+      tagsInput,
+      notes,
+    ],
+  );
+  const hasUnsavedEdits = currentDraftSignature !== savedDraftSignature;
+
+  useEffect(() => {
+    sharedAppUpdater.setHasUnsavedEdits(hasUnsavedEdits);
+  }, [hasUnsavedEdits]);
+
   // Seed IndexedDB + check URL hash share (city indexing deferred until after first chart paints!)
   useEffect(() => {
     chartRepository
@@ -549,7 +669,9 @@ export function App() {
         const shared = decodeChartFromHash(window.location.hash);
         if (shared) {
           const { date, time } = splitIsoLocal(shared.dt);
-          setActiveId(createChartId());
+          const sharedId = createChartId();
+          const sharedPreset = PRESET_MAP[shared.p] ?? PRESET_CLASSIC_RU;
+          setActiveId(sharedId);
           setChartName(shared.n);
           setBirthDate(date);
           setBirthTime(time);
@@ -563,9 +685,27 @@ export function App() {
           setIanaTimezone(shared.ia);
           setUtcOffsetMinutes(shared.tz);
           setIsManualOffset(true);
-          setCalcConfig({ ...(PRESET_MAP[shared.p] ?? PRESET_CLASSIC_RU) });
+          setCalcConfig({ ...sharedPreset });
           setTagsInput('');
           setNotes('');
+          setSavedDraftSignature(
+            makeEditorDraftSignature({
+              id: sharedId,
+              name: shared.n,
+              birthDate: date,
+              birthTime: time,
+              calendar: 'auto',
+              locationName: shared.loc,
+              latitude: shared.lat,
+              longitude: shared.lon,
+              ianaTimezone: shared.ia,
+              utcOffsetMinutes: shared.tz,
+              isManualOffset: true,
+              presetId: sharedPreset.presetId,
+              tagsInput: '',
+              notes: '',
+            }),
+          );
           return;
         }
         const first = list[0];
@@ -588,7 +728,9 @@ export function App() {
       deferredTasksStartedRef.current = true;
 
       registerServiceWorkerDeferred();
-      void loadPrintSheet().then(() => setPrintReady(true));
+      void loadPrintSheet()
+        .then(() => setPrintReady(true))
+        .catch(() => {});
 
       const startCities = () => {
         ensureOfflineCitiesIndexed()
@@ -639,6 +781,7 @@ export function App() {
     );
     setTagsInput(rec.tags.join(', '));
     setNotes(rec.notes);
+    setSavedDraftSignature(makeRecordDraftSignature(rec));
     setSelectedGraha(null);
     setPinnedYoga(null);
     setHoveredYoga(null);
@@ -891,17 +1034,19 @@ export function App() {
     };
   };
 
-  const handleSaveChart = async () => {
+  const handleSaveChart = async (): Promise<boolean> => {
     try {
       const saved = await chartRepository.save(buildCurrentRecord());
       const list = await chartRepository.list();
       setStorageError(null);
       setSavedCharts(list);
+      setSavedDraftSignature(makeRecordDraftSignature(saved));
       showToast(
         locale === 'ru'
           ? `Карта «${saved.name}» сохранена локально`
           : `Saved "${saved.name}" locally`,
       );
+      return true;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       setStorageError(msg);
@@ -910,6 +1055,35 @@ export function App() {
           ? `Не удалось сохранить карту: ${msg}`
           : `Failed to save chart: ${msg}`,
         { ms: 5000 },
+      );
+      return false;
+    }
+  };
+
+  const handleSaveAndApplyUpdate = async () => {
+    const ok = await handleSaveChart();
+    if (ok) {
+      void sharedAppUpdater.applyUpdate();
+    }
+  };
+
+  const handleCheckForUpdates = async () => {
+    const snap = await sharedAppUpdater.checkForUpdates({ manual: true });
+    if (snap.status === 'up_to_date') {
+      showToast(
+        locale === 'ru' ? 'Установлена последняя версия Jyotish' : 'Jyotish is up to date',
+      );
+    } else if (snap.status === 'offline') {
+      showToast(
+        locale === 'ru'
+          ? 'Нет сети — проверка обновлений недоступна'
+          : 'Offline — cannot check for updates',
+      );
+    } else if (snap.updateAvailable || snap.updatedInOtherTab) {
+      showToast(
+        locale === 'ru'
+          ? 'Найдена новая версия Jyotish — нажмите «Обновить»'
+          : 'New version of Jyotish found — click Update',
       );
     }
   };
@@ -931,20 +1105,45 @@ export function App() {
 
   const handleOpenFamousChart = (entry: FamousChartEntry) => {
     const existingSaved = savedCharts.find((c) => c.id === entry.id);
-    loadChartIntoEditor(existingSaved ?? famousChartToSavedRecord(entry, locale));
+    if (existingSaved && !isUntouchedDemoChart(existingSaved)) {
+      loadChartIntoEditor(existingSaved);
+    } else {
+      loadChartIntoEditor(famousChartToSavedRecord(entry, locale));
+    }
     switchMobileSection('charts');
     if (!effectiveDrawerPinned) setActiveDrawer(null);
   };
 
   const handleNewChart = () => {
-    setActiveId(createChartId());
+    const nextId = createChartId();
+    const nextDate = getLocalTodayDateStr();
+    const nextTime = getLocalNowTimeStr();
+    setActiveId(nextId);
     setChartName(t.newChart);
-    setBirthDate(getLocalTodayDateStr());
-    setBirthTime(getLocalNowTimeStr());
+    setBirthDate(nextDate);
+    setBirthTime(nextTime);
     setCalendar('auto');
     setTagsInput('');
     setNotes('');
     setIsManualOffset(false);
+    setSavedDraftSignature(
+      makeEditorDraftSignature({
+        id: nextId,
+        name: t.newChart,
+        birthDate: nextDate,
+        birthTime: nextTime,
+        calendar: 'auto',
+        locationName,
+        latitude,
+        longitude,
+        ianaTimezone,
+        utcOffsetMinutes,
+        isManualOffset: false,
+        presetId: calcConfig.presetId,
+        tagsInput: '',
+        notes: '',
+      }),
+    );
     setSelectedGraha(null);
     setPinnedYoga(null);
     setHoveredYoga(null);
@@ -1148,10 +1347,19 @@ export function App() {
       window.print();
       return;
     }
-    void loadPrintSheet().then(() => {
-      setPrintReady(true);
-      window.setTimeout(() => window.print(), 60);
-    });
+    void loadPrintSheet()
+      .then(() => {
+        setPrintReady(true);
+        window.setTimeout(() => window.print(), 60);
+      })
+      .catch(() => {
+        showToast(
+          locale === 'ru'
+            ? 'Не удалось загрузить модуль печати — возможно, вышло обновление приложения'
+            : 'Failed to load print module — try refreshing the app',
+          { ms: 5000 },
+        );
+      });
   };
 
   const switchMobileSection = (sec: MobileSection, tab?: CenterTab) => {
@@ -1523,22 +1731,27 @@ export function App() {
     if (!res) return null;
     return (
       <div className="dasha-tree-wrap">
-        <Suspense
-          fallback={
-            <p style={{ color: 'var(--muted)', fontSize: 13 }}>
-              {locale === 'ru' ? 'Загрузка Вимшоттари…' : 'Loading Vimshottari…'}
-            </p>
-          }
+        <ChunkErrorBoundary
+          locale={locale}
+          onReloadApp={() => void sharedAppUpdater.applyUpdate()}
         >
-          <DashaTree
-            vimshottari={res.vimshottari}
-            birthJdUt={res.jdUt}
-            moonLongitude={res.grahas.Moon.longitude}
-            nowJdUt={nowJd}
-            locale={locale}
-            terminology={terminology}
-          />
-        </Suspense>
+          <Suspense
+            fallback={
+              <p style={{ color: 'var(--muted)', fontSize: 13 }}>
+                {locale === 'ru' ? 'Загрузка Вимшоттари…' : 'Loading Vimshottari…'}
+              </p>
+            }
+          >
+            <DashaTree
+              vimshottari={res.vimshottari}
+              birthJdUt={res.jdUt}
+              moonLongitude={res.grahas.Moon.longitude}
+              nowJdUt={nowJd}
+              locale={locale}
+              terminology={terminology}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       </div>
     );
   };
@@ -1976,6 +2189,11 @@ export function App() {
                 >
                   <SlidersHorizontal size={14} />
                   <span>{t.calcSettingsTitle}</span>
+                  {(updateSnapshot.updateAvailable || updateSnapshot.updatedInOtherTab) && (
+                    <span className="badge warn" style={{ marginLeft: 'auto', fontSize: 10.2 }}>
+                      {locale === 'ru' ? 'Обновление' : 'Update'}
+                    </span>
+                  )}
                 </button>
 
                 <button
@@ -2048,27 +2266,32 @@ export function App() {
 
       {/* DEDICATED PRINT-ONLY A4 SUMMARY (loaded lazily after first chart paints) */}
       {res && printReady && (
-        <Suspense fallback={null}>
-          <PrintSheet
-            chart={res}
-            title={displayChartTitle}
-            birthDate={birthDate}
-            birthTime={birthTime}
-            offsetStr={formatOffsetStr(utcOffsetMinutes)}
-            placeStr={displayPlace}
-            anonymize={anonymize}
-            leftVarga={leftVarga}
-            rightVarga={rightVarga}
-            chartStyle={chartStyle}
-            retroStyle={retroStyle}
-            layers={layers}
-            locale={locale}
-            terminology={terminology}
-            nowJdUt={nowJd}
-            sunriseStr={sunriseStr}
-            sunsetStr={sunsetStr}
-          />
-        </Suspense>
+        <ChunkErrorBoundary
+          locale={locale}
+          onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+        >
+          <Suspense fallback={null}>
+            <PrintSheet
+              chart={res}
+              title={displayChartTitle}
+              birthDate={birthDate}
+              birthTime={birthTime}
+              offsetStr={formatOffsetStr(utcOffsetMinutes)}
+              placeStr={displayPlace}
+              anonymize={anonymize}
+              leftVarga={leftVarga}
+              rightVarga={rightVarga}
+              chartStyle={chartStyle}
+              retroStyle={retroStyle}
+              layers={layers}
+              locale={locale}
+              terminology={terminology}
+              nowJdUt={nowJd}
+              sunriseStr={sunriseStr}
+              sunsetStr={sunsetStr}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       )}
 
       {/* MAIN ADAPTIVE WORKSPACE (2x2 Studio, 3-col Ultrawide, 1x4 Panorama, Portrait Stack, Mobile) */}
@@ -2220,7 +2443,13 @@ export function App() {
 
           <button
             type="button"
-            className={`rail-btn ${calcConfig.presetId === 'custom' ? 'has-dot' : ''}`}
+            className={`rail-btn ${
+              calcConfig.presetId === 'custom' ||
+              updateSnapshot.updateAvailable ||
+              updateSnapshot.updatedInOtherTab
+                ? 'has-dot'
+                : ''
+            }`}
             onClick={() => setSettingsModalOpen(true)}
             title={t.calcSettingsTitle}
             aria-label={t.calcSettingsTitle}
@@ -3422,89 +3651,121 @@ export function App() {
 
       {/* MODALS (code-split: loaded on demand, never blocking initial PWA startup) */}
       {res && aiModalOpen && (
-        <Suspense fallback={null}>
-          <AskAiModal
-            open={aiModalOpen}
-            onClose={() => setAiModalOpen(false)}
-            chart={res}
-            meta={{
-              name: chartName,
-              localDateTime: localDateTimeIso,
-              locationName,
-              utcOffsetMinutes,
-            }}
-            nowJdUt={nowJd}
-            anonymize={anonymize}
-            onToggleAnonymize={() => setAnonymize((a) => !a)}
-            locale={locale}
-            terminology={terminology}
-            onToast={(msg) => showToast(msg)}
-          />
-        </Suspense>
+        <ChunkErrorBoundary
+          locale={locale}
+          onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+          onDismiss={() => setAiModalOpen(false)}
+        >
+          <Suspense fallback={null}>
+            <AskAiModal
+              open={aiModalOpen}
+              onClose={() => setAiModalOpen(false)}
+              chart={res}
+              meta={{
+                name: chartName,
+                localDateTime: localDateTimeIso,
+                locationName,
+                utcOffsetMinutes,
+              }}
+              nowJdUt={nowJd}
+              anonymize={anonymize}
+              onToggleAnonymize={() => setAnonymize((a) => !a)}
+              locale={locale}
+              terminology={terminology}
+              onToast={(msg) => showToast(msg)}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       )}
 
       {settingsModalOpen && (
-        <Suspense fallback={null}>
-          <CalcSettingsModal
-            open={settingsModalOpen}
-            onClose={() => setSettingsModalOpen(false)}
-            config={calcConfig}
-            onChangeConfig={setCalcConfig}
-            calendar={calendar}
-            onChangeCalendar={setCalendar}
-            chartStyle={chartStyle}
-            onChangeChartStyle={setChartStyle}
-            retroStyle={retroStyle}
-            onChangeRetroStyle={setRetroStyle}
-            layers={layers}
-            onToggleLayer={toggleLayer}
-            theme={theme}
-            onChangeTheme={setTheme}
-            locale={locale}
-            onChangeLocale={setLocale}
-            terminology={terminology}
-            onChangeTerminology={setTerminology}
-            termHints={termHints}
-            onChangeTermHints={setTermHints}
-            desktopLayout={desktopLayout}
-            onChangeDesktopLayout={setDesktopLayout}
-            storageSection={
-              storageHealth.status ? (
-                <StorageStatusCard
-                  variant="full"
-                  status={storageHealth.status}
-                  standalone={pwaInstall.standalone}
-                  canNativeInstall={pwaInstall.canNativeInstall}
-                  canShowInstallGuide={pwaInstall.canShowInstallGuide}
-                  totalChartsCount={savedCharts.length}
-                  ownChartsCount={storageHealth.ownCount}
-                  unbackedCount={storageHealth.unbackedCount}
-                  lastBackupAt={storageHealth.lastBackupAt}
+        <ChunkErrorBoundary
+          locale={locale}
+          onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+          onDismiss={() => setSettingsModalOpen(false)}
+        >
+          <Suspense fallback={null}>
+            <CalcSettingsModal
+              open={settingsModalOpen}
+              onClose={() => setSettingsModalOpen(false)}
+              config={calcConfig}
+              onChangeConfig={setCalcConfig}
+              calendar={calendar}
+              onChangeCalendar={setCalendar}
+              chartStyle={chartStyle}
+              onChangeChartStyle={setChartStyle}
+              retroStyle={retroStyle}
+              onChangeRetroStyle={setRetroStyle}
+              layers={layers}
+              onToggleLayer={toggleLayer}
+              theme={theme}
+              onChangeTheme={setTheme}
+              locale={locale}
+              onChangeLocale={setLocale}
+              terminology={terminology}
+              onChangeTerminology={setTerminology}
+              termHints={termHints}
+              onChangeTermHints={setTermHints}
+              desktopLayout={desktopLayout}
+              onChangeDesktopLayout={setDesktopLayout}
+              storageSection={
+                storageHealth.status ? (
+                  <StorageStatusCard
+                    variant="full"
+                    status={storageHealth.status}
+                    standalone={pwaInstall.standalone}
+                    canNativeInstall={pwaInstall.canNativeInstall}
+                    canShowInstallGuide={pwaInstall.canShowInstallGuide}
+                    totalChartsCount={savedCharts.length}
+                    ownChartsCount={storageHealth.ownCount}
+                    unbackedCount={storageHealth.unbackedCount}
+                    lastBackupAt={storageHealth.lastBackupAt}
+                    locale={locale}
+                    onRequestProtection={() => void handleRequestStorageProtection()}
+                    onOpenInstall={() => {
+                      setSettingsModalOpen(false);
+                      handleOpenInstall();
+                    }}
+                    onExportBackup={() => void handleExportJson()}
+                    onImportBackup={() => jsonInputRef.current?.click()}
+                  />
+                ) : undefined
+              }
+              appVersionSection={
+                <AppVersionCard
                   locale={locale}
-                  onRequestProtection={() => void handleRequestStorageProtection()}
-                  onOpenInstall={() => {
-                    setSettingsModalOpen(false);
-                    handleOpenInstall();
-                  }}
-                  onExportBackup={() => void handleExportJson()}
-                  onImportBackup={() => jsonInputRef.current?.click()}
+                  snapshot={updateSnapshot}
+                  hasUnsavedEdits={hasUnsavedEdits}
+                  knowledgeTermsCount={ALL_KNOWLEDGE_ENTRIES.length}
+                  treatisesCount={TREATISE_LIST.length}
+                  famousChartsCount={FAMOUS_CHARTS.length}
+                  onCheckUpdates={handleCheckForUpdates}
+                  onApplyUpdate={() => void sharedAppUpdater.applyUpdate()}
+                  onSaveAndUpdate={handleSaveAndApplyUpdate}
+                  onForceRefreshCache={() => sharedAppUpdater.forceRefreshAppShell()}
                 />
-              ) : undefined
-            }
-          />
-        </Suspense>
+              }
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       )}
 
       {pediaOpen && (
-        <Suspense fallback={null}>
-          <JyotishpediaModal
-            open={pediaOpen}
-            initialTermId={pediaTermId}
-            onClose={() => setPediaOpen(false)}
-            locale={locale}
-            terminology={terminology}
-          />
-        </Suspense>
+        <ChunkErrorBoundary
+          locale={locale}
+          onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+          onDismiss={() => setPediaOpen(false)}
+        >
+          <Suspense fallback={null}>
+            <JyotishpediaModal
+              open={pediaOpen}
+              initialTermId={pediaTermId}
+              onClose={() => setPediaOpen(false)}
+              locale={locale}
+              terminology={terminology}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       )}
 
       <PwaInstallModal
@@ -3519,7 +3780,13 @@ export function App() {
         onExportBackup={() => void handleExportJson()}
       />
 
-      <PwaUpdateBanner locale={locale} />
+      <PwaUpdateBanner
+        locale={locale}
+        snapshot={updateSnapshot}
+        hasUnsavedEdits={hasUnsavedEdits}
+        onApplyUpdate={() => void sharedAppUpdater.applyUpdate()}
+        onSaveAndUpdate={handleSaveAndApplyUpdate}
+      />
 
       {/* MOBILE BOTTOM NAVIGATION */}
       <nav className="mobile-nav no-print" aria-label="Mobile navigation">

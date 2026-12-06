@@ -43,7 +43,55 @@ class JyotishDatabase extends Dexie {
 
 export const db = new JyotishDatabase();
 
-export const DEMO_CHARTS: readonly SavedChartRecord[] = buildStarterDemoCharts('ru');
+/**
+ * Детерминированный отпечаток содержимого пользовательских полей карты.
+ * Используется для штамповки автоматически подложенных стартовых демо-карт:
+ * если пользователь изменил хотя бы один символ (имя, дату, заметку, тег, координаты),
+ * отпечаток перестаёт совпадать и карта считается пользовательской — обновления
+ * библиотеки её никогда не перезапишут.
+ */
+export function computeChartSeedFingerprint(record: SavedChartRecord): string {
+  const payload = JSON.stringify([
+    record.id,
+    record.name,
+    record.localDateTime,
+    record.calendar,
+    record.locationName,
+    record.countryCode ?? '',
+    record.regionCode ?? '',
+    record.coordinates.latitude,
+    record.coordinates.longitude,
+    record.coordinates.elevationMeters ?? null,
+    record.ianaTimezone,
+    record.utcOffsetMinutes,
+    record.isManualOffset,
+    record.historicalNote ?? '',
+    record.tags,
+    record.notes,
+    record.presetId,
+  ]);
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < payload.length; i++) {
+    const ch = payload.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= ch + ((i & 0xff) << 1);
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  return `seed-${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
+}
+
+export function stampStarterChartRecord(record: SavedChartRecord): SavedChartRecord {
+  return {
+    ...record,
+    seedFingerprint: computeChartSeedFingerprint(record),
+  };
+}
+
+export const DEMO_CHARTS: readonly SavedChartRecord[] = buildStarterDemoCharts('ru').map(
+  stampStarterChartRecord,
+);
 
 /**
  * Прежние (v1) технические демо-карты — храним для аккуратного распознавания
@@ -115,13 +163,98 @@ export function isUntouchedLegacyV1DemoChart(record: SavedChartRecord): boolean 
 }
 
 /**
- * Возвращает true только для исходной нетронутой демо-карты (текущей или v1).
- * Если пользователь отредактировал демо-карту и сохранил под себя, она считается его картой.
+ * Возвращает true только для исходной нетронутой стартовой демо-карты (любой версии).
+ * - Если у записи есть seedFingerprint: сверяем его с фактическим содержимым записи.
+ *   Любая правка пользователя меняет отпечаток -> false.
+ * - Для прежних записей без seedFingerprint (v1 и ранняя v2) сверяем поля шаблона.
  */
 export function isUntouchedDemoChart(record: SavedChartRecord): boolean {
+  if (typeof record.seedFingerprint === 'string' && record.seedFingerprint.length > 0) {
+    return record.seedFingerprint === computeChartSeedFingerprint(record);
+  }
   const demo = DEMO_CHARTS_BY_ID.get(record.id);
   if (demo && matchesTemplateRecord(record, demo)) return true;
   return isUntouchedLegacyV1DemoChart(record);
+}
+
+export interface StarterSyncPlan {
+  readonly toPut: SavedChartRecord[];
+  readonly toDeleteIds: string[];
+  readonly markSeededV1: boolean;
+  readonly markSeededV2: boolean;
+}
+
+/**
+ * Чистый планировщик безопасной синхронизации стартовых карт при обновлении приложения.
+ * Гарантирует:
+ * 1. Пользовательские карты и отредактированные копии стартовых карт НИКОГДА не перезаписываются.
+ * 2. Удалённые пользователем стартовые карты (soft-deleted) НИКОГДА не воскрешаются.
+ * 3. Нетронутые стартовые карты в IndexedDB мягко обновляются при обновлении данных библиотеки.
+ */
+export function planStarterChartsSync(
+  allRecords: readonly SavedChartRecord[],
+  starterCharts: readonly SavedChartRecord[],
+  meta: { seededV1: boolean; seededV2: boolean },
+): StarterSyncPlan {
+  const active = allRecords.filter((c) => !c.deletedAt);
+
+  if (active.length === 0) {
+    if (!meta.seededV1 && !meta.seededV2) {
+      return {
+        toPut: [...starterCharts],
+        toDeleteIds: [],
+        markSeededV1: true,
+        markSeededV2: true,
+      };
+    }
+    return {
+      toPut: [],
+      toDeleteIds: [],
+      markSeededV1: false,
+      markSeededV2: !meta.seededV2,
+    };
+  }
+
+  // Безопасная замена v1 → v2+, только если пользователь ни разу не добавлял и не правил карты.
+  if (!meta.seededV2 && active.every((c) => isUntouchedLegacyV1DemoChart(c))) {
+    return {
+      toPut: [...starterCharts],
+      toDeleteIds: active.map((c) => c.id),
+      markSeededV1: !meta.seededV1,
+      markSeededV2: true,
+    };
+  }
+
+  const starterById = new Map(starterCharts.map((c) => [c.id, c]));
+  const toPut: SavedChartRecord[] = [];
+
+  for (const rec of active) {
+    const latestStarter = starterById.get(rec.id);
+    if (!latestStarter) continue;
+    if (!isUntouchedDemoChart(rec)) continue;
+
+    const latestFingerprint =
+      latestStarter.seedFingerprint ?? computeChartSeedFingerprint(latestStarter);
+    const currentContentFingerprint = computeChartSeedFingerprint(rec);
+
+    if (
+      rec.seedFingerprint !== latestFingerprint ||
+      currentContentFingerprint !== latestFingerprint
+    ) {
+      toPut.push(
+        latestStarter.seedFingerprint
+          ? latestStarter
+          : stampStarterChartRecord(latestStarter),
+      );
+    }
+  }
+
+  return {
+    toPut,
+    toDeleteIds: [],
+    markSeededV1: false,
+    markSeededV2: !meta.seededV2,
+  };
 }
 
 export function createChartId(): string {
@@ -219,9 +352,9 @@ export function parseChartsBackupJson(
       skipped += 1;
       continue;
     }
-    const { deletedAt: _drop, ...clean } = item;
+    const { deletedAt: _drop, seedFingerprint: rawSeedFp, ...clean } = item;
     const nowIso = new Date().toISOString();
-    valid.push({
+    const normalized: SavedChartRecord = {
       ...clean,
       schemaVersion: STORAGE_SCHEMA_VERSION,
       calendar:
@@ -237,7 +370,12 @@ export function parseChartsBackupJson(
       presetId: typeof clean.presetId === 'string' ? clean.presetId : 'classic_ru',
       createdAt: typeof clean.createdAt === 'string' ? clean.createdAt : nowIso,
       updatedAt: typeof clean.updatedAt === 'string' ? clean.updatedAt : nowIso,
-    });
+    };
+    const validSeedFp =
+      typeof rawSeedFp === 'string' && rawSeedFp === computeChartSeedFingerprint(normalized)
+        ? rawSeedFp
+        : undefined;
+    valid.push(validSeedFp ? { ...normalized, seedFingerprint: validSeedFp } : normalized);
   }
 
   if (valid.length === 0) {
@@ -253,43 +391,45 @@ export function parseChartsBackupJson(
 
 export class IndexedDbChartRepository implements ChartRepository {
   async list(): Promise<SavedChartRecord[]> {
-    const all = await db.charts.orderBy('updatedAt').reverse().toArray();
-    const active = all.filter((c) => !c.deletedAt);
-    const seededV2 = await db.meta.get('seeded_v2');
+    const [all, seededV1Row, seededV2Row] = await Promise.all([
+      db.charts.orderBy('updatedAt').reverse().toArray(),
+      db.meta.get('seeded_v1'),
+      db.meta.get('seeded_v2'),
+    ]);
 
-    if (active.length > 0) {
-      // Безопасное обновление: если в базе остались только нетронутые технические демо v1
-      // (пользователь не создавал своих карт и не редактировал демо), заменяем их на новые эталонные.
-      if (!seededV2) {
-        const onlyUntouchedLegacy = active.every((c) => isUntouchedLegacyV1DemoChart(c));
-        if (onlyUntouchedLegacy) {
-          await db.transaction('rw', [db.charts, db.meta], async () => {
-            await db.charts.bulkDelete(active.map((c) => c.id));
-            await db.charts.bulkPut([...DEMO_CHARTS]);
-            await db.meta.put({ key: 'seeded_v1', value: 'true' });
-            await db.meta.put({ key: 'seeded_v2', value: 'true' });
-          });
-          const upgraded = await db.charts.orderBy('updatedAt').reverse().toArray();
-          return upgraded.filter((c) => !c.deletedAt);
-        }
-        await db.meta.put({ key: 'seeded_v2', value: 'true' });
-      }
-      return active;
-    }
+    const plan = planStarterChartsSync(all, DEMO_CHARTS, {
+      seededV1: Boolean(seededV1Row),
+      seededV2: Boolean(seededV2Row),
+    });
 
-    const seededFlag = await db.meta.get('seeded_v1');
-    if (!seededFlag && !seededV2) {
+    if (
+      plan.toPut.length > 0 ||
+      plan.toDeleteIds.length > 0 ||
+      plan.markSeededV1 ||
+      plan.markSeededV2
+    ) {
       await db.transaction('rw', [db.charts, db.meta], async () => {
-        await db.charts.bulkPut([...DEMO_CHARTS]);
-        await db.meta.put({ key: 'seeded_v1', value: 'true' });
-        await db.meta.put({ key: 'seeded_v2', value: 'true' });
+        if (plan.toDeleteIds.length > 0) {
+          await db.charts.bulkDelete(plan.toDeleteIds);
+        }
+        if (plan.toPut.length > 0) {
+          await db.charts.bulkPut(plan.toPut);
+        }
+        if (plan.markSeededV1) {
+          await db.meta.put({ key: 'seeded_v1', value: 'true' });
+        }
+        if (plan.markSeededV2) {
+          await db.meta.put({ key: 'seeded_v2', value: 'true' });
+        }
       });
-      return db.charts.orderBy('updatedAt').reverse().toArray();
+
+      if (plan.toPut.length > 0 || plan.toDeleteIds.length > 0) {
+        const refreshed = await db.charts.orderBy('updatedAt').reverse().toArray();
+        return refreshed.filter((c) => !c.deletedAt);
+      }
     }
-    if (!seededV2) {
-      await db.meta.put({ key: 'seeded_v2', value: 'true' });
-    }
-    return [];
+
+    return all.filter((c) => !c.deletedAt);
   }
 
   async getById(id: string): Promise<SavedChartRecord | undefined> {
@@ -326,8 +466,8 @@ export class IndexedDbChartRepository implements ChartRepository {
             ? { regionCode: existing.regionCode }
             : {}),
       };
-      // Clear deletedAt if saving an active record
-      const { deletedAt: _drop, ...clean } = merged;
+      // Clear deletedAt and seedFingerprint — any user save promotes the record to user-owned.
+      const { deletedAt: _drop, seedFingerprint: _dropSeed, ...clean } = merged;
       await db.charts.put(clean);
       await db.meta.put({ key: 'seeded_v1', value: 'true' });
       await db.meta.put({ key: 'seeded_v2', value: 'true' });

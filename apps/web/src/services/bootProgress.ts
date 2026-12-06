@@ -1,4 +1,5 @@
 import type { WasmLoadProgress } from '@jyotish/ephemeris-swisseph-wasm';
+import { sharedAppUpdater } from './appUpdater.ts';
 
 export type BootStageKey = 'shell' | 'wasm' | 'compile' | 'calc' | 'ready';
 
@@ -33,22 +34,13 @@ export function finishBootScreen(): void {
   window.__jyotishBoot?.done();
 }
 
-let swRegistered = false;
-
 /**
  * Registers the PWA Service Worker AFTER the first chart has painted (and optionally
  * after DE441 ephemeris files finish downloading) so SW precaching never steals
  * bandwidth or CPU from the cold initial load.
+ * On repeat visits / reloads where a SW already exists, sharedAppUpdater.init()
+ * already attached and started checking for updates immediately on boot.
  */
 export function registerServiceWorkerDeferred(): void {
-  if (swRegistered || !import.meta.env.PROD) return;
-  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
-  swRegistered = true;
-
-  const swUrl = `${import.meta.env.BASE_URL}sw.js`;
-  void navigator.serviceWorker
-    .register(swUrl, { scope: import.meta.env.BASE_URL })
-    .catch(() => {
-      swRegistered = false;
-    });
+  sharedAppUpdater.registerDeferred();
 }

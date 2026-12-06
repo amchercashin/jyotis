@@ -8,6 +8,7 @@ import {
   type TzDatabase,
 } from '@jyotish/geo';
 import { db, type IndexedCityRow } from './chartDb.ts';
+import { APP_BUILD_INFO, buildCitiesDatasetVersionTag } from './buildInfo.ts';
 import type { GeoWorkerResponse } from '../worker/geoIndex.worker.ts';
 
 let tzLookupPromise: Promise<(lat: number, lon: number) => string> | null = null;
@@ -87,8 +88,9 @@ export function ensureOfflineCitiesIndexed(): Promise<number> {
         new URL('../worker/geoIndex.worker.ts', import.meta.url),
         { type: 'module' },
       );
+      const citiesHash = APP_BUILD_INFO.citiesHash;
       const url = new URL(
-        `${import.meta.env.BASE_URL}geo/cities.json.gz`,
+        `${import.meta.env.BASE_URL}geo/cities.json.gz?h=${encodeURIComponent(citiesHash)}`,
         window.location.origin,
       ).href;
 
@@ -106,7 +108,11 @@ export function ensureOfflineCitiesIndexed(): Promise<number> {
         citiesIndexPromise = null;
         reject(new Error(e.message || 'Geo index worker error'));
       };
-      worker.postMessage({ type: 'index_cities', url });
+      worker.postMessage({
+        type: 'index_cities',
+        url,
+        expectedVersion: buildCitiesDatasetVersionTag(citiesHash),
+      });
     });
   }
   return citiesIndexPromise;

@@ -44,6 +44,7 @@ interface CalcSettingsModalProps {
   desktopLayout: DesktopLayoutPreference;
   onChangeDesktopLayout: (layout: DesktopLayoutPreference) => void;
   storageSection?: ReactNode;
+  appVersionSection?: ReactNode;
 }
 
 export function CalcSettingsModal({
@@ -70,6 +71,7 @@ export function CalcSettingsModal({
   desktopLayout,
   onChangeDesktopLayout,
   storageSection,
+  appVersionSection,
 }: CalcSettingsModalProps) {
   const t = UI_TEXT[locale];
   const ru = locale === 'ru';
@@ -598,6 +600,15 @@ export function CalcSettingsModal({
                 {ru ? 'Локальное хранение карт и бэкап' : 'Local Chart Storage & Backup'}
               </div>
               {storageSection}
+            </div>
+          )}
+
+          {appVersionSection && (
+            <div className="settings-storage-section">
+              <div className="settings-storage-heading">
+                {ru ? 'Приложение и обновления' : 'App & Updates'}
+              </div>
+              {appVersionSection}
             </div>
           )}
         </div>

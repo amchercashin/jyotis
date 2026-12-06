@@ -33,6 +33,12 @@ export interface SavedChartRecord {
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly deletedAt?: string;
+  /**
+   * Content fingerprint stamped ONLY on auto-seeded starter demo charts.
+   * Cleared automatically when a user edits/saves a chart so user data is never
+   * overwritten when built-in library/starter charts are updated in newer versions.
+   */
+  readonly seedFingerprint?: string;
 }
 
 export interface ParsedJhdData {

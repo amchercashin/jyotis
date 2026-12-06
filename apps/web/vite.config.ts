@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,13 +12,46 @@ const GEO_SRC = path.resolve(__dirname, '../../packages/geo/data');
 
 const BASE_PATH = process.env.VITE_BASE_PATH ?? '/';
 
+function hashFileShort(filePath: string): string {
+  try {
+    const buf = fs.readFileSync(filePath);
+    return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
+  } catch {
+    return 'unknown';
+  }
+}
+
+function resolveGitSha(): string {
+  const fromEnv = process.env.GITHUB_SHA?.trim();
+  if (fromEnv && fromEnv.length >= 7) return fromEnv.slice(0, 7);
+  try {
+    return execSync('git rev-parse --short HEAD', {
+      cwd: __dirname,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+      .toString()
+      .trim();
+  } catch {
+    return 'local';
+  }
+}
+
+interface BuildMetaPayload {
+  buildId: string;
+  gitSha: string;
+  builtAt: string;
+  citiesHash: string;
+  tzHash: string;
+}
+
 /**
- * Serves /geo/* under BASE_PATH in dev and copies them to dist/ on build.
+ * Serves /geo/* and /version.json under BASE_PATH in dev and emits them to dist/ on build.
  * swisseph.wasm and DE441 .se1 ephemeris files are imported directly via Vite ?url assets
  * (immutable content hashes, zero duplication, zero Workbox ?__WB_REVISION__ double downloads!).
  */
-function staticDataAssetsPlugin(): Plugin {
+function staticDataAssetsPlugin(meta: BuildMetaPayload): Plugin {
   const basePrefix = BASE_PATH.replace(/\/$/, '');
+  const versionJson = `${JSON.stringify(meta, null, 2)}\n`;
   return {
     name: 'jyotish-static-assets',
     configureServer(server) {
@@ -24,6 +59,12 @@ function staticDataAssetsPlugin(): Plugin {
         let cleanUrl = (req.url ?? '').split('?')[0] ?? '';
         if (basePrefix && cleanUrl.startsWith(basePrefix)) {
           cleanUrl = cleanUrl.slice(basePrefix.length);
+        }
+        if (cleanUrl === '/version.json') {
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.setHeader('Cache-Control', 'no-store');
+          res.end(versionJson);
+          return;
         }
         if (cleanUrl.startsWith('/geo/')) {
           const filename = path.basename(cleanUrl);
@@ -45,109 +86,147 @@ function staticDataAssetsPlugin(): Plugin {
       for (const file of fs.readdirSync(GEO_SRC)) {
         fs.copyFileSync(path.join(GEO_SRC, file), path.join(distGeo, file));
       }
+
+      fs.writeFileSync(path.join(distDir, 'version.json'), versionJson, 'utf-8');
     },
   };
 }
 
-export default defineConfig({
-  base: BASE_PATH,
-  plugins: [
-    react(),
-    staticDataAssetsPlugin(),
-    VitePWA({
-      registerType: 'prompt',
-      // Registered manually right after first chart paints so SW install never competes with cold boot!
-      injectRegister: false,
-      manifest: {
-        id: BASE_PATH,
-        name: 'Jyotish Workbench — Ведическая астрология',
-        short_name: 'Jyotish',
-        lang: 'ru',
-        description:
-          'Профессиональное офлайн-приложение по джйотиш с точностью Swiss Ephemeris, 16 варгами, Вимшоттари и первоисточниками.',
-        start_url: BASE_PATH,
-        scope: BASE_PATH,
-        theme_color: '#2D4A3E',
-        background_color: '#FAF8F4',
-        display: 'standalone',
-        icons: [
-          {
-            src: 'icon-192.png',
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'any',
-          },
-          {
-            src: 'icon-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any',
-          },
-          {
-            src: 'icon-maskable-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable',
-          },
-          {
-            src: 'icon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
-            purpose: 'any',
-          },
-        ],
-      },
-      workbox: {
-        cleanupOutdatedCaches: true,
-        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        // Keep SW precache lean: core app shell, wasm, and tiny 41KB tzdb.
-        // Heavy DE441 .se1 (2.03 MB) and cities.json.gz (1.1 MB) use CacheFirst runtime caches
-        // populated by workers after first paint — zero duplicate downloads & instant offline reuse!
-        globPatterns: ['**/*.{js,css,html,wasm}', 'apple-touch-icon.png', 'geo/tz-transitions.json.gz'],
-        runtimeCaching: [
-          {
-            urlPattern: /\/assets\/.*\.se1$/,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'jyotish-ephe-dataset',
-              expiration: { maxEntries: 6, maxAgeSeconds: 60 * 60 * 24 * 365 },
+export default defineConfig(({ command }) => {
+  const citiesHash = hashFileShort(path.join(GEO_SRC, 'cities.json.gz'));
+  const tzHash = hashFileShort(path.join(GEO_SRC, 'tz-transitions.json.gz'));
+  const gitSha = command === 'build' ? resolveGitSha() : 'dev';
+  const builtAt = new Date().toISOString();
+  const buildId =
+    command === 'build'
+      ? `${gitSha}-${builtAt.replace(/[-:TZ.]/g, '').slice(0, 14)}`
+      : 'dev';
+
+  const buildMeta: BuildMetaPayload = {
+    buildId,
+    gitSha,
+    builtAt,
+    citiesHash,
+    tzHash,
+  };
+
+  return {
+    base: BASE_PATH,
+    define: {
+      __JYOTISH_BUILD_ID__: JSON.stringify(buildMeta.buildId),
+      __JYOTISH_GIT_SHA__: JSON.stringify(buildMeta.gitSha),
+      __JYOTISH_BUILT_AT__: JSON.stringify(buildMeta.builtAt),
+      __JYOTISH_CITIES_HASH__: JSON.stringify(buildMeta.citiesHash),
+      __JYOTISH_TZ_HASH__: JSON.stringify(buildMeta.tzHash),
+    },
+    plugins: [
+      react(),
+      staticDataAssetsPlugin(buildMeta),
+      VitePWA({
+        registerType: 'prompt',
+        // Registered via appUpdater: immediate update check if already registered,
+        // deferred registration on cold first visit so SW install never competes with cold boot.
+        injectRegister: false,
+        manifest: {
+          id: BASE_PATH,
+          name: 'Jyotish Workbench — Ведическая астрология',
+          short_name: 'Jyotish',
+          lang: 'ru',
+          description:
+            'Профессиональное офлайн-приложение по джйотиш с точностью Swiss Ephemeris, 16 варгами, Вимшоттари и первоисточниками.',
+          start_url: BASE_PATH,
+          scope: BASE_PATH,
+          theme_color: '#2D4A3E',
+          background_color: '#FAF8F4',
+          display: 'standalone',
+          icons: [
+            {
+              src: 'icon-192.png',
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any',
             },
-          },
-          {
-            urlPattern: /\/geo\/cities\.json\.gz$/,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'jyotish-cities-dataset',
-              expiration: { maxEntries: 2, maxAgeSeconds: 60 * 60 * 24 * 90 },
+            {
+              src: 'icon-512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any',
             },
+            {
+              src: 'icon-maskable-512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'maskable',
+            },
+            {
+              src: 'icon.svg',
+              sizes: 'any',
+              type: 'image/svg+xml',
+              purpose: 'any',
+            },
+          ],
+        },
+        workbox: {
+          cleanupOutdatedCaches: true,
+          // Activate explicitly via SKIP_WAITING (prompt / reload auto-activate),
+          // then claim all open clients cleanly so controllerchange fires reliably across tabs.
+          clientsClaim: true,
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          // Keep SW precache lean: core app shell, wasm, and tiny 41KB tzdb.
+          // Heavy DE441 .se1 (2.03 MB) and version-hashed cities.json.gz (1.1 MB) use CacheFirst
+          // runtime caches populated by workers after first paint.
+          globPatterns: ['**/*.{js,css,html,wasm}', 'apple-touch-icon.png', 'geo/tz-transitions.json.gz'],
+          globIgnores: ['**/version.json'],
+          navigateFallbackDenylist: [/\/version\.json$/],
+          runtimeCaching: [
+            {
+              urlPattern: /\/version\.json(\?.*)?$/,
+              handler: 'NetworkOnly',
+            },
+            {
+              urlPattern: /\/assets\/.*\.se1$/,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'jyotish-ephe-dataset',
+                expiration: { maxEntries: 6, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              },
+            },
+            {
+              urlPattern: /\/geo\/cities\.json\.gz(\?.*)?$/,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'jyotish-cities-dataset',
+                expiration: { maxEntries: 2, maxAgeSeconds: 60 * 60 * 24 * 90 },
+              },
+            },
+          ],
+        },
+      }),
+    ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (
+              id.includes('/node_modules/react/') ||
+              id.includes('/node_modules/react-dom/') ||
+              id.includes('/node_modules/scheduler/')
+            ) {
+              return 'react';
+            }
+            if (id.includes('/node_modules/dexie/')) {
+              return 'dexie';
+            }
+            return undefined;
           },
-        ],
-      },
-    }),
-  ],
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (
-            id.includes('/node_modules/react/') ||
-            id.includes('/node_modules/react-dom/') ||
-            id.includes('/node_modules/scheduler/')
-          ) {
-            return 'react';
-          }
-          if (id.includes('/node_modules/dexie/')) {
-            return 'dexie';
-          }
-          return undefined;
         },
       },
     },
-  },
-  worker: {
-    format: 'es',
-  },
-  optimizeDeps: {
-    exclude: ['@jyotish/ephemeris-swisseph-wasm'],
-  },
+    worker: {
+      format: 'es',
+    },
+    optimizeDeps: {
+      exclude: ['@jyotish/ephemeris-swisseph-wasm'],
+    },
+  };
 });
