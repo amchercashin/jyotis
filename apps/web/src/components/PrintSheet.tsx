@@ -10,9 +10,11 @@ import {
   formatDignity,
   formatGrahaName,
   formatRashiName,
+  formatRetroTableBadge,
   formatVaraCounterpart,
   formatVaraName,
   type Locale,
+  type RetrogradeStyle,
   type TerminologyStyle,
 } from '../i18n/terms.ts';
 import {
@@ -35,6 +37,7 @@ interface PrintSheetProps {
   leftVarga: ChartViewId;
   rightVarga: ChartViewId;
   chartStyle: ChartStyle;
+  retroStyle: RetrogradeStyle;
   layers: ChartLayers;
   locale: Locale;
   terminology: TerminologyStyle;
@@ -59,6 +62,7 @@ export function PrintSheet({
   leftVarga,
   rightVarga,
   chartStyle,
+  retroStyle,
   layers,
   locale,
   terminology,
@@ -117,6 +121,7 @@ export function PrintSheet({
               chart={chart}
               varga={leftVarga}
               style={chartStyle}
+              retroStyle={retroStyle}
               layers={layers}
               locale={locale}
               terminology={terminology}
@@ -138,6 +143,7 @@ export function PrintSheet({
               chart={chart}
               varga={rightVarga}
               style={chartStyle}
+              retroStyle={retroStyle}
               layers={layers}
               locale={locale}
               terminology={terminology}
@@ -204,7 +210,9 @@ export function PrintSheet({
             const statuses = [
               g.dignity !== 'neutral' ? formatDignity(g.dignity, locale, terminology) : '',
               g.isVargottama ? '▫' : '',
-              g.isRetrograde && body !== 'Rahu' && body !== 'Ketu' ? 'R' : '',
+              g.isRetrograde && body !== 'Rahu' && body !== 'Ketu'
+                ? formatRetroTableBadge(retroStyle)
+                : '',
               g.isStationary ? 'S' : '',
               g.isCombust ? '^' : '',
               g.isGandanta ? t.badgeGandantaShort : '',

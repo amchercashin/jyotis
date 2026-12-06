@@ -98,10 +98,19 @@ describe('uiPrefs', () => {
       theme: 'graphite' as const,
       locale: 'en' as const,
       chartStyle: 'south' as const,
+      retroStyle: 'rx' as const,
       drawerPinned: true,
     };
     saveUiPrefs(custom);
     expect(loadUiPrefs()).toEqual(custom);
+
+    // Legacy 'dual' terminology & unknown retroStyle migrate safely to defaults
+    store.set(
+      'jyotish_ui_prefs_v1',
+      JSON.stringify({ terminology: 'dual', retroStyle: 'unknown' }),
+    );
+    expect(loadUiPrefs().terminology).toBe('localized');
+    expect(loadUiPrefs().retroStyle).toBe('parentheses');
 
     store.set('jyotish_ui_prefs_v1', '{broken');
     expect(loadUiPrefs()).toEqual(DEFAULT_UI_PREFS);

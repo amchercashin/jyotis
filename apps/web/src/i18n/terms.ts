@@ -10,6 +10,22 @@ import { RASHIS } from '@jyotish/core';
 
 export type Locale = 'ru' | 'en';
 export type TerminologyStyle = 'localized' | 'sanskrit';
+export type RetrogradeStyle = 'parentheses' | 'index_r' | 'rx';
+
+export function formatRetroTableBadge(style: RetrogradeStyle): string {
+  if (style === 'rx') return '℞';
+  if (style === 'index_r') return 'R';
+  return '(R)';
+}
+
+export function formatRetroInspectorBadge(
+  locale: Locale,
+  style: RetrogradeStyle,
+): string {
+  const base = locale === 'ru' ? 'Ретро' : 'Retro';
+  if (style === 'rx') return `${base} ℞`;
+  return `${base} (R)`;
+}
 
 export interface GrahaTerms {
   /** Universal 2-letter Latin chart code (Vedic-Horo / JHora / international standard) */

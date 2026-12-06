@@ -11,6 +11,7 @@ import {
   formatGrahaShort,
   formatRashiName,
   type Locale,
+  type RetrogradeStyle,
   type TerminologyStyle,
 } from '../i18n/terms.ts';
 
@@ -94,6 +95,7 @@ interface CellItem {
   key: string;
   body?: CelestialBody;
   label: string;
+  isRetro?: boolean;
   degText?: string;
   statusText?: string;
   tone: 'default' | 'benefic' | 'malefic' | 'upagraha';
@@ -103,6 +105,7 @@ interface VedicChartSvgProps {
   chart: FullChartResult;
   varga: ChartViewId;
   style: ChartStyle;
+  retroStyle?: RetrogradeStyle;
   layers: ChartLayers;
   locale: Locale;
   terminology: TerminologyStyle;
@@ -458,9 +461,9 @@ function buildItemsBySign(
     // P0 1.5 fix: in divisional charts (D-2..D-60), compute sign-only dignity in that varga!
     const dignity = isRashiBase ? g.dignity : getVargaSignDignity(body, signIndex);
 
+    const isRetro = layers.statuses && g.isRetrograde && body !== 'Rahu' && body !== 'Ketu';
     const statusParts: string[] = [];
     if (layers.statuses) {
-      if (g.isRetrograde && body !== 'Rahu' && body !== 'Ketu') statusParts.push('R');
       if (isRashiBase && g.isStationary) statusParts.push('S');
       if (isRashiBase && g.isCombust) statusParts.push('^');
       if (dignity === 'exalted') statusParts.push('↑');
@@ -483,6 +486,7 @@ function buildItemsBySign(
       key: body,
       body,
       label: formatGrahaShort(body),
+      ...(isRetro ? { isRetro: true } : {}),
       ...(isRashiBase ? { degText: `${String(degInt).padStart(2, '0')}°` } : {}),
       ...(statusParts.length > 0 ? { statusText: statusParts.join('') } : {}),
       tone,
@@ -530,6 +534,7 @@ export function VedicChartSvg({
   chart,
   varga,
   style,
+  retroStyle = 'parentheses',
   layers,
   locale,
   terminology,
@@ -608,9 +613,10 @@ export function VedicChartSvg({
 
     return positioned.map(({ item, x, y, fontSize, textAnchor, showDeg, hitW, hitH }) => {
       const isSelected = item.body !== undefined && item.body === selectedGraha;
-      const textParts = [item.label];
-      if (item.statusText) textParts.push(item.statusText);
-      if (showDeg && item.degText) textParts.push(item.degText);
+      const tailParts: string[] = [];
+      if (item.statusText) tailParts.push(item.statusText);
+      if (showDeg && item.degText) tailParts.push(item.degText);
+      const tail = tailParts.length > 0 ? ` ${tailParts.join(' ')}` : '';
 
       const hitX =
         textAnchor === 'start'
@@ -650,7 +656,29 @@ export function VedicChartSvg({
               textDecoration: isSelected ? 'underline' : 'none',
             }}
           >
-            {textParts.join(' ')}
+            {item.isRetro ? (
+              retroStyle === 'parentheses' ? (
+                `(${item.label})${tail}`
+              ) : retroStyle === 'rx' ? (
+                <>
+                  {item.label}
+                  <tspan dx={fontSize * 0.08} fontSize={fontSize * 0.92}>
+                    ℞
+                  </tspan>
+                  {tail}
+                </>
+              ) : (
+                <>
+                  {item.label}
+                  <tspan fontSize={fontSize * 0.68} dy={-fontSize * 0.28}>
+                    R
+                  </tspan>
+                  {tail && <tspan dy={fontSize * 0.28}>{tail}</tspan>}
+                </>
+              )
+            ) : (
+              `${item.label}${tail}`
+            )}
           </text>
         </g>
       );

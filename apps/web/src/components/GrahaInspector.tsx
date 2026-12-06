@@ -22,7 +22,9 @@ import {
   formatPanchadhaReferenceSub,
   formatRashiName,
   formatRashiReferenceSub,
+  formatRetroInspectorBadge,
   type Locale,
+  type RetrogradeStyle,
   type TerminologyStyle,
 } from '../i18n/terms.ts';
 import { InfoPopover } from './InfoPopover.tsx';
@@ -34,6 +36,7 @@ interface GrahaInspectorProps {
   focusVarga?: ChartViewId;
   locale: Locale;
   terminology: TerminologyStyle;
+  retroStyle?: RetrogradeStyle;
   onClose?: () => void;
 }
 
@@ -43,6 +46,7 @@ export function GrahaInspector({
   focusVarga,
   locale,
   terminology,
+  retroStyle = 'parentheses',
   onClose,
 }: GrahaInspectorProps) {
   const t = UI_TEXT[locale];
@@ -269,7 +273,7 @@ export function GrahaInspector({
         {isBadhakesha && <span className="badge warn">{t.badgeBadhakesha}</span>}
         {isMaraka && <span className="badge">{t.badgeMaraka}</span>}
         {g.isRetrograde && selectedGraha !== 'Rahu' && selectedGraha !== 'Ketu' && (
-          <span className="badge">{t.badgeRetro}</span>
+          <span className="badge">{formatRetroInspectorBadge(locale, retroStyle)}</span>
         )}
         {g.isVargottama && (
           <InfoPopover

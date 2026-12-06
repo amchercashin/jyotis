@@ -66,9 +66,11 @@ import {
   formatDignity,
   formatGrahaName,
   formatRashiName,
+  formatRetroTableBadge,
   formatVaraCounterpart,
   formatVaraName,
   type Locale,
+  type RetrogradeStyle,
   type TerminologyStyle,
 } from './i18n/terms.ts';
 import {
@@ -238,6 +240,7 @@ export function App() {
   const [locale, setLocale] = useState<Locale>(initialPrefs.locale);
   const [terminology, setTerminology] = useState<TerminologyStyle>(initialPrefs.terminology);
   const [chartStyle, setChartStyle] = useState<ChartStyle>(initialPrefs.chartStyle);
+  const [retroStyle, setRetroStyle] = useState<RetrogradeStyle>(initialPrefs.retroStyle);
   const [chartSlots, setChartSlots] = useState<ChartSlotsTuple>(() =>
     typeof window !== 'undefined' ? loadSavedChartSlots() : DEFAULT_CHART_SLOTS,
   );
@@ -391,10 +394,11 @@ export function App() {
       locale,
       terminology,
       chartStyle,
+      retroStyle,
       layers,
       drawerPinned,
     });
-  }, [theme, locale, terminology, chartStyle, layers, drawerPinned]);
+  }, [theme, locale, terminology, chartStyle, retroStyle, layers, drawerPinned]);
 
   // Track background DE441 ephemeris upgrade (cold start fast Moshier -> silent 0.001" DE441)
   useEffect(() => {
@@ -1308,6 +1312,33 @@ export function App() {
                 </div>
 
                 <div className="overflow-row">
+                  <span>{locale === 'ru' ? 'Ретро' : 'Retro'}</span>
+                  <div className="chip-group">
+                    <button
+                      type="button"
+                      className={`chip ${retroStyle === 'parentheses' ? 'active' : ''}`}
+                      onClick={() => setRetroStyle('parentheses')}
+                    >
+                      (Sa)
+                    </button>
+                    <button
+                      type="button"
+                      className={`chip ${retroStyle === 'index_r' ? 'active' : ''}`}
+                      onClick={() => setRetroStyle('index_r')}
+                    >
+                      Sa<sup style={{ fontSize: '0.72em' }}>R</sup>
+                    </button>
+                    <button
+                      type="button"
+                      className={`chip ${retroStyle === 'rx' ? 'active' : ''}`}
+                      onClick={() => setRetroStyle('rx')}
+                    >
+                      Sa&#8201;℞
+                    </button>
+                  </div>
+                </div>
+
+                <div className="overflow-row">
                   <span>{locale === 'ru' ? 'Тема' : 'Theme'}</span>
                   <button
                     type="button"
@@ -1423,6 +1454,7 @@ export function App() {
             leftVarga={leftVarga}
             rightVarga={rightVarga}
             chartStyle={chartStyle}
+            retroStyle={retroStyle}
             layers={layers}
             locale={locale}
             terminology={terminology}
@@ -2181,6 +2213,7 @@ export function App() {
                             chart={res}
                             varga={viewId}
                             style={chartStyle}
+                            retroStyle={retroStyle}
                             layers={layers}
                             locale={locale}
                             terminology={terminology}
@@ -2278,6 +2311,7 @@ export function App() {
                   focusVarga={activeFourthVarga}
                   locale={locale}
                   terminology={terminology}
+                  retroStyle={retroStyle}
                   onClose={() => setSelectedGraha(null)}
                 />
               ) : (
@@ -2417,7 +2451,7 @@ export function App() {
                                 )}
                                 {g.isVargottama && <span className="badge benefic">▫</span>}
                                 {g.isRetrograde && body !== 'Rahu' && body !== 'Ketu' && (
-                                  <span className="badge">R</span>
+                                  <span className="badge">{formatRetroTableBadge(retroStyle)}</span>
                                 )}
                                 {g.isStationary && <span className="badge warn">S</span>}
                                 {g.isCombust && <span className="badge malefic">^</span>}
@@ -2664,6 +2698,7 @@ export function App() {
               focusVarga={activeFourthVarga}
               locale={locale}
               terminology={terminology}
+              retroStyle={retroStyle}
               onClose={() => setSelectedGraha(null)}
             />
           </div>
@@ -2704,6 +2739,8 @@ export function App() {
             onChangeCalendar={setCalendar}
             chartStyle={chartStyle}
             onChangeChartStyle={setChartStyle}
+            retroStyle={retroStyle}
+            onChangeRetroStyle={setRetroStyle}
             layers={layers}
             onToggleLayer={toggleLayer}
             theme={theme}

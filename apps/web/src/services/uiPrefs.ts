@@ -1,4 +1,4 @@
-import type { Locale, TerminologyStyle } from '../i18n/terms.ts';
+import type { Locale, RetrogradeStyle, TerminologyStyle } from '../i18n/terms.ts';
 import type { ChartLayers, ChartStyle } from '../components/VedicChartSvg.tsx';
 
 export type Theme = 'paper' | 'graphite';
@@ -8,6 +8,7 @@ export interface UiPrefs {
   locale: Locale;
   terminology: TerminologyStyle;
   chartStyle: ChartStyle;
+  retroStyle: RetrogradeStyle;
   layers: ChartLayers;
   drawerPinned: boolean;
 }
@@ -19,6 +20,7 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
   locale: 'ru',
   terminology: 'localized',
   chartStyle: 'north',
+  retroStyle: 'parentheses',
   layers: {
     degrees: true,
     statuses: true,
@@ -66,6 +68,10 @@ export function loadUiPrefs(): UiPrefs {
     const terminology: TerminologyStyle =
       obj?.terminology === 'sanskrit' ? 'sanskrit' : 'localized';
     const chartStyle: ChartStyle = obj?.chartStyle === 'south' ? 'south' : 'north';
+    const retroStyle: RetrogradeStyle =
+      obj?.retroStyle === 'index_r' || obj?.retroStyle === 'rx'
+        ? obj.retroStyle
+        : 'parentheses';
     const rawLayers = obj?.layers;
     const layers: ChartLayers = {
       degrees: typeof rawLayers?.degrees === 'boolean' ? rawLayers.degrees : DEFAULT_UI_PREFS.layers.degrees,
@@ -76,7 +82,7 @@ export function loadUiPrefs(): UiPrefs {
     };
     const drawerPinned = typeof obj?.drawerPinned === 'boolean' ? obj.drawerPinned : false;
 
-    return { theme, locale, terminology, chartStyle, layers, drawerPinned };
+    return { theme, locale, terminology, chartStyle, retroStyle, layers, drawerPinned };
   } catch {
     return DEFAULT_UI_PREFS;
   }

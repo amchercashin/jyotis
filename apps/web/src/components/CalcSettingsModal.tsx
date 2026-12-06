@@ -15,7 +15,7 @@ import {
   type VargaVariants,
 } from '@jyotish/core';
 import { Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
-import { UI_TEXT, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
+import { UI_TEXT, type Locale, type RetrogradeStyle, type TerminologyStyle } from '../i18n/terms.ts';
 import type { ChartLayers, ChartStyle } from './VedicChartSvg.tsx';
 
 interface CalcSettingsModalProps {
@@ -27,6 +27,8 @@ interface CalcSettingsModalProps {
   onChangeCalendar: (cal: CalendarSystem) => void;
   chartStyle: ChartStyle;
   onChangeChartStyle: (s: ChartStyle) => void;
+  retroStyle: RetrogradeStyle;
+  onChangeRetroStyle: (r: RetrogradeStyle) => void;
   layers: ChartLayers;
   onToggleLayer: (key: keyof ChartLayers) => void;
   theme: 'paper' | 'graphite';
@@ -47,6 +49,8 @@ export function CalcSettingsModal({
   onChangeCalendar,
   chartStyle,
   onChangeChartStyle,
+  retroStyle,
+  onChangeRetroStyle,
   layers,
   onToggleLayer,
   theme,
@@ -197,6 +201,48 @@ export function CalcSettingsModal({
                   onClick={() => onChangeTerminology('sanskrit')}
                 >
                   {t.termsSanskrit}
+                </button>
+              </div>
+            </div>
+
+            <div className="settings-inline-item">
+              <span className="settings-inline-label">{ru ? 'Ретро' : 'Retro'}</span>
+              <div className="chip-group compact-chips">
+                <button
+                  type="button"
+                  className={`chip ${retroStyle === 'parentheses' ? 'active' : ''}`}
+                  title={
+                    ru
+                      ? 'В скобках — стандарт Astro.Expert и JHora'
+                      : 'Parentheses — JHora & Astro.Expert standard'
+                  }
+                  onClick={() => onChangeRetroStyle('parentheses')}
+                >
+                  (Sa)
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${retroStyle === 'index_r' ? 'active' : ''}`}
+                  title={
+                    ru
+                      ? 'Верхний индекс R — стиль Vedic-Horo / AstroSage'
+                      : 'Superscript R — Vedic-Horo / AstroSage style'
+                  }
+                  onClick={() => onChangeRetroStyle('index_r')}
+                >
+                  Sa<sup style={{ fontSize: '0.72em' }}>R</sup>
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${retroStyle === 'rx' ? 'active' : ''}`}
+                  title={
+                    ru
+                      ? 'Классический астрологический символ ℞'
+                      : 'Classical retrograde glyph ℞'
+                  }
+                  onClick={() => onChangeRetroStyle('rx')}
+                >
+                  Sa&#8201;℞
                 </button>
               </div>
             </div>
