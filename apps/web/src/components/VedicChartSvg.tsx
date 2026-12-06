@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { memo, useId } from 'react';
 import type {
   CelestialBody,
   FullChartResult,
@@ -537,7 +537,7 @@ function buildItemsBySign(
   return { itemsBySign: map, lagnaSign };
 }
 
-export function VedicChartSvg({
+export const VedicChartSvg = memo(function VedicChartSvg({
   chart,
   varga,
   style,
@@ -1208,4 +1208,4 @@ export function VedicChartSvg({
     );
 
   return <div style={{ width: '100%' }}>{svgNode}</div>;
-}
+});

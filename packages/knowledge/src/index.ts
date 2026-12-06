@@ -10,6 +10,7 @@ import type { KnowledgeEntry, ScaleGroupId } from './types.ts';
 
 export * from './types.ts';
 export * from './treatises.ts';
+export * from './meta.ts';
 export * from './search.ts';
 export { KNOWLEDGE_SCALES };
 

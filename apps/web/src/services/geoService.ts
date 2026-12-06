@@ -1,16 +1,25 @@
 import {
   normalizeCityQuery,
-  resolveIanaByIsoRegion,
-  resolveTimezone,
   scoreCityMatch,
   type CityRecord,
-  type TimezoneResolution,
-  type TzDatabase,
-} from '@jyotish/geo';
-import { db, type IndexedCityRow } from './chartDb.ts';
+} from '@jyotish/geo/cities';
+import type { TimezoneResolution, TzDatabase } from '@jyotish/geo';
+import { db, type IndexedCityRow } from './dbSchema.ts';
 import { APP_BUILD_INFO, buildCitiesDatasetVersionTag } from './buildInfo.ts';
 import { decodeMaybeGzipJson } from '../utils/gzipJson.ts';
 import type { GeoWorkerResponse } from '../worker/geoIndex.worker.ts';
+
+let geoTzModulePromise: Promise<typeof import('@jyotish/geo')> | null = null;
+
+function loadGeoTzModule(): Promise<typeof import('@jyotish/geo')> {
+  if (!geoTzModulePromise) {
+    geoTzModulePromise = import('@jyotish/geo').catch((err) => {
+      geoTzModulePromise = null;
+      throw err;
+    });
+  }
+  return geoTzModulePromise;
+}
 
 let tzLookupPromise: Promise<(lat: number, lon: number) => string> | null = null;
 
@@ -49,7 +58,7 @@ export async function resolveHistoricalTimezone(
   longitude?: number,
   regionCode?: string,
 ): Promise<TimezoneResolution> {
-  const tzDb = await loadTzDatabase();
+  const [tzDb, { resolveTimezone }] = await Promise.all([loadTzDatabase(), loadGeoTzModule()]);
   return resolveTimezone(tzDb, ianaId, localDateTime, longitude, regionCode);
 }
 
@@ -62,8 +71,11 @@ export async function lookupTimezoneByCoords(
   longitude: number,
   regionCode?: string,
 ): Promise<string> {
-  const byRegion = resolveIanaByIsoRegion(regionCode);
-  if (byRegion) return byRegion;
+  if (regionCode) {
+    const { resolveIanaByIsoRegion } = await loadGeoTzModule();
+    const byRegion = resolveIanaByIsoRegion(regionCode);
+    if (byRegion) return byRegion;
+  }
   try {
     const tzlookup = await loadTzLookup();
     return tzlookup(latitude, longitude);

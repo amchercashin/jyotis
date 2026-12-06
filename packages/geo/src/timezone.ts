@@ -1,4 +1,7 @@
+import { formatOffsetSeconds } from './formatOffset.ts';
 import { evaluateRegionalRule } from './regionalOverrides.ts';
+
+export { formatOffsetSeconds };
 
 export interface CompactTzZone {
   /** [initialOffsetSeconds, initialDstSaveMinOrFlag, initialAbbrIdx?] */
@@ -83,18 +86,6 @@ const USSR_NON_RUSSIA_ZONES = new Set([
 
 export function computeLmtOffsetMinutes(longitudeDeg: number): number {
   return longitudeDeg * 4;
-}
-
-export function formatOffsetSeconds(sec: number, includeSecondsIfNonZero = true): string {
-  const sign = sec >= 0 ? '+' : '-';
-  const abs = Math.abs(Math.round(sec));
-  const hh = String(Math.floor(abs / 3600)).padStart(2, '0');
-  const mm = String(Math.floor((abs % 3600) / 60)).padStart(2, '0');
-  const ss = abs % 60;
-  if (includeSecondsIfNonZero && ss !== 0) {
-    return `${sign}${hh}:${mm}:${String(ss).padStart(2, '0')}`;
-  }
-  return `${sign}${hh}:${mm}`;
 }
 
 function unixSecToLocalIsoDate(unixSec: number, offsetSec: number): string {

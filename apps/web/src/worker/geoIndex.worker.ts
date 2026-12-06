@@ -2,8 +2,8 @@ import {
   buildCitySearchTokens,
   unpackCitiesDataset,
   type CompactCitiesDataset,
-} from '@jyotish/geo';
-import { db, type IndexedCityRow } from '../services/chartDb.ts';
+} from '@jyotish/geo/cities';
+import { db, type IndexedCityRow } from '../services/dbSchema.ts';
 import {
   APP_BUILD_INFO,
   CITIES_DATASET_VERSION,

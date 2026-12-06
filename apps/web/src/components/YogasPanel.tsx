@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { formatSourceRef } from '@jyotish/knowledge';
+import { formatSourceRef } from '@jyotish/knowledge/sources';
 import type { ChartYogaReport, DetectedYoga, YogaCategory, YogaLens } from '@jyotish/rules';
 import { BookOpen, Eye, Sparkles } from 'lucide-react';
 import type { Locale } from '../i18n/terms.ts';

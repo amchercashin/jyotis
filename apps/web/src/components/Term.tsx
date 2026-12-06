@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import {
-  TREATISES,
-  formatSourceRef,
-  getKnowledgeEntry,
-  getKnowledgeScale,
-  type KnowledgeEntry,
-} from '@jyotish/knowledge';
+import type { KnowledgeEntry } from '@jyotish/knowledge';
 import { ArrowLeft, ArrowRight, BookOpen, Info } from 'lucide-react';
+import {
+  getLoadedKnowledgeModule,
+  loadKnowledgeModule,
+  prefetchKnowledgeModule,
+  type KnowledgeModule,
+} from '../services/knowledgeLoader.ts';
 import { HoverTooltip } from './HoverTooltip.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
 import { useTermContext } from './TermContext.tsx';
@@ -70,29 +70,56 @@ export function Term({
   const { locale, terminology, termHints, openPedia } = useTermContext();
   const [open, setOpen] = useState(false);
   const [history, setHistory] = useState<string[]>([id]);
+  const [knowledge, setKnowledge] = useState<KnowledgeModule | null>(() =>
+    getLoadedKnowledgeModule(),
+  );
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     setHistory([id]);
   }, [id]);
 
-  const currentId = history[history.length - 1] ?? id;
-  const rootEntry = getKnowledgeEntry(id);
-  const entry = getKnowledgeEntry(currentId) ?? rootEntry;
+  useEffect(() => {
+    if (!open || knowledge) return;
+    let cancelled = false;
+    setLoadFailed(false);
+    void loadKnowledgeModule()
+      .then((mod) => {
+        if (!cancelled) setKnowledge(mod);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, knowledge]);
 
-  if (!entry || !rootEntry) {
+  const currentId = history[history.length - 1] ?? id;
+  const rootEntry = knowledge?.getKnowledgeEntry(id);
+  const entry = knowledge?.getKnowledgeEntry(currentId) ?? rootEntry;
+
+  // If knowledge corpus is already loaded and this term ID genuinely does not exist,
+  // render plain children without an interactive trigger.
+  if (knowledge && (!entry || !rootEntry)) {
     return <span className={className}>{children}</span>;
   }
 
   const ru = locale === 'ru';
   const isRoot = currentId === id;
-  const sanskritSub = formatSanskritSub(entry, locale);
-  const scaleSteps = entry.scaleGroup ? getKnowledgeScale(entry.scaleGroup) : null;
-  const relatedEntries = (entry.relatedIds ?? [])
-    .map((rid) => getKnowledgeEntry(rid))
-    .filter((e): e is KnowledgeEntry => Boolean(e))
-    .slice(0, 4);
+  const sanskritSub = entry ? formatSanskritSub(entry, locale) : null;
+  const scaleSteps =
+    entry?.scaleGroup && knowledge ? knowledge.getKnowledgeScale(entry.scaleGroup) : null;
+  const relatedEntries =
+    entry && knowledge
+      ? (entry.relatedIds ?? [])
+          .map((rid) => knowledge.getKnowledgeEntry(rid))
+          .filter((e): e is KnowledgeEntry => Boolean(e))
+          .slice(0, 4)
+      : [];
 
   const handleOpenChange = (next: boolean) => {
+    if (next) prefetchKnowledgeModule();
     setOpen(next);
     setHistory([id]);
   };
@@ -111,7 +138,7 @@ export function Term({
       ? `info-pill-btn ${tone !== 'default' ? tone : ''} ${className ?? ''}`.trim()
       : `term-inline ${termHints ? 'hints-on' : 'hints-subtle'} ${className ?? ''}`.trim();
 
-  const headerContent = (
+  const headerContent = entry ? (
     <div className="term-pop-head-inner">
       <div className="term-pop-head-row">
         {history.length > 1 && (
@@ -128,6 +155,10 @@ export function Term({
         <strong className="term-pop-title">{entry.title[locale]}</strong>
       </div>
       {sanskritSub && <div className="term-pop-sanskrit">{sanskritSub}</div>}
+    </div>
+  ) : (
+    <div className="term-pop-head-inner">
+      <strong className="term-pop-title">{ru ? 'Справка джйотиш' : 'Jyotish Reference'}</strong>
     </div>
   );
 
@@ -154,7 +185,7 @@ export function Term({
         className="term-foot-pedia"
         onClick={() => {
           setOpen(false);
-          openPedia(entry.id);
+          openPedia(entry?.id ?? id);
         }}
       >
         <BookOpen size={12} />
@@ -168,15 +199,20 @@ export function Term({
       open={open}
       onOpenChange={handleOpenChange}
       ariaLabel={
-        ru
-          ? `Пояснение термина: ${rootEntry.title.ru}`
-          : `Term explanation: ${rootEntry.title.en}`
+        rootEntry
+          ? ru
+            ? `Пояснение термина: ${rootEntry.title.ru}`
+            : `Term explanation: ${rootEntry.title.en}`
+          : ru
+            ? 'Пояснение термина'
+            : 'Term explanation'
       }
       headerContent={headerContent}
       footerContent={footerContent}
       triggerClassName={triggerClass}
       align={align}
       width={width}
+      onTriggerHover={prefetchKnowledgeModule}
       trigger={
         variant === 'badge' ? (
           <>
@@ -188,79 +224,96 @@ export function Term({
         )
       }
     >
-      <div className="term-pop-body">
-        <p className="term-pop-def">{entry.shortDef[locale]}</p>
+      {entry && knowledge ? (
+        <div className="term-pop-body">
+          <p className="term-pop-def">{entry.shortDef[locale]}</p>
 
-        {scaleSteps && (
-          <div
-            className="term-scale-bar"
-            role="list"
-            aria-label={ru ? 'Шкала градаций' : 'Scale tiers'}
-          >
-            {scaleSteps.map((step) => {
-              const active = step.entryId === entry.id;
-              const label =
-                terminology === 'sanskrit'
-                  ? step.sanskritLabel[locale]
-                  : step.shortLabel[locale];
-              return (
-                <span key={step.entryId} role="listitem" style={{ display: 'contents' }}>
-                  <button
-                    type="button"
-                    className={`term-scale-step tone-${step.tone} ${active ? 'active' : ''}`}
-                    onClick={() => navigateTo(step.entryId)}
-                    title={getKnowledgeEntry(step.entryId)?.title[locale]}
-                  >
-                    {label}
-                  </button>
-                </span>
-              );
-            })}
-          </div>
-        )}
+          {scaleSteps && (
+            <div
+              className="term-scale-bar"
+              role="list"
+              aria-label={ru ? 'Шкала градаций' : 'Scale tiers'}
+            >
+              {scaleSteps.map((step) => {
+                const active = step.entryId === entry.id;
+                const label =
+                  terminology === 'sanskrit'
+                    ? step.sanskritLabel[locale]
+                    : step.shortLabel[locale];
+                return (
+                  <span key={step.entryId} role="listitem" style={{ display: 'contents' }}>
+                    <button
+                      type="button"
+                      className={`term-scale-step tone-${step.tone} ${active ? 'active' : ''}`}
+                      onClick={() => navigateTo(step.entryId)}
+                      title={knowledge.getKnowledgeEntry(step.entryId)?.title[locale]}
+                    >
+                      {label}
+                    </button>
+                  </span>
+                );
+              })}
+            </div>
+          )}
 
-        {isRoot && contextNote && (
-          <div className="term-context-box">
-            <span className="term-context-k">
-              {ru ? 'В этой карте:' : 'In this chart:'}
-            </span>{' '}
-            <span>{contextNote}</span>
-          </div>
-        )}
+          {isRoot && contextNote && (
+            <div className="term-context-box">
+              <span className="term-context-k">
+                {ru ? 'В этой карте:' : 'In this chart:'}
+              </span>{' '}
+              <span>{contextNote}</span>
+            </div>
+          )}
 
-        {entry.howToRead && (
-          <p className="term-pop-tip">{entry.howToRead[locale]}</p>
-        )}
+          {entry.howToRead && (
+            <p className="term-pop-tip">{entry.howToRead[locale]}</p>
+          )}
 
-        {entry.sources.length > 0 ? (
-          <div className="term-sources-line">
-            <span className="term-source-badge" title={TREATISES[entry.sources[0]!.treatiseId].edition}>
-              {entry.reliability === 'classical_shloka' ? '🏛' : '🧭'}{' '}
-              {entry.sources.map((s) => formatSourceRef(s, locale)).join(' · ')}
-            </span>
-          </div>
-        ) : entry.standardRef ? (
-          <div className="term-sources-line">
-            <span className="term-source-badge">📐 {entry.standardRef[locale]}</span>
-          </div>
-        ) : null}
-
-        {relatedEntries.length > 0 && (
-          <div className="term-related-row">
-            <span className="term-related-label">{ru ? 'См. также:' : 'See also:'}</span>
-            {relatedEntries.map((rel) => (
-              <button
-                key={rel.id}
-                type="button"
-                className="term-related-chip"
-                onClick={() => navigateTo(rel.id)}
+          {entry.sources.length > 0 ? (
+            <div className="term-sources-line">
+              <span
+                className="term-source-badge"
+                title={knowledge.TREATISES[entry.sources[0]!.treatiseId].edition}
               >
-                {rel.title[locale].replace(/\s*\([^)]*\)\s*$/, '')}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+                {entry.reliability === 'classical_shloka' ? '🏛' : '🧭'}{' '}
+                {entry.sources.map((s) => knowledge.formatSourceRef(s, locale)).join(' · ')}
+              </span>
+            </div>
+          ) : entry.standardRef ? (
+            <div className="term-sources-line">
+              <span className="term-source-badge">📐 {entry.standardRef[locale]}</span>
+            </div>
+          ) : null}
+
+          {relatedEntries.length > 0 && (
+            <div className="term-related-row">
+              <span className="term-related-label">{ru ? 'См. также:' : 'See also:'}</span>
+              {relatedEntries.map((rel) => (
+                <button
+                  key={rel.id}
+                  type="button"
+                  className="term-related-chip"
+                  onClick={() => navigateTo(rel.id)}
+                >
+                  {rel.title[locale].replace(/\s*\([^)]*\)\s*$/, '')}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="term-pop-body">
+          <p className="term-pop-def" style={{ color: 'var(--muted)' }}>
+            {loadFailed
+              ? ru
+                ? 'Не удалось загрузить справочник. Проверьте сеть или обновите страницу.'
+                : 'Failed to load reference. Check connection or reload the page.'
+              : ru
+                ? 'Загрузка справки…'
+                : 'Loading reference…'}
+          </p>
+        </div>
+      )}
     </InfoPopover>
   );
 

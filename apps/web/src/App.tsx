@@ -19,9 +19,11 @@ import {
   type RashiIndex,
   type SavedChartRecord,
 } from '@jyotish/core';
-import { formatOffsetSeconds, type CityRecord, type TimezoneResolution } from '@jyotish/geo';
-import { ALL_KNOWLEDGE_ENTRIES, TREATISE_LIST } from '@jyotish/knowledge';
-import { evaluateChartYogas, type DetectedYoga, type YogaLens } from '@jyotish/rules';
+import { formatOffsetSeconds } from '@jyotish/geo/format';
+import type { CityRecord } from '@jyotish/geo/cities';
+import type { TimezoneResolution } from '@jyotish/geo';
+import { KNOWLEDGE_COUNTS } from '@jyotish/knowledge/meta';
+import type { ChartYogaReport, DetectedYoga, YogaLens } from '@jyotish/rules';
 import {
   BookOpen,
   BookmarkPlus,
@@ -67,14 +69,14 @@ import {
 } from './services/chartDb.ts';
 import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.ts';
 import {
-  FAMOUS_CHARTS,
-  FAMOUS_CHARTS_BY_ID,
+  FAMOUS_CHARTS_COUNT,
   FAMOUS_CHART_CATEGORIES,
   famousChartToSavedRecord,
   matchesFamousQuery,
   type FamousChartCategory,
   type FamousChartEntry,
-} from './data/famousCharts.ts';
+} from './data/roddenMeta.ts';
+import { STARTER_CHARTS_BY_ID } from './data/starterCharts.ts';
 import {
   ensureOfflineCitiesIndexed,
   lookupTimezoneByCoords,
@@ -115,6 +117,28 @@ const loadPrintSheet = () =>
   import('./components/PrintSheet.tsx').then((m) => ({ default: m.PrintSheet }));
 const loadJyotishpediaModal = () =>
   import('./components/JyotishpediaModal.tsx').then((m) => ({ default: m.JyotishpediaModal }));
+
+let rulesModulePromise: Promise<typeof import('@jyotish/rules')> | null = null;
+function loadRulesModule(): Promise<typeof import('@jyotish/rules')> {
+  if (!rulesModulePromise) {
+    rulesModulePromise = import('@jyotish/rules').catch((err) => {
+      rulesModulePromise = null;
+      throw err;
+    });
+  }
+  return rulesModulePromise;
+}
+
+let famousChartsModulePromise: Promise<typeof import('./data/famousCharts.ts')> | null = null;
+function loadFamousChartsModule(): Promise<typeof import('./data/famousCharts.ts')> {
+  if (!famousChartsModulePromise) {
+    famousChartsModulePromise = import('./data/famousCharts.ts').catch((err) => {
+      famousChartsModulePromise = null;
+      throw err;
+    });
+  }
+  return famousChartsModulePromise;
+}
 
 const DashaTree = lazy(loadDashaTree);
 const AskAiModal = lazy(loadAskAiModal);
@@ -413,6 +437,11 @@ export function App() {
   const [libraryFilter, setLibraryFilter] = useState('');
   const [libraryCategory, setLibraryCategory] = useState<'all' | FamousChartCategory>('all');
   const [libraryOnlyVerified, setLibraryOnlyVerified] = useState(false);
+  const [famousLibrary, setFamousLibrary] = useState<readonly FamousChartEntry[] | null>(null);
+  const [famousById, setFamousById] = useState<ReadonlyMap<string, FamousChartEntry>>(
+    STARTER_CHARTS_BY_ID,
+  );
+  const [yogaReport, setYogaReport] = useState<ChartYogaReport | null>(null);
 
   // Active editable chart form state (initialized from DEMO_CHARTS[0] for 0-flicker cold boot)
   const [activeId, setActiveId] = useState<string>(INITIAL_DEMO.id);
@@ -554,7 +583,7 @@ export function App() {
     document.documentElement.lang = locale;
     document.title = UI_TEXT[locale].pageTitle;
     // Re-localize active untouched Famous Library chart title/place/notes on RU <-> EN switch
-    const entry = FAMOUS_CHARTS_BY_ID.get(activeId);
+    const entry = famousById.get(activeId);
     if (
       entry &&
       !hasUnsavedEdits &&
@@ -570,6 +599,30 @@ export function App() {
       setSavedDraftSignature(makeRecordDraftSignature(nextRec));
     }
   }, [locale]);
+
+  // Lazy-load full 36-chart famous library when the DB drawer opens or a non-starter famous chart is in DB
+  useEffect(() => {
+    if (famousLibrary) return;
+    const needsLibrary =
+      activeDrawer === 'db' ||
+      (isMobileViewport && mobileSection === 'db') ||
+      (activeId.startsWith('famous-') && !STARTER_CHARTS_BY_ID.has(activeId)) ||
+      savedCharts.some((c) => c.id.startsWith('famous-') && !STARTER_CHARTS_BY_ID.has(c.id));
+    if (!needsLibrary) return;
+    let cancelled = false;
+    void loadFamousChartsModule()
+      .then((mod) => {
+        if (cancelled) return;
+        setFamousLibrary(mod.FAMOUS_CHARTS);
+        setFamousById(mod.FAMOUS_CHARTS_BY_ID);
+      })
+      .catch(() => {
+        // Non-fatal; retry next time drawer opens
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [famousLibrary, activeDrawer, isMobileViewport, mobileSection, activeId, savedCharts]);
 
   useEffect(() => {
     saveUiPrefs({
@@ -1543,7 +1596,25 @@ export function App() {
       document.removeEventListener('visibilitychange', onVis);
     };
   }, []);
-  const yogaReport = useMemo(() => (res ? evaluateChartYogas(res) : null), [res]);
+  useEffect(() => {
+    if (!res) {
+      setYogaReport(null);
+      return;
+    }
+    let cancelled = false;
+    void loadRulesModule()
+      .then((mod) => {
+        if (!cancelled) {
+          setYogaReport(mod.evaluateChartYogas(res));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setYogaReport(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [res]);
   const activeYoga = hoveredYoga ?? pinnedYoga;
 
   const yogaCountByLensSign = useMemo(() => {
@@ -1565,10 +1636,10 @@ export function App() {
     return result;
   }, [yogaReport]);
 
-  const openPedia = (termId?: string) => {
+  const openPedia = useCallback((termId?: string) => {
     setPediaTermId(termId ?? null);
     setPediaOpen(true);
-  };
+  }, []);
 
   const handleShowYogaOnChart = useCallback(
     (yoga: DetectedYoga) => {
@@ -1643,12 +1714,12 @@ export function App() {
 
   const filteredLibrary = useMemo(
     () =>
-      FAMOUS_CHARTS.filter((entry) => {
+      (famousLibrary ?? []).filter((entry) => {
         if (libraryCategory !== 'all' && entry.category !== libraryCategory) return false;
         if (libraryOnlyVerified && entry.reliability !== 'verified') return false;
         return matchesFamousQuery(entry, libraryFilter);
       }),
-    [libraryCategory, libraryOnlyVerified, libraryFilter],
+    [famousLibrary, libraryCategory, libraryOnlyVerified, libraryFilter],
   );
 
   const leftVarga = chartSlots[0];
@@ -2202,16 +2273,19 @@ export function App() {
   const effectivePrimaryTab: Exclude<CenterTab, 'dasha'> =
     centerTab === 'dasha' ? 'table' : centerTab;
 
+  const termContextValue = useMemo(
+    () => ({
+      locale,
+      terminology,
+      termHints,
+      openPedia,
+      selectGraha: setSelectedGraha,
+    }),
+    [locale, terminology, termHints, openPedia],
+  );
+
   return (
-    <TermContextProvider
-      value={{
-        locale,
-        terminology,
-        termHints,
-        openPedia,
-        selectGraha: setSelectedGraha,
-      }}
-    >
+    <TermContextProvider value={termContextValue}>
     <div className="app-shell">
       {/* Hidden file inputs */}
       <input
@@ -3144,7 +3218,7 @@ export function App() {
                 <span>
                   {dbView === 'saved'
                     ? `${t.myChartsTab} (${savedCharts.length})`
-                    : `${t.libraryTab} (${FAMOUS_CHARTS.length})`}
+                    : `${t.libraryTab} (${famousLibrary?.length ?? FAMOUS_CHARTS_COUNT})`}
                 </span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                   {layout.canPinDrawer && (
@@ -3189,7 +3263,7 @@ export function App() {
                   className={`chip ${dbView === 'library' ? 'active' : ''}`}
                   onClick={() => setDbView('library')}
                 >
-                  {t.libraryTab} ({FAMOUS_CHARTS.length})
+                  {t.libraryTab} ({famousLibrary?.length ?? FAMOUS_CHARTS_COUNT})
                 </button>
               </div>
 
@@ -3261,7 +3335,7 @@ export function App() {
 
                   <div className="saved-list">
                     {filteredSaved.map((c) => {
-                      const rawLib = !anonymize ? FAMOUS_CHARTS_BY_ID.get(c.id) : undefined;
+                      const rawLib = !anonymize ? famousById.get(c.id) : undefined;
                       const libEntry =
                         rawLib &&
                         c.localDateTime === rawLib.localDateTime &&
@@ -3381,7 +3455,11 @@ export function App() {
                   </div>
 
                   <div className="saved-list lib-list">
-                    {filteredLibrary.length === 0 ? (
+                    {!famousLibrary ? (
+                      <div className="lib-empty">
+                        {locale === 'ru' ? 'Загрузка библиотеки…' : 'Loading library…'}
+                      </div>
+                    ) : filteredLibrary.length === 0 ? (
                       <div className="lib-empty">{t.libraryEmpty}</div>
                     ) : (
                       filteredLibrary.map((entry) => {
@@ -3586,7 +3664,7 @@ export function App() {
                             selectedGraha={selectedGraha}
                             onSelectGraha={setSelectedGraha}
                             compact={compactCharts}
-                            highlightedYoga={activeYoga}
+                            highlightedYoga={slotActiveYoga}
                             {...(isYogaLens ? { yogaCountBySign: yogaCountByLensSign[viewId] } : {})}
                           />
                           {slotActiveYoga && (
@@ -3985,6 +4063,7 @@ export function App() {
               open={aiModalOpen}
               onClose={() => setAiModalOpen(false)}
               chart={res}
+              yogaReport={yogaReport}
               meta={{
                 name: chartName,
                 localDateTime: localDateTimeIso,
@@ -4062,9 +4141,9 @@ export function App() {
                   locale={locale}
                   snapshot={updateSnapshot}
                   hasUnsavedEdits={hasUnsavedEdits}
-                  knowledgeTermsCount={ALL_KNOWLEDGE_ENTRIES.length}
-                  treatisesCount={TREATISE_LIST.length}
-                  famousChartsCount={FAMOUS_CHARTS.length}
+                  knowledgeTermsCount={KNOWLEDGE_COUNTS.entries}
+                  treatisesCount={KNOWLEDGE_COUNTS.treatises}
+                  famousChartsCount={FAMOUS_CHARTS_COUNT}
                   onCheckUpdates={handleCheckForUpdates}
                   onApplyUpdate={() => void sharedAppUpdater.applyUpdate()}
                   onSaveAndUpdate={handleSaveAndApplyUpdate}

@@ -1,17 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { serializeChartForAi, type FullChartResult } from '@jyotish/core';
-import { formatSourceRef } from '@jyotish/knowledge';
-import { evaluateChartYogas } from '@jyotish/rules';
+import { formatSourceRef } from '@jyotish/knowledge/sources';
+import type { ChartYogaReport } from '@jyotish/rules';
 import { Check, Copy, ExternalLink, Eye, EyeOff, Share2, Sparkles, X } from 'lucide-react';
 import { UI_TEXT, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
 import { safeCopyText } from '../services/clipboard.ts';
-
-export { safeCopyText };
 
 interface AskAiModalProps {
   open: boolean;
   onClose: () => void;
   chart: FullChartResult;
+  yogaReport: ChartYogaReport | null;
   meta: {
     name: string;
     localDateTime: string;
@@ -70,6 +69,7 @@ export function AskAiModal({
   open,
   onClose,
   chart,
+  yogaReport,
   meta,
   nowJdUt,
   anonymize,
@@ -82,7 +82,16 @@ export function AskAiModal({
   const [customQuestion, setCustomQuestion] = useState('');
   const [copied, setCopied] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const copiedTimerRef = useRef<number | null>(null);
   const t = UI_TEXT[locale];
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -109,8 +118,8 @@ export function AskAiModal({
   }, [templateId, customQuestion, locale]);
 
   const yogasSummary = useMemo(() => {
-    const report = evaluateChartYogas(chart);
-    return report.all
+    if (!yogaReport) return [];
+    return yogaReport.all
       .filter((y) => y.category !== 'sambandha')
       .map((y) => {
         const name = locale === 'ru' ? y.nameRu : y.nameEn;
@@ -118,7 +127,7 @@ export function AskAiModal({
         const src = y.sources.map((s) => formatSourceRef(s, locale)).join(', ');
         return `**${name}** [${y.lens}]: ${exp}${src ? ` (${src})` : ''}`;
       });
-  }, [chart, locale]);
+  }, [yogaReport, locale]);
 
   const passport = useMemo(
     () =>
@@ -141,7 +150,13 @@ export function AskAiModal({
     if (ok) {
       setCopied(true);
       onToast(t.copiedAiToast);
-      window.setTimeout(() => setCopied(false), 2000);
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+      copiedTimerRef.current = window.setTimeout(() => {
+        copiedTimerRef.current = null;
+        setCopied(false);
+      }, 2000);
     } else {
       textareaRef.current?.focus();
       textareaRef.current?.select();

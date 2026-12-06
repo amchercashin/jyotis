@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   ALL_GRAHAS,
   findActiveVimshottariChainFromSummary,
@@ -46,12 +47,14 @@ interface PrintSheetProps {
   sunsetStr: string;
 }
 
+const NOOP_SELECT_GRAHA = () => {};
+
 /**
  * Выделенный A4-лист для печати / сохранения в PDF.
  * Всегда смонтирован в DOM с классом .print-only, поэтому печатается одинаково чётко
  * из светлой и тёмной темы (Graphite), с любой вкладки и с телефона.
  */
-export function PrintSheet({
+export const PrintSheet = memo(function PrintSheet({
   chart,
   title,
   birthDate,
@@ -130,7 +133,7 @@ export function PrintSheet({
               locale={locale}
               terminology={terminology}
               selectedGraha={null}
-              onSelectGraha={() => {}}
+              onSelectGraha={NOOP_SELECT_GRAHA}
             />
           </div>
         </div>
@@ -153,7 +156,7 @@ export function PrintSheet({
               locale={locale}
               terminology={terminology}
               selectedGraha={null}
-              onSelectGraha={() => {}}
+              onSelectGraha={NOOP_SELECT_GRAHA}
             />
           </div>
         </div>
@@ -272,4 +275,4 @@ export function PrintSheet({
       </div>
     </div>
   );
-}
+});

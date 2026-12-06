@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   ALL_KNOWLEDGE_ENTRIES,
+  KNOWLEDGE_COUNTS,
   KNOWLEDGE_SCALES,
   TREATISES,
+  TREATISE_LIST,
   formatSourceRef,
   getKnowledgeEntry,
   searchKnowledge,
@@ -24,6 +26,8 @@ describe('@jyotish/knowledge integrity', () => {
       ).toBe(true);
     }
     expect(ALL_KNOWLEDGE_ENTRIES.length).toBeGreaterThanOrEqual(90);
+    expect(KNOWLEDGE_COUNTS.entries).toBe(ALL_KNOWLEDGE_ENTRIES.length);
+    expect(KNOWLEDGE_COUNTS.treatises).toBe(TREATISE_LIST.length);
   });
 
   it('references only valid treatiseIds and valid relatedIds across the entire graph', () => {

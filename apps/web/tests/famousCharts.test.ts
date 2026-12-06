@@ -9,6 +9,7 @@ import { getKnowledgeEntry } from '@jyotish/knowledge';
 import {
   FAMOUS_CHARTS,
   FAMOUS_CHARTS_BY_ID,
+  FAMOUS_CHARTS_COUNT,
   famousChartToSavedRecord,
   formatRoddenLabel,
   getRoddenKnowledgeId,
@@ -36,6 +37,7 @@ describe('FAMOUS_CHARTS dataset integrity & astronomical verification', () => {
 
   it('has unique IDs, complete bilingual metadata, and valid ranges for every entry', () => {
     expect(FAMOUS_CHARTS.length).toBeGreaterThanOrEqual(25);
+    expect(FAMOUS_CHARTS_COUNT).toBe(FAMOUS_CHARTS.length);
     expect(FAMOUS_CHARTS_BY_ID.size).toBe(FAMOUS_CHARTS.length);
 
     for (const c of FAMOUS_CHARTS) {

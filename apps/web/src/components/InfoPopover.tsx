@@ -48,6 +48,8 @@ export interface InfoPopoverProps {
   headerContent?: ReactNode;
   /** Закреплённый футер карточки (не уходит под внутренний скролл) */
   footerContent?: ReactNode;
+  /** Опциональный коллбек на наведение/фокус триггера (для предзагрузки чанка) */
+  onTriggerHover?: () => void;
   children: ReactNode;
 }
 
@@ -71,6 +73,7 @@ export function InfoPopover({
   onOpenChange,
   headerContent,
   footerContent,
+  onTriggerHover,
   children,
 }: InfoPopoverProps) {
   const popoverId = useId();
@@ -278,6 +281,8 @@ export function InfoPopover({
         className={triggerClassName ?? (triggerText ? 'info-pill-btn' : 'info-circle-btn')}
         aria-label={ariaLabel}
         aria-expanded={open}
+        onPointerEnter={onTriggerHover}
+        onFocus={onTriggerHover}
         onClick={(e) => {
           e.stopPropagation();
           setOpen(!open);

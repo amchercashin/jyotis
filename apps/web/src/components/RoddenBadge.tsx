@@ -3,7 +3,7 @@ import {
   getRoddenKnowledgeId,
   getRoddenQuickTip,
   type FamousChartEntry,
-} from '../data/famousCharts.ts';
+} from '../data/roddenMeta.ts';
 import type { Locale } from '../i18n/terms.ts';
 import { Term } from './Term.tsx';
 

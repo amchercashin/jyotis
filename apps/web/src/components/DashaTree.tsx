@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import {
   expandVimshottariSubPeriods,
   findActiveVimshottariChainFromSummary,
@@ -36,7 +36,7 @@ const LEVEL_NAMES = {
   en: ['', 'Mahadasha', 'Antardasha', 'Pratyantar', 'Sookshma', 'Prana'],
 } as const;
 
-function DashaNode({
+const DashaNode = memo(function DashaNode({
   period,
   birthJdUt,
   utcOffsetMinutes,
@@ -56,10 +56,13 @@ function DashaNode({
   const isNow = nowJdUt >= period.startJd && nowJdUt < period.endJd;
   const [expanded, setExpanded] = useState(defaultExpanded);
   const canExpand = period.level < 5;
-  const children =
-    expanded && canExpand
-      ? expandVimshottariSubPeriods(period, birthJdUt, utcOffsetMinutes)
-      : [];
+  const children = useMemo(
+    () =>
+      expanded && canExpand
+        ? expandVimshottariSubPeriods(period, birthJdUt, utcOffsetMinutes)
+        : [],
+    [expanded, canExpand, period, birthJdUt, utcOffsetMinutes],
+  );
 
   return (
     <div>
@@ -108,9 +111,9 @@ function DashaNode({
       )}
     </div>
   );
-}
+});
 
-export function DashaTree({
+export const DashaTree = memo(function DashaTree({
   vimshottari,
   birthJdUt,
   moonLongitude,
@@ -196,4 +199,4 @@ export function DashaTree({
       ))}
     </div>
   );
-}
+});
