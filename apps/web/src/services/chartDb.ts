@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 import { STORAGE_SCHEMA_VERSION, type SavedChartRecord } from '@jyotish/core';
+import { buildStarterDemoCharts } from '../data/famousCharts.ts';
 
 export interface IndexedCityRow {
   id: number;
@@ -42,7 +43,14 @@ class JyotishDatabase extends Dexie {
 
 export const db = new JyotishDatabase();
 
-export const DEMO_CHARTS: readonly SavedChartRecord[] = [
+export const DEMO_CHARTS: readonly SavedChartRecord[] = buildStarterDemoCharts('ru');
+
+/**
+ * Прежние (v1) технические демо-карты — храним для аккуратного распознавания
+ * нетронутых демо-записей у существующих пользователей (без ложных напоминаний о бэкапе
+ * и с безопасной заменой, если пользователь ещё не добавлял и не правил карты).
+ */
+const LEGACY_V1_DEMO_CHARTS: readonly SavedChartRecord[] = [
   {
     id: 'demo-moscow-1986',
     schemaVersion: STORAGE_SCHEMA_VERSION,
@@ -87,20 +95,33 @@ const DEMO_CHARTS_BY_ID = new Map<string, SavedChartRecord>(
   DEMO_CHARTS.map((c) => [c.id, c]),
 );
 
+const LEGACY_V1_DEMO_BY_ID = new Map<string, SavedChartRecord>(
+  LEGACY_V1_DEMO_CHARTS.map((c) => [c.id, c]),
+);
+
+function matchesTemplateRecord(record: SavedChartRecord, template: SavedChartRecord): boolean {
+  return (
+    record.name === template.name &&
+    record.localDateTime === template.localDateTime &&
+    record.locationName === template.locationName &&
+    record.notes === template.notes &&
+    record.updatedAt === template.updatedAt
+  );
+}
+
+export function isUntouchedLegacyV1DemoChart(record: SavedChartRecord): boolean {
+  const legacy = LEGACY_V1_DEMO_BY_ID.get(record.id);
+  return legacy ? matchesTemplateRecord(record, legacy) : false;
+}
+
 /**
- * Возвращает true только для исходной нетронутой демо-карты.
+ * Возвращает true только для исходной нетронутой демо-карты (текущей или v1).
  * Если пользователь отредактировал демо-карту и сохранил под себя, она считается его картой.
  */
 export function isUntouchedDemoChart(record: SavedChartRecord): boolean {
   const demo = DEMO_CHARTS_BY_ID.get(record.id);
-  if (!demo) return false;
-  return (
-    record.name === demo.name &&
-    record.localDateTime === demo.localDateTime &&
-    record.locationName === demo.locationName &&
-    record.notes === demo.notes &&
-    record.updatedAt === demo.updatedAt
-  );
+  if (demo && matchesTemplateRecord(record, demo)) return true;
+  return isUntouchedLegacyV1DemoChart(record);
 }
 
 export function createChartId(): string {
@@ -234,15 +255,39 @@ export class IndexedDbChartRepository implements ChartRepository {
   async list(): Promise<SavedChartRecord[]> {
     const all = await db.charts.orderBy('updatedAt').reverse().toArray();
     const active = all.filter((c) => !c.deletedAt);
-    if (active.length > 0) return active;
+    const seededV2 = await db.meta.get('seeded_v2');
+
+    if (active.length > 0) {
+      // Безопасное обновление: если в базе остались только нетронутые технические демо v1
+      // (пользователь не создавал своих карт и не редактировал демо), заменяем их на новые эталонные.
+      if (!seededV2) {
+        const onlyUntouchedLegacy = active.every((c) => isUntouchedLegacyV1DemoChart(c));
+        if (onlyUntouchedLegacy) {
+          await db.transaction('rw', [db.charts, db.meta], async () => {
+            await db.charts.bulkDelete(active.map((c) => c.id));
+            await db.charts.bulkPut([...DEMO_CHARTS]);
+            await db.meta.put({ key: 'seeded_v1', value: 'true' });
+            await db.meta.put({ key: 'seeded_v2', value: 'true' });
+          });
+          const upgraded = await db.charts.orderBy('updatedAt').reverse().toArray();
+          return upgraded.filter((c) => !c.deletedAt);
+        }
+        await db.meta.put({ key: 'seeded_v2', value: 'true' });
+      }
+      return active;
+    }
 
     const seededFlag = await db.meta.get('seeded_v1');
-    if (!seededFlag) {
+    if (!seededFlag && !seededV2) {
       await db.transaction('rw', [db.charts, db.meta], async () => {
         await db.charts.bulkPut([...DEMO_CHARTS]);
         await db.meta.put({ key: 'seeded_v1', value: 'true' });
+        await db.meta.put({ key: 'seeded_v2', value: 'true' });
       });
       return db.charts.orderBy('updatedAt').reverse().toArray();
+    }
+    if (!seededV2) {
+      await db.meta.put({ key: 'seeded_v2', value: 'true' });
     }
     return [];
   }
@@ -285,6 +330,7 @@ export class IndexedDbChartRepository implements ChartRepository {
       const { deletedAt: _drop, ...clean } = merged;
       await db.charts.put(clean);
       await db.meta.put({ key: 'seeded_v1', value: 'true' });
+      await db.meta.put({ key: 'seeded_v2', value: 'true' });
       return clean;
     });
   }
@@ -337,6 +383,7 @@ export class IndexedDbChartRepository implements ChartRepository {
       }
       await db.charts.bulkPut(valid);
       await db.meta.put({ key: 'seeded_v1', value: 'true' });
+      await db.meta.put({ key: 'seeded_v2', value: 'true' });
       return {
         imported: valid.length,
         added,

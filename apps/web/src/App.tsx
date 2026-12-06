@@ -23,6 +23,8 @@ import { formatOffsetSeconds, type CityRecord, type TimezoneResolution } from '@
 import { evaluateChartYogas, type DetectedYoga, type YogaLens } from '@jyotish/rules';
 import {
   BookOpen,
+  BookmarkPlus,
+  Check,
   Database,
   Download,
   Eye,
@@ -54,7 +56,16 @@ import {
   reportBootProgress,
 } from './services/bootProgress.ts';
 import { safeCopyText } from './services/clipboard.ts';
-import { chartRepository, createChartId } from './services/chartDb.ts';
+import { DEMO_CHARTS, chartRepository, createChartId } from './services/chartDb.ts';
+import {
+  FAMOUS_CHARTS,
+  FAMOUS_CHART_CATEGORIES,
+  famousChartToSavedRecord,
+  getRoddenTooltip,
+  matchesFamousQuery,
+  type FamousChartCategory,
+  type FamousChartEntry,
+} from './data/famousCharts.ts';
 import {
   ensureOfflineCitiesIndexed,
   lookupTimezoneByCoords,
@@ -121,7 +132,11 @@ import { loadUiPrefs, saveUiPrefs, type Theme } from './services/uiPrefs.ts';
 type CenterTab = 'table' | 'yogas' | 'dasha' | 'panchanga' | 'notes';
 type MobileSection = 'charts' | 'table' | 'dasha' | 'db';
 type DrawerTab = 'input' | 'db' | null;
+type DbPanelTab = 'saved' | 'library';
 type ChartSlotsTuple = [ChartViewId, ChartViewId, ChartViewId, ChartViewId];
+
+const INITIAL_DEMO = DEMO_CHARTS[0]!;
+const INITIAL_DEMO_DT = splitIsoLocal(INITIAL_DEMO.localDateTime);
 
 const DEFAULT_CHART_SLOTS: ChartSlotsTuple = ['D1', 'D9', 'CHANDRA', 'D10'];
 const MOBILE_SLOT_ORDER = [0, 2, 1, 3] as const;
@@ -291,28 +306,34 @@ export function App() {
   // Saved charts database state
   const [savedCharts, setSavedCharts] = useState<SavedChartRecord[]>([]);
   const [storageError, setStorageError] = useState<string | null>(null);
+  const [dbView, setDbView] = useState<DbPanelTab>('saved');
   const [dbFilter, setDbFilter] = useState('');
+  const [libraryFilter, setLibraryFilter] = useState('');
+  const [libraryCategory, setLibraryCategory] = useState<'all' | FamousChartCategory>('all');
+  const [libraryOnlyVerified, setLibraryOnlyVerified] = useState(false);
 
-  // Active editable chart form state
-  const [activeId, setActiveId] = useState<string>('demo-moscow-1986');
-  const [chartName, setChartName] = useState('Пример · Москва (1986)');
-  const [birthDate, setBirthDate] = useState('1986-07-14');
-  const [birthTime, setBirthTime] = useState('14:25:00');
-  const [calendar, setCalendar] = useState<CalendarSystem>('auto');
-  const [locationName, setLocationName] = useState('Москва, RU');
-  const [countryCode, setCountryCode] = useState<string | undefined>('RU');
-  const [regionCode, setRegionCode] = useState<string | undefined>('RU-MOW');
-  const [elevationMeters, setElevationMeters] = useState<number | undefined>(156);
-  const [latitude, setLatitude] = useState(55.7522);
-  const [longitude, setLongitude] = useState(37.6156);
-  const [ianaTimezone, setIanaTimezone] = useState('Europe/Moscow');
-  const [utcOffsetMinutes, setUtcOffsetMinutes] = useState(240);
-  const [offsetText, setOffsetText] = useState('+04:00');
-  const [isManualOffset, setIsManualOffset] = useState(false);
+  // Active editable chart form state (initialized from DEMO_CHARTS[0] for 0-flicker cold boot)
+  const [activeId, setActiveId] = useState<string>(INITIAL_DEMO.id);
+  const [chartName, setChartName] = useState(INITIAL_DEMO.name);
+  const [birthDate, setBirthDate] = useState(INITIAL_DEMO_DT.date);
+  const [birthTime, setBirthTime] = useState(INITIAL_DEMO_DT.time);
+  const [calendar, setCalendar] = useState<CalendarSystem>(INITIAL_DEMO.calendar ?? 'auto');
+  const [locationName, setLocationName] = useState(INITIAL_DEMO.locationName);
+  const [countryCode, setCountryCode] = useState<string | undefined>(INITIAL_DEMO.countryCode);
+  const [regionCode, setRegionCode] = useState<string | undefined>(INITIAL_DEMO.regionCode);
+  const [elevationMeters, setElevationMeters] = useState<number | undefined>(
+    INITIAL_DEMO.coordinates.elevationMeters,
+  );
+  const [latitude, setLatitude] = useState(INITIAL_DEMO.coordinates.latitude);
+  const [longitude, setLongitude] = useState(INITIAL_DEMO.coordinates.longitude);
+  const [ianaTimezone, setIanaTimezone] = useState(INITIAL_DEMO.ianaTimezone);
+  const [utcOffsetMinutes, setUtcOffsetMinutes] = useState(INITIAL_DEMO.utcOffsetMinutes);
+  const [offsetText, setOffsetText] = useState(formatOffsetHm(INITIAL_DEMO.utcOffsetMinutes));
+  const [isManualOffset, setIsManualOffset] = useState(INITIAL_DEMO.isManualOffset);
   const [tzResolution, setTzResolution] = useState<TimezoneResolution | null>(null);
   const [calcConfig, setCalcConfig] = useState<CalculationConfig>(() => ({ ...PRESET_CLASSIC_RU }));
-  const [tagsInput, setTagsInput] = useState('пример, СССР');
-  const [notes, setNotes] = useState('');
+  const [tagsInput, setTagsInput] = useState(INITIAL_DEMO.tags.join(', '));
+  const [notes, setNotes] = useState(INITIAL_DEMO.notes);
 
   // City search dropdown
   const [cityQuery, setCityQuery] = useState('');
@@ -866,6 +887,28 @@ export function App() {
     }
   };
 
+  const handleSaveFamousToMyCharts = async (entry: FamousChartEntry) => {
+    try {
+      const rec = famousChartToSavedRecord(entry, locale);
+      const saved = await chartRepository.save(rec);
+      const list = await chartRepository.list();
+      setStorageError(null);
+      setSavedCharts(list);
+      showToast(`${t.addedToMyChartsToast}: «${saved.name}»`);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setStorageError(msg);
+      showToast(msg, { ms: 5000 });
+    }
+  };
+
+  const handleOpenFamousChart = (entry: FamousChartEntry) => {
+    const existingSaved = savedCharts.find((c) => c.id === entry.id);
+    loadChartIntoEditor(existingSaved ?? famousChartToSavedRecord(entry, locale));
+    switchMobileSection('charts');
+    if (!drawerPinned) setActiveDrawer(null);
+  };
+
   const handleNewChart = () => {
     setActiveId(createChartId());
     setChartName(t.newChart);
@@ -1171,6 +1214,18 @@ export function App() {
       c.tags.some((tag) => tag.toLowerCase().includes(q))
     );
   });
+
+  const savedChartIds = useMemo(() => new Set(savedCharts.map((c) => c.id)), [savedCharts]);
+
+  const filteredLibrary = useMemo(
+    () =>
+      FAMOUS_CHARTS.filter((entry) => {
+        if (libraryCategory !== 'all' && entry.category !== libraryCategory) return false;
+        if (libraryOnlyVerified && entry.reliability !== 'verified') return false;
+        return matchesFamousQuery(entry, libraryFilter);
+      }),
+    [libraryCategory, libraryOnlyVerified, libraryFilter],
+  );
 
   const leftVarga = chartSlots[0];
   const rightVarga = chartSlots[1];
@@ -2086,12 +2141,14 @@ export function App() {
           </div>
           )}
 
-          {/* SAVED CHARTS LIST (separate drawer on desktop; below form on mobile) */}
+          {/* SAVED CHARTS & FAMOUS LIBRARY (separate drawer on desktop; below form on mobile) */}
           {(isMobileViewport || activeDrawer === 'db') && (
             <div className="panel drawer-panel drawer-db-panel">
               <div className="panel-title">
                 <span>
-                  {t.chartsDb} ({savedCharts.length})
+                  {dbView === 'saved'
+                    ? `${t.myChartsTab} (${savedCharts.length})`
+                    : `${t.libraryTab} (${FAMOUS_CHARTS.length})`}
                 </span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                   <button
@@ -2117,110 +2174,227 @@ export function App() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 8 }}>
+              <div className="chip-group db-view-tabs" role="tablist" aria-label={t.chartsDb}>
                 <button
                   type="button"
-                  className="btn"
-                  style={{ padding: '3px 7px', fontSize: 11.2 }}
-                  onClick={() => jhdInputRef.current?.click()}
-                  title={t.importJhd}
+                  role="tab"
+                  aria-selected={dbView === 'saved'}
+                  className={`chip ${dbView === 'saved' ? 'active' : ''}`}
+                  onClick={() => setDbView('saved')}
                 >
-                  <FileUp size={11} /> .jhd
+                  {t.myChartsTab} ({savedCharts.length})
                 </button>
                 <button
                   type="button"
-                  className="btn"
-                  style={{ padding: '3px 7px', fontSize: 11.2 }}
-                  onClick={() => void handleExportJson()}
-                  title={t.exportJson}
+                  role="tab"
+                  aria-selected={dbView === 'library'}
+                  className={`chip ${dbView === 'library' ? 'active' : ''}`}
+                  onClick={() => setDbView('library')}
                 >
-                  ↓ {locale === 'ru' ? 'Бэкап' : 'Backup'}
-                </button>
-                <button
-                  type="button"
-                  className="btn"
-                  style={{ padding: '3px 7px', fontSize: 11.2 }}
-                  onClick={() => jsonInputRef.current?.click()}
-                  title={
-                    locale === 'ru'
-                      ? 'Импорт JSON-бэкапа (добавляет новые и обновляет совпадающие карты)'
-                      : 'Import JSON backup (adds new and updates matching charts)'
-                  }
-                >
-                  ↑ {locale === 'ru' ? 'Восст.' : 'Restore'}
+                  {t.libraryTab} ({FAMOUS_CHARTS.length})
                 </button>
               </div>
 
-              {storageHealth.status && (
-                <StorageStatusCard
-                  variant="compact"
-                  status={storageHealth.status}
-                  standalone={pwaInstall.standalone}
-                  canNativeInstall={pwaInstall.canNativeInstall}
-                  canShowInstallGuide={pwaInstall.canShowInstallGuide}
-                  totalChartsCount={savedCharts.length}
-                  ownChartsCount={storageHealth.ownCount}
-                  unbackedCount={storageHealth.unbackedCount}
-                  lastBackupAt={storageHealth.lastBackupAt}
-                  locale={locale}
-                  onRequestProtection={() => void handleRequestStorageProtection()}
-                  onOpenInstall={handleOpenInstall}
-                  onExportBackup={() => void handleExportJson()}
-                  onImportBackup={() => jsonInputRef.current?.click()}
-                />
-              )}
-
-              <input
-                className="input db-filter-input"
-                placeholder={
-                  locale === 'ru' ? 'Поиск по имени, городу, тегам...' : 'Search name, city, tags...'
-                }
-                value={dbFilter}
-                onChange={(e) => setDbFilter(e.target.value)}
-              />
-
-              <div className="saved-list">
-                {filteredSaved.map((c) => (
-                  <div
-                    key={c.id}
-                    className={`saved-item ${c.id === activeId ? 'active' : ''}`}
-                    onClick={() => {
-                      loadChartIntoEditor(c);
-                      switchMobileSection('charts');
-                      if (!drawerPinned) setActiveDrawer(null);
-                    }}
-                  >
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <div className="saved-item-name">{anonymize ? t.native : c.name}</div>
-                      <div className="saved-item-sub tabular">
-                        {c.localDateTime.replace('T', ' ').slice(0, 16)}
-                        {!anonymize && c.locationName ? ` · ${c.locationName}` : ` · ${formatOffsetStr(c.utcOffsetMinutes)}`}
-                      </div>
-                      {!anonymize && c.tags.length > 0 && (
-                        <div className="saved-tags">
-                          {c.tags.slice(0, 3).map((tag) => (
-                            <span key={tag} className="tag-pill">
-                              #{tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+              {dbView === 'saved' ? (
+                <>
+                  <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 8 }}>
                     <button
                       type="button"
-                      className="btn btn-icon"
-                      style={{ border: 'none', background: 'transparent', padding: 4 }}
-                      aria-label={locale === 'ru' ? 'Удалить карту' : 'Delete chart'}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        void handleDeleteChart(c);
-                      }}
+                      className="btn"
+                      style={{ padding: '3px 7px', fontSize: 11.2 }}
+                      onClick={() => jhdInputRef.current?.click()}
+                      title={t.importJhd}
                     >
-                      <Trash2 size={13} color="var(--muted)" />
+                      <FileUp size={11} /> .jhd
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      style={{ padding: '3px 7px', fontSize: 11.2 }}
+                      onClick={() => void handleExportJson()}
+                      title={t.exportJson}
+                    >
+                      ↓ {locale === 'ru' ? 'Бэкап' : 'Backup'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      style={{ padding: '3px 7px', fontSize: 11.2 }}
+                      onClick={() => jsonInputRef.current?.click()}
+                      title={
+                        locale === 'ru'
+                          ? 'Импорт JSON-бэкапа (добавляет новые и обновляет совпадающие карты)'
+                          : 'Import JSON backup (adds new and updates matching charts)'
+                      }
+                    >
+                      ↑ {locale === 'ru' ? 'Восст.' : 'Restore'}
                     </button>
                   </div>
-                ))}
-              </div>
+
+                  {storageHealth.status && (
+                    <StorageStatusCard
+                      variant="compact"
+                      status={storageHealth.status}
+                      standalone={pwaInstall.standalone}
+                      canNativeInstall={pwaInstall.canNativeInstall}
+                      canShowInstallGuide={pwaInstall.canShowInstallGuide}
+                      totalChartsCount={savedCharts.length}
+                      ownChartsCount={storageHealth.ownCount}
+                      unbackedCount={storageHealth.unbackedCount}
+                      lastBackupAt={storageHealth.lastBackupAt}
+                      locale={locale}
+                      onRequestProtection={() => void handleRequestStorageProtection()}
+                      onOpenInstall={handleOpenInstall}
+                      onExportBackup={() => void handleExportJson()}
+                      onImportBackup={() => jsonInputRef.current?.click()}
+                    />
+                  )}
+
+                  <input
+                    className="input db-filter-input"
+                    placeholder={
+                      locale === 'ru'
+                        ? 'Поиск по имени, городу, тегам...'
+                        : 'Search name, city, tags...'
+                    }
+                    value={dbFilter}
+                    onChange={(e) => setDbFilter(e.target.value)}
+                  />
+
+                  <div className="saved-list">
+                    {filteredSaved.map((c) => (
+                      <div
+                        key={c.id}
+                        className={`saved-item ${c.id === activeId ? 'active' : ''}`}
+                        onClick={() => {
+                          loadChartIntoEditor(c);
+                          switchMobileSection('charts');
+                          if (!drawerPinned) setActiveDrawer(null);
+                        }}
+                      >
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <div className="saved-item-name">{anonymize ? t.native : c.name}</div>
+                          <div className="saved-item-sub tabular">
+                            {c.localDateTime.replace('T', ' ').slice(0, 16)}
+                            {!anonymize && c.locationName
+                              ? ` · ${c.locationName}`
+                              : ` · ${formatOffsetStr(c.utcOffsetMinutes)}`}
+                          </div>
+                          {!anonymize && c.tags.length > 0 && (
+                            <div className="saved-tags">
+                              {c.tags.slice(0, 3).map((tag) => (
+                                <span key={tag} className="tag-pill">
+                                  #{tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-icon"
+                          style={{ border: 'none', background: 'transparent', padding: 4 }}
+                          aria-label={locale === 'ru' ? 'Удалить карту' : 'Delete chart'}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleDeleteChart(c);
+                          }}
+                        >
+                          <Trash2 size={13} color="var(--muted)" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <input
+                    className="input db-filter-input"
+                    placeholder={t.librarySearchPlaceholder}
+                    value={libraryFilter}
+                    onChange={(e) => setLibraryFilter(e.target.value)}
+                  />
+
+                  <div className="lib-filters">
+                    {FAMOUS_CHART_CATEGORIES.map((cat) => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        className={`lib-filter-pill ${libraryCategory === cat.id ? 'active' : ''}`}
+                        onClick={() => setLibraryCategory(cat.id)}
+                      >
+                        {locale === 'ru' ? cat.labelRu : cat.labelEn}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className={`lib-filter-pill lib-verified-toggle ${libraryOnlyVerified ? 'active' : ''}`}
+                      title={t.onlyVerifiedTooltip}
+                      aria-pressed={libraryOnlyVerified}
+                      onClick={() => setLibraryOnlyVerified((v) => !v)}
+                    >
+                      {t.onlyVerifiedFilter}
+                    </button>
+                  </div>
+
+                  <div className="saved-list lib-list">
+                    {filteredLibrary.length === 0 ? (
+                      <div className="lib-empty">{t.libraryEmpty}</div>
+                    ) : (
+                      filteredLibrary.map((entry) => {
+                        const isSaved = savedChartIds.has(entry.id);
+                        const entryName = locale === 'ru' ? entry.nameRu : entry.nameEn;
+                        const entryPlace = locale === 'ru' ? entry.locationNameRu : entry.locationNameEn;
+                        const entrySummary = locale === 'ru' ? entry.summaryRu : entry.summaryEn;
+                        const lagnaLabel = formatRashiName(entry.lagnaSignIndex, locale, terminology);
+                        return (
+                          <div
+                            key={entry.id}
+                            className={`saved-item lib-item ${entry.id === activeId ? 'active' : ''}`}
+                            onClick={() => handleOpenFamousChart(entry)}
+                          >
+                            <div style={{ minWidth: 0, flex: 1 }}>
+                              <div className="lib-item-head">
+                                <span className="saved-item-name">{entryName}</span>
+                                <span
+                                  className={`rodden-badge rodden-${entry.reliability}`}
+                                  title={getRoddenTooltip(entry.rodden, locale)}
+                                >
+                                  {entry.rodden}
+                                </span>
+                              </div>
+                              <div className="saved-item-sub tabular">
+                                {entry.localDateTime.slice(0, 10)} · {lagnaLabel} · {entryPlace}
+                              </div>
+                              <div className="lib-item-summary">{entrySummary}</div>
+                            </div>
+                            <button
+                              type="button"
+                              className={`btn btn-icon lib-save-btn ${isSaved ? 'is-saved' : ''}`}
+                              style={{ border: 'none', background: 'transparent', padding: 4 }}
+                              title={isSaved ? t.inMyCharts : t.addToMyCharts}
+                              aria-label={isSaved ? t.inMyCharts : t.addToMyCharts}
+                              disabled={isSaved}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                void handleSaveFamousToMyCharts(entry);
+                              }}
+                            >
+                              {isSaved ? (
+                                <Check size={13.5} color="var(--benefic)" />
+                              ) : (
+                                <BookmarkPlus size={13.5} color="var(--muted)" />
+                              )}
+                            </button>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+
+                  <div className="lib-footer-hint">{t.libraryFooterHint}</div>
+                </>
+              )}
             </div>
           )}
         </aside>
@@ -2541,6 +2715,9 @@ export function App() {
                     onClick={() => setCenterTab('notes')}
                   >
                     {t.notesTab}
+                    {!anonymize && notes.trim().length > 0 && (
+                      <span className="chip-note-dot" aria-hidden="true" />
+                    )}
                   </button>
                 </div>
                 {(selectedGraha || pinnedYoga) && (
@@ -2863,7 +3040,7 @@ export function App() {
                 <div>
                   <textarea
                     className="textarea"
-                    rows={6}
+                    rows={8}
                     disabled={anonymize}
                     placeholder={
                       locale === 'ru'

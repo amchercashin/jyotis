@@ -466,8 +466,12 @@ textarea {
 }
 
 .drawer-db-panel .saved-list {
-  max-height: calc(100dvh - 216px);
+  max-height: calc(100dvh - 252px);
   min-height: 160px;
+}
+
+.drawer-db-panel .saved-list.lib-list {
+  max-height: calc(100dvh - 280px);
 }
 
 /* Desktop Widescreen 2x2 Full-Height Cockpit & 2-Card Mode */
@@ -1495,6 +1499,147 @@ input[type='time'] {
   background: var(--surface-2);
   color: var(--muted);
   border: 1px solid var(--border);
+}
+
+/* DB drawer: My Charts / Famous Library switcher & cards */
+.db-view-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.db-view-tabs .chip {
+  text-align: center;
+  padding: 5px 6px;
+  font-size: 11.8px;
+}
+
+.lib-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.lib-filter-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10.8px;
+  font-weight: 500;
+  cursor: pointer;
+  line-height: 1.5;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.lib-filter-pill:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.lib-filter-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lib-verified-toggle {
+  margin-left: auto;
+}
+
+.lib-item {
+  align-items: flex-start;
+  padding: 7px 8px 7px 9px;
+}
+
+.lib-item-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lib-item-head .saved-item-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.rodden-badge {
+  flex-shrink: 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.rodden-verified {
+  background: var(--benefic-soft);
+  border-color: color-mix(in srgb, var(--benefic) 35%, transparent);
+  color: var(--benefic);
+}
+
+.rodden-consensus {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--ink-secondary);
+}
+
+.rodden-rectified {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+.lib-item-summary {
+  font-size: 10.8px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lib-save-btn {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.lib-save-btn.is-saved {
+  opacity: 0.9;
+  cursor: default;
+}
+
+.lib-empty {
+  padding: 18px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lib-footer-hint {
+  margin-top: 8px;
+  font-size: 10.6px;
+  line-height: 1.38;
+  color: var(--muted);
+}
+
+.chip-note-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: 4px;
+  vertical-align: middle;
 }
 
 /* Frameless 1-line Chart Passport & Sensitivity Strip at top of Right Pane */
@@ -3192,6 +3337,9 @@ input[type='time'] {
   }
   .drawer-db-panel .saved-list {
     max-height: 300px;
+  }
+  .drawer-db-panel .saved-list.lib-list {
+    max-height: 380px;
   }
   .right-pane {
     display: contents;
