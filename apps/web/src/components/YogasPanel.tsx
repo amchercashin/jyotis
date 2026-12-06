@@ -54,8 +54,10 @@ export function YogasPanel({
     ? rawList
     : rawList.filter((y) => y.category !== 'sambandha');
 
-  const countFor = (l: YogaLens | 'all') =>
-    l === 'all' ? report.all.length : report.byLens[l].length;
+  const countFor = (l: YogaLens | 'all') => {
+    const list = l === 'all' ? report.all : report.byLens[l];
+    return showSambandha ? list.length : list.filter((y) => y.category !== 'sambandha').length;
+  };
 
   return (
     <div className="yogas-panel">

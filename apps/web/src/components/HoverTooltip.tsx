@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -36,6 +37,7 @@ export function HoverTooltip({
   disabled = false,
   children,
 }: HoverTooltipProps) {
+  const tooltipId = useId();
   const [visible, setVisible] = useState(false);
   const [layout, setLayout] = useState<PopoverLayoutResult | null>(null);
   const anchorRef = useRef<HTMLSpanElement>(null);
@@ -73,6 +75,16 @@ export function HoverTooltip({
   }, [disabled, hideNow]);
 
   useEffect(() => () => clearTimer(), [clearTimer]);
+
+  // WCAG 1.4.13: dismiss tooltip cleanly on Escape without moving focus
+  useEffect(() => {
+    if (!visible) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') hideNow();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [visible, hideNow]);
 
   const reposition = useCallback(() => {
     if (typeof window === 'undefined' || !anchorRef.current) return;
@@ -114,6 +126,7 @@ export function HoverTooltip({
     <span
       ref={anchorRef}
       className="hover-tooltip-anchor"
+      aria-describedby={visible && !disabled ? tooltipId : undefined}
       onMouseEnter={scheduleShow}
       onMouseLeave={hideNow}
       onFocus={scheduleShow}
@@ -127,6 +140,7 @@ export function HoverTooltip({
         createPortal(
           <div
             ref={tipRef}
+            id={tooltipId}
             role="tooltip"
             className="portal-hover-tooltip no-print"
             style={

@@ -30,14 +30,15 @@ interface SensitivityPopoverProps {
   terminology: TerminologyStyle;
 }
 
-function StatusGlyph({ status }: { status: LayerStabilityStatus }) {
+function StatusGlyph({ status, locale }: { status: LayerStabilityStatus; locale: Locale }) {
+  const ru = locale === 'ru';
   if (status === 'stable') {
-    return <span className="sens-glyph ok" aria-label="stable">✓</span>;
+    return <span className="sens-glyph ok" aria-label={ru ? 'стабильно' : 'stable'}>✓</span>;
   }
   if (status === 'edge') {
-    return <span className="sens-glyph edge" aria-label="edge">~</span>;
+    return <span className="sens-glyph edge" aria-label={ru ? 'на границе' : 'edge'}>~</span>;
   }
-  return <span className="sens-glyph changes" aria-label="changes">✕</span>;
+  return <span className="sens-glyph changes" aria-label={ru ? 'меняется' : 'changes'}>✕</span>;
 }
 
 export function SensitivityPopover({
@@ -152,7 +153,7 @@ export function SensitivityPopover({
           {assessment.layers.map((layer) => (
             <div key={layer.id} className="sens-row">
               <div className="sens-row-left">
-                <StatusGlyph status={layer.status} />
+                <StatusGlyph status={layer.status} locale={locale} />
                 <strong>{ru ? layerNames[layer.id]!.ru : layerNames[layer.id]!.en}</strong>
               </div>
               <div className="sens-row-detail">

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ALL_KNOWLEDGE_ENTRIES,
   CATEGORY_LABELS,
@@ -73,7 +73,10 @@ export function JyotishpediaModal({
   }, [query, filter, locale]);
 
   const selectedEntry: KnowledgeEntry | undefined =
-    getKnowledgeEntry(selectedId) ?? filteredEntries[0] ?? ALL_KNOWLEDGE_ENTRIES[0];
+    filteredEntries.find((e) => e.id === selectedId) ??
+    filteredEntries[0] ??
+    getKnowledgeEntry(selectedId) ??
+    ALL_KNOWLEDGE_ENTRIES[0];
 
   const selectedTreatise = TREATISES[selectedTreatiseId];
   const treatiseEntries = useMemo(
@@ -126,6 +129,7 @@ export function JyotishpediaModal({
             <input
               type="search"
               className="input pedia-search-input"
+              aria-label={ru ? 'Поиск по Джйотишпедии' : 'Search Jyotishpedia'}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -305,12 +309,7 @@ export function JyotishpediaModal({
                 {selectedEntry.scaleGroup && (
                   <div
                     className="term-scale-bar"
-                    style={
-                      {
-                        margin: '10px 0 12px',
-                        '--scale-cols': getKnowledgeScale(selectedEntry.scaleGroup).length,
-                      } as CSSProperties
-                    }
+                    style={{ margin: '10px 0 12px' }}
                   >
                     {getKnowledgeScale(selectedEntry.scaleGroup).map((step) => {
                       const active = step.entryId === selectedEntry.id;

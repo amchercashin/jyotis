@@ -553,6 +553,22 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = UI_TEXT[locale].pageTitle;
+    // Re-localize active untouched Famous Library chart title/place/notes on RU <-> EN switch
+    const entry = FAMOUS_CHARTS_BY_ID.get(activeId);
+    if (
+      entry &&
+      !hasUnsavedEdits &&
+      localDateTimeIso === entry.localDateTime &&
+      Math.abs(latitude - entry.coordinates.latitude) < 1e-3 &&
+      Math.abs(longitude - entry.coordinates.longitude) < 1e-3
+    ) {
+      const nextRec = famousChartToSavedRecord(entry, locale);
+      setChartName(nextRec.name);
+      setLocationName(nextRec.locationName);
+      setTagsInput(nextRec.tags.join(', '));
+      setNotes(nextRec.notes);
+      setSavedDraftSignature(makeRecordDraftSignature(nextRec));
+    }
   }, [locale]);
 
   useEffect(() => {
@@ -1473,9 +1489,38 @@ export function App() {
       });
   };
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest('.overflow-anchor')) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointerDown, true);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointerDown, true);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!selectedGraha || !isMobileViewport) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedGraha(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedGraha, isMobileViewport]);
+
   const switchMobileSection = useCallback(
     (sec: MobileSection, tab?: CenterTab) => {
       setMobileSection(sec);
+      setMobileMenuOpen(false);
       if (tab) setCenterTab(tab);
       if (isMobileViewport) {
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -2197,7 +2242,14 @@ export function App() {
         <div className="brand">
           <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="brand-mark" />
           <div style={{ minWidth: 0 }}>
-            <div className="brand-title">{t.appTitle}</div>
+            <div className="brand-title">
+              {mobileSection !== 'charts' && mobileSection !== 'db' ? displayChartTitle : t.appTitle}
+            </div>
+            {mobileSection !== 'charts' && mobileSection !== 'db' && (
+              <div style={{ fontSize: 10.5, color: 'var(--muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} className="tabular">
+                {birthDate} {birthTime.slice(0, 5)}
+              </div>
+            )}
           </div>
         </div>
 
@@ -2218,6 +2270,8 @@ export function App() {
               type="button"
               className={`btn btn-icon ${mobileMenuOpen ? 'btn-active' : ''}`}
               aria-label={t.more}
+              aria-expanded={mobileMenuOpen}
+              aria-haspopup="menu"
               onClick={() => setMobileMenuOpen((o) => !o)}
             >
               <MoreHorizontal size={16} />
@@ -2306,11 +2360,11 @@ export function App() {
                     <span>
                       {theme === 'paper'
                         ? locale === 'ru'
-                          ? 'Графит'
-                          : 'Graphite'
+                          ? 'Тёмная'
+                          : 'Dark'
                         : locale === 'ru'
-                          ? 'Бумага'
-                          : 'Paper'}
+                          ? 'Светлая'
+                          : 'Light'}
                     </span>
                   </button>
                 </div>
@@ -3695,14 +3749,20 @@ export function App() {
                         <button
                           type="button"
                           className={`chip ${centerTab === 'panchanga' ? 'active' : ''}`}
-                          onClick={() => setCenterTab('panchanga')}
+                          onClick={() => {
+                            setCenterTab('panchanga');
+                            if (isMobileViewport) setMobileSection('table');
+                          }}
                         >
                           {t.panchangaTab}
                         </button>
                         <button
                           type="button"
                           className={`chip ${centerTab === 'notes' ? 'active' : ''}`}
-                          onClick={() => setCenterTab('notes')}
+                          onClick={() => {
+                            setCenterTab('notes');
+                            if (isMobileViewport) setMobileSection('table');
+                          }}
                         >
                           {t.notesTab}
                           {!anonymize && notes.trim().length > 0 && (
@@ -3891,6 +3951,7 @@ export function App() {
             className="mobile-sheet-backdrop no-print"
             role="dialog"
             aria-modal="true"
+            aria-label={locale === 'ru' ? 'Досье грахи' : 'Graha Dossier'}
             onClick={() => setSelectedGraha(null)}
           >
             <div className="mobile-sheet" onClick={(e) => e.stopPropagation()}>
@@ -3914,6 +3975,7 @@ export function App() {
       {/* MODALS (code-split: loaded on demand, never blocking initial PWA startup) */}
       {res && aiModalOpen && (
         <ChunkErrorBoundary
+          modal
           locale={locale}
           onReloadApp={() => void sharedAppUpdater.applyUpdate()}
           onDismiss={() => setAiModalOpen(false)}
@@ -3942,6 +4004,7 @@ export function App() {
 
       {settingsModalOpen && (
         <ChunkErrorBoundary
+          modal
           locale={locale}
           onReloadApp={() => void sharedAppUpdater.applyUpdate()}
           onDismiss={() => setSettingsModalOpen(false)}
@@ -4024,6 +4087,7 @@ export function App() {
 
       {pediaOpen && (
         <ChunkErrorBoundary
+          modal
           locale={locale}
           onReloadApp={() => void sharedAppUpdater.applyUpdate()}
           onDismiss={() => setPediaOpen(false)}

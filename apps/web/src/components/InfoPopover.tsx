@@ -14,6 +14,14 @@ import { computePopoverLayout, type PopoverLayoutResult } from '../utils/popover
 const POPOVER_OPEN_EVENT = 'jyotish:popover-open';
 const MOBILE_BREAKPOINT_PX = 820;
 
+function isMobilePopoverViewport(): boolean {
+  if (typeof window === 'undefined') return false;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  if (w <= MOBILE_BREAKPOINT_PX) return true;
+  return w <= 960 && h <= 500 && w / Math.max(1, h) >= 1.2;
+}
+
 export interface InfoPopoverProps {
   /** Заголовок внутри раскрытой карточки пояснения */
   title?: ReactNode;
@@ -83,14 +91,12 @@ export function InfoPopover({
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== 'undefined' && window.innerWidth <= MOBILE_BREAKPOINT_PX,
-  );
+  const [isMobile, setIsMobile] = useState(isMobilePopoverViewport);
   const [layout, setLayout] = useState<PopoverLayoutResult | null>(null);
 
   const reposition = useCallback(() => {
     if (typeof window === 'undefined') return;
-    const mobile = window.innerWidth <= MOBILE_BREAKPOINT_PX;
+    const mobile = isMobilePopoverViewport();
     setIsMobile(mobile);
     if (mobile) {
       setLayout(null);
@@ -115,7 +121,16 @@ export function InfoPopover({
       setOpen(false);
       return;
     }
-    setLayout(next);
+    setLayout((prev) =>
+      prev &&
+      prev.top === next.top &&
+      prev.left === next.left &&
+      prev.width === next.width &&
+      prev.maxHeight === next.maxHeight &&
+      prev.placement === next.placement
+        ? prev
+        : next,
+    );
   }, [align, side, width, setOpen]);
 
   // Close when another popover opens anywhere in the app
@@ -144,37 +159,46 @@ export function InfoPopover({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
+        e.stopImmediatePropagation();
         setOpen(false);
       }
     };
     document.addEventListener('pointerdown', onPointerDown, true);
-    window.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
     return () => {
       document.removeEventListener('pointerdown', onPointerDown, true);
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKey, true);
     };
   }, [open, setOpen]);
 
-  // Initial & dynamic positioning (recomputes when card content grows/shrinks or container scrolls)
+  // Initial & dynamic positioning (rAF-coalesced so scroll/resize never thrash layout)
   useLayoutEffect(() => {
     if (!open) {
       setLayout(null);
       return;
     }
     reposition();
-    const onResizeOrScroll = () => reposition();
-    window.addEventListener('resize', onResizeOrScroll);
-    window.addEventListener('scroll', onResizeOrScroll, true);
+    let rafId: number | null = null;
+    const scheduleReposition = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        reposition();
+      });
+    };
+    window.addEventListener('resize', scheduleReposition);
+    window.addEventListener('scroll', scheduleReposition, true);
 
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined' && cardRef.current) {
-      ro = new ResizeObserver(() => reposition());
+      ro = new ResizeObserver(scheduleReposition);
       ro.observe(cardRef.current);
     }
 
     return () => {
-      window.removeEventListener('resize', onResizeOrScroll);
-      window.removeEventListener('scroll', onResizeOrScroll, true);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', scheduleReposition);
+      window.removeEventListener('scroll', scheduleReposition, true);
       ro?.disconnect();
     };
   }, [open, reposition]);
@@ -225,7 +249,11 @@ export function InfoPopover({
                   <button
                     type="button"
                     className="info-popover-close"
-                    aria-label="Close"
+                    aria-label={
+                      typeof document !== 'undefined' && document.documentElement.lang === 'en'
+                        ? 'Close'
+                        : 'Закрыть'
+                    }
                     onClick={() => setOpen(false)}
                   >
                     <X size={14} />

@@ -6,11 +6,25 @@ interface ChunkErrorBoundaryProps {
   locale: Locale;
   onReloadApp: () => void;
   onDismiss?: () => void;
+  /** Render inside a fixed modal backdrop so errors stay visible above 100dvh desktop studios */
+  modal?: boolean;
   children: ReactNode;
 }
 
 interface ChunkErrorBoundaryState {
   hasError: boolean;
+  isChunkError: boolean;
+}
+
+function looksLikeChunkError(err: Error): boolean {
+  const msg = `${err.name ?? ''} ${err.message ?? ''}`.toLowerCase();
+  return (
+    msg.includes('chunk') ||
+    msg.includes('dynamically imported module') ||
+    msg.includes('failed to fetch') ||
+    msg.includes('loading css') ||
+    msg.includes('importing a module script failed')
+  );
 }
 
 /**
@@ -23,14 +37,14 @@ export class ChunkErrorBoundary extends Component<
   ChunkErrorBoundaryProps,
   ChunkErrorBoundaryState
 > {
-  override state: ChunkErrorBoundaryState = { hasError: false };
+  override state: ChunkErrorBoundaryState = { hasError: false, isChunkError: false };
 
-  static getDerivedStateFromError(): ChunkErrorBoundaryState {
-    return { hasError: true };
+  static getDerivedStateFromError(error: Error): ChunkErrorBoundaryState {
+    return { hasError: true, isChunkError: looksLikeChunkError(error) };
   }
 
-  override componentDidCatch(_error: Error, _info: ErrorInfo): void {
-    // Error is handled via inline recovery UI
+  override componentDidCatch(error: Error, info: ErrorInfo): void {
+    console.error('[ChunkErrorBoundary]', error, info.componentStack);
   }
 
   override render(): ReactNode {
@@ -39,18 +53,31 @@ export class ChunkErrorBoundary extends Component<
     }
 
     const ru = this.props.locale === 'ru';
-    return (
-      <div className="chunk-error-card" role="alert">
+    const isChunk = this.state.isChunkError;
+    const card = (
+      <div
+        className="chunk-error-card"
+        role="alert"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="chunk-error-text">
           <strong>
-            {ru
-              ? 'Модуль не загрузился — вероятно, вышло обновление'
-              : 'Module failed to load — an app update may be available'}
+            {isChunk
+              ? ru
+                ? 'Модуль не загрузился — вероятно, вышло обновление'
+                : 'Module failed to load — an app update may be available'
+              : ru
+                ? 'В этом модуле произошла ошибка отображения'
+                : 'This module encountered a rendering error'}
           </strong>
           <span>
-            {ru
-              ? 'Обновите приложение, чтобы подгрузить актуальную версию. Ваши сохранённые карты не пострадают.'
-              : 'Refresh the app to load the latest version. Your saved charts are safe.'}
+            {isChunk
+              ? ru
+                ? 'Обновите приложение, чтобы подгрузить актуальную версию. Ваши сохранённые карты не пострадают.'
+                : 'Refresh the app to load the latest version. Your saved charts are safe.'
+              : ru
+                ? 'Закройте окно или обновите страницу — ваши сохранённые карты в безопасности.'
+                : 'Close this dialog or refresh the page — your saved charts are safe.'}
           </span>
         </div>
         <div className="chunk-error-actions">
@@ -69,7 +96,7 @@ export class ChunkErrorBoundary extends Component<
               className="btn"
               style={{ padding: '4px 9px', fontSize: 12 }}
               onClick={() => {
-                this.setState({ hasError: false });
+                this.setState({ hasError: false, isChunkError: false });
                 this.props.onDismiss?.();
               }}
             >
@@ -79,5 +106,23 @@ export class ChunkErrorBoundary extends Component<
         </div>
       </div>
     );
+
+    if (this.props.modal) {
+      return (
+        <div
+          className="modal-backdrop"
+          onClick={() => {
+            if (this.props.onDismiss) {
+              this.setState({ hasError: false, isChunkError: false });
+              this.props.onDismiss();
+            }
+          }}
+        >
+          {card}
+        </div>
+      );
+    }
+
+    return card;
   }
 }

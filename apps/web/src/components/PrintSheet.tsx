@@ -82,6 +82,12 @@ export function PrintSheet({
   const rightLagnaSign = getChartViewLagnaSign(chart, rightVarga);
   const leftMeta = getChartViewMeta(leftVarga, locale);
   const rightMeta = getChartViewMeta(rightVarga, locale);
+  const formatChartRefDeg = (varga: ChartViewId): string => {
+    if (varga === 'D1' || varga === 'CHALIT') return ` ${formatDms(chart.lagna.degreeInSign)}`;
+    if (varga === 'CHANDRA') return ` ${formatDms(chart.grahas.Moon.degreeInSign)}`;
+    if (varga === 'SURYA') return ` ${formatDms(chart.grahas.Sun.degreeInSign)}`;
+    return '';
+  };
 
   return (
     <div className="print-only print-sheet tabular">
@@ -111,7 +117,7 @@ export function PrintSheet({
             <strong>{leftMeta.id} · {locale === 'ru' ? leftMeta.ru : leftMeta.en}</strong>
             <span>
               {leftMeta.refLabel}: {formatRashiName(leftLagnaSign, locale, terminology)}
-              {leftVarga === 'D1' ? ` ${formatDms(chart.lagna.degreeInSign)}` : ''}
+              {formatChartRefDeg(leftVarga)}
             </span>
           </div>
           <div className="print-svg-frame">
@@ -134,6 +140,7 @@ export function PrintSheet({
             <strong>{rightMeta.id} · {locale === 'ru' ? rightMeta.ru : rightMeta.en}</strong>
             <span>
               {rightMeta.refLabel}: {formatRashiName(rightLagnaSign, locale, terminology)}
+              {formatChartRefDeg(rightVarga)}
             </span>
           </div>
           <div className="print-svg-frame">

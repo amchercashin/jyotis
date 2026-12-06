@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   TREATISES,
   formatSourceRef,
@@ -71,6 +71,10 @@ export function Term({
   const [open, setOpen] = useState(false);
   const [history, setHistory] = useState<string[]>([id]);
 
+  useEffect(() => {
+    setHistory([id]);
+  }, [id]);
+
   const currentId = history[history.length - 1] ?? id;
   const rootEntry = getKnowledgeEntry(id);
   const entry = getKnowledgeEntry(currentId) ?? rootEntry;
@@ -90,11 +94,7 @@ export function Term({
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next);
-    if (!next) {
-      setHistory([id]);
-    } else {
-      setHistory([id]);
-    }
+    setHistory([id]);
   };
 
   const navigateTo = (nextId: string) => {
@@ -194,7 +194,6 @@ export function Term({
         {scaleSteps && (
           <div
             className="term-scale-bar"
-            style={{ '--scale-cols': scaleSteps.length } as CSSProperties}
             role="list"
             aria-label={ru ? 'Шкала градаций' : 'Scale tiers'}
           >
@@ -205,16 +204,16 @@ export function Term({
                   ? step.sanskritLabel[locale]
                   : step.shortLabel[locale];
               return (
-                <button
-                  key={step.entryId}
-                  type="button"
-                  role="listitem"
-                  className={`term-scale-step tone-${step.tone} ${active ? 'active' : ''}`}
-                  onClick={() => navigateTo(step.entryId)}
-                  title={getKnowledgeEntry(step.entryId)?.title[locale]}
-                >
-                  {label}
-                </button>
+                <span key={step.entryId} role="listitem" style={{ display: 'contents' }}>
+                  <button
+                    type="button"
+                    className={`term-scale-step tone-${step.tone} ${active ? 'active' : ''}`}
+                    onClick={() => navigateTo(step.entryId)}
+                    title={getKnowledgeEntry(step.entryId)?.title[locale]}
+                  >
+                    {label}
+                  </button>
+                </span>
               );
             })}
           </div>
