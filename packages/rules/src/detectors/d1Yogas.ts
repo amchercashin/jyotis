@@ -11,15 +11,16 @@ import {
 import { getKnowledgeEntry } from '@jyotish/knowledge';
 import {
   EXALTATION_SIGN,
-  GRAHA_LABELS,
   castsFullAspect,
   detectSambandha,
+  getGrahaLabels,
   houseOffset,
   isMutualAspect,
   isParivartanaPair,
-  rashiLabel,
+  rashiLabel as formatRashiLabel,
   uniqueHouses,
   uniqueSigns,
+  type RulesTerminology,
   type SambandhaKind,
 } from '../aspects.ts';
 import type { DetectedYoga, YogaChartLink, YogaModifier } from '../types.ts';
@@ -80,12 +81,14 @@ function collectGrahaModifiers(
   chart: FullChartResult,
   bodies: readonly CelestialBody[],
   checkDusthana = false,
+  terminology: RulesTerminology = 'localized',
 ): YogaModifier[] {
+  const labels = getGrahaLabels(terminology);
   const mods: YogaModifier[] = [];
   for (const body of bodies) {
     const g = chart.grahas[body];
-    const gRu = GRAHA_LABELS[body].ru;
-    const gEn = GRAHA_LABELS[body].en;
+    const gRu = labels[body].ru;
+    const gEn = labels[body].en;
     if (g.isCombust) {
       mods.push({
         code: `combust_${body}`,
@@ -143,7 +146,15 @@ function getHouseLord(lagnaSign: RashiIndex, house: number): SevenGraha {
   return RASHIS[sign]!.lord as SevenGraha;
 }
 
-export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
+export function detectD1Yogas(
+  chart: FullChartResult,
+  terminology: RulesTerminology = 'localized',
+): DetectedYoga[] {
+  const GRAHA_LABELS = getGrahaLabels(terminology);
+  const rashiLabel = (sign: RashiIndex, locale: 'ru' | 'en') =>
+    formatRashiLabel(sign, locale, terminology);
+  const collectMods = (bodies: readonly CelestialBody[], checkDusthana = false) =>
+    collectGrahaModifiers(chart, bodies, checkDusthana, terminology);
   const out: DetectedYoga[] = [];
   const lagnaSign = chart.lagna.signIndex;
   const moonSign = chart.grahas.Moon.signIndex;
@@ -157,7 +168,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
 
     const spec = MAHAPURUSHA_SPEC[body];
     const ke = getKnowledgeEntry(spec.knowledgeId);
-    const modifiers = collectGrahaModifiers(chart, [body]);
+    const modifiers = collectMods([body]);
     const hasWeaken = modifiers.some((m) => m.impact === 'weaken');
     out.push({
       id: `d1_mahapurusha_${body.toLowerCase()}`,
@@ -208,7 +219,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
           ? 'Khala Parivartana (Exchange ⇄)'
           : 'Maha Parivartana (Exchange ⇄)';
 
-      const mods = collectGrahaModifiers(chart, [a, b]);
+      const mods = collectMods([a, b]);
       const weakened = mods.some((m) => m.impact === 'weaken');
       out.push({
         id: `d1_parivartana_${a}_${b}`,
@@ -245,7 +256,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
   for (const yk of chart.functionalNature.yogakarakas) {
     const g = chart.grahas[yk];
     if (KENDRAS.has(g.wholeSignHouse) || TRIKONAS.has(g.wholeSignHouse)) {
-      const mods = collectGrahaModifiers(chart, [yk]);
+      const mods = collectMods([yk]);
       const weakened = mods.some((m) => m.impact === 'weaken');
       out.push({
         id: `d1_raja_yk_${yk}`,
@@ -289,7 +300,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
       const [first, second] = k.house <= tr.house ? [k, tr] : [tr, k];
       const gFirst = chart.grahas[first.lord];
       const gSecond = chart.grahas[second.lord];
-      const mods = collectGrahaModifiers(chart, [first.lord, second.lord], true);
+      const mods = collectMods([first.lord, second.lord], true);
       const weakened = mods.some((m) => m.impact === 'weaken');
       const housesLabelRu = `${first.house}-го и ${second.house}-го домов`;
       const housesLabelEn = `Houses ${first.house} & ${second.house}`;
@@ -340,7 +351,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
       const [first, second] = w1.house <= w2.house ? [w1, w2] : [w2, w1];
       const gFirst = chart.grahas[first.lord];
       const gSecond = chart.grahas[second.lord];
-      const mods = collectGrahaModifiers(chart, [first.lord, second.lord], true);
+      const mods = collectMods([first.lord, second.lord], true);
       const weakened = mods.some((m) => m.impact === 'weaken');
 
       out.push({
@@ -375,7 +386,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
     const g2 = chart.grahas[lord2];
     const g11 = chart.grahas[lord11];
     if (g2.wholeSignHouse === 11) {
-      const mods = collectGrahaModifiers(chart, [lord2]);
+      const mods = collectMods([lord2]);
       out.push({
         id: `d1_dhana_l2_in_11`,
         knowledgeId: 'yoga.dhana',
@@ -399,7 +410,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
         sources: dhanaKe?.sources ?? [{ treatiseId: 'bphs', chapter: 41, verses: '1-12' }],
       });
     } else if (g11.wholeSignHouse === 2) {
-      const mods = collectGrahaModifiers(chart, [lord11]);
+      const mods = collectMods([lord11]);
       out.push({
         id: `d1_dhana_l11_in_2`,
         knowledgeId: 'yoga.dhana',
@@ -436,7 +447,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
     const lord = getHouseLord(lagnaSign, spec.house);
     const g = chart.grahas[lord];
     if (!DUSTHANAS.has(g.wholeSignHouse)) continue;
-    const mods = collectGrahaModifiers(chart, [lord]);
+    const mods = collectMods([lord]);
     out.push({
       id: `d1_viparita_${spec.house}`,
       knowledgeId: 'yoga.viparita_raja',
@@ -634,7 +645,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
         : null;
   if (cmLink) {
     const cmKe = getKnowledgeEntry('yoga.chandra_mangala');
-    const mods = collectGrahaModifiers(chart, ['Moon', 'Mars']);
+    const mods = collectMods(['Moon', 'Mars']);
     out.push({
       id: 'd1_chandra_mangala',
       knowledgeId: 'yoga.chandra_mangala',
@@ -665,7 +676,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
     const gNode = chart.grahas[node];
     if (gJup.signIndex === gNode.signIndex) {
       const gcKe = getKnowledgeEntry('yoga.guru_chandala');
-      const gcMods = collectGrahaModifiers(chart, ['Jupiter']);
+      const gcMods = collectMods(['Jupiter']);
       const gcModified = gcMods.some((m) => m.impact === 'weaken' || m.impact === 'boost');
       out.push({
         id: `d1_guru_chandala_${node.toLowerCase()}`,

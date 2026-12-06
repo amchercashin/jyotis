@@ -7,11 +7,12 @@ import {
 } from '@jyotish/core';
 import { getKnowledgeEntry } from '@jyotish/knowledge';
 import {
-  GRAHA_LABELS,
+  getGrahaLabels,
   houseOffset,
-  rashiLabel,
+  rashiLabel as formatRashiLabel,
   uniqueHouses,
   uniqueSigns,
+  type RulesTerminology,
 } from '../aspects.ts';
 import type { DetectedYoga, YogaModifier } from '../types.ts';
 
@@ -31,7 +32,13 @@ const MAHAPURUSHA_NAMES: Record<
   Saturn: { knowledgeId: 'yoga.shasha', ru: 'Шаша от Луны ☾', en: 'Shasha from Moon ☾', iast: 'Candra Śaśa' },
 };
 
-export function detectChandraYogas(chart: FullChartResult): DetectedYoga[] {
+export function detectChandraYogas(
+  chart: FullChartResult,
+  terminology: RulesTerminology = 'localized',
+): DetectedYoga[] {
+  const GRAHA_LABELS = getGrahaLabels(terminology);
+  const rashiLabel = (sign: RashiIndex, locale: 'ru' | 'en') =>
+    formatRashiLabel(sign, locale, terminology);
   const out: DetectedYoga[] = [];
   const moonSign = chart.grahas.Moon.signIndex;
   const gMoon = chart.grahas.Moon;

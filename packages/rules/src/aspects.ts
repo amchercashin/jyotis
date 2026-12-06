@@ -5,6 +5,8 @@ import {
   type SevenGraha,
 } from '@jyotish/core';
 
+export type RulesTerminology = 'localized' | 'sanskrit';
+
 export const GRAHA_LABELS: Record<CelestialBody, { readonly ru: string; readonly en: string }> = {
   Sun: { ru: 'Солнце', en: 'Sun' },
   Moon: { ru: 'Луна', en: 'Moon' },
@@ -16,6 +18,24 @@ export const GRAHA_LABELS: Record<CelestialBody, { readonly ru: string; readonly
   Rahu: { ru: 'Раху', en: 'Rahu' },
   Ketu: { ru: 'Кету', en: 'Ketu' },
 };
+
+export const SANSKRIT_GRAHA_LABELS: Record<CelestialBody, { readonly ru: string; readonly en: string }> = {
+  Sun: { ru: 'Сурья', en: 'Surya' },
+  Moon: { ru: 'Чандра', en: 'Chandra' },
+  Mars: { ru: 'Мангала', en: 'Mangala' },
+  Mercury: { ru: 'Будха', en: 'Budha' },
+  Jupiter: { ru: 'Гуру', en: 'Guru' },
+  Venus: { ru: 'Шукра', en: 'Shukra' },
+  Saturn: { ru: 'Шани', en: 'Shani' },
+  Rahu: { ru: 'Раху', en: 'Rahu' },
+  Ketu: { ru: 'Кету', en: 'Ketu' },
+};
+
+export function getGrahaLabels(
+  terminology: RulesTerminology = 'localized',
+): Record<CelestialBody, { readonly ru: string; readonly en: string }> {
+  return terminology === 'sanskrit' ? SANSKRIT_GRAHA_LABELS : GRAHA_LABELS;
+}
 
 export const EXALTATION_SIGN: Record<SevenGraha, RashiIndex> = {
   Sun: 0,     // Aries
@@ -96,8 +116,16 @@ export function detectSambandha(
   return null;
 }
 
-export function rashiLabel(sign: RashiIndex, locale: 'ru' | 'en'): string {
-  return RASHIS[sign]![locale];
+export function rashiLabel(
+  sign: RashiIndex,
+  locale: 'ru' | 'en',
+  terminology: RulesTerminology = 'localized',
+): string {
+  const r = RASHIS[sign]!;
+  if (terminology === 'sanskrit') {
+    return locale === 'ru' ? r.sanskritRu : r.sanskritEn;
+  }
+  return r[locale];
 }
 
 export function uniqueSigns(signs: readonly RashiIndex[]): RashiIndex[] {

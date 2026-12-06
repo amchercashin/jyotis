@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -8,6 +8,7 @@ import {
   SquarePlus,
   X,
 } from 'lucide-react';
+import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import type { Locale } from '../i18n/terms.ts';
 import type { Platform } from '../services/storageProtection.ts';
 
@@ -35,6 +36,9 @@ export function PwaInstallModal({
   onExportBackup,
 }: PwaInstallModalProps) {
   const ru = locale === 'ru';
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useFocusTrap(dialogRef, open);
 
   useEffect(() => {
     if (!open) return;
@@ -57,7 +61,7 @@ export function PwaInstallModal({
       aria-label={ru ? 'Установка приложения Jyotish' : 'Install Jyotish App'}
       onClick={onClose}
     >
-      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialogRef} className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
             <Smartphone size={16} color="var(--accent)" />

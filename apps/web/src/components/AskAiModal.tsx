@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { serializeChartForAi, type FullChartResult } from '@jyotish/core';
 import { formatSourceRef } from '@jyotish/knowledge/sources';
 import type { ChartYogaReport } from '@jyotish/rules';
 import { Check, Copy, ExternalLink, Eye, EyeOff, Share2, Sparkles, X } from 'lucide-react';
+import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import { UI_TEXT, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
 import { safeCopyText } from '../services/clipboard.ts';
 
@@ -81,9 +82,15 @@ export function AskAiModal({
   const [templateId, setTemplateId] = useState<PromptTemplateId>('general');
   const [customQuestion, setCustomQuestion] = useState('');
   const [copied, setCopied] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const copiedTimerRef = useRef<number | null>(null);
+  const uid = useId();
+  const customQuestionId = `${uid}-q`;
+  const previewId = `${uid}-preview`;
   const t = UI_TEXT[locale];
+
+  useFocusTrap(dialogRef, open);
 
   useEffect(() => {
     return () => {
@@ -194,7 +201,7 @@ export function AskAiModal({
       aria-label={t.askAi}
       onClick={onClose}
     >
-      <div className="modal-card modal-wide" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialogRef} className="modal-card modal-wide" onClick={(e) => e.stopPropagation()}>
         <div className="modal-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
             <Sparkles size={16} color="var(--accent)" />
@@ -253,8 +260,11 @@ export function AskAiModal({
 
           {templateId === 'custom' && (
             <div className="field">
-              <label>{locale === 'ru' ? 'Ваш вопрос к карте' : 'Your question'}</label>
+              <label htmlFor={customQuestionId}>
+                {locale === 'ru' ? 'Ваш вопрос к карте' : 'Your question'}
+              </label>
               <input
+                id={customQuestionId}
                 className="input"
                 value={customQuestion}
                 placeholder={
@@ -268,10 +278,11 @@ export function AskAiModal({
           )}
 
           <div className="field" style={{ marginBottom: 0 }}>
-            <label>
+            <label htmlFor={previewId}>
               {locale === 'ru' ? 'Предпросмотр паспорта (Markdown)' : 'Passport Preview (Markdown)'}
             </label>
             <textarea
+              id={previewId}
               ref={textareaRef}
               className="textarea tabular ai-passport-textarea"
               rows={11}

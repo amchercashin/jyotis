@@ -112,10 +112,19 @@ export function YogasPanel({
             return (
               <article
                 key={yoga.id}
+                tabIndex={0}
+                aria-pressed={isActive}
                 className={`yoga-card tone-${yoga.tone} ${isActive ? 'active' : ''}`}
                 onMouseEnter={() => onHoverYoga(yoga)}
                 onMouseLeave={() => onHoverYoga(null)}
                 onClick={() => onPinYoga(isActive ? null : yoga)}
+                onKeyDown={(e) => {
+                  if (e.target !== e.currentTarget) return;
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onPinYoga(isActive ? null : yoga);
+                  }
+                }}
               >
                 <div className="yoga-card-head">
                   <div className="yoga-card-title-wrap">

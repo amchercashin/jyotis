@@ -1,4 +1,5 @@
 import type { FullChartResult } from '@jyotish/core';
+import type { RulesTerminology } from './aspects.ts';
 import { detectD1Yogas } from './detectors/d1Yogas.ts';
 import { detectChandraYogas } from './detectors/chandraYogas.ts';
 import { detectD9Features } from './detectors/d9Features.ts';
@@ -28,10 +29,13 @@ function sortYogas(list: readonly DetectedYoga[]): DetectedYoga[] {
  * Вычисляет все верифицированные йоги и связи карты, строго разделяя их по линзам:
  * D-1 (Раши), Чандра-лагна (Лунная карта) и особенности D-9 (Навамши).
  */
-export function evaluateChartYogas(chart: FullChartResult): ChartYogaReport {
-  const d1 = sortYogas(detectD1Yogas(chart));
-  const chandra = sortYogas(detectChandraYogas(chart));
-  const d9 = sortYogas(detectD9Features(chart));
+export function evaluateChartYogas(
+  chart: FullChartResult,
+  terminology: RulesTerminology = 'localized',
+): ChartYogaReport {
+  const d1 = sortYogas(detectD1Yogas(chart, terminology));
+  const chandra = sortYogas(detectChandraYogas(chart, terminology));
+  const d9 = sortYogas(detectD9Features(chart, terminology));
 
   const byLens: Record<YogaLens, readonly DetectedYoga[]> = {
     D1: d1,

@@ -168,14 +168,6 @@ textarea {
   white-space: nowrap;
 }
 
-.brand-sub {
-  font-size: 11px;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .topbar-actions {
   display: flex;
   align-items: center;
@@ -901,6 +893,21 @@ textarea {
   font-weight: 600;
   color: var(--muted);
   margin-bottom: 3px;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.field-label-row label {
+  margin-bottom: 0;
 }
 
 .input,
@@ -2375,13 +2382,6 @@ input[type='time'] {
   max-width: 100%;
 }
 
-.chart-moon-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
 .chart-moon-btn {
   display: inline-flex;
   align-items: center;
@@ -3237,7 +3237,6 @@ input[type='time'] {
 
 .chart-slot-select {
   width: auto;
-  max-width: 55%;
   min-width: 0;
   padding: 2px 6px;
   font-size: 11.8px;
@@ -4255,10 +4254,6 @@ input[type='time'] {
   display: none;
 }
 
-.mobile-only {
-  display: none;
-}
-
 /* Compact Desktop (1081..1380px): keep all 9 Graha columns including Status visible without hidden clip */
 @media (min-width: 1081px) and (max-width: 1380px) {
   .data-table {
@@ -4364,9 +4359,6 @@ input[type='time'] {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .brand-sub {
-    display: none;
-  }
   .topbar-actions {
     flex-wrap: nowrap;
     gap: 5px;
@@ -4379,7 +4371,6 @@ input[type='time'] {
   .workspace,
   .workspace.layout-2x2,
   .workspace.layout-panorama,
-  .workspace.layout-2,
   .workspace.drawer-pinned {
     height: auto;
     overflow: visible;
@@ -4456,9 +4447,6 @@ input[type='time'] {
   }
   .mobile-hide {
     display: none !important;
-  }
-  .mobile-only {
-    display: inline-flex;
   }
   .toast {
     bottom: 68px;
@@ -4675,14 +4663,8 @@ input[type='time'] {
   .mobile-hide {
     display: none !important;
   }
-  .mobile-only {
-    display: inline-flex;
-  }
   .brand-title {
     font-size: 13px;
-  }
-  .brand-sub {
-    display: none;
   }
   .topbar-actions {
     flex-wrap: nowrap;

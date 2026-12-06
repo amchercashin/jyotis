@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALL_KNOWLEDGE_ENTRIES,
   CATEGORY_LABELS,
@@ -15,6 +15,7 @@ import {
   type TreatiseId,
 } from '@jyotish/knowledge';
 import { ArrowLeft, BookOpen, Search, X } from 'lucide-react';
+import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import type { Locale, TerminologyStyle } from '../i18n/terms.ts';
 
 interface JyotishpediaModalProps {
@@ -45,6 +46,9 @@ export function JyotishpediaModal({
   const [selectedId, setSelectedId] = useState<string>('concept.dignity');
   const [selectedTreatiseId, setSelectedTreatiseId] = useState<TreatiseId>('bphs');
   const [mobileShowDetail, setMobileShowDetail] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useFocusTrap(dialogRef, open);
 
   useEffect(() => {
     if (!open) return;
@@ -100,7 +104,7 @@ export function JyotishpediaModal({
       aria-label={ru ? 'Джйотишпедия — справочник терминов и трактатов' : 'Jyotishpedia — Glossary & Classical Treatises'}
       onClick={onClose}
     >
-      <div className="modal-card pedia-modal" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialogRef} className="modal-card pedia-modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
             <BookOpen size={17} color="var(--accent)" style={{ flexShrink: 0 }} />

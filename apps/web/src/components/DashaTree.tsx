@@ -67,8 +67,18 @@ const DashaNode = memo(function DashaNode({
   return (
     <div>
       <div
+        role={canExpand ? 'button' : undefined}
+        tabIndex={canExpand ? 0 : undefined}
+        aria-expanded={canExpand ? expanded : undefined}
         className={`dasha-row tabular ${isNow ? 'active-now' : ''}`}
         onClick={() => canExpand && setExpanded((e) => !e)}
+        onKeyDown={(e) => {
+          if (!canExpand || e.target !== e.currentTarget) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setExpanded((prev) => !prev);
+          }
+        }}
       >
         <div className="dasha-title">
           {canExpand ? (

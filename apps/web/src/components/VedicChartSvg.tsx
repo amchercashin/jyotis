@@ -228,9 +228,9 @@ function layoutItemsForShape(
   shape: NorthHouseGeom['shape'] | 'square',
   wantDegrees: boolean,
   compact: boolean,
-): { positioned: PositionedItem[]; compressed: boolean } {
+): PositionedItem[] {
   const count = items.length;
-  if (count === 0) return { positioned: [], compressed: false };
+  if (count === 0) return [];
 
   // 1. Wide triangles (Houses 2, 6, 8, 12): trapezoidal rows from wide base toward narrow apex
   if (shape === 'wide_tri_top' || shape === 'wide_tri_bottom') {
@@ -239,7 +239,6 @@ function layoutItemsForShape(
     const dir = isTop ? 1 : -1;
 
     const showDeg = wantDegrees && !compact && count <= 3;
-    const compressed = wantDegrees && !showDeg;
     const fontSize = count <= 2 ? 11 : count <= 4 ? 9.6 : count <= 6 ? 8.8 : 8.1;
     const lineHeight = count <= 4 ? 13 : 11.4;
 
@@ -283,7 +282,7 @@ function layoutItemsForShape(
         });
       });
     });
-    return { positioned, compressed };
+    return positioned;
   }
 
   // 2. Tall triangles (Houses 3, 5, 9, 11): vertical base column near outer wall + optional short inner column
@@ -294,25 +293,21 @@ function layoutItemsForShape(
     const innerX = isLeft ? 44 : 356;
 
     const showDeg = wantDegrees && !compact && count <= 4;
-    const compressed = wantDegrees && !showDeg;
 
     if (count <= 5) {
       const fontSize = count <= 2 ? 11 : count <= 4 ? 9.8 : 9.0;
       const lineHeight = count <= 3 ? 15 : 13;
       const startY = cy - ((count - 1) * lineHeight) / 2 + fontSize * 0.35;
-      return {
-        compressed,
-        positioned: items.map((item, idx) => ({
-          item,
-          x: outerX,
-          y: startY + idx * lineHeight,
-          fontSize,
-          textAnchor: anchor,
-          showDeg,
-          hitW: 48,
-          hitH: Math.max(16, lineHeight),
-        })),
-      };
+      return items.map((item, idx) => ({
+        item,
+        x: outerX,
+        y: startY + idx * lineHeight,
+        fontSize,
+        textAnchor: anchor,
+        showDeg,
+        hitW: 48,
+        hitH: Math.max(16, lineHeight),
+      }));
     }
 
     // Stellium (6–9 items): 5 items in outer long column, remaining 1–4 in inner shorter column
@@ -350,7 +345,7 @@ function layoutItemsForShape(
       });
     });
 
-    return { positioned, compressed };
+    return positioned;
   }
 
   // 3. Square (South Indian) & Diamond (North Indian houses 1, 4, 7, 10)
@@ -369,7 +364,7 @@ function layoutItemsForShape(
       cols = 2;
       fontSize = 10.2;
       lineHeight = 14.5;
-      showDeg = wantDegrees && !compact && count <= 2;
+      showDeg = false;
     } else if (count <= 6) {
       cols = 2;
       fontSize = 9.2;
@@ -406,7 +401,6 @@ function layoutItemsForShape(
     }
   }
 
-  const compressed = wantDegrees && !showDeg;
   const rows = Math.ceil(count / cols);
   const colW = boxW / cols;
   const startY = cy - ((rows - 1) * lineHeight) / 2 + fontSize * 0.35;
@@ -426,7 +420,7 @@ function layoutItemsForShape(
     };
   });
 
-  return { positioned, compressed };
+  return positioned;
 }
 
 function wrapTwoLines(text: string, maxChars: number): [string] | [string, string] {
@@ -676,7 +670,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
     boxW: number,
     shape: NorthHouseGeom['shape'] | 'square',
   ) => {
-    const { positioned } = layoutItemsForShape(
+    const positioned = layoutItemsForShape(
       items,
       cx,
       cy,
@@ -728,11 +722,23 @@ export const VedicChartSvg = memo(function VedicChartSvg({
       return (
         <g
           key={item.key}
+          role={item.body ? 'button' : undefined}
+          tabIndex={item.body ? 0 : undefined}
+          aria-label={grahaTooltip ?? undefined}
+          aria-pressed={item.body ? isSelected : undefined}
           style={{ cursor: item.body ? 'pointer' : 'default' }}
           onClick={(e) => {
             if (!item.body) return;
             e.stopPropagation();
             onSelectGraha(item.body === selectedGraha ? null : item.body);
+          }}
+          onKeyDown={(e) => {
+            if (!item.body) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              e.stopPropagation();
+              onSelectGraha(item.body === selectedGraha ? null : item.body);
+            }
           }}
         >
           {grahaTooltip && <title>{grahaTooltip}</title>}

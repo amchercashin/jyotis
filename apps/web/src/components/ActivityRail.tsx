@@ -1,0 +1,228 @@
+import {
+  BookOpen,
+  Columns4,
+  Database,
+  Eye,
+  EyeOff,
+  LayoutGrid,
+  Link2,
+  PenLine,
+  Plus,
+  Printer,
+  SlidersHorizontal,
+  Sparkles,
+} from 'lucide-react';
+import { UI_TEXT, type Locale } from '../i18n/terms.ts';
+import type { AppUpdateSnapshot } from '../services/appUpdater.ts';
+import type { DesktopLayoutPreference } from '../services/layoutMode.ts';
+import type { DrawerTab } from '../utils/chartHelpers.ts';
+
+interface ActivityRailProps {
+  locale: Locale;
+  activeDrawer: DrawerTab;
+  onToggleDrawer: (tab: Exclude<DrawerTab, null>) => void;
+  savedChartsCount: number;
+  hasDbAttentionDot: boolean;
+  onNewChart: () => void;
+  hasChart: boolean;
+  onOpenAi: () => void;
+  anonymize: boolean;
+  onToggleAnonymize: () => void;
+  onShareLink: () => void;
+  onPrint: () => void;
+  canToggleDesktopLayout: boolean;
+  desktopLayout: DesktopLayoutPreference;
+  onToggleDesktopLayout: () => void;
+  pediaOpen: boolean;
+  onOpenPedia: () => void;
+  isCustomPreset: boolean;
+  updateSnapshot: AppUpdateSnapshot;
+  onOpenSettings: () => void;
+  calcVersion?: string;
+  computeMs?: number;
+}
+
+export function ActivityRail({
+  locale,
+  activeDrawer,
+  onToggleDrawer,
+  savedChartsCount,
+  hasDbAttentionDot,
+  onNewChart,
+  hasChart,
+  onOpenAi,
+  anonymize,
+  onToggleAnonymize,
+  onShareLink,
+  onPrint,
+  canToggleDesktopLayout,
+  desktopLayout,
+  onToggleDesktopLayout,
+  pediaOpen,
+  onOpenPedia,
+  isCustomPreset,
+  updateSnapshot,
+  onOpenSettings,
+  calcVersion,
+  computeMs,
+}: ActivityRailProps) {
+  const t = UI_TEXT[locale];
+
+  return (
+    <nav className="activity-rail desktop-only no-print" aria-label="Workspace navigation">
+      <div
+        className="rail-brand"
+        title={`${t.appTitle} · ${t.subtitle}${calcVersion ? ` · Swe ${calcVersion}` : ''}`}
+      >
+        <img src={`${import.meta.env.BASE_URL}icon.svg`} alt={t.appTitle} className="brand-mark" />
+      </div>
+
+      <button
+        type="button"
+        className={`rail-btn ${activeDrawer === 'input' ? 'active' : ''}`}
+        onClick={() => onToggleDrawer('input')}
+        aria-label={locale === 'ru' ? 'Данные карты' : 'Birth Data'}
+        aria-pressed={activeDrawer === 'input'}
+      >
+        <PenLine size={16.5} />
+        <span>{t.railInput}</span>
+      </button>
+
+      <button
+        type="button"
+        className={`rail-btn ${activeDrawer === 'db' ? 'active' : ''} ${
+          hasDbAttentionDot ? 'has-dot' : ''
+        }`}
+        onClick={() => onToggleDrawer('db')}
+        aria-label={t.chartsDb}
+        aria-pressed={activeDrawer === 'db'}
+      >
+        <Database size={16.5} />
+        <span>{t.railDb}</span>
+        <span className="rail-count tabular">{savedChartsCount}</span>
+      </button>
+
+      <button
+        type="button"
+        className="rail-btn"
+        onClick={onNewChart}
+        aria-label={t.newChart}
+      >
+        <Plus size={16.5} />
+        <span>{t.railNew}</span>
+      </button>
+
+      <div className="rail-divider" />
+
+      <button
+        type="button"
+        className="rail-btn rail-ai-btn"
+        onClick={onOpenAi}
+        disabled={!hasChart}
+        title={t.askAi}
+        aria-label={t.askAi}
+      >
+        <Sparkles size={16.5} />
+        <span>{t.railAi}</span>
+      </button>
+
+      <button
+        type="button"
+        className={`rail-btn ${anonymize ? 'active' : ''}`}
+        onClick={onToggleAnonymize}
+        title={t.anonymize}
+        aria-label={t.anonymize}
+        aria-pressed={anonymize}
+      >
+        {anonymize ? <EyeOff size={16.5} /> : <Eye size={16.5} />}
+        <span>{t.railAnon}</span>
+      </button>
+
+      <button
+        type="button"
+        className="rail-btn"
+        onClick={onShareLink}
+        title={t.shareLink}
+        aria-label={t.shareLink}
+      >
+        <Link2 size={16.5} />
+        <span>{t.railShare}</span>
+      </button>
+
+      <button
+        type="button"
+        className="rail-btn"
+        onClick={onPrint}
+        disabled={!hasChart}
+        title={t.printA4}
+        aria-label={t.printA4}
+      >
+        <Printer size={16.5} />
+        <span>{t.railPrint}</span>
+      </button>
+
+      <div className="rail-spacer" />
+
+      {canToggleDesktopLayout && (
+        <button
+          type="button"
+          className={`rail-btn rail-layout-btn ${desktopLayout === 'panorama' ? 'active' : ''}`}
+          onClick={onToggleDesktopLayout}
+          title={
+            desktopLayout === 'panorama' ? t.switchToStudioHint : t.switchToPanoramaHint
+          }
+          aria-label={
+            desktopLayout === 'panorama' ? t.switchToStudioHint : t.switchToPanoramaHint
+          }
+          aria-pressed={desktopLayout === 'panorama'}
+        >
+          {desktopLayout === 'panorama' ? (
+            <Columns4 size={16.5} />
+          ) : (
+            <LayoutGrid size={16.5} />
+          )}
+          <span>
+            {desktopLayout === 'panorama' ? t.railLayout1x4 : t.railLayout2x2}
+          </span>
+        </button>
+      )}
+
+      <button
+        type="button"
+        className={`rail-btn ${pediaOpen ? 'active' : ''}`}
+        onClick={onOpenPedia}
+        title={t.pediaTitle}
+        aria-label={t.pediaTitle}
+      >
+        <BookOpen size={16.5} />
+        <span>{t.railPedia}</span>
+      </button>
+
+      <button
+        type="button"
+        className={`rail-btn ${
+          isCustomPreset ||
+          updateSnapshot.updateAvailable ||
+          updateSnapshot.updatedInOtherTab
+            ? 'has-dot'
+            : ''
+        }`}
+        onClick={onOpenSettings}
+        title={t.calcSettingsTitle}
+        aria-label={t.calcSettingsTitle}
+      >
+        <SlidersHorizontal size={16.5} />
+        <span>{t.railSettings}</span>
+      </button>
+
+      {calcVersion && (
+        <div
+          className="rail-meta tabular"
+          title={`Swiss Ephemeris WASM ${calcVersion}${computeMs !== undefined ? ` · ${computeMs.toFixed(1)} ms` : ''}`}
+        >
+          Swe
+        </div>
+      )}
+    </nav>
+  );
+}

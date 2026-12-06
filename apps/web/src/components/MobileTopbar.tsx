@@ -1,0 +1,326 @@
+import {
+  BookOpen,
+  Eye,
+  EyeOff,
+  Link2,
+  Moon,
+  MoreHorizontal,
+  Printer,
+  SlidersHorizontal,
+  Smartphone,
+  Sparkles,
+  Sun,
+} from 'lucide-react';
+import {
+  UI_TEXT,
+  type Locale,
+  type RetrogradeStyle,
+  type TerminologyStyle,
+} from '../i18n/terms.ts';
+import type { AppUpdateSnapshot } from '../services/appUpdater.ts';
+import type { Platform } from '../services/storageProtection.ts';
+import type { Theme } from '../services/uiPrefs.ts';
+import type { MobileSection } from '../utils/chartHelpers.ts';
+
+interface MobileTopbarProps {
+  mobileSection: MobileSection;
+  displayChartTitle: string;
+  birthDate: string;
+  birthTime: string;
+  hasChart: boolean;
+  mobileMenuOpen: boolean;
+  onToggleMobileMenu: () => void;
+  onCloseMobileMenu: () => void;
+  locale: Locale;
+  onChangeLocale: (next: Locale) => void;
+  terminology: TerminologyStyle;
+  onChangeTerminology: (next: TerminologyStyle) => void;
+  retroStyle: RetrogradeStyle;
+  onChangeRetroStyle: (next: RetrogradeStyle) => void;
+  theme: Theme;
+  onToggleTheme: () => void;
+  anonymize: boolean;
+  onToggleAnonymize: () => void;
+  updateSnapshot: AppUpdateSnapshot;
+  canShowInstallGuide: boolean;
+  platform: Platform;
+  onOpenAi: () => void;
+  onOpenPedia: () => void;
+  onOpenSettings: () => void;
+  onShareLink: () => void;
+  onOpenInstall: () => void;
+  onPrint: () => void;
+}
+
+export function MobileTopbar({
+  mobileSection,
+  displayChartTitle,
+  birthDate,
+  birthTime,
+  hasChart,
+  mobileMenuOpen,
+  onToggleMobileMenu,
+  onCloseMobileMenu,
+  locale,
+  onChangeLocale,
+  terminology,
+  onChangeTerminology,
+  retroStyle,
+  onChangeRetroStyle,
+  theme,
+  onToggleTheme,
+  anonymize,
+  onToggleAnonymize,
+  updateSnapshot,
+  canShowInstallGuide,
+  platform,
+  onOpenAi,
+  onOpenPedia,
+  onOpenSettings,
+  onShareLink,
+  onOpenInstall,
+  onPrint,
+}: MobileTopbarProps) {
+  const t = UI_TEXT[locale];
+  const showActiveChartTitle = mobileSection !== 'charts' && mobileSection !== 'db';
+
+  return (
+    <header className="topbar mobile-topbar no-print">
+      <div className="brand">
+        <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="brand-mark" />
+        <div style={{ minWidth: 0 }}>
+          <div className="brand-title">
+            {showActiveChartTitle ? displayChartTitle : t.appTitle}
+          </div>
+          {showActiveChartTitle && (
+            <div
+              style={{
+                fontSize: 10.5,
+                color: 'var(--muted)',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+              className="tabular"
+            >
+              {birthDate} {birthTime.slice(0, 5)}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="topbar-actions">
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={onOpenAi}
+          disabled={!hasChart}
+        >
+          <Sparkles size={14} />
+          <span>{t.askAi}</span>
+        </button>
+
+        <div className="overflow-anchor">
+          <button
+            type="button"
+            className={`btn btn-icon ${mobileMenuOpen ? 'btn-active' : ''}`}
+            aria-label={t.more}
+            aria-expanded={mobileMenuOpen}
+            aria-haspopup="menu"
+            onClick={onToggleMobileMenu}
+          >
+            <MoreHorizontal size={16} />
+          </button>
+
+          {mobileMenuOpen && (
+            <div className="overflow-menu">
+              <div className="overflow-row">
+                <span>{locale === 'ru' ? 'Язык' : 'Language'}</span>
+                <div className="chip-group">
+                  <button
+                    type="button"
+                    className={`chip ${locale === 'ru' ? 'active' : ''}`}
+                    onClick={() => onChangeLocale('ru')}
+                  >
+                    RU
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${locale === 'en' ? 'active' : ''}`}
+                    onClick={() => onChangeLocale('en')}
+                  >
+                    EN
+                  </button>
+                </div>
+              </div>
+
+              <div className="overflow-row">
+                <span>{locale === 'ru' ? 'Термины' : 'Terms'}</span>
+                <div className="chip-group">
+                  <button
+                    type="button"
+                    className={`chip ${terminology === 'localized' ? 'active' : ''}`}
+                    title={t.termsLocalizedHint}
+                    onClick={() => onChangeTerminology('localized')}
+                  >
+                    {t.termsLocalized}
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${terminology === 'sanskrit' ? 'active' : ''}`}
+                    title={t.termsSanskritHint}
+                    onClick={() => onChangeTerminology('sanskrit')}
+                  >
+                    {t.termsSanskrit}
+                  </button>
+                </div>
+              </div>
+
+              <div className="overflow-row">
+                <span>{locale === 'ru' ? 'Ретро' : 'Retro'}</span>
+                <div className="chip-group">
+                  <button
+                    type="button"
+                    className={`chip ${retroStyle === 'parentheses' ? 'active' : ''}`}
+                    onClick={() => onChangeRetroStyle('parentheses')}
+                  >
+                    (Sa)
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${retroStyle === 'index_r' ? 'active' : ''}`}
+                    onClick={() => onChangeRetroStyle('index_r')}
+                  >
+                    Sa<sup style={{ fontSize: '0.72em' }}>R</sup>
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${retroStyle === 'rx' ? 'active' : ''}`}
+                    onClick={() => onChangeRetroStyle('rx')}
+                  >
+                    Sa&#8201;℞
+                  </button>
+                </div>
+              </div>
+
+              <div className="overflow-row">
+                <span>{locale === 'ru' ? 'Тема' : 'Theme'}</span>
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ padding: '4px 9px', fontSize: 12 }}
+                  onClick={onToggleTheme}
+                >
+                  {theme === 'paper' ? <Moon size={13} /> : <Sun size={13} />}
+                  <span>
+                    {theme === 'paper'
+                      ? locale === 'ru'
+                        ? 'Тёмная'
+                        : 'Dark'
+                      : locale === 'ru'
+                        ? 'Светлая'
+                        : 'Light'}
+                  </span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className="btn"
+                style={{ width: '100%', justifyContent: 'flex-start' }}
+                onClick={() => {
+                  onCloseMobileMenu();
+                  onOpenPedia();
+                }}
+              >
+                <BookOpen size={14} />
+                <span>{t.pediaTitle}</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn"
+                style={{ width: '100%', justifyContent: 'flex-start' }}
+                onClick={() => {
+                  onCloseMobileMenu();
+                  onOpenSettings();
+                }}
+              >
+                <SlidersHorizontal size={14} />
+                <span>{t.calcSettingsTitle}</span>
+                {(updateSnapshot.updateAvailable || updateSnapshot.updatedInOtherTab) && (
+                  <span className="badge warn" style={{ marginLeft: 'auto', fontSize: 10.2 }}>
+                    {locale === 'ru' ? 'Обновление' : 'Update'}
+                  </span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                className={`btn ${anonymize ? 'btn-active' : ''}`}
+                style={{ width: '100%', justifyContent: 'flex-start' }}
+                onClick={() => {
+                  onToggleAnonymize();
+                  onCloseMobileMenu();
+                }}
+              >
+                {anonymize ? <EyeOff size={14} /> : <Eye size={14} />}
+                <span>{t.anonymize}</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn"
+                style={{ width: '100%', justifyContent: 'flex-start' }}
+                onClick={() => {
+                  onCloseMobileMenu();
+                  onShareLink();
+                }}
+              >
+                <Link2 size={14} />
+                <span>{t.shareLink}</span>
+              </button>
+
+              {canShowInstallGuide && (
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ width: '100%', justifyContent: 'flex-start' }}
+                  onClick={() => {
+                    onCloseMobileMenu();
+                    onOpenInstall();
+                  }}
+                >
+                  <Smartphone size={14} />
+                  <span>
+                    {platform === 'ios'
+                      ? locale === 'ru'
+                        ? 'На экран «Домой»'
+                        : 'Add to Home Screen'
+                      : locale === 'ru'
+                        ? 'Установить приложение'
+                        : 'Install App'}
+                  </span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="btn"
+                style={{ width: '100%', justifyContent: 'flex-start' }}
+                disabled={!hasChart}
+                onClick={() => {
+                  onCloseMobileMenu();
+                  onPrint();
+                }}
+              >
+                <Printer size={14} />
+                <span>{t.printA4}</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

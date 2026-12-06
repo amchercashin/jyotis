@@ -3,14 +3,16 @@ import {
   SEVEN_GRAHAS,
   getVargaSignDignity,
   type FullChartResult,
+  type RashiIndex,
 } from '@jyotish/core';
 import { getKnowledgeEntry } from '@jyotish/knowledge';
 import {
-  GRAHA_LABELS,
+  getGrahaLabels,
   houseOffset,
   isParivartanaPair,
-  rashiLabel,
+  rashiLabel as formatRashiLabel,
   uniqueHouses,
+  type RulesTerminology,
 } from '../aspects.ts';
 import type { DetectedYoga } from '../types.ts';
 
@@ -18,7 +20,13 @@ import type { DetectedYoga } from '../types.ts';
  * Особенности карты D-9 (Навамши) — строго астрологически корректные для дробной карты:
  * Варготтама (Лагна и грахи), усиление/падение в D-9 относительно D-1 и Паривартана в D-9.
  */
-export function detectD9Features(chart: FullChartResult): DetectedYoga[] {
+export function detectD9Features(
+  chart: FullChartResult,
+  terminology: RulesTerminology = 'localized',
+): DetectedYoga[] {
+  const GRAHA_LABELS = getGrahaLabels(terminology);
+  const rashiLabel = (sign: RashiIndex, locale: 'ru' | 'en') =>
+    formatRashiLabel(sign, locale, terminology);
   const out: DetectedYoga[] = [];
   const d9 = chart.vargas.D9;
   const vargKe = getKnowledgeEntry('yoga.d9_vargottama');

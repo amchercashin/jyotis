@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import {
   PRESET_CLASSIC_RU,
   PRESET_JHORA_SJC,
@@ -15,6 +15,7 @@ import {
   type VargaVariants,
 } from '@jyotish/core';
 import { Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
+import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import { UI_TEXT, type Locale, type RetrogradeStyle, type TerminologyStyle } from '../i18n/terms.ts';
 import { Term } from './Term.tsx';
 import type { ChartLayers, ChartStyle } from './VedicChartSvg.tsx';
@@ -77,6 +78,10 @@ export function CalcSettingsModal({
 }: CalcSettingsModalProps) {
   const t = UI_TEXT[locale];
   const ru = locale === 'ru';
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const uid = useId();
+
+  useFocusTrap(dialogRef, open);
 
   useEffect(() => {
     if (!open) return;
@@ -116,7 +121,7 @@ export function CalcSettingsModal({
       aria-label={t.calcSettingsTitle}
       onClick={onClose}
     >
-      <div className="modal-card modal-wide" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialogRef} className="modal-card modal-wide" onClick={(e) => e.stopPropagation()}>
         <div className="modal-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
             <SlidersHorizontal size={16} color="var(--accent)" />
@@ -328,7 +333,9 @@ export function CalcSettingsModal({
 
           {/* Quick Presets */}
           <div className="field">
-            <label>{ru ? 'Быстрый пресет школы' : 'School Preset'}</label>
+            <div className="field-label-row">
+              <span>{ru ? 'Быстрый пресет школы' : 'School Preset'}</span>
+            </div>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               <button
                 type="button"
@@ -355,8 +362,14 @@ export function CalcSettingsModal({
           <div className="settings-grid">
             {/* Ayanamsha */}
             <div className="field">
-              <label><Term id="concept.ayanamsha">{t.ayanamsha}</Term></label>
+              <div className="field-label-row">
+                <label htmlFor={`${uid}-ayanamsha`}>{t.ayanamsha}</label>
+                <Term id="concept.ayanamsha" variant="badge" showBadgeIcon>
+                  {ru ? 'справка' : 'info'}
+                </Term>
+              </div>
               <select
+                id={`${uid}-ayanamsha`}
                 className="select"
                 value={config.ayanamsha}
                 onChange={(e) => updateCustom({ ayanamsha: e.target.value as AyanamshaId })}
@@ -376,8 +389,16 @@ export function CalcSettingsModal({
 
             {/* Lunar Nodes */}
             <div className="field">
-              <label><Term id="concept.lunar_nodes">{ru ? 'Лунные узлы (Раху / Кету)' : 'Lunar Nodes (Rahu / Ketu)'}</Term></label>
+              <div className="field-label-row">
+                <label htmlFor={`${uid}-nodes`}>
+                  {ru ? 'Лунные узлы (Раху / Кету)' : 'Lunar Nodes (Rahu / Ketu)'}
+                </label>
+                <Term id="concept.lunar_nodes" variant="badge" showBadgeIcon>
+                  {ru ? 'справка' : 'info'}
+                </Term>
+              </div>
               <select
+                id={`${uid}-nodes`}
                 className="select"
                 value={config.nodeType}
                 onChange={(e) => updateCustom({ nodeType: e.target.value as NodeType })}
@@ -389,8 +410,11 @@ export function CalcSettingsModal({
 
             {/* Sunrise Mode */}
             <div className="field">
-              <label>{ru ? 'Определение восхода Солнца' : 'Sunrise Definition'}</label>
+              <label htmlFor={`${uid}-sunrise`}>
+                {ru ? 'Определение восхода Солнца' : 'Sunrise Definition'}
+              </label>
               <select
+                id={`${uid}-sunrise`}
                 className="select"
                 value={config.sunriseMode}
                 onChange={(e) => updateCustom({ sunriseMode: e.target.value as SunriseMode })}
@@ -409,8 +433,11 @@ export function CalcSettingsModal({
 
             {/* Polar Fallback */}
             <div className="field">
-              <label>{ru ? 'Полярные широты (за полярным кругом)' : 'Polar Latitudes Fallback'}</label>
+              <label htmlFor={`${uid}-polar`}>
+                {ru ? 'Полярные широты (за полярным кругом)' : 'Polar Latitudes Fallback'}
+              </label>
               <select
+                id={`${uid}-polar`}
                 className="select"
                 value={config.polarFallback}
                 onChange={(e) => updateCustom({ polarFallback: e.target.value as PolarFallback })}
@@ -429,8 +456,16 @@ export function CalcSettingsModal({
 
             {/* Dasha Year Length */}
             <div className="field">
-              <label><Term id="dasha.year_length">{ru ? 'Длина года Вимшоттари' : 'Vimshottari Year Length'}</Term></label>
+              <div className="field-label-row">
+                <label htmlFor={`${uid}-dasha-year`}>
+                  {ru ? 'Длина года Вимшоттари' : 'Vimshottari Year Length'}
+                </label>
+                <Term id="dasha.year_length" variant="badge" showBadgeIcon>
+                  {ru ? 'справка' : 'info'}
+                </Term>
+              </div>
               <select
+                id={`${uid}-dasha-year`}
                 className="select"
                 value={config.dashaYearLength}
                 onChange={(e) => updateCustom({ dashaYearLength: e.target.value as DashaYearLength })}
@@ -452,8 +487,9 @@ export function CalcSettingsModal({
 
             {/* Coordinate Frame & Calendar */}
             <div className="field">
-              <label>{ru ? 'Система координат' : 'Coordinate Frame'}</label>
+              <label htmlFor={`${uid}-frame`}>{ru ? 'Система координат' : 'Coordinate Frame'}</label>
               <select
+                id={`${uid}-frame`}
                 className="select"
                 value={config.coordinateFrame}
                 onChange={(e) => updateCustom({ coordinateFrame: e.target.value as CoordinateFrame })}
@@ -465,8 +501,16 @@ export function CalcSettingsModal({
 
             {/* Gulika & Mandi */}
             <div className="field">
-              <label><Term id="concept.gulika">{ru ? 'Правило расчёта Гулики' : 'Gulika Calculation Rule'}</Term></label>
+              <div className="field-label-row">
+                <label htmlFor={`${uid}-gulika`}>
+                  {ru ? 'Правило расчёта Гулики' : 'Gulika Calculation Rule'}
+                </label>
+                <Term id="concept.gulika" variant="badge" showBadgeIcon>
+                  {ru ? 'справка' : 'info'}
+                </Term>
+              </div>
               <select
+                id={`${uid}-gulika`}
                 className="select"
                 value={config.gulikaRule}
                 onChange={(e) => updateCustom({ gulikaRule: e.target.value as GulikaRule })}
@@ -484,8 +528,16 @@ export function CalcSettingsModal({
             </div>
 
             <div className="field">
-              <label><Term id="concept.mandi">{ru ? 'Правило расчёта Манди' : 'Mandi Calculation Rule'}</Term></label>
+              <div className="field-label-row">
+                <label htmlFor={`${uid}-mandi`}>
+                  {ru ? 'Правило расчёта Манди' : 'Mandi Calculation Rule'}
+                </label>
+                <Term id="concept.mandi" variant="badge" showBadgeIcon>
+                  {ru ? 'справка' : 'info'}
+                </Term>
+              </div>
               <select
+                id={`${uid}-mandi`}
                 className="select"
                 value={config.mandiRule}
                 onChange={(e) => updateCustom({ mandiRule: e.target.value as MandiRule })}
@@ -507,8 +559,16 @@ export function CalcSettingsModal({
 
             {/* Varga Variants */}
             <div className="field">
-              <label><Term id="chart.D2">{ru ? 'Вариант D-2 (Хора)' : 'D-2 (Hora) Method'}</Term></label>
+              <div className="field-label-row">
+                <label htmlFor={`${uid}-d2`}>
+                  {ru ? 'Вариант D-2 (Хора)' : 'D-2 (Hora) Method'}
+                </label>
+                <Term id="chart.D2" variant="badge" showBadgeIcon>
+                  {ru ? 'справка' : 'info'}
+                </Term>
+              </div>
               <select
+                id={`${uid}-d2`}
                 className="select"
                 value={config.vargaVariants.D2}
                 onChange={(e) => updateVarga('D2', e.target.value as VargaVariants['D2'])}
@@ -521,8 +581,16 @@ export function CalcSettingsModal({
             </div>
 
             <div className="field">
-              <label><Term id="chart.D3">{ru ? 'Вариант D-3 (Дреккана)' : 'D-3 (Drekkana) Method'}</Term></label>
+              <div className="field-label-row">
+                <label htmlFor={`${uid}-d3`}>
+                  {ru ? 'Вариант D-3 (Дреккана)' : 'D-3 (Drekkana) Method'}
+                </label>
+                <Term id="chart.D3" variant="badge" showBadgeIcon>
+                  {ru ? 'справка' : 'info'}
+                </Term>
+              </div>
               <select
+                id={`${uid}-d3`}
                 className="select"
                 value={config.vargaVariants.D3}
                 onChange={(e) => updateVarga('D3', e.target.value as VargaVariants['D3'])}
@@ -534,12 +602,15 @@ export function CalcSettingsModal({
             </div>
 
             <div className="field">
-              <label>
-                <Term id="chart.D24">D-24</Term> / <Term id="chart.D30">D-30</Term>{' '}
-                {ru ? 'вариант' : 'Method'}
-              </label>
+              <div className="field-label-row">
+                <Term id="chart.D24">D-24</Term>
+                <span>/</span>
+                <Term id="chart.D30">D-30</Term>
+                <span>{ru ? 'вариант' : 'Method'}</span>
+              </div>
               <div className="row-2">
                 <select
+                  aria-label={ru ? 'Вариант D-24' : 'D-24 Method'}
                   className="select"
                   value={config.vargaVariants.D24}
                   onChange={(e) => updateVarga('D24', e.target.value as VargaVariants['D24'])}
@@ -548,6 +619,7 @@ export function CalcSettingsModal({
                   <option value="even_reverse">D-24 {ru ? 'Чётн. обр.' : 'Even rev.'}</option>
                 </select>
                 <select
+                  aria-label={ru ? 'Вариант D-30' : 'D-30 Method'}
                   className="select"
                   value={config.vargaVariants.D30}
                   onChange={(e) => updateVarga('D30', e.target.value as VargaVariants['D30'])}
@@ -560,8 +632,9 @@ export function CalcSettingsModal({
 
             {/* Calendar System */}
             <div className="field">
-              <label>{t.calendarLabel}</label>
+              <label htmlFor={`${uid}-calendar`}>{t.calendarLabel}</label>
               <select
+                id={`${uid}-calendar`}
                 className="select"
                 value={calendar}
                 onChange={(e) => onChangeCalendar(e.target.value as CalendarSystem)}
