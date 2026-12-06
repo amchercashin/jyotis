@@ -1,3 +1,9 @@
+import type {
+  PediaDockMode,
+  PediaFontScale,
+  PediaReadingMode,
+  SanskritScriptMode,
+} from '@jyotish/knowledge/routing';
 import type { Locale, RetrogradeStyle, TerminologyStyle } from '../i18n/terms.ts';
 import type { ChartLayers, ChartStyle } from '../components/VedicChartSvg.tsx';
 import type { ClockFormat, DateFormatId } from '../utils/dateTimeInput.ts';
@@ -25,6 +31,10 @@ export interface UiPrefs {
   enDateFormatOverride: DateFormatId | null;
   clockFormatOverrides: ClockFormatOverrides;
   dismissedHints: DismissedHints;
+  pediaDockMode: PediaDockMode;
+  pediaReadingMode: PediaReadingMode;
+  pediaSanskritScript: SanskritScriptMode;
+  pediaFontScale: PediaFontScale;
 }
 
 const UI_PREFS_KEY = 'jyotish_ui_prefs_v1';
@@ -55,6 +65,10 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
   dismissedHints: {
     chartHighlight: false,
   },
+  pediaDockMode: 'auto',
+  pediaReadingMode: 'parallel',
+  pediaSanskritScript: 'both',
+  pediaFontScale: 'md',
 };
 
 function sanitizeEnDateFormat(raw: unknown): DateFormatId | null {
@@ -154,6 +168,23 @@ export function loadUiPrefs(): UiPrefs {
           : DEFAULT_UI_PREFS.dismissedHints.chartHighlight,
     };
 
+    const pediaDockMode: PediaDockMode =
+      obj?.pediaDockMode === 'docked' || obj?.pediaDockMode === 'workspace'
+        ? obj.pediaDockMode
+        : 'auto';
+    const pediaReadingMode: PediaReadingMode =
+      obj?.pediaReadingMode === 'translation' || obj?.pediaReadingMode === 'sanskrit'
+        ? obj.pediaReadingMode
+        : 'parallel';
+    const pediaSanskritScript: SanskritScriptMode =
+      obj?.pediaSanskritScript === 'devanagari' || obj?.pediaSanskritScript === 'iast'
+        ? obj.pediaSanskritScript
+        : 'both';
+    const pediaFontScale: PediaFontScale =
+      obj?.pediaFontScale === 'sm' || obj?.pediaFontScale === 'lg'
+        ? obj.pediaFontScale
+        : 'md';
+
     return {
       theme,
       locale,
@@ -167,6 +198,10 @@ export function loadUiPrefs(): UiPrefs {
       enDateFormatOverride,
       clockFormatOverrides,
       dismissedHints,
+      pediaDockMode,
+      pediaReadingMode,
+      pediaSanskritScript,
+      pediaFontScale,
     };
   } catch {
     return DEFAULT_UI_PREFS;

@@ -1,4 +1,13 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import {
   STORAGE_SCHEMA_VERSION,
   decodeChartFromHash,
@@ -12,6 +21,12 @@ import {
 } from '@jyotish/core';
 import { formatOffsetSeconds } from '@jyotish/geo/format';
 import { KNOWLEDGE_COUNTS } from '@jyotish/knowledge/meta';
+import {
+  buildStandalonePediaUrl,
+  decodePediaHash,
+  encodePediaHash,
+  type PediaRoute,
+} from '@jyotish/knowledge/routing';
 import type { DetectedYoga, YogaLens } from '@jyotish/rules';
 import { Database, Layers, Table2, Timer } from 'lucide-react';
 import { ActivityRail } from './components/ActivityRail.tsx';
@@ -76,8 +91,10 @@ const loadCalcSettingsModal = () =>
   import('./components/CalcSettingsModal.tsx').then((m) => ({ default: m.CalcSettingsModal }));
 const loadPrintSheet = () =>
   import('./components/PrintSheet.tsx').then((m) => ({ default: m.PrintSheet }));
-const loadJyotishpediaModal = () =>
-  import('./components/JyotishpediaModal.tsx').then((m) => ({ default: m.JyotishpediaModal }));
+const loadJyotishpediaWorkspace = () =>
+  import('./components/JyotishpediaWorkspace.tsx').then((m) => ({
+    default: m.JyotishpediaWorkspace,
+  }));
 
 let famousChartsModulePromise: Promise<typeof import('./data/famousCharts.ts')> | null = null;
 function loadFamousChartsModule(): Promise<typeof import('./data/famousCharts.ts')> {
@@ -93,7 +110,7 @@ function loadFamousChartsModule(): Promise<typeof import('./data/famousCharts.ts
 const AskAiModal = lazy(loadAskAiModal);
 const CalcSettingsModal = lazy(loadCalcSettingsModal);
 const PrintSheet = lazy(loadPrintSheet);
-const JyotishpediaModal = lazy(loadJyotishpediaModal);
+const JyotishpediaWorkspace = lazy(loadJyotishpediaWorkspace);
 
 export function App() {
   // Navigation, drawer, selection, and modal state
@@ -112,8 +129,13 @@ export function App() {
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
   const [installModalOpen, setInstallModalOpen] = useState(false);
-  const [pediaOpen, setPediaOpen] = useState(false);
-  const [pediaTermId, setPediaTermId] = useState<string | null>(null);
+  const [initialHashPedia] = useState<PediaRoute | null>(() =>
+    typeof window !== 'undefined' ? decodePediaHash(window.location.hash) : null,
+  );
+  const [pediaOpen, setPediaOpen] = useState(() => Boolean(initialHashPedia));
+  const [pediaRoute, setPediaRoute] = useState<PediaRoute>(
+    () => initialHashPedia ?? { view: 'glossary' },
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [printReady, setPrintReady] = useState(false);
 
@@ -160,8 +182,8 @@ export function App() {
   const mobileSheetRef = useRef<HTMLDivElement>(null);
 
   // UI preferences & responsive layout mode
-  const prefs = useUiPreferences(activeDrawer);
-  const { locale, terminology, layout, effectiveDrawerPinned } = prefs;
+  const prefs = useUiPreferences(activeDrawer, pediaOpen);
+  const { locale, terminology, layout, effectiveDrawerPinned, pediaPresentation } = prefs;
   const isMobileViewport = layout.isMobileViewport;
   const t = UI_TEXT[locale];
 
@@ -275,6 +297,19 @@ export function App() {
     return () => {
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
     };
+  }, []);
+
+  // React to #pedia/... hash navigation without disturbing chart hashes
+  useEffect(() => {
+    const onHashChange = () => {
+      const parsed = decodePediaHash(window.location.hash);
+      if (parsed) {
+        setPediaRoute(parsed);
+        setPediaOpen(true);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   // Seed IndexedDB & decode URL hash chart on mount
@@ -774,10 +809,101 @@ export function App() {
     return result;
   }, [yogaReport]);
 
-  const openPedia = useCallback((termId?: string) => {
-    setPediaTermId(termId ?? null);
-    setPediaOpen(true);
+  const activeChartKnowledgeIds = useMemo<ReadonlySet<string>>(() => {
+    const ids = new Set<string>();
+    if (yogaReport) {
+      for (const y of yogaReport.all) {
+        ids.add(y.knowledgeId);
+      }
+    }
+    if (res && res.planetaryWars.length > 0) {
+      ids.add('status.graha_yuddha');
+    }
+    return ids;
+  }, [yogaReport, res]);
+
+  const openPedia = useCallback(
+    (target?: string | PediaRoute) => {
+      if (typeof target === 'string') {
+        setPediaRoute({ view: 'glossary', termId: target });
+      } else if (target) {
+        setPediaRoute(target);
+      }
+      if (pediaPresentation === 'workspace') {
+        setActiveDrawer(null);
+      }
+      setPediaOpen(true);
+    },
+    [pediaPresentation],
+  );
+
+  const closePedia = useCallback(() => {
+    setPediaOpen(false);
+    if (decodePediaHash(window.location.hash)) {
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}`,
+      );
+    }
   }, []);
+
+  const togglePediaFromRail = useCallback(() => {
+    if (pediaOpen) {
+      closePedia();
+      return;
+    }
+    if (pediaPresentation === 'workspace') {
+      setActiveDrawer(null);
+    }
+    setPediaOpen(true);
+  }, [pediaOpen, closePedia, pediaPresentation]);
+
+  const handleTogglePediaDock = useCallback(() => {
+    prefs.setPediaDockMode(pediaPresentation === 'docked' ? 'workspace' : 'docked');
+  }, [pediaPresentation, prefs.setPediaDockMode]);
+
+  const handleCopyPediaLink = useCallback(
+    async (target: PediaRoute) => {
+      const url = `${window.location.origin}${window.location.pathname}${encodePediaHash(target)}`;
+      const ok = await safeCopyText(url);
+      showToast(
+        ok
+          ? locale === 'ru'
+            ? 'Ссылка на раздел Джйотишпедии скопирована'
+            : 'Jyotishpedia link copied'
+          : t.clipboardErrorToast,
+      );
+    },
+    [locale, showToast, t.clipboardErrorToast],
+  );
+
+  const handleOpenPediaPopout = useCallback(
+    (target: PediaRoute) => {
+      const url = buildStandalonePediaUrl(
+        window.location.origin,
+        window.location.pathname,
+        target,
+      );
+      const win = window.open(
+        url,
+        'jyotishpedia_reader',
+        'width=1160,height=820,resizable=yes,scrollbars=yes',
+      );
+      if (win) {
+        win.focus();
+        closePedia();
+      } else {
+        showToast(
+          locale === 'ru'
+            ? 'Браузер заблокировал всплывающее окно — разрешите открытие окон или скопируйте ссылку'
+            : 'Browser blocked the pop-out window — allow pop-ups or copy the direct link',
+          { ms: 4800 },
+        );
+      }
+    },
+    [locale, showToast, closePedia],
+  );
 
   const handleShowYogaOnChart = useCallback(
     (yoga: DetectedYoga) => {
@@ -956,6 +1082,58 @@ export function App() {
     [locale, terminology, prefs.termHints, openPedia],
   );
 
+  const isPediaDocked = pediaOpen && pediaPresentation === 'docked';
+  const isPediaFullscreen = pediaOpen && pediaPresentation === 'workspace';
+  const isPediaMobileScreen = pediaOpen && pediaPresentation === 'mobile-screen';
+
+  const renderPediaWorkspace = (presentation: 'mobile-screen' | 'workspace' | 'docked') => (
+    <ChunkErrorBoundary
+      modal={presentation === 'mobile-screen'}
+      locale={locale}
+      onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+      onDismiss={closePedia}
+    >
+      <Suspense
+        fallback={
+          <div
+            className={`pedia-shell presentation-${presentation}`}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'var(--muted)',
+              fontSize: 13.5,
+            }}
+          >
+            {locale === 'ru' ? 'Загрузка Джйотишпедии…' : 'Loading Jyotishpedia…'}
+          </div>
+        }
+      >
+        <JyotishpediaWorkspace
+          route={pediaRoute}
+          onNavigate={setPediaRoute}
+          onClose={closePedia}
+          presentation={presentation}
+          locale={locale}
+          terminology={terminology}
+          canDockPedia={layout.canDockPedia}
+          onToggleDock={handleTogglePediaDock}
+          onOpenPopout={handleOpenPediaPopout}
+          onCopyLink={(r) => void handleCopyPediaLink(r)}
+          onToast={(msg) => showToast(msg)}
+          readingMode={prefs.pediaReadingMode}
+          onChangeReadingMode={prefs.setPediaReadingMode}
+          sanskritScript={prefs.pediaSanskritScript}
+          onChangeSanskritScript={prefs.setPediaSanskritScript}
+          fontScale={prefs.pediaFontScale}
+          onChangeFontScale={prefs.setPediaFontScale}
+          activeChartKnowledgeIds={activeChartKnowledgeIds}
+          activeChartTitle={displayChartTitle}
+        />
+      </Suspense>
+    </ChunkErrorBoundary>
+  );
+
   return (
     <TermContextProvider value={termContextValue}>
       <div className="app-shell">
@@ -1053,10 +1231,17 @@ export function App() {
         {/* MAIN ADAPTIVE WORKSPACE */}
         <div
           data-layout-mode={layout.mode}
+          style={
+            isPediaDocked
+              ? ({ '--pedia-dock-w': `${layout.pediaDockWidth}px` } as CSSProperties)
+              : undefined
+          }
           className={`workspace no-print ${
             layout.effectivePanorama ? 'layout-panorama' : 'layout-2x2'
           } ${layout.splitAnalytics ? 'analytics-split' : ''} ${
             effectiveDrawerPinned ? 'drawer-pinned' : ''
+          } ${isPediaDocked ? 'pedia-docked' : ''} ${
+            isPediaFullscreen ? 'pedia-fullscreen' : ''
           }`}
           onClick={() => {
             if (mobileMenuOpen) setMobileMenuOpen(false);
@@ -1065,10 +1250,14 @@ export function App() {
           <ActivityRail
             locale={locale}
             activeDrawer={activeDrawer}
-            onToggleDrawer={(tab) => setActiveDrawer((d) => (d === tab ? null : tab))}
+            onToggleDrawer={(tab) => {
+              if (isPediaFullscreen) closePedia();
+              setActiveDrawer((d) => (d === tab ? null : tab));
+            }}
             savedChartsCount={savedCharts.length}
             hasDbAttentionDot={Boolean(storageHealth.showReminder || storageError)}
             onNewChart={() => {
+              if (isPediaFullscreen) closePedia();
               editor.handleNewChart();
               setActiveDrawer('input');
             }}
@@ -1084,7 +1273,7 @@ export function App() {
               prefs.setDesktopLayout((m) => (m === 'studio' ? 'panorama' : 'studio'))
             }
             pediaOpen={pediaOpen}
-            onOpenPedia={() => openPedia()}
+            onOpenPedia={togglePediaFromRail}
             isCustomPreset={editor.calcConfig.presetId === 'custom'}
             updateSnapshot={updateSnapshot}
             onOpenSettings={() => setSettingsModalOpen(true)}
@@ -1230,7 +1419,7 @@ export function App() {
           </aside>
 
           {/* CENTERED ADAPTIVE WORKSPACE CANVAS */}
-          <div className="workspace-canvas">
+          <div className="workspace-canvas" hidden={isPediaFullscreen}>
             <ChartsStage
               mobileSection={mobileSection}
               isMobileViewport={isMobileViewport}
@@ -1340,7 +1529,13 @@ export function App() {
               onReloadApp={() => void sharedAppUpdater.applyUpdate()}
             />
           </div>
+
+          {(isPediaFullscreen || isPediaDocked) &&
+            renderPediaWorkspace(isPediaDocked ? 'docked' : 'workspace')}
         </div>
+
+        {/* MOBILE FULL-SCREEN JYOTISHPEDIA */}
+        {isPediaMobileScreen && renderPediaWorkspace('mobile-screen')}
 
         {/* MOBILE BOTTOM SHEET FOR SELECTED GRAHA INSPECTOR */}
         {mobileSheetOpen && res && selectedGraha && (
@@ -1482,25 +1677,6 @@ export function App() {
                     }}
                   />
                 }
-              />
-            </Suspense>
-          </ChunkErrorBoundary>
-        )}
-
-        {pediaOpen && (
-          <ChunkErrorBoundary
-            modal
-            locale={locale}
-            onReloadApp={() => void sharedAppUpdater.applyUpdate()}
-            onDismiss={() => setPediaOpen(false)}
-          >
-            <Suspense fallback={null}>
-              <JyotishpediaModal
-                open={pediaOpen}
-                initialTermId={pediaTermId}
-                onClose={() => setPediaOpen(false)}
-                locale={locale}
-                terminology={terminology}
               />
             </Suspense>
           </ChunkErrorBoundary>

@@ -193,6 +193,7 @@ export function ActivityRail({
         onClick={onOpenPedia}
         title={t.pediaTitle}
         aria-label={t.pediaTitle}
+        aria-pressed={pediaOpen}
       >
         <BookOpen size={16.5} />
         <span>{t.railPedia}</span>

@@ -20,12 +20,14 @@ import {
   type RashiIndex,
   type SevenGraha,
 } from '@jyotish/core';
+import type { PediaRoute, TreatiseChapterDoc } from '@jyotish/knowledge';
 import { evaluateChartYogas } from '@jyotish/rules';
+import { ChapterReader } from '../src/components/ChapterReader.tsx';
 import { ChartLegendPopover } from '../src/components/ChartLegendPopover.tsx';
 import { DateInput, TimeInput } from '../src/components/DateTimeInputs.tsx';
 import { GrahaInspector } from '../src/components/GrahaInspector.tsx';
 import { InfoPopover } from '../src/components/InfoPopover.tsx';
-import { JyotishpediaModal } from '../src/components/JyotishpediaModal.tsx';
+import { JyotishpediaWorkspace } from '../src/components/JyotishpediaWorkspace.tsx';
 import { TermContextProvider } from '../src/components/TermContext.tsx';
 import { VedicChartSvg } from '../src/components/VedicChartSvg.tsx';
 import { YogasPanel } from '../src/components/YogasPanel.tsx';
@@ -297,12 +299,13 @@ describe('React UI component interactions (happy-dom)', () => {
     expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 
-  it('YogasPanel updates tab badge counts when toggling Links (sambandha) off', () => {
+  it('YogasPanel updates tab badge counts and deep-links clicked classical source refs to chapter/verse', () => {
     const chart = makeTestChart();
     const report = evaluateChartYogas(chart);
     const totalAll = report.all.length;
     const withoutSambandha = report.all.filter((y) => y.category !== 'sambandha').length;
     expect(totalAll).toBeGreaterThan(withoutSambandha);
+    const onOpenPedia = vi.fn();
 
     render(
       <YogasPanel
@@ -313,30 +316,153 @@ describe('React UI component interactions (happy-dom)', () => {
         onChangeLensFilter={() => {}}
         onHoverYoga={() => {}}
         onPinYoga={() => {}}
-        onOpenPedia={() => {}}
+        onOpenPedia={onOpenPedia}
       />,
     );
 
     expect(screen.getByRole('tab', { name: `Все (${totalAll})` })).toBeTruthy();
+    const firstSourceBtn = document.querySelector('.yoga-source-btn');
+    expect(firstSourceBtn).toBeTruthy();
+    fireEvent.click(firstSourceBtn!);
+    expect(onOpenPedia).toHaveBeenCalledTimes(1);
+    const firstCall = onOpenPedia.mock.calls[0]?.[0] as PediaRoute;
+    expect(firstCall.view).toBe('chapter');
+
     const linksCheckbox = screen.getByRole('checkbox');
     fireEvent.click(linksCheckbox);
     expect(screen.getByRole('tab', { name: `Все (${withoutSambandha})` })).toBeTruthy();
   });
 
-  it('JyotishpediaModal auto-selects first matching entry when search query narrows the list', () => {
+  it('JyotishpediaWorkspace auto-selects matching term on search and deep-links source cards to chapters', () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ schemaVersion: 1, updatedAt: '', treatises: {} }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    try {
+      const onNavigate = vi.fn();
+      render(
+        <JyotishpediaWorkspace
+          route={{ view: 'glossary', termId: 'yoga.pancha_mahapurusha' }}
+          onNavigate={onNavigate}
+          onClose={() => {}}
+          presentation="workspace"
+          locale="ru"
+          terminology="localized"
+          readingMode="parallel"
+          onChangeReadingMode={() => {}}
+          sanskritScript="both"
+          onChangeSanskritScript={() => {}}
+          fontScale="md"
+          onChangeFontScale={() => {}}
+        />,
+      );
+
+      // Click primary source citation card (BPHS Ch. 75 v. 1-2) -> should emit chapter deep-link route
+      const sourceBtn = screen.getByRole('button', { name: /БПХШ, гл\. 75, шл\. 1-2/i });
+      fireEvent.click(sourceBtn);
+      expect(onNavigate).toHaveBeenCalledWith({
+        view: 'chapter',
+        treatiseId: 'bphs',
+        chapter: '75',
+        verseRef: '1-2',
+        highlightTermId: 'yoga.pancha_mahapurusha',
+      });
+
+      // Narrow search to Gandanta -> heading switches immediately to matching term
+      const searchInput = screen.getByRole('searchbox');
+      fireEvent.change(searchInput, { target: { value: 'Ганданта' } });
+      expect(screen.getByRole('heading', { name: /Ганданта/i })).toBeTruthy();
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it('ChapterReader renders parallel Sanskrit/Russian passages, highlights target verses, and shows chart-active backlinks', () => {
+    const sampleDoc: TreatiseChapterDoc = {
+      schemaVersion: 1,
+      treatiseId: 'phaladeepika',
+      edition: 'G.S. Kapoor',
+      chapter: '6',
+      title: { ru: 'Глава 6 — Махапуруша-йоги', en: 'Chapter 6 — Mahapurusha Yogas' },
+      passages: [
+        {
+          id: 'v1-2',
+          number: '1-2',
+          verseStart: 1,
+          verseEnd: 2,
+          kind: 'shloka',
+          devanagari: 'संस्कृत श्लोक उदाहरण',
+          iast: 'saṁskṛta śloka udāharaṇa',
+          translations: {
+            ru: 'Описание пяти Махапуруша-йог в кендрах.',
+            en: 'Description of the five Mahapurusha yogas in kendras.',
+          },
+        },
+        {
+          id: 'v10',
+          number: '10',
+          verseStart: 10,
+          verseEnd: 10,
+          kind: 'shloka',
+          translations: {
+            ru: 'Другая шлока главы.',
+          },
+        },
+      ],
+    };
+
+    const onOpenTerm = vi.fn();
+    const onChangeMode = vi.fn();
+
     render(
-      <JyotishpediaModal
-        open={true}
-        initialTermId="concept.dignity"
-        onClose={() => {}}
+      <ChapterReader
+        treatiseId="phaladeepika"
+        chapter="6"
+        verseRef="1-2"
+        highlightTermId="yoga.ruchaka"
+        doc={sampleDoc}
+        docSource="local"
+        loading={false}
         locale="ru"
-        terminology="localized"
+        readingMode="parallel"
+        onChangeReadingMode={onChangeMode}
+        sanskritScript="both"
+        onChangeSanskritScript={() => {}}
+        fontScale="md"
+        onChangeFontScale={() => {}}
+        availableChapterKeys={['6']}
+        activeChartKnowledgeIds={new Set(['yoga.ruchaka'])}
+        onNavigateChapter={() => {}}
+        onOpenTreatiseOverview={() => {}}
+        onOpenTerm={onOpenTerm}
+        onCopyPassageLink={() => {}}
+        onSelectLocalJsonFile={() => {}}
+        onDownloadTemplate={() => {}}
       />,
     );
 
-    const searchInput = screen.getByRole('searchbox');
-    fireEvent.change(searchInput, { target: { value: 'Ганданта' } });
-    // Article pane heading should immediately switch to Gandanta rather than staying stuck on Dignity
-    expect(screen.getByRole('heading', { name: /Ганданта/i })).toBeTruthy();
+    // Target passage v1-2 is highlighted; passage v10 is not
+    const p1 = document.querySelector('[data-passage-id="v1-2"]');
+    const p10 = document.querySelector('[data-passage-id="v10"]');
+    expect(p1?.classList.contains('is-target')).toBe(true);
+    expect(p1?.classList.contains('has-chart-match')).toBe(true);
+    expect(p10?.classList.contains('is-target')).toBe(false);
+
+    // Parallel Sanskrit (Devanagari + IAST) and Russian translation both render
+    expect(screen.getByText('संस्कृत श्लोक उदाहरण')).toBeTruthy();
+    expect(screen.getByText('saṁskṛta śloka udāharaṇa')).toBeTruthy();
+    expect(screen.getByText('Описание пяти Махапуруша-йог в кендрах.')).toBeTruthy();
+    expect(screen.getByText('В текущей карте')).toBeTruthy();
+
+    // Clicking reverse-indexed margin backlink navigates to that term
+    const ruchakaBacklink = screen.getAllByRole('button', { name: /Ручака-йога/i })[0];
+    fireEvent.click(ruchakaBacklink!);
+    expect(onOpenTerm).toHaveBeenCalledWith('yoga.ruchaka');
+
+    // Switching reading mode fires callback
+    fireEvent.click(screen.getByRole('button', { name: 'Санскрит' }));
+    expect(onChangeMode).toHaveBeenCalledWith('sanskrit');
   });
 });

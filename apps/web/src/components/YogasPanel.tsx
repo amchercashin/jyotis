@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { sourceRefToPediaRoute, type PediaRoute } from '@jyotish/knowledge/routing';
 import { formatSourceRef } from '@jyotish/knowledge/sources';
 import type { ChartYogaReport, DetectedYoga, YogaCategory, YogaLens } from '@jyotish/rules';
 import { BookOpen, Eye, Sparkles } from 'lucide-react';
@@ -13,7 +14,7 @@ interface YogasPanelProps {
   onHoverYoga: (yoga: DetectedYoga | null) => void;
   onPinYoga: (yoga: DetectedYoga | null) => void;
   onShowOnChart?: (yoga: DetectedYoga) => void;
-  onOpenPedia: (knowledgeId: string) => void;
+  onOpenPedia: (target: string | PediaRoute) => void;
 }
 
 const CATEGORY_TAG: Record<YogaCategory, { readonly ru: string; readonly en: string }> = {
@@ -167,8 +168,27 @@ export function YogasPanel({
 
                 <div className="yoga-card-foot">
                   <span className="yoga-source-text">
-                    {yoga.reliability === 'classical_shloka' ? '🏛 ' : '🧭 '}
-                    {yoga.sources.map((s) => formatSourceRef(s, locale)).join(' · ')}
+                    <span aria-hidden="true">
+                      {yoga.reliability === 'classical_shloka' ? '🏛' : '🧭'}
+                    </span>
+                    {yoga.sources.map((src, idx) => (
+                      <button
+                        key={`${src.treatiseId}-${idx}`}
+                        type="button"
+                        className="yoga-source-btn"
+                        title={
+                          ru
+                            ? 'Открыть первоисточник в Джйотишпедии'
+                            : 'Open primary source in Jyotishpedia'
+                        }
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenPedia(sourceRefToPediaRoute(src, yoga.knowledgeId));
+                        }}
+                      >
+                        {formatSourceRef(src, locale)}
+                      </button>
+                    ))}
                   </span>
                   <div className="yoga-card-actions">
                     {onShowOnChart && (

@@ -1,3 +1,5 @@
+import type { PediaDockMode } from '@jyotish/knowledge/routing';
+
 export type DesktopLayoutPreference = 'studio' | 'panorama';
 
 export type WorkspaceLayoutMode =
@@ -8,6 +10,8 @@ export type WorkspaceLayoutMode =
   | 'studio-3col'
   | 'panorama-3col'
   | 'panorama-4col';
+
+export type PediaPresentationMode = 'mobile-screen' | 'workspace' | 'docked';
 
 export interface WorkspaceLayoutInfo {
   mode: WorkspaceLayoutMode;
@@ -21,9 +25,69 @@ export interface WorkspaceLayoutInfo {
   splitAnalytics: boolean;
   /** Separate Panchanga / Notes panel (below table in studio-3col/stacked, 4th col in panorama-4col) */
   separatePanchangaPanel: boolean;
+  /** Viewport is wide enough to dock Jyotishpedia side-by-side next to charts & analytics */
+  canDockPedia: boolean;
+  /** Ultrawide / QHD viewports default to docked side-by-side Jyotishpedia */
+  defaultPediaDocked: boolean;
+  /** Pixel width reserved for docked Jyotishpedia when docked side-by-side */
+  pediaDockWidth: number;
+  /** True when Jyotishpedia is currently docked beside the charts workspace */
+  effectivePediaDocked: boolean;
 }
 
 const PINNED_DRAWER_WIDTH = 286;
+
+export function computePediaDockCapabilities(width: number, height: number): {
+  canDockPedia: boolean;
+  defaultPediaDocked: boolean;
+  pediaDockWidth: number;
+} {
+  const safeW = Math.max(1, Number.isFinite(width) ? width : 1440);
+  const safeH = Math.max(1, Number.isFinite(height) ? height : 900);
+  const aspect = safeW / safeH;
+
+  const isMobileLandscape = safeW <= 960 && safeH <= 500 && aspect >= 1.2;
+  const isMobilePortrait = !isMobileLandscape && safeW <= 820;
+  const isMobileViewport = isMobilePortrait || isMobileLandscape;
+
+  const canDockPedia = !isMobileViewport && safeW >= 1800 && safeH >= 560 && aspect >= 1.3;
+  const defaultPediaDocked = canDockPedia && safeW >= 2160;
+
+  let pediaDockWidth = 0;
+  if (canDockPedia) {
+    if (safeW >= 3000) {
+      pediaDockWidth = 760;
+    } else if (safeW >= 2400) {
+      pediaDockWidth = 640;
+    } else if (safeW >= 2160) {
+      pediaDockWidth = 580;
+    } else {
+      pediaDockWidth = 520;
+    }
+  }
+
+  return { canDockPedia, defaultPediaDocked, pediaDockWidth };
+}
+
+export function resolvePediaPresentation(
+  width: number,
+  height: number,
+  dockPref: PediaDockMode = 'auto',
+): PediaPresentationMode {
+  const safeW = Math.max(1, Number.isFinite(width) ? width : 1440);
+  const safeH = Math.max(1, Number.isFinite(height) ? height : 900);
+  const aspect = safeW / safeH;
+  const isMobileLandscape = safeW <= 960 && safeH <= 500 && aspect >= 1.2;
+  const isMobilePortrait = !isMobileLandscape && safeW <= 820;
+  if (isMobilePortrait || isMobileLandscape) {
+    return 'mobile-screen';
+  }
+  const caps = computePediaDockCapabilities(safeW, safeH);
+  if (!caps.canDockPedia) return 'workspace';
+  if (dockPref === 'docked') return 'docked';
+  if (dockPref === 'workspace') return 'workspace';
+  return caps.defaultPediaDocked ? 'docked' : 'workspace';
+}
 
 /**
  * Pure, deterministic viewport -> layout classifier shared across React UI and unit tests.
@@ -39,6 +103,7 @@ export function resolveWorkspaceLayout(
   height: number,
   desktopLayout: DesktopLayoutPreference = 'studio',
   hasPinnedDrawerOpen = false,
+  hasDockedPediaOpen = false,
 ): WorkspaceLayoutInfo {
   const safeW = Math.max(1, Number.isFinite(width) ? width : 1440);
   const safeH = Math.max(1, Number.isFinite(height) ? height : 900);
@@ -50,21 +115,30 @@ export function resolveWorkspaceLayout(
   const isMobileViewport = isMobilePortrait || isMobileLandscape;
   const isNarrowScreen = safeW < 430;
 
+  const { canDockPedia, defaultPediaDocked, pediaDockWidth } = computePediaDockCapabilities(
+    safeW,
+    safeH,
+  );
+  const effectivePediaDocked = hasDockedPediaOpen && canDockPedia;
+  const widthAfterPedia = effectivePediaDocked ? safeW - pediaDockWidth : safeW;
+
   // Side-by-side desktop cockpit requires sufficient width, landscape aspect ratio, and height
-  const isDesktopLandscape = !isMobileViewport && safeW >= 1240 && safeH >= 520 && aspect >= 1.1;
+  const isDesktopLandscape =
+    !isMobileViewport && widthAfterPedia >= 1240 && safeH >= 520 && aspect >= 1.1;
 
   // Pinned drawer only pushes layout aside when enough room remains so charts are never crushed
-  const canPinDrawer = !isMobileViewport && safeW >= 1520 && safeH >= 520 && aspect >= 1.1;
+  const canPinDrawer =
+    !isMobileViewport && widthAfterPedia >= 1520 && safeH >= 520 && aspect >= 1.1;
 
-  // Effective horizontal width available to the canvas (after pinned drawer, if open & allowed)
-  const effectiveW = hasPinnedDrawerOpen && canPinDrawer ? safeW - PINNED_DRAWER_WIDTH : safeW;
+  // Effective horizontal width available to the chart + analytics canvas
+  const effectiveW =
+    hasPinnedDrawerOpen && canPinDrawer ? widthAfterPedia - PINNED_DRAWER_WIDTH : widthAfterPedia;
 
   // 1x4 Panorama toggle is offered on wide landscape viewports with enough vertical room for bottom dock
-  const canToggleDesktopLayout = !isMobileViewport && safeW >= 1560 && safeH >= 660 && aspect >= 1.35;
+  const canToggleDesktopLayout =
+    !isMobileViewport && widthAfterPedia >= 1560 && safeH >= 660 && aspect >= 1.35;
   const effectivePanorama =
-    desktopLayout === 'panorama' &&
-    canToggleDesktopLayout &&
-    effectiveW >= 1520;
+    desktopLayout === 'panorama' && canToggleDesktopLayout && effectiveW >= 1520;
 
   let mode: WorkspaceLayoutMode;
   if (isMobileLandscape) {
@@ -109,5 +183,9 @@ export function resolveWorkspaceLayout(
     canPinDrawer,
     splitAnalytics,
     separatePanchangaPanel,
+    canDockPedia,
+    defaultPediaDocked,
+    pediaDockWidth,
+    effectivePediaDocked,
   };
 }

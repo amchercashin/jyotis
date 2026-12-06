@@ -8,7 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./sources": "./src/treatises.ts",
-    "./meta": "./src/meta.ts"
+    "./meta": "./src/meta.ts",
+    "./routing": "./src/routing.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit"

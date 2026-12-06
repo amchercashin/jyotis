@@ -1,12 +1,15 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import type { CelestialBody } from '@jyotish/core';
+import type { PediaRoute } from '@jyotish/knowledge/routing';
 import type { Locale, TerminologyStyle } from '../i18n/terms.ts';
+
+export type PediaTarget = string | PediaRoute;
 
 export interface TermContextValue {
   readonly locale: Locale;
   readonly terminology: TerminologyStyle;
   readonly termHints: boolean;
-  readonly openPedia: (termId?: string) => void;
+  readonly openPedia: (target?: PediaTarget) => void;
   readonly selectGraha?: (body: CelestialBody) => void;
 }
 

@@ -271,13 +271,23 @@ export function Term({
 
           {entry.sources.length > 0 ? (
             <div className="term-sources-line">
-              <span
-                className="term-source-badge"
-                title={knowledge.TREATISES[entry.sources[0]!.treatiseId].edition}
-              >
-                {entry.reliability === 'classical_shloka' ? '🏛' : '🧭'}{' '}
-                {entry.sources.map((s) => knowledge.formatSourceRef(s, locale)).join(' · ')}
+              <span aria-hidden="true">
+                {entry.reliability === 'classical_shloka' ? '🏛' : '🧭'}
               </span>
+              {entry.sources.map((src, idx) => (
+                <button
+                  key={`${src.treatiseId}-${idx}`}
+                  type="button"
+                  className="term-source-btn"
+                  title={`${knowledge.TREATISES[src.treatiseId].fullName[locale]} · ${knowledge.TREATISES[src.treatiseId].edition}`}
+                  onClick={() => {
+                    setOpen(false);
+                    openPedia(knowledge.sourceRefToPediaRoute(src, entry.id));
+                  }}
+                >
+                  {knowledge.formatSourceRef(src, locale)}
+                </button>
+              ))}
             </div>
           ) : entry.standardRef ? (
             <div className="term-sources-line">

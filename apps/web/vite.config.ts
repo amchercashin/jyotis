@@ -9,6 +9,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GEO_SRC = path.resolve(__dirname, '../../packages/geo/data');
+const TEXTS_SRC = path.resolve(__dirname, '../../packages/knowledge/texts');
 
 const BASE_PATH = process.env.VITE_BASE_PATH ?? '/';
 
@@ -75,6 +76,22 @@ function staticDataAssetsPlugin(meta: BuildMetaPayload): Plugin {
             return;
           }
         }
+        if (cleanUrl.startsWith('/texts/')) {
+          const rel = cleanUrl.slice('/texts/'.length).replace(/^\/+/, '');
+          const full = path.resolve(TEXTS_SRC, rel);
+          if (
+            full.startsWith(`${TEXTS_SRC}${path.sep}`) &&
+            fs.existsSync(full) &&
+            fs.statSync(full).isFile()
+          ) {
+            res.setHeader(
+              'Content-Type',
+              full.endsWith('.json') ? 'application/json; charset=utf-8' : 'application/octet-stream',
+            );
+            fs.createReadStream(full).pipe(res);
+            return;
+          }
+        }
         next();
       });
     },
@@ -85,6 +102,11 @@ function staticDataAssetsPlugin(meta: BuildMetaPayload): Plugin {
 
       for (const file of fs.readdirSync(GEO_SRC)) {
         fs.copyFileSync(path.join(GEO_SRC, file), path.join(distGeo, file));
+      }
+
+      if (fs.existsSync(TEXTS_SRC)) {
+        const distTexts = path.join(distDir, 'texts');
+        fs.cpSync(TEXTS_SRC, distTexts, { recursive: true });
       }
 
       fs.writeFileSync(path.join(distDir, 'version.json'), versionJson, 'utf-8');
@@ -190,6 +212,14 @@ export default defineConfig(({ command }) => {
               options: {
                 cacheName: 'jyotish-cities-dataset',
                 expiration: { maxEntries: 2, maxAgeSeconds: 60 * 60 * 24 * 90 },
+              },
+            },
+            {
+              urlPattern: /\/texts\/.*\.json(\?.*)?$/,
+              handler: 'StaleWhileRevalidate',
+              options: {
+                cacheName: 'jyotish-texts-corpus',
+                expiration: { maxEntries: 250, maxAgeSeconds: 60 * 60 * 24 * 90 },
               },
             },
           ],

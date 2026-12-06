@@ -6,6 +6,7 @@ import {
   type FullChartResult,
   type RashiIndex,
 } from '@jyotish/core';
+import type { PediaRoute } from '@jyotish/knowledge/routing';
 import type { ChartYogaReport, DetectedYoga, YogaLens } from '@jyotish/rules';
 import { Save } from 'lucide-react';
 import {
@@ -88,7 +89,7 @@ interface AnalyticsWorkspaceProps {
   onHoverYoga: (y: DetectedYoga | null) => void;
   onPinYoga: (y: DetectedYoga | null) => void;
   onShowYogaOnChart: (y: DetectedYoga) => void;
-  onOpenPedia: (id: string) => void;
+  onOpenPedia: (target: string | PediaRoute) => void;
   notes: string;
   onChangeNotes: (v: string) => void;
   onSaveChart: () => void;

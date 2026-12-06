@@ -9,6 +9,9 @@ import { RODDEN_ENTRIES } from './entries/rodden.ts';
 import type { KnowledgeEntry, ScaleGroupId } from './types.ts';
 
 export * from './types.ts';
+export * from './textTypes.ts';
+export * from './routing.ts';
+export * from './textIndex.ts';
 export * from './treatises.ts';
 export * from './meta.ts';
 export * from './search.ts';

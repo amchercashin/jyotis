@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import type {
+  PediaDockMode,
+  PediaFontScale,
+  PediaReadingMode,
+  SanskritScriptMode,
+} from '@jyotish/knowledge/routing';
 import type { ChartLayers, ChartStyle, ChartViewId } from '../components/VedicChartSvg.tsx';
 import type { Locale, RetrogradeStyle, TerminologyStyle } from '../i18n/terms.ts';
 import {
+  resolvePediaPresentation,
   resolveWorkspaceLayout,
   type DesktopLayoutPreference,
 } from '../services/layoutMode.ts';
@@ -25,7 +32,7 @@ import {
   type DrawerTab,
 } from '../utils/chartHelpers.ts';
 
-export function useUiPreferences(activeDrawer: DrawerTab) {
+export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   const [initialPrefs] = useState(loadUiPrefs);
   const [theme, setTheme] = useState<Theme>(initialPrefs.theme);
   const [locale, setLocale] = useState<Locale>(initialPrefs.locale);
@@ -47,12 +54,29 @@ export function useUiPreferences(activeDrawer: DrawerTab) {
   const [dismissedHints, setDismissedHints] = useState<DismissedHints>(
     initialPrefs.dismissedHints,
   );
+  const [pediaDockMode, setPediaDockMode] = useState<PediaDockMode>(initialPrefs.pediaDockMode);
+  const [pediaReadingMode, setPediaReadingMode] = useState<PediaReadingMode>(
+    initialPrefs.pediaReadingMode,
+  );
+  const [pediaSanskritScript, setPediaSanskritScript] = useState<SanskritScriptMode>(
+    initialPrefs.pediaSanskritScript,
+  );
+  const [pediaFontScale, setPediaFontScale] = useState<PediaFontScale>(
+    initialPrefs.pediaFontScale,
+  );
   const [layers, setLayers] = useState<ChartLayers>(initialPrefs.layers);
   const [viewport, setViewport] = useState<{ width: number; height: number }>(() =>
     typeof window !== 'undefined'
       ? { width: window.innerWidth, height: window.innerHeight }
       : { width: 1280, height: 800 },
   );
+
+  const pediaPresentation = useMemo(
+    () => resolvePediaPresentation(viewport.width, viewport.height, pediaDockMode),
+    [viewport.width, viewport.height, pediaDockMode],
+  );
+
+  const hasDockedPedia = pediaOpen && pediaPresentation === 'docked';
 
   const layout = useMemo(
     () =>
@@ -61,8 +85,9 @@ export function useUiPreferences(activeDrawer: DrawerTab) {
         viewport.height,
         desktopLayout,
         Boolean(activeDrawer && drawerPinned),
+        hasDockedPedia,
       ),
-    [viewport.width, viewport.height, desktopLayout, activeDrawer, drawerPinned],
+    [viewport.width, viewport.height, desktopLayout, activeDrawer, drawerPinned, hasDockedPedia],
   );
 
   const effectiveDrawerPinned = Boolean(activeDrawer && drawerPinned && layout.canPinDrawer);
@@ -122,6 +147,10 @@ export function useUiPreferences(activeDrawer: DrawerTab) {
       enDateFormatOverride,
       clockFormatOverrides,
       dismissedHints,
+      pediaDockMode,
+      pediaReadingMode,
+      pediaSanskritScript,
+      pediaFontScale,
     });
   }, [
     theme,
@@ -136,6 +165,10 @@ export function useUiPreferences(activeDrawer: DrawerTab) {
     enDateFormatOverride,
     clockFormatOverrides,
     dismissedHints,
+    pediaDockMode,
+    pediaReadingMode,
+    pediaSanskritScript,
+    pediaFontScale,
   ]);
 
   // Persist chart slot configuration
@@ -186,6 +219,15 @@ export function useUiPreferences(activeDrawer: DrawerTab) {
     handleToggleClockFormat,
     dismissedHints,
     dismissChartHighlightHint,
+    pediaDockMode,
+    setPediaDockMode,
+    pediaReadingMode,
+    setPediaReadingMode,
+    pediaSanskritScript,
+    setPediaSanskritScript,
+    pediaFontScale,
+    setPediaFontScale,
+    pediaPresentation,
     layers,
     toggleLayer,
     layout,

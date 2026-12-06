@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { resolveWorkspaceLayout } from '../src/services/layoutMode.ts';
+import {
+  resolvePediaPresentation,
+  resolveWorkspaceLayout,
+} from '../src/services/layoutMode.ts';
 import { DEFAULT_UI_PREFS, loadUiPrefs, saveUiPrefs } from '../src/services/uiPrefs.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -116,7 +119,60 @@ describe('Responsive multi-screen layout classifier (all popular screens & aspec
     expect(resolveWorkspaceLayout(3440, 1320, 'studio', true).mode).toBe('studio-3col');
   });
 
-  it('persists desktopLayout preference safely in uiPrefs', () => {
+  it('classifies Jyotishpedia presentation cleanly from phone (360px) to super-ultrawide (3840px)', () => {
+    // Phones & iPad portrait -> dedicated full mobile screen
+    expect(resolvePediaPresentation(390, 844, 'auto')).toBe('mobile-screen');
+    expect(resolvePediaPresentation(820, 1180, 'auto')).toBe('mobile-screen');
+    expect(resolvePediaPresentation(844, 390, 'auto')).toBe('mobile-screen');
+
+    // Compact/standard laptops & tablets -> full workspace view (cannot dock without crushing charts)
+    for (const [w, h] of [
+      [1024, 768],
+      [1280, 720],
+      [1440, 820],
+      [1728, 1040],
+      [1440, 2460], // portrait monitor
+    ] as const) {
+      const lay = resolveWorkspaceLayout(w, h, 'studio', false, false);
+      expect(lay.canDockPedia).toBe(false);
+      expect(resolvePediaPresentation(w, h, 'auto')).toBe('workspace');
+      expect(resolvePediaPresentation(w, h, 'docked')).toBe('workspace');
+    }
+
+    // FHD 1920x1080 -> full workspace by default, optional 520px dock when user toggles Dock
+    const fhd = resolveWorkspaceLayout(1920, 1080, 'studio', false, false);
+    expect(fhd.canDockPedia).toBe(true);
+    expect(fhd.defaultPediaDocked).toBe(false);
+    expect(fhd.pediaDockWidth).toBe(520);
+    expect(resolvePediaPresentation(1920, 1080, 'auto')).toBe('workspace');
+    expect(resolvePediaPresentation(1920, 1080, 'docked')).toBe('docked');
+    const fhdDocked = resolveWorkspaceLayout(1920, 1080, 'studio', false, true);
+    expect(fhdDocked.mode).toBe('studio-2col');
+    expect(fhdDocked.canPinDrawer).toBe(false); // overlay drawer preserves charts + table fit
+
+    // QHD 2560x1340 -> auto-docked 640px beside charts + analytics
+    const qhd = resolveWorkspaceLayout(2560, 1340, 'studio', false, true);
+    expect(qhd.canDockPedia).toBe(true);
+    expect(qhd.defaultPediaDocked).toBe(true);
+    expect(qhd.pediaDockWidth).toBe(640);
+    expect(qhd.mode).toBe('studio-2col');
+    expect(resolvePediaPresentation(2560, 1340, 'auto')).toBe('docked');
+    expect(resolvePediaPresentation(2560, 1340, 'workspace')).toBe('workspace');
+
+    // Ultrawide 3440x1320 & Super-Ultrawide 3840x1020 -> 760px docked WHILE keeping full 3-col studio!
+    for (const [w, h] of [
+      [3440, 1320],
+      [3840, 1020],
+    ] as const) {
+      const uw = resolveWorkspaceLayout(w, h, 'studio', false, true);
+      expect(uw.pediaDockWidth).toBe(760);
+      expect(uw.mode).toBe('studio-3col');
+      expect(uw.splitAnalytics).toBe(true);
+      expect(uw.separatePanchangaPanel).toBe(true);
+    }
+  });
+
+  it('persists desktopLayout and Jyotishpedia reader preferences safely in uiPrefs', () => {
     const store = new Map<string, string>();
     const prevStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
     Object.defineProperty(globalThis, 'localStorage', {
@@ -128,10 +184,30 @@ describe('Responsive multi-screen layout classifier (all popular screens & aspec
     });
     try {
       expect(loadUiPrefs().desktopLayout).toBe('studio');
-      saveUiPrefs({ ...DEFAULT_UI_PREFS, desktopLayout: 'panorama' });
-      expect(loadUiPrefs().desktopLayout).toBe('panorama');
-      store.set('jyotish_ui_prefs_v1', JSON.stringify({ desktopLayout: 'invalid_value' }));
-      expect(loadUiPrefs().desktopLayout).toBe('studio');
+      expect(loadUiPrefs().pediaDockMode).toBe('auto');
+      expect(loadUiPrefs().pediaReadingMode).toBe('parallel');
+      saveUiPrefs({
+        ...DEFAULT_UI_PREFS,
+        desktopLayout: 'panorama',
+        pediaDockMode: 'docked',
+        pediaReadingMode: 'sanskrit',
+        pediaSanskritScript: 'devanagari',
+        pediaFontScale: 'lg',
+      });
+      const loaded = loadUiPrefs();
+      expect(loaded.desktopLayout).toBe('panorama');
+      expect(loaded.pediaDockMode).toBe('docked');
+      expect(loaded.pediaReadingMode).toBe('sanskrit');
+      expect(loaded.pediaSanskritScript).toBe('devanagari');
+      expect(loaded.pediaFontScale).toBe('lg');
+      store.set(
+        'jyotish_ui_prefs_v1',
+        JSON.stringify({ desktopLayout: 'invalid_value', pediaDockMode: 'bogus', pediaFontScale: 'xl' }),
+      );
+      const fallback = loadUiPrefs();
+      expect(fallback.desktopLayout).toBe('studio');
+      expect(fallback.pediaDockMode).toBe('auto');
+      expect(fallback.pediaFontScale).toBe('md');
     } finally {
       if (prevStorage) {
         Object.defineProperty(globalThis, 'localStorage', prevStorage);
@@ -151,5 +227,9 @@ describe('Responsive multi-screen layout classifier (all popular screens & aspec
     expect(APP_CSS).toMatch(
       /@media\s*\(min-width:\s*821px\)\s*and\s*\(min-height:\s*501px\)\s*\{[^}]*\.inspector-panel\s*\{[^}]*container-type:\s*inline-size;/s,
     );
+    // Fullscreen Jyotishpedia override MUST appear after all [data-layout-mode=...] rules so display:grid cannot beat display:none
+    const lastModeIdx = APP_CSS.lastIndexOf(".workspace[data-layout-mode='stacked']");
+    const pediaFullscreenIdx = APP_CSS.indexOf('.workspace.pedia-fullscreen[data-layout-mode] > .workspace-canvas');
+    expect(pediaFullscreenIdx).toBeGreaterThan(lastModeIdx);
   });
 });
