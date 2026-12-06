@@ -191,17 +191,15 @@ export function detectChandraYogas(chart: FullChartResult): DetectedYoga[] {
       sources: ke?.sources ?? [{ treatiseId: 'phaladeepika', chapter: 6, verses: '6-8' }],
     });
   } else {
-    // Kemadruma — ALWAYS check classical Bhanga cancellations!
+    // Kemadruma — ALWAYS check classical Bhanga cancellations (Phaladeepika excludes Sun from lunar yogas)!
     const ke = getKnowledgeEntry('yoga.kemadruma');
-    const conjunctMoon = SEVEN_GRAHAS.filter(
-      (b) => b !== 'Moon' && chart.grahas[b].signIndex === moonSign,
-    );
-    const inKendraFromLagna = SEVEN_GRAHAS.filter(
-      (b) => b !== 'Moon' && KENDRAS.has(chart.grahas[b].wholeSignHouse),
-    );
-    const inKendraFromMoon = SEVEN_GRAHAS.filter(
-      (b) => b !== 'Moon' && KENDRAS.has(houseOffset(moonSign, chart.grahas[b].signIndex)),
-    );
+    const lunarBodies = SEVEN_GRAHAS.filter((b) => b !== 'Moon' && b !== 'Sun');
+    const conjunctMoon = lunarBodies.filter((b) => chart.grahas[b].signIndex === moonSign);
+    const inKendraFromLagna = lunarBodies.filter((b) => KENDRAS.has(chart.grahas[b].wholeSignHouse));
+    const inKendraFromMoon = lunarBodies.filter((b) => {
+      const h = houseOffset(moonSign, chart.grahas[b].signIndex);
+      return h !== 1 && KENDRAS.has(h);
+    });
 
     const bhangaMods: YogaModifier[] = [];
     if (conjunctMoon.length > 0) {
@@ -313,10 +311,11 @@ export function detectChandraYogas(chart: FullChartResult): DetectedYoga[] {
     const alsoInD1 = KENDRAS.has(g.wholeSignHouse);
     const mods: YogaModifier[] = [];
     if (g.isCombust) {
+      const combustRu = body === 'Venus' ? 'сожжена' : 'сожжён';
       mods.push({
         code: `combust_${body}`,
         impact: 'weaken',
-        labelRu: `Ослаблено: ${GRAHA_LABELS[body].ru} сожжена Солнцем`,
+        labelRu: `Ослаблено: ${GRAHA_LABELS[body].ru} ${combustRu} Солнцем`,
         labelEn: `Weakened: ${GRAHA_LABELS[body].en} is combust`,
       });
     }
@@ -344,8 +343,8 @@ export function detectChandraYogas(chart: FullChartResult): DetectedYoga[] {
       houses: [hFromMoon],
       links: [],
       modifiers: mods,
-      explanationRu: `${GRAHA_LABELS[body].ru} в ${hFromMoon}-м доме от Луны в знаке ${rashiLabel(g.signIndex, 'ru')} (${g.dignity === 'exalted' ? 'экзальтация' : 'свой знак'}).`,
-      explanationEn: `${GRAHA_LABELS[body].en} in House ${hFromMoon} from Moon in ${rashiLabel(g.signIndex, 'en')} (${g.dignity === 'exalted' ? 'exalted' : 'own sign'}).`,
+      explanationRu: `${GRAHA_LABELS[body].ru} в ${hFromMoon}-м доме от Луны в знаке ${rashiLabel(g.signIndex, 'ru')} (${g.dignity === 'exalted' ? 'экзальтация' : g.dignity === 'moolatrikona' ? 'мулатрикона' : 'свой знак'}).`,
+      explanationEn: `${GRAHA_LABELS[body].en} in House ${hFromMoon} from Moon in ${rashiLabel(g.signIndex, 'en')} (${g.dignity === 'exalted' ? 'exalted' : g.dignity === 'moolatrikona' ? 'moolatrikona' : 'own sign'}).`,
       summaryRu: ke?.shortDef.ru ?? '',
       summaryEn: ke?.shortDef.en ?? '',
       sources: ke?.sources ?? [{ treatiseId: 'phaladeepika', chapter: 6, verses: '1-2' }],

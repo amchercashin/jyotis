@@ -277,7 +277,10 @@ export function calculateChartSensitivity(
   // Bhava Chalit house shifts within ±60 min (skip if high-latitude houses are degenerate)
   const chalitShifts: ChalitBoundaryShift[] = [];
   if (!chalit.hasDegenerateHouses) {
+    const chalitCache = new Map<number, BhavaChalitResult>();
     const evalChalitAt = (dtMin: number) => {
+      const cached = chalitCache.get(dtMin);
+      if (cached) return cached;
       const shiftedLons = {} as Record<CelestialBody, number>;
       const dtDays = dtMin / 1440;
       for (const body of ALL_GRAHAS) {
@@ -285,7 +288,7 @@ export function calculateChartSensitivity(
           grahaLongitudes[body] + grahaSpeeds[body] * dtDays,
         );
       }
-      return calculateBhavaChalit(
+      const res = calculateBhavaChalit(
         provider,
         jdUt + dtDays,
         observer,
@@ -293,6 +296,8 @@ export function calculateChartSensitivity(
         shiftedLons,
         wholeSignHouses,
       );
+      chalitCache.set(dtMin, res);
+      return res;
     };
 
     const probeOffsets = [-60, -30, -10, -5, -2, 2, 5, 10, 30, 60];
@@ -364,14 +369,19 @@ export function formatMinutesCompact(min: number, locale: 'ru' | 'en'): string {
   const abs = Math.abs(min);
   if (abs < 1) {
     const sec = Math.max(1, Math.round(abs * 60));
+    if (sec >= 60) return locale === 'ru' ? '1 мин' : '1 min';
     return locale === 'ru' ? `${sec} сек` : `${sec} sec`;
   }
-  if (abs < 60) {
-    const val = abs < 10 ? abs.toFixed(1).replace(/\.0$/, '') : String(Math.round(abs));
+  if (abs < 10) {
+    const val = abs.toFixed(1).replace(/\.0$/, '');
     return locale === 'ru' ? `${val} мин` : `${val} min`;
   }
-  const h = Math.floor(abs / 60);
-  const m = Math.round(abs % 60);
+  const totalMin = Math.round(abs);
+  if (totalMin < 60) {
+    return locale === 'ru' ? `${totalMin} мин` : `${totalMin} min`;
+  }
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
   if (m === 0) return locale === 'ru' ? `${h} ч` : `${h} h`;
   return locale === 'ru' ? `${h} ч ${m} мин` : `${h} h ${m} min`;
 }
@@ -565,13 +575,11 @@ export function assessChartSensitivity(
     if (d1Status === 'changes' && s.d1Lagna.nearestMinutes !== null) {
       const signedRu = formatSignedNearest(s.d1Lagna, 'ru');
       const signedEn = formatSignedNearest(s.d1Lagna, 'en');
-      const mRu = formatMinutesCompact(s.d1Lagna.nearestMinutes, 'ru');
       const mEn = formatMinutesCompact(s.d1Lagna.nearestMinutes, 'en');
       badgeRu = `D-1 на границе (${signedRu})`;
       badgeEn = `D-1 borderline (${signedEn})`;
       summaryRu = `Лагна D-1 сменится при сдвиге на ${signedRu} (внутри коридора ±${corridorMinutes} мин) — это меняет все 12 домов и Лагнеша. Перед серьёзным разбором рекомендуется ректификация.`;
       summaryEn = `D-1 Lagna changes at ${signedEn} (within ±${corridorMinutes} min), shifting all 12 houses and Lagnesha. Rectification is strongly recommended (nearest edge: ${mEn}).`;
-      void mRu;
     } else if (moonStatus === 'changes' && moonNearest !== null) {
       const mRu = formatMinutesCompact(moonNearest, 'ru');
       const mEn = formatMinutesCompact(moonNearest, 'en');

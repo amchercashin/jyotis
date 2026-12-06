@@ -12,6 +12,7 @@ import type {
   UtDateTime,
 } from '@jyotish/ephemeris-interface';
 import createSwissEphemerisModule from '../wasm/swisseph.mjs';
+import { loadNodeEphemerisFiles } from '@jyotish/ephemeris-swisseph-wasm/internal/ephe-loader';
 
 // Swiss Ephemeris constants verified against swephexp.h
 const SE_SUN = 0;
@@ -337,17 +338,29 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       const wasmBuffer = new Uint8Array(preloadedBytes);
       const compiledModule = await compileFn(wasmBuffer);
       this.options.onProgress?.({ stage: 'wasm_compile', fraction: 0.85 });
-      mod = await createModule({
-        instantiateWasm(
-          imports: Record<string, unknown>,
-          receiveInstance: (inst: unknown) => void,
-        ) {
-          void instantiateFn(compiledModule, imports).then((inst) => {
-            receiveInstance(inst);
-          });
-          return {};
-        },
+      let rejectInstantiate: ((err: unknown) => void) | null = null;
+      const instantiateErrorPromise = new Promise<never>((_resolve, reject) => {
+        rejectInstantiate = reject;
       });
+      mod = await Promise.race([
+        createModule({
+          instantiateWasm(
+            imports: Record<string, unknown>,
+            receiveInstance: (inst: unknown) => void,
+          ) {
+            void instantiateFn(compiledModule, imports).then(
+              (inst) => {
+                receiveInstance(inst);
+              },
+              (err) => {
+                rejectInstantiate?.(err);
+              },
+            );
+            return {};
+          },
+        }),
+        instantiateErrorPromise,
+      ]);
       this.options.onProgress?.({ stage: 'wasm_compile', fraction: 1 });
     } else {
       const locateFile = this.options.wasmUrl
@@ -442,23 +455,10 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       return;
     }
 
-    const isNode =
-      typeof process !== 'undefined' &&
-      typeof process.versions === 'object' &&
-      typeof process.versions.node === 'string';
-
-    if (isNode) {
-      const fs = await import('node:fs/promises');
-      const path = await import('node:path');
-      const { fileURLToPath } = await import('node:url');
-      const dir =
-        this.options.nodeEpheDir ??
-        path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../ephe');
-
-      for (const filename of DEFAULT_EPHE_FILES) {
-        const fullPath = path.join(dir, filename);
-        const bytes = await fs.readFile(fullPath);
-        mod.FS.writeFile(`/ephe/${filename}`, new Uint8Array(bytes));
+    const nodeFiles = await loadNodeEphemerisFiles(DEFAULT_EPHE_FILES, this.options.nodeEpheDir);
+    if (nodeFiles) {
+      for (const [filename, bytes] of Object.entries(nodeFiles)) {
+        mod.FS.writeFile(`/ephe/${filename}`, bytes);
       }
       this.epheFilesMounted = true;
     }
@@ -740,8 +740,10 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       };
     }
 
-    // Circumpolar (polar day or polar night) — check Sun apparent altitude at midday
-    const middayJd = jdUtSearchStart + 0.5;
+    // Circumpolar (polar day or polar night) — check Sun apparent altitude near local solar noon
+    const approxNoonJd =
+      Math.floor(jdUtSearchStart + observer.longitude / 360 + 0.5) - observer.longitude / 360;
+    const middayJd = approxNoonJd < jdUtSearchStart ? approxNoonJd + 1 : approxNoonJd;
     const sunRet = mod._jyotish_swe_calc_ut(
       middayJd,
       SE_SUN,

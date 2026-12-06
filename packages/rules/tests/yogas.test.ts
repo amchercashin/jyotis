@@ -235,4 +235,66 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     expect(report.byLens.D9.some((y) => y.id === 'd9_vargottama_lagna')).toBe(true);
     expect(report.byLens.D9.some((y) => y.id === 'd9_vargottama_Sun')).toBe(true);
   });
+
+  it('Phase 1.2 regressions: Dhana Yoga aligns house numbers & lords, Kemadruma avoids duplicate conjunct/kendra Bhanga & excludes Sun', () => {
+    // Aries Lagna: 1st lord Mars + 2nd lord Venus conjunct in Aries -> house order 1–2 must list Mars first, Venus second!
+    const dhanaChart = makeMockChart(10, {
+      Mars: 15,   // 1st lord
+      Venus: 18,  // 2nd lord
+      Moon: 100,
+    });
+    const dhanaReport = evaluateChartYogas(dhanaChart);
+    const dhana12 = dhanaReport.byLens.D1.find(
+      (y) => y.category === 'dhana' && y.grahas.includes('Mars') && y.grahas.includes('Venus'),
+    );
+    expect(dhana12).toBeDefined();
+    expect(dhana12!.explanationRu).toMatch(/1-го и 2-го домов — Марс .* и Венера/);
+    expect(dhana12!.explanationEn).toMatch(/Houses 1 & 2 — Mars .* & Venus/);
+
+    // Kemadruma with ONLY Sun conjunct Moon (no Mars..Saturn flanking or in kendras) -> NOT cancelled by Sun!
+    const uncancelledKemadruma = makeMockChart(10, {
+      Moon: 45,    // Taurus (H2)
+      Sun: 50,     // Taurus (conjunct Moon, excluded from lunar Bhanga)
+      Mars: 135,   // Leo (H5 from Lagna, H4 from Moon -> wait, H4 from Moon is kendra! Put Mars in H6 from Lagna / H5 from Moon = Virgo 165)
+      Mercury: 165,
+      Jupiter: 225, // Scorpio (H8 from Lagna, H7 from Moon -> avoid H7! Put in Sagittarius 255 = H9 from Lagna, H8 from Moon)
+      Venus: 255,
+      Saturn: 315, // Aquarius (H11 from Lagna, H10 from Moon -> avoid! Put in Pisces 345 = H12 from Lagna, H11 from Moon)
+    });
+    // Adjust to ensure zero Mars..Saturn in H2/H12 from Moon, zero in Lagna kendra (1,4,7,10), zero in Moon kendra (2,5,8,11 from Lagna)
+    // Aries Lagna (0), Moon in Taurus (1):
+    // Lagna kendras = signs 0, 3, 6, 9. Moon kendras = signs 1, 4, 7, 10. Moon 2nd/12th = signs 2, 0.
+    // Remaining safe signs: 5 (Virgo), 8 (Sagittarius), 11 (Pisces)!
+    const pureKemadruma = makeMockChart(10, {
+      Moon: 45,    // Taurus (sign 1)
+      Sun: 48,     // Taurus (conjunct Moon — excluded!)
+      Mars: 165,   // Virgo (sign 5)
+      Mercury: 170,
+      Jupiter: 255, // Sagittarius (sign 8)
+      Venus: 260,
+      Saturn: 345, // Pisces (sign 11)
+    });
+    const pureReport = evaluateChartYogas(pureKemadruma);
+    const kem = pureReport.byLens.CHANDRA.find((y) => y.id === 'chandra_kemadruma');
+    expect(kem).toBeDefined();
+    expect(kem!.strength).toBe('full');
+    expect(kem!.modifiers).toHaveLength(0);
+    void uncancelledKemadruma;
+
+    // Kemadruma with Venus conjunct Moon (sign 1) and NO other kendra planets -> ONLY bhanga_conj_moon, NOT duplicate bhanga_kendra_moon!
+    const conjBhangaChart = makeMockChart(10, {
+      Moon: 45,
+      Venus: 48,
+      Sun: 165,
+      Mars: 170,
+      Mercury: 255,
+      Jupiter: 260,
+      Saturn: 345,
+    });
+    const conjKem = evaluateChartYogas(conjBhangaChart).byLens.CHANDRA.find(
+      (y) => y.id === 'chandra_kemadruma',
+    );
+    expect(conjKem?.strength).toBe('cancelled');
+    expect(conjKem?.modifiers.map((m) => m.code)).toEqual(['bhanga_conj_moon']);
+  });
 });

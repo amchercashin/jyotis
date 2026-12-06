@@ -60,6 +60,22 @@ function makeLink(kind: SambandhaKind, fromSign: RashiIndex, toSign: RashiIndex)
   return [{ kind: 'mutual_aspect', fromSign, toSign, glyph: '↔' }];
 }
 
+function combustWordRu(body: CelestialBody): string {
+  return body === 'Moon' || body === 'Venus' ? 'сожжена' : 'сожжён';
+}
+
+function strongDignityRu(dignity: string): string {
+  if (dignity === 'exalted') return 'экзальтация';
+  if (dignity === 'moolatrikona') return 'мулатрикона';
+  return 'свой знак';
+}
+
+function strongDignityEn(dignity: string): string {
+  if (dignity === 'exalted') return 'exalted';
+  if (dignity === 'moolatrikona') return 'moolatrikona';
+  return 'own sign';
+}
+
 function collectGrahaModifiers(
   chart: FullChartResult,
   bodies: readonly CelestialBody[],
@@ -74,7 +90,7 @@ function collectGrahaModifiers(
       mods.push({
         code: `combust_${body}`,
         impact: 'weaken',
-        labelRu: `Ослаблено: ${gRu} сожжена Солнцем`,
+        labelRu: `Ослаблено: ${gRu} ${combustWordRu(body)} Солнцем`,
         labelEn: `Weakened: ${gEn} is combust`,
       });
     }
@@ -131,7 +147,6 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
   const out: DetectedYoga[] = [];
   const lagnaSign = chart.lagna.signIndex;
   const moonSign = chart.grahas.Moon.signIndex;
-  const ketuAspects = chart.config.ketuAspects !== false;
 
   // 1. Pancha Mahapurusha Yogas (Mars, Mercury, Jupiter, Venus, Saturn)
   for (const body of ['Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'] as const) {
@@ -160,8 +175,8 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
       houses: [g.wholeSignHouse],
       links: [],
       modifiers,
-      explanationRu: `${GRAHA_LABELS[body].ru} в ${g.wholeSignHouse}-м доме (кендра) в знаке ${rashiLabel(g.signIndex, 'ru')} (${g.dignity === 'exalted' ? 'экзальтация' : 'свой знак'}).`,
-      explanationEn: `${GRAHA_LABELS[body].en} in kendra House ${g.wholeSignHouse} in ${rashiLabel(g.signIndex, 'en')} (${g.dignity === 'exalted' ? 'exalted' : 'own sign'}).`,
+      explanationRu: `${GRAHA_LABELS[body].ru} в ${g.wholeSignHouse}-м доме (кендра) в знаке ${rashiLabel(g.signIndex, 'ru')} (${strongDignityRu(g.dignity)}).`,
+      explanationEn: `${GRAHA_LABELS[body].en} in kendra House ${g.wholeSignHouse} in ${rashiLabel(g.signIndex, 'en')} (${strongDignityEn(g.dignity)}).`,
       summaryRu: ke?.shortDef.ru ?? '',
       summaryEn: ke?.shortDef.en ?? '',
       sources: ke?.sources ?? [{ treatiseId: 'phaladeepika', chapter: 6, verses: '1-2' }],
@@ -193,13 +208,15 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
           ? 'Khala Parivartana (Exchange ⇄)'
           : 'Maha Parivartana (Exchange ⇄)';
 
+      const mods = collectGrahaModifiers(chart, [a, b]);
+      const weakened = mods.some((m) => m.impact === 'weaken');
       out.push({
         id: `d1_parivartana_${a}_${b}`,
         knowledgeId: 'yoga.parivartana',
         lens: 'D1',
         category: 'parivartana',
         tone: isDainya ? 'warn' : isKhala ? 'accent' : 'benefic',
-        strength: 'full',
+        strength: weakened ? 'modified' : 'full',
         reliability: 'classical_shloka',
         nameRu: subNameRu,
         nameEn: subNameEn,
@@ -208,7 +225,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
         signs: [gA.signIndex, gB.signIndex],
         houses: uniqueHouses([hA, hB]),
         links: [{ kind: 'parivartana', fromSign: gA.signIndex, toSign: gB.signIndex, glyph: '⇄' }],
-        modifiers: collectGrahaModifiers(chart, [a, b]),
+        modifiers: mods,
         explanationRu: `${GRAHA_LABELS[a].ru} (${hA}-й дом, ${rashiLabel(gA.signIndex, 'ru')}) ⇄ ${GRAHA_LABELS[b].ru} (${hB}-й дом, ${rashiLabel(gB.signIndex, 'ru')}): взаимный обмен знаками.`,
         explanationEn: `${GRAHA_LABELS[a].en} (H${hA}, ${rashiLabel(gA.signIndex, 'en')}) ⇄ ${GRAHA_LABELS[b].en} (H${hB}, ${rashiLabel(gB.signIndex, 'en')}): mutual sign exchange.`,
         summaryRu: parivartanaKe?.shortDef.ru ?? '',
@@ -269,10 +286,13 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
       if (!linkKind) continue;
 
       rajaPairSeen.add(pairKey);
-      const mods = collectGrahaModifiers(chart, [k.lord, tr.lord], true);
+      const [first, second] = k.house <= tr.house ? [k, tr] : [tr, k];
+      const gFirst = chart.grahas[first.lord];
+      const gSecond = chart.grahas[second.lord];
+      const mods = collectGrahaModifiers(chart, [first.lord, second.lord], true);
       const weakened = mods.some((m) => m.impact === 'weaken');
-      const housesLabelRu = `${k.house}-го и ${tr.house}-го домов`;
-      const housesLabelEn = `Houses ${k.house} & ${tr.house}`;
+      const housesLabelRu = `${first.house}-го и ${second.house}-го домов`;
+      const housesLabelEn = `Houses ${first.house} & ${second.house}`;
 
       out.push({
         id: `d1_raja_${pairKey}`,
@@ -282,19 +302,19 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
         tone: 'benefic',
         strength: weakened ? 'modified' : 'full',
         reliability: 'classical_shloka',
-        nameRu: `Раджа-йога (${k.house}–${tr.house})`,
-        nameEn: `Raja Yoga (${k.house}–${tr.house})`,
+        nameRu: `Раджа-йога (${first.house}–${second.house})`,
+        nameEn: `Raja Yoga (${first.house}–${second.house})`,
         sanskritIast: 'Rāja Yoga',
-        grahas: [k.lord, tr.lord],
-        signs: uniqueSigns([gK.signIndex, gT.signIndex]),
-        houses: uniqueHouses([gK.wholeSignHouse, gT.wholeSignHouse]),
-        links: makeLink(linkKind, gK.signIndex, gT.signIndex),
+        grahas: [first.lord, second.lord],
+        signs: uniqueSigns([gFirst.signIndex, gSecond.signIndex]),
+        houses: uniqueHouses([gFirst.wholeSignHouse, gSecond.wholeSignHouse]),
+        links: makeLink(linkKind, gFirst.signIndex, gSecond.signIndex),
         modifiers: mods,
-        explanationRu: `Управители ${housesLabelRu} — ${GRAHA_LABELS[k.lord].ru} (${gK.wholeSignHouse}д) и ${GRAHA_LABELS[tr.lord].ru} (${gT.wholeSignHouse}д) — образуют ${sambandhaWord(linkKind, 'ru')}.`,
-        explanationEn: `Lords of ${housesLabelEn} — ${GRAHA_LABELS[k.lord].en} (H${gK.wholeSignHouse}) & ${GRAHA_LABELS[tr.lord].en} (H${gT.wholeSignHouse}) — form a ${sambandhaWord(linkKind, 'en')}.`,
+        explanationRu: `Управители ${housesLabelRu} — ${GRAHA_LABELS[first.lord].ru} (${gFirst.wholeSignHouse}д) и ${GRAHA_LABELS[second.lord].ru} (${gSecond.wholeSignHouse}д) — образуют ${sambandhaWord(linkKind, 'ru')}.`,
+        explanationEn: `Lords of ${housesLabelEn} — ${GRAHA_LABELS[first.lord].en} (H${gFirst.wholeSignHouse}) & ${GRAHA_LABELS[second.lord].en} (H${gSecond.wholeSignHouse}) — form a ${sambandhaWord(linkKind, 'en')}.`,
         summaryRu: rajaKe?.shortDef.ru ?? '',
         summaryEn: rajaKe?.shortDef.en ?? '',
-        sources: rajaKe?.sources ?? [{ treatiseId: 'bphs', chapter: 41, verses: '1-5' }],
+        sources: rajaKe?.sources ?? [{ treatiseId: 'bphs', chapter: 39, verses: '1-5' }],
       });
     }
   }
@@ -317,9 +337,11 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
       if (!linkKind) continue;
 
       dhanaPairSeen.add(pairKey);
-      const mods = collectGrahaModifiers(chart, [w1.lord, w2.lord], true);
+      const [first, second] = w1.house <= w2.house ? [w1, w2] : [w2, w1];
+      const gFirst = chart.grahas[first.lord];
+      const gSecond = chart.grahas[second.lord];
+      const mods = collectGrahaModifiers(chart, [first.lord, second.lord], true);
       const weakened = mods.some((m) => m.impact === 'weaken');
-      const hPair = [w1.house, w2.house].sort((a, b) => a - b);
 
       out.push({
         id: `d1_dhana_${pairKey}`,
@@ -329,16 +351,16 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
         tone: 'benefic',
         strength: weakened ? 'modified' : 'full',
         reliability: 'classical_shloka',
-        nameRu: `Дхана-йога богатства (${hPair[0]}–${hPair[1]})`,
-        nameEn: `Dhana Wealth Yoga (${hPair[0]}–${hPair[1]})`,
+        nameRu: `Дхана-йога богатства (${first.house}–${second.house})`,
+        nameEn: `Dhana Wealth Yoga (${first.house}–${second.house})`,
         sanskritIast: 'Dhana Yoga',
-        grahas: [w1.lord, w2.lord],
-        signs: uniqueSigns([g1.signIndex, g2.signIndex]),
-        houses: uniqueHouses([g1.wholeSignHouse, g2.wholeSignHouse]),
-        links: makeLink(linkKind, g1.signIndex, g2.signIndex),
+        grahas: [first.lord, second.lord],
+        signs: uniqueSigns([gFirst.signIndex, gSecond.signIndex]),
+        houses: uniqueHouses([gFirst.wholeSignHouse, gSecond.wholeSignHouse]),
+        links: makeLink(linkKind, gFirst.signIndex, gSecond.signIndex),
         modifiers: mods,
-        explanationRu: `Управители ${hPair[0]}-го и ${hPair[1]}-го домов — ${GRAHA_LABELS[w1.lord].ru} (${g1.wholeSignHouse}д) и ${GRAHA_LABELS[w2.lord].ru} (${g2.wholeSignHouse}д) — связаны через ${sambandhaWord(linkKind, 'ru')}.`,
-        explanationEn: `Lords of Houses ${hPair[0]} & ${hPair[1]} — ${GRAHA_LABELS[w1.lord].en} (H${g1.wholeSignHouse}) & ${GRAHA_LABELS[w2.lord].en} (H${g2.wholeSignHouse}) — linked via ${sambandhaWord(linkKind, 'en')}.`,
+        explanationRu: `Управители ${first.house}-го и ${second.house}-го домов — ${GRAHA_LABELS[first.lord].ru} (${gFirst.wholeSignHouse}д) и ${GRAHA_LABELS[second.lord].ru} (${gSecond.wholeSignHouse}д) — связаны через ${sambandhaWord(linkKind, 'ru')}.`,
+        explanationEn: `Lords of Houses ${first.house} & ${second.house} — ${GRAHA_LABELS[first.lord].en} (H${gFirst.wholeSignHouse}) & ${GRAHA_LABELS[second.lord].en} (H${gSecond.wholeSignHouse}) — linked via ${sambandhaWord(linkKind, 'en')}.`,
         summaryRu: dhanaKe?.shortDef.ru ?? '',
         summaryEn: dhanaKe?.shortDef.en ?? '',
         sources: dhanaKe?.sources ?? [{ treatiseId: 'bphs', chapter: 41, verses: '1-12' }],
@@ -471,7 +493,28 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
       }
     }
 
-    if (disp !== body && castsFullAspect(disp, dispG.signIndex, g.signIndex)) {
+    const ownExaltSign = EXALTATION_SIGN[body];
+    const ownExaltLord = ownExaltSign !== undefined ? (RASHIS[ownExaltSign]!.lord as SevenGraha) : undefined;
+    if (ownExaltLord && ownExaltLord !== body && ownExaltLord !== disp) {
+      const oelG = chart.grahas[ownExaltLord];
+      if (KENDRAS.has(oelG.wholeSignHouse) || KENDRAS.has(houseOffset(moonSign, oelG.signIndex))) {
+        reasonsRu.push(
+          `управитель знака экзальтации ${GRAHA_LABELS[ownExaltLord].ru} в кендре`,
+        );
+        reasonsEn.push(
+          `exaltation-sign lord ${GRAHA_LABELS[ownExaltLord].en} in a kendra`,
+        );
+        if (!supportGrahas.includes(ownExaltLord)) supportGrahas.push(ownExaltLord);
+        supportSigns.push(oelG.signIndex);
+      }
+    }
+
+    if (disp !== body && dispG.signIndex === g.signIndex) {
+      reasonsRu.push(`соединение с диспозитором ${GRAHA_LABELS[disp].ru}`);
+      reasonsEn.push(`conjunct dispositor ${GRAHA_LABELS[disp].en}`);
+      if (!supportGrahas.includes(disp)) supportGrahas.push(disp);
+      supportSigns.push(dispG.signIndex);
+    } else if (disp !== body && castsFullAspect(disp, dispG.signIndex, g.signIndex)) {
       reasonsRu.push(`диспозитор ${GRAHA_LABELS[disp].ru} аспектирует планету`);
       reasonsEn.push(`dispositor ${GRAHA_LABELS[disp].en} aspects the planet`);
       if (!supportGrahas.includes(disp)) supportGrahas.push(disp);
@@ -622,13 +665,15 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
     const gNode = chart.grahas[node];
     if (gJup.signIndex === gNode.signIndex) {
       const gcKe = getKnowledgeEntry('yoga.guru_chandala');
+      const gcMods = collectGrahaModifiers(chart, ['Jupiter']);
+      const gcModified = gcMods.some((m) => m.impact === 'weaken' || m.impact === 'boost');
       out.push({
         id: `d1_guru_chandala_${node.toLowerCase()}`,
         knowledgeId: 'yoga.guru_chandala',
         lens: 'D1',
         category: 'dosha',
         tone: 'warn',
-        strength: 'full',
+        strength: gcModified ? 'modified' : 'full',
         reliability: 'school_commentary',
         nameRu: `Гуру-Чандала (Юпитер + ${GRAHA_LABELS[node].ru})`,
         nameEn: `Guru-Chandala (Jupiter + ${GRAHA_LABELS[node].en})`,
@@ -637,12 +682,12 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
         signs: [gJup.signIndex],
         houses: [gJup.wholeSignHouse],
         links: [{ kind: 'conjunction', fromSign: gJup.signIndex, toSign: gJup.signIndex, glyph: '☌' }],
-        modifiers: collectGrahaModifiers(chart, ['Jupiter']),
+        modifiers: gcMods,
         explanationRu: `Юпитер и ${GRAHA_LABELS[node].ru} соединены в ${gJup.wholeSignHouse}-м доме (${rashiLabel(gJup.signIndex, 'ru')}).`,
         explanationEn: `Jupiter and ${GRAHA_LABELS[node].en} are conjunct in House ${gJup.wholeSignHouse} (${rashiLabel(gJup.signIndex, 'en')}).`,
         summaryRu: gcKe?.shortDef.ru ?? '',
         summaryEn: gcKe?.shortDef.en ?? '',
-        sources: gcKe?.sources ?? [{ treatiseId: 'saravali', chapter: 15, verses: '1-5' }],
+        sources: gcKe?.sources ?? [],
       });
     }
   }
@@ -720,7 +765,7 @@ export function detectD1Yogas(chart: FullChartResult): DetectedYoga[] {
             sources: conjKe?.sources ?? [{ treatiseId: 'saravali', chapter: 15, verses: '1-3' }],
           });
         }
-      } else if (isMutualAspect(a, gA.signIndex, b, gB.signIndex, ketuAspects)) {
+      } else if (isMutualAspect(a, gA.signIndex, b, gB.signIndex)) {
         coveredPairs.add(key);
         out.push({
           id: `d1_mutual_${key}`,

@@ -50,12 +50,18 @@ export function unpackCitiesDataset(data: CompactCitiesDataset): CityRecord[] {
 }
 
 export function normalizeCityQuery(q: string): string {
-  return q.trim().toLowerCase().replace(/ё/g, 'е');
+  return q
+    .trim()
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/[-–—]+/g, ' ')
+    .replace(/\s+/g, ' ');
 }
 
 /**
  * Разбивает названия и исторические алиасы города на поисковые токены (слова + полная строка)
- * для мгновенного префиксного поиска без пропусков («мо» -> Москва, «петербург» / «ленинград» -> Санкт-Петербург).
+ * для мгновенного префиксного поиска без пропусков («мо» -> Москва, «петербург» / «ленинград» -> Санкт-Петербург,
+ * «санкт петербург» / «санкт-петербург» -> Санкт-Петербург).
  */
 export function buildCitySearchTokens(
   nameRu: string,
@@ -67,7 +73,7 @@ export function buildCitySearchTokens(
   for (const src of sources) {
     const norm = normalizeCityQuery(src);
     if (norm) tokenSet.add(norm);
-    for (const part of norm.split(/[\s\-/,()]+/)) {
+    for (const part of norm.split(/[\s/,()]+/)) {
       if (part.length >= 2) tokenSet.add(part);
     }
   }
@@ -80,13 +86,15 @@ export function buildCitySearchTokens(
  * а «Ставрополь» (текущее имя) выше «Тольятти» (исторический алиас «Ставрополь»).
  */
 export function scoreCityMatch(
-  city: Pick<CityRecord, 'nameRu' | 'nameEn' | 'aliases' | 'population'>,
+  city: Pick<CityRecord, 'nameRu' | 'nameEn' | 'aliases' | 'population'> & {
+    readonly tokens?: readonly string[];
+  },
   normalizedQuery: string,
 ): number {
   const q = normalizedQuery;
   const ru = city.nameRu ? normalizeCityQuery(city.nameRu) : '';
   const en = normalizeCityQuery(city.nameEn);
-  const aliasNorms = city.aliases.map(normalizeCityQuery);
+  const aliasNorms = city.aliases.length > 0 ? city.aliases.map(normalizeCityQuery) : [];
 
   let bonus = -1;
   if (ru === q || en === q) {
@@ -98,7 +106,10 @@ export function scoreCityMatch(
   } else if (aliasNorms.some((a) => a.startsWith(q))) {
     bonus = 2.1;
   } else {
-    const tokens = buildCitySearchTokens(city.nameRu, city.nameEn, city.aliases);
+    const tokens =
+      city.tokens && city.tokens.length > 0
+        ? city.tokens
+        : buildCitySearchTokens(city.nameRu, city.nameEn, city.aliases);
     if (tokens.some((tok) => tok === q)) {
       bonus = 2.3;
     } else if (tokens.some((tok) => tok.startsWith(q))) {

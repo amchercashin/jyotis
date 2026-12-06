@@ -230,4 +230,30 @@ describe('@jyotish/geo — v0.1.4 transparent & historically accurate time', () 
     const berlin1946 = resolveTimezone(tzDb, 'Europe/Berlin', '1946-06-15T12:00:00');
     expect(berlin1946.alternatives?.length).toBe(2);
   });
+
+  it('Phase 1.2 regressions: Class A overrides win during ambiguous DST fall-back & hyphen/space city queries match', () => {
+    // 1981-10-01 00:30 in Kazan (RU-TA): 28 RSFSR regions did NOT fall back (stayed UTC+04:00, not ambiguous Moscow DST!)
+    const kazan1981 = resolveTimezone(tzDb, 'Europe/Moscow', '1981-10-01T00:30:00', 49.12, 'RU-TA');
+    expect(kazan1981.sourceType).toBe('regional_override');
+    expect(kazan1981.utcOffsetMinutes).toBe(240);
+    expect(kazan1981.isAmbiguousDst).toBe(false);
+
+    // 1981-10-01 00:30 in Syktyvkar (RU-KO): stayed UTC+05:00 without fall-back
+    const sykt1981 = resolveTimezone(tzDb, 'Europe/Moscow', '1981-10-01T00:30:00', 50.82, 'RU-KO');
+    expect(sykt1981.sourceType).toBe('regional_override');
+    expect(sykt1981.utcOffsetMinutes).toBe(300);
+    expect(sykt1981.isAmbiguousDst).toBe(false);
+
+    // 1985-09-29 02:30 in Syktyvkar (RU-KO): genuine fall-back shifted to MSK+1 (+05:00 / +04:00)
+    const sykt1985 = resolveTimezone(tzDb, 'Europe/Moscow', '1985-09-29T02:30:00', 50.82, 'RU-KO');
+    expect(sykt1985.sourceType).toBe('regional_override');
+    expect(sykt1985.isAmbiguousDst).toBe(true);
+    expect(sykt1985.ambiguousOffsets?.map((o) => o.utcOffsetMinutes)).toEqual([300, 240]);
+
+    // Hyphenated cities match when typed with spaces instead of hyphens
+    const spbSpace = searchCitiesList(cities, 'санкт петербург', 5);
+    expect(spbSpace[0]?.nameRu).toBe('Санкт-Петербург');
+    const rostovSpace = searchCitiesList(cities, 'ростов на дону', 5);
+    expect(rostovSpace[0]?.nameRu).toBe('Ростов-на-Дону');
+  });
 });

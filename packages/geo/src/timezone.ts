@@ -353,17 +353,129 @@ export function resolveTimezone(
   const matches: MatchEntry[] = [];
 
   for (let i = -1; i < n; i++) {
-    const entry = decodeEntry(i);
-    const startLocal = i === -1 ? -Infinity : transitions[i]! + entry.offSec;
-    const endLocal = i + 1 < n ? transitions[i + 1]! + entry.offSec : Infinity;
+    const offSec = (i === -1 ? zone.i[0] : zone.o[i]!) * toSec;
+    const startLocal = i === -1 ? -Infinity : transitions[i]! + offSec;
+    const endLocal = i + 1 < n ? transitions[i + 1]! + offSec : Infinity;
 
     if (naiveSec >= startLocal && naiveSec < endLocal) {
-      matches.push(entry);
+      matches.push(decodeEntry(i));
     }
   }
 
   // Case 1: Ambiguous fall-back DST hour (local clock time occurred twice!)
+  // Check Class A regional overrides FIRST so regions without fall-back (e.g. 28 RSFSR regions on
+  // 1981-10-01) or MSK+1 regions (e.g. RU-KO 1982–1987) get exact regional offsets instead of Moscow IANA.
   if (matches.length >= 2) {
+    const regionalMatches = matches.map((m) =>
+      evaluateRegionalRule(regionCode, canonicalId, dateStr, m.offSec, m.stdSec, m.dstSaveSec),
+    );
+    const firstOverride = regionalMatches[0];
+    if (
+      firstOverride?.kind === 'override' &&
+      regionalMatches.every((r) => r?.kind === 'override' && r.offsetSeconds !== undefined)
+    ) {
+      const uniqueOffsets = new Set(regionalMatches.map((r) => r!.offsetSeconds!));
+      if (uniqueOffsets.size === 1) {
+        // Non-fallback Class A override (e.g. Kazan/Syktyvkar 1981-10-01): clocks did NOT fall back!
+        const ovOff = firstOverride.offsetSeconds!;
+        const ovStd = firstOverride.stdOffsetSeconds ?? ovOff;
+        const ovDst = firstOverride.dstSaveSeconds ?? 0;
+        const first = matches[0]!;
+        const ovFrom = firstOverride.validFrom ?? first.validFrom;
+        const ovUntil = firstOverride.validUntil ?? first.validUntil;
+        return {
+          ianaId,
+          canonicalId,
+          utcOffsetMinutes: ovOff / 60,
+          utcOffsetSeconds: ovOff,
+          stdOffsetSeconds: ovStd,
+          dstSaveSeconds: ovDst,
+          isDst: ovDst !== 0,
+          abbr: '',
+          ...(ovFrom ? { validFrom: ovFrom } : {}),
+          ...(ovUntil ? { validUntil: ovUntil } : {}),
+          sourceType: 'regional_override',
+          sourceLabelRu: firstOverride.sourceLabelRu,
+          sourceLabelEn: firstOverride.sourceLabelEn,
+          explanationRu: firstOverride.noteRu,
+          explanationEn: firstOverride.noteEn,
+          isAmbiguousDst: false,
+          alternatives: [
+            {
+              utcOffsetMinutes: ovOff / 60,
+              utcOffsetSeconds: ovOff,
+              isDst: ovDst !== 0,
+              labelRu: `Уточнено по региону (${formatOffsetSeconds(ovOff, false)})`,
+              labelEn: `Regional rule (${formatOffsetSeconds(ovOff, false)})`,
+            },
+            {
+              utcOffsetMinutes: firstOverride.alternativeOffsetSeconds / 60,
+              utcOffsetSeconds: firstOverride.alternativeOffsetSeconds,
+              isDst: first.isDst,
+              labelRu: firstOverride.alternativeLabelRu,
+              labelEn: firstOverride.alternativeLabelEn,
+            },
+          ],
+          isNonExistentGap: false,
+          historicalConfidence: 'review_recommended',
+          historicalNote: firstOverride.noteRu,
+          historicalNoteEn: firstOverride.noteEn,
+        };
+      }
+
+      // Constant-shift Class A override during genuine fall-back (e.g. RU-KO MSK+1 1982–1987)
+      const shiftedCandidates = matches.map((m, idx) => {
+        const ov = regionalMatches[idx]!;
+        const offSec = ov.offsetSeconds!;
+        const stdSec = ov.stdOffsetSeconds ?? offSec;
+        const dstSaveSec = ov.dstSaveSeconds ?? m.dstSaveSec;
+        return {
+          offSec,
+          stdSec,
+          dstSaveSec,
+          isDst: dstSaveSec !== 0,
+          validFrom: ov.validFrom ?? m.validFrom,
+          validUntil: ov.validUntil ?? m.validUntil,
+        };
+      });
+      const primary = shiftedCandidates[0]!;
+      const explanationRu = `${firstOverride.noteRu} Неоднозначный час осеннего перевода стрелок назад — выберите летний или зимний вариант.`;
+      const explanationEn = `${firstOverride.noteEn} Ambiguous fall-back DST hour — select DST or Standard below.`;
+      return {
+        ianaId,
+        canonicalId,
+        utcOffsetMinutes: primary.offSec / 60,
+        utcOffsetSeconds: primary.offSec,
+        stdOffsetSeconds: primary.stdSec,
+        dstSaveSeconds: primary.dstSaveSec,
+        isDst: primary.isDst,
+        abbr: '',
+        ...(primary.validFrom ? { validFrom: primary.validFrom } : {}),
+        ...(primary.validUntil ? { validUntil: primary.validUntil } : {}),
+        sourceType: 'regional_override',
+        sourceLabelRu: firstOverride.sourceLabelRu,
+        sourceLabelEn: firstOverride.sourceLabelEn,
+        explanationRu,
+        explanationEn,
+        isAmbiguousDst: true,
+        ambiguousOffsets: shiftedCandidates.map((c) => ({
+          utcOffsetMinutes: c.offSec / 60,
+          isDst: c.isDst,
+        })),
+        alternatives: shiftedCandidates.map((c) => ({
+          utcOffsetMinutes: c.offSec / 60,
+          utcOffsetSeconds: c.offSec,
+          isDst: c.isDst,
+          labelRu: `UTC${formatOffsetSeconds(c.offSec, false)} (${c.isDst ? 'Летнее' : 'Зимнее'})`,
+          labelEn: `UTC${formatOffsetSeconds(c.offSec, false)} (${c.isDst ? 'DST' : 'Standard'})`,
+        })),
+        isNonExistentGap: false,
+        historicalConfidence: 'review_recommended',
+        historicalNote: explanationRu,
+        historicalNoteEn: explanationEn,
+      };
+    }
+
     const first = matches[0]!;
     const alternatives: TimezoneAlternative[] = matches.map((m) => ({
       utcOffsetMinutes: m.offSec / 60,

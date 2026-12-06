@@ -105,7 +105,7 @@ export function detectD9Features(chart: FullChartResult): DetectedYoga[] {
         nameEn: recovered
           ? `D-9 Recovery from Debilitation: ${GRAHA_LABELS[body].en}`
           : `Exalted in D-9: ${GRAHA_LABELS[body].en}`,
-        sanskritIast: 'Navāṁśa Ucca',
+        sanskritIast: d9Dig === 'exalted' ? 'Navāṁśa Ucca' : 'Navāṁśa Svakṣetra',
         grahas: [body],
         signs: [d9Sign],
         houses: [d9House],

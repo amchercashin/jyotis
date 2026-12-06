@@ -42,6 +42,7 @@ interface CalcSettingsModalProps {
   termHints: boolean;
   onChangeTermHints: (enabled: boolean) => void;
   desktopLayout: DesktopLayoutPreference;
+  canToggleDesktopLayout: boolean;
   onChangeDesktopLayout: (layout: DesktopLayoutPreference) => void;
   storageSection?: ReactNode;
   appVersionSection?: ReactNode;
@@ -69,6 +70,7 @@ export function CalcSettingsModal({
   termHints,
   onChangeTermHints,
   desktopLayout,
+  canToggleDesktopLayout,
   onChangeDesktopLayout,
   storageSection,
   appVersionSection,
@@ -264,7 +266,7 @@ export function CalcSettingsModal({
               <div className="chip-group compact-chips">
                 <button
                   type="button"
-                  className={`chip ${desktopLayout === 'studio' ? 'active' : ''}`}
+                  className={`chip ${desktopLayout === 'studio' || !canToggleDesktopLayout ? 'active' : ''}`}
                   title={t.switchToStudioHint}
                   onClick={() => onChangeDesktopLayout('studio')}
                 >
@@ -272,8 +274,15 @@ export function CalcSettingsModal({
                 </button>
                 <button
                   type="button"
-                  className={`chip ${desktopLayout === 'panorama' ? 'active' : ''}`}
-                  title={t.switchToPanoramaHint}
+                  className={`chip ${desktopLayout === 'panorama' && canToggleDesktopLayout ? 'active' : ''}`}
+                  disabled={!canToggleDesktopLayout}
+                  title={
+                    canToggleDesktopLayout
+                      ? t.switchToPanoramaHint
+                      : ru
+                        ? 'Панорама 1×4 доступна на широких экранах от 1560 px'
+                        : '1×4 Panorama requires a wide display (≥ 1560 px)'
+                  }
                   onClick={() => onChangeDesktopLayout('panorama')}
                 >
                   {t.layoutPanoramaLabel}
@@ -578,19 +587,11 @@ export function CalcSettingsModal({
 
             <div style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: 6, fontSize: 12.5, maxWidth: '100%' }}>
               <Term id="concept.chara_karakas">{ru ? 'Чара-караки:' : 'Chara Karakas:'}</Term>
-              <select
-                className="select select-compact"
-                aria-label={ru ? 'Чара-караки' : 'Chara Karakas'}
-                value={config.charaKarakaScheme}
-                onChange={(e) => updateCustom({ charaKarakaScheme: e.target.value === '8' ? 8 : 7 })}
-              >
-                <option value="7">
-                  {ru ? '7 (БПХШ / Astro.Expert)' : '7 (BPHS / Astro.Expert)'}
-                </option>
-                <option value="8">
-                  {ru ? '8 (с Раху / SJC)' : '8 (with Rahu / SJC)'}
-                </option>
-              </select>
+              <span style={{ color: 'var(--muted)', fontSize: 11.8 }}>
+                {ru
+                  ? 'Джаймини-блок запланирован в v0.5'
+                  : 'Jaimini module scheduled for v0.5'}
+              </span>
             </div>
           </div>
 

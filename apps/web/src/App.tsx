@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALL_GRAHAS,
   LocalOpenEntitlementProvider,
@@ -428,9 +428,15 @@ export function App() {
   );
   const [latitude, setLatitude] = useState(INITIAL_DEMO.coordinates.latitude);
   const [longitude, setLongitude] = useState(INITIAL_DEMO.coordinates.longitude);
+  const [latText, setLatText] = useState(String(INITIAL_DEMO.coordinates.latitude));
+  const [lonText, setLonText] = useState(String(INITIAL_DEMO.coordinates.longitude));
   const [ianaTimezone, setIanaTimezone] = useState(INITIAL_DEMO.ianaTimezone);
   const [utcOffsetMinutes, setUtcOffsetMinutes] = useState(INITIAL_DEMO.utcOffsetMinutes);
   const [offsetText, setOffsetText] = useState(formatOffsetHm(INITIAL_DEMO.utcOffsetMinutes));
+  const latFocusedRef = useRef(false);
+  const lonFocusedRef = useRef(false);
+  const offsetFocusedRef = useRef(false);
+  const cityBlurTimerRef = useRef<number | null>(null);
   const [isManualOffset, setIsManualOffset] = useState(INITIAL_DEMO.isManualOffset);
   const [tzResolution, setTzResolution] = useState<TimezoneResolution | null>(null);
   const [calcConfig, setCalcConfig] = useState<CalculationConfig>(() => ({ ...PRESET_CLASSIC_RU }));
@@ -650,17 +656,38 @@ export function App() {
     }
   }, [chartSlots]);
 
-  const setChartSlot = (idx: 0 | 1 | 2 | 3, view: ChartViewId) => {
+  const setChartSlot = useCallback((idx: 0 | 1 | 2 | 3, view: ChartViewId) => {
     setChartSlots((prev) => {
       const next: ChartSlotsTuple = [...prev] as ChartSlotsTuple;
       next[idx] = view;
       return next;
     });
-  };
+  }, []);
 
   useEffect(() => {
-    setOffsetText(formatOffsetHm(utcOffsetMinutes));
+    if (!offsetFocusedRef.current) {
+      setOffsetText(formatOffsetHm(utcOffsetMinutes));
+    }
   }, [utcOffsetMinutes]);
+
+  useEffect(() => {
+    if (!latFocusedRef.current) {
+      setLatText(String(latitude));
+    }
+  }, [latitude]);
+
+  useEffect(() => {
+    if (!lonFocusedRef.current) {
+      setLonText(String(longitude));
+    }
+  }, [longitude]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      if (cityBlurTimerRef.current !== null) window.clearTimeout(cityBlurTimerRef.current);
+    };
+  }, []);
 
   // Start cross-browser SW/version update monitoring immediately on mount
   useEffect(() => {
@@ -1053,12 +1080,15 @@ export function App() {
   };
 
   const handleManualCoordsChange = (nextLat: number, nextLon: number) => {
-    setLatitude(nextLat);
-    setLongitude(nextLon);
+    const clampedLat = Math.max(-90, Math.min(90, nextLat));
+    const clampedLon = Math.max(-180, Math.min(180, nextLon));
+    setLatitude(clampedLat);
+    setLongitude(clampedLon);
     setRegionCode(undefined);
-    if (!isManualOffset && Number.isFinite(nextLat) && Number.isFinite(nextLon)) {
+    setElevationMeters(undefined);
+    if (!isManualOffset && Number.isFinite(clampedLat) && Number.isFinite(clampedLon)) {
       const seq = ++manualTzSeqRef.current;
-      void lookupTimezoneByCoords(nextLat, nextLon).then((tz) => {
+      void lookupTimezoneByCoords(clampedLat, clampedLon).then((tz) => {
         if (seq === manualTzSeqRef.current && tz && tz !== 'UTC') {
           setIanaTimezone(tz);
         }
@@ -1304,7 +1334,7 @@ export function App() {
       locationName: anonymize ? '' : locationName,
       ...(countryCode && !anonymize ? { countryName: countryCode } : {}),
     });
-    const safeName = (anonymize ? 'native' : chartName).replace(/[^a-zA-Zа-яА-Я0-9_-]+/g, '_');
+    const safeName = (anonymize ? 'native' : chartName).replace(/[^a-zA-Zа-яА-ЯёЁ0-9_-]+/g, '_');
     downloadTextFile(`${safeName}.jhd`, jhd);
   };
 
@@ -1443,14 +1473,31 @@ export function App() {
       });
   };
 
-  const switchMobileSection = (sec: MobileSection, tab?: CenterTab) => {
-    setMobileSection(sec);
-    if (tab) setCenterTab(tab);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  };
+  const switchMobileSection = useCallback(
+    (sec: MobileSection, tab?: CenterTab) => {
+      setMobileSection(sec);
+      if (tab) setCenterTab(tab);
+      if (isMobileViewport) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    },
+    [isMobileViewport],
+  );
 
   const res = calcState.result;
-  const nowJd = useMemo(() => nowAsJdUt(), []);
+  const [nowJd, setNowJd] = useState(() => nowAsJdUt());
+  useEffect(() => {
+    const refreshNow = () => setNowJd(nowAsJdUt());
+    const onVis = () => {
+      if (document.visibilityState === 'visible') refreshNow();
+    };
+    const timer = window.setInterval(refreshNow, 30 * 60 * 1000);
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, []);
   const yogaReport = useMemo(() => (res ? evaluateChartYogas(res) : null), [res]);
   const activeYoga = hoveredYoga ?? pinnedYoga;
 
@@ -1478,23 +1525,26 @@ export function App() {
     setPediaOpen(true);
   };
 
-  const handleShowYogaOnChart = (yoga: DetectedYoga) => {
-    setPinnedYoga(yoga);
-    setHoveredYoga(null);
-    const existingSlot = chartSlots.findIndex((s) => s === yoga.lens);
-    if (existingSlot >= 0) {
-      if (isMobileViewport) {
-        setMobileSlotIdx(existingSlot as 0 | 1 | 2 | 3);
+  const handleShowYogaOnChart = useCallback(
+    (yoga: DetectedYoga) => {
+      setPinnedYoga(yoga);
+      setHoveredYoga(null);
+      const existingSlot = chartSlots.findIndex((s) => s === yoga.lens);
+      if (existingSlot >= 0) {
+        if (isMobileViewport) {
+          setMobileSlotIdx(existingSlot as 0 | 1 | 2 | 3);
+        }
+      } else {
+        setChartSlot(3, yoga.lens);
+        if (isMobileViewport) setMobileSlotIdx(3);
       }
-    } else {
-      setChartSlot(3, yoga.lens);
-      if (isMobileViewport) setMobileSlotIdx(3);
-    }
-    if (isMobileViewport) {
-      setSelectedGraha(null);
-      switchMobileSection('charts');
-    }
-  };
+      if (isMobileViewport) {
+        setSelectedGraha(null);
+        switchMobileSection('charts');
+      }
+    },
+    [chartSlots, isMobileViewport, setChartSlot, switchMobileSection],
+  );
 
   const selectedGrahaYogaChips = useMemo<InspectorYogaChip[]>(() => {
     if (!selectedGraha || !yogaReport) return [];
@@ -1514,7 +1564,7 @@ export function App() {
           }
         },
       }));
-  }, [selectedGraha, yogaReport, locale, pinnedYoga]);
+  }, [selectedGraha, yogaReport, locale, pinnedYoga, handleShowYogaOnChart]);
 
   const displayChartTitle = anonymize ? t.nativeAnon : chartName;
   const displayPlace = anonymize ? '' : locationName;
@@ -2656,7 +2706,7 @@ export function App() {
               />
             </div>
 
-            {birthYear < 1925 && (
+            {(birthYear < 1925 || calendar !== 'auto') && (
               <div className="field">
                 <label>{t.calendarLabel}</label>
                 <select
@@ -2668,6 +2718,22 @@ export function App() {
                   <option value="gregorian">{t.calendarGregorian}</option>
                   <option value="julian">{t.calendarJulian}</option>
                 </select>
+                {calendar === 'julian' && birthYear >= 1925 && (
+                  <div className="field-micro-hint is-error">
+                    <span>
+                      {locale === 'ru'
+                        ? 'Включён юлианский календарь для даты ≥ 1925 (сдвиг 13 дней)'
+                        : 'Julian calendar is active for a ≥ 1925 date (13-day shift)'}
+                    </span>
+                    <button
+                      type="button"
+                      className="field-micro-action"
+                      onClick={() => setCalendar('auto')}
+                    >
+                      {locale === 'ru' ? 'Сбросить на авто' : 'Reset to Auto'}
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
@@ -2703,7 +2769,15 @@ export function App() {
                     setCityDropdownOpen(false);
                   }
                 }}
-                onBlur={() => window.setTimeout(() => setCityDropdownOpen(false), 180)}
+                onBlur={() => {
+                  if (cityBlurTimerRef.current !== null) {
+                    window.clearTimeout(cityBlurTimerRef.current);
+                  }
+                  cityBlurTimerRef.current = window.setTimeout(() => {
+                    cityBlurTimerRef.current = null;
+                    setCityDropdownOpen(false);
+                  }, 180);
+                }}
               />
               {cityDropdownOpen && (
                 <div className="city-results">
@@ -2771,22 +2845,56 @@ export function App() {
                 <label>{locale === 'ru' ? 'Широта (N+)' : 'Latitude'}</label>
                 <input
                   className="input tabular"
-                  type={anonymize ? 'text' : 'number'}
-                  step="0.0001"
+                  type="text"
+                  inputMode="decimal"
                   disabled={anonymize}
-                  value={anonymize ? '••.••••' : latitude}
-                  onChange={(e) => handleManualCoordsChange(parseFloat(e.target.value) || 0, longitude)}
+                  value={anonymize ? '••.••••' : latText}
+                  placeholder="55.7558"
+                  onFocus={() => {
+                    latFocusedRef.current = true;
+                  }}
+                  onChange={(e) => {
+                    const raw = e.target.value.replace(',', '.');
+                    setLatText(raw);
+                    if (/^-?(?:\d+\.?\d*|\.\d+)$/.test(raw.trim())) {
+                      const n = parseFloat(raw);
+                      if (Number.isFinite(n)) {
+                        handleManualCoordsChange(n, longitude);
+                      }
+                    }
+                  }}
+                  onBlur={() => {
+                    latFocusedRef.current = false;
+                    setLatText(String(latitude));
+                  }}
                 />
               </div>
               <div className="field">
                 <label>{locale === 'ru' ? 'Долгота (E+)' : 'Longitude'}</label>
                 <input
                   className="input tabular"
-                  type={anonymize ? 'text' : 'number'}
-                  step="0.0001"
+                  type="text"
+                  inputMode="decimal"
                   disabled={anonymize}
-                  value={anonymize ? '••.••••' : longitude}
-                  onChange={(e) => handleManualCoordsChange(latitude, parseFloat(e.target.value) || 0)}
+                  value={anonymize ? '••.••••' : lonText}
+                  placeholder="37.6173"
+                  onFocus={() => {
+                    lonFocusedRef.current = true;
+                  }}
+                  onChange={(e) => {
+                    const raw = e.target.value.replace(',', '.');
+                    setLonText(raw);
+                    if (/^-?(?:\d+\.?\d*|\.\d+)$/.test(raw.trim())) {
+                      const n = parseFloat(raw);
+                      if (Number.isFinite(n)) {
+                        handleManualCoordsChange(latitude, n);
+                      }
+                    }
+                  }}
+                  onBlur={() => {
+                    lonFocusedRef.current = false;
+                    setLonText(String(longitude));
+                  }}
                 />
               </div>
             </div>
@@ -2806,6 +2914,9 @@ export function App() {
                   value={offsetText}
                   placeholder="+03:00"
                   aria-label="UTC offset ±HH:MM"
+                  onFocus={() => {
+                    offsetFocusedRef.current = true;
+                  }}
                   onChange={(e) => {
                     const val = e.target.value;
                     setOffsetText(val);
@@ -2815,7 +2926,16 @@ export function App() {
                       setUtcOffsetMinutes(parsed);
                     }
                   }}
-                  onBlur={() => setOffsetText(formatOffsetHm(utcOffsetMinutes))}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      offsetFocusedRef.current = false;
+                      setOffsetText(formatOffsetHm(utcOffsetMinutes));
+                    }
+                  }}
+                  onBlur={() => {
+                    offsetFocusedRef.current = false;
+                    setOffsetText(formatOffsetHm(utcOffsetMinutes));
+                  }}
                 />
                 <button
                   type="button"
@@ -3087,7 +3207,14 @@ export function App() {
 
                   <div className="saved-list">
                     {filteredSaved.map((c) => {
-                      const libEntry = !anonymize ? FAMOUS_CHARTS_BY_ID.get(c.id) : undefined;
+                      const rawLib = !anonymize ? FAMOUS_CHARTS_BY_ID.get(c.id) : undefined;
+                      const libEntry =
+                        rawLib &&
+                        c.localDateTime === rawLib.localDateTime &&
+                        Math.abs(c.coordinates.latitude - rawLib.coordinates.latitude) < 1e-3 &&
+                        Math.abs(c.coordinates.longitude - rawLib.coordinates.longitude) < 1e-3
+                          ? rawLib
+                          : undefined;
                       return (
                         <div
                           key={c.id}
@@ -3842,6 +3969,7 @@ export function App() {
               termHints={termHints}
               onChangeTermHints={setTermHints}
               desktopLayout={desktopLayout}
+              canToggleDesktopLayout={layout.canToggleDesktopLayout}
               onChangeDesktopLayout={setDesktopLayout}
               storageSection={
                 storageHealth.status ? (

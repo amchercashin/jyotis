@@ -167,12 +167,12 @@ function resolveAstrologicalSunCycle(
   const nextCycle = provider.calcSunRiseSet(sunsetAfterPrev + 1e-4, observer, config);
   const nextSunrise = nextCycle.sunriseJdUt ?? prevSunrise + 1.0;
 
-  // Vara is strictly the weekday of prevSunrise in local solar time (always ~03:00..10:00, never near midnight!)
-  const sunriseSolarDay = Math.floor(prevSunrise + observer.longitude / 360 + 0.5);
-  const varaWeekday = (((sunriseSolarDay + 1) % 7) + 7) % 7;
+  // Vara is the civil weekday on which prevSunrise occurred (handles UTC+13/+14 International Date Line zones accurately)
+  const sunriseCivilDay = Math.floor(prevSunrise + utcOffsetMinutes / 1440 + 0.5);
+  const varaWeekday = (((sunriseCivilDay + 1) % 7) + 7) % 7;
 
   // Civil day already moved past midnight, while Sun has not yet risen on this civil day
-  const isBeforeSunrise = (calendarWeekday + 6) % 7 === varaWeekday;
+  const isBeforeSunrise = sunriseCivilDay < civilDayNumber;
 
   const isDayBirth = jdUt >= prevSunrise && jdUt < sunsetAfterPrev;
   const sunInterval: AstrologicalSunInterval = isDayBirth
@@ -368,7 +368,7 @@ export function calculateFullChart(
     config.dashaYearLength,
     basic.utcOffsetMinutes,
     config.dashaYearLength === 'solar_360_deg'
-      ? { provider, config, birthSunLon: basic.grahas.Sun.longitude }
+      ? { provider, config, birthSunLon: basic.grahas.Sun.longitude, observer }
       : undefined,
   );
 

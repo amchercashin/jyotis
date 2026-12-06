@@ -7,6 +7,10 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./internal/ephe-loader": {
+      "browser": "./src/browserEpheLoader.ts",
+      "default": "./src/nodeEpheLoader.ts"
+    },
     "./wasm": "./wasm/swisseph.mjs",
     "./wasm/swisseph.wasm": "./wasm/swisseph.wasm",
     "./ephe/*": "./ephe/*"

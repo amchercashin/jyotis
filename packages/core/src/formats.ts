@@ -7,7 +7,7 @@ import {
   type GeoCoordinates,
 } from '@jyotish/ephemeris-interface';
 import { RASHIS } from './zodiac.ts';
-import { findActiveVimshottariChain } from './dasha.ts';
+import { findActiveVimshottariChainFromSummary } from './dasha.ts';
 import type { FullChartResult } from './chart.ts';
 
 export const STORAGE_SCHEMA_VERSION = 1;
@@ -453,7 +453,8 @@ export function serializeChartForAi(
   const displayPlace = meta.anonymize ? offStr : `${meta.locationName} (${offStr})`;
 
   const fmtDeg = (d: number) => {
-    const totalMin = Math.round(d * 60);
+    const rawTotalMin = Math.round(d * 60);
+    const totalMin = d >= 0 && d < 30 ? Math.min(29 * 60 + 59, rawTotalMin) : rawTotalMin;
     const deg = Math.floor(totalMin / 60);
     const min = totalMin % 60;
     return `${String(deg).padStart(2, '0')}°${String(min).padStart(2, '0')}'`;
@@ -557,13 +558,11 @@ export function serializeChartForAi(
   }
 
   if (meta.nowJdUt !== undefined) {
-    const active = findActiveVimshottariChain(
+    const active = findActiveVimshottariChainFromSummary(
+      chart.vimshottari,
       chart.jdUt,
-      chart.grahas.Moon.longitude,
       meta.nowJdUt,
-      chart.config.dashaYearLength,
       3,
-      chart.utcOffsetMinutes,
     );
     if (active.length > 0) {
       lines.push(

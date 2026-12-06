@@ -342,7 +342,7 @@ export function getNaturalRelation(
 
 /**
  * Панчадха-майтри (5-кратные отношения по БПХШ):
- * естественное (Найсаргика) + временное (Таткхалика: дома 2,3,4,10,11,12 = друг).
+ * естественное (Найсаргика) + временное (Таткалика: дома 2,3,4,10,11,12 = друг).
  */
 export function computePanchadhaMaitri(
   signs: Record<SevenGraha, RashiIndex>,

@@ -3,6 +3,7 @@ import type {
   CelestialBody,
   DashaYearLength,
   EphemerisProvider,
+  GeoCoordinates,
 } from '@jyotish/ephemeris-interface';
 import { getNakshatraPosition, normalizeLongitude } from './zodiac.ts';
 
@@ -95,13 +96,18 @@ function solveSolar360Jd(
   birthJdUt: number,
   birthSunLon: number,
   deltaSolarYears: number,
+  observer?: GeoCoordinates,
 ): number {
   const meanYear = 365.256363;
   let jd = birthJdUt + deltaSolarYears * meanYear;
   const targetLon = normalizeLongitude(birthSunLon + deltaSolarYears * 360);
+  const sunConfig: CalculationConfig =
+    config.coordinateFrame === 'topocentric' && !observer
+      ? { ...config, coordinateFrame: 'geocentric' }
+      : config;
 
   for (let iter = 0; iter < 5; iter++) {
-    const sun = provider.calcPlanet(jd, 'Sun', config);
+    const sun = provider.calcPlanet(jd, 'Sun', sunConfig, observer);
     let diff = targetLon - sun.longitude;
     if (diff > 180) diff -= 360;
     if (diff < -180) diff += 360;
@@ -169,7 +175,12 @@ export function calculateVimshottariMahadashas(
   referenceLon: number,
   yearLength: DashaYearLength = 'tropical_365_2425',
   utcOffsetMinutes = 0,
-  solarContext?: { provider: EphemerisProvider; config: CalculationConfig; birthSunLon: number },
+  solarContext?: {
+    provider: EphemerisProvider;
+    config: CalculationConfig;
+    birthSunLon: number;
+    observer?: GeoCoordinates;
+  },
 ): VimshottariSummary {
   const daysPerYear = getDashaDaysPerYear(yearLength);
   const nak = getNakshatraPosition(referenceLon);
@@ -191,6 +202,7 @@ export function calculateVimshottariMahadashas(
           birthJdUt,
           solarContext.birthSunLon,
           deltaYears,
+          solarContext.observer,
         )
       : birthJdUt + deltaYears * daysPerYear;
 
@@ -245,6 +257,32 @@ export function expandVimshottariSubPeriods(
   return children;
 }
 
+export function findActiveVimshottariChainFromSummary(
+  summary: VimshottariSummary,
+  birthJdUt: number,
+  targetJdUt: number,
+  depth: DashaLevel = 5,
+): DashaPeriod[] {
+  if (targetJdUt < birthJdUt - 1e-9) return [];
+
+  const lastEnd = summary.mahadashas[summary.mahadashas.length - 1]?.endJd ?? birthJdUt;
+  if (targetJdUt >= lastEnd) return [];
+
+  const chain: DashaPeriod[] = [];
+  let currentList: readonly DashaPeriod[] = summary.mahadashas;
+  for (let level = 1; level <= depth; level++) {
+    const found = currentList.find(
+      (p) => targetJdUt >= p.startJd - 1e-9 && targetJdUt < p.endJd,
+    );
+    if (!found) break;
+    chain.push(found);
+    if (level < depth) {
+      currentList = expandVimshottariSubPeriods(found, birthJdUt, summary.utcOffsetMinutes);
+    }
+  }
+  return chain;
+}
+
 export function findActiveVimshottariChain(
   birthJdUt: number,
   referenceLon: number,
@@ -261,20 +299,5 @@ export function findActiveVimshottariChain(
     yearLength,
     utcOffsetMinutes,
   );
-  const lastEnd = summary.mahadashas[summary.mahadashas.length - 1]?.endJd ?? birthJdUt;
-  if (targetJdUt >= lastEnd) return [];
-
-  const chain: DashaPeriod[] = [];
-  let currentList: readonly DashaPeriod[] = summary.mahadashas;
-  for (let level = 1; level <= depth; level++) {
-    const found = currentList.find(
-      (p) => targetJdUt >= p.startJd - 1e-9 && targetJdUt < p.endJd,
-    );
-    if (!found) break;
-    chain.push(found);
-    if (level < depth) {
-      currentList = expandVimshottariSubPeriods(found, birthJdUt, utcOffsetMinutes);
-    }
-  }
-  return chain;
+  return findActiveVimshottariChainFromSummary(summary, birthJdUt, targetJdUt, depth);
 }

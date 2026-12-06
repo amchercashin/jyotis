@@ -142,11 +142,11 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     title: { ru: 'Панчадха-майтри (5-кратные отношения)', en: 'Panchadha Maitri (5-Fold Friendship)' },
     sanskrit: { ru: 'Панчадха-майтри', en: 'Panchadha Maitri', iast: 'Pañcadhā Maitrī', devanagari: 'पञ्चधा मैत्री' },
     shortDef: {
-      ru: 'Итоговое отношение планеты к своему диспозитору (или другой грахе), складывающееся из врождённой симпатии (Найсаргика) и временного положения в этой карте (Таткхалика).',
+      ru: 'Итоговое отношение планеты к своему диспозитору (или другой грахе), складывающееся из врождённой симпатии (Найсаргика) и временного положения в этой карте (Таткалика).',
       en: 'The compound relationship between a planet and its dispositor (or another graha), combining innate affinity (Naisargika) with chart-specific placement (Tatkalika).',
     },
     details: {
-      ru: 'Временными друзьями (Таткхалика, +1) считаются планеты в домах 2, 3, 4, 10, 11, 12 от рассматриваемой грахи; в домах 1, 5, 6, 7, 8, 9 — временными врагами (−1). Сумма естественного (−1 / 0 / +1) и временного (−1 / +1) даёт 5 ступеней: от Большого врага (−2) до Большого друга (+2).',
+      ru: 'Временными друзьями (Таткалика, +1) считаются планеты в домах 2, 3, 4, 10, 11, 12 от рассматриваемой грахи; в домах 1, 5, 6, 7, 8, 9 — временными врагами (−1). Сумма естественного (−1 / 0 / +1) и временного (−1 / +1) даёт 5 ступеней: от Большого врага (−2) до Большого друга (+2).',
       en: 'Temporary friends (Tatkalika, +1) sit in houses 2, 3, 4, 10, 11, or 12 from the planet; houses 1, 5, 6, 7, 8, and 9 are temporary enemies (−1). Adding natural (−1/0/+1) and temporary (−1/+1) yields five tiers from Great Enemy (−2) to Great Friend (+2).',
     },
     howToRead: {
@@ -155,7 +155,7 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     },
     sources: [{ treatiseId: 'bphs', chapter: 3, verses: '55-58' }],
     relatedIds: ['concept.dispositor', 'panchadha.great_friend', 'panchadha.friend', 'panchadha.neutral', 'panchadha.enemy', 'panchadha.great_enemy'],
-    aliases: ['панчадха', 'майтри', 'найсаргика', 'таткхалика', 'дружба планет', 'compound friendship'],
+    aliases: ['панчадха', 'майтри', 'найсаргика', 'таткалика', 'таткхалика', 'дружба планет', 'compound friendship'],
   },
   {
     id: 'concept.nakshatra',

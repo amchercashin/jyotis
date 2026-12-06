@@ -1,6 +1,6 @@
 import {
   ALL_GRAHAS,
-  findActiveVimshottariChain,
+  findActiveVimshottariChainFromSummary,
   formatDms,
   type FullChartResult,
 } from '@jyotish/core';
@@ -71,13 +71,11 @@ export function PrintSheet({
   sunsetStr,
 }: PrintSheetProps) {
   const t = UI_TEXT[locale];
-  const activeChain = findActiveVimshottariChain(
+  const activeChain = findActiveVimshottariChainFromSummary(
+    chart.vimshottari,
     chart.jdUt,
-    chart.grahas.Moon.longitude,
     nowJdUt,
-    chart.config.dashaYearLength,
     3,
-    chart.utcOffsetMinutes,
   );
 
   const leftLagnaSign = getChartViewLagnaSign(chart, leftVarga);

@@ -13,8 +13,10 @@ import {
   encodeChartToHash,
   expandVimshottariSubPeriods,
   findActiveVimshottariChain,
+  findActiveVimshottariChainFromSummary,
   formatDms,
   formatJhdSexagesimal,
+  formatMinutesCompact,
   getVargaSignDignity,
   localToUtDateTime,
   parseJhdFile,
@@ -544,5 +546,61 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     const decodedEn = decodeChartFromHash(enHash);
     expect(decodedEn?.n).toBe('Native');
     expect(decodedEn?.loc).toBe('Anonymized');
+  });
+
+  it('Phase 1.2 regressions: topocentric + solar_360_deg, active dasha summary match, IDL UTC+14, formatMinutesCompact', () => {
+    // 1. Topocentric + solar_360_deg (JHora/SJC preset) must NOT throw
+    const topoSolar = calculateFullChart(
+      provider,
+      localToUtDateTime('1986-07-14T14:25:00', 240),
+      { latitude: 55.7558, longitude: 37.6173, elevationMeters: 156 },
+      { ...PRESET_JHORA_SJC, coordinateFrame: 'topocentric' },
+      240,
+    );
+    expect(topoSolar.vimshottari.mahadashas.length).toBe(10);
+
+    // 2. findActiveVimshottariChainFromSummary agrees strictly with chart.vimshottari.mahadashas under solar_360_deg
+    const sampleMaha = topoSolar.vimshottari.mahadashas[2]!;
+    const active = findActiveVimshottariChainFromSummary(
+      topoSolar.vimshottari,
+      topoSolar.jdUt,
+      sampleMaha.startJd + 10,
+      3,
+    );
+    expect(active[0]?.lord).toBe(sampleMaha.lord);
+    expect(active[0]?.startJd).toBe(sampleMaha.startJd);
+    expect(active[0]?.endJd).toBe(sampleMaha.endJd);
+
+    // 3. International Date Line (Kiritimati UTC+14, lon -157.3°W): noon is NOT before sunrise!
+    const kiritimati = { latitude: 1.8721, longitude: -157.4278 };
+    const idlNoon = calculateFullChart(
+      provider,
+      localToUtDateTime('2026-06-15T12:00:00', 840), // Monday noon UTC+14
+      kiritimati,
+      PRESET_CLASSIC_RU,
+      840,
+    );
+    expect(idlNoon.astrologicalDay.calendarWeekday).toBe(1); // Monday
+    expect(idlNoon.astrologicalDay.varaWeekday).toBe(1); // Monday
+    expect(idlNoon.astrologicalDay.isBeforeSunrise).toBe(false);
+    expect(idlNoon.panchanga.isDayBirth).toBe(true);
+
+    const idlPreSunrise = calculateFullChart(
+      provider,
+      localToUtDateTime('2026-06-15T02:00:00', 840), // Monday 02:00 UTC+14 -> before sunrise -> Sunday Vara
+      kiritimati,
+      PRESET_CLASSIC_RU,
+      840,
+    );
+    expect(idlPreSunrise.astrologicalDay.calendarWeekday).toBe(1);
+    expect(idlPreSunrise.astrologicalDay.varaWeekday).toBe(0); // Sunday
+    expect(idlPreSunrise.astrologicalDay.isBeforeSunrise).toBe(true);
+
+    // 4. formatMinutesCompact rounding boundaries never emit "60 мин" or "1 ч 60 мин"
+    expect(formatMinutesCompact(59.8, 'ru')).toBe('1 ч');
+    expect(formatMinutesCompact(59.8, 'en')).toBe('1 h');
+    expect(formatMinutesCompact(119.8, 'ru')).toBe('2 ч');
+    expect(formatMinutesCompact(119.8, 'en')).toBe('2 h');
+    expect(formatMinutesCompact(0.995, 'ru')).toBe('1 мин');
   });
 });

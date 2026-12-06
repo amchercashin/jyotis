@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   expandVimshottariSubPeriods,
-  findActiveVimshottariChain,
+  findActiveVimshottariChainFromSummary,
   type DashaPeriod,
   type VimshottariSummary,
 } from '@jyotish/core';
@@ -122,22 +122,8 @@ export function DashaTree({
   const balMonths = Math.floor((vimshottari.balanceYears - balYears) * 12);
 
   const activeChain = useMemo(
-    () =>
-      findActiveVimshottariChain(
-        birthJdUt,
-        moonLongitude,
-        nowJdUt,
-        vimshottari.yearLength,
-        3,
-        vimshottari.utcOffsetMinutes,
-      ),
-    [
-      birthJdUt,
-      moonLongitude,
-      nowJdUt,
-      vimshottari.yearLength,
-      vimshottari.utcOffsetMinutes,
-    ],
+    () => findActiveVimshottariChainFromSummary(vimshottari, birthJdUt, nowJdUt, 3),
+    [vimshottari, birthJdUt, nowJdUt],
   );
 
   return (

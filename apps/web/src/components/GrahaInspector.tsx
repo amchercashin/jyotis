@@ -331,15 +331,21 @@ export function GrahaInspector({
           : ru
             ? 'Нейтрал (0)'
             : 'Neutral (0)';
+    const formatEnOrdinal = (n: number): string => {
+      if (n === 1) return '1st';
+      if (n === 2) return '2nd';
+      if (n === 3) return '3rd';
+      return `${n}th`;
+    };
     const tempStr = tempIsFriend
       ? ru
         ? `Друг (+1, ${houseDiff}-й дом от планеты)`
-        : `Friend (+1, ${houseDiff}th house from planet)`
+        : `Friend (+1, ${formatEnOrdinal(houseDiff)} house from planet)`
       : ru
         ? `Враг (−1, ${houseDiff}-й дом от планеты)`
-        : `Enemy (−1, ${houseDiff}th house from planet)`;
+        : `Enemy (−1, ${formatEnOrdinal(houseDiff)} house from planet)`;
     return ru
-      ? `Найсаргика (естеств.): ${natStr} + Таткхалика (времен.): ${tempStr} → ${formatPanchadha(relationToDispositor, locale, terminology)}.`
+      ? `Найсаргика (естеств.): ${natStr} + Таткалика (времен.): ${tempStr} → ${formatPanchadha(relationToDispositor, locale, terminology)}.`
       : `Naisargika (natural): ${natStr} + Tatkalika (temporary): ${tempStr} → ${formatPanchadha(relationToDispositor, locale, terminology)}.`;
   })();
 

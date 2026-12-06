@@ -60,5 +60,11 @@ export const NAKSHATRA_ENTRIES: readonly KnowledgeEntry[] = NAKSHATRA_SEEDS.map(
   },
   sources: [{ treatiseId: 'bphs', chapter: 3, verses: '6-9' }],
   relatedIds: ['concept.nakshatra', 'concept.nakshatra_lord', 'concept.pada'],
-  aliases: [n.ru.toLowerCase(), n.en.toLowerCase(), n.iast.toLowerCase(), n.lordRu.toLowerCase()],
+  aliases: [
+    n.ru.toLowerCase(),
+    n.en.toLowerCase(),
+    n.iast.toLowerCase(),
+    n.lordRu.toLowerCase(),
+    n.lordEn.toLowerCase(),
+  ],
 }));

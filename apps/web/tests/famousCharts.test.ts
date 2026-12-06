@@ -16,6 +16,7 @@ import {
   getRoddenTooltip,
   matchesFamousQuery,
 } from '../src/data/famousCharts.ts';
+import { extractSourceSentence } from '../src/components/RoddenBadge.tsx';
 import {
   DEMO_CHARTS,
   isUntouchedDemoChart,
@@ -138,5 +139,15 @@ describe('FAMOUS_CHARTS dataset integrity & astronomical verification', () => {
     expect(enRec.name).toBe('Warren Buffett');
     expect(enRec.isManualOffset).toBe(true);
     expect(enRec.utcOffsetMinutes).toBe(-360);
+  });
+
+  it('RoddenBadge extractSourceSentence never truncates mid-abbreviation across all 72 RU/EN famous chart notes', () => {
+    for (const entry of FAMOUS_CHARTS) {
+      for (const notes of [entry.notesRu, entry.notesEn]) {
+        const s = extractSourceSentence(notes);
+        expect(s.length, `${entry.id}: "${s}"`).toBeGreaterThan(15);
+        expect(s, `${entry.id}: "${s}"`).not.toMatch(/(?:^|\s)(?:[A-ZА-ЯЁ]|г|д-ра|Dr|Mr|Ms|St|Prof)\.$/u);
+      }
+    }
   });
 });
