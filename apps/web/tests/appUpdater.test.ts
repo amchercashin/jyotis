@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   AUTO_RELOAD_COOLDOWN_MS,
   AppUpdaterController,
+  DOWNLOADING_WATCHDOG_MS,
   RELOAD_INSTALL_WINDOW_MS,
+  SW_UPDATE_TIMEOUT_MS,
   isAppShellCacheName,
   isRemoteBuildNewer,
   parseRemoteVersionPayload,
@@ -363,5 +365,126 @@ describe('AppUpdaterController browser behaviors', () => {
     expect(unregister).not.toHaveBeenCalled();
     expect(deleteCache).not.toHaveBeenCalled();
     expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('triggers background update check on macOS Safari window.focus and persisted pageshow', async () => {
+    const winListeners: Record<string, ((e: unknown) => void)[]> = {};
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({ buildId: 'dev', gitSha: 'dev', builtAt: '2026-12-07T00:00:00.000Z' }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        ),
+    );
+
+    vi.stubGlobal('window', {
+      location: {
+        origin: 'https://amchercashin.github.io',
+        href: 'https://amchercashin.github.io/jyotis/',
+        reload: vi.fn(),
+      },
+      addEventListener: (type: string, cb: (e: unknown) => void) => {
+        const list = winListeners[type] ?? [];
+        list.push(cb);
+        winListeners[type] = list;
+      },
+      setTimeout,
+      clearTimeout,
+      setInterval: vi.fn(),
+    });
+    vi.stubGlobal('document', {
+      visibilityState: 'visible',
+      addEventListener: vi.fn(),
+    });
+    vi.stubGlobal('navigator', { onLine: true });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const ctrl = new AppUpdaterController();
+    ctrl.init();
+
+    // Clicking back into a visible macOS Safari window fires `focus` (not visibilitychange)
+    for (const cb of winListeners.focus ?? []) cb({});
+    await new Promise((r) => setTimeout(r, 0));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // Safari BFCache restore fires `pageshow` with persisted: true (always checks immediately)
+    for (const cb of winListeners.pageshow ?? []) cb({ persisted: true });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('never hangs in checking/downloading when Safari reg.update() stalls or installing worker drops statechange', async () => {
+    vi.useFakeTimers();
+    try {
+      const installingWorker = {
+        state: 'installing',
+        addEventListener: vi.fn(),
+      };
+      const fakeReg = {
+        scope: 'https://amchercashin.github.io/',
+        installing: installingWorker as unknown as ServiceWorker,
+        waiting: null as ServiceWorker | null,
+        update: vi.fn(() => new Promise<void>(() => {})), // intentionally hangs forever like sluggish Safari SW
+        addEventListener: vi.fn(),
+      };
+
+      vi.stubGlobal('window', {
+        location: {
+          origin: 'https://amchercashin.github.io',
+          href: 'https://amchercashin.github.io/',
+          reload: vi.fn(),
+        },
+        addEventListener: vi.fn(),
+        setTimeout: globalThis.setTimeout,
+        clearTimeout: globalThis.clearTimeout,
+        setInterval: vi.fn(),
+      });
+      vi.stubGlobal('document', {
+        visibilityState: 'visible',
+        addEventListener: vi.fn(),
+      });
+      vi.stubGlobal('navigator', {
+        onLine: true,
+        serviceWorker: {
+          controller: {} as ServiceWorker,
+          addEventListener: vi.fn(),
+          getRegistration: vi.fn(async () => fakeReg),
+        },
+      });
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(
+          async () =>
+            new Response(
+              JSON.stringify({
+                buildId: 'new-build-123',
+                gitSha: 'abc1234',
+                builtAt: '2026-12-07T14:00:00.000Z',
+              }),
+              { status: 200, headers: { 'Content-Type': 'application/json' } },
+            ),
+        ),
+      );
+
+      const ctrl = new AppUpdaterController();
+      // Attach the registration directly via private slot check through manual checkForUpdates
+      (ctrl as unknown as { registration: unknown }).registration = fakeReg;
+
+      const checkPromise = ctrl.checkForUpdates({ manual: true });
+      // Advance past SW_UPDATE_TIMEOUT_MS -> checkForUpdates MUST resolve despite hung reg.update()
+      await vi.advanceTimersByTimeAsync(SW_UPDATE_TIMEOUT_MS + 50);
+      const snapWhileDownloading = await checkPromise;
+      expect(snapWhileDownloading.status).toBe('downloading');
+      expect(snapWhileDownloading.remoteVersion?.gitSha).toBe('abc1234');
+
+      // Now simulate Safari stalling / dropping statechange for > DOWNLOADING_WATCHDOG_MS:
+      // watchdog must promote cleanly to clickable Update button instead of spinning forever!
+      await vi.advanceTimersByTimeAsync(DOWNLOADING_WATCHDOG_MS + 50);
+      const snapAfterWatchdog = ctrl.getSnapshot();
+      expect(snapAfterWatchdog.status).toBe('ready');
+      expect(snapAfterWatchdog.updateAvailable).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

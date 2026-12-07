@@ -49,9 +49,12 @@ export interface AutoActivateDecisionInput {
 export const AUTO_RELOAD_COOLDOWN_MS = 30_000;
 export const ALREADY_WAITING_BOOT_WINDOW_MS = 15_000;
 export const RELOAD_INSTALL_WINDOW_MS = 10_000;
-const VISIBILITY_CHECK_THROTTLE_MS = 3 * 60 * 1000;
+export const SW_UPDATE_TIMEOUT_MS = 4_500;
+export const DOWNLOADING_WATCHDOG_MS = 10_000;
+const SW_CLEANUP_TIMEOUT_MS = 4_000;
+const VISIBILITY_CHECK_THROTTLE_MS = 45 * 1000;
 const ONLINE_CHECK_THROTTLE_MS = 10 * 1000;
-const PERIODIC_CHECK_INTERVAL_MS = 30 * 60 * 1000;
+const PERIODIC_CHECK_INTERVAL_MS = 10 * 60 * 1000;
 const AUTO_RELOAD_STORAGE_KEY = 'jyotish_sw_auto_reload_at';
 const CROSS_TAB_UPDATE_KEY = 'jyotish_app_update_signal';
 const VERSION_FETCH_TIMEOUT_MS = 8_000;
@@ -212,6 +215,25 @@ function delay(ms: number): Promise<void> {
   });
 }
 
+/**
+ * Races an operation against a timer so sluggish Safari ServiceWorker API calls
+ * (`reg.update()`, `reg.unregister()`, `caches.delete()`, `fetch`) can never wedge the UI.
+ */
+async function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  let timerId: number | null = null;
+  const timeoutPromise = new Promise<T>((resolve) => {
+    timerId = window.setTimeout(() => {
+      timerId = null;
+      resolve(fallback);
+    }, ms);
+  });
+  try {
+    return await Promise.race([promise.catch(() => fallback), timeoutPromise]);
+  } finally {
+    if (timerId !== null) window.clearTimeout(timerId);
+  }
+}
+
 type SnapshotListener = (snapshot: AppUpdateSnapshot) => void;
 
 /**
@@ -252,6 +274,37 @@ export class AppUpdaterController {
   private reloading = false;
   private lastCheckAtMs = 0;
   private checkInFlight: Promise<AppUpdateSnapshot> | null = null;
+  private downloadingWatchdogId: number | null = null;
+
+  private clearDownloadingWatchdog(): void {
+    if (this.downloadingWatchdogId !== null) {
+      window.clearTimeout(this.downloadingWatchdogId);
+      this.downloadingWatchdogId = null;
+    }
+  }
+
+  private armDownloadingWatchdog(): void {
+    this.clearDownloadingWatchdog();
+    if (typeof window === 'undefined') return;
+    this.downloadingWatchdogId = window.setTimeout(() => {
+      this.downloadingWatchdogId = null;
+      if (this.reloading || this.snapshot.status !== 'downloading') return;
+      // Re-inspect reg.waiting in case Safari dropped the installing -> installed statechange event
+      const waiting = this.registration?.waiting;
+      if (waiting && 'serviceWorker' in navigator && navigator.serviceWorker.controller) {
+        this.handleWaitingWorker(waiting, 'installed_after_boot');
+        return;
+      }
+      // If a newer build was already confirmed (or Safari stalled SW precaching), surface the
+      // clickable Update button instead of leaving the user stuck on an infinite spinner.
+      this.emit({
+        status: 'ready',
+        updateAvailable: true,
+        hasWaitingWorker: false,
+        error: undefined,
+      });
+    }, DOWNLOADING_WATCHDOG_MS);
+  }
 
   getSnapshot(): AppUpdateSnapshot {
     return this.snapshot;
@@ -351,10 +404,20 @@ export class AppUpdaterController {
       }
     }
 
-    document.addEventListener('visibilitychange', () => {
+    const triggerForegroundCheck = () => {
       if (document.visibilityState !== 'visible') return;
       if (Date.now() - this.lastCheckAtMs < VISIBILITY_CHECK_THROTTLE_MS) return;
       void this.checkForUpdates({ manual: false });
+    };
+
+    document.addEventListener('visibilitychange', triggerForegroundCheck);
+    // On macOS Safari, clicking back into a visible window fires `focus` without `visibilitychange`
+    window.addEventListener('focus', triggerForegroundCheck);
+    // Safari BFCache restores trigger `pageshow` with `persisted === true`
+    window.addEventListener('pageshow', (event) => {
+      if ((event as PageTransitionEvent).persisted) {
+        void this.checkForUpdates({ manual: false });
+      }
     });
 
     window.addEventListener('online', () => {
@@ -392,7 +455,13 @@ export class AppUpdaterController {
       const scopeUrl = resolveScopeUrl();
       const existing = await getScopedRegistration(scopeUrl);
       if (!existing) {
-        // Cold first visit (no SW yet): keep boot lean and let registerDeferred() register later.
+        // Cold first visit (no SW yet): keep boot lean and let registerDeferred() register later,
+        // but still schedule a quiet version.json check for SW-less/Private Safari tabs.
+        window.setTimeout(() => {
+          if (!this.reloading && this.lastCheckAtMs === 0) {
+            void this.checkForUpdates({ manual: false });
+          }
+        }, 3500);
         return;
       }
 
@@ -474,16 +543,39 @@ export class AppUpdaterController {
 
     if (navigator.serviceWorker.controller && worker.state === 'installing') {
       this.emit({ status: 'downloading', error: undefined });
+      this.armDownloadingWatchdog();
     }
 
     const inspectState = () => {
       if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+        this.clearDownloadingWatchdog();
         this.handleWaitingWorker(worker, 'installed_after_boot');
+      } else if (
+        (worker.state === 'activating' || worker.state === 'activated') &&
+        this.snapshot.status === 'downloading'
+      ) {
+        this.clearDownloadingWatchdog();
+        this.emit({
+          status: 'ready',
+          updateAvailable: true,
+          hasWaitingWorker: false,
+          error: undefined,
+        });
       } else if (
         worker.state === 'redundant' &&
         this.snapshot.status === 'downloading'
       ) {
-        this.emit({ status: 'idle' });
+        this.clearDownloadingWatchdog();
+        if (isRemoteBuildNewer(APP_BUILD_INFO.buildId, this.snapshot.remoteVersion)) {
+          this.emit({
+            status: 'ready',
+            updateAvailable: true,
+            hasWaitingWorker: false,
+            error: undefined,
+          });
+        } else {
+          this.emit({ status: 'idle' });
+        }
       }
     };
 
@@ -496,6 +588,7 @@ export class AppUpdaterController {
     worker: ServiceWorker,
     source: 'already_waiting_on_boot' | 'installed_after_boot',
   ): void {
+    this.clearDownloadingWatchdog();
     this.emit({
       status: 'ready',
       updateAvailable: true,
@@ -587,7 +680,9 @@ export class AppUpdaterController {
 
         const [remoteVersion] = await Promise.all([
           this.fetchRemoteVersion(),
-          this.registration ? this.registration.update().catch(() => undefined) : Promise.resolve(),
+          this.registration
+            ? withTimeout(this.registration.update(), SW_UPDATE_TIMEOUT_MS, undefined)
+            : Promise.resolve(undefined),
         ]);
 
         const reg = this.registration;
@@ -604,6 +699,7 @@ export class AppUpdaterController {
 
         if (isInstalling && reg?.installing) {
           this.attachInstallingWorker(reg.installing);
+          this.armDownloadingWatchdog();
           return this.emit({
             status: 'downloading',
             remoteVersion: remoteVersion ?? this.snapshot.remoteVersion,
@@ -614,10 +710,10 @@ export class AppUpdaterController {
         const remoteNewer = isRemoteBuildNewer(APP_BUILD_INFO.buildId, remoteVersion);
         if (remoteNewer) {
           // Server definitely has a newer build (version.json), even if Safari didn't pick up
-          // sw.js on the first pass. Give reg.update() one quick retry before surfacing fallback.
+          // sw.js on the first pass. Give reg.update() one quick bounded retry before surfacing fallback.
           if (reg) {
-            await delay(1000);
-            await reg.update().catch(() => undefined);
+            await delay(800);
+            await withTimeout(reg.update(), SW_UPDATE_TIMEOUT_MS, undefined);
             if (reg.waiting && navigator.serviceWorker.controller) {
               this.handleWaitingWorker(reg.waiting, 'installed_after_boot');
               return this.emit({
@@ -627,6 +723,7 @@ export class AppUpdaterController {
             }
             if (reg.installing && navigator.serviceWorker.controller) {
               this.attachInstallingWorker(reg.installing);
+              this.armDownloadingWatchdog();
               return this.emit({
                 status: 'downloading',
                 remoteVersion,
@@ -635,6 +732,7 @@ export class AppUpdaterController {
             }
           }
 
+          this.clearDownloadingWatchdog();
           return this.emit({
             status: 'ready',
             updateAvailable: true,
@@ -732,7 +830,7 @@ export class AppUpdaterController {
     this.emit({ status: 'applying', error: undefined });
 
     if (reg) {
-      await reg.update().catch(() => undefined);
+      await withTimeout(reg.update(), SW_UPDATE_TIMEOUT_MS, undefined);
       if (reg.waiting) {
         await this.activateWaitingWorker(reg.waiting);
         return;
@@ -772,22 +870,30 @@ export class AppUpdaterController {
       if ('serviceWorker' in navigator) {
         const reg = this.registration ?? (await getScopedRegistration(scopeUrl));
         if (reg && reg.scope === scopeUrl) {
-          await reg.unregister().catch(() => false);
+          await withTimeout(reg.unregister(), SW_CLEANUP_TIMEOUT_MS, false);
         }
       }
 
       if (typeof caches !== 'undefined') {
-        const keys = await caches.keys().catch(() => [] as string[]);
-        await Promise.all(
-          keys
-            .filter((name) => isAppShellCacheName(name, scopeUrl))
-            .map((name) => caches.delete(name).catch(() => false)),
+        const keys = await withTimeout(caches.keys(), SW_CLEANUP_TIMEOUT_MS, [] as string[]);
+        await withTimeout(
+          Promise.all(
+            keys
+              .filter((name) => isAppShellCacheName(name, scopeUrl))
+              .map((name) => caches.delete(name).catch(() => false)),
+          ),
+          SW_CLEANUP_TIMEOUT_MS,
+          [],
         );
       }
 
       // Prime browser's HTTP cache with fresh index.html before reloading (beats Safari max-age=600)
       if (typeof fetch !== 'undefined' && navigator.onLine !== false) {
-        await fetch(window.location.href, { cache: 'reload' }).catch(() => undefined);
+        await withTimeout(
+          fetch(window.location.href, { cache: 'reload' }),
+          SW_CLEANUP_TIMEOUT_MS,
+          undefined,
+        );
       }
     } catch {
       // fall through to reload

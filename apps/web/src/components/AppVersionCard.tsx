@@ -78,7 +78,10 @@ export function AppVersionCard({
       return ru ? 'Проверка наличия обновлений…' : 'Checking for updates…';
     }
     if (snapshot.status === 'downloading') {
-      return ru ? 'Загрузка новой версии в фоне…' : 'Downloading new version in background…';
+      const remoteSha = snapshot.remoteVersion?.gitSha;
+      return ru
+        ? `Загрузка новой версии${remoteSha ? ` (${remoteSha})` : ''} в фоне…`
+        : `Downloading new version${remoteSha ? ` (${remoteSha})` : ''} in background…`;
     }
     if (hasUpdate) {
       const remoteSha = snapshot.remoteVersion?.gitSha;
