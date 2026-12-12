@@ -240,7 +240,9 @@ export function Positions({
                   </th>
                   {detailed && (
                     <>
-                      <th>{ru ? 'Карака' : 'Karaka'}</th>
+                      <th>
+                        <Term id="concept.chara_karakas">{ru ? 'Карака' : 'Karaka'}</Term>
+                      </th>
                       <th>
                         <Term id="concept.nakshatra_lord">
                           {ru ? 'Упр. накшатры' : 'Star lord'}
@@ -265,7 +267,9 @@ export function Positions({
                       <th>
                         <Term id="chart.D10">D-10</Term>
                       </th>
-                      <th>{ru ? '°/сутки' : '°/day'}</th>
+                      <th>
+                        <Term id="concept.graha_speed">{ru ? '°/сутки' : '°/day'}</Term>
+                      </th>
                     </>
                   )}
                   <th>

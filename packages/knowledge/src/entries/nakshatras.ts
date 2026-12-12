@@ -58,7 +58,11 @@ export const NAKSHATRA_ENTRIES: readonly KnowledgeEntry[] = NAKSHATRA_SEEDS.map(
     ru: `Накшатра №${n.index + 1} · управитель: ${n.lordRu} · божество: ${n.deityRu} · символ: ${n.symbolRu}. Ключевые темы: ${n.themeRu}.`,
     en: `Nakshatra #${n.index + 1} · ruler: ${n.lordEn} · deity: ${n.deityEn} · symbol: ${n.symbolEn}. Core themes: ${n.themeEn}.`,
   },
-  sources: [{ treatiseId: 'bphs', chapter: 3, verses: '6-9' }],
+  sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 46, verses: '12-13', contextOnly: true }],
+  details: {
+    ru: 'В БПХШ приведён порядок управителей для Вимшоттари. Символ и темы здесь даны по традиции толкования, в этих стихах их нет.',
+    en: 'The BPHS passage gives the Vimshottari ruler sequence. The symbol and themes here are traditional interpretations beyond this passage.',
+  },
   relatedIds: ['concept.nakshatra', 'concept.nakshatra_lord', 'concept.pada'],
   aliases: [
     n.ru.toLowerCase(),

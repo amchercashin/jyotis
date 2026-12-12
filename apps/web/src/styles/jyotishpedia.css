@@ -453,18 +453,6 @@
   font-size: 10px;
 }
 
-.pedia-sidebar-foot {
-  padding: 8px;
-  border-top: 1px solid var(--border);
-  background: var(--bg);
-}
-
-.pedia-import-btn {
-  width: 100%;
-  font-size: 12px;
-  padding: 6px 8px;
-}
-
 /* Main Reading Stage */
 .pedia-stage {
   flex: 1;
@@ -1253,4 +1241,73 @@
   .pedia-stage {
     padding: 10px 14px 20px;
   }
+}
+
+.pedia-tree-toggle {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pedia-chapter-tree {
+  max-height: min(47dvh, 460px);
+  overflow: auto;
+  scroll-padding-top: 40px;
+}
+.pedia-chapter-tree-item {
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+.pedia-chapter-search {
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  width: 100%;
+  font-size: 13px;
+  background: var(--surface);
+}
+.pedia-edition-note,
+.pedia-reading-kind {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 12px;
+}
+.pedia-reading-kind {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.pedia-chapter-kicker a,
+.pedia-external,
+.pedia-chapter-attribution a,
+.pedia-summary-count {
+  color: var(--accent);
+}
+.pedia-chapter-kicker a,
+.pedia-external,
+.pedia-chapter-attribution a {
+  text-underline-offset: 3px;
+}
+.pedia-iast,
+.pedia-devanagari,
+.pedia-translation-col,
+.pedia-chapter-attribution {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  .pedia-chapter-search { font-size: 16px; }
+  .pedia-chapter-nav { flex-wrap: wrap; gap: 4px; }
+  .pedia-chapter-nav .btn { font-size: 12px; padding: 6px; }
+  .pedia-chapter-tree-item { min-height: 38px; }
+}
+
+@media (max-width: 420px) {
+  .pedia-brand-crumbs { display: none; }
 }

@@ -31,7 +31,7 @@ interface StoredLocalChapterRecord {
 
 let manifestCache: CorpusManifest | null = null;
 let manifestPromise: Promise<CorpusManifest> | null = null;
-const corpusChapterCache = new Map<string, TreatiseChapterDoc | null>();
+const corpusChapterCache = new Map<string, TreatiseChapterDoc>();
 
 function chapterKey(treatiseId: TreatiseId, chapter: string): string {
   return `${treatiseId}:${normalizeChapterKey(chapter)}`;
@@ -72,7 +72,7 @@ export async function loadCorpusManifest(): Promise<CorpusManifest> {
     manifestPromise = fetch(url)
       .then(async (res) => {
         if (!res.ok) {
-          return { schemaVersion: 1 as const, updatedAt: '', treatises: {} };
+          throw new Error('Corpus manifest unavailable');
         }
         const json: unknown = await res.json();
         const validated = validateCorpusManifest(json);
@@ -228,16 +228,17 @@ export async function loadTreatiseChapter(
     (c) => normalizeChapterKey(c.chapter) === normChapter,
   );
   if (!chapterMeta) {
-    corpusChapterCache.set(key, null);
     return null;
   }
 
   try {
-    const url = `${getBaseUrl()}texts/${chapterMeta.assetPath.replace(/^\/+/, '')}`;
+    if (!/^[a-z0-9_-]+\/[a-z0-9_.-]+\.json$/i.test(chapterMeta.assetPath)) return null;
+    const url = `${getBaseUrl()}texts/${chapterMeta.assetPath}`;
     const res = await fetch(url);
     if (!res.ok) return null;
     const raw: unknown = await res.json();
     const doc = validateChapterDoc(raw);
+    if (doc.chapter !== normChapter || doc.treatiseId !== treatiseId || doc.edition !== trManifest?.edition) return null;
     corpusChapterCache.set(key, doc);
     return { doc, source: 'corpus' };
   } catch {

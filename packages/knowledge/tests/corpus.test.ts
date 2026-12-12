@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  ALL_KNOWLEDGE_ENTRIES,
+  getEntriesForPassage,
+  parseVerseRanges,
+  sourceRefToPediaRoute,
   doesPassageMatchVerseRef,
   validateChapterDoc,
   validateCorpusManifest,
@@ -22,12 +26,16 @@ describe('Sanskrit reading edition', () => {
       expect(doc.chapter).toBe(String(i + 1));
       expect(doc.title).toEqual(meta.title);
       expect(doc.edition).toBe(manifest.treatises.bphs?.edition);
-      expect(doc.attribution?.sanskritSource).toMatch(/^https:\/\/sa\.wikisource\.org\/w\/index\.php\?oldid=\d+$/);
+      expect(doc.attribution?.sanskritSource).toMatch(
+        /^https:\/\/sa\.wikisource\.org\/w\/index\.php\?oldid=\d+$/,
+      );
       expect(doc.passages).toHaveLength(meta.verseCount);
       expect(new Set(doc.passages.map((v) => v.id)).size).toBe(meta.verseCount);
       expect(doc.passages.every((v) => v.iast && v.devanagari && v.verseStart)).toBe(true);
       expect(doc.passages.every((v) => !v.translations)).toBe(true);
-      expect(doc.passages.filter((v) => v.synopses?.en && v.synopses.ru)).toHaveLength(meta.synopsisCount ?? 0);
+      expect(doc.passages.filter((v) => v.synopses?.en && v.synopses.ru)).toHaveLength(
+        meta.synopsisCount ?? 0,
+      );
     }
     expect(documents.flatMap((doc) => doc.passages)).toHaveLength(3904);
   });
@@ -40,5 +48,29 @@ describe('Sanskrit reading edition', () => {
     for (const id of ['v12', 'v12b']) {
       expect(verses.filter((v) => doesPassageMatchVerseRef(v, id)).map((v) => v.id)).toEqual([id]);
     }
+  });
+});
+
+describe('verified citations', () => {
+  it('matches the edition, verse ranges and reverse links, without promoting background reading to evidence', () => {
+    for (const entry of ALL_KNOWLEDGE_ENTRIES) {
+      for (const source of entry.sources) {
+        if (source.treatiseId !== 'bphs') continue;
+        if (!source.edition) {
+          expect(sourceRefToPediaRoute(source, entry.id).view).toBe('treatise');
+          continue;
+        }
+        const doc = documents.find((item) => item.chapter === String(source.chapter))!;
+        for (const { start, end } of parseVerseRanges(source.verses)) {
+          for (let n = start; n <= end; n++) {
+            const verse = doc.passages.find((v) => v.number === String(n));
+            expect(verse?.synopses?.ru, `${entry.id} ${doc.chapter}.${n}`).toBeTruthy();
+            const links = getEntriesForPassage([entry], 'bphs', doc.chapter, verse!);
+            expect(links).toHaveLength(source.contextOnly ? 0 : 1);
+          }
+        }
+      }
+    }
+    expect(ALL_KNOWLEDGE_ENTRIES.find((e) => e.id === 'chart.D9')?.sources[0]?.verses).toBe('12');
   });
 });

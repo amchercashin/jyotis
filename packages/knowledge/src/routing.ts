@@ -106,6 +106,9 @@ export function sourceRefToPediaRoute(
   ref: SourceRef,
   highlightTermId?: string,
 ): PediaRoute {
+  if (ref.treatiseId === 'bphs' && !ref.edition) {
+    return { view: 'treatise', treatiseId: ref.treatiseId };
+  }
   if (ref.chapter !== undefined && String(ref.chapter).trim().length > 0) {
     return {
       view: 'chapter',

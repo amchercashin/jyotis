@@ -279,7 +279,7 @@ export function Term({
                   key={`${src.treatiseId}-${idx}`}
                   type="button"
                   className="term-source-btn"
-                  title={`${knowledge.TREATISES[src.treatiseId].fullName[locale]} · ${knowledge.TREATISES[src.treatiseId].edition}`}
+                  title={`${knowledge.TREATISES[src.treatiseId].fullName[locale]} · ${src.edition ? 'Saṃskṛta Wikisource' : knowledge.TREATISES[src.treatiseId].edition}`}
                   onClick={() => {
                     setOpen(false);
                     openPedia(knowledge.sourceRefToPediaRoute(src, entry.id));

@@ -34,6 +34,10 @@ export interface TreatiseMeta {
 }
 
 export interface SourceRef {
+  /** Only set after checking the actual passage in this text edition. */
+  readonly edition?: 'sa-wikisource';
+  /** A related rule such as the dasha order, not evidence for the whole entry. */
+  readonly contextOnly?: boolean;
   readonly treatiseId: TreatiseId;
   readonly chapter?: number | string;
   readonly verses?: string;

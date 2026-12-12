@@ -198,7 +198,11 @@ export default defineConfig(({ command }) => {
           // Heavy DE441 .se1 (2.03 MB) is owned exclusively by ephemeris.worker.ts in Cache Storage
           // ('jyotish-ephe-dataset') with streaming progress & pruning (no Workbox race!),
           // and version-hashed cities.json.gz (1.1 MB) uses CacheFirst runtime caching.
-          globPatterns: ['**/*.{js,css,html,wasm}', 'apple-touch-icon.png', 'geo/tz-transitions.json.gz'],
+          // Keep the index and chapters directly referenced by the workbench available offline.
+          globPatterns: [
+            '**/*.{js,css,html,wasm}', 'apple-touch-icon.png', 'geo/tz-transitions.json.gz',
+            'texts/manifest.json', 'texts/bphs/ch-{3,6,7,8,11,26,32,34,36,37,46,51,74,75}.json',
+          ],
           globIgnores: ['**/version.json'],
           navigateFallbackDenylist: [/\/version\.json$/],
           runtimeCaching: [
@@ -218,7 +222,7 @@ export default defineConfig(({ command }) => {
               urlPattern: /\/texts\/.*\.json(\?.*)?$/,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'jyotish-texts-corpus',
+                cacheName: 'jyotish-texts-v2',
                 expiration: { maxEntries: 250, maxAgeSeconds: 60 * 60 * 24 * 90 },
               },
             },

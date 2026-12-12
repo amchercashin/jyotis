@@ -57,10 +57,10 @@ function getPassageDisplayTranslation(
   passage: TextPassage,
   locale: Locale,
 ): { text: string; fallbackLocale?: 'ru' | 'en' } | null {
-  const primary = passage.translations?.[locale];
+  const primary = passage.translations?.[locale] ?? passage.synopses?.[locale];
   if (primary) return { text: primary };
   const alt: 'ru' | 'en' = locale === 'ru' ? 'en' : 'ru';
-  const secondary = passage.translations?.[alt];
+  const secondary = passage.translations?.[alt] ?? passage.synopses?.[alt];
   if (secondary) return { text: secondary, fallbackLocale: alt };
   return null;
 }
@@ -95,7 +95,25 @@ export function ChapterReader({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const firstMatchRef = useRef<HTMLElement | null>(null);
 
+  const wikilink =
+    docSource === 'corpus' &&
+    /^https:\/\/sa\.wikisource\.org\/w\/index\.php\?oldid=\d+$/.test(
+      doc?.attribution?.sanskritSource ?? '',
+    )
+      ? doc?.attribution?.sanskritSource
+      : undefined;
+  const synopsisCount = doc?.passages.filter((p) => p.synopses?.[locale]).length ?? 0;
   const highlightTerm = highlightTermId ? getKnowledgeEntry(highlightTermId) : undefined;
+  // Old shared links can contain the same chapter/verse numbers in a different edition.
+  const staleCitation = Boolean(
+    wikilink &&
+      highlightTerm &&
+      verseRef &&
+      !highlightTerm.sources.some(
+        (s) =>
+          s.edition === 'sa-wikisource' && String(s.chapter) === chapter && s.verses === verseRef,
+      ),
+  );
   const chapterEntries = useMemo(
     () => getEntriesForChapter(ALL_KNOWLEDGE_ENTRIES, treatiseId, chapter),
     [treatiseId, chapter],
@@ -104,30 +122,45 @@ export function ChapterReader({
   const passageMatches = useMemo(() => {
     if (!doc) return new Set<string>();
     const ids = new Set<string>();
-    if (!verseRef) return ids;
+    if (!verseRef || staleCitation) return ids;
     for (const p of doc.passages) {
       if (doesPassageMatchVerseRef(p, verseRef)) {
         ids.add(p.id);
       }
     }
     return ids;
-  }, [doc, verseRef]);
+  }, [doc, verseRef, staleCitation]);
 
   const passageBacklinks = useMemo(() => {
     const map = new Map<string, ReturnType<typeof getEntriesForPassage>>();
     if (!doc) return map;
+    // A locally imported edition can use different numbers. Respect its explicit links only.
     for (const p of doc.passages) {
-      map.set(p.id, getEntriesForPassage(ALL_KNOWLEDGE_ENTRIES, treatiseId, chapter, p));
+      const matches =
+        docSource === 'local' && treatiseId === 'bphs'
+          ? ALL_KNOWLEDGE_ENTRIES.filter((entry) => p.termIds?.includes(entry.id))
+          : getEntriesForPassage(
+              p.termIds?.length ? ALL_KNOWLEDGE_ENTRIES : chapterEntries,
+              treatiseId,
+              chapter,
+              p,
+            );
+      map.set(p.id, matches);
     }
     return map;
-  }, [doc, treatiseId, chapter]);
+  }, [doc, docSource, chapterEntries, treatiseId, chapter]);
 
   const hasSanskritLayer = useMemo(
     () => Boolean(doc?.passages.some((p) => Boolean(p.devanagari || p.iast))),
     [doc],
   );
   const hasTranslationLayer = useMemo(
-    () => Boolean(doc?.passages.some((p) => Boolean(p.translations?.ru || p.translations?.en))),
+    () =>
+      Boolean(
+        doc?.passages.some((p) =>
+          Boolean(p.translations?.ru || p.translations?.en || p.synopses?.ru || p.synopses?.en),
+        ),
+      ),
     [doc],
   );
 
@@ -157,7 +190,7 @@ export function ChapterReader({
           // Preserve chapter title & controls when target verse is already visible near the top
           if (alreadyVisible && scroller.scrollTop < 24) return;
         }
-        node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        node.scrollIntoView({ behavior: 'instant', block: 'center' });
       });
       return () => window.cancelAnimationFrame(raf);
     }
@@ -174,11 +207,18 @@ export function ChapterReader({
   const scrollToTargetVerse = () => {
     const node = firstMatchRef.current;
     if (node && typeof node.scrollIntoView === 'function') {
-      node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      node.scrollIntoView({ behavior: 'instant', block: 'center' });
     }
   };
 
-  firstMatchRef.current = null;
+  const firstMatchId = passageMatches.values().next().value;
+  const seenNumbers = new Set<string>();
+  const duplicateNumbers = new Set<string>();
+  for (const p of doc?.passages ?? []) {
+    if (!p.number) continue;
+    if (seenNumbers.has(p.number)) duplicateNumbers.add(p.number);
+    seenNumbers.add(p.number);
+  }
 
   return (
     <div
@@ -200,15 +240,26 @@ export function ChapterReader({
 
       <header className="pedia-chapter-head">
         <div className="pedia-chapter-kicker">
-          <button
-            type="button"
-            className="pedia-kicker-link"
-            onClick={onOpenTreatiseOverview}
-          >
+          <button type="button" className="pedia-kicker-link" onClick={onOpenTreatiseOverview}>
             {treatise.fullName[locale]}
           </button>
           <span className="pedia-kicker-sep">·</span>
-          <span>{doc?.edition ?? treatise.edition}</span>
+          {wikilink ? (
+            <>
+              <a href={wikilink} target="_blank" rel="noreferrer">
+                {ru ? 'Викитека · оригинал и история' : 'Wikisource · original and history'}
+              </a>
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                CC BY-SA 4.0
+              </a>
+            </>
+          ) : (
+            <span>{doc?.edition ?? treatise.edition}</span>
+          )}
           {docSource === 'local' && (
             <span className="badge benefic" style={{ marginLeft: 4 }}>
               {ru ? 'Локальный текст' : 'Local file'}
@@ -218,7 +269,7 @@ export function ChapterReader({
 
         <h2 className="pedia-chapter-title">
           {doc
-            ? doc.title[locale]
+            ? `${chapter}. ${doc.title[locale]}`
             : ru
               ? `Глава ${chapter}`
               : `Chapter ${chapter}`}
@@ -253,12 +304,19 @@ export function ChapterReader({
                 </span>
               )}
             </div>
+            {doc && verseRef && passageMatches.size === 0 && (
+              <span>
+                {staleCitation
+                  ? ru
+                    ? 'Ссылка относится к другой нумерации. Откройте термин, чтобы сверить источник.'
+                    : 'The citation uses different numbering. Open the term to check its source.'
+                  : ru
+                    ? 'В этой редакции такого номера нет'
+                    : 'No such number in this edition'}
+              </span>
+            )}
             {doc && verseRef && passageMatches.size > 0 && (
-              <button
-                type="button"
-                className="btn pedia-anchor-jump"
-                onClick={scrollToTargetVerse}
-              >
+              <button type="button" className="btn pedia-anchor-jump" onClick={scrollToTargetVerse}>
                 <ArrowDown size={12} />
                 <span>{ru ? 'К фрагменту' : 'Jump to verse'}</span>
               </button>
@@ -273,68 +331,76 @@ export function ChapterReader({
         </div>
       ) : doc ? (
         <>
-          <div className="pedia-reader-controls" role="toolbar" aria-label={ru ? 'Настройки чтения' : 'Reading display options'}>
-            <div className="chip-group compact-chips">
-              <button
-                type="button"
-                className={`chip ${readingMode === 'parallel' ? 'active' : ''}`}
-                disabled={!hasSanskritLayer || !hasTranslationLayer}
-                title={
-                  !hasSanskritLayer || !hasTranslationLayer
-                    ? ru
-                      ? 'Нужны и санскрит, и перевод'
-                      : 'Requires both Sanskrit and translation layers'
-                    : ru
-                      ? 'Санскрит и перевод рядом'
-                      : 'Sanskrit and translation side by side'
-                }
-                onClick={() => onChangeReadingMode('parallel')}
-              >
-                {ru ? 'Параллельно' : 'Parallel'}
-              </button>
-              <button
-                type="button"
-                className={`chip ${readingMode === 'translation' ? 'active' : ''}`}
-                disabled={!hasTranslationLayer}
-                onClick={() => onChangeReadingMode('translation')}
-              >
-                {ru ? 'Перевод' : 'Translation'}
-              </button>
-              <button
-                type="button"
-                className={`chip ${readingMode === 'sanskrit' ? 'active' : ''}`}
-                disabled={!hasSanskritLayer}
-                onClick={() => onChangeReadingMode('sanskrit')}
-              >
-                {ru ? 'Санскрит' : 'Sanskrit'}
-              </button>
-            </div>
-
-            {effectiveReadingMode !== 'translation' && hasSanskritLayer && (
+          <div
+            className="pedia-reader-controls"
+            role="toolbar"
+            aria-label={ru ? 'Настройки чтения' : 'Reading display options'}
+          >
+            {hasTranslationLayer && hasSanskritLayer && (
               <div className="chip-group compact-chips">
                 <button
                   type="button"
-                  className={`chip ${sanskritScript === 'both' ? 'active' : ''}`}
-                  onClick={() => onChangeSanskritScript('both')}
+                  className={`chip ${effectiveReadingMode === 'parallel' ? 'active' : ''}`}
+                  disabled={!hasSanskritLayer || !hasTranslationLayer}
+                  title={
+                    !hasSanskritLayer || !hasTranslationLayer
+                      ? ru
+                        ? 'В этой главе доступен один слой текста'
+                        : 'Only one text layer is available for this chapter'
+                      : ru
+                        ? 'Оригинал и пояснение рядом'
+                        : 'Original and reading aid side by side'
+                  }
+                  onClick={() => onChangeReadingMode('parallel')}
                 >
-                  {ru ? 'Дев. + IAST' : 'Dev + IAST'}
+                  {ru ? 'Параллельно' : 'Parallel'}
                 </button>
                 <button
                   type="button"
-                  className={`chip ${sanskritScript === 'devanagari' ? 'active' : ''}`}
-                  onClick={() => onChangeSanskritScript('devanagari')}
+                  className={`chip ${effectiveReadingMode === 'translation' ? 'active' : ''}`}
+                  disabled={!hasTranslationLayer}
+                  onClick={() => onChangeReadingMode('translation')}
                 >
-                  {ru ? 'Деванагари' : 'Devanagari'}
+                  {synopsisCount ? (ru ? 'Пересказ' : 'Synopsis') : ru ? 'Перевод' : 'Translation'}
                 </button>
                 <button
                   type="button"
-                  className={`chip ${sanskritScript === 'iast' ? 'active' : ''}`}
-                  onClick={() => onChangeSanskritScript('iast')}
+                  className={`chip ${effectiveReadingMode === 'sanskrit' ? 'active' : ''}`}
+                  disabled={!hasSanskritLayer}
+                  onClick={() => onChangeReadingMode('sanskrit')}
                 >
-                  IAST
+                  {ru ? 'Санскрит' : 'Sanskrit'}
                 </button>
               </div>
             )}
+
+            {(effectiveReadingMode !== 'translation' ||
+              doc.passages.some((p) => !getPassageDisplayTranslation(p, locale))) &&
+              hasSanskritLayer && (
+                <div className="chip-group compact-chips">
+                  <button
+                    type="button"
+                    className={`chip ${sanskritScript === 'both' ? 'active' : ''}`}
+                    onClick={() => onChangeSanskritScript('both')}
+                  >
+                    {ru ? 'Дев. + IAST' : 'Dev + IAST'}
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${sanskritScript === 'devanagari' ? 'active' : ''}`}
+                    onClick={() => onChangeSanskritScript('devanagari')}
+                  >
+                    {ru ? 'Деванагари' : 'Devanagari'}
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip ${sanskritScript === 'iast' ? 'active' : ''}`}
+                    onClick={() => onChangeSanskritScript('iast')}
+                  >
+                    IAST
+                  </button>
+                </div>
+              )}
 
             <div className="pedia-reader-controls-right">
               <div
@@ -373,7 +439,11 @@ export function ChapterReader({
                   type="button"
                   className="btn pedia-subtle-btn"
                   onClick={onDeleteLocalChapter}
-                  title={ru ? 'Удалить локальный файл главы из этого браузера' : 'Remove local chapter file from this browser'}
+                  title={
+                    ru
+                      ? 'Удалить локальный файл главы из этого браузера'
+                      : 'Remove local chapter file from this browser'
+                  }
                 >
                   <Trash2 size={13} />
                   <span>{ru ? 'Удалить лок.' : 'Remove local'}</span>
@@ -382,6 +452,25 @@ export function ChapterReader({
             </div>
           </div>
 
+          {wikilink && (
+            <p className="pedia-edition-note">
+              {ru ? 'Санскрит · IAST автоматически.' : 'Sanskrit · automated IAST.'}{' '}
+              {synopsisCount > 0
+                ? ru
+                  ? `Краткий пересказ для ${synopsisCount} из ${doc.passages.length} строф подготовлен с помощью ИИ. Это ориентир для чтения, без филологической рецензии.`
+                  : `AI-assisted summaries for ${synopsisCount} of ${doc.passages.length} stanzas. Reading aids without scholarly review.`
+                : ru
+                  ? 'Для этой главы пока нет пересказа.'
+                  : 'No synopsis for this chapter yet.'}
+            </p>
+          )}
+          {docSource === 'local' && treatiseId === 'bphs' && (
+            <p className="pedia-edition-note">
+              {ru
+                ? 'Нумерация в вашем файле может отличаться от Викитеки.'
+                : 'Your file may use different numbering from Wikisource.'}
+            </p>
+          )}
           {doc.intro?.[locale] && <p className="pedia-chapter-intro">{doc.intro[locale]}</p>}
 
           <div className="pedia-passages">
@@ -391,14 +480,21 @@ export function ChapterReader({
               const hasActiveMatch = backlinks.some((b) => activeChartKnowledgeIds?.has(b.id));
               const translation = getPassageDisplayTranslation(passage, locale);
               const showSanskrit =
-                effectiveReadingMode !== 'translation' && Boolean(passage.devanagari || passage.iast);
-              const showTranslation = effectiveReadingMode !== 'sanskrit' && Boolean(translation);
+                (effectiveReadingMode !== 'translation' || !translation) &&
+                Boolean(passage.devanagari || passage.iast);
+              const showTranslation =
+                (effectiveReadingMode !== 'sanskrit' || !showSanskrit) && Boolean(translation);
 
-              const attachRef = (el: HTMLElement | null) => {
-                if (isTarget && !firstMatchRef.current && el) {
-                  firstMatchRef.current = el;
-                }
-              };
+              const attachRef =
+                passage.id === firstMatchId
+                  ? (node: HTMLElement | null) => {
+                      firstMatchRef.current = node;
+                    }
+                  : undefined;
+              const anchor =
+                passage.number && !duplicateNumbers.has(passage.number)
+                  ? passage.number
+                  : passage.id;
 
               if (passage.kind === 'heading') {
                 return (
@@ -433,7 +529,7 @@ export function ChapterReader({
                     <button
                       type="button"
                       className="pedia-verse-anchor"
-                      onClick={() => onCopyPassageLink(passage.number ?? passage.id)}
+                      onClick={() => onCopyPassageLink(anchor)}
                       title={
                         ru
                           ? 'Скопировать прямую ссылку на этот фрагмент'
@@ -461,17 +557,25 @@ export function ChapterReader({
                   >
                     {showSanskrit && (
                       <div className="pedia-sanskrit-col" lang="sa">
-                        {(sanskritScript === 'both' || sanskritScript === 'devanagari') &&
-                          passage.devanagari && (
-                            <p className="pedia-devanagari">{passage.devanagari}</p>
+                        {(sanskritScript !== 'iast' || !passage.iast) && passage.devanagari && (
+                          <p className="pedia-devanagari">{passage.devanagari}</p>
+                        )}
+                        {(sanskritScript !== 'devanagari' || !passage.devanagari) &&
+                          passage.iast && (
+                            <p className="pedia-iast" lang="sa-Latn">
+                              {passage.iast}
+                            </p>
                           )}
-                        {(sanskritScript === 'both' || sanskritScript === 'iast') &&
-                          passage.iast && <p className="pedia-iast">{passage.iast}</p>}
                       </div>
                     )}
 
                     {showTranslation && translation && (
                       <div className="pedia-translation-col">
+                        {passage.synopses?.[locale] && !passage.translations?.[locale] && (
+                          <span className="pedia-reading-kind">
+                            {ru ? 'Краткий пересказ · ИИ' : 'AI-assisted synopsis'}
+                          </span>
+                        )}
                         <p className="pedia-translation-text">
                           {translation.fallbackLocale && (
                             <span className="pedia-fallback-lang">
@@ -516,7 +620,7 @@ export function ChapterReader({
 
           {doc.attribution && (
             <footer className="pedia-chapter-attribution">
-              {doc.attribution.sanskritSource && (
+              {doc.attribution.sanskritSource && !wikilink && (
                 <div>
                   <strong>{ru ? 'Санскритский корпус: ' : 'Sanskrit source: '}</strong>
                   {doc.attribution.sanskritSource}
@@ -524,7 +628,11 @@ export function ChapterReader({
               )}
               {doc.attribution.translationNote?.[locale] && (
                 <div>
-                  <strong>{ru ? 'Перевод: ' : 'Translation: '}</strong>
+                  {wikilink && (
+                    <a href={wikilink} target="_blank" rel="noreferrer">
+                      Wikisource · CC BY-SA 4.0.{' '}
+                    </a>
+                  )}
                   {doc.attribution.translationNote[locale]}
                 </div>
               )}
@@ -559,9 +667,7 @@ export function ChapterReader({
                         <strong>{entry.title[locale]}</strong>
                         <div className="pedia-ref-card-badges">
                           {activeInChart && (
-                            <span className="badge benefic">
-                              ✦ {ru ? 'В карте' : 'In chart'}
-                            </span>
+                            <span className="badge benefic">✦ {ru ? 'В карте' : 'In chart'}</span>
                           )}
                           {matchingSrcs.map((src, i) => (
                             <span key={`${entry.id}-${i}`} className="badge">
@@ -589,8 +695,8 @@ export function ChapterReader({
             </div>
             <p>
               {ru
-                ? `Читалка готова к отображению санскрита (Деванагари / IAST) и перевода с прямыми переходами к шлокам и абзацам. Можно подключить локальный файл главы (хранится только в вашем браузере) или позже добавить его в статический корпус texts/${treatiseId}/ch-${chapter}.json.`
-                : `The reader engine is ready for Devanagari/IAST Sanskrit and parallel translation with verse deep-links. You can attach a local chapter JSON file (stored only in this browser) or add it later to the static corpus at texts/${treatiseId}/ch-${chapter}.json.`}
+                ? 'Можно открыть свой файл главы в формате JSON. Он сохранится только в этом браузере.'
+                : 'Open your own chapter as a JSON file. It stays in this browser.'}
             </p>
             <div className="pedia-corpus-actions">
               <button
@@ -601,11 +707,7 @@ export function ChapterReader({
                 <FileUp size={13.5} />
                 <span>{ru ? 'Подключить JSON главы' : 'Attach chapter JSON'}</span>
               </button>
-              <button
-                type="button"
-                className="btn"
-                onClick={onDownloadTemplate}
-              >
+              <button type="button" className="btn" onClick={onDownloadTemplate}>
                 <Download size={13.5} />
                 <span>{ru ? 'Скачать шаблон JSON' : 'Download JSON template'}</span>
               </button>
@@ -619,11 +721,7 @@ export function ChapterReader({
         aria-label={ru ? 'Навигация по главам' : 'Chapter navigation'}
       >
         {prevChapter ? (
-          <button
-            type="button"
-            className="btn"
-            onClick={() => onNavigateChapter(prevChapter)}
-          >
+          <button type="button" className="btn" onClick={() => onNavigateChapter(prevChapter)}>
             <ArrowLeft size={13} />
             <span>{ru ? `Глава ${prevChapter}` : `Chapter ${prevChapter}`}</span>
           </button>
@@ -633,15 +731,11 @@ export function ChapterReader({
 
         <button type="button" className="btn" onClick={onOpenTreatiseOverview}>
           <BookOpen size={13} />
-          <span>{ru ? 'Оглавление трактата' : 'Treatise contents'}</span>
+          <span>{ru ? 'Оглавление' : 'Contents'}</span>
         </button>
 
         {nextChapter ? (
-          <button
-            type="button"
-            className="btn"
-            onClick={() => onNavigateChapter(nextChapter)}
-          >
+          <button type="button" className="btn" onClick={() => onNavigateChapter(nextChapter)}>
             <span>{ru ? `Глава ${nextChapter}` : `Chapter ${nextChapter}`}</span>
             <ArrowRight size={13} />
           </button>

@@ -97,6 +97,7 @@ export function getReferencedChaptersByTreatise(
   for (const entry of entries) {
     for (const src of entry.sources) {
       if (src.treatiseId !== treatiseId || src.chapter === undefined) continue;
+      if (src.treatiseId === 'bphs' && (!src.edition || src.contextOnly)) continue;
       const ch = normalizeChapterKey(src.chapter);
       if (!ch) continue;
       let bucket = map.get(ch);
@@ -133,6 +134,7 @@ export function getEntriesForChapter(
     entry.sources.some(
       (src) =>
         src.treatiseId === treatiseId &&
+        (src.treatiseId !== 'bphs' || (src.edition !== undefined && !src.contextOnly)) &&
         src.chapter !== undefined &&
         normalizeChapterKey(src.chapter) === target,
     ),
@@ -165,6 +167,7 @@ export function getEntriesForPassage(
 
     const citedHere = entry.sources.some((src) => {
       if (src.treatiseId !== treatiseId || src.chapter === undefined) return false;
+      if (src.treatiseId === 'bphs' && (!src.edition || src.contextOnly)) return false;
       if (normalizeChapterKey(src.chapter) !== targetChapter) return false;
       if (src.shlokaId && src.shlokaId === passage.id) return true;
       if (src.verses && doesPassageMatchVerseRef(passage, src.verses)) return true;

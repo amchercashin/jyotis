@@ -91,6 +91,7 @@ interface UnifiedChapterItem {
   readonly hasFullText: boolean;
   readonly textSource?: 'corpus' | 'local';
   readonly verseCount?: number;
+  readonly synopsisCount?: number;
   readonly refEntriesCount: number;
   readonly verseRefs: readonly string[];
   readonly hasActiveChartMatch: boolean;
@@ -183,6 +184,9 @@ export function JyotishpediaWorkspace({
     route.view === 'glossary' ? 'glossary' : 'treatises',
   );
   const [query, setQuery] = useState('');
+  const [chapterQuery, setChapterQuery] = useState('');
+  const [expandedIndex, setExpandedIndex] = useState(false);
+  const treeRef = useRef<HTMLDivElement>(null);
   const [category, setCategory] = useState<KnowledgeCategory | 'all'>(() =>
     route.view === 'glossary' && route.category ? route.category : 'all',
   );
@@ -264,6 +268,8 @@ export function JyotishpediaWorkspace({
       return;
     }
     let cancelled = false;
+    setChapterDoc(null);
+    setChapterDocSource(null);
     setChapterLoading(true);
     void loadTreatiseChapter(activeChapterTreatise, activeChapterKey)
       .then((res) => {
@@ -335,25 +341,13 @@ export function JyotishpediaWorkspace({
     [query, category, locale],
   );
 
-  const selectedTermId =
-    route.view === 'glossary' ? route.termId ?? filteredEntries[0]?.id ?? 'concept.dignity' : null;
-
-  const selectedEntry: KnowledgeEntry | undefined = useMemo(() => {
-    if (route.view !== 'glossary') return undefined;
-    if (route.termId) {
-      const inFiltered = filteredEntries.find((e) => e.id === route.termId);
-      if (inFiltered) return inFiltered;
-      if (query.trim().length === 0) {
-        const exact = getKnowledgeEntry(route.termId);
-        if (exact) return exact;
-      }
-    }
-    return (
-      filteredEntries[0] ??
-      (route.termId ? getKnowledgeEntry(route.termId) : undefined) ??
-      ALL_KNOWLEDGE_ENTRIES[0]
-    );
-  }, [route, filteredEntries, query]);
+  // An explicit link wins over a previous sidebar search, including back/forward navigation.
+  const selectedEntry: KnowledgeEntry | undefined =
+    route.view === 'glossary'
+      ? route.termId
+        ? getKnowledgeEntry(route.termId)
+        : filteredEntries[0]
+      : undefined;
 
   // Build unified chapter index for the selected treatise (manifest + local IndexedDB + referenced glossary citations)
   const buildUnifiedChapters = useCallback(
@@ -383,6 +377,7 @@ export function JyotishpediaWorkspace({
           hasFullText: true,
           textSource: 'corpus',
           verseCount: ch.verseCount,
+          synopsisCount: ch.synopsisCount ?? 0,
           refEntriesCount: existing?.refEntriesCount ?? 0,
           verseRefs: existing?.verseRefs ?? [],
           hasActiveChartMatch: existing?.hasActiveChartMatch ?? false,
@@ -413,6 +408,32 @@ export function JyotishpediaWorkspace({
     [buildUnifiedChapters, activeTreatiseId],
   );
 
+  const chapterFilter = chapterQuery.toLowerCase().trim().replace(/ё/g, 'е');
+  const filteredChapters = activeTreatiseChapters.filter(
+    (ch) =>
+      !chapterFilter ||
+      ch.chapter.startsWith(chapterFilter) ||
+      [ch.title?.ru, ch.title?.en].some((t) =>
+        t?.toLowerCase().replace(/ё/g, 'е').includes(chapterFilter),
+      ),
+  );
+  useEffect(() => {
+    setChapterQuery('');
+    setExpandedIndex(Boolean(activeChapterKey));
+  }, [activeTreatiseId, activeChapterKey]);
+  useEffect(() => {
+    if (sidebarOpen && expandedIndex && activeChapterKey && !chapterFilter) {
+      treeRef.current?.querySelector('.active')?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [
+    activeChapterKey,
+    sidebarOpen,
+    expandedIndex,
+    chapterFilter,
+    activeTreatiseChapters.length,
+    sidebarMode,
+  ]);
+
   const activeTreatiseEntries = useMemo(
     () => getEntriesByTreatise(activeTreatiseId),
     [activeTreatiseId],
@@ -434,7 +455,9 @@ export function JyotishpediaWorkspace({
     try {
       if (file.size > 10 * 1024 * 1024) {
         throw new Error(
-          ru ? 'Файл главы слишком большой (максимум 10 МБ)' : 'Chapter file is too large (max 10 MB)',
+          ru
+            ? 'Файл главы слишком большой (максимум 10 МБ)'
+            : 'Chapter file is too large (max 10 MB)',
         );
       }
       const text = await file.text();
@@ -453,18 +476,14 @@ export function JyotishpediaWorkspace({
       );
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      onToast?.(
-        ru ? `Ошибка импорта JSON главы: ${msg}` : `Chapter JSON import failed: ${msg}`,
-      );
+      onToast?.(ru ? `Ошибка импорта JSON главы: ${msg}` : `Chapter JSON import failed: ${msg}`);
     }
   };
 
   const handleDeleteLocalChapter = async (trId: TreatiseId, ch: string) => {
     await deleteLocalChapter(trId, ch);
     setLocalVersion((v) => v + 1);
-    onToast?.(
-      ru ? `Локальный текст главы ${ch} удалён` : `Removed local text for Chapter ${ch}`,
-    );
+    onToast?.(ru ? `Локальный текст главы ${ch} удалён` : `Removed local text for Chapter ${ch}`);
   };
 
   const handleDownloadChapterTemplate = (trId: TreatiseId, ch: string) => {
@@ -484,6 +503,8 @@ export function JyotishpediaWorkspace({
   };
 
   const openTreatise = (trId: TreatiseId) => {
+    setExpandedIndex(false);
+    setChapterQuery('');
     setActiveTreatiseId(trId);
     if (presentation === 'mobile-screen' || presentation === 'docked') {
       setSidebarOpen(false);
@@ -522,7 +543,9 @@ export function JyotishpediaWorkspace({
     }
     const tr = TREATISES[route.treatiseId].shortName[locale];
     const ch = ru ? `Гл. ${route.chapter}` : `Ch. ${route.chapter}`;
-    return route.verseRef ? `${tr} · ${ch} · ${ru ? 'шл.' : 'v.'} ${route.verseRef}` : `${tr} · ${ch}`;
+    return route.verseRef
+      ? `${tr} · ${ch} · ${ru ? 'шл.' : 'v.'} ${route.verseRef}`
+      : `${tr} · ${ch}`;
   }, [route, selectedEntry, locale, ru]);
 
   const isDocked = presentation === 'docked';
@@ -532,7 +555,11 @@ export function JyotishpediaWorkspace({
   return (
     <section
       className={`pedia-shell presentation-${presentation} ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}
-      aria-label={ru ? 'Джйотишпедия — библиотека терминов и первоисточников' : 'Jyotishpedia — Glossary & Classical Texts'}
+      aria-label={
+        ru
+          ? 'Джйотишпедия — библиотека терминов и первоисточников'
+          : 'Jyotishpedia — Glossary & Classical Texts'
+      }
     >
       <input
         ref={importFileInputRef}
@@ -552,7 +579,9 @@ export function JyotishpediaWorkspace({
           {!isStandalone && onClose && (
             <button
               type="button"
-              className={isDocked ? 'btn pedia-back-to-chart' : 'btn btn-primary pedia-back-to-chart'}
+              className={
+                isDocked ? 'btn pedia-back-to-chart' : 'btn btn-primary pedia-back-to-chart'
+              }
               onClick={onClose}
               title={
                 isDocked
@@ -574,13 +603,13 @@ export function JyotishpediaWorkspace({
           {isStandalone && onOpenFullApp && (
             <button
               type="button"
-              className={isDocked ? 'btn pedia-back-to-chart' : 'btn btn-primary pedia-back-to-chart'}
+              className={
+                isDocked ? 'btn pedia-back-to-chart' : 'btn btn-primary pedia-back-to-chart'
+              }
               onClick={onOpenFullApp}
             >
               <ArrowLeft size={14} />
-              <span className="pedia-btn-label">
-                {ru ? 'Калькулятор карт' : 'Open Charts'}
-              </span>
+              <span className="pedia-btn-label">{ru ? 'Калькулятор карт' : 'Open Charts'}</span>
             </button>
           )}
 
@@ -702,9 +731,7 @@ export function JyotishpediaWorkspace({
               }
             >
               <ExternalLink size={13.5} />
-              <span className="pedia-btn-label">
-                {ru ? 'Окно' : 'Window'}
-              </span>
+              <span className="pedia-btn-label">{ru ? 'Окно' : 'Window'}</span>
             </button>
           )}
 
@@ -797,7 +824,11 @@ export function JyotishpediaWorkspace({
                   />
                 </div>
 
-                <div className="pedia-cats" role="tablist" aria-label={ru ? 'Категории' : 'Categories'}>
+                <div
+                  className="pedia-cats"
+                  role="tablist"
+                  aria-label={ru ? 'Категории' : 'Categories'}
+                >
                   <button
                     type="button"
                     role="tab"
@@ -884,72 +915,81 @@ export function JyotishpediaWorkspace({
                           )}
                         </div>
                         <div className="pedia-item-sub">
-                          {tr.author[locale]} · {tr.edition}
+                          {tr.author[locale]} · {manifest?.treatises[tr.id]?.edition ?? tr.edition}
                         </div>
                       </button>
 
                       {isSelected && activeTreatiseChapters.length > 0 && (
-                        <div className="pedia-chapter-tree">
-                          {activeTreatiseChapters.map((ch) => {
-                            const isCurrentCh =
-                              route.view === 'chapter' &&
-                              route.treatiseId === tr.id &&
-                              route.chapter === ch.chapter;
-                            return (
-                              <button
-                                key={ch.chapter}
-                                type="button"
-                                className={`pedia-chapter-tree-item ${isCurrentCh ? 'active' : ''}`}
-                                onClick={() => openChapter(tr.id, ch.chapter)}
-                              >
-                                <span className="pedia-chapter-num">
-                                  {ru ? `Гл. ${ch.chapter}` : `Ch. ${ch.chapter}`}
-                                </span>
-                                <span className="pedia-chapter-meta">
-                                  {ch.hasFullText ? (
-                                    <span className="pedia-text-ready-tag">
-                                      {ch.textSource === 'local'
-                                        ? ru
-                                          ? 'Лок.'
-                                          : 'Local'
-                                        : ru
-                                          ? 'Текст'
-                                          : 'Text'}
-                                    </span>
-                                  ) : (
+                        <>
+                          <button
+                            type="button"
+                            className="pedia-tree-toggle"
+                            aria-expanded={expandedIndex}
+                            onClick={() => setExpandedIndex(!expandedIndex)}
+                          >
+                            {expandedIndex ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
+                            {expandedIndex
+                              ? ru
+                                ? 'Скрыть главы'
+                                : 'Hide chapters'
+                              : ru
+                                ? 'Найти главу'
+                                : 'Find a chapter'}
+                          </button>
+                          {expandedIndex && (
+                            <div ref={treeRef} className="pedia-chapter-tree">
+                              {activeTreatiseChapters.length > 8 && (
+                                <input
+                                  className="input pedia-chapter-search"
+                                  type="search"
+                                  value={chapterQuery}
+                                  onChange={(e) => setChapterQuery(e.target.value)}
+                                  aria-label={ru ? 'Поиск главы' : 'Find a chapter'}
+                                  placeholder={
+                                    ru ? 'Номер или название главы' : 'Chapter number or title'
+                                  }
+                                />
+                              )}
+                              {filteredChapters.length === 0 && (
+                                <p className="pedia-edition-note">
+                                  {ru ? 'Главы не найдены' : 'No chapters found'}
+                                </p>
+                              )}
+                              {filteredChapters.map((ch) => {
+                                const isCurrentCh =
+                                  route.view === 'chapter' &&
+                                  route.treatiseId === tr.id &&
+                                  route.chapter === ch.chapter;
+                                return (
+                                  <button
+                                    key={ch.chapter}
+                                    type="button"
+                                    aria-current={isCurrentCh ? 'page' : undefined}
+                                    className={`pedia-chapter-tree-item ${isCurrentCh ? 'active' : ''}`}
+                                    onClick={() => openChapter(tr.id, ch.chapter)}
+                                  >
                                     <span>
-                                      {ch.refEntriesCount}{' '}
-                                      {ru ? 'ссыл.' : 'ref'}
+                                      {ch.title
+                                        ? `${ch.chapter}. ${ch.title[locale]}`
+                                        : ru
+                                          ? `Глава ${ch.chapter}`
+                                          : `Chapter ${ch.chapter}`}
                                     </span>
-                                  )}
-                                  {ch.hasActiveChartMatch && (
-                                    <span
-                                      className="pedia-item-chart-dot"
-                                      title={ru ? 'Есть термины из текущей карты' : 'Has active chart matches'}
-                                    >
-                                      ✦
-                                    </span>
-                                  )}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
+                                    {ch.textSource === 'local' && (
+                                      <span className="pedia-text-ready-tag">
+                                        {ru ? 'Файл' : 'File'}
+                                      </span>
+                                    )}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </>
                       )}
                     </div>
                   );
                 })}
-              </div>
-
-              <div className="pedia-sidebar-foot">
-                <button
-                  type="button"
-                  className="btn pedia-import-btn"
-                  onClick={() => importFileInputRef.current?.click()}
-                >
-                  <FileUp size={13.5} />
-                  <span>{ru ? 'Подключить JSON главы' : 'Attach chapter JSON'}</span>
-                </button>
               </div>
             </div>
           )}
@@ -1009,10 +1049,30 @@ export function JyotishpediaWorkspace({
                 <span className="badge">{selectedTreatise.era[locale]}</span>
                 <span className="badge benefic">
                   {ru ? 'Издание: ' : 'Edition: '}
-                  {selectedTreatise.edition}
+                  {manifest?.treatises[selectedTreatise.id]?.edition ?? selectedTreatise.edition}
                 </span>
               </div>
               <p className="pedia-lead">{selectedTreatise.description[locale]}</p>
+              {selectedTreatise.id === 'bphs' && manifest?.treatises.bphs && (
+                <p className="pedia-edition-note">
+                  {ru
+                    ? 'Нумерованные строфы на санскрите, автоматическая транслитерация IAST и выборочные пересказы на русском и английском с помощью ИИ. Номера стихов зависят от редакции.'
+                    : 'Numbered Sanskrit stanzas with automatic IAST and selected AI-assisted synopses in English and Russian. Verse numbers vary by edition.'}
+                </p>
+              )}
+              {selectedTreatise.id === 'brihat_jataka' && (
+                <a
+                  className="pedia-external"
+                  href="https://wellcomecollection.org/works/afmgm695"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {ru
+                    ? 'Английский перевод Н. Чидамбарама Айера, 1885 · Wellcome Collection'
+                    : 'English translation by N. Chidambaram Iyer, 1885 · Wellcome Collection'}{' '}
+                  <ExternalLink size={13} />
+                </a>
+              )}
 
               <section className="pedia-section-block">
                 <div className="pedia-section-h-row">
@@ -1023,11 +1083,16 @@ export function JyotishpediaWorkspace({
                   </div>
                   <button
                     type="button"
+                    title={
+                      ru
+                        ? 'Подключить собственную главу из файла JSON'
+                        : 'Import your own chapter from a JSON file'
+                    }
                     className="btn pedia-subtle-btn"
                     onClick={() => importFileInputRef.current?.click()}
                   >
                     <FileUp size={13} />
-                    <span>{ru ? 'Подключить JSON главы' : 'Attach chapter JSON'}</span>
+                    <span>{ru ? 'Свой текст' : 'Import text'}</span>
                   </button>
                 </div>
 
@@ -1049,24 +1114,16 @@ export function JyotishpediaWorkspace({
                         <div className="pedia-chapter-card-head">
                           <strong>
                             {ch.title
-                              ? ch.title[locale]
+                              ? `${ch.chapter}. ${ch.title[locale]}`
                               : ru
                                 ? `Глава ${ch.chapter}`
                                 : `Chapter ${ch.chapter}`}
                           </strong>
                           <div className="pedia-chapter-card-tags">
-                            {ch.hasActiveChartMatch && (
-                              <span className="badge benefic">✦</span>
-                            )}
-                            {ch.hasFullText && (
+                            {ch.hasActiveChartMatch && <span className="badge benefic">✦</span>}
+                            {ch.hasFullText && ch.textSource === 'local' && (
                               <span className="badge benefic">
-                                {ch.textSource === 'local'
-                                  ? ru
-                                    ? 'Локальный текст'
-                                    : 'Local text'
-                                  : ru
-                                    ? 'Полный текст'
-                                    : 'Full text'}
+                                {ru ? 'Локальный текст' : 'Local text'}
                               </span>
                             )}
                           </div>
@@ -1074,12 +1131,19 @@ export function JyotishpediaWorkspace({
                         <div className="pedia-chapter-card-sub">
                           {ch.hasFullText && ch.verseCount
                             ? ru
-                              ? `${ch.verseCount} шлок/фрагментов`
+                              ? `Строф · ${ch.verseCount}`
                               : `${ch.verseCount} passages`
                             : ru
                               ? `Связанных терминов: ${ch.refEntriesCount}`
                               : `${ch.refEntriesCount} linked terms`}
-                          {ch.verseRefs.length > 0 && (
+                          {Boolean(ch.synopsisCount) && (
+                            <span className="pedia-summary-count">
+                              {ru
+                                ? ` · С пересказом · ${ch.synopsisCount}`
+                                : ` · ${ch.synopsisCount} with synopses`}
+                            </span>
+                          )}
+                          {!ch.hasFullText && ch.verseRefs.length > 0 && (
                             <>
                               {' · '}
                               {ru ? 'шл. ' : 'v. '}
@@ -1120,7 +1184,7 @@ export function JyotishpediaWorkspace({
             </article>
           ) : selectedEntry ? (
             <article
-              key={selectedTermId ?? selectedEntry.id}
+              key={selectedEntry.id}
               className={`pedia-article-shell font-scale-${fontScale}`}
             >
               <div className="pedia-article-head-row">
@@ -1204,6 +1268,7 @@ export function JyotishpediaWorkspace({
                       const tr = TREATISES[src.treatiseId];
                       const targetRoute = sourceRefToPediaRoute(src, selectedEntry.id);
                       const hasLoadedChapter =
+                        targetRoute.view === 'chapter' &&
                         src.chapter !== undefined &&
                         buildUnifiedChapters(src.treatiseId).some(
                           (c) => c.chapter === String(src.chapter) && c.hasFullText,
@@ -1222,7 +1287,7 @@ export function JyotishpediaWorkspace({
                                 ? ru
                                   ? 'Открыть текст →'
                                   : 'Read passage →'
-                                : src.chapter !== undefined
+                                : targetRoute.view === 'chapter'
                                   ? ru
                                     ? 'К главе →'
                                     : 'Open chapter →'
@@ -1232,7 +1297,13 @@ export function JyotishpediaWorkspace({
                             </span>
                           </div>
                           <span className="pedia-source-card-meta">
-                            {tr.fullName[locale]} · {tr.edition}
+                            {tr.fullName[locale]} ·{' '}
+                            {src.edition ? 'Saṃskṛta Wikisource' : tr.edition}
+                            {src.treatiseId === 'bphs' &&
+                              !src.edition &&
+                              (ru
+                                ? ' · Нумерация этой ссылки с Викитекой не сверена'
+                                : ' · Numbering has not been checked against Wikisource')}
                           </span>
                         </button>
                       );
