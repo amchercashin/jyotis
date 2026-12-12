@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "37",
+  "title": {
+    "ru": "Лунные йоги",
+    "en": "Lunar yogas"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74914",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "सहस्ररश्मितचन्द्रे कण्टकादिगते क्रमात्।\nधनधीनैपुणादीनि न्यूनमध्योत्तमानि हि",
+      "iast": "sahasraraśmitacandre kaṇṭakādigate kramāt|\ndhanadhīnaipuṇādīni nyūnamadhyottamāni hi"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "स्वांशे वा स्वाधिमित्रांशे स्थितश्च दिवसे शशी।\nगुरुणा दृश्यते तत्र जातो धनसुखान्वितः",
+      "iast": "svāṃśe vā svādhimitrāṃśe sthitaśca divase śaśī|\nguruṇā dṛśyate tatra jāto dhanasukhānvitaḥ"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "स्वांशे वा स्वाधिमित्रांशे स्थितश्च शशभृन्निशि।\nशुक्रेण दृश्यते तत्र जातो धनसुखान्वितः",
+      "iast": "svāṃśe vā svādhimitrāṃśe sthitaśca śaśabhṛnniśi|\nśukreṇa dṛśyate tatra jāto dhanasukhānvitaḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "एतद्विपर्ययस्थे च शुक्रेज्यानवलोकिते।\nजायतेऽल्पधनो बालो योगेऽस्मिन्निर्धनोऽथवा",
+      "iast": "etadviparyayasthe ca śukrejyānavalokite|\njāyate'lpadhano bālo yoge'sminnirdhano'thavā"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "चन्द्राद्रन्ध्रारिकामस्थै सौम्यैः स्याधियोगकः।\nतत्र राजा च मन्त्री च सेनाधीशश्च बलक्रमात्",
+      "iast": "candrādrandhrārikāmasthai saumyaiḥ syādhiyogakaḥ|\ntatra rājā ca mantrī ca senādhīśaśca balakramāt",
+      "synopses": {
+        "ru": "Адхи-йогу от Луны связывают с благоприятными грахами в шестом, седьмом и восьмом знаках от неё.",
+        "en": "Adhi yoga from the Moon is linked to benefics in the sixth, seventh and eighth signs from it."
+      }
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "चन्द्राद् वृद्धिगतैः सर्वैः शुभैर्जातो महाधनी।\nद्वाभ्यां मध्यधनो जात एकेनाऽल्पधनो भवेत्",
+      "iast": "candrād vṛddhigataiḥ sarvaiḥ śubhairjāto mahādhanī|\ndvābhyāṃ madhyadhano jāta ekenā'lpadhano bhavet"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "चन्द्रात् स्वान्त्योभयस्थे हि ग्रहे सूर्यं बिना क्रमात्।\nसुनफाख्तोऽनफाख्यश्च योगो दुरधराह्वयः",
+      "iast": "candrāt svāntyobhayasthe hi grahe sūryaṃ binā kramāt|\nsunaphākhto'naphākhyaśca yogo duradharāhvayaḥ",
+      "synopses": {
+        "ru": "Грахи, кроме Солнца, во втором знаке от Луны образуют Сунапху, в двенадцатом — Анапху, с обеих сторон — Дурундхару.",
+        "en": "Planets other than the Sun in the second sign from the Moon give Sunapha, in the twelfth Anapha, and on both sides Durudhara."
+      }
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "राजा वा राजतुल्यो वा धीधनख्यातिमाञ्जनः।\nस्वभुजार्जितवित्तश्च सुनफायोगसम्भवः",
+      "iast": "rājā vā rājatulyo vā dhīdhanakhyātimāñjanaḥ|\nsvabhujārjitavittaśca sunaphāyogasambhavaḥ"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "भूपोऽगदशरीरश्च शीलवान् ख्यातकीर्तिमान्।\nसुरूपश्चाऽनफाजातो सुखैः सर्वैः समन्वितः",
+      "iast": "bhūpo'gadaśarīraśca śīlavān khyātakīrtimān|\nsurūpaścā'naphājāto sukhaiḥ sarvaiḥ samanvitaḥ"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "उत्पन्नसुखभुग् दाता धनवाहनसंयुतः।\nसद्भृत्यो जायते नूनं जनो दुरधराभवः",
+      "iast": "utpannasukhabhug dātā dhanavāhanasaṃyutaḥ|\nsadbhṛtyo jāyate nūnaṃ jano duradharābhavaḥ"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः।\nकश्चित् स्याद्वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा",
+      "iast": "candrādādyadhanā'ntyastho vinā bhānuṃ na cedgrahaḥ|\nkaścit syādvā vinā candraṃ lagnāt kendragato'tha vā"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "योगः केमद्रुमो नाम तत्र जातोऽतिगर्हितः।\nबुद्धिविद्याविहीनश्च दरिद्रापत्तिसंयुतः",
+      "iast": "yogaḥ kemadrumo nāma tatra jāto'tigarhitaḥ|\nbuddhividyāvihīnaśca daridrāpattisaṃyutaḥ"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "अन्ययोगफलं हन्ति चन्द्रयोगो विशेषतः।\nस्वफलं प्रददातीति बुधो यत्नाद् विचिन्तयेत्",
+      "iast": "anyayogaphalaṃ hanti candrayogo viśeṣataḥ|\nsvaphalaṃ pradadātīti budho yatnād vicintayet"
+    }
+  ]
+}

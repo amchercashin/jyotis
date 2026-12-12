@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "95",
+  "title": {
+    "ru": "Тритара-джанма",
+    "en": "Tritara janma"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85920",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथाऽन्यत् संप्रवक्ष्यामि जन्मदोषप्रदं द्विज ।\nसुतत्र्ये सुताजन्म तत्त्रये सुतजन्म चेत्",
+      "iast": "athā'nyat saṃpravakṣyāmi janmadoṣapradaṃ dvija |\nsutatrye sutājanma tattraye sutajanma cet"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "तदाऽरिष्टभयं ज्ञेयं पितृमातृकुलद्वये ।\nतत्र शान्तिविधिं कुर्याद् वित्तशाठ्यविवर्जितः",
+      "iast": "tadā'riṣṭabhayaṃ jñeyaṃ pitṛmātṛkuladvaye |\ntatra śāntividhiṃ kuryād vittaśāṭhyavivarjitaḥ"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "सूतकान्तेऽथ वा शुद्धे समये च शुभे दिने ।\nआचार्यमृत्विजो वृत्वा ग्रहयज्ञपुरस्सरम्",
+      "iast": "sūtakānte'tha vā śuddhe samaye ca śubhe dine |\nācāryamṛtvijo vṛtvā grahayajñapurassaram"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "ब्रह्मविष्णु महेशेन्द्रप्रतिमाः स्वर्णजाः शुभाः ।\nपूजयेद् धान्यराशिस्थकलशोपरि भक्तितः",
+      "iast": "brahmaviṣṇu maheśendrapratimāḥ svarṇajāḥ śubhāḥ |\npūjayed dhānyarāśisthakalaśopari bhaktitaḥ"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "चत्वारि रुद्रसूक्तानि शान्तिसूक्तानि सर्वशः ।\nविप्र एको जपेद् होमकाले च सुचिसंयतः",
+      "iast": "catvāri rudrasūktāni śāntisūktāni sarvaśaḥ |\nvipra eko japed homakāle ca sucisaṃyataḥ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "आचार्यो जुहुयात्तत्र समिदाज्यतिलांश्चरुम् ।\nअष्टोत्तरं सहस्रं वा शतं वाऽष्टौ च विंशतिम्",
+      "iast": "ācāryo juhuyāttatra samidājyatilāṃścarum |\naṣṭottaraṃ sahasraṃ vā śataṃ vā'ṣṭau ca viṃśatim"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "ब्रह्मादिसर्वदेवेभ्यः स्वस्वगृह्योक्तमन्त्रतः ।\nततः स्विष्टकृतं हुत्वा बलिं पूर्णाहुतिं पुनः",
+      "iast": "brahmādisarvadevebhyaḥ svasvagṛhyoktamantrataḥ |\ntataḥ sviṣṭakṛtaṃ hutvā baliṃ pūrṇāhutiṃ punaḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "अभिषेकं च जातस्य सकुटुम्बस्य कारयेत् ।\nऋत्विग्भ्यो दक्षिणां दद्याद् ब्राह्मणांश्चापि भोजयेत्",
+      "iast": "abhiṣekaṃ ca jātasya sakuṭumbasya kārayet |\nṛtvigbhyo dakṣiṇāṃ dadyād brāhmaṇāṃścāpi bhojayet"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "कांस्याज्यवीक्षणं कृत्वा दीनानाथांश्च तर्पयेत् ।\nएवं शान्त्या च मैत्रेय सर्वारिष्टं विलीयते",
+      "iast": "kāṃsyājyavīkṣaṇaṃ kṛtvā dīnānāthāṃśca tarpayet |\nevaṃ śāntyā ca maitreya sarvāriṣṭaṃ vilīyate"
+    }
+  ]
+}

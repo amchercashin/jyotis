@@ -1,0 +1,156 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["beautifulsoup4==4.15.0","requests==2.34.2","indic-transliteration==2.3.117"]
+# ///
+"""Reproduce the Sanskrit BPHS reading edition from pinned Wikisource revisions."""
+from pathlib import Path
+import argparse
+import json
+import re
+import time
+
+from bs4 import BeautifulSoup
+from indic_transliteration import sanscript
+import requests
+
+
+HERE = Path(__file__).parent.resolve()
+OUT = HERE.parents[1] / "packages/knowledge/texts"
+EDITION = "Saṃskṛta Wikisource · CC BY-SA 4.0"
+REVISIONS = json.loads((HERE / "revisions.json").read_text())
+USER_AGENT = "JyotishWorkbench (https://github.com/amchercashin/jyotis) source verification"
+
+
+def source(revision):
+    return f"https://sa.wikisource.org/w/index.php?oldid={revision}"
+
+
+def load_html(cache, chapter):
+    revision = REVISIONS[str(chapter)]
+    file = cache / f"{chapter}.html"
+    if not file.exists():
+        time.sleep(1)
+        response = requests.get(source(revision), headers={"User-Agent": USER_AGENT}, timeout=35)
+        response.raise_for_status()
+        html = response.content.decode("utf-8")
+    else:
+        html = file.read_text()
+    if f'"wgRevisionId":{revision},' not in html or "creativecommons.org/licenses/by-sa/4.0" not in html:
+        raise ValueError(f"Unexpected edition or license in chapter {chapter}")
+    if not file.exists():
+        file.write_text(html)
+    return html
+
+
+def localized(ru, en):
+    return {"ru": ru, "en": en}
+
+
+def parse(html, chapter):
+    body = BeautifulSoup(html, "html.parser").select_one(".mw-parser-output")
+    for element in body.select("table,.ws-noexport,ol,figure,sup,style"):
+        element.decompose()
+    text = body.get_text(separator="\n", strip=True).replace("||", "॥").replace("|", "।")
+    text = re.sub(r"[\u200b-\u200d\ufeff]", "", text)
+    blocks = re.split(r"॥\s*(\d+)\s*॥", text)
+    verses = [(int(n), v.strip()) for v, n in zip(blocks[::2], blocks[1::2])]
+    if verses[0][0] == chapter and verses[1][0] == 1:
+        verses.pop(0)  # heading, not verse 1
+    numbers = [num for num, _ in verses]
+    expected = list(range(1, len(verses) + 1))
+    if chapter == 25:
+        if numbers != [*range(1, 88), *range(115, 149)]:
+            raise ValueError("Review chapter 25 ending")
+        # The broken 115 and continuation repeat the end of ch. 24.
+        verses = verses[:87]
+    elif chapter == 60:
+        if numbers != [*range(1, 13), *range(12, 75)]:
+            raise ValueError("Review chapter 60 numbering")
+    elif numbers != expected:
+        raise ValueError(f"Review verse numbers in chapter {chapter}")
+    return verses
+
+
+def get_notes():
+    notes = {}
+    for row in (HERE / "synopses.tsv").read_text().splitlines():
+        if not row or row.startswith("#"):
+            continue
+        key, ru, en = row.split("\t")
+        if key in notes or not ru or not en:
+            raise ValueError(f"Invalid synopsis at {key}")
+        notes[key] = localized(ru, en)
+    return notes
+
+
+def build(cache):
+    cache.mkdir(parents=True, exist_ok=True)
+    notes = get_notes()
+    titles = (HERE / "titles.tsv").read_text().splitlines()
+    if len(titles) != len(REVISIONS):
+        raise ValueError("Missing title")
+    chapters = []
+    documents = {}
+    for index, title in enumerate(titles, 1):
+        chapter = str(index)
+        passages = []
+        seen = set()
+        for num, dev in parse(load_html(cache, index), index):
+            anchor = str(num) if num not in seen else f"{num}b"
+            seen.add(num)
+            dev = re.sub(r"\s+", " ", dev).replace("। ", "।\n")
+            if re.search(r"[a-zA-Z<>]", dev) or not dev:
+                raise ValueError(f"Check {chapter}.{num}: {dev[:90]}")
+            passage = {
+                "id": f"v{anchor}", "number": str(num), "kind": "shloka",
+                "devanagari": dev,
+                "iast": sanscript.transliterate(dev, sanscript.DEVANAGARI, sanscript.IAST),
+            }
+            if note := notes.pop(f"{chapter}.{anchor}", None):
+                passage["synopses"] = note
+            passages.append(passage)
+        asset = f"bphs/ch-{chapter}.json"
+        heading = {"chapter": chapter, "title": localized(*title.split("\t"))}
+        chapters.append({
+            **heading, "assetPath": asset, "hasSanskrit": True, "verseCount": len(passages),
+            "synopsisCount": sum("synopses" in v for v in passages),
+        })
+        doc = {
+            "schemaVersion": 1, "treatiseId": "bphs", "edition": EDITION, **heading,
+            "attribution": {
+                "sanskritSource": source(REVISIONS[chapter]),
+                "translationNote": localized(
+                    "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+                    "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench.",
+                ),
+            },
+            "passages": passages,
+        }
+        if index == 25:
+            doc["intro"] = localized(
+                "После 87 в источнике идёт фрагмент 115 и повтор конца главы 24. Здесь глава заканчивается на 87.",
+                "In the source, verse 87 is followed by a fragment of 115 and a repeat of the end of chapter 24. This chapter stops at 87.",
+            )
+        if index == 60:
+            doc["intro"] = localized(
+                "В источнике две строфы с номером 12. Обе сохранены в исходном порядке.",
+                "Two stanzas are numbered 12 in the source. Both are retained in their original order.",
+            )
+        documents[asset] = doc
+    if notes:
+        raise ValueError(f"Unknown verses: {list(notes.keys())}")
+    documents["manifest.json"] = {
+        "schemaVersion": 1, "updatedAt": "2026-12-12",
+        "treatises": {"bphs": {"treatiseId": "bphs", "edition": EDITION, "chapters": chapters}},
+    }
+    (OUT / "bphs").mkdir(exist_ok=True)
+    for asset, content in documents.items():
+        (OUT / asset).write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
+    print(len(chapters), "chapters,", sum(ch["verseCount"] for ch in chapters),
+          "passages,", sum(ch["synopsisCount"] for ch in chapters), "bilingual synopses")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache", type=Path, required=True, help="Local HTML cache outside the repository")
+    build(parser.parse_args().cache)

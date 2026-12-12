@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "27",
+  "title": {
+    "ru": "Расчёт силы",
+    "en": "Calculating strength"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74899",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथ स्पष्टबलं वक्ष्ये स्थानकालादिसम्भवम्।\nनीचोनां खचरं भार्धाधिक चक्राद् विशोधयेत्",
+      "iast": "atha spaṣṭabalaṃ vakṣye sthānakālādisambhavam|\nnīconāṃ khacaraṃ bhārdhādhika cakrād viśodhayet"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "भागीकृत्य त्रिभिर्भक्तं लब्धमुच्चबलं भवेत्।\nस्वत्रिकोणस्वगेहाधिमित्रमित्रसमारिषु",
+      "iast": "bhāgīkṛtya tribhirbhaktaṃ labdhamuccabalaṃ bhavet|\nsvatrikoṇasvagehādhimitramitrasamāriṣu"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "अधिशत्रुगृहे चापि स्थितानां क्रमशो बलम्।\nभूताब्धयः खाग्निनखास्तिथ्यो दश युगाः कराः",
+      "iast": "adhiśatrugṛhe cāpi sthitānāṃ kramaśo balam|\nbhūtābdhayaḥ khāgninakhāstithyo daśa yugāḥ karāḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "एवं होरादृकाणाद्रिभागांकद्वादशांशजम्।\nत्रिंशांशजं तदैक्यञ्च सप्तवर्गसमुद्भवम्",
+      "iast": "evaṃ horādṛkāṇādribhāgāṃkadvādaśāṃśajam|\ntriṃśāṃśajaṃ tadaikyañca saptavargasamudbhavam"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "शुक्रेन्दू समभांशेऽन्ये विषमेऽङ्घ्रिमितं बलम्।\nकेन्द्रादिषुस्थिताः खेटाः पूर्णाऽर्धाऽङ्घ्रिमितं क्रमात्",
+      "iast": "śukrendū samabhāṃśe'nye viṣame'ṅghrimitaṃ balam|\nkendrādiṣusthitāḥ kheṭāḥ pūrṇā'rdhā'ṅghrimitaṃ kramāt"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "आद्यमध्यावसानेषु द्रेष्काणेषु स्थिताः क्रमात्।\nपुंनपुंसकयोषाख्या दद्युरङ्घ्रिमितं बलम्",
+      "iast": "ādyamadhyāvasāneṣu dreṣkāṇeṣu sthitāḥ kramāt|\npuṃnapuṃsakayoṣākhyā dadyuraṅghrimitaṃ balam"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "सूर्यात् कुजात् सुखं जीवाज्ज्ञाच्चाऽस्तं लग्नमार्क्रितः।\nदशमं च भृगोश्चन्द्राद् हित्वा षड्भाधिके सति",
+      "iast": "sūryāt kujāt sukhaṃ jīvājjñāccā'staṃ lagnamārkritaḥ|\ndaśamaṃ ca bhṛgoścandrād hitvā ṣaḍbhādhike sati"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "चक्राद् विशोध्य तद्भागास्त्रिभिर्भक्ताश्च दिग्बलम्।\nइष्टाधटि निशीथात्तन्नतं त्रिंशच्च्युतं नतम्",
+      "iast": "cakrād viśodhya tadbhāgāstribhirbhaktāśca digbalam|\niṣṭādhaṭi niśīthāttannataṃ triṃśaccyutaṃ natam"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "चन्द्रभौमशनीनां च नतं द्विघ्नं कलादिकम्।\nषष्टिशुद्धं तदन्येषां सदा रूपं बुधस्य हि",
+      "iast": "candrabhaumaśanīnāṃ ca nataṃ dvighnaṃ kalādikam|\nṣaṣṭiśuddhaṃ tadanyeṣāṃ sadā rūpaṃ budhasya hi"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "अथ पक्षबलं वक्ष्ये सूर्ये चन्द्राद् विशोध्य च।\nषड्भाधिके विशोध्यार्काद् भागीकृत्त्य त्रिभिर्भजेत्",
+      "iast": "atha pakṣabalaṃ vakṣye sūrye candrād viśodhya ca|\nṣaḍbhādhike viśodhyārkād bhāgīkṛttya tribhirbhajet"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "पक्षजं बलमिन्दुज्ञशुक्रेज्यानां तु षष्टितः।\nविशोध्य तब्दलं ज्ञेनं पापानां पक्षसंभवम्",
+      "iast": "pakṣajaṃ balamindujñaśukrejyānāṃ tu ṣaṣṭitaḥ|\nviśodhya tabdalaṃ jñenaṃ pāpānāṃ pakṣasaṃbhavam"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "दिनत्र्यंशेषु सौम्यार्कशनीनां निट्त्रिभागके।\nचन्द्रशुक्रकुजानां च बलं पूर्णं सदा गुरोः",
+      "iast": "dinatryaṃśeṣu saumyārkaśanīnāṃ niṭtribhāgake|\ncandraśukrakujānāṃ ca balaṃ pūrṇaṃ sadā guroḥ"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "वषमासदिनेशानां तिथ्यस्त्रिंशच्छरार्णवां।\nहोरेशस्य बलं षष्टिरुक्तं नैसर्गिकं पुरा",
+      "iast": "vaṣamāsadineśānāṃ tithyastriṃśaccharārṇavāṃ|\nhoreśasya balaṃ ṣaṣṭiruktaṃ naisargikaṃ purā"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "तन्मानां सप्तहृत्षष्टिरेकाद्येकोत्तरैर्हता।\nशमंबुगुशुचंरादिखेटानां क्रमतो द्विज",
+      "iast": "tanmānāṃ saptahṛtṣaṣṭirekādyekottarairhatā|\nśamaṃbuguśucaṃrādikheṭānāṃ kramato dvija"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "पञ्चाब्धयः सुराः सूर्याः खण्डकांशाः क्रमादमी।\nसायनग्रहदोराशितुल्यखण्डयुतिश्च स",
+      "iast": "pañcābdhayaḥ surāḥ sūryāḥ khaṇḍakāṃśāḥ kramādamī|\nsāyanagrahadorāśitulyakhaṇḍayutiśca sa"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "भागादिकहतादेष्यात् त्रिंशल्लब्धयुता लवाः।\nस्वमृणं तुलमेषादौ शनीन्द्वोश्च त्रिराशिषु",
+      "iast": "bhāgādikahatādeṣyāt triṃśallabdhayutā lavāḥ|\nsvamṛṇaṃ tulameṣādau śanīndvośca trirāśiṣu"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "तथाऽरार्केज्यशुक्राणां व्यस्तं ज्ञस्य सदा धनम्।\nतद्भागाश्च त्रिभिर्भक्ता ज्ञेयमायनजं बलम्",
+      "iast": "tathā'rārkejyaśukrāṇāṃ vyastaṃ jñasya sadā dhanam|\ntadbhāgāśca tribhirbhaktā jñeyamāyanajaṃ balam"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "यद्रवेरायनं वीर्यं चेष्टाख्यं तावदेव हि।\nविधोः पक्षबलं यावत् तावच्चेष्टाबलं स्मृतम्",
+      "iast": "yadraverāyanaṃ vīryaṃ ceṣṭākhyaṃ tāvadeva hi|\nvidhoḥ pakṣabalaṃ yāvat tāvacceṣṭābalaṃ smṛtam"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "पापदृक्पादहीनं तच्छुभदृक्पादयुक् तथा।\nबलैक्यं ज्ञेज्यदृक्युक्तमेवं खेटबलं भवेत्",
+      "iast": "pāpadṛkpādahīnaṃ tacchubhadṛkpādayuk tathā|\nbalaikyaṃ jñejyadṛkyuktamevaṃ kheṭabalaṃ bhavet"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "अथ तारग्रहाणां तु युद्ध्यतोश्च द्वयोर्मिथः।\nबलान्तरं विजेतुः स्वं निर्जितस्य बले त्वृणम्",
+      "iast": "atha tāragrahāṇāṃ tu yuddhyatośca dvayormithaḥ|\nbalāntaraṃ vijetuḥ svaṃ nirjitasya bale tvṛṇam"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "चक्रानुवक्रा विकला मन्दा मन्दतरा समा।\nचरा चाऽतिचरा चेति ग्रहाणामष्टधा गतिः",
+      "iast": "cakrānuvakrā vikalā mandā mandatarā samā|\ncarā cā'ticarā ceti grahāṇāmaṣṭadhā gatiḥ"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "षष्टिर्वक्रगते वीर्यमनुवक्रगतेर्दलम्।\nपादो विकलभुक्तेः स्यात् तथा मध्यगतेर्दलम्",
+      "iast": "ṣaṣṭirvakragate vīryamanuvakragaterdalam|\npādo vikalabhukteḥ syāt tathā madhyagaterdalam"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "पादो मन्दगतेस्तस्य दलं मन्दतरस्य हि।\nचरभुक्तेस्तु पादोनां दलं स्यादतिचारिणः",
+      "iast": "pādo mandagatestasya dalaṃ mandatarasya hi|\ncarabhuktestu pādonāṃ dalaṃ syādaticāriṇaḥ"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "मध्यमस्फुटयोगार्धहीनं स्वस्वचलोच्चकम्।\nषड्भाधिकं च्युतं चक्राच्चेष्टाकेन्द्रं स्मृतं कुजात्",
+      "iast": "madhyamasphuṭayogārdhahīnaṃ svasvacaloccakam|\nṣaḍbhādhikaṃ cyutaṃ cakrācceṣṭākendraṃ smṛtaṃ kujāt"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "भागीकृतं त्रिभिर्भक्तं लब्धं चेष्टाबलं त्विति।\nस्थानदिक्कालदृक्चेष्टानिसर्गोत्थं च षड्विधम्",
+      "iast": "bhāgīkṛtaṃ tribhirbhaktaṃ labdhaṃ ceṣṭābalaṃ tviti|\nsthānadikkāladṛkceṣṭānisargotthaṃ ca ṣaḍvidham"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "एवं ग्रहबलं प्रोक्तमथ भावबलं श्रृणु।\nकन्यायुग्मतुलाकुम्भचापाद्यार्धाश्च सप्तमम्",
+      "iast": "evaṃ grahabalaṃ proktamatha bhāvabalaṃ śrṛṇu|\nkanyāyugmatulākumbhacāpādyārdhāśca saptamam"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "गोऽजसिंहमृगाद्यार्धचापान्त्यार्धात् सुखं त्यजेत्।\nकर्कवृश्चिकतो लग्नं मृगात्यार्धाज्झषाश्च खम्",
+      "iast": "go'jasiṃhamṛgādyārdhacāpāntyārdhāt sukhaṃ tyajet|\nkarkavṛścikato lagnaṃ mṛgātyārdhājjhaṣāśca kham"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "शोध्यमङ्गाधिकं चक्राच्च्युतं भागीकृतं त्रिहृत्।\nसद्दृष्टिपादयुक्पापपापदृष्टिपादविवर्जितम्",
+      "iast": "śodhyamaṅgādhikaṃ cakrāccyutaṃ bhāgīkṛtaṃ trihṛt|\nsaddṛṣṭipādayukpāpapāpadṛṣṭipādavivarjitam"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "ज्ञेज्यदृष्टियुतं तच्च स्वस्वस्वामिबलान्वितम्।\nइति भावबलं स्पष्टं सामान्यं च पुरोदितम्",
+      "iast": "jñejyadṛṣṭiyutaṃ tacca svasvasvāmibalānvitam|\niti bhāvabalaṃ spaṣṭaṃ sāmānyaṃ ca puroditam"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "बुधेज्ययुक्तभावस्य बलमेकेन संयुतम्।\nमन्दाररवियुक्तस्य बलमेकेन वर्जितम्",
+      "iast": "budhejyayuktabhāvasya balamekena saṃyutam|\nmandāraraviyuktasya balamekena varjitam"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "दिने शीर्षोदयो भावः सन्ध्यायामुभयोदयः।\nनिशि पृष्ठोदयाख्यश्च दद्यात् पादमितं बलम्",
+      "iast": "dine śīrṣodayo bhāvaḥ sandhyāyāmubhayodayaḥ|\nniśi pṛṣṭhodayākhyaśca dadyāt pādamitaṃ balam"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "अंकाग्नयोऽङ्गरामाश्च खाग्नया करसिन्धवः।\nनवाग्नयः सुरास्त्रिंशद् दशसंगुणिताः क्रमात्",
+      "iast": "aṃkāgnayo'ṅgarāmāśca khāgnayā karasindhavaḥ|\nnavāgnayaḥ surāstriṃśad daśasaṃguṇitāḥ kramāt"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "रव्यादीनां बलैक्यश्चेत् तदा सुबलिनो मताः।\nअधिकं पूर्णमेव स्याद् बलं चेद्बलिनो द्विज",
+      "iast": "ravyādīnāṃ balaikyaścet tadā subalino matāḥ|\nadhikaṃ pūrṇameva syād balaṃ cedbalino dvija"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "गुरुसौम्यरवीणां तु भूतषट्केन्दवो द्विज।\nपंचाग्नयः खभूतानि करभूमिसुधाकराः",
+      "iast": "gurusaumyaravīṇāṃ tu bhūtaṣaṭkendavo dvija|\npaṃcāgnayaḥ khabhūtāni karabhūmisudhākarāḥ"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "खाग्नयश्च क्रमात्स्थानदिक्चेष्टासमयाऽयने।\nसितेन्द्वोस्त्र्यग्निचन्द्राश्च खेषवः खाग्नयः शतम्",
+      "iast": "khāgnayaśca kramātsthānadikceṣṭāsamayā'yane|\nsitendvostryagnicandrāśca kheṣavaḥ khāgnayaḥ śatam"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "चत्वारिंशत् कला भौममन्दयोः षण्णव क्रमात्।\nत्रिंशत् खवेदाः सप्ताङ्गा नखाश्चेत्युदिता द्विज",
+      "iast": "catvāriṃśat kalā bhaumamandayoḥ ṣaṇṇava kramāt|\ntriṃśat khavedāḥ saptāṅgā nakhāścetyuditā dvija"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "एवं कृत्वा बलैक्यंच ततश्चिन्त्यम् फलं द्विज।\nभावस्थानग्रहैः प्रोक्तयोगे ये योगहेतवः",
+      "iast": "evaṃ kṛtvā balaikyaṃca tataścintyam phalaṃ dvija|\nbhāvasthānagrahaiḥ proktayoge ye yogahetavaḥ"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "तेषां मध्ये बली कर्ता स एवाऽस्य फलप्रदः।\nयोगेष्वाप्तेषु बहुषु नीतिरेवं प्रकीर्तिता",
+      "iast": "teṣāṃ madhye balī kartā sa evā'sya phalapradaḥ|\nyogeṣvāpteṣu bahuṣu nītirevaṃ prakīrtitā"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "गणितेषु प्रवीणो यः शब्दशास्त्रे कृतश्रमः।\nन्यायविद् बुद्धिमान् देशदिक्कालज्ञो जितेन्द्रियः",
+      "iast": "gaṇiteṣu pravīṇo yaḥ śabdaśāstre kṛtaśramaḥ|\nnyāyavid buddhimān deśadikkālajño jitendriyaḥ"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "ऊहापोहपटुर्होरास्कन्धश्रवणसम्मतः।\nमैत्रेय सत्यतां यादि तस्य वाक्यं न संशयः",
+      "iast": "ūhāpohapaṭurhorāskandhaśravaṇasammataḥ|\nmaitreya satyatāṃ yādi tasya vākyaṃ na saṃśayaḥ"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "29",
+  "title": {
+    "ru": "Пады домов",
+    "en": "House padas"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74906",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "कथ्याम्यथा भावानां खेटानां च पदं द्विज।\nतद्विशेषफलं ज्ञातुं यथोक्तं प्राङ् महर्षिभिः",
+      "iast": "kathyāmyathā bhāvānāṃ kheṭānāṃ ca padaṃ dvija|\ntadviśeṣaphalaṃ jñātuṃ yathoktaṃ prāṅ maharṣibhiḥ"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "लग्नाद् यावतिथे राशौ तिष्ठेल्लग्नेश्वरः क्रमात्।\nततस्तावतिथे राशौ लग्नस्य पदमुच्यते",
+      "iast": "lagnād yāvatithe rāśau tiṣṭhellagneśvaraḥ kramāt|\ntatastāvatithe rāśau lagnasya padamucyate"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "सर्वेषामाप भावानां ज्ञेयमेवं पदं द्विज।\nतनुभावपदं तत्र बुधा मुख्यपदं विदुः",
+      "iast": "sarveṣāmāpa bhāvānāṃ jñeyamevaṃ padaṃ dvija|\ntanubhāvapadaṃ tatra budhā mukhyapadaṃ viduḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "स्वस्थानं सप्तमं नैवं पदं भवितुमर्हति।\nतस्मिन् पदत्वे विज्ञेयं मध्यं तुर्यं क्रमात् पदम्",
+      "iast": "svasthānaṃ saptamaṃ naivaṃ padaṃ bhavitumarhati|\ntasmin padatve vijñeyaṃ madhyaṃ turyaṃ kramāt padam"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "यथा तुर्यस्थिते नाथे तुर्यमेव पदं भवेत्।\nसप्तमे च स्थिते नाथे विज्ञेयं दशमं पदम्",
+      "iast": "yathā turyasthite nāthe turyameva padaṃ bhavet|\nsaptame ca sthite nāthe vijñeyaṃ daśamaṃ padam"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "यस्माद् यावतिथे राशौ खेटात् तद्भवनं द्विज।\nततस्तावतिथं राशिं खेटारूढं प्रचक्षते",
+      "iast": "yasmād yāvatithe rāśau kheṭāt tadbhavanaṃ dvija|\ntatastāvatithaṃ rāśiṃ kheṭārūḍhaṃ pracakṣate"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "द्विनाथद्विभयोरेवं विज्ञेयं सबलावधि।\nविगणय्य पदं विप्र ततस्तस्य फलं वदेत्",
+      "iast": "dvināthadvibhayorevaṃ vijñeyaṃ sabalāvadhi|\nvigaṇayya padaṃ vipra tatastasya phalaṃ vadet"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "अथाऽहं पदमाश्रित्य फलं किञ्चिद् ब्रुवे द्विज।\nपदादेकादशे स्थाने ग्रहैर्युक्तोऽथवेक्षिते",
+      "iast": "athā'haṃ padamāśritya phalaṃ kiñcid bruve dvija|\npadādekādaśe sthāne grahairyukto'thavekṣite"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "धनवान् जायते बालस्तथा सुखसमन्वितः।\nशुभयोगात् सुमार्गेण धनाप्तिः पापतोऽन्तथा",
+      "iast": "dhanavān jāyate bālastathā sukhasamanvitaḥ|\nśubhayogāt sumārgeṇa dhanāptiḥ pāpato'ntathā"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "मिश्रैर्मिश्रं फलं ज्ञेयं स्वोच्चमित्रादिगेहगैः।\nबहुधा जायते लाभो बहुधा च सुखागमः",
+      "iast": "miśrairmiśraṃ phalaṃ jñeyaṃ svoccamitrādigehagaiḥ|\nbahudhā jāyate lābho bahudhā ca sukhāgamaḥ"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "पदाल्लाभगृहं यस्य पश्यन्ति सकला ग्रहाः।\nराजा वा राजतुल्यो वा स जातो नात्र संशयः",
+      "iast": "padāllābhagṛhaṃ yasya paśyanti sakalā grahāḥ|\nrājā vā rājatulyo vā sa jāto nātra saṃśayaḥ"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "पदाल्लाभगृहं पश्येद् व्ययं कश्चिन्न पश्यति।\nअविध्नेन सदा लाभो जायते द्विजसत्तम",
+      "iast": "padāllābhagṛhaṃ paśyed vyayaṃ kaścinna paśyati|\navidhnena sadā lābho jāyate dvijasattama"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "ग्रहदृग्योगबाहुल्ये पदादेकादशे द्विज।\nसार्गले चापि तत्रापि बह्वर्गलसमागमे",
+      "iast": "grahadṛgyogabāhulye padādekādaśe dvija|\nsārgale cāpi tatrāpi bahvargalasamāgame"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "शुभग्रहार्गले विप्र तत्राप्युच्चग्रहार्गले।\nशुभेन स्वामिना दृष्टे लग्नभाग्यादिगेन वा",
+      "iast": "śubhagrahārgale vipra tatrāpyuccagrahārgale|\nśubhena svāminā dṛṣṭe lagnabhāgyādigena vā"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "जातस्य भाग्यप्राबल्यं निर्दिशेदुत्तरोत्तरम्।\nउक्तयोगेषु चेत् खेटे द्वादशं नैव पश्यति",
+      "iast": "jātasya bhāgyaprābalyaṃ nirdiśeduttarottaram|\nuktayogeṣu cet kheṭe dvādaśaṃ naiva paśyati"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "पदस्थानाद् व्यये विप्र शुभपापयुतेक्षिते।\nव्ययबाहुल्यमित्येवं विशेषोपार्जनात् सदा",
+      "iast": "padasthānād vyaye vipra śubhapāpayutekṣite|\nvyayabāhulyamityevaṃ viśeṣopārjanāt sadā"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "शुभग्रहे सुमार्गेण कुमार्गात् पापखेचरे।\nमिश्रे मिश्रफलं वाच्यमेवं लाभोऽपि लाभगे",
+      "iast": "śubhagrahe sumārgeṇa kumārgāt pāpakhecare|\nmiśre miśraphalaṃ vācyamevaṃ lābho'pi lābhage"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "पदारूढाद् व्यये शुक्रभानुस्वर्भानुभिर्युते।\nराजमूलाद् व्ययो वाच्यश्चन्द्रदृष्ट्या विशेषतः",
+      "iast": "padārūḍhād vyaye śukrabhānusvarbhānubhiryute|\nrājamūlād vyayo vācyaścandradṛṣṭyā viśeṣataḥ"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "पदारूढाद् व्यये सौम्ये शुभखेटयुतेक्षिते।\nज्ञातिमध्ये व्ययो नित्यं पापदृक् कलहाद् व्ययः",
+      "iast": "padārūḍhād vyaye saumye śubhakheṭayutekṣite|\njñātimadhye vyayo nityaṃ pāpadṛk kalahād vyayaḥ"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "पदाद् व्यये सुराचार्ये वीक्षिते चान्यखेचरैः।\nकरमूलाद् व्ययो वाच्यः स्वस्यैव द्विजसत्तम",
+      "iast": "padād vyaye surācārye vīkṣite cānyakhecaraiḥ|\nkaramūlād vyayo vācyaḥ svasyaiva dvijasattama"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "आरूढाद् द्वादशे सौरे धरापुत्रेण संयुते।\nअन्यग्रहेक्षिते विप्र भ्रातृवर्गाद् धनव्ययः",
+      "iast": "ārūḍhād dvādaśe saure dharāputreṇa saṃyute|\nanyagrahekṣite vipra bhrātṛvargād dhanavyayaḥ"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "आरूढाद् द्वादशे स्थाने ये योगाः कथिता यथा।\nलाभभावे च ते योगा लाभयोगकरास्तथा",
+      "iast": "ārūḍhād dvādaśe sthāne ye yogāḥ kathitā yathā|\nlābhabhāve ca te yogā lābhayogakarāstathā"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "आरूढात् सप्तमे राहुरथवा संस्थितः शिखी।\nकुक्षिव्यथायुतो बालः शिखिना पीडितोथ वा",
+      "iast": "ārūḍhāt saptame rāhurathavā saṃsthitaḥ śikhī|\nkukṣivyathāyuto bālaḥ śikhinā pīḍitotha vā"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "आरूधात् सप्तमे केतुः पापखेटयुतेक्षितः।\nसाहसी श्वेतकेशी च वृद्धलिङ्गी भवेन्नरः",
+      "iast": "ārūdhāt saptame ketuḥ pāpakheṭayutekṣitaḥ|\nsāhasī śvetakeśī ca vṛddhaliṅgī bhavennaraḥ"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "पदात्तु सप्तमे स्थाने गुरुशुक्रनिशाकराः।\nत्रयो द्वयमथैकोऽपि लक्ष्मीवान् जायते जनः",
+      "iast": "padāttu saptame sthāne guruśukraniśākarāḥ|\ntrayo dvayamathaiko'pi lakṣmīvān jāyate janaḥ"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "स्वतुङ्गे सप्तमे खेटः शुभो वाऽप्यशुभः पदात्।\nश्रीमान् सोऽपि भवेन्नुनं सत्कीर्तिसहितो द्विज",
+      "iast": "svatuṅge saptame kheṭaḥ śubho vā'pyaśubhaḥ padāt|\nśrīmān so'pi bhavennunaṃ satkīrtisahito dvija"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "ये योगाः सप्तमे स्थाने पदाश्च कथिता मया।\nचिन्त्यास्तथैव ते योगा द्वितीयेऽपि सदा द्विज",
+      "iast": "ye yogāḥ saptame sthāne padāśca kathitā mayā|\ncintyāstathaiva te yogā dvitīye'pi sadā dvija"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "उच्चस्थो रौहिणेयो वा जीवो वा शुक्र एव वा।\nएवो बली धनगतः श्रियं दिशति देहिनः",
+      "iast": "uccastho rauhiṇeyo vā jīvo vā śukra eva vā|\nevo balī dhanagataḥ śriyaṃ diśati dehinaḥ"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "ये योगाश्च पदे लग्ने यथावद् गदिता मया।\nते योगाः कारकांशेऽपि विज्ञेया बांधवर्जिताः",
+      "iast": "ye yogāśca pade lagne yathāvad gaditā mayā|\nte yogāḥ kārakāṃśe'pi vijñeyā bāṃdhavarjitāḥ"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "आरूढाद् वित्तभे सौम्ये सर्वदेशाधिपो भवेत्।\nसर्वज्ञो यदि वा स स्यात् कविर्वादी च भार्गवे",
+      "iast": "ārūḍhād vittabhe saumye sarvadeśādhipo bhavet|\nsarvajño yadi vā sa syāt kavirvādī ca bhārgave"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "आरूधात् केन्द्रकोणेषु स्थिते दारपदे द्विज।\nलग्नजायापदे वापि सबलग्रहसंयुते",
+      "iast": "ārūdhāt kendrakoṇeṣu sthite dārapade dvija|\nlagnajāyāpade vāpi sabalagrahasaṃyute"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "स्र्ईमांश्च जायते नूनं देशे विख्यातिमान् भवेत्।\nषष्ठेष्टमे व्ययस्थाने जातो दारपदेऽधनः",
+      "iast": "srīmāṃśca jāyate nūnaṃ deśe vikhyātimān bhavet|\nṣaṣṭheṣṭame vyayasthāne jāto dārapade'dhanaḥ"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "पदे तत्सप्तमे वापि केन्द्रे वृद्धौ त्रिकोणके।\nसुवीर्यः संस्थितः खेतः भार्याभर्तृसुखप्रदः",
+      "iast": "pade tatsaptame vāpi kendre vṛddhau trikoṇake|\nsuvīryaḥ saṃsthitaḥ khetaḥ bhāryābhartṛsukhapradaḥ"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "पदाद्दारपदे चैवं केन्द्रे कोणे च संस्थिते।\nद्वयोर्मैत्री भवेन्नूनं त्रिके वैरं न संशयः",
+      "iast": "padāddārapade caivaṃ kendre koṇe ca saṃsthite|\ndvayormaitrī bhavennūnaṃ trike vairaṃ na saṃśayaḥ"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "एवं लग्नपदाद् विप्र तनयादिपदे स्थिते।\nमित्रामित्रे विजानीयाल्लाभालाभौ विचक्षणः",
+      "iast": "evaṃ lagnapadād vipra tanayādipade sthite|\nmitrāmitre vijānīyāllābhālābhau vicakṣaṇaḥ"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "लग्नदारपदे विप्र मिथः केन्द्रगते यदि।\nत्रिलाभयोस्त्रिकोणे वा तथा राजा धराधिपः",
+      "iast": "lagnadārapade vipra mithaḥ kendragate yadi|\ntrilābhayostrikoṇe vā tathā rājā dharādhipaḥ"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "एवं लग्नपदादेव धनादिपदतो द्विज।\nस्थानद्वयं समालोक्य जातकस्य फलं वदेत्",
+      "iast": "evaṃ lagnapadādeva dhanādipadato dvija|\nsthānadvayaṃ samālokya jātakasya phalaṃ vadet"
+    }
+  ]
+}

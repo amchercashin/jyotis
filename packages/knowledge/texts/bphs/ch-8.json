@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "8",
+  "title": {
+    "ru": "Аспекты знаков",
+    "en": "Sign aspects"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74384",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथ मेषादिराशीनां चरादीनां पृथक् पृथक्।\nदृष्टिभेदं प्रवक्ष्यामि श्रृणु त्वं द्विजसत्तम",
+      "iast": "atha meṣādirāśīnāṃ carādīnāṃ pṛthak pṛthak|\ndṛṣṭibhedaṃ pravakṣyāmi śrṛṇu tvaṃ dvijasattama",
+      "synopses": {
+        "ru": "Начинается разбор аспектов знаков по их типам.",
+        "en": "Sign aspects are introduced by sign type."
+      }
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "राशयोऽभिमुखं विप्र तथा पश्यन्ति पार्श्वभे।\nयथा चरः स्थिरानेवं स्थिरः पश्यति वै चरान्",
+      "iast": "rāśayo'bhimukhaṃ vipra tathā paśyanti pārśvabhe|\nyathā caraḥ sthirānevaṃ sthiraḥ paśyati vai carān",
+      "synopses": {
+        "ru": "Подвижные знаки аспектируют неподвижные, а неподвижные — подвижные.",
+        "en": "Movable signs aspect fixed signs, and fixed signs aspect movable ones."
+      }
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "द्विस्वभावो विनाऽत्मानां द्विस्वभावान् प्रपश्यति।\nसमीपस्थं परित्यज्य खेटास्तत्र गतास्तथा",
+      "iast": "dvisvabhāvo vinā'tmānāṃ dvisvabhāvān prapaśyati|\nsamīpasthaṃ parityajya kheṭāstatra gatāstathā",
+      "synopses": {
+        "ru": "Соседний знак исключают. Двойственные знаки аспектируют остальные двойственные знаки.",
+        "en": "The adjacent sign is excluded. Dual signs aspect the other dual signs."
+      }
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "चरेषु संस्थिताः खेटाः पश्यन्ति स्थिरसङ्गतान्।\nस्थिरेषु संस्थिता एवं पश्यन्ति चरसंस्थितान्",
+      "iast": "careṣu saṃsthitāḥ kheṭāḥ paśyanti sthirasaṅgatān|\nsthireṣu saṃsthitā evaṃ paśyanti carasaṃsthitān",
+      "synopses": {
+        "ru": "Отношения знаков распространяются на находящиеся в них грахи.",
+        "en": "Sign aspects extend to the grahas occupying the signs."
+      }
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "उभयस्थास्तु सूर्याद्या पश्यन्युभयसंस्थितान्।\nनिकटस्थं विना खेटाः पश्यन्तीत्ययमागमः",
+      "iast": "ubhayasthāstu sūryādyā paśyanyubhayasaṃsthitān|\nnikaṭasthaṃ vinā kheṭāḥ paśyantītyayamāgamaḥ",
+      "synopses": {
+        "ru": "То же правило применяется к грахам в двойственных знаках. Повторено исключение для соседства.",
+        "en": "The rule extends to grahas in dual signs. The exception for adjacency is repeated."
+      }
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "दृष्टिचक्रमहं वक्ष्ये ययावद् ब्रह्मणोदितम्।\nतस्य विन्यासमात्रेण दृष्टिभेदः प्रकाश्यते",
+      "iast": "dṛṣṭicakramahaṃ vakṣye yayāvad brahmaṇoditam|\ntasya vinyāsamātreṇa dṛṣṭibhedaḥ prakāśyate"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "प्राचि मेषवृषौ लेख्यौ कर्कसिंहौ तथोत्तरे।\nतुलाऽली पश्चिमे विप्र मृगकुम्भौ च दक्षिणे",
+      "iast": "prāci meṣavṛṣau lekhyau karkasiṃhau tathottare|\ntulā'lī paścime vipra mṛgakumbhau ca dakṣiṇe"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "ईशकोणे तु मिथुनं वायव्ये कन्यकां तथा।\nनौरृर्त्यां चापमालिख्य वह्निकोणे छषं लिखेत्",
+      "iast": "īśakoṇe tu mithunaṃ vāyavye kanyakāṃ tathā|\nnaurṛrtyāṃ cāpamālikhya vahnikoṇe chaṣaṃ likhet"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "एवं चतुर्भुजाकारं वृत्ताकारमथापि वा।\nदृष्टिचक्रं प्रविन्यस्यैवं ततो दृष्टिं विचारयेत्",
+      "iast": "evaṃ caturbhujākāraṃ vṛttākāramathāpi vā|\ndṛṣṭicakraṃ pravinyasyaivaṃ tato dṛṣṭiṃ vicārayet"
+    }
+  ]
+}

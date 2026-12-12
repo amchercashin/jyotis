@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "94",
+  "title": {
+    "ru": "Джйештха и ганданта",
+    "en": "Jyeshtha and gandanta"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85917",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "ज्येष्ठागण्डान्तजातस्तु पितुः स्वस्य च नाशकः ।\nतस्य शान्तिविधिं वक्ष्ये सर्वविघ्नोपशान्तये",
+      "iast": "jyeṣṭhāgaṇḍāntajātastu pituḥ svasya ca nāśakaḥ |\ntasya śāntividhiṃ vakṣye sarvavighnopaśāntaye"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "मूलशान्तिसमं सर्वमात्रापि मण्डपादिकम् ।\nइन्द्रोऽत्र देवता तद्वदधिदेवोऽनलस्तथा",
+      "iast": "mūlaśāntisamaṃ sarvamātrāpi maṇḍapādikam |\nindro'tra devatā tadvadadhidevo'nalastathā"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "विज्ञेयं च तथा विप्र रक्षः प्रत्यधिदैवतम् ।\nयथाशक्ति सुवर्णेन कुर्यादिन्द्रस्वरूपकम्",
+      "iast": "vijñeyaṃ ca tathā vipra rakṣaḥ pratyadhidaivatam |\nyathāśakti suvarṇena kuryādindrasvarūpakam"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "वज्राङ्कुशधरं दिव्यं गजराजोपरिस्थितम् ।\nशालितण्डुलसंयुक्तकुम्भस्योपरि पूजयेत्",
+      "iast": "vajrāṅkuśadharaṃ divyaṃ gajarājoparisthitam |\nśālitaṇḍulasaṃyuktakumbhasyopari pūjayet"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "स्वस्वगृह्योक्तमन्त्रेण गन्धपुष्पाक्षतादिभिः ।\nअभिषेकं च होमं च कुर्याद् ब्राह्मणभोजनम्",
+      "iast": "svasvagṛhyoktamantreṇa gandhapuṣpākṣatādibhiḥ |\nabhiṣekaṃ ca homaṃ ca kuryād brāhmaṇabhojanam"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "इन्द्रसूक्तं जपेद् भक्त्या मन्त्रं मृत्युञ्जयं तथा ।\nप्रार्थयेदिन्द्रदेवं च ततः शान्तिमवाप्नुयात्",
+      "iast": "indrasūktaṃ japed bhaktyā mantraṃ mṛtyuñjayaṃ tathā |\nprārthayedindradevaṃ ca tataḥ śāntimavāpnuyāt"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "अथ वा शक्त्यभावे तु कुर्याद् गोदानमेव हि ।\nयतः समस्तभूदानाद् गोदानमतिरिच्यते",
+      "iast": "atha vā śaktyabhāve tu kuryād godānameva hi |\nyataḥ samastabhūdānād godānamatiricyate"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "मूलेन्द्राहिमघागण्डजाते दद्याद् गवां त्रयम् ।\nगोयुग्मं पौष्णदास्रोत्थे गण्डान्ते च द्विजन्मने",
+      "iast": "mūlendrāhimaghāgaṇḍajāte dadyād gavāṃ trayam |\ngoyugmaṃ pauṣṇadāsrotthe gaṇḍānte ca dvijanmane"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "अन्यगण्डे च दुर्योगे गामेकां हि प्रदापयेत् ।\nगोरभावे च विप्राय दद्यात् तन्मूल्यमेव हि",
+      "iast": "anyagaṇḍe ca duryoge gāmekāṃ hi pradāpayet |\ngorabhāve ca viprāya dadyāt tanmūlyameva hi"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "ज्येष्ठनक्षत्रजा कन्या विनिहन्ति धवाग्रजम् ।\nविशाखान्त्यपदोत्पन्ना कन्या देवरघातिनी",
+      "iast": "jyeṣṭhanakṣatrajā kanyā vinihanti dhavāgrajam |\nviśākhāntyapadotpannā kanyā devaraghātinī"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "तस्याः प्रदानकालेऽतो गोदानमपि कारयेत् ।\nआश्लेषान्त्यत्रिपादोत्थौ मूलाद्यत्रिपदोद्भवौ",
+      "iast": "tasyāḥ pradānakāle'to godānamapi kārayet |\nāśleṣāntyatripādotthau mūlādyatripadodbhavau"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "कन्यासुतौ हतः श्वश्रूं श्वशुरञ्च यथाक्रमम् ।\nतयोर्विवाहकालेऽतः शान्तिं कुर्याद् विचक्षणः",
+      "iast": "kanyāsutau hataḥ śvaśrūṃ śvaśurañca yathākramam |\ntayorvivāhakāle'taḥ śāntiṃ kuryād vicakṣaṇaḥ"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "तत्तदोषविनाशाय यथावित्तानुसारतः ।\nधवाग्रजद्यभावे तु न दोषाय प्रजायते",
+      "iast": "tattadoṣavināśāya yathāvittānusārataḥ |\ndhavāgrajadyabhāve tu na doṣāya prajāyate"
+    }
+  ]
+}

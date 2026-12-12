@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "21",
+  "title": {
+    "ru": "Десятый дом",
+    "en": "Tenth house"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74905",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "कर्मभावफलं चाऽथ कथयामि तवाग्रतः।\nसृणु मैत्रेय तत्त्वेन ब्रह्मगर्गादिभाषितम्",
+      "iast": "karmabhāvaphalaṃ cā'tha kathayāmi tavāgrataḥ|\nsṛṇu maitreya tattvena brahmagargādibhāṣitam"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "सबले कर्मभावेशे स्वोच्चे स्वांशे स्वराशिगे।\nजातस्तातसुखेनाढ्यो यशस्वी शुभकर्मकृत्",
+      "iast": "sabale karmabhāveśe svocce svāṃśe svarāśige|\njātastātasukhenāḍhyo yaśasvī śubhakarmakṛt"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "कर्माधिपो बलोनश्चेत् कर्मवैकल्यमादिशेत्।\nसैहिः केन्द्रत्रिकोणस्थो ज्योतिष्टोमादियागकृत्",
+      "iast": "karmādhipo balonaścet karmavaikalyamādiśet|\nsaihiḥ kendratrikoṇastho jyotiṣṭomādiyāgakṛt"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "कर्मेशे शुभसंयुक्ते शुभस्थानगते तथा।\nराजद्वारे च वाणिज्ये सदा लाभोऽन्यथान्यथा",
+      "iast": "karmeśe śubhasaṃyukte śubhasthānagate tathā|\nrājadvāre ca vāṇijye sadā lābho'nyathānyathā"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "दशमे पापसंयुक्ते लाभे पापसमन्विते।\nदुष्कृतिं लभते मर्त्यः स्वजनानां विदूषकः",
+      "iast": "daśame pāpasaṃyukte lābhe pāpasamanvite|\nduṣkṛtiṃ labhate martyaḥ svajanānāṃ vidūṣakaḥ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "कर्मेशे नाशराशिस्थे राहुणा संयुते तथा।\nजनद्वेषी महामूर्खो दुष्कृतिं लभते नरः",
+      "iast": "karmeśe nāśarāśisthe rāhuṇā saṃyute tathā|\njanadveṣī mahāmūrkho duṣkṛtiṃ labhate naraḥ"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "कर्मेशे द्यूनराशिस्थे मन्दभौमसमन्विते।\nद्यूनेशे पापसंयुते शिश्नोदरपरायणः",
+      "iast": "karmeśe dyūnarāśisthe mandabhaumasamanvite|\ndyūneśe pāpasaṃyute śiśnodaraparāyaṇaḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "तुङ्गराशिं समाश्रित्य कर्मेशे गुरुसंयुते।\nभाग्येशे कर्मराशिस्थे मानैश्वर्यप्रतापवान्",
+      "iast": "tuṅgarāśiṃ samāśritya karmeśe gurusaṃyute|\nbhāgyeśe karmarāśisthe mānaiśvaryapratāpavān"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "लाभेशे कर्मराशिस्थे कर्मेशे लग्नसंयुते।\nतावुभौ केन्द्रगौ वापि सुखजीवनभाग् भवेत्",
+      "iast": "lābheśe karmarāśisthe karmeśe lagnasaṃyute|\ntāvubhau kendragau vāpi sukhajīvanabhāg bhavet"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "कर्मेशे बलसंयुक्ते मीने गुरुसमन्विते।\nवस्त्राभरणसौख्यादि लभते नात्र संशयः",
+      "iast": "karmeśe balasaṃyukte mīne gurusamanvite|\nvastrābharaṇasaukhyādi labhate nātra saṃśayaḥ"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "लाभस्थानगते सूर्ये राहुभौमसमन्विते।\nरविपुत्रेण संयुक्ते कर्मच्छेत्ता भवेन्नरः",
+      "iast": "lābhasthānagate sūrye rāhubhaumasamanvite|\nraviputreṇa saṃyukte karmacchettā bhavennaraḥ"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "मीने जीवे भृगुयुते लग्नेशे बलसंयुते।\nस्वोच्चराशिगते चन्द्रे सम्यग्ज्ञानार्थवान् भवेत्",
+      "iast": "mīne jīve bhṛguyute lagneśe balasaṃyute|\nsvoccarāśigate candre samyagjñānārthavān bhavet"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "केन्द्रेशे लाभराशिस्थे लाभेशे लग्नसंस्थिते।\nकर्मराशिस्थिते शुक्रे रत्नवान् स नरो भवेत्",
+      "iast": "kendreśe lābharāśisthe lābheśe lagnasaṃsthite|\nkarmarāśisthite śukre ratnavān sa naro bhavet"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "केन्द्रत्रिकोणगे कर्मनाथे स्वोच्चसमाश्रिते।\nगुरुणा सहिते दृष्टे स कर्मसहितो भवेत्",
+      "iast": "kendratrikoṇage karmanāthe svoccasamāśrite|\nguruṇā sahite dṛṣṭe sa karmasahito bhavet"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "कर्मेशे लग्नभावस्थे लग्नेशेन समन्विते।\nकेन्द्रत्रिकोणगे चन्द्रे सत्कर्मनिरतो भवेत्",
+      "iast": "karmeśe lagnabhāvasthe lagneśena samanvite|\nkendratrikoṇage candre satkarmanirato bhavet"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "कर्मस्थानगते मन्दे नीचखेचरसंयुते।\nकर्मांशे पापसंयुक्ते कर्महीनो भवेन्नरः",
+      "iast": "karmasthānagate mande nīcakhecarasaṃyute|\nkarmāṃśe pāpasaṃyukte karmahīno bhavennaraḥ"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "कर्मेशे नाशराशिस्थे रन्ध्रेशे कर्मसंस्थिते।\nपापग्रहेण संयुक्ते दुष्कर्म निरतो भवेत्",
+      "iast": "karmeśe nāśarāśisthe randhreśe karmasaṃsthite|\npāpagraheṇa saṃyukte duṣkarma nirato bhavet"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "कर्मेशे नीचराशिस्थे कर्मस्थे पापखेचरे।\nकर्मभात्कर्मगे पापे कर्मवैकल्यमादिशेत्",
+      "iast": "karmeśe nīcarāśisthe karmasthe pāpakhecare|\nkarmabhātkarmage pāpe karmavaikalyamādiśet"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "कर्मस्थानगते चन्द्रे तदीशे तत्त्रिकोणगे।\nलग्नेशे केन्द्रभावस्थे सत्कीर्तिसहितो भवेत्",
+      "iast": "karmasthānagate candre tadīśe tattrikoṇage|\nlagneśe kendrabhāvasthe satkīrtisahito bhavet"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "लाभेशे कर्मभावस्थे कर्मेशे बलसंयुक्ते।\nदेवेन्द्रगुरुणा दृष्टे सत्कीर्तिसहितो भवेत्",
+      "iast": "lābheśe karmabhāvasthe karmeśe balasaṃyukte|\ndevendraguruṇā dṛṣṭe satkīrtisahito bhavet"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "कर्मस्थानाधिपे भाग्ये लग्नेशे कर्मसंयुते।\nलग्नात् पञ्चमगे चन्द्रे ख्यातनामा नरो भवेत्",
+      "iast": "karmasthānādhipe bhāgye lagneśe karmasaṃyute|\nlagnāt pañcamage candre khyātanāmā naro bhavet"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "इति कर्मफलं प्रोक्तं संक्षेपेण द्विजोत्तम।\nलग्नकर्मेशसम्बन्धादूह्यमन्यदपि स्वयम्",
+      "iast": "iti karmaphalaṃ proktaṃ saṃkṣepeṇa dvijottama|\nlagnakarmeśasambandhādūhyamanyadapi svayam"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "97",
+  "title": {
+    "ru": "Заключение",
+    "en": "Conclusion"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85924",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "यच्छास्त्रं ब्रह्मणा प्रोक्तं नारदाय महात्मने ।\nतदेव शौनकादिभ्यो नारदः प्राह सादरम्",
+      "iast": "yacchāstraṃ brahmaṇā proktaṃ nāradāya mahātmane |\ntadeva śaunakādibhyo nāradaḥ prāha sādaram"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "ततो मया यथा ज्ञातं तुभ्यमुक्तं तथा द्विज ।\nनासूयकाय दातव्यं परनिन्दारताय वा",
+      "iast": "tato mayā yathā jñātaṃ tubhyamuktaṃ tathā dvija |\nnāsūyakāya dātavyaṃ paranindāratāya vā"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "जडाय दुर्विनीताय नाज्ञाताय कदाचन ।\nदेयमेतत्सुरिलाय भक्ताय सत्यवादिने",
+      "iast": "jaḍāya durvinītāya nājñātāya kadācana |\ndeyametatsurilāya bhaktāya satyavādine"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "मेधाविने विनीताय सम्यग् ज्ञातकुलाय च ।\nपुण्यदं ज्यौतिषं शास्त्रमग्र्यं वेदाङ्गमुत्तमम्",
+      "iast": "medhāvine vinītāya samyag jñātakulāya ca |\npuṇyadaṃ jyautiṣaṃ śāstramagryaṃ vedāṅgamuttamam"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "जानाति कालमानं यो ग्रहर्क्षाणां च संस्थितिम् ।\nहोराशास्त्रमिदं सम्यक् स विजानाति नाऽपरः",
+      "iast": "jānāti kālamānaṃ yo graharkṣāṇāṃ ca saṃsthitim |\nhorāśāstramidaṃ samyak sa vijānāti nā'paraḥ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "होराशास्त्रार्थतत्त्वज्ञः सत्यवाग् विजितेन्द्रियः ।\nशुभाऽशुभं फलं वक्ति सत्यं तद्वचनं भवेत्",
+      "iast": "horāśāstrārthatattvajñaḥ satyavāg vijitendriyaḥ |\nśubhā'śubhaṃ phalaṃ vakti satyaṃ tadvacanaṃ bhavet"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "ये सुशास्त्रं पठन्तीदं ये वा शृण्वन्ति भक्तितः ।\nतेषांमायुर्बलं वित्तं वृद्धिमेति यशः सदा",
+      "iast": "ye suśāstraṃ paṭhantīdaṃ ye vā śṛṇvanti bhaktitaḥ |\nteṣāṃmāyurbalaṃ vittaṃ vṛddhimeti yaśaḥ sadā"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "इत्थं पराशरेणोक्तं होराशास्त्रं चमत्कृतम् ।\nनवं नवजनप्रीत्यै विविधाध्यायसंयुतम्",
+      "iast": "itthaṃ parāśareṇoktaṃ horāśāstraṃ camatkṛtam |\nnavaṃ navajanaprītyai vividhādhyāyasaṃyutam"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "श्रेष्ठं जगद्धितायेदं मैत्रेयाय द्विजन्मने ।\nततः प्रचरितं पृथ्व्यामादृतं सादरं जनैः",
+      "iast": "śreṣṭhaṃ jagaddhitāyedaṃ maitreyāya dvijanmane |\ntataḥ pracaritaṃ pṛthvyāmādṛtaṃ sādaraṃ janaiḥ"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "ग्रन्थेऽस्मिन् पृथगध्यायैर्विषया विनिवेशिताः ।\nसृष्टिक्रमोऽवताराश्च गुणाः खेटस्य भस्य च",
+      "iast": "granthe'smin pṛthagadhyāyairviṣayā viniveśitāḥ |\nsṛṣṭikramo'vatārāśca guṇāḥ kheṭasya bhasya ca"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "विशेषलग्नं वर्गाश्च तद्विवेकश्च राशिदृक् ।\nअरिष्टं तद्विभङ्गश्च विवेको भावजस्तथा",
+      "iast": "viśeṣalagnaṃ vargāśca tadvivekaśca rāśidṛk |\nariṣṭaṃ tadvibhaṅgaśca viveko bhāvajastathā"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "भावानां च फलाध्यायो भावेशोत्थफलं तथा ।\nअप्रकाशफलं स्पष्टखेटदृष्टिप्रसाधनम्",
+      "iast": "bhāvānāṃ ca phalādhyāyo bhāveśotthaphalaṃ tathā |\naprakāśaphalaṃ spaṣṭakheṭadṛṣṭiprasādhanam"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "ततः स्पष्टबलाध्यायः इष्टकष्टप्रसाधनम् ।\nपदं चोपपदं तद्वदर्गला त्वथ कारकाः",
+      "iast": "tataḥ spaṣṭabalādhyāyaḥ iṣṭakaṣṭaprasādhanam |\npadaṃ copapadaṃ tadvadargalā tvatha kārakāḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "कारकांशफलं योगकारकाध्याय एव च ।\nनाभसा विविधा योगाश्चन्द्रयोगोऽर्कयोगकः",
+      "iast": "kārakāṃśaphalaṃ yogakārakādhyāya eva ca |\nnābhasā vividhā yogāścandrayogo'rkayogakaḥ"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "राजयोगस्ततः प्रोक्तो राजसम्बन्धयोगकः ।\nविशेषधनयोगाश्च योगा दारिद्र्यकारकाः",
+      "iast": "rājayogastataḥ prokto rājasambandhayogakaḥ |\nviśeṣadhanayogāśca yogā dāridryakārakāḥ"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "आयुर्मारकभेदाश्च ग्रहावस्थाः फलान्विताः ।\nनानाविधदशाध्यायास्तत्फलाध्यायः संयुताः",
+      "iast": "āyurmārakabhedāśca grahāvasthāḥ phalānvitāḥ |\nnānāvidhadaśādhyāyāstatphalādhyāyaḥ saṃyutāḥ"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "अन्तःप्रत्यन्तरप्राणसूक्ष्मसंज्ञाश्च तद्भिदाः ।\nसूर्याद्यष्टकवर्गश्च त्रिकोणपरिशोधनम्",
+      "iast": "antaḥpratyantaraprāṇasūkṣmasaṃjñāśca tadbhidāḥ |\nsūryādyaṣṭakavargaśca trikoṇapariśodhanam"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "एकाधिपत्यसंशुद्धिस्ततः पिण्डप्रसाधनम् ।\nततश्चाऽष्टकवर्गाणां प्रस्फुटानि फलानि च",
+      "iast": "ekādhipatyasaṃśuddhistataḥ piṇḍaprasādhanam |\ntataścā'ṣṭakavargāṇāṃ prasphuṭāni phalāni ca"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "ततोऽप्यष्टकवर्गायुःसाधनं च ततः परम् ।\nसमुदायाष्टवर्गोत्थफलाध्यायः परिस्फुटः",
+      "iast": "tato'pyaṣṭakavargāyuḥsādhanaṃ ca tataḥ param |\nsamudāyāṣṭavargotthaphalādhyāyaḥ parisphuṭaḥ"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "ग्रहरश्मिफलाध्यायः सुदर्शनफलं तथा ।\nमहापुरुषचिह्नानि महाभूतफलानि च",
+      "iast": "graharaśmiphalādhyāyaḥ sudarśanaphalaṃ tathā |\nmahāpuruṣacihnāni mahābhūtaphalāni ca"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "गुणत्रयफलाध्यायस्ततोऽप्यज्ञातजन्मनाम् ।\nजन्मलग्नादिविज्ञानं प्रव्रज्यालक्षणानि च",
+      "iast": "guṇatrayaphalādhyāyastato'pyajñātajanmanām |\njanmalagnādivijñānaṃ pravrajyālakṣaṇāni ca"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "स्त्रीणां च फलवैष्ट्यमङ्गलक्ष्मफलानि च ।\nपूर्वपापोत्थशापोत्थयोगा वैपुत्र्यकारकाः",
+      "iast": "strīṇāṃ ca phalavaiṣṭyamaṅgalakṣmaphalāni ca |\npūrvapāpotthaśāpotthayogā vaiputryakārakāḥ"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "सत्पुत्रप्राप्त्युपायाश्च सहैव प्रतिपादिताः ।\nजन्मन्यनिष्टलग्नर्क्षतिथ्यादिप्रतिपादनम्",
+      "iast": "satputraprāptyupāyāśca sahaiva pratipāditāḥ |\njanmanyaniṣṭalagnarkṣatithyādipratipādanam"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "तत्तच्छान्तिविधिश्चैव संक्षेपेण प्रदर्शितः ।\nप्रसवस्य विकाराश्च कथिताः शान्तिसंयुताः",
+      "iast": "tattacchāntividhiścaiva saṃkṣepeṇa pradarśitaḥ |\nprasavasya vikārāśca kathitāḥ śāntisaṃyutāḥ"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "एवं जातकवर्येऽत्र निविष्टा विषयाः शतम् ।\nविज्ञाय विबुधास्त्वेतान् प्राप्नुवन्तु यशः श्रियम्",
+      "iast": "evaṃ jātakavarye'tra niviṣṭā viṣayāḥ śatam |\nvijñāya vibudhāstvetān prāpnuvantu yaśaḥ śriyam"
+    }
+  ]
+}

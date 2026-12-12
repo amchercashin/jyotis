@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "76",
+  "title": {
+    "ru": "Пять элементов",
+    "en": "The five elements"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85880",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथ पञ्चमहाभूतच्छायाज्ञानं वदामि ते ।\nज्ञायते येन खेटानां वर्तमानदशा बुधैः",
+      "iast": "atha pañcamahābhūtacchāyājñānaṃ vadāmi te |\njñāyate yena kheṭānāṃ vartamānadaśā budhaiḥ"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "शिखिभूखाम्बुवातानामधिपा मङ्गलादयः ।\nतत्तद्बलावशाज्ज्ञेयं तत्तद्भूतभवं फलम्",
+      "iast": "śikhibhūkhāmbuvātānāmadhipā maṅgalādayaḥ |\ntattadbalāvaśājjñeyaṃ tattadbhūtabhavaṃ phalam"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "सबले मङ्गले वह्निस्वभावो जायते नरः ।\nबुधे महीस्वभावः स्यादाकाशप्रकृतिर्गुरौ",
+      "iast": "sabale maṅgale vahnisvabhāvo jāyate naraḥ |\nbudhe mahīsvabhāvaḥ syādākāśaprakṛtirgurau"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "शुक्रे जलस्वभावश्च मारुतप्रकृतिः शनौ ।\nमिश्रैर्मिश्रस्वभावश्च विज्ञेयो द्विजसत्तम",
+      "iast": "śukre jalasvabhāvaśca mārutaprakṛtiḥ śanau |\nmiśrairmiśrasvabhāvaśca vijñeyo dvijasattama"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "सूर्ये वह्निस्वभावश्च जलप्रकृतिको विधौ ।\nस्वदशायां ग्रहाश्छायां व्यंजयन्ति स्वभूतजाम्",
+      "iast": "sūrye vahnisvabhāvaśca jalaprakṛtiko vidhau |\nsvadaśāyāṃ grahāśchāyāṃ vyaṃjayanti svabhūtajām"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "क्षुधार्तश्चपलः शूरः कृशः प्राज्ञोऽतिभक्षणः ।\nतीक्ष्नो गौरतनुर्मानी वह्निप्रकृतिको नरः",
+      "iast": "kṣudhārtaścapalaḥ śūraḥ kṛśaḥ prājño'tibhakṣaṇaḥ |\ntīkṣno gauratanurmānī vahniprakṛtiko naraḥ"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "कर्पूरोत्पलफ़न्धाढ्यो भोगी स्थिरसुखी बली ।\nक्षमावान् सिंहनादश्च महीप्रकृतिको नरः",
+      "iast": "karpūrotpalafandhāḍhyo bhogī sthirasukhī balī |\nkṣamāvān siṃhanādaśca mahīprakṛtiko naraḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "शब्दार्थवित् सुनीतिज्ञो प्रगल्भो ज्ञानसंयुतः ।\nविवृतास्योऽतिदीर्घश्च व्योमप्रकृतिसम्भवः",
+      "iast": "śabdārthavit sunītijño pragalbho jñānasaṃyutaḥ |\nvivṛtāsyo'tidīrghaśca vyomaprakṛtisambhavaḥ"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "कान्तिमान् भारवाही च प्रियवाक् पृथिवीपतिः ।\nबहुमित्रा मृदुर्विद्वान् जलप्रकृतिसम्भवः",
+      "iast": "kāntimān bhāravāhī ca priyavāk pṛthivīpatiḥ |\nbahumitrā mṛdurvidvān jalaprakṛtisambhavaḥ"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "वायुतत्त्वाधिको दाता क्रोधी गौरोऽटनप्रियः ।\nभूपतिश्च दुराधर्षः कृशाङ्गो जायते जनः",
+      "iast": "vāyutattvādhiko dātā krodhī gauro'ṭanapriyaḥ |\nbhūpatiśca durādharṣaḥ kṛśāṅgo jāyate janaḥ"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "स्वर्णदीप्तिः शुभा दृष्टिः सर्वकार्यार्थसिद्धिता ।\nविजयो धनलाभश्च वह्निभायां प्रजायते",
+      "iast": "svarṇadīptiḥ śubhā dṛṣṭiḥ sarvakāryārthasiddhitā |\nvijayo dhanalābhaśca vahnibhāyāṃ prajāyate"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "इष्टगन्धः शरीरे स्यात् सुस्निग्धनखदन्तता ।\nधर्मार्थसुखलाभश्च भूमिच्छाया यदा भवेत्",
+      "iast": "iṣṭagandhaḥ śarīre syāt susnigdhanakhadantatā |\ndharmārthasukhalābhaśca bhūmicchāyā yadā bhavet"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "स्वच्चा गगनजा छाया वाक्पटुत्वप्रदा भवेत् ।\nसुशब्दश्रवणोद्भूतं सुखं तत्र प्रजायते",
+      "iast": "svaccā gaganajā chāyā vākpaṭutvapradā bhavet |\nsuśabdaśravaṇodbhūtaṃ sukhaṃ tatra prajāyate"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "मृदुता स्वस्थता देहे जलच्छाया यदा भवेत् ।\nतदाऽभिष्टरसस्वादसुखं भवति देहिनः",
+      "iast": "mṛdutā svasthatā dehe jalacchāyā yadā bhavet |\ntadā'bhiṣṭarasasvādasukhaṃ bhavati dehinaḥ"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "मालिन्यं मूढता दैत्यं रोगश्च पवनोद्भवाः ।\nतदा च शोकसन्तापौ वायुच्छाया यदा भवेत्",
+      "iast": "mālinyaṃ mūḍhatā daityaṃ rogaśca pavanodbhavāḥ |\ntadā ca śokasantāpau vāyucchāyā yadā bhavet"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "एवं फलं बुधैर्ज्ञेयं सबलेषु कुजादिषु ।\nनिर्बलेषु तथा तेषु वक्तव्यं व्यत्ययाद् द्विज",
+      "iast": "evaṃ phalaṃ budhairjñeyaṃ sabaleṣu kujādiṣu |\nnirbaleṣu tathā teṣu vaktavyaṃ vyatyayād dvija"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "नीचशत्रुभगैश्चापि विपरीतं फलं वदेत् ।\nफलाप्तिरबलैः खेटैः स्वप्नचिन्तासु जायते",
+      "iast": "nīcaśatrubhagaiścāpi viparītaṃ phalaṃ vadet |\nphalāptirabalaiḥ kheṭaiḥ svapnacintāsu jāyate"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "तद्दुष्टफलशान्त्यर्थमपि चाज्ञातजन्मनाम् ।\nफलपक्त्या दशा ज्ञेया वर्तमाना नभःसदाम्",
+      "iast": "tadduṣṭaphalaśāntyarthamapi cājñātajanmanām |\nphalapaktyā daśā jñeyā vartamānā nabhaḥsadām"
+    }
+  ]
+}

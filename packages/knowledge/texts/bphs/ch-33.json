@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "33",
+  "title": {
+    "ru": "Каракамша",
+    "en": "Karak amsha"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74910",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथाऽहं सम्प्रवक्ष्यामि कारकांशफलं द्विज।\nमेषादिराशिगे स्वांशे यथावद् ब्रह्मभाषितम्",
+      "iast": "athā'haṃ sampravakṣyāmi kārakāṃśaphalaṃ dvija|\nmeṣādirāśige svāṃśe yathāvad brahmabhāṣitam"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "गृहे मूषकमार्जारा मेषांशे ह्वात्मकारके।\nसदा भयप्रदा विप्र पापयुक्ते विशेषतः",
+      "iast": "gṛhe mūṣakamārjārā meṣāṃśe hvātmakārake|\nsadā bhayapradā vipra pāpayukte viśeṣataḥ"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "वृषांशकगते स्वस्मिन् सुखदाश्च चतुष्पदाः।\nमिथुनांशगते तस्मिन् कण्ड्वादिव्याधिसम्भवः",
+      "iast": "vṛṣāṃśakagate svasmin sukhadāśca catuṣpadāḥ|\nmithunāṃśagate tasmin kaṇḍvādivyādhisambhavaḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "कर्कांशे च जलाद्भीतिः सिम्हांशे श्वपदाद्भयम्।\nकण्डूः स्थौल्यञ्च कन्यांशे तथा वह्निकणाद्भयम्",
+      "iast": "karkāṃśe ca jalādbhītiḥ simhāṃśe śvapadādbhayam|\nkaṇḍūḥ sthaulyañca kanyāṃśe tathā vahnikaṇādbhayam"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "तुलांशे च वणिग् जातो वस्रादिनिर्मितौ पटुः।\nअल्यंशे सर्पतो भीतिः पीडा मातुः पयोधरे",
+      "iast": "tulāṃśe ca vaṇig jāto vasrādinirmitau paṭuḥ|\nalyaṃśe sarpato bhītiḥ pīḍā mātuḥ payodhare"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "धनुरंशे क्रमादुच्चात् पतनं वाहनादपि।\nमरकांशे जलोद्भूतैर्जन्तुभिः खेचरस्तथा",
+      "iast": "dhanuraṃśe kramāduccāt patanaṃ vāhanādapi|\nmarakāṃśe jalodbhūtairjantubhiḥ khecarastathā"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "शंखमुक्ताप्रवालाद्यैर्लाभो भवति निश्चितः।\nकुम्भांशे च तडागादिकारको जायते जनः",
+      "iast": "śaṃkhamuktāpravālādyairlābho bhavati niścitaḥ|\nkumbhāṃśe ca taḍāgādikārako jāyate janaḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "मीनांशे कारके जातो मुक्तिभाग् द्विजसत्तम।\nनाऽशुभं शुभसंदृष्टे न शुभं पापवीक्षिते",
+      "iast": "mīnāṃśe kārake jāto muktibhāg dvijasattama|\nnā'śubhaṃ śubhasaṃdṛṣṭe na śubhaṃ pāpavīkṣite"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "कारकांशे शुभे विप्र लग्नांशे च शुभग्रहे।\nशुभसंवीक्षिते जातो राजा भवति निश्चितः",
+      "iast": "kārakāṃśe śubhe vipra lagnāṃśe ca śubhagrahe|\nśubhasaṃvīkṣite jāto rājā bhavati niścitaḥ"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "स्वांशाच्छुभग्रहाः केन्द्रे कोणे वा पापवर्जिताः।\nधनविद्यायुतो जातो मिश्रैर्मिश्रफलं वदेद्",
+      "iast": "svāṃśācchubhagrahāḥ kendre koṇe vā pāpavarjitāḥ|\ndhanavidyāyuto jāto miśrairmiśraphalaṃ vaded"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "उपग्रहे च विप्रेन्द्र स्वोच्चस्वर्क्षंसुभर्क्षगे।\nपापदृग्रहिते चाऽन्त्ये कैवल्यंतस्य निर्दिशेत्",
+      "iast": "upagrahe ca viprendra svoccasvarkṣaṃsubharkṣage|\npāpadṛgrahite cā'ntye kaivalyaṃtasya nirdiśet"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "चन्द्राऽरभृगुवर्गस्थ कारके पारदारिकः।\nविपर्यस्थेऽन्यथा ज्ञेयं फलं सर्वं विचक्षणैः",
+      "iast": "candrā'rabhṛguvargastha kārake pāradārikaḥ|\nviparyasthe'nyathā jñeyaṃ phalaṃ sarvaṃ vicakṣaṇaiḥ"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "कारकांशे रवौ जातो राजकार्यपरो द्विज।\nपूर्णेन्द्रौ भोगवान् विद्वान् शुक्रदृष्टे विशेषतः",
+      "iast": "kārakāṃśe ravau jāto rājakāryaparo dvija|\npūrṇendrau bhogavān vidvān śukradṛṣṭe viśeṣataḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "स्वांशे बलयुते भौमे जातः कन्तायुघी भवेत्।\nवह्निजीवी नरो वाऽपि रसवादी च जायते",
+      "iast": "svāṃśe balayute bhaume jātaḥ kantāyughī bhavet|\nvahnijīvī naro vā'pi rasavādī ca jāyate"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "बुधे बलयुते स्वांशे कलाशिल्पविचक्षनः।\nवाणिज्यकुशलश्चापि बुद्धिविद्यासमन्वितः",
+      "iast": "budhe balayute svāṃśe kalāśilpavicakṣanaḥ|\nvāṇijyakuśalaścāpi buddhividyāsamanvitaḥ"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "सुकर्मा ज्ञाननिष्ठश्च वेदवित् स्वांशगे गुरौ।\nशुक्रे शतेन्द्रियः कामी राजकीतो भवेन्नरः",
+      "iast": "sukarmā jñānaniṣṭhaśca vedavit svāṃśage gurau|\nśukre śatendriyaḥ kāmī rājakīto bhavennaraḥ"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "शनौ स्वांशगते जातः स्वकुलोचितकर्मकृत्।\nराहौ चौरश्च धनुष्को जातो वा लोहयन्त्रकृत्",
+      "iast": "śanau svāṃśagate jātaḥ svakulocitakarmakṛt|\nrāhau cauraśca dhanuṣko jāto vā lohayantrakṛt"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "विषवैद्योऽथवा विप्र जायते नाऽत्र संशयः।\nव्ययहारी गजादीनां केतौ चौरश्च जायते",
+      "iast": "viṣavaidyo'thavā vipra jāyate nā'tra saṃśayaḥ|\nvyayahārī gajādīnāṃ ketau cauraśca jāyate"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "रविराहू यदा स्वांशे सर्पाद् भीतिः प्रजायते।\nशुभदृष्टौ भयं नैव पापदृष्टौ मृतिभवेत्",
+      "iast": "ravirāhū yadā svāṃśe sarpād bhītiḥ prajāyate|\nśubhadṛṣṭau bhayaṃ naiva pāpadṛṣṭau mṛtibhavet"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "शुभषड्वर्गसंयुक्तौ विषवैद्यो भवेन् तदा।\nभौमेक्षिते कारकांशे भानुस्वर्भानुसंयुते",
+      "iast": "śubhaṣaḍvargasaṃyuktau viṣavaidyo bhaven tadā|\nbhaumekṣite kārakāṃśe bhānusvarbhānusaṃyute"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "अन्यग्र्हा न पश्यन्ति स्ववेश्मपरदाहकः।\nतस्मिन् बुधेक्षि ते चापि वह्निदो नैव जायते",
+      "iast": "anyagrhā na paśyanti svaveśmaparadāhakaḥ|\ntasmin budhekṣi te cāpi vahnido naiva jāyate"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "पापर्क्षे गुरुणा दृष्टे समीपगृहदाहकः।\nशुक्रदृष्टे तु विप्रेन्द्र गृहदाहो न जायते",
+      "iast": "pāparkṣe guruṇā dṛṣṭe samīpagṛhadāhakaḥ|\nśukradṛṣṭe tu viprendra gṛhadāho na jāyate"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "गुलिकेन युते स्वांशे पूर्णचन्द्रेण वीक्षिते।\nचौरैर्हृतधनो जातः स्वयं चौरोऽथवा भवेत्",
+      "iast": "gulikena yute svāṃśe pūrṇacandreṇa vīkṣite|\ncaurairhṛtadhano jātaḥ svayaṃ cauro'thavā bhavet"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "गृहादृष्टे सगुलिके विपदो वा विषैर्हतः।\nबुधदृष्टे बृहद्वीजो जायते नाऽत्र संशयः",
+      "iast": "gṛhādṛṣṭe sagulike vipado vā viṣairhataḥ|\nbudhadṛṣṭe bṛhadvījo jāyate nā'tra saṃśayaḥ"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "सकेतौ कारकांशे च पापदृष्टे द्विजोत्तम।\nजातस्य कर्णरोगो वा कर्णच्छेदः प्रजायते",
+      "iast": "saketau kārakāṃśe ca pāpadṛṣṭe dvijottama|\njātasya karṇarogo vā karṇacchedaḥ prajāyate"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "भृगुपुत्रेक्षिते तस्मिन् दीक्षितो जायते जनः।\nबुधार्किदृष्टे निर्वीर्यो जायते मानवो ध्रुवम्",
+      "iast": "bhṛguputrekṣite tasmin dīkṣito jāyate janaḥ|\nbudhārkidṛṣṭe nirvīryo jāyate mānavo dhruvam"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "बुधशुक्रेक्षिते तस्मिन् दासीपुत्रः प्रजायते।\nपुनर्भवासुतो वाऽपि जायते नाऽत्र संशयः",
+      "iast": "budhaśukrekṣite tasmin dāsīputraḥ prajāyate|\npunarbhavāsuto vā'pi jāyate nā'tra saṃśayaḥ"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "तपस्वी सनिना दृष्टे जातः प्रेष्योऽथवा भवेत्।\nशनिमात्रेक्षिते तस्मिन् जातः संन्यासिवेषवान्",
+      "iast": "tapasvī saninā dṛṣṭe jātaḥ preṣyo'thavā bhavet|\nśanimātrekṣite tasmin jātaḥ saṃnyāsiveṣavān"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "रविसुक्रेक्षिते तस्मिन् राजप्रेष्यो जनो भवेत्।\nइतिसंक्षेपतः प्रोक्तं कारकांशफलं द्विज",
+      "iast": "ravisukrekṣite tasmin rājapreṣyo jano bhavet|\nitisaṃkṣepataḥ proktaṃ kārakāṃśaphalaṃ dvija"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "स्वांशाद्धने च शुक्रारवर्गे स्यात् पारदारिकः।\nतयोर्दृग्योगतो ज्ञेयमिदमामरणं फलम्",
+      "iast": "svāṃśāddhane ca śukrāravarge syāt pāradārikaḥ|\ntayordṛgyogato jñeyamidamāmaraṇaṃ phalam"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "केतौ तत्प्रतिबन्धः स्यात् गुरौ तु स्रैण एव सः।\nराहौ चाऽर्थनिवृत्तिः स्यात् कारकांशाद् द्वितीयगे",
+      "iast": "ketau tatpratibandhaḥ syāt gurau tu sraiṇa eva saḥ|\nrāhau cā'rthanivṛttiḥ syāt kārakāṃśād dvitīyage"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "स्वांशात् तृतीयगे पापे जातः शूरः प्रतापवान्।\nतस्मिन् शुभग्रहे जातः कातरो नात्र संशयः",
+      "iast": "svāṃśāt tṛtīyage pāpe jātaḥ śūraḥ pratāpavān|\ntasmin śubhagrahe jātaḥ kātaro nātra saṃśayaḥ"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "स्वांशाच्चतुर्थभावे तु चन्द्रशुक्रयुतेक्षिते।\nतत्र वा स्वोच्चगे खेटे जातः प्रासादवान् भवेत्",
+      "iast": "svāṃśāccaturthabhāve tu candraśukrayutekṣite|\ntatra vā svoccage kheṭe jātaḥ prāsādavān bhavet"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "शनिराहुयुते तस्मैन् जातस्य च शिलागृहम्।\nऐष्टिकं कुजकेतुभ्यां गुरुणा दारवं गृहम्",
+      "iast": "śanirāhuyute tasmain jātasya ca śilāgṛham|\naiṣṭikaṃ kujaketubhyāṃ guruṇā dāravaṃ gṛham"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "तार्ण तु रविणा प्रोक्तं जातस्य भवनं द्विज।\nचन्द्रे त्वनावृते देशे पत्नीयोगः प्रजायते",
+      "iast": "tārṇa tu raviṇā proktaṃ jātasya bhavanaṃ dvija|\ncandre tvanāvṛte deśe patnīyogaḥ prajāyate"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "पञ्चमे कुजराहुभ्यां क्षयरोगस्य संभवः।\nरात्रिनाथेन दृष्टाभ्यां निश्चयेन प्रजायते",
+      "iast": "pañcame kujarāhubhyāṃ kṣayarogasya saṃbhavaḥ|\nrātrināthena dṛṣṭābhyāṃ niścayena prajāyate"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "कुजदृष्टौ तु जातस्य पिटकादिगदो भवेत्।\nकेतुदृष्टौ तु ग्रहणी जलरोगोऽथवा द्विज",
+      "iast": "kujadṛṣṭau tu jātasya piṭakādigado bhavet|\nketudṛṣṭau tu grahaṇī jalarogo'thavā dvija"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "सराहुगुलिके तत्र भयं क्षुदविषोद्भवम्।\nबुधे परमहंसश्च लगुडी वा प्रजायते",
+      "iast": "sarāhugulike tatra bhayaṃ kṣudaviṣodbhavam|\nbudhe paramahaṃsaśca laguḍī vā prajāyate"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "रवौ खेड्गधरो जातः कुजे कुन्तायुधी भवेत्।\nशनौ धनुर्धरो ज्ञेयो राहौ च लोहयन्त्रवान्",
+      "iast": "ravau kheḍgadharo jātaḥ kuje kuntāyudhī bhavet|\nśanau dhanurdharo jñeyo rāhau ca lohayantravān"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "केतौ च घटिकायन्त्री मानवो जायते द्विज।\nभार्गवे तु कविर्वाग्मी काव्यज्ञो जायते जनः",
+      "iast": "ketau ca ghaṭikāyantrī mānavo jāyate dvija|\nbhārgave tu kavirvāgmī kāvyajño jāyate janaḥ"
+    },
+    {
+      "id": "v41",
+      "number": "41",
+      "kind": "shloka",
+      "devanagari": "स्वांशे तत्पञ्चमे वाऽपि चन्द्रेज्याभ्यां च ग्रन्थकृत्।\nशुक्रेण किञ्चिदूनोऽसौ ततोऽप्यल्पो बुधेन च",
+      "iast": "svāṃśe tatpañcame vā'pi candrejyābhyāṃ ca granthakṛt|\nśukreṇa kiñcidūno'sau tato'pyalpo budhena ca"
+    },
+    {
+      "id": "v42",
+      "number": "42",
+      "kind": "shloka",
+      "devanagari": "गुरुणा केवलेनैव सर्वविद् ग्रन्थकृत् तथा।\nवेदवेदान्तविच्चापि न वाग्मी शाब्दकोऽपि सन्",
+      "iast": "guruṇā kevalenaiva sarvavid granthakṛt tathā|\nvedavedāntaviccāpi na vāgmī śābdako'pi san"
+    },
+    {
+      "id": "v43",
+      "number": "43",
+      "kind": "shloka",
+      "devanagari": "नैयायिकः कुजेनासौ ज्ञेन मीमांसकस्तथा।\nसभाजडस्तु शनिना गीतज्ञो रविणा स्मृतः",
+      "iast": "naiyāyikaḥ kujenāsau jñena mīmāṃsakastathā|\nsabhājaḍastu śaninā gītajño raviṇā smṛtaḥ"
+    },
+    {
+      "id": "v44",
+      "number": "44",
+      "kind": "shloka",
+      "devanagari": "चन्द्रेण सांख्ययोगज्ञः साहित्यज्ञश्च गायकः।\nकेतुना गणितज्ञोऽसौ राहणाऽपि तथैव च",
+      "iast": "candreṇa sāṃkhyayogajñaḥ sāhityajñaśca gāyakaḥ|\nketunā gaṇitajño'sau rāhaṇā'pi tathaiva ca"
+    },
+    {
+      "id": "v45",
+      "number": "45",
+      "kind": "shloka",
+      "devanagari": "सप्रदायस्य सिध्हिः स्यात् गुरुसम्बन्धतो द्विज।\nस्वांशाद् द्वितीयतः केचित् फलमेवं वदन्ति हि",
+      "iast": "sapradāyasya sidhhiḥ syāt gurusambandhato dvija|\nsvāṃśād dvitīyataḥ kecit phalamevaṃ vadanti hi"
+    },
+    {
+      "id": "v46",
+      "number": "46",
+      "kind": "shloka",
+      "devanagari": "स्वांशात् षष्ठगते पापे कर्षको जायते जनः।\nशुभग्रहेऽलसश्चेति तृतीयेऽपि फलं स्मृतम्",
+      "iast": "svāṃśāt ṣaṣṭhagate pāpe karṣako jāyate janaḥ|\nśubhagrahe'lasaśceti tṛtīye'pi phalaṃ smṛtam"
+    },
+    {
+      "id": "v47",
+      "number": "47",
+      "kind": "shloka",
+      "devanagari": "द्यूने चन्द्रगुरु यस्य भार्या तस्यातिसुन्दरी।\nतत्र कामवती शुक्रे बुधे चैव कलावती",
+      "iast": "dyūne candraguru yasya bhāryā tasyātisundarī|\ntatra kāmavatī śukre budhe caiva kalāvatī"
+    },
+    {
+      "id": "v48",
+      "number": "48",
+      "kind": "shloka",
+      "devanagari": "रवौ च स्वकुले गुप्ता शनौ चापि वयोऽधिका।\nतपस्विनी रुजाढ्य वा राहौ च विधवा स्मृता",
+      "iast": "ravau ca svakule guptā śanau cāpi vayo'dhikā|\ntapasvinī rujāḍhya vā rāhau ca vidhavā smṛtā"
+    },
+    {
+      "id": "v49",
+      "number": "49",
+      "kind": "shloka",
+      "devanagari": "शुभस्वामियुते रन्ध्रे स्वांशाद् दीर्घायुरुच्यते।\nपापेक्षितयुतेऽल्पायुर्मध्यायुर्मिश्रदृग्युते",
+      "iast": "śubhasvāmiyute randhre svāṃśād dīrghāyurucyate|\npāpekṣitayute'lpāyurmadhyāyurmiśradṛgyute"
+    },
+    {
+      "id": "v50",
+      "number": "50",
+      "kind": "shloka",
+      "devanagari": "कारकांशाच्च नवमे शुभग्रहयुतेक्षित।\nसत्यवादी गुरौ भक्तः स्वधर्मनिरतो नरः",
+      "iast": "kārakāṃśācca navame śubhagrahayutekṣita|\nsatyavādī gurau bhaktaḥ svadharmanirato naraḥ"
+    },
+    {
+      "id": "v51",
+      "number": "51",
+      "kind": "shloka",
+      "devanagari": "स्वांशाच्च नवमे भावे पापग्रहयुतेक्षिते।\nस्वधर्मनिरतो बाल्ये मिथ्यावादी च वार्धके",
+      "iast": "svāṃśācca navame bhāve pāpagrahayutekṣite|\nsvadharmanirato bālye mithyāvādī ca vārdhake"
+    },
+    {
+      "id": "v52",
+      "number": "52",
+      "kind": "shloka",
+      "devanagari": "नवमे कारकांशाच्च शनिराहुयुतेक्षिते।\nगुरुद्रोही भवेद् बालः शास्त्रेषु विमुखो नरः",
+      "iast": "navame kārakāṃśācca śanirāhuyutekṣite|\ngurudrohī bhaved bālaḥ śāstreṣu vimukho naraḥ"
+    },
+    {
+      "id": "v53",
+      "number": "53",
+      "kind": "shloka",
+      "devanagari": "कारकांशाच्च नवमे गुरुभानुयुतेक्षिते।\nतदाऽपि गुरुद्रोही स्यात् गुरुवाक्यं न मन्यते",
+      "iast": "kārakāṃśācca navame gurubhānuyutekṣite|\ntadā'pi gurudrohī syāt guruvākyaṃ na manyate"
+    },
+    {
+      "id": "v54",
+      "number": "54",
+      "kind": "shloka",
+      "devanagari": "कारकांशाच्च नवमे शुक्रभौमयुतेक्षिते।\nषड्वर्गादिकयोगे तु मरणं पारदारिकम्",
+      "iast": "kārakāṃśācca navame śukrabhaumayutekṣite|\nṣaḍvargādikayoge tu maraṇaṃ pāradārikam"
+    },
+    {
+      "id": "v55",
+      "number": "55",
+      "kind": "shloka",
+      "devanagari": "कारकांशाच्च नवमे ज्ञेन्दुयुक्तेक्षिते द्विज।\nपरस्त्री सङ्गमाद् बालो बन्धको भवति ध्रुवम्",
+      "iast": "kārakāṃśācca navame jñenduyuktekṣite dvija|\nparastrī saṅgamād bālo bandhako bhavati dhruvam"
+    },
+    {
+      "id": "v56",
+      "number": "56",
+      "kind": "shloka",
+      "devanagari": "नवमे केवलेनैवे गुरुणा च युतेक्षिते।\nस्त्रीलोतुपो भवेज्जातो विषयी चैव जायते",
+      "iast": "navame kevalenaive guruṇā ca yutekṣite|\nstrīlotupo bhavejjāto viṣayī caiva jāyate"
+    },
+    {
+      "id": "v57",
+      "number": "57",
+      "kind": "shloka",
+      "devanagari": "कारकांशाच्च दशमे शुभल्हेटयुतेक्षिते।\nस्थिरवित्तो भवेद् बालो गम्भीरो बलबुद्धिमान्",
+      "iast": "kārakāṃśācca daśame śubhalheṭayutekṣite|\nsthiravitto bhaved bālo gambhīro balabuddhimān"
+    },
+    {
+      "id": "v58",
+      "number": "58",
+      "kind": "shloka",
+      "devanagari": "दशमे कारकांशाच्च पापखेटयुतेक्षिते।\nव्यापारे जायते हानिः पितृसौख्येन वर्जितः",
+      "iast": "daśame kārakāṃśācca pāpakheṭayutekṣite|\nvyāpāre jāyate hāniḥ pitṛsaukhyena varjitaḥ"
+    },
+    {
+      "id": "v59",
+      "number": "59",
+      "kind": "shloka",
+      "devanagari": "दशमे कारकांशाच्च बुधशुक्रयुतेक्षिते।\nव्यापारे बहुलाभश्च महत्कर्मकर् नरः",
+      "iast": "daśame kārakāṃśācca budhaśukrayutekṣite|\nvyāpāre bahulābhaśca mahatkarmakar naraḥ"
+    },
+    {
+      "id": "v60",
+      "number": "60",
+      "kind": "shloka",
+      "devanagari": "कारकांशाच्च दशमे रविचन्द्रयुतेक्षिते।\nगुरुदृष्टयुते विप्र जातको राज्यभाग् भवेत्",
+      "iast": "kārakāṃśācca daśame ravicandrayutekṣite|\ngurudṛṣṭayute vipra jātako rājyabhāg bhavet"
+    },
+    {
+      "id": "v61",
+      "number": "61",
+      "kind": "shloka",
+      "devanagari": "स्वांशादेकादशे स्थाने शुभखेटयुतेक्षिते।\nभ्रातृसौख्ययुतो बालः सर्वकार्येषु लाभकृत्",
+      "iast": "svāṃśādekādaśe sthāne śubhakheṭayutekṣite|\nbhrātṛsaukhyayuto bālaḥ sarvakāryeṣu lābhakṛt"
+    },
+    {
+      "id": "v62",
+      "number": "62",
+      "kind": "shloka",
+      "devanagari": "एकादशे सपापे तु कुमार्गाल्लाबकृन्नरः।\nविख्यातो विक्रमी चैव जायते नाऽत्र संशयः",
+      "iast": "ekādaśe sapāpe tu kumārgāllābakṛnnaraḥ|\nvikhyāto vikramī caiva jāyate nā'tra saṃśayaḥ"
+    },
+    {
+      "id": "v63",
+      "number": "63",
+      "kind": "shloka",
+      "devanagari": "कारकांशाद् व्ययस्थाने सद्ग्रहे सद्व्ययो भवेत्।\nअसद्व्ययोऽशुभे ज्ञयो ग्रहाभावे च सत्फलम्",
+      "iast": "kārakāṃśād vyayasthāne sadgrahe sadvyayo bhavet|\nasadvyayo'śubhe jñayo grahābhāve ca satphalam"
+    },
+    {
+      "id": "v64",
+      "number": "64",
+      "kind": "shloka",
+      "devanagari": "कारकांशाद् व्ययस्थाने स्वभोच्चस्थे शुभग्रहे।\nसद्गतिर्जायते तस्य शुभलोकमवाप्नुयात्",
+      "iast": "kārakāṃśād vyayasthāne svabhoccasthe śubhagrahe|\nsadgatirjāyate tasya śubhalokamavāpnuyāt"
+    },
+    {
+      "id": "v65",
+      "number": "65",
+      "kind": "shloka",
+      "devanagari": "कारकांशाद् व्यये केतौ शुभखेटयुतेक्षिते।\nतदा तु जायते मुक्तिः सायुज्यपदमाप्नुयात्",
+      "iast": "kārakāṃśād vyaye ketau śubhakheṭayutekṣite|\ntadā tu jāyate muktiḥ sāyujyapadamāpnuyāt"
+    },
+    {
+      "id": "v66",
+      "number": "66",
+      "kind": "shloka",
+      "devanagari": "मेषे धनुषि वा केतौ कारकांशात् व्यये स्थिते।\nशुभखेटेन सन्दृष्टे सायुजपदमाप्नुयात्",
+      "iast": "meṣe dhanuṣi vā ketau kārakāṃśāt vyaye sthite|\nśubhakheṭena sandṛṣṭe sāyujapadamāpnuyāt"
+    },
+    {
+      "id": "v67",
+      "number": "67",
+      "kind": "shloka",
+      "devanagari": "व्यये च केवले केतौ पापयुक्तेक्षितेपि वा।\nन तदा जायते मुक्तिः शुभलोकं न पश्यति",
+      "iast": "vyaye ca kevale ketau pāpayuktekṣitepi vā|\nna tadā jāyate muktiḥ śubhalokaṃ na paśyati"
+    },
+    {
+      "id": "v68",
+      "number": "68",
+      "kind": "shloka",
+      "devanagari": "रविणा संयुते केतौ कारकांशाद् व्ययस्थिते।\nशिवभक्तिर्भवेस्यत्त निर्विशंकं द्विजोत्तम",
+      "iast": "raviṇā saṃyute ketau kārakāṃśād vyayasthite|\nśivabhaktirbhavesyatta nirviśaṃkaṃ dvijottama"
+    },
+    {
+      "id": "v69",
+      "number": "69",
+      "kind": "shloka",
+      "devanagari": "चन्द्रेण संयुते केतौ कारकांशाद् व्ययस्थिते।\nगौर्यां भक्तिर्भवेत्तस्य शाक्तिको जायते नरः",
+      "iast": "candreṇa saṃyute ketau kārakāṃśād vyayasthite|\ngauryāṃ bhaktirbhavettasya śāktiko jāyate naraḥ"
+    },
+    {
+      "id": "v70",
+      "number": "70",
+      "kind": "shloka",
+      "devanagari": "शुक्रेण संयुते केतौ कारकांशाद् व्ययस्थिते।\nलक्ष्म्यां सञ्जायते भक्तिर्जातको सौ समृद्धिमान्",
+      "iast": "śukreṇa saṃyute ketau kārakāṃśād vyayasthite|\nlakṣmyāṃ sañjāyate bhaktirjātako sau samṛddhimān"
+    },
+    {
+      "id": "v71",
+      "number": "71",
+      "kind": "shloka",
+      "devanagari": "कुजेन संयुते केतौ स्कन्दभक्तौ भवेन्नरः।\nवैष्णवो बुधसौरिभ्यां गुरुणा शिवभक्तिमान्",
+      "iast": "kujena saṃyute ketau skandabhaktau bhavennaraḥ|\nvaiṣṇavo budhasauribhyāṃ guruṇā śivabhaktimān"
+    },
+    {
+      "id": "v72",
+      "number": "72",
+      "kind": "shloka",
+      "devanagari": "राहुणा तामसीं दुर्गां सेवते क्षुद्रदेवताम्।\nभक्तिः स्कन्देऽथ हेरभ्भे शिखिना केवलेन वा",
+      "iast": "rāhuṇā tāmasīṃ durgāṃ sevate kṣudradevatām|\nbhaktiḥ skande'tha herabhbhe śikhinā kevalena vā"
+    },
+    {
+      "id": "v73",
+      "number": "73",
+      "kind": "shloka",
+      "devanagari": "कारकांशाद् व्यये सौरिः पापराशौ यदा भवेत्।\nतदाऽपि क्षुद्रदेवस्य भक्तिस्तस्य न संशयः",
+      "iast": "kārakāṃśād vyaye sauriḥ pāparāśau yadā bhavet|\ntadā'pi kṣudradevasya bhaktistasya na saṃśayaḥ"
+    },
+    {
+      "id": "v74",
+      "number": "74",
+      "kind": "shloka",
+      "devanagari": "पापर्क्षेऽपि शनौ सुक्रे तदाऽपि क्षुद्रसेवकः।\nअमात्यकारकात् षष्ठेप्तेवमेव फलं वदेत्",
+      "iast": "pāparkṣe'pi śanau sukre tadā'pi kṣudrasevakaḥ|\namātyakārakāt ṣaṣṭheptevameva phalaṃ vadet"
+    },
+    {
+      "id": "v75",
+      "number": "75",
+      "kind": "shloka",
+      "devanagari": "कारकांशात् त्रिकोणस्थे पापखेतद्वये द्विज।\nमानवो मन्त्रतन्त्रज्ञो जायते नाऽत्र संशयः",
+      "iast": "kārakāṃśāt trikoṇasthe pāpakhetadvaye dvija|\nmānavo mantratantrajño jāyate nā'tra saṃśayaḥ"
+    },
+    {
+      "id": "v76",
+      "number": "76",
+      "kind": "shloka",
+      "devanagari": "पापेन वीक्षिते तत्र जातो निग्राहको भवेत्।\nशुभैर्निरीक्षिते तस्मिन् नरोऽनुग्राहको भवेत्",
+      "iast": "pāpena vīkṣite tatra jāto nigrāhako bhavet|\nśubhairnirīkṣite tasmin naro'nugrāhako bhavet"
+    },
+    {
+      "id": "v77",
+      "number": "77",
+      "kind": "shloka",
+      "devanagari": "शुक्रदृष्टे विधौ स्वांशे रसवादी भवेन्नरः।\nबुधदृष्टे च सद्वैद्यः सर्वरोगहरो भवेत्",
+      "iast": "śukradṛṣṭe vidhau svāṃśe rasavādī bhavennaraḥ|\nbudhadṛṣṭe ca sadvaidyaḥ sarvarogaharo bhavet"
+    },
+    {
+      "id": "v78",
+      "number": "78",
+      "kind": "shloka",
+      "devanagari": "शुक्रदृष्टे सुखे चन्द्रे पाण्डुश्वित्री भवेन्नरः।\nभौमदृष्टे महारोगी रक्तपित्तार्दितो भवेत्",
+      "iast": "śukradṛṣṭe sukhe candre pāṇḍuśvitrī bhavennaraḥ|\nbhaumadṛṣṭe mahārogī raktapittārdito bhavet"
+    },
+    {
+      "id": "v79",
+      "number": "79",
+      "kind": "shloka",
+      "devanagari": "केतुदृष्टे सुखे चंद्रे नीलकुष्ठी प्रजायते।\nचतुर्थे पञ्चमेवाऽहि स्थितौ राहुकुजौ यदि",
+      "iast": "ketudṛṣṭe sukhe caṃdre nīlakuṣṭhī prajāyate|\ncaturthe pañcamevā'hi sthitau rāhukujau yadi"
+    },
+    {
+      "id": "v80",
+      "number": "80",
+      "kind": "shloka",
+      "devanagari": "क्षयरोगो भवेत् तस्य चन्द्रदृष्टौ तु निश्चितः।\nस्वांशात् सुखे सुते वाऽपि केवलः संस्थितः कुजः",
+      "iast": "kṣayarogo bhavet tasya candradṛṣṭau tu niścitaḥ|\nsvāṃśāt sukhe sute vā'pi kevalaḥ saṃsthitaḥ kujaḥ"
+    },
+    {
+      "id": "v81",
+      "number": "81",
+      "kind": "shloka",
+      "devanagari": "पिट्कादिर्भवेत् तस्य तदा रोगो न संशयः।\nग्रहणी जलरोगो वा तत्र केतौ स्थिते सति",
+      "iast": "piṭkādirbhavet tasya tadā rogo na saṃśayaḥ|\ngrahaṇī jalarogo vā tatra ketau sthite sati"
+    },
+    {
+      "id": "v82",
+      "number": "82",
+      "kind": "shloka",
+      "devanagari": "ख्वर्भानुगुलिकौ तत्र विषवैद्यो विषार्दितः।\nस्वांशकात् पञ्चमे भावे केवले संस्थिते शनौ",
+      "iast": "khvarbhānugulikau tatra viṣavaidyo viṣārditaḥ|\nsvāṃśakāt pañcame bhāve kevale saṃsthite śanau"
+    },
+    {
+      "id": "v83",
+      "number": "83",
+      "kind": "shloka",
+      "devanagari": "धनुर्विद्याविदा जाता भवन्त्यत्र न संशयः।\nकेतौ च केवले तत्र घटिकायन्त्रकारकः",
+      "iast": "dhanurvidyāvidā jātā bhavantyatra na saṃśayaḥ|\nketau ca kevale tatra ghaṭikāyantrakārakaḥ"
+    },
+    {
+      "id": "v84",
+      "number": "84",
+      "kind": "shloka",
+      "devanagari": "बुधे परमहंसो वा दण्डी भवति मानवः।\nलोहयन्त्री तथा राहौ रवौ खेड्गधरो भवेत्",
+      "iast": "budhe paramahaṃso vā daṇḍī bhavati mānavaḥ|\nlohayantrī tathā rāhau ravau kheḍgadharo bhavet"
+    },
+    {
+      "id": "v85",
+      "number": "85",
+      "kind": "shloka",
+      "devanagari": "केवले च कुजे तत्र जातः कुन्तास्त्रधारकः।\nस्वांशे वा पन्ऽचमे स्वांशाच्चन्द्रेज्यौ संस्थितौ तदा",
+      "iast": "kevale ca kuje tatra jātaḥ kuntāstradhārakaḥ|\nsvāṃśe vā pan'came svāṃśāccandrejyau saṃsthitau tadā"
+    },
+    {
+      "id": "v86",
+      "number": "86",
+      "kind": "shloka",
+      "devanagari": "ग्रन्थकर्ता भवेज्जातः सर्वविद्याविशारदः।\nतत्र दैत्यगुरौ किञ्चिदूनग्रन्थकरो भवेत्",
+      "iast": "granthakartā bhavejjātaḥ sarvavidyāviśāradaḥ|\ntatra daityagurau kiñcidūnagranthakaro bhavet"
+    },
+    {
+      "id": "v87",
+      "number": "87",
+      "kind": "shloka",
+      "devanagari": "बुधे तत्र ततोऽप्यूनग्रन्थकर्त्ता प्रजायते।\nतत्र शुक्रे कविर्वाग्मी काव्यज्ञश्च प्रजायते",
+      "iast": "budhe tatra tato'pyūnagranthakarttā prajāyate|\ntatra śukre kavirvāgmī kāvyajñaśca prajāyate"
+    },
+    {
+      "id": "v88",
+      "number": "88",
+      "kind": "shloka",
+      "devanagari": "सर्वविद्ग्रान्थिको जीवे न वाग्मी च सभादिषु।\nशब्दज्ञश्च विशेषेण वेदवेदान्तवित् तथा",
+      "iast": "sarvavidgrānthiko jīve na vāgmī ca sabhādiṣu|\nśabdajñaśca viśeṣeṇa vedavedāntavit tathā"
+    },
+    {
+      "id": "v89",
+      "number": "89",
+      "kind": "shloka",
+      "devanagari": "सभाजडो भवेद् बाल उक्तस्थानगते शनौ।\nमीमांसको भवेन्नूनमुक्तस्थानगते बुधे",
+      "iast": "sabhājaḍo bhaved bāla uktasthānagate śanau|\nmīmāṃsako bhavennūnamuktasthānagate budhe"
+    },
+    {
+      "id": "v90",
+      "number": "90",
+      "kind": "shloka",
+      "devanagari": "स्वांशे वा पञ्चमे भौमे जातो नैयायिको भवेत्।\nचन्द्रे च सांख्ययोगज्ञः साहित्यज्ञश्च गायकः",
+      "iast": "svāṃśe vā pañcame bhaume jāto naiyāyiko bhavet|\ncandre ca sāṃkhyayogajñaḥ sāhityajñaśca gāyakaḥ"
+    },
+    {
+      "id": "v91",
+      "number": "91",
+      "kind": "shloka",
+      "devanagari": "रवौ वेदान्तविच्चैव गीतज्ञश्च प्रजायते।\nकेतौ च गणितज्ञः स्याज्ज्योतिःशास्त्रविशारदः",
+      "iast": "ravau vedāntaviccaiva gītajñaśca prajāyate|\nketau ca gaṇitajñaḥ syājjyotiḥśāstraviśāradaḥ"
+    },
+    {
+      "id": "v92",
+      "number": "92",
+      "kind": "shloka",
+      "devanagari": "सम्प्रदायस्य संसिद्धिर्गुरुसम्बन्धतो भवेत्।\nद्वितीये च तृतीये च स्वांशादेवं विचारयेत्",
+      "iast": "sampradāyasya saṃsiddhirgurusambandhato bhavet|\ndvitīye ca tṛtīye ca svāṃśādevaṃ vicārayet"
+    },
+    {
+      "id": "v93",
+      "number": "93",
+      "kind": "shloka",
+      "devanagari": "भावे सूक्ष्मफलं ज्ञात्वा जातकस्य फलं वदेत्।\nकेतौ स्वांशाद्द्वितीये वा तृतीये स्तब्धवाग् भवेत्",
+      "iast": "bhāve sūkṣmaphalaṃ jñātvā jātakasya phalaṃ vadet|\nketau svāṃśāddvitīye vā tṛtīye stabdhavāg bhavet"
+    },
+    {
+      "id": "v94",
+      "number": "94",
+      "kind": "shloka",
+      "devanagari": "पापदृष्टे विशेषेण मानवो वक्तुमक्षमः।\nस्वांशाल्लग्नात् पदाद्वाऽपि द्वितीयाष्टमभावयोः",
+      "iast": "pāpadṛṣṭe viśeṣeṇa mānavo vaktumakṣamaḥ|\nsvāṃśāllagnāt padādvā'pi dvitīyāṣṭamabhāvayoḥ"
+    },
+    {
+      "id": "v95",
+      "number": "95",
+      "kind": "shloka",
+      "devanagari": "केमद्रुमः पापसाम्ये चन्द्रदृष्टौ विशेषतः।\nअत्राऽध्याये च ये योगाः सफलाः कथिता मया",
+      "iast": "kemadrumaḥ pāpasāmye candradṛṣṭau viśeṣataḥ|\natrā'dhyāye ca ye yogāḥ saphalāḥ kathitā mayā"
+    },
+    {
+      "id": "v96",
+      "number": "96",
+      "kind": "shloka",
+      "devanagari": "योगकर्तृदशायान्ते ज्ञेयाः सर्वे फलप्रदाः।\nएवं दशाप्रदाद्राशैर्द्वितीयाष्टमयोर्द्विज",
+      "iast": "yogakartṛdaśāyānte jñeyāḥ sarve phalapradāḥ|\nevaṃ daśāpradādrāśairdvitīyāṣṭamayordvija"
+    },
+    {
+      "id": "v97",
+      "number": "97",
+      "kind": "shloka",
+      "devanagari": "ग्रहसाम्ये च विज्ञेयो योगः केमद्रुमोऽशुभः।\nदशाप्रारम्भसमये सलग्नान् साधयेद् ग्रहान्",
+      "iast": "grahasāmye ca vijñeyo yogaḥ kemadrumo'śubhaḥ|\ndaśāprārambhasamaye salagnān sādhayed grahān"
+    },
+    {
+      "id": "v98",
+      "number": "98",
+      "kind": "shloka",
+      "devanagari": "ज्ञेयस्तत्रापि योगोऽयं पापसाम्येऽर्थरन्ध्रयोः।\nएवं तन्वादिभावानां सूर्यादीनां नभसदाम्",
+      "iast": "jñeyastatrāpi yogo'yaṃ pāpasāmye'rtharandhrayoḥ|\nevaṃ tanvādibhāvānāṃ sūryādīnāṃ nabhasadām"
+    },
+    {
+      "id": "v99",
+      "number": "99",
+      "kind": "shloka",
+      "devanagari": "तत्तत्स्थित्यनुसारेण फलं वाच्यं विपश्चिता।\nइति संक्षेपतः प्रोक्तं कारकांशफलं मया",
+      "iast": "tattatsthityanusāreṇa phalaṃ vācyaṃ vipaścitā|\niti saṃkṣepataḥ proktaṃ kārakāṃśaphalaṃ mayā"
+    }
+  ]
+}

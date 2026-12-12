@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "73",
+  "title": {
+    "ru": "Лучи грах",
+    "en": "Planetary rays"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85874",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथ रश्मीन् प्रवक्ष्यामि ग्रहाणां द्विजसत्तम ।\nदिन् नवेष्विषुसप्ताष्टशराः स्वोच्चे करो रवेः",
+      "iast": "atha raśmīn pravakṣyāmi grahāṇāṃ dvijasattama |\ndin naveṣviṣusaptāṣṭaśarāḥ svocce karo raveḥ"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "नीच खं चान्तरे प्रोक्ता रश्मयश्चानुपात्तः ।\nनीचोनं तु ग्रहं भार्धाधिकं चक्राद्विशोधयेत्",
+      "iast": "nīca khaṃ cāntare proktā raśmayaścānupāttaḥ |\nnīconaṃ tu grahaṃ bhārdhādhikaṃ cakrādviśodhayet"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "स्वीयरश्मिहतं षड्भिर्भजेत् स्यू रश्मयः स्वकाः ।\nअपरैरत्र संस्कारविशेषः कथितो यथा",
+      "iast": "svīyaraśmihataṃ ṣaḍbhirbhajet syū raśmayaḥ svakāḥ |\naparairatra saṃskāraviśeṣaḥ kathito yathā"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "स्वोच्चभे ते त्रिगुणिताः स्वत्रिकोणे द्विसंगुणाः ।\nस्वमे त्रिघ्ना द्विसंभक्ता अधिमित्रगृहे तथा",
+      "iast": "svoccabhe te triguṇitāḥ svatrikoṇe dvisaṃguṇāḥ |\nsvame trighnā dvisaṃbhaktā adhimitragṛhe tathā"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "वेदघ्ना रामसंभक्ता मित्रमे षड्गुणास्ततः ।\nपञ्चभक्तास्तथा शत्रुगृहे चेद् दलिताः कराः",
+      "iast": "vedaghnā rāmasaṃbhaktā mitrame ṣaḍguṇāstataḥ |\npañcabhaktāstathā śatrugṛhe ced dalitāḥ karāḥ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "अधिशत्रुगृहे द्विघ्नाः पञ्चभक्ताः समे समाः ।\nशनिशुक्रौ विना ताराग्रहा अस्ते गता यदि",
+      "iast": "adhiśatrugṛhe dvighnāḥ pañcabhaktāḥ same samāḥ |\nśaniśukrau vinā tārāgrahā aste gatā yadi"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "विरश्मयो भवन्त्येवं ज्ञेयाः स्पष्टकरा द्विज ।\nरश्मियोगवशादेवं फलं वाच्यं विचक्षणैः",
+      "iast": "viraśmayo bhavantyevaṃ jñeyāḥ spaṣṭakarā dvija |\nraśmiyogavaśādevaṃ phalaṃ vācyaṃ vicakṣaṇaiḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "एकादि पञ्चपर्यन्तं रश्मिसंख्या भवेद्यदि ।\nदरिद्रा दुःखसंतप्ता अपि जाताः कुलोत्तमे",
+      "iast": "ekādi pañcaparyantaṃ raśmisaṃkhyā bhavedyadi |\ndaridrā duḥkhasaṃtaptā api jātāḥ kulottame"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "परतो दशकं यावत् निर्धना भारवासकाः ।\nस्त्रीपुत्रगृहहीनाश्च जायन्ते मनुजा भुवि",
+      "iast": "parato daśakaṃ yāvat nirdhanā bhāravāsakāḥ |\nstrīputragṛhahīnāśca jāyante manujā bhuvi"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "अकादशस्वल्पपुत्राः स्वल्पवित्ताश्च मानवाः ।\nद्वादशस्वल्पवित्ताश्च धूर्ता मूर्खाश्च निर्बलाः",
+      "iast": "akādaśasvalpaputrāḥ svalpavittāśca mānavāḥ |\ndvādaśasvalpavittāśca dhūrtā mūrkhāśca nirbalāḥ"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "चौर्यकर्मरता नित्यं चेत् त्रयोदश रश्मयः ।\nचतुर्दशसु धर्मात्मा कुटुम्बानां च पोषकाः",
+      "iast": "cauryakarmaratā nityaṃ cet trayodaśa raśmayaḥ |\ncaturdaśasu dharmātmā kuṭumbānāṃ ca poṣakāḥ"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "कुलोचितक्रियासक्तो धनविद्यासमन्वितः ।\nरश्मिभिः पञ्चदशभिः सर्वविद्यागुणान्वितः",
+      "iast": "kulocitakriyāsakto dhanavidyāsamanvitaḥ |\nraśmibhiḥ pañcadaśabhiḥ sarvavidyāguṇānvitaḥ"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "स्ववंशमुख्यो धनवानित्याह भगवान् विधिः ।\nपरतश्च कुलेशाना बहुभृत्या कुटुम्बिनः",
+      "iast": "svavaṃśamukhyo dhanavānityāha bhagavān vidhiḥ |\nparataśca kuleśānā bahubhṛtyā kuṭumbinaḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "कीर्तिमन्तो जनैः पूर्णाः सर्वे च सुखिनः क्रमात् ।\nपञ्चाशज्जनपालश्चेदेकविंशतिरश्मयः",
+      "iast": "kīrtimanto janaiḥ pūrṇāḥ sarve ca sukhinaḥ kramāt |\npañcāśajjanapālaścedekaviṃśatiraśmayaḥ"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "दानशीलः कृपायुक्तो द्वाविंशतिसुरश्मिषु ।\nसुखयुक् सौम्यशीलश्चेत् त्रयोविंशतिरश्मयः",
+      "iast": "dānaśīlaḥ kṛpāyukto dvāviṃśatisuraśmiṣu |\nsukhayuk saumyaśīlaścet trayoviṃśatiraśmayaḥ"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "आत्रिंशत् परतः श्रीमान् सर्वसत्त्वसमन्वितः ।\nराजप्रियश्च तेजस्वी जनैश्च बहुभिर्वृतः",
+      "iast": "ātriṃśat parataḥ śrīmān sarvasattvasamanvitaḥ |\nrājapriyaśca tejasvī janaiśca bahubhirvṛtaḥ"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "अत ऊर्ध्वं तु सामन्तश्चत्वारिंशत् करावधि ।\nजनानां शतमारब्य सहस्रावधिपोषकः",
+      "iast": "ata ūrdhvaṃ tu sāmantaścatvāriṃśat karāvadhi |\njanānāṃ śatamārabya sahasrāvadhipoṣakaḥ"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "अत ऊर्ध्वन्तु भूपालः पंचाशत् करिणावधि ।\nतत ऊर्ध्वकरैर्विप्र चक्रवर्ती नृपो भवेत्",
+      "iast": "ata ūrdhvantu bhūpālaḥ paṃcāśat kariṇāvadhi |\ntata ūrdhvakarairvipra cakravartī nṛpo bhavet"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "एवं प्रसूतिकालोत्थनभोगकरसम्भवम् ।\nकुलक्रमनुसारेण जातकस्य फलं वदेत्",
+      "iast": "evaṃ prasūtikālotthanabhogakarasambhavam |\nkulakramanusāreṇa jātakasya phalaṃ vadet"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "क्षत्रियश्चक्रवर्ती वैश्यो राजा प्रजायते ।\nशूद्रश्च सधनो विप्रो यज्ञकर्मक्रियारतः",
+      "iast": "kṣatriyaścakravartī vaiśyo rājā prajāyate |\nśūdraśca sadhano vipro yajñakarmakriyārataḥ"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "उच्चाभिमुखखेटस्य कराः पुष्टफलप्रदाः ।\nनीचाभिमुखखेटस्य ततो न्यूनफलप्र्दाः",
+      "iast": "uccābhimukhakheṭasya karāḥ puṣṭaphalapradāḥ |\nnīcābhimukhakheṭasya tato nyūnaphalaprdāḥ"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "सर्वेषामेव खेटानामेवं रश्मिवशाद्द्विज ।\nशुभं वाऽप्यशुभं चापि फलं भवति देहिनाम्",
+      "iast": "sarveṣāmeva kheṭānāmevaṃ raśmivaśāddvija |\nśubhaṃ vā'pyaśubhaṃ cāpi phalaṃ bhavati dehinām"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "रश्मिज्ञानं विना सम्यक् न फलं ज्ञातुमर्हति ।\nतस्माद्रश्मीन् प्रसाध्यैव फलं वाच्यं विचक्षणैः",
+      "iast": "raśmijñānaṃ vinā samyak na phalaṃ jñātumarhati |\ntasmādraśmīn prasādhyaiva phalaṃ vācyaṃ vicakṣaṇaiḥ"
+    }
+  ]
+}

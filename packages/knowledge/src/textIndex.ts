@@ -39,6 +39,8 @@ export function doesPassageMatchVerseRef(
   if (!verseRef?.trim()) return false;
   const targetClean = verseRef.trim().toLowerCase();
   if (passage.id.toLowerCase() === targetClean) return true;
+  // The reader copies exact IDs for duplicate verse numbers (e.g. 60.12).
+  if (/^v\d+[a-z]?$/.test(targetClean)) return false;
   if (passage.number && passage.number.trim().toLowerCase() === targetClean) return true;
 
   const targetRanges = parseVerseRanges(verseRef);
@@ -235,6 +237,9 @@ function parsePassage(raw: unknown, idx: number): TextPassage {
     );
   }
 
+  const synopses = obj.synopses as Record<string, unknown> | undefined;
+  const synopsisRu = asOptionalNonEmptyString(synopses?.ru);
+  const synopsisEn = asOptionalNonEmptyString(synopses?.en);
   let commentary: Partial<{ ru: string; en: string }> | undefined;
   if (obj.commentary && typeof obj.commentary === 'object') {
     const cm = obj.commentary as Record<string, unknown>;
@@ -270,6 +275,9 @@ function parsePassage(raw: unknown, idx: number): TextPassage {
     ...(devanagari ? { devanagari } : {}),
     ...(iast ? { iast } : {}),
     ...(translations ? { translations } : {}),
+    ...(synopsisRu || synopsisEn
+      ? { synopses: { ...(synopsisRu ? { ru: synopsisRu } : {}), ...(synopsisEn ? { en: synopsisEn } : {}) } }
+      : {}),
     ...(commentary ? { commentary } : {}),
     ...(termIds && termIds.length > 0 ? { termIds } : {}),
   };
@@ -397,6 +405,7 @@ export function validateCorpusManifest(raw: unknown): CorpusManifest {
             en: asOptionalNonEmptyString(titleObj?.en) ?? `Chapter ${chapter}`,
           },
           verseCount: typeof c.verseCount === 'number' && Number.isFinite(c.verseCount) ? c.verseCount : 0,
+          ...(typeof c.synopsisCount === 'number' ? { synopsisCount: c.synopsisCount } : {}),
           ...(typeof c.hasSanskrit === 'boolean' ? { hasSanskrit: c.hasSanskrit } : {}),
           ...(Array.isArray(c.languages)
             ? {

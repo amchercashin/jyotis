@@ -27,6 +27,8 @@ export interface TextPassage {
   readonly iast?: string;
   /** Localized translations; any subset of locales may be present */
   readonly translations?: Partial<LocalizedText>;
+  /** Editorial reading aids, separate from translations of the source. */
+  readonly synopses?: Partial<LocalizedText>;
   /** Optional scholarly commentary or gloss */
   readonly commentary?: Partial<LocalizedText>;
   /** Explicit knowledge entry IDs linked to this passage (merged with reverse source index) */
@@ -55,6 +57,7 @@ export interface ChapterSummary {
   readonly title: LocalizedText;
   readonly sanskritTitle?: SanskritHeading;
   readonly verseCount: number;
+  readonly synopsisCount?: number;
   readonly hasSanskrit?: boolean;
   readonly languages?: readonly ('ru' | 'en')[];
   /** Relative path inside static /texts/ directory, e.g. "bphs/ch-75.json" */

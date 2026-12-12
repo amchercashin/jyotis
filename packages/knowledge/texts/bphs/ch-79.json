@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "79",
+  "title": {
+    "ru": "Правраджья-йога",
+    "en": "Pravrajya yoga"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85886",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथ विप्र प्रवक्ष्यामि योगं प्रव्रज्यकाभिधम् ।\nप्रव्रजन्ति जना येन सम्प्रदायान्तरं गृहात्",
+      "iast": "atha vipra pravakṣyāmi yogaṃ pravrajyakābhidham |\npravrajanti janā yena sampradāyāntaraṃ gṛhāt"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "चतुरादिभिरेकस्थैः प्रव्रज्या बलिभिः समाः ।\nरव्यादिभिस्तपस्वी च कपाली रक्तवस्त्रभृत्",
+      "iast": "caturādibhirekasthaiḥ pravrajyā balibhiḥ samāḥ |\nravyādibhistapasvī ca kapālī raktavastrabhṛt"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "एकदण्डी यतिश्चक्रधरो निर्ग्रन्थिकः क्रमात् ।\nज्ञेया वीर्याधिकस्यैव सबलेषु बहुष्वपि",
+      "iast": "ekadaṇḍī yatiścakradharo nirgranthikaḥ kramāt |\njñeyā vīryādhikasyaiva sabaleṣu bahuṣvapi"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "सूर्येणाऽस्तं गतास्ते चेदपि वीर्यसमन्विताः ।\nअदीक्षितास्तदा ज्ञेया जनास्तद्गतभक्तयः",
+      "iast": "sūryeṇā'staṃ gatāste cedapi vīryasamanvitāḥ |\nadīkṣitāstadā jñeyā janāstadgatabhaktayaḥ"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "अस्तंगता निर्बलाश्चेत् सबलश्च रविर्यदा ।\nतदा रविभवा ज्ञेया प्रव्रज्या द्विजसत्तम",
+      "iast": "astaṃgatā nirbalāścet sabalaśca raviryadā |\ntadā ravibhavā jñeyā pravrajyā dvijasattama"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "जन्मभेशोऽन्यखेटैश्चेददृष्टः शनिमीक्षते ।\nतयोर्बलवशात्तत्र प्रव्रज्यामाप्नुयान्नरः",
+      "iast": "janmabheśo'nyakheṭaiścedadṛṣṭaḥ śanimīkṣate |\ntayorbalavaśāttatra pravrajyāmāpnuyānnaraḥ"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "निर्बलो जन्मभेशश्चेत् केवलेनार्किणेक्षितः ।\nतदा शनिभवमेव प्रव्रज्यां आप्नुयाज्जनः",
+      "iast": "nirbalo janmabheśaścet kevalenārkiṇekṣitaḥ |\ntadā śanibhavameva pravrajyāṃ āpnuyājjanaḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "शनिदृक्काणसंस्थे च शनिभौमनवांशके ।\nशनिदृष्टे विधौ ज्ञेया प्रव्रज्या शनिसम्भवा",
+      "iast": "śanidṛkkāṇasaṃsthe ca śanibhaumanavāṃśake |\nśanidṛṣṭe vidhau jñeyā pravrajyā śanisambhavā"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "कुजादिषु जयी शुक्रः सौम्यगो याम्यगोऽपि वा ।\nजयी सौम्यगतश्चान्यः परस्परयुतौ भवेत्",
+      "iast": "kujādiṣu jayī śukraḥ saumyago yāmyago'pi vā |\njayī saumyagataścānyaḥ parasparayutau bhavet"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "प्रव्रज्याकारकः खेटो यद्यन्येन पराजितः ।\nतदा लब्धां परिव्रज्यां परित्यजति तां पुनः",
+      "iast": "pravrajyākārakaḥ kheṭo yadyanyena parājitaḥ |\ntadā labdhāṃ parivrajyāṃ parityajati tāṃ punaḥ"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "बहवो जन्मकाले चेत् प्रव्रज्याकारका ग्रहाः ।\nबलतुल्यास्तदा तत्र प्रव्रज्या कतमा भवेत्",
+      "iast": "bahavo janmakāle cet pravrajyākārakā grahāḥ |\nbalatulyāstadā tatra pravrajyā katamā bhavet"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "बहवो बलिनश्चेत् स्युः प्रव्रज्याकारका ग्रहाः ।\nतदा प्राप्नोति सर्वेषां तेषां प्रव्रज्यकां ध्रुवम्",
+      "iast": "bahavo balinaścet syuḥ pravrajyākārakā grahāḥ |\ntadā prāpnoti sarveṣāṃ teṣāṃ pravrajyakāṃ dhruvam"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "तत्तद्ग्रहदशाकाले प्रव्रज्यां याति तद्भवाम् ।\nत्यक्त्वा गृहीतपूर्वां तामन्यां प्राप्नोति मानवः",
+      "iast": "tattadgrahadaśākāle pravrajyāṃ yāti tadbhavām |\ntyaktvā gṛhītapūrvāṃ tāmanyāṃ prāpnoti mānavaḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "दृष्टेष्विन्द्विज्यलग्नेषु शनिना नवमे गुरुः ।\nराजयोगेऽत्र जातोऽसौ तीर्थिकृन्नऽत्र संशयः",
+      "iast": "dṛṣṭeṣvindvijyalagneṣu śaninā navame guruḥ |\nrājayoge'tra jāto'sau tīrthikṛnna'tra saṃśayaḥ"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "धर्मस्थानगते मन्दे ग्रहदृष्टिविवर्जिते ।\nराजयोगेऽत्र यो जातः स राजा दीक्षितो भवेत्",
+      "iast": "dharmasthānagate mande grahadṛṣṭivivarjite |\nrājayoge'tra yo jātaḥ sa rājā dīkṣito bhavet"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "7",
+  "title": {
+    "ru": "Назначение варг",
+    "en": "Interpreting divisions"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85816",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथ षोडशवर्गेषु विवेकं च वदाम्यहम्।\nलग्ने देहस्य विज्ञानं होरायां सम्पदादिकम्",
+      "iast": "atha ṣoḍaśavargeṣu vivekaṃ ca vadāmyaham|\nlagne dehasya vijñānaṃ horāyāṃ sampadādikam",
+      "synopses": {
+        "ru": "По лагне рассматривают тело, по хоре — достаток.",
+        "en": "The ascendant is linked to the body and hora to wealth."
+      }
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "द्रेष्काणे भ्रातृजं सौख्यं तुर्यांशे भाग्यचिन्तनम्।\nपुत्रपौत्रादिकानां चै चिन्तनं सप्तमांशके",
+      "iast": "dreṣkāṇe bhrātṛjaṃ saukhyaṃ turyāṃśe bhāgyacintanam|\nputrapautrādikānāṃ cai cintanaṃ saptamāṃśake",
+      "synopses": {
+        "ru": "Дреккана связана с братьями и сёстрами, четверти знака — с удачей, саптамша — с детьми и внуками.",
+        "en": "Drekkana concerns siblings, the fourth division fortune and saptamsha children and grandchildren."
+      }
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "नवमांशे कलत्राणां दशमांशे महत्फलम्।\nद्वादशांशे तथा पित्रोश्चिन्तनं षोडशांशके",
+      "iast": "navamāṃśe kalatrāṇāṃ daśamāṃśe mahatphalam|\ndvādaśāṃśe tathā pitrościntanaṃ ṣoḍaśāṃśake",
+      "synopses": {
+        "ru": "Навамшу связывают с супругом, дашамшу — со значительными результатами, двадашамшу — с родителями.",
+        "en": "Navamsha relates to a spouse, dashamsha to major results and dvadashamsha to parents."
+      }
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "सुखाऽसुखस्य विज्ञानं वाहनानां तथैव च।\nउपासनाया विज्ञानं साध्यं विंशतिभागके",
+      "iast": "sukhā'sukhasya vijñānaṃ vāhanānāṃ tathaiva ca|\nupāsanāyā vijñānaṃ sādhyaṃ viṃśatibhāgake",
+      "synopses": {
+        "ru": "Для D-16 названы удобства, неудобства и транспорт. D-20 связана с духовной практикой.",
+        "en": "D-16 concerns comforts, discomforts and vehicles. D-20 is associated with worship."
+      }
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "विद्याया वेदबाह्वंशे भांशे चैव बलाऽबलम्।\nत्रिंशांशके रिष्टफलं खवेदांशे शुभाऽशुभम्",
+      "iast": "vidyāyā vedabāhvaṃśe bhāṃśe caiva balā'balam|\ntriṃśāṃśake riṣṭaphalaṃ khavedāṃśe śubhā'śubham",
+      "synopses": {
+        "ru": "D-24 относится к знаниям, D-27 — к силе и слабости, D-30 — к трудностям, D-40 — к благоприятным и неблагоприятным обстоятельствам.",
+        "en": "D-24 relates to learning, D-27 to strength and weakness, D-30 to adversity and D-40 to favorable and unfavorable conditions."
+      }
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "अक्षवेदांशके चैव षष्ट्यंशेऽखिलमीक्षयेत्।\nयत्र कुत्रापि सम्प्राप्तः क्रूरषष्ट्यंशकाधिपः",
+      "iast": "akṣavedāṃśake caiva ṣaṣṭyaṃśe'khilamīkṣayet|\nyatra kutrāpi samprāptaḥ krūraṣaṣṭyaṃśakādhipaḥ",
+      "synopses": {
+        "ru": "В конце перечня D-45 и D-60 предлагается применять для широкого круга вопросов.",
+        "en": "D-45 and D-60 conclude the list with a broad scope of inquiry."
+      }
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "तत्र नाशो न सन्दे हो गर्गादीनां वचो यथा।\nयत्र कुत्रापि सम्प्राप्तः कलांशाधिपतिः शुभः",
+      "iast": "tatra nāśo na sande ho gargādīnāṃ vaco yathā|\nyatra kutrāpi samprāptaḥ kalāṃśādhipatiḥ śubhaḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "तत्र वृद्धिश्च पुष्टिश्च गर्गादिनां वचो यथा।\nइति षोडशवर्गाणां भेदास्ते प्रतिपादिताः",
+      "iast": "tatra vṛddhiśca puṣṭiśca gargādināṃ vaco yathā|\niti ṣoḍaśavargāṇāṃ bhedāste pratipāditāḥ"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "उदयादिषु भावेषु खेटस्य भवनेषु वा।\nवर्गविंशोपकं वीक्ष्य ज्ञेयं तेषां शुभाऽशुभम्",
+      "iast": "udayādiṣu bhāveṣu kheṭasya bhavaneṣu vā|\nvargaviṃśopakaṃ vīkṣya jñeyaṃ teṣāṃ śubhā'śubham"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "अथातः सम्प्रवक्ष्यामि वर्गविंशोपकं बलम्।\nयस्य विज्ञानमार्तेण विपाकं दृष्टिगोचरम्",
+      "iast": "athātaḥ sampravakṣyāmi vargaviṃśopakaṃ balam|\nyasya vijñānamārteṇa vipākaṃ dṛṣṭigocaram"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "गृहविंशोपकं वीक्ष्यं सूर्यादीनां खचारिणाम्।\nस्वगृहोच्चे बलं पूर्णं शून्यं तत्सप्तमस्थिते",
+      "iast": "gṛhaviṃśopakaṃ vīkṣyaṃ sūryādīnāṃ khacāriṇām|\nsvagṛhocce balaṃ pūrṇaṃ śūnyaṃ tatsaptamasthite"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "ग्रहस्थितिवशाज्ज्ञेयं द्विराश्यधिपतिस्तथा।\nमध्येऽनुपाततो ज्ञेयं ओजयुग्मर्क्षभेदतः",
+      "iast": "grahasthitivaśājjñeyaṃ dvirāśyadhipatistathā|\nmadhye'nupātato jñeyaṃ ojayugmarkṣabhedataḥ"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "सूर्यहोराफलं दद्युर्जीवार्कवसुधात्मजाः।\nचन्द्रास्फुजिदर्कपुत्राश्चन्द्रहोराफलप्रदाः",
+      "iast": "sūryahorāphalaṃ dadyurjīvārkavasudhātmajāḥ|\ncandrāsphujidarkaputrāścandrahorāphalapradāḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "फलद्वयं बुधो दद्यात् समे चान्द्रं तदन्यके।\nरवेः फलं स्वहोरादौ फलहीनं विरामके",
+      "iast": "phaladvayaṃ budho dadyāt same cāndraṃ tadanyake|\nraveḥ phalaṃ svahorādau phalahīnaṃ virāmake"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "मध्येऽनुपातात् सर्वत्र द्रेष्काणेऽपि विचिन्तयेत्।\nगृहवत् तुर्यभागेपि नवांशादावपि स्वयम्",
+      "iast": "madhye'nupātāt sarvatra dreṣkāṇe'pi vicintayet|\ngṛhavat turyabhāgepi navāṃśādāvapi svayam"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "सूर्यः कुजफलं धत्ते भार्गवस्य निशापतिः।\nत्रिंशांशके विचिन्त्यौवमत्रापि गृहवत् स्मृतम्",
+      "iast": "sūryaḥ kujaphalaṃ dhatte bhārgavasya niśāpatiḥ|\ntriṃśāṃśake vicintyauvamatrāpi gṛhavat smṛtam"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "लग्नहोरादृकाणांकभागसूर्यका इति।\nत्रिंशांशकश्च षड्वर्गा अत्र विंशोपकाः क्रमात्",
+      "iast": "lagnahorādṛkāṇāṃkabhāgasūryakā iti|\ntriṃśāṃśakaśca ṣaḍvargā atra viṃśopakāḥ kramāt"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "रमनेत्राबिधपंचाश्विभूमयः सप्तवर्गके।\nससप्तमांशके तत्र विश्वकाः पंच लोचनम्",
+      "iast": "ramanetrābidhapaṃcāśvibhūmayaḥ saptavargake|\nsasaptamāṃśake tatra viśvakāḥ paṃca locanam"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "त्रयः सार्द्धं द्वयं सार्द्धवेदा द्वौ रात्रिनायकः।\nस्थूलं फलं च संस्थाप्य तत्सूक्ष्मं च ततस्ततः",
+      "iast": "trayaḥ sārddhaṃ dvayaṃ sārddhavedā dvau rātrināyakaḥ|\nsthūlaṃ phalaṃ ca saṃsthāpya tatsūkṣmaṃ ca tatastataḥ"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "दशवर्गां दिगंशाढ्याः कलांशाः षष्टिभागकाः।\nत्रयं क्षेत्रस्य विज्ञेयः पंचषष्ट्यंशकस्य च",
+      "iast": "daśavargāṃ digaṃśāḍhyāḥ kalāṃśāḥ ṣaṣṭibhāgakāḥ|\ntrayaṃ kṣetrasya vijñeyaḥ paṃcaṣaṣṭyaṃśakasya ca"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "सार्द्धौकभागाः शेषाणां विश्वकाः परिकीर्तिता।\nअथ वक्ष्ये विशेषेण बलं विंशोपकाह्वयम्",
+      "iast": "sārddhaukabhāgāḥ śeṣāṇāṃ viśvakāḥ parikīrtitā|\natha vakṣye viśeṣeṇa balaṃ viṃśopakāhvayam"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "क्रमात् षोडशवर्गाणां क्षेत्रादीनां पृथक् पृथक्।\nहोरात्रिंशांशदृक्काणे कुचन्द्रशशिनः क्रमात्",
+      "iast": "kramāt ṣoḍaśavargāṇāṃ kṣetrādīnāṃ pṛthak pṛthak|\nhorātriṃśāṃśadṛkkāṇe kucandraśaśinaḥ kramāt"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "कलांशस्य द्वयं ज्ञेयं त्रयं नन्दांशकस्य च।\nक्षेत्रे सार्द्धं च त्रितयं वेदाः षष्ट्यंशकस्य हि",
+      "iast": "kalāṃśasya dvayaṃ jñeyaṃ trayaṃ nandāṃśakasya ca|\nkṣetre sārddhaṃ ca tritayaṃ vedāḥ ṣaṣṭyaṃśakasya hi"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "अर्द्धमर्धं तु शेषाणां ह्येतत् स्वीयमुदाहृतम्।\nपूर्णं विंशोपकं विंशो धृतिः स्यादधिमित्रके",
+      "iast": "arddhamardhaṃ tu śeṣāṇāṃ hyetat svīyamudāhṛtam|\npūrṇaṃ viṃśopakaṃ viṃśo dhṛtiḥ syādadhimitrake"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "मित्रे पंचदश प्रोक्तं समे दश प्रकीर्तितम्।\nशत्रौ सप्ताधिशत्रौ च पंचविंशोपकं भवेत्",
+      "iast": "mitre paṃcadaśa proktaṃ same daśa prakīrtitam|\nśatrau saptādhiśatrau ca paṃcaviṃśopakaṃ bhavet"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "वर्गविश्वाः स्वविश्वघ्नाः पुनर्विंशतिभाजिताः।\nविश्वाफलोपयोग्यं तत्पञ्चोनं फलदो न हि",
+      "iast": "vargaviśvāḥ svaviśvaghnāḥ punarviṃśatibhājitāḥ|\nviśvāphalopayogyaṃ tatpañconaṃ phalado na hi"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "तदूर्ध्वं स्वल्पफलदं दशोर्ध्वं मध्यमं स्मृतम्।\nतिय्यूर्धं पूर्णफलदं बोध्यं सर्वं खचारिणाम्",
+      "iast": "tadūrdhvaṃ svalpaphaladaṃ daśordhvaṃ madhyamaṃ smṛtam|\ntiyyūrdhaṃ pūrṇaphaladaṃ bodhyaṃ sarvaṃ khacāriṇām"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "अथाऽन्यदपि वक्ष्येऽहं मैत्रेय त्वं विधारय।\nखेताः पूर्णफलं दद्युः सूर्यात् सप्तमके स्थिताः",
+      "iast": "athā'nyadapi vakṣye'haṃ maitreya tvaṃ vidhāraya|\nkhetāḥ pūrṇaphalaṃ dadyuḥ sūryāt saptamake sthitāḥ"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "फलाभावं विजानीयात् समे सूर्यनभश्चरे।\nमध्येऽनुपातात् सर्वत्र ह्युदयास्तविंशोपकाः",
+      "iast": "phalābhāvaṃ vijānīyāt same sūryanabhaścare|\nmadhye'nupātāt sarvatra hyudayāstaviṃśopakāḥ"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "वर्गविंशोपकं ज्ञेयं फलमस्य द्विजर्षभ।\nयच्च यत्र फलं बुद्ध्वा तत्फलं परिकीर्तितम्",
+      "iast": "vargaviṃśopakaṃ jñeyaṃ phalamasya dvijarṣabha|\nyacca yatra phalaṃ buddhvā tatphalaṃ parikīrtitam"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "वर्गविंशोपकं चादावुदयास्तमतः परम्।\nपूर्णं पूर्णेतिपूर्नंस्यात् सर्वदौवं विचिन्तयेत्",
+      "iast": "vargaviṃśopakaṃ cādāvudayāstamataḥ param|\npūrṇaṃ pūrṇetipūrnaṃsyāt sarvadauvaṃ vicintayet"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "हीनं हीनेतिहीनं स्यात् स्वल्पेल्पात्यल्पकं स्मृतम्।\nमध्यं मध्येतिमध्यं स्याद्यावत्तस्य दशास्थितिः",
+      "iast": "hīnaṃ hīnetihīnaṃ syāt svalpelpātyalpakaṃ smṛtam|\nmadhyaṃ madhyetimadhyaṃ syādyāvattasya daśāsthitiḥ"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "अथाऽन्यदपि वक्ष्यामि मैत्रेय स्रृणु सुव्रत्।\nलग्नतुर्यास्तवियतां केन्द्रसंज्ञा विशेषतः",
+      "iast": "athā'nyadapi vakṣyāmi maitreya srṛṇu suvrat|\nlagnaturyāstaviyatāṃ kendrasaṃjñā viśeṣataḥ"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "द्विपंचरन्ध्रलाभानां ज्ञेयं पणफराभिधम्।\nत्रिषष्ठभाग्यरिष्फानामापोक्लिममिति द्विज",
+      "iast": "dvipaṃcarandhralābhānāṃ jñeyaṃ paṇapharābhidham|\ntriṣaṣṭhabhāgyariṣphānāmāpoklimamiti dvija"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "लग्नात् पंचमभाग्यस्य कोणसंज्ञा विधीयते।\nषष्ठाष्टव्ययभाबानां दुःसंज्ञास्त्रिकसंज्ञकाः",
+      "iast": "lagnāt paṃcamabhāgyasya koṇasaṃjñā vidhīyate|\nṣaṣṭhāṣṭavyayabhābānāṃ duḥsaṃjñāstrikasaṃjñakāḥ"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "चतुरस्रं तुर्यरन्ध्रं कथयान्ते द्विजोत्तम।\nस्वस्थादुपचयर्क्षाणि त्रिषडायाम्बराणि हि",
+      "iast": "caturasraṃ turyarandhraṃ kathayānte dvijottama|\nsvasthādupacayarkṣāṇi triṣaḍāyāmbarāṇi hi"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "तनुर्धनं च सहजो बन्धुपुत्रारयस्तथा।\nयुवतीरन्ध्रधर्माख्यकर्मालाभव्ययाः क्रमात्",
+      "iast": "tanurdhanaṃ ca sahajo bandhuputrārayastathā|\nyuvatīrandhradharmākhyakarmālābhavyayāḥ kramāt"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "संक्षेपेणौतदुदितमन्यद् बुद्ध्यनुसारतः।\nकिञ्चिद्विशेषं वक्ष्यामि यथा भह्ममुखार्च्छुतम्",
+      "iast": "saṃkṣepeṇautaduditamanyad buddhyanusārataḥ|\nkiñcidviśeṣaṃ vakṣyāmi yathā bhahmamukhārcchutam"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "नवमेऽपि पितुर्ज्ञानं सूर्याच्च नवमेऽथवा।\nयत्किञ्चिद्दशमे लाभे तत्सूर्याद्दशमे भवे",
+      "iast": "navame'pi piturjñānaṃ sūryācca navame'thavā|\nyatkiñciddaśame lābhe tatsūryāddaśame bhave"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "तुर्ये तनौ धने लाभे भाग्ये यच्चिन्तनं च तत्।\nचन्द्रात्तुर्ये तनौ लाभे भग्ये तच्चिन्तयेद् ध्रुवम्",
+      "iast": "turye tanau dhane lābhe bhāgye yaccintanaṃ ca tat|\ncandrātturye tanau lābhe bhagye taccintayed dhruvam"
+    },
+    {
+      "id": "v41",
+      "number": "41",
+      "kind": "shloka",
+      "devanagari": "लग्नाद् दुश्चिक्यभवने यत्कुजाद्विक्रमेऽखिलम्।\nविचार्यं षष्ठभावस्य बुधात् षष्ठे विलोकयेत्",
+      "iast": "lagnād duścikyabhavane yatkujādvikrame'khilam|\nvicāryaṃ ṣaṣṭhabhāvasya budhāt ṣaṣṭhe vilokayet"
+    },
+    {
+      "id": "v42",
+      "number": "42",
+      "kind": "shloka",
+      "devanagari": "पुत्रस्य च गुरोः पुत्रे जायायाः सप्तमे भृगोः।\nअष्टमस्य व्ययस्यापि मन्दान्मृत्यौ व्यये तथा",
+      "iast": "putrasya ca guroḥ putre jāyāyāḥ saptame bhṛgoḥ|\naṣṭamasya vyayasyāpi mandānmṛtyau vyaye tathā"
+    },
+    {
+      "id": "v43",
+      "number": "43",
+      "kind": "shloka",
+      "devanagari": "यद्भावाद्यत्फलं चिन्त्यं तदीशात्तत्फलं विदुः।\nज्ञेयं तस्य फलं तद्धि तत्र चिन्त्यं शुभाऽशुभम्",
+      "iast": "yadbhāvādyatphalaṃ cintyaṃ tadīśāttatphalaṃ viduḥ|\njñeyaṃ tasya phalaṃ taddhi tatra cintyaṃ śubhā'śubham"
+    }
+  ]
+}

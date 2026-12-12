@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "15",
+  "title": {
+    "ru": "Четвёртый дом",
+    "en": "Fourth house"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74392",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "उक्तं तृतीयभावस्य फलं संक्षेपतो मया।\nसुखभावफलं चाऽथ कथयामि द्विजोत्तम",
+      "iast": "uktaṃ tṛtīyabhāvasya phalaṃ saṃkṣepato mayā|\nsukhabhāvaphalaṃ cā'tha kathayāmi dvijottama"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "सुखेशे सुखभावस्थे लग्नेशे तद्गतेऽपि वा।\nशुभदृष्टे च जातस्य पूर्णं गृहसुखं वदेत्",
+      "iast": "sukheśe sukhabhāvasthe lagneśe tadgate'pi vā|\nśubhadṛṣṭe ca jātasya pūrṇaṃ gṛhasukhaṃ vadet"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "स्वगेहे स्वांशके स्वोच्चे सुखस्थानाधिपो यदि।\nभूमियानगृहादीनां सुखं वाद्यभवं तथा",
+      "iast": "svagehe svāṃśake svocce sukhasthānādhipo yadi|\nbhūmiyānagṛhādīnāṃ sukhaṃ vādyabhavaṃ tathā"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "कर्माधिपेन संयुक्ते केन्द्रे कोणे गृहाधिपे।\nविचित्रसौधप्राकारैर्मण्डितं तद्गृहं वदेत्",
+      "iast": "karmādhipena saṃyukte kendre koṇe gṛhādhipe|\nvicitrasaudhaprākārairmaṇḍitaṃ tadgṛhaṃ vadet"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "बन्धुस्थानेश्वरे सौम्ये शुभग्रहयुतेक्षिते।\nशशिजे लग्नसंयुक्ते बन्धुपूज्यो भवेन्नरः",
+      "iast": "bandhusthāneśvare saumye śubhagrahayutekṣite|\nśaśije lagnasaṃyukte bandhupūjyo bhavennaraḥ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "मातुःस्थाने शुभयुते तदीशे स्वोच्चराशिगे।\nकारके बलसंयुक्ते मातुर्दीर्घायुरादिशेत्",
+      "iast": "mātuḥsthāne śubhayute tadīśe svoccarāśige|\nkārake balasaṃyukte māturdīrghāyurādiśet"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "सुखेशे केन्द्रभावस्थे तथ केन्द्रस्थितो भृगुः।\nशशिजे स्वोच्चराशिस्थे मातुः पूर्णं सुखं वदेत्",
+      "iast": "sukheśe kendrabhāvasthe tatha kendrasthito bhṛguḥ|\nśaśije svoccarāśisthe mātuḥ pūrṇaṃ sukhaṃ vadet"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "सुखे रवियुते मन्दे चन्द्रे भाग्यगते सति।\nलाभस्थानगतो भौमो गोमहिष्यादिलाभकृत्",
+      "iast": "sukhe raviyute mande candre bhāgyagate sati|\nlābhasthānagato bhaumo gomahiṣyādilābhakṛt"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "चरगेहसमायुक्तो सुखे तद्राशिनायके।\nषष्ठे व्यये स्थिते भौमे नरः प्राप्नोति मूकताम्",
+      "iast": "caragehasamāyukto sukhe tadrāśināyake|\nṣaṣṭhe vyaye sthite bhaume naraḥ prāpnoti mūkatām"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "लग्नस्थानाधिपे सौम्ये सुखेशे नीचराशिगे।\nकारके व्ययभावस्थे सुखेशे लाभसङ्गते",
+      "iast": "lagnasthānādhipe saumye sukheśe nīcarāśige|\nkārake vyayabhāvasthe sukheśe lābhasaṅgate"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "द्वदशे वत्सरे प्राप्ते वाहनस्य सुखं वदेत्।\nवाहने सूर्यसंयुक्ते स्वोच्चे तद्भावनायके",
+      "iast": "dvadaśe vatsare prāpte vāhanasya sukhaṃ vadet|\nvāhane sūryasaṃyukte svocce tadbhāvanāyake"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "शुक्रेण सण्युते वर्षे द्वात्रिंशे वाहनं भवेत्।\nकर्मेशेन युते बन्धुनाथे तुङ्गांशसंयुते",
+      "iast": "śukreṇa saṇyute varṣe dvātriṃśe vāhanaṃ bhavet|\nkarmeśena yute bandhunāthe tuṅgāṃśasaṃyute"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "द्विचत्वारिंशके वर्षे नरो वाहनभाग् भवेत्।\nलाभेशे सुखराशिस्थे सुखेशे लाभसंयुते",
+      "iast": "dvicatvāriṃśake varṣe naro vāhanabhāg bhavet|\nlābheśe sukharāśisthe sukheśe lābhasaṃyute"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "द्वादशे वस्तरे प्राप्ते जातो वाहनभाग् भवेत्।\nशुभं शुभत्वे भावस्य पापत्वे फलमन्यथा",
+      "iast": "dvādaśe vastare prāpte jāto vāhanabhāg bhavet|\nśubhaṃ śubhatve bhāvasya pāpatve phalamanyathā"
+    }
+  ]
+}

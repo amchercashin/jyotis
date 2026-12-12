@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "93",
+  "title": {
+    "ru": "Абхукта-мула",
+    "en": "Abhukta Mula"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85915",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "ज्येष्ठामूलमयोर्यस्मादधिपाविन्द्रराक्षसौ ।\nमहावैरात् तयोः सन्धिर्महादोषप्रदः स्मृतः",
+      "iast": "jyeṣṭhāmūlamayoryasmādadhipāvindrarākṣasau |\nmahāvairāt tayoḥ sandhirmahādoṣapradaḥ smṛtaḥ"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "अभुक्तमूलजं पुत्रं पुत्रीं वाऽपि परित्यजेत् ।\nअथवाऽब्दाष्टकं तातस्तन्मुखं न विलोकयेत्",
+      "iast": "abhuktamūlajaṃ putraṃ putrīṃ vā'pi parityajet |\nathavā'bdāṣṭakaṃ tātastanmukhaṃ na vilokayet"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "तद्दोषपरिहारार्थमथ शान्तिविधिं ब्रुवे ।\nतत्राऽदौ दोषबहुल्यान् मूलशान्तिर्निगद्यते",
+      "iast": "taddoṣaparihārārthamatha śāntividhiṃ bruve |\ntatrā'dau doṣabahulyān mūlaśāntirnigadyate"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "जन्मतो द्वादशाहे वा तदृक्षे वा शुभे दिने ।\nजातस्य वाऽष्टमे वर्षे शान्तिं कुर्याद् विधानतः",
+      "iast": "janmato dvādaśāhe vā tadṛkṣe vā śubhe dine |\njātasya vā'ṣṭame varṣe śāntiṃ kuryād vidhānataḥ"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "सुसमे च शुभे स्थाने गोमयेनोपलेपिते ।\nमण्डपं स्वगृहात् प्राच्यामुदीच्यां वा प्रकल्पयेत्",
+      "iast": "susame ca śubhe sthāne gomayenopalepite |\nmaṇḍapaṃ svagṛhāt prācyāmudīcyāṃ vā prakalpayet"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "चतुर्द्वारसमायुक्तं तोरणाद्यैरलङ्कृतम् ।\nकुण्डं ग्रहादियज्ञार्थं तद्बहिश्च प्रकल्पयेत्",
+      "iast": "caturdvārasamāyuktaṃ toraṇādyairalaṅkṛtam |\nkuṇḍaṃ grahādiyajñārthaṃ tadbahiśca prakalpayet"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "सुवर्णेन तदर्धेन तदर्धार्धेन वा पुनः ।\nनक्षत्रदेवतारूपं कुर्याद् वित्तानुसारतः",
+      "iast": "suvarṇena tadardhena tadardhārdhena vā punaḥ |\nnakṣatradevatārūpaṃ kuryād vittānusārataḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "श्यामवर्णं महोग्रं च द्विशिरस्कं वृकाननम् ।\nखड्गचर्मधरं तद्वद् ध्येयं कुणपवाहनम्",
+      "iast": "śyāmavarṇaṃ mahograṃ ca dviśiraskaṃ vṛkānanam |\nkhaḍgacarmadharaṃ tadvad dhyeyaṃ kuṇapavāhanam"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "सुवर्णस्य च मूल्यं वा स्थापयित्वा प्रपूजयेत् ।\nसुवर्णं सर्वदैवत्यं यतः शास्त्रेषु निश्चितम्",
+      "iast": "suvarṇasya ca mūlyaṃ vā sthāpayitvā prapūjayet |\nsuvarṇaṃ sarvadaivatyaṃ yataḥ śāstreṣu niścitam"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "आचार्यं वरयेत् पश्चात् स्वस्तिवाचनुपूर्वकम् ।\nकलशस्थापनं कुर्यात् स्वगृह्योक्तविधानतः",
+      "iast": "ācāryaṃ varayet paścāt svastivācanupūrvakam |\nkalaśasthāpanaṃ kuryāt svagṛhyoktavidhānataḥ"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "पञ्चगव्यादिकं क्षेप्यं कलशे तीर्थवारि च ।\nशतौषध्यादिकं तत्र शतच्छिद्रघटे क्षिपेत्",
+      "iast": "pañcagavyādikaṃ kṣepyaṃ kalaśe tīrthavāri ca |\nśatauṣadhyādikaṃ tatra śatacchidraghaṭe kṣipet"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "वंशपात्रं च संस्थाप्य तत्र वै पश्चिमामुखम् ।\nअर्चेयेन्निरृतिं देवं शुक्लवस्त्राक्षतादिभिः",
+      "iast": "vaṃśapātraṃ ca saṃsthāpya tatra vai paścimāmukham |\narceyennirṛtiṃ devaṃ śuklavastrākṣatādibhiḥ"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "इन्द्रं तदधिदेवं च जलं प्रत्यधिदैवतम् ।\nस्वस्वशाखोक्तमन्त्रेण प्रधानादीन्प्रपूजयेत्",
+      "iast": "indraṃ tadadhidevaṃ ca jalaṃ pratyadhidaivatam |\nsvasvaśākhoktamantreṇa pradhānādīnprapūjayet"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "देवाधिदेवप्रीत्यर्थं होमं कुर्याद्यथाविधि ।\nअष्टोत्तरं सहस्रं वा शतं वा नियतेन्द्रियः",
+      "iast": "devādhidevaprītyarthaṃ homaṃ kuryādyathāvidhi |\naṣṭottaraṃ sahasraṃ vā śataṃ vā niyatendriyaḥ"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "मृत्युप्रशमनार्थं च मन्त्रं त्रयम्बकं जपेत् ।\nप्रार्थयेच्च ततो देवमभिषेकार्थमादरात्",
+      "iast": "mṛtyupraśamanārthaṃ ca mantraṃ trayambakaṃ japet |\nprārthayecca tato devamabhiṣekārthamādarāt"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "भद्रासनोपविष्टस्य सस्त्रीपुत्रस्य मन्त्रवित् ।\nआचार्यो यजमानस्य कुर्यात् प्रीत्याभिषेचनम्",
+      "iast": "bhadrāsanopaviṣṭasya sastrīputrasya mantravit |\nācāryo yajamānasya kuryāt prītyābhiṣecanam"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "वस्त्रान्तरितकुम्भाभ्यां स्नापयेत्तदनन्तरम् ।\nशुक्लाम्बरधरस्तद्वत् श्वेतगन्धानुलेपनः",
+      "iast": "vastrāntaritakumbhābhyāṃ snāpayettadanantaram |\nśuklāmbaradharastadvat śvetagandhānulepanaḥ"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "धेनुं पयस्विनीं दद्यादाचार्याय च शक्तितः ।\nऋत्विग्भ्यो दक्षिणां दद्याद् ब्राह्मणांश्चापि भोजयेत्",
+      "iast": "dhenuṃ payasvinīṃ dadyādācāryāya ca śaktitaḥ |\nṛtvigbhyo dakṣiṇāṃ dadyād brāhmaṇāṃścāpi bhojayet"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "यत्पापं यच्च मे दौःस्थ्यं सर्वगात्रेष्ववस्थितम् ।\nतत्सर्वं भक्षयाज्य त्वं लक्ष्मीं पुष्टिं च वर्धय",
+      "iast": "yatpāpaṃ yacca me dauḥsthyaṃ sarvagātreṣvavasthitam |\ntatsarvaṃ bhakṣayājya tvaṃ lakṣmīṃ puṣṭiṃ ca vardhaya"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "अनेनैव तु मन्त्रेण सम्यगाज्यं विलोकयेत् ।\nमूलगण्डोद्भवस्तैवं सर्पपापं प्रणश्यति",
+      "iast": "anenaiva tu mantreṇa samyagājyaṃ vilokayet |\nmūlagaṇḍodbhavastaivaṃ sarpapāpaṃ praṇaśyati"
+    }
+  ]
+}

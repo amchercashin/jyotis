@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "90",
+  "title": {
+    "ru": "Рождение в санкранти",
+    "en": "Birth at sankranti"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85909",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "घोराध्वांक्षीमहोदर्यो मन्दा मन्दाकिनी तथा ।\nमिश्रा च राक्षसी सूर्यसंक्रान्तिः सूर्यवासरात्",
+      "iast": "ghorādhvāṃkṣīmahodaryo mandā mandākinī tathā |\nmiśrā ca rākṣasī sūryasaṃkrāntiḥ sūryavāsarāt"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "संक्रान्तौ च नरो जातो भवेद् दारिद्र्य दुःखभाक् ।\nशान्त्या सुखमवाप्नोति ततः शान्तिविधि ब्रुवे",
+      "iast": "saṃkrāntau ca naro jāto bhaved dāridrya duḥkhabhāk |\nśāntyā sukhamavāpnoti tataḥ śāntividhi bruve"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "नवग्रहमखं कुर्यात् तस्य दोषोपशान्तये ।\nगृहस्य पूर्वदिग्भागे गोमयेनोपलिप्य च",
+      "iast": "navagrahamakhaṃ kuryāt tasya doṣopaśāntaye |\ngṛhasya pūrvadigbhāge gomayenopalipya ca"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "स्वलंकृतप्रदेशे तु ब्रीहिराशिं प्रकल्पयेत् ।\nपञ्चद्रोणमितं धान्यैस्तदर्धं तण्डुलैस्तथा",
+      "iast": "svalaṃkṛtapradeśe tu brīhirāśiṃ prakalpayet |\npañcadroṇamitaṃ dhānyaistadardhaṃ taṇḍulaistathā"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "तदर्धं च तिलैः कुर्याद्राशिं च द्विजसत्तम ।\nपृथक् त्रितयराशौ तु लिखेदष्टदलं बुधैः",
+      "iast": "tadardhaṃ ca tilaiḥ kuryādrāśiṃ ca dvijasattama |\npṛthak tritayarāśau tu likhedaṣṭadalaṃ budhaiḥ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "पुण्याहं वाचयित्वा तु आचार्यं वृणुयात् पुरा ।\nधर्मज्ञं मन्त्रतत्त्वज्ञं शान्तिकर्मणि कोविदम्",
+      "iast": "puṇyāhaṃ vācayitvā tu ācāryaṃ vṛṇuyāt purā |\ndharmajñaṃ mantratattvajñaṃ śāntikarmaṇi kovidam"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "राशिषु स्थापयेत् कुम्भानव्रणान् सुमनोहरान् ।\nतीर्थोदकेन सम्पूर्य समृदौषधपल्लवम्",
+      "iast": "rāśiṣu sthāpayet kumbhānavraṇān sumanoharān |\ntīrthodakena sampūrya samṛdauṣadhapallavam"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "पंचगव्यं क्षिपेत्तत्र वस्त्रयुग्मेन वेष्टयेत् ।\nकुम्भोपरि न्यसेत् पात्रं सूक्ष्मवस्त्रेण वेष्टितम्",
+      "iast": "paṃcagavyaṃ kṣipettatra vastrayugmena veṣṭayet |\nkumbhopari nyaset pātraṃ sūkṣmavastreṇa veṣṭitam"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "प्रतिमां स्थापयेत् तत्र साधिप्रत्यधिदैवताम् ।\nअधिदैवं भवेत् सूर्यश्चन्द्रः प्रत्यधिदैवतम्",
+      "iast": "pratimāṃ sthāpayet tatra sādhipratyadhidaivatām |\nadhidaivaṃ bhavet sūryaścandraḥ pratyadhidaivatam"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "चन्द्रादित्याकृती पार्श्वे मध्ये संक्रान्तिमर्चयेत् ।\nप्रतिमां पूजने पूर्वं वस्त्रयुग्मं निवेदयेत्",
+      "iast": "candrādityākṛtī pārśve madhye saṃkrāntimarcayet |\npratimāṃ pūjane pūrvaṃ vastrayugmaṃ nivedayet"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "ततो व्याहृतिपूर्र्वेण तत्तन्मन्त्रेण पूजयेत् ।\nत्रैयम्बकेण मन्त्रेण प्रधानप्रतिभां पूजयेत्",
+      "iast": "tato vyāhṛtipūrrveṇa tattanmantreṇa pūjayet |\ntraiyambakeṇa mantreṇa pradhānapratibhāṃ pūjayet"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "उत्सूर्य इति मन्त्रेण सूर्यपूजां समाचरेत् ।\nआप्यायस्वेति मन्त्रेण चन्द्रपूजां समाचरेत्",
+      "iast": "utsūrya iti mantreṇa sūryapūjāṃ samācaret |\nāpyāyasveti mantreṇa candrapūjāṃ samācaret"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "उपचारैः षोडशभिर्यद्वा पञ्चोपचारकैः ।\nमृत्युंजयन मन्त्रेण प्रधानप्रतिमां स्पृशन्",
+      "iast": "upacāraiḥ ṣoḍaśabhiryadvā pañcopacārakaiḥ |\nmṛtyuṃjayana mantreṇa pradhānapratimāṃ spṛśan"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "अष्टोत्तरसहस्रं चाऽप्यष्टोत्तरशतं जपेत् ।\nअथाऽष्टाविंशतिं वापि जपेन्मन्त्रं स्वशक्तितः",
+      "iast": "aṣṭottarasahasraṃ cā'pyaṣṭottaraśataṃ japet |\nathā'ṣṭāviṃśatiṃ vāpi japenmantraṃ svaśaktitaḥ"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "कुम्भेभ्यः पश्चिमे देशे स्थण्डिलेऽग्निं प्रकल्पयेत् ।\nस्वगृह्योक्तविधानेन कारयेत् संस्कृतानलम्",
+      "iast": "kumbhebhyaḥ paścime deśe sthaṇḍile'gniṃ prakalpayet |\nsvagṛhyoktavidhānena kārayet saṃskṛtānalam"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "त्रयम्बकेन मन्त्रेण समिदाज्यचरून् हुनेत् ।\nअष्टोत्तरसहस्रं वा अष्टोत्तरशतं यथा",
+      "iast": "trayambakena mantreṇa samidājyacarūn hunet |\naṣṭottarasahasraṃ vā aṣṭottaraśataṃ yathā"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "अष्टविंशतिमेवापि कुर्याद् होमं स्वशक्तितः ।\nमृत्युंजयेन मन्त्रेण तिलहोमश्च कारयेत्",
+      "iast": "aṣṭaviṃśatimevāpi kuryād homaṃ svaśaktitaḥ |\nmṛtyuṃjayena mantreṇa tilahomaśca kārayet"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "ततः स्विष्टकृतं हुत्वाअभिषेकं च कारयेत् ।\nब्रह्मणान् भोजयेत् पश्चादेवं शान्तिमवाप्नुयात्",
+      "iast": "tataḥ sviṣṭakṛtaṃ hutvāabhiṣekaṃ ca kārayet |\nbrahmaṇān bhojayet paścādevaṃ śāntimavāpnuyāt"
+    }
+  ]
+}

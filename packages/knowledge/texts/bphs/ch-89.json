@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "89",
+  "title": {
+    "ru": "Шанти при совпадении накшатр",
+    "en": "Shanti for shared nakshatras"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85907",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथ यद्येकनक्षत्रे भ्रात्रोर्वा पितृपुत्रयोः ।\nप्रसूतिश्च तयोर्मृतुरथैवकस्य निश्चयः",
+      "iast": "atha yadyekanakṣatre bhrātrorvā pitṛputrayoḥ |\nprasūtiśca tayormṛturathaivakasya niścayaḥ"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "तत्र शान्तिं प्रवक्ष्यामि गर्गादिमुनिभाषितम् ।\nसुदिने शुभनक्षत्रे चन्द्रताराबलान्विते",
+      "iast": "tatra śāntiṃ pravakṣyāmi gargādimunibhāṣitam |\nsudine śubhanakṣatre candratārābalānvite"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "रिक्तावविष्टिविवर्ज्ये च समय शान्तिमाचरेत् ।\nशनेरीशानदिग्भागे नक्षत्रप्रतिमां शुभाम्",
+      "iast": "riktāvaviṣṭivivarjye ca samaya śāntimācaret |\nśanerīśānadigbhāge nakṣatrapratimāṃ śubhām"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "तन्नक्षत्रोक्तमन्त्रेण पूजयेत् कलशोपरि ।\nरक्तवस्त्रेण संछाद्य वस्त्रयुग्मेन वेष्टयेत्",
+      "iast": "tannakṣatroktamantreṇa pūjayet kalaśopari |\nraktavastreṇa saṃchādya vastrayugmena veṣṭayet"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "स्वस्वशाखोक्तमार्गेण कुर्यादग्निमुखं तथा ।\nपुनस्तेनैव मन्त्रेण हुनदष्टोत्तरं शतम्",
+      "iast": "svasvaśākhoktamārgeṇa kuryādagnimukhaṃ tathā |\npunastenaiva mantreṇa hunadaṣṭottaraṃ śatam"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "प्रत्येकं समिदन्नाज्यैः प्रायश्चित्तान्तमेव हि ।\nअभिषेकं ततः कुर्यादाचार्यश्च द्वयोरपि",
+      "iast": "pratyekaṃ samidannājyaiḥ prāyaścittāntameva hi |\nabhiṣekaṃ tataḥ kuryādācāryaśca dvayorapi"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "ऋत्विग्भ्यो दक्षिणां दद्यादाचार्याय विशेषतः ।\nब्राह्मणान् भोजयेद् भक्त्या वित्तशाठ्यविवर्जितः",
+      "iast": "ṛtvigbhyo dakṣiṇāṃ dadyādācāryāya viśeṣataḥ |\nbrāhmaṇān bhojayed bhaktyā vittaśāṭhyavivarjitaḥ"
+    }
+  ]
+}

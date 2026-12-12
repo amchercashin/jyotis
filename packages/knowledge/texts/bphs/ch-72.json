@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "72",
+  "title": {
+    "ru": "Самудая-аштакаварга",
+    "en": "Combined ashtakavarga"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85871",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "द्वादशारं लिखेच्चकं जन्मलग्नादिभैर्युतम् ।\nसर्वाष्टकफलान्यत्र संयोज्य प्रतिभं न्यसेत्",
+      "iast": "dvādaśāraṃ likheccakaṃ janmalagnādibhairyutam |\nsarvāṣṭakaphalānyatra saṃyojya pratibhaṃ nyaset"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "समुदायाभिधानोऽयमष्टवर्गः प्रकथ्यते ।\nअतः फलानि जातानां विज्ञेयानि द्विजोत्तम",
+      "iast": "samudāyābhidhāno'yamaṣṭavargaḥ prakathyate |\nataḥ phalāni jātānāṃ vijñeyāni dvijottama"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "त्रिंशाधिकफला ये स्यू राशयस्ते शुभप्रदाः ।\nपञ्चविंशादित्रिंशान्तफला मध्यफला स्मृताः",
+      "iast": "triṃśādhikaphalā ye syū rāśayaste śubhapradāḥ |\npañcaviṃśāditriṃśāntaphalā madhyaphalā smṛtāḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "अतः क्षीणफला ये ते राशयः कष्टदुःखदा ।\nशुभे श्रेष्ठफलान् राशीन् योजयेन्मतिमान्नरः",
+      "iast": "ataḥ kṣīṇaphalā ye te rāśayaḥ kaṣṭaduḥkhadā |\nśubhe śreṣṭhaphalān rāśīn yojayenmatimānnaraḥ"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "कष्टराशीन् सुकार्येषु वर्जयेद् द्विजसत्तम ।\nश्रेष्ठराशिगतः खेटः शुभोऽन्यत्राऽशुभप्रदः",
+      "iast": "kaṣṭarāśīn sukāryeṣu varjayed dvijasattama |\nśreṣṭharāśigataḥ kheṭaḥ śubho'nyatrā'śubhapradaḥ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "तन्वादिव्ययपर्यन्तं दृष्ट्वा भाव्फलानि वै ।\nअधिके शोभनं ज्ञेयं हीने हानिं विनिर्दिशेत्",
+      "iast": "tanvādivyayaparyantaṃ dṛṣṭvā bhāvphalāni vai |\nadhike śobhanaṃ jñeyaṃ hīne hāniṃ vinirdiśet"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "मध्ये मध्यफलं ब्रूयाद् तत्तद्भावसमुद्भवम् ।\nमध्यात् फलाधिके लाभो लाभात् क्षीणगतोव्ययः",
+      "iast": "madhye madhyaphalaṃ brūyād tattadbhāvasamudbhavam |\nmadhyāt phalādhike lābho lābhāt kṣīṇagatovyayaḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "लग्नं फलाधिकं यस्य भोगवानर्थवान् हि सः ।\nविपरीतेन दारिद्र्यं भवत्येव न संशयः",
+      "iast": "lagnaṃ phalādhikaṃ yasya bhogavānarthavān hi saḥ |\nviparītena dāridryaṃ bhavatyeva na saṃśayaḥ"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "दशावदिह भावानां कृत्वा खंडत्रयं बुधः ।\nपश्येत् पापसमारूढं खंडे कष्टकरं वदेत्",
+      "iast": "daśāvadiha bhāvānāṃ kṛtvā khaṃḍatrayaṃ budhaḥ |\npaśyet pāpasamārūḍhaṃ khaṃḍe kaṣṭakaraṃ vadet"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "सौम्यैर्युक्तं शुभं ब्रूयान्मिश्रैर्मिश्रफलं यथा ।\nक्रमाद् बाल्याद्यवस्थासु खंडत्रयफलं वदेत्",
+      "iast": "saumyairyuktaṃ śubhaṃ brūyānmiśrairmiśraphalaṃ yathā |\nkramād bālyādyavasthāsu khaṃḍatrayaphalaṃ vadet"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "रेखाभिः सप्तभिर्युक्ते मासेमृत्युभयं नृणाम् ।\nसुवर्णं विंशतिपलं दद्यात् द्वौ तिलपर्वतौ",
+      "iast": "rekhābhiḥ saptabhiryukte māsemṛtyubhayaṃ nṛṇām |\nsuvarṇaṃ viṃśatipalaṃ dadyāt dvau tilaparvatau"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "रेखाभिरष्टभिर्युक्ते मासे मृत्युबशो नरः ।\nअसत्फलविनाशाय दद्यात् कर्पूरजां तुलाम्",
+      "iast": "rekhābhiraṣṭabhiryukte māse mṛtyubaśo naraḥ |\nasatphalavināśāya dadyāt karpūrajāṃ tulām"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "रेखाभिर्मवभियुक्ते मासे सर्पभयं वदेत् ।\nअश्वैश्चतुर्भिः संयुक्तं रथं दद्याच्छुभाप्तये",
+      "iast": "rekhābhirmavabhiyukte māse sarpabhayaṃ vadet |\naśvaiścaturbhiḥ saṃyuktaṃ rathaṃ dadyācchubhāptaye"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "रेखाभिर्दशभिर्युक्ते मासे शस्त्रभयं तथा ।\nदद्याच्छुभफलावाप्त्यै कवचं वज्रसंयुतम्",
+      "iast": "rekhābhirdaśabhiryukte māse śastrabhayaṃ tathā |\ndadyācchubhaphalāvāptyai kavacaṃ vajrasaṃyutam"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "अभिशापभयं यत्र रेखा रुद्रसमा द्विज ।\nदिक्पलस्वर्णघटितां प्रदद्यात् प्रतिमां विधोः",
+      "iast": "abhiśāpabhayaṃ yatra rekhā rudrasamā dvija |\ndikpalasvarṇaghaṭitāṃ pradadyāt pratimāṃ vidhoḥ"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "युक्ते द्वादशरेखाभिर्जले मृत्युभयं वदेत् ।\nसशस्यभूमिः विप्राय दत्वा शुभफलं भवेत्",
+      "iast": "yukte dvādaśarekhābhirjale mṛtyubhayaṃ vadet |\nsaśasyabhūmiḥ viprāya datvā śubhaphalaṃ bhavet"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "विश्वप्रमितरेखाभिर्व्याघ्रान्मृत्युभयं तथा ।\nविष्णोर्हिरण्यगर्भस्य दानं कुर्याच्चुभाप्तये",
+      "iast": "viśvapramitarekhābhirvyāghrānmṛtyubhayaṃ tathā |\nviṣṇorhiraṇyagarbhasya dānaṃ kuryāccubhāptaye"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "शत्रप्रमितरेखाभिर्युक्ते मासे मृतेर्भयम् ।\nवराहप्रतिमां दद्यात् कनकेन विनिर्मिताम्",
+      "iast": "śatrapramitarekhābhiryukte māse mṛterbhayam |\nvarāhapratimāṃ dadyāt kanakena vinirmitām"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "तिथितिश्च नृपाद् भीतिर्दद्यात् तत्र गजं द्विज ।\nरिष्टं षोडशभिर्दद्यात् मूर्तिं कल्पतरोस्तथा",
+      "iast": "tithitiśca nṛpād bhītirdadyāt tatra gajaṃ dvija |\nriṣṭaṃ ṣoḍaśabhirdadyāt mūrtiṃ kalpatarostathā"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "सप्तेन्दुभिर्व्याधिभयं दद्यात् धेनुं गुडं तथा ।\nकलहोऽष्टेन्दुभिर्दद्याद् रत्नगोभूरिरण्यकम्",
+      "iast": "saptendubhirvyādhibhayaṃ dadyāt dhenuṃ guḍaṃ tathā |\nkalaho'ṣṭendubhirdadyād ratnagobhūriraṇyakam"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "अङ्केन्दुभिः प्रवासः स्याच्छान्तिं कुर्याद् विधानतः ।\nविंशत्या बुद्धिनाशः स्याद् गणेशं तत्र पूजयेत्",
+      "iast": "aṅkendubhiḥ pravāsaḥ syācchāntiṃ kuryād vidhānataḥ |\nviṃśatyā buddhināśaḥ syād gaṇeśaṃ tatra pūjayet"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "रोगपीडैकविंशत्या दद्याद् धान्यस्य पर्वतम् ।\nयमाश्विभिर्बन्धुपीडा दद्यादादर्शकं द्विज",
+      "iast": "rogapīḍaikaviṃśatyā dadyād dhānyasya parvatam |\nyamāśvibhirbandhupīḍā dadyādādarśakaṃ dvija"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "त्रयोविंशत्रिसंयुक्ते मासे क्लेशमवाप्नुयात् ।\nसौवर्णीं प्रतिमां दद्याद्रवेः सप्तपलैर्बुधः",
+      "iast": "trayoviṃśatrisaṃyukte māse kleśamavāpnuyāt |\nsauvarṇīṃ pratimāṃ dadyādraveḥ saptapalairbudhaḥ"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "वेदाश्विभिर्बन्धुहीनो दद्याद् गिदशकं नृपः ।\nसर्वरोगविनाशार्थं जपहोमादिकं चरेत्",
+      "iast": "vedāśvibhirbandhuhīno dadyād gidaśakaṃ nṛpaḥ |\nsarvarogavināśārthaṃ japahomādikaṃ caret"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "धीहानिः पञ्चविंशत्या पूज्या वागीश्वरी तदा ।\nषड्विंशत्याऽर्थहानिः स्यात् स्वर्णं दद्याद्विचक्षणः",
+      "iast": "dhīhāniḥ pañcaviṃśatyā pūjyā vāgīśvarī tadā |\nṣaḍviṃśatyā'rthahāniḥ syāt svarṇaṃ dadyādvicakṣaṇaḥ"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "तथा च सप्तविंशत्या श्रीसुक्तं तत्र संजपेत् ।\nअष्टविंशतिसंयुक्ते मासे मासे हानिश्च सर्वथा",
+      "iast": "tathā ca saptaviṃśatyā śrīsuktaṃ tatra saṃjapet |\naṣṭaviṃśatisaṃyukte māse māse hāniśca sarvathā"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "सूर्यहोमश्च विधिना कर्त्तव्यः शुभकांक्षिभिः ।\nएकोनत्रिंशता चापि चिन्तव्याकुलितो भवेत्",
+      "iast": "sūryahomaśca vidhinā karttavyaḥ śubhakāṃkṣibhiḥ |\nekonatriṃśatā cāpi cintavyākulito bhavet"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "घृतवस्त्रसुवर्णानि तत्र दद्यात् विचक्षणः ।\nत्रिंशता पूर्णधान्याप्तिरिति जातकनिर्णयः",
+      "iast": "ghṛtavastrasuvarṇāni tatra dadyāt vicakṣaṇaḥ |\ntriṃśatā pūrṇadhānyāptiriti jātakanirṇayaḥ"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "त्रिंशाधिकामी रेखाभिर्धनपुत्रसुखाप्तयः ।\nचत्वारिंशाधिकाभिश्च पुण्यश्रीरुपचीयते",
+      "iast": "triṃśādhikāmī rekhābhirdhanaputrasukhāptayaḥ |\ncatvāriṃśādhikābhiśca puṇyaśrīrupacīyate"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "अष्टवर्गेण ये शुद्धास्ते शुद्धाः सर्वकर्मसु ।\nअतोऽष्टवर्गसंशुद्धिरनेष्या सर्वकर्मसु",
+      "iast": "aṣṭavargeṇa ye śuddhāste śuddhāḥ sarvakarmasu |\nato'ṣṭavargasaṃśuddhiraneṣyā sarvakarmasu"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "तावद्गोचरमन्वेष्यं यावन्न प्राप्यतेऽष्टकम् ।\nअष्टवर्गे तु सम्प्राप्ते गोचरं विफलं भवेत्",
+      "iast": "tāvadgocaramanveṣyaṃ yāvanna prāpyate'ṣṭakam |\naṣṭavarge tu samprāpte gocaraṃ viphalaṃ bhavet"
+    }
+  ]
+}

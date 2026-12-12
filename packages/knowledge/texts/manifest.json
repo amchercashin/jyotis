@@ -1,5 +1,1079 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06",
-  "treatises": {}
+  "updatedAt": "2026-12-12",
+  "treatises": {
+    "bphs": {
+      "treatiseId": "bphs",
+      "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+      "chapters": [
+        {
+          "chapter": "1",
+          "title": {
+            "ru": "Сотворение мира",
+            "en": "Creation"
+          },
+          "assetPath": "bphs/ch-1.json",
+          "hasSanskrit": true,
+          "verseCount": 24,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "2",
+          "title": {
+            "ru": "Воплощения",
+            "en": "Incarnations"
+          },
+          "assetPath": "bphs/ch-2.json",
+          "hasSanskrit": true,
+          "verseCount": 13,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "3",
+          "title": {
+            "ru": "Природа и свойства грах",
+            "en": "Nature and qualities of the grahas"
+          },
+          "assetPath": "bphs/ch-3.json",
+          "hasSanskrit": true,
+          "verseCount": 74,
+          "synopsisCount": 26
+        },
+        {
+          "chapter": "4",
+          "title": {
+            "ru": "Свойства знаков",
+            "en": "Characteristics of signs"
+          },
+          "assetPath": "bphs/ch-4.json",
+          "hasSanskrit": true,
+          "verseCount": 30,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "5",
+          "title": {
+            "ru": "Особые лагны",
+            "en": "Special ascendants"
+          },
+          "assetPath": "bphs/ch-5.json",
+          "hasSanskrit": true,
+          "verseCount": 24,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "6",
+          "title": {
+            "ru": "Шестнадцать варг",
+            "en": "The sixteen divisions"
+          },
+          "assetPath": "bphs/ch-6.json",
+          "hasSanskrit": true,
+          "verseCount": 53,
+          "synopsisCount": 53
+        },
+        {
+          "chapter": "7",
+          "title": {
+            "ru": "Назначение варг",
+            "en": "Interpreting divisions"
+          },
+          "assetPath": "bphs/ch-7.json",
+          "hasSanskrit": true,
+          "verseCount": 43,
+          "synopsisCount": 6
+        },
+        {
+          "chapter": "8",
+          "title": {
+            "ru": "Аспекты знаков",
+            "en": "Sign aspects"
+          },
+          "assetPath": "bphs/ch-8.json",
+          "hasSanskrit": true,
+          "verseCount": 9,
+          "synopsisCount": 5
+        },
+        {
+          "chapter": "9",
+          "title": {
+            "ru": "Аришта",
+            "en": "Arishta"
+          },
+          "assetPath": "bphs/ch-9.json",
+          "hasSanskrit": true,
+          "verseCount": 45,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "10",
+          "title": {
+            "ru": "Отмена аришты",
+            "en": "Cancellation of arishta"
+          },
+          "assetPath": "bphs/ch-10.json",
+          "hasSanskrit": true,
+          "verseCount": 9,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "11",
+          "title": {
+            "ru": "Значения двенадцати домов",
+            "en": "Subjects of the twelve houses"
+          },
+          "assetPath": "bphs/ch-11.json",
+          "hasSanskrit": true,
+          "verseCount": 16,
+          "synopsisCount": 16
+        },
+        {
+          "chapter": "12",
+          "title": {
+            "ru": "Первый дом",
+            "en": "First house"
+          },
+          "assetPath": "bphs/ch-12.json",
+          "hasSanskrit": true,
+          "verseCount": 15,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "13",
+          "title": {
+            "ru": "Второй дом",
+            "en": "Second house"
+          },
+          "assetPath": "bphs/ch-13.json",
+          "hasSanskrit": true,
+          "verseCount": 13,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "14",
+          "title": {
+            "ru": "Третий дом",
+            "en": "Third house"
+          },
+          "assetPath": "bphs/ch-14.json",
+          "hasSanskrit": true,
+          "verseCount": 15,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "15",
+          "title": {
+            "ru": "Четвёртый дом",
+            "en": "Fourth house"
+          },
+          "assetPath": "bphs/ch-15.json",
+          "hasSanskrit": true,
+          "verseCount": 14,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "16",
+          "title": {
+            "ru": "Пятый дом",
+            "en": "Fifth house"
+          },
+          "assetPath": "bphs/ch-16.json",
+          "hasSanskrit": true,
+          "verseCount": 14,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "17",
+          "title": {
+            "ru": "Шестой дом",
+            "en": "Sixth house"
+          },
+          "assetPath": "bphs/ch-17.json",
+          "hasSanskrit": true,
+          "verseCount": 28,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "18",
+          "title": {
+            "ru": "Седьмой дом",
+            "en": "Seventh house"
+          },
+          "assetPath": "bphs/ch-18.json",
+          "hasSanskrit": true,
+          "verseCount": 28,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "19",
+          "title": {
+            "ru": "Восьмой дом",
+            "en": "Eighth house"
+          },
+          "assetPath": "bphs/ch-19.json",
+          "hasSanskrit": true,
+          "verseCount": 15,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "20",
+          "title": {
+            "ru": "Девятый дом",
+            "en": "Ninth house"
+          },
+          "assetPath": "bphs/ch-20.json",
+          "hasSanskrit": true,
+          "verseCount": 15,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "21",
+          "title": {
+            "ru": "Десятый дом",
+            "en": "Tenth house"
+          },
+          "assetPath": "bphs/ch-21.json",
+          "hasSanskrit": true,
+          "verseCount": 22,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "22",
+          "title": {
+            "ru": "Одиннадцатый дом",
+            "en": "Eleventh house"
+          },
+          "assetPath": "bphs/ch-22.json",
+          "hasSanskrit": true,
+          "verseCount": 22,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "23",
+          "title": {
+            "ru": "Двенадцатый дом",
+            "en": "Twelfth house"
+          },
+          "assetPath": "bphs/ch-23.json",
+          "hasSanskrit": true,
+          "verseCount": 22,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "24",
+          "title": {
+            "ru": "Управители домов",
+            "en": "House lords"
+          },
+          "assetPath": "bphs/ch-24.json",
+          "hasSanskrit": true,
+          "verseCount": 148,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "25",
+          "title": {
+            "ru": "Несветящиеся грахи",
+            "en": "Non-luminous grahas"
+          },
+          "assetPath": "bphs/ch-25.json",
+          "hasSanskrit": true,
+          "verseCount": 87,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "26",
+          "title": {
+            "ru": "Расчёт аспектов грах",
+            "en": "Calculating planetary aspects"
+          },
+          "assetPath": "bphs/ch-26.json",
+          "hasSanskrit": true,
+          "verseCount": 13,
+          "synopsisCount": 5
+        },
+        {
+          "chapter": "27",
+          "title": {
+            "ru": "Расчёт силы",
+            "en": "Calculating strength"
+          },
+          "assetPath": "bphs/ch-27.json",
+          "hasSanskrit": true,
+          "verseCount": 40,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "28",
+          "title": {
+            "ru": "Ишта и кашта",
+            "en": "Ishta and kashta"
+          },
+          "assetPath": "bphs/ch-28.json",
+          "hasSanskrit": true,
+          "verseCount": 20,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "29",
+          "title": {
+            "ru": "Пады домов",
+            "en": "House padas"
+          },
+          "assetPath": "bphs/ch-29.json",
+          "hasSanskrit": true,
+          "verseCount": 37,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "30",
+          "title": {
+            "ru": "Упапада",
+            "en": "Upapada"
+          },
+          "assetPath": "bphs/ch-30.json",
+          "hasSanskrit": true,
+          "verseCount": 43,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "31",
+          "title": {
+            "ru": "Аргала",
+            "en": "Argala"
+          },
+          "assetPath": "bphs/ch-31.json",
+          "hasSanskrit": true,
+          "verseCount": 18,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "32",
+          "title": {
+            "ru": "Караки",
+            "en": "Significators"
+          },
+          "assetPath": "bphs/ch-32.json",
+          "hasSanskrit": true,
+          "verseCount": 37,
+          "synopsisCount": 9
+        },
+        {
+          "chapter": "33",
+          "title": {
+            "ru": "Каракамша",
+            "en": "Karak amsha"
+          },
+          "assetPath": "bphs/ch-33.json",
+          "hasSanskrit": true,
+          "verseCount": 99,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "34",
+          "title": {
+            "ru": "Йогакараки",
+            "en": "Yogakarakas"
+          },
+          "assetPath": "bphs/ch-34.json",
+          "hasSanskrit": true,
+          "verseCount": 46,
+          "synopsisCount": 8
+        },
+        {
+          "chapter": "35",
+          "title": {
+            "ru": "Набхаса-йоги",
+            "en": "Nabhasa yogas"
+          },
+          "assetPath": "bphs/ch-35.json",
+          "hasSanskrit": true,
+          "verseCount": 46,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "36",
+          "title": {
+            "ru": "Разные йоги",
+            "en": "Various yogas"
+          },
+          "assetPath": "bphs/ch-36.json",
+          "hasSanskrit": true,
+          "verseCount": 39,
+          "synopsisCount": 2
+        },
+        {
+          "chapter": "37",
+          "title": {
+            "ru": "Лунные йоги",
+            "en": "Lunar yogas"
+          },
+          "assetPath": "bphs/ch-37.json",
+          "hasSanskrit": true,
+          "verseCount": 13,
+          "synopsisCount": 2
+        },
+        {
+          "chapter": "38",
+          "title": {
+            "ru": "Солнечные йоги",
+            "en": "Solar yogas"
+          },
+          "assetPath": "bphs/ch-38.json",
+          "hasSanskrit": true,
+          "verseCount": 4,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "39",
+          "title": {
+            "ru": "Раджа-йоги",
+            "en": "Raja yogas"
+          },
+          "assetPath": "bphs/ch-39.json",
+          "hasSanskrit": true,
+          "verseCount": 48,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "40",
+          "title": {
+            "ru": "Раджа-самбандха",
+            "en": "Raja sambandha"
+          },
+          "assetPath": "bphs/ch-40.json",
+          "hasSanskrit": true,
+          "verseCount": 15,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "41",
+          "title": {
+            "ru": "Особые дхана-йоги",
+            "en": "Special wealth yogas"
+          },
+          "assetPath": "bphs/ch-41.json",
+          "hasSanskrit": true,
+          "verseCount": 34,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "42",
+          "title": {
+            "ru": "Даридра-йоги",
+            "en": "Daridra yogas"
+          },
+          "assetPath": "bphs/ch-42.json",
+          "hasSanskrit": true,
+          "verseCount": 18,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "43",
+          "title": {
+            "ru": "Расчёты долголетия",
+            "en": "Longevity calculations"
+          },
+          "assetPath": "bphs/ch-43.json",
+          "hasSanskrit": true,
+          "verseCount": 78,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "44",
+          "title": {
+            "ru": "Виды марак",
+            "en": "Types of marakas"
+          },
+          "assetPath": "bphs/ch-44.json",
+          "hasSanskrit": true,
+          "verseCount": 46,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "45",
+          "title": {
+            "ru": "Состояния грах",
+            "en": "States of the grahas"
+          },
+          "assetPath": "bphs/ch-45.json",
+          "hasSanskrit": true,
+          "verseCount": 155,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "46",
+          "title": {
+            "ru": "Системы даш",
+            "en": "Dasha systems"
+          },
+          "assetPath": "bphs/ch-46.json",
+          "hasSanskrit": true,
+          "verseCount": 210,
+          "synopsisCount": 6
+        },
+        {
+          "chapter": "47",
+          "title": {
+            "ru": "Результаты даш",
+            "en": "Dasha results"
+          },
+          "assetPath": "bphs/ch-47.json",
+          "hasSanskrit": true,
+          "verseCount": 89,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "48",
+          "title": {
+            "ru": "Особые даши накшатр",
+            "en": "Special nakshatra dashas"
+          },
+          "assetPath": "bphs/ch-48.json",
+          "hasSanskrit": true,
+          "verseCount": 20,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "49",
+          "title": {
+            "ru": "Калачакра-даша",
+            "en": "Kalachakra dasha"
+          },
+          "assetPath": "bphs/ch-49.json",
+          "hasSanskrit": true,
+          "verseCount": 37,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "50",
+          "title": {
+            "ru": "Чара-даша и другие системы",
+            "en": "Chara and other dashas"
+          },
+          "assetPath": "bphs/ch-50.json",
+          "hasSanskrit": true,
+          "verseCount": 97,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "51",
+          "title": {
+            "ru": "Антардаши",
+            "en": "Subperiods"
+          },
+          "assetPath": "bphs/ch-51.json",
+          "hasSanskrit": true,
+          "verseCount": 16,
+          "synopsisCount": 2
+        },
+        {
+          "chapter": "52",
+          "title": {
+            "ru": "Антардаши Солнца",
+            "en": "Sun subperiods"
+          },
+          "assetPath": "bphs/ch-52.json",
+          "hasSanskrit": true,
+          "verseCount": 73,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "53",
+          "title": {
+            "ru": "Антардаши Луны",
+            "en": "Moon subperiods"
+          },
+          "assetPath": "bphs/ch-53.json",
+          "hasSanskrit": true,
+          "verseCount": 70,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "54",
+          "title": {
+            "ru": "Антардаши Марса",
+            "en": "Mars subperiods"
+          },
+          "assetPath": "bphs/ch-54.json",
+          "hasSanskrit": true,
+          "verseCount": 76,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "55",
+          "title": {
+            "ru": "Антардаши Раху",
+            "en": "Rahu subperiods"
+          },
+          "assetPath": "bphs/ch-55.json",
+          "hasSanskrit": true,
+          "verseCount": 83,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "56",
+          "title": {
+            "ru": "Антардаши Юпитера",
+            "en": "Jupiter subperiods"
+          },
+          "assetPath": "bphs/ch-56.json",
+          "hasSanskrit": true,
+          "verseCount": 80,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "57",
+          "title": {
+            "ru": "Антардаши Сатурна",
+            "en": "Saturn subperiods"
+          },
+          "assetPath": "bphs/ch-57.json",
+          "hasSanskrit": true,
+          "verseCount": 82,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "58",
+          "title": {
+            "ru": "Антардаши Меркурия",
+            "en": "Mercury subperiods"
+          },
+          "assetPath": "bphs/ch-58.json",
+          "hasSanskrit": true,
+          "verseCount": 72,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "59",
+          "title": {
+            "ru": "Антардаши Кету",
+            "en": "Ketu subperiods"
+          },
+          "assetPath": "bphs/ch-59.json",
+          "hasSanskrit": true,
+          "verseCount": 79,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "60",
+          "title": {
+            "ru": "Антардаши Венеры",
+            "en": "Venus subperiods"
+          },
+          "assetPath": "bphs/ch-60.json",
+          "hasSanskrit": true,
+          "verseCount": 75,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "61",
+          "title": {
+            "ru": "Пратьянтардаши",
+            "en": "Pratyantardashas"
+          },
+          "assetPath": "bphs/ch-61.json",
+          "hasSanskrit": true,
+          "verseCount": 82,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "62",
+          "title": {
+            "ru": "Сукшма-даши",
+            "en": "Sookshma dashas"
+          },
+          "assetPath": "bphs/ch-62.json",
+          "hasSanskrit": true,
+          "verseCount": 82,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "63",
+          "title": {
+            "ru": "Прана-даши",
+            "en": "Prana dashas"
+          },
+          "assetPath": "bphs/ch-63.json",
+          "hasSanskrit": true,
+          "verseCount": 83,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "64",
+          "title": {
+            "ru": "Антардаши Калачакры",
+            "en": "Kalachakra subperiods"
+          },
+          "assetPath": "bphs/ch-64.json",
+          "hasSanskrit": true,
+          "verseCount": 58,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "65",
+          "title": {
+            "ru": "Калачакра и навамши",
+            "en": "Kalachakra and navamshas"
+          },
+          "assetPath": "bphs/ch-65.json",
+          "hasSanskrit": true,
+          "verseCount": 32,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "66",
+          "title": {
+            "ru": "Аштакаварга",
+            "en": "Ashtakavarga"
+          },
+          "assetPath": "bphs/ch-66.json",
+          "hasSanskrit": true,
+          "verseCount": 72,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "67",
+          "title": {
+            "ru": "Трикона-шодхана",
+            "en": "Trikona reduction"
+          },
+          "assetPath": "bphs/ch-67.json",
+          "hasSanskrit": true,
+          "verseCount": 5,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "68",
+          "title": {
+            "ru": "Экадхипатья-шодхана",
+            "en": "Ekadhipatya reduction"
+          },
+          "assetPath": "bphs/ch-68.json",
+          "hasSanskrit": true,
+          "verseCount": 6,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "69",
+          "title": {
+            "ru": "Расчёт пинды",
+            "en": "Computing pinda"
+          },
+          "assetPath": "bphs/ch-69.json",
+          "hasSanskrit": true,
+          "verseCount": 4,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "70",
+          "title": {
+            "ru": "Толкование аштакаварги",
+            "en": "Interpreting ashtakavarga"
+          },
+          "assetPath": "bphs/ch-70.json",
+          "hasSanskrit": true,
+          "verseCount": 44,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "71",
+          "title": {
+            "ru": "Долголетие в аштакаварге",
+            "en": "Ashtakavarga and longevity"
+          },
+          "assetPath": "bphs/ch-71.json",
+          "hasSanskrit": true,
+          "verseCount": 4,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "72",
+          "title": {
+            "ru": "Самудая-аштакаварга",
+            "en": "Combined ashtakavarga"
+          },
+          "assetPath": "bphs/ch-72.json",
+          "hasSanskrit": true,
+          "verseCount": 31,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "73",
+          "title": {
+            "ru": "Лучи грах",
+            "en": "Planetary rays"
+          },
+          "assetPath": "bphs/ch-73.json",
+          "hasSanskrit": true,
+          "verseCount": 23,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "74",
+          "title": {
+            "ru": "Сударшана-чакра",
+            "en": "Sudarshana chakra"
+          },
+          "assetPath": "bphs/ch-74.json",
+          "hasSanskrit": true,
+          "verseCount": 28,
+          "synopsisCount": 5
+        },
+        {
+          "chapter": "75",
+          "title": {
+            "ru": "Пять махапуруш",
+            "en": "The five mahapurushas"
+          },
+          "assetPath": "bphs/ch-75.json",
+          "hasSanskrit": true,
+          "verseCount": 22,
+          "synopsisCount": 2
+        },
+        {
+          "chapter": "76",
+          "title": {
+            "ru": "Пять элементов",
+            "en": "The five elements"
+          },
+          "assetPath": "bphs/ch-76.json",
+          "hasSanskrit": true,
+          "verseCount": 18,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "77",
+          "title": {
+            "ru": "Три гуны",
+            "en": "The three gunas"
+          },
+          "assetPath": "bphs/ch-77.json",
+          "hasSanskrit": true,
+          "verseCount": 22,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "78",
+          "title": {
+            "ru": "Нашта-джатака",
+            "en": "Lost birth data"
+          },
+          "assetPath": "bphs/ch-78.json",
+          "hasSanskrit": true,
+          "verseCount": 16,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "79",
+          "title": {
+            "ru": "Правраджья-йога",
+            "en": "Pravrajya yoga"
+          },
+          "assetPath": "bphs/ch-79.json",
+          "hasSanskrit": true,
+          "verseCount": 15,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "80",
+          "title": {
+            "ru": "Стри-джатака",
+            "en": "Stri jataka"
+          },
+          "assetPath": "bphs/ch-80.json",
+          "hasSanskrit": true,
+          "verseCount": 55,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "81",
+          "title": {
+            "ru": "Признаки тела",
+            "en": "Bodily marks"
+          },
+          "assetPath": "bphs/ch-81.json",
+          "hasSanskrit": true,
+          "verseCount": 85,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "82",
+          "title": {
+            "ru": "Родинки и другие знаки",
+            "en": "Moles and other marks"
+          },
+          "assetPath": "bphs/ch-82.json",
+          "hasSanskrit": true,
+          "verseCount": 15,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "83",
+          "title": {
+            "ru": "Проклятия прошлой жизни",
+            "en": "Past-life curses"
+          },
+          "assetPath": "bphs/ch-83.json",
+          "hasSanskrit": true,
+          "verseCount": 111,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "84",
+          "title": {
+            "ru": "Граха-шанти",
+            "en": "Graha shanti"
+          },
+          "assetPath": "bphs/ch-84.json",
+          "hasSanskrit": true,
+          "verseCount": 27,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "85",
+          "title": {
+            "ru": "Условия рождения",
+            "en": "Birth conditions"
+          },
+          "assetPath": "bphs/ch-85.json",
+          "hasSanskrit": true,
+          "verseCount": 4,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "86",
+          "title": {
+            "ru": "Шанти при рождении в новолуние",
+            "en": "Shanti for the new moon"
+          },
+          "assetPath": "bphs/ch-86.json",
+          "hasSanskrit": true,
+          "verseCount": 9,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "87",
+          "title": {
+            "ru": "Шанти при рождении в Кришна-чатурдаши",
+            "en": "Shanti for Krishna Chaturdashi"
+          },
+          "assetPath": "bphs/ch-87.json",
+          "hasSanskrit": true,
+          "verseCount": 13,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "88",
+          "title": {
+            "ru": "Шанти для отдельных сочетаний",
+            "en": "Shanti for particular combinations"
+          },
+          "assetPath": "bphs/ch-88.json",
+          "hasSanskrit": true,
+          "verseCount": 5,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "89",
+          "title": {
+            "ru": "Шанти при совпадении накшатр",
+            "en": "Shanti for shared nakshatras"
+          },
+          "assetPath": "bphs/ch-89.json",
+          "hasSanskrit": true,
+          "verseCount": 7,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "90",
+          "title": {
+            "ru": "Рождение в санкранти",
+            "en": "Birth at sankranti"
+          },
+          "assetPath": "bphs/ch-90.json",
+          "hasSanskrit": true,
+          "verseCount": 18,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "91",
+          "title": {
+            "ru": "Рождение при затмении",
+            "en": "Birth during an eclipse"
+          },
+          "assetPath": "bphs/ch-91.json",
+          "hasSanskrit": true,
+          "verseCount": 14,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "92",
+          "title": {
+            "ru": "Рождение в ганданте",
+            "en": "Birth in gandanta"
+          },
+          "assetPath": "bphs/ch-92.json",
+          "hasSanskrit": true,
+          "verseCount": 11,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "93",
+          "title": {
+            "ru": "Абхукта-мула",
+            "en": "Abhukta Mula"
+          },
+          "assetPath": "bphs/ch-93.json",
+          "hasSanskrit": true,
+          "verseCount": 20,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "94",
+          "title": {
+            "ru": "Джйештха и ганданта",
+            "en": "Jyeshtha and gandanta"
+          },
+          "assetPath": "bphs/ch-94.json",
+          "hasSanskrit": true,
+          "verseCount": 13,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "95",
+          "title": {
+            "ru": "Тритара-джанма",
+            "en": "Tritara janma"
+          },
+          "assetPath": "bphs/ch-95.json",
+          "hasSanskrit": true,
+          "verseCount": 9,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "96",
+          "title": {
+            "ru": "Особые обстоятельства рождения",
+            "en": "Unusual birth circumstances"
+          },
+          "assetPath": "bphs/ch-96.json",
+          "hasSanskrit": true,
+          "verseCount": 10,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "97",
+          "title": {
+            "ru": "Заключение",
+            "en": "Conclusion"
+          },
+          "assetPath": "bphs/ch-97.json",
+          "hasSanskrit": true,
+          "verseCount": 25,
+          "synopsisCount": 0
+        }
+      ]
+    }
+  }
 }

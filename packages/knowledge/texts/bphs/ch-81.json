@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "81",
+  "title": {
+    "ru": "Признаки тела",
+    "en": "Bodily marks"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85890",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "बहुधा भव्ता प्रोक्तं जन्मकालात् शुभाशुभम् ।\nश्रोतुमिच्छामि नारोणामङ्गचिह्नैः फल मुने",
+      "iast": "bahudhā bhavtā proktaṃ janmakālāt śubhāśubham |\nśrotumicchāmi nāroṇāmaṅgacihnaiḥ phala mune"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "शृणु विप्र प्रवक्ष्यामि नारीणामङ्गलक्षणम् ।\nफलं यथाऽह पार्वत्यै भगवान् शङ्करस्तथा",
+      "iast": "śṛṇu vipra pravakṣyāmi nārīṇāmaṅgalakṣaṇam |\nphalaṃ yathā'ha pārvatyai bhagavān śaṅkarastathā"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "स्निग्धं पादतलं स्त्रीणां मृदुलं मांसलं समम् ।\nरक्तमस्वेदमुष्णं च बहुभोगप्रदायकम्",
+      "iast": "snigdhaṃ pādatalaṃ strīṇāṃ mṛdulaṃ māṃsalaṃ samam |\nraktamasvedamuṣṇaṃ ca bahubhogapradāyakam"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "विवर्णं पुरुषं रूक्षं खण्डितं विषमं तथा ।\nसूर्पाकारञ्च शुष्कं च दुःखदौर्भाग्यदायकम्",
+      "iast": "vivarṇaṃ puruṣaṃ rūkṣaṃ khaṇḍitaṃ viṣamaṃ tathā |\nsūrpākārañca śuṣkaṃ ca duḥkhadaurbhāgyadāyakam"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "शङ्खस्वस्तिकचक्राऽब्जध्वजमीनाऽतपत्रवत् ।\nयस्याः पादतले चिह्नं सा ज्ञेया क्षितिपाङ्गना",
+      "iast": "śaṅkhasvastikacakrā'bjadhvajamīnā'tapatravat |\nyasyāḥ pādatale cihnaṃ sā jñeyā kṣitipāṅganā"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "भवेत् समस्तभोगाय तथा दीर्घोर्ध्वरेखिका ।\nरेखाः सर्पाऽखुकाकाभा दुःखदारिद्र्यसूचिकाः",
+      "iast": "bhavet samastabhogāya tathā dīrghordhvarekhikā |\nrekhāḥ sarpā'khukākābhā duḥkhadāridryasūcikāḥ"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "रक्ताः समुन्नताः स्निग्धा वृत्ताः पादनखाः शुभाः ।\nस्फुटिताअः कृष्णवर्णाश्च ज्ञेया अशुभसूचकाः",
+      "iast": "raktāḥ samunnatāḥ snigdhā vṛttāḥ pādanakhāḥ śubhāḥ |\nsphuṭitāaḥ kṛṣṇavarṇāśca jñeyā aśubhasūcakāḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "उन्नतो मांसलोऽङ्गुष्ठो वर्तुलोऽतुलभोगदः ।\nवक्रो ह्रस्वश्च चिपिटो दुःखदारिद्र्यसूचकः",
+      "iast": "unnato māṃsalo'ṅguṣṭho vartulo'tulabhogadaḥ |\nvakro hrasvaśca cipiṭo duḥkhadāridryasūcakaḥ"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "मृदवोऽङ्गुलयः शस्ता घना वृत्ताश्च मांसलाः ।\nदीर्घाङ्गुलीभिः कुलटा कृशाभिर्धनवर्जिता",
+      "iast": "mṛdavo'ṅgulayaḥ śastā ghanā vṛttāśca māṃsalāḥ |\ndīrghāṅgulībhiḥ kulaṭā kṛśābhirdhanavarjitā"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "भवेद्ध्रस्वाभिरल्पायुर्विषमाभिश्च कुट्टनी ।\nचिपटाभिर्भवेद्दासी विरलाभश्च निर्धना",
+      "iast": "bhaveddhrasvābhiralpāyurviṣamābhiśca kuṭṭanī |\ncipaṭābhirbhaveddāsī viralābhaśca nirdhanā"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "यस्य मिथः समारूढाः पादाङ्गुल्यो भवन्ति हि ।\nबहुनपि पतीन् हित्वा परप्रेष्या च सा भवेत्",
+      "iast": "yasya mithaḥ samārūḍhāḥ pādāṅgulyo bhavanti hi |\nbahunapi patīn hitvā parapreṣyā ca sā bhavet"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "यस्या पथि चलन्त्याश्च रजो भूमेः समुच्छलेत् ।\nसा पांसुली बह्वेन्नारी कुलत्रयविघातिनी",
+      "iast": "yasyā pathi calantyāśca rajo bhūmeḥ samucchalet |\nsā pāṃsulī bahvennārī kulatrayavighātinī"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "यस्याः कनिष्ठिका भूमिं गच्छन्त्या न परिस्पृशेत् ।\nसा हि पूर्वपतिं हत्वा द्वितीयं कुरुते पतिम्",
+      "iast": "yasyāḥ kaniṣṭhikā bhūmiṃ gacchantyā na parispṛśet |\nsā hi pūrvapatiṃ hatvā dvitīyaṃ kurute patim"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "मध्यमाऽनामिका चापि यस्या भूमिं न संस्पृशेत् ।\nपतिहीना च सा नारी विज्ञेया द्विजसत्तम",
+      "iast": "madhyamā'nāmikā cāpi yasyā bhūmiṃ na saṃspṛśet |\npatihīnā ca sā nārī vijñeyā dvijasattama"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "प्रदेशिनी भवेद्यस्या अंगुष्ठाद्व्यतिरेकिणी ।\nकन्यैव दूषिता सा स्यात् कुलटा च तदग्रतः",
+      "iast": "pradeśinī bhavedyasyā aṃguṣṭhādvyatirekiṇī |\nkanyaiva dūṣitā sā syāt kulaṭā ca tadagrataḥ"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "उन्नतं पादपृष्ठं चेत् तदा राज्ञी भवेद्ध्रुवम् ।\nअस्वेदमशिराढ्यञ्च मांसलं मसृणं मृदु",
+      "iast": "unnataṃ pādapṛṣṭhaṃ cet tadā rājñī bhaveddhruvam |\nasvedamaśirāḍhyañca māṃsalaṃ masṛṇaṃ mṛdu"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "अन्यथा धनहीना च शिरालं चेत्तदाऽध्वगा ।\nरोमाढ्यं चेद् भवेद्दासी निर्मासं यदि दुर्भगा",
+      "iast": "anyathā dhanahīnā ca śirālaṃ cettadā'dhvagā |\nromāḍhyaṃ ced bhaveddāsī nirmāsaṃ yadi durbhagā"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "सुभगा समपार्ष्णिः स्त्री पृथुपार्ष्णिश्च दुर्भगा ।\nकुलटोन्नतपार्ष्णिश्च दीर्घपार्ष्णिश्च दुःखिता",
+      "iast": "subhagā samapārṣṇiḥ strī pṛthupārṣṇiśca durbhagā |\nkulaṭonnatapārṣṇiśca dīrghapārṣṇiśca duḥkhitā"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "अरोमे च समे स्निग्धे यस्या जंघ सुवर्तुले ।\nविसिरे च सुरम्ये सा राजपत्नी भवेद्ध्रुवम्",
+      "iast": "arome ca same snigdhe yasyā jaṃgha suvartule |\nvisire ca suramye sā rājapatnī bhaveddhruvam"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "वर्तुलं मांसलं स्निग्धं जानुयुग्मं शुभप्रदम् ।\nनिर्मासं स्वैरचारिण्या निर्धनायाश्च विश्लथम्",
+      "iast": "vartulaṃ māṃsalaṃ snigdhaṃ jānuyugmaṃ śubhapradam |\nnirmāsaṃ svairacāriṇyā nirdhanāyāśca viślatham"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "घनौ करिकराकारौ वर्तुलौ मृदुलौ शुभौ ।\nयस्या ऊरू शिराहीनौ सा राज्ञी भवति ध्रुवम्",
+      "iast": "ghanau karikarākārau vartulau mṛdulau śubhau |\nyasyā ūrū śirāhīnau sā rājñī bhavati dhruvam"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "चिपिटौ रोमशौ यस्या विधवा दुर्भगा च सा ।\nचतुर्भिर्विशतियुतैरंगुलैश्च समा कटिः ।\nसमुन्नतनितम्बाढ्या प्रशस्ता स्यात् मृगीदृशाम्",
+      "iast": "cipiṭau romaśau yasyā vidhavā durbhagā ca sā |\ncaturbhirviśatiyutairaṃgulaiśca samā kaṭiḥ |\nsamunnatanitambāḍhyā praśastā syāt mṛgīdṛśām"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "विनता चिपटा दीर्घा निर्मांसा संकटा कटिः ।\nह्रस्वा रोमैः समायुक्ता दुःखवैधव्यसूचिका",
+      "iast": "vinatā cipaṭā dīrghā nirmāṃsā saṃkaṭā kaṭiḥ |\nhrasvā romaiḥ samāyuktā duḥkhavaidhavyasūcikā"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "नतिम्बः शुभदः स्त्रीणामुन्नतो मांसलः पृथुः ।\nसुखसौभाग्यदः प्रोक्तो ज्ञेयो दुःखप्रदोऽन्यथा",
+      "iast": "natimbaḥ śubhadaḥ strīṇāmunnato māṃsalaḥ pṛthuḥ |\nsukhasaubhāgyadaḥ prokto jñeyo duḥkhaprado'nyathā"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "स्त्रीणां गूढमणिस्तुङ्गो रक्ताभो मृदुरोमकः ।\nभगः कमठपृष्ठाभः शुभोऽश्वत्थगलाकृतिः",
+      "iast": "strīṇāṃ gūḍhamaṇistuṅgo raktābho mṛduromakaḥ |\nbhagaḥ kamaṭhapṛṣṭhābhaḥ śubho'śvatthagalākṛtiḥ"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "कुरङ्गखुररूपो यश्चुल्लिकोदरसंनिभिः ।\nरोमशो दृश्यनासश्च विवृत्तास्योऽशुभप्रदः",
+      "iast": "kuraṅgakhurarūpo yaścullikodarasaṃnibhiḥ |\nromaśo dṛśyanāsaśca vivṛttāsyo'śubhapradaḥ"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "वामोन्नतस्तु कन्याजः पुत्रोजो दक्षिणोन्नतः ।\nशङ्खावर्तो भगो यस्याः सा विगर्भाऽङ्गना मता",
+      "iast": "vāmonnatastu kanyājaḥ putrojo dakṣiṇonnataḥ |\nśaṅkhāvarto bhago yasyāḥ sā vigarbhā'ṅganā matā"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "मृद्वी वस्तिः प्रशस्ता स्याद् विपुलाल्पसमुन्नता ।\nरोमाढ्या च शिराला च रेखाङ्का न शुभप्रदा",
+      "iast": "mṛdvī vastiḥ praśastā syād vipulālpasamunnatā |\nromāḍhyā ca śirālā ca rekhāṅkā na śubhapradā"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "गम्भीरा दक्षिणावर्ता नाभिः सर्वसुखप्रदा ।\nव्यक्तग्रन्थिः समुत्ताना वामावर्ता न शोभना",
+      "iast": "gambhīrā dakṣiṇāvartā nābhiḥ sarvasukhapradā |\nvyaktagranthiḥ samuttānā vāmāvartā na śobhanā"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "पृथुकुक्षिः शुभा नारी सूते सा च बहून् सुतान् ।\nभूपतिं जनयेत् पुत्रं मण्डूकाभेन कुक्षिणा",
+      "iast": "pṛthukukṣiḥ śubhā nārī sūte sā ca bahūn sutān |\nbhūpatiṃ janayet putraṃ maṇḍūkābhena kukṣiṇā"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "उन्नतेन वलीभाजा सावर्तेन च कुक्षिणा ।\nवन्ध्या संन्यासिनी दासी जायते क्रमदोऽबला",
+      "iast": "unnatena valībhājā sāvartena ca kukṣiṇā |\nvandhyā saṃnyāsinī dāsī jāyate kramado'balā"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "समे समांशे मृदुले पार्श्वे स्त्रीणां शुभप्रदे ।\nउन्नते रोमसंयुक्ते शिराले चाऽशुभप्रदे",
+      "iast": "same samāṃśe mṛdule pārśve strīṇāṃ śubhaprade |\nunnate romasaṃyukte śirāle cā'śubhaprade"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "निर्लोभं हृदयं स्त्रीणां समे सर्वसुखप्रदम् ।\nविस्तीर्णं च सलोमं च विज्ञेयमशुभप्रदम्",
+      "iast": "nirlobhaṃ hṛdayaṃ strīṇāṃ same sarvasukhapradam |\nvistīrṇaṃ ca salomaṃ ca vijñeyamaśubhapradam"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "समौ पीनौ घनौ वृत्तौ दृढौ शस्तौ पयोध्रौ ।\nस्थूलाग्रौ विरलौ शुष्कौ स्त्रीणां नैव शुभप्रदौ",
+      "iast": "samau pīnau ghanau vṛttau dṛḍhau śastau payodhrau |\nsthūlāgrau viralau śuṣkau strīṇāṃ naiva śubhapradau"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "दक्षिणोन्नतवक्षोजा नारी पुत्रवती मता ।\nवामोन्नतस्तनी कन्याप्रजा प्रोक्ता पुरातनैः",
+      "iast": "dakṣiṇonnatavakṣojā nārī putravatī matā |\nvāmonnatastanī kanyāprajā proktā purātanaiḥ"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "नारीणां चूचुके शस्ते श्यामवर्णे सुवर्तुले ।\nअन्तर्भग्ने च दीर्घे च कृशे चापि न शोभने",
+      "iast": "nārīṇāṃ cūcuke śaste śyāmavarṇe suvartule |\nantarbhagne ca dīrghe ca kṛśe cāpi na śobhane"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "स्त्रीणां स्कन्धौ समौ पुष्टौ गूढसन्धी शुभप्रदौ ।\nरोमाढ्यावुन्नतौ वक्रौ निर्मासावशुभौ स्मृतौ",
+      "iast": "strīṇāṃ skandhau samau puṣṭau gūḍhasandhī śubhapradau |\nromāḍhyāvunnatau vakrau nirmāsāvaśubhau smṛtau"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "सुसूक्ष्मरोमे नारीणां पुष्टे स्निग्धे शुभप्रदे ।\nकक्षे शिराले गम्भीरे न शुभे स्वेदमेदुरे",
+      "iast": "susūkṣmarome nārīṇāṃ puṣṭe snigdhe śubhaprade |\nkakṣe śirāle gambhīre na śubhe svedamedure"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "गूढास्थी कोमलग्रन्थी विशिरौ च बिरोमकौ ।\nसरलौ सुवर्तुलौ चैव भुजौ शस्तौ मृगीदृशाम्",
+      "iast": "gūḍhāsthī komalagranthī viśirau ca biromakau |\nsaralau suvartulau caiva bhujau śastau mṛgīdṛśām"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "निर्मांसौ स्थूलरोमाणौ ह्रस्वौ चैव शिराततौ ।\nवक्रौ भुजौ च नारीणां क्लेशाय परिकीर्तितौ",
+      "iast": "nirmāṃsau sthūlaromāṇau hrasvau caiva śirātatau |\nvakrau bhujau ca nārīṇāṃ kleśāya parikīrtitau"
+    },
+    {
+      "id": "v41",
+      "number": "41",
+      "kind": "shloka",
+      "devanagari": "सरोजमुकुलाकारो करांगुष्ठौ मृगीदृशाम् ।\nसर्वसौख्यप्रदौ प्रोक्तौ कृशौ वक्रौ च दुःखदौ",
+      "iast": "sarojamukulākāro karāṃguṣṭhau mṛgīdṛśām |\nsarvasaukhyapradau proktau kṛśau vakrau ca duḥkhadau"
+    },
+    {
+      "id": "v42",
+      "number": "42",
+      "kind": "shloka",
+      "devanagari": "स्त्रीणां करतलं रक्तं मध्योन्नतमरन्ध्रकम् ।\nमृदुलं चाल्परेखाढ्यं ज्ञेयं सर्वसुखप्रदम्",
+      "iast": "strīṇāṃ karatalaṃ raktaṃ madhyonnatamarandhrakam |\nmṛdulaṃ cālparekhāḍhyaṃ jñeyaṃ sarvasukhapradam"
+    },
+    {
+      "id": "v43",
+      "number": "43",
+      "kind": "shloka",
+      "devanagari": "विधवा बहुरेखेण रेखाहीनेन निर्धने ।\nभिक्षुका च शिरोढ्येन नारी करतलेन हि",
+      "iast": "vidhavā bahurekheṇa rekhāhīnena nirdhane |\nbhikṣukā ca śiroḍhyena nārī karatalena hi"
+    },
+    {
+      "id": "v44",
+      "number": "44",
+      "kind": "shloka",
+      "devanagari": "पाणिपृष्ठं शुभं स्त्रीणां पुष्टं मृदुविरोमकम् ।\nशिरालं रोमशं निम्नां दुखदारिद्र्यसूचकम्",
+      "iast": "pāṇipṛṣṭhaṃ śubhaṃ strīṇāṃ puṣṭaṃ mṛduviromakam |\nśirālaṃ romaśaṃ nimnāṃ dukhadāridryasūcakam"
+    },
+    {
+      "id": "v45",
+      "number": "45",
+      "kind": "shloka",
+      "devanagari": "यस्याः करतले रेखा व्यक्ता रक्ता च वर्तुला ।\nस्निग्धा पूर्णा च गम्भीरा सा सर्वसुखभागिनी",
+      "iast": "yasyāḥ karatale rekhā vyaktā raktā ca vartulā |\nsnigdhā pūrṇā ca gambhīrā sā sarvasukhabhāginī"
+    },
+    {
+      "id": "v46",
+      "number": "46",
+      "kind": "shloka",
+      "devanagari": "मत्स्येन सुभगा ज्ञेया स्वस्तिकेन धनान्विता ।\nराजपत्नी सरोजेन जननी पृथिवीपतेः",
+      "iast": "matsyena subhagā jñeyā svastikena dhanānvitā |\nrājapatnī sarojena jananī pṛthivīpateḥ"
+    },
+    {
+      "id": "v47",
+      "number": "47",
+      "kind": "shloka",
+      "devanagari": "सार्वभौमप्रिया पाणौ नद्यावर्ते प्रदक्षिणे ।\nशङ्खातपत्रकमठैर्भूपस्य जननी भवेत्",
+      "iast": "sārvabhaumapriyā pāṇau nadyāvarte pradakṣiṇe |\nśaṅkhātapatrakamaṭhairbhūpasya jananī bhavet"
+    },
+    {
+      "id": "v48",
+      "number": "48",
+      "kind": "shloka",
+      "devanagari": "रेखा तुलाकृतिः पाणौ यस्याः सा हि बणिग्वधूः ।\nगजवाजिवृषाभा वा करे वामे मृगीदृशः",
+      "iast": "rekhā tulākṛtiḥ pāṇau yasyāḥ sā hi baṇigvadhūḥ |\ngajavājivṛṣābhā vā kare vāme mṛgīdṛśaḥ"
+    },
+    {
+      "id": "v49",
+      "number": "49",
+      "kind": "shloka",
+      "devanagari": "रेखा प्रसादवज्राभा सूते तीर्थकरं सुतम् ।\nकृषीवलस्य पत्नी स्याच्छकटेन युगेन वा",
+      "iast": "rekhā prasādavajrābhā sūte tīrthakaraṃ sutam |\nkṛṣīvalasya patnī syācchakaṭena yugena vā"
+    },
+    {
+      "id": "v50",
+      "number": "50",
+      "kind": "shloka",
+      "devanagari": "चामराङ्कुशचापैश्च राजपत्नी पतिव्रता ।\nत्रिशूलाऽसिगदाशक्तिदुन्दुभ्याकृतिरेखया",
+      "iast": "cāmarāṅkuśacāpaiśca rājapatnī pativratā |\ntriśūlā'sigadāśaktidundubhyākṛtirekhayā"
+    },
+    {
+      "id": "v51",
+      "number": "51",
+      "kind": "shloka",
+      "devanagari": "अङ्गुष्ठमूलान्निर्गत्या रेखा याति कनिष्ठिकाम् ।\nसा नारि पतिहन्त्री स्याद् दूरतस्तां परित्यजेत्",
+      "iast": "aṅguṣṭhamūlānnirgatyā rekhā yāti kaniṣṭhikām |\nsā nāri patihantrī syād dūratastāṃ parityajet"
+    },
+    {
+      "id": "v52",
+      "number": "52",
+      "kind": "shloka",
+      "devanagari": "काकमण्डूकजम्बूकवृकवृश्चिकभोगिनः ।\nरासभोष्ट्रविडालाभा रेखा दुःखप्रदाः स्त्रियाः",
+      "iast": "kākamaṇḍūkajambūkavṛkavṛścikabhoginaḥ |\nrāsabhoṣṭraviḍālābhā rekhā duḥkhapradāḥ striyāḥ"
+    },
+    {
+      "id": "v53",
+      "number": "53",
+      "kind": "shloka",
+      "devanagari": "मृदुलाश्च सुपर्वाणो दीर्घा वृत्ताः क्रमात् कृशाः ।\nअरोमकाः शुभाः स्त्रीणामङ्गुल्यः परिकीर्तिताः",
+      "iast": "mṛdulāśca suparvāṇo dīrghā vṛttāḥ kramāt kṛśāḥ |\naromakāḥ śubhāḥ strīṇāmaṅgulyaḥ parikīrtitāḥ"
+    },
+    {
+      "id": "v54",
+      "number": "54",
+      "kind": "shloka",
+      "devanagari": "अतिह्रस्वाः कृशा वक्रा विरला रोमसंयुताः ।\nबहुपर्वयुता वाऽपि पर्वहीनाश्च दुःखदाः",
+      "iast": "atihrasvāḥ kṛśā vakrā viralā romasaṃyutāḥ |\nbahuparvayutā vā'pi parvahīnāśca duḥkhadāḥ"
+    },
+    {
+      "id": "v55",
+      "number": "55",
+      "kind": "shloka",
+      "devanagari": "रक्तवर्णा नखास्तुङ्गा सशिखाश्च शुभप्रदाः ।\nनिम्ना विवर्णा पीता वा पुष्पिता दुःखदायकाः",
+      "iast": "raktavarṇā nakhāstuṅgā saśikhāśca śubhapradāḥ |\nnimnā vivarṇā pītā vā puṣpitā duḥkhadāyakāḥ"
+    },
+    {
+      "id": "v56",
+      "number": "56",
+      "kind": "shloka",
+      "devanagari": "अन्तर्निमग्नवंशास्थि पृष्ठं स्यान्मांसलं शुभम् ।\nसशिरं रोमयुक्तं वा वक्रं चाऽशुभदायकम्",
+      "iast": "antarnimagnavaṃśāsthi pṛṣṭhaṃ syānmāṃsalaṃ śubham |\nsaśiraṃ romayuktaṃ vā vakraṃ cā'śubhadāyakam"
+    },
+    {
+      "id": "v57",
+      "number": "57",
+      "kind": "shloka",
+      "devanagari": "स्त्रीणां कण्थस्त्रिरेखाङ्कस्त्वव्यक्तास्थिश्च वर्तुलः ।\nमांसलो मृदुलैश्चैव प्रशस्तफलदायकाः",
+      "iast": "strīṇāṃ kaṇthastrirekhāṅkastvavyaktāsthiśca vartulaḥ |\nmāṃsalo mṛdulaiścaiva praśastaphaladāyakāḥ"
+    },
+    {
+      "id": "v58",
+      "number": "58",
+      "kind": "shloka",
+      "devanagari": "स्थूलग्रीवः च विधवा वक्रग्रीव च किङ्करी ।\nबन्ध्या च चिपिटग्रीवा लघुग्रीवा च निःसुता",
+      "iast": "sthūlagrīvaḥ ca vidhavā vakragrīva ca kiṅkarī |\nbandhyā ca cipiṭagrīvā laghugrīvā ca niḥsutā"
+    },
+    {
+      "id": "v59",
+      "number": "59",
+      "kind": "shloka",
+      "devanagari": "श्रेष्ठा कृकाटिका ऋज्वी समांसा च समुन्नता ।\nशुष्का शिराला रोमाढ्या विशाला कुटिलाऽसुभा",
+      "iast": "śreṣṭhā kṛkāṭikā ṛjvī samāṃsā ca samunnatā |\nśuṣkā śirālā romāḍhyā viśālā kuṭilā'subhā"
+    },
+    {
+      "id": "v60",
+      "number": "60",
+      "kind": "shloka",
+      "devanagari": "अरुणं मृदुलं पुष्टं प्रशस्तं चिबुकं स्त्रियाः ।\nआयतं रोमशं स्थूलं द्विधाभक्तमशोभनम्",
+      "iast": "aruṇaṃ mṛdulaṃ puṣṭaṃ praśastaṃ cibukaṃ striyāḥ |\nāyataṃ romaśaṃ sthūlaṃ dvidhābhaktamaśobhanam"
+    },
+    {
+      "id": "v61",
+      "number": "61",
+      "kind": "shloka",
+      "devanagari": "कपोलावुन्नतौ स्त्रीणां पीनौ वृत्तौ शुभप्रदौ ।\nरोमशौ पुरुषौ निम्नौ निर्मांसौ चाऽशुभप्रदौ",
+      "iast": "kapolāvunnatau strīṇāṃ pīnau vṛttau śubhapradau |\nromaśau puruṣau nimnau nirmāṃsau cā'śubhapradau"
+    },
+    {
+      "id": "v62",
+      "number": "62",
+      "kind": "shloka",
+      "devanagari": "स्त्रीणां मुखं समं पृष्ठं वर्तुलं च सुगन्धिमत् ।\nसुस्निग्धं च मनोहारि सुखसौभाग्यसूचकम्",
+      "iast": "strīṇāṃ mukhaṃ samaṃ pṛṣṭhaṃ vartulaṃ ca sugandhimat |\nsusnigdhaṃ ca manohāri sukhasaubhāgyasūcakam"
+    },
+    {
+      "id": "v63",
+      "number": "63",
+      "kind": "shloka",
+      "devanagari": "वर्तुलः पाटलः स्निग्धारेखाभूषितमध्यभूः ।\nमनोहरोऽधरो यस्याः सा भवेद् राजवल्लभा",
+      "iast": "vartulaḥ pāṭalaḥ snigdhārekhābhūṣitamadhyabhūḥ |\nmanoharo'dharo yasyāḥ sā bhaved rājavallabhā"
+    },
+    {
+      "id": "v64",
+      "number": "64",
+      "kind": "shloka",
+      "devanagari": "निर्मांसः स्फुटितो लम्बो रूक्षो वा श्यामवर्णकः ।\nस्थूलोऽधरश्च नारीणां वैधव्यक्लेशसूचकः",
+      "iast": "nirmāṃsaḥ sphuṭito lambo rūkṣo vā śyāmavarṇakaḥ |\nsthūlo'dharaśca nārīṇāṃ vaidhavyakleśasūcakaḥ"
+    },
+    {
+      "id": "v65",
+      "number": "65",
+      "kind": "shloka",
+      "devanagari": "रक्तोत्पलनिभः स्निग्ध उत्तरोष्ठो मृगीदृशाम् ।\nकिञ्चिन्मध्यौन्नतोऽरोमा सुखसौभाग्यगो भवेत्",
+      "iast": "raktotpalanibhaḥ snigdha uttaroṣṭho mṛgīdṛśām |\nkiñcinmadhyaunnato'romā sukhasaubhāgyago bhavet"
+    },
+    {
+      "id": "v66",
+      "number": "66",
+      "kind": "shloka",
+      "devanagari": "स्निग्धागुग्धनिभाः स्त्रीणां द्वात्रिंशद्दशनाः शुभाः ।\nअधस्तादुपरिष्ठाच्च समाः स्तोकसमुन्नताः",
+      "iast": "snigdhāgugdhanibhāḥ strīṇāṃ dvātriṃśaddaśanāḥ śubhāḥ |\nadhastādupariṣṭhācca samāḥ stokasamunnatāḥ"
+    },
+    {
+      "id": "v67",
+      "number": "67",
+      "kind": "shloka",
+      "devanagari": "अधस्तादधिकाः पीताः श्यामा दीर्घा द्विपङ्क्तयः ।\nविकटा विरलाश्चापि दशना न शुभाः स्मृताः",
+      "iast": "adhastādadhikāḥ pītāḥ śyāmā dīrghā dvipaṅktayaḥ |\nvikaṭā viralāścāpi daśanā na śubhāḥ smṛtāḥ"
+    },
+    {
+      "id": "v68",
+      "number": "68",
+      "kind": "shloka",
+      "devanagari": "शोणा मृद्वी शुभा जिह्वा स्त्रीणामतुलभोगदा ।\nदुःखदा मध्यसङ्कीर्णा पुरोभागेऽतिविस्तरा",
+      "iast": "śoṇā mṛdvī śubhā jihvā strīṇāmatulabhogadā |\nduḥkhadā madhyasaṅkīrṇā purobhāge'tivistarā"
+    },
+    {
+      "id": "v69",
+      "number": "69",
+      "kind": "shloka",
+      "devanagari": "सितया मरणं तोये श्यामया कलहप्रिया ।\nमांसलया धनैर्हीना लम्बयाऽभक्ष्यभक्षिणी",
+      "iast": "sitayā maraṇaṃ toye śyāmayā kalahapriyā |\nmāṃsalayā dhanairhīnā lambayā'bhakṣyabhakṣiṇī"
+    },
+    {
+      "id": "v70",
+      "number": "70",
+      "kind": "shloka",
+      "devanagari": "प्रमादसहिता नारी जिह्वया च विशालया ।\nसुस्निग्धं पाटलं स्त्रीणां कोमलं तालुशोभनम्",
+      "iast": "pramādasahitā nārī jihvayā ca viśālayā |\nsusnigdhaṃ pāṭalaṃ strīṇāṃ komalaṃ tāluśobhanam"
+    },
+    {
+      "id": "v71",
+      "number": "71",
+      "kind": "shloka",
+      "devanagari": "श्वेते तालुनि वैधव्यं पीते प्रव्रजिता भवेत् ।\nकृष्णे सन्ततिहीना स्याद्रूक्षे भूरिकुटुम्बिनी",
+      "iast": "śvete tāluni vaidhavyaṃ pīte pravrajitā bhavet |\nkṛṣṇe santatihīnā syādrūkṣe bhūrikuṭumbinī"
+    },
+    {
+      "id": "v72",
+      "number": "72",
+      "kind": "shloka",
+      "devanagari": "अलक्षितरदं स्त्रीणां किञ्चित्फुल्लकपोलकम् ।\nस्मितं शुभप्रदं ज्ञेयमन्यथा त्वशुभप्रदम्",
+      "iast": "alakṣitaradaṃ strīṇāṃ kiñcitphullakapolakam |\nsmitaṃ śubhapradaṃ jñeyamanyathā tvaśubhapradam"
+    },
+    {
+      "id": "v73",
+      "number": "73",
+      "kind": "shloka",
+      "devanagari": "समवृत्तपुटा नासा लघुच्छिद्रा शुभप्रदा ।\nस्थूलाग्रा मध्यनिम्ना वा न प्रशस्ता मृगीदृशाम्",
+      "iast": "samavṛttapuṭā nāsā laghucchidrā śubhapradā |\nsthūlāgrā madhyanimnā vā na praśastā mṛgīdṛśām"
+    },
+    {
+      "id": "v74",
+      "number": "74",
+      "kind": "shloka",
+      "devanagari": "रक्ताग्राऽकुञ्चिताग्रा वा नासा वैधव्यकारिणी ।\nदासी सा चिपिटा यस्या ह्रस्वा दीर्घा कलिप्रिया",
+      "iast": "raktāgrā'kuñcitāgrā vā nāsā vaidhavyakāriṇī |\ndāsī sā cipiṭā yasyā hrasvā dīrghā kalipriyā"
+    },
+    {
+      "id": "v75",
+      "number": "75",
+      "kind": "shloka",
+      "devanagari": "शुभे विलोचने स्त्रीणां रक्तान्ते कृष्णतारके ।\nगोक्षीरवर्णे विशदे सुस्निग्धे कृष्णपक्ष्मिणी",
+      "iast": "śubhe vilocane strīṇāṃ raktānte kṛṣṇatārake |\ngokṣīravarṇe viśade susnigdhe kṛṣṇapakṣmiṇī"
+    },
+    {
+      "id": "v76",
+      "number": "76",
+      "kind": "shloka",
+      "devanagari": "उन्नताक्षी न दीर्घायुर्वृत्ताक्षी कुलटा भवेत् ।\nरमणी मधुपिङ्गाक्षी सुखसौभाग्यभागिनी",
+      "iast": "unnatākṣī na dīrghāyurvṛttākṣī kulaṭā bhavet |\nramaṇī madhupiṅgākṣī sukhasaubhāgyabhāginī"
+    },
+    {
+      "id": "v77",
+      "number": "77",
+      "kind": "shloka",
+      "devanagari": "पुंश्चली वामकाणाक्षी वन्ध्या दक्षिणकाणिका ।\nपारावताक्षी दुःशीला गजाक्षी नैव शोभना",
+      "iast": "puṃścalī vāmakāṇākṣī vandhyā dakṣiṇakāṇikā |\npārāvatākṣī duḥśīlā gajākṣī naiva śobhanā"
+    },
+    {
+      "id": "v78",
+      "number": "78",
+      "kind": "shloka",
+      "devanagari": "मृदुभिः पक्ष्मभिः कृष्णैर्घनैः सूक्ष्मैः सुभाग्ययुक् ।\nविरलैः कपिलैः स्थूलैर्भामिनी दुखभागिनी",
+      "iast": "mṛdubhiḥ pakṣmabhiḥ kṛṣṇairghanaiḥ sūkṣmaiḥ subhāgyayuk |\nviralaiḥ kapilaiḥ sthūlairbhāminī dukhabhāginī"
+    },
+    {
+      "id": "v79",
+      "number": "79",
+      "kind": "shloka",
+      "devanagari": "वर्तुलौ कार्मुकाकारौ स्निग्धे कृष्णे असंहते ।\nसुभ्रुवौ मृदुरोमाणौ सुभ्रुवां सुखकीर्तिदौ",
+      "iast": "vartulau kārmukākārau snigdhe kṛṣṇe asaṃhate |\nsubhruvau mṛduromāṇau subhruvāṃ sukhakīrtidau"
+    },
+    {
+      "id": "v80",
+      "number": "80",
+      "kind": "shloka",
+      "devanagari": "कर्णौ दीर्घौ शुभावर्तौ सुतसौभाग्यदायकौ ।\nशष्कुलीरहितौ निन्द्यौ शिरालौ कुटिलौ कृशौ",
+      "iast": "karṇau dīrghau śubhāvartau sutasaubhāgyadāyakau |\nśaṣkulīrahitau nindyau śirālau kuṭilau kṛśau"
+    },
+    {
+      "id": "v81",
+      "number": "81",
+      "kind": "shloka",
+      "devanagari": "शिराविरहितो भालः निर्लोमाऽर्धशशिप्रभः ।\nअनिम्नस्त्र्यङ्गुलस्त्रोणां सुतसौभाग्यसौख्यदः",
+      "iast": "śirāvirahito bhālaḥ nirlomā'rdhaśaśiprabhaḥ |\nanimnastryaṅgulastroṇāṃ sutasaubhāgyasaukhyadaḥ"
+    },
+    {
+      "id": "v82",
+      "number": "82",
+      "kind": "shloka",
+      "devanagari": "स्पष्टस्वस्तिकचिह्नश्च भालो राज्यप्रदः स्त्रियाः ।\nप्रलम्बो रोमशश्चैव प्रांशुश्च दुःखदः स्मृतः",
+      "iast": "spaṣṭasvastikacihnaśca bhālo rājyapradaḥ striyāḥ |\npralambo romaśaścaiva prāṃśuśca duḥkhadaḥ smṛtaḥ"
+    },
+    {
+      "id": "v83",
+      "number": "83",
+      "kind": "shloka",
+      "devanagari": "उन्नतो गजकुम्भाभो वृत्तो मूर्धा शुभः स्त्रियाः ।\nस्थूलो गीर्घोऽथवा वक्रो दुःखदौर्भाग्यसूचकः",
+      "iast": "unnato gajakumbhābho vṛtto mūrdhā śubhaḥ striyāḥ |\nsthūlo gīrgho'thavā vakro duḥkhadaurbhāgyasūcakaḥ"
+    },
+    {
+      "id": "v84",
+      "number": "84",
+      "kind": "shloka",
+      "devanagari": "कुन्तलाः कोमलाः कृष्णाः सूक्ष्मा दीर्घश्च शोभना ।\nपिङ्गलाः पुरुषा रूक्षा विरला लघवोऽशुभाः",
+      "iast": "kuntalāḥ komalāḥ kṛṣṇāḥ sūkṣmā dīrghaśca śobhanā |\npiṅgalāḥ puruṣā rūkṣā viralā laghavo'śubhāḥ"
+    },
+    {
+      "id": "v85",
+      "number": "85",
+      "kind": "shloka",
+      "devanagari": "पिङ्गला गौरवर्णाया श्यामायाः श्यामलाः शुभाः ।\nनारीलक्षणतश्चैवं नराणामपि चिन्तयेत्",
+      "iast": "piṅgalā gauravarṇāyā śyāmāyāḥ śyāmalāḥ śubhāḥ |\nnārīlakṣaṇataścaivaṃ narāṇāmapi cintayet"
+    }
+  ]
+}

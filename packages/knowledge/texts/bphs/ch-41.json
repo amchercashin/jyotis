@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "41",
+  "title": {
+    "ru": "Особые дхана-йоги",
+    "en": "Special wealth yogas"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85817",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथाऽतः संप्रवक्ष्यामि धनयोगं विशेषतः ।\nयस्मिन् योगे समुत्पन्नो निश्चितो धनवान् भवेत्",
+      "iast": "athā'taḥ saṃpravakṣyāmi dhanayogaṃ viśeṣataḥ |\nyasmin yoge samutpanno niścito dhanavān bhavet"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "पण्चमे भृगुजक्षेत्रे तस्मिन् शुक्रेण संयुते ।\nलाभे भौमेन संयुक्ते बहुद्रव्यस्य नायकः",
+      "iast": "paṇcame bhṛgujakṣetre tasmin śukreṇa saṃyute |\nlābhe bhaumena saṃyukte bahudravyasya nāyakaḥ"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "पंचमे तु बुधक्षेत्रे तस्मिन् बुधयुतो सति ।\nचन्द्रे भौमे गुरौ लाभे बहुद्रव्यस्य नायकः",
+      "iast": "paṃcame tu budhakṣetre tasmin budhayuto sati |\ncandre bhaume gurau lābhe bahudravyasya nāyakaḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "पण्चमे च रविक्षेत्रे तस्मिन् रवियुते सति ।\nलाभे शनीन्दुजीवाढ्ये बहुद्रव्यस्य नायकः",
+      "iast": "paṇcame ca ravikṣetre tasmin raviyute sati |\nlābhe śanīndujīvāḍhye bahudravyasya nāyakaḥ"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "पंचमे तु शनिक्षेत्रे तस्मिन् शनियुते सति ।\nलाभे रवीन्दुसंयुक्ते बहुद्रव्यस्य नायकः",
+      "iast": "paṃcame tu śanikṣetre tasmin śaniyute sati |\nlābhe ravīndusaṃyukte bahudravyasya nāyakaḥ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "पंचमे तु गुरुक्षेत्रे तस्मिन् गुरुयुते सति ।\nलाभे चन्द्रसुते जातो बहुद्रव्यस्य नायकः",
+      "iast": "paṃcame tu gurukṣetre tasmin guruyute sati |\nlābhe candrasute jāto bahudravyasya nāyakaḥ"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "पंचमे तु कुजक्षेत्रे तस्मिन् कुजयुते सति ।\nलाभस्थे भृगुपुत्रे तु बहुद्रव्यस्य नायकः",
+      "iast": "paṃcame tu kujakṣetre tasmin kujayute sati |\nlābhasthe bhṛguputre tu bahudravyasya nāyakaḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "पंचमे तु शशिक्षेत्रे तस्मिन् शशियुते सति ।\nशनौ लाभस्थिते जातो बहुद्रव्यस्य नायकः",
+      "iast": "paṃcame tu śaśikṣetre tasmin śaśiyute sati |\nśanau lābhasthite jāto bahudravyasya nāyakaḥ"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "भानुक्षेत्रगते लग्ने तस्मिन् भानुयुते पुनः ।\nभौमेन गुरुणा युक्ते दृष्टे जातो युतो धनैः",
+      "iast": "bhānukṣetragate lagne tasmin bhānuyute punaḥ |\nbhaumena guruṇā yukte dṛṣṭe jāto yuto dhanaiḥ"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "चन्द्रक्षेत्रगते लग्ने तस्मिन् चन्द्रयुते सति ।\nबुधेन गुरुणा युक्ते दृष्टे जातो धनी भवेत्",
+      "iast": "candrakṣetragate lagne tasmin candrayute sati |\nbudhena guruṇā yukte dṛṣṭe jāto dhanī bhavet"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "भौमक्षेत्रे गते लग्ने तस्मिन् भौमेन संयुते ।\nसौम्यशुक्रार्कजैर्युक्ते दृष्टे श्रीमान्नरो भवेत्",
+      "iast": "bhaumakṣetre gate lagne tasmin bhaumena saṃyute |\nsaumyaśukrārkajairyukte dṛṣṭe śrīmānnaro bhavet"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "बुधक्षेत्रगते लग्ने तस्मिन् बुधयुते सति ।\nशनिजीवयुते दृष्टे जातो धनयुतो भवेत्",
+      "iast": "budhakṣetragate lagne tasmin budhayute sati |\nśanijīvayute dṛṣṭe jāto dhanayuto bhavet"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "गुरुक्षेत्रगते लग्ने तस्मिन् गुरुयुते सति ।\nबुधभौमयुते दृष्टे जायते धनवान्नरः",
+      "iast": "gurukṣetragate lagne tasmin guruyute sati |\nbudhabhaumayute dṛṣṭe jāyate dhanavānnaraḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "भृगुक्षेत्रगते लग्ने तस्मिन् भृगुयुते सति ।\nशनिसौम्ययुते दृष्टे यो जातः स धनी भवेत्",
+      "iast": "bhṛgukṣetragate lagne tasmin bhṛguyute sati |\nśanisaumyayute dṛṣṭe yo jātaḥ sa dhanī bhavet"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "शनिक्षेत्रगते लग्ने तस्मिन् शनियुते सति ।\nभौमेन गुरुणा युक्ते दृष्टे जातो धनैर्युतः",
+      "iast": "śanikṣetragate lagne tasmin śaniyute sati |\nbhaumena guruṇā yukte dṛṣṭe jāto dhanairyutaḥ"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "धनदौ धर्मधीनाथौ ये वा ताभ्यां युता ग्रहाः ।\nतेऽपि स्वस्वदशाकाले धनदा नाऽत्र संशयः",
+      "iast": "dhanadau dharmadhīnāthau ye vā tābhyāṃ yutā grahāḥ |\nte'pi svasvadaśākāle dhanadā nā'tra saṃśayaḥ"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "ग्रहाणामुक्तयोगेषु क्रूरसौम्यविभागतः ।\nबलाबलविवेकेन फलमूह्यं विचक्षणैः",
+      "iast": "grahāṇāmuktayogeṣu krūrasaumyavibhāgataḥ |\nbalābalavivekena phalamūhyaṃ vicakṣaṇaiḥ"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "केन्द्रेशः पारिजातस्थस्तदा दाता भवेन्नरः ।\nउत्तमे ह्युत्तमो दाता गोपुरे पुरुषत्वयुक्",
+      "iast": "kendreśaḥ pārijātasthastadā dātā bhavennaraḥ |\nuttame hyuttamo dātā gopure puruṣatvayuk"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "सिंहासने भवेन्मान्यः शूरः पारावतांशके ।\nसभाध्यक्षो देवलोके ब्रह्मलोके मुनिर्मत ।\nऐरावतांशके तृष्टो दिग्योगो नैव जायते",
+      "iast": "siṃhāsane bhavenmānyaḥ śūraḥ pārāvatāṃśake |\nsabhādhyakṣo devaloke brahmaloke munirmata |\nairāvatāṃśake tṛṣṭo digyogo naiva jāyate"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "पारिजाते सुताधीशे विद्या चैव कुलोचिता ।\nउत्तमे चोत्तमा ज्ञेया गोपुरे भुवनांकिता",
+      "iast": "pārijāte sutādhīśe vidyā caiva kulocitā |\nuttame cottamā jñeyā gopure bhuvanāṃkitā"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "सिंहासने तथा वाच्या साचिव्येन समन्विता ।\nपारावते च विज्ञेया ब्रह्मविद्या द्विजोत्तम",
+      "iast": "siṃhāsane tathā vācyā sācivyena samanvitā |\npārāvate ca vijñeyā brahmavidyā dvijottama"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "सुतेशे देवलोकस्थे कर्मयोगश्च जायते ।\nउपासना ब्रह्मलोके भक्तिस्त्वरावतांशके",
+      "iast": "suteśe devalokasthe karmayogaśca jāyate |\nupāsanā brahmaloke bhaktistvarāvatāṃśake"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "धर्मेशे पारिजातस्थे तीर्थकृत्त्वत्र जन्मनि ।\nपूर्वजन्मन्यपि ज्ञेयस्तीर्थकृच्चोत्तमांशके",
+      "iast": "dharmeśe pārijātasthe tīrthakṛttvatra janmani |\npūrvajanmanyapi jñeyastīrthakṛccottamāṃśake"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "गौपुरे मखकर्ता च परे चैवाऽत्र जन्मनि ।\nसिंहासने भवेद्वीरः सत्यवादी जितेन्द्रियः",
+      "iast": "gaupure makhakartā ca pare caivā'tra janmani |\nsiṃhāsane bhavedvīraḥ satyavādī jitendriyaḥ"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "सर्वधर्मान् परित्यज्य ब्रह्मैकपदमाश्रितः ।\nपारवते च परमो हंअश्चैवात्र जन्मनि",
+      "iast": "sarvadharmān parityajya brahmaikapadamāśritaḥ |\npāravate ca paramo haṃaścaivātra janmani"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "लगुडी वा त्रिदण्डी स्याद्देवलोके न संशयः ।\nब्रह्मलोके शक्रतदं याति कृत्वाऽश्वमेधकम्",
+      "iast": "laguḍī vā tridaṇḍī syāddevaloke na saṃśayaḥ |\nbrahmaloke śakratadaṃ yāti kṛtvā'śvamedhakam"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "ऐरावते तु धर्मात्मा स्वयं धर्मो भविष्यति ।\nश्रीरामः कुन्तिपुत्राद्यो यथा जातो द्विजोत्तम",
+      "iast": "airāvate tu dharmātmā svayaṃ dharmo bhaviṣyati |\nśrīrāmaḥ kuntiputrādyo yathā jāto dvijottama"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "विष्णुस्थानं च केन्द्रं स्याल्लक्ष्मीस्थानं त्रिकोणकम् ।\nतदीशयोश्च सम्बन्धाद्राजयोगः पुरोदितः",
+      "iast": "viṣṇusthānaṃ ca kendraṃ syāllakṣmīsthānaṃ trikoṇakam |\ntadīśayośca sambandhādrājayogaḥ puroditaḥ"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "पारिजाते स्थितौ तौ चेन्नृपो लोकानुरक्षकः ।\nउत्तमे चोत्तमो भूपो गजवाजिरथादिमान्",
+      "iast": "pārijāte sthitau tau cennṛpo lokānurakṣakaḥ |\nuttame cottamo bhūpo gajavājirathādimān"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "गोपुरे नृपशार्दूलः पूजितांध्रिर्नृपैर्भवेत् ।\nसिंहासने चक्रवर्ती सर्वभूमिप्रपालकः",
+      "iast": "gopure nṛpaśārdūlaḥ pūjitāṃdhrirnṛpairbhavet |\nsiṃhāsane cakravartī sarvabhūmiprapālakaḥ"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "अस्मिन् योगे हरिश्चन्द्रो मनुश्चैवोत्तमस्तथा ।\nबलिर्वैश्वानरो जातस्तथान्ये चक्रवर्तिनः",
+      "iast": "asmin yoge hariścandro manuścaivottamastathā |\nbalirvaiśvānaro jātastathānye cakravartinaḥ"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "वर्तमानयुगे जातस्तथा राजा युधिष्ठिरः ।\nभविता शालिवाहाद्यस्तथैव द्विजसत्तम",
+      "iast": "vartamānayuge jātastathā rājā yudhiṣṭhiraḥ |\nbhavitā śālivāhādyastathaiva dvijasattama"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "पारावतांशकेऽप्येवं जाता मन्वादयस्तथा ।\nविष्णोः सर्वेऽवताराश्च जायन्ते देवलोकके",
+      "iast": "pārāvatāṃśake'pyevaṃ jātā manvādayastathā |\nviṣṇoḥ sarve'vatārāśca jāyante devalokake"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "ब्रह्मलोकके तु ब्रह्माद्या जायन्ते विश्वपालकाः ।\nऐरावतांशके जातः पूर्व स्वायंभुवो मनुः",
+      "iast": "brahmalokake tu brahmādyā jāyante viśvapālakāḥ |\nairāvatāṃśake jātaḥ pūrva svāyaṃbhuvo manuḥ"
+    }
+  ]
+}

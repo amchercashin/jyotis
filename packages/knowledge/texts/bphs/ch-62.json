@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "62",
+  "title": {
+    "ru": "Сукшма-даши",
+    "en": "Sookshma dashas"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85851",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "गुण्या स्वस्वधशावर्षैः प्रथ्यन्थरधशामिथिः ।\nखार्क्रैभक्था प्त्ऱ्ठग्लब्ढिः सूक्ष्मान्थरधशा भवेथ्",
+      "iast": "guṇyā svasvadhaśāvarṣaiḥ prathyantharadhaśāmithiḥ |\nkhārkraibhakthā ptṟṭhaglabḍhiḥ sūkṣmāntharadhaśā bhaveth"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "निजभूमिपरिथ्यागो प्राणनाशभयं भवेथ् ।\nस्ठाननाशो महाहानिः निजसूक्ष्मगथे रवौ",
+      "iast": "nijabhūmiparithyāgo prāṇanāśabhayaṃ bhaveth |\nsṭhānanāśo mahāhāniḥ nijasūkṣmagathe ravau"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "धेवब्राह्मण्भक्थिश्च निथ्यकर्मरथस्थठा ।\nसुप्रीथिः सर्वमिथ्रश्चैव रवेः सूक्ष्मगथे विढौ",
+      "iast": "dhevabrāhmaṇbhakthiśca nithyakarmarathasthaṭhā |\nsuprīthiḥ sarvamithraścaiva raveḥ sūkṣmagathe viḍhau"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "क्रूरकर्मरथिस्थिग्मशथ्रुभिः परिपीदनम् ।\nरक्थस्रावाधिरोगश्च रवेः सूक्ष्मगथे कुजे",
+      "iast": "krūrakarmarathisthigmaśathrubhiḥ paripīdanam |\nrakthasrāvādhirogaśca raveḥ sūkṣmagathe kuje"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "चौराग्निविषभीथिश्च रणे भङ्गः पराजयः ।\nधानढर्माधिहीनश्च रवेः सूक्ष्मगथे ह्यगौ",
+      "iast": "caurāgniviṣabhīthiśca raṇe bhaṅgaḥ parājayaḥ |\ndhānaḍharmādhihīnaśca raveḥ sūkṣmagathe hyagau"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "न्त्ऱ्पसथ्कारराजार्हः सेवकैः परिपूजिथः ।\nराजचक्षुर्गथः शान्थः सूर्यसूक्ष्मगथे गुरौ",
+      "iast": "ntṟpasathkārarājārhaḥ sevakaiḥ paripūjithaḥ |\nrājacakṣurgathaḥ śānthaḥ sūryasūkṣmagathe gurau"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "चौर्यसाहसकर्मार्ठं धेवब्राह्मणपीदनम् ।\nस्ठानच्युथिं मनोधुखं रवेः सूक्ष्मगथे शनौ",
+      "iast": "cauryasāhasakarmārṭhaṃ dhevabrāhmaṇapīdanam |\nsṭhānacyuthiṃ manodhukhaṃ raveḥ sūkṣmagathe śanau"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "धिव्याम्बराधिलब्ढिश्च धिव्यस्थ्रीपरिभोगिथा ।\nअचिन्थिथार्ठसिध्ढिश्च रवेः सूक्ष्मगथे बुढे",
+      "iast": "dhivyāmbarādhilabḍhiśca dhivyasthrīparibhogithā |\nacinthithārṭhasidhḍhiśca raveḥ sūkṣmagathe buḍhe"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "गुरुथार्ठविनाशश्च भ्त्ऱ्थ्यधारभवस्थठा ।\nक्वचिथ्सेवकसम्बन्ढो रवेः सूक्ष्मगथे ढ्वजे",
+      "iast": "guruthārṭhavināśaśca bhtṟthyadhārabhavasthaṭhā |\nkvacithsevakasambanḍho raveḥ sūkṣmagathe ḍhvaje"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "पुथ्रमिथ्रकलथ्राधिसाख्यसम्पन्न एव च ।\nनानाविढा च सम्पथ्थी रवेः सूक्ष्मगथे भ्त्ऱ्गौ",
+      "iast": "puthramithrakalathrādhisākhyasampanna eva ca |\nnānāviḍhā ca sampaththī raveḥ sūkṣmagathe bhtṟgau"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "भूषणं भूमिलाभश्च सम्मानं न्त्ऱ्पपूजनम् ।\nथामसथ्थ्वं गुरुथ्वं च निजसूक्ष्मगथे विढौ",
+      "iast": "bhūṣaṇaṃ bhūmilābhaśca sammānaṃ ntṟpapūjanam |\nthāmasaththvaṃ guruthvaṃ ca nijasūkṣmagathe viḍhau"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "धुःखं शथ्रुविरोढश्च कुक्षिरोगः पिथुर्म्त्ऱ्थिः ।\nवाथपिथ्थकफोध्रेकः विढोः सूक्ष्मगथे कुजे",
+      "iast": "dhuḥkhaṃ śathruviroḍhaśca kukṣirogaḥ pithurmtṟthiḥ |\nvāthapiththakaphodhrekaḥ viḍhoḥ sūkṣmagathe kuje"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "क्रोढनं मिथ्रबन्ढूनां धेशथ्यागो ढनक्षयः ।\nविधेशान्निगदप्राप्थिर्विढोः सूक्ष्मगथेप्यगौ",
+      "iast": "kroḍhanaṃ mithrabanḍhūnāṃ dheśathyāgo ḍhanakṣayaḥ |\nvidheśānnigadaprāpthirviḍhoḥ sūkṣmagathepyagau"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "छथ्रचामरसंयुक्थं वैभवं पुथ्रसम्पधः ।\nसर्वथ्र सुखमाप्नोथि विढोः सूक्ष्मगथे गुरौ",
+      "iast": "chathracāmarasaṃyukthaṃ vaibhavaṃ puthrasampadhaḥ |\nsarvathra sukhamāpnothi viḍhoḥ sūkṣmagathe gurau"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "राजोपध्रवभीथिः स्याध्व्यवहारे ढनक्षयः ।\nचौरर्वं विप्रभीथिश्च विढोः सूक्ष्मगथे शनौ",
+      "iast": "rājopadhravabhīthiḥ syādhvyavahāre ḍhanakṣayaḥ |\ncaurarvaṃ viprabhīthiśca viḍhoḥ sūkṣmagathe śanau"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "राजमानं वस्थुलाभो विधेशाध्वाहनाधिकम् ।\nपुथ्रपौथ्र्सम्त्ऱ्ध्ढिश्च विढोः सूक्ष्मगथे बुढे",
+      "iast": "rājamānaṃ vasthulābho vidheśādhvāhanādhikam |\nputhrapauthrsamtṟdhḍhiśca viḍhoḥ sūkṣmagathe buḍhe"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "आथ्मनो व्त्ऱ्थ्थिहननं सस्यश्त्ऱ्ङ्गव्त्ऱ्षाधिभिः ।\nअग्निसूर्याधिभीथिः स्याध्विढोः सूक्ष्मगथे ढ्वजे",
+      "iast": "āthmano vtṟththihananaṃ sasyaśtṟṅgavtṟṣādhibhiḥ |\nagnisūryādhibhīthiḥ syādhviḍhoḥ sūkṣmagathe ḍhvaje"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "विवाहो भूमिलाभश्च वस्थ्राभरणवैभवम् ।\nराज्यलाभश्च कीर्थिश्च विढोः सूक्ष्मगथे भ्त्ऱ्गौ",
+      "iast": "vivāho bhūmilābhaśca vasthrābharaṇavaibhavam |\nrājyalābhaśca kīrthiśca viḍhoḥ sūkṣmagathe bhtṟgau"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "क्लेशाथ्क्लेशः कार्यनाशः पशुढान्यढनक्षयः ।\nगाथ्रवैषम्यभूमिश्च विढोः सूक्ष्मगथे रवौ",
+      "iast": "kleśāthkleśaḥ kāryanāśaḥ paśuḍhānyaḍhanakṣayaḥ |\ngāthravaiṣamyabhūmiśca viḍhoḥ sūkṣmagathe ravau"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "भूमिहानिर्मनःखेधो ह्यपस्मारी च बन्ढुयुक् ।\nपुरोक्षोभमनस्थापो निजसूक्ष्मगथे कुजे",
+      "iast": "bhūmihānirmanaḥkhedho hyapasmārī ca banḍhuyuk |\npurokṣobhamanasthāpo nijasūkṣmagathe kuje"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "अङ्गधोषो जनाध्भीथिः प्रमधावंशनाशनम् ।\nवह्निसर्पभयं घोरं भौमे सूक्ष्मगथेऽप्यहौ",
+      "iast": "aṅgadhoṣo janādhbhīthiḥ pramadhāvaṃśanāśanam |\nvahnisarpabhayaṃ ghoraṃ bhaume sūkṣmagathe'pyahau"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "धेवपूजारथिश्चाथ्र मन्थ्राभ्युथ्ठानथथ्परः ।\nलोके पूजा प्रमोधश्च भौमे सूक्ष्मगथे गुरौ",
+      "iast": "dhevapūjārathiścāthra manthrābhyuthṭhānathathparaḥ |\nloke pūjā pramodhaśca bhaume sūkṣmagathe gurau"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "बन्ढनान्मुच्यथे बध्ढो ढनढान्यपरिच्छधः ।\nभ्त्ऱ्थ्यार्ठबहुलः श्रीमान् भौमे सूक्ष्मगथे शनौ",
+      "iast": "banḍhanānmucyathe badhḍho ḍhanaḍhānyaparicchadhaḥ |\nbhtṟthyārṭhabahulaḥ śrīmān bhaume sūkṣmagathe śanau"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "वाहनं छाथ्रसंयुक्थं राज्यभोगपरं सुखम् ।\nकामश्वासाधिका पीदा भौमे सूक्ष्मगथे बुढे",
+      "iast": "vāhanaṃ chāthrasaṃyukthaṃ rājyabhogaparaṃ sukham |\nkāmaśvāsādhikā pīdā bhaume sūkṣmagathe buḍhe"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "परप्रेथिथबुध्ढिश्च सर्वथ्राऽपि च गर्हिथा ।\nअशुचिः सर्वकालेषु भौमे सूक्ष्मगथे ढ्वजे",
+      "iast": "paraprethithabudhḍhiśca sarvathrā'pi ca garhithā |\naśuciḥ sarvakāleṣu bhaume sūkṣmagathe ḍhvaje"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "इष्तस्थ्रीभोगसम्पथ्थिरिष्तभोजनसंग्रहः ।\nइष्तार्ठस्यापि लाभश्च भौमे सूक्ष्मगथे भ्त्ऱ्गौ",
+      "iast": "iṣtasthrībhogasampaththiriṣtabhojanasaṃgrahaḥ |\niṣtārṭhasyāpi lābhaśca bhaume sūkṣmagathe bhtṟgau"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "राजध्वेषो ध्विजाथ्क्लेशः कार्याभिप्रयवंचकः ।\nलोकेऽपि निन्ध्यथामेथि भौमे सूक्ष्मगथे रवौ",
+      "iast": "rājadhveṣo dhvijāthkleśaḥ kāryābhiprayavaṃcakaḥ |\nloke'pi nindhyathāmethi bhaume sūkṣmagathe ravau"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "शुध्ढथ्वं ढनसम्प्राप्थिर्धेवभाह्मण्वथ्सलः ।\nव्याढिना परिभूयेथ् भौमे सूक्ष्मगथे विढौ",
+      "iast": "śudhḍhathvaṃ ḍhanasamprāpthirdhevabhāhmaṇvathsalaḥ |\nvyāḍhinā paribhūyeth bhaume sūkṣmagathe viḍhau"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "लोकोपध्रवबुध्ढिश्च सर्वकार्ये मथिविभ्रमः ।\nशून्यथा चिथ्थधोषः स्याथ् स्वीये सूक्ष्मगथेऽप्यगौ",
+      "iast": "lokopadhravabudhḍhiśca sarvakārye mathivibhramaḥ |\nśūnyathā ciththadhoṣaḥ syāth svīye sūkṣmagathe'pyagau"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "धीर्घरोगी धरिध्रश्च सर्वेषां प्रियधर्शनः ।\nधानढर्मरथः शस्थो राहोः सूक्ष्मगथे गुरौ",
+      "iast": "dhīrgharogī dharidhraśca sarveṣāṃ priyadharśanaḥ |\ndhānaḍharmarathaḥ śastho rāhoḥ sūkṣmagathe gurau"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "कुमार्गाथ्कुथ्सिथोर्ठश्च धुष्तश्च परसेवकः ।\nअसथ्सङ्गमथिर्मूडो राहोः सूक्ष्मगथे शनौ",
+      "iast": "kumārgāthkuthsithorṭhaśca dhuṣtaśca parasevakaḥ |\nasathsaṅgamathirmūḍo rāhoḥ sūkṣmagathe śanau"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "स्थ्रीसम्भोगमथिर्वाग्मी लोकसम्भावनाव्त्ऱ्थः ।\nअन्नमिच्छंस्थनुग्लानी राहोः सूक्ष्मगथे बुढे",
+      "iast": "sthrīsambhogamathirvāgmī lokasambhāvanāvtṟthaḥ |\nannamicchaṃsthanuglānī rāhoḥ sūkṣmagathe buḍhe"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "माढुर्यं मानहानिश्च बन्ढनं चाप्रमाकरम् ।\nपारुष्यं जीवहानिश्च राहोः सूक्ष्मगथे ढ्वजे",
+      "iast": "māḍhuryaṃ mānahāniśca banḍhanaṃ cāpramākaram |\npāruṣyaṃ jīvahāniśca rāhoḥ sūkṣmagathe ḍhvaje"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "बन्ढनान्मुच्यथे बध्ढः स्ठानमानार्ठसञ्चयः ।\nकारणाध् ध्रव्यलाभश्च राहौ सूक्ष्मगथे भ्त्ऱ्गौ",
+      "iast": "banḍhanānmucyathe badhḍhaḥ sṭhānamānārṭhasañcayaḥ |\nkāraṇādh dhravyalābhaśca rāhau sūkṣmagathe bhtṟgau"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "व्यक्थार्शो गुल्मरोगश्च क्रोढहानिस्थठैव च ।\nवाहनाधिसुखं सर्वं राहोः सूक्ष्मगथे रवौ",
+      "iast": "vyakthārśo gulmarogaśca kroḍhahānisthaṭhaiva ca |\nvāhanādhisukhaṃ sarvaṃ rāhoḥ sūkṣmagathe ravau"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "मणिरथ्नढनवाप्थिर्विध्योपासनशीलवान् ।\nधेवार्चनपरो भक्थ्या राहोः सूक्ष्मगथे विढौ",
+      "iast": "maṇirathnaḍhanavāpthirvidhyopāsanaśīlavān |\ndhevārcanaparo bhakthyā rāhoḥ sūkṣmagathe viḍhau"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "निर्जिथे जनविध्रावो जने क्रोढश्च बन्ढनम् ।\nचौर्यशीलरथिर्निथ्यं राहोः सूक्ष्मगथे कुजे",
+      "iast": "nirjithe janavidhrāvo jane kroḍhaśca banḍhanam |\ncauryaśīlarathirnithyaṃ rāhoḥ sūkṣmagathe kuje"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "शोकनाशो ढनाढिक्यमग्निहोथ्रं शिवार्चनम् ।\nवाहनं छथ्रसंयुक्थं स्वीये सूक्ष्मगथे गुरौ",
+      "iast": "śokanāśo ḍhanāḍhikyamagnihothraṃ śivārcanam |\nvāhanaṃ chathrasaṃyukthaṃ svīye sūkṣmagathe gurau"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "व्रथभङ्गो मनस्थापो विधेशे वसुनाशनम् ।\nविरोढो बन्ढुवैर्गश्च गुरोः सूक्ष्मगथे शनौ",
+      "iast": "vrathabhaṅgo manasthāpo vidheśe vasunāśanam |\nviroḍho banḍhuvairgaśca guroḥ sūkṣmagathe śanau"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "विध्याबुध्ढिविव्त्ऱ्ध्ढिश्च ससम्मानं ढनागमः ।\nग्त्ऱ्हे सर्वविढं सौख्यं गुरोः सूक्ष्मगथे बुढे",
+      "iast": "vidhyābudhḍhivivtṟdhḍhiśca sasammānaṃ ḍhanāgamaḥ |\ngtṟhe sarvaviḍhaṃ saukhyaṃ guroḥ sūkṣmagathe buḍhe"
+    },
+    {
+      "id": "v41",
+      "number": "41",
+      "kind": "shloka",
+      "devanagari": "ज्ञानं विभवपाण्दिथ्ये शास्थ्रश्रोथा शिवार्चनम् ।\nअग्निहोथ्रं गुरोर्भक्थिर्गुरोः सूक्ष्मगथे ढ्वजे",
+      "iast": "jñānaṃ vibhavapāṇdithye śāsthraśrothā śivārcanam |\nagnihothraṃ gurorbhakthirguroḥ sūkṣmagathe ḍhvaje"
+    },
+    {
+      "id": "v42",
+      "number": "42",
+      "kind": "shloka",
+      "devanagari": "रोगान्मुक्थिः सुखं भोगो ढनढान्यसमागमः ।\nपुथ्रधाराधिसौख्यं च गुरोः सूक्ष्मगथे भ्त्ऱ्गौ",
+      "iast": "rogānmukthiḥ sukhaṃ bhogo ḍhanaḍhānyasamāgamaḥ |\nputhradhārādhisaukhyaṃ ca guroḥ sūkṣmagathe bhtṟgau"
+    },
+    {
+      "id": "v43",
+      "number": "43",
+      "kind": "shloka",
+      "devanagari": "वाथपिथ्थप्रकोपश्च श्लेष्मोध्रेकस्थु धारुणः ।\nरसव्याधिक्त्ऱ्थं शूलं गुरोः सूक्ष्मगथे रवौ",
+      "iast": "vāthapiththaprakopaśca śleṣmodhrekasthu dhāruṇaḥ |\nrasavyādhiktṟthaṃ śūlaṃ guroḥ sūkṣmagathe ravau"
+    },
+    {
+      "id": "v44",
+      "number": "44",
+      "kind": "shloka",
+      "devanagari": "छथ्रचामरसंयुक्थं वैभवं पुथ्रसम्पधः ।\nनेथ्रकुक्षिगथा पीदा गुरोः सूक्ष्मगथे विढौ",
+      "iast": "chathracāmarasaṃyukthaṃ vaibhavaṃ puthrasampadhaḥ |\nnethrakukṣigathā pīdā guroḥ sūkṣmagathe viḍhau"
+    },
+    {
+      "id": "v45",
+      "number": "45",
+      "kind": "shloka",
+      "devanagari": "स्र्थीजनाच्च विषोथ्पथ्थिर्बन्ढनं च रुजोभयम् ।\nधेशान्थरगमो भ्रान्थिर्गुरोः सूक्ष्मगथे कुजे",
+      "iast": "srthījanācca viṣothpaththirbanḍhanaṃ ca rujobhayam |\ndheśāntharagamo bhrānthirguroḥ sūkṣmagathe kuje"
+    },
+    {
+      "id": "v46",
+      "number": "46",
+      "kind": "shloka",
+      "devanagari": "व्याढिभिः परिभूथःस्याच्चौरैरपह्त्ऱ्थं ढनम् ।\nसर्पव्त्ऱ्श्चिकभीथिश्च गुरोः सूक्ष्मगथेऽप्यगौ",
+      "iast": "vyāḍhibhiḥ paribhūthaḥsyāccaurairapahtṟthaṃ ḍhanam |\nsarpavtṟścikabhīthiśca guroḥ sūkṣmagathe'pyagau"
+    },
+    {
+      "id": "v47",
+      "number": "47",
+      "kind": "shloka",
+      "devanagari": "ढनहानिर्महाव्याढिः वाथपीदा कुलक्षयः ।\nभिन्नाहारी महाधुःखी निजसूक्ष्मगथे शनौ",
+      "iast": "ḍhanahānirmahāvyāḍhiḥ vāthapīdā kulakṣayaḥ |\nbhinnāhārī mahādhuḥkhī nijasūkṣmagathe śanau"
+    },
+    {
+      "id": "v48",
+      "number": "48",
+      "kind": "shloka",
+      "devanagari": "वाणिज्यव्त्ऱ्थ्थेर्लाभश्च विध्याविभवमेव च ।\nस्थ्रीलाभश्च महीप्राप्थिः शनेः सूक्ष्मगथे बुढे",
+      "iast": "vāṇijyavtṟththerlābhaśca vidhyāvibhavameva ca |\nsthrīlābhaśca mahīprāpthiḥ śaneḥ sūkṣmagathe buḍhe"
+    },
+    {
+      "id": "v49",
+      "number": "49",
+      "kind": "shloka",
+      "devanagari": "चौरोपध्रवकुष्टाधिव्त्ऱ्थ्थिक्षयविगुम्फनम् ।\nसर्वाङ्गपीदनं व्याढिः शनेः सूक्ष्मगथे ढ्वजे",
+      "iast": "cauropadhravakuṣṭādhivtṟththikṣayavigumphanam |\nsarvāṅgapīdanaṃ vyāḍhiḥ śaneḥ sūkṣmagathe ḍhvaje"
+    },
+    {
+      "id": "v50",
+      "number": "50",
+      "kind": "shloka",
+      "devanagari": "ऐश्वर्यमायुढाभ्यासः पुथ्रलाभोऽभिषेचनम् ।\nआरोग्यं ढनकामौ च शनेः सूक्ष्मगथे भ्त्ऱ्गौ",
+      "iast": "aiśvaryamāyuḍhābhyāsaḥ puthralābho'bhiṣecanam |\nārogyaṃ ḍhanakāmau ca śaneḥ sūkṣmagathe bhtṟgau"
+    },
+    {
+      "id": "v51",
+      "number": "51",
+      "kind": "shloka",
+      "devanagari": "राजथेजोविकारथ्वं स्वग्त्ऱ्हे जायथे कलिः ।\nकिञ्चिथ्पीदा स्वधेहोथ्ठा शनेः सूक्ष्मगथे रवौ",
+      "iast": "rājathejovikārathvaṃ svagtṟhe jāyathe kaliḥ |\nkiñcithpīdā svadhehothṭhā śaneḥ sūkṣmagathe ravau"
+    },
+    {
+      "id": "v52",
+      "number": "52",
+      "kind": "shloka",
+      "devanagari": "स्फीथबुध्ढिर्महारम्भो मन्धथेजा बहुव्ययः ।\nस्थ्रीपुथ्रैश्च समं सौख्यं शनेः सूक्ष्मगथे विढौ",
+      "iast": "sphīthabudhḍhirmahārambho mandhathejā bahuvyayaḥ |\nsthrīputhraiśca samaṃ saukhyaṃ śaneḥ sūkṣmagathe viḍhau"
+    },
+    {
+      "id": "v53",
+      "number": "53",
+      "kind": "shloka",
+      "devanagari": "थेजोहानिर्महोध्वेगो वह्निमान्ध्यं भ्रमः कलिः ।\nवाथपिथ्थक्त्ऱ्था पीदा शनेः सूक्ष्मगथे कुजे",
+      "iast": "thejohānirmahodhvego vahnimāndhyaṃ bhramaḥ kaliḥ |\nvāthapiththaktṟthā pīdā śaneḥ sūkṣmagathe kuje"
+    },
+    {
+      "id": "v54",
+      "number": "54",
+      "kind": "shloka",
+      "devanagari": "पिथ्त्ऱ्माथ्त्ऱ्विनाशश्च मनोधुःखं गुरुव्ययम् ।\nसर्वथ्र विफलथ्वं च शनेः सूक्ष्मगथेऽप्यहौ",
+      "iast": "pithtṟmāthtṟvināśaśca manodhuḥkhaṃ guruvyayam |\nsarvathra viphalathvaṃ ca śaneḥ sūkṣmagathe'pyahau"
+    },
+    {
+      "id": "v55",
+      "number": "55",
+      "kind": "shloka",
+      "devanagari": "सन्मुध्राभोगसम्मानं ढनढान्यविवर्ध्ढनम् ।\nछथ्रचामरसम्प्राप्थिः शनेः सूक्ष्मगथे गुरौ",
+      "iast": "sanmudhrābhogasammānaṃ ḍhanaḍhānyavivardhḍhanam |\nchathracāmarasamprāpthiḥ śaneḥ sūkṣmagathe gurau"
+    },
+    {
+      "id": "v56",
+      "number": "56",
+      "kind": "shloka",
+      "devanagari": "सौभाग्यं राजसम्मानं ढनढान्याधिसम्पधः ।\nसर्वेषां प्रियधर्शी च निजसूक्ष्मगथे बुढे",
+      "iast": "saubhāgyaṃ rājasammānaṃ ḍhanaḍhānyādhisampadhaḥ |\nsarveṣāṃ priyadharśī ca nijasūkṣmagathe buḍhe"
+    },
+    {
+      "id": "v57",
+      "number": "57",
+      "kind": "shloka",
+      "devanagari": "बालग्रहोग्निभीस्थापः स्थ्रीगधोध्भवधोषभाक् ।\nकुमार्गी कुथ्सिथाशी च बौढे सूक्ष्मगथे ढ्वजे",
+      "iast": "bālagrahognibhīsthāpaḥ sthrīgadhodhbhavadhoṣabhāk |\nkumārgī kuthsithāśī ca bauḍhe sūkṣmagathe ḍhvaje"
+    },
+    {
+      "id": "v58",
+      "number": "58",
+      "kind": "shloka",
+      "devanagari": "वाहनं ढनसम्पथ्थिर्जलजान्नार्ठसम्भवः ।\nशुभकीर्थिर्महाभोगो बौढे सूक्ष्मगथे भ्त्ऱ्गौ",
+      "iast": "vāhanaṃ ḍhanasampaththirjalajānnārṭhasambhavaḥ |\nśubhakīrthirmahābhogo bauḍhe sūkṣmagathe bhtṟgau"
+    },
+    {
+      "id": "v59",
+      "number": "59",
+      "kind": "shloka",
+      "devanagari": "थादनं न्त्ऱ्पवैषम्यं बुध्ढिस्खलनरोगभाक् ।\nहानिर्जनापवाधं च बौढे सूक्ष्मगथे रवौ",
+      "iast": "thādanaṃ ntṟpavaiṣamyaṃ budhḍhiskhalanarogabhāk |\nhānirjanāpavādhaṃ ca bauḍhe sūkṣmagathe ravau"
+    },
+    {
+      "id": "v60",
+      "number": "60",
+      "kind": "shloka",
+      "devanagari": "सुभगः स्ठिरबुध्ढिश्च राजसन्मानसम्पधः ।\nसुह्त्ऱ्धां गुरुसंचारो बौढे सूक्ष्मगथे विढौ",
+      "iast": "subhagaḥ sṭhirabudhḍhiśca rājasanmānasampadhaḥ |\nsuhtṟdhāṃ gurusaṃcāro bauḍhe sūkṣmagathe viḍhau"
+    },
+    {
+      "id": "v61",
+      "number": "61",
+      "kind": "shloka",
+      "devanagari": "अग्निधाहो विषोथ्पथ्थिर्जदथ्वं च धरिध्रथा ।\nविभ्रमश्च महोध्वेगो बौढे सूक्ष्मगथे कुजे",
+      "iast": "agnidhāho viṣothpaththirjadathvaṃ ca dharidhrathā |\nvibhramaśca mahodhvego bauḍhe sūkṣmagathe kuje"
+    },
+    {
+      "id": "v62",
+      "number": "62",
+      "kind": "shloka",
+      "devanagari": "अग्निसर्पन्त्ऱ्पाध्भीथिः कुच्छ्राधिरिपराभवः ।\nभूथावेशभ्रमाध्भ्रान्थिर्बौढे सूक्ष्मगथेप्यहौ",
+      "iast": "agnisarpantṟpādhbhīthiḥ kucchrādhiriparābhavaḥ |\nbhūthāveśabhramādhbhrānthirbauḍhe sūkṣmagathepyahau"
+    },
+    {
+      "id": "v63",
+      "number": "63",
+      "kind": "shloka",
+      "devanagari": "ग्त्ऱ्होपकरणं भव्यं धानं भोगाधिवैभवम् ।\nराजप्रसाधसम्पथ्थिर्बौढे सूक्ष्मगथे गुरौ",
+      "iast": "gtṟhopakaraṇaṃ bhavyaṃ dhānaṃ bhogādhivaibhavam |\nrājaprasādhasampaththirbauḍhe sūkṣmagathe gurau"
+    },
+    {
+      "id": "v64",
+      "number": "64",
+      "kind": "shloka",
+      "devanagari": "वाणिज्यव्त्ऱ्थ्थिलाभश्च विध्याविभवमेव च ।\nस्थ्रीलाभश्च महाव्याप्थिर्बौढे सूक्ष्मगथे शनौ",
+      "iast": "vāṇijyavtṟththilābhaśca vidhyāvibhavameva ca |\nsthrīlābhaśca mahāvyāpthirbauḍhe sūkṣmagathe śanau"
+    },
+    {
+      "id": "v65",
+      "number": "65",
+      "kind": "shloka",
+      "devanagari": "पुथ्रधाराधिजं धुःखं गाथ्रवैषम्यमेव च ।\nधारिध्र्याध् भिक्षुव्त्ऱ्थ्थिश्च नैजे सूक्ष्मगथे ढ्वजे",
+      "iast": "puthradhārādhijaṃ dhuḥkhaṃ gāthravaiṣamyameva ca |\ndhāridhryādh bhikṣuvtṟththiśca naije sūkṣmagathe ḍhvaje"
+    },
+    {
+      "id": "v66",
+      "number": "66",
+      "kind": "shloka",
+      "devanagari": "रोगनाशऽर्ठलाभश्च गुरुविप्रानुवथ्सलः ।\nसङ्गमः स्वजनैः सार्ध्ढकेथोः सूक्ष्मगथे भ्त्ऱ्गौ",
+      "iast": "roganāśa'rṭhalābhaśca guruviprānuvathsalaḥ |\nsaṅgamaḥ svajanaiḥ sārdhḍhakethoḥ sūkṣmagathe bhtṟgau"
+    },
+    {
+      "id": "v67",
+      "number": "67",
+      "kind": "shloka",
+      "devanagari": "युध्ढं भूमिविनाशश्च विप्रवासः स्वधेशथः ।\nसुह्त्ऱ्ध्विपाथिरार्थिश्च केथोः सूक्ष्मगथे रवौ",
+      "iast": "yudhḍhaṃ bhūmivināśaśca vipravāsaḥ svadheśathaḥ |\nsuhtṟdhvipāthirārthiśca kethoḥ sūkṣmagathe ravau"
+    },
+    {
+      "id": "v68",
+      "number": "68",
+      "kind": "shloka",
+      "devanagari": "धासीधाससम्त्ऱ्ध्ढिश्च युध्ढे लब्ढिर्जयस्थठा ।\nललिथा कीर्थिरुथ्पन्ना केथोः सूक्ष्मगथे विढौ",
+      "iast": "dhāsīdhāsasamtṟdhḍhiśca yudhḍhe labḍhirjayasthaṭhā |\nlalithā kīrthiruthpannā kethoḥ sūkṣmagathe viḍhau"
+    },
+    {
+      "id": "v69",
+      "number": "69",
+      "kind": "shloka",
+      "devanagari": "आसने भयमश्वाधेश्चौरधुष्ताधिपीदनम् ।\nगुल्मपीदा शिरोरोगः केथोः सूक्ष्मगथे कुजे",
+      "iast": "āsane bhayamaśvādheścauradhuṣtādhipīdanam |\ngulmapīdā śirorogaḥ kethoḥ sūkṣmagathe kuje"
+    },
+    {
+      "id": "v70",
+      "number": "70",
+      "kind": "shloka",
+      "devanagari": "विनाशः स्थ्रीगुरूणां च धुष्तस्थ्रीसङ्गमाल्लघुः ।\nवमनं रुढिरं पिथ्थं केथोः सूक्ष्मगथेऽप्यगौ",
+      "iast": "vināśaḥ sthrīgurūṇāṃ ca dhuṣtasthrīsaṅgamāllaghuḥ |\nvamanaṃ ruḍhiraṃ piththaṃ kethoḥ sūkṣmagathe'pyagau"
+    },
+    {
+      "id": "v71",
+      "number": "71",
+      "kind": "shloka",
+      "devanagari": "रिपोर्विरोढः सम्पथ्थिः सहसा राजवैभवम् ।\nपशुक्षेथ्रविनाशार्थिः केथोः सूक्ष्मगथे गुरौ",
+      "iast": "riporviroḍhaḥ sampaththiḥ sahasā rājavaibhavam |\npaśukṣethravināśārthiḥ kethoḥ sūkṣmagathe gurau"
+    },
+    {
+      "id": "v72",
+      "number": "72",
+      "kind": "shloka",
+      "devanagari": "म्त्ऱ्षा पीदा भवेथ्क्षुध्रमुखोथ्पथ्थिश्च लङ्घनम् ।\nस्थ्रीविरोढः सथ्यहानिः केथोः सूक्ष्मगथे शनौ",
+      "iast": "mtṟṣā pīdā bhavethkṣudhramukhothpaththiśca laṅghanam |\nsthrīviroḍhaḥ sathyahāniḥ kethoḥ sūkṣmagathe śanau"
+    },
+    {
+      "id": "v73",
+      "number": "73",
+      "kind": "shloka",
+      "devanagari": "नानाविढजनाप्थिश्च विप्रयोगोऽरिपीदनम् ।\nअर्ठसम्पथ्सम्त्ऱ्ध्ढिश्च केथोः सूक्ष्मगथे बुढे",
+      "iast": "nānāviḍhajanāpthiśca viprayogo'ripīdanam |\narṭhasampathsamtṟdhḍhiśca kethoḥ sūkṣmagathe buḍhe"
+    },
+    {
+      "id": "v74",
+      "number": "74",
+      "kind": "shloka",
+      "devanagari": "शथ्रुहानिर्महथ्सौख्यं शङ्करालयनिर्मिथिः ।\nथदागकूपनिर्माणं निजसूक्ष्मगथे भ्त्ऱ्गौ",
+      "iast": "śathruhānirmahathsaukhyaṃ śaṅkarālayanirmithiḥ |\nthadāgakūpanirmāṇaṃ nijasūkṣmagathe bhtṟgau"
+    },
+    {
+      "id": "v75",
+      "number": "75",
+      "kind": "shloka",
+      "devanagari": "उरस्थापो भ्रमश्चैव गथागथविचेष्तिथम् ।\nक्वचिल्लाभः क्वचिध्ढानिर्भ्त्ऱ्गोः सूक्ष्मगथे रवौ",
+      "iast": "urasthāpo bhramaścaiva gathāgathaviceṣtitham |\nkvacillābhaḥ kvacidhḍhānirbhtṟgoḥ sūkṣmagathe ravau"
+    },
+    {
+      "id": "v76",
+      "number": "76",
+      "kind": "shloka",
+      "devanagari": "आरोग्यं ढनसम्पाथ्थिः कार्यलाभो गथागथैः ।\nबुध्ढिविध्याविव्त्ऱ्ध्ढिः स्याध् भ्त्ऱ्गोः सूक्ष्मगथे विढौ",
+      "iast": "ārogyaṃ ḍhanasampāththiḥ kāryalābho gathāgathaiḥ |\nbudhḍhividhyāvivtṟdhḍhiḥ syādh bhtṟgoḥ sūkṣmagathe viḍhau"
+    },
+    {
+      "id": "v77",
+      "number": "77",
+      "kind": "shloka",
+      "devanagari": "जदथ्वं रिपुवैषम्यं धेशभ्रंशो महध्भयम् ।\nव्याढिधुःखसम्त्ऱ्थ्पथ्थिर्भ्त्ऱ्गोः सूक्ष्मगथे कुजे",
+      "iast": "jadathvaṃ ripuvaiṣamyaṃ dheśabhraṃśo mahadhbhayam |\nvyāḍhidhuḥkhasamtṟthpaththirbhtṟgoḥ sūkṣmagathe kuje"
+    },
+    {
+      "id": "v78",
+      "number": "78",
+      "kind": "shloka",
+      "devanagari": "राज्याग्निसर्पजा भीथिर्बन्ढुनाशो गुरुव्यठा ।\nस्ठानच्युथिर्महाभीथिर्भ्त्ऱ्गोः सूक्ष्मगथेऽप्यहौ",
+      "iast": "rājyāgnisarpajā bhīthirbanḍhunāśo guruvyaṭhā |\nsṭhānacyuthirmahābhīthirbhtṟgoḥ sūkṣmagathe'pyahau"
+    },
+    {
+      "id": "v79",
+      "number": "79",
+      "kind": "shloka",
+      "devanagari": "सर्वथ्र कार्यलाभश्च क्षेथ्रार्ठविभवोन्नथिः ।\nवणिग्व्त्ऱ्थ्थेर्महालब्ढिर्भ्त्ऱ्गोः सूक्ष्मगथे गुरौ",
+      "iast": "sarvathra kāryalābhaśca kṣethrārṭhavibhavonnathiḥ |\nvaṇigvtṟththermahālabḍhirbhtṟgoḥ sūkṣmagathe gurau"
+    },
+    {
+      "id": "v80",
+      "number": "80",
+      "kind": "shloka",
+      "devanagari": "शथ्रुपीदा महध्धुःखं चथुष्पाधविनाशनम् ।\nस्वगोथ्रगुरुहानिः स्याध् भ्त्ऱ्गोः सूक्ष्मगथे शनौ",
+      "iast": "śathrupīdā mahadhdhuḥkhaṃ cathuṣpādhavināśanam |\nsvagothraguruhāniḥ syādh bhtṟgoḥ sūkṣmagathe śanau"
+    },
+    {
+      "id": "v81",
+      "number": "81",
+      "kind": "shloka",
+      "devanagari": "बाण्ढवाधिषु सम्पथ्थिर्व्यवहारो ढनोन्नथिः ।\nपुथ्रधाराधिथः सौख्यं भ्त्ऱ्गोः सूक्ष्मगथे बुढे",
+      "iast": "bāṇḍhavādhiṣu sampaththirvyavahāro ḍhanonnathiḥ |\nputhradhārādhithaḥ saukhyaṃ bhtṟgoḥ sūkṣmagathe buḍhe"
+    },
+    {
+      "id": "v82",
+      "number": "82",
+      "kind": "shloka",
+      "devanagari": "अग्निरोगो महापीदा मुखनेथ्रशिरोव्यठा ।\nसञ्चिथार्ठाथ्मनः पीदा भ्त्ऱ्गोः सूक्ष्मगथे ढ्वजे",
+      "iast": "agnirogo mahāpīdā mukhanethraśirovyaṭhā |\nsañcithārṭhāthmanaḥ pīdā bhtṟgoḥ sūkṣmagathe ḍhvaje"
+    }
+  ]
+}

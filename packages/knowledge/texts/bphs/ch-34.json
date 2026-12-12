@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "34",
+  "title": {
+    "ru": "Йогакараки",
+    "en": "Yogakarakas"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74911",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "कारकांशवशादेवं फलं प्रोक्तं मया द्विज।\nअथ भावाधिपत्येन ग्रहयोगफलं स्रृणु",
+      "iast": "kārakāṃśavaśādevaṃ phalaṃ proktaṃ mayā dvija|\natha bhāvādhipatyena grahayogaphalaṃ srṛṇu",
+      "synopses": {
+        "ru": "Далее автор разбирает роль грах как управителей домов.",
+        "en": "The discussion turns to the roles of grahas as house lords."
+      }
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "केन्द्राधिपतयः सौम्या ना दिशन्ति शुभं फलम्।\nक्रूरा नैवाऽशुभं कुर्युः शुभदाश्च त्रिकोणपाः",
+      "iast": "kendrādhipatayaḥ saumyā nā diśanti śubhaṃ phalam|\nkrūrā naivā'śubhaṃ kuryuḥ śubhadāśca trikoṇapāḥ",
+      "synopses": {
+        "ru": "Управление угловым домом меняет оценку природных свойств грахи. Управление триконой считается благоприятным.",
+        "en": "Ruling an angular house modifies the reading of a graha’s natural qualities. Trine lordship is considered favorable."
+      }
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "लग्नं केन्द्रत्रिकोणत्वाद् विशेषेण शुभप्रदम्।\nपञ्चमं नवमं चैव विशेषधनमुच्यते",
+      "iast": "lagnaṃ kendratrikoṇatvād viśeṣeṇa śubhapradam|\npañcamaṃ navamaṃ caiva viśeṣadhanamucyate",
+      "synopses": {
+        "ru": "Первый дом одновременно угловой и трикона. Отдельно выделены пятый и девятый дома.",
+        "en": "The first house is both angular and trinal. The fifth and ninth houses are singled out."
+      }
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "सप्तमं दशमं चैव विशेषसुखमुच्यते।\nत्रिषडायाधिपाः सर्वे ग्रहाः पापफलाः स्मृताः",
+      "iast": "saptamaṃ daśamaṃ caiva viśeṣasukhamucyate|\ntriṣaḍāyādhipāḥ sarve grahāḥ pāpaphalāḥ smṛtāḥ",
+      "synopses": {
+        "ru": "Выделены седьмой и десятый дома. К управителям третьего, шестого и одиннадцатого автор относится с осторожностью.",
+        "en": "The seventh and tenth houses are noted. The text treats lords of the third, sixth and eleventh with caution."
+      }
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "व्ययद्वितीयरन्ध्रेशाः साहचर्यात् फलप्रदाः।\nस्थानान्तरानुरोधात्ते प्रबलाश्चोत्तरोत्तरम्",
+      "iast": "vyayadvitīyarandhreśāḥ sāhacaryāt phalapradāḥ|\nsthānāntarānurodhātte prabalāścottarottaram"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "तत्र भाग्यव्ययेशत्वाद्रन्ध्रेशो न शुभप्रदः।\nत्रिमदायाधिपत्वेऽथो कोणपत्वे तु सत्फलः",
+      "iast": "tatra bhāgyavyayeśatvādrandhreśo na śubhapradaḥ|\ntrimadāyādhipatve'tho koṇapatve tu satphalaḥ"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "उक्तेष्वेषु बली योगो निर्बलस्य प्रबाधकः।\nन रन्ध्रेशत्वदोषोऽत्र सूर्याचन्द्रमसोर्भवेत्",
+      "iast": "ukteṣveṣu balī yogo nirbalasya prabādhakaḥ|\nna randhreśatvadoṣo'tra sūryācandramasorbhavet"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "गुरुशुक्रौ शुभौ प्रोक्तौ चन्द्रो मध्यम उच्यते।\nउदासीनो बुधः ख्यातः पापा रव्यार्किभूमिजाः",
+      "iast": "guruśukrau śubhau proktau candro madhyama ucyate|\nudāsīno budhaḥ khyātaḥ pāpā ravyārkibhūmijāḥ"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "पूर्णेन्दुज्ञेज्यशुक्राश्च प्रबला उत्तरोत्तरम्।\nक्षीणेन्द्वर्कार्किभूपुत्राः प्रबलाश्च यथोत्तरम्",
+      "iast": "pūrṇendujñejyaśukrāśca prabalā uttarottaram|\nkṣīṇendvarkārkibhūputrāḥ prabalāśca yathottaram"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "केन्द्राधिपत्यदोषोयः शुभानां कथितो हि सः।\nचन्द्रज्ञगुरुशुक्राणां प्रबलाश्चोत्तरोत्तरम्",
+      "iast": "kendrādhipatyadoṣoyaḥ śubhānāṃ kathito hi saḥ|\ncandrajñaguruśukrāṇāṃ prabalāścottarottaram"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "केन्द्रकोणपती स्यातां परस्परगृहोपगौ।\nएकभे द्वौ स्थितौ वापि ह्येकभेऽन्यतरः स्थितः",
+      "iast": "kendrakoṇapatī syātāṃ parasparagṛhopagau|\nekabhe dvau sthitau vāpi hyekabhe'nyataraḥ sthitaḥ",
+      "synopses": {
+        "ru": "Рассматривается связь управителей кендры и триконы, в том числе обмен знаками и соединение.",
+        "en": "Relationships between angular and trinal lords include sign exchange and conjunction."
+      }
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "पूर्णदृष्ट्येक्षितौ वापि मिथो योगकारौ तदा।\nयोगेऽस्मिन् जायते भूपो विख्यातो वा जनो भवेत्",
+      "iast": "pūrṇadṛṣṭyekṣitau vāpi mitho yogakārau tadā|\nyoge'smin jāyate bhūpo vikhyāto vā jano bhavet",
+      "synopses": {
+        "ru": "К таким связям отнесён также взаимный полный аспект.",
+        "en": "A mutual full aspect is also counted as such a connection."
+      }
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "कोणेशत्वे यदैकस्य केन्द्रेशत्वं च जायते।\nकेन्द्रे कोणे स्थितो वाऽसौ विशेषाद्योगकारकः",
+      "iast": "koṇeśatve yadaikasya kendreśatvaṃ ca jāyate|\nkendre koṇe sthito vā'sau viśeṣādyogakārakaḥ",
+      "synopses": {
+        "ru": "Особое значение придаётся одной грахе, которая управляет и кендрой, и триконой, особенно при её положении в этих домах.",
+        "en": "Special weight is given to a single graha ruling both an angle and a trine, especially when placed in one of them."
+      }
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "केन्द्रेशत्वेन पापानां या प्रोक्ता शुभकारिता।\nसा त्रिकोणाधिपत्येऽपि न केन्द्रेशत्वमात्रतः",
+      "iast": "kendreśatvena pāpānāṃ yā proktā śubhakāritā|\nsā trikoṇādhipatye'pi na kendreśatvamātrataḥ",
+      "synopses": {
+        "ru": "Для природно неблагоприятной грахи одного управления кендрой недостаточно. Важно и управление триконой.",
+        "en": "For a natural malefic, angular lordship alone is insufficient. Trinal lordship matters too."
+      }
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "केन्द्रकोणाधिपावेव पापस्थानाधिपौ यदा।\nतयोः सम्बन्धमात्रेण न योगं लभते नरः",
+      "iast": "kendrakoṇādhipāveva pāpasthānādhipau yadā|\ntayoḥ sambandhamātreṇa na yogaṃ labhate naraḥ"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "यद्भावेशयुतौ वापि यद्यद्भावसमागतौ।\nतत्तत्फलानि प्रबलौ प्रदिशेतां तमोप्रहौ",
+      "iast": "yadbhāveśayutau vāpi yadyadbhāvasamāgatau|\ntattatphalāni prabalau pradiśetāṃ tamoprahau"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "यदि केन्द्रे त्रिकोणे वा निवसेतां तमोग्रहौ।\nनाथेनात्यतरेणाढ्यौ दृष्टौ वा योगकारकौ",
+      "iast": "yadi kendre trikoṇe vā nivasetāṃ tamograhau|\nnāthenātyatareṇāḍhyau dṛṣṭau vā yogakārakau"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "कस्मिल्लग्ने प्रजातस्य के ग्रहा योगकारकाः।\nके चाऽशुभप्रदाः खेटाः कृपया वदे मे मुने",
+      "iast": "kasmillagne prajātasya ke grahā yogakārakāḥ|\nke cā'śubhapradāḥ kheṭāḥ kṛpayā vade me mune"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "यथा पृष्टं त्वया विप्र तथोदाहरणं ब्रुवे।\nरन्ध्रेशत्वेऽपि भूपुत्रो भवेच्छूभसहायवान्",
+      "iast": "yathā pṛṣṭaṃ tvayā vipra tathodāharaṇaṃ bruve|\nrandhreśatve'pi bhūputro bhavecchūbhasahāyavān"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "मन्दसौम्यसिताः पापाः शुभौ गुरुदिवाकरौ।\nन शुभं योगमत्रेण प्रभवेच्छनिजीवयोः",
+      "iast": "mandasaumyasitāḥ pāpāḥ śubhau gurudivākarau|\nna śubhaṃ yogamatreṇa prabhavecchanijīvayoḥ"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "पारतन्त्र्येण जीवस्य पापकर्मापि निश्चितम्।\nशुक्रः साक्षान्निहन्ता स्यान्मारकत्वेन लक्षितः",
+      "iast": "pāratantryeṇa jīvasya pāpakarmāpi niścitam|\nśukraḥ sākṣānnihantā syānmārakatvena lakṣitaḥ"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "मन्दादयोऽपि हन्तारो भवेयुः पापिनो ग्रहाः।\nमेषलग्नोद्भवस्यैवं फलं ज्ञेयं द्विजोत्तम",
+      "iast": "mandādayo'pi hantāro bhaveyuḥ pāpino grahāḥ|\nmeṣalagnodbhavasyaivaṃ phalaṃ jñeyaṃ dvijottama"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "जीवशुक्रेन्दवः पापाः शुभौ शनिदिवाकरौ।\nराजयोगकरः सौरिर्बुधस्त्वल्पशुभप्रदः",
+      "iast": "jīvaśukrendavaḥ pāpāḥ śubhau śanidivākarau|\nrājayogakaraḥ saurirbudhastvalpaśubhapradaḥ"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "जीवादयो कुजश्चापि सन्ति मारकलक्षणाः।\nवृषलग्नोद्भवस्यैवं फलान्यूह्यानि सूरिभिः",
+      "iast": "jīvādayo kujaścāpi santi mārakalakṣaṇāḥ|\nvṛṣalagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "भौमजीवारुणाः पापाः एक एव कविः सुभः।\nशनैश्चरणे जीवस्य योगो मेषभवो यथा",
+      "iast": "bhaumajīvāruṇāḥ pāpāḥ eka eva kaviḥ subhaḥ|\nśanaiścaraṇe jīvasya yogo meṣabhavo yathā"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "शशी मुखनिहन्ताऽसौ साहचर्याच्च पाकदः।\nद्वन्द्वलग्नोद्भवस्यैवं फलान्यूह्यानि पंडितैः",
+      "iast": "śaśī mukhanihantā'sau sāhacaryācca pākadaḥ|\ndvandvalagnodbhavasyaivaṃ phalānyūhyāni paṃḍitaiḥ"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "भार्गवेन्दुसुतौ पापौ भूसुतेज्येन्दवः शुभाः।\nपूर्णयोगकरः साक्षान्मंगलो मंगलप्रदः",
+      "iast": "bhārgavendusutau pāpau bhūsutejyendavaḥ śubhāḥ|\npūrṇayogakaraḥ sākṣānmaṃgalo maṃgalapradaḥ"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "निहन्ताऽर्कसुतोऽर्कस्तु साहचर्यात् फलप्रदः।\nकर्कलग्नोद्भवस्यैवं फलं प्रोक्तं मनीषिभिः",
+      "iast": "nihantā'rkasuto'rkastu sāhacaryāt phalapradaḥ|\nkarkalagnodbhavasyaivaṃ phalaṃ proktaṃ manīṣibhiḥ"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "सौम्यशुक्रार्कजाः पापाः कुजेज्यार्काः शुभावहाः।\nप्रभवेद्योगमात्रेण न शुभं गुरुशुक्रयोः",
+      "iast": "saumyaśukrārkajāḥ pāpāḥ kujejyārkāḥ śubhāvahāḥ|\nprabhavedyogamātreṇa na śubhaṃ guruśukrayoḥ"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "मारकस्तु शनिश्चन्द्रः साहचर्यात् फलप्रदः।\nसिंहलग्ने प्रजातस्य फलं ज्ञेयं विपश्चिता",
+      "iast": "mārakastu śaniścandraḥ sāhacaryāt phalapradaḥ|\nsiṃhalagne prajātasya phalaṃ jñeyaṃ vipaścitā"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "कुजजीवेन्दवः पापाः बुधशुक्रौ शुभावहौ।\nभार्गवेन्दुसुतावेव भवेतां योगकारकौ",
+      "iast": "kujajīvendavaḥ pāpāḥ budhaśukrau śubhāvahau|\nbhārgavendusutāveva bhavetāṃ yogakārakau"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "मारकोऽपि कविः सूर्यः साहचर्यफलप्रदः।\nकन्यालग्नोद्भवस्यैवं फलान्यूह्यानि सूरिभिः",
+      "iast": "mārako'pi kaviḥ sūryaḥ sāhacaryaphalapradaḥ|\nkanyālagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "जीवार्कभूसुताः पापाः शनैश्चरबुधौ शुभौ।\nभवेतां राजयोगस्य कारकौ चन्द्रतत्सुतौ",
+      "iast": "jīvārkabhūsutāḥ pāpāḥ śanaiścarabudhau śubhau|\nbhavetāṃ rājayogasya kārakau candratatsutau"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "कुजो निहन्ति जीवाद्याः पापा मारकलक्षणाः।\nशुक्रः समः फलान्येवं विज्ञेयानि तुलोद्भवे",
+      "iast": "kujo nihanti jīvādyāḥ pāpā mārakalakṣaṇāḥ|\nśukraḥ samaḥ phalānyevaṃ vijñeyāni tulodbhave"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "सितज्ञशनयः पापाः शुभौ गुरुनिशाकरौ।\nसूर्याचन्द्रमसावेव भवेतां योगकारकौ",
+      "iast": "sitajñaśanayaḥ pāpāḥ śubhau guruniśākarau|\nsūryācandramasāveva bhavetāṃ yogakārakau"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "कुजः समः सिताद्याश्च पापा मारकलक्षणाः।\nएवं फलं च विज्ञेयं वृश्चिकोदयजन्मनः",
+      "iast": "kujaḥ samaḥ sitādyāśca pāpā mārakalakṣaṇāḥ|\nevaṃ phalaṃ ca vijñeyaṃ vṛścikodayajanmanaḥ"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "एक एव कविः पापः शुभौ भौमदिवाकरौ।\nयोगो भास्करसौम्याभ्यां निहन्ता भास्करात्मजः",
+      "iast": "eka eva kaviḥ pāpaḥ śubhau bhaumadivākarau|\nyogo bhāskarasaumyābhyāṃ nihantā bhāskarātmajaḥ"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "गुरुः समफलः ख्यातः शुक्रो मारकलक्षणः।\nधनुर्लग्नोद्भवस्यैवं फलं ज्ञेयं विपश्चिता",
+      "iast": "guruḥ samaphalaḥ khyātaḥ śukro mārakalakṣaṇaḥ|\ndhanurlagnodbhavasyaivaṃ phalaṃ jñeyaṃ vipaścitā"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "कुजजीवेन्दवः पापाः शुभौ भार्गवचन्द्रजौ।\nमन्दः स्वयं न हन्ता स्याद् हन्ति पापाः कुजादयः",
+      "iast": "kujajīvendavaḥ pāpāḥ śubhau bhārgavacandrajau|\nmandaḥ svayaṃ na hantā syād hanti pāpāḥ kujādayaḥ"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "सूर्यः समफलः प्रोक्तः कविरेकः सुयोगकृत्।\nमृगलग्नोद्भवस्यैवं फलान्यूह्यानि सूरिभिः",
+      "iast": "sūryaḥ samaphalaḥ proktaḥ kavirekaḥ suyogakṛt|\nmṛgalagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+    },
+    {
+      "id": "v41",
+      "number": "41",
+      "kind": "shloka",
+      "devanagari": "जीवचन्द्रकुजाः पापाः शुक्रसूर्यात्मजौ शुभौ।\nराजयोगकरो ज्ञेजः कविरेव बृहस्पतिः",
+      "iast": "jīvacandrakujāḥ pāpāḥ śukrasūryātmajau śubhau|\nrājayogakaro jñejaḥ kavireva bṛhaspatiḥ"
+    },
+    {
+      "id": "v42",
+      "number": "42",
+      "kind": "shloka",
+      "devanagari": "सूर्यो भौमश्च हन्तारो बुधो मध्यफलः स्मृतः।\nकुम्भलग्नोद् भवस्यैवं फलान्यूह्यानि सूरिभिः",
+      "iast": "sūryo bhaumaśca hantāro budho madhyaphalaḥ smṛtaḥ|\nkumbhalagnod bhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+    },
+    {
+      "id": "v43",
+      "number": "43",
+      "kind": "shloka",
+      "devanagari": "मन्दशुक्रांशुमत्सौम्याः पापा भौमविधू शुभौ।\nमहीसुतगुरू योगकारकौ च महीसुतः",
+      "iast": "mandaśukrāṃśumatsaumyāḥ pāpā bhaumavidhū śubhau|\nmahīsutagurū yogakārakau ca mahīsutaḥ"
+    },
+    {
+      "id": "v44",
+      "number": "44",
+      "kind": "shloka",
+      "devanagari": "मारकोऽपि न हन्ताऽसौ मन्दज्ञौ मारकौ स्मृतौ।\nमीनलग्नोद् भवस्यैवं फलानि परिचिन्तयेत्",
+      "iast": "mārako'pi na hantā'sau mandajñau mārakau smṛtau|\nmīnalagnod bhavasyaivaṃ phalāni paricintayet"
+    },
+    {
+      "id": "v45",
+      "number": "45",
+      "kind": "shloka",
+      "devanagari": "एवं भावाधिपत्येन जन्मलग्नवशादिह।\nशुभत्वमशुभत्व च ग्रहाणां प्रतिपादितम्",
+      "iast": "evaṃ bhāvādhipatyena janmalagnavaśādiha|\nśubhatvamaśubhatva ca grahāṇāṃ pratipāditam"
+    },
+    {
+      "id": "v46",
+      "number": "46",
+      "kind": "shloka",
+      "devanagari": "अत्यानपि पुनर्योगान् नाभसादीन् विचिन्त्य वै।\nदेहिना च फलं वाच्यं प्रवक्ष्यामि च तानहम्",
+      "iast": "atyānapi punaryogān nābhasādīn vicintya vai|\ndehinā ca phalaṃ vācyaṃ pravakṣyāmi ca tānaham"
+    }
+  ]
+}

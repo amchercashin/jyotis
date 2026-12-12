@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "10",
+  "title": {
+    "ru": "Отмена аришты",
+    "en": "Cancellation of arishta"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74386",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "इत्यरिष्टं मया प्रोक्तं तद्भङ्गश्चापि कथ्यते।\nयत् समालोक्यं जातानां रिष्ताऽरिष्टं वदेद्बुधः",
+      "iast": "ityariṣṭaṃ mayā proktaṃ tadbhaṅgaścāpi kathyate|\nyat samālokyaṃ jātānāṃ riṣtā'riṣṭaṃ vadedbudhaḥ"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "एकोऽपि ज्ञार्यशुक्राणां लग्नात् केन्द्रगतो यदि।\nअरिष्टं निखिलं हन्ति तिमिरं भास्करो यथा",
+      "iast": "eko'pi jñāryaśukrāṇāṃ lagnāt kendragato yadi|\nariṣṭaṃ nikhilaṃ hanti timiraṃ bhāskaro yathā"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "एक एव बली जीवो लग्नस्थो रिष्टसंचयम्।\nहन्ति पापक्षयं भक्त्या प्रणाम इव शूलिनः",
+      "iast": "eka eva balī jīvo lagnastho riṣṭasaṃcayam|\nhanti pāpakṣayaṃ bhaktyā praṇāma iva śūlinaḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "एक एव विलग्नेशः केन्द्रसंस्थो बलान्वितः।\nअरिष्टं निखिलं हन्ति पिनाकी त्रिपुरं यथा",
+      "iast": "eka eva vilagneśaḥ kendrasaṃstho balānvitaḥ|\nariṣṭaṃ nikhilaṃ hanti pinākī tripuraṃ yathā"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "शुक्लपक्षे क्षपाजन्म लग्ने सौम्यनिरीक्षिते।\nविपरीतं कृष्णपक्षे तथारिष्टविनाशनं",
+      "iast": "śuklapakṣe kṣapājanma lagne saumyanirīkṣite|\nviparītaṃ kṛṣṇapakṣe tathāriṣṭavināśanaṃ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "व्ययस्थाने यदा सूर्यस्तुलालग्ने तु जायते।\nजीवेत् स शतवर्षाणि दीर्घायुर्बालको भवेत्",
+      "iast": "vyayasthāne yadā sūryastulālagne tu jāyate|\njīvet sa śatavarṣāṇi dīrghāyurbālako bhavet"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "गुरुभौमौ यदा युक्तौ गुरुदृऋटोऽथवा कुजः।\nहत्वाऽरिष्टमशेषं च जनन्याः शुभक्रद्भवेत्",
+      "iast": "gurubhaumau yadā yuktau gurudṛṛṭo'thavā kujaḥ|\nhatvā'riṣṭamaśeṣaṃ ca jananyāḥ śubhakradbhavet"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "चतुर्थदशमे पापः सौम्यमध्ये यदा भवेत्।\nपितुः सौख्यकरो योगः शुभैः केन्द्रत्रिकोणगैः",
+      "iast": "caturthadaśame pāpaḥ saumyamadhye yadā bhavet|\npituḥ saukhyakaro yogaḥ śubhaiḥ kendratrikoṇagaiḥ"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "सौम्यान्तरगतैः पापैः शुभैः केन्द्रत्रिकोणगैः।\nसद्यो नाशयतेऽरिष्टं तद्भावोत्थफलं न तत्",
+      "iast": "saumyāntaragataiḥ pāpaiḥ śubhaiḥ kendratrikoṇagaiḥ|\nsadyo nāśayate'riṣṭaṃ tadbhāvotthaphalaṃ na tat"
+    }
+  ]
+}

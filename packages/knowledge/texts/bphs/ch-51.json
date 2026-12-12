@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "51",
+  "title": {
+    "ru": "Антардаши",
+    "en": "Subperiods"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85835",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "दशाब्दाः स्वस्वमानघ्नाः सर्वायुर्योगभाजिताः ।\nपृथगन्तर्दशा एवं प्रत्यन्तरदशादिकाः",
+      "iast": "daśābdāḥ svasvamānaghnāḥ sarvāyuryogabhājitāḥ |\npṛthagantardaśā evaṃ pratyantaradaśādikāḥ",
+      "synopses": {
+        "ru": "Длительность подпериода пропорциональна доле его управителя в полном цикле. То же правило применяется на следующих уровнях.",
+        "en": "A subperiod lasts in proportion to its lord’s share of the full cycle. The rule extends to lower levels."
+      }
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "आदावन्तर्दशा पाकपतेस्तत्क्रमतोऽपराः ।\nएवं प्रत्यन्तरादौ च क्रमो ज्ञेयो विचक्षणैः",
+      "iast": "ādāvantardaśā pākapatestatkramato'parāḥ |\nevaṃ pratyantarādau ca kramo jñeyo vicakṣaṇaiḥ",
+      "synopses": {
+        "ru": "Первый подпериод принадлежит управителю основного периода. Далее сохраняется порядок цикла.",
+        "en": "The first subperiod belongs to the lord of the parent period. Subsequent lords follow in cycle order."
+      }
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "भुक्तिर्नवानां तुल्या स्याद् विभाज्या नवधा दशा ।\nआदौ दशापतेर्भुक्तिस्तत्केन्द्रादियुजां ततः",
+      "iast": "bhuktirnavānāṃ tulyā syād vibhājyā navadhā daśā |\nādau daśāpaterbhuktistatkendrādiyujāṃ tataḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "विद्यात् क्रमेण भुक्त्यंशानेवं सूक्ष्मदशादिकम् ।\nबलक्रमात् फलं विज्ञैर्वक्तव्यं पूर्वरीतितः",
+      "iast": "vidyāt krameṇa bhuktyaṃśānevaṃ sūkṣmadaśādikam |\nbalakramāt phalaṃ vijñairvaktavyaṃ pūrvarītitaḥ"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "कृत्वाऽर्कधा राशिदशां राशेर्भुक्तिं क्रमाद् वदेत् ।\nप्रत्यन्तर्दशाद्येवं कृत्वा तत्तत्फलं वदेत्",
+      "iast": "kṛtvā'rkadhā rāśidaśāṃ rāśerbhuktiṃ kramād vadet |\npratyantardaśādyevaṃ kṛtvā tattatphalaṃ vadet"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "आद्यसप्तमयोर्मध्ये यो राशिर्बलवांस्ततः ।\nओजे दशाश्रये गण्याः क्रमादुत्क्रमतः समे",
+      "iast": "ādyasaptamayormadhye yo rāśirbalavāṃstataḥ |\noje daśāśraye gaṇyāḥ kramādutkramataḥ same"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "अत्राऽपरो विशेषोऽस्ति ब्रवीमि तमहं द्विज ।\nचरेऽनुज्झितमार्गः स्यात् षष्ठषष्ठादिकाः स्थिरे",
+      "iast": "atrā'paro viśeṣo'sti bravīmi tamahaṃ dvija |\ncare'nujjhitamārgaḥ syāt ṣaṣṭhaṣaṣṭhādikāḥ sthire"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "उभये कण्टकाज् ज्ञेया लग्नपञ्चमभाग्यतः ।\nचरस्थिरद्विस्वभावेष्वोजेषुः प्राक् क्रमो मतः",
+      "iast": "ubhaye kaṇṭakāj jñeyā lagnapañcamabhāgyataḥ |\ncarasthiradvisvabhāveṣvojeṣuḥ prāk kramo mataḥ"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "तेष्वेव त्रिषु युग्मेषु ग्राह्यं व्युत्क्रमतोऽखिलम् ।\nएवमुल्लिखितो राशि पाकराशिरुदीर्युते",
+      "iast": "teṣveva triṣu yugmeṣu grāhyaṃ vyutkramato'khilam |\nevamullikhito rāśi pākarāśirudīryute"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "स एव भोगराशिः स्यात् पर्याये प्रथमे स्मृतः ।\nआद्याद् यावतिथः पाकः पर्याये यत्र दृश्यते",
+      "iast": "sa eva bhogarāśiḥ syāt paryāye prathame smṛtaḥ |\nādyād yāvatithaḥ pākaḥ paryāye yatra dṛśyate"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "तस्मात् तावतिथो भोगः पर्याये तत्र गृह्यताम् ।\nतदिदं चरपर्यायस्थिरपर्याययोर्द्वयोः",
+      "iast": "tasmāt tāvatitho bhogaḥ paryāye tatra gṛhyatām |\ntadidaṃ caraparyāyasthiraparyāyayordvayoḥ"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "त्रिकोणाख्यदशायां च पाकभोगप्रकल्पनम् ।\nपाके भोगे च पापाढ्ये देपपीडा नमोव्यथा",
+      "iast": "trikoṇākhyadaśāyāṃ ca pākabhogaprakalpanam |\npāke bhoge ca pāpāḍhye depapīḍā namovyathā"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "पिण्डत्रिकदशायां तु ब्रविम्यन्तर्दशाविधिम् ।\nपूर्ण दशापतिर्दद्यात् तदर्धं तेन संयुतः",
+      "iast": "piṇḍatrikadaśāyāṃ tu bravimyantardaśāvidhim |\npūrṇa daśāpatirdadyāt tadardhaṃ tena saṃyutaḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "त्रिकोणगस्तृतीयांशं तुर्यांशश्चतुरस्रगः ।\nस्मरगः सप्तमं भागं बहुष्वेको बली ग्रहः",
+      "iast": "trikoṇagastṛtīyāṃśaṃ turyāṃśaścaturasragaḥ |\nsmaragaḥ saptamaṃ bhāgaṃ bahuṣveko balī grahaḥ"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "एवं सलग्नकाः खेटाः पाचयन्ति मिथः स्थिताः ।\nसमच्छेदीकृताः प्राप्ता अंसाश्छेदविवर्जिताः",
+      "iast": "evaṃ salagnakāḥ kheṭāḥ pācayanti mithaḥ sthitāḥ |\nsamacchedīkṛtāḥ prāptā aṃsāśchedavivarjitāḥ"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "दशाब्दाः पृथगंशघ्ना अंशयोगविभाजिताः ।\nअन्तर्दशा भवन्त्येवं तत्प्रत्यन्तर्दशादिकाः",
+      "iast": "daśābdāḥ pṛthagaṃśaghnā aṃśayogavibhājitāḥ |\nantardaśā bhavantyevaṃ tatpratyantardaśādikāḥ"
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "55",
+  "title": {
+    "ru": "Антардаши Раху",
+    "en": "Rahu subperiods"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=402968",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "कुलीरे वृश्चिके राहौ कन्यत्यां चापगेऽपि वा ।\nतद्भुक्तो राजसम्मानं वस्त्रवाहनभूषणम्",
+      "iast": "kulīre vṛścike rāhau kanyatyāṃ cāpage'pi vā |\ntadbhukto rājasammānaṃ vastravāhanabhūṣaṇam"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "व्यवसायात्फलाधिक्यं चतुष्पाज्जीवलाभकृत् ।\nप्रयाणं पश्चिमे भागे वाहनाम्बरलाभकृत्",
+      "iast": "vyavasāyātphalādhikyaṃ catuṣpājjīvalābhakṛt |\nprayāṇaṃ paścime bhāge vāhanāmbaralābhakṛt"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "लग्नादुपचये राहौ शुभग्रहयुतेक्षिते ।\nमित्रांशे तुङ्गभागांशे योगकारकसंयुते",
+      "iast": "lagnādupacaye rāhau śubhagrahayutekṣite |\nmitrāṃśe tuṅgabhāgāṃśe yogakārakasaṃyute"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "राज्यलाभं महोत्साहं राजप्रीतिं शुभावहम् ।\nकरोति सुखसम्पत्तिं दारपुत्रादिवर्द्धनम्",
+      "iast": "rājyalābhaṃ mahotsāhaṃ rājaprītiṃ śubhāvaham |\nkaroti sukhasampattiṃ dāraputrādivarddhanam"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "लग्नाष्ट्मे व्यये राहौ पापयुक्तेऽथ वीक्षिते ।\nचौरादिव्रणपीडा च सर्वत्रैवं भवेद्द्विज",
+      "iast": "lagnāṣṭme vyaye rāhau pāpayukte'tha vīkṣite |\ncaurādivraṇapīḍā ca sarvatraivaṃ bhaveddvija"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "राजद्वारजनद्वेष इष्टबन्धुविनाशनम् ।\nदारपुत्रादिपीडा च भवत्येव न संशयः",
+      "iast": "rājadvārajanadveṣa iṣṭabandhuvināśanam |\ndāraputrādipīḍā ca bhavatyeva na saṃśayaḥ"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "द्वितीयद्यूननाथे वा सप्तमस्थानमाश्रिते ।\nसदा रोगो महाकष्टं शान्तिं कुर्याद्यथाविधि ।\nआरोग्यं सम्पदश्चैव भविष्यन्ति तदा द्विज",
+      "iast": "dvitīyadyūnanāthe vā saptamasthānamāśrite |\nsadā rogo mahākaṣṭaṃ śāntiṃ kuryādyathāvidhi |\nārogyaṃ sampadaścaiva bhaviṣyanti tadā dvija"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "राहुरन्तर्गते जीवे लग्नात्केन्द्रत्रिकोणगे ।\nस्वोच्चे स्वक्षेत्रगे वापि तुङ्गस्वर्क्षांशगेऽपि वा",
+      "iast": "rāhurantargate jīve lagnātkendratrikoṇage |\nsvocce svakṣetrage vāpi tuṅgasvarkṣāṃśage'pi vā"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "स्थानलाभं मनोधैर्यं शत्रुनाशं महत्सुखम् ।\nराजप्रीतिकरं सौख्यं जनोऽतीव समश्नुते",
+      "iast": "sthānalābhaṃ manodhairyaṃ śatrunāśaṃ mahatsukham |\nrājaprītikaraṃ saukhyaṃ jano'tīva samaśnute"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "दिनेदिने वृद्धिरपि सितपक्षे शशी यथा ।\nवाहनादिधनं भूरि गृहे गोधनसंकुलम्",
+      "iast": "dinedine vṛddhirapi sitapakṣe śaśī yathā |\nvāhanādidhanaṃ bhūri gṛhe godhanasaṃkulam"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "नैरृत्ये पश्चिमे भागे प्रयाणं राजदर्शनम् ।\nयुक्तकार्यार्थसिद्धिः स्यात्स्वदेशे पुनरेष्यति",
+      "iast": "nairṛtye paścime bhāge prayāṇaṃ rājadarśanam |\nyuktakāryārthasiddhiḥ syātsvadeśe punareṣyati"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "उपकारो ब्राह्मणानां तीर्थयात्रादिकर्मणाम् ।\nवाहनग्रामलाभश्च देवब्राह्मणपूजनम्",
+      "iast": "upakāro brāhmaṇānāṃ tīrthayātrādikarmaṇām |\nvāhanagrāmalābhaśca devabrāhmaṇapūjanam"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "पुत्रोत्सवादिसन्तोषो नित्यं मिष्ठान्नभोजनम् ।\nनीचे वाऽस्तङ्गते वापि षष्ठाष्टव्ययराशिगे",
+      "iast": "putrotsavādisantoṣo nityaṃ miṣṭhānnabhojanam |\nnīce vā'staṅgate vāpi ṣaṣṭhāṣṭavyayarāśige"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "शत्रुक्षेत्रे पापयुक्ते धनहानिर्भविष्यति ।\nकर्मविघ्नो भवेत्तस्य मानहानिश्च जायते",
+      "iast": "śatrukṣetre pāpayukte dhanahānirbhaviṣyati |\nkarmavighno bhavettasya mānahāniśca jāyate"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "कलत्रपुत्रपीडा च हृद्रोगो राजकारकृत् ।\nदायेशात्केन्द्रकोणे वा लाभे वा धनगेऽपि वा",
+      "iast": "kalatraputrapīḍā ca hṛdrogo rājakārakṛt |\ndāyeśātkendrakoṇe vā lābhe vā dhanage'pi vā"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "दुश्चिक्ये बलसम्पूर्णे गृहक्षेत्रादिवृद्धिकृत् ।\nभोजनाम्बरपश्वादिदानधर्मजपादिकम्",
+      "iast": "duścikye balasampūrṇe gṛhakṣetrādivṛddhikṛt |\nbhojanāmbarapaśvādidānadharmajapādikam"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "भुक्त्यन्ते राजकोपाच्च द्विमासं देहपीडनम् ।\nज्येष्ठभ्रातुर्विनाशश्च मातृपित्रादिपीडनम्",
+      "iast": "bhuktyante rājakopācca dvimāsaṃ dehapīḍanam |\njyeṣṭhabhrāturvināśaśca mātṛpitrādipīḍanam"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "दायेशात्षष्ठरन्ध्रे वा रिःफे वा पापसंयुते ।\nतद्भुक्तौ धनहानिः स्याद्देहपीडा भविष्यति",
+      "iast": "dāyeśātṣaṣṭharandhre vā riḥphe vā pāpasaṃyute |\ntadbhuktau dhanahāniḥ syāddehapīḍā bhaviṣyati"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "द्वितीयद्यूननाथे वा ह्यपमृत्युर्भविष्यति ।\nस्वर्णस्य प्र्तिमादानं शिवपूजं च कार्यते",
+      "iast": "dvitīyadyūnanāthe vā hyapamṛtyurbhaviṣyati |\nsvarṇasya prtimādānaṃ śivapūjaṃ ca kāryate"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "स्र्/ईशम्भोश्च प्रसादेन ग्रहस्तुष्टो द्विजोत्तम ।\nदेहारोग्यं प्रकुरुते शान्तिं कुर्याद्विचक्षणम्",
+      "iast": "sr/īśambhośca prasādena grahastuṣṭo dvijottama |\ndehārogyaṃ prakurute śāntiṃ kuryādvicakṣaṇam"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "राहोरन्तर्गते मन्दे लग्नात्केन्द्रत्रिकोणगे ।\nस्वोच्चे मूलत्रिकोणे वा दुश्चिक्ये लाभराशिगे",
+      "iast": "rāhorantargate mande lagnātkendratrikoṇage |\nsvocce mūlatrikoṇe vā duścikye lābharāśige"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "तद्भुक्तौ नृपतेः सेवा राजप्रीतिकरी शुभा ।\nविवाहोत्सवकार्याणि कृत्वा पुण्यानि भूरिशः",
+      "iast": "tadbhuktau nṛpateḥ sevā rājaprītikarī śubhā |\nvivāhotsavakāryāṇi kṛtvā puṇyāni bhūriśaḥ"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "आरामकरणे युक्तो तडागं कारयिष्यति ।\nशूद्रप्रभुवशादिष्टलाभो गोधनसंग्रहः",
+      "iast": "ārāmakaraṇe yukto taḍāgaṃ kārayiṣyati |\nśūdraprabhuvaśādiṣṭalābho godhanasaṃgrahaḥ"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "प्रयाणं पश्चिमे भागे प्रभुमूलाद्धनक्षयः ।\nदेहालस्यं फलाल्पत्वं स्वदेशे पुनरेष्यति",
+      "iast": "prayāṇaṃ paścime bhāge prabhumūlāddhanakṣayaḥ |\ndehālasyaṃ phalālpatvaṃ svadeśe punareṣyati"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "नीचारिक्षेत्रगे मन्दे रन्ध्रे वा व्ययगेऽपि वा ।\nनीचारिराजभीतिश्च दारपुत्रादिपीडनम्",
+      "iast": "nīcārikṣetrage mande randhre vā vyayage'pi vā |\nnīcārirājabhītiśca dāraputrādipīḍanam"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "आत्मबन्धुमनस्तापं दायादजनविग्रहम् ।\nव्यवहारे च कलहमकस्माद्भूषणं लभेत्",
+      "iast": "ātmabandhumanastāpaṃ dāyādajanavigraham |\nvyavahāre ca kalahamakasmādbhūṣaṇaṃ labhet"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "दायेशात्षष्ठरिष्फे वा रन्ध्रे वा पापसंयुते ।\nहृद्रोगो मानहानिश्च विवादः शत्रुपीडनम्",
+      "iast": "dāyeśātṣaṣṭhariṣphe vā randhre vā pāpasaṃyute |\nhṛdrogo mānahāniśca vivādaḥ śatrupīḍanam"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "अन्यदेशादिसञ्चारो गुल्मवद्वयाधिभाग्भवेत् ।\nकुभोजनं कोद्रवादि जातिदुःखाद्भयं भवेत्",
+      "iast": "anyadeśādisañcāro gulmavadvayādhibhāgbhavet |\nkubhojanaṃ kodravādi jātiduḥkhādbhayaṃ bhavet"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "द्वितीयद्यूननाथे तु ह्यपमृत्युर्भविष्यति ।\nकृष्णां गां महिषीं दद्याद्दानेमारोग्यमादिशेत्",
+      "iast": "dvitīyadyūnanāthe tu hyapamṛtyurbhaviṣyati |\nkṛṣṇāṃ gāṃ mahiṣīṃ dadyāddānemārogyamādiśet"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "राहोरन्तर्गते सौम्ये भाग्ये वा स्वर्क्षगेऽपि वा ।\nतुङ्गे वा केन्द्रराशिस्थे पुत्रे वा बलगेऽपि वा",
+      "iast": "rāhorantargate saumye bhāgye vā svarkṣage'pi vā |\ntuṅge vā kendrarāśisthe putre vā balage'pi vā"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "राजयोगं प्रकुरुते गृहे कल्याणवर्द्धनम् ।\nव्यापारेण धनप्राप्तिविद्यावाहनमुत्तमम्",
+      "iast": "rājayogaṃ prakurute gṛhe kalyāṇavarddhanam |\nvyāpāreṇa dhanaprāptividyāvāhanamuttamam"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "विवाहोत्सवकार्याणि चतुष्पाज्जीवलाभकृत् ।\nसौम्यमासे महत्सौख्यं स्ववारे राजदर्शनम्",
+      "iast": "vivāhotsavakāryāṇi catuṣpājjīvalābhakṛt |\nsaumyamāse mahatsaukhyaṃ svavāre rājadarśanam"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "सुगन्धपुष्पशय्यादि स्त्रीसौख्यं चातिरोभनम् ।\nमहाराजप्रसादेन धनलाभो महद्यशः",
+      "iast": "sugandhapuṣpaśayyādi strīsaukhyaṃ cātirobhanam |\nmahārājaprasādena dhanalābho mahadyaśaḥ"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "दायेशात्केन्द्रलाभे वा दुश्चिक्ये भाग्यकर्मगे ।\nदेहारोग्यं हृदुत्साह इष्टसिद्धिः सुखावहा",
+      "iast": "dāyeśātkendralābhe vā duścikye bhāgyakarmage |\ndehārogyaṃ hṛdutsāha iṣṭasiddhiḥ sukhāvahā"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "पुण्यश्लोकादिकीर्तिश्च पुराणश्रवणादिकम् ।\nविवाहो यज्ञदीक्षा च दानधर्मदयादिकम्",
+      "iast": "puṇyaślokādikīrtiśca purāṇaśravaṇādikam |\nvivāho yajñadīkṣā ca dānadharmadayādikam"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "षष्ठाष्टमव्यये सौम्ये मन्देनापि युतेक्षिते ।\nदायेशात्षष्ठरिःफे वा रन्ध्रे वा पापसंयुते",
+      "iast": "ṣaṣṭhāṣṭamavyaye saumye mandenāpi yutekṣite |\ndāyeśātṣaṣṭhariḥphe vā randhre vā pāpasaṃyute"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "देवभाह्मणनिन्दा च भोगभाग्यविवर्जितः ।\nसत्यहीनश्च दुर्बुद्धिश्चौराहिनृपपीडनम्",
+      "iast": "devabhāhmaṇanindā ca bhogabhāgyavivarjitaḥ |\nsatyahīnaśca durbuddhiścaurāhinṛpapīḍanam"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "अकस्मात्कलहश्चैव गुरुपुत्रादिनाशनम् ।\nअर्थव्ययो राजकोपो दारपुत्रादिपीडनम्",
+      "iast": "akasmātkalahaścaiva guruputrādināśanam |\narthavyayo rājakopo dāraputrādipīḍanam"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "द्वितीयद्यूननाथे वा ह्यपमृत्युभयं वदेत् ।\nतद्दोषपरिहारार्थं विष्णुसाहस्रकं जपेत्",
+      "iast": "dvitīyadyūnanāthe vā hyapamṛtyubhayaṃ vadet |\ntaddoṣaparihārārthaṃ viṣṇusāhasrakaṃ japet"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "राहोरन्तर्गते केतौ भ्रमणं राजतो भयम् ।\nवातज्वरादिरोगश्च चतुष्पाज्जीवहानिकृत्",
+      "iast": "rāhorantargate ketau bhramaṇaṃ rājato bhayam |\nvātajvarādirogaśca catuṣpājjīvahānikṛt"
+    },
+    {
+      "id": "v41",
+      "number": "41",
+      "kind": "shloka",
+      "devanagari": "अष्टमाधिसंयुक्ते देहजाड्यं मनोव्यथा ।\nशुभयुक्ते शुभैर्दृष्टे देहसौख्यं धनागमः ।\nराजसम्मानभूषाप्तिर्गृहे शुभकरो भवेत्",
+      "iast": "aṣṭamādhisaṃyukte dehajāḍyaṃ manovyathā |\nśubhayukte śubhairdṛṣṭe dehasaukhyaṃ dhanāgamaḥ |\nrājasammānabhūṣāptirgṛhe śubhakaro bhavet"
+    },
+    {
+      "id": "v42",
+      "number": "42",
+      "kind": "shloka",
+      "devanagari": "लग्नाधिपेन सम्बन्धे इष्टसिद्धिः सुखावहा ।\nलग्नाधिपसमायुक्ते लाभो वा भवति ध्रुवम्",
+      "iast": "lagnādhipena sambandhe iṣṭasiddhiḥ sukhāvahā |\nlagnādhipasamāyukte lābho vā bhavati dhruvam"
+    },
+    {
+      "id": "v43",
+      "number": "43",
+      "kind": "shloka",
+      "devanagari": "चतुष्पाज्जिवलाभः स्यात्केन्द्रे वाथ त्रिकोणगे ।\nरन्ध्रस्थानगते केतौ व्यये वा बलवर्जिते",
+      "iast": "catuṣpājjivalābhaḥ syātkendre vātha trikoṇage |\nrandhrasthānagate ketau vyaye vā balavarjite"
+    },
+    {
+      "id": "v44",
+      "number": "44",
+      "kind": "shloka",
+      "devanagari": "तद्भुक्तौ बहुरोगः स्याच्चोराहिव्रणपीडनम् ।\nपितृमातृवियोगश्च भातृद्वेषो मनोरुजा",
+      "iast": "tadbhuktau bahurogaḥ syāccorāhivraṇapīḍanam |\npitṛmātṛviyogaśca bhātṛdveṣo manorujā"
+    },
+    {
+      "id": "v45",
+      "number": "45",
+      "kind": "shloka",
+      "devanagari": "द्वितीयद्यूननाथे तु देहबाधा भविष्यति ।\nतद्दोषपरिहारार्थं छागदानं च कारयेत्",
+      "iast": "dvitīyadyūnanāthe tu dehabādhā bhaviṣyati |\ntaddoṣaparihārārthaṃ chāgadānaṃ ca kārayet"
+    },
+    {
+      "id": "v46",
+      "number": "46",
+      "kind": "shloka",
+      "devanagari": "राहोरन्तर्गते शुक्रे कग्नात्केन्द्गत्रिकोणगे ।\nलाभे वा बलसंयुक्ते योगप्राबल्यमादिशेत्",
+      "iast": "rāhorantargate śukre kagnātkendgatrikoṇage |\nlābhe vā balasaṃyukte yogaprābalyamādiśet"
+    },
+    {
+      "id": "v47",
+      "number": "47",
+      "kind": "shloka",
+      "devanagari": "विप्रमूलाद्धनप्राप्तिर्गोमहिष्यादिलाभकृत् ।\nपुत्रोत्सवादिसन्तोषो गृहे कल्याणसम्भवः",
+      "iast": "vipramūlāddhanaprāptirgomahiṣyādilābhakṛt |\nputrotsavādisantoṣo gṛhe kalyāṇasambhavaḥ"
+    },
+    {
+      "id": "v48",
+      "number": "48",
+      "kind": "shloka",
+      "devanagari": "सम्मानं राजसम्मनं राज्यलाभो महत्सुखम् ।\nस्वोच्चे वा स्वर्क्षगे वापि तुङ्गांशे स्वांशगेऽपि वा",
+      "iast": "sammānaṃ rājasammanaṃ rājyalābho mahatsukham |\nsvocce vā svarkṣage vāpi tuṅgāṃśe svāṃśage'pi vā"
+    },
+    {
+      "id": "v49",
+      "number": "49",
+      "kind": "shloka",
+      "devanagari": "नूतनं गृहनिर्माणं नित्यं मिष्ठान्नभोजनं ।\nकलत्रपुत्रविभवं मित्रसंगः सुभोजनम्",
+      "iast": "nūtanaṃ gṛhanirmāṇaṃ nityaṃ miṣṭhānnabhojanaṃ |\nkalatraputravibhavaṃ mitrasaṃgaḥ subhojanam"
+    },
+    {
+      "id": "v50",
+      "number": "50",
+      "kind": "shloka",
+      "devanagari": "अन्नदानं प्रियं नित्यं दानधर्मादिसंग्रहः ।\nमहाराजप्रसादेन वाहनाम्बरभूषणं",
+      "iast": "annadānaṃ priyaṃ nityaṃ dānadharmādisaṃgrahaḥ |\nmahārājaprasādena vāhanāmbarabhūṣaṇaṃ"
+    },
+    {
+      "id": "v51",
+      "number": "51",
+      "kind": "shloka",
+      "devanagari": "व्यवसायात्फलाधिक्यं विवाहो मौञ्जिबन्धनम् ।\nषष्ठाष्टमव्यये शुक्रे नीचे शत्रुगृहे स्थिते",
+      "iast": "vyavasāyātphalādhikyaṃ vivāho mauñjibandhanam |\nṣaṣṭhāṣṭamavyaye śukre nīce śatrugṛhe sthite"
+    },
+    {
+      "id": "v52",
+      "number": "52",
+      "kind": "shloka",
+      "devanagari": "मन्दारफणिसंयुक्ते तद्भुक्तौ रोगमादिशेत् ।\nअकस्मात्कलहं चैव पितृपुत्रवियोगकृत्",
+      "iast": "mandāraphaṇisaṃyukte tadbhuktau rogamādiśet |\nakasmātkalahaṃ caiva pitṛputraviyogakṛt"
+    },
+    {
+      "id": "v53",
+      "number": "53",
+      "kind": "shloka",
+      "devanagari": "स्वबन्धुजनहानिश्च सर्वत्र जनपीडनम् ।\nदायादकलहश्चैव स्वप्रभोः स्वस्य मृत्युकृत्",
+      "iast": "svabandhujanahāniśca sarvatra janapīḍanam |\ndāyādakalahaścaiva svaprabhoḥ svasya mṛtyukṛt"
+    },
+    {
+      "id": "v54",
+      "number": "54",
+      "kind": "shloka",
+      "devanagari": "कलत्रपुत्रपीडा च शूलरोगादिसम्भवः ।\nदायेशात्केन्द्रराशिस्थे त्रिकोणे वा समन्विते",
+      "iast": "kalatraputrapīḍā ca śūlarogādisambhavaḥ |\ndāyeśātkendrarāśisthe trikoṇe vā samanvite"
+    },
+    {
+      "id": "v55",
+      "number": "55",
+      "kind": "shloka",
+      "devanagari": "लाभे वा कर्मराशिस्थे क्षेत्रपालमहत्सुखम् ।\nसुगन्धवस्त्रशय्यादि गानवाद्यसुखं भवेत्",
+      "iast": "lābhe vā karmarāśisthe kṣetrapālamahatsukham |\nsugandhavastraśayyādi gānavādyasukhaṃ bhavet"
+    },
+    {
+      "id": "v56",
+      "number": "56",
+      "kind": "shloka",
+      "devanagari": "छत्रचामरभूषाप्तिः प्रियवस्तुसमन्विता ।\nदायेशाद्रिपुरन्ध्रस्थे व्यये वा पापसंयुते",
+      "iast": "chatracāmarabhūṣāptiḥ priyavastusamanvitā |\ndāyeśādripurandhrasthe vyaye vā pāpasaṃyute"
+    },
+    {
+      "id": "v57",
+      "number": "57",
+      "kind": "shloka",
+      "devanagari": "विप्राहिनृपचौरादिमूत्रकृच्छ्रान्महद्भयम् ।\nप्रमेहाद्रौधिरो रोगः कुत्सितान्नं शिरोव्यथा",
+      "iast": "viprāhinṛpacaurādimūtrakṛcchrānmahadbhayam |\npramehādraudhiro rogaḥ kutsitānnaṃ śirovyathā"
+    },
+    {
+      "id": "v58",
+      "number": "58",
+      "kind": "shloka",
+      "devanagari": "कारागृहप्रवेशश्च राजदण्डाद्धनक्षयः ।\nद्वितीयद्यूननाथे वा दारपुत्रादिनाशनम्",
+      "iast": "kārāgṛhapraveśaśca rājadaṇḍāddhanakṣayaḥ |\ndvitīyadyūnanāthe vā dāraputrādināśanam"
+    },
+    {
+      "id": "v59",
+      "number": "59",
+      "kind": "shloka",
+      "devanagari": "आत्मपीडा भयं चैव ह्यपमृत्युभयं भवेत् ।\nदुर्गालक्ष्मीजपं कुर्यात् ततःसुखमवाप्नुयात्",
+      "iast": "ātmapīḍā bhayaṃ caiva hyapamṛtyubhayaṃ bhavet |\ndurgālakṣmījapaṃ kuryāt tataḥsukhamavāpnuyāt"
+    },
+    {
+      "id": "v60",
+      "number": "60",
+      "kind": "shloka",
+      "devanagari": "राहोरन्तर्गते सूर्ये स्वोच्चे स्वक्षेत्रकेन्द्रगे ।\nत्रिकोणे लाभगे वाऽपि तुङ्गांशे स्वांशगेऽपि वा",
+      "iast": "rāhorantargate sūrye svocce svakṣetrakendrage |\ntrikoṇe lābhage vā'pi tuṅgāṃśe svāṃśage'pi vā"
+    },
+    {
+      "id": "v61",
+      "number": "61",
+      "kind": "shloka",
+      "devanagari": "शुभग्रहेण सन्दृष्टे राजप्रीतिकरं शुभम् ।\nधनधान्यसमृद्धिश्च ह्यल्पमान सुखवाहम्",
+      "iast": "śubhagraheṇa sandṛṣṭe rājaprītikaraṃ śubham |\ndhanadhānyasamṛddhiśca hyalpamāna sukhavāham"
+    },
+    {
+      "id": "v62",
+      "number": "62",
+      "kind": "shloka",
+      "devanagari": "अल्पग्रामाधिपत्यं च स्वल्पलाभो भविष्यति ।\nभाग्यलग्नेशसंयुक्ते कर्मेशेन निरीक्षिते",
+      "iast": "alpagrāmādhipatyaṃ ca svalpalābho bhaviṣyati |\nbhāgyalagneśasaṃyukte karmeśena nirīkṣite"
+    },
+    {
+      "id": "v63",
+      "number": "63",
+      "kind": "shloka",
+      "devanagari": "राजाश्रयो महाकीर्तिर्विदेशगमनं तथा ।\nदेशाधिपत्ययोगश्च गजश्वाम्बरभूषणम्",
+      "iast": "rājāśrayo mahākīrtirvideśagamanaṃ tathā |\ndeśādhipatyayogaśca gajaśvāmbarabhūṣaṇam"
+    },
+    {
+      "id": "v64",
+      "number": "64",
+      "kind": "shloka",
+      "devanagari": "मनोऽभिष्टप्रदानं च पुत्रकल्याणसम्भवम् ।\nदयेशाद्रिःफरन्ध्रस्थे षष्ठे वा नीचगेऽपि वा",
+      "iast": "mano'bhiṣṭapradānaṃ ca putrakalyāṇasambhavam |\ndayeśādriḥpharandhrasthe ṣaṣṭhe vā nīcage'pi vā"
+    },
+    {
+      "id": "v65",
+      "number": "65",
+      "kind": "shloka",
+      "devanagari": "ज्वरातिसाररोगश्च कलहो राजविग्रहः ।\nप्रयाणं शत्रुवृद्धिश्च न्रिपचौराग्निपीडनम्",
+      "iast": "jvarātisārarogaśca kalaho rājavigrahaḥ |\nprayāṇaṃ śatruvṛddhiśca nripacaurāgnipīḍanam"
+    },
+    {
+      "id": "v66",
+      "number": "66",
+      "kind": "shloka",
+      "devanagari": "दायेशात्केन्द्रकोणे वा दश्चिक्ये लाभगेऽपि वा ।\nविदेशे राजसम्मानं कल्याणं च शुभावहम्",
+      "iast": "dāyeśātkendrakoṇe vā daścikye lābhage'pi vā |\nvideśe rājasammānaṃ kalyāṇaṃ ca śubhāvaham"
+    },
+    {
+      "id": "v67",
+      "number": "67",
+      "kind": "shloka",
+      "devanagari": "द्वितीयद्यूननाथे तु महारोगो भविष्यति ।\nसूर्यप्रणामं शान्तिं च कुर्यादारोग्यसम्भवाम्",
+      "iast": "dvitīyadyūnanāthe tu mahārogo bhaviṣyati |\nsūryapraṇāmaṃ śāntiṃ ca kuryādārogyasambhavām"
+    },
+    {
+      "id": "v68",
+      "number": "68",
+      "kind": "shloka",
+      "devanagari": "राहोरन्तर्गते चन्द्रे स्वक्षेत्रे स्वोच्चगेऽपि वा ।\nकेन्द्रत्रिकोणलाभे वा मित्रर्क्षे शुभसंयुते",
+      "iast": "rāhorantargate candre svakṣetre svoccage'pi vā |\nkendratrikoṇalābhe vā mitrarkṣe śubhasaṃyute"
+    },
+    {
+      "id": "v69",
+      "number": "69",
+      "kind": "shloka",
+      "devanagari": "राजत्वं राजपूज्यत्वं धनार्थं धनलाभकृत् ।\nआरोग्यं भूषण्ं चैव मित्रस्त्रीपुत्रसम्पदः",
+      "iast": "rājatvaṃ rājapūjyatvaṃ dhanārthaṃ dhanalābhakṛt |\nārogyaṃ bhūṣaṇṃ caiva mitrastrīputrasampadaḥ"
+    },
+    {
+      "id": "v70",
+      "number": "70",
+      "kind": "shloka",
+      "devanagari": "पूर्णे चन्द्रे फलं पूर्णं राजप्रीत्या शुभावहम् ।\nअश्ववाहनलाभः स्यद्गृहक्षेत्रादिवृद्धिकृत्",
+      "iast": "pūrṇe candre phalaṃ pūrṇaṃ rājaprītyā śubhāvaham |\naśvavāhanalābhaḥ syadgṛhakṣetrādivṛddhikṛt"
+    },
+    {
+      "id": "v71",
+      "number": "71",
+      "kind": "shloka",
+      "devanagari": "दायेशात्सुखभाग्यस्थे केन्द्रे वा लाभगेऽपि वा ।\nलक्ष्मीकटाक्षचिह्नानि गृहे कल्याणसम्भवः",
+      "iast": "dāyeśātsukhabhāgyasthe kendre vā lābhage'pi vā |\nlakṣmīkaṭākṣacihnāni gṛhe kalyāṇasambhavaḥ"
+    },
+    {
+      "id": "v72",
+      "number": "72",
+      "kind": "shloka",
+      "devanagari": "सर्वकार्यसिद्धिः स्याद्धनधान्यसुखावहा ।\nसत्कीर्तिलाभसम्मानं देव्याराधनमाचरेत्",
+      "iast": "sarvakāryasiddhiḥ syāddhanadhānyasukhāvahā |\nsatkīrtilābhasammānaṃ devyārādhanamācaret"
+    },
+    {
+      "id": "v73",
+      "number": "73",
+      "kind": "shloka",
+      "devanagari": "दायेशात्षष्ठरन्ध्रस्थे व्यये वा बलवर्जिते ।\nपिशाचक्षुद्रव्याघ्राद्य्सिर्गृहक्षेत्रार्थनाशनम्",
+      "iast": "dāyeśātṣaṣṭharandhrasthe vyaye vā balavarjite |\npiśācakṣudravyāghrādysirgṛhakṣetrārthanāśanam"
+    },
+    {
+      "id": "v74",
+      "number": "74",
+      "kind": "shloka",
+      "devanagari": "मार्गे चौरभयं चैव व्रणाधिक्य महोदयम् ।\nद्वितीयद्यूननाथे तु अपमृत्युस्तदा भवेत्",
+      "iast": "mārge caurabhayaṃ caiva vraṇādhikya mahodayam |\ndvitīyadyūnanāthe tu apamṛtyustadā bhavet"
+    },
+    {
+      "id": "v75",
+      "number": "75",
+      "kind": "shloka",
+      "devanagari": "श्वेतां गां महिषीं दद्याद् विप्रायारोग्यसिद्धये ।\nततः सौख्यमवाप्नोति चन्द्रग्रहप्रसादतः",
+      "iast": "śvetāṃ gāṃ mahiṣīṃ dadyād viprāyārogyasiddhaye |\ntataḥ saukhyamavāpnoti candragrahaprasādataḥ"
+    },
+    {
+      "id": "v76",
+      "number": "76",
+      "kind": "shloka",
+      "devanagari": "राहोरन्तर्गते भौमे लग्नाल्लाभत्रिकोणगे ।\nकेन्द्रे वा शुभसंयुक्ते स्वोच्चे स्वक्षेत्रगेऽपि वा",
+      "iast": "rāhorantargate bhaume lagnāllābhatrikoṇage |\nkendre vā śubhasaṃyukte svocce svakṣetrage'pi vā"
+    },
+    {
+      "id": "v77",
+      "number": "77",
+      "kind": "shloka",
+      "devanagari": "नष्टराज्यधन्प्राप्तिर्गृहक्षेत्राभिवृद्धिकृत् ।\nइष्टदेवप्रसादेन सन्तानसुखभाग्भवेत्",
+      "iast": "naṣṭarājyadhanprāptirgṛhakṣetrābhivṛddhikṛt |\niṣṭadevaprasādena santānasukhabhāgbhavet"
+    },
+    {
+      "id": "v78",
+      "number": "78",
+      "kind": "shloka",
+      "devanagari": "क्षिप्रभोज्यान्महत्सौख्यं भूषणश्वाम्बरादिकृत् ।\nदायेशात्केन्द्रकोणे वा दुश्चिक्ये लाभगेऽपि वा",
+      "iast": "kṣiprabhojyānmahatsaukhyaṃ bhūṣaṇaśvāmbarādikṛt |\ndāyeśātkendrakoṇe vā duścikye lābhage'pi vā"
+    },
+    {
+      "id": "v79",
+      "number": "79",
+      "kind": "shloka",
+      "devanagari": "रक्तवस्त्रादिलाभः स्यात्प्रयाणं राजदर्शनम् ।\nपुत्रवर्गेषु कल्याणं स्वप्रभोश्च महत्सुखम्",
+      "iast": "raktavastrādilābhaḥ syātprayāṇaṃ rājadarśanam |\nputravargeṣu kalyāṇaṃ svaprabhośca mahatsukham"
+    },
+    {
+      "id": "v80",
+      "number": "80",
+      "kind": "shloka",
+      "devanagari": "सेनपत्यं महोत्साहो भ्रातृवर्गधनागमः ।\nदायेशाद्रन्ध्ररिःफे वा षष्ठे पापसमन्विते",
+      "iast": "senapatyaṃ mahotsāho bhrātṛvargadhanāgamaḥ |\ndāyeśādrandhrariḥphe vā ṣaṣṭhe pāpasamanvite"
+    },
+    {
+      "id": "v81",
+      "number": "81",
+      "kind": "shloka",
+      "devanagari": "पुत्रदारादिहानिश्च सोदराणां च पीडनम् ।\nस्थानभ्रंशो बन्धुवर्गदारपुत्रविरोधनम्",
+      "iast": "putradārādihāniśca sodarāṇāṃ ca pīḍanam |\nsthānabhraṃśo bandhuvargadāraputravirodhanam"
+    },
+    {
+      "id": "v82",
+      "number": "82",
+      "kind": "shloka",
+      "devanagari": "चौराहिव्रणभीतिश्च स्वदेहस्य च पीडनम् ।\nआदौ क्लेशकरं चैव मध्यान्ते सौखमाप्नुयात्",
+      "iast": "caurāhivraṇabhītiśca svadehasya ca pīḍanam |\nādau kleśakaraṃ caiva madhyānte saukhamāpnuyāt"
+    },
+    {
+      "id": "v83",
+      "number": "83",
+      "kind": "shloka",
+      "devanagari": "द्वितीयद्यूननाथे तु देहालस्यं महद्भयम् ।\nअनड्वाहं च गां दद्यादारोग्यसुखलब्धये",
+      "iast": "dvitīyadyūnanāthe tu dehālasyaṃ mahadbhayam |\nanaḍvāhaṃ ca gāṃ dadyādārogyasukhalabdhaye"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "82",
+  "title": {
+    "ru": "Родинки и другие знаки",
+    "en": "Moles and other marks"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85892",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथाऽहं देहजातानां लांछनानां फलं ब्रुवे ।\nआवर्तानां तिलानां च मशकानां विशेषतः",
+      "iast": "athā'haṃ dehajātānāṃ lāṃchanānāṃ phalaṃ bruve |\nāvartānāṃ tilānāṃ ca maśakānāṃ viśeṣataḥ"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "अङ्गनानां च वामांगे दक्षिणाङ्गे नृणां शुभम् ।\nरक्ताभं तिलकाभं वा लोम्नां चक्रमथापि वा",
+      "iast": "aṅganānāṃ ca vāmāṃge dakṣiṇāṅge nṛṇāṃ śubham |\nraktābhaṃ tilakābhaṃ vā lomnāṃ cakramathāpi vā"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "तिलादिलांछनं स्त्रीणां हृदि सौभाग्यसूचकम् ।\nयस्या दक्षिणवक्षोजे रक्ते तिलकलांछने",
+      "iast": "tilādilāṃchanaṃ strīṇāṃ hṛdi saubhāgyasūcakam |\nyasyā dakṣiṇavakṣoje rakte tilakalāṃchane"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "सा सन्ततिततिं सूते सुखसौभाग्यसंयुताम् ।\nरक्ताभं तिलकं यस्याः स्त्रिया वामे स्तने भवेत्",
+      "iast": "sā santatitatiṃ sūte sukhasaubhāgyasaṃyutām |\nraktābhaṃ tilakaṃ yasyāḥ striyā vāme stane bhavet"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "एक एव सुतस्तस्या भवतीत विदो विदुः ।\nपुत्रीपुत्रयुता ज्ञेया तिलके दक्षिणे स्तने",
+      "iast": "eka eva sutastasyā bhavatīta vido viduḥ |\nputrīputrayutā jñeyā tilake dakṣiṇe stane"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "भ्रुवोर्मध्ये ललाटे वा लांछनं राजसूचकम् ।\nकपोले मशको रक्तो नित्यं मिष्ठान्नदायकं",
+      "iast": "bhruvormadhye lalāṭe vā lāṃchanaṃ rājasūcakam |\nkapole maśako rakto nityaṃ miṣṭhānnadāyakaṃ"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "भगस्य दक्षिणे भागे लांछनं यदि योषितः ।\nसा हि पृथ्वीपतेः पत्नी सूते वा भूपतिं सुतम्",
+      "iast": "bhagasya dakṣiṇe bhāge lāṃchanaṃ yadi yoṣitaḥ |\nsā hi pṛthvīpateḥ patnī sūte vā bhūpatiṃ sutam"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "नासाग्रे लाञ्छने रक्तं राजपत्न्याः प्रजायते ।\nकृष्णवर्णं तु यस्याः सा पुंश्चलि विधवाऽथ वा",
+      "iast": "nāsāgre lāñchane raktaṃ rājapatnyāḥ prajāyate |\nkṛṣṇavarṇaṃ tu yasyāḥ sā puṃścali vidhavā'tha vā"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "नाभेरधो नृणां स्त्रीणां लाञ्छनं च शुभप्रदम् ।\nकर्णे गण्डे करे वाऽपि कण्ठे वाऽप्यथ लाञ्छनं",
+      "iast": "nābheradho nṛṇāṃ strīṇāṃ lāñchanaṃ ca śubhapradam |\nkarṇe gaṇḍe kare vā'pi kaṇṭhe vā'pyatha lāñchanaṃ"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "प्राग्गर्भे पुत्रदं ज्ञेयं सुखसौभाग्यदं तथा ।\nतिलादि लाञ्छनं विप्र गुल्फगेशे च दुःखदम्",
+      "iast": "prāggarbhe putradaṃ jñeyaṃ sukhasaubhāgyadaṃ tathā |\ntilādi lāñchanaṃ vipra gulphageśe ca duḥkhadam"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "त्रिशूलाकृति चिह्न च ललाटे यदि जायते ।\nनारी राजप्रिया ज्ञेया भूपतिश्च नरो भवेत्",
+      "iast": "triśūlākṛti cihna ca lalāṭe yadi jāyate |\nnārī rājapriyā jñeyā bhūpatiśca naro bhavet"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "लोम्नां प्रदक्षिणावर्तो हृदि नाभौ करे श्रुतौ ।\nदक्षपृष्ठे शुभो वस्तौ वामावर्तोऽशुभप्रदः",
+      "iast": "lomnāṃ pradakṣiṇāvarto hṛdi nābhau kare śrutau |\ndakṣapṛṣṭhe śubho vastau vāmāvarto'śubhapradaḥ"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "कट्यां गुह्येऽथवाऽवर्तो स्त्रीणां दौर्भाग्यसूचकः ।\nउदरे हन्ति भर्तारं मध्यपृष्ठे च पुंश्चली",
+      "iast": "kaṭyāṃ guhye'thavā'varto strīṇāṃ daurbhāgyasūcakaḥ |\nudare hanti bhartāraṃ madhyapṛṣṭhe ca puṃścalī"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "कण्ठे ललाटे सीमन्ते मध्यभागे च मूर्धनि ।\nआवर्तो न शुभः स्त्रीणां पुसां वाऽपि द्विजोत्तम",
+      "iast": "kaṇṭhe lalāṭe sīmante madhyabhāge ca mūrdhani |\nāvarto na śubhaḥ strīṇāṃ pusāṃ vā'pi dvijottama"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "सुलक्षणा सुचरिता अपि मन्दायुषं पतिम् ।\nदीर्घायुषं प्रकुर्वन्ति प्रमदाश्च मुदास्पदम्",
+      "iast": "sulakṣaṇā sucaritā api mandāyuṣaṃ patim |\ndīrghāyuṣaṃ prakurvanti pramadāśca mudāspadam"
+    }
+  ]
+}

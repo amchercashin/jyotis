@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "13",
+  "title": {
+    "ru": "Второй дом",
+    "en": "Second house"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74389",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "धनभावफलं वच्मि स्रृणु त्वं द्विजसत्तम।\nधनेशो धनभावस्थः केन्द्रकोणगतोऽपि वा",
+      "iast": "dhanabhāvaphalaṃ vacmi srṛṇu tvaṃ dvijasattama|\ndhaneśo dhanabhāvasthaḥ kendrakoṇagato'pi vā"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "धनवृद्धिकरो ज्ञेयस्त्रिकस्थो धनहानिकृत्।\nधनदश्च धने सौम्यः पापो धनविनाशकृत्",
+      "iast": "dhanavṛddhikaro jñeyastrikastho dhanahānikṛt|\ndhanadaśca dhane saumyaḥ pāpo dhanavināśakṛt"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "धनाधिपो गुरुर्यस्य धनभावगतो भवेत्।\nभौमेन सहितो वाऽपि धनवान् स नरो भवेत्",
+      "iast": "dhanādhipo gururyasya dhanabhāvagato bhavet|\nbhaumena sahito vā'pi dhanavān sa naro bhavet"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "धनेशे लाभभावस्थे लाभेशे वा धनं गते।\nतावुभौ केन्द्रकोणस्थौ धनवान् स नरो भवेत्",
+      "iast": "dhaneśe lābhabhāvasthe lābheśe vā dhanaṃ gate|\ntāvubhau kendrakoṇasthau dhanavān sa naro bhavet"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "धनेशे केन्द्रराशिस्थे लाभेशे तत्त्रिकोणगे।\nगुरुशुक्रयुते दृष्टे धनलाभमुदीरयेत्",
+      "iast": "dhaneśe kendrarāśisthe lābheśe tattrikoṇage|\nguruśukrayute dṛṣṭe dhanalābhamudīrayet"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "धनेशो रिपुभावस्थो लाभेशस्तद्गतो यदि।\nधनायौ पापयुक्तौ वा दृष्टौ निर्धन एव सः",
+      "iast": "dhaneśo ripubhāvastho lābheśastadgato yadi|\ndhanāyau pāpayuktau vā dṛṣṭau nirdhana eva saḥ"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "धनलाभाधिपावस्तौ पापग्रहसमन्वितौ।\nजन्मप्रभृतिदारिद्रं भिक्षान्नं लभते नरः",
+      "iast": "dhanalābhādhipāvastau pāpagrahasamanvitau|\njanmaprabhṛtidāridraṃ bhikṣānnaṃ labhate naraḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "षष्ठेऽष्टमे व्यये वाऽपि धनलाभाधिपौ यदि।\nलाभे कुजोधने राहू राजदण्डाद् धनक्षयः",
+      "iast": "ṣaṣṭhe'ṣṭame vyaye vā'pi dhanalābhādhipau yadi|\nlābhe kujodhane rāhū rājadaṇḍād dhanakṣayaḥ"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "लाभे जीवे धने शुक्रे धनेशे शुभसंयुते।\nव्यये च शुभसंयुक्ते धर्मकार्ये धनव्ययः",
+      "iast": "lābhe jīve dhane śukre dhaneśe śubhasaṃyute|\nvyaye ca śubhasaṃyukte dharmakārye dhanavyayaḥ"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "स्वभोच्चस्थे धनाधीशे जातको जनपोषकः।\nपरोपकारी ख्यातश्च विज्ञेयो द्विजसत्तम",
+      "iast": "svabhoccasthe dhanādhīśe jātako janapoṣakaḥ|\nparopakārī khyātaśca vijñeyo dvijasattama"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "स्थिते पारावतांशादौ धनेशे शुभसंयुते।\nतद्गृहे सर्वसम्पत्तिर्विनाऽयासेन जायते",
+      "iast": "sthite pārāvatāṃśādau dhaneśe śubhasaṃyute|\ntadgṛhe sarvasampattirvinā'yāsena jāyate"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "नेत्रेशे बलसंयुक्ते शोभनाक्षो भवेन्नरः।\nषष्ठाष्टमव्ययस्थे च नेत्रवैकल्यवान् भवेत्",
+      "iast": "netreśe balasaṃyukte śobhanākṣo bhavennaraḥ|\nṣaṣṭhāṣṭamavyayasthe ca netravaikalyavān bhavet"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "धनेशे पापसंयुक्ते धने पापसमन्विते।\nपिशुनोऽसत्यवादी च वातव्याधिसमन्वितः",
+      "iast": "dhaneśe pāpasaṃyukte dhane pāpasamanvite|\npiśuno'satyavādī ca vātavyādhisamanvitaḥ"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "40",
+  "title": {
+    "ru": "Раджа-самбандха",
+    "en": "Raja sambandha"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74917",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "राज्यनाथे जनुर्लग्नादमात्येशयुतेक्षिते।\nअमात्यकारकेणापि प्रधानत्वं नृपालये",
+      "iast": "rājyanāthe janurlagnādamātyeśayutekṣite|\namātyakārakeṇāpi pradhānatvaṃ nṛpālaye"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "लाभेशवीक्षिते लाभे पापदृग्योगवर्जिते।\nराज्यभावे तदा विप्र प्रधानत्वं नृपालये",
+      "iast": "lābheśavīkṣite lābhe pāpadṛgyogavarjite|\nrājyabhāve tadā vipra pradhānatvaṃ nṛpālaye"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "अमात्यकारकेणापि कारकेन्द्रेण संयुते।\nतीव्रबुद्धियुतो बालो राजमन्त्री भवेद् ध्रुवम्",
+      "iast": "amātyakārakeṇāpi kārakendreṇa saṃyute|\ntīvrabuddhiyuto bālo rājamantrī bhaved dhruvam"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "अमात्यकारके विप्र सबले शुभसंयुते।\nस्वक्षेत्रेस्वोच्चगे वापि राजमन्त्री भवेद् ध्रुवम्",
+      "iast": "amātyakārake vipra sabale śubhasaṃyute|\nsvakṣetresvoccage vāpi rājamantrī bhaved dhruvam"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "अमात्यकारके लग्ने पञ्चमे नवमेऽपि वा।\nराजमन्त्री भवेद् बालो विख्यातो नाऽत्रसंशयः",
+      "iast": "amātyakārake lagne pañcame navame'pi vā|\nrājamantrī bhaved bālo vikhyāto nā'trasaṃśayaḥ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "आत्मकारकतः केन्द्रे कोणे वाऽमात्यकारके।\nतदा राजकृपायुक्तो जातो राजाश्रितः सुखी",
+      "iast": "ātmakārakataḥ kendre koṇe vā'mātyakārake|\ntadā rājakṛpāyukto jāto rājāśritaḥ sukhī"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "कारकाच्च तथारूढात् लग्नाच्च द्विजसत्तम।\nतृतीये षष्ठभे पापैः सेनाधीशः प्रजायते",
+      "iast": "kārakācca tathārūḍhāt lagnācca dvijasattama|\ntṛtīye ṣaṣṭhabhe pāpaiḥ senādhīśaḥ prajāyate"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "कारके केन्द्रे कोणेषु स्वतुङ्गे वा स्वभे स्थिते।\nभाग्यपेन युते दृष्टे राजमन्त्री भवेद् ध्रुवम्",
+      "iast": "kārake kendre koṇeṣu svatuṅge vā svabhe sthite|\nbhāgyapena yute dṛṣṭe rājamantrī bhaved dhruvam"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "कारके जन्मराशीशे लग्नगे शुभसंयुते।\nमन्त्रित्वे मुख्ययोगोऽयं वार्धकेनाऽत्र संशयः",
+      "iast": "kārake janmarāśīśe lagnage śubhasaṃyute|\nmantritve mukhyayogo'yaṃ vārdhakenā'tra saṃśayaḥ"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "कारके शुभसंयुक्ते पञ्चमे सप्तमेऽपि वा।\nदशमे नवमे वाऽपि धनं राजाश्रयाद् भवेत्",
+      "iast": "kārake śubhasaṃyukte pañcame saptame'pi vā|\ndaśame navame vā'pi dhanaṃ rājāśrayād bhavet"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "भाग्यभावपदे लग्ने कारके नवमेऽपि वा।\nराजसम्बन्धयोगोऽयं निर्विशंकं द्विजोत्तम",
+      "iast": "bhāgyabhāvapade lagne kārake navame'pi vā|\nrājasambandhayogo'yaṃ nirviśaṃkaṃ dvijottama"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "लाभेशे लाभभावस्थे पापदृष्टिविवर्जिते।\nकारके शुभसंयुक्ते लाभस्तस्य नृपालयात्",
+      "iast": "lābheśe lābhabhāvasthe pāpadṛṣṭivivarjite|\nkārake śubhasaṃyukte lābhastasya nṛpālayāt"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "लग्नेशे राज्यभावस्थे राज्येशे लग्नसंस्थिते।\nप्रबलो राजसम्बन्धयोगोऽयं परिकीर्तितः",
+      "iast": "lagneśe rājyabhāvasthe rājyeśe lagnasaṃsthite|\nprabalo rājasambandhayogo'yaṃ parikīrtitaḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "कारकात् तुर्यंभावस्थौ सितेन्दू द्विजसत्तम।\nयस्य जन्मनि जातोऽयं राजचिह्नेन संयुतः",
+      "iast": "kārakāt turyaṃbhāvasthau sitendū dvijasattama|\nyasya janmani jāto'yaṃ rājacihnena saṃyutaḥ"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "लग्नेशे कारके वाऽपि पञ्चमेशेन संयुते।\nकेन्द्रे कोणे स्थिते तस्मिन् राजमित्रं भवेन्नरः",
+      "iast": "lagneśe kārake vā'pi pañcameśena saṃyute|\nkendre koṇe sthite tasmin rājamitraṃ bhavennaraḥ"
+    }
+  ]
+}

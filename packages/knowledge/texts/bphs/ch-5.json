@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "5",
+  "title": {
+    "ru": "Особые лагны",
+    "en": "Special ascendants"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74381",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथाहं सम्प्रवक्ष्यामि तवाग्रे द्विजसत्तम।\nभावहोराघटीसंज्ञलग्नानीति पृथक् पृथक्",
+      "iast": "athāhaṃ sampravakṣyāmi tavāgre dvijasattama|\nbhāvahorāghaṭīsaṃjñalagnānīti pṛthak pṛthak"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "सूर्योदयं समारभ्य घटिकानां तु पंचकम्।\nप्रयाति जन्मपर्यन्तं भावलग्नं तदेव हि",
+      "iast": "sūryodayaṃ samārabhya ghaṭikānāṃ tu paṃcakam|\nprayāti janmaparyantaṃ bhāvalagnaṃ tadeva hi"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "इष्टं घट्यादिकं भक्त्वा पंचभिर्भादिजं फलम्।\nयोज्यमौदयिके सूर्ये भावलग्नं स्फुटं च तत्",
+      "iast": "iṣṭaṃ ghaṭyādikaṃ bhaktvā paṃcabhirbhādijaṃ phalam|\nyojyamaudayike sūrye bhāvalagnaṃ sphuṭaṃ ca tat"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "तथा सार्धद्विघटिकामितादर्कोदयाद् द्विज।\nप्रयाति लग्नं तन्नाम होरालग्नं प्रचक्षते",
+      "iast": "tathā sārdhadvighaṭikāmitādarkodayād dvija|\nprayāti lagnaṃ tannāma horālagnaṃ pracakṣate"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "इष्टघट्यादिकं द्विघ्नं पञ्चाप्तं भादिकं च यत्।\nयोज्यमौदयिके भानौ होरालग्नं स्फुटं हि तत्",
+      "iast": "iṣṭaghaṭyādikaṃ dvighnaṃ pañcāptaṃ bhādikaṃ ca yat|\nyojyamaudayike bhānau horālagnaṃ sphuṭaṃ hi tat"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "कथयामि घटीलग्नं सृनु त्वं द्विजसत्तम।\nसूर्योदयत् समारभ्य जन्मकालावधि क्रमात्",
+      "iast": "kathayāmi ghaṭīlagnaṃ sṛnu tvaṃ dvijasattama|\nsūryodayat samārabhya janmakālāvadhi kramāt"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "एकैकघटिकामानात् लग्नं यद्याति भादिकम्।\nतदेव घटिकालग्नं कथितं नारदादिभिः",
+      "iast": "ekaikaghaṭikāmānāt lagnaṃ yadyāti bhādikam|\ntadeva ghaṭikālagnaṃ kathitaṃ nāradādibhiḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "राशयस्तु घटीतुल्याः पलार्धप्रमितांशकाः।\nयोज्यमौदयिके भनौ घटीलग्नं स्फुटं हि तत्",
+      "iast": "rāśayastu ghaṭītulyāḥ palārdhapramitāṃśakāḥ|\nyojyamaudayike bhanau ghaṭīlagnaṃ sphuṭaṃ hi tat"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "क्रमादेषां च लग्नानां भावकोष्ठं पृथक् लिखेत्।\nये ग्रहा यत्र भे तत्र ते स्थाप्या राशिलग्नवत्",
+      "iast": "kramādeṣāṃ ca lagnānāṃ bhāvakoṣṭhaṃ pṛthak likhet|\nye grahā yatra bhe tatra te sthāpyā rāśilagnavat"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "वर्णदाख्यदशां भानां कथयाम्यथ तेऽग्रतः।\nयस्य विज्ञानमात्रेण वदेदायुर्भवं फलम्",
+      "iast": "varṇadākhyadaśāṃ bhānāṃ kathayāmyatha te'grataḥ|\nyasya vijñānamātreṇa vadedāyurbhavaṃ phalam"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "ओजलग्नप्रसूतानां मेषादेर्गणयेत् क्रमात्।\nसमलग्नप्रसूतानाम् मीनादेरपसव्यतः",
+      "iast": "ojalagnaprasūtānāṃ meṣādergaṇayet kramāt|\nsamalagnaprasūtānām mīnāderapasavyataḥ"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "मेषमीनादितो जन्मलग्नान्तं गणयेत् सुधीः।\nतथैव होरालग्नान्तं गणयित्वा ततः परम्",
+      "iast": "meṣamīnādito janmalagnāntaṃ gaṇayet sudhīḥ|\ntathaiva horālagnāntaṃ gaṇayitvā tataḥ param"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "ओजत्वेन समत्वेन सयातीये उभे यदि।\nतर्हि संख्ये योजयीत वैजात्ये तु वियोजयेत्",
+      "iast": "ojatvena samatvena sayātīye ubhe yadi|\ntarhi saṃkhye yojayīta vaijātye tu viyojayet"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "मेषमीनादितः पश्चाद्यो राशिः स तु वर्णदः।\nएतत्प्रयोजनं वक्ष्ये सृणु त्वं द्विजपुंगवः।\nहोरालग्नभयोर्नेया सबलाद्वर्णदा दशा",
+      "iast": "meṣamīnāditaḥ paścādyo rāśiḥ sa tu varṇadaḥ|\netatprayojanaṃ vakṣye sṛṇu tvaṃ dvijapuṃgavaḥ|\nhorālagnabhayorneyā sabalādvarṇadā daśā"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "यत्संख्ये वर्णदो लग्नात् तत्तत्संख्याक्रमेण तु।\nक्रमयुत्क्रमभेदेन दशा स्यादोजयुग्मयो",
+      "iast": "yatsaṃkhye varṇado lagnāt tattatsaṃkhyākrameṇa tu|\nkramayutkramabhedena daśā syādojayugmayo"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "पापदृष्टिः पापयोगो वर्ण्दस्य त्रिकोणके।\nयदि स्यात् तर्हि तद्राशिपर्यन्तं तस्य जीवनं",
+      "iast": "pāpadṛṣṭiḥ pāpayogo varṇdasya trikoṇake|\nyadi syāt tarhi tadrāśiparyantaṃ tasya jīvanaṃ"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "रुद्रशूले यथैवायुर्मरणादि निरूप्यते।\nतथैव वर्णदस्यपि त्रिकोणे पापसंगमे",
+      "iast": "rudraśūle yathaivāyurmaraṇādi nirūpyate|\ntathaiva varṇadasyapi trikoṇe pāpasaṃgame"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "वर्णदादपि भो विप्र लग्नवच्चिन्तयेत् फलम्।\nवर्णदात् सप्तमाद् भावत् कलत्रायुर्विचिन्तयेत्",
+      "iast": "varṇadādapi bho vipra lagnavaccintayet phalam|\nvarṇadāt saptamād bhāvat kalatrāyurvicintayet"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "एकादशादग्रजस्य तृतीयात्तु यवीयसः।\nसुतस्य पंचमे विद्यान्मातुश्चतुर्थभावत्",
+      "iast": "ekādaśādagrajasya tṛtīyāttu yavīyasaḥ|\nsutasya paṃcame vidyānmātuścaturthabhāvat"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "पितुश्च नवमाद् भावादयुरेवं विचिन्तयेत्।\nशूलराशिदशायां वै प्रवलायामरिष्टकम्",
+      "iast": "pituśca navamād bhāvādayurevaṃ vicintayet|\nśūlarāśidaśāyāṃ vai pravalāyāmariṣṭakam"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "एवं तन्वादिभावानां कर्तव्या वर्णा दशा।\nपूर्ववच्च फलं ज्ञेयं देहिनां च शुभाशुभम्",
+      "iast": "evaṃ tanvādibhāvānāṃ kartavyā varṇā daśā|\npūrvavacca phalaṃ jñeyaṃ dehināṃ ca śubhāśubham"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "ग्रहनां वर्णदा नैव राशीनां वर्ण्दा दशा।\nकृत्वार्कधा राशिदशां क्रमादन्तर्दशां वदेत्",
+      "iast": "grahanāṃ varṇadā naiva rāśīnāṃ varṇdā daśā|\nkṛtvārkadhā rāśidaśāṃ kramādantardaśāṃ vadet"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "एवमन्तर्दशादिं च कृत्वा तेन फलं वदेत्।\nक्रमव्युत्क्रमभेदेन लिखेदन्तर्दशामपि",
+      "iast": "evamantardaśādiṃ ca kṛtvā tena phalaṃ vadet|\nkramavyutkramabhedena likhedantardaśāmapi"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "स्वस्वदेशोद्भवं लग्नं जन्मलग्नमिमिहोच्यते।\nभावहोरादिलग्नानां सर्वत्रैव समक्रिया",
+      "iast": "svasvadeśodbhavaṃ lagnaṃ janmalagnamimihocyate|\nbhāvahorādilagnānāṃ sarvatraiva samakriyā"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "31",
+  "title": {
+    "ru": "Аргала",
+    "en": "Argala"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74908",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "भगवान् याऽर्गला प्रोक्ता शुभदा भवताऽधुना।\nतामहं स्रोतुमिच्छामि सलक्षणफलं मुने",
+      "iast": "bhagavān yā'rgalā proktā śubhadā bhavatā'dhunā|\ntāmahaṃ srotumicchāmi salakṣaṇaphalaṃ mune"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "मैत्रेय सार्गला नाम यया भावफलं दृढम्।\nस्थिरं खेटफलं च स्यात् साऽधुना कथ्यते मया",
+      "iast": "maitreya sārgalā nāma yayā bhāvaphalaṃ dṛḍham|\nsthiraṃ kheṭaphalaṃ ca syāt sā'dhunā kathyate mayā"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "चतुर्थे च धने लाभे ग्रहे ज्ञेया तदर्गला।\nतद्बाधकाः क्रमात् खेटा व्योमरिष्फतृतीयगाः",
+      "iast": "caturthe ca dhane lābhe grahe jñeyā tadargalā|\ntadbādhakāḥ kramāt kheṭā vyomariṣphatṛtīyagāḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "निर्बला न्यूनसंख्या वा बाधका नैव सम्मताः।\nतृतीये व्याधिकाः पापा यत्र मैत्रेय बाधकाः",
+      "iast": "nirbalā nyūnasaṃkhyā vā bādhakā naiva sammatāḥ|\ntṛtīye vyādhikāḥ pāpā yatra maitreya bādhakāḥ"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "तत्रापि चार्गला ज्ञेया विपरीता द्विजोत्तम।\nतथापि खेटभावानां फलमर्गलितं विदुः",
+      "iast": "tatrāpi cārgalā jñeyā viparītā dvijottama|\ntathāpi kheṭabhāvānāṃ phalamargalitaṃ viduḥ"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "पञ्चमं चार्गलास्थानं नवमं तद्विरोधकृत्।\nतमोग्रहभवा सा च व्यत्ययाज् ज्ञायते द्विज",
+      "iast": "pañcamaṃ cārgalāsthānaṃ navamaṃ tadvirodhakṛt|\ntamograhabhavā sā ca vyatyayāj jñāyate dvija"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "एकग्रहा कनिष्ठा सा द्विग्रहा मध्यमा स्मृता।\nअर्गला द्व्यधिकोत्पन्ना मुनिभिः कथितोत्तमा",
+      "iast": "ekagrahā kaniṣṭhā sā dvigrahā madhyamā smṛtā|\nargalā dvyadhikotpannā munibhiḥ kathitottamā"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "राशितो ग्रहतश्चापि विज्ञेया द्विविधाऽर्गला।\nनिर्बाधका सुफलदा विफला च सबाधका",
+      "iast": "rāśito grahataścāpi vijñeyā dvividhā'rgalā|\nnirbādhakā suphaladā viphalā ca sabādhakā"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "यत्र राशौ स्थितः खेटस्तस्य पाकान्तरं यदा।\nतस्मिन् काले फलं ज्ञेयं निर्विशंकं द्विजोत्तम",
+      "iast": "yatra rāśau sthitaḥ kheṭastasya pākāntaraṃ yadā|\ntasmin kāle phalaṃ jñeyaṃ nirviśaṃkaṃ dvijottama"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "अर्गलां प्रतिबन्धञ्च कथमांघ्रिचतुर्थयोः।\nद्वित्र्यङ्घ्रयोश्च मिथो विप्र चिन्तयेदिति मे मतम्",
+      "iast": "argalāṃ pratibandhañca kathamāṃghricaturthayoḥ|\ndvitryaṅghrayośca mitho vipra cintayediti me matam"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "पदे लग्ने मदे वापि निराभासार्गला यदा।\nतदा जातोऽतिविख्यातो बहुभाग्ययुतो भवेत्",
+      "iast": "pade lagne made vāpi nirābhāsārgalā yadā|\ntadā jāto'tivikhyāto bahubhāgyayuto bhavet"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "यस्य पापः शुभो वापि ग्रहस्तिष्ठेत् शुभार्गले।\nतेन द्रष्ट्रेक्षितं लग्नं प्राबल्यायोपकल्प्यते",
+      "iast": "yasya pāpaḥ śubho vāpi grahastiṣṭhet śubhārgale|\ntena draṣṭrekṣitaṃ lagnaṃ prābalyāyopakalpyate"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "सार्गले च धने विप्र धनधान्यसमन्वितः।\nतृतीये सोदरादीनां सुखमुक्तं मनीषिभिः",
+      "iast": "sārgale ca dhane vipra dhanadhānyasamanvitaḥ|\ntṛtīye sodarādīnāṃ sukhamuktaṃ manīṣibhiḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "चतुर्थे सार्गले गेहपशुबन्धुकुलैर्युतः।\nपञ्चमे पुत्रपौत्रादिसंयुतो बुद्धिमान्नरः",
+      "iast": "caturthe sārgale gehapaśubandhukulairyutaḥ|\npañcame putrapautrādisaṃyuto buddhimānnaraḥ"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "षष्ठे रिपुभयं कामे धनदारसुखं बहु।\nअष्टमे जायते कष्टं धर्मे भाग्योदयो भवेत्",
+      "iast": "ṣaṣṭhe ripubhayaṃ kāme dhanadārasukhaṃ bahu|\naṣṭame jāyate kaṣṭaṃ dharme bhāgyodayo bhavet"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "दशमे राजसम्मानं लाभे लाभसमन्वितः।\nसार्गले च व्यये विप्र व्ययाधिक्यं प्रजायते",
+      "iast": "daśame rājasammānaṃ lābhe lābhasamanvitaḥ|\nsārgale ca vyaye vipra vyayādhikyaṃ prajāyate"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "शुभग्रहार्गलायां तु सौख्यं बहुविधं भवेत्।\nमध्यं पापार्गलायां च मिश्रायामपि चोत्तमम्",
+      "iast": "śubhagrahārgalāyāṃ tu saukhyaṃ bahuvidhaṃ bhavet|\nmadhyaṃ pāpārgalāyāṃ ca miśrāyāmapi cottamam"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "लग्नपञ्चमभाग्येषु सार्गलेषु द्विजोत्तम।\nजातश्च जायते राजा भाग्यवान् नात्र संशयः",
+      "iast": "lagnapañcamabhāgyeṣu sārgaleṣu dvijottama|\njātaśca jāyate rājā bhāgyavān nātra saṃśayaḥ"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "68",
+  "title": {
+    "ru": "Экадхипатья-шодхана",
+    "en": "Ekadhipatya reduction"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85863",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "पूर्वं थ्रिकोणं संशोढ्य राशीनां स्ठापयेथ् फलम् ।\nप्त्ऱ्ठक् प्त्ऱ्ठक् थथः कुर्याधेकाढिपथिशोढनम्",
+      "iast": "pūrvaṃ thrikoṇaṃ saṃśoḍhya rāśīnāṃ sṭhāpayeth phalam |\nptṟṭhak ptṟṭhak thathaḥ kuryādhekāḍhipathiśoḍhanam"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "क्षेथ्रध्वये फलनि स्युस्थधा संशोढयेध् यठा ।\nक्षीणेन सह चान्यस्मिन् शुढयेध् ग्रहवर्जिथे",
+      "iast": "kṣethradhvaye phalani syusthadhā saṃśoḍhayedh yaṭhā |\nkṣīṇena saha cānyasmin śuḍhayedh grahavarjithe"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "उभयोर्ग्रहसंयोगे न संशोढ्यः कधाचन् ।\nग्रहयुक्थे फलैर्हीने ग्रहाभावे फलाढिके",
+      "iast": "ubhayorgrahasaṃyoge na saṃśoḍhyaḥ kadhācan |\ngrahayukthe phalairhīne grahābhāve phalāḍhike"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "ऊनेन सममन्यस्मिन् शोढयेध् ग्रहवर्जिथे ।\nफलाढिके ग्रहैर्युक्थे चान्यस्मिन् सर्वमुथ्स्त्ऱ्जेथ्",
+      "iast": "ūnena samamanyasmin śoḍhayedh grahavarjithe |\nphalāḍhike grahairyukthe cānyasmin sarvamuthstṟjeth"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "उभयथ्र ग्रहभावे समथ्वे सकलं थ्यजेथ् ।\nसग्रहाग्रहयोस्थुल्ये सर्वं संशोढ्यमग्रहे",
+      "iast": "ubhayathra grahabhāve samathve sakalaṃ thyajeth |\nsagrahāgrahayosthulye sarvaṃ saṃśoḍhyamagrahe"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "कुलीरसिंहयो राश्योः प्त्ऱ्ठक् क्षेथ्रं प्त्ऱ्ठक् फलम् ।\nसंशोढ्यैकाढिपथ्यं हि थथः पिण्दं प्रसाढयेथ्",
+      "iast": "kulīrasiṃhayo rāśyoḥ ptṟṭhak kṣethraṃ ptṟṭhak phalam |\nsaṃśoḍhyaikāḍhipathyaṃ hi thathaḥ piṇdaṃ prasāḍhayeth"
+    }
+  ]
+}

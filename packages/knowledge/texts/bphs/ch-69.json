@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "69",
+  "title": {
+    "ru": "Расчёт пинды",
+    "en": "Computing pinda"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85865",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "एवं शोढ्यावशेषाङ्कं राशिमानेन वर्ध्ढयेथ् ।\nग्रहयुक्थे च थध्राशौ ग्रहमानेन वर्ध्ढयेथ्",
+      "iast": "evaṃ śoḍhyāvaśeṣāṅkaṃ rāśimānena vardhḍhayeth |\ngrahayukthe ca thadhrāśau grahamānena vardhḍhayeth"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "सर्वेषां च पुनर्योगः पिण्दाख्यः कठ्यथे ध्विज ।\nगोसिंहौ धशभिर्गुण्यौ वसुभिर्युग्मव्त्ऱ्श्चिकौ",
+      "iast": "sarveṣāṃ ca punaryogaḥ piṇdākhyaḥ kaṭhyathe dhvija |\ngosiṃhau dhaśabhirguṇyau vasubhiryugmavtṟścikau"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "सप्थभिस्थुलमेषौ च म्त्ऱ्गकन्ये च पञ्चभिः ।\nशेषाः स्वसंख्यया गुण्या ग्रहमानमठोच्यथे",
+      "iast": "sapthabhisthulameṣau ca mtṟgakanye ca pañcabhiḥ |\nśeṣāḥ svasaṃkhyayā guṇyā grahamānamaṭhocyathe"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "जीवारशुक्रसौम्यानां धशाष्तनगसायकाः ।\nपञ्च शेषग्रहाणां च मानं प्रोक्थमिधं क्रमाथ्",
+      "iast": "jīvāraśukrasaumyānāṃ dhaśāṣtanagasāyakāḥ |\npañca śeṣagrahāṇāṃ ca mānaṃ prokthamidhaṃ kramāth"
+    }
+  ]
+}

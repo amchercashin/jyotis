@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "44",
+  "title": {
+    "ru": "Виды марак",
+    "en": "Types of marakas"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85823",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "बहुधाऽऽयुर्भवा योगाः कथिता भवताऽधुना ।\nनृणां मारकभेदाश्च कथ्यन्तां कृपया मुने",
+      "iast": "bahudhā''yurbhavā yogāḥ kathitā bhavatā'dhunā |\nnṛṇāṃ mārakabhedāśca kathyantāṃ kṛpayā mune"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "तृतीयमष्टमस्थानमायुःस्थानां द्वयं द्विज ।\nमारकं तद्व्ययस्थानं द्वितीयं सप्तमं तथा",
+      "iast": "tṛtīyamaṣṭamasthānamāyuḥsthānāṃ dvayaṃ dvija |\nmārakaṃ tadvyayasthānaṃ dvitīyaṃ saptamaṃ tathā"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "तत्रापि सप्तमस्थानाद् द्वितीयं बलवत्तरम् ।\nतयोरीशौ तत्र गताः पापिनस्तेन संयुताः",
+      "iast": "tatrāpi saptamasthānād dvitīyaṃ balavattaram |\ntayorīśau tatra gatāḥ pāpinastena saṃyutāḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "ये खेटाः पापिनस्ते च सर्वे मारकसंज्ञकाः ।\nतेषां दशाविपाकेषु सम्भवे निधनं नृणाम्",
+      "iast": "ye kheṭāḥ pāpinaste ca sarve mārakasaṃjñakāḥ |\nteṣāṃ daśāvipākeṣu sambhave nidhanaṃ nṛṇām"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "अल्पमध्यमपूर्णायुः प्रमाणमिह योगजम् ।\nविज्ञाय प्रथमं पुंसां मारकं परिचिन्तयेत्",
+      "iast": "alpamadhyamapūrṇāyuḥ pramāṇamiha yogajam |\nvijñāya prathamaṃ puṃsāṃ mārakaṃ paricintayet"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "अलाभे पुनरेतेषां सम्बन्धेन व्ययेशितुः ।\nक्वचिच्छुभानां च दशस्वष्टमेशदशासु च",
+      "iast": "alābhe punareteṣāṃ sambandhena vyayeśituḥ |\nkvacicchubhānāṃ ca daśasvaṣṭameśadaśāsu ca"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "केवलानां च पापानां दशासु निधनं क्वचित् ।\nअल्पनीयं बुधैर्नृणां मारकाणामदर्शने",
+      "iast": "kevalānāṃ ca pāpānāṃ daśāsu nidhanaṃ kvacit |\nalpanīyaṃ budhairnṛṇāṃ mārakāṇāmadarśane"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "सत्यपि स्वेन सम्बन्धे न हन्ति शुभभुक्तिषु ।\nहन्ति सत्यप्यसम्बन्धे मारकः पापभुक्तिषु",
+      "iast": "satyapi svena sambandhe na hanti śubhabhuktiṣu |\nhanti satyapyasambandhe mārakaḥ pāpabhuktiṣu"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "मारकग्रहसम्बन्धान्निहन्ता पापकृच्छनिः ।\nअतिक्रम्येतरान् सर्वान् भवत्यत्र न संशयः",
+      "iast": "mārakagrahasambandhānnihantā pāpakṛcchaniḥ |\natikramyetarān sarvān bhavatyatra na saṃśayaḥ"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "अथाऽन्यदपि वक्ष्यामि द्विज मारकलक्षणं ।\nत्रिविधाश्चायुषो योगाः स्वल्पायुर्मध्यमोत्तमाः",
+      "iast": "athā'nyadapi vakṣyāmi dvija mārakalakṣaṇaṃ |\ntrividhāścāyuṣo yogāḥ svalpāyurmadhyamottamāḥ"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "द्वाविंशात् पूर्वमल्पायुर्मध्यमायुस्ततः परम् ।\nचतुष्षष्ट्याः पुरस्तात् तु ततो दीर्घमुदाहृतम्",
+      "iast": "dvāviṃśāt pūrvamalpāyurmadhyamāyustataḥ param |\ncatuṣṣaṣṭyāḥ purastāt tu tato dīrghamudāhṛtam"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "उत्तमायुः शतादूर्ध्वं ज्ञातव्यं द्विजसत्तम ।\nजनैर्विंशतिवर्षान्त्यमायुर्ज्ञातं न शक्यते",
+      "iast": "uttamāyuḥ śatādūrdhvaṃ jñātavyaṃ dvijasattama |\njanairviṃśativarṣāntyamāyurjñātaṃ na śakyate"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "जपहोमचिकित्साद्यैर्बालरक्षां हि कारयेत् ।\nम्रियन्ते पितृदोषैश्च केचिन्मातृग्रहैरपि",
+      "iast": "japahomacikitsādyairbālarakṣāṃ hi kārayet |\nmriyante pitṛdoṣaiśca kecinmātṛgrahairapi"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "केचित् स्वारिष्ट्योगाच्च त्रिविधा बालमृत्यवः ।\nततः परं नृणामायुर्गणयेद् द्विजसत्तम",
+      "iast": "kecit svāriṣṭyogācca trividhā bālamṛtyavaḥ |\ntataḥ paraṃ nṛṇāmāyurgaṇayed dvijasattama"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "अथाऽन्यदपि वक्ष्यामि नृणां मारकलक्षणम् ।\nअल्पायुर्योगजातस्य विप्भे च मृतिर्भवेत्",
+      "iast": "athā'nyadapi vakṣyāmi nṛṇāṃ mārakalakṣaṇam |\nalpāyuryogajātasya vipbhe ca mṛtirbhavet"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "मध्यायुर्योगजस्यैवं प्रत्यरौ च मृतिर्भवेत् ।\nदीर्घायुर्योगजातस्य वधभे तु मृतिर्भवेत्",
+      "iast": "madhyāyuryogajasyaivaṃ pratyarau ca mṛtirbhavet |\ndīrghāyuryogajātasya vadhabhe tu mṛtirbhavet"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "द्वाविंशत्र्यंशपश्चैव तथा वैनाशिकाधिपः ।\nविपत्ताराप्रत्यरीशा वधभेशंस्तथैव च",
+      "iast": "dvāviṃśatryaṃśapaścaiva tathā vaināśikādhipaḥ |\nvipattārāpratyarīśā vadhabheśaṃstathaiva ca"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "आद्यान्तपौ च विज्ञेयौ चन्द्राक्रान्तगृहाद् द्विज ।\nमारकौ पापखेटौ तौ शुभौ चेद्रोगदौ स्मृतौ",
+      "iast": "ādyāntapau ca vijñeyau candrākrāntagṛhād dvija |\nmārakau pāpakheṭau tau śubhau cedrogadau smṛtau"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "षष्ठाधिपदशायां च नृणां निधनसम्भवः ।\nषष्ठाष्टरिष्फनाथानामपहारे मृतिर्भवेत्",
+      "iast": "ṣaṣṭhādhipadaśāyāṃ ca nṛṇāṃ nidhanasambhavaḥ |\nṣaṣṭhāṣṭariṣphanāthānāmapahāre mṛtirbhavet"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "मारका बहवः खेटा यदि वीर्यसमन्विताः ।\nतत्तद्दशान्तरे विप्र रोगकष्टादिसंभवः",
+      "iast": "mārakā bahavaḥ kheṭā yadi vīryasamanvitāḥ |\ntattaddaśāntare vipra rogakaṣṭādisaṃbhavaḥ"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "उक्ता ये मारकास्तेषु प्रबलो मुख्यमारकः ।\nतदवस्थानुसारेण मृतिं वा कष्टमादिशेत्",
+      "iast": "uktā ye mārakāsteṣu prabalo mukhyamārakaḥ |\ntadavasthānusāreṇa mṛtiṃ vā kaṣṭamādiśet"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "रहुश्चेदथवा केतुर्लग्ने कामेऽष्टमे व्यये ।\nमारकेशान्मदे वाऽपि मारकेशेन संयुतः",
+      "iast": "rahuścedathavā keturlagne kāme'ṣṭame vyaye |\nmārakeśānmade vā'pi mārakeśena saṃyutaḥ"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "मारकः स च विज्ञेयः स्वदशान्तर्दशास्वपि ।\nमकरे वृश्चिके जन्म राहुस्तस्य मृतिप्रदः",
+      "iast": "mārakaḥ sa ca vijñeyaḥ svadaśāntardaśāsvapi |\nmakare vṛścike janma rāhustasya mṛtipradaḥ"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "षष्ठाऽष्टरिष्फगो राहुस्तद्दये कष्टदो भवेत् ।\nशुभग्रहयुतो दृष्टो न तदा कष्टकृन्मतः",
+      "iast": "ṣaṣṭhā'ṣṭariṣphago rāhustaddaye kaṣṭado bhavet |\nśubhagrahayuto dṛṣṭo na tadā kaṣṭakṛnmataḥ"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "लग्नात् तृतीयभावे तु बलिना रविणा युते ।\nराजहेतुश्च मरणं तस्य ज्ञेयं द्विजोत्तम",
+      "iast": "lagnāt tṛtīyabhāve tu balinā raviṇā yute |\nrājahetuśca maraṇaṃ tasya jñeyaṃ dvijottama"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "त्रितीये चेन्दुना युक्ते दृष्टे वा यक्ष्मणा मृतिः ।\nकुजेन व्रणशस्त्राग्निदाहाद्यैर्मरणं भवेत्",
+      "iast": "tritīye cendunā yukte dṛṣṭe vā yakṣmaṇā mṛtiḥ |\nkujena vraṇaśastrāgnidāhādyairmaraṇaṃ bhavet"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "तृतीये शनिराहुभ्यां युक्ते दृष्टेऽपि वा द्विज ।\nविषार्तितो मृतिर्वाच्या जलाद्वा वह्निपीडनात्",
+      "iast": "tṛtīye śanirāhubhyāṃ yukte dṛṣṭe'pi vā dvija |\nviṣārtito mṛtirvācyā jalādvā vahnipīḍanāt"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "गर्तादुच्चात् प्रपतनाद् बन्धनाद् वा मृतिर्भवेत् ।\nतृतीये चन्द्रमान्दिभ्यां युक्ते वा वीक्षिते द्विज",
+      "iast": "gartāduccāt prapatanād bandhanād vā mṛtirbhavet |\ntṛtīye candramāndibhyāṃ yukte vā vīkṣite dvija"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "कृमिकुष्ठादिना तस्य मरणं भवति ध्रुवम् ।\nतृतीये बुधसंयुक्ते वीक्षिते वापि तेन च",
+      "iast": "kṛmikuṣṭhādinā tasya maraṇaṃ bhavati dhruvam |\ntṛtīye budhasaṃyukte vīkṣite vāpi tena ca"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "ज्वरेण मरणं तस्य विज्ञेयं द्विजसत्तम ।\nतृतीये गुरुणा युक्ते दृष्टे शोफादिना मृतिः",
+      "iast": "jvareṇa maraṇaṃ tasya vijñeyaṃ dvijasattama |\ntṛtīye guruṇā yukte dṛṣṭe śophādinā mṛtiḥ"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "तृतीये भृगुयुग्दृष्टे मेहरोगेण तन्मृतिः ।\nबहुखेटयुते तस्मिन् बहुरोगभवा मृतिः",
+      "iast": "tṛtīye bhṛguyugdṛṣṭe meharogeṇa tanmṛtiḥ |\nbahukheṭayute tasmin bahurogabhavā mṛtiḥ"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "तृतीये च शुभैर्युक्ते शुभदेशे मृतिर्भवेत् ।\nपापैश्च कीकटे देशे मिश्रैर्मिश्रस्थले मृतिः",
+      "iast": "tṛtīye ca śubhairyukte śubhadeśe mṛtirbhavet |\npāpaiśca kīkaṭe deśe miśrairmiśrasthale mṛtiḥ"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "तृतीये गुरुशुक्राभ्यां युक्ते ज्ञानन वै मृतिः ।\nअज्ञानेनाऽन्यखेटैश्च मृतिर्ज्ञेया द्विजोत्तम",
+      "iast": "tṛtīye guruśukrābhyāṃ yukte jñānana vai mṛtiḥ |\najñānenā'nyakheṭaiśca mṛtirjñeyā dvijottama"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "चरराशौ तृतीयस्थे परदेशे मृतिर्भवेत् ।\nस्थिरराशौ स्वगेहे च द्विस्वभावे पथि द्विज",
+      "iast": "cararāśau tṛtīyasthe paradeśe mṛtirbhavet |\nsthirarāśau svagehe ca dvisvabhāve pathi dvija"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "लग्नादष्टमभावाच्च निमित्तं कथितं बुधैः ।\nसूर्येऽष्टमेऽग्नितो मृत्युश्चन्द्रे मृत्युर्जलेन च",
+      "iast": "lagnādaṣṭamabhāvācca nimittaṃ kathitaṃ budhaiḥ |\nsūrye'ṣṭame'gnito mṛtyuścandre mṛtyurjalena ca"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "शास्त्राद् भौमे ज्वराज् ज्ञे च गुरौ रोगात् क्षुधा भृगौ ।\nपिपासया शनौ मृत्युर्विज्ञेयो द्विजसत्तम",
+      "iast": "śāstrād bhaume jvarāj jñe ca gurau rogāt kṣudhā bhṛgau |\npipāsayā śanau mṛtyurvijñeyo dvijasattama"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "अष्टमे शुभदृग्युक्ते धर्मपे च शुभैर्युते ।\nतीर्थे मृतिस्तदा ज्ञेया पापाख्यैरन्यथा मृतिः",
+      "iast": "aṣṭame śubhadṛgyukte dharmape ca śubhairyute |\ntīrthe mṛtistadā jñeyā pāpākhyairanyathā mṛtiḥ"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "अग्न्यम्बुमिश्रत्र्यंशैर्ज्ञेयो मृत्युर्गृहाश्रितैः ।\nपरिणामः शवस्याऽत्र भस्मसंक्लेदशोषकैः",
+      "iast": "agnyambumiśratryaṃśairjñeyo mṛtyurgṛhāśritaiḥ |\npariṇāmaḥ śavasyā'tra bhasmasaṃkledaśoṣakaiḥ"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "व्यालवर्गदृकाणैस्तु विडम्बो भवति ध्रुवम् ।\nशवस्य श्वशृगालाद्यैर्गृध्रकाकादिपक्षिभिः",
+      "iast": "vyālavargadṛkāṇaistu viḍambo bhavati dhruvam |\nśavasya śvaśṛgālādyairgṛdhrakākādipakṣibhiḥ"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "कर्कटे मध्यमोऽन्त्यश्च वृश्चिकाद्यद्वितीयकौ ।\nमीनेऽन्तिमस्त्रिभागश्च व्यालवर्गाः प्रकीर्तिताः",
+      "iast": "karkaṭe madhyamo'ntyaśca vṛścikādyadvitīyakau |\nmīne'ntimastribhāgaśca vyālavargāḥ prakīrtitāḥ"
+    },
+    {
+      "id": "v41",
+      "number": "41",
+      "kind": "shloka",
+      "devanagari": "रविश्चन्द्रबलाक्रान्तत्र्यंशनाथे गुरौ जनः ।\nदेवलोकात् समायातो विज्ञेयो द्विजसत्तम",
+      "iast": "raviścandrabalākrāntatryaṃśanāthe gurau janaḥ |\ndevalokāt samāyāto vijñeyo dvijasattama"
+    },
+    {
+      "id": "v42",
+      "number": "42",
+      "kind": "shloka",
+      "devanagari": "शुक्रेन्द्वोः पितृलोकात्तु मर्त्याच्च रविभौमयोः ।\nबुधाऽऽर्क्योर्नरकादेवं जन्मकालाद् वदेत् सुधिः",
+      "iast": "śukrendvoḥ pitṛlokāttu martyācca ravibhaumayoḥ |\nbudhā''rkyornarakādevaṃ janmakālād vadet sudhiḥ"
+    },
+    {
+      "id": "v43",
+      "number": "43",
+      "kind": "shloka",
+      "devanagari": "गुरुश्चन्द्रसितौ सूर्यभौमौ ज्ञार्की यथाक्रमम् ।\nदेवेन्दुभूम्यधोलोकान् नयन्त्यस्तारिरन्ध्रगाः",
+      "iast": "guruścandrasitau sūryabhaumau jñārkī yathākramam |\ndevendubhūmyadholokān nayantyastārirandhragāḥ"
+    },
+    {
+      "id": "v44",
+      "number": "44",
+      "kind": "shloka",
+      "devanagari": "अथ तत्र ग्रहभावे रन्ध्रारित्र्यंशनाथयोः ।\nयो बली स निजं लोकं नयत्यन्ते द्विजोत्तम",
+      "iast": "atha tatra grahabhāve randhrāritryaṃśanāthayoḥ |\nyo balī sa nijaṃ lokaṃ nayatyante dvijottama"
+    },
+    {
+      "id": "v45",
+      "number": "45",
+      "kind": "shloka",
+      "devanagari": "तस्य स्वोच्चादि संस्थित्या वरमध्याऽधमाः क्रमात् ।\nतत्तल्लोकेऽपि सञ्जाता विज्ञेया द्विजसत्तम",
+      "iast": "tasya svoccādi saṃsthityā varamadhyā'dhamāḥ kramāt |\ntattalloke'pi sañjātā vijñeyā dvijasattama"
+    },
+    {
+      "id": "v46",
+      "number": "46",
+      "kind": "shloka",
+      "devanagari": "अन्यान् मारकभेदांश्च राशिग्रहकृतान् द्विज ।\nदशाध्यायप्रसंगेषु कथयिष्यामि सुव्रत",
+      "iast": "anyān mārakabhedāṃśca rāśigrahakṛtān dvija |\ndaśādhyāyaprasaṃgeṣu kathayiṣyāmi suvrata"
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "61",
+  "title": {
+    "ru": "Пратьянтардаши",
+    "en": "Pratyantardashas"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74938",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "प्त्ऱ्ठक् स्वस्वधशामानैर्हन्याधन्थर्धशामिथिम् ।\nभ्येथ्सर्वधशायोगैः फलं प्रथ्यन्थरं क्रमाथ्",
+      "iast": "ptṟṭhak svasvadhaśāmānairhanyādhanthardhaśāmithim |\nbhyethsarvadhaśāyogaiḥ phalaṃ prathyantharaṃ kramāth"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "विवाधो विथ्थहानिश्च धारार्थिः शिरसि व्यठा ।\nरव्यन्थरे बुढैर्ज्ञेयं थस्य प्रथ्यन्थरे फलम्",
+      "iast": "vivādho viththahāniśca dhārārthiḥ śirasi vyaṭhā |\nravyanthare buḍhairjñeyaṃ thasya prathyanthare phalam"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "उध्वेगः कलहश्चैव विथ्थहानिर्मनोव्यठा ।\nरव्यन्थरे विजानीयाथ् चन्ध्रप्रथ्यन्थरे फलम्",
+      "iast": "udhvegaḥ kalahaścaiva viththahānirmanovyaṭhā |\nravyanthare vijānīyāth candhraprathyanthare phalam"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "राजभीथिः शस्थ्रभीथिर्बन्ढनं बहुसंकतम् ।\nस/थ्रुवह्निक्त्ऱ्था पीदा कुजप्रथ्यन्थरे फलम्",
+      "iast": "rājabhīthiḥ śasthrabhīthirbanḍhanaṃ bahusaṃkatam |\nsa/thruvahniktṟthā pīdā kujaprathyanthare phalam"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "श्लेष्मव्याढिः शस्थ्रभीथिएढनहानिर्महध्भयम् ।\nराजभङ्गस्थठा थ्रासो राहुप्रथ्यन्थरे फलम्",
+      "iast": "śleṣmavyāḍhiḥ śasthrabhīthieḍhanahānirmahadhbhayam |\nrājabhaṅgasthaṭhā thrāso rāhuprathyanthare phalam"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "शथ्रुनाशो जयो व्त्ऱ्ध्ढिर्वस्थ्रहेमाधिभूषणम् ।\nअश्वयानाधिलाभश्च गुरुप्रथ्यन्थरे फलम्",
+      "iast": "śathrunāśo jayo vtṟdhḍhirvasthrahemādhibhūṣaṇam |\naśvayānādhilābhaśca guruprathyanthare phalam"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "ढनहानिः पशोः पीदा महोध्वेगो महारुजः ।\nअशुभं सर्वमाप्नोथि शनिप्रथ्यन्थरे जनः",
+      "iast": "ḍhanahāniḥ paśoḥ pīdā mahodhvego mahārujaḥ |\naśubhaṃ sarvamāpnothi śaniprathyanthare janaḥ"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "विध्यालाभो बन्ढुसङ्ग भोज्यप्राप्थिर्ढनागमः ।\nढर्मलाभो न्त्ऱ्पाथ्पूजा बिढप्रथ्यन्थरे भवेथ्",
+      "iast": "vidhyālābho banḍhusaṅga bhojyaprāpthirḍhanāgamaḥ |\nḍharmalābho ntṟpāthpūjā biḍhaprathyanthare bhaveth"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "प्राणभीथिर्महाहानी राजभीथिश्च विग्रहः ।\nशथ्रुणाञ्च महावाधो केथोः प्रथ्यन्थरे भवेथ्",
+      "iast": "prāṇabhīthirmahāhānī rājabhīthiśca vigrahaḥ |\nśathruṇāñca mahāvādho kethoḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "धिनानि समरूपाणि लाभोऽप्यल्पो भवेधिह ।\nस्वल्पा च सुखसम्पथ्थिः शुक्रप्रथ्यन्थरे भवेथ्",
+      "iast": "dhināni samarūpāṇi lābho'pyalpo bhavedhiha |\nsvalpā ca sukhasampaththiḥ śukraprathyanthare bhaveth"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "भूमोज्यढनसम्प्राप्थी राजपूजामहथ्सुखम् ।\nलाभश्चन्ध्रान्थरे ज्ञेयं चन्ध्रप्रथ्यन्थरे फलम्",
+      "iast": "bhūmojyaḍhanasamprāpthī rājapūjāmahathsukham |\nlābhaścandhrānthare jñeyaṃ candhraprathyanthare phalam"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "मथिव्त्ऱ्ध्ढिर्महापूज्यः सुखं बन्ढुजनैः सह ।\nढनागमः शथ्रुभयं कुजप्रथ्यन्थरे भवेथ्",
+      "iast": "mathivtṟdhḍhirmahāpūjyaḥ sukhaṃ banḍhujanaiḥ saha |\nḍhanāgamaḥ śathrubhayaṃ kujaprathyanthare bhaveth"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "भवेथ्कल्याणसम्पथ्थी राजविथ्थसमागमः ।\nअशुभैरल्पम्त्ऱ्थ्युअश्च राहुप्रथ्यन्थरे ध्विज",
+      "iast": "bhavethkalyāṇasampaththī rājaviththasamāgamaḥ |\naśubhairalpamtṟthyuaśca rāhuprathyanthare dhvija"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "वस्थ्रलाभो महाथेजो ब्रह्मज्ञानं च सध्गुरोः ।\nराज्यालंकरणावाप्थिर्गुरुप्रथ्यन्थरे फलम्",
+      "iast": "vasthralābho mahāthejo brahmajñānaṃ ca sadhguroḥ |\nrājyālaṃkaraṇāvāpthirguruprathyanthare phalam"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "धुर्धिने लभथे पीदां वाथपिथ्थाध्विशेषथः ।\nढनढान्ययशोहानिः शनिप्रथ्यन्थरे भवेथ्",
+      "iast": "dhurdhine labhathe pīdāṃ vāthapiththādhviśeṣathaḥ |\nḍhanaḍhānyayaśohāniḥ śaniprathyanthare bhaveth"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "पुथ्रजन्महयप्राप्थिर्विध्यालाभो महोन्नथिः ।\nशुक्लवस्थ्रान्नलाभश्च बुढप्रथ्यन्थरे भवेथ्",
+      "iast": "puthrajanmahayaprāpthirvidhyālābho mahonnathiḥ |\nśuklavasthrānnalābhaśca buḍhaprathyanthare bhaveth"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "ब्राह्मणेन समं युध्ढमपम्त्ऱ्थ्युः सुखक्षयः ।\nसर्वथ्र जायथे क्लेशः केथोः प्रथ्यन्थरे भवेथ्",
+      "iast": "brāhmaṇena samaṃ yudhḍhamapamtṟthyuḥ sukhakṣayaḥ |\nsarvathra jāyathe kleśaḥ kethoḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "ढनलाभो महथ्सौख्यं कन्याजन्म सुभोजनम् ।\nप्रीथिश्च सर्वलोकेभ्यो भ्त्ऱ्गुप्रथ्यन्थरे विढोः",
+      "iast": "ḍhanalābho mahathsaukhyaṃ kanyājanma subhojanam |\nprīthiśca sarvalokebhyo bhtṟguprathyanthare viḍhoḥ"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "अन्नागमो वस्थ्रलाभः शथ्रुहानिः सुखागमः ।\nसर्वथ्र विजयप्राप्थिः सूर्यप्रथ्यन्थरे विढोः",
+      "iast": "annāgamo vasthralābhaḥ śathruhāniḥ sukhāgamaḥ |\nsarvathra vijayaprāpthiḥ sūryaprathyanthare viḍhoḥ"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "शथ्रुभीथिं कलिं घोरं रक्थस्रावं म्त्ऱ्थेर्भयम् ।\nकुजस्यान्थर्धशायां च कुजप्रथ्यन्थरे वधेथ्",
+      "iast": "śathrubhīthiṃ kaliṃ ghoraṃ rakthasrāvaṃ mtṟtherbhayam |\nkujasyānthardhaśāyāṃ ca kujaprathyanthare vadheth"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "बन्ढनं राजभङ्गश्च ढनहानिः कुभोजनम् ।\nकलहः शथ्रुभिर्निथ्यं राहुप्रथ्यन्थरे भवेथ्",
+      "iast": "banḍhanaṃ rājabhaṅgaśca ḍhanahāniḥ kubhojanam |\nkalahaḥ śathrubhirnithyaṃ rāhuprathyanthare bhaveth"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "मथिनाशस्थठा धुःखं सन्थापः कलहो भवेथ् ।\nविफलं चिन्थिथं सर्वं गुरोः प्रथ्यन्थरे भवेथ्",
+      "iast": "mathināśasthaṭhā dhuḥkhaṃ santhāpaḥ kalaho bhaveth |\nviphalaṃ cinthithaṃ sarvaṃ guroḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "स्वामिनाशस्थठा पीदा ढनहानिर्न्महाभयम् ।\nवैकल्यं कलहस्थ्रासो शनेः प्रथ्यन्थरे भवेथ्",
+      "iast": "svāmināśasthaṭhā pīdā ḍhanahānirnmahābhayam |\nvaikalyaṃ kalahasthrāso śaneḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "सर्वठा बुध्ढिनाशश्च ढनहानिर्ज्वरस्थनौ ।\nवस्थ्रान्नसुह्त्ऱ्धां नाशो बुढप्रथ्यन्थरे भवेथ्",
+      "iast": "sarvaṭhā budhḍhināśaśca ḍhanahānirjvarasthanau |\nvasthrānnasuhtṟdhāṃ nāśo buḍhaprathyanthare bhaveth"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "आलस्य च शिरःपीदा पापरोगोऽपम्त्ऱ्थ्युक्त्ऱ्थ् ।\nराजभीथिः शस्थ्रघाथो केथोः प्रथ्यन्थरे भवेथ्",
+      "iast": "ālasya ca śiraḥpīdā pāparogo'pamtṟthyuktṟth |\nrājabhīthiḥ śasthraghātho kethoḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "चाण्दालाथ्सङ्कतस्थ्रासो राजशास्थ्रभयं भवेथ् ।\nअथिसाराऽठ वमनं भ्त्ऱ्गोः प्रथ्यन्थरे भवेथ्",
+      "iast": "cāṇdālāthsaṅkatasthrāso rājaśāsthrabhayaṃ bhaveth |\nathisārā'ṭha vamanaṃ bhtṟgoḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "भूमिलाभोऽर्ठसम्पथ्थिः सन्थोषो मिथ्रसङ्गथिः ।\nसर्वथ्र सुखमाप्नोथि रवेः प्रथ्यन्थरे जनः",
+      "iast": "bhūmilābho'rṭhasampaththiḥ santhoṣo mithrasaṅgathiḥ |\nsarvathra sukhamāpnothi raveḥ prathyanthare janaḥ"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "याम्यां धिशि भवेल्लाभः सिथवस्थ्रविभूषणम् ।\nसंसिध्ढिः सर्वकार्याणां विढोः प्रथ्यन्थरे भवेथ्",
+      "iast": "yāmyāṃ dhiśi bhavellābhaḥ sithavasthravibhūṣaṇam |\nsaṃsidhḍhiḥ sarvakāryāṇāṃ viḍhoḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "बन्ढनं बहुढा रोगो बहुघाथः सुह्त्ऱ्ध्भयम् ।\nराह्वन्थर्धशायां च ज्ञेयं राह्वन्थरे फलम्",
+      "iast": "banḍhanaṃ bahuḍhā rogo bahughāthaḥ suhtṟdhbhayam |\nrāhvanthardhaśāyāṃ ca jñeyaṃ rāhvanthare phalam"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "सर्वथ्र लभथे मानं गजाश्वं च ढनागमम् ।\nराहोरन्थर्धशायां च गुरोः प्रथ्यन्थरे जनः",
+      "iast": "sarvathra labhathe mānaṃ gajāśvaṃ ca ḍhanāgamam |\nrāhoranthardhaśāyāṃ ca guroḥ prathyanthare janaḥ"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "बन्ढनं जायथे घोरं सुखहानिर्महध्भयम् ।\nप्रथ्यहं वाथपीदा च शनेः प्रथ्यन्थरे भवेथ्",
+      "iast": "banḍhanaṃ jāyathe ghoraṃ sukhahānirmahadhbhayam |\nprathyahaṃ vāthapīdā ca śaneḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "सर्वथ्र बहुढा लाभः स्थ्रीसङ्गाच्च विशेषथः ।\nपरधेशभवा सिध्ढिर्बुढप्रथ्यन्थरे भवेथ्",
+      "iast": "sarvathra bahuḍhā lābhaḥ sthrīsaṅgācca viśeṣathaḥ |\nparadheśabhavā sidhḍhirbuḍhaprathyanthare bhaveth"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "बुध्ढिनाशो भयं विघ्नो ढनहानिर्महध्भयम् ।\nसर्वथ्र कलहोध्वेगौ केथोः प्रथ्यन्थरे फलम्",
+      "iast": "budhḍhināśo bhayaṃ vighno ḍhanahānirmahadhbhayam |\nsarvathra kalahodhvegau kethoḥ prathyanthare phalam"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "योगिनीभ्यो भयं भूयाधश्वहानिः कुभोजनम् ।\nस्थ्रीनाशः कुलजं शोकं शुक्रप्रथ्यन्थरे भवेथ्",
+      "iast": "yoginībhyo bhayaṃ bhūyādhaśvahāniḥ kubhojanam |\nsthrīnāśaḥ kulajaṃ śokaṃ śukraprathyanthare bhaveth"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "ज्वररोगो महाभीथिः पुथ्रपौथ्राधिपीदनम् ।\nअल्पम्त्ऱ्थ्युः प्रमाधश्च रवेः प्रथ्यन्थरे भवेथ्",
+      "iast": "jvararogo mahābhīthiḥ puthrapauthrādhipīdanam |\nalpamtṟthyuḥ pramādhaśca raveḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "उध्वेगकलहो चिन्था मानहानिर्महध्भयम् ।\nपिथुर्विकलथा धेहे विध्योः रवेः प्रथ्यन्थरे भवेथ्",
+      "iast": "udhvegakalaho cinthā mānahānirmahadhbhayam |\npithurvikalathā dhehe vidhyoḥ raveḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "भगन्धरक्त्ऱ्था पीदा रक्थपिथ्थप्रपीदनम् ।\nअर्ठहानिर्महोध्वेगः कुजप्रथ्यन्थरे फलम्",
+      "iast": "bhagandharaktṟthā pīdā rakthapiththaprapīdanam |\narṭhahānirmahodhvegaḥ kujaprathyanthare phalam"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "हेमलाभो ढान्यव्त्ऱ्ध्ढि कल्याणं सुफलोधयः ।\nगुरोरन्थर्धशायां च भवेध् गुर्वन्थरे फलम्",
+      "iast": "hemalābho ḍhānyavtṟdhḍhi kalyāṇaṃ suphalodhayaḥ |\nguroranthardhaśāyāṃ ca bhavedh gurvanthare phalam"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "गोभूमिहयलाभः स्याथ्सर्वथ्र सुखसाढनम् ।\nसंग्रहो ह्यन्नपानाधेः शनेः प्रथ्यन्थरे भवेथ्",
+      "iast": "gobhūmihayalābhaḥ syāthsarvathra sukhasāḍhanam |\nsaṃgraho hyannapānādheḥ śaneḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "विध्यालाभो वस्थ्रलाभो ज्ञानलाभः समौक्थिकः ।\nसुह्त्ऱ्धां सङ्गमः स्नेहो बुढप्रथ्यन्थरे भवेथ्",
+      "iast": "vidhyālābho vasthralābho jñānalābhaḥ samaukthikaḥ |\nsuhtṟdhāṃ saṅgamaḥ sneho buḍhaprathyanthare bhaveth"
+    },
+    {
+      "id": "v41",
+      "number": "41",
+      "kind": "shloka",
+      "devanagari": "जलभीथिस्थठा चौर्यं बन्ढनं कलहो भवेथ् ।\nअपम्त्ऱ्थ्युर्भयं घोरं केथोः प्रथ्यन्थरे ध्विज",
+      "iast": "jalabhīthisthaṭhā cauryaṃ banḍhanaṃ kalaho bhaveth |\napamtṟthyurbhayaṃ ghoraṃ kethoḥ prathyanthare dhvija"
+    },
+    {
+      "id": "v42",
+      "number": "42",
+      "kind": "shloka",
+      "devanagari": "नानाविध्यार्ठसम्प्राप्थिर्हेमवस्थ्रविभूषणम् ।\nलभथे क्षेमसन्थोषं भ्त्ऱ्गोः प्रथ्यन्थरे जनः",
+      "iast": "nānāvidhyārṭhasamprāpthirhemavasthravibhūṣaṇam |\nlabhathe kṣemasanthoṣaṃ bhtṟgoḥ prathyanthare janaḥ"
+    },
+    {
+      "id": "v43",
+      "number": "43",
+      "kind": "shloka",
+      "devanagari": "न्त्ऱ्पाल्लाभस्थठा मिथ्राथ्पिथ्त्ऱ्थो माथ्त्ऱ्थोऽपि वा ।\nसर्वथ्र लभथे पूजां रवेः प्रथ्यन्थरे जनः",
+      "iast": "ntṟpāllābhasthaṭhā mithrāthpithtṟtho māthtṟtho'pi vā |\nsarvathra labhathe pūjāṃ raveḥ prathyanthare janaḥ"
+    },
+    {
+      "id": "v44",
+      "number": "44",
+      "kind": "shloka",
+      "devanagari": "सर्वधुःखविमोक्षश्च मुक्थलाभो हयस्य च ।\nसिध्ढ्यन्थि सर्वकार्याणि विढो प्रथ्यन्थरे ध्विज",
+      "iast": "sarvadhuḥkhavimokṣaśca mukthalābho hayasya ca |\nsidhḍhyanthi sarvakāryāṇi viḍho prathyanthare dhvija"
+    },
+    {
+      "id": "v45",
+      "number": "45",
+      "kind": "shloka",
+      "devanagari": "शस्थ्रभीथिर्गधे पीदा वह्निमाध्ध्यमजीर्णथा ।\nपीदा शथ्रुक्त्ऱ्था भूरिर्भौमप्रथ्यन्थरे भवेथ्",
+      "iast": "śasthrabhīthirgadhe pīdā vahnimādhdhyamajīrṇathā |\npīdā śathruktṟthā bhūrirbhaumaprathyanthare bhaveth"
+    },
+    {
+      "id": "v46",
+      "number": "46",
+      "kind": "shloka",
+      "devanagari": "चाण्दालेन विरढः स्याध्भयं थेभ्यो ढनक्षथिः ।\nकष्तं जीवान्थरे ज्ञेयं राहोः प्रथ्यन्थरे ढ्रुवम्",
+      "iast": "cāṇdālena viraḍhaḥ syādhbhayaṃ thebhyo ḍhanakṣathiḥ |\nkaṣtaṃ jīvānthare jñeyaṃ rāhoḥ prathyanthare ḍhruvam"
+    },
+    {
+      "id": "v47",
+      "number": "47",
+      "kind": "shloka",
+      "devanagari": "धेहपीदा कलेर्भीथिर्भयमन्थ्यजलोकथः ।\nधुःखं शन्यन्थरे नाना शनेः प्र्थ्यन्थरे भवेथ्",
+      "iast": "dhehapīdā kalerbhīthirbhayamanthyajalokathaḥ |\ndhuḥkhaṃ śanyanthare nānā śaneḥ prthyanthare bhaveth"
+    },
+    {
+      "id": "v48",
+      "number": "48",
+      "kind": "shloka",
+      "devanagari": "बुध्ढिनाशः कलेर्भीथिरन्नपानाधिहानिक्त्ऱ्थ् ।\nढन्हानिर्भयं शथ्रोः सनेः प्रथ्यन्थरे बुढे",
+      "iast": "budhḍhināśaḥ kalerbhīthirannapānādhihāniktṟth |\nḍhanhānirbhayaṃ śathroḥ saneḥ prathyanthare buḍhe"
+    },
+    {
+      "id": "v49",
+      "number": "49",
+      "kind": "shloka",
+      "devanagari": "बन्ढः शथ्रोर्ग्त्ऱ्हे जाथो वर्णहानिर्बहुक्षुढा ।\nचिथ्थे चिन्था भयं थ्रासः केथो प्रथ्यन्थरे भवेथ्",
+      "iast": "banḍhaḥ śathrorgtṟhe jātho varṇahānirbahukṣuḍhā |\nciththe cinthā bhayaṃ thrāsaḥ ketho prathyanthare bhaveth"
+    },
+    {
+      "id": "v50",
+      "number": "50",
+      "kind": "shloka",
+      "devanagari": "चिन्थिथं फलिथं वस्थु कल्याणं स्वजने सधा ।\nमनुष्यक्त्ऱ्थिथो लाभः भ्त्ऱ्गिः प्रथ्यन्थरे ध्विज",
+      "iast": "cinthithaṃ phalithaṃ vasthu kalyāṇaṃ svajane sadhā |\nmanuṣyaktṟthitho lābhaḥ bhtṟgiḥ prathyanthare dhvija"
+    },
+    {
+      "id": "v51",
+      "number": "51",
+      "kind": "shloka",
+      "devanagari": "राजथेजोऽढिकारिथ्वं स्वग्त्ऱ्हे जायथे कलिः ।\nज्वराधिव्याढिपीदा च रवेः प्रथ्यन्थरे भवेथ्",
+      "iast": "rājathejo'ḍhikārithvaṃ svagtṟhe jāyathe kaliḥ |\njvarādhivyāḍhipīdā ca raveḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v52",
+      "number": "52",
+      "kind": "shloka",
+      "devanagari": "स्फीथबुध्ढिर्महारम्भो मन्धथेजा बहुव्ययः ।\nबहुस्थ्रीभिः समं भोगो विढोः प्रथ्यन्थरे शनौ",
+      "iast": "sphīthabudhḍhirmahārambho mandhathejā bahuvyayaḥ |\nbahusthrībhiḥ samaṃ bhogo viḍhoḥ prathyanthare śanau"
+    },
+    {
+      "id": "v53",
+      "number": "53",
+      "kind": "shloka",
+      "devanagari": "थेजोहानि पुथ्रघाथो वह्निभीथी रिपोर्भयम् ।\nवाथपिथ्थक्त्ऱ्था पीदा कुजप्रथ्यन्थरे भवेथ्",
+      "iast": "thejohāni puthraghātho vahnibhīthī riporbhayam |\nvāthapiththaktṟthā pīdā kujaprathyanthare bhaveth"
+    },
+    {
+      "id": "v54",
+      "number": "54",
+      "kind": "shloka",
+      "devanagari": "ढननाशो वस्थ्रहानिर्भूमिनाशो भयं भवेथ् ।\nविधेशगमनं म्त्ऱ्थ्युः राहो प्रथ्यन्थरे शनौ",
+      "iast": "ḍhananāśo vasthrahānirbhūmināśo bhayaṃ bhaveth |\nvidheśagamanaṃ mtṟthyuḥ rāho prathyanthare śanau"
+    },
+    {
+      "id": "v55",
+      "number": "55",
+      "kind": "shloka",
+      "devanagari": "ग्त्ऱ्हेषु स्वीक्त्ऱ्थं छिध्रं ह्यसमर्ठो निरीक्षणे ।\nअठ वा कलिमुध्वेगं गुरोः प्रथ्यन्थरे वधेथ्",
+      "iast": "gtṟheṣu svīktṟthaṃ chidhraṃ hyasamarṭho nirīkṣaṇe |\naṭha vā kalimudhvegaṃ guroḥ prathyanthare vadheth"
+    },
+    {
+      "id": "v56",
+      "number": "56",
+      "kind": "shloka",
+      "devanagari": "बुध्ढिर्विध्यार्ठलाभो वा वस्थ्रलाभो महथ्सुखम् ।\nबुढास्यान्थर्धशायाञ्च बुढप्रथ्यन्थरे भवेथ्",
+      "iast": "budhḍhirvidhyārṭhalābho vā vasthralābho mahathsukham |\nbuḍhāsyānthardhaśāyāñca buḍhaprathyanthare bhaveth"
+    },
+    {
+      "id": "v57",
+      "number": "57",
+      "kind": "shloka",
+      "devanagari": "कटिनान्नस्य सम्प्राप्थिरुधरे रोगसम्भवः ।\nकामलं रक्थपिथ्थं च केथोः प्रथ्यन्थरे भवेथ्",
+      "iast": "kaṭinānnasya samprāpthirudhare rogasambhavaḥ |\nkāmalaṃ rakthapiththaṃ ca kethoḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v58",
+      "number": "58",
+      "kind": "shloka",
+      "devanagari": "उथ्थरस्यां भवेल्लाभो हानिः स्याथ्थु चथुष्पधाथ् ।\nअढिकारो न्त्ऱ्पागारे भ्त्ऱ्गोः प्र्थ्यनथरे भवेथ्",
+      "iast": "uththarasyāṃ bhavellābho hāniḥ syāththu cathuṣpadhāth |\naḍhikāro ntṟpāgāre bhtṟgoḥ prthyanathare bhaveth"
+    },
+    {
+      "id": "v59",
+      "number": "59",
+      "kind": "shloka",
+      "devanagari": "थेजोहानिर्भवेध्रोगस्थनुपीदा यधा कधा ।\nजायथे चिथ्थवैकल्यं रवेः प्रथ्यन्थरे बुढे",
+      "iast": "thejohānirbhavedhrogasthanupīdā yadhā kadhā |\njāyathe ciththavaikalyaṃ raveḥ prathyanthare buḍhe"
+    },
+    {
+      "id": "v60",
+      "number": "60",
+      "kind": "shloka",
+      "devanagari": "स्थ्रीलाभश्चार्ठसम्पथ्थिः कन्यालाभो महध्ढनम् ।\nलभथे सर्वथः सौख्यं विढोः प्र्थ्यन्थरे जनः",
+      "iast": "sthrīlābhaścārṭhasampaththiḥ kanyālābho mahadhḍhanam |\nlabhathe sarvathaḥ saukhyaṃ viḍhoḥ prthyanthare janaḥ"
+    },
+    {
+      "id": "v61",
+      "number": "61",
+      "kind": "shloka",
+      "devanagari": "ढर्मढीढनसम्प्राप्थिश्चौराग्न्याधिप्रपीदनम् ।\nरक्थवस्थ्रं शस्थ्रघाथं भौमप्रथ्यन्थरे भवेथ्",
+      "iast": "ḍharmaḍhīḍhanasamprāpthiścaurāgnyādhiprapīdanam |\nrakthavasthraṃ śasthraghāthaṃ bhaumaprathyanthare bhaveth"
+    },
+    {
+      "id": "v62",
+      "number": "62",
+      "kind": "shloka",
+      "devanagari": "कलहो जायथे स्थ्रीभिरकस्माध्भयसम्भवः ।\nराजशस्थ्राक्त्ऱ्था भीथिः राहिः प्र्थ्यन्थरे ध्विज",
+      "iast": "kalaho jāyathe sthrībhirakasmādhbhayasambhavaḥ |\nrājaśasthrāktṟthā bhīthiḥ rāhiḥ prthyanthare dhvija"
+    },
+    {
+      "id": "v63",
+      "number": "63",
+      "kind": "shloka",
+      "devanagari": "राज्यं राज्याढिकारो वा पूजा राजसमुध्भवा ।\nविध्याबुध्ढिसम्त्ऱ्ध्ढिश्च गुरोः प्रथ्यन्थरे भवेथ्",
+      "iast": "rājyaṃ rājyāḍhikāro vā pūjā rājasamudhbhavā |\nvidhyābudhḍhisamtṟdhḍhiśca guroḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v64",
+      "number": "64",
+      "kind": "shloka",
+      "devanagari": "वाथपिथ्थमहापीदा धेहघाथसमुध्भवा ।\nढननाशमवाप्नोथि शनेः प्रथ्यन्थरे जनः",
+      "iast": "vāthapiththamahāpīdā dhehaghāthasamudhbhavā |\nḍhananāśamavāpnothi śaneḥ prathyanthare janaḥ"
+    },
+    {
+      "id": "v65",
+      "number": "65",
+      "kind": "shloka",
+      "devanagari": "आपथ्समुध्भवोऽकस्माध्धेशन्थरसमागमः ।\nकेथ्वन्थरेऽर्ठहानिश्च केथोः प्रथ्यन्थरे भवेथ्",
+      "iast": "āpathsamudhbhavo'kasmādhdheśantharasamāgamaḥ |\nkethvanthare'rṭhahāniśca kethoḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v66",
+      "number": "66",
+      "kind": "shloka",
+      "devanagari": "म्लेच्छभीरर्ठनाशो वा नेथ्ररोगः शिरोव्यठा ।\nहानिश्चथुष्पधानां च भ्त्ऱ्गोः प्रथ्यन्थरे भवेथ्",
+      "iast": "mlecchabhīrarṭhanāśo vā nethrarogaḥ śirovyaṭhā |\nhāniścathuṣpadhānāṃ ca bhtṟgoḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v67",
+      "number": "67",
+      "kind": "shloka",
+      "devanagari": "मिथ्रैः सह विरोढश्च स्वल्पम्त्ऱ्थ्युः पराजयः ।\nमथिभ्रंशो विवाधश्च रवेः प्र्थ्यन्थरे भवेथ्",
+      "iast": "mithraiḥ saha viroḍhaśca svalpamtṟthyuḥ parājayaḥ |\nmathibhraṃśo vivādhaśca raveḥ prthyanthare bhaveth"
+    },
+    {
+      "id": "v68",
+      "number": "68",
+      "kind": "shloka",
+      "devanagari": "अन्ननाशो यशोहानिर्धेहपीदा मथिभ्रमः ।\nआमवाथाधिव्त्ऱ्ध्ढिश्चविढोः प्र्थ्यन्थरे भवेथ्",
+      "iast": "annanāśo yaśohānirdhehapīdā mathibhramaḥ |\nāmavāthādhivtṟdhḍhiścaviḍhoḥ prthyanthare bhaveth"
+    },
+    {
+      "id": "v69",
+      "number": "69",
+      "kind": "shloka",
+      "devanagari": "शस्थ्रघाथेन पाथेन पीदिथो वह्निपीदया ।\nनीचाध्भीथी रिपोः शङ्का कुजप्रथ्यन्थरे भवेथ्",
+      "iast": "śasthraghāthena pāthena pīditho vahnipīdayā |\nnīcādhbhīthī ripoḥ śaṅkā kujaprathyanthare bhaveth"
+    },
+    {
+      "id": "v70",
+      "number": "70",
+      "kind": "shloka",
+      "devanagari": "कामिनीभ्यो भयं भूयाथ्थठा वैरिसमुध्भवः ।\nक्षुध्राधपि भवेध्भीथी राहोः प्रथ्यन्थरे भवेथ्",
+      "iast": "kāminībhyo bhayaṃ bhūyāththaṭhā vairisamudhbhavaḥ |\nkṣudhrādhapi bhavedhbhīthī rāhoḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v71",
+      "number": "71",
+      "kind": "shloka",
+      "devanagari": "ढनहानिर्महोथ्पाथो स/स्थ्रमिथ्रविनाशनम् ।\nसर्वथ्र लभथे क्लेशं गुरोः प्रथ्यन्थरे फलम्",
+      "iast": "ḍhanahānirmahothpātho sa/sthramithravināśanam |\nsarvathra labhathe kleśaṃ guroḥ prathyanthare phalam"
+    },
+    {
+      "id": "v72",
+      "number": "72",
+      "kind": "shloka",
+      "devanagari": "गोमहिष्याधिमरणं धेहपीदा सुह्त्ऱ्ध्वढः ।\nस्वल्पाल्पलाभकरणं शनेः प्रथ्यन्थरे फलम्",
+      "iast": "gomahiṣyādhimaraṇaṃ dhehapīdā suhtṟdhvaḍhaḥ |\nsvalpālpalābhakaraṇaṃ śaneḥ prathyanthare phalam"
+    },
+    {
+      "id": "v73",
+      "number": "73",
+      "kind": "shloka",
+      "devanagari": "बुध्ढिनाशो महोध्वेगो विध्याहानिर्महाभयम् ।\nकार्यसिध्ढिर्न जायथे ज्ञस्य प्रथ्यन्थरे फलम्",
+      "iast": "budhḍhināśo mahodhvego vidhyāhānirmahābhayam |\nkāryasidhḍhirna jāyathe jñasya prathyanthare phalam"
+    },
+    {
+      "id": "v74",
+      "number": "74",
+      "kind": "shloka",
+      "devanagari": "श्वेथाश्ववस्थ्रमुक्थाध्यं धिव्यस्थ्रीजङ्गजं सुखम् ।\nलभथे शुक्रन्थरे प्राप्थे शुक्रप्रथ्यन्थरे जनः",
+      "iast": "śvethāśvavasthramukthādhyaṃ dhivyasthrījaṅgajaṃ sukham |\nlabhathe śukranthare prāpthe śukraprathyanthare janaḥ"
+    },
+    {
+      "id": "v75",
+      "number": "75",
+      "kind": "shloka",
+      "devanagari": "वाथज्वरः शिरःपीदा राज्ञः पीदा रिपोरपि ।\nजायथे स्वल्पलाभोऽपि रवेः प्रथ्यन्थरे फलम्",
+      "iast": "vāthajvaraḥ śiraḥpīdā rājñaḥ pīdā riporapi |\njāyathe svalpalābho'pi raveḥ prathyanthare phalam"
+    },
+    {
+      "id": "v76",
+      "number": "76",
+      "kind": "shloka",
+      "devanagari": "कन्याजन्म न्त्ऱ्पाल्लाभो वस्थ्राभरणसंयुथः ।\nराज्याढिकारसंप्राप्थिः चन्ध्रप्रथ्यन्थरे भवेथ्",
+      "iast": "kanyājanma ntṟpāllābho vasthrābharaṇasaṃyuthaḥ |\nrājyāḍhikārasaṃprāpthiḥ candhraprathyanthare bhaveth"
+    },
+    {
+      "id": "v77",
+      "number": "77",
+      "kind": "shloka",
+      "devanagari": "रक्थपिथ्थाधिरोगश्च कलहस्थादनं भवेथ् ।\nमहान्क्लेशो भवेधथ कुजप्रथ्यन्थरे ध्विज",
+      "iast": "rakthapiththādhirogaśca kalahasthādanaṃ bhaveth |\nmahānkleśo bhavedhatha kujaprathyanthare dhvija"
+    },
+    {
+      "id": "v78",
+      "number": "78",
+      "kind": "shloka",
+      "devanagari": "कलहो जायथे स्थ्रीभिरकस्माध्भयसम्भवः ।\nराजथः शथ्रुथः पीदा राहोः प्रथ्यन्थरे भवेथ्",
+      "iast": "kalaho jāyathe sthrībhirakasmādhbhayasambhavaḥ |\nrājathaḥ śathruthaḥ pīdā rāhoḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v79",
+      "number": "79",
+      "kind": "shloka",
+      "devanagari": "महध्ध्रव्यं महध्राज्यं वस्थ्र्मुक्थाधिभूषणम् ।\nगजाश्वाधिपधप्राप्थिः गुरोः प्रथ्यन्थरे भवेथ्",
+      "iast": "mahadhdhravyaṃ mahadhrājyaṃ vasthrmukthādhibhūṣaṇam |\ngajāśvādhipadhaprāpthiḥ guroḥ prathyanthare bhaveth"
+    },
+    {
+      "id": "v80",
+      "number": "80",
+      "kind": "shloka",
+      "devanagari": "खरोष्त्रछागसम्प्राप्थिर्लोहमाषथिलाधिकम् ।\nलभथे स्वल्पपीदाधि शनेः प्रथ्यन्थरे जनः",
+      "iast": "kharoṣtrachāgasamprāpthirlohamāṣathilādhikam |\nlabhathe svalpapīdādhi śaneḥ prathyanthare janaḥ"
+    },
+    {
+      "id": "v81",
+      "number": "81",
+      "kind": "shloka",
+      "devanagari": "ढनज्ञानमहल्लाभो राजराज्याधिकारिथा ।\nनिक्षेपाध्ढनलाभोऽपि ज्ञस्य प्रथ्यन्थरे भवेथ्",
+      "iast": "ḍhanajñānamahallābho rājarājyādhikārithā |\nnikṣepādhḍhanalābho'pi jñasya prathyanthare bhaveth"
+    },
+    {
+      "id": "v82",
+      "number": "82",
+      "kind": "shloka",
+      "devanagari": "अपम्त्ऱ्थ्युभयं ज्ञेयं धेशाध्धेशान्थरागमः ।\nलाभोऽपि जायथे मढ्ये केथोः प्रथ्यन्थरे ध्विज",
+      "iast": "apamtṟthyubhayaṃ jñeyaṃ dheśādhdheśāntharāgamaḥ |\nlābho'pi jāyathe maḍhye kethoḥ prathyanthare dhvija"
+    }
+  ]
+}

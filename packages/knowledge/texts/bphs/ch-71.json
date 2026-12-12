@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "71",
+  "title": {
+    "ru": "Долголетие в аштакаварге",
+    "en": "Ashtakavarga and longevity"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85869",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "अथात्रायुः प्रवक्ष्येऽहमष्टवर्गसमुद्भवम् ।\nदिनद्वयं विरेखायां रेखायां सार्धवासरम्",
+      "iast": "athātrāyuḥ pravakṣye'hamaṣṭavargasamudbhavam |\ndinadvayaṃ virekhāyāṃ rekhāyāṃ sārdhavāsaram"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "दिनमेकं द्विरेखायां त्रिरखायां दिनार्धकम् ।\nवेदतुल्यासु रेखासु सार्धसप्तदिनं स्मृतम्",
+      "iast": "dinamekaṃ dvirekhāyāṃ trirakhāyāṃ dinārdhakam |\nvedatulyāsu rekhāsu sārdhasaptadinaṃ smṛtam"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "द्विवर्षं पञ्चरेखासु षड्रेखासु चतुःसमा ।\nषड्वर्षं सप्तरेखासु वसवोऽष्टासु वत्सराः",
+      "iast": "dvivarṣaṃ pañcarekhāsu ṣaḍrekhāsu catuḥsamā |\nṣaḍvarṣaṃ saptarekhāsu vasavo'ṣṭāsu vatsarāḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "एवं यदागतायुः स्यात् सर्वखेटसमुद्भवम् ।\nतदर्धं स्फुटमायुः स्यादष्टवर्गभवं नृणाम्",
+      "iast": "evaṃ yadāgatāyuḥ syāt sarvakheṭasamudbhavam |\ntadardhaṃ sphuṭamāyuḥ syādaṣṭavargabhavaṃ nṛṇām"
+    }
+  ]
+}

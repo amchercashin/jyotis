@@ -26,3 +26,9 @@ Note on package-level licensing (Open Core):
   packages/geo, and apps/web are licensed under the MIT License above.
 - packages/ephemeris-swisseph-wasm wraps the free Swiss Ephemeris C library
   and is separately licensed under GNU AGPLv3 (see its own LICENSE file).
+- The Sanskrit corpus under packages/knowledge/texts and the editorial
+  TSV files under tools/texts are separately licensed CC BY-SA 4.0.
+  Sanskrit Wikisource contributors, adapted with normalized punctuation,
+  machine transliteration, headings and original synopses for Jyotish Workbench.
+  See tools/texts/README.md, the source URLs in the chapters and
+  https://creativecommons.org/licenses/by-sa/4.0/.
