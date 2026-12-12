@@ -34,6 +34,7 @@ import {
 
 export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   const [initialPrefs] = useState(loadUiPrefs);
+  const [tableView, setTableView] = useState(initialPrefs.tableView);
   const [theme, setTheme] = useState<Theme>(initialPrefs.theme);
   const [locale, setLocale] = useState<Locale>(initialPrefs.locale);
   const [terminology, setTerminology] = useState<TerminologyStyle>(initialPrefs.terminology);
@@ -135,6 +136,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   // Persist UI preferences
   useEffect(() => {
     saveUiPrefs({
+      tableView,
       theme,
       locale,
       terminology,
@@ -153,6 +155,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
       pediaFontScale,
     });
   }, [
+    tableView,
     theme,
     locale,
     terminology,
@@ -196,6 +199,9 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   return {
     theme,
     setTheme,
+    tableView,
+    setTableView,
+    dismissPositions: () => setDismissedHints(prev => ({ ...prev, positions: true })),
     locale,
     setLocale,
     terminology,

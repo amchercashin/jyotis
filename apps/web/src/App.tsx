@@ -1474,6 +1474,24 @@ export function App() {
             />
 
             <AnalyticsWorkspace
+              positions={{
+                view: prefs.tableView,
+                onView: prefs.setTableView,
+                hint: !prefs.dismissedHints.positions,
+                dismiss: prefs.dismissPositions,
+                onVarga: (id) => {
+                  const existing = prefs.chartSlots.indexOf(id);
+                  if (existing < 0) prefs.setChartSlot(3, id);
+                  if (isMobileViewport) {
+                    setMobileSlotIdx((existing < 0 ? 3 : existing) as 0 | 1 | 2 | 3);
+                    switchMobileSection('charts');
+                  } else {
+                    showToast(existing < 0
+                      ? (locale === 'ru' ? 'Карта открыта в четвёртом окне' : 'Opened in slot 4')
+                      : (locale === 'ru' ? 'Уже открыта в окне ' : 'Already in slot ') + (existing + 1));
+                  }
+                },
+              }}
               layout={layout}
               activeDrawer={activeDrawer}
               effectiveDrawerPinned={effectiveDrawerPinned}

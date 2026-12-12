@@ -85,15 +85,18 @@ export function GrahaInspector({
           ? t.presetClassic
           : t.presetCustom;
 
+    const lagnesh = RASHIS[chart.lagna.signIndex]!.lord;
     return (
       <div>
-        <div className="panel-title">
-          <span>{ru ? 'Инспектор и пояснения' : 'Inspector & Explanations'}</span>
+        <div className="overview-triad">
+          <div><Term id="concept.lagna">{ru?'Лагна':'Lagna'}</Term><strong>{formatRashiName(chart.lagna.signIndex,locale,terminology)}</strong></div>
+          <button type="button" onClick={()=>onSelectGraha?.(lagnesh)}>
+            {ru?'Управитель лагны':'Lagna lord'}<strong>{formatGrahaName(lagnesh,locale,terminology)} · {ru?'дом':'H'} {chart.grahas[lagnesh].wholeSignHouse}</strong>
+          </button>
+          <button type="button" onClick={()=>onSelectGraha?.('Moon')}>
+            {formatGrahaName('Moon',locale,terminology)}<strong>{chart.grahas.Moon.nakshatra[locale]} ({chart.grahas.Moon.pada})</strong>
+          </button>
         </div>
-        <p style={{ fontSize: 12.6, color: 'var(--muted)', margin: '0 0 10px' }}>
-          {t.inspectorEmpty}
-        </p>
-
         <div className="panel-title" style={{ marginTop: 12 }}>
           <Term id="concept.functional_nature">
             {ru ? 'Функционально для Лагны' : 'Functional Nature for Lagna'}
@@ -210,11 +213,6 @@ export function GrahaInspector({
           <Term id={presetTermId}>{presetTitle}</Term>
         </div>
 
-        <div className="inspector-term-hint">
-          {ru
-            ? 'Подсказка: нажмите на любой подчёркнутый термин, чтобы увидеть объяснение и ссылку на трактат.'
-            : 'Tip: click any dotted-underlined term for an explanation and classical treatise reference.'}
-        </div>
       </div>
     );
   }

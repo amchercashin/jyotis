@@ -13,12 +13,17 @@ export type Theme = 'paper' | 'graphite';
 
 export type ClockFormatOverrides = Partial<Record<Locale, ClockFormat>>;
 
+export const TABLE_VIEWS = ['positions', 'details', 'vargas', 'chakra', 'plain'] as const;
+export type TableView = typeof TABLE_VIEWS[number];
+
 export interface DismissedHints {
+  positions?: boolean;
   /** Контекстная мини-легенда подсветки домов при первом клике по грахе */
   chartHighlight: boolean;
 }
 
 export interface UiPrefs {
+  tableView: TableView;
   theme: Theme;
   locale: Locale;
   terminology: TerminologyStyle;
@@ -44,6 +49,7 @@ const LEGACY_CLOCK_FORMAT_KEY = 'jyotish_clock_format';
 const VALID_EN_DATE_FORMATS = new Set<DateFormatId>(['dmy-slash', 'mdy-slash', 'ymd-dash']);
 
 export const DEFAULT_UI_PREFS: UiPrefs = {
+  tableView: 'positions',
   theme: 'paper',
   locale: 'ru',
   terminology: 'localized',
@@ -162,6 +168,7 @@ export function loadUiPrefs(): UiPrefs {
 
     const rawHints = obj?.dismissedHints;
     const dismissedHints: DismissedHints = {
+      ...(rawHints?.positions === true ? { positions: true } : {}),
       chartHighlight:
         typeof rawHints?.chartHighlight === 'boolean'
           ? rawHints.chartHighlight
@@ -186,6 +193,7 @@ export function loadUiPrefs(): UiPrefs {
         : 'md';
 
     return {
+      tableView: TABLE_VIEWS.find(v => v === obj?.tableView) ?? 'positions',
       theme,
       locale,
       terminology,

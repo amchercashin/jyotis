@@ -1,7 +1,7 @@
 import { Suspense, lazy, type ReactNode } from 'react';
 import {
-  ALL_GRAHAS,
   formatDms,
+  findActiveVimshottariChainFromSummary,
   type CelestialBody,
   type FullChartResult,
   type RashiIndex,
@@ -12,10 +12,8 @@ import { Save } from 'lucide-react';
 import {
   UI_TEXT,
   formatAyanamshaName,
-  formatDignity,
   formatGrahaName,
   formatRashiName,
-  formatRetroTableBadge,
   formatVaraCounterpart,
   formatVaraName,
   type Locale,
@@ -38,7 +36,10 @@ const DashaTree = lazy(() =>
   import('./DashaTree.tsx').then((m) => ({ default: m.DashaTree })),
 );
 
+import { Positions, type PositionsControls } from './Positions.tsx';
+
 interface AnalyticsWorkspaceProps {
+  positions: PositionsControls;
   layout: WorkspaceLayoutInfo;
   activeDrawer: DrawerTab;
   effectiveDrawerPinned: boolean;
@@ -97,6 +98,7 @@ interface AnalyticsWorkspaceProps {
 }
 
 export function AnalyticsWorkspace({
+  positions,
   layout,
   activeDrawer,
   effectiveDrawerPinned,
@@ -162,90 +164,10 @@ export function AnalyticsWorkspace({
     if (!chart) return null;
     return (
       <>
-        <div className="table-wrap tabular">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th><Term id="concept.graha">{locale === 'ru' ? 'Граха' : 'Graha'}</Term></th>
-                <th><Term id="chart.D1">D-1</Term></th>
-                <th>{locale === 'ru' ? 'Градусы' : 'Deg'}</th>
-                <th><Term id="concept.bhava">{locale === 'ru' ? 'Дом' : 'H'}</Term></th>
-                <th><Term id="concept.bhava_chalit">{locale === 'ru' ? 'Чалит' : 'Ch'}</Term></th>
-                <th><Term id="chart.D9">D-9</Term></th>
-                <th><Term id="chart.D10">D-10</Term></th>
-                <th><Term id="concept.nakshatra">{t.nakshatra}</Term></th>
-                <th>{locale === 'ru' ? 'Статус' : 'Status'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ALL_GRAHAS.map((body) => {
-                const g = chart.grahas[body];
-                const chalitH = chart.chalit.grahaChalitHouse[body];
-                const shifted = chalitH !== g.wholeSignHouse;
-                const toggleRow = () => onSelectGraha(selectedGraha === body ? null : body);
-                return (
-                  <tr
-                    key={body}
-                    tabIndex={0}
-                    aria-selected={selectedGraha === body}
-                    className={selectedGraha === body ? 'selected' : ''}
-                    onClick={toggleRow}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggleRow();
-                      }
-                    }}
-                  >
-                    <td style={{ fontWeight: 600 }}>
-                      {formatGrahaName(body, locale, terminology)}
-                    </td>
-                    <td>{formatRashiName(g.signIndex, locale, terminology)}</td>
-                    <td>{formatDms(g.degreeInSign)}</td>
-                    <td>{g.wholeSignHouse}</td>
-                    <td>
-                      {chalitH}
-                      {shifted && (
-                        <span style={{ color: 'var(--warn-ink)', fontWeight: 700 }}>*</span>
-                      )}
-                    </td>
-                    <td>
-                      {formatRashiName(chart.vargas.D9.grahas[body].signIndex, locale, terminology)}
-                    </td>
-                    <td>
-                      {formatRashiName(chart.vargas.D10.grahas[body].signIndex, locale, terminology)}
-                    </td>
-                    <td>
-                      {g.nakshatra[locale]} ({g.pada})
-                    </td>
-                    <td>
-                      {g.dignity !== 'neutral' && (
-                        <span
-                          className={`badge ${
-                            g.dignity === 'debilitated' ? 'malefic' : 'benefic'
-                          }`}
-                        >
-                          {formatDignity(g.dignity, locale, terminology)}
-                        </span>
-                      )}
-                      {g.isVargottama && <span className="badge benefic">▫</span>}
-                      {g.isRetrograde && body !== 'Rahu' && body !== 'Ketu' && (
-                        <span className="badge">{formatRetroTableBadge(retroStyle)}</span>
-                      )}
-                      {g.isStationary && <span className="badge warn">S</span>}
-                      {g.isCombust && <span className="badge malefic">^</span>}
-                      {g.isGandanta && (
-                        <span className="badge malefic">{t.badgeGandantaShort}</span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <Positions {...positions} chart={chart} locale={locale} terminology={terminology}
+          retroStyle={retroStyle} selected={selectedGraha} select={onSelectGraha} />
 
-        {/* Collapsible Sripati Bhava Chalit Cusps Table */}
+        {positions.view === 'details' && (
         <div style={{ marginTop: 10 }}>
           <button
             type="button"
@@ -303,7 +225,7 @@ export function AnalyticsWorkspace({
               </table>
             </div>
           )}
-        </div>
+        </div>)}
       </>
     );
   };
@@ -497,8 +419,18 @@ export function AnalyticsWorkspace({
     </div>
   );
 
+  const period = chart ? findActiveVimshottariChainFromSummary(chart.vimshottari, chart.jdUt, nowJd, 2) : [];
   const renderInspectorPanel = () => (
     <div className="panel inspector-panel">
+      {!selectedGraha && centerTab!=='dasha' && period.length>0 && !layout.splitAnalytics && (
+        <button type="button" className="period-link" onClick={()=>{
+          onChangeCenterTab('dasha');
+          if (isMobileViewport) {onChangeMobileSection('dasha'); window.scrollTo(0,0);}
+        }}>
+          <span>{locale==='ru'?'Вимшоттари сейчас':'Vimshottari now'}</span>
+          <strong>{period.map(p=>formatGrahaName(p.lord,locale,terminology)).join(' / ')} →</strong>
+        </button>
+      )}
       {chart ? (
         <GrahaInspector
           chart={chart}
@@ -654,19 +586,6 @@ export function AnalyticsWorkspace({
       <div className="analytics-grid">
         {!layout.splitAnalytics ? (
           <>
-            {/* SINGLE-COLUMN ANALYTICS: Inspector on top + 5-tab panel below */}
-            <aside
-              className={`inspector-col ${
-                mobileSection === 'db' ||
-                (selectedGraha !== null &&
-                  !(layout.isMobileLandscape && mobileSection === 'charts'))
-                  ? 'mobile-hide'
-                  : ''
-              }`}
-            >
-              {renderInspectorPanel()}
-            </aside>
-
             {chart && (
               <section
                 className={`panel tabs-panel ${
@@ -752,6 +671,18 @@ export function AnalyticsWorkspace({
                 {centerTab === 'notes' && renderNotesContent()}
               </section>
             )}
+            <aside
+              className={`inspector-col ${
+                mobileSection === 'db' ||
+                (selectedGraha !== null &&
+                  !(layout.isMobileLandscape && mobileSection === 'charts'))
+                  ? 'mobile-hide'
+                  : ''
+              }`}
+            >
+              {renderInspectorPanel()}
+            </aside>
+
           </>
         ) : layout.mode === 'panorama-3col' ? (
           <>
