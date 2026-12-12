@@ -2,6 +2,7 @@ import { Suspense, lazy, useRef, useLayoutEffect, type ReactNode } from 'react';
 import {
   formatDms,
   findActiveVimshottariChainFromSummary,
+  periodLocalTimeToJd,
   type CelestialBody,
   type FullChartResult,
   type RashiIndex,
@@ -36,11 +37,13 @@ const DashaTree = lazy(() =>
   import('./DashaTree.tsx').then((m) => ({ default: m.DashaTree })),
 );
 
+import type { PeriodLookup } from './DashaTree.tsx';
 import { Positions, type PositionsControls } from './Positions.tsx';
 
 interface AnalyticsWorkspaceProps {
   bookmarks: ReactNode;
   positions: PositionsControls;
+  periodLookup: PeriodLookup;
   layout: WorkspaceLayoutInfo;
   activeDrawer: DrawerTab;
   effectiveDrawerPinned: boolean;
@@ -102,6 +105,7 @@ interface AnalyticsWorkspaceProps {
 export function AnalyticsWorkspace({
   bookmarks,
   positions,
+  periodLookup,
   layout,
   activeDrawer,
   effectiveDrawerPinned,
@@ -253,6 +257,7 @@ export function AnalyticsWorkspace({
             }
           >
             <DashaTree
+              lookup={periodLookup}
               vimshottari={chart.vimshottari}
               birthJdUt={chart.jdUt}
               nowJdUt={nowJd}
@@ -453,7 +458,10 @@ export function AnalyticsWorkspace({
     </div>
   );
 
-  const period = chart ? findActiveVimshottariChainFromSummary(chart.vimshottari, chart.jdUt, nowJd, 2) : [];
+  const targetJd = periodLookup.value !== null && chart
+    ? periodLocalTimeToJd(periodLookup.value, chart.vimshottari.utcOffsetMinutes)
+    : nowJd;
+  const period = chart && targetJd !== null ? findActiveVimshottariChainFromSummary(chart.vimshottari, chart.jdUt, targetJd, 2) : [];
   const renderInspectorPanel = () => (
     <div className="panel inspector-panel">
       {!selectedGraha && centerTab!=='dasha' && period.length>0 && !layout.splitAnalytics && (
@@ -461,7 +469,9 @@ export function AnalyticsWorkspace({
           onChangeCenterTab('dasha');
           if (isMobileViewport) {onChangeMobileSection('dasha'); window.scrollTo(0,0);}
         }}>
-          <span>{locale==='ru'?'Вимшоттари сейчас':'Vimshottari now'}</span>
+          <span>{periodLookup.value
+            ? `${t.dashaTab} · ${periodLookup.value.replace('T',' ')}`
+            : (locale==='ru'?'Вимшоттари сейчас':'Vimshottari now')}</span>
           <strong>{period.map(p=>formatGrahaName(p.lord,locale,terminology)).join(' / ')} →</strong>
         </button>
       )}
@@ -538,7 +548,7 @@ export function AnalyticsWorkspace({
     <section className="panel dasha-panel">
       <div className="panel-title">
         <span>
-          {t.dashaTab} {t.dashaLevels}
+          {t.dashaTab}
         </span>
       </div>
       {renderDashaContent()}
@@ -658,7 +668,7 @@ export function AnalyticsWorkspace({
                         onChangeMobileSection('dasha');
                       }}
                     >
-                      {t.dashaTab} {t.dashaLevels}
+                      {t.dashaTab}
                     </button>
                     <button
                       type="button"

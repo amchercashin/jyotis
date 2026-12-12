@@ -218,6 +218,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
     toggleChartPin: (id: string) => setPinnedCharts(prev =>
       prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]),
 
+    dismissPeriodLookup: () => setDismissedHints(prev => ({ ...prev, periodLookup: true })),
     dismissPositions: () => setDismissedHints(prev => ({ ...prev, positions: true })),
     locale,
     setLocale,

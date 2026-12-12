@@ -82,6 +82,33 @@ export function jdUtToLocalDateTime(
   return { date, dateTime };
 }
 
+/**
+ * Inverse of jdUtToLocalDateTime at minute precision. Period dates always use a
+ * fixed offset and the 1582 calendar switch, independent of the host time zone.
+ */
+export function periodLocalTimeToJd(value: string, utcOffsetMinutes: number): number | null {
+  const fields = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+  if (!fields || !Number.isFinite(utcOffsetMinutes)) return null;
+  const year = Number(fields[1]),
+    month = Number(fields[2]),
+    day = Number(fields[3]);
+  const hours = Number(fields[4]),
+    minutes = Number(fields[5]);
+  const y = month <= 2 ? year - 1 : year;
+  const m = month <= 2 ? month + 12 : month;
+  const century = Math.floor(y / 100);
+  const correction = value >= '1582-10-15' ? 2 - century + Math.floor(century / 4) : 0;
+  const jd =
+    Math.floor(365.25 * (y + 4716)) +
+    Math.floor(30.6001 * (m + 1)) +
+    day +
+    correction -
+    1524.5 +
+    (hours * 60 + minutes - utcOffsetMinutes) / 1440;
+  // Reject non-existent dates (including 5–14 October 1582) instead of normalizing.
+  return jdUtToLocalDateTime(jd, utcOffsetMinutes).dateTime === value.replace('T', ' ') ? jd : null;
+}
+
 export function jdUtToIsoDate(jdUt: number, utcOffsetMinutes = 0): string {
   return jdUtToLocalDateTime(jdUt, utcOffsetMinutes).date;
 }
@@ -213,9 +240,7 @@ export function calculateVimshottariMahadashas(
     const lord = VIMSHOTTARI_ORDER[(startIdx + i) % 9]!;
     yearCursor += VIMSHOTTARI_YEARS[lord];
     const endJd = yearsOffsetToJd(yearCursor);
-    mahadashas.push(
-      buildPeriod(1, lord, jdCursor, endJd, birthJdUt, utcOffsetMinutes),
-    );
+    mahadashas.push(buildPeriod(1, lord, jdCursor, endJd, birthJdUt, utcOffsetMinutes));
     jdCursor = endJd;
   }
 
@@ -244,13 +269,11 @@ export function expandVimshottariSubPeriods(
   let cursor = parent.rawStartJd;
   for (let i = 0; i < 9; i++) {
     const lord = VIMSHOTTARI_ORDER[(startIdx + i) % 9]!;
-    const childDuration =
-      (rawDuration * VIMSHOTTARI_YEARS[lord]) / VIMSHOTTARI_TOTAL_YEARS;
-    const endJd = cursor + childDuration;
+    const childDuration = (rawDuration * VIMSHOTTARI_YEARS[lord]) / VIMSHOTTARI_TOTAL_YEARS;
+    // Force the final boundary to match the parent exactly at every depth.
+    const endJd = i === 8 ? parent.endJd : cursor + childDuration;
     if (endJd > birthJdUt + 1e-9) {
-      children.push(
-        buildPeriod(nextLevel, lord, cursor, endJd, birthJdUt, utcOffsetMinutes),
-      );
+      children.push(buildPeriod(nextLevel, lord, cursor, endJd, birthJdUt, utcOffsetMinutes));
     }
     cursor = endJd;
   }
@@ -271,9 +294,7 @@ export function findActiveVimshottariChainFromSummary(
   const chain: DashaPeriod[] = [];
   let currentList: readonly DashaPeriod[] = summary.mahadashas;
   for (let level = 1; level <= depth; level++) {
-    const found = currentList.find(
-      (p) => targetJdUt >= p.startJd - 1e-9 && targetJdUt < p.endJd,
-    );
+    const found = currentList.find((p) => targetJdUt >= p.startJd - 1e-9 && targetJdUt < p.endJd);
     if (!found) break;
     chain.push(found);
     if (level < depth) {

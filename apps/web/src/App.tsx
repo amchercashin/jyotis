@@ -195,7 +195,9 @@ export function App() {
   const t = UI_TEXT[locale];
 
   // Form / birth data editor state
+  const [periodTime, setPeriodTime] = useState<string | null>(null);
   const clearSelection = useCallback(() => {
+    setPeriodTime(null);
     setSelectedGraha(null);
     setPinnedYoga(null);
     setHoveredYoga(null);
@@ -452,7 +454,7 @@ export function App() {
     const onVis = () => {
       if (document.visibilityState === 'visible') refreshNow();
     };
-    const timer = window.setInterval(refreshNow, 30 * 60 * 1000);
+    const timer = window.setInterval(refreshNow, 60 * 1000);
     document.addEventListener('visibilitychange', onVis);
     return () => {
       window.clearInterval(timer);
@@ -1525,6 +1527,13 @@ export function App() {
 
             <AnalyticsWorkspace
               bookmarks={bookmarks}
+              periodLookup={{
+                value: periodTime,
+                onChange: setPeriodTime,
+                hint: !prefs.dismissedHints.periodLookup,
+                dismiss: prefs.dismissPeriodLookup,
+                inspect: (body) => { setInspectorFirst(true); setSelectedGraha(body); },
+              }}
               positions={{
                 view: prefs.tableView,
                 onView: prefs.setTableView,

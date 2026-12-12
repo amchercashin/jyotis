@@ -18,6 +18,7 @@ export type TableView = typeof TABLE_VIEWS[number];
 
 export interface DismissedHints {
   positions?: boolean;
+  periodLookup?: boolean;
   /** Контекстная мини-легенда подсветки домов при первом клике по грахе */
   chartHighlight: boolean;
 }
@@ -198,6 +199,7 @@ export function loadUiPrefs(): UiPrefs {
 
     const rawHints = obj?.dismissedHints;
     const dismissedHints: DismissedHints = {
+      ...(rawHints?.periodLookup === true ? { periodLookup: true } : {}),
       ...(rawHints?.positions === true ? { positions: true } : {}),
       chartHighlight:
         typeof rawHints?.chartHighlight === 'boolean'
