@@ -5,6 +5,9 @@ import semoAssetUrl from '@jyotish/ephemeris-swisseph-wasm/ephe/semo_18.se1?url'
 import leapAssetUrl from '@jyotish/ephemeris-swisseph-wasm/ephe/seleapsec.txt?url';
 import {
   calculateBasicChart,
+  calculateDay,
+  type DayRequest,
+  type DayResult,
   calculateFullChart,
   type BasicChartResult,
   type CalculationConfig,
@@ -16,6 +19,7 @@ import {
 export type EpheUpgradeStatus = 'idle' | 'loading' | 'ready' | 'error';
 
 export type WorkerRequest =
+  | {id: number; type: 'day'; request: DayRequest}
   | {
       id: number;
       type: 'warmup';
@@ -53,6 +57,7 @@ export type WorkerEvent =
     };
 
 export type WorkerResponse =
+  | {id: number; type: 'day'; ok:true; result: DayResult; version:string; computeMs:number}
   | {
       id: number;
       type: 'warmup';
@@ -339,7 +344,11 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
     }
 
     const t0 = performance.now();
-    if (req.type === 'calc_basic') {
+    if (req.type === 'day') {
+      const result = calculateDay(provider,req.request);
+      self.postMessage({id:req.id,type:'day',ok:true,version:provider.version,
+        computeMs:performance.now()-t0,result} satisfies WorkerResponse);
+    } else if (req.type === 'calc_basic') {
       const result = calculateBasicChart(
         provider,
         req.ut,

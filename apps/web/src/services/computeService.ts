@@ -1,5 +1,7 @@
 import type {
   BasicChartResult,
+  DayRequest,
+  DayResult,
   CalculationConfig,
   FullChartResult,
   GeoCoordinates,
@@ -31,6 +33,7 @@ export interface EpheStatusSnapshot {
  * ранний прогрев WASM, потоковый прогресс загрузки и фоновый апгрейд DE441 .se1.
  */
 export interface ComputeService {
+  calcDay(request: DayRequest): Promise<ComputeResponse<DayResult>>;
   warmup(): void;
   retryEphemerisUpgrade(): void;
   getEpheStatus(): EpheStatusSnapshot;
@@ -186,13 +189,7 @@ export class LocalWorkerComputeService implements ComputeService {
     };
   }
 
-  private dispatch<T>(
-    type: 'calc_basic' | 'calc_full',
-    ut: UtDateTime,
-    observer: GeoCoordinates,
-    config: CalculationConfig,
-    utcOffsetMinutes: number,
-  ): Promise<ComputeResponse<T>> {
+  private dispatch<T>(build:(id:number)=>WorkerRequest): Promise<ComputeResponse<T>> {
     const worker = this.ensureWorker();
     this.warmedUp = true;
     const id = this.nextId++;
@@ -201,16 +198,17 @@ export class LocalWorkerComputeService implements ComputeService {
         resolve: resolve as (val: unknown) => void,
         reject,
       });
-      const req: WorkerRequest = {
-        id,
-        type,
-        ut,
-        observer,
-        config,
-        utcOffsetMinutes,
-      };
-      worker.postMessage(req);
+      try {
+        worker.postMessage(build(id));
+      } catch (error) {
+        this.pending.delete(id);
+        reject(error);
+      }
     });
+  }
+
+  calcDay(request: DayRequest): Promise<ComputeResponse<DayResult>> {
+    return this.dispatch(id => ({id, type:'day',request}));
   }
 
   calcBasicChart(
@@ -219,7 +217,7 @@ export class LocalWorkerComputeService implements ComputeService {
     config: CalculationConfig,
     utcOffsetMinutes: number,
   ): Promise<ComputeResponse<BasicChartResult>> {
-    return this.dispatch('calc_basic', ut, observer, config, utcOffsetMinutes);
+    return this.dispatch(id => ({id,type:'calc_basic', ut, observer, config, utcOffsetMinutes}));
   }
 
   calcFullChart(
@@ -228,7 +226,7 @@ export class LocalWorkerComputeService implements ComputeService {
     config: CalculationConfig,
     utcOffsetMinutes: number,
   ): Promise<ComputeResponse<FullChartResult>> {
-    return this.dispatch('calc_full', ut, observer, config, utcOffsetMinutes);
+    return this.dispatch(id => ({id,type:'calc_full', ut, observer, config, utcOffsetMinutes}));
   }
 
   dispose(): void {
