@@ -9,6 +9,7 @@ import {
   SlidersHorizontal,
   Smartphone,
   Sparkles,
+  Sunrise,
   Sun,
 } from 'lucide-react';
 import {
@@ -44,6 +45,8 @@ interface MobileTopbarProps {
   updateSnapshot: AppUpdateSnapshot;
   canShowInstallGuide: boolean;
   platform: Platform;
+  onDay: () => void;
+  onPlain: () => void;
   onOpenAi: () => void;
   onOpenPedia: () => void;
   onOpenSettings: () => void;
@@ -74,6 +77,8 @@ export function MobileTopbar({
   updateSnapshot,
   canShowInstallGuide,
   platform,
+  onDay,
+  onPlain,
   onOpenAi,
   onOpenPedia,
   onOpenSettings,
@@ -110,14 +115,8 @@ export function MobileTopbar({
       </div>
 
       <div className="topbar-actions">
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={onOpenAi}
-          disabled={!hasChart}
-        >
-          <Sparkles size={14} />
-          <span>{t.askAi}</span>
+        <button type="button" className="btn" onClick={onDay}>
+          <Sunrise size={15} /> {locale==='ru'?'День':'Day'}
         </button>
 
         <div className="overflow-anchor">
@@ -134,6 +133,12 @@ export function MobileTopbar({
 
           {mobileMenuOpen && (
             <div className="overflow-menu">
+              <button type="button" className="btn" disabled={!hasChart} onClick={onPlain}>
+                {locale==='ru'?'Я не астролог':'Plain language'}
+              </button>
+              <button type="button" className="btn" disabled={!hasChart} onClick={()=>{onCloseMobileMenu();onOpenAi();}}>
+                <Sparkles size={14} /> {t.askAi}
+              </button>
               <div className="overflow-row">
                 <span>{locale === 'ru' ? 'Язык' : 'Language'}</span>
                 <div className="chip-group">

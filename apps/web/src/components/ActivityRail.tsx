@@ -12,6 +12,7 @@ import {
   Printer,
   SlidersHorizontal,
   Sparkles,
+  Sunrise,
 } from 'lucide-react';
 import { UI_TEXT, type Locale } from '../i18n/terms.ts';
 import type { AppUpdateSnapshot } from '../services/appUpdater.ts';
@@ -35,6 +36,7 @@ interface ActivityRailProps {
   desktopLayout: DesktopLayoutPreference;
   onToggleDesktopLayout: () => void;
   pediaOpen: boolean;
+  onDay: () => void;
   onChart: () => void;
   onOpenPedia: () => void;
   isCustomPreset: boolean;
@@ -61,6 +63,7 @@ export function ActivityRail({
   desktopLayout,
   onToggleDesktopLayout,
   pediaOpen,
+  onDay,
   onChart,
   onOpenPedia,
   isCustomPreset,
@@ -126,6 +129,11 @@ export function ActivityRail({
         <span>{t.railNew}</span>
       </button>
 
+      <button type="button" className="rail-btn" onClick={onDay}
+        title={locale==='ru'?'Панчанга на день':'Daily panchanga'}>
+        <Sunrise size={16.5} />
+        <span>{locale==='ru'?'День':'Day'}</span>
+      </button>
       <div className="rail-divider" />
 
       <button

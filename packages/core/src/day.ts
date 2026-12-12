@@ -136,6 +136,17 @@ export function calculateDay(
     }
     left = right;
   }
-  return { date, start, end, rise, set, rahu, spans, weekday };
+  // Twelve proportional daytime horas, beginning with the weekday lord.
+  const cycle = ['Sun', 'Venus', 'Mercury', 'Moon', 'Saturn', 'Jupiter', 'Mars'] as const;
+  const first = cycle.indexOf(spans.vara.length ? at(rise!).vara.lord : 'Sun');
+  const horas =
+    rise !== null && set !== null && set > rise
+      ? Array.from({ length: 12 }, (_, i) => ({
+          start: rise + ((set - rise) * i) / 12,
+          end: rise + ((set - rise) * (i + 1)) / 12,
+          lord: cycle[(first + i) % 7]!,
+        }))
+      : [];
+  return { date, start, end, rise, set, rahu, spans, weekday, horas };
 }
 export type DayResult = ReturnType<typeof calculateDay>;

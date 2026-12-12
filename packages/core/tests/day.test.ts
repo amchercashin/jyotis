@@ -38,6 +38,9 @@ it('matches the Delhi 14 Jan 2025 Drik Panchang transitions to two minutes', () 
   ).toBe(true);
   expect(Math.abs(minutes(day.rise!) - 435)).toBeLessThan(2);
   expect(Math.abs(minutes(day.set!) - 1066)).toBeLessThan(2);
+  expect(day.horas).toHaveLength(12);
+  expect(day.horas.slice(0, 3).map((h) => h.lord)).toEqual(['Mars', 'Sun', 'Venus']);
+  expect(day.horas.at(-1)?.end).toBe(day.set);
   expect(day.spans.vara.map((v) => v.en)).toEqual(['Monday', 'Tuesday']);
   expect(day.spans.vara[1]!.start).toBe(day.rise);
   expect(day.rahu!.start).toBeCloseTo(day.rise! + ((day.set! - day.rise!) * 6) / 8);
@@ -59,6 +62,7 @@ it('does not invent sunrise windows in the polar night', () => {
     config: PRESET_CLASSIC_RU,
   });
   expect(day.rahu).toBeNull();
+  expect(day.horas).toEqual([]);
   expect(day.spans.vara).toEqual([]);
   expect(day.spans.tithi.length).toBeGreaterThan(0);
 });

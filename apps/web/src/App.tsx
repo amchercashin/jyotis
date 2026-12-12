@@ -107,6 +107,7 @@ function loadFamousChartsModule(): Promise<typeof import('./data/famousCharts.ts
   return famousChartsModulePromise;
 }
 
+const DayPanel = lazy(() => import('./components/DayPanel.tsx'));
 const AskAiModal = lazy(loadAskAiModal);
 const CalcSettingsModal = lazy(loadCalcSettingsModal);
 const PrintSheet = lazy(loadPrintSheet);
@@ -184,6 +185,11 @@ export function App() {
 
   // UI preferences & responsive layout mode
   const prefs = useUiPreferences(activeDrawer, pediaOpen);
+  const [dayOpen, setDayOpen] = useState(() => prefs.startWithDay && !window.location.hash);
+  const showDay = () => {
+    setMobileMenuOpen(false);
+    setDayOpen(true);
+  };
   const { locale, terminology, layout, effectiveDrawerPinned, pediaPresentation } = prefs;
   const isMobileViewport = layout.isMobileViewport;
   const t = UI_TEXT[locale];
@@ -1198,7 +1204,17 @@ export function App() {
         />
 
         {/* MOBILE-ONLY TOP BAR */}
+        {dayOpen && <ChunkErrorBoundary modal locale={locale} onDismiss={()=>setDayOpen(false)} onReloadApp={()=>window.location.reload()}>
+          <Suspense fallback={null}>
+            <DayPanel locale={locale} config={editor.calcConfig} ephe={epheStatus.status}
+              city={prefs.dayCity} onCity={prefs.setDayCity}
+              auto={prefs.startWithDay} onAuto={prefs.setStartWithDay}
+              onClose={()=>setDayOpen(false)} />
+          </Suspense>
+        </ChunkErrorBoundary>}
         <MobileTopbar
+          onDay={showDay}
+          onPlain={()=>{prefs.setTableView('plain');switchMobileSection('table','table');}}
           mobileSection={mobileSection}
           displayChartTitle={displayChartTitle}
           birthDate={editor.birthDate}
@@ -1284,6 +1300,7 @@ export function App() {
           }}
         >
           <ActivityRail
+            onDay={showDay}
             locale={locale}
             activeDrawer={activeDrawer}
             onToggleDrawer={(tab) => {

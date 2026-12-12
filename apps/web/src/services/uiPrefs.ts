@@ -22,7 +22,33 @@ export interface DismissedHints {
   chartHighlight: boolean;
 }
 
+export interface DayCity {
+  nameRu: string;
+  nameEn: string;
+  country: string;
+  latitude: number;
+  longitude: number;
+  ianaTimezone: string;
+}
+
+function sanitizeCity(city: DayCity | null | undefined): DayCity | null {
+  if (!city || typeof city !== 'object') return null;
+  const { nameRu, nameEn, country, latitude, longitude, ianaTimezone } = city;
+  if (typeof nameRu !== 'string' || typeof nameEn !== 'string' || !nameEn ||
+      typeof country !== 'string' || typeof ianaTimezone !== 'string' ||
+      !Number.isFinite(latitude) || Math.abs(latitude)>90 ||
+      !Number.isFinite(longitude) || Math.abs(longitude)>180) return null;
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: ianaTimezone });
+    return { nameRu, nameEn, country, latitude, longitude, ianaTimezone };
+  } catch {
+    return null;
+  }
+}
+
 export interface UiPrefs {
+  dayCity: DayCity | null;
+  startWithDay: boolean;
   pinnedCharts: string[];
   tableView: TableView;
   theme: Theme;
@@ -50,6 +76,8 @@ const LEGACY_CLOCK_FORMAT_KEY = 'jyotish_clock_format';
 const VALID_EN_DATE_FORMATS = new Set<DateFormatId>(['dmy-slash', 'mdy-slash', 'ymd-dash']);
 
 export const DEFAULT_UI_PREFS: UiPrefs = {
+  startWithDay: false,
+  dayCity: null,
   pinnedCharts: [],
   tableView: 'positions',
   theme: 'paper',
@@ -195,6 +223,8 @@ export function loadUiPrefs(): UiPrefs {
         : 'md';
 
     return {
+      dayCity: sanitizeCity(obj?.dayCity),
+      startWithDay: obj?.startWithDay === true,
       pinnedCharts: Array.isArray(obj?.pinnedCharts)
         ? [...new Set(obj.pinnedCharts.filter(id => typeof id === 'string' && id.length > 0))]
         : [],
