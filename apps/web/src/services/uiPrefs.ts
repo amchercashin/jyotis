@@ -13,7 +13,7 @@ export type Theme = 'paper' | 'graphite';
 
 export type ClockFormatOverrides = Partial<Record<Locale, ClockFormat>>;
 
-export const TABLE_VIEWS = ['positions', 'details', 'vargas', 'chakra', 'plain'] as const;
+export const TABLE_VIEWS = ['positions', 'details', 'vargas', 'chakra', 'centers', 'plain'] as const;
 export type TableView = typeof TABLE_VIEWS[number];
 
 export interface DismissedHints {

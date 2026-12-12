@@ -69,6 +69,7 @@ const labels = {
     details: 'Подробно',
     vargas: 'Варги',
     chakra: 'Накшатры',
+    centers: 'Чакры',
     plain: 'Я не астролог',
   },
   en: {
@@ -76,6 +77,7 @@ const labels = {
     details: 'Details',
     vargas: 'Vargas',
     chakra: 'Nakshatras',
+    centers: 'Chakras',
     plain: 'Plain language',
   },
 };
@@ -449,6 +451,71 @@ export function Positions({
             })}
           </div>
         </>
+      )}
+      {view === 'centers' && (
+        <div className="centers">
+          <div className="pos-line">
+            <strong>{ru ? 'Планеты на чакрах · D-1' : 'Planets by chakra · D-1'}</strong>
+            <InfoPopover
+              title={ru ? 'Как сгруппированы знаки' : 'Sign groups'}
+              ariaLabel={ru ? 'Метод расчёта чакр' : 'Chakra method'}
+            >
+              <p>
+                {ru
+                  ? 'Два знака одного управителя образуют пару. Рак и Лев относятся к светилам. В строках показаны грахи в этих знаках по D-1, включая узлы. Это символическая классификация.'
+                  : 'Signs with a common lord form a pair. Cancer and Leo pair the luminaries. Each row lists the D-1 grahas in those signs, including nodes. This is a symbolic classification.'}
+              </p>
+            </InfoPopover>
+          </div>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>{ru ? 'Чакра' : 'Chakra'}</th>
+                <th>{ru ? 'Знаки' : 'Signs'}</th>
+                <th>{ru ? 'Грахи' : 'Grahas'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(
+                [
+                  [4, 3],
+                  [5, 2],
+                  [6, 1],
+                  [7, 0],
+                  [8, 11],
+                  [9, 10],
+                ] as const
+              ).map(([a, b], idx) => {
+                const bodies = ALL_GRAHAS.filter((body) =>
+                  [a, b].some((i) => chart.grahas[body].signIndex === i),
+                );
+                return (
+                  <tr key={a}>
+                    <td>{6 - idx}</td>
+                    <td>
+                      {sign(a)}, {sign(b)}
+                    </td>
+                    <td>
+                      {bodies.length
+                        ? bodies.map((body) => (
+                            <button
+                              type="button"
+                              key={body}
+                              className="btn"
+                              aria-pressed={selected === body}
+                              onClick={() => toggle(body)}
+                            >
+                              {name(body)}
+                            </button>
+                          ))
+                        : '—'}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
       {view === 'chakra' && (
         <>
