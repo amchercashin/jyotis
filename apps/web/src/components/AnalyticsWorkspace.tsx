@@ -1,4 +1,4 @@
-import { Suspense, lazy, type ReactNode } from 'react';
+import { Suspense, lazy, useRef, useLayoutEffect, type ReactNode } from 'react';
 import {
   formatDms,
   findActiveVimshottariChainFromSummary,
@@ -77,7 +77,8 @@ interface AnalyticsWorkspaceProps {
   onChangeExtraTab: (tab: 'panchanga' | 'yogas' | 'notes') => void;
   selectedGraha: CelestialBody | null;
   onSelectGraha: (body: CelestialBody | null) => void;
-  activeFourthVarga: ChartViewId;
+  views: readonly ChartViewId[];
+  inspectorFirst: boolean;
   selectedGrahaYogaChips: InspectorYogaChip[];
   showChartHighlightHint: boolean;
   onDismissChartHighlightHint: () => void;
@@ -136,7 +137,8 @@ export function AnalyticsWorkspace({
   onChangeExtraTab,
   selectedGraha,
   onSelectGraha,
-  activeFourthVarga,
+  views,
+  inspectorFirst,
   selectedGrahaYogaChips,
   showChartHighlightHint,
   onDismissChartHighlightHint,
@@ -156,6 +158,12 @@ export function AnalyticsWorkspace({
   onReloadApp,
 }: AnalyticsWorkspaceProps) {
   const t = UI_TEXT[locale];
+  const paneRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (inspectorFirst && selectedGraha && layout.mode === 'studio-2col' && paneRef.current) {
+      paneRef.current.scrollTop = 0;
+    }
+  }, [selectedGraha, inspectorFirst, layout.mode]);
   const isMobileViewport = layout.isMobileViewport;
   const effectivePrimaryTab: Exclude<CenterTab, 'dasha'> =
     centerTab === 'dasha' ? 'table' : centerTab;
@@ -277,7 +285,7 @@ export function AnalyticsWorkspace({
     return (
       <div>
         <div className="tabular" style={{ fontSize: 11.5, color: 'var(--muted)', marginBottom: 8 }}>
-          <Term id="concept.ayanamsha">{t.ayanamsha}</Term>: {formatDms(chart.ayanamshaDeg)} (
+          <strong>{locale === 'ru' ? 'Панчанга рождения' : 'Birth panchanga'}</strong> · {birthDate} {birthTime} · <Term id="concept.ayanamsha">{t.ayanamsha}</Term>: {formatDms(chart.ayanamshaDeg)} (
           {formatAyanamshaName(chart.config.ayanamsha)})
         </div>
         <div className="panchanga-grid tabular">
@@ -374,6 +382,30 @@ export function AnalyticsWorkspace({
             </div>
           </div>
         </div>
+        <div className="inspector-kv tabular">
+          {chart.panchanga.gulika && (
+            <div className="inspector-kv-row">
+              <span style={{ color: 'var(--muted)' }}>
+                <Term id="concept.gulika">{locale === 'ru' ? 'Гулика (Gk)' : 'Gulika (Gk)'}</Term>
+              </span>
+              <span>
+                {formatRashiName(chart.panchanga.gulika.signIndex, locale, terminology)}{' '}
+                {formatDms(chart.panchanga.gulika.degreeInSign)}
+              </span>
+            </div>
+          )}
+          {chart.panchanga.mandi && (
+            <div className="inspector-kv-row">
+              <span style={{ color: 'var(--muted)' }}>
+                <Term id="concept.mandi">{locale === 'ru' ? 'Манди (Md)' : 'Mandi (Md)'}</Term>
+              </span>
+              <span>
+                {formatRashiName(chart.panchanga.mandi.signIndex, locale, terminology)}{' '}
+                {formatDms(chart.panchanga.mandi.degreeInSign)}
+              </span>
+            </div>
+          )}
+        </div>
         {chart.planetaryWars.length > 0 && (
           <div className="notice-warn" style={{ marginTop: 8, marginBottom: 0 }}>
             <strong>
@@ -435,7 +467,7 @@ export function AnalyticsWorkspace({
         <GrahaInspector
           chart={chart}
           selectedGraha={selectedGraha}
-          focusVarga={activeFourthVarga}
+          views={views}
           locale={locale}
           terminology={terminology}
           retroStyle={retroStyle}
@@ -512,7 +544,7 @@ export function AnalyticsWorkspace({
   );
 
   return (
-    <div className="right-pane">
+    <div className="right-pane" ref={paneRef}>
       <div className="right-pane-header">
         {/* QUIET FRAMELESS 1-LINE STATUS BAR */}
         <div className="right-meta-strip desktop-only">
@@ -672,6 +704,7 @@ export function AnalyticsWorkspace({
               </section>
             )}
             <aside
+              style={inspectorFirst && selectedGraha && !isMobileViewport ? { order: -1 } : undefined}
               className={`inspector-col ${
                 mobileSection === 'db' ||
                 (selectedGraha !== null &&

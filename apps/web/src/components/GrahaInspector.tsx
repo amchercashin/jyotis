@@ -8,7 +8,6 @@ import {
   type CelestialBody,
   type FullChartResult,
   type SevenGraha,
-  type VargaId,
 } from '@jyotish/core';
 import { X } from 'lucide-react';
 import {
@@ -29,7 +28,7 @@ import {
   type TerminologyStyle,
 } from '../i18n/terms.ts';
 import { Term } from './Term.tsx';
-import { getAspectOffsets, type ChartViewId } from './VedicChartSvg.tsx';
+import { getChartViewLagnaSign, getChartViewShortTab, getAspectOffsets, type ChartViewId } from './VedicChartSvg.tsx';
 
 export interface InspectorYogaChip {
   readonly id: string;
@@ -42,7 +41,7 @@ export interface InspectorYogaChip {
 interface GrahaInspectorProps {
   chart: FullChartResult;
   selectedGraha: CelestialBody | null;
-  focusVarga?: ChartViewId;
+  views: readonly ChartViewId[];
   locale: Locale;
   terminology: TerminologyStyle;
   retroStyle?: RetrogradeStyle;
@@ -58,7 +57,7 @@ const TEMP_FRIEND_HOUSES = new Set([2, 3, 4, 10, 11, 12]);
 export function GrahaInspector({
   chart,
   selectedGraha,
-  focusVarga,
+  views,
   locale,
   terminology,
   retroStyle = 'parentheses',
@@ -72,19 +71,6 @@ export function GrahaInspector({
   const ru = locale === 'ru';
 
   if (!selectedGraha) {
-    const presetTermId =
-      chart.config.presetId === 'jhora_sjc'
-        ? 'concept.preset_jhora'
-        : chart.config.presetId === 'classic_ru'
-          ? 'concept.preset_classic'
-          : 'concept.preset_custom';
-    const presetTitle =
-      chart.config.presetId === 'jhora_sjc'
-        ? t.presetJhora
-        : chart.config.presetId === 'classic_ru'
-          ? t.presetClassic
-          : t.presetCustom;
-
     const lagnesh = RASHIS[chart.lagna.signIndex]!.lord;
     return (
       <div>
@@ -175,44 +161,7 @@ export function GrahaInspector({
               )}
             </span>
           </div>
-          {chart.panchanga.gulika && (
-            <div className="inspector-kv-row">
-              <span style={{ color: 'var(--muted)' }}>
-                <Term id="concept.gulika">{ru ? 'Гулика (Gk)' : 'Gulika (Gk)'}</Term>
-              </span>
-              <span>
-                {formatRashiName(chart.panchanga.gulika.signIndex, locale, terminology)}{' '}
-                {formatDms(chart.panchanga.gulika.degreeInSign)}
-              </span>
-            </div>
-          )}
-          {chart.panchanga.mandi && (
-            <div className="inspector-kv-row">
-              <span style={{ color: 'var(--muted)' }}>
-                <Term id="concept.mandi">{ru ? 'Манди (Md)' : 'Mandi (Md)'}</Term>
-              </span>
-              <span>
-                {formatRashiName(chart.panchanga.mandi.signIndex, locale, terminology)}{' '}
-                {formatDms(chart.panchanga.mandi.degreeInSign)}
-              </span>
-            </div>
-          )}
         </div>
-
-        <div
-          style={{
-            marginTop: 10,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 8,
-            fontSize: 12,
-            color: 'var(--muted)',
-          }}
-        >
-          <Term id={presetTermId}>{presetTitle}</Term>
-        </div>
-
       </div>
     );
   }
@@ -265,30 +214,7 @@ export function GrahaInspector({
         : `${grahaName} loses planetary war to ${formatGrahaName(grahaWar.winner, locale, terminology)} (Δ${grahaWar.separationDeg.toFixed(2)}°).`
     : undefined;
 
-  // Cross-layer vertical slice: D-1 -> Moon (Chandra) -> D-9 -> active 4th varga (default D-10)
-  const moonSign = chart.grahas.Moon.signIndex;
-  const moonHouse = ((g.signIndex - moonSign + 12) % 12) + 1;
   const d9Sign = chart.vargas.D9.grahas[selectedGraha].signIndex;
-  const d9House = ((d9Sign - chart.vargas.D9.lagnaSign + 12) % 12) + 1;
-  const d9Dig = getVargaSignDignity(selectedGraha, d9Sign);
-
-  const fourthVargaId: VargaId =
-    focusVarga &&
-    focusVarga !== 'D1' &&
-    focusVarga !== 'D9' &&
-    focusVarga !== 'CHANDRA' &&
-    focusVarga !== 'SURYA' &&
-    focusVarga !== 'CHALIT'
-      ? focusVarga
-      : 'D10';
-  const fvChart = chart.vargas[fourthVargaId];
-  const fvSign = fvChart.grahas[selectedGraha].signIndex;
-  const fvHouse = ((fvSign - fvChart.lagnaSign + 12) % 12) + 1;
-  const fvDig = getVargaSignDignity(selectedGraha, fvSign);
-
-  const d1DigTag = formatDignityShortTag(g.dignity, locale, terminology);
-  const d9DigTag = formatDignityShortTag(d9Dig, locale, terminology);
-  const fvDigTag = formatDignityShortTag(fvDig, locale, terminology);
   const houseUnit = ru ? 'д' : 'H';
   const nakRefSub =
     g.nakshatra.iast !== g.nakshatra[locale]
@@ -366,42 +292,22 @@ export function GrahaInspector({
     house: ((g.wholeSignHouse - 1 + asp.offset) % 12) + 1,
   }));
 
-  const xrayItems = [
-    {
-      id: 'D-1',
-      termId: 'chart.D1',
-      label: ru ? 'D-1 Раши' : 'D-1 Rashi',
-      house: `${g.wholeSignHouse}${houseUnit}`,
-      sign: signName,
-      tag: d1DigTag,
-    },
-    {
-      id: 'CHANDRA',
-      termId: 'chart.CHANDRA',
-      label: ru ? 'От Луны ☾' : 'From Moon ☾',
-      house: `${moonHouse}${houseUnit}`,
-      sign: signName,
-      tag: null,
-    },
-    {
-      id: 'D-9',
-      termId: 'chart.D9',
-      label: ru ? 'D-9 Навамша' : 'D-9 Navamsha',
-      house: `${d9House}${houseUnit}`,
-      sign: d9SignName,
-      tag: g.isVargottama
-        ? { text: ru ? 'варготт. ▫' : 'vargott. ▫', tone: 'benefic' }
-        : d9DigTag,
-    },
-    {
-      id: fourthVargaId,
-      termId: `chart.${fourthVargaId}`,
-      label: fourthVargaId.replace(/^D/, 'D-'),
-      house: `${fvHouse}${houseUnit}`,
-      sign: formatRashiName(fvSign, locale, terminology),
-      tag: fvDigTag,
-    },
-  ];
+  // Match the visible grid exactly, including reordered and repeated views.
+  const xrayItems = views.map((view, index) => {
+    const rotated = view === 'SURYA' || view === 'CHANDRA' || view === 'CHALIT';
+    const sign = rotated ? g.signIndex : chart.vargas[view].grahas[selectedGraha].signIndex;
+    const house = view === 'CHALIT' ? chalitHouse
+      : (sign - getChartViewLagnaSign(chart, view) + 12) % 12 + 1;
+    return {
+      id: view + index,
+      termId: 'chart.' + view,
+      label: getChartViewShortTab(view, locale),
+      house: ru ? house + ' дом' : 'H' + house,
+      sign: formatRashiName(sign, locale, terminology),
+      tag: rotated ? null : formatDignityShortTag(
+        view === 'D1' ? g.dignity : getVargaSignDignity(selectedGraha, sign), locale, terminology),
+    };
+  });
 
   return (
     <div className="tabular">
@@ -413,7 +319,7 @@ export function GrahaInspector({
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--muted)' }}>
-              {ru ? 'Досье грахи' : 'Graha Dossier'}
+              {signName} · {formatDms(g.degreeInSign)}
             </span>
             {onClose && (
               <button
@@ -534,7 +440,7 @@ export function GrahaInspector({
         )}
       </div>
 
-      {/* Cross-layer X-ray strip: D-1 -> Moon -> D-9 -> 4th lens */}
+
       <div className="xray-grid" role="group" aria-label={ru ? 'Срез грахи по слоям' : 'Graha across layers'}>
         {xrayItems.map((it) => (
           <div key={it.id} className="xray-cell">
@@ -552,6 +458,25 @@ export function GrahaInspector({
         ))}
       </div>
 
+      {grahaYogas && grahaYogas.length > 0 && (
+        <div className="inspector-yogas-block">
+          <div className="inspector-yogas-title">
+            {ru ? 'Йоги и связи этой грахи' : 'Yogas & Links'}
+          </div>
+          <div className="inspector-yogas-chips">
+            {grahaYogas.map((chip) => (
+              <button
+                key={chip.id}
+                type="button"
+                className={`yoga-mini-chip tone-${chip.tone} ${chip.active ? 'active' : ''}`}
+                onClick={chip.onClick}
+              >
+                ✦ {chip.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="inspector-kv" style={{ borderBottom: 'none', paddingBottom: 0 }}>
         <div className="inspector-kv-row">
           <span style={{ color: 'var(--muted)' }}>
@@ -605,7 +530,7 @@ export function GrahaInspector({
               {...(onSelectGraha && dispositor !== selectedGraha
                 ? {
                     action: {
-                      label: ru ? `Досье: ${dispositorName}` : `Inspect ${dispositorName}`,
+                      label: ru ? `Разобрать · ${dispositorName}` : `Inspect ${dispositorName}`,
                       onClick: () => onSelectGraha(dispositor),
                     },
                   }
@@ -690,7 +615,7 @@ export function GrahaInspector({
               {...(onSelectGraha && g.nakshatra.lord !== selectedGraha
                 ? {
                     action: {
-                      label: ru ? `Досье: ${nakLordName}` : `Inspect ${nakLordName}`,
+                      label: ru ? `Разобрать · ${nakLordName}` : `Inspect ${nakLordName}`,
                       onClick: () => onSelectGraha(g.nakshatra.lord),
                     },
                   }
@@ -743,26 +668,6 @@ export function GrahaInspector({
         </div>
       </div>
 
-      {/* Connected Yogas & Sambandha for this planet (wired in Stage 2) */}
-      {grahaYogas && grahaYogas.length > 0 && (
-        <div className="inspector-yogas-block">
-          <div className="inspector-yogas-title">
-            {ru ? 'Йоги и связи этой грахи' : 'Yogas & Links'}
-          </div>
-          <div className="inspector-yogas-chips">
-            {grahaYogas.map((chip) => (
-              <button
-                key={chip.id}
-                type="button"
-                className={`yoga-mini-chip tone-${chip.tone} ${chip.active ? 'active' : ''}`}
-                onClick={chip.onClick}
-              >
-                ✦ {chip.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

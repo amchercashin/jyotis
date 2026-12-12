@@ -473,14 +473,6 @@ textarea {
   flex: 1;
 }
 
-.rail-meta {
-  font-size: 9px;
-  font-weight: 600;
-  color: var(--muted);
-  opacity: 0.72;
-  letter-spacing: 0.03em;
-}
-
 /* Separate Overlay / Pinned Drawer for Input & DB */
 .drawer-backdrop {
   position: fixed;

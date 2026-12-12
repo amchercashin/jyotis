@@ -120,6 +120,7 @@ export function App() {
   const [centerTab, setCenterTab] = useState<CenterTab>('table');
   const [extraTab, setExtraTab] = useState<'panchanga' | 'yogas' | 'notes'>('panchanga');
   const [mobileSection, setMobileSection] = useState<MobileSection>('charts');
+  const [inspectorFirst, setInspectorFirst] = useState(false);
   const [selectedGraha, setSelectedGraha] = useState<CelestialBody | null>(null);
   const [pinnedYoga, setPinnedYoga] = useState<DetectedYoga | null>(null);
   const [hoveredYoga, setHoveredYoga] = useState<DetectedYoga | null>(null);
@@ -424,7 +425,7 @@ export function App() {
   const mobileSheetOpen = Boolean(
     res &&
       selectedGraha &&
-      isMobileViewport &&
+      isMobileViewport && !pediaOpen &&
       !(layout.isMobileLandscape && mobileSection === 'charts'),
   );
   useFocusTrap(mobileSheetRef, mobileSheetOpen);
@@ -930,7 +931,6 @@ export function App() {
     if (!selectedGraha || !yogaReport) return [];
     return yogaReport.all
       .filter((y) => y.grahas.includes(selectedGraha))
-      .slice(0, 8)
       .map((y) => ({
         id: y.id,
         label: `${locale === 'ru' ? y.nameRu : y.nameEn}${y.lens !== 'D1' ? ` (${y.lens === 'CHANDRA' ? '☾' : 'D-9'})` : ''}`,
@@ -1457,7 +1457,7 @@ export function App() {
               locale={locale}
               terminology={terminology}
               selectedGraha={selectedGraha}
-              onSelectGraha={setSelectedGraha}
+              onSelectGraha={(body) => { setInspectorFirst(true); setSelectedGraha(body); }}
               compactCharts={layout.isNarrowScreen}
               yogaReport={yogaReport}
               activeYoga={activeYoga}
@@ -1528,8 +1528,9 @@ export function App() {
               extraTab={extraTab}
               onChangeExtraTab={setExtraTab}
               selectedGraha={selectedGraha}
-              onSelectGraha={setSelectedGraha}
-              activeFourthVarga={prefs.chartSlots[3]}
+              onSelectGraha={(body) => { setInspectorFirst(false); setSelectedGraha(body); }}
+              views={prefs.chartSlots}
+              inspectorFirst={inspectorFirst}
               selectedGrahaYogaChips={selectedGrahaYogaChips}
               showChartHighlightHint={!prefs.dismissedHints.chartHighlight}
               onDismissChartHighlightHint={prefs.dismissChartHighlightHint}
@@ -1579,7 +1580,7 @@ export function App() {
               <GrahaInspector
                 chart={res}
                 selectedGraha={selectedGraha}
-                focusVarga={prefs.chartSlots[3]}
+                views={prefs.chartSlots}
                 locale={locale}
                 terminology={terminology}
                 retroStyle={prefs.retroStyle}

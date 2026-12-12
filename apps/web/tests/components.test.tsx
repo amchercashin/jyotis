@@ -276,7 +276,7 @@ describe('React UI component interactions (happy-dom)', () => {
         <GrahaInspector
           chart={chart}
           selectedGraha="Mars"
-          focusVarga="D10"
+          views={['D7','SURYA','CHALIT','D7']}
           locale="en"
           terminology="localized"
           retroStyle="parentheses"
@@ -288,6 +288,7 @@ describe('React UI component interactions (happy-dom)', () => {
       </TermContextProvider>,
     );
 
+    expect(Array.from(document.querySelectorAll('.xray-label'), el=>el.textContent)).toEqual(['D-7','Sun','Chalit','D-7']);
     // Mars in H10 aspects 4th (H1), 7th (H4), 8th (H5) — verify drishti chips & dismissible first-click hint!
     const drishtiChips = Array.from(document.querySelectorAll('.drishti-inline-chip'));
     expect(drishtiChips.length).toBe(3);

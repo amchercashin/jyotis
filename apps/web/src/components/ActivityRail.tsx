@@ -75,7 +75,7 @@ export function ActivityRail({
     <nav className="activity-rail desktop-only no-print" aria-label="Workspace navigation">
       <div
         className="rail-brand"
-        title={`${t.appTitle} · ${t.subtitle}${calcVersion ? ` · Swe ${calcVersion}` : ''}`}
+        title={`${t.appTitle} · ${t.subtitle}${calcVersion ? ` · Swiss Ephemeris ${calcVersion}` : ''}${computeMs!==undefined ? ` · ${computeMs.toFixed(1)} ms` : ''}`}
       >
         <img src={`${import.meta.env.BASE_URL}icon.svg`} alt={t.appTitle} className="brand-mark" />
       </div>
@@ -230,14 +230,6 @@ export function ActivityRail({
         <span>{t.railSettings}</span>
       </button>
 
-      {calcVersion && (
-        <div
-          className="rail-meta tabular"
-          title={`Swiss Ephemeris WASM ${calcVersion}${computeMs !== undefined ? ` · ${computeMs.toFixed(1)} ms` : ''}`}
-        >
-          Swe
-        </div>
-      )}
     </nav>
   );
 }
