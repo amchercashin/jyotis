@@ -120,13 +120,10 @@ export function getNakshatraPosition(longitude: number): {
   pada: 1 | 2 | 3 | 4;
   progressInNakshatra: number;
 } {
-  const lon = normalizeLongitude(longitude);
-  const nakSpan = 360 / 27; // 13.333333...°
-  const rawIndex = Math.floor(lon / nakSpan);
-  const index = Math.min(26, Math.max(0, rawIndex));
-  const offset = lon - index * nakSpan;
-  const progress = offset / nakSpan;
-  const pada = (Math.min(3, Math.floor(progress * 4)) + 1) as 1 | 2 | 3 | 4;
+  const quarters = nakshatraQuarters(longitude);
+  const index = Math.floor(quarters / 4);
+  const progress = quarters / 4 - index;
+  const pada = (Math.floor(quarters) % 4 + 1) as 1 | 2 | 3 | 4;
   return {
     nakshatra: NAKSHATRAS[index]!,
     pada,
@@ -482,4 +479,29 @@ export function detectGrahaYuddha(
     }
   }
   return wars;
+}
+
+// A pada and a navamsha span the same 3°20′. Snap floating-point noise
+// at exact boundaries, before partitioning the ecliptic in either system.
+export function nakshatraQuarters(longitude: number): number {
+  const q = normalizeLongitude(longitude) * 3 / 10;
+  const nearest = Math.round(q);
+  return nearest < 108 && Math.abs(nearest - q) < 1e-12 ? nearest : Math.min(q, 108 - 1e-13);
+}
+
+export const CHARA_KARAKAS = ['AK', 'AmK', 'BK', 'MK', 'PK', 'GK', 'DK'] as const;
+export type CharaKaraka = typeof CHARA_KARAKAS[number];
+
+/** Seven-karaka convention. Exact ties remain unresolved instead of using array order. */
+export function charaKarakas(
+  grahas: Record<SevenGraha, { readonly degreeInSign: number }>,
+): Partial<Record<CelestialBody, CharaKaraka>> {
+  const bodies = [...SEVEN_GRAHAS].sort((a,b) => grahas[b].degreeInSign - grahas[a].degreeInSign);
+  const result: Partial<Record<CelestialBody, CharaKaraka>> = {};
+  bodies.forEach((body, i) => {
+    if (!bodies.some(other => other !== body && grahas[other].degreeInSign === grahas[body].degreeInSign)) {
+      result[body] = CHARA_KARAKAS[i]!;
+    }
+  });
+  return result;
 }

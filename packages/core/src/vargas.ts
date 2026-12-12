@@ -3,7 +3,7 @@ import {
   type CelestialBody,
   type VargaVariants,
 } from '@jyotish/ephemeris-interface';
-import { getDegreeInSign, getRashiIndex, normalizeLongitude, type RashiIndex } from './zodiac.ts';
+import { nakshatraQuarters, getDegreeInSign, getRashiIndex, normalizeLongitude, type RashiIndex } from './zodiac.ts';
 
 export type VargaId =
   | 'D1'
@@ -145,8 +145,7 @@ export function calcVargaSign(
     }
 
     case 'D9': {
-      const part = Math.min(8, Math.floor((deg * 9) / 30));
-      return mod12(sign * 9 + part);
+      return mod12(Math.floor(nakshatraQuarters(lon)));
     }
 
     case 'D10': {
