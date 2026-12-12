@@ -39,6 +39,7 @@ const D1_META = SHODASHAVARGAS.find((v) => v.id === 'D1')!;
 const D9_META = SHODASHAVARGAS.find((v) => v.id === 'D9')!;
 
 interface ChartsStageProps {
+  bookmarks: ReactNode;
   mobileSection: MobileSection;
   isMobileViewport: boolean;
   displayChartTitle: string;
@@ -80,6 +81,7 @@ interface ChartsStageProps {
 }
 
 export function ChartsStage({
+  bookmarks,
   mobileSection,
   isMobileViewport,
   displayChartTitle,
@@ -149,6 +151,7 @@ export function ChartsStage({
 
   return (
     <section className={`charts-stage ${mobileSection !== 'charts' ? 'mobile-hide' : ''}`}>
+      {isMobileViewport && bookmarks}
       {/* Mobile-only compact chart title & sensitivity bar */}
       <div className="panel mobile-only-block" style={{ marginBottom: 8, padding: '8px 10px' }}>
         <div className="chart-toolbar" style={{ marginBottom: 0 }}>

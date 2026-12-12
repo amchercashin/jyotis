@@ -39,6 +39,7 @@ const DashaTree = lazy(() =>
 import { Positions, type PositionsControls } from './Positions.tsx';
 
 interface AnalyticsWorkspaceProps {
+  bookmarks: ReactNode;
   positions: PositionsControls;
   layout: WorkspaceLayoutInfo;
   activeDrawer: DrawerTab;
@@ -99,6 +100,7 @@ interface AnalyticsWorkspaceProps {
 }
 
 export function AnalyticsWorkspace({
+  bookmarks,
   positions,
   layout,
   activeDrawer,
@@ -546,6 +548,7 @@ export function AnalyticsWorkspace({
   return (
     <div className="right-pane" ref={paneRef}>
       <div className="right-pane-header">
+        {!isMobileViewport && bookmarks}
         {/* QUIET FRAMELESS 1-LINE STATUS BAR */}
         <div className="right-meta-strip desktop-only">
           {!(activeDrawer === 'input' && effectiveDrawerPinned) ? (

@@ -536,7 +536,23 @@ export function App() {
     }
   };
 
+  const canLeaveChart = () => !editor.hasUnsavedEdits || window.confirm(
+    locale === 'ru'
+      ? 'В текущей карте есть несохранённые изменения. Продолжить без сохранения?'
+      : 'The current chart has unsaved changes. Continue without saving?',
+  );
+
+  const openSavedChart = (record: SavedChartRecord) => {
+    if (record.id !== editor.activeId) {
+      if (!canLeaveChart()) return;
+      editor.loadChartIntoEditor(record);
+    }
+    switchMobileSection('charts');
+    if (!effectiveDrawerPinned) setActiveDrawer(null);
+  };
+
   const handleOpenFamousChart = (entry: FamousChartEntry) => {
+    if (!canLeaveChart()) return;
     const existingSaved = savedCharts.find((c) => c.id === entry.id);
     if (existingSaved && !isUntouchedDemoChart(existingSaved)) {
       editor.loadChartIntoEditor(existingSaved);
@@ -1137,6 +1153,23 @@ export function App() {
     </ChunkErrorBoundary>
   );
 
+  const bookmarks = !anonymize && prefs.pinnedCharts.some(id=>savedChartIds.has(id)) && (
+    <nav className="chart-bookmarks no-print" aria-label={locale==='ru'?'Закладки':'Bookmarked charts'}>
+      {prefs.pinnedCharts.map(id=>{
+        const record = savedCharts.find(c=>c.id===id);
+        if (!record) return null;
+        return <div key={id} className={id===editor.activeId?'current':''}>
+          <button type="button" aria-current={id===editor.activeId?'page':undefined}
+            title={record.name+' · '+record.localDateTime.replace('T',' ')}
+            onClick={()=>openSavedChart(record)}>{record.name}</button>
+          <button type="button" title={locale==='ru'?'Убрать из закладок':'Remove bookmark'}
+            aria-label={(locale==='ru'?'Убрать из закладок · ':'Remove bookmark · ')+record.name}
+            onClick={()=>prefs.toggleChartPin(id)}>×</button>
+        </div>
+      })}
+    </nav>
+  );
+
   return (
     <TermContextProvider value={termContextValue}>
       <div className="app-shell">
@@ -1261,6 +1294,7 @@ export function App() {
             hasDbAttentionDot={Boolean(storageHealth.showReminder || storageError)}
             onNewChart={() => {
               if (isPediaFullscreen) closePedia();
+              if (!canLeaveChart()) return;
               editor.handleNewChart();
               setActiveDrawer('input');
             }}
@@ -1313,7 +1347,7 @@ export function App() {
                 drawerPinned={prefs.drawerPinned}
                 onTogglePinDrawer={() => prefs.setDrawerPinned((p) => !p)}
                 onCloseDrawer={() => setActiveDrawer(null)}
-                onNewChart={editor.handleNewChart}
+                onNewChart={() => { if (canLeaveChart()) editor.handleNewChart(); }}
                 anonymize={anonymize}
                 displayChartTitle={displayChartTitle}
                 activeId={editor.activeId}
@@ -1413,11 +1447,9 @@ export function App() {
                 onImportJhdClick={() => jhdInputRef.current?.click()}
                 onExportJson={() => void handleExportJson()}
                 onImportJsonClick={() => jsonInputRef.current?.click()}
-                onSelectSavedChart={(c) => {
-                  editor.loadChartIntoEditor(c);
-                  switchMobileSection('charts');
-                  if (!effectiveDrawerPinned) setActiveDrawer(null);
-                }}
+                pinnedCharts={prefs.pinnedCharts}
+                onToggleChartPin={prefs.toggleChartPin}
+                onSelectSavedChart={openSavedChart}
                 onDeleteChart={(c) => void handleDeleteChart(c)}
                 onOpenFamousChart={handleOpenFamousChart}
                 onSaveFamousToMyCharts={(entry) => void handleSaveFamousToMyCharts(entry)}
@@ -1428,6 +1460,7 @@ export function App() {
           {/* CENTERED ADAPTIVE WORKSPACE CANVAS */}
           <div className="workspace-canvas" hidden={isPediaFullscreen}>
             <ChartsStage
+              bookmarks={bookmarks}
               mobileSection={mobileSection}
               isMobileViewport={isMobileViewport}
               displayChartTitle={displayChartTitle}
@@ -1474,6 +1507,7 @@ export function App() {
             />
 
             <AnalyticsWorkspace
+              bookmarks={bookmarks}
               positions={{
                 view: prefs.tableView,
                 onView: prefs.setTableView,

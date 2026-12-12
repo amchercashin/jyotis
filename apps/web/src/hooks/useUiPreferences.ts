@@ -34,6 +34,7 @@ import {
 
 export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   const [initialPrefs] = useState(loadUiPrefs);
+  const [pinnedCharts, setPinnedCharts] = useState(initialPrefs.pinnedCharts);
   const [tableView, setTableView] = useState(initialPrefs.tableView);
   const [theme, setTheme] = useState<Theme>(initialPrefs.theme);
   const [locale, setLocale] = useState<Locale>(initialPrefs.locale);
@@ -136,6 +137,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   // Persist UI preferences
   useEffect(() => {
     saveUiPrefs({
+      pinnedCharts,
       tableView,
       theme,
       locale,
@@ -155,6 +157,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
       pediaFontScale,
     });
   }, [
+    pinnedCharts,
     tableView,
     theme,
     locale,
@@ -201,6 +204,10 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
     setTheme,
     tableView,
     setTableView,
+    pinnedCharts,
+    toggleChartPin: (id: string) => setPinnedCharts(prev =>
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]),
+
     dismissPositions: () => setDismissedHints(prev => ({ ...prev, positions: true })),
     locale,
     setLocale,

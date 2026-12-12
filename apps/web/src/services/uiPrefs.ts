@@ -23,6 +23,7 @@ export interface DismissedHints {
 }
 
 export interface UiPrefs {
+  pinnedCharts: string[];
   tableView: TableView;
   theme: Theme;
   locale: Locale;
@@ -49,6 +50,7 @@ const LEGACY_CLOCK_FORMAT_KEY = 'jyotish_clock_format';
 const VALID_EN_DATE_FORMATS = new Set<DateFormatId>(['dmy-slash', 'mdy-slash', 'ymd-dash']);
 
 export const DEFAULT_UI_PREFS: UiPrefs = {
+  pinnedCharts: [],
   tableView: 'positions',
   theme: 'paper',
   locale: 'ru',
@@ -193,6 +195,9 @@ export function loadUiPrefs(): UiPrefs {
         : 'md';
 
     return {
+      pinnedCharts: Array.isArray(obj?.pinnedCharts)
+        ? [...new Set(obj.pinnedCharts.filter(id => typeof id === 'string' && id.length > 0))]
+        : [],
       tableView: TABLE_VIEWS.find(v => v === obj?.tableView) ?? 'positions',
       theme,
       locale,

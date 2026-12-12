@@ -147,10 +147,19 @@ describe('uiPrefs', () => {
       drawerPinned: true,
       enDateFormatOverride: 'ymd-dash' as const,
       clockFormatOverrides: { ru: '24h' as const, en: '12h' as const },
-      dismissedHints: { chartHighlight: true },
+      tableView: 'vargas' as const,
+      pinnedCharts: ['chart-1','chart-2'],
+      dismissedHints: { chartHighlight: true, positions: true },
     };
     saveUiPrefs(custom);
     expect(loadUiPrefs()).toEqual(custom);
+
+    store.set('jyotish_ui_prefs_v1', JSON.stringify({
+      pinnedCharts: [null, '', 'abc', 'abc', {}], tableView: 'obsolete', dismissedHints: {positions: 'yes'},
+    }));
+    expect(loadUiPrefs().pinnedCharts).toEqual(['abc']);
+    expect(loadUiPrefs().tableView).toBe('positions');
+    expect(loadUiPrefs().dismissedHints.positions).toBeUndefined();
 
     // Legacy prefs JSON without dismissedHints falls back cleanly
     store.set(

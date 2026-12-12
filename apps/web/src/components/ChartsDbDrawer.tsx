@@ -33,6 +33,8 @@ interface ChartsDbDrawerProps {
   savedCharts: SavedChartRecord[];
   filteredSaved: SavedChartRecord[];
   savedChartIds: Set<string>;
+  pinnedCharts: readonly string[];
+  onToggleChartPin: (id: string) => void;
   dbFilter: string;
   onChangeDbFilter: (v: string) => void;
   famousLibrary: readonly FamousChartEntry[] | null;
@@ -76,6 +78,8 @@ export function ChartsDbDrawer({
   savedCharts,
   filteredSaved,
   savedChartIds,
+  pinnedCharts,
+  onToggleChartPin,
   dbFilter,
   onChangeDbFilter,
   famousLibrary,
@@ -234,6 +238,10 @@ export function ChartsDbDrawer({
 
           <div className="saved-list">
             {filteredSaved.map((c) => {
+              const pinned = pinnedCharts.includes(c.id);
+              const pinLabel = locale === 'ru'
+                ? (pinned ? 'Убрать из закладок' : 'В закладки')
+                : (pinned ? 'Remove bookmark' : 'Bookmark');
               const rawLib = !anonymize ? famousById.get(c.id) : undefined;
               const libEntry =
                 rawLib &&
@@ -270,8 +278,15 @@ export function ChartsDbDrawer({
                         ? ` · ${c.locationName}`
                         : ` · ${formatOffsetStr(c.utcOffsetMinutes)}`}
                     </div>
-                    {!anonymize && c.tags.length > 0 && (
+                    {!anonymize && (
                       <div className="saved-tags">
+                  {!anonymize && <button type="button" className={`btn chart-pin ${pinned ? 'btn-active' : ''}`}
+                    aria-label={pinLabel + ' · ' + c.name} aria-pressed={pinned}
+                    title={pinLabel} onClick={e=>{e.stopPropagation();onToggleChartPin(c.id);}}>
+                    {pinned ? <Check size={13}/> : <BookmarkPlus size={13}/>}
+                    {locale==='ru' ? (pinned?'В закладках':'В закладки') : (pinned?'Saved':'Bookmark')}
+                  </button>}
+
                         {c.tags.slice(0, 3).map((tag) => (
                           <span key={tag} className="tag-pill">
                             #{tag}
