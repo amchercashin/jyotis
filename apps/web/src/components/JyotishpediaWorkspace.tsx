@@ -552,7 +552,7 @@ export function JyotishpediaWorkspace({
           {!isStandalone && onClose && (
             <button
               type="button"
-              className="btn pedia-back-to-chart"
+              className={isDocked ? 'btn pedia-back-to-chart' : 'btn btn-primary pedia-back-to-chart'}
               onClick={onClose}
               title={
                 isDocked
@@ -566,7 +566,7 @@ export function JyotishpediaWorkspace({
             >
               {isDocked ? <X size={14} /> : <ArrowLeft size={14} />}
               <span className="pedia-btn-label">
-                {isDocked ? (ru ? 'Скрыть' : 'Close') : ru ? 'К карте' : 'Chart'}
+                {isDocked ? (ru ? 'Скрыть' : 'Close') : ru ? 'К карте' : 'Back to chart'}
               </span>
             </button>
           )}
@@ -574,7 +574,7 @@ export function JyotishpediaWorkspace({
           {isStandalone && onOpenFullApp && (
             <button
               type="button"
-              className="btn pedia-back-to-chart"
+              className={isDocked ? 'btn pedia-back-to-chart' : 'btn btn-primary pedia-back-to-chart'}
               onClick={onOpenFullApp}
             >
               <ArrowLeft size={14} />

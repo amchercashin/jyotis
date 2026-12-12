@@ -5,6 +5,7 @@ import {
   Eye,
   EyeOff,
   LayoutGrid,
+  Layers,
   Link2,
   PenLine,
   Plus,
@@ -34,6 +35,7 @@ interface ActivityRailProps {
   desktopLayout: DesktopLayoutPreference;
   onToggleDesktopLayout: () => void;
   pediaOpen: boolean;
+  onChart: () => void;
   onOpenPedia: () => void;
   isCustomPreset: boolean;
   updateSnapshot: AppUpdateSnapshot;
@@ -59,6 +61,7 @@ export function ActivityRail({
   desktopLayout,
   onToggleDesktopLayout,
   pediaOpen,
+  onChart,
   onOpenPedia,
   isCustomPreset,
   updateSnapshot,
@@ -76,6 +79,17 @@ export function ActivityRail({
       >
         <img src={`${import.meta.env.BASE_URL}icon.svg`} alt={t.appTitle} className="brand-mark" />
       </div>
+
+      <button
+        type="button"
+        className={`rail-btn ${!pediaOpen && !activeDrawer ? 'active' : ''}`}
+        onClick={onChart}
+        aria-current={!pediaOpen && !activeDrawer ? 'page' : undefined}
+        title={locale === 'ru' ? 'Вернуться к текущей карте' : 'Return to current chart'}
+      >
+        <Layers size={16.5} />
+        <span>{locale === 'ru' ? 'Карта' : 'Chart'}</span>
+      </button>
 
       <button
         type="button"

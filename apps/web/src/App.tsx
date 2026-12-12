@@ -1112,7 +1112,10 @@ export function App() {
         <JyotishpediaWorkspace
           route={pediaRoute}
           onNavigate={setPediaRoute}
-          onClose={closePedia}
+          onClose={() => {
+            closePedia();
+            if (isPediaMobileScreen) switchMobileSection('charts');
+          }}
           presentation={presentation}
           locale={locale}
           terminology={terminology}
@@ -1272,6 +1275,10 @@ export function App() {
             onToggleDesktopLayout={() =>
               prefs.setDesktopLayout((m) => (m === 'studio' ? 'panorama' : 'studio'))
             }
+            onChart={() => {
+              closePedia();
+              setActiveDrawer(null);
+            }}
             pediaOpen={pediaOpen}
             onOpenPedia={togglePediaFromRail}
             isCustomPreset={editor.calcConfig.presetId === 'custom'}

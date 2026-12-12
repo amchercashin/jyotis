@@ -454,7 +454,7 @@ export const UI_TEXT = {
     notesTab: 'Notes',
     dashaLevels: '(5 lvl)',
     railInput: 'Input',
-    railDb: 'Charts',
+    railDb: 'Library',
     railNew: 'New',
     railAi: 'AI',
     railAnon: 'Anon',
