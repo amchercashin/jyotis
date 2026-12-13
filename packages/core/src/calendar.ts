@@ -47,3 +47,30 @@ export function isValidIsoLocalDateTime(value: string, calendar: CalendarSystem 
   if (calendar === 'auto' && year === 1582 && month === 10 && day >= 5 && day <= 14) return false;
   return Number(m[4]) <= 23 && Number(m[5]) <= 59 && Number(m[6] ?? 0) <= 59;
 }
+
+/**
+ * Calendar label for a civil-time database. Preserve the wall clock and use
+ * the Gregorian day representing the same date. Swiss Ephemeris still takes
+ * the original components with the selected calendar flag.
+ */
+export function toGregorianLocalDateTime(value: string, calendar: CalendarSystem = 'auto'): string {
+  if (calendar === 'gregorian' || (calendar === 'auto' && value.slice(0, 10) >= '1582-10-15')) {
+    return value;
+  }
+  const year = Number(value.slice(0, 4));
+  const month = Number(value.slice(5, 7));
+  const day = Number(value.slice(8, 10));
+  // The skipped century leap days apply after February. UTC setters avoid
+  // browser time zones and Date.UTC's special handling of years 1–99.
+  const marchYear = month <= 2 ? year - 1 : year;
+  const delta = Math.floor(marchYear / 100) - Math.floor(marchYear / 400) - 2;
+  const civil = new Date(0);
+  civil.setUTCFullYear(year, month - 1, day + delta);
+  return (
+    [
+      String(civil.getUTCFullYear()).padStart(4, '0'),
+      String(civil.getUTCMonth() + 1).padStart(2, '0'),
+      String(civil.getUTCDate()).padStart(2, '0'),
+    ].join('-') + value.slice(10)
+  );
+}

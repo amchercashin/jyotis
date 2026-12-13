@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  isValidIsoLocalDateTime,
   localToUtDateTime,
+  toGregorianLocalDateTime,
   type CalculationConfig,
   type CalendarSystem,
   type FullChartResult,
@@ -32,8 +34,7 @@ export interface CalcState {
 }
 
 interface UseChartCalculationParams {
-  birthDate: string;
-  birthTime: string;
+  subjectKey: string;
   localDateTimeIso: string;
   calendar: CalendarSystem;
   ianaTimezone: string;
@@ -49,8 +50,7 @@ interface UseChartCalculationParams {
 }
 
 export function useChartCalculation({
-  birthDate,
-  birthTime,
+  subjectKey,
   localDateTimeIso,
   calendar,
   ianaTimezone,
@@ -64,214 +64,182 @@ export function useChartCalculation({
   calcConfig,
   terminology,
 }: UseChartCalculationParams) {
-  const [tzResolution, setTzResolution] = useState<TimezoneResolution | null>(null);
-  const [calcState, setCalcState] = useState<CalcState>({ loading: true });
   const [epheStatus, setEpheStatus] = useState<EpheStatusSnapshot>(() =>
     sharedComputeService.getEpheStatus(),
   );
-  const [epheUpgradeGen, setEpheUpgradeGen] = useState(0);
-  const [epheSyncBanner, setEpheSyncBanner] = useState<'hidden' | 'loading' | 'done'>('hidden');
-  const [yogaReport, setYogaReport] = useState<ChartYogaReport | null>(null);
-
-  const calcSeqRef = useRef(0);
-  const isFirstCalcRef = useRef(true);
-  const lastEpheGenRef = useRef(0);
-  const prevEpheStatusRef = useRef<EpheStatusSnapshot['status']>(epheStatus.status);
+  const [epheSyncBanner, setEpheSyncBanner] = useState(false);
   const bootDismissedRef = useRef(false);
-  const onSyncUtcOffsetRef = useRef(onSyncUtcOffset);
-  onSyncUtcOffsetRef.current = onSyncUtcOffset;
+  const lastSubject = useRef<string | null>(null);
 
-  // Track background DE441 ephemeris upgrade (cold start fast Moshier -> silent 0.001" DE441)
+  useEffect(() => sharedComputeService.onEpheStatus(setEpheStatus), []);
   useEffect(() => {
-    let hideTimer: number | null = null;
-    const unsubscribe = sharedComputeService.onEpheStatus((snap) => {
-      const prev = prevEpheStatusRef.current;
-      prevEpheStatusRef.current = snap.status;
-      setEpheStatus(snap);
-
-      if (snap.status === 'loading') {
-        if (hideTimer !== null) {
-          window.clearTimeout(hideTimer);
-          hideTimer = null;
-        }
-        setEpheSyncBanner('loading');
-      } else if (snap.status === 'ready') {
-        if (prev === 'loading') {
-          setEpheUpgradeGen((g) => g + 1);
-          setEpheSyncBanner('done');
-          hideTimer = window.setTimeout(() => {
-            setEpheSyncBanner('hidden');
-            hideTimer = null;
-          }, 1800);
-        } else {
-          setEpheSyncBanner('hidden');
-        }
-      } else if (snap.status === 'error') {
-        setEpheSyncBanner('hidden');
-      }
-    });
-    const onOnline = () => {
-      if (prevEpheStatusRef.current === 'error') {
-        sharedComputeService.retryEphemerisUpgrade();
-      }
-    };
+    if (epheStatus.status === 'loading') {
+      const timer = window.setTimeout(() => setEpheSyncBanner(true), 600);
+      return () => window.clearTimeout(timer);
+    }
+    setEpheSyncBanner(false);
+    if (epheStatus.status !== 'error') return;
+    const onOnline = () => sharedComputeService.retryEphemerisUpgrade();
     window.addEventListener('online', onOnline);
-    return () => {
-      unsubscribe();
-      window.removeEventListener('online', onOnline);
-      if (hideTimer !== null) window.clearTimeout(hideTimer);
-    };
-  }, []);
+    return () => window.removeEventListener('online', onOnline);
+  }, [epheStatus.status]);
 
-  // Unified TZ resolution + WASM calculation:
-  // - Initial cold render runs with 0ms delay and resolves tzdb in parallel (no serial waterfall!)
-  // - Subsequent edits use 120ms debounce + instant in-memory tzdb lookup
-  // - Background DE441 mount silently upgrades accuracy to 0.001" with 0ms delay
+  // The worker warms up independently in main.tsx. Match time zones and
+  // charts to the exact inputs that produced them, even before effects run.
+  const validDate = isValidIsoLocalDateTime(localDateTimeIso, calendar);
+  const [retry, setRetry] = useState(0);
+  const zoneQuery = useMemo(
+    () =>
+      validDate && ianaTimezone && ianaTimezone !== 'UTC'
+        ? {
+            ianaTimezone,
+            retry,
+            civil: toGregorianLocalDateTime(localDateTimeIso, calendar),
+            longitude,
+            regionCode,
+          }
+        : null,
+    [ianaTimezone, localDateTimeIso, calendar, longitude, regionCode, validDate, retry],
+  );
+  const [zone, setZone] = useState<{
+    query: NonNullable<typeof zoneQuery>;
+    resolution: TimezoneResolution | null;
+  } | null>(null);
   useEffect(() => {
-    if (!birthDate || !birthTime) return;
-    const seq = ++calcSeqRef.current;
-    const isInitial = isFirstCalcRef.current;
-    const isEpheUpgrade = epheUpgradeGen !== lastEpheGenRef.current;
-    lastEpheGenRef.current = epheUpgradeGen;
-    const delayMs = !bootDismissedRef.current || isInitial || isEpheUpgrade ? 0 : 120;
+    if (!zoneQuery) return;
+    let cancelled = false;
+    const { ianaTimezone, civil, longitude, regionCode } = zoneQuery;
+    void resolveHistoricalTimezone(ianaTimezone, civil, longitude, regionCode)
+      .catch(() => null)
+      .then((resolution) => {
+        if (!cancelled) setZone({ query: zoneQuery, resolution });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [zoneQuery]);
+  const zonePending = Boolean(zoneQuery && zone?.query !== zoneQuery);
+  const tzResolution = zone?.query === zoneQuery ? zone.resolution : null;
+  const zoneFailed = Boolean(zoneQuery && !zonePending && !tzResolution);
+  useEffect(() => {
+    if (!zoneFailed) return;
+    const onOnline = () => setRetry((n) => n + 1);
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [zoneFailed]);
+  const offset = !isManualOffset && tzResolution ? tzResolution.utcOffsetMinutes : utcOffsetMinutes;
+  useEffect(() => {
+    if (offset !== utcOffsetMinutes) onSyncUtcOffset(offset);
+  }, [offset, utcOffsetMinutes, onSyncUtcOffset]);
 
-    const runCalc = async () => {
-      isFirstCalcRef.current = false;
-      try {
-        let effectiveOffset = utcOffsetMinutes;
-
-        if (isInitial) {
-          if (ianaTimezone && ianaTimezone !== 'UTC') {
-            void resolveHistoricalTimezone(
-              ianaTimezone,
-              localDateTimeIso,
-              longitude,
-              regionCode,
-            )
-              .then((tzRes) => {
-                if (seq !== calcSeqRef.current) return;
-                setTzResolution(tzRes);
-                if (!isManualOffset && Math.abs(tzRes.utcOffsetMinutes - utcOffsetMinutes) > 1e-6) {
-                  onSyncUtcOffsetRef.current(tzRes.utcOffsetMinutes);
-                }
-              })
-              .catch(() => {});
-          } else {
-            setTzResolution(null);
-          }
-        } else if (ianaTimezone && ianaTimezone !== 'UTC') {
-          try {
-            const tzRes = await resolveHistoricalTimezone(
-              ianaTimezone,
-              localDateTimeIso,
-              longitude,
-              regionCode,
-            );
-            if (seq !== calcSeqRef.current) return;
-            setTzResolution(tzRes);
-            if (!isManualOffset) {
-              effectiveOffset = tzRes.utcOffsetMinutes;
-              if (Math.abs(tzRes.utcOffsetMinutes - utcOffsetMinutes) > 1e-6) {
-                onSyncUtcOffsetRef.current(tzRes.utcOffsetMinutes);
-              }
-            }
-          } catch {
-            // Keep existing offset if tzdb fails
-          }
-        } else {
-          setTzResolution(null);
-        }
-
-        if (seq !== calcSeqRef.current) return;
-        if (!isEpheUpgrade) {
-          setCalcState((prev) => {
-            const { error: _drop, ...rest } = prev;
-            return { ...rest, loading: true };
-          });
-        }
-
-        if (!bootDismissedRef.current) {
-          reportBootProgress(0.94, 'calc');
-        }
-
-        const ut = localToUtDateTime(localDateTimeIso, effectiveOffset, calendar);
-        const res = await sharedComputeService.calcFullChart(
-          ut,
-          {
+  const ready = validDate && (isManualOffset || !zonePending);
+  const refined = epheStatus.status === 'ready';
+  const request = useMemo(
+    () =>
+      ready
+        ? {
+            subjectKey,
+            localDateTimeIso,
+            calendar,
             latitude,
             longitude,
-            ...(elevationMeters !== undefined ? { elevationMeters } : {}),
-          },
+            elevationMeters,
+            calcConfig,
+            offset,
+            refined,
+          }
+        : null,
+    [
+      ready,
+      subjectKey,
+      localDateTimeIso,
+      calendar,
+      latitude,
+      longitude,
+      elevationMeters,
+      calcConfig,
+      offset,
+      refined,
+    ],
+  );
+  const [completed, setCompleted] = useState<{
+    request: NonNullable<typeof request>;
+    state: CalcState;
+  } | null>(null);
+  useEffect(() => {
+    if (!request) return;
+    let cancelled = false;
+    const run = async () => {
+      const {
+        localDateTimeIso,
+        calendar,
+        latitude,
+        longitude,
+        elevationMeters,
+        calcConfig,
+        offset,
+      } = request;
+      if (!bootDismissedRef.current) reportBootProgress(0.94, 'calc');
+      try {
+        const res = await sharedComputeService.calcFullChart(
+          localToUtDateTime(localDateTimeIso, offset, calendar),
+          { latitude, longitude, ...(elevationMeters !== undefined ? { elevationMeters } : {}) },
           calcConfig,
-          effectiveOffset,
+          offset,
         );
-
-        if (seq !== calcSeqRef.current) return;
-        setCalcState({
-          loading: false,
-          version: res.version,
-          computeMs: res.computeMs,
-          result: res.result,
-        });
-        if (!bootDismissedRef.current) {
-          bootDismissedRef.current = true;
-          finishBootScreen();
-        }
+        if (!cancelled) setCompleted({ request, state: { loading: false, ...res } });
       } catch (err) {
-        if (seq !== calcSeqRef.current) return;
-        setCalcState({
-          loading: false,
-          error: err instanceof Error ? err.message : String(err),
-        });
-        if (!bootDismissedRef.current) {
+        if (!cancelled)
+          setCompleted({
+            request,
+            state: { loading: false, error: err instanceof Error ? err.message : String(err) },
+          });
+      } finally {
+        if (!cancelled && !bootDismissedRef.current) {
           bootDismissedRef.current = true;
           finishBootScreen();
         }
       }
     };
+    // Debounce edits only. Switching to another person must never expose
+    // the previous person's results under the new heading.
+    const delay = bootDismissedRef.current && lastSubject.current === request.subjectKey ? 120 : 0;
+    lastSubject.current = request.subjectKey;
+    const timer = window.setTimeout(run, delay);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [request]);
 
-    if (delayMs === 0) {
-      void runCalc();
-      return;
-    }
+  const previous =
+    completed?.request.subjectKey === subjectKey && validDate ? completed.state : null;
+  const calcState: CalcState =
+    completed?.request === request && offset === utcOffsetMinutes
+      ? completed.state
+      : { loading: validDate, ...(previous?.result ? { result: previous.result } : {}) };
 
-    const timer = window.setTimeout(() => {
-      void runCalc();
-    }, delayMs);
-
-    return () => window.clearTimeout(timer);
-  }, [
-    birthDate,
-    birthTime,
-    localDateTimeIso,
-    calendar,
-    ianaTimezone,
-    regionCode,
-    utcOffsetMinutes,
-    isManualOffset,
-    latitude,
-    longitude,
-    elevationMeters,
-    calcConfig,
-    epheUpgradeGen,
-  ]);
-
-  // Evaluate chart yogas lazily (code-split @jyotish/rules chunk) and respect terminology style
+  // An old yoga report is never shown alongside a more recent chart.
   const res = calcState.result;
+  const [yogas, setYogas] = useState<{
+    chart: FullChartResult;
+    style: TerminologyStyle;
+    report: ChartYogaReport;
+  } | null>(null);
   useEffect(() => {
-    if (!res) {
-      setYogaReport(null);
-      return;
-    }
+    if (!res) return;
     let cancelled = false;
     void loadRulesModule()
       .then((mod) => {
-        if (!cancelled) {
-          setYogaReport(mod.evaluateChartYogas(res, terminology));
-        }
+        if (!cancelled)
+          setYogas({
+            chart: res,
+            style: terminology,
+            report: mod.evaluateChartYogas(res, terminology),
+          });
       })
       .catch(() => {
-        if (!cancelled) setYogaReport(null);
+        if (!cancelled) setYogas(null);
       });
     return () => {
       cancelled = true;
@@ -281,8 +249,10 @@ export function useChartCalculation({
   return {
     calcState,
     tzResolution,
+    zoneFailed,
+    validDate,
     epheStatus,
-    epheSyncBanner,
-    yogaReport,
+    epheSyncBanner: epheSyncBanner && epheStatus.status === 'loading',
+    yogaReport: yogas && yogas.chart === res && yogas.style === terminology ? yogas.report : null,
   };
 }

@@ -277,6 +277,7 @@ export function MobileTopbar({
                 type="button"
                 className="btn"
                 style={{ width: '100%', justifyContent: 'flex-start' }}
+                disabled={!hasChart}
                 onClick={() => {
                   onCloseMobileMenu();
                   onShareLink();

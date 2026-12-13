@@ -28,6 +28,7 @@ export interface DateInputProps {
   calendar: CalendarSystem;
   /** Changing this key resets any invalid in-progress draft text */
   resetKey: string;
+  onValidityChange?: (valid: boolean) => void;
   dateFormatId: DateFormatId;
   onCycleDateFormat?: () => void;
   onSwitchToJulian?: () => void;
@@ -39,6 +40,7 @@ export function DateInput({
   locale,
   calendar,
   resetKey,
+  onValidityChange,
   dateFormatId,
   onCycleDateFormat,
   onSwitchToJulian,
@@ -57,8 +59,12 @@ export function DateInput({
   const prevFormatKeyRef = useRef<string>(`${locale}:${dateFormatId}`);
   const prevResetKeyRef = useRef<string>(resetKey);
 
+  const prevCalendarRef = useRef(calendar);
+
   // Sync draft text on external value change, chart reset, or display format switch
   useEffect(() => {
+    const calendarChanged = prevCalendarRef.current !== calendar;
+    prevCalendarRef.current = calendar;
     const formatKey = `${locale}:${dateFormatId}`;
     const formatChanged = prevFormatKeyRef.current !== formatKey;
     const resetChanged = prevResetKeyRef.current !== resetKey;
@@ -71,17 +77,20 @@ export function DateInput({
       lastCommittedIsoRef.current = value;
       setText(formatIsoDateForDisplay(value, spec));
       setTouched(false);
+      return;
     }
-  }, [value, locale, dateFormatId, resetKey, spec]);
-
-  // Re-validate current text when calendar system switches (e.g. Gregorian -> Julian for 29.02.1900)
-  useEffect(() => {
-    const res = validateDateInput(text, spec, calendar, locale, !focused);
-    if (res.status === 'valid' && res.iso !== lastCommittedIsoRef.current) {
-      lastCommittedIsoRef.current = res.iso;
-      onChange(res.iso);
+    // A changed calendar may validate a draft (e.g. 29.02.1900). Never
+    // commit text from another chart when both calendar and record changed.
+    if (calendarChanged) {
+      const res = validateDateInput(text, spec, calendar, locale, !focused);
+      if (res.status === 'valid' && res.iso !== lastCommittedIsoRef.current) {
+        lastCommittedIsoRef.current = res.iso;
+        onChange(res.iso);
+      } else if (res.status === 'invalid') {
+        setTouched(true);
+      }
     }
-  }, [calendar]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [value, locale, dateFormatId, resetKey, spec, calendar, text, focused, onChange]);
 
   // Restore caret position synchronously after controlled formatting edits
   useLayoutEffect(() => {
@@ -98,6 +107,9 @@ export function DateInput({
 
   const validation = validateDateInput(text, spec, calendar, locale, touched && !focused);
   const showError = validation.status === 'invalid';
+  useLayoutEffect(() => {
+    onValidityChange?.(validation.status === 'valid');
+  }, [validation.status, onValidityChange]);
 
   const isJulianFeb29Case =
     showError &&
@@ -174,8 +186,13 @@ export function DateInput({
   const handleNativePickerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const picked = e.target.value;
     if (/^\d{4}-\d{2}-\d{2}$/.test(picked)) {
+      const formatted = formatIsoDateForDisplay(picked, spec);
+      setText(formatted);
+      if (validateDateInput(formatted, spec, calendar, locale, true).status !== 'valid') {
+        setTouched(true);
+        return;
+      }
       lastCommittedIsoRef.current = picked;
-      setText(formatIsoDateForDisplay(picked, spec));
       setTouched(false);
       onChange(picked);
     }
@@ -264,6 +281,7 @@ export interface TimeInputProps {
   locale: Locale;
   /** Changing this key resets any invalid in-progress draft text */
   resetKey: string;
+  onValidityChange?: (valid: boolean) => void;
   clockFormat: ClockFormat;
   onToggleClockFormat: () => void;
 }
@@ -273,6 +291,7 @@ export function TimeInput({
   onChange,
   locale,
   resetKey,
+  onValidityChange,
   clockFormat,
   onToggleClockFormat,
 }: TimeInputProps) {
@@ -322,6 +341,9 @@ export function TimeInput({
 
   const validation = validateTimeInput(text, clockFormat, meridiem, locale, touched && !focused);
   const showError = validation.status === 'invalid';
+  useLayoutEffect(() => {
+    onValidityChange?.(validation.status === 'valid');
+  }, [validation.status, onValidityChange]);
 
   const commitIfValid = (
     nextText: string,

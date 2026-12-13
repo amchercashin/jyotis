@@ -4493,21 +4493,11 @@ input[type='time'] {
   animation: ephe-pill-in 200ms ease-out;
 }
 
-.ephe-sync-pill.is-done {
-  border-color: var(--benefic);
-  color: var(--benefic);
-}
-
 .ephe-sync-glyph {
   color: var(--drishti-stroke);
   font-size: 12px;
   line-height: 1;
   animation: ephe-pulse 1.5s ease-in-out infinite;
-}
-
-.ephe-sync-pill.is-done .ephe-sync-glyph {
-  color: var(--benefic);
-  animation: none;
 }
 
 @keyframes ephe-pill-in {

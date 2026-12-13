@@ -79,12 +79,15 @@ export function useChartEditor({
   const [citiesIndexing, setCitiesIndexing] = useState(true);
   const [citiesError, setCitiesError] = useState<string | null>(null);
   const [citiesRetrySeq, setCitiesRetrySeq] = useState(0);
+  const [lookingUpZone, setLookingUpZone] = useState(false);
   const [osmSearching, setOsmSearching] = useState(false);
 
   const latFocusedRef = useRef(false);
   const lonFocusedRef = useRef(false);
   const offsetFocusedRef = useRef(false);
   const cityBlurTimerRef = useRef<number | null>(null);
+  const manualOffsetRef = useRef(isManualOffset);
+  manualOffsetRef.current = isManualOffset;
   const manualTzSeqRef = useRef(0);
   const onChartSwitchedRef = useRef(onChartSwitched);
   onChartSwitchedRef.current = onChartSwitched;
@@ -190,6 +193,7 @@ export function useChartEditor({
   // Pending timezone / city responses belong to the previous chart or location.
   const resetCitySearch = useCallback(() => {
     ++manualTzSeqRef.current;
+    setLookingUpZone(false);
     setOsmSearching(false);
     setCityQuery('');
     setCityResults([]);
@@ -326,6 +330,7 @@ export function useChartEditor({
   const handleSearchOsm = useCallback(async () => {
     if (!cityQuery.trim()) return;
     const seq = ++manualTzSeqRef.current;
+    setLookingUpZone(false);
     setOsmSearching(true);
     try {
       const results = await searchOnlineOsm(cityQuery.trim());
@@ -372,15 +377,17 @@ export function useChartEditor({
       setLongitude(clampedLon);
       setRegionCode(undefined);
       setElevationMeters(undefined);
-      if (!isManualOffset && Number.isFinite(clampedLat) && Number.isFinite(clampedLon)) {
+      if (Number.isFinite(clampedLat) && Number.isFinite(clampedLon)) {
+        setLookingUpZone(true);
         void lookupTimezoneByCoords(clampedLat, clampedLon).then((tz) => {
-          if (seq === manualTzSeqRef.current && tz && tz !== 'UTC') {
-            setIanaTimezone(tz);
-          }
+          if (seq !== manualTzSeqRef.current) return;
+          setIanaTimezone(tz || 'UTC');
+          if (tz === 'UTC' && !manualOffsetRef.current) setUtcOffsetMinutes(0);
+          setLookingUpZone(false);
         });
       }
     },
-    [isManualOffset],
+    [],
   );
 
   const retryCitiesIndex = useCallback(() => {
@@ -514,6 +521,8 @@ export function useChartEditor({
     savedDraftSignature,
     setSavedDraftSignature,
     hasUnsavedEdits,
+    currentDraftSignature,
+    lookingUpZone,
     localDateTimeIso,
     birthYear,
     cityQuery,

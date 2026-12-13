@@ -212,6 +212,38 @@ describe('React UI component interactions (happy-dom)', () => {
     expect(onTimeChange).toHaveBeenCalledWith('02:30:00');
   });
 
+  it('never commits the previous date while resetting to a chart with another calendar', () => {
+    const onChange = vi.fn();
+    const valid = vi.fn();
+    const props = { onChange, locale: 'ru' as const, dateFormatId: 'dmy-dot' as const, onValidityChange: valid };
+    const { rerender } = render(<DateInput {...props} value="2020-10-01" calendar="auto" resetKey="1" />);
+    const input = screen.getByDisplayValue('01.10.2020');
+    rerender(<DateInput {...props} value="1900-02-29" calendar="julian" resetKey="2" />);
+    expect(screen.getByDisplayValue('29.02.1900')).toBeTruthy();
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: '31.02.1900' } });
+    expect(valid).toHaveBeenLastCalledWith(false);
+    fireEvent.change(input, { target: { value: '29.02.1900' } });
+    expect(valid).toHaveBeenLastCalledWith(true);
+    rerender(<DateInput {...props} value="1900-02-29" calendar="gregorian" resetKey="2" />);
+    expect(valid).toHaveBeenLastCalledWith(false);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('reports an incomplete wall clock without committing an old or partial time', () => {
+    const onChange = vi.fn();
+    const valid = vi.fn();
+    render(<TimeInput value="12:45:00" locale="ru" clockFormat="24h"
+      onChange={onChange} resetKey="1" onToggleClockFormat={() => {}} onValidityChange={valid} />);
+    const input = screen.getByDisplayValue('12:45');
+    fireEvent.change(input, { target: { value: '2' } });
+    expect(valid).toHaveBeenLastCalledWith(false);
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: '09:30' } });
+    expect(valid).toHaveBeenLastCalledWith(true);
+    expect(onChange).toHaveBeenLastCalledWith('09:30:00');
+  });
+
   it('ChartLegendPopover adapts retrograde glyph to retroStyle prop', () => {
     render(
       <ChartLegendPopover locale="ru" ketuAspects={true} retroStyle="rx" />,

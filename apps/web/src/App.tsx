@@ -201,6 +201,8 @@ export function App() {
   const t = UI_TEXT[locale];
 
   // Form / birth data editor state
+  const [dateValid, setDateValid] = useState(true);
+  const [timeValid, setTimeValid] = useState(true);
   const [periodTime, setPeriodTime] = useState<string | null>(null);
   const clearSelection = useCallback(() => {
     setPeriodTime(null);
@@ -216,10 +218,9 @@ export function App() {
   });
 
   // WASM Swiss Ephemeris calculation + historical TZ + lazy yogas
-  const { calcState, tzResolution, epheStatus, epheSyncBanner, yogaReport } =
+  const { calcState, tzResolution, zoneFailed, validDate, epheStatus, epheSyncBanner, yogaReport } =
     useChartCalculation({
-      birthDate: editor.birthDate,
-      birthTime: editor.birthTime,
+      subjectKey: editor.activeId + '/' + editor.formResetSeq,
       localDateTimeIso: editor.localDateTimeIso,
       calendar: editor.calendar,
       ianaTimezone: editor.ianaTimezone,
@@ -234,6 +235,22 @@ export function App() {
       terminology,
     });
   const res = calcState.result;
+  const incomplete = !dateValid || !timeValid || !validDate;
+  const dirty = editor.hasUnsavedEdits || incomplete;
+  const zoneProblem = editor.isManualOffset ? null
+    : zoneFailed ? (locale === 'ru'
+      ? 'Не удалось проверить часовой пояс. Проверьте смещение UTC.'
+      : 'Could not verify the time zone. Check the UTC offset.')
+    : tzResolution?.isNonExistentGap ? (locale === 'ru'
+      ? 'При переводе часов такого местного времени не было. Проверьте время или укажите UTC вручную.'
+      : 'This time was skipped when clocks moved forward. Check the time or set a fixed UTC offset.')
+    : null;
+  const saveBlocked = Boolean(incomplete || zoneProblem || calcState.loading || editor.lookingUpZone || editor.osmSearching);
+  const canExport = Boolean(res && !saveBlocked);
+  const draftRef = useRef(editor.currentDraftSignature);
+  draftRef.current = editor.currentDraftSignature;
+  const dirtyRef = useRef(dirty);
+  dirtyRef.current = dirty;
 
   // PWA install & storage protection
   const onPwaInstalledRef = useRef<() => void>(() => {});
@@ -305,8 +322,8 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    sharedAppUpdater.setHasUnsavedEdits(editor.hasUnsavedEdits);
-  }, [editor.hasUnsavedEdits]);
+    sharedAppUpdater.setHasUnsavedEdits(dirty);
+  }, [dirty]);
 
   useEffect(() => {
     return () => {
@@ -334,24 +351,23 @@ export function App() {
   loadSharedRef.current = editor.loadSharedChart;
 
   useEffect(() => {
-    chartRepository
-      .list()
+    let cancelled = false;
+    const shared = decodeChartFromHash(window.location.hash);
+    if (shared) loadSharedRef.current(shared);
+    const initialId = activeIdRef.current;
+    chartRepository.list()
       .then((list) => {
+        if (cancelled) return;
         setStorageError(null);
         setSavedCharts(list);
-        const shared = decodeChartFromHash(window.location.hash);
-        if (shared) {
-          loadSharedRef.current(shared);
-          return;
-        }
-        const first = list[0];
-        if (first) {
-          loadChartRef.current(first);
+        if (!shared && !dirtyRef.current && activeIdRef.current === initialId && list[0]) {
+          loadChartRef.current(list[0]);
         }
       })
       .catch((err) => {
-        setStorageError(err instanceof Error ? err.message : String(err));
+        if (!cancelled) setStorageError(err instanceof Error ? err.message : String(err));
       });
+    return () => { cancelled = true; };
   }, []);
 
   // Low-priority background tasks AFTER first chart paints & DE441 settles
@@ -482,18 +498,27 @@ export function App() {
 
   // CRUD, import/export & share handlers
   const handleSaveChart = async (): Promise<boolean> => {
+    if (saveBlocked) {
+      showToast(zoneProblem ?? (incomplete
+        ? (locale === 'ru' ? 'Проверьте дату и время рождения' : 'Check the birth date and time')
+        : (locale === 'ru' ? 'Расчёт ещё не завершён' : 'Calculation is still in progress')));
+      return false;
+    }
     try {
       const saved = await chartRepository.save(editor.buildCurrentRecord(tzResolution));
       const list = await chartRepository.list();
       setStorageError(null);
       setSavedCharts(list);
-      editor.setSavedDraftSignature(makeRecordDraftSignature(saved));
+      if (activeIdRef.current === saved.id) {
+        if (!editor.chartName.trim() && draftRef.current === editor.currentDraftSignature) editor.setChartName(saved.name);
+        editor.setSavedDraftSignature(makeRecordDraftSignature(saved));
+      }
       showToast(
         locale === 'ru'
           ? `Карта «${saved.name}» сохранена локально`
           : `Saved "${saved.name}" locally`,
       );
-      return true;
+      return draftRef.current === editor.currentDraftSignature;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       setStorageError(msg);
@@ -550,7 +575,7 @@ export function App() {
     }
   };
 
-  const canLeaveChart = () => !editor.hasUnsavedEdits || window.confirm(
+  const canLeaveChart = () => !dirtyRef.current || window.confirm(
     locale === 'ru'
       ? 'В текущей карте есть несохранённые изменения. Продолжить без сохранения?'
       : 'The current chart has unsaved changes. Continue without saving?',
@@ -655,6 +680,7 @@ export function App() {
   };
 
   const handleExportJhd = () => {
+    if (saveBlocked) return;
     const jhd = serializeToJhd({
       localDateTime: editor.localDateTimeIso,
       utcOffsetMinutes: editor.utcOffsetMinutes,
@@ -775,6 +801,7 @@ export function App() {
   };
 
   const handleShareLink = async () => {
+    if (!canExport) return;
     const hash = encodeChartToHash(editor.buildCurrentRecord(tzResolution), anonymize, locale);
     const url = `${window.location.origin}${window.location.pathname}#${hash}`;
     const ok = await safeCopyText(url);
@@ -782,6 +809,7 @@ export function App() {
   };
 
   const handlePrint = () => {
+    if (!canExport) return;
     const triggerPrint = () => {
       const prevTitle = document.title;
       document.title = buildPrintDocumentTitle(
@@ -1101,6 +1129,18 @@ export function App() {
   const tableHintKey = prefs.tableView === 'vargas' ? 'vargas'
     : prefs.tableView === 'chakra' ? 'nakshatras' : 'positions';
   const sensitivityBadge = useMemo(() => {
+    if (incomplete || zoneProblem) {
+      const label = incomplete
+        ? (locale === 'ru' ? 'Проверить дату и время' : 'Check date and time')
+        : (locale === 'ru' ? 'Проверить UTC' : 'Check UTC');
+      return (
+        <button type="button" className="btn" style={{ color: 'var(--malefic)' }}
+          title={zoneProblem ?? label}
+          onClick={() => isMobileViewport ? switchMobileSection('db') : setActiveDrawer('input')}>
+          {label}
+        </button>
+      );
+    }
     if (!res) return null;
     return (
       <SensitivityPopover
@@ -1112,7 +1152,7 @@ export function App() {
         terminology={terminology}
       />
     );
-  }, [res, tzUncertainty, timeCorridorMin, locale, terminology]);
+  }, [res, tzUncertainty, timeCorridorMin, locale, terminology, incomplete, zoneProblem, isMobileViewport, switchMobileSection]);
 
   const termContextValue = useMemo(
     () => ({
@@ -1240,7 +1280,7 @@ export function App() {
           displayChartTitle={chartHeading}
           birthDate={chartDate}
           birthTime={chartTime}
-          hasChart={Boolean(res)}
+          hasChart={canExport}
           mobileMenuOpen={mobileMenuOpen}
           onToggleMobileMenu={() => setMobileMenuOpen((o) => !o)}
           onCloseMobileMenu={() => setMobileMenuOpen(false)}
@@ -1266,7 +1306,7 @@ export function App() {
         />
 
         {/* DEDICATED PRINT-ONLY A4 SUMMARY */}
-        {res && printReady && (
+        {res && canExport && printReady && (
           <ChunkErrorBoundary
             locale={locale}
             onReloadApp={() => void sharedAppUpdater.applyUpdate()}
@@ -1336,7 +1376,7 @@ export function App() {
               editor.handleNewChart();
               setActiveDrawer('input');
             }}
-            hasChart={Boolean(res)}
+            hasChart={canExport}
             onOpenAi={() => setAiModalOpen(true)}
             anonymize={anonymize}
             onToggleAnonymize={() => setAnonymize((a) => !a)}
@@ -1377,7 +1417,7 @@ export function App() {
                 : 'desktop-closed'
             }`}
           >
-            {(isMobileViewport || activeDrawer === 'input') && (
+            {(isMobileViewport || activeDrawer === 'input' || incomplete) && (
               <BirthDataDrawer
                 locale={locale}
                 isMobileViewport={isMobileViewport}
@@ -1390,6 +1430,11 @@ export function App() {
                 displayChartTitle={displayChartTitle}
                 activeId={editor.activeId}
                 formResetSeq={editor.formResetSeq}
+                hidden={!isMobileViewport && activeDrawer !== 'input'}
+                onDateValidity={setDateValid}
+                onTimeValidity={setTimeValid}
+                saveBlocked={saveBlocked}
+                zoneProblem={zoneProblem}
                 chartName={editor.chartName}
                 onChangeChartName={editor.setChartName}
                 birthDate={editor.birthDate}
@@ -1587,7 +1632,7 @@ export function App() {
               birthDate={chartDate}
               birthTime={chartTime}
               utcOffsetMinutes={editor.utcOffsetMinutes}
-              dirty={editor.hasUnsavedEdits}
+              dirty={dirty}
               birthYear={editor.birthYear}
               displayPlace={displayPlace}
               sensitivityBadge={sensitivityBadge}
@@ -1773,7 +1818,7 @@ export function App() {
                   <AppVersionCard
                     locale={locale}
                     snapshot={updateSnapshot}
-                    hasUnsavedEdits={editor.hasUnsavedEdits}
+                    hasUnsavedEdits={dirty}
                     knowledgeTermsCount={KNOWLEDGE_COUNTS.entries}
                     treatisesCount={KNOWLEDGE_COUNTS.treatises}
                     famousChartsCount={FAMOUS_CHARTS_COUNT}
@@ -1812,7 +1857,7 @@ export function App() {
         <PwaUpdateBanner
           locale={locale}
           snapshot={updateSnapshot}
-          hasUnsavedEdits={editor.hasUnsavedEdits}
+          hasUnsavedEdits={dirty}
           onApplyUpdate={() => void sharedAppUpdater.applyUpdate()}
           onSaveAndUpdate={handleSaveAndApplyUpdate}
         />
@@ -1856,23 +1901,11 @@ export function App() {
         </nav>
 
         {/* QUIET BACKGROUND DE441 EPHEMERIS UPGRADE PILL */}
-        {res && epheSyncBanner !== 'hidden' && (
-          <div
-            className={`ephe-sync-pill no-print tabular ${epheSyncBanner === 'done' ? 'is-done' : ''}`}
-            role="status"
-            aria-live="polite"
-          >
-            <span className="ephe-sync-glyph" aria-hidden="true">
-              {epheSyncBanner === 'done' ? '✓' : '✦'}
-            </span>
+        {res && epheSyncBanner && !dayOpen && !pediaOpen && (
+          <div className="ephe-sync-pill no-print tabular" role="status">
+            <span className="ephe-sync-glyph" aria-hidden="true">✦</span>
             <span>
-              {epheSyncBanner === 'done'
-                ? locale === 'ru'
-                  ? 'Эфемериды DE441 готовы'
-                  : 'DE441 ephemeris ready'
-                : locale === 'ru'
-                  ? `Уточнение DE441 · ${Math.round((epheStatus.fraction ?? 0) * 100)}%`
-                  : `Refining DE441 · ${Math.round((epheStatus.fraction ?? 0) * 100)}%`}
+              {locale === 'ru' ? 'Уточнение DE441' : 'Refining DE441'} · {Math.round((epheStatus.fraction ?? 0) * 100)}%
             </span>
           </div>
         )}

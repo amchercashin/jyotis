@@ -163,6 +163,7 @@ export function ActivityRail({
       <button
         type="button"
         className="rail-btn"
+        disabled={!hasChart}
         onClick={onShareLink}
         title={t.shareLink}
         aria-label={t.shareLink}

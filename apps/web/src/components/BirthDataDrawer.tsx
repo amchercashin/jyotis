@@ -21,6 +21,11 @@ interface BirthDataDrawerProps {
   displayChartTitle: string;
   activeId: string;
   formResetSeq: number;
+  hidden: boolean;
+  onDateValidity: (valid: boolean) => void;
+  onTimeValidity: (valid: boolean) => void;
+  saveBlocked: boolean;
+  zoneProblem: string | null;
   chartName: string;
   onChangeChartName: (v: string) => void;
   birthDate: string;
@@ -89,6 +94,11 @@ export function BirthDataDrawer({
   displayChartTitle,
   activeId,
   formResetSeq,
+  hidden,
+  onDateValidity,
+  onTimeValidity,
+  saveBlocked,
+  zoneProblem,
   chartName,
   onChangeChartName,
   birthDate,
@@ -155,7 +165,7 @@ export function BirthDataDrawer({
   const tagsId = `${uid}-tags`;
 
   return (
-    <div className="panel drawer-panel" style={{ marginBottom: isMobileViewport ? 14 : 0 }}>
+    <div className="panel drawer-panel" style={{ marginBottom: isMobileViewport ? 14 : 0, display: hidden ? 'none' : undefined }}>
       <div className="panel-title">
         <span>{locale === 'ru' ? 'Данные карты' : 'Birth Data'}</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -207,6 +217,7 @@ export function BirthDataDrawer({
         className={`row-2 row-2-datetime date-time-row ${effectiveClockFormat === '12h' ? 'is-12h' : ''}`}
       >
         <DateInput
+          onValidityChange={onDateValidity}
           value={birthDate}
           onChange={onChangeBirthDate}
           locale={locale}
@@ -217,6 +228,7 @@ export function BirthDataDrawer({
           onSwitchToJulian={() => onChangeCalendar('julian')}
         />
         <TimeInput
+          onValidityChange={onTimeValidity}
           value={birthTime}
           onChange={onChangeBirthTime}
           locale={locale}
@@ -243,8 +255,8 @@ export function BirthDataDrawer({
             <div className="field-micro-hint is-error">
               <span>
                 {locale === 'ru'
-                  ? 'Включён юлианский календарь для даты ≥ 1925 (сдвиг 13 дней)'
-                  : 'Julian calendar is active for a ≥ 1925 date (13-day shift)'}
+                  ? 'Включён юлианский календарь для даты ≥ 1925'
+                  : 'Julian calendar is active for a ≥ 1925 date'}
               </span>
               <button
                 type="button"
@@ -486,30 +498,28 @@ export function BirthDataDrawer({
         </div>
       </div>
 
-      {(tzCompactSummary || isManualOffset) && (
+      {(zoneProblem || tzCompactSummary || isManualOffset) && (
         <div
           className={`tz-compact-bar tabular ${
-            tzResolution &&
+            zoneProblem || (tzResolution &&
             (tzResolution.isAmbiguousDst ||
               tzResolution.isNonExistentGap ||
               tzResolution.sourceType === 'regional_override' ||
               tzResolution.sourceType === 'city_lmt' ||
-              Boolean(tzResolution.alternatives?.length))
+              Boolean(tzResolution.alternatives?.length)))
               ? 'is-warn'
               : ''
           }`}
         >
           <div className="tz-compact-line">
-            <span
-              style={{
-                minWidth: 0,
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {tzCompactSummary}
-            </span>
+            {zoneProblem ? (
+              <span role="alert">
+                {zoneProblem}{' '}
+                <button type="button" className="field-micro-action" onClick={() => onChangeIsManualOffset(true)}>
+                  {locale === 'ru' ? 'Задать вручную' : 'Use fixed offset'} {formatOffsetStr(utcOffsetMinutes)}
+                </button>
+              </span>
+            ) : <span>{tzCompactSummary}</span>}
             {tzExplanation && (
               <InfoPopover
                 title={
@@ -589,6 +599,7 @@ export function BirthDataDrawer({
           type="button"
           className="btn btn-primary"
           style={{ flex: 1 }}
+          disabled={saveBlocked}
           onClick={onSaveChart}
         >
           <Save size={14} />
@@ -597,6 +608,7 @@ export function BirthDataDrawer({
         <button
           type="button"
           className="btn"
+          disabled={saveBlocked}
           onClick={onExportJhd}
           title={t.exportJhd}
         >
