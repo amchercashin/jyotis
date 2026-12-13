@@ -153,6 +153,15 @@ describe('@jyotish/core v0.1 — Vargas, Vimshottari, Panchanga, Chalit, Formats
     expect(event).toContain('Чара-караки');
     expect(event).toContain('Устойчивость при ±5 мин');
     expect(event).toMatch(/Антардаша .*?\d{2}:\d{2} — \d{4}-/);
+    const otherZone = serializeChartForAi(full, {
+      name:'Secrets', locationName:'Hidden city', localDateTime:'1986-07-14T14:25:00',
+      anonymize:true, utcOffsetMinutes:240, eventLocalTime:'2000-11-16T00:15', eventOffsetMinutes:-300,
+    });
+    expect(otherZone).toContain('Вимшоттари на дату 2000-11-16 00:15 UTC-05:00');
+    expect(otherZone).toContain('UTC+04:00');
+    const periodLords = (s:string) => [...s.matchAll(/^- \*\*(?:Махадаша|Антардаша|Пратьянтар).*? — (.*?):\*\*/gm)].map(m=>m[1]);
+    expect(periodLords(otherZone).length).toBeGreaterThanOrEqual(2);
+    expect(periodLords(otherZone)).toEqual(periodLords(event));
     expect(event).not.toMatch(/Текущие активные|Secrets|Hidden city/);
   });
 

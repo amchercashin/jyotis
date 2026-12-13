@@ -10,7 +10,7 @@ import {
 import { getDaysInMonth, isCalendarSystem, isValidIsoLocalDateTime, toAutoLocalDateTime } from './calendar.ts';
 import { parseCustomConfig } from './config.ts';
 import { charaKarakas, RASHIS } from './zodiac.ts';
-import { findActiveVimshottariChainFromSummary, periodLocalTimeToJd } from './dasha.ts';
+import { findActiveVimshottariChainFromSummary, periodLocalTimeToJd, jdUtToLocalDateTime } from './dasha.ts';
 import { assessChartSensitivity } from './sensitivity.ts';
 import { formatDms, type FullChartResult } from './chart.ts';
 
@@ -486,6 +486,7 @@ export function serializeChartForAi(
     calendar?: CalendarSystem;
     corridorMinutes?: number;
     eventLocalTime?: string;
+    eventOffsetMinutes?: number;
     anonymize?: boolean;
     questionTemplate?: string;
     /** Необязательный список верифицированных йог со ссылками (из @jyotish/rules) */
@@ -498,11 +499,14 @@ export function serializeChartForAi(
   const displayName = meta.anonymize
     ? ru ? 'Натив (обезличено)' : 'Native (Anonymized)'
     : meta.name;
-  const offSign = meta.utcOffsetMinutes >= 0 ? '+' : '-';
-  const offSec = Math.round(Math.abs(meta.utcOffsetMinutes) * 60);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  const offStr = `UTC${offSign}${pad(Math.floor(offSec / 3600))}:${pad(Math.floor(offSec % 3600 / 60))}` +
-    (offSec % 60 ? ':' + pad(offSec % 60) : '');
+  const offsetLabel = (minutes: number) => {
+    const offSign = minutes >= 0 ? '+' : '-';
+    const offSec = Math.round(Math.abs(minutes) * 60);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `UTC${offSign}${pad(Math.floor(offSec / 3600))}:${pad(Math.floor(offSec % 3600 / 60))}` +
+      (offSec % 60 ? ':' + pad(offSec % 60) : '');
+  };
+  const offStr = offsetLabel(meta.utcOffsetMinutes);
   const displayPlace = meta.anonymize ? offStr : `${meta.locationName} (${offStr})`;
   const fmtDeg = (d: number) => formatDms(d >= 0 && d < 30 ? Math.min(30 - 1 / 3600, d) : d);
   const karakas = charaKarakas(chart.grahas, chart.config.charaKarakaScheme);
@@ -616,8 +620,10 @@ export function serializeChartForAi(
     );
   }
 
+  const eventOffset = meta.eventOffsetMinutes ?? meta.utcOffsetMinutes;
+  const periodDate = (jd: number) => jdUtToLocalDateTime(jd, eventOffset).dateTime;
   const target = meta.eventLocalTime !== undefined
-    ? periodLocalTimeToJd(meta.eventLocalTime, chart.vimshottari.utcOffsetMinutes)
+    ? periodLocalTimeToJd(meta.eventLocalTime, eventOffset)
     : meta.nowJdUt;
   const active = target == null
     ? []
@@ -626,18 +632,18 @@ export function serializeChartForAi(
     lines.push(
       '',
       meta.eventLocalTime
-        ? `## ${ru ? 'Вимшоттари на дату' : 'Vimshottari at'} ${meta.eventLocalTime.replace('T', ' ')} ${offStr}`
-        : ru ? '## Текущие активные периоды Вимшоттари' : '## Active Vimshottari Periods (Now)',
+        ? `## ${ru ? 'Вимшоттари на дату' : 'Vimshottari at'} ${meta.eventLocalTime.replace('T', ' ')} ${offsetLabel(eventOffset)}`
+        : (ru ? '## Текущие активные периоды Вимшоттари' : '## Active Vimshottari Periods (Now)') + ' · ' + offsetLabel(eventOffset),
       ...active.map(
-        (p) => `- **${DASHA_LEVEL_LABEL[lang][p.level]} — ${gName(p.lord)}:** ${p.startDateTime} — ${p.endDateTime}`,
+        (p) => `- **${DASHA_LEVEL_LABEL[lang][p.level]} — ${gName(p.lord)}:** ${periodDate(p.startJd)} — ${periodDate(p.endJd)}`,
       ),
     );
   } else if (meta.eventLocalTime !== undefined) {
     lines.push('', ru ? 'Период для заданной даты не определён.' : 'No period is available for the selected date.');
   }
-  lines.push('', ru ? '## Вимшоттари-даша (Махадаши)' : '## Vimshottari Mahadashas');
+  lines.push('', (ru ? '## Вимшоттари-даша (Махадаши)' : '## Vimshottari Mahadashas') + ' · ' + offsetLabel(eventOffset));
   for (const md of chart.vimshottari.mahadashas) {
-    lines.push(`- **${gName(md.lord)}:** ${md.startDate} — ${md.endDate}`);
+    lines.push(`- **${gName(md.lord)}:** ${periodDate(md.startJd).slice(0, 10)} — ${periodDate(md.endJd).slice(0, 10)}`);
   }
 
   if (meta.yogasSummary && meta.yogasSummary.length > 0) {

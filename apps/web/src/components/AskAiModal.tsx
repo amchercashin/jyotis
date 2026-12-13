@@ -20,6 +20,7 @@ interface AskAiModalProps {
     calendar: CalendarSystem;
     corridorMinutes: number;
     eventLocalTime?: string;
+    eventOffsetMinutes?: number;
   };
   nowJdUt: number;
   hideIdentity: boolean;
