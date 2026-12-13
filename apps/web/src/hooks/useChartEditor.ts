@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   PRESET_CLASSIC_RU,
   STORAGE_SCHEMA_VERSION,
+  resolveChartConfig,
+  type SharedChartPayload,
   type CalculationConfig,
   type CalendarSystem,
   type SavedChartRecord,
@@ -20,7 +22,6 @@ import {
   searchOnlineOsm,
 } from '../services/geoService.ts';
 import {
-  PRESET_MAP,
   formatOffsetHm,
   getLocalNowTimeStr,
   getLocalTodayDateStr,
@@ -157,6 +158,10 @@ export function useChartEditor({
         utcOffsetMinutes,
         isManualOffset,
         presetId: calcConfig.presetId,
+        calcConfig,
+        elevationMeters,
+        regionCode,
+        countryCode,
         tagsInput,
         notes,
       }),
@@ -172,14 +177,27 @@ export function useChartEditor({
       ianaTimezone,
       utcOffsetMinutes,
       isManualOffset,
-      calcConfig.presetId,
+      calcConfig,
+      elevationMeters,
+      regionCode,
+      countryCode,
       tagsInput,
       notes,
     ],
   );
   const hasUnsavedEdits = currentDraftSignature !== savedDraftSignature;
 
+  // Pending timezone / city responses belong to the previous chart or location.
+  const resetCitySearch = useCallback(() => {
+    ++manualTzSeqRef.current;
+    setOsmSearching(false);
+    setCityQuery('');
+    setCityResults([]);
+    setCityDropdownOpen(false);
+  }, []);
+
   const loadChartIntoEditor = useCallback((rec: SavedChartRecord) => {
+    resetCitySearch();
     const { date, time } = splitIsoLocal(rec.localDateTime);
     setActiveId(rec.id);
     setFormResetSeq((s) => s + 1);
@@ -196,72 +214,57 @@ export function useChartEditor({
     setIanaTimezone(rec.ianaTimezone);
     setUtcOffsetMinutes(rec.utcOffsetMinutes);
     setIsManualOffset(rec.isManualOffset);
-    const nextCfg = { ...(PRESET_MAP[rec.presetId] ?? PRESET_CLASSIC_RU) };
+    const restored = resolveChartConfig(rec.presetId, rec.calcConfig);
+    const nextCfg = restored ?? PRESET_CLASSIC_RU;
+    if (!restored) {
+      showToastRef.current(
+        locale === 'ru'
+          ? 'В записи нет параметров расчёта. Выбран классический профиль. Проверьте настройки.'
+          : 'Calculation settings are missing. Classic is selected. Please check the settings.',
+        { ms: 7500 },
+      );
+    }
     setCalcConfig((prev) =>
       JSON.stringify(prev) === JSON.stringify(nextCfg) ? prev : nextCfg,
     );
     setTagsInput(rec.tags.join(', '));
     setNotes(rec.notes);
-    setSavedDraftSignature(makeRecordDraftSignature(rec));
+    setSavedDraftSignature(makeRecordDraftSignature({ ...rec, presetId: nextCfg.presetId }));
     onChartSwitchedRef.current();
-  }, []);
+  }, [locale, resetCitySearch]);
 
   const loadSharedChart = useCallback(
-    (shared: {
-      n: string;
-      dt: string;
-      loc: string;
-      rc?: string;
-      lat: number;
-      lon: number;
-      ia: string;
-      tz: number;
-      p: string;
-    }) => {
-      const { date, time } = splitIsoLocal(shared.dt);
-      const sharedId = createChartId();
-      const sharedPreset = PRESET_MAP[shared.p] ?? PRESET_CLASSIC_RU;
-      setActiveId(sharedId);
-      setFormResetSeq((s) => s + 1);
-      setChartName(shared.n);
-      setBirthDate(date);
-      setBirthTime(time);
-      setCalendar('auto');
-      setLocationName(shared.loc);
-      setCountryCode(undefined);
-      setRegionCode(shared.rc);
-      setElevationMeters(undefined);
-      setLatitude(shared.lat);
-      setLongitude(shared.lon);
-      setIanaTimezone(shared.ia);
-      setUtcOffsetMinutes(shared.tz);
-      setIsManualOffset(true);
-      setCalcConfig({ ...sharedPreset });
-      setTagsInput('');
-      setNotes('');
-      setSavedDraftSignature(
-        makeEditorDraftSignature({
-          id: sharedId,
-          name: shared.n,
-          birthDate: date,
-          birthTime: time,
-          calendar: 'auto',
-          locationName: shared.loc,
+    (shared: SharedChartPayload) => {
+      const now = new Date().toISOString();
+      loadChartIntoEditor({
+        id: createChartId(),
+        schemaVersion: STORAGE_SCHEMA_VERSION,
+        name: shared.n,
+        localDateTime: shared.dt,
+        calendar: shared.c ?? 'auto',
+        locationName: shared.loc,
+        ...(shared.rc ? { regionCode: shared.rc } : {}),
+        coordinates: {
           latitude: shared.lat,
           longitude: shared.lon,
-          ianaTimezone: shared.ia,
-          utcOffsetMinutes: shared.tz,
-          isManualOffset: true,
-          presetId: sharedPreset.presetId,
-          tagsInput: '',
-          notes: '',
-        }),
-      );
+          ...(shared.el !== undefined ? { elevationMeters: shared.el } : {}),
+        },
+        ianaTimezone: shared.ia,
+        utcOffsetMinutes: shared.tz,
+        isManualOffset: true,
+        presetId: shared.p,
+        ...(shared.cfg ? { calcConfig: shared.cfg } : {}),
+        tags: [],
+        notes: '',
+        createdAt: now,
+        updatedAt: now,
+      });
     },
-    [],
+    [loadChartIntoEditor],
   );
 
   const handleNewChart = useCallback(() => {
+    resetCitySearch();
     const t = UI_TEXT[locale];
     const nextId = createChartId();
     const nextDate = getLocalTodayDateStr();
@@ -289,15 +292,23 @@ export function useChartEditor({
         utcOffsetMinutes,
         isManualOffset: false,
         presetId: calcConfig.presetId,
+        calcConfig,
+        elevationMeters,
+        regionCode,
+        countryCode,
         tagsInput: '',
         notes: '',
       }),
     );
     onChartSwitchedRef.current();
-  }, [locale, locationName, latitude, longitude, ianaTimezone, utcOffsetMinutes, calcConfig.presetId]);
+  }, [
+    locale, locationName, latitude, longitude, elevationMeters, regionCode, countryCode,
+    ianaTimezone, utcOffsetMinutes, calcConfig, resetCitySearch,
+  ]);
 
   const handleSelectCity = useCallback(
     (city: CityRecord) => {
+      resetCitySearch();
       const cityLabel = locale === 'ru' ? city.nameRu || city.nameEn : city.nameEn;
       const display = `${cityLabel}, ${city.country}`;
       setLocationName(display);
@@ -308,17 +319,17 @@ export function useChartEditor({
       setLongitude(city.longitude);
       setIanaTimezone(city.ianaTimezone);
       setIsManualOffset(false);
-      setCityQuery('');
-      setCityDropdownOpen(false);
     },
-    [locale],
+    [locale, resetCitySearch],
   );
 
   const handleSearchOsm = useCallback(async () => {
     if (!cityQuery.trim()) return;
+    const seq = ++manualTzSeqRef.current;
     setOsmSearching(true);
     try {
       const results = await searchOnlineOsm(cityQuery.trim());
+      if (seq !== manualTzSeqRef.current) return;
       if (results[0]) {
         const first = results[0];
         setLocationName(first.name);
@@ -342,16 +353,19 @@ export function useChartEditor({
         );
       }
     } catch {
+      if (seq !== manualTzSeqRef.current) return;
       showToastRef.current(
         locale === 'ru' ? 'Нет сети для поиска в OSM' : 'Offline: cannot query OSM',
       );
     } finally {
-      setOsmSearching(false);
+      if (seq === manualTzSeqRef.current) setOsmSearching(false);
     }
   }, [cityQuery, locale]);
 
   const handleManualCoordsChange = useCallback(
     (nextLat: number, nextLon: number) => {
+      const seq = ++manualTzSeqRef.current;
+      setOsmSearching(false);
       const clampedLat = Math.max(-90, Math.min(90, nextLat));
       const clampedLon = Math.max(-180, Math.min(180, nextLon));
       setLatitude(clampedLat);
@@ -359,7 +373,6 @@ export function useChartEditor({
       setRegionCode(undefined);
       setElevationMeters(undefined);
       if (!isManualOffset && Number.isFinite(clampedLat) && Number.isFinite(clampedLon)) {
-        const seq = ++manualTzSeqRef.current;
         void lookupTimezoneByCoords(clampedLat, clampedLon).then((tz) => {
           if (seq === manualTzSeqRef.current && tz && tz !== 'UTC') {
             setIanaTimezone(tz);
@@ -415,6 +428,7 @@ export function useChartEditor({
         tags,
         notes,
         presetId: calcConfig.presetId,
+        ...(calcConfig.presetId === 'custom' ? { calcConfig } : {}),
         createdAt: nowIso,
         updatedAt: nowIso,
       };
@@ -436,7 +450,7 @@ export function useChartEditor({
       utcOffsetMinutes,
       isManualOffset,
       notes,
-      calcConfig.presetId,
+      calcConfig,
     ],
   );
 
@@ -445,9 +459,9 @@ export function useChartEditor({
       if (
         entry &&
         !hasUnsavedEdits &&
-        localDateTimeIso === entry.localDateTime &&
-        Math.abs(latitude - entry.coordinates.latitude) < 1e-3 &&
-        Math.abs(longitude - entry.coordinates.longitude) < 1e-3
+        (['ru', 'en'] as const).some(
+          (language) => currentDraftSignature === makeRecordDraftSignature(famousChartToSavedRecord(entry, language)),
+        )
       ) {
         const nextRec = famousChartToSavedRecord(entry, nextLocale);
         setChartName(nextRec.name);
@@ -457,7 +471,7 @@ export function useChartEditor({
         setSavedDraftSignature(makeRecordDraftSignature(nextRec));
       }
     },
-    [hasUnsavedEdits, localDateTimeIso, latitude, longitude],
+    [hasUnsavedEdits, currentDraftSignature],
   );
 
   return {

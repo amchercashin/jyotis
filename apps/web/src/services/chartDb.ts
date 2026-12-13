@@ -1,4 +1,9 @@
-import { STORAGE_SCHEMA_VERSION, type SavedChartRecord } from '@jyotish/core';
+import {
+  STORAGE_SCHEMA_VERSION,
+  isValidIsoLocalDateTime,
+  parseCustomConfig,
+  type SavedChartRecord,
+} from '@jyotish/core';
 import { buildStarterDemoCharts } from '../data/starterCharts.ts';
 import { db, type IndexedCityRow, type MetaRow } from './dbSchema.ts';
 
@@ -30,6 +35,7 @@ export function computeChartSeedFingerprint(record: SavedChartRecord): string {
     record.tags,
     record.notes,
     record.presetId,
+    ...(record.calcConfig ? [parseCustomConfig(record.calcConfig)] : []),
   ]);
   let h1 = 0x811c9dc5;
   let h2 = 0x9e3779b9;
@@ -251,7 +257,6 @@ export interface ChartRepository {
   importJson(rawJson: string, locale?: 'ru' | 'en'): Promise<ImportJsonResult>;
 }
 
-const ISO_DT_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/;
 const MAX_BACKUP_JSON_BYTES = 10 * 1024 * 1024;
 const MAX_BACKUP_CHARTS = 5000;
 const MAX_NAME_LEN = 200;
@@ -261,31 +266,13 @@ const MAX_NOTE_HIST_LEN = 2000;
 const MAX_TAGS_COUNT = 50;
 const MAX_TAG_LEN = 64;
 
-function isValidIsoLocalDateTime(value: string): boolean {
-  const m = ISO_DT_RE.exec(value);
-  if (!m) return false;
-  const year = Number(m[1]);
-  const month = Number(m[2]);
-  const day = Number(m[3]);
-  const hour = Number(m[4]);
-  const minute = Number(m[5]);
-  const second = m[6] ? Number(m[6]) : 0;
-  if (year < 1 || year > 9999) return false;
-  if (month < 1 || month > 12) return false;
-  if (day < 1 || day > 31) return false;
-  if (hour < 0 || hour > 23) return false;
-  if (minute < 0 || minute > 59) return false;
-  if (second < 0 || second > 59) return false;
-  return true;
-}
-
 function isValidSavedChartRecord(c: unknown): c is SavedChartRecord {
   if (!c || typeof c !== 'object' || Array.isArray(c)) return false;
   const r = c as Partial<SavedChartRecord>;
   return (
-    typeof r.id === 'string' && r.id.length > 0 && r.id.length <= 160 &&
+    typeof r.id === 'string' && r.id.trim().length > 0 && r.id.length <= 160 &&
     typeof r.name === 'string' &&
-    typeof r.localDateTime === 'string' && isValidIsoLocalDateTime(r.localDateTime) &&
+    typeof r.localDateTime === 'string' && isValidIsoLocalDateTime(r.localDateTime, r.calendar) &&
     typeof r.utcOffsetMinutes === 'number' && Number.isFinite(r.utcOffsetMinutes) &&
     r.utcOffsetMinutes >= -840 && r.utcOffsetMinutes <= 840 &&
     r.coordinates !== undefined &&
@@ -356,6 +343,11 @@ export function parseChartsBackupJson(
       continue;
     }
     const nowIso = new Date().toISOString();
+    const calcConfig = parseCustomConfig(item.calcConfig);
+    if (item.calcConfig !== undefined && (item.presetId !== 'custom' || !calcConfig)) {
+      skipped += 1;
+      continue;
+    }
     const rawElev = item.coordinates.elevationMeters;
     const elevationMeters =
       typeof rawElev === 'number' && Number.isFinite(rawElev) && rawElev >= -500 && rawElev <= 12000
@@ -410,6 +402,7 @@ export function parseChartsBackupJson(
         typeof item.presetId === 'string' && item.presetId.length > 0
           ? item.presetId.slice(0, 64)
           : 'classic_ru',
+      ...(calcConfig ? { calcConfig } : {}),
       createdAt: typeof item.createdAt === 'string' ? item.createdAt.slice(0, 40) : nowIso,
       updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt.slice(0, 40) : nowIso,
     };
@@ -480,6 +473,9 @@ export class IndexedDbChartRepository implements ChartRepository {
   }
 
   async save(record: SavedChartRecord): Promise<SavedChartRecord> {
+    if (!isValidSavedChartRecord(record)) throw new Error('Invalid chart data');
+    const calcConfig = record.presetId === 'custom' ? parseCustomConfig(record.calcConfig) : null;
+    if (record.presetId === 'custom' && !calcConfig) throw new Error('Missing calculation settings');
     return db.transaction('rw', [db.charts, db.meta], async () => {
       const existing = await db.charts.get(record.id);
       const nowIso = new Date().toISOString();
@@ -508,6 +504,7 @@ export class IndexedDbChartRepository implements ChartRepository {
         tags: [...(record.tags ?? [])],
         notes: record.notes,
         presetId: record.presetId,
+        ...(calcConfig ? { calcConfig } : {}),
         createdAt: existing?.createdAt ?? record.createdAt ?? nowIso,
         updatedAt: nowIso,
       };

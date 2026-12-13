@@ -2,10 +2,13 @@ import {
   ALL_GRAHAS,
   type AyanamshaId,
   type CalendarSystem,
+  type CalculationConfig,
   type CelestialBody,
   type DashaYearLength,
   type GeoCoordinates,
 } from '@jyotish/ephemeris-interface';
+import { getDaysInMonth, isCalendarSystem, isValidIsoLocalDateTime } from './calendar.ts';
+import { parseCustomConfig } from './config.ts';
 import { RASHIS } from './zodiac.ts';
 import { findActiveVimshottariChainFromSummary } from './dasha.ts';
 import type { FullChartResult } from './chart.ts';
@@ -30,6 +33,8 @@ export interface SavedChartRecord {
   readonly tags: readonly string[];
   readonly notes: string;
   readonly presetId: string;
+  /** Present for custom settings. Older backups only recorded the preset label. */
+  readonly calcConfig?: CalculationConfig;
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly deletedAt?: string;
@@ -75,17 +80,16 @@ export function formatJhdSexagesimal(value: number): string {
   return `${sign}${d}.${String(m).padStart(2, '0')}${String(s).padStart(2, '0')}`;
 }
 
-function addOneGregorianDay(
+function addOneCalendarDay(
   year: number,
   month: number,
   day: number,
 ): [number, number, number] {
-  const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-  const daysInMonth = [31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (year === 1582 && month === 10 && day === 4) return [1582, 10, 15];
   let y = year;
   let m = month;
   let d = day + 1;
-  if (d > daysInMonth[m - 1]!) {
+  if (d > getDaysInMonth(year, month)) {
     d = 1;
     m += 1;
     if (m > 12) {
@@ -107,8 +111,9 @@ export function parseJhdFile(content: string, fallbackName = 'JHora Chart'): Par
   let year = parseInt(lines[2]!.trim(), 10);
   if (
     !Number.isInteger(month) || month < 1 || month > 12 ||
-    !Number.isInteger(day) || day < 1 || day > 31 ||
-    !Number.isInteger(year) || year < 1 || year > 9999
+    !Number.isInteger(day) || day < 1 || day > getDaysInMonth(year, month) ||
+    !Number.isInteger(year) || year < 1 || year > 9999 ||
+    (year === 1582 && month === 10 && day >= 5 && day <= 14)
   ) {
     throw new Error(`Invalid .jhd date: ${lines[2]}-${lines[0]}-${lines[1]}`);
   }
@@ -129,9 +134,10 @@ export function parseJhdFile(content: string, fallbackName = 'JHora Chart'): Par
   const elevationMeters = lines[7] ? parseFloat(lines[7].trim()) || 0 : 0;
 
   let totalSec = Math.round(timeHours * 3600);
-  if (totalSec < 0) totalSec = 0;
+  if (timeHours < 0 || timeHours > 24) throw new Error('Invalid .jhd birth time');
   if (totalSec >= 86400) {
-    [year, month, day] = addOneGregorianDay(year, month, day);
+    [year, month, day] = addOneCalendarDay(year, month, day);
+    if (year > 9999) throw new Error('Invalid .jhd birth date');
     totalSec -= 86400;
   }
   const hh = Math.floor(totalSec / 3600);
@@ -293,20 +299,21 @@ export interface SharedChartPayload {
   lon: number;
   loc: string;
   p: string;
+  c?: CalendarSystem;
+  el?: number;
+  cfg?: CalculationConfig;
 }
-
-const ISO_DT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/;
 
 export function encodeChartToHash(
   record: Pick<
     SavedChartRecord,
     'name' | 'localDateTime' | 'utcOffsetMinutes' | 'ianaTimezone' | 'regionCode' | 'coordinates' | 'locationName' | 'presetId'
-  >,
+  > & Partial<Pick<SavedChartRecord, 'calendar' | 'calcConfig'>>,
   anonymize = false,
   locale: 'ru' | 'en' = 'ru',
 ): string {
-  // In anonymized mode, round coordinates to 0.1° (~11 km, preserves Lagna within ~2' while protecting exact hospital/address)
-  const precision = anonymize ? 1 : 4;
+  // Keep exact positions for normal links. In anonymized links hide precise location.
+  const cfg = record.presetId === 'custom' ? parseCustomConfig(record.calcConfig) : null;
   const payload: SharedChartPayload = {
     v: 1,
     n: anonymize ? (locale === 'ru' ? 'Натив' : 'Native') : record.name,
@@ -314,8 +321,13 @@ export function encodeChartToHash(
     tz: record.utcOffsetMinutes,
     ia: anonymize ? 'UTC' : record.ianaTimezone,
     ...(!anonymize && record.regionCode ? { rc: record.regionCode } : {}),
-    lat: Number(record.coordinates.latitude.toFixed(precision)),
-    lon: Number(record.coordinates.longitude.toFixed(precision)),
+    lat: anonymize ? Number(record.coordinates.latitude.toFixed(1)) : record.coordinates.latitude,
+    lon: anonymize ? Number(record.coordinates.longitude.toFixed(1)) : record.coordinates.longitude,
+    ...(!anonymize && record.coordinates.elevationMeters !== undefined
+      ? { el: record.coordinates.elevationMeters }
+      : {}),
+    ...(record.calendar && record.calendar !== 'auto' ? { c: record.calendar } : {}),
+    ...(cfg ? { cfg } : {}),
     loc: anonymize ? (locale === 'ru' ? 'Обезличено' : 'Anonymized') : record.locationName,
     p: record.presetId,
   };
@@ -324,7 +336,7 @@ export function encodeChartToHash(
 
 export function decodeChartFromHash(hash: string): SharedChartPayload | null {
   const clean = hash.replace(/^#/, '');
-  const match = clean.match(/(?:^|&)chart=([A-Za-z0-9_-]+)/);
+  const match = clean.match(/(?:^|&)chart=([A-Za-z0-9_-]{1,16384})(?:&|$)/);
   if (!match?.[1]) return null;
   try {
     const p = JSON.parse(bytesToUtf8(decodeBase64Url(match[1]))) as Partial<SharedChartPayload>;
@@ -332,7 +344,10 @@ export function decodeChartFromHash(hash: string): SharedChartPayload | null {
       p.v !== 1 ||
       typeof p.n !== 'string' ||
       typeof p.dt !== 'string' ||
-      !ISO_DT_RE.test(p.dt) ||
+      !isValidIsoLocalDateTime(p.dt, p.c) ||
+      (p.c !== undefined && !isCalendarSystem(p.c)) ||
+      (p.el !== undefined && (!Number.isFinite(p.el) || p.el < -500 || p.el > 12000)) ||
+      (p.rc !== undefined && (typeof p.rc !== 'string' || p.rc.length > 16)) ||
       typeof p.lat !== 'number' || !Number.isFinite(p.lat) || p.lat < -90 || p.lat > 90 ||
       typeof p.lon !== 'number' || !Number.isFinite(p.lon) || p.lon < -180 || p.lon > 180 ||
       typeof p.tz !== 'number' || !Number.isFinite(p.tz) || p.tz < -840 || p.tz > 840 ||
@@ -342,7 +357,15 @@ export function decodeChartFromHash(hash: string): SharedChartPayload | null {
     ) {
       return null;
     }
-    return p as SharedChartPayload;
+    const cfg = parseCustomConfig(p.cfg);
+    if (p.cfg !== undefined && (p.p !== 'custom' || !cfg)) return null;
+    return {
+      v: 1, n: p.n, dt: p.dt, tz: p.tz, ia: p.ia, lat: p.lat, lon: p.lon, loc: p.loc, p: p.p,
+      ...(p.rc ? { rc: p.rc } : {}),
+      ...(p.c ? { c: p.c } : {}),
+      ...(p.el !== undefined ? { el: p.el } : {}),
+      ...(cfg ? { cfg } : {}),
+    };
   } catch {
     return null;
   }

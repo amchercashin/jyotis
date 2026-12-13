@@ -1,3 +1,5 @@
+export * from './calendar.ts';
+export * from './config.ts';
 export * from './zodiac.ts';
 export * from './vargas.ts';
 export * from './panchanga.ts';

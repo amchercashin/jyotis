@@ -1,4 +1,5 @@
-import type { CalendarSystem } from '@jyotish/core';
+import { getDaysInMonth, type CalendarSystem } from '@jyotish/core';
+export { getDaysInMonth, isLeapYear } from '@jyotish/core';
 import type { Locale } from '../i18n/terms.ts';
 
 export type DateOrder = 'DMY' | 'MDY' | 'YMD';
@@ -202,38 +203,6 @@ export function detectClockFormat(appLocale: Locale, browserLocale?: string): Cl
   } catch {
     return '12h';
   }
-}
-
-function usesJulianLeapRule(year: number, month: number, calendar: CalendarSystem): boolean {
-  if (calendar === 'julian') return true;
-  if (calendar === 'gregorian') return false;
-  // 'auto': Julian before Oct 15, 1582 (matches SwissEphemerisWasmProvider.resolveCalendarFlag)
-  return year < 1582 || (year === 1582 && month < 10);
-}
-
-export function isLeapYear(
-  year: number,
-  calendar: CalendarSystem = 'gregorian',
-  month = 2,
-): boolean {
-  if (usesJulianLeapRule(year, month, calendar)) {
-    return year % 4 === 0;
-  }
-  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-}
-
-export function getDaysInMonth(
-  year: number,
-  month: number,
-  calendar: CalendarSystem = 'auto',
-): number {
-  if (month === 2) {
-    return isLeapYear(year, calendar, 2) ? 29 : 28;
-  }
-  if (month === 4 || month === 6 || month === 9 || month === 11) {
-    return 30;
-  }
-  return 31;
 }
 
 function pad2(n: number): string {
@@ -653,6 +622,12 @@ export function validateDateInput(
     };
   }
 
+  if (calendar === 'auto' && year === 1582 && month === 10 && day >= 5 && day <= 14) {
+    return {
+      status: 'invalid',
+      error: ru ? 'Укажите календарь в настройках' : 'Select a calendar in settings',
+    };
+  }
   const maxDay = getDaysInMonth(year, month, calendar);
   if (day < 1 || day > maxDay) {
     if (day < 1) {

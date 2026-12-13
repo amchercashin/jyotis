@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { PRESET_JHORA_SJC } from '@jyotish/core';
 import { gzipSync } from 'node:zlib';
 import {
   DEMO_CHARTS,
@@ -9,6 +10,29 @@ import { DEFAULT_UI_PREFS, loadUiPrefs, saveUiPrefs } from '../src/services/uiPr
 import { decodeMaybeGzipJson } from '../src/utils/gzipJson.ts';
 
 describe('parseChartsBackupJson', () => {
+  it('round-trips custom calculations, without accepting partial, mismatched or extra settings', () => {
+    const calcConfig = { ...PRESET_JHORA_SJC, presetId: 'custom', ketuAspects: false };
+    const demo = DEMO_CHARTS[0]!;
+    const custom = { ...demo, presetId: 'custom', calcConfig };
+    const backup = {
+      charts: [
+        { ...custom, calcConfig: { ...calcConfig, bogus: 'ignored' } },
+        { ...custom, id: 'bad-scheme', calcConfig: { ...calcConfig, charaKarakaScheme: 0 } },
+        { ...custom, id: 'bad-preset', presetId: 'classic_ru' },
+        { ...custom, id: 'bad-date', localDateTime: '1900-02-29T00:00', calendar: 'gregorian' },
+        { ...custom, id: 'valid-julian', localDateTime: '1900-02-29T00:00', calendar: 'julian' },
+        { ...demo, id: 'legacy', presetId: 'custom' },
+      ],
+    };
+    const { valid, skipped } = parseChartsBackupJson(JSON.stringify(backup));
+    expect(skipped).toBe(3);
+    expect(valid).toHaveLength(3);
+    expect(valid[0]?.calcConfig).toStrictEqual(calcConfig);
+    expect(valid[0]?.seedFingerprint).toBeUndefined();
+    expect(valid[1]?.calendar).toBe('julian');
+    expect(valid[2]?.calcConfig).toBeUndefined();
+  });
+
   it('parses valid charts and strips deletedAt', () => {
     const raw = JSON.stringify({
       app: 'jyotish-workbench',

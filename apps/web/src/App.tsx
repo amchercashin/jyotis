@@ -635,6 +635,7 @@ export function App() {
         tags: ['jhd'],
         notes: `${locale === 'ru' ? 'Импортировано из' : 'Imported from'} ${file.name}`,
         presetId: editor.calcConfig.presetId,
+        ...(editor.calcConfig.presetId === 'custom' ? { calcConfig: editor.calcConfig } : {}),
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       };

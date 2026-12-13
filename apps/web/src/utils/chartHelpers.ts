@@ -1,7 +1,6 @@
 import { channelKey } from '../services/channel.ts';
 import {
-  PRESET_CLASSIC_RU,
-  PRESET_JHORA_SJC,
+  parseCustomConfig,
   SHODASHAVARGAS,
   formatDms,
   type CalculationConfig,
@@ -53,11 +52,6 @@ export const REFINING_VARGAS = [
   ),
 ];
 
-export const PRESET_MAP: Record<string, CalculationConfig> = {
-  classic_ru: PRESET_CLASSIC_RU,
-  jhora_sjc: PRESET_JHORA_SJC,
-};
-
 export function splitIsoLocal(iso: string): { date: string; time: string } {
   const [date = '1986-07-14', time = '14:25:00'] = iso.split('T');
   return { date, time: time.slice(0, 8) };
@@ -72,10 +66,14 @@ export function makeEditorDraftSignature(fields: {
   locationName: string;
   latitude: number;
   longitude: number;
+  elevationMeters?: number | undefined;
+  regionCode?: string | undefined;
+  countryCode?: string | undefined;
   ianaTimezone: string;
   utcOffsetMinutes: number;
   isManualOffset: boolean;
   presetId: string;
+  calcConfig?: CalculationConfig | undefined;
   tagsInput: string;
   notes: string;
 }): string {
@@ -91,12 +89,16 @@ export function makeEditorDraftSignature(fields: {
     fields.birthTime.length === 5 ? `${fields.birthTime}:00` : fields.birthTime,
     fields.calendar,
     fields.locationName.trim(),
-    Math.round(fields.latitude * 1e5),
-    Math.round(fields.longitude * 1e5),
+    fields.latitude,
+    fields.longitude,
+    fields.elevationMeters ?? null,
+    fields.countryCode ?? '',
+    fields.regionCode ?? '',
     fields.ianaTimezone,
     Math.round(fields.utcOffsetMinutes * 60),
     fields.isManualOffset,
     fields.presetId,
+    fields.presetId === 'custom' ? parseCustomConfig(fields.calcConfig) : null,
     normalizedTags,
     fields.notes,
   ]);
@@ -117,6 +119,10 @@ export function makeRecordDraftSignature(rec: SavedChartRecord): string {
     utcOffsetMinutes: rec.utcOffsetMinutes,
     isManualOffset: rec.isManualOffset,
     presetId: rec.presetId,
+    calcConfig: rec.calcConfig,
+    elevationMeters: rec.coordinates.elevationMeters,
+    regionCode: rec.regionCode,
+    countryCode: rec.countryCode,
     tagsInput: rec.tags.join(', '),
     notes: rec.notes,
   });
