@@ -341,13 +341,25 @@ export function JyotishpediaWorkspace({
     [query, category, locale],
   );
 
-  // An explicit link wins over a previous sidebar search, including back/forward navigation.
+  // Typing selects the first matching article if the previous one dropped out.
+  // Following an explicit link clears conflicting filters, including on Back.
+  const targetId = route.view === 'glossary' ? route.termId : undefined;
+  const target = targetId ? getKnowledgeEntry(targetId) : undefined;
+  const targetVisible = !!target && filteredEntries.some((entry) => entry.id === target.id);
+  const lastTarget = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (lastTarget.current === targetId) return;
+    lastTarget.current = targetId;
+    if (target && !targetVisible) {
+      setQuery('');
+      setCategory('all');
+    }
+  }, [targetId, target, targetVisible]);
   const selectedEntry: KnowledgeEntry | undefined =
-    route.view === 'glossary'
-      ? route.termId
-        ? getKnowledgeEntry(route.termId)
-        : filteredEntries[0]
-      : undefined;
+    route.view !== 'glossary' ? undefined : targetVisible || (targetId && !target) ? target : filteredEntries[0];
+  const visibleRoute: PediaRoute = selectedEntry
+    ? { view: 'glossary', termId: selectedEntry.id }
+    : route;
 
   // Build unified chapter index for the selected treatise (manifest + local IndexedDB + referenced glossary citations)
   const buildUnifiedChapters = useCallback(
@@ -711,7 +723,7 @@ export function JyotishpediaWorkspace({
             <button
               type="button"
               className="btn btn-icon pedia-header-btn"
-              onClick={() => onCopyLink(route)}
+              onClick={() => onCopyLink(visibleRoute)}
               aria-label={ru ? 'Скопировать ссылку на раздел' : 'Copy direct link'}
               title={ru ? 'Скопировать прямую ссылку' : 'Copy direct link'}
             >
@@ -723,7 +735,7 @@ export function JyotishpediaWorkspace({
             <button
               type="button"
               className="btn pedia-header-btn"
-              onClick={() => onOpenPopout(route)}
+              onClick={() => onOpenPopout(visibleRoute)}
               title={
                 ru
                   ? 'Открыть Джйотишпедию в отдельном окне браузера'

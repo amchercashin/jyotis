@@ -343,9 +343,11 @@ describe('React UI component interactions (happy-dom)', () => {
     );
     try {
       const onNavigate = vi.fn();
-      render(
+      const onCopyLink = vi.fn();
+      const workspace = (termId: string) => (
         <JyotishpediaWorkspace
-          route={{ view: 'glossary', termId: 'yoga.pancha_mahapurusha' }}
+          route={{ view: 'glossary', termId }}
+          onCopyLink={onCopyLink}
           onNavigate={onNavigate}
           onClose={() => {}}
           presentation="workspace"
@@ -357,8 +359,9 @@ describe('React UI component interactions (happy-dom)', () => {
           onChangeSanskritScript={() => {}}
           fontScale="md"
           onChangeFontScale={() => {}}
-        />,
+        />
       );
+      const { rerender } = render(workspace('yoga.pancha_mahapurusha'));
 
       // Click primary source citation card (BPHS Ch. 75 v. 1-2) -> should emit chapter deep-link route
       const sourceBtn = screen.getByRole('button', { name: /БПХШ, гл\. 75, шл\. 1-2/i });
@@ -375,6 +378,12 @@ describe('React UI component interactions (happy-dom)', () => {
       const searchInput = screen.getByRole('searchbox');
       fireEvent.change(searchInput, { target: { value: 'Ганданта' } });
       expect(screen.getByRole('heading', { name: /Ганданта/i })).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Скопировать ссылку на раздел' }));
+      expect(onCopyLink).toHaveBeenCalledWith({ view: 'glossary', termId: 'status.gandanta' });
+
+      rerender(workspace('chart.D9'));
+      expect(screen.getByRole('heading', { name: /Навамша/i })).toBeTruthy();
+      expect((searchInput as HTMLInputElement).value).toBe('');
     } finally {
       fetchSpy.mockRestore();
     }
