@@ -38,3 +38,4 @@ export {
   type VargaVariants,
 } from '@jyotish/ephemeris-interface';
 export * from './day.ts';
+export * from './ashtakavarga.ts';
