@@ -12,7 +12,7 @@ import {
   normalizeLongitude,
   type RashiIndex,
 } from './zodiac.ts';
-import { calcVargaSign, type VargaId } from './vargas.ts';
+import { calcVargaSign, SHODASHAVARGAS, type VargaId } from './vargas.ts';
 import type { AstrologicalSunInterval } from './panchanga.ts';
 import { calculateBhavaChalit, type BhavaChalitResult } from './chalit.ts';
 import { getDashaDaysPerYear, VIMSHOTTARI_YEARS } from './dasha.ts';
@@ -43,6 +43,9 @@ export interface ChalitBoundaryShift {
 }
 
 export interface ChartSensitivity {
+  /** First earlier/later ascendant change. Full charts cover at least ±15 min per varga. */
+  readonly vargaLagna?: Readonly<Record<VargaId, LayerWindow<RashiIndex>>>;
+  readonly sunriseUnavailable?: boolean;
   readonly d1Lagna: LayerWindow<RashiIndex>;
   readonly d9Lagna: LayerWindow<RashiIndex>;
   readonly d10Lagna: LayerWindow<RashiIndex>;
@@ -60,7 +63,7 @@ export interface ChartSensitivity {
 }
 
 export type SensitivityRiskLevel = 'low' | 'medium' | 'high';
-export type LayerStabilityStatus = 'stable' | 'edge' | 'changes';
+export type LayerStabilityStatus = 'stable' | 'edge' | 'changes' | 'unavailable';
 
 export interface SensitivityLayerReport {
   readonly id: 'd1' | 'd9' | 'd10' | 'moon' | 'chalit' | 'sun';
@@ -122,11 +125,11 @@ function searchBoundary<T>(
   for (const m of probes) {
     const val = evalAtOffsetMin(dir * m);
     if (val !== baseVal) {
-      // Binary search refinement (8 steps -> precision < 0.05 min even on polar latitudes)
+      // Resolve to a fraction of a second. Round only for display, never for risk classification.
       let lo = prevM;
       let hi = m;
       let hiVal = val;
-      for (let iter = 0; iter < 8; iter++) {
+      while (hi - lo > 1 / 600) {
         const mid = (lo + hi) / 2;
         const midVal = evalAtOffsetMin(dir * mid);
         if (midVal === baseVal) {
@@ -137,7 +140,7 @@ function searchBoundary<T>(
         }
       }
       return {
-        minutes: Math.round(hi * 10) / 10,
+        minutes: hi,
         toValue: hiVal,
       };
     }
@@ -190,7 +193,7 @@ export function calculateChartSensitivity(
   const ascCache = new Map<number, number>();
   ascCache.set(0, baseLagnaLon);
   const getAsc = (dtMin: number): number => {
-    const key = Math.round(dtMin * 1000);
+    const key = dtMin;
     const cached = ascCache.get(key);
     if (cached !== undefined) return cached;
     const asc = provider.calcHouses(jdUt + dtMin / 1440, observer, config).ascendant;
@@ -220,11 +223,25 @@ export function calculateChartSensitivity(
     90,
   );
 
+  // Reuse the wider D1, D9, D10 windows. For fine vargas, probe on a common
+  // grid before bisecting the first change in each direction. Checking only
+  // endpoints would miss changes returning to the same sign (notably D60).
+  const vargaLagna = {} as Record<VargaId, LayerWindow<RashiIndex>>;
+  for (const { id } of SHODASHAVARGAS) {
+    if (id === 'D1') vargaLagna[id] = d1Lagna;
+    else if (id === 'D9') vargaLagna[id] = d9Lagna;
+    else if (id === 'D10') vargaLagna[id] = d10Lagna;
+    else {
+      const at = getVargaLagna(id);
+      vargaLagna[id] = buildWindow(at, at(0), Math.abs(observer.latitude) >= 65 ? 1 / 16 : 0.25, 15);
+    }
+  }
+
   // Moon sign & nakshatra boundaries (exact ephemeris calls; Moon always moves forward)
   const moonCache = new Map<number, number>();
   moonCache.set(0, baseMoonLon);
   const getMoon = (dtMin: number): number => {
-    const key = Math.round(dtMin * 1000);
+    const key = dtMin;
     const cached = moonCache.get(key);
     if (cached !== undefined) return cached;
     const lon = provider.calcPlanet(jdUt + dtMin / 1440, 'Moon', config, observer).longitude;
@@ -265,12 +282,12 @@ export function calculateChartSensitivity(
     const distEnd = (sunInterval.intervalEndJd - jdUt) * 1440; // >= 0 (before next event)
     if (sunInterval.isDayBirth) {
       // intervalStart = sunrise (birth AFTER sunrise), intervalEnd = sunset (birth BEFORE sunset)
-      if (distStart <= 180) nearestSunriseMin = Math.round(distStart * 10) / 10;
-      if (distEnd <= 180) nearestSunsetMin = -Math.round(distEnd * 10) / 10;
+      if (distStart <= 180) nearestSunriseMin = distStart;
+      if (distEnd <= 180) nearestSunsetMin = -distEnd;
     } else {
       // intervalStart = sunset (birth AFTER sunset), intervalEnd = next sunrise (birth BEFORE sunrise)
-      if (distEnd <= 180) nearestSunriseMin = -Math.round(distEnd * 10) / 10;
-      if (distStart <= 180) nearestSunsetMin = Math.round(distStart * 10) / 10;
+      if (distEnd <= 180) nearestSunriseMin = -distEnd;
+      if (distStart <= 180) nearestSunsetMin = distStart;
     }
   }
 
@@ -317,11 +334,11 @@ export function calculateChartSensitivity(
           const res = probeResults.get(dir * m)!;
           const h = res.grahaChalitHouse[body];
           if (h !== baseH) {
-            // Refine boundary between prevM and m (5 iterations -> ~0.3 min precision)
+            // House positions use the local graha speeds for this short interval.
             let lo = prevM;
             let hi = m;
             let hiHouse = h;
-            for (let iter = 0; iter < 5; iter++) {
+            while (hi - lo > 1 / 600) {
               const mid = (lo + hi) / 2;
               const midH = evalChalitAt(dir * mid).grahaChalitHouse[body];
               if (midH === baseH) {
@@ -334,7 +351,7 @@ export function calculateChartSensitivity(
             const cand: ChalitBoundaryShift = {
               body,
               direction: dir < 0 ? 'prev' : 'next',
-              minutes: Math.round(hi * 10) / 10,
+              minutes: hi,
               fromHouse: baseH,
               toHouse: hiHouse,
             };
@@ -352,6 +369,8 @@ export function calculateChartSensitivity(
   }
 
   return {
+    vargaLagna,
+    sunriseUnavailable: sunRiseSet.usedFallback || sunRiseSet.sunriseJdUt === null,
     d1Lagna,
     d9Lagna,
     d10Lagna,
@@ -367,6 +386,7 @@ export function calculateChartSensitivity(
 
 export function formatMinutesCompact(min: number, locale: 'ru' | 'en'): string {
   const abs = Math.abs(min);
+  if (abs * 60 < 0.5) return locale === 'ru' ? '<1 сек' : '<1 sec';
   if (abs < 1) {
     const sec = Math.max(1, Math.round(abs * 60));
     if (sec >= 60) return locale === 'ru' ? '1 мин' : '1 min';
@@ -386,7 +406,7 @@ export function formatMinutesCompact(min: number, locale: 'ru' | 'en'): string {
   return locale === 'ru' ? `${h} ч ${m} мин` : `${h} h ${m} min`;
 }
 
-function formatSignedNearest(w: LayerWindow<unknown>, locale: 'ru' | 'en'): string {
+export function formatSignedNearest(w: LayerWindow<unknown>, locale: 'ru' | 'en'): string {
   if (w.prev !== null && (w.next === null || w.prev.minutes <= w.next.minutes)) {
     return `−${formatMinutesCompact(w.prev.minutes, locale)}`;
   }
@@ -455,8 +475,9 @@ export function assessChartSensitivity(
   const moonStatus = classifyDistance(moonNearest, corridorMinutes);
 
   const sunriseAbs = s.nearestSunriseMin !== null ? Math.abs(s.nearestSunriseMin) : null;
-  const sunStatus: LayerStabilityStatus =
-    sunriseAbs !== null && sunriseAbs <= corridorMinutes
+  const sunStatus: LayerStabilityStatus = s.sunriseUnavailable
+    ? 'unavailable'
+    : sunriseAbs !== null && sunriseAbs <= corridorMinutes
       ? 'changes'
       : sunriseAbs !== null && sunriseAbs <= corridorMinutes * 1.5
         ? 'edge'
@@ -465,7 +486,7 @@ export function assessChartSensitivity(
   const chalitInCorridor = s.chalitShifts.filter((c) => c.minutes <= corridorMinutes);
   const chalitNearest = s.chalitShifts[0]?.minutes ?? null;
   const chalitStatus: LayerStabilityStatus = s.chalitDegenerate
-    ? 'stable'
+    ? 'unavailable'
     : chalitInCorridor.length > 0
       ? 'changes'
       : chalitNearest !== null && chalitNearest <= corridorMinutes * 1.5
@@ -528,11 +549,11 @@ export function assessChartSensitivity(
       nearestMinutes: moonNearest,
       detailRu:
         s.moonNakshatra.nearestMinutes !== null && s.moonNakshatra.nearestMinutes <= 180
-          ? `Накшатра через ${formatMinutesCompact(s.moonNakshatra.nearestMinutes, 'ru')} · дрейф ±${dashaDriftDays} дн.`
+          ? `До границы накшатры ${formatMinutesCompact(s.moonNakshatra.nearestMinutes, 'ru')} · дрейф ±${dashaDriftDays} дн.`
           : `Накшатра стабильна · дрейф ±${dashaDriftDays} дн.`,
       detailEn:
         s.moonNakshatra.nearestMinutes !== null && s.moonNakshatra.nearestMinutes <= 180
-          ? `Nakshatra in ${formatMinutesCompact(s.moonNakshatra.nearestMinutes, 'en')} · drift ±${dashaDriftDays}d`
+          ? `Nakshatra boundary ${formatMinutesCompact(s.moonNakshatra.nearestMinutes, 'en')} · drift ±${dashaDriftDays}d`
           : `Nakshatra stable · drift ±${dashaDriftDays}d`,
     },
     {
@@ -554,12 +575,14 @@ export function assessChartSensitivity(
       id: 'sun',
       status: sunStatus,
       nearestMinutes: sunriseAbs,
-      detailRu:
-        sunriseAbs !== null
-          ? `До восхода Солнца (смена Вары): ${formatMinutesCompact(sunriseAbs, 'ru')}`
+      detailRu: s.sunriseUnavailable
+        ? 'Нет расчётного восхода для проверки'
+        : sunriseAbs !== null
+          ? `Расстояние до восхода (смена вары) ${formatMinutesCompact(sunriseAbs, 'ru')}`
           : 'Далеко от границы восхода',
-      detailEn:
-        sunriseAbs !== null
+      detailEn: s.sunriseUnavailable
+        ? 'No actual sunrise available to check'
+        : sunriseAbs !== null
           ? `Distance to sunrise (Vara shift): ${formatMinutesCompact(sunriseAbs, 'en')}`
           : 'Well away from sunrise boundary',
     },
@@ -606,15 +629,15 @@ export function assessChartSensitivity(
       const signedEn = formatSignedNearest(s.d9Lagna, 'en');
       badgeRu = `D-1 стабильна · D-9 (${signedRu})`;
       badgeEn = `D-1 stable · D-9 (${signedEn})`;
-      summaryRu = `Базовая карта D-1 и Вимшоттари устойчивы в коридоре ±${corridorMinutes} мин, но Лагна D-9 меняется при сдвиге ${signedRu}. Для анализа D-9/D-10 желательна ректификация.`;
-      summaryEn = `Base D-1 and Vimshottari are stable within ±${corridorMinutes} min, while D-9 Lagna shifts at ${signedEn}. Rectification is advisable for D-9/D-10 analysis.`;
+      summaryRu = `В пределах ±${corridorMinutes} мин лагна D-1 сохраняется. При сдвиге ${signedRu} меняется лагна D-9. Уточните время для разбора Навамши.`;
+      summaryEn = `Within ±${corridorMinutes} min the D-1 ascendant holds. At ${signedEn} the D-9 ascendant changes. Check the birth time before reading Navamsha.`;
     } else if (d10Status === 'changes' && s.d10Lagna.nearestMinutes !== null) {
       const signedRu = formatSignedNearest(s.d10Lagna, 'ru');
       const signedEn = formatSignedNearest(s.d10Lagna, 'en');
       badgeRu = `D-1/D-9 стабильны · D-10 (${signedRu})`;
       badgeEn = `D-1/D-9 stable · D-10 (${signedEn})`;
-      summaryRu = `D-1, D-9 и Вимшоттари устойчивы в коридоре ±${corridorMinutes} мин, но карта карьеры D-10 меняется при сдвиге ${signedRu}.`;
-      summaryEn = `D-1, D-9, and Vimshottari are stable within ±${corridorMinutes} min, while career chart D-10 shifts at ${signedEn}.`;
+      summaryRu = `Лагны D-1 и D-9 сохраняются в пределах ±${corridorMinutes} мин. При сдвиге ${signedRu} меняется лагна D-10.`;
+      summaryEn = `D-1 and D-9 ascendants hold within ±${corridorMinutes} min. The D-10 ascendant changes at ${signedEn}.`;
     } else if (d1Status === 'edge' && s.d1Lagna.nearestMinutes !== null) {
       const signedRu = formatSignedNearest(s.d1Lagna, 'ru');
       const signedEn = formatSignedNearest(s.d1Lagna, 'en');
@@ -629,10 +652,10 @@ export function assessChartSensitivity(
       summaryEn = `Chart layers are stable within ±${corridorMinutes} min, though this date has a historical timezone alternative that shifts D-1 — review options under UTC.`;
     }
   } else {
-    badgeRu = `Устойчива (±${corridorMinutes} мин)`;
-    badgeEn = `Stable (±${corridorMinutes} min)`;
-    summaryRu = `В коридоре ±${corridorMinutes} мин устойчивы D-1, D-9, D-10, Вимшоттари-даша и Восход. Данных с бирки достаточно для уверенного разбора (ректификация нужна лишь для D-60).`;
-    summaryEn = `D-1, D-9, D-10, Vimshottari, and sunrise all remain stable within ±${corridorMinutes} min. Birth record precision is sufficient for standard analysis (rectification only needed for D-60).`;
+    badgeRu = `D-1/9/10 устойчивы · ±${corridorMinutes} мин`;
+    badgeEn = `D-1/9/10 stable · ±${corridorMinutes} min`;
+    summaryRu = `В пределах ±${corridorMinutes} мин сохраняются лагны D-1, D-9, D-10, знак и накшатра Луны. Даты периодов могут сдвигаться.`;
+    summaryEn = `The D-1, D-9 and D-10 ascendants and the Moon’s sign and nakshatra hold within ±${corridorMinutes} min. Period dates can shift.`;
   }
 
   return {

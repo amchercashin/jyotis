@@ -1083,6 +1083,8 @@ export function App() {
     };
   }, [tzResolution, editor.utcOffsetMinutes]);
 
+  const tableHintKey = prefs.tableView === 'vargas' ? 'vargas'
+    : prefs.tableView === 'chakra' ? 'nakshatras' : 'positions';
   const sensitivityBadge = useMemo(() => {
     if (!res) return null;
     return (
@@ -1539,8 +1541,16 @@ export function App() {
               positions={{
                 view: prefs.tableView,
                 onView: prefs.setTableView,
-                hint: !prefs.dismissedHints.positions,
-                dismiss: prefs.dismissPositions,
+                hint: !prefs.dismissedHints[tableHintKey],
+                dismiss: () => prefs.dismissTableHint(tableHintKey),
+                corridorMinutes: timeCorridorMin,
+                changeCorridor: setTimeCorridorMin,
+                followPlanet: (body) => {
+                  if (!isMobileViewport) {
+                    setInspectorFirst(false);
+                    setSelectedGraha(body);
+                  }
+                },
                 onVarga: (id) => {
                   const existing = prefs.chartSlots.indexOf(id);
                   if (existing < 0) prefs.setChartSlot(3, id);

@@ -9,6 +9,7 @@ import {
   SHODASHAVARGAS,
   charaKarakas,
   formatDms,
+  formatSignedNearest,
   type CelestialBody,
   type FullChartResult,
   type RashiIndex,
@@ -36,6 +37,9 @@ export interface PositionsControls {
   hint: boolean;
   dismiss: () => void;
   onVarga: (id: VargaId) => void;
+  corridorMinutes: number;
+  changeCorridor: (minutes: number) => void;
+  followPlanet: (body: CelestialBody) => void;
 }
 interface Props extends PositionsControls {
   chart: FullChartResult;
@@ -121,6 +125,9 @@ export function Positions({
   hint,
   dismiss,
   onVarga,
+  corridorMinutes,
+  changeCorridor,
+  followPlanet,
   chart,
   locale,
   terminology,
@@ -161,7 +168,7 @@ export function Positions({
         const b = e.target.value as CelestialBody;
         setFocus(b);
         setStar(null);
-        if (selected) select(null);
+        followPlanet(b);
       }}
     >
       {ALL_GRAHAS.map((b) => (
@@ -171,6 +178,12 @@ export function Positions({
       ))}
     </select>
   );
+  const nakshatraGuide = ru
+    ? 'От Ашвини по часовой стрелке. Заливка отмечает занятые накшатры, контур — выбранную. В скобках указана пада.'
+    : 'Clockwise from Ashwini. A fill marks occupied nakshatras, the outline marks your selection. Numbers in parentheses are padas.';
+  const vargaGuide = ru
+    ? 'Строка открывает карту. В последнем столбце ближайшая смена лагны раньше (−) или позже (+). Прочерк означает, что в выбранном интервале смены нет.'
+    : 'Select a row to open a chart. The last column shows the closest ascendant change earlier (−) or later (+). A dash means no change within the interval.';
   const legend = ru ? 'Как читать таблицу' : 'Reading the table';
   return (
     <div className="positions">
@@ -188,36 +201,88 @@ export function Positions({
             {labels[locale][v]}
           </button>
         ))}
-        <InfoPopover title={legend} ariaLabel={legend} align="right" width={365}>
-          <p>
-            {ru
-              ? 'Выберите строку, чтобы увидеть планету на картах и открыть её разбор. Дом отсчитывается от лагны D-1. В скобках после накшатры указана пада (четверть).'
-              : 'Select a row to locate a planet on the charts and inspect it. Houses count from the D-1 ascendant. The number after each nakshatra is its quarter (pada).'}
-          </p>
-          <p>
-            {ru
-              ? 'Зелёный — сильное положение, красный — ослабление или особое условие. ▫ — один знак в D-1 и D-9, ^ — сожжение, S — стоянка, * — смена дома в Чалите, Ганд. — ганданта.'
-              : 'Green marks strength, red marks debility or a special condition. ▫ same sign in D-1 and D-9, ^ combustion, S stationary, * shifted house in Chalit, Gand. gandanta.'}{' '}
-            {formatRetroTableBadge(retroStyle)} — {ru ? 'ретроградность' : 'retrograde'}.
-          </p>
-          <strong>{ru ? 'Чара-караки' : 'Chara karakas'} · {scheme}</strong>
-          <p>
-            {scheme === 8
-              ? ru
-                ? 'По убыванию градуса в знаке. Для Раху берём 30° минус его градус. Кету исключён.'
-                : 'Descending degrees in the sign. Rahu counts back from 30°. Ketu is excluded.'
-              : ru
-                ? 'По убыванию градуса в знаке, без Раху и Кету.'
-                : 'Descending degrees in the sign, excluding both nodes.'}{' '}
-            {ru ? 'При точном равенстве роль оставляем пустой.' : 'Exact ties remain unassigned.'}
-          </p>
-          {order.map((k) => (
-            <div key={k}>
-              {k} — {names[locale][k]}
-            </div>
-          ))}
-        </InfoPopover>
+        {(view === 'positions' || detailed) && (
+          <InfoPopover title={legend} ariaLabel={legend} align="right" width={365}>
+            <p>
+              {ru
+                ? 'Выберите строку, чтобы увидеть планету на картах и открыть её разбор. Дом отсчитывается от лагны D-1. В скобках после накшатры указана пада (четверть).'
+                : 'Select a row to locate a planet on the charts and inspect it. Houses count from the D-1 ascendant. The number after each nakshatra is its quarter (pada).'}
+            </p>
+            <p>
+              {ru
+                ? 'Зелёный — сильное положение, красный — ослабление или особое условие. ▫ — один знак в D-1 и D-9, ^ — сожжение, S — стоянка, * — смена дома в Чалите, Ганд. — ганданта.'
+                : 'Green marks strength, red marks debility or a special condition. ▫ same sign in D-1 and D-9, ^ combustion, S stationary, * shifted house in Chalit, Gand. gandanta.'}{' '}
+              {formatRetroTableBadge(retroStyle)} — {ru ? 'ретроградность' : 'retrograde'}.
+            </p>
+            <strong>
+              {ru ? 'Чара-караки' : 'Chara karakas'} · {scheme}
+            </strong>
+            <p>
+              {scheme === 8
+                ? ru
+                  ? 'По убыванию градуса в знаке. Для Раху берём 30° минус его градус. Кету исключён.'
+                  : 'Descending degrees in the sign. Rahu counts back from 30°. Ketu is excluded.'
+                : ru
+                  ? 'По убыванию градуса в знаке, без Раху и Кету.'
+                  : 'Descending degrees in the sign, excluding both nodes.'}{' '}
+              {ru ? 'При точном равенстве роль оставляем пустой.' : 'Exact ties remain unassigned.'}
+            </p>
+            {order.map((k) => (
+              <div key={k}>
+                {k} — {names[locale][k]}
+              </div>
+            ))}
+          </InfoPopover>
+        )}
+        {view === 'vargas' && (
+          <InfoPopover
+            align="right"
+            width={355}
+            title={ru ? 'Лагна в варгах' : 'Varga ascendants'}
+            ariaLabel={ru ? 'Как читать варги' : 'Reading vargas'}
+          >
+            <p>{vargaGuide}</p>
+            <p>
+              {ru
+                ? 'Открытые карты остаются на месте. Для новой используется четвёртое окно. Погрешность связана с проверкой устойчивости вверху и не меняет время рождения. Знак планеты рассчитан на исходное время.'
+                : 'Open charts keep their slots. A new chart uses slot 4. This interval is shared with the stability indicator. Planet signs use the original birth time, which stays unchanged.'}
+            </p>
+            {SHODASHAVARGAS.map((v) => (
+              <div key={v.id}>
+                <b>
+                  D-{v.division} · {v[locale]}
+                </b>{' '}
+                — {ru ? v.domainRu : v.domainEn}
+              </div>
+            ))}
+          </InfoPopover>
+        )}
+        {view === 'chakra' && (
+          <InfoPopover
+            align="right"
+            title={ru ? 'Накшатра-чакра' : 'Nakshatra chakra'}
+            ariaLabel={ru ? 'Как читать круг накшатр' : 'Reading the nakshatra wheel'}
+          >
+            <p>{nakshatraGuide}</p>
+            <p>
+              {ru
+                ? 'Границы указаны от 0° Овна. Выберите номер для просмотра участка или планету, чтобы перейти к её накшатре.'
+                : 'Angles start at 0° Aries. Select a number to inspect that sector or a planet to locate its nakshatra.'}
+            </p>
+          </InfoPopover>
+        )}
       </div>
+      {hint && (view === 'vargas' || view === 'chakra') && (
+        <div className="pos-hint">
+          <span>
+            {view === 'vargas' ? vargaGuide : nakshatraGuide}{' '}
+            {ru ? 'Справка в ⓘ.' : 'See ⓘ for details.'}
+          </span>
+          <button type="button" onClick={dismiss}>
+            {ru ? 'Понятно' : 'Got it'}
+          </button>
+        </div>
+      )}
       {hint && (view === 'positions' || detailed) && (
         <div className="pos-hint">
           <span>
@@ -253,7 +318,9 @@ export function Positions({
                   {detailed && (
                     <>
                       <th>
-                        <Term id="concept.chara_karakas">{ru ? 'Карака' : 'Karaka'} · {scheme}</Term>
+                        <Term id="concept.chara_karakas">
+                          {ru ? 'Карака' : 'Karaka'} · {scheme}
+                        </Term>
                       </th>
                       <th>
                         <Term id="concept.nakshatra_lord">
@@ -439,32 +506,69 @@ export function Positions({
       )}
       {view === 'vargas' && (
         <>
-          <div className="pos-line">
+          <div className="pos-line varga-controls">
             {chooser}
-            <span>
-              {ru ? 'Выберите карту для просмотра в сетке' : 'Open a division in the chart grid'}
-            </span>
+            <label>
+              {ru ? 'Время рождения' : 'Birth time'}
+              <select
+                className="pos-select"
+                value={corridorMinutes}
+                onChange={(e) => changeCorridor(Number(e.target.value))}
+              >
+                {[2, 5, 15].map((m) => (
+                  <option key={m} value={m}>
+                    ±{m} {ru ? 'мин' : 'min'}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
-          <div className="varga-list">
-            {SHODASHAVARGAS.map((v) => {
-              const data = chart.vargas[v.id],
-                i = data.grahas[current].signIndex;
-              return (
-                <button type="button" key={v.id} onClick={() => onVarga(v.id)}>
-                  <b>
-                    D-{v.division} · {v[locale]}
-                  </b>
-                  <span>{ru ? v.domainRu : v.domainEn}</span>
-                  <span>
-                    {ru ? 'Лагна' : 'Asc'} · {sign(data.lagnaSign)}
-                  </span>
-                  <strong>
-                    {name(current)} · {sign(i)} · {ru ? 'дом' : 'H'}{' '}
-                    {((i - data.lagnaSign + 12) % 12) + 1}
-                  </strong>
-                </button>
-              );
-            })}
+          <div className="table-wrap tabular">
+            <table className="data-table varga-table">
+              <thead>
+                <tr>
+                  <th>{ru ? 'Карта' : 'Chart'}</th>
+                  <th className="varga-topic">{ru ? 'Тема' : 'Topic'}</th>
+                  <th>
+                    <Term id="concept.lagna">{ru ? 'Лагна' : 'Asc'}</Term>
+                  </th>
+                  <th>{name(current)}</th>
+                  <th>{ru ? 'Дом' : 'House'}</th>
+                  <th>{ru ? 'Смена лагны' : 'Asc shift'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SHODASHAVARGAS.map((v) => {
+                  const data = chart.vargas[v.id];
+                  const planet = data.grahas[current];
+                  const w = chart.sensitivity.vargaLagna?.[v.id];
+                  const measured = w && w.maxSearchMin >= corridorMinutes;
+                  const shift =
+                    measured && w.nearestMinutes !== null && w.nearestMinutes <= corridorMinutes
+                      ? formatSignedNearest(w, locale)
+                      : null;
+                  const domain = ru ? v.domainRu : v.domainEn;
+                  const label = 'D-' + v.division + ' · ' + v[locale];
+                  return (
+                    <tr key={v.id} onClick={() => onVarga(v.id)} title={label + ' · ' + domain}>
+                      <td>
+                        <button type="button" aria-label={(ru ? 'Открыть ' : 'Open ') + label}>
+                          <b>D-{v.division}</b>
+                          <span>{v.id === 'D1' && ru ? 'Раши' : v[locale]}</span>
+                        </button>
+                      </td>
+                      <td className="varga-topic">{domain}</td>
+                      <td>{sign(data.lagnaSign)}</td>
+                      <td>{sign(planet.signIndex)}</td>
+                      <td>{planet.house}</td>
+                      <td className={shift ? 'varga-change' : 'varga-holds'}>
+                        {measured ? (shift ?? '—') : ru ? 'нет данных' : 'n/a'}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </>
       )}
@@ -589,11 +693,6 @@ export function Positions({
                 </span>
               </div>
             </div>
-            <p>
-              {ru
-                ? 'Выберите одну из 27 накшатр по часовой стрелке от Ашвини. Заливка отмечает занятые, контур — выбранную. В скобках указана пада.'
-                : 'Select a mansion clockwise from Ashwini. Filled circles have grahas, the outline marks the selection. Parentheses show padas.'}
-            </p>
           </div>
         </>
       )}

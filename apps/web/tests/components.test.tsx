@@ -5,6 +5,7 @@ import {
   ALL_GRAHAS,
   PRESET_CLASSIC_RU,
   SEVEN_GRAHAS,
+  SHODASHAVARGAS,
   buildAllShodashavargas,
   computeFunctionalNature,
   computePanchadhaMaitri,
@@ -356,6 +357,9 @@ describe('React UI component interactions (happy-dom)', () => {
           dismiss={vi.fn()}
           onView={vi.fn()}
           onVarga={vi.fn()}
+          corridorMinutes={5}
+          changeCorridor={vi.fn()}
+          followPlanet={vi.fn()}
         />
       </TermContextProvider>
     );
@@ -369,6 +373,44 @@ describe('React UI component interactions (happy-dom)', () => {
     expect(select).toHaveBeenCalledWith('Rahu');
     fireEvent.click(screen.getByRole('button', { name: 'Как читать таблицу' }));
     expect(screen.getByText(/Питри · отец/)).toBeTruthy();
+  });
+
+  it('compares 16 vargas without changing birth time and opens a row by chart ID', () => {
+    const chart = makeTestChart();
+    const changeCorridor = vi.fn();
+    const onVarga = vi.fn();
+    const dismiss = vi.fn();
+    const followPlanet = vi.fn();
+    const windows = Object.fromEntries(SHODASHAVARGAS.map(({ id }) => [id, {
+      current: chart.vargas[id].lagnaSign,
+      prev: id === 'D60' ? { minutes: 3, toValue: 1 } : null,
+      next: null,
+      nearestMinutes: id === 'D60' ? 3 : null,
+      maxSearchMin: 15,
+    }])) as NonNullable<FullChartResult['sensitivity']['vargaLagna']>;
+    const renderVargas = (minutes: number) => (
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <Positions
+          chart={{ ...chart, sensitivity: { ...chart.sensitivity, vargaLagna: windows } }}
+          select={vi.fn()} selected={null} view="vargas" locale="ru" terminology="localized"
+          retroStyle="parentheses" hint dismiss={dismiss} onView={vi.fn()} onVarga={onVarga}
+          corridorMinutes={minutes} changeCorridor={changeCorridor} followPlanet={followPlanet}
+        />
+      </TermContextProvider>
+    );
+    const { rerender } = render(renderVargas(5));
+    expect(screen.getAllByRole('button', { name: /^Открыть D-/ })).toHaveLength(16);
+    fireEvent.click(screen.getByRole('button', { name: 'Понятно' }));
+    expect(dismiss).toHaveBeenCalledOnce();
+    fireEvent.change(screen.getByLabelText('Планета для разбора'), { target: { value: 'Jupiter' } });
+    expect(followPlanet).toHaveBeenCalledWith('Jupiter');
+    expect(screen.getByText('−3 мин')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Время рождения'), { target: { value: '2' } });
+    expect(changeCorridor).toHaveBeenCalledWith(2);
+    rerender(renderVargas(2));
+    expect(screen.queryByText('−3 мин')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Открыть D-60/ }));
+    expect(onVarga).toHaveBeenCalledWith('D60');
   });
 
   it('JyotishpediaWorkspace auto-selects matching term on search and deep-links source cards to chapters', () => {

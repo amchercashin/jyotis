@@ -311,6 +311,44 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     expect(gandhi.grahas.Rahu.degreeInSign).toBeCloseTo(12.14, 1);
   });
 
+  it('checks the first Lagna change in both directions for every varga against fresh Swiss houses', () => {
+    const cases = [
+      { latitude: 59.9343, longitude: 30.3351, dt: '2026-12-13T12:11:24', offset: 180 },
+      { latitude: 28.6139, longitude: 77.209, dt: '1990-02-11T07:30:22', offset: 330 },
+      { latitude: -33.8688, longitude: 151.2093, dt: '2005-09-18T00:00:00', offset: 600 },
+    ];
+    for (const config of [PRESET_CLASSIC_RU, PRESET_JHORA_SJC]) {
+      for (const { latitude, longitude, dt, offset } of cases) {
+        const place = { latitude, longitude };
+        const chart = calculateFullChart(provider, localToUtDateTime(dt, offset), place, config, offset);
+        const windows = chart.sensitivity.vargaLagna!;
+        expect(Object.keys(windows)).toHaveLength(16);
+        for (const { id } of SHODASHAVARGAS) {
+          const window = windows[id];
+          expect(window.current).toBe(chart.vargas[id].lagnaSign);
+          for (const direction of [-1, 1]) {
+            const boundary = direction === 1 ? window.next : window.prev;
+            const at = (minutes: number) => calcVargaSign(
+              provider.calcHouses(chart.jdUt + direction * minutes / 1440, place, config).ascendant,
+              id, config.vargaVariants,
+            );
+            if (boundary) {
+              expect(at(Math.max(0, boundary.minutes - 1 / 60))).toBe(window.current);
+              expect(at(boundary.minutes + 1 / 60)).toBe(boundary.toValue);
+              expect(boundary.toValue).not.toBe(window.current);
+            }
+            const limit = Math.min(15, boundary?.minutes ?? 15);
+            for (let m = 0.5; m < limit - 1 / 60; m += 0.5) {
+              expect(at(m)).toBe(window.current);
+            }
+          }
+        }
+      }
+    }
+    expect(formatMinutesCompact(0.04, 'ru')).toBe('2 сек');
+    expect(formatMinutesCompact(0.002, 'en')).toBe('<1 sec');
+  });
+
   it('v0.1.6 Chart Sensitivity engine detects borderline D-1, stable mid-sign, near-sunrise, and avoids false positives at polar latitudes', () => {
     // 1. Borderline D-1: Moscow 1986-07-14 14:25 (Libra 00°08' -> Virgo just ~1–2 min earlier!)
     const borderline = calculateFullChart(
@@ -384,6 +422,7 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     );
     expect(polar.sensitivity.nearestSunriseMin).toBeNull(); // fallback sunrise must NOT trigger false alert!
     expect(polar.sensitivity.chalitDegenerate).toBe(polar.chalit.hasDegenerateHouses);
+    expect(assessChartSensitivity(polar.sensitivity, 5).layers.find((layer) => layer.id === 'sun')?.status).toBe('unavailable');
   });
 
   it('Progressive boot: deferEphemerisMount starts with Moshier and hot-mounts DE441 to exact match', async () => {

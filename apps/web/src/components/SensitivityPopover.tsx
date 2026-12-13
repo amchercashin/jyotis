@@ -32,6 +32,9 @@ interface SensitivityPopoverProps {
 
 function StatusGlyph({ status, locale }: { status: LayerStabilityStatus; locale: Locale }) {
   const ru = locale === 'ru';
+  if (status === 'unavailable') {
+    return <span role="img" className="sens-glyph" aria-label={ru ? 'нет оценки' : 'not assessed'}>—</span>;
+  }
   if (status === 'stable') {
     return (
       <span role="img" className="sens-glyph ok" aria-label={ru ? 'стабильно' : 'stable'}>
@@ -115,6 +118,7 @@ export function SensitivityPopover({
     return ru ? fallbackRu : fallbackEn;
   };
 
+  const d60 = sensitivity.vargaLagna?.D60;
   const badgeText = ru ? assessment.badgeRu : assessment.badgeEn;
 
   return (
@@ -191,9 +195,10 @@ export function SensitivityPopover({
         )}
 
         <div className="sens-footnote">
+          {d60 && <div><strong>D-60</strong> · {fmtSignWin(d60)}</div>}
           {ru
-            ? 'Тонкая D-60 (Шаштиамша) меняется каждые ~1–2 мин и всегда требует ректификации.'
-            : 'Fine D-60 (Shashtiamsha) shifts every ~1–2 min and always requires rectification.'}
+            ? 'Проверьте лагну каждой из 16 карт во вкладке «Варги». Погрешность времени там та же.'
+            : 'Check all 16 ascendants under Vargas using the same birth time uncertainty.'}
         </div>
       </div>
     </InfoPopover>
