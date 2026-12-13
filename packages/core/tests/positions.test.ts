@@ -37,3 +37,20 @@ it('ranks the seven chara karakas by unrounded degree, excluding nodes and exact
   });
   expect(charaKarakas({ ...bodies, Sun: pos(2) })).not.toHaveProperty('Mars');
 });
+
+it('includes reversed Rahu and a separate father in the eight-karaka convention', () => {
+  const pos = (degreeInSign: number) => ({ degreeInSign });
+  const bodies = {
+    Sun: pos(7), Moon: pos(6), Mars: pos(5), Mercury: pos(4),
+    Jupiter: pos(3), Venus: pos(2), Saturn: pos(0.1), Rahu: pos(1), Ketu: pos(29),
+  };
+  expect(charaKarakas(bodies, 8)).toEqual({
+    Rahu: 'AK', Sun: 'AmK', Moon: 'BK', Mars: 'MK',
+    Mercury: 'PiK', Jupiter: 'PK', Venus: 'GK', Saturn: 'DK',
+  });
+  const tied = charaKarakas({ ...bodies, Rahu: pos(29.9) }, 8);
+  expect(tied).not.toHaveProperty('Saturn');
+  expect(tied).not.toHaveProperty('Rahu');
+  expect(charaKarakas({ ...bodies, Rahu: pos(29.900001) }, 8).Rahu).toBe('DK');
+  expect(charaKarakas({ ...bodies, Rahu: pos(0) }, 8).Rahu).toBe('AK');
+});

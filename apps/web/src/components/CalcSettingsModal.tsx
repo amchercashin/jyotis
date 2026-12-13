@@ -660,12 +660,16 @@ export function CalcSettingsModal({
             </label>
 
             <div style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: 6, fontSize: 12.5, maxWidth: '100%' }}>
-              <Term id="concept.chara_karakas">{ru ? 'Чара-караки:' : 'Chara Karakas:'}</Term>
-              <span style={{ color: 'var(--muted)', fontSize: 11.8 }}>
-                {ru
-                  ? 'Джаймини-блок запланирован в v0.5'
-                  : 'Jaimini module scheduled for v0.5'}
-              </span>
+              <Term id="concept.chara_karakas">{ru ? 'Чара-караки' : 'Chara karakas'}</Term>
+              <select
+                className="select"
+                aria-label={ru ? 'Схема чара-карак' : 'Chara karaka scheme'}
+                value={config.charaKarakaScheme}
+                onChange={(e) => updateCustom({ charaKarakaScheme: e.target.value === '8' ? 8 : 7 })}
+              >
+                <option value="7">{ru ? '7 · без узлов' : '7 · no nodes'}</option>
+                <option value="8">{ru ? '8 · с Раху' : '8 · include Rahu'}</option>
+              </select>
             </div>
           </div>
 

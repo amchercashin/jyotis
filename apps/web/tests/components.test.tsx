@@ -28,6 +28,7 @@ import { DateInput, TimeInput } from '../src/components/DateTimeInputs.tsx';
 import { GrahaInspector } from '../src/components/GrahaInspector.tsx';
 import { InfoPopover } from '../src/components/InfoPopover.tsx';
 import { JyotishpediaWorkspace } from '../src/components/JyotishpediaWorkspace.tsx';
+import { Positions } from '../src/components/Positions.tsx';
 import { TermContextProvider } from '../src/components/TermContext.tsx';
 import { VedicChartSvg } from '../src/components/VedicChartSvg.tsx';
 import { YogasPanel } from '../src/components/YogasPanel.tsx';
@@ -332,6 +333,42 @@ describe('React UI component interactions (happy-dom)', () => {
     const linksCheckbox = screen.getByRole('checkbox');
     fireEvent.click(linksCheckbox);
     expect(screen.getByRole('tab', { name: `Все (${withoutSambandha})` })).toBeTruthy();
+  });
+
+  it('shows the active karaka scheme, reverse Rahu and a keyboard accessible planet row', () => {
+    const chart = makeTestChart();
+    const select = vi.fn();
+    const table = (charaKarakaScheme: 7 | 8) => (
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <Positions
+          chart={{
+            ...chart,
+            grahas: { ...chart.grahas, Rahu: { ...chart.grahas.Rahu, degreeInSign: 1 } },
+            config: { ...chart.config, charaKarakaScheme },
+          }}
+          select={select}
+          selected={null}
+          view="details"
+          locale="ru"
+          terminology="localized"
+          retroStyle="parentheses"
+          hint={false}
+          dismiss={vi.fn()}
+          onView={vi.fn()}
+          onVarga={vi.fn()}
+        />
+      </TermContextProvider>
+    );
+    const { rerender } = render(table(7));
+    expect(screen.getByText('Карака · 7')).toBeTruthy();
+    const rahu = () => screen.getByText('Раху', { selector: 'strong' }).closest('tr')!;
+    expect(rahu().cells[1]?.textContent).toBe('—');
+    rerender(table(8));
+    expect(rahu().cells[1]?.textContent).toBe('AK');
+    fireEvent.keyDown(rahu(), { key: 'Enter' });
+    expect(select).toHaveBeenCalledWith('Rahu');
+    fireEvent.click(screen.getByRole('button', { name: 'Как читать таблицу' }));
+    expect(screen.getByText(/Питри · отец/)).toBeTruthy();
   });
 
   it('JyotishpediaWorkspace auto-selects matching term on search and deep-links source cards to chapters', () => {

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import {
   ALL_GRAHAS,
   CHARA_KARAKAS,
+  CHARA_KARAKAS_8,
+  type CharaKaraka,
   NAKSHATRAS,
   RASHIS,
   SHODASHAVARGAS,
@@ -43,25 +45,27 @@ interface Props extends PositionsControls {
   selected: CelestialBody | null;
   select: (body: CelestialBody | null) => void;
 }
-const names = {
-  ru: [
-    'Атма · личность',
-    'Аматья · дело',
-    'Бхратри · братья и сёстры',
-    'Матри · мать',
-    'Путра · дети',
-    'Гнати · родня',
-    'Дара · партнёр',
-  ],
-  en: [
-    'Atma · self',
-    'Amatya · work',
-    'Bhratri · siblings',
-    'Matri · mother',
-    'Putra · children',
-    'Jnati · kin',
-    'Dara · partner',
-  ],
+const names: Record<Locale, Record<CharaKaraka, string>> = {
+  ru: {
+    AK: 'Атма · личность',
+    AmK: 'Аматья · дело',
+    BK: 'Бхратри · братья и сёстры',
+    MK: 'Матри · мать',
+    PiK: 'Питри · отец',
+    PK: 'Путра · дети',
+    GK: 'Гнати · родня',
+    DK: 'Дара · партнёр',
+  },
+  en: {
+    AK: 'Atma · self',
+    AmK: 'Amatya · work',
+    BK: 'Bhratri · siblings',
+    MK: 'Matri · mother',
+    PiK: 'Pitri · father',
+    PK: 'Putra · children',
+    GK: 'Jnati · kin',
+    DK: 'Dara · partner',
+  },
 };
 const labels = {
   ru: {
@@ -132,7 +136,10 @@ export function Positions({
   const sign = (i: RashiIndex) => formatRashiName(i, locale, terminology);
   const lord = (i: RashiIndex) => RASHIS[i]!.lord;
   const lagnesh = lord(chart.lagna.signIndex);
-  const roles = charaKarakas(chart.grahas);
+  const scheme = chart.config.charaKarakaScheme;
+  const order = scheme === 8 ? CHARA_KARAKAS_8 : CHARA_KARAKAS;
+  const roles = charaKarakas(chart.grahas, scheme);
+  const currentRole = roles[current];
   const houses = (body: CelestialBody) =>
     body === 'Rahu' || body === 'Ketu' ? [] : chart.functionalNature.ruledHouses[body];
   const detailed = view === 'details';
@@ -193,15 +200,20 @@ export function Positions({
               : 'Green marks strength, red marks debility or a special condition. ▫ same sign in D-1 and D-9, ^ combustion, S stationary, * shifted house in Chalit, Gand. gandanta.'}{' '}
             {formatRetroTableBadge(retroStyle)} — {ru ? 'ретроградность' : 'retrograde'}.
           </p>
-          <strong>{ru ? 'Чара-караки · 7 планет' : 'Chara karakas · 7 planets'}</strong>
+          <strong>{ru ? 'Чара-караки' : 'Chara karakas'} · {scheme}</strong>
           <p>
-            {ru
-              ? 'В порядке убывания градусов в знаке без узлов. При точном равенстве роль не назначается.'
-              : 'Descending degree within sign, excluding nodes. Exact ties remain unassigned.'}
+            {scheme === 8
+              ? ru
+                ? 'По убыванию градуса в знаке. Для Раху берём 30° минус его градус. Кету исключён.'
+                : 'Descending degrees in the sign. Rahu counts back from 30°. Ketu is excluded.'
+              : ru
+                ? 'По убыванию градуса в знаке, без Раху и Кету.'
+                : 'Descending degrees in the sign, excluding both nodes.'}{' '}
+            {ru ? 'При точном равенстве роль оставляем пустой.' : 'Exact ties remain unassigned.'}
           </p>
-          {CHARA_KARAKAS.map((k, i) => (
+          {order.map((k) => (
             <div key={k}>
-              {k} — {names[locale][i]}
+              {k} — {names[locale][k]}
             </div>
           ))}
         </InfoPopover>
@@ -241,7 +253,7 @@ export function Positions({
                   {detailed && (
                     <>
                       <th>
-                        <Term id="concept.chara_karakas">{ru ? 'Карака' : 'Karaka'}</Term>
+                        <Term id="concept.chara_karakas">{ru ? 'Карака' : 'Karaka'} · {scheme}</Term>
                       </th>
                       <th>
                         <Term id="concept.nakshatra_lord">
@@ -345,7 +357,7 @@ export function Positions({
                       </td>
                       {detailed && (
                         <>
-                          <td>{role ?? '—'}</td>
+                          <td title={role ? names[locale][role] : undefined}>{role ?? '—'}</td>
                           <td>{name(item.nakshatra.lord)}</td>
                           <td>{name(d)}</td>
                           <td>
@@ -415,10 +427,10 @@ export function Positions({
               {chart.grahas[lord(g.signIndex)].wholeSignHouse}).{' '}
               <Term id={`nakshatra.${g.nakshatra.index}`}>{g.nakshatra[locale]}</Term> ·{' '}
               {ru ? 'управитель' : 'lord'} {name(g.nakshatra.lord)}.
-              {roles[current] && (
+              {currentRole && (
                 <>
                   {' '}
-                  {roles[current]} — {names[locale][CHARA_KARAKAS.indexOf(roles[current]!)]}.
+                  {currentRole} — {names[locale][currentRole]}.
                 </>
               )}
             </div>

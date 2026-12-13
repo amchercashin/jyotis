@@ -490,17 +490,39 @@ export function nakshatraQuarters(longitude: number): number {
 }
 
 export const CHARA_KARAKAS = ['AK', 'AmK', 'BK', 'MK', 'PK', 'GK', 'DK'] as const;
-export type CharaKaraka = typeof CHARA_KARAKAS[number];
+export const CHARA_KARAKAS_8 = ['AK', 'AmK', 'BK', 'MK', 'PiK', 'PK', 'GK', 'DK'] as const;
+export type CharaKaraka = (typeof CHARA_KARAKAS_8)[number];
 
-/** Seven-karaka convention. Exact ties remain unresolved instead of using array order. */
+type CharaPositions = Record<SevenGraha, { readonly degreeInSign: number }>;
+type CharaRoles = Partial<Record<CelestialBody, CharaKaraka>>;
+
+export function charaKarakas(grahas: CharaPositions, scheme?: 7): CharaRoles;
 export function charaKarakas(
-  grahas: Record<SevenGraha, { readonly degreeInSign: number }>,
-): Partial<Record<CelestialBody, CharaKaraka>> {
-  const bodies = [...SEVEN_GRAHAS].sort((a,b) => grahas[b].degreeInSign - grahas[a].degreeInSign);
-  const result: Partial<Record<CelestialBody, CharaKaraka>> = {};
-  bodies.forEach((body, i) => {
-    if (!bodies.some(other => other !== body && grahas[other].degreeInSign === grahas[body].degreeInSign)) {
-      result[body] = CHARA_KARAKAS[i]!;
+  grahas: CharaPositions & { readonly Rahu: { readonly degreeInSign: number } },
+  scheme: 7 | 8,
+): CharaRoles;
+/**
+ * BPHS 32.1–6,13–15. In the eight-karaka system measure Rahu from the
+ * end of the sign. Never resolve a perfect tie by arbitrary array order.
+ */
+export function charaKarakas(
+  grahas: CharaPositions & { readonly Rahu?: { readonly degreeInSign: number } },
+  scheme: 7 | 8 = 7,
+): CharaRoles {
+  const ranked: { body: CelestialBody; score: number }[] = SEVEN_GRAHAS.map((body) => ({
+    body, score: grahas[body].degreeInSign,
+  }));
+  if (scheme === 8) {
+    if (!grahas.Rahu) throw new Error('Rahu is required for the eight-karaka scheme');
+    ranked.push({ body: 'Rahu', score: 30 - grahas.Rahu.degreeInSign });
+  }
+  ranked.sort((a, b) => b.score - a.score);
+  const roles = scheme === 8 ? CHARA_KARAKAS_8 : CHARA_KARAKAS;
+  const result: CharaRoles = {};
+  ranked.forEach(({ body, score }, i) => {
+    // Subtraction for Rahu can introduce round-off even when the scores are equal.
+    if (!ranked.some((other) => other.body !== body && Math.abs(other.score - score) < 1e-12)) {
+      result[body] = roles[i]!;
     }
   });
   return result;

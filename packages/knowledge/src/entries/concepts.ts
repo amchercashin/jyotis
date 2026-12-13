@@ -503,11 +503,11 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       en: 'Jaimini system ranking planets by longitude within their sign: highest degree becomes Atmakaraka (soul significator), second becomes Amatyakaraka (career), and so on.',
     },
     details: {
-      ru: 'В таблице выбрана схема из семи грах от Солнца до Сатурна. Сравниваются точные градусы внутри знака. При полном равенстве спорные роли не назначаются. В БПХШ также описана схема с Раху, для которого отсчёт обратный.',
-      en: 'The table uses seven grahas from the Sun to Saturn, ranked by exact degrees within their signs. Tied roles remain unassigned. BPHS also mentions the eight-graha variant, counting Rahu in reverse.',
+      ru: 'В классическом профиле участвуют семь грах от Солнца до Сатурна. В профиле JHora добавляется Раху, его градус вычитают из 30°. Появляется отдельный показатель отца (PiK). Схему можно сменить в настройках. При полном совпадении приложение оставляет спорные роли пустыми. Традиции расходятся в трактовке равенства.',
+      en: 'Classic ranks seven grahas from the Sun to Saturn. JHora includes Rahu, counting back from 30°, and assigns a separate indicator for the father (PiK). Change the scheme in settings. The app leaves exact ties unresolved. Traditions vary on how to handle ties.',
     },
     sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 32, verses: '1-6,13-15' },
+      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 32, verses: '1-6,13-17' },
       { treatiseId: 'jaimini_sutras', chapter: 1, verses: '1.10-1.18' },
     ],
     relatedIds: ['concept.graha', 'concept.preset_classic', 'concept.preset_jhora'],
