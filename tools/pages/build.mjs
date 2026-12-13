@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const read = (file) => readFileSync(file, 'utf8');
+const config = JSON.parse(read(join(root, 'tools/pages/channels.json')));
+const publish = process.env.JYOTISH_PUBLISH ?? config.publish;
+assert(['both', 'stable', 'newver'].includes(publish), 'publish must be both, stable or newver');
+assert.match(config.stableCommit, /^[0-9a-f]{40}$/);
+assert.equal(new Date(config.stableBuiltAt).toISOString(), config.stableBuiltAt);
+const base = '/jyotis/';
+const pages = join(root, 'dist/pages');
+const staging = mkdtempSync(join(tmpdir(), 'jyotish-pages-'));
+const run = (cmd, args, cwd, env = {}) =>
+  execFileSync(cmd, args, { cwd, env: { ...process.env, ...env }, stdio: 'inherit' });
+
+function replaceOnce(file, needle, change) {
+  const before = read(file);
+  assert.equal(before.split(needle).length, 2, `Unexpected stable source: ${file}`);
+  writeFileSync(file, before.replace(needle, () => change));
+}
+
+function stableSource() {
+  const pinned = join(staging, 'stable');
+  mkdirSync(pinned);
+  const archive = join(staging, 'stable.tar');
+  run('git', ['archive', '--format=tar', '--output', archive, config.stableCommit], root);
+  run('tar', ['-xf', archive, '-C', pinned], root);
+  // The original SW treated every nested URL as a visit to the old app.
+  // Only adapt the entry point and hosting config. Never patch built files.
+  const vite = join(pinned, 'apps/web/vite.config.ts');
+  replaceOnce(vite, 'const builtAt = new Date().toISOString();',
+    `const builtAt = '${config.stableBuiltAt}';`);
+  replaceOnce(vite, 'cleanupOutdatedCaches: true,',
+    'cleanupOutdatedCaches: false, skipWaiting: true,');
+  replaceOnce(vite, 'navigateFallbackDenylist: [',
+    'navigateFallbackDenylist: [/^\\/jyotis\\/newver(?:\\/|$)/, ');
+  if (publish === 'both') {
+    const html = join(pinned, 'apps/web/index.html');
+    replaceOnce(html, '<head>', '<head>' + read(join(root, 'tools/pages/alias.html')));
+  }
+  run('pnpm', ['install', '--frozen-lockfile', '--prefer-offline'], pinned);
+  return pinned;
+}
+
+function build(cwd, basePath, target) {
+  const stable = cwd !== root;
+  run('pnpm', ['build:web'], cwd, {
+    VITE_BASE_PATH: basePath,
+    ...(stable ? { GITHUB_SHA: config.stableCommit } : {}),
+  });
+  run('pnpm', ['check:bundle'], cwd);
+  cpSync(join(cwd, 'apps/web/dist'), target, { recursive: true });
+  const webmanifest = JSON.parse(read(join(target, 'manifest.webmanifest')));
+  assert.equal(webmanifest.scope, basePath);
+  assert.equal(webmanifest.start_url, basePath);
+  assert.equal(webmanifest.id, basePath);
+  assert(read(join(target, 'index.html')).includes(`src="${basePath}assets/`));
+  const sw = read(join(target, 'sw.js'));
+  if (basePath === base) {
+    assert(!sw.includes('newver/assets/'), 'Nested build must not enter the parent precache');
+    assert(sw.includes('newver'), 'Parent worker must ignore the nested route');
+    assert.equal(read(join(target, 'index.html')).includes("url.searchParams.has('newver')"), publish === 'both');
+  }
+  const sha = JSON.parse(read(join(target, 'version.json'))).gitSha;
+  if (stable) {
+    assert.equal(sha, config.stableCommit.slice(0, 7));
+    assert(!sw.includes('texts/bphs/'));
+  } else {
+    assert(sw.includes('texts/bphs/ch-6.json'));
+    const manifest = JSON.parse(read(join(target, 'texts/manifest.json')));
+    assert.equal(manifest.treatises.bphs.chapters.length, 97);
+  }
+  console.log(`Verified ${basePath} ${sha}`);
+}
+
+try {
+  // Assemble in two stages so the parent PWA never precaches nested assets.
+  const assembled = join(staging, 'deploy');
+  build(publish === 'newver' ? root : stableSource(), base, assembled);
+  const child = join(assembled, 'newver');
+  if (publish === 'both') {
+    build(root, base + 'newver/', child);
+  } else {
+    // No second application. Retire its offline worker and keep old bookmarks useful.
+    cpSync(join(root, 'tools/pages/retired'), child, { recursive: true });
+    cpSync(join(assembled, 'version.json'), join(child, 'version.json'));
+  }
+  rmSync(pages, { recursive: true, force: true });
+  cpSync(assembled, pages, { recursive: true });
+} finally {
+  rmSync(staging, { recursive: true, force: true });
+}

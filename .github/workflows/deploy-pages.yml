@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
         with:
@@ -34,17 +36,13 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
 
-      - name: Build PWA for GitHub Pages (/jyotis/)
-        env:
-          VITE_BASE_PATH: /jyotis/
-        run: pnpm build:web
-
-      - run: pnpm check:bundle
+      - name: Build and verify primary and newver PWAs
+        run: pnpm build:pages
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/web/dist
+          path: dist/pages
 
   deploy:
     environment:

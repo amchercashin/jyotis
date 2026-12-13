@@ -10,7 +10,8 @@ import {
 import type { Locale } from '../i18n/terms.ts';
 import { finishBootScreen } from '../services/bootProgress.ts';
 import { safeCopyText } from '../services/clipboard.ts';
-import { loadUiPrefs, saveUiPrefs, type Theme } from '../services/uiPrefs.ts';
+import { channelTitle } from '../services/channel.ts';
+import { UI_PREFS_KEY, loadUiPrefs, saveUiPrefs, type Theme } from '../services/uiPrefs.ts';
 import { ChunkErrorBoundary } from './ChunkErrorBoundary.tsx';
 
 const JyotishpediaWorkspace = lazy(() =>
@@ -60,10 +61,10 @@ export function StandalonePediaApp({ onOpenFullApp }: StandalonePediaAppProps) {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.lang = locale;
-    document.title =
-      locale === 'ru'
-        ? 'Джйотишпедия — Jyotish Workbench'
-        : 'Jyotishpedia — Jyotish Workbench';
+    document.title = channelTitle(
+      locale === 'ru' ? 'Джйотишпедия — Jyotish Workbench' : 'Jyotishpedia — Jyotish Workbench',
+      locale,
+    );
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
       meta.setAttribute('content', theme === 'graphite' ? '#121417' : '#FAF8F4');
@@ -86,7 +87,7 @@ export function StandalonePediaApp({ onOpenFullApp }: StandalonePediaAppProps) {
   // Sync theme/locale changes made in the main calculator tab
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.key !== 'jyotish_ui_prefs_v1') return;
+      if (e.key !== UI_PREFS_KEY) return;
       const next = loadUiPrefs();
       setTheme(next.theme);
       setLocale(next.locale);

@@ -1,3 +1,4 @@
+import { channelKey } from '../services/channel.ts';
 import { SwissEphemerisWasmProvider, type WasmLoadProgress } from '@jyotish/ephemeris-swisseph-wasm';
 import wasmAssetUrl from '@jyotish/ephemeris-swisseph-wasm/wasm/swisseph.wasm?url';
 import seplAssetUrl from '@jyotish/ephemeris-swisseph-wasm/ephe/sepl_18.se1?url';
@@ -89,7 +90,7 @@ export type WorkerResponse =
 
 export type WorkerMessage = WorkerResponse | WorkerEvent;
 
-const EPHE_CACHE_NAME = 'jyotish-ephe-dataset';
+const EPHE_CACHE_NAME = channelKey('jyotish-ephe-dataset');
 const WASM_RAW_BYTES_HINT = 412_400;
 
 interface EpheAssetEntry {

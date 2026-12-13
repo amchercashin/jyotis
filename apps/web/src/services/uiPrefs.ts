@@ -1,3 +1,4 @@
+import { channelKey } from './channel.ts';
 import type {
   PediaDockMode,
   PediaFontScale,
@@ -70,9 +71,9 @@ export interface UiPrefs {
   pediaFontScale: PediaFontScale;
 }
 
-const UI_PREFS_KEY = 'jyotish_ui_prefs_v1';
-const LEGACY_EN_DATE_FORMAT_KEY = 'jyotish_en_date_format';
-const LEGACY_CLOCK_FORMAT_KEY = 'jyotish_clock_format';
+export const UI_PREFS_KEY = channelKey('jyotish_ui_prefs_v1');
+const LEGACY_EN_DATE_FORMAT_KEY = channelKey('jyotish_en_date_format');
+const LEGACY_CLOCK_FORMAT_KEY = channelKey('jyotish_clock_format');
 
 const VALID_EN_DATE_FORMATS = new Set<DateFormatId>(['dmy-slash', 'mdy-slash', 'ymd-dash']);
 
@@ -142,8 +143,8 @@ export function loadUiPrefs(): UiPrefs {
     const parsed = raw ? (JSON.parse(raw) as Partial<UiPrefs> | null) : null;
     const obj = parsed && typeof parsed === 'object' ? parsed : null;
 
-    const legacyTheme = ls.getItem('jyotish_theme');
-    const legacyLocale = ls.getItem('jyotish_locale');
+    const legacyTheme = ls.getItem(channelKey('jyotish_theme'));
+    const legacyLocale = ls.getItem(channelKey('jyotish_locale'));
 
     const theme: Theme =
       obj?.theme === 'graphite' || obj?.theme === 'paper'
@@ -259,8 +260,8 @@ export function saveUiPrefs(prefs: UiPrefs): void {
     if (!ls) return;
     ls.setItem(UI_PREFS_KEY, JSON.stringify(prefs));
     // Mirror theme & locale to flat keys read synchronously by the inline boot screen in index.html
-    ls.setItem('jyotish_theme', prefs.theme);
-    ls.setItem('jyotish_locale', prefs.locale);
+    ls.setItem(channelKey('jyotish_theme'), prefs.theme);
+    ls.setItem(channelKey('jyotish_locale'), prefs.locale);
   } catch {
     // ignore storage errors in private mode / quota exceeded
   }

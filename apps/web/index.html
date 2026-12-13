@@ -33,9 +33,9 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('jyotish_theme');
+          var t = localStorage.getItem(('%BASE_URL%'.endsWith('/newver/') ? 'newver-' : '') + 'jyotish_theme');
           if (t !== 'graphite' && t !== 'paper') {
-            var raw = localStorage.getItem('jyotish_ui_prefs_v1');
+            var raw = localStorage.getItem(('%BASE_URL%'.endsWith('/newver/') ? 'newver-' : '') + 'jyotish_ui_prefs_v1');
             if (raw) t = JSON.parse(raw).theme;
           }
           if (t === 'graphite' || t === 'paper') {
@@ -315,7 +315,7 @@
 
         var isEn = false;
         try {
-          isEn = localStorage.getItem('jyotish_locale') === 'en';
+          isEn = localStorage.getItem(('%BASE_URL%'.endsWith('/newver/') ? 'newver-' : '') + 'jyotish_locale') === 'en';
         } catch (e) {}
 
         var LABELS = isEn

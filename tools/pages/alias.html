@@ -1,0 +1,11 @@
+
+    <script>
+      (function () {
+        var url = new URL(location.href);
+        if (url.pathname !== '/jyotis/' && url.pathname !== '/jyotis/index.html') return;
+        if (!url.searchParams.has('newver')) return;
+        url.searchParams.delete('newver');
+        url.pathname = '/jyotis/newver/';
+        location.replace(url.href);
+      })();
+    </script>

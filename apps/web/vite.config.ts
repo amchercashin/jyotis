@@ -12,6 +12,8 @@ const GEO_SRC = path.resolve(__dirname, '../../packages/geo/data');
 const TEXTS_SRC = path.resolve(__dirname, '../../packages/knowledge/texts');
 
 const BASE_PATH = process.env.VITE_BASE_PATH ?? '/';
+const preview = BASE_PATH.endsWith('/newver/');
+const channel = preview ? 'newver-' : '';
 
 function hashFileShort(filePath: string): string {
   try {
@@ -151,8 +153,8 @@ export default defineConfig(({ command }) => {
         injectRegister: false,
         manifest: {
           id: BASE_PATH,
-          name: 'Jyotish Workbench — Ведическая астрология',
-          short_name: 'Jyotish',
+          name: preview ? 'Jyotish Workbench · New' : 'Jyotish Workbench — Ведическая астрология',
+          short_name: preview ? 'Jyotish New' : 'Jyotish',
           lang: 'ru',
           description:
             'Профессиональное офлайн-приложение по джйотиш с точностью Swiss Ephemeris, 16 варгами, Вимшоттари и первоисточниками.',
@@ -189,7 +191,8 @@ export default defineConfig(({ command }) => {
           ],
         },
         workbox: {
-          cleanupOutdatedCaches: true,
+          // Workbox 7 matches scopes by substring, so the parent could delete the nested precache.
+          cleanupOutdatedCaches: preview,
           // Activate explicitly via SKIP_WAITING (prompt / reload auto-activate),
           // then claim all open clients cleanly so controllerchange fires reliably across tabs.
           clientsClaim: true,
@@ -204,7 +207,7 @@ export default defineConfig(({ command }) => {
             'texts/manifest.json', 'texts/bphs/ch-{3,6,7,8,11,26,32,34,36,37,46,51,74,75}.json',
           ],
           globIgnores: ['**/version.json'],
-          navigateFallbackDenylist: [/\/version\.json$/],
+          navigateFallbackDenylist: [...(preview ? [] : [/^\/jyotis\/newver(?:\/|$)/]), /\/version\.json$/],
           runtimeCaching: [
             {
               urlPattern: /\/version\.json(\?.*)?$/,
@@ -214,7 +217,7 @@ export default defineConfig(({ command }) => {
               urlPattern: /\/geo\/cities\.json\.gz(\?.*)?$/,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'jyotish-cities-dataset',
+                cacheName: channel + 'jyotish-cities-dataset',
                 expiration: { maxEntries: 2, maxAgeSeconds: 60 * 60 * 24 * 90 },
               },
             },
@@ -222,7 +225,7 @@ export default defineConfig(({ command }) => {
               urlPattern: /\/texts\/.*\.json(\?.*)?$/,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'jyotish-texts-v2',
+                cacheName: channel + 'jyotish-texts-v2',
                 expiration: { maxEntries: 250, maxAgeSeconds: 60 * 60 * 24 * 90 },
               },
             },

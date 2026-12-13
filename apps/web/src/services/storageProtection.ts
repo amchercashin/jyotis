@@ -1,3 +1,4 @@
+import { channelKey } from './channel.ts';
 import type { Locale } from '../i18n/terms.ts';
 
 /**
@@ -17,8 +18,8 @@ export type Platform = 'ios' | 'android' | 'desktop';
 export type ProtectionState = 'protected' | 'not-protected' | 'unsupported';
 export type StorageStatusTone = 'ok' | 'warn' | 'danger';
 
-const ASKED_BROWSER_KEY = 'jyotish_persist_asked_browser';
-const ASKED_PWA_KEY = 'jyotish_persist_asked_pwa';
+const ASKED_BROWSER_KEY = channelKey('jyotish_persist_asked_browser');
+const ASKED_PWA_KEY = channelKey('jyotish_persist_asked_pwa');
 
 interface StorageLike {
   getItem(key: string): string | null;

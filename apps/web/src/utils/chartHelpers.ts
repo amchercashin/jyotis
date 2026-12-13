@@ -1,3 +1,4 @@
+import { channelKey } from '../services/channel.ts';
 import {
   PRESET_CLASSIC_RU,
   PRESET_JHORA_SJC,
@@ -123,7 +124,7 @@ export function makeRecordDraftSignature(rec: SavedChartRecord): string {
 
 export function loadSavedChartSlots(): ChartSlotsTuple {
   try {
-    const raw = window.localStorage.getItem('jyotish_chart_slots');
+    const raw = window.localStorage.getItem(channelKey('jyotish_chart_slots'));
     if (raw) {
       const arr = JSON.parse(raw);
       if (
@@ -134,7 +135,7 @@ export function loadSavedChartSlots(): ChartSlotsTuple {
         return arr as ChartSlotsTuple;
       }
     }
-    const legacy = window.localStorage.getItem('jyotish_4th_varga');
+    const legacy = window.localStorage.getItem(channelKey('jyotish_4th_varga'));
     if (legacy && VALID_CHART_VIEWS.has(legacy)) {
       return ['D1', 'D9', 'CHANDRA', legacy as ChartViewId];
     }

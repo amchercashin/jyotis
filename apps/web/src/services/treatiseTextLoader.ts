@@ -1,3 +1,4 @@
+import { channelKey } from './channel.ts';
 import {
   normalizeChapterKey,
   validateChapterDoc,
@@ -8,7 +9,7 @@ import {
   type TreatiseId,
 } from '@jyotish/knowledge';
 
-const LOCAL_DB_NAME = 'jyotish_local_texts_v1';
+const LOCAL_DB_NAME = channelKey('jyotish_local_texts_v1');
 const LOCAL_STORE_NAME = 'chapters';
 
 export interface LoadedChapterResult {

@@ -1,3 +1,4 @@
+import { channelKey } from './channel.ts';
 import type { SavedChartRecord } from '@jyotish/core';
 import type { Locale } from '../i18n/terms.ts';
 import type { Platform } from './storageProtection.ts';
@@ -15,9 +16,9 @@ import type { Platform } from './storageProtection.ts';
  *   через 3 дня после первой карты или спустя 30 дней / 5+ изменённых карт после прошлого бэкапа.
  */
 
-const LAST_BACKUP_KEY = 'jyotish_last_backup_at';
-const BACKUP_BASELINE_KEY = 'jyotish_backup_baseline_at';
-const SNOOZE_KEY = 'jyotish_backup_snoozed_at';
+const LAST_BACKUP_KEY = channelKey('jyotish_last_backup_at');
+const BACKUP_BASELINE_KEY = channelKey('jyotish_backup_baseline_at');
+const SNOOZE_KEY = channelKey('jyotish_backup_snoozed_at');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TIMESTAMP_EPSILON_MS = 1000;

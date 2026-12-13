@@ -2,6 +2,8 @@
 
 Современное **offline-first Progressive Web App (PWA)** по джйотиш, объединяющее расчётную точность уровня **Jagannatha Hora (JHora)**, прозрачную опору на классические первоисточники и адаптивный рабочий кокпит для ультраширокого монитора, ноутбука, планшета и смартфона.
 
+[Прежняя версия](https://amchercashin.github.io/jyotis/) · [Новая версия](https://amchercashin.github.io/jyotis/newver/) · [Как оставить одну версию](tools/pages/README.md)
+
 ## Ключевые принципы
 
 1. **Астрономическая и астрологическая точность без «чёрного ящика».** Расчёты выполняются локально в Web Worker через собственный минимальный WebAssembly-модуль (`Swiss Ephemeris` за изолированным интерфейсом `EphemerisProvider`) с тихим фоновым переключением на эфемериды `DE441` (`0.001″`), двойным контуром автотестов против нативного Swiss Ephemeris и эталонных карт JHora, а также явным контролем всех параметров расчёта.
@@ -29,6 +31,7 @@ pnpm lint             # проверка Biome
 pnpm typecheck        # строгая проверка TypeScript (включая worker и тесты)
 pnpm test             # Vitest (доменные пакеты + React/DOM-компоненты)
 pnpm build:web        # production PWA-сборка
+pnpm build:pages      # артефакт GitHub Pages по tools/pages/channels.json
 pnpm check:bundle     # проверка бюджетов бандла
 ```
 
@@ -42,6 +45,8 @@ pnpm check:bundle     # проверка бюджетов бандла
 | [03-roadmap.md](docs/03-roadmap.md) | Поэтапная дорожная карта (Этап 0 → v0.4 → v0.5 → v1.0 → v1.5 → PRO), Definition of Done и карта рисков |
 | [04-expert-validation-checklist.md](docs/04-expert-validation-checklist.md) | Сжатый опросник из 11 ключевых вопросов для валидации с практикующими астрологами |
 | [05-famous-charts-research.md](docs/05-famous-charts-research.md) | Исследование, верификация и рейтинг Родден для кураторской библиотеки из 36 карт |
+| [06-workflows.md](docs/06-workflows.md) | Сценарии консультации, обзор других программ и критерии проверки интерфейса |
+| [Параллельный текст](tools/texts/README.md) | Санскрит, IAST, двуязычные пояснения и условия CC BY-SA 4.0 |
 | [expert-validation-checklist.pdf](docs/printable/expert-validation-checklist.pdf) | Готовая к печати версия опросника (A4, 3 страницы; исходник — [HTML](docs/printable/expert-validation-checklist.html)) |
 
 ## Статус и демо

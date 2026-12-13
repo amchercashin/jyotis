@@ -1,3 +1,4 @@
+import { channelKey } from './channel.ts';
 import Dexie, { type EntityTable } from 'dexie';
 import type { SavedChartRecord } from '@jyotish/core';
 
@@ -26,7 +27,7 @@ class JyotishDatabase extends Dexie {
   meta!: EntityTable<MetaRow, 'key'>;
 
   constructor() {
-    super('jyotish-workbench-db');
+    super(channelKey('jyotish-workbench-db'));
     this.version(1).stores({
       charts: 'id, name, updatedAt, *tags',
       cities: 'id, nameRuLower, nameEnLower, population',

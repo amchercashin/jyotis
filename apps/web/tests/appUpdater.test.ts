@@ -446,7 +446,7 @@ describe('AppUpdaterController browser behaviors', () => {
       vi.stubGlobal('navigator', {
         onLine: true,
         serviceWorker: {
-          controller: {} as ServiceWorker,
+          controller: { scriptURL: 'https://amchercashin.github.io/sw.js' } as ServiceWorker,
           addEventListener: vi.fn(),
           getRegistration: vi.fn(async () => fakeReg),
         },

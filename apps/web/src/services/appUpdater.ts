@@ -1,3 +1,4 @@
+import { channelKey } from './channel.ts';
 import { APP_BUILD_INFO } from './buildInfo.ts';
 
 export type NavigationKind = 'reload' | 'navigate' | 'back_forward' | 'prerender' | 'unknown';
@@ -55,8 +56,8 @@ const SW_CLEANUP_TIMEOUT_MS = 4_000;
 const VISIBILITY_CHECK_THROTTLE_MS = 45 * 1000;
 const ONLINE_CHECK_THROTTLE_MS = 10 * 1000;
 const PERIODIC_CHECK_INTERVAL_MS = 10 * 60 * 1000;
-const AUTO_RELOAD_STORAGE_KEY = 'jyotish_sw_auto_reload_at';
-const CROSS_TAB_UPDATE_KEY = 'jyotish_app_update_signal';
+const AUTO_RELOAD_STORAGE_KEY = channelKey('jyotish_sw_auto_reload_at');
+const CROSS_TAB_UPDATE_KEY = channelKey('jyotish_app_update_signal');
 const VERSION_FETCH_TIMEOUT_MS = 8_000;
 
 /**
@@ -163,7 +164,7 @@ async function getScopedRegistration(scopeUrl: string): Promise<ServiceWorkerReg
   if (direct && direct.scope === scopeUrl) return direct;
   const fallback = await navigator.serviceWorker.getRegistration().catch(() => undefined);
   if (fallback && fallback.scope === scopeUrl) return fallback;
-  return direct ?? undefined;
+  return undefined;
 }
 
 function readLastAutoReloadAt(): number | null {
@@ -207,6 +208,14 @@ function resolveScopeUrl(): string {
   if (typeof window === 'undefined') return getBaseUrl();
   const raw = new URL(getBaseUrl(), window.location.origin).href;
   return raw.endsWith('/') ? raw : `${raw}/`;
+}
+
+// On the first visit to /newver/ the broader root worker may still control the
+// page. Neither its installation nor its update belongs to the nested app.
+function hasOwnController(): boolean {
+  if (!('serviceWorker' in navigator)) return false;
+  const worker = navigator.serviceWorker.controller;
+  return !!worker && worker.scriptURL === new URL('sw.js', resolveScopeUrl()).href;
 }
 
 function delay(ms: number): Promise<void> {
@@ -291,7 +300,7 @@ export class AppUpdaterController {
       if (this.reloading || this.snapshot.status !== 'downloading') return;
       // Re-inspect reg.waiting in case Safari dropped the installing -> installed statechange event
       const waiting = this.registration?.waiting;
-      if (waiting && 'serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      if (waiting && hasOwnController()) {
         this.handleWaitingWorker(waiting, 'installed_after_boot');
         return;
       }
@@ -348,9 +357,7 @@ export class AppUpdaterController {
     this.initialized = true;
     this.bootAtMs = Date.now();
     this.navigationType = detectNavigationKind();
-    this.hadControllerAtBoot = Boolean(
-      'serviceWorker' in navigator && navigator.serviceWorker.controller,
-    );
+    this.hadControllerAtBoot = hasOwnController();
 
     const markInteracted = () => {
       this.userInteracted = true;
@@ -371,6 +378,7 @@ export class AppUpdaterController {
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hasOwnController()) return;
         if (!this.hadControllerAtBoot) {
           // Cold first-visit clients.claim(): record controller ownership without reloading,
           // so any subsequent cross-tab activation during session 1 is detected cleanly.
@@ -518,7 +526,7 @@ export class AppUpdaterController {
   ): void {
     this.registration = reg;
 
-    if (reg.waiting && navigator.serviceWorker.controller) {
+    if (reg.waiting && hasOwnController()) {
       this.handleWaitingWorker(reg.waiting, waitingSource);
     }
 
@@ -541,13 +549,13 @@ export class AppUpdaterController {
     if (this.attachedWorkers.has(worker)) return;
     this.attachedWorkers.add(worker);
 
-    if (navigator.serviceWorker.controller && worker.state === 'installing') {
+    if (hasOwnController() && worker.state === 'installing') {
       this.emit({ status: 'downloading', error: undefined });
       this.armDownloadingWatchdog();
     }
 
     const inspectState = () => {
-      if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+      if (worker.state === 'installed' && hasOwnController()) {
         this.clearDownloadingWatchdog();
         this.handleWaitingWorker(worker, 'installed_after_boot');
       } else if (
@@ -686,8 +694,8 @@ export class AppUpdaterController {
         ]);
 
         const reg = this.registration;
-        const hasWaiting = Boolean(reg?.waiting && navigator.serviceWorker.controller);
-        const isInstalling = Boolean(reg?.installing && navigator.serviceWorker.controller);
+        const hasWaiting = Boolean(reg?.waiting && hasOwnController());
+        const isInstalling = Boolean(reg?.installing && hasOwnController());
 
         if (hasWaiting && reg?.waiting) {
           this.handleWaitingWorker(reg.waiting, 'installed_after_boot');
@@ -714,14 +722,14 @@ export class AppUpdaterController {
           if (reg) {
             await delay(800);
             await withTimeout(reg.update(), SW_UPDATE_TIMEOUT_MS, undefined);
-            if (reg.waiting && navigator.serviceWorker.controller) {
+            if (reg.waiting && hasOwnController()) {
               this.handleWaitingWorker(reg.waiting, 'installed_after_boot');
               return this.emit({
                 remoteVersion,
                 lastCheckedAt: new Date(),
               });
             }
-            if (reg.installing && navigator.serviceWorker.controller) {
+            if (reg.installing && hasOwnController()) {
               this.attachInstallingWorker(reg.installing);
               this.armDownloadingWatchdog();
               return this.emit({

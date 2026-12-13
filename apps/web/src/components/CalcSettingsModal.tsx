@@ -19,6 +19,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import { UI_TEXT, type Locale, type RetrogradeStyle, type TerminologyStyle } from '../i18n/terms.ts';
 import { Term } from './Term.tsx';
 import type { ChartLayers, ChartStyle } from './VedicChartSvg.tsx';
+import { isPreview } from '../services/channel.ts';
 import type { DesktopLayoutPreference } from '../services/layoutMode.ts';
 
 interface CalcSettingsModalProps {
@@ -673,6 +674,13 @@ export function CalcSettingsModal({
               <div className="settings-storage-heading">
                 {ru ? 'Локальное хранение карт и бэкап' : 'Local Chart Storage & Backup'}
               </div>
+              {isPreview && (
+                <p style={{ fontSize: 12.5, color: 'var(--muted)' }}>
+                  {ru
+                    ? 'У новой версии отдельная база. Чтобы перенести карты между версиями, используйте резервную копию JSON.'
+                    : 'This version has its own library. Use a JSON backup to move charts between versions.'}
+                </p>
+              )}
               {storageSection}
             </div>
           )}

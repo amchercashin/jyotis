@@ -15,6 +15,7 @@
     "test": "vitest run",
     "verify:ephemeris": "node tools/verify/verify-ephemeris.mjs",
     "dev:web": "pnpm --filter @jyotish/web dev",
+    "build:pages": "node tools/pages/build.mjs",
     "build:web": "pnpm --filter @jyotish/web build",
     "check:bundle": "node tools/verify/check-bundle-budget.mjs"
   },

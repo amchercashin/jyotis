@@ -1,3 +1,4 @@
+import { channelKey } from '../services/channel.ts';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type {
   PediaDockMode,
@@ -186,7 +187,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   // Persist chart slot configuration
   useEffect(() => {
     try {
-      window.localStorage.setItem('jyotish_chart_slots', JSON.stringify(chartSlots));
+      window.localStorage.setItem(channelKey('jyotish_chart_slots'), JSON.stringify(chartSlots));
     } catch {
       // ignore storage errors
     }

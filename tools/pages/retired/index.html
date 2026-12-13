@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="UTF-8">
+  <title>Jyotish Workbench</title>
+  <script>
+    const url = new URL('../', location.href);
+    url.search = location.search;
+    url.searchParams.delete('newver');
+    url.hash = location.hash;
+    location.replace(url.href);
+  </script>
+  <a href="../">Перейти к карте · Open chart</a>
+</html>

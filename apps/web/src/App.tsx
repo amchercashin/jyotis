@@ -58,6 +58,7 @@ import { usePwaInstall } from './hooks/usePwaInstall.ts';
 import { useStorageHealth } from './hooks/useStorageHealth.ts';
 import { useUiPreferences } from './hooks/useUiPreferences.ts';
 import { UI_TEXT } from './i18n/terms.ts';
+import { channelTitle } from './services/channel.ts';
 import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.ts';
 import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
 import {
@@ -264,7 +265,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = UI_TEXT[locale].pageTitle;
+    document.title = channelTitle(UI_TEXT[locale].pageTitle, locale);
     reLocalizeRef.current(famousByIdRef.current.get(activeIdRef.current), locale);
   }, [locale]);
 
@@ -786,7 +787,7 @@ export function App() {
       window.print();
       window.setTimeout(() => {
         if (document.title !== prevTitle) {
-          document.title = UI_TEXT[locale].pageTitle;
+          document.title = channelTitle(UI_TEXT[locale].pageTitle, locale);
         }
       }, 300);
     };
@@ -984,7 +985,7 @@ export function App() {
       );
     };
     const onAfterPrint = () => {
-      document.title = UI_TEXT[locale].pageTitle;
+      document.title = channelTitle(UI_TEXT[locale].pageTitle, locale);
     };
     window.addEventListener('beforeprint', onBeforePrint);
     window.addEventListener('afterprint', onAfterPrint);
