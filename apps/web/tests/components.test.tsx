@@ -438,7 +438,7 @@ describe('React UI component interactions (happy-dom)', () => {
     fireEvent.click(screen.getByRole('button', {name: 'Понятно'}));
     expect(dismiss).toHaveBeenCalledOnce();
     const matrix = screen.getByRole('table', {name:'Аштакаварга по знакам'});
-    const scores = Array.from(matrix.querySelectorAll('tbody button'));
+    const scores = Array.from(matrix.querySelectorAll<HTMLButtonElement>('tbody button'));
     expect(scores).toHaveLength(84);
     expect(scores.filter(b=>b.tabIndex===0)).toHaveLength(1);
     expect(matrix.querySelector('tfoot td:last-child')?.textContent).toBe('337');
