@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "treatises": {
     "bphs": {
       "treatiseId": "bphs",
@@ -730,7 +730,7 @@
           "assetPath": "bphs/ch-66.json",
           "hasSanskrit": true,
           "verseCount": 72,
-          "synopsisCount": 0
+          "synopsisCount": 7
         },
         {
           "chapter": "67",
@@ -796,7 +796,7 @@
           "assetPath": "bphs/ch-72.json",
           "hasSanskrit": true,
           "verseCount": 31,
-          "synopsisCount": 0
+          "synopsisCount": 2
         },
         {
           "chapter": "73",

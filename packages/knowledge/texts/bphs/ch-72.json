@@ -20,14 +20,22 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "द्वादशारं लिखेच्चकं जन्मलग्नादिभैर्युतम् ।\nसर्वाष्टकफलान्यत्र संयोज्य प्रतिभं न्यसेत्",
-      "iast": "dvādaśāraṃ likheccakaṃ janmalagnādibhairyutam |\nsarvāṣṭakaphalānyatra saṃyojya pratibhaṃ nyaset"
+      "iast": "dvādaśāraṃ likheccakaṃ janmalagnādibhairyutam |\nsarvāṣṭakaphalānyatra saṃyojya pratibhaṃ nyaset",
+      "synopses": {
+        "ru": "В круге из двенадцати знаков от лагны рождения записывают общие значения для каждого знака.",
+        "en": "In a twelve-part chart beginning with the natal ascendant, the values are combined sign by sign."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "समुदायाभिधानोऽयमष्टवर्गः प्रकथ्यते ।\nअतः फलानि जातानां विज्ञेयानि द्विजोत्तम",
-      "iast": "samudāyābhidhāno'yamaṣṭavargaḥ prakathyate |\nataḥ phalāni jātānāṃ vijñeyāni dvijottama"
+      "iast": "samudāyābhidhāno'yamaṣṭavargaḥ prakathyate |\nataḥ phalāni jātānāṃ vijñeyāni dvijottama",
+      "synopses": {
+        "ru": "Такую сводную таблицу называют самудая-аштакаваргой.",
+        "en": "The resulting combined table is called samudaya ashtakavarga."
+      }
     },
     {
       "id": "v3",

@@ -104,21 +104,33 @@
       "number": "13",
       "kind": "shloka",
       "devanagari": "यठा लग्नाच्च चन्ध्राच्च ग्रहाणां भावजं फलम् ।\nथठाऽन्येभ्योऽपि खेतेभ्यो विचिन्थ्यं धैवविध्वरैः",
-      "iast": "yaṭhā lagnācca candhrācca grahāṇāṃ bhāvajaṃ phalam |\nthaṭhā'nyebhyo'pi khetebhyo vicinthyaṃ dhaivavidhvaraiḥ"
+      "iast": "yaṭhā lagnācca candhrācca grahāṇāṃ bhāvajaṃ phalam |\nthaṭhā'nyebhyo'pi khetebhyo vicinthyaṃ dhaivavidhvaraiḥ",
+      "synopses": {
+        "ru": "Предлагается смотреть дома от других грах так же, как их отсчитывают от лагны и Луны.",
+        "en": "The text extends the practice of counting houses from the ascendant and Moon to other grahas."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "अथो रव्याधिखेतानां सलग्नानां प्त्ऱ्ठक् प्त्ऱ्ठक् ।\nअष्तानां सर्वभावोथ्ठं यठोक्थमशुभं शुभम्",
-      "iast": "atho ravyādhikhetānāṃ salagnānāṃ ptṟṭhak ptṟṭhak |\naṣtānāṃ sarvabhāvothṭhaṃ yaṭhokthamaśubhaṃ śubham"
+      "iast": "atho ravyādhikhetānāṃ salagnānāṃ ptṟṭhak ptṟṭhak |\naṣtānāṃ sarvabhāvothṭhaṃ yaṭhokthamaśubhaṃ śubham",
+      "synopses": {
+        "ru": "Учитываются восемь исходных положений, включая лагну. Для каждого отдельно рассматривают все дома.",
+        "en": "Eight reference positions include the ascendant. Each is used separately to examine all the houses."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "ज्ञाथ्वाऽधौ करणं स्ठानं बिन्धुरेखोपलक्षिथम् ।\nक्रमाधष्तकवर्गस्य वाच्यं स्पष्तफलं यठा",
-      "iast": "jñāthvā'dhau karaṇaṃ sṭhānaṃ bindhurekhopalakṣitham |\nkramādhaṣtakavargasya vācyaṃ spaṣtaphalaṃ yaṭhā"
+      "iast": "jñāthvā'dhau karaṇaṃ sṭhānaṃ bindhurekhopalakṣitham |\nkramādhaṣtakavargasya vācyaṃ spaṣtaphalaṃ yaṭhā",
+      "synopses": {
+        "ru": "Результаты различают с помощью точек и черт. Значение знаков в этой редакции уточнено в 66.69.",
+        "en": "Dots and strokes distinguish the two kinds of result. Verse 66.69 explains their meaning in this edition."
+      }
     },
     {
       "id": "v16",
@@ -496,28 +508,48 @@
       "number": "69",
       "kind": "shloka",
       "devanagari": "करणं बिन्धुवथ् लेख्यं स्ठानं रेखास्वरूपकम् ।\nकरणं थ्वशुभधं प्रोक्थं स्ठानं शुभफलप्रधम्",
-      "iast": "karaṇaṃ bindhuvath lekhyaṃ sṭhānaṃ rekhāsvarūpakam |\nkaraṇaṃ thvaśubhadhaṃ prokthaṃ sṭhānaṃ śubhaphalapradham"
+      "iast": "karaṇaṃ bindhuvath lekhyaṃ sṭhānaṃ rekhāsvarūpakam |\nkaraṇaṃ thvaśubhadhaṃ prokthaṃ sṭhānaṃ śubhaphalapradham",
+      "synopses": {
+        "ru": "В этой редакции точка (бинду) обозначает неблагоприятное место, черта (рекха) — благоприятное. В других таблицах обозначения могут быть обратными.",
+        "en": "This edition marks an unfavorable place with a dot (bindu) and a favorable one with a stroke (rekha). Other tables may reverse these marks."
+      }
     },
     {
       "id": "v70",
       "number": "70",
       "kind": "shloka",
       "devanagari": "धशारेखा लिखेधूर्ढ्वास्थिर्यग् रेखाश्चथुर्धश ।\nनगेशकोष्टसंयुक्थं चक्रमेवं प्रजायथे",
-      "iast": "dhaśārekhā likhedhūrḍhvāsthiryag rekhāścathurdhaśa |\nnageśakoṣṭasaṃyukthaṃ cakramevaṃ prajāyathe"
+      "iast": "dhaśārekhā likhedhūrḍhvāsthiryag rekhāścathurdhaśa |\nnageśakoṣṭasaṃyukthaṃ cakramevaṃ prajāyathe",
+      "synopses": {
+        "ru": "Начинается описание разметки таблицы для записи отдельных вкладов.",
+        "en": "The text starts describing the grid for recording individual contributions."
+      }
     },
     {
       "id": "v71",
       "number": "71",
       "kind": "shloka",
       "devanagari": "थिर्यगष्तसु कोष्टेषु विलग्नसहिथान् खगान् ।\nआध्येषूर्ढ्वाढरेष्वेवं भावसंख्या लिखेध् बुढः",
-      "iast": "thiryagaṣtasu koṣṭeṣu vilagnasahithān khagān |\nādhyeṣūrḍhvāḍhareṣvevaṃ bhāvasaṃkhyā likhedh buḍhaḥ"
+      "iast": "thiryagaṣtasu koṣṭeṣu vilagnasahithān khagān |\nādhyeṣūrḍhvāḍhareṣvevaṃ bhāvasaṃkhyā likhedh buḍhaḥ",
+      "synopses": {
+        "ru": "Одно измерение таблицы отведено грахам и лагне, другое — номерам домов.",
+        "en": "Grahas and the ascendant form one axis of the table. House numbers form the other."
+      }
     },
     {
       "id": "v72",
       "number": "72",
       "kind": "shloka",
       "devanagari": "यठोक्थं विन्यसेथ् थथ्र करणं स्ठानमेव वा ।\nथथः शुभाऽशुभं ज्ञाथ्वा जाथकस्य फलं वधेथ्",
-      "iast": "yaṭhokthaṃ vinyaseth thathra karaṇaṃ sṭhānameva vā |\nthathaḥ śubhā'śubhaṃ jñāthvā jāthakasya phalaṃ vadheth"
+      "iast": "yaṭhokthaṃ vinyaseth thathra karaṇaṃ sṭhānameva vā |\nthathaḥ śubhā'śubhaṃ jñāthvā jāthakasya phalaṃ vadheth",
+      "synopses": {
+        "ru": "Полученную сетку заполняют по изложенным правилам и используют для толкования.",
+        "en": "The completed grid records the preceding rules and is used for interpretation."
+      }
     }
-  ]
+  ],
+  "intro": {
+    "ru": "В этой главе в Викитеке есть нетипичные написания, в том числе в заголовке. Они сохранены и в автоматической транслитерации. Для сверки числовых правил см. также главу IX «Брихат-джатаки».",
+    "en": "Wikisource has unusual spellings in this chapter, including the heading. The automatic transliteration preserves them. Compare chapter IX of the Brihat Jataka for the numeric rules."
+  }
 }

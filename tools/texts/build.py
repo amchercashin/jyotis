@@ -136,11 +136,16 @@ def build(cache):
                 "В источнике две строфы с номером 12. Обе сохранены в исходном порядке.",
                 "Two stanzas are numbered 12 in the source. Both are retained in their original order.",
             )
+        if index == 66:
+            doc["intro"] = localized(
+                "В этой главе в Викитеке есть нетипичные написания, в том числе в заголовке. Они сохранены и в автоматической транслитерации. Для сверки числовых правил см. также главу IX «Брихат-джатаки».",
+                "Wikisource has unusual spellings in this chapter, including the heading. The automatic transliteration preserves them. Compare chapter IX of the Brihat Jataka for the numeric rules.",
+            )
         documents[asset] = doc
     if notes:
         raise ValueError(f"Unknown verses: {list(notes.keys())}")
     documents["manifest.json"] = {
-        "schemaVersion": 1, "updatedAt": "2026-12-12",
+        "schemaVersion": 1, "updatedAt": "2026-12-13",
         "treatises": {"bphs": {"treatiseId": "bphs", "edition": EDITION, "chapters": chapters}},
     }
     (OUT / "bphs").mkdir(exist_ok=True)
