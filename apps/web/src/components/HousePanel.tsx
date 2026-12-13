@@ -159,7 +159,7 @@ export function HousePanel({
           type="button"
           className="house-source"
           onClick={() => openSource(house + 1)}
-          title={ru ? 'Читать о теме дома в Джойтишпедии' : 'Read about this house in Jyotishpedia'}
+          title={ru ? 'Читать о теме дома в Джйотишпедии' : 'Read about this house in Jyotishpedia'}
         >
           {ru ? 'БПХШ' : 'BPHS'} 11.{house + 1}
         </button>

@@ -35,6 +35,9 @@ export interface ChapterReaderProps {
   doc: TreatiseChapterDoc | null;
   docSource: 'corpus' | 'local' | null;
   loading: boolean;
+  onRetry?: () => void;
+  localEdition?: boolean;
+  onSwitchEdition?: () => void;
   locale: Locale;
   readingMode: PediaReadingMode;
   onChangeReadingMode: (mode: PediaReadingMode) => void;
@@ -73,6 +76,9 @@ export function ChapterReader({
   doc,
   docSource,
   loading,
+  onRetry,
+  localEdition,
+  onSwitchEdition,
   locale,
   readingMode,
   onChangeReadingMode,
@@ -258,7 +264,27 @@ export function ChapterReader({
               </a>
             </>
           ) : (
-            <span>{doc?.edition ?? treatise.edition}</span>
+            <span>
+              {doc?.edition ??
+                (localEdition
+                  ? ru
+                    ? 'Локальный файл'
+                    : 'Local file'
+                  : treatiseId === 'bphs'
+                    ? 'Saṃskṛta Wikisource'
+                    : treatise.edition)}
+            </span>
+          )}
+          {onSwitchEdition && !loading && (
+            <button type="button" className="btn" onClick={onSwitchEdition}>
+              {localEdition
+                ? ru
+                  ? 'Открыть издание Викитеки'
+                  : 'Read Wikisource edition'
+                : ru
+                  ? 'Открыть мой файл'
+                  : 'Read my file'}
+            </button>
           )}
           {docSource === 'local' && (
             <span className="badge benefic" style={{ marginLeft: 4 }}>
@@ -326,9 +352,20 @@ export function ChapterReader({
       </header>
 
       {loading ? (
-        <div className="pedia-reader-loading">
+        <div className="pedia-reader-loading" role="status">
           {ru ? 'Загрузка текста главы…' : 'Loading chapter text…'}
         </div>
+      ) : !doc && onRetry ? (
+        <section className="pedia-corpus-placeholder">
+          <p role="status">
+            {ru
+              ? 'Не удалось загрузить главу. Проверьте соединение и повторите попытку.'
+              : 'Could not load the chapter. Check your connection and try again.'}
+          </p>
+          <button type="button" className="btn" onClick={onRetry}>
+            {ru ? 'Загрузить ещё раз' : 'Try again'}
+          </button>
+        </section>
       ) : doc ? (
         <>
           <div
@@ -467,8 +504,8 @@ export function ChapterReader({
           {docSource === 'local' && treatiseId === 'bphs' && (
             <p className="pedia-edition-note">
               {ru
-                ? 'Нумерация в вашем файле может отличаться от Викитеки.'
-                : 'Your file may use different numbering from Wikisource.'}
+                ? 'Нумерация в вашем файле может отличаться от Викитеки. Ссылка на локальную главу работает только в этом браузере.'
+                : 'Your file may use different numbering from Wikisource. Local chapter links work only in this browser.'}
             </p>
           )}
           {doc.intro?.[locale] && <p className="pedia-chapter-intro">{doc.intro[locale]}</p>}
@@ -642,7 +679,7 @@ export function ChapterReader({
       ) : (
         /* Structured Chapter Dossier when full text is not yet attached */
         <div className="pedia-chapter-unloaded">
-          {chapterEntries.length > 0 && (
+          {!localEdition && chapterEntries.length > 0 && (
             <section className="pedia-chapter-refs-section">
               <div className="pedia-section-h">
                 {ru
@@ -688,9 +725,13 @@ export function ChapterReader({
             <div className="pedia-corpus-placeholder-head">
               <BookOpen size={16} />
               <strong>
-                {ru
-                  ? 'Полный текст этой главы ещё не подключён'
-                  : 'Full text of this chapter is not loaded yet'}
+                {localEdition
+                  ? ru
+                    ? 'В этом браузере нет файла по ссылке'
+                    : 'The linked file is not in this browser'
+                  : ru
+                    ? 'Полный текст этой главы ещё не подключён'
+                    : 'Full text of this chapter is not loaded yet'}
               </strong>
             </div>
             <p>

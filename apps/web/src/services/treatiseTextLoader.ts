@@ -205,17 +205,20 @@ export async function deleteLocalChapter(
 /**
  * Loads a digitized treatise chapter from local IndexedDB overlay first (if user imported one),
  * falling back to the lazy static corpus under `/texts/<assetPath>`.
+ * A direct citation may explicitly request the numbered corpus edition.
  */
 export async function loadTreatiseChapter(
   treatiseId: TreatiseId,
   chapter: string,
+  edition: 'corpus' | 'local' | 'auto' = 'auto',
 ): Promise<LoadedChapterResult | null> {
   const normChapter = normalizeChapterKey(chapter);
 
-  const localDoc = await getLocalChapter(treatiseId, normChapter);
+  const localDoc = edition === 'corpus' ? null : await getLocalChapter(treatiseId, normChapter);
   if (localDoc) {
     return { doc: localDoc, source: 'local' };
   }
+  if (edition === 'local') return null;
 
   const key = chapterKey(treatiseId, normChapter);
   if (corpusChapterCache.has(key)) {

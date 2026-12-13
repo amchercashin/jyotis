@@ -150,9 +150,10 @@ export function encodePediaHash(route: PediaRoute): string {
   }
   const base = `#pedia/text/${encodeURIComponent(route.treatiseId)}/${encodeURIComponent(route.chapter)}`;
   const withVerse = route.verseRef ? `${base}/${encodeURIComponent(route.verseRef)}` : base;
-  return route.highlightTermId
-    ? `${withVerse}?from=${encodeURIComponent(route.highlightTermId)}`
-    : withVerse;
+  const query: string[] = [];
+  if (route.highlightTermId) query.push(`from=${encodeURIComponent(route.highlightTermId)}`);
+  if (route.edition) query.push(`edition=${route.edition}`);
+  return query.length > 0 ? `${withVerse}?${query.join('&')}` : withVerse;
 }
 
 function safeDecode(segment: string): string {
@@ -220,6 +221,7 @@ export function decodePediaHash(hash: string): PediaRoute | null {
     const chapter = safeDecode(segments[3]).trim();
     if (isValidTreatiseId(tr) && chapter.length > 0) {
       const verseRef = segments[4] ? safeDecode(segments[4]).trim() : undefined;
+      const edition = getQueryParam(queryPart, 'edition');
       let highlightTermId: string | undefined;
       if (queryPart) {
         const from = getQueryParam(queryPart, 'from')?.trim();
@@ -231,6 +233,7 @@ export function decodePediaHash(hash: string): PediaRoute | null {
         chapter,
         ...(verseRef ? { verseRef } : {}),
         ...(highlightTermId ? { highlightTermId } : {}),
+        ...(edition === 'local' || edition === 'corpus' ? { edition } : {}),
       };
     }
     return { view: 'glossary' };
@@ -252,7 +255,8 @@ export function arePediaRoutesEqual(a: PediaRoute, b: PediaRoute): boolean {
       a.treatiseId === b.treatiseId &&
       a.chapter === b.chapter &&
       a.verseRef === b.verseRef &&
-      a.highlightTermId === b.highlightTermId
+      a.highlightTermId === b.highlightTermId &&
+      a.edition === b.edition
     );
   }
   return false;

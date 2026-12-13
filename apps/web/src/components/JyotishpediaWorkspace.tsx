@@ -24,7 +24,6 @@ import {
   type PediaReadingMode,
   type PediaRoute,
   type SanskritScriptMode,
-  type TreatiseChapterDoc,
   type TreatiseId,
 } from '@jyotish/knowledge';
 import {
@@ -51,6 +50,7 @@ import {
   loadCorpusManifest,
   loadTreatiseChapter,
   saveLocalChapter,
+  type LoadedChapterResult,
   type LocalChapterSummary,
 } from '../services/treatiseTextLoader.ts';
 import type { Theme } from '../services/uiPrefs.ts';
@@ -230,9 +230,10 @@ export function JyotishpediaWorkspace({
   // Corpus manifest + local IndexedDB chapters + active chapter document
   const [manifest, setManifest] = useState<CorpusManifest | null>(null);
   const [localChapters, setLocalChapters] = useState<readonly LocalChapterSummary[]>([]);
-  const [chapterDoc, setChapterDoc] = useState<TreatiseChapterDoc | null>(null);
-  const [chapterDocSource, setChapterDocSource] = useState<'corpus' | 'local' | null>(null);
-  const [chapterLoading, setChapterLoading] = useState(false);
+  const [loadedChapter, setLoadedChapter] = useState<{
+    request: string;
+    result: LoadedChapterResult | null;
+  } | null>(null);
   const [localVersion, setLocalVersion] = useState(0);
 
   const importFileInputRef = useRef<HTMLInputElement>(null);
@@ -246,7 +247,7 @@ export function JyotishpediaWorkspace({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [localVersion]);
 
   useEffect(() => {
     let cancelled = false;
@@ -261,34 +262,49 @@ export function JyotishpediaWorkspace({
   const activeChapterTreatise = route.view === 'chapter' ? route.treatiseId : null;
   const activeChapterKey = route.view === 'chapter' ? route.chapter : null;
 
+  // A verse in a shared BPHS citation is numbered in the bundled edition.
+  // A local file can still be opened from the chapter list or immediately after import.
+  const edition =
+    route.view === 'chapter'
+      ? (route.edition ??
+        (route.treatiseId === 'bphs' && (route.verseRef || route.highlightTermId)
+          ? 'corpus'
+          : 'auto'))
+      : 'auto';
+  const request = `${activeChapterTreatise}/${activeChapterKey}/${localVersion}/${edition}`;
+  const resolved = loadedChapter?.request === request ? loadedChapter : null;
+  const chapterAvailable =
+    activeChapterTreatise &&
+    activeChapterKey &&
+    (manifest?.treatises[activeChapterTreatise]?.chapters.some(
+      (c) => c.chapter === activeChapterKey,
+    ) ??
+      (activeChapterTreatise === 'bphs' &&
+        Number(activeChapterKey) >= 1 &&
+        Number(activeChapterKey) <= 97));
+  const hasLocalChapter = localChapters.some(
+    (c) =>
+      c.assetPath.startsWith(`local:${activeChapterTreatise}:`) && c.chapter === activeChapterKey,
+  );
+  const localEdition = resolved?.result?.source === 'local' || edition === 'local';
+
   useEffect(() => {
     if (!activeChapterTreatise || !activeChapterKey) {
-      setChapterDoc(null);
-      setChapterDocSource(null);
-      setChapterLoading(false);
+      setLoadedChapter(null);
       return;
     }
     let cancelled = false;
-    setChapterDoc(null);
-    setChapterDocSource(null);
-    setChapterLoading(true);
-    void loadTreatiseChapter(activeChapterTreatise, activeChapterKey)
-      .then((res) => {
-        if (cancelled) return;
-        setChapterDoc(res?.doc ?? null);
-        setChapterDocSource(res?.source ?? null);
-        setChapterLoading(false);
+    void loadTreatiseChapter(activeChapterTreatise, activeChapterKey, edition)
+      .then((result) => {
+        if (!cancelled) setLoadedChapter({ request, result });
       })
       .catch(() => {
-        if (cancelled) return;
-        setChapterDoc(null);
-        setChapterDocSource(null);
-        setChapterLoading(false);
+        if (!cancelled) setLoadedChapter({ request, result: null });
       });
     return () => {
       cancelled = true;
     };
-  }, [activeChapterTreatise, activeChapterKey, localVersion]);
+  }, [activeChapterTreatise, activeChapterKey, edition, request]);
 
   // Reset scroll to top on glossary/treatise transitions
   const routeScrollKey =
@@ -359,10 +375,16 @@ export function JyotishpediaWorkspace({
     }
   }, [targetId, target, targetVisible]);
   const selectedEntry: KnowledgeEntry | undefined =
-    route.view !== 'glossary' ? undefined : targetVisible || (targetId && !target) ? target : filteredEntries[0];
+    route.view !== 'glossary'
+      ? undefined
+      : targetVisible || (targetId && !target)
+        ? target
+        : filteredEntries[0];
   const visibleRoute: PediaRoute = selectedEntry
     ? { view: 'glossary', termId: selectedEntry.id }
-    : route;
+    : route.view === 'chapter' && localEdition
+      ? { ...route, edition: 'local' }
+      : route;
 
   // Build unified chapter index for the selected treatise (manifest + local IndexedDB + referenced glossary citations)
   const buildUnifiedChapters = useCallback(
@@ -498,6 +520,7 @@ export function JyotishpediaWorkspace({
   const handleDeleteLocalChapter = async (trId: TreatiseId, ch: string) => {
     await deleteLocalChapter(trId, ch);
     setLocalVersion((v) => v + 1);
+    navigate({ view: 'chapter', treatiseId: trId, chapter: ch });
     onToast?.(ru ? `Локальный текст главы ${ch} удалён` : `Removed local text for Chapter ${ch}`);
   };
 
@@ -941,7 +964,9 @@ export function JyotishpediaWorkspace({
                           )}
                         </div>
                         <div className="pedia-item-sub">
-                          {tr.author[locale]} · {manifest?.treatises[tr.id]?.edition ?? tr.edition}
+                          {tr.author[locale]} ·{' '}
+                          {manifest?.treatises[tr.id]?.edition ??
+                            (tr.id === 'bphs' ? 'Saṃskṛta Wikisource' : tr.edition)}
                         </div>
                       </button>
 
@@ -1031,9 +1056,25 @@ export function JyotishpediaWorkspace({
               {...(route.highlightTermId !== undefined
                 ? { highlightTermId: route.highlightTermId }
                 : {})}
-              doc={chapterDoc}
-              docSource={chapterDocSource}
-              loading={chapterLoading}
+              doc={resolved?.result?.doc ?? null}
+              docSource={resolved?.result?.source ?? null}
+              loading={!resolved}
+              {...(localEdition
+                ? { localEdition: true }
+                : chapterAvailable
+                  ? { onRetry: () => setLocalVersion((v) => v + 1) }
+                  : {})}
+              {...(chapterAvailable && (hasLocalChapter || localEdition)
+                ? {
+                    onSwitchEdition: () =>
+                      navigate({
+                        view: 'chapter',
+                        treatiseId: route.treatiseId,
+                        chapter: route.chapter,
+                        edition: localEdition ? 'corpus' : 'local',
+                      }),
+                  }
+                : {})}
               locale={locale}
               readingMode={readingMode}
               onChangeReadingMode={onChangeReadingMode}
@@ -1041,7 +1082,11 @@ export function JyotishpediaWorkspace({
               onChangeSanskritScript={onChangeSanskritScript}
               fontScale={fontScale}
               onChangeFontScale={onChangeFontScale}
-              availableChapterKeys={activeTreatiseChapters.map((c) => c.chapter)}
+              availableChapterKeys={
+                !manifest && route.treatiseId === 'bphs'
+                  ? []
+                  : activeTreatiseChapters.map((c) => c.chapter)
+              }
               {...(activeChartKnowledgeIds ? { activeChartKnowledgeIds } : {})}
               onNavigateChapter={(nextCh, nextVerse) =>
                 openChapter(route.treatiseId, nextCh, nextVerse)
@@ -1054,6 +1099,7 @@ export function JyotishpediaWorkspace({
                   treatiseId: route.treatiseId,
                   chapter: route.chapter,
                   ...(vRef ? { verseRef: vRef } : {}),
+                  ...(localEdition ? { edition: 'local' as const } : {}),
                 })
               }
               onSelectLocalJsonFile={(file) => void handleImportLocalChapterFile(file)}
@@ -1075,7 +1121,10 @@ export function JyotishpediaWorkspace({
                 <span className="badge">{selectedTreatise.era[locale]}</span>
                 <span className="badge benefic">
                   {ru ? 'Издание: ' : 'Edition: '}
-                  {manifest?.treatises[selectedTreatise.id]?.edition ?? selectedTreatise.edition}
+                  {manifest?.treatises[selectedTreatise.id]?.edition ??
+                    (selectedTreatise.id === 'bphs'
+                      ? 'Saṃskṛta Wikisource'
+                      : selectedTreatise.edition)}
                 </span>
               </div>
               <p className="pedia-lead">{selectedTreatise.description[locale]}</p>

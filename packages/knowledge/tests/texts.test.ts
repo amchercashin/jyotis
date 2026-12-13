@@ -63,6 +63,8 @@ describe('@jyotish/knowledge full-text engine & routing', () => {
       { view: 'glossary', category: 'yogas' },
       { view: 'treatise', treatiseId: 'bphs' },
       { view: 'chapter', treatiseId: 'bphs', chapter: '75' },
+      { view: 'chapter', treatiseId: 'bphs', chapter: '11', verseRef: '2', edition: 'local' },
+      { view: 'chapter', treatiseId: 'bphs', chapter: '6', highlightTermId:'chart.D9', edition: 'corpus' },
       {
         view: 'chapter',
         treatiseId: 'bphs',

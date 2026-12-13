@@ -98,4 +98,6 @@ export type PediaRoute =
       readonly chapter: string;
       readonly verseRef?: string;
       readonly highlightTermId?: string;
+      /** A browser-local file is never sent with the URL. */
+      readonly edition?: 'local' | 'corpus';
     };
