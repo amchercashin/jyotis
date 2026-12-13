@@ -26,40 +26,6 @@
   border-radius: 6px;
   min-width: 0;
 }
-.day-city {
-  position: relative;
-  flex: 1;
-  min-width: 192px;
-  max-width: 100%;
-}
-.day-city input {
-  width: 100%;
-}
-.day-matches {
-  position: absolute;
-  top: 100%;
-  width: 100%;
-  z-index: 1;
-  padding: 5px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-.day-matches button {
-  display: block;
-  width: 100%;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  background: none;
-  border: none;
-  color: var(--ink);
-  padding: 7px;
-}
-.day-matches button:hover {
-  background: var(--surface-2);
-}
 .day-place {
   color: var(--muted);
   margin-top: 12px;

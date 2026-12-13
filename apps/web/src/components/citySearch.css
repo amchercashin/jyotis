@@ -1,0 +1,50 @@
+.city-search {
+  position: relative;
+  flex: 1;
+  min-width: 192px;
+  max-width: 100%;
+}
+.city-search input {
+  width: 100%;
+}
+.city-matches {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  z-index: 1;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.city-matches button {
+  display: block;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--ink);
+  padding: 7px;
+}
+.city-matches button[aria-selected="true"],
+.city-matches button:hover {
+  background: var(--surface-2);
+}
+
+.city-matches {
+  max-height: min(290px, 48dvh);
+  overflow-y: auto;
+}
+.city-search.inline .city-matches {
+  position: static;
+  box-shadow: none;
+  margin-top: 4px;
+}
+@media (max-width: 960px) {
+  .city-search input[type="search"] {
+    font-size: 16px;
+  }
+}

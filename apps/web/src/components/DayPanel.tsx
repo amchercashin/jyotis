@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Sunrise, Sunset, X } from 'lucide-react';
 import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import { formatGrahaName, formatAyanamshaName, UI_TEXT, type Locale } from '../i18n/terms.ts';
 import { sharedComputeService, type EpheUpgradeStatus } from '../services/computeService.ts';
-import { searchOfflineCities } from '../services/geoService.ts';
+import { CitySearch } from './CitySearch.tsx';
 import type { DayCity } from '../services/uiPrefs.ts';
 import './day.css';
 
@@ -50,9 +50,6 @@ export default function DayPanel({
   useFocusTrap(ref, true);
   const [clock, setClock] = useState(Date.now);
   const [picked, pick] = useState<string | null>(null);
-  const [query, setQuery] = useState('');
-  const [matches, setMatches] = useState<DayCity[] | null>(null);
-  const [searchError, setSearchError] = useState(false);
   const [goal, setGoal] = useState<(typeof goals)[number]>(goals[0]);
   const [retry, setRetry] = useState(0);
   const place = city ?? example;
@@ -95,26 +92,6 @@ export default function DayPanel({
       live = false;
     };
   }, [request, ephe, retry]);
-  useEffect(() => {
-    let live = true;
-    setMatches(null);
-    setSearchError(false);
-    if (query.trim().length < 2) return;
-    const timer = window.setTimeout(() => {
-      searchOfflineCities(query.trim(), 6).then(
-        (list) => {
-          if (live) setMatches(list);
-        },
-        () => {
-          if (live) setSearchError(true);
-        },
-      );
-    }, 160);
-    return () => {
-      live = false;
-      window.clearTimeout(timer);
-    };
-  }, [query]);
   const windows =
     result?.horas
       .filter((h) => h.lord === goal.lord)
@@ -167,8 +144,7 @@ export default function DayPanel({
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             e.stopPropagation();
-            if (query) setQuery('');
-            else onClose();
+            onClose();
           }
         }}
       >
@@ -180,56 +156,20 @@ export default function DayPanel({
         </div>
         <div className="modal-body">
           <div className="day-tools">
-            <div className="day-city">
-              <input
-                type="search"
-                placeholder={ru ? 'Найти другой город' : 'Find another city'}
-                aria-label={ru ? 'Город дня' : 'Day location'}
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              {query.trim().length >= 2 && (
-                <div className="day-matches">
-                  {searchError
-                    ? ru
-                      ? 'Справочник временно недоступен'
-                      : 'City index unavailable'
-                    : !matches
-                      ? '…'
-                      : !matches.length
-                        ? ru
-                          ? 'Город не найден'
-                          : 'No matches'
-                        : matches.map((c) => (
-                            <button
-                              type="button"
-                              key={c.latitude + '_' + c.longitude + c.nameEn}
-                              onClick={() => {
-                                const {
-                                  nameRu,
-                                  nameEn,
-                                  country,
-                                  latitude,
-                                  longitude,
-                                  ianaTimezone,
-                                } = c;
-                                onCity({
-                                  nameRu: nameRu || nameEn,
-                                  nameEn,
-                                  country,
-                                  latitude,
-                                  longitude,
-                                  ianaTimezone,
-                                });
-                                setQuery('');
-                              }}
-                            >
-                              {label(c)} · {c.ianaTimezone}
-                            </button>
-                          ))}
-                </div>
-              )}
-            </div>
+            <CitySearch
+              locale={locale}
+              label={ru ? 'Город дня' : 'Day location'}
+              onSelect={({ nameRu, nameEn, country, latitude, longitude, ianaTimezone }) =>
+                onCity({
+                  nameRu: nameRu || nameEn,
+                  nameEn,
+                  country,
+                  latitude,
+                  longitude,
+                  ianaTimezone,
+                })
+              }
+            />
             <div className="day-controls">
               <button
                 type="button"
