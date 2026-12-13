@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { Children, useEffect, useState, type ReactNode } from 'react';
 import type { KnowledgeEntry } from '@jyotish/knowledge';
 import { ArrowLeft, ArrowRight, BookOpen, Info } from 'lucide-react';
 import {
@@ -194,19 +194,17 @@ export function Term({
     </div>
   );
 
+  // Expose the visible word to assistive technology even before the
+  // knowledge chunk is loaded. Some labels mix text with a numeric value.
+  const caption = Children.toArray(children)
+    .filter((part) => typeof part === 'string' || typeof part === 'number')
+    .join('').trim() || rootEntry?.title[locale];
+  const explanation = ru ? 'Пояснение термина' : 'Term explanation';
   const popoverNode = (
     <InfoPopover
       open={open}
       onOpenChange={handleOpenChange}
-      ariaLabel={
-        rootEntry
-          ? ru
-            ? `Пояснение термина: ${rootEntry.title.ru}`
-            : `Term explanation: ${rootEntry.title.en}`
-          : ru
-            ? 'Пояснение термина'
-            : 'Term explanation'
-      }
+      ariaLabel={caption ? `${caption} · ${explanation}` : explanation}
       headerContent={headerContent}
       footerContent={footerContent}
       triggerClassName={triggerClass}

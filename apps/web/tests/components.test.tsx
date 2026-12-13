@@ -31,6 +31,7 @@ import { InfoPopover } from '../src/components/InfoPopover.tsx';
 import { JyotishpediaWorkspace } from '../src/components/JyotishpediaWorkspace.tsx';
 import { NakshatraPanel } from '../src/components/NakshatraPanel.tsx';
 import { Positions } from '../src/components/Positions.tsx';
+import { Term } from '../src/components/Term.tsx';
 import { TermContextProvider } from '../src/components/TermContext.tsx';
 import { VedicChartSvg } from '../src/components/VedicChartSvg.tsx';
 import { YogasPanel } from '../src/components/YogasPanel.tsx';
@@ -164,15 +165,30 @@ describe('React UI component interactions (happy-dom)', () => {
       );
 
       const trigger = screen.getByRole('button', { name: 'Open test popover' });
+      trigger.focus();
       fireEvent.click(trigger);
-      expect(screen.getByRole('dialog', { name: 'Open test popover' })).toBeTruthy();
+      const dialog = screen.getByRole('dialog', { name: 'Open test popover' });
+      expect(trigger.getAttribute('aria-controls')).toBe(dialog.id);
+      expect(dialog.contains(document.activeElement)).toBe(true);
 
       fireEvent.keyDown(window, { key: 'Escape' });
       expect(screen.queryByRole('dialog', { name: 'Open test popover' })).toBeNull();
       expect(parentEscape).not.toHaveBeenCalled();
+      expect(document.activeElement).toBe(trigger);
     } finally {
       window.removeEventListener('keydown', parentEscape);
     }
+  });
+
+  it('names term triggers from visible text before loading the glossary', () => {
+    render(
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <Term id="concept.chara_karakas">Карака · {8}</Term>
+        <Term id="concept.pada">Пада</Term>
+      </TermContextProvider>
+    );
+    expect(screen.getByRole('button', { name: 'Карака · 8 · Пояснение термина' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Пада · Пояснение термина' })).toBeTruthy();
   });
 
   it('DateInput and TimeInput format RU/EN dates, support 12h/24h toggle, and emit valid ISO changes', () => {

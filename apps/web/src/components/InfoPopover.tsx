@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import { createPortal } from 'react-dom';
 import { Info, X } from 'lucide-react';
 import { computePopoverLayout, type PopoverLayoutResult } from '../utils/popoverPosition.ts';
@@ -206,6 +207,8 @@ export function InfoPopover({
     };
   }, [open, reposition]);
 
+  useFocusTrap(cardRef, open && (isMobile || layout !== null));
+
   const portalContent =
     open && typeof document !== 'undefined'
       ? createPortal(
@@ -221,7 +224,9 @@ export function InfoPopover({
               />
             )}
             <div
+              id={popoverId}
               ref={cardRef}
+              aria-modal={isMobile || undefined}
               className={`info-popover-card no-print ${isMobile ? 'is-mobile-sheet' : ''} ${
                 layout ? `placement-${layout.placement}` : ''
               } ${cardClassName ?? ''}`}
@@ -281,6 +286,8 @@ export function InfoPopover({
         className={triggerClassName ?? (triggerText ? 'info-pill-btn' : 'info-circle-btn')}
         aria-label={ariaLabel}
         aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-controls={open ? popoverId : undefined}
         onPointerEnter={onTriggerHover}
         onFocus={onTriggerHover}
         onClick={(e) => {

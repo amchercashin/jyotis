@@ -11,7 +11,7 @@ const FOCUSABLE_SELECTOR = [
 
 function getFocusable(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter((el) => {
-    if (el.getAttribute('aria-hidden') === 'true') return false;
+    if (el.tabIndex < 0 || el.closest('[hidden],[aria-hidden="true"],[inert]')) return false;
     const style = window.getComputedStyle(el);
     return style.display !== 'none' && style.visibility !== 'hidden';
   });
@@ -44,7 +44,11 @@ export function useFocusTrap(
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Tab') return;
+      if (e.key !== 'Tab' || e.defaultPrevented) return;
+      // A portalled term dialog can sit on top of a sheet or settings.
+      // Only the innermost open dialog may handle Tab.
+      const activeDialog = document.activeElement?.closest('[role="dialog"]');
+      if (activeDialog && activeDialog !== container && !activeDialog.contains(container)) return;
       const focusables = getFocusable(container);
       if (focusables.length === 0) {
         e.preventDefault();
@@ -70,7 +74,10 @@ export function useFocusTrap(
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      if (previouslyFocused && previouslyFocused.isConnected) {
+      if (
+        previouslyFocused?.isConnected &&
+        (document.activeElement === document.body || container.contains(document.activeElement))
+      ) {
         previouslyFocused.focus({ preventScroll: true });
       }
     };
