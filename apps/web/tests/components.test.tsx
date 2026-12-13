@@ -29,6 +29,7 @@ import { ChartLegendPopover } from '../src/components/ChartLegendPopover.tsx';
 import { DateInput, TimeInput } from '../src/components/DateTimeInputs.tsx';
 import { GrahaInspector } from '../src/components/GrahaInspector.tsx';
 import { InfoPopover } from '../src/components/InfoPopover.tsx';
+import { HousePanel } from '../src/components/HousePanel.tsx';
 import { JyotishpediaWorkspace } from '../src/components/JyotishpediaWorkspace.tsx';
 import { NakshatraPanel } from '../src/components/NakshatraPanel.tsx';
 import { Positions } from '../src/components/Positions.tsx';
@@ -392,6 +393,7 @@ describe('React UI component interactions (happy-dom)', () => {
     const table = (charaKarakaScheme: 7 | 8) => (
       <TermContextProvider value={DEFAULT_TERM_CTX}>
         <Positions
+          houseLookup={{value: null, onChange: vi.fn()}}
           chart={{
             ...chart,
             grahas: { ...chart.grahas, Rahu: { ...chart.grahas.Rahu, degreeInSign: 1 } },
@@ -425,6 +427,43 @@ describe('React UI component interactions (happy-dom)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Как читать таблицу' }));
     expect(screen.getByText(/мулатр\. — /)).toBeTruthy();
     expect(screen.getByText(/Питри · отец/)).toBeTruthy();
+  });
+
+  it('traces the D-1 tenth lord to D-10 and to its source without inventing a Ketu aspect', () => {
+    const chart = makeTestChart();
+    const onChange = vi.fn(), inspect = vi.fn(), follow = vi.fn(), onVarga = vi.fn(), openPedia = vi.fn();
+    const panel = (ketuAspects: boolean) => (
+      <TermContextProvider value={{ ...DEFAULT_TERM_CTX, openPedia }}>
+        <HousePanel chart={{ ...chart, config: { ...chart.config, ketuAspects } }}
+          locale="ru" terminology="localized" lookup={{ value: 10, onChange }}
+          inspect={inspect} follow={follow} onVarga={onVarga} hint={false} dismiss={vi.fn()} selected={null} />
+      </TermContextProvider>
+    );
+    const { rerender } = render(panel(true));
+    const cells = (house: number) => screen.getByRole('button', {
+      name: new RegExp('^Дом ' + house + ' ·'),
+    }).closest('tr')!.querySelectorAll('td');
+    const names = (house: number, index: number) =>
+      Array.from(cells(house)[index]!.querySelectorAll('.house-name'), n => n.textContent);
+    expect(cells(10)[1]?.textContent).toBe('Козерог');
+    expect(cells(10)[2]?.textContent).toBe('Сатурн · 7');
+    expect(names(10, 3)).toEqual(['Марс', 'Кету']);
+    expect(names(10, 4)).toEqual(['Юпитер', 'Раху']);
+    expect(names(4, 4)).toContain('Кету');
+    fireEvent.click(screen.getByRole('button', { name: 'БПХШ 11.11' }));
+    expect(openPedia).toHaveBeenCalledWith({view: 'chapter', treatiseId: 'bphs', chapter: '11', verseRef: '11'});
+    fireEvent.click(screen.getByRole('button', {name: 'Управитель · Сатурн · D-1 · Дом 7'}));
+    expect(inspect).toHaveBeenCalledWith('Saturn');
+    fireEvent.click(screen.getByRole('button', { name: /^Открыть D-10 · Сатурн/ }));
+    expect(onVarga).toHaveBeenCalledWith('D10', 'Saturn');
+    rerender(panel(false));
+    expect(names(4, 4)).not.toContain('Кету');
+    expect(names(10, 3)).toContain('Кету');
+    fireEvent.click(cells(4)[1]!);
+    expect(onChange).toHaveBeenLastCalledWith(4);
+    expect(follow).toHaveBeenLastCalledWith('Moon');
+    fireEvent.change(screen.getByLabelText('Тема дома D-1'), {target: {value: '1'}});
+    expect(follow).toHaveBeenLastCalledWith('Mars');
   });
 
   it('keeps one tab stop in BAV and reconciles an opened score with its eight contributions', () => {
@@ -513,6 +552,7 @@ describe('React UI component interactions (happy-dom)', () => {
     const renderVargas = (minutes: number) => (
       <TermContextProvider value={DEFAULT_TERM_CTX}>
         <Positions
+          houseLookup={{value: null, onChange: vi.fn()}}
           chart={{ ...chart, sensitivity: { ...chart.sensitivity, vargaLagna: windows } }}
           select={vi.fn()} selected={null} view="vargas" locale="ru" terminology="localized"
           retroStyle="parentheses" hint dismiss={dismiss} onView={vi.fn()} onVarga={onVarga}
@@ -532,7 +572,7 @@ describe('React UI component interactions (happy-dom)', () => {
     rerender(renderVargas(2));
     expect(screen.queryByText('−3 мин')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Открыть D-60/ }));
-    expect(onVarga).toHaveBeenCalledWith('D60');
+    expect(onVarga).toHaveBeenCalledWith('D60', 'Jupiter');
   });
 
   it('JyotishpediaWorkspace auto-selects matching term on search and deep-links source cards to chapters', () => {

@@ -181,6 +181,21 @@ export function AnalyticsWorkspace({
   const effectivePrimaryTab: Exclude<CenterTab, 'dasha'> =
     centerTab === 'dasha' ? 'table' : centerTab;
 
+  const highlighted = [
+    selectedGraha && formatGrahaName(selectedGraha, locale, terminology),
+    pinnedYoga && (locale === 'ru' ? pinnedYoga.nameRu : pinnedYoga.nameEn),
+  ].filter(Boolean).join(' · ');
+  const clearLabel = (locale === 'ru' ? 'Снять выделение' : 'Clear highlight') + ' · ' + highlighted;
+  const clearHighlight = highlighted && (
+    <button type="button" className="btn clear-highlight" aria-label={clearLabel} title={clearLabel}
+      onClick={() => {
+        onSelectGraha(null);
+        onPinYoga(null);
+      }}
+    >
+      <span>{highlighted}</span><span aria-hidden="true">×</span>
+    </button>
+  );
   const renderGrahasTableContent = () => {
     if (!chart) return null;
     return (
@@ -541,7 +556,7 @@ export function AnalyticsWorkspace({
             style={{ padding: '2px 7px', fontSize: 11.2 }}
             onClick={() => onPinYoga(null)}
           >
-            {locale === 'ru' ? 'Сбросить' : 'Clear'}
+            {locale === 'ru' ? 'Снять выделение йоги' : 'Clear yoga highlight'}
           </button>
         )}
       </div>
@@ -703,19 +718,7 @@ export function AnalyticsWorkspace({
                       )}
                     </button>
                   </div>
-                  {(selectedGraha || pinnedYoga) && (
-                    <button
-                      type="button"
-                      className="btn"
-                      style={{ padding: '2px 7px', fontSize: 11.2 }}
-                      onClick={() => {
-                        onSelectGraha(null);
-                        onPinYoga(null);
-                      }}
-                    >
-                      {locale === 'ru' ? 'Сбросить' : 'Clear'}
-                    </button>
-                  )}
+                  {clearHighlight}
                 </div>}
 
                 {centerTab === 'table' && renderGrahasTableContent()}
@@ -778,19 +781,7 @@ export function AnalyticsWorkspace({
                         )}
                       </button>
                     </div>
-                    {(selectedGraha || pinnedYoga) && (
-                      <button
-                        type="button"
-                        className="btn"
-                        style={{ padding: '2px 7px', fontSize: 11.2 }}
-                        onClick={() => {
-                          onSelectGraha(null);
-                          onPinYoga(null);
-                        }}
-                      >
-                        {locale === 'ru' ? 'Сбросить' : 'Clear'}
-                      </button>
-                    )}
+                    {clearHighlight}
                   </div>
                   {effectivePrimaryTab === 'table' && renderGrahasTableContent()}
                   {effectivePrimaryTab === 'yogas' && renderYogasContent()}
@@ -818,21 +809,7 @@ export function AnalyticsWorkspace({
                 <section className="panel tabs-panel">
                   <div className="panel-title">
                     <span>{t.tableTab}</span>
-                    {selectedGraha && (
-                      <button
-                        type="button"
-                        className="btn"
-                        style={{
-                          padding: '2px 7px',
-                          fontSize: 11.2,
-                          textTransform: 'none',
-                          letterSpacing: 0,
-                        }}
-                        onClick={() => onSelectGraha(null)}
-                      >
-                        {locale === 'ru' ? 'Сбросить' : 'Clear'}
-                      </button>
-                    )}
+                    {clearHighlight}
                   </div>
                   {renderGrahasTableContent()}
                 </section>
@@ -863,21 +840,7 @@ export function AnalyticsWorkspace({
                 <section className="panel tabs-panel">
                   <div className="panel-title">
                     <span>{t.tableTab}</span>
-                    {selectedGraha && (
-                      <button
-                        type="button"
-                        className="btn"
-                        style={{
-                          padding: '2px 7px',
-                          fontSize: 11.2,
-                          textTransform: 'none',
-                          letterSpacing: 0,
-                        }}
-                        onClick={() => onSelectGraha(null)}
-                      >
-                        {locale === 'ru' ? 'Сбросить' : 'Clear'}
-                      </button>
-                    )}
+                    {clearHighlight}
                   </div>
                   {renderGrahasTableContent()}
                 </section>

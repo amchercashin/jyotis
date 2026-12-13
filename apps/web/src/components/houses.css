@@ -1,0 +1,124 @@
+.house-panel .pos-line {
+  flex-wrap: nowrap;
+  margin-bottom: 5px;
+}
+.house-panel .pos-select {
+  flex: 1;
+  min-width: 0;
+}
+.house-panel button:is(.house-source, .house-ruler, .house-varga),
+.house-table button[aria-pressed] {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.house-panel button.house-source {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 11.5px;
+  min-height: 28px;
+}
+.house-focus {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.house-panel .house-focus button {
+  flex: 1 1 auto;
+  padding: 6px 4px;
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.house-focus b {
+  color: var(--accent);
+}
+.house-panel .house-focus button:hover,
+.house-panel .house-focus button:focus-visible {
+  background: var(--accent-soft);
+}
+.house-table.data-table :is(th, td) {
+  padding: 3px;
+  line-height: 1.28;
+  white-space: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  position: static;
+}
+.house-table.data-table td {
+  font-size: 12px;
+}
+.house-table.data-table :is(th, td):first-child {
+  text-align: center;
+  width: 8%;
+  min-width: 3.5em;
+}
+.house-table button[aria-pressed] {
+  width: 100%;
+  min-height: 23px;
+  font-weight: 600;
+}
+.house-table tr:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.house-code {
+  display: none;
+}
+.house-planet {
+  display: inline-block;
+  margin-right: 5px;
+}
+@container positions (max-width: 469.99px) {
+  .house-dot,
+  .house-name {
+    display: none;
+  }
+  .house-code {
+    display: inline;
+    text-decoration: none;
+  }
+  .house-table.data-table :is(th, td) {
+    padding: 4px 2px;
+    font-size: 11.5px;
+  }
+  .house-table.data-table th {
+    font-size: 10.5px;
+  }
+  .house-focus {
+    font-size: 11.5px;
+  }
+  .house-focus b {
+    display: block;
+  }
+  .house-panel .house-focus button {
+    flex: 1 1 0;
+    min-height: 41px;
+    padding: 4px 1px;
+  }
+}
+@container positions (max-width: 319px) {
+  .house-table.data-table :is(th, td) {
+    font-size: 10.5px;
+  }
+  .house-panel .pos-select,
+  .house-panel button.house-source {
+    font-size: 11px;
+  }
+  .house-table.data-table th {
+    font-size: 10px;
+    vertical-align: bottom;
+  }
+}
+
+.house-panel .pos-line {
+  scroll-margin-top: 62px;
+}
+.house-table.data-table td:nth-child(3) {
+  white-space: nowrap;
+}

@@ -5,7 +5,7 @@ import type {
   RashiIndex,
   VargaId,
 } from '@jyotish/core';
-import type { DetectedYoga } from '@jyotish/rules';
+import { getFullAspectOffsets, type DetectedYoga } from '@jyotish/rules';
 import { ALL_GRAHAS, SHODASHAVARGAS, getVargaSignDignity } from '@jyotish/core';
 import {
   UI_TEXT,
@@ -125,37 +125,9 @@ export function getAspectOffsets(
   body: CelestialBody,
   ketuAspects: boolean,
 ): readonly { offset: number; label: string }[] {
-  switch (body) {
-    case 'Mars':
-      return [
-        { offset: 3, label: '4' },
-        { offset: 6, label: '7' },
-        { offset: 7, label: '8' },
-      ];
-    case 'Jupiter':
-    case 'Rahu':
-      return [
-        { offset: 4, label: '5' },
-        { offset: 6, label: '7' },
-        { offset: 8, label: '9' },
-      ];
-    case 'Ketu':
-      return ketuAspects
-        ? [
-            { offset: 4, label: '5' },
-            { offset: 6, label: '7' },
-            { offset: 8, label: '9' },
-          ]
-        : [];
-    case 'Saturn':
-      return [
-        { offset: 2, label: '3' },
-        { offset: 6, label: '7' },
-        { offset: 9, label: '10' },
-      ];
-    default:
-      return [{ offset: 6, label: '7' }];
-  }
+  return getFullAspectOffsets(body, ketuAspects).map((offset) => ({
+    offset, label: String(offset + 1),
+  }));
 }
 
 interface NorthHouseGeom {

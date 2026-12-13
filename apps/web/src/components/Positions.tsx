@@ -27,6 +27,7 @@ import {
   type RetrogradeStyle,
 } from '../i18n/terms.ts';
 import { TABLE_VIEWS, type TableView } from '../services/uiPrefs.ts';
+import { HousePanel, HOUSE_TOPICS, type HouseLookup } from './HousePanel.tsx';
 import { NakshatraPanel } from './NakshatraPanel.tsx';
 import { Term } from './Term.tsx';
 import { ChunkErrorBoundary } from './ChunkErrorBoundary.tsx';
@@ -40,7 +41,8 @@ export interface PositionsControls {
   onView: (view: TableView) => void;
   hint: boolean;
   dismiss: () => void;
-  onVarga: (id: VargaId) => void;
+  onVarga: (id: VargaId, body: CelestialBody) => void;
+  houseLookup: HouseLookup;
   corridorMinutes: number;
   changeCorridor: (minutes: number) => void;
   followPlanet: (body: CelestialBody) => void;
@@ -79,7 +81,8 @@ const names: Record<Locale, Record<CharaKaraka, string>> = {
 const labels = {
   ru: {
     positions: 'Положения',
-    details: 'Подробно',
+    details: 'Связи',
+    houses: 'Дома',
     vargas: 'Варги',
     chakra: 'Накшатры',
     centers: 'Чакры',
@@ -88,43 +91,14 @@ const labels = {
   },
   en: {
     positions: 'Positions',
-    details: 'Details',
+    details: 'Links',
+    houses: 'Houses',
     vargas: 'Vargas',
     chakra: 'Nakshatras',
     centers: 'Chakras',
     ashtakavarga: 'Ashtakavarga',
-    plain: 'Plain language',
+    plain: 'Basics',
   },
-};
-const themes = {
-  ru: [
-    'личность',
-    'ресурсы и речь',
-    'усилия и общение',
-    'дом и семья',
-    'дети и творчество',
-    'служение и споры',
-    'партнёрство',
-    'перемены',
-    'наставники',
-    'профессия',
-    'доходы и связи',
-    'расходы и уединение',
-  ],
-  en: [
-    'self',
-    'resources and speech',
-    'effort and communication',
-    'home and family',
-    'children and creativity',
-    'service and conflict',
-    'partnership',
-    'change',
-    'mentors',
-    'profession',
-    'gains and networks',
-    'expenses and solitude',
-  ],
 };
 export function Positions({
   view,
@@ -133,6 +107,7 @@ export function Positions({
   hint,
   dismiss,
   onVarga,
+  houseLookup,
   corridorMinutes,
   changeCorridor,
   followPlanet,
@@ -220,8 +195,8 @@ export function Positions({
             </p>
             <p>
               {ru
-                ? 'В «Подробно» связь показывает отношение грахи к управителю её знака (диспозитору). Для узлов и собственного знака оно не вычисляется. Скорость в градусах за сутки доступна и в разборе грахи.'
-                : 'In Details, relation is the graha’s attitude to its sign lord (dispositor). It is omitted for nodes and a planet in its own sign. Daily speed is also shown in the planet panel.'}
+                ? 'В таблице «Связи» столбец «Связь» показывает отношение грахи к управителю её знака (диспозитору). Для узлов и собственного знака оно не вычисляется. Скорость в градусах за сутки доступна и в разборе грахи.'
+                : 'In Links, relation is the graha’s attitude to its sign lord (dispositor). It is omitted for nodes and a planet in its own sign. Daily speed is also shown in the planet panel.'}
             </p>
             <strong>
               {ru ? 'Чара-караки' : 'Chara karakas'} · {scheme}
@@ -518,7 +493,7 @@ export function Positions({
           {selected && (
             <div className="pos-summary">
               <strong>{name(current)}</strong> · {ru ? 'дом' : 'house'} {g.wholeSignHouse} (
-              {themes[locale][g.wholeSignHouse - 1]})
+              {HOUSE_TOPICS[g.wholeSignHouse - 1]![locale]})
               {houses(current).length > 0 && (
                 <>
                   {' '}
@@ -589,7 +564,11 @@ export function Positions({
                   const domain = ru ? v.domainRu : v.domainEn;
                   const label = `D-${v.division} · ${v[locale]}`;
                   return (
-                    <tr key={v.id} onClick={() => onVarga(v.id)} title={`${label} · ${domain}`}>
+                    <tr
+                      key={v.id}
+                      onClick={() => onVarga(v.id, current)}
+                      title={`${label} · ${domain}`}
+                    >
                       <td>
                         <button type="button" aria-label={(ru ? 'Открыть ' : 'Open ') + label}>
                           <b>D-{v.division}</b>
@@ -610,6 +589,20 @@ export function Positions({
             </table>
           </div>
         </>
+      )}
+      {view === 'houses' && (
+        <HousePanel
+          chart={chart}
+          locale={locale}
+          terminology={terminology}
+          hint={hint}
+          dismiss={dismiss}
+          lookup={houseLookup}
+          selected={selected}
+          inspect={select}
+          follow={followPlanet}
+          onVarga={onVarga}
+        />
       )}
       {view === 'ashtakavarga' && (
         <ChunkErrorBoundary
@@ -731,8 +724,8 @@ export function Positions({
             {ru
               ? 'Его положение связывает первый дом с темой'
               : 'Its position links the first house to'}{' '}
-            «{themes[locale][chart.grahas[lagnesh].wholeSignHouse - 1]}» ({ru ? 'дом' : 'house'}{' '}
-            {chart.grahas[lagnesh].wholeSignHouse}).
+            «{HOUSE_TOPICS[chart.grahas[lagnesh].wholeSignHouse - 1]![locale]}» (
+            {ru ? 'дом' : 'house'} {chart.grahas[lagnesh].wholeSignHouse}).
           </p>
           <h3>
             {name('Moon')} · {sign(chart.grahas.Moon.signIndex)}
@@ -751,9 +744,19 @@ export function Positions({
           </p>
           <p>
             {ru
-              ? 'Темы домов — традиционная интерпретация, а не предсказание событий.'
-              : 'House themes are traditional interpretations, not predictions.'}
+              ? 'Темы домов отражают традиционный способ чтения карты.'
+              : 'House themes reflect a traditional way of reading the chart.'}
           </p>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              houseLookup.onChange(chart.grahas[lagnesh].wholeSignHouse);
+              onView('houses');
+            }}
+          >
+            {ru ? 'Посмотреть темы всех 12 домов' : 'Explore all 12 house themes'}
+          </button>
         </div>
       )}
     </div>

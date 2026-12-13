@@ -143,13 +143,14 @@
     font-size: 10px;
   }
 }
-@container positions (min-width: 470px) and (max-width: 619px) {
+@container positions (min-width: 470px) and (max-width: 639px) {
   .pos-nav {
     gap: 1px;
+    justify-content: space-between;
   }
   .pos-nav > button[aria-pressed] {
-    font-size: 11.5px;
-    padding-inline: 3px;
+    font-size: clamp(11px, 2.28cqw, 12px);
+    padding-inline: clamp(1px, calc(3cqw - 13px), 6px);
   }
 }
 @container positions (max-width: 590px) {
@@ -163,9 +164,6 @@
   }
   .pos-table .pos-short {
     display: inline;
-  }
-  .pos-nav > button[aria-pressed] {
-    padding-inline: 4px;
   }
 }
 .pos-table .pos-asc {
@@ -266,11 +264,11 @@
 @container positions (max-width: 469.99px) {
   .pos-nav {
     display: grid;
-    grid-template-columns: 1fr 1.26fr 1fr 1fr;
+    grid-template-columns: 1.22fr .78fr 1.37fr 1fr;
     gap: 1px;
   }
   .pos-nav:has(.info-popover-anchor) {
-    grid-template-columns: 1fr 1fr 1fr 1fr 22px;
+    grid-template-columns: 1.22fr .78fr 1.37fr 1fr 22px;
   }
   .pos-nav .info-popover-anchor {
     grid-column: 5;
@@ -449,4 +447,22 @@
 }
 .data-table.pos-table tr.selected td:first-child {
   background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+.tabs-panel .clear-highlight {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 55%;
+  padding: 2px 7px;
+  font-size: 11.2px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.clear-highlight span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clear-highlight span:last-child {
+  font-size: 15px;
+  line-height: 1;
 }

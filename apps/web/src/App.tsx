@@ -211,9 +211,11 @@ export function App() {
   // Form / birth data editor state
   const [dateValid, setDateValid] = useState(true);
   const [timeValid, setTimeValid] = useState(true);
+  const [inspectedHouse, setInspectedHouse] = useState<number | null>(null);
   const [periodTime, setPeriodTime] = useState<string | null>(null);
   const clearSelection = useCallback(() => {
     setPeriodTime(null);
+    setInspectedHouse(null);
     setSelectedGraha(null);
     setPinnedYoga(null);
     setHoveredYoga(null);
@@ -1183,6 +1185,7 @@ export function App() {
   }, [tzResolution, editor.utcOffsetMinutes]);
 
   const tableHintKey = prefs.tableView === 'vargas' ? 'vargas'
+    : prefs.tableView === 'houses' ? 'houses'
     : prefs.tableView === 'chakra' ? 'nakshatras'
     : prefs.tableView === 'ashtakavarga' ? 'ashtakavarga' : 'positions';
   const sensitivityBadge = useMemo(() => {
@@ -1662,23 +1665,25 @@ export function App() {
               }}
               positions={{
                 view: prefs.tableView,
+                houseLookup: { value: inspectedHouse, onChange: setInspectedHouse },
                 onView: prefs.setTableView,
                 hint: !prefs.dismissedHints[tableHintKey],
                 dismiss: () => prefs.dismissTableHint(tableHintKey),
                 corridorMinutes: timeCorridorMin,
                 changeCorridor: setTimeCorridorMin,
                 followPlanet: (body) => {
-                  if (!isMobileViewport) {
-                    setInspectorFirst(false);
-                    setSelectedGraha(body);
-                  }
+                  setInspectorFirst(false);
+                  setInlineOnPhone(isMobileViewport);
+                  setGraha(body);
                 },
-                onVarga: (id) => {
+                onVarga: (id, body) => {
+                  setInspectorFirst(false);
+                  setGraha(body);
                   const existing = prefs.chartSlots.indexOf(id);
                   if (existing < 0) prefs.setChartSlot(3, id);
                   if (isMobileViewport) {
                     setMobileSlotIdx((existing < 0 ? 3 : existing) as 0 | 1 | 2 | 3);
-                    switchMobileSection('charts');
+                    returnToMobileChart();
                   } else {
                     showToast(existing < 0
                       ? (locale === 'ru' ? 'Карта открыта в четвёртом окне' : 'Opened in slot 4')
@@ -1946,7 +1951,7 @@ export function App() {
             onClick={() => switchMobileSection('table', 'table')}
           >
             <Table2 size={18} />
-            <span>{locale === 'ru' ? 'Грахи' : 'Grahas'}</span>
+            <span>{t.tableTab}</span>
           </button>
           <button
             type="button"
