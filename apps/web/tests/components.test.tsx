@@ -29,6 +29,7 @@ import { DateInput, TimeInput } from '../src/components/DateTimeInputs.tsx';
 import { GrahaInspector } from '../src/components/GrahaInspector.tsx';
 import { InfoPopover } from '../src/components/InfoPopover.tsx';
 import { JyotishpediaWorkspace } from '../src/components/JyotishpediaWorkspace.tsx';
+import { NakshatraPanel } from '../src/components/NakshatraPanel.tsx';
 import { Positions } from '../src/components/Positions.tsx';
 import { TermContextProvider } from '../src/components/TermContext.tsx';
 import { VedicChartSvg } from '../src/components/VedicChartSvg.tsx';
@@ -407,6 +408,50 @@ describe('React UI component interactions (happy-dom)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Как читать таблицу' }));
     expect(screen.getByText(/мулатр\. — /)).toBeTruthy();
     expect(screen.getByText(/Питри · отец/)).toBeTruthy();
+  });
+
+  it('keeps the sector, four pada ranges and navamsha in sync when browsing nakshatras', () => {
+    const chart = makeTestChart();
+    const follow = vi.fn();
+    const inspect = vi.fn();
+    const panel = (current: CelestialBody) => (
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <NakshatraPanel chart={chart} current={current} locale="ru" terminology="localized"
+          follow={follow} inspect={inspect} />
+      </TermContextProvider>
+    );
+    const { rerender } = render(panel('Moon'));
+    const selector = screen.getByLabelText('Найти на круге') as HTMLSelectElement;
+    expect(selector.value).toBe('Moon');
+    expect(screen.getByRole('table', { name: 'Пады · Ардра' })).toBeTruthy();
+    const third = screen.getByRole('button', { name: '3. Криттика' });
+    fireEvent.click(third);
+    expect(selector.value).toBe('');
+    expect(screen.queryByText('Ардра')).toBeNull();
+    const rows = (screen.getByRole('table', { name: 'Пады · Криттика' }) as HTMLTableElement).rows;
+    expect(rows).toHaveLength(5);
+    expect(rows[1]?.cells[1]?.textContent).toBe('Овен 26°40′–30°00′');
+    expect(rows[1]?.cells[2]?.textContent).toBe('Стрелец');
+    expect(rows[2]?.cells[1]?.textContent).toBe('Телец 00°00′–03°20′');
+    expect(rows[2]?.cells[2]?.textContent).toBe('Козерог');
+    fireEvent.keyDown(third, { key: 'End' });
+    const last = screen.getByRole('button', { name: '27. Ревати' });
+    expect(document.activeElement).toBe(last);
+    fireEvent.keyDown(last, { key: 'ArrowRight' });
+    expect(screen.getByRole('table', { name: 'Пады · Ашвини' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /1\. Ашвини · Лагна/ }).tabIndex).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Вернуться · Луна' }));
+    expect(selector.value).toBe('Moon');
+    fireEvent.change(selector, { target: { value: 'Lagna' } });
+    expect(screen.getByRole('table').querySelector('tr[aria-current]')?.textContent).toContain('Лагна');
+    expect(follow).not.toHaveBeenCalled();
+    fireEvent.change(selector, { target: { value: 'Mars' } });
+    expect(follow).toHaveBeenCalledWith('Mars');
+    fireEvent.click(third);
+    rerender(panel('Mars'));
+    expect(selector.value).toBe('Mars');
+    fireEvent.click(screen.getByRole('button', { name: 'Кету' }));
+    expect(inspect).toHaveBeenCalledWith('Ketu');
   });
 
   it('compares 16 vargas without changing birth time and opens a row by chart ID', () => {

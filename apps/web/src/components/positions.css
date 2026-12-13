@@ -29,10 +29,6 @@
   color: var(--accent);
   font-weight: 650;
 }
-.pos-nav > button:hover,
-.pos-hint button:hover {
-  background: var(--surface-2);
-}
 .pos-hint,
 .pos-summary {
   background: var(--bg);
@@ -64,6 +60,22 @@
   color: var(--ink);
   font: inherit;
   font-weight: 600;
+}
+.centers .data-table td {
+  white-space: normal;
+  padding: 7px 4px;
+}
+.centers .data-table tr {
+  cursor: default;
+}
+.centers .btn {
+  font-size: 12px;
+  padding: 4px 6px;
+  margin: 2px;
+}
+.centers .btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 .pos-table.data-table {
   font-size: 12.5px;
@@ -102,14 +114,15 @@
   text-align: right;
 }
 .pos-table td:first-child,
+.pos-table th:first-child {
+  box-shadow: 1px 0 var(--border);
+  padding-right: 7px;
+}
+.pos-table td:first-child,
 .pos-table.compact td:nth-child(3),
 .pos-table.expanded td:nth-child(9) {
   white-space: nowrap;
   overflow-wrap: normal;
-}
-.pos-table tbody tr:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
 }
 @container positions (min-width: 470px) and (max-width: 680px) {
   .pos-table.data-table {
@@ -132,7 +145,12 @@
 }
 @container positions (max-width: 590px) {
   .pos-table .pos-full {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
   }
   .pos-table .pos-short {
     display: inline;
@@ -145,14 +163,6 @@
   cursor: default;
   color: var(--accent);
   font-weight: 600;
-}
-.pos-table td:first-child,
-.pos-table th:first-child {
-  box-shadow: 1px 0 var(--border);
-  padding-right: 7px;
-}
-.pos-table tr.selected td:first-child {
-  background: color-mix(in srgb, var(--accent) 10%, var(--surface)) !important;
 }
 .varga-controls {
   justify-content: space-between;
@@ -228,11 +238,6 @@
     font-size: 11px;
   }
 }
-.star-wheel p,
-.star-center small {
-  color: var(--muted);
-  font-size: 11.8px;
-}
 .plain-reading h3 {
   color: var(--accent);
 }
@@ -246,58 +251,6 @@
 }
 .plain-reading p {
   margin: 4px 0;
-}
-.star-wheel {
-  max-width: 410px;
-  margin: auto;
-  text-align: center;
-}
-.star-ring {
-  aspect-ratio: 1;
-  position: relative;
-  container-type: inline-size;
-}
-.star-ring::before {
-  content: "";
-  position: absolute;
-  inset: 6%;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-}
-.star-ring button {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: 9.6%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font: inherit;
-  color: var(--ink);
-  cursor: pointer;
-  padding: 0;
-}
-.star-ring button.occupied {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.star-ring button[aria-pressed="true"],
-.star-ring button:hover {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-.star-center {
-  position: absolute;
-  inset: 21% 16%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  font-size: clamp(11px, 3.8cqi, 14px);
-  overflow: auto;
-}
-.star-center strong {
-  font-size: 1.25em;
 }
 /* A compact screen keeps the same cells, arranged as pairs with their
    headers in the same positions. No separate phone-only data model. */
@@ -477,19 +430,14 @@
 .overview-triad button:hover strong {
   text-decoration-color: currentColor;
 }
-.centers .data-table td {
-  white-space: normal;
-  padding: 7px 4px;
+.pos-nav > button:hover,
+.pos-hint button:hover {
+  background: var(--surface-2);
 }
-.centers .data-table tr {
-  cursor: default;
+.pos-table tbody tr:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
-.centers .btn {
-  font-size: 12px;
-  padding: 4px 6px;
-  margin: 2px;
-}
-.centers .btn[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
+.data-table.pos-table tr.selected td:first-child {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
 }

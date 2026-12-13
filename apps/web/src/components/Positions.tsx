@@ -4,7 +4,6 @@ import {
   CHARA_KARAKAS,
   CHARA_KARAKAS_8,
   type CharaKaraka,
-  NAKSHATRAS,
   RASHIS,
   SHODASHAVARGAS,
   charaKarakas,
@@ -28,6 +27,7 @@ import {
   type RetrogradeStyle,
 } from '../i18n/terms.ts';
 import { TABLE_VIEWS, type TableView } from '../services/uiPrefs.ts';
+import { NakshatraPanel } from './NakshatraPanel.tsx';
 import { Term } from './Term.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
 import './positions.css';
@@ -139,7 +139,6 @@ export function Positions({
   const ru = locale === 'ru';
   const [focus, setFocus] = useState<CelestialBody>('Moon');
   const current = selected ?? focus;
-  const [star, setStar] = useState<number | null>(null);
   const name = (body: CelestialBody) => formatGrahaName(body, locale, terminology);
   const sign = (i: RashiIndex) => formatRashiName(i, locale, terminology);
   const lord = (i: RashiIndex) => RASHIS[i]!.lord;
@@ -152,12 +151,8 @@ export function Positions({
     body === 'Rahu' || body === 'Ketu' ? [] : chart.functionalNature.ruledHouses[body];
   const detailed = view === 'details';
   const g = chart.grahas[current];
-  const starIndex = star ?? g.nakshatra.index;
-  const nak = NAKSHATRAS[starIndex]!;
-  const occupants = ALL_GRAHAS.filter((b) => chart.grahas[b].nakshatra.index === starIndex);
   const toggle = (b: CelestialBody) => {
     setFocus(b);
-    setStar(null);
     select(selected === b ? null : b);
   };
   const chooser = (
@@ -168,7 +163,6 @@ export function Positions({
       onChange={(e) => {
         const b = e.target.value as CelestialBody;
         setFocus(b);
-        setStar(null);
         followPlanet(b);
       }}
     >
@@ -180,8 +174,8 @@ export function Positions({
     </select>
   );
   const nakshatraGuide = ru
-    ? 'От Ашвини по часовой стрелке. Заливка отмечает занятые накшатры, контур — выбранную. В скобках указана пада.'
-    : 'Clockwise from Ashwini. A fill marks occupied nakshatras, the outline marks your selection. Numbers in parentheses are padas.';
+    ? 'Нажмите номер или используйте стрелки. В закрашенных секторах есть грахи или лагна, контур отмечает выбранную накшатру.'
+    : 'Select a number or use arrow keys. Filled sectors contain a graha or the ascendant. The outline marks your selection.';
   const vargaGuide = ru
     ? 'Строка открывает карту. В последнем столбце ближайшая смена лагны раньше (−) или позже (+). Прочерк означает, что в выбранном интервале смены нет.'
     : 'Select a row to open a chart. The last column shows the closest ascendant change earlier (−) or later (+). A dash means no change within the interval.';
@@ -190,15 +184,7 @@ export function Positions({
     <div className="positions">
       <div className="pos-nav" role="group" aria-label={ru ? 'Вид таблицы' : 'Table view'}>
         {TABLE_VIEWS.map((v) => (
-          <button
-            type="button"
-            key={v}
-            aria-pressed={view === v}
-            onClick={() => {
-              onView(v);
-              setStar(null);
-            }}
-          >
+          <button type="button" key={v} aria-pressed={view === v} onClick={() => onView(v)}>
             {labels[locale][v]}
           </button>
         ))}
@@ -282,8 +268,8 @@ export function Positions({
             <p>{nakshatraGuide}</p>
             <p>
               {ru
-                ? 'Границы указаны от 0° Овна. Выберите номер для просмотра участка или планету, чтобы перейти к её накшатре.'
-                : 'Angles start at 0° Aries. Select a number to inspect that sector or a planet to locate its nakshatra.'}
+                ? 'В центре даны долготы от 0° Овна. В таблице каждая четверть (пада) занимает 3°20′ в знаке D-1 и соответствует одному знаку D-9. Правая граница относится к следующей паде. Выбор планеты в строке открывает её разбор.'
+                : 'The centre counts from 0° Aries. Each quarter (pada) spans 3°20′ within a D-1 sign and maps to one D-9 sign. The right endpoint belongs to the next quarter. Select a planet in the table to inspect it.'}
             </p>
           </InfoPopover>
         )}
@@ -478,13 +464,11 @@ export function Positions({
                           <td>{sign(chart.vargas.D9.grahas[body].signIndex)}</td>
                           <td>
                             {status && (
-                              <span
-                                className={'badge ' + status.tone}
-                                title={dignity}
-                                aria-label={dignity}
-                              >
+                              <span className={`badge ${status.tone}`} title={dignity}>
                                 <span className="pos-full">{dignity}</span>
-                                <span className="pos-short">{status.text}</span>
+                                <span className="pos-short" aria-hidden="true">
+                                  {status.text}
+                                </span>
                               </span>
                             )}
                             {item.isVargottama && (
@@ -596,9 +580,9 @@ export function Positions({
                       ? formatSignedNearest(w, locale)
                       : null;
                   const domain = ru ? v.domainRu : v.domainEn;
-                  const label = 'D-' + v.division + ' · ' + v[locale];
+                  const label = `D-${v.division} · ${v[locale]}`;
                   return (
-                    <tr key={v.id} onClick={() => onVarga(v.id)} title={label + ' · ' + domain}>
+                    <tr key={v.id} onClick={() => onVarga(v.id)} title={`${label} · ${domain}`}>
                       <td>
                         <button type="button" aria-label={(ru ? 'Открыть ' : 'Open ') + label}>
                           <b>D-{v.division}</b>
@@ -686,63 +670,18 @@ export function Positions({
         </div>
       )}
       {view === 'chakra' && (
-        <>
-          <div className="pos-line">
-            {chooser}
-            <span>
-              {g.nakshatra[locale]} · <Term id="concept.pada">{ru ? 'пада' : 'pada'}</Term> {g.pada}{' '}
-              · D-9 {sign(chart.vargas.D9.grahas[current].signIndex)}
-            </span>
-          </div>
-          <div className="star-wheel">
-            <div className="star-ring">
-              {NAKSHATRAS.map((n) => {
-                const angle = (n.index * 2 * Math.PI) / 27;
-                const count = ALL_GRAHAS.filter(
-                  (b) => chart.grahas[b].nakshatra.index === n.index,
-                ).length;
-                return (
-                  <button
-                    key={n.index}
-                    type="button"
-                    style={{
-                      left: 50 + 44 * Math.sin(angle) + '%',
-                      top: 50 - 44 * Math.cos(angle) + '%',
-                    }}
-                    title={n[locale]}
-                    aria-label={n[locale]}
-                    aria-pressed={starIndex === n.index}
-                    className={count ? 'occupied' : ''}
-                    onClick={() => setStar(n.index)}
-                  >
-                    {n.number}
-                  </button>
-                );
-              })}
-              <div className="star-center">
-                <small>
-                  {ru ? 'Накшатра-чакра' : 'Nakshatra chakra'} · {nak.number}/27
-                </small>
-                <strong>
-                  <Term key={nak.index} id={`nakshatra.${nak.index}`}>
-                    {nak[locale]}
-                  </Term>
-                </strong>
-                <span>
-                  {formatDms((nak.index * 40) / 3)} – {formatDms((nak.number * 40) / 3)}
-                </span>
-                <span>
-                  <Term id="concept.nakshatra_lord">{ru ? 'Управитель' : 'Lord'}</Term> ·{' '}
-                  {name(nak.lord)}
-                </span>
-                <span>
-                  {occupants.map((b) => name(b) + ' (' + chart.grahas[b].pada + ')').join(' · ') ||
-                    (ru ? 'Нет грах' : 'No grahas')}
-                </span>
-              </div>
-            </div>
-          </div>
-        </>
+        <NakshatraPanel
+          key={`${chart.jdUt}/${chart.lagna.longitude}`}
+          chart={chart}
+          current={current}
+          locale={locale}
+          terminology={terminology}
+          follow={(body) => {
+            setFocus(body);
+            followPlanet(body);
+          }}
+          inspect={toggle}
+        />
       )}
       {view === 'plain' && (
         <div className="plain-reading">
