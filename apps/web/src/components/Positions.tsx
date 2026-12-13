@@ -18,6 +18,7 @@ import {
 } from '@jyotish/core';
 import {
   formatDignity,
+  formatDignityShortTag,
   formatGrahaName,
   formatRashiName,
   formatRetroTableBadge,
@@ -187,7 +188,7 @@ export function Positions({
   const legend = ru ? 'Как читать таблицу' : 'Reading the table';
   return (
     <div className="positions">
-      <div className="pos-nav">
+      <div className="pos-nav" role="group" aria-label={ru ? 'Вид таблицы' : 'Table view'}>
         {TABLE_VIEWS.map((v) => (
           <button
             type="button"
@@ -213,6 +214,21 @@ export function Positions({
                 ? 'Зелёный — сильное положение, красный — ослабление или особое условие. ▫ — один знак в D-1 и D-9, ^ — сожжение, S — стоянка, * — смена дома в Чалите, Ганд. — ганданта.'
                 : 'Green marks strength, red marks debility or a special condition. ▫ same sign in D-1 and D-9, ^ combustion, S stationary, * shifted house in Chalit, Gand. gandanta.'}{' '}
               {formatRetroTableBadge(retroStyle)} — {ru ? 'ретроградность' : 'retrograde'}.
+            </p>
+            <p>
+              {(['exalted', 'moolatrikona', 'own', 'debilitated'] as const)
+                .map((value) =>
+                  [
+                    formatDignityShortTag(value, locale, terminology)?.text,
+                    formatDignity(value, locale, 'localized').replace(/ [↑↓]$/, ''),
+                  ].join(' — '),
+                )
+                .join(' · ')}
+            </p>
+            <p>
+              {ru
+                ? 'В «Подробно» связь показывает отношение грахи к управителю её знака (диспозитору). Для узлов и собственного знака оно не вычисляется. Скорость в градусах за сутки доступна и в разборе грахи.'
+                : 'In Details, relation is the graha’s attitude to its sign lord (dispositor). It is omitted for nodes and a planet in its own sign. Daily speed is also shown in the planet panel.'}
             </p>
             <strong>
               {ru ? 'Чара-караки' : 'Chara karakas'} · {scheme}
@@ -297,15 +313,15 @@ export function Positions({
       )}
       {(view === 'positions' || detailed) && (
         <>
-          {detailed && (
-            <div className="pos-scroll">
-              {ru
-                ? 'Прокрутите вправо к координатам и статусам →'
-                : 'Scroll right for coordinates and status →'}
-            </div>
-          )}
           <div className="table-wrap tabular" key={view}>
             <table
+              aria-label={
+                detailed
+                  ? ru
+                    ? 'Связи и управление'
+                    : 'Relationships and rulers'
+                  : labels[locale].positions
+              }
               className={
                 detailed ? 'data-table pos-table expanded' : 'data-table pos-table compact'
               }
@@ -331,14 +347,10 @@ export function Positions({
                         <Term id="concept.dispositor">{ru ? 'Диспозитор' : 'Dispositor'}</Term>
                       </th>
                       <th>
-                        <Term id="concept.panchadha_maitri">
-                          {ru ? 'К диспозитору' : 'To lord'}
-                        </Term>
+                        <Term id="concept.panchadha_maitri">{ru ? 'Связь' : 'Relation'}</Term>
                       </th>
                       <th>
-                        <Term id="concept.house_lordship">
-                          {ru ? 'Упр. домами' : 'Rules houses'}
-                        </Term>
+                        <Term id="concept.house_lordship">{ru ? 'Владеет' : 'Rules'}</Term>
                       </th>
                       <th>
                         <Term id="concept.bhava_chalit">{ru ? 'Чалит' : 'Chalit'}</Term>
@@ -347,27 +359,31 @@ export function Positions({
                         <Term id="chart.D10">D-10</Term>
                       </th>
                       <th>
-                        <Term id="concept.graha_speed">{ru ? '°/сутки' : '°/day'}</Term>
+                        <Term id="concept.graha_speed">{ru ? '°/сут' : '°/day'}</Term>
                       </th>
                     </>
                   )}
-                  <th>
-                    <Term id="chart.D1">{ru ? 'Знак' : 'Sign'}</Term>
-                  </th>
-                  <th>{ru ? 'Градусы' : 'Degree'}</th>
-                  <th>
-                    <Term id="concept.bhava">{ru ? 'Дом' : 'House'}</Term>
-                  </th>
-                  <th>
-                    <Term id="concept.nakshatra">{ru ? 'Накшатра' : 'Nakshatra'}</Term> ·{' '}
-                    <Term id="concept.pada">{ru ? 'пада' : 'pada'}</Term>
-                  </th>
-                  <th>
-                    <Term id="chart.D9">D-9</Term>
-                  </th>
-                  <th>
-                    <Term id="concept.dignity">{ru ? 'Статус' : 'Status'}</Term>
-                  </th>
+                  {!detailed && (
+                    <>
+                      <th>
+                        <Term id="chart.D1">{ru ? 'Знак' : 'Sign'}</Term>
+                      </th>
+                      <th>{ru ? 'Градусы' : 'Degree'}</th>
+                      <th>
+                        <Term id="concept.bhava">{ru ? 'Дом' : 'House'}</Term>
+                      </th>
+                      <th>
+                        <Term id="concept.nakshatra">{ru ? 'Накшатра' : 'Nakshatra'}</Term> ·{' '}
+                        <Term id="concept.pada">{ru ? 'пада' : 'pada'}</Term>
+                      </th>
+                      <th>
+                        <Term id="chart.D9">D-9</Term>
+                      </th>
+                      <th>
+                        <Term id="concept.dignity">{ru ? 'Статус' : 'Status'}</Term>
+                      </th>
+                    </>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -387,17 +403,21 @@ export function Positions({
                       <td>—</td>
                     </>
                   )}
-                  <td>{sign(chart.lagna.signIndex)}</td>
-                  <td>{formatDms(chart.lagna.degreeInSign)}</td>
-                  <td>1</td>
-                  <td>
-                    {chart.lagna.nakshatra[locale]} ({chart.lagna.pada})
-                  </td>
-                  <td>{sign(chart.vargas.D9.lagnaSign)}</td>
-                  <td>
-                    {chart.lagna.isVargottama ? '▫ ' : ''}
-                    {chart.lagna.isGandanta ? (ru ? 'Ганд.' : 'Gand.') : ''}
-                  </td>
+                  {!detailed && (
+                    <>
+                      <td>{sign(chart.lagna.signIndex)}</td>
+                      <td>{formatDms(chart.lagna.degreeInSign)}</td>
+                      <td>1</td>
+                      <td>
+                        {chart.lagna.nakshatra[locale]} ({chart.lagna.pada})
+                      </td>
+                      <td>{sign(chart.vargas.D9.lagnaSign)}</td>
+                      <td>
+                        {chart.lagna.isVargottama ? '▫ ' : ''}
+                        {chart.lagna.isGandanta ? (ru ? 'Ганд.' : 'Gand.') : ''}
+                      </td>
+                    </>
+                  )}
                 </tr>
                 {ALL_GRAHAS.map((body) => {
                   const item = chart.grahas[body],
@@ -405,6 +425,8 @@ export function Positions({
                     role = roles[body],
                     ch = chart.chalit.grahaChalitHouse[body];
                   const node = body === 'Rahu' || body === 'Ketu';
+                  const status = formatDignityShortTag(item.dignity, locale, terminology);
+                  const dignity = formatDignity(item.dignity, locale, terminology);
                   return (
                     <tr
                       key={body}
@@ -445,33 +467,57 @@ export function Positions({
                           <td>{item.speedLon.toFixed(4)}</td>
                         </>
                       )}
-                      <td>{sign(item.signIndex)}</td>
-                      <td>{formatDms(item.degreeInSign)}</td>
-                      <td>{item.wholeSignHouse}</td>
-                      <td>
-                        {item.nakshatra[locale]} ({item.pada})
-                      </td>
-                      <td>{sign(chart.vargas.D9.grahas[body].signIndex)}</td>
-                      <td>
-                        {item.dignity !== 'neutral' && (
-                          <span
-                            className={
-                              'badge ' + (item.dignity === 'debilitated' ? 'malefic' : 'benefic')
-                            }
-                          >
-                            {formatDignity(item.dignity, locale, terminology)}
-                          </span>
-                        )}
-                        {item.isVargottama && <span className="badge benefic">▫</span>}
-                        {item.isRetrograde && !node && (
-                          <span className="badge">{formatRetroTableBadge(retroStyle)}</span>
-                        )}
-                        {item.isStationary && <span className="badge warn">S</span>}
-                        {item.isCombust && <span className="badge malefic">^</span>}
-                        {item.isGandanta && (
-                          <span className="badge malefic">{ru ? 'Ганд.' : 'Gand.'}</span>
-                        )}
-                      </td>
+                      {!detailed && (
+                        <>
+                          <td>{sign(item.signIndex)}</td>
+                          <td>{formatDms(item.degreeInSign)}</td>
+                          <td>{item.wholeSignHouse}</td>
+                          <td>
+                            {item.nakshatra[locale]} ({item.pada})
+                          </td>
+                          <td>{sign(chart.vargas.D9.grahas[body].signIndex)}</td>
+                          <td>
+                            {status && (
+                              <span
+                                className={'badge ' + status.tone}
+                                title={dignity}
+                                aria-label={dignity}
+                              >
+                                <span className="pos-full">{dignity}</span>
+                                <span className="pos-short">{status.text}</span>
+                              </span>
+                            )}
+                            {item.isVargottama && (
+                              <span
+                                className="badge benefic"
+                                title={ru ? 'Варготтама' : 'Vargottama'}
+                              >
+                                ▫
+                              </span>
+                            )}
+                            {item.isRetrograde && !node && (
+                              <span className="badge" title={ru ? 'Ретроградность' : 'Retrograde'}>
+                                {formatRetroTableBadge(retroStyle)}
+                              </span>
+                            )}
+                            {item.isStationary && (
+                              <span className="badge warn" title={ru ? 'Стоянка' : 'Stationary'}>
+                                S
+                              </span>
+                            )}
+                            {item.isCombust && (
+                              <span className="badge malefic" title={ru ? 'Сожжение' : 'Combust'}>
+                                ^
+                              </span>
+                            )}
+                            {item.isGandanta && (
+                              <span className="badge malefic" title={ru ? 'Ганданта' : 'Gandanta'}>
+                                {ru ? 'Ганд.' : 'Gand.'}
+                              </span>
+                            )}
+                          </td>
+                        </>
+                      )}
                     </tr>
                   );
                 })}
@@ -509,8 +555,10 @@ export function Positions({
           <div className="pos-line varga-controls">
             {chooser}
             <label>
-              {ru ? 'Время рождения' : 'Birth time'}
+              {ru ? 'Допуск' : 'Tolerance'}
               <select
+                aria-label={ru ? 'Время рождения' : 'Birth time'}
+                title={ru ? 'Допуск для времени рождения' : 'Birth time tolerance'}
                 className="pos-select"
                 value={corridorMinutes}
                 onChange={(e) => changeCorridor(Number(e.target.value))}

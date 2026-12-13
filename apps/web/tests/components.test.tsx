@@ -398,12 +398,14 @@ describe('React UI component interactions (happy-dom)', () => {
     const { rerender } = render(table(7));
     expect(screen.getByText('Карака · 7')).toBeTruthy();
     const rahu = () => screen.getByText('Раху', { selector: 'strong' }).closest('tr')!;
+    expect(rahu().cells).toHaveLength(9);
     expect(rahu().cells[1]?.textContent).toBe('—');
     rerender(table(8));
     expect(rahu().cells[1]?.textContent).toBe('AK');
     fireEvent.keyDown(rahu(), { key: 'Enter' });
     expect(select).toHaveBeenCalledWith('Rahu');
     fireEvent.click(screen.getByRole('button', { name: 'Как читать таблицу' }));
+    expect(screen.getByText(/мулатр\. — /)).toBeTruthy();
     expect(screen.getByText(/Питри · отец/)).toBeTruthy();
   });
 

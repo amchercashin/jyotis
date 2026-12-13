@@ -65,11 +65,81 @@
   font: inherit;
   font-weight: 600;
 }
-.pos-table td:nth-child(8),
-.pos-table td:nth-child(9) {
-  max-width: none;
-  white-space: nowrap;
+.pos-table.data-table {
+  font-size: 12.5px;
+}
+.pos-table.data-table th {
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;
+  vertical-align: bottom;
+}
+.pos-table.data-table :is(th, td) {
+  padding: 6px 4px;
+  line-height: 1.32;
+}
+.pos-table.data-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: unset;
   overflow: visible;
+}
+.pos-table.data-table .badge {
+  font-size: 10.6px;
+  padding: 1px 3px;
+  margin-right: 2px;
+}
+.pos-short {
+  display: none;
+}
+.pos-table.expanded :is(th, td):is(:nth-child(2), :nth-child(6), :nth-child(7)),
+.pos-table.compact :is(th, td):nth-child(4) {
+  text-align: center;
+}
+.pos-table.expanded :is(th, td):nth-child(9) {
+  text-align: right;
+}
+.pos-table td:first-child,
+.pos-table.compact td:nth-child(3),
+.pos-table.expanded td:nth-child(9) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.pos-table tbody tr:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@container positions (min-width: 470px) and (max-width: 680px) {
+  .pos-table.data-table {
+    font-size: 11.6px;
+  }
+  .pos-table.data-table :is(th, td) {
+    padding: 5px 3px;
+  }
+  .pos-table.data-table th {
+    font-size: 10.5px;
+  }
+  .pos-table.expanded :is(th, td) {
+    overflow-wrap: normal;
+    font-size: 11px;
+    padding-inline: 2px;
+  }
+  .pos-table.expanded th {
+    font-size: 10px;
+  }
+}
+@container positions (max-width: 590px) {
+  .pos-table .pos-full {
+    display: none;
+  }
+  .pos-table .pos-short {
+    display: inline;
+  }
+  .pos-nav > button[aria-pressed] {
+    padding-inline: 4px;
+  }
 }
 .pos-table .pos-asc {
   cursor: default;
@@ -83,10 +153,6 @@
 }
 .pos-table tr.selected td:first-child {
   background: color-mix(in srgb, var(--accent) 10%, var(--surface)) !important;
-}
-.pos-table td:nth-child(4),
-.pos-table th:nth-child(4) {
-  text-align: center;
 }
 .varga-controls {
   justify-content: space-between;
@@ -233,29 +299,136 @@
 .star-center strong {
   font-size: 1.25em;
 }
-@container positions (max-width: 470px) {
+/* A compact screen keeps the same cells, arranged as pairs with their
+   headers in the same positions. No separate phone-only data model. */
+@container positions (max-width: 469.99px) {
+  .pos-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.14fr;
+    gap: 1px;
+  }
+  .pos-nav:has(.info-popover-anchor) {
+    grid-template-columns: 1fr 1fr 1.14fr 24px;
+  }
+  .pos-nav .info-popover-anchor {
+    grid-column: 4;
+    grid-row: 1 / 3;
+    justify-content: center;
+  }
   .pos-nav > button[aria-pressed] {
-    padding: 7px 4px;
+    font-size: 12px;
+    padding: 8px 1px;
+    line-height: 1.25;
+    min-width: 0;
+  }
+  .pos-table,
+  .pos-table thead,
+  .pos-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .pos-table tr {
+    display: grid;
+    border-bottom: 1px solid var(--border);
+    padding: 5px 0;
+    gap: 2px 3px;
+    align-items: baseline;
+  }
+  .pos-table tr:has(th) {
+    border-bottom-color: var(--border-strong);
+  }
+  .pos-table.data-table tr :is(th, td) {
+    position: static;
+    min-width: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    border: none;
+    text-align: left;
+    font-size: 12px;
+  }
+  .pos-table.data-table tr th {
+    font-size: 10.7px;
+  }
+  .pos-table.compact tr {
+    grid-template-columns: 1fr 1fr 37px 1.85fr;
+  }
+  .pos-table.compact tr > :nth-child(3) {
+    grid-area: 2 / 2;
+  }
+  .pos-table.compact tr > :nth-child(4) {
+    grid-area: 1 / 3;
+    text-align: center;
+  }
+  .pos-table.compact tr > :nth-child(5) {
+    grid-area: 1 / 4;
+  }
+  .pos-table.compact tr > :nth-child(6) {
+    grid-area: 2 / 4;
+  }
+  .pos-table.compact tr > :nth-child(7) {
+    grid-area: 2 / 1;
+  }
+  .pos-table.compact tr td:nth-child(6)::before {
+    content: "D-9 · ";
+  }
+  .pos-table.compact tr td:is(:nth-child(3), :nth-child(6)),
+  .pos-table.expanded tr td:is(:nth-child(2), :nth-child(5), :nth-child(6), :nth-child(7)) {
+    color: var(--ink-secondary);
     font-size: 11.5px;
   }
-  .pos-table td {
+  .pos-table.expanded tr > :is(th, td):is(:nth-child(2), :nth-child(6), :nth-child(7)) {
+    text-align: left;
+  }
+  .pos-table.expanded tr {
+    grid-template-columns: 1fr 1.12fr 1.2fr 1fr;
+  }
+  .pos-table.expanded tr > :nth-child(2) {
+    grid-area: 2 / 1;
+  }
+  .pos-table.expanded tr > :nth-child(3) {
+    grid-area: 1 / 2;
+  }
+  .pos-table.expanded tr > :nth-child(4) {
+    grid-area: 1 / 3;
+  }
+  .pos-table.expanded tr > :nth-child(5) {
+    grid-area: 2 / 3;
+  }
+  .pos-table.expanded tr > :nth-child(6) {
+    grid-area: 2 / 2;
+  }
+  .pos-table.expanded tr > :nth-child(7) {
+    grid-area: 2 / 4;
+  }
+  .pos-table.expanded tr > :nth-child(8) {
+    grid-area: 1 / 4;
+  }
+  .pos-table.expanded tr > :nth-child(9) {
+    display: none;
+  }
+  .pos-table.data-table .badge {
+    font-size: 10px;
+    padding: 1px 2px;
+    margin-right: 1px;
+  }
+}
+@container positions (max-width: 311px) {
+  .pos-table.data-table tr :is(th, td) {
     font-size: 11px;
-    padding: 7px 4px;
   }
-  .pos-table td:nth-child(5) {
-    white-space: normal;
-    min-width: 76px;
+  .pos-table.data-table tr th {
+    font-size: 10px;
   }
-}
-.pos-scroll {
-  color: var(--muted);
-  font-size: 11.5px;
-  margin-bottom: 6px;
-}
-.pos-table.expanded td {
-  white-space: nowrap;
-  max-width: none;
-  overflow: visible;
+  .pos-table.compact tr {
+    grid-template-columns: 60px 61px 33px 1fr;
+  }
+  .pos-table.compact tr td:nth-child(3) {
+    font-size: 10.7px;
+  }
+  .pos-nav > button[aria-pressed] {
+    font-size: 11.4px;
+  }
 }
 .period-link,
 .overview-triad button {
@@ -303,18 +476,6 @@
 .period-link:hover strong,
 .overview-triad button:hover strong {
   text-decoration-color: currentColor;
-}
-@container positions (max-width: 470px) {
-  .pos-table.compact :is(th, td):nth-child(n + 6) {
-    display: none;
-  }
-  .pos-table.compact td {
-    padding-inline: 2px;
-  }
-  .pos-table.compact td:nth-child(5) {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
 }
 .centers .data-table td {
   white-space: normal;
