@@ -161,14 +161,22 @@
       "number": "16",
       "kind": "shloka",
       "devanagari": "मातृकारकमेवाऽन्ये वदन्ति सुतकारकम्।\nद्वौ ग्रहौ भागतुल्यौ चेज्जायेतां यस्य जन्मनि",
-      "iast": "mātṛkārakamevā'nye vadanti sutakārakam|\ndvau grahau bhāgatulyau cejjāyetāṃ yasya janmani"
+      "iast": "mātṛkārakamevā'nye vadanti sutakārakam|\ndvau grahau bhāgatulyau cejjāyetāṃ yasya janmani",
+      "synopses": {
+        "ru": "Приведено иное мнение о совмещении ролей матери и ребёнка. Далее разбирается равенство градусов двух грах.",
+        "en": "An alternative combines the roles of mother and child. The text then considers two grahas at equal degrees."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "तदग्रकारकस्यैवं लोपो ज्ञेयो द्विजोत्तम।\nस्थिरकारकवशात्तस्य फलं ज्ञेयं शुभाऽशुभम्",
-      "iast": "tadagrakārakasyaivaṃ lopo jñeyo dvijottama|\nsthirakārakavaśāttasya phalaṃ jñeyaṃ śubhā'śubham"
+      "iast": "tadagrakārakasyaivaṃ lopo jñeyo dvijottama|\nsthirakārakavaśāttasya phalaṃ jñeyaṃ śubhā'śubham",
+      "synopses": {
+        "ru": "При равенстве один показатель в ряду пропускается. Для его толкования предложено обратиться к постоянному показателю.",
+        "en": "In a tie, one role in the sequence is omitted. The reader is directed to the corresponding fixed significator for interpretation."
+      }
     },
     {
       "id": "v18",
