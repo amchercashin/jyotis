@@ -226,7 +226,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
       prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]),
 
     dismissPeriodLookup: () => setDismissedHints(prev => ({ ...prev, periodLookup: true })),
-    dismissTableHint: (key: 'positions' | 'vargas' | 'nakshatras') =>
+    dismissTableHint: (key: 'positions' | 'vargas' | 'nakshatras' | 'ashtakavarga') =>
       setDismissedHints((prev) => ({ ...prev, [key]: true })),
     locale,
     setLocale,

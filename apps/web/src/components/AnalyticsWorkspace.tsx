@@ -185,7 +185,7 @@ export function AnalyticsWorkspace({
     if (!chart) return null;
     return (
       <>
-        <Positions {...positions} chart={chart} locale={locale} terminology={terminology}
+        <Positions {...positions} onReloadApp={onReloadApp} chart={chart} locale={locale} terminology={terminology}
           retroStyle={retroStyle} selected={selectedGraha} select={onSelectGraha} />
 
         {positions.view === 'details' && (

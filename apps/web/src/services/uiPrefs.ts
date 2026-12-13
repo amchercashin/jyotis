@@ -14,7 +14,7 @@ export type Theme = 'paper' | 'graphite';
 
 export type ClockFormatOverrides = Partial<Record<Locale, ClockFormat>>;
 
-export const TABLE_VIEWS = ['positions', 'details', 'vargas', 'chakra', 'centers', 'plain'] as const;
+export const TABLE_VIEWS = ['positions', 'details', 'vargas', 'chakra', 'centers', 'ashtakavarga', 'plain'] as const;
 export type TableView = typeof TABLE_VIEWS[number];
 
 export interface DismissedHints {
@@ -22,6 +22,7 @@ export interface DismissedHints {
   positions?: boolean;
   vargas?: boolean;
   nakshatras?: boolean;
+  ashtakavarga?: boolean;
   periodLookup?: boolean;
   /** Контекстная мини-легенда подсветки домов при первом клике по грахе */
   chartHighlight: boolean;
@@ -207,6 +208,7 @@ export function loadUiPrefs(): UiPrefs {
     const dismissedHints: DismissedHints = {
       ...(rawHints?.privacy === true ? { privacy: true } : {}),
       ...(rawHints?.periodLookup === true ? { periodLookup: true } : {}),
+      ...(rawHints?.ashtakavarga === true ? { ashtakavarga: true } : {}),
       ...(rawHints?.vargas === true ? { vargas: true } : {}),
       ...(rawHints?.nakshatras === true ? { nakshatras: true } : {}),
       ...(rawHints?.positions === true ? { positions: true } : {}),

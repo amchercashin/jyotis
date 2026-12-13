@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
   ALL_GRAHAS,
   CHARA_KARAKAS,
@@ -29,8 +29,11 @@ import {
 import { TABLE_VIEWS, type TableView } from '../services/uiPrefs.ts';
 import { NakshatraPanel } from './NakshatraPanel.tsx';
 import { Term } from './Term.tsx';
+import { ChunkErrorBoundary } from './ChunkErrorBoundary.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
 import './positions.css';
+
+const AshtakavargaPanel = lazy(() => import('./AshtakavargaPanel.tsx'));
 
 export interface PositionsControls {
   view: TableView;
@@ -43,6 +46,7 @@ export interface PositionsControls {
   followPlanet: (body: CelestialBody) => void;
 }
 interface Props extends PositionsControls {
+  onReloadApp?: () => void;
   chart: FullChartResult;
   locale: Locale;
   terminology: TerminologyStyle;
@@ -79,6 +83,7 @@ const labels = {
     vargas: 'Варги',
     chakra: 'Накшатры',
     centers: 'Чакры',
+    ashtakavarga: 'Аштакаварга',
     plain: 'Я не астролог',
   },
   en: {
@@ -87,6 +92,7 @@ const labels = {
     vargas: 'Vargas',
     chakra: 'Nakshatras',
     centers: 'Chakras',
+    ashtakavarga: 'Ashtakavarga',
     plain: 'Plain language',
   },
 };
@@ -123,6 +129,7 @@ const themes = {
 export function Positions({
   view,
   onView,
+  onReloadApp,
   hint,
   dismiss,
   onVarga,
@@ -603,6 +610,24 @@ export function Positions({
             </table>
           </div>
         </>
+      )}
+      {view === 'ashtakavarga' && (
+        <ChunkErrorBoundary
+          locale={locale}
+          onReloadApp={onReloadApp ?? (() => window.location.reload())}
+        >
+          <Suspense
+            fallback={<p role="status">{ru ? 'Загрузка аштакаварги…' : 'Loading ashtakavarga…'}</p>}
+          >
+            <AshtakavargaPanel
+              chart={chart}
+              locale={locale}
+              terminology={terminology}
+              hint={hint}
+              dismiss={dismiss}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       )}
       {view === 'centers' && (
         <div className="centers">

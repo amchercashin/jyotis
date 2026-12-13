@@ -1183,7 +1183,8 @@ export function App() {
   }, [tzResolution, editor.utcOffsetMinutes]);
 
   const tableHintKey = prefs.tableView === 'vargas' ? 'vargas'
-    : prefs.tableView === 'chakra' ? 'nakshatras' : 'positions';
+    : prefs.tableView === 'chakra' ? 'nakshatras'
+    : prefs.tableView === 'ashtakavarga' ? 'ashtakavarga' : 'positions';
   const sensitivityBadge = useMemo(() => {
     if (incomplete || zoneProblem) {
       const label = incomplete

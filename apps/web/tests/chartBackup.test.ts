@@ -174,7 +174,7 @@ describe('uiPrefs', () => {
       clockFormatOverrides: { ru: '24h' as const, en: '12h' as const },
       tableView: 'vargas' as const,
       pinnedCharts: ['chart-1','chart-2'],
-      dismissedHints: { privacy: true, chartHighlight: true, positions: true, vargas: true, nakshatras: true },
+      dismissedHints: { privacy: true, chartHighlight: true, positions: true, ashtakavarga: true, vargas: true, nakshatras: true },
     };
     saveUiPrefs(custom);
     expect(loadUiPrefs()).toEqual(custom);

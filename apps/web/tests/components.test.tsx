@@ -23,6 +23,7 @@ import {
 } from '@jyotish/core';
 import type { PediaRoute, TreatiseChapterDoc } from '@jyotish/knowledge';
 import { evaluateChartYogas } from '@jyotish/rules';
+import AshtakavargaPanel from '../src/components/AshtakavargaPanel.tsx';
 import { ChapterReader } from '../src/components/ChapterReader.tsx';
 import { ChartLegendPopover } from '../src/components/ChartLegendPopover.tsx';
 import { DateInput, TimeInput } from '../src/components/DateTimeInputs.tsx';
@@ -424,6 +425,32 @@ describe('React UI component interactions (happy-dom)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Как читать таблицу' }));
     expect(screen.getByText(/мулатр\. — /)).toBeTruthy();
     expect(screen.getByText(/Питри · отец/)).toBeTruthy();
+  });
+
+  it('keeps one tab stop in BAV and reconciles an opened score with its eight contributions', () => {
+    const dismiss = vi.fn();
+    render(
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <AshtakavargaPanel chart={makeTestChart()} locale="ru" terminology="localized"
+          hint dismiss={dismiss} />
+      </TermContextProvider>
+    );
+    fireEvent.click(screen.getByRole('button', {name: 'Понятно'}));
+    expect(dismiss).toHaveBeenCalledOnce();
+    const matrix = screen.getByRole('table', {name:'Аштакаварга по знакам'});
+    const scores = Array.from(matrix.querySelectorAll('tbody button'));
+    expect(scores).toHaveLength(84);
+    expect(scores.filter(b=>b.tabIndex===0)).toHaveLength(1);
+    expect(matrix.querySelector('tfoot td:last-child')?.textContent).toBe('337');
+    fireEvent.keyDown(scores[0]!, {key:'ArrowDown'});
+    expect(document.activeElement).toBe(scores[7]);
+    expect(scores[7]?.tabIndex).toBe(0);
+    fireEvent.click(scores[7]!);
+    const popup=screen.getByRole('dialog');
+    const points=Array.from(popup.querySelectorAll('tbody td:last-child'));
+    expect(points).toHaveLength(8);
+    expect(points.reduce((n,td)=>n+Number(td.textContent),0)).toBe(Number(scores[7]?.textContent));
+    expect(popup.querySelector('a')?.href).toContain('Chapter-IX');
   });
 
   it('keeps the sector, four pada ranges and navamsha in sync when browsing nakshatras', () => {

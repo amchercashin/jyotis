@@ -143,6 +143,15 @@
     font-size: 10px;
   }
 }
+@container positions (min-width: 470px) and (max-width: 619px) {
+  .pos-nav {
+    gap: 1px;
+  }
+  .pos-nav > button[aria-pressed] {
+    font-size: 11.5px;
+    padding-inline: 3px;
+  }
+}
 @container positions (max-width: 590px) {
   .pos-table .pos-full {
     position: absolute;
@@ -257,14 +266,14 @@
 @container positions (max-width: 469.99px) {
   .pos-nav {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.14fr;
+    grid-template-columns: 1fr 1.26fr 1fr 1fr;
     gap: 1px;
   }
   .pos-nav:has(.info-popover-anchor) {
-    grid-template-columns: 1fr 1fr 1.14fr 24px;
+    grid-template-columns: 1fr 1fr 1fr 1fr 22px;
   }
   .pos-nav .info-popover-anchor {
-    grid-column: 4;
+    grid-column: 5;
     grid-row: 1 / 3;
     justify-content: center;
   }
@@ -380,7 +389,7 @@
     font-size: 10.7px;
   }
   .pos-nav > button[aria-pressed] {
-    font-size: 11.4px;
+    font-size: 10.7px;
   }
 }
 .period-link,

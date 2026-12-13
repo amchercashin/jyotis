@@ -34,6 +34,8 @@ export interface InfoPopoverProps {
   triggerText?: string;
   /** Класс для кнопки-триггера */
   triggerClassName?: string;
+  /** Roving tab stop inside a keyboard-navigable score grid. */
+  triggerTabIndex?: number;
   /** Дополнительный класс для всплывающей карточки */
   cardClassName?: string;
   /** Предпочтительное выравнивание поповера на десктопе */
@@ -66,6 +68,7 @@ export function InfoPopover({
   trigger,
   triggerText,
   triggerClassName,
+  triggerTabIndex,
   cardClassName,
   align = 'left',
   side = 'bottom',
@@ -282,6 +285,7 @@ export function InfoPopover({
     <span className="info-popover-anchor">
       <button
         ref={triggerRef}
+        tabIndex={triggerTabIndex}
         type="button"
         className={triggerClassName ?? (triggerText ? 'info-pill-btn' : 'info-circle-btn')}
         aria-label={ariaLabel}
