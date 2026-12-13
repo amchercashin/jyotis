@@ -35,6 +35,7 @@ import {
 
 export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   const [initialPrefs] = useState(loadUiPrefs);
+  const [hideIdentity, setHideIdentity] = useState(initialPrefs.hideIdentity);
   const [dayCity, setDayCity] = useState(initialPrefs.dayCity);
   const [startWithDay, setStartWithDay] = useState(initialPrefs.startWithDay);
   const [pinnedCharts, setPinnedCharts] = useState(initialPrefs.pinnedCharts);
@@ -140,6 +141,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   // Persist UI preferences
   useEffect(() => {
     saveUiPrefs({
+      hideIdentity,
       dayCity,
       startWithDay,
       pinnedCharts,
@@ -162,6 +164,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
       pediaFontScale,
     });
   }, [
+    hideIdentity,
     dayCity,
     startWithDay,
     pinnedCharts,
@@ -207,6 +210,9 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   }, []);
 
   return {
+    hideIdentity,
+    setHideIdentity,
+    dismissPrivacy: () => setDismissedHints(prev => ({ ...prev, privacy: true })),
     theme,
     setTheme,
     tableView,

@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { serializeChartForAi, type FullChartResult } from '@jyotish/core';
+import { serializeChartForAi, type CalendarSystem, type FullChartResult } from '@jyotish/core';
 import { formatSourceRef } from '@jyotish/knowledge/sources';
 import type { ChartYogaReport } from '@jyotish/rules';
 import { Check, Copy, ExternalLink, Eye, EyeOff, Share2, Sparkles, X } from 'lucide-react';
@@ -17,10 +17,12 @@ interface AskAiModalProps {
     localDateTime: string;
     locationName: string;
     utcOffsetMinutes: number;
+    calendar: CalendarSystem;
+    corridorMinutes: number;
+    eventLocalTime?: string;
   };
   nowJdUt: number;
-  anonymize: boolean;
-  onToggleAnonymize: () => void;
+  hideIdentity: boolean;
   locale: Locale;
   terminology: TerminologyStyle;
   onToast: (msg: string) => void;
@@ -73,13 +75,14 @@ export function AskAiModal({
   yogaReport,
   meta,
   nowJdUt,
-  anonymize,
-  onToggleAnonymize,
+  hideIdentity,
   locale,
   terminology,
   onToast,
 }: AskAiModalProps) {
-  const [templateId, setTemplateId] = useState<PromptTemplateId>('general');
+  const [templateId, setTemplateId] = useState<PromptTemplateId>(meta.eventLocalTime ? 'dasha' : 'general');
+  const [includeName, setIncludeName] = useState(false);
+  const anonymize = hideIdentity || !includeName;
   const [customQuestion, setCustomQuestion] = useState('');
   const [copied, setCopied] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -120,9 +123,14 @@ export function AskAiModal({
           }`
         : undefined;
     }
+    if (meta.eventLocalTime && templateId === 'dasha') {
+      return locale === 'ru'
+        ? 'Разбери цепочку Вимшоттари на указанную дату события. Покажи положения и дома владения управителей. Опирайся на приведённый расчёт. Если период не определён, сообщи об этом.'
+        : 'Explain the Vimshottari chain at the selected event time, with the placements and house rulerships of each lord. Use the supplied data and flag any missing period.';
+    }
     const tpl = TEMPLATES[templateId];
     return locale === 'ru' ? tpl.textRu : tpl.textEn;
-  }, [templateId, customQuestion, locale]);
+  }, [templateId, customQuestion, locale, meta.eventLocalTime]);
 
   const yogasSummary = useMemo(() => {
     if (!yogaReport) return [];
@@ -149,6 +157,8 @@ export function AskAiModal({
       }),
     [chart, meta, locale, terminology, nowJdUt, anonymize, yogasSummary, questionTemplate],
   );
+
+  useEffect(() => { setCopied(false); }, [passport]);
 
   if (!open) return null;
 
@@ -179,8 +189,12 @@ export function AskAiModal({
           ? `Паспорт скопирован — вставьте его в ${label} (Cmd+V / Ctrl+V)`
           : `Passport copied — paste it into ${label} (Cmd+V / Ctrl+V)`,
       );
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
     }
-    window.open(url, '_blank', 'noopener,noreferrer');
+    textareaRef.current?.focus();
+    textareaRef.current?.select();
+    onToast(t.clipboardErrorToast);
   };
 
   const handleNativeShare = async () => {
@@ -220,8 +234,8 @@ export function AskAiModal({
         <div className="modal-body">
           <p style={{ margin: '0 0 10px', fontSize: 12.5, color: 'var(--ink-secondary)' }}>
             {locale === 'ru'
-              ? 'Готовый проверенный Markdown-паспорт карты (Swiss Ephemeris + текущая даша + D-1 / Чалит / D-9 / D-10). Вставьте его в любой ИИ-чат — модель не ошибётся в расчёте положений.'
-              : 'Verified Markdown chart passport (Swiss Ephemeris + active dasha + D-1 / Chalit / D-9 / D-10). Paste it into any AI chat so the model never miscalculates positions.'}
+              ? 'Проверьте текст перед копированием. Кнопки сервисов копируют текст и открывают чат. Вставьте его сами. Сверяйте ссылки и выводы модели с первоисточниками.'
+              : 'Review the text first. Service buttons copy it and open a chat. Paste it yourself and check the model’s references and conclusions against the sources.'}
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
@@ -234,7 +248,9 @@ export function AskAiModal({
                   style={{ padding: '4px 9px', fontSize: 12 }}
                   onClick={() => setTemplateId(id)}
                 >
-                  {locale === 'ru' ? TEMPLATES[id].labelRu : TEMPLATES[id].labelEn}
+                  {id === 'dasha' && meta.eventLocalTime
+                    ? (locale === 'ru' ? 'Даша на дату' : 'Dasha at event')
+                    : (locale === 'ru' ? TEMPLATES[id].labelRu : TEMPLATES[id].labelEn)}
                 </button>
               ))}
               <button
@@ -247,16 +263,22 @@ export function AskAiModal({
               </button>
             </div>
 
-            <button
-              type="button"
-              className={`btn ${anonymize ? 'btn-active' : ''}`}
-              style={{ padding: '4px 9px', fontSize: 12 }}
-              onClick={onToggleAnonymize}
-            >
-              {anonymize ? <EyeOff size={13} /> : <Eye size={13} />}
-              <span>{t.anonymize}</span>
-            </button>
+            {!hideIdentity && (
+              <button type="button" className={`btn ${includeName ? 'btn-active' : ''}`}
+                style={{ padding: '4px 9px', fontSize: 12 }} aria-pressed={includeName}
+                onClick={() => setIncludeName(!includeName)}>
+                {anonymize ? <EyeOff size={13} /> : <Eye size={13} />}
+                {locale === 'ru' ? 'Включить имя и место' : 'Include name and place'}
+              </button>
+            )}
           </div>
+          <p style={{ margin: '0 0 10px', fontSize: 12, color: 'var(--ink-secondary)' }}>
+            {anonymize
+              ? locale === 'ru'
+                ? 'Имя и место скрыты. В тексте остаются дата, время и UTC.'
+                : 'Name and place are hidden. The text includes the date, time and UTC offset.'
+              : locale === 'ru' ? 'Имя и место включены в текст.' : 'Name and place are included.'}
+          </p>
 
           {templateId === 'custom' && (
             <div className="field">

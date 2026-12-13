@@ -18,6 +18,7 @@ export const TABLE_VIEWS = ['positions', 'details', 'vargas', 'chakra', 'centers
 export type TableView = typeof TABLE_VIEWS[number];
 
 export interface DismissedHints {
+  privacy?: boolean;
   positions?: boolean;
   vargas?: boolean;
   nakshatras?: boolean;
@@ -51,6 +52,7 @@ function sanitizeCity(city: DayCity | null | undefined): DayCity | null {
 }
 
 export interface UiPrefs {
+  hideIdentity: boolean;
   dayCity: DayCity | null;
   startWithDay: boolean;
   pinnedCharts: string[];
@@ -80,6 +82,7 @@ const LEGACY_CLOCK_FORMAT_KEY = channelKey('jyotish_clock_format');
 const VALID_EN_DATE_FORMATS = new Set<DateFormatId>(['dmy-slash', 'mdy-slash', 'ymd-dash']);
 
 export const DEFAULT_UI_PREFS: UiPrefs = {
+  hideIdentity: false,
   startWithDay: false,
   dayCity: null,
   pinnedCharts: [],
@@ -202,6 +205,7 @@ export function loadUiPrefs(): UiPrefs {
 
     const rawHints = obj?.dismissedHints;
     const dismissedHints: DismissedHints = {
+      ...(rawHints?.privacy === true ? { privacy: true } : {}),
       ...(rawHints?.periodLookup === true ? { periodLookup: true } : {}),
       ...(rawHints?.vargas === true ? { vargas: true } : {}),
       ...(rawHints?.nakshatras === true ? { nakshatras: true } : {}),
@@ -230,6 +234,7 @@ export function loadUiPrefs(): UiPrefs {
         : 'md';
 
     return {
+      hideIdentity: obj?.hideIdentity === true,
       dayCity: sanitizeCity(obj?.dayCity),
       startWithDay: obj?.startWithDay === true,
       pinnedCharts: Array.isArray(obj?.pinnedCharts)

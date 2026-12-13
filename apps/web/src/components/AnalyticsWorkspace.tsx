@@ -298,7 +298,7 @@ export function AnalyticsWorkspace({
       <div>
         <div className="tabular" style={{ fontSize: 11.5, color: 'var(--muted)', marginBottom: 8 }}>
           <strong>{locale === 'ru' ? 'Панчанга рождения' : 'Birth panchanga'}</strong> · {birthDate} {birthTime} · <Term id="concept.ayanamsha">{t.ayanamsha}</Term>: {formatDms(chart.ayanamshaDeg)} (
-          {formatAyanamshaName(chart.config.ayanamsha)})
+          {formatAyanamshaName(chart.config.ayanamsha, locale)})
         </div>
         <div className="panchanga-grid tabular">
           <div className="panchanga-cell">

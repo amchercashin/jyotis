@@ -7,6 +7,7 @@ import {
   isValidIsoLocalDateTime,
   parseCustomConfig,
   parseJhdFile,
+  serializeToJhd,
   resolveChartConfig,
   type SharedChartPayload,
 } from '../src/index.ts';
@@ -91,5 +92,25 @@ describe('Reproducible chart inputs', () => {
     expect(() => read(12, 1, 2023, '25.00')).toThrow();
     expect(read(2, 28, 1500, '24.00')).toBe('1500-02-29T00:00:00');
     expect(read(10, 4, 1582, '24.00')).toBe('1582-10-15T00:00:00');
+  });
+});
+
+describe('Shared file data', () => {
+  it('protects precise coordinates, city, country and height while retaining UTC seconds', () => {
+    const hidden = serializeToJhd({ ...example, countryName: 'RU', hideIdentity: true });
+    expect(hidden).not.toContain(example.locationName);
+    expect(hidden).not.toContain('RU');
+    const parsed = parseJhdFile(hidden);
+    expect(parsed.coordinates.latitude).toBeCloseTo(55.8, 9);
+    expect(parsed.coordinates.longitude).toBeCloseTo(37.6, 9);
+    expect(parsed.coordinates.elevationMeters).toBe(0);
+    expect(parsed.utcOffsetMinutes).toBe(150.25);
+    expect(parsed.localDateTime).toBe('1900-03-13T14:30:00');
+    expect(parseJhdFile(serializeToJhd(example)).coordinates.elevationMeters).toBe(174);
+  });
+  it('rejects faulty base-60 fields instead of silently carrying them over', () => {
+    for (const field of ['12.65', '01.2460']) {
+      expect(() => parseJhdFile([1, 1, 2027, field, 0, 0, 0].join('\n'))).toThrow();
+    }
   });
 });

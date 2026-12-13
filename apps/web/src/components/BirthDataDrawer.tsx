@@ -18,6 +18,7 @@ interface BirthDataDrawerProps {
   onCloseDrawer: () => void;
   onNewChart: () => void;
   anonymize: boolean;
+  onShowIdentity: () => void;
   displayChartTitle: string;
   activeId: string;
   formResetSeq: number;
@@ -91,6 +92,7 @@ export function BirthDataDrawer({
   onCloseDrawer,
   onNewChart,
   anonymize,
+  onShowIdentity,
   displayChartTitle,
   activeId,
   formResetSeq,
@@ -203,9 +205,18 @@ export function BirthDataDrawer({
       </div>
 
       <div className="field">
-        <label htmlFor={nameId}>{locale === 'ru' ? 'Имя / название' : 'Name'}</label>
+        {anonymize ? (
+          <div className="tz-compact-line" style={{ marginBottom: 4 }}>
+            <button type="button" className="field-micro-action" onClick={onShowIdentity}>{t.showIdentity}</button>
+            <InfoPopover title={t.anonymize} ariaLabel={locale === 'ru' ? 'Что скрыто' : 'What is hidden'} align="right">
+              <p>{t.privacyTip}</p>
+              <p>{locale === 'ru' ? 'В полной резервной копии сохраняются все данные.' : 'Full backups keep all chart data.'}</p>
+            </InfoPopover>
+          </div>
+        ) : <label htmlFor={nameId}>{locale === 'ru' ? 'Имя / название' : 'Name'}</label>}
         <input
           id={nameId}
+          aria-label={locale === 'ru' ? 'Имя / название' : 'Name'}
           className="input"
           value={anonymize ? displayChartTitle : chartName}
           disabled={anonymize}
@@ -305,7 +316,7 @@ export function BirthDataDrawer({
           }}
           onBlur={onScheduleCloseCityDropdown}
         />
-        {cityDropdownOpen && (
+        {!anonymize && cityDropdownOpen && (
           <div className="city-results">
             {citiesIndexing && cityResults.length === 0 && !citiesError && (
               <div className="city-option" style={{ color: 'var(--muted)', cursor: 'default' }}>
@@ -520,7 +531,7 @@ export function BirthDataDrawer({
                 </button>
               </span>
             ) : <span>{tzCompactSummary}</span>}
-            {tzExplanation && (
+            {!anonymize && tzExplanation && (
               <InfoPopover
                 title={
                   locale === 'ru' ? 'Как определён часовой пояс' : 'How UTC Offset Was Determined'
@@ -550,7 +561,7 @@ export function BirthDataDrawer({
             )}
           </div>
 
-          {tzResolution?.alternatives && tzResolution.alternatives.length > 0 && (
+          {!anonymize && tzResolution?.alternatives && tzResolution.alternatives.length > 0 && (
             <div className="tz-explain-actions">
               {tzResolution.alternatives.map((alt) => {
                 const isCurrent = Math.abs(utcOffsetMinutes - alt.utcOffsetMinutes) < 1 / 120;

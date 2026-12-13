@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toGregorianLocalDateTime } from '../src/calendar.ts';
+import { toGregorianLocalDateTime, toAutoLocalDateTime } from '../src/calendar.ts';
 
 describe('calendar labels for civil time zones', () => {
   it.each([
@@ -17,4 +17,15 @@ describe('calendar labels for civil time zones', () => {
   ] as const)('converts %s (%s) without shifting time of day', (date, calendar, expected) => {
     expect(toGregorianLocalDateTime(date + 'T23:01:45', calendar)).toBe(expected + 'T23:01:45');
   });
+});
+
+it('preserves the physical date of explicit Gregorian records in auto-calendar formats', () => {
+  expect(toAutoLocalDateTime('1582-10-14T10:12', 'gregorian')).toBe('1582-10-04T10:12');
+  expect(toAutoLocalDateTime('1582-10-15T10:12', 'gregorian')).toBe('1582-10-15T10:12');
+  for (const year of ['0001', '0100', '0538', '1200', '1500', '1582']) {
+    for (const date of ['01-01', '03-01', '10-13', '12-31']) {
+      const iso = year + '-' + date + 'T00:34:56';
+      expect(toGregorianLocalDateTime(toAutoLocalDateTime(iso, 'gregorian'))).toBe(iso);
+    }
+  }
 });

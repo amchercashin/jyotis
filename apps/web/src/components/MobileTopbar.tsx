@@ -270,7 +270,7 @@ export function MobileTopbar({
                 }}
               >
                 {anonymize ? <EyeOff size={14} /> : <Eye size={14} />}
-                <span>{t.anonymize}</span>
+                <span>{anonymize ? t.showIdentity : t.anonymize}</span>
               </button>
 
               <button

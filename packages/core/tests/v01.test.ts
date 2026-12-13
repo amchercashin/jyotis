@@ -143,6 +143,17 @@ describe('@jyotish/core v0.1 — Vargas, Vimshottari, Panchanga, Chalit, Formats
     expect(md).not.toContain('Москва');
     expect(md).toContain('Натив (обезличено)');
     expect(md).toContain('Вимшоттари-даша');
+    const event = serializeChartForAi(full, {
+      name: 'Secrets', locationName: 'Hidden city', localDateTime: '1986-07-14T14:25:00',
+      anonymize: true, utcOffsetMinutes: 240, corridorMinutes: 5,
+      eventLocalTime: '2000-11-16T09:15', nowJdUt: full.jdUt,
+    });
+    expect(event).toContain('Вимшоттари на дату 2000-11-16 09:15 UTC+04:00');
+    expect(event).toContain('1986-07-14T14:25:00');
+    expect(event).toContain('Чара-караки');
+    expect(event).toContain('Устойчивость при ±5 мин');
+    expect(event).toMatch(/Антардаша .*?\d{2}:\d{2} — \d{4}-/);
+    expect(event).not.toMatch(/Текущие активные|Secrets|Hidden city/);
   });
 
   it('round-trips .jhd (JHora) format including inverted East longitude/timezone signs', () => {

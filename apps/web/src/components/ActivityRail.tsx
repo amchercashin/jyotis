@@ -152,12 +152,12 @@ export function ActivityRail({
         type="button"
         className={`rail-btn ${anonymize ? 'active' : ''}`}
         onClick={onToggleAnonymize}
-        title={t.anonymize}
-        aria-label={t.anonymize}
+        title={anonymize ? t.showIdentity : t.anonymize}
+        aria-label={anonymize ? t.showIdentity : t.anonymize}
         aria-pressed={anonymize}
       >
         {anonymize ? <EyeOff size={16.5} /> : <Eye size={16.5} />}
-        <span>{t.railAnon}</span>
+        <span>{anonymize ? (locale === 'ru' ? 'Скрыто' : 'Hidden') : t.railAnon}</span>
       </button>
 
       <button

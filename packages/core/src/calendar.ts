@@ -74,3 +74,36 @@ export function toGregorianLocalDateTime(value: string, calendar: CalendarSystem
     ].join('-') + value.slice(10)
   );
 }
+
+/** Express an explicit calendar date on the automatic 1582 cutover used by .jhd imports. */
+export function toAutoLocalDateTime(value: string, calendar: CalendarSystem = 'auto'): string {
+  if (calendar === 'auto') return value;
+  if (calendar === 'julian') {
+    return value.slice(0, 10) <= '1582-10-04' ? value : toGregorianLocalDateTime(value, calendar);
+  }
+  if (value.slice(0, 10) >= '1582-10-15') return value;
+  // Proleptic Gregorian day number, then count March-based Julian years.
+  const m = Number(value.slice(5, 7));
+  const d = Number(value.slice(8, 10));
+  const a = m <= 2 ? 1 : 0;
+  const y = Number(value.slice(0, 4)) + 4800 - a;
+  const jdn =
+    d +
+    Math.floor((153 * (m + 12 * a - 3) + 2) / 5) +
+    365 * y +
+    Math.floor(y / 4) -
+    Math.floor(y / 100) +
+    Math.floor(y / 400) -
+    32045;
+  const year = Math.floor((4 * (jdn + 32082) + 3) / 1461);
+  const day = jdn + 32082 - Math.floor((1461 * year) / 4);
+  const month = Math.floor((5 * day + 2) / 153);
+  const janFeb = Math.floor(month / 10);
+  return (
+    [
+      String(year - 4800 + janFeb).padStart(4, '0'),
+      String(month + 3 - 12 * janFeb).padStart(2, '0'),
+      String(day - Math.floor((153 * month + 2) / 5) + 1).padStart(2, '0'),
+    ].join('-') + value.slice(10)
+  );
+}

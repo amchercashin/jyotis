@@ -7,11 +7,12 @@ import {
   type DashaYearLength,
   type GeoCoordinates,
 } from '@jyotish/ephemeris-interface';
-import { getDaysInMonth, isCalendarSystem, isValidIsoLocalDateTime } from './calendar.ts';
+import { getDaysInMonth, isCalendarSystem, isValidIsoLocalDateTime, toAutoLocalDateTime } from './calendar.ts';
 import { parseCustomConfig } from './config.ts';
-import { RASHIS } from './zodiac.ts';
-import { findActiveVimshottariChainFromSummary } from './dasha.ts';
-import type { FullChartResult } from './chart.ts';
+import { charaKarakas, RASHIS } from './zodiac.ts';
+import { findActiveVimshottariChainFromSummary, periodLocalTimeToJd } from './dasha.ts';
+import { assessChartSensitivity } from './sensitivity.ts';
+import { formatDms, type FullChartResult } from './chart.ts';
 
 export const STORAGE_SCHEMA_VERSION = 1;
 
@@ -68,6 +69,7 @@ export function parseJhdSexagesimal(raw: string): number {
   const m = parseInt(padded.slice(0, 2), 10);
   const s = parseInt(padded.slice(2, 4), 10);
   const sub = parseInt(padded.slice(4, 6), 10);
+  if (m >= 60 || s >= 60 || !Number.isFinite(d)) throw new Error('Invalid JHD minutes or seconds');
   return sign * (d + m / 60 + (s + sub / 100) / 3600);
 }
 
@@ -106,6 +108,9 @@ export function parseJhdFile(content: string, fallbackName = 'JHora Chart'): Par
     throw new Error('Invalid .jhd file: expected at least 7 lines');
   }
 
+  if (!lines.slice(0, 3).every(line => /^\d+$/.test(line.trim()))) {
+    throw new Error('Invalid .jhd date');
+  }
   let month = parseInt(lines[0]!.trim(), 10);
   let day = parseInt(lines[1]!.trim(), 10);
   let year = parseInt(lines[2]!.trim(), 10);
@@ -120,7 +125,7 @@ export function parseJhdFile(content: string, fallbackName = 'JHora Chart'): Par
 
   const timeHours = parseJhdSexagesimal(lines[3]!);
   const jhoraTzHours = parseJhdSexagesimal(lines[4]!);
-  const utcOffsetMinutes = Math.round(-jhoraTzHours * 60);
+  const utcOffsetMinutes = Math.round(-jhoraTzHours * 3600) / 60;
   if (utcOffsetMinutes < -840 || utcOffsetMinutes > 840) {
     throw new Error(`Invalid .jhd timezone offset: ${utcOffsetMinutes} min`);
   }
@@ -131,7 +136,10 @@ export function parseJhdFile(content: string, fallbackName = 'JHora Chart'): Par
   if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
     throw new Error(`Invalid .jhd coordinates: lat=${latitude}, lon=${longitude}`);
   }
-  const elevationMeters = lines[7] ? parseFloat(lines[7].trim()) || 0 : 0;
+  const elevationMeters = Number(lines[7]?.trim() || 0);
+  if (!Number.isFinite(elevationMeters) || elevationMeters < -500 || elevationMeters > 12000) {
+    throw new Error('Invalid .jhd elevation');
+  }
 
   let totalSec = Math.round(timeHours * 3600);
   if (timeHours < 0 || timeHours > 24) throw new Error('Invalid .jhd birth time');
@@ -162,14 +170,25 @@ export function parseJhdFile(content: string, fallbackName = 'JHora Chart'): Par
   };
 }
 
+function roundedLocation(coordinates: GeoCoordinates) {
+  return {
+    latitude: Number(coordinates.latitude.toFixed(1)),
+    longitude: Number(coordinates.longitude.toFixed(1)),
+  };
+}
+
 export function serializeToJhd(data: {
   localDateTime: string;
   utcOffsetMinutes: number;
   coordinates: GeoCoordinates;
   locationName?: string;
   countryName?: string;
+  hideIdentity?: boolean;
+  calendar?: CalendarSystem;
 }): string {
-  const [datePart = '2000-01-01', timePart = '12:00:00'] = data.localDateTime.split('T');
+  const portable = toAutoLocalDateTime(data.localDateTime, data.calendar);
+  if (!isValidIsoLocalDateTime(portable)) throw new Error('Invalid .jhd date');
+  const [datePart = '2000-01-01', timePart = '12:00:00'] = portable.split('T');
   const [yStr = '2000', mStr = '1', dStr = '1'] = datePart.split('-');
   const [hStr = '12', minStr = '0', sStr = '0'] = timePart.split(':');
 
@@ -179,9 +198,10 @@ export function serializeToJhd(data: {
     (parseInt(sStr, 10) || 0) / 3600;
 
   const jhoraTz = formatJhdSexagesimal(-data.utcOffsetMinutes / 60);
-  const jhoraLon = formatJhdSexagesimal(-data.coordinates.longitude);
-  const jhoraLat = formatJhdSexagesimal(data.coordinates.latitude);
-  const elev = (data.coordinates.elevationMeters ?? 0).toFixed(6);
+  const coords: GeoCoordinates = data.hideIdentity ? roundedLocation(data.coordinates) : data.coordinates;
+  const jhoraLon = formatJhdSexagesimal(-coords.longitude);
+  const jhoraLat = formatJhdSexagesimal(coords.latitude);
+  const elev = (coords.elevationMeters ?? 0).toFixed(6);
 
   return [
     String(parseInt(mStr, 10)),
@@ -196,8 +216,8 @@ export function serializeToJhd(data: {
     '0.000000',
     '0',
     '0',
-    data.locationName ?? '',
-    data.countryName ?? '',
+    data.hideIdentity ? '' : (data.locationName ?? '').replace(/[\r\n]+/g, ' '),
+    data.hideIdentity ? '' : (data.countryName ?? '').replace(/[\r\n]+/g, ' '),
     '0',
     '',
   ].join('\r\n');
@@ -314,6 +334,7 @@ export function encodeChartToHash(
 ): string {
   // Keep exact positions for normal links. In anonymized links hide precise location.
   const cfg = record.presetId === 'custom' ? parseCustomConfig(record.calcConfig) : null;
+  const coords = anonymize ? roundedLocation(record.coordinates) : record.coordinates;
   const payload: SharedChartPayload = {
     v: 1,
     n: anonymize ? (locale === 'ru' ? 'Натив' : 'Native') : record.name,
@@ -321,8 +342,8 @@ export function encodeChartToHash(
     tz: record.utcOffsetMinutes,
     ia: anonymize ? 'UTC' : record.ianaTimezone,
     ...(!anonymize && record.regionCode ? { rc: record.regionCode } : {}),
-    lat: anonymize ? Number(record.coordinates.latitude.toFixed(1)) : record.coordinates.latitude,
-    lon: anonymize ? Number(record.coordinates.longitude.toFixed(1)) : record.coordinates.longitude,
+    lat: coords.latitude,
+    lon: coords.longitude,
     ...(!anonymize && record.coordinates.elevationMeters !== undefined
       ? { el: record.coordinates.elevationMeters }
       : {}),
@@ -421,14 +442,18 @@ const DIGNITY_LABEL = {
   },
 } as const;
 
-const AYANAMSHA_LABEL: Record<AyanamshaId, string> = {
-  lahiri_standard: 'Standard Lahiri',
-  lahiri_true_chitrapaksha: 'True Chitrapaksha',
-  raman: 'B.V. Raman',
-  krishnamurti: 'Krishnamurti (KP)',
-  pushya_paksha: 'Pushya Paksha',
-  fagan_bradley: 'Fagan / Bradley',
+const AYANAMSHA_LABEL: Record<AyanamshaId, { ru: string; en: string }> = {
+  lahiri_standard: { ru: 'Лахири', en: 'Standard Lahiri' },
+  lahiri_true_chitrapaksha: { ru: 'Истинная Читрапакша', en: 'True Chitrapaksha' },
+  raman: { ru: 'Б. В. Раман', en: 'B.V. Raman' },
+  krishnamurti: { ru: 'Кришнамурти (KP)', en: 'Krishnamurti (KP)' },
+  pushya_paksha: { ru: 'Пушья-пакша', en: 'Pushya Paksha' },
+  fagan_bradley: { ru: 'Фейган / Брэдли', en: 'Fagan / Bradley' },
 };
+
+export function formatAyanamshaName(id: AyanamshaId, locale: 'ru' | 'en'): string {
+  return AYANAMSHA_LABEL[id][locale];
+}
 
 const DASHA_YEAR_LABEL: Record<DashaYearLength, { ru: string; en: string }> = {
   tropical_365_2425: { ru: '365.2425 дн.', en: '365.2425 days' },
@@ -458,6 +483,9 @@ export function serializeChartForAi(
     locale?: 'ru' | 'en';
     terminology?: 'localized' | 'sanskrit';
     nowJdUt?: number;
+    calendar?: CalendarSystem;
+    corridorMinutes?: number;
+    eventLocalTime?: string;
     anonymize?: boolean;
     questionTemplate?: string;
     /** Необязательный список верифицированных йог со ссылками (из @jyotish/rules) */
@@ -471,17 +499,16 @@ export function serializeChartForAi(
     ? ru ? 'Натив (обезличено)' : 'Native (Anonymized)'
     : meta.name;
   const offSign = meta.utcOffsetMinutes >= 0 ? '+' : '-';
-  const offAbs = Math.abs(meta.utcOffsetMinutes);
-  const offStr = `UTC${offSign}${String(Math.floor(offAbs / 60)).padStart(2, '0')}:${String(offAbs % 60).padStart(2, '0')}`;
+  const offSec = Math.round(Math.abs(meta.utcOffsetMinutes) * 60);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const offStr = `UTC${offSign}${pad(Math.floor(offSec / 3600))}:${pad(Math.floor(offSec % 3600 / 60))}` +
+    (offSec % 60 ? ':' + pad(offSec % 60) : '');
   const displayPlace = meta.anonymize ? offStr : `${meta.locationName} (${offStr})`;
-
-  const fmtDeg = (d: number) => {
-    const rawTotalMin = Math.round(d * 60);
-    const totalMin = d >= 0 && d < 30 ? Math.min(29 * 60 + 59, rawTotalMin) : rawTotalMin;
-    const deg = Math.floor(totalMin / 60);
-    const min = totalMin % 60;
-    return `${String(deg).padStart(2, '0')}°${String(min).padStart(2, '0')}'`;
-  };
+  const fmtDeg = (d: number) => formatDms(d >= 0 && d < 30 ? Math.min(30 - 1 / 3600, d) : d);
+  const karakas = charaKarakas(chart.grahas, chart.config.charaKarakaScheme);
+  const calendar = meta.calendar === 'julian' || (meta.calendar !== 'gregorian' && meta.localDateTime.slice(0, 10) < '1582-10-15')
+    ? (ru ? 'юлианский календарь' : 'Julian calendar')
+    : (ru ? 'григорианский календарь' : 'Gregorian calendar');
 
   const gName = (body: CelestialBody) => {
     const g = GRAHA_LABEL[body];
@@ -496,7 +523,7 @@ export function serializeChartForAi(
   };
 
   const presetLabel = (PRESET_LABEL[chart.config.presetId] ?? PRESET_LABEL.custom)![lang];
-  const ayanamshaLabel = AYANAMSHA_LABEL[chart.config.ayanamsha];
+  const ayanamshaLabel = formatAyanamshaName(chart.config.ayanamsha, lang);
   const nodesLabel =
     chart.config.nodeType === 'true'
       ? ru ? 'Истинные узлы' : 'True Nodes'
@@ -511,10 +538,10 @@ export function serializeChartForAi(
 
   const lines: string[] = [
     ru
-      ? `# Паспорт карты Джйотиш (точные расчёты Swiss Ephemeris)`
-      : `# Jyotish Chart Passport (Verified Swiss Ephemeris Calculations)`,
+      ? `# Паспорт карты Джйотиш (Swiss Ephemeris)`
+      : `# Jyotish Chart Passport (Swiss Ephemeris)`,
     `- **${ru ? 'Карта' : 'Chart'}:** ${displayName}`,
-    `- **${ru ? 'Дата/время' : 'Date/Time'}:** ${meta.localDateTime} · ${displayPlace}`,
+    `- **${ru ? 'Дата/время' : 'Date/Time'}:** ${meta.localDateTime} · ${calendar} · ${displayPlace}`,
     ru
       ? `- **Настройки:** пресет «${presetLabel}», аянамша ${ayanamshaLabel} (${fmtDeg(chart.ayanamshaDeg)}), ${nodesLabel}, год даши ${dashaYearLabel}`
       : `- **Settings:** preset "${presetLabel}", ayanamsha ${ayanamshaLabel} (${fmtDeg(chart.ayanamshaDeg)}), ${nodesLabel}, dasha year ${dashaYearLabel}`,
@@ -527,6 +554,15 @@ export function serializeChartForAi(
       ? `- **Функционально:** Йогакарака: ${chart.functionalNature.yogakarakas.map(gName).join(', ') || 'нет'} | Мараки: ${chart.functionalNature.marakas.map(gName).join(', ')} | Бадхакеша (${chart.functionalNature.badhakaHouse}-й дом): ${gName(chart.functionalNature.badhakesha)}`
       : `- **Functional:** Yogakaraka: ${chart.functionalNature.yogakarakas.map(gName).join(', ') || 'none'} | Marakas: ${chart.functionalNature.marakas.map(gName).join(', ')} | Badhakesha (House ${chart.functionalNature.badhakaHouse}): ${gName(chart.functionalNature.badhakesha)}`,
   ];
+
+  const roles = ALL_GRAHAS.flatMap((b) => karakas[b] ? [karakas[b] + ' ' + gName(b)] : []);
+  lines.push(`- **${ru ? 'Чара-караки' : 'Chara karakas'} (${chart.config.charaKarakaScheme}):** ${roles.join(', ')}`);
+  if (meta.corridorMinutes && chart.sensitivity) {
+    const stability = assessChartSensitivity(chart.sensitivity, meta.corridorMinutes);
+    lines.push(ru
+      ? `- **Устойчивость при ±${meta.corridorMinutes} мин:** ${stability.summaryRu}`
+      : `- **Birth time sensitivity ±${meta.corridorMinutes} min:** ${stability.summaryEn}`);
+  }
 
   if (chart.panchanga.gulika || chart.panchanga.mandi) {
     const parts: string[] = [];
@@ -580,25 +616,25 @@ export function serializeChartForAi(
     );
   }
 
-  if (meta.nowJdUt !== undefined) {
-    const active = findActiveVimshottariChainFromSummary(
-      chart.vimshottari,
-      chart.jdUt,
-      meta.nowJdUt,
-      3,
+  const target = meta.eventLocalTime !== undefined
+    ? periodLocalTimeToJd(meta.eventLocalTime, chart.vimshottari.utcOffsetMinutes)
+    : meta.nowJdUt;
+  const active = target == null
+    ? []
+    : findActiveVimshottariChainFromSummary(chart.vimshottari, chart.jdUt, target, 3);
+  if (active.length > 0) {
+    lines.push(
+      '',
+      meta.eventLocalTime
+        ? `## ${ru ? 'Вимшоттари на дату' : 'Vimshottari at'} ${meta.eventLocalTime.replace('T', ' ')} ${offStr}`
+        : ru ? '## Текущие активные периоды Вимшоттари' : '## Active Vimshottari Periods (Now)',
+      ...active.map(
+        (p) => `- **${DASHA_LEVEL_LABEL[lang][p.level]} — ${gName(p.lord)}:** ${p.startDateTime} — ${p.endDateTime}`,
+      ),
     );
-    if (active.length > 0) {
-      lines.push(
-        '',
-        ru ? '## Текущие активные периоды Вимшоттари' : '## Active Vimshottari Periods (Now)',
-        ...active.map(
-          (p) =>
-            `- **${DASHA_LEVEL_LABEL[lang][p.level]} — ${gName(p.lord)}:** ${p.startDate} — ${p.endDate}`,
-        ),
-      );
-    }
+  } else if (meta.eventLocalTime !== undefined) {
+    lines.push('', ru ? 'Период для заданной даты не определён.' : 'No period is available for the selected date.');
   }
-
   lines.push('', ru ? '## Вимшоттари-даша (Махадаши)' : '## Vimshottari Mahadashas');
   for (const md of chart.vimshottari.mahadashas) {
     lines.push(`- **${gName(md.lord)}:** ${md.startDate} — ${md.endDate}`);
@@ -607,7 +643,7 @@ export function serializeChartForAi(
   if (meta.yogasSummary && meta.yogasSummary.length > 0) {
     lines.push(
       '',
-      ru ? '## Верифицированные йоги и связи карты' : '## Verified Yogas & Planetary Links',
+      ru ? '## Йоги и связи, найденные по правилам программы' : '## Yogas and links detected by the program',
       ...meta.yogasSummary.map((line) => `- ${line}`),
     );
   }
@@ -621,5 +657,8 @@ export function serializeChartForAi(
         : 'Rely strictly on the verified positions above (do not recalculate the chart) and cite classical Jyotish treatises (BPHS, Phaladeepika, Saravali) whenever referencing rules.'),
   );
 
+  lines.push(ru
+    ? 'Разделяй данные карты и интерпретацию. Учитывай чувствительность ко времени рождения. Если не можешь проверить текст или номер шлоки, прямо укажи это. Не придумывай цитаты и источники.'
+    : 'Separate chart data from interpretation. Consider birth time sensitivity. Flag any missing or unverified passage or verse number. Never invent quotations or sources.');
   return lines.join('\n');
 }

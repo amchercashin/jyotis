@@ -1,5 +1,4 @@
 import type {
-  AyanamshaId,
   BaseDignity,
   CelestialBody,
   PanchadhaRelation,
@@ -298,18 +297,7 @@ export function formatVaraCounterpart(
   return style === 'sanskrit' ? loc : sk;
 }
 
-const AYANAMSHA_NAMES: Record<AyanamshaId, string> = {
-  lahiri_standard: 'Standard Lahiri',
-  lahiri_true_chitrapaksha: 'True Chitrapaksha',
-  raman: 'B.V. Raman',
-  krishnamurti: 'Krishnamurti (KP)',
-  pushya_paksha: 'Pushya Paksha',
-  fagan_bradley: 'Fagan / Bradley',
-};
-
-export function formatAyanamshaName(id: AyanamshaId): string {
-  return AYANAMSHA_NAMES[id];
-}
+export { formatAyanamshaName } from '@jyotish/core';
 
 export const UI_TEXT = {
   ru: {
@@ -329,7 +317,7 @@ export const UI_TEXT = {
     railDb: 'База',
     railNew: 'Новая',
     railAi: 'ИИ',
-    railAnon: 'Анон.',
+    railAnon: 'Скрыть',
     railShare: 'Ссылка',
     railPrint: 'Печать',
     railPedia: 'Словарь',
@@ -361,8 +349,10 @@ export const UI_TEXT = {
     suryaDomain: 'Дома от знака Солнца (воля, статус)',
     chandraRef: 'Чандра',
     suryaRef: 'Сурья',
-    anonymize: 'Анонимно',
-    askAi: 'Задай вопрос ИИ',
+    anonymize: 'Скрыть имя и место',
+    showIdentity: 'Показать имя и место',
+    privacyTip: 'Имя, место и заметки скрыты. Дата и время видны. В ссылке и .jhd координаты округлены до 0,1°, поэтому пограничные положения могут измениться.',
+    askAi: 'Подготовить вопрос для ИИ',
     shareLink: 'Ссылка',
     printA4: 'Печать / PDF',
     importJhd: 'Импорт .jhd',
@@ -455,7 +445,7 @@ export const UI_TEXT = {
     railDb: 'Library',
     railNew: 'New',
     railAi: 'AI',
-    railAnon: 'Anon',
+    railAnon: 'Hide',
     railShare: 'Link',
     railPrint: 'Print',
     railPedia: 'Glossary',
@@ -487,8 +477,10 @@ export const UI_TEXT = {
     suryaDomain: 'Houses from Sun sign (vitality, status)',
     chandraRef: 'Chandra',
     suryaRef: 'Surya',
-    anonymize: 'Anonymize',
-    askAi: 'Ask AI',
+    anonymize: 'Hide name and place',
+    showIdentity: 'Show name and place',
+    privacyTip: 'Name, place and notes are hidden. Date and time stay visible. Links and .jhd files round coordinates to 0.1°, which can change borderline positions.',
+    askAi: 'Prepare a question for AI',
     shareLink: 'Share Link',
     printA4: 'Print / PDF',
     importJhd: 'Import .jhd',

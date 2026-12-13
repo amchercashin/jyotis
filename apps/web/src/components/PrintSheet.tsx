@@ -709,7 +709,7 @@ export const PrintSheet = memo(function PrintSheet({
           <div className="print-header-left">
             <div className="print-title">{title}</div>
             <div className="print-meta-line">
-              {t.ayanamsha}: {formatAyanamshaName(chart.config.ayanamsha)} (
+              {t.ayanamsha}: {formatAyanamshaName(chart.config.ayanamsha, locale)} (
               {formatDms(chart.ayanamshaDeg)}) ·{' '}
               {chart.config.nodeType === 'true' ? t.nodesTrue : t.nodesMean} · {t.lagna}:{' '}
               <strong>

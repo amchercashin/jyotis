@@ -426,7 +426,7 @@ export default function DayPanel({
                   </a>
                 </p>
                 <p>
-                  {t.ayanamsha} · {formatAyanamshaName(config.ayanamsha)}.{' '}
+                  {t.ayanamsha} · {formatAyanamshaName(config.ayanamsha, locale)}.{' '}
                   {ru ? 'Восход' : 'Sunrise'} · {sunMethods[config.sunriseMode]}.{' '}
                   {place.latitude.toFixed(4)}°, {place.longitude.toFixed(4)}°.
                 </p>

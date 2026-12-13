@@ -13,6 +13,8 @@ import {
   decodeChartFromHash,
   encodeChartToHash,
   parseJhdFile,
+  toAutoLocalDateTime,
+  isValidIsoLocalDateTime,
   serializeToJhd,
   type CelestialBody,
   type RashiIndex,
@@ -123,7 +125,6 @@ export function App() {
   // Navigation, drawer, selection, and modal state
   const [activeDrawer, setActiveDrawer] = useState<DrawerTab>(null);
   const [mobileSlotIdx, setMobileSlotIdx] = useState<0 | 1 | 2 | 3>(0);
-  const [anonymize, setAnonymize] = useState(false);
   const [centerTab, setCenterTab] = useState<CenterTab>('table');
   const [extraTab, setExtraTab] = useState<'panchanga' | 'yogas' | 'notes'>('panchanga');
   const [mobileSection, setMobileSection] = useState<MobileSection>('charts');
@@ -191,6 +192,7 @@ export function App() {
 
   // UI preferences & responsive layout mode
   const prefs = useUiPreferences(activeDrawer, pediaOpen);
+  const anonymize = prefs.hideIdentity;
   const [dayOpen, setDayOpen] = useState(() => prefs.startWithDay && !window.location.hash);
   const showDay = () => {
     setMobileMenuOpen(false);
@@ -216,6 +218,22 @@ export function App() {
     showToast,
     onChartSwitched: clearSelection,
   });
+
+  const toggleIdentity = () => {
+    prefs.setHideIdentity(!anonymize);
+    if (anonymize) return;
+    setDbFilter('');
+    setToast(null);
+    editor.setCityDropdownOpen(false);
+    editor.setCityQuery('');
+    if (!prefs.dismissedHints.privacy) {
+      showToast(t.privacyTip + (locale === 'ru' ? ' Подробнее в ⓘ у имени.' : ' See ⓘ by the name.'), {
+        undoLabel: locale === 'ru' ? 'Понятно' : 'Got it',
+        onUndo: prefs.dismissPrivacy,
+        ms: 14000,
+      });
+    }
+  };
 
   // WASM Swiss Ephemeris calculation + historical TZ + lazy yogas
   const { calcState, tzResolution, zoneFailed, validDate, epheStatus, epheSyncBanner, yogaReport } =
@@ -688,7 +706,13 @@ export function App() {
 
   const handleExportJhd = () => {
     if (saveBlocked) return;
+    const portable = toAutoLocalDateTime(editor.localDateTimeIso, editor.calendar);
+    if (!isValidIsoLocalDateTime(portable)) {
+      showToast(locale === 'ru' ? 'Дата вне диапазона .jhd' : 'Date is outside the .jhd range');
+      return;
+    }
     const jhd = serializeToJhd({
+      calendar: editor.calendar,
       localDateTime: editor.localDateTimeIso,
       utcOffsetMinutes: editor.utcOffsetMinutes,
       coordinates: {
@@ -696,7 +720,8 @@ export function App() {
         longitude: editor.longitude,
         ...(editor.elevationMeters !== undefined ? { elevationMeters: editor.elevationMeters } : {}),
       },
-      locationName: anonymize ? '' : editor.locationName,
+      hideIdentity: anonymize,
+      locationName: editor.locationName,
       ...(editor.countryCode && !anonymize ? { countryName: editor.countryCode } : {}),
     });
     const safeName = (anonymize ? 'native' : editor.chartName).replace(
@@ -704,6 +729,9 @@ export function App() {
       '_',
     );
     downloadTextFile(`${safeName}.jhd`, jhd);
+    if (portable !== editor.localDateTimeIso) {
+      showToast((locale === 'ru' ? 'Дата для календаря .jhd · ' : 'Date in the .jhd calendar · ') + portable.slice(0, 10));
+    }
   };
 
   const handleExportJson = async () => {
@@ -1307,7 +1335,7 @@ export function App() {
           theme={prefs.theme}
           onToggleTheme={() => prefs.setTheme((th) => (th === 'paper' ? 'graphite' : 'paper'))}
           anonymize={anonymize}
-          onToggleAnonymize={() => setAnonymize((a) => !a)}
+          onToggleAnonymize={toggleIdentity}
           updateSnapshot={updateSnapshot}
           canShowInstallGuide={pwaInstall.canShowInstallGuide}
           platform={pwaInstall.platform}
@@ -1393,7 +1421,7 @@ export function App() {
             hasChart={canExport}
             onOpenAi={() => setAiModalOpen(true)}
             anonymize={anonymize}
-            onToggleAnonymize={() => setAnonymize((a) => !a)}
+            onToggleAnonymize={toggleIdentity}
             onShareLink={() => void handleShareLink()}
             onPrint={handlePrint}
             canToggleDesktopLayout={layout.canToggleDesktopLayout}
@@ -1441,6 +1469,7 @@ export function App() {
                 onCloseDrawer={() => setActiveDrawer(null)}
                 onNewChart={() => { if (canLeaveChart()) editor.handleNewChart(); }}
                 anonymize={anonymize}
+                onShowIdentity={toggleIdentity}
                 displayChartTitle={displayChartTitle}
                 activeId={editor.activeId}
                 formResetSeq={editor.formResetSeq}
@@ -1482,7 +1511,7 @@ export function App() {
                 isManualOffset={editor.isManualOffset}
                 onChangeIsManualOffset={editor.setIsManualOffset}
                 tzResolution={tzResolution}
-                tzCompactSummary={tzCompactSummary}
+                tzCompactSummary={anonymize && !editor.isManualOffset ? undefined : tzCompactSummary}
                 tzExplanation={tzExplanation}
                 tzSourceLabel={tzSourceLabel}
                 cityQuery={editor.cityQuery}
@@ -1760,13 +1789,15 @@ export function App() {
                 yogaReport={yogaReport}
                 meta={{
                   name: editor.chartName,
+                  calendar: editor.calendar,
+                  corridorMinutes: timeCorridorMin,
+                  ...(periodTime !== null ? { eventLocalTime: periodTime } : {}),
                   localDateTime: editor.localDateTimeIso,
                   locationName: editor.locationName,
                   utcOffsetMinutes: editor.utcOffsetMinutes,
                 }}
                 nowJdUt={nowJd}
-                anonymize={anonymize}
-                onToggleAnonymize={() => setAnonymize((a) => !a)}
+                hideIdentity={anonymize}
                 locale={locale}
                 terminology={terminology}
                 onToast={(msg) => showToast(msg)}
