@@ -24,6 +24,7 @@ import {
 import type { BackupReminderReason } from '../services/backupReminder.ts';
 import type { EpheStatusSnapshot } from '../services/computeService.ts';
 import type { WorkspaceLayoutInfo } from '../services/layoutMode.ts';
+import { formatOffsetStr } from '../utils/chartHelpers.ts';
 import type { CenterTab, DrawerTab, MobileSection } from '../utils/chartHelpers.ts';
 import { ChunkErrorBoundary } from './ChunkErrorBoundary.tsx';
 import { GrahaInspector, type InspectorYogaChip } from './GrahaInspector.tsx';
@@ -51,6 +52,8 @@ interface AnalyticsWorkspaceProps {
   displayChartTitle: string;
   birthDate: string;
   birthTime: string;
+  utcOffsetMinutes: number;
+  dirty: boolean;
   birthYear: number;
   displayPlace: string;
   sensitivityBadge: ReactNode;
@@ -113,6 +116,8 @@ export function AnalyticsWorkspace({
   displayChartTitle,
   birthDate,
   birthTime,
+  utcOffsetMinutes,
+  dirty,
   birthYear,
   displayPlace,
   sensitivityBadge,
@@ -559,19 +564,21 @@ export function AnalyticsWorkspace({
     <div className="right-pane" ref={paneRef}>
       <div className="right-pane-header">
         {!isMobileViewport && bookmarks}
-        {/* QUIET FRAMELESS 1-LINE STATUS BAR */}
         <div className="right-meta-strip desktop-only">
           {!(activeDrawer === 'input' && effectiveDrawerPinned) ? (
             <button
               type="button"
               className="right-meta-title-btn"
               onClick={onOpenInputDrawer}
-              title={locale === 'ru' ? 'Открыть данные рождения' : 'Open birth data'}
+              title={`${locale === 'ru' ? 'Открыть данные рождения' : 'Open birth data'} · ${displayChartTitle} · ${birthDate} ${birthTime} ${formatOffsetStr(utcOffsetMinutes)} ${displayPlace}`}
             >
-              <strong>{displayChartTitle}</strong>
+              <span className="right-meta-who">
+                <strong>{displayChartTitle}</strong>
+                {displayPlace && <span>{displayPlace}</span>}
+              </span>
               <span className="tabular right-meta-date">
-                {birthDate} {birthTime.slice(0, 5)}
-                {displayPlace ? ` · ${displayPlace}` : ''}
+                {birthDate} {birthTime} · {formatOffsetStr(utcOffsetMinutes)}
+                {dirty && <span className="right-meta-dirty">{locale === 'ru' ? 'Не сохранено' : 'Unsaved'}</span>}
               </span>
             </button>
           ) : (
@@ -637,8 +644,8 @@ export function AnalyticsWorkspace({
                   mobileSection !== 'table' && mobileSection !== 'dasha' ? 'mobile-hide' : ''
                 }`}
               >
-                <div className="chart-toolbar" style={{ marginBottom: 8 }}>
-                  <div className="chip-group compact-chips">
+                {(!isMobileViewport || centerTab !== 'dasha') && <div className="chart-toolbar" style={{ marginBottom: 8 }}>
+                  <div className="chip-group compact-chips analysis-tabs">
                     <button
                       type="button"
                       className={`chip ${centerTab === 'table' ? 'active' : ''}`}
@@ -657,10 +664,10 @@ export function AnalyticsWorkspace({
                         onChangeMobileSection('table');
                       }}
                     >
-                      ✦ {t.yogasTab}
+                      {t.yogasTab}
                       {yogaReport ? ` (${yogaReport.all.length})` : ''}
                     </button>
-                    <button
+                    {!isMobileViewport && (<button
                       type="button"
                       className={`chip ${centerTab === 'dasha' ? 'active' : ''}`}
                       onClick={() => {
@@ -669,7 +676,7 @@ export function AnalyticsWorkspace({
                       }}
                     >
                       {t.dashaTab}
-                    </button>
+                    </button>)}
                     <button
                       type="button"
                       className={`chip ${centerTab === 'panchanga' ? 'active' : ''}`}
@@ -707,7 +714,7 @@ export function AnalyticsWorkspace({
                       {locale === 'ru' ? 'Сбросить' : 'Clear'}
                     </button>
                   )}
-                </div>
+                </div>}
 
                 {centerTab === 'table' && renderGrahasTableContent()}
                 {centerTab === 'yogas' && renderYogasContent()}
@@ -720,6 +727,7 @@ export function AnalyticsWorkspace({
               style={inspectorFirst && selectedGraha && !isMobileViewport ? { order: -1 } : undefined}
               className={`inspector-col ${
                 mobileSection === 'db' ||
+                (mobileSection !== 'charts' && !selectedGraha) ||
                 (selectedGraha !== null &&
                   !(layout.isMobileLandscape && mobileSection === 'charts'))
                   ? 'mobile-hide'

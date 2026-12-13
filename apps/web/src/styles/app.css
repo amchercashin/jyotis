@@ -2270,20 +2270,23 @@ input[type='time'] {
   vertical-align: middle;
 }
 
-/* Frameless 1-line Chart Passport & Sensitivity Strip at top of Right Pane */
+/* Chart identity, birth time and sensitivity share the width available beside the charts. */
 .right-meta-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 2px 2px 1px;
+  container: chart-header / inline-size;
+  padding: 0 2px;
   min-width: 0;
 }
 
 .right-meta-title-btn {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
   border: none;
   background: transparent;
   padding: 2px 4px 2px 0;
@@ -2291,12 +2294,30 @@ input[type='time'] {
   cursor: pointer;
   color: var(--ink);
   font-size: 13.4px;
-  min-width: 0;
   overflow: hidden;
   text-align: left;
 }
 
-.right-meta-title-btn strong {
+.right-meta-who,
+.right-meta-date {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.right-meta-who > span,
+.right-meta-dirty {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.right-meta-dirty {
+  color: var(--accent);
+  font-weight: 600;
+}
+.right-meta-who > span {
+  flex-shrink: 2;
+}
+.right-meta-who > * {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2316,6 +2337,27 @@ input[type='time'] {
 
 .right-meta-spacer {
   flex: 1;
+}
+@container chart-header (max-width: 504px) {
+  .right-meta-strip .right-meta-who > span {
+    display: none;
+  }
+  .right-meta-date {
+    flex-wrap: wrap;
+    column-gap: 6px;
+    row-gap: 2px;
+    white-space: normal;
+  }
+}
+@container chart-header (min-width: 790px) {
+  .right-meta-title-btn {
+    flex-direction: row;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .right-meta-date {
+    flex-shrink: 0;
+  }
 }
 
 /* Settings Modal Display Section */
@@ -3099,6 +3141,7 @@ input[type='time'] {
 /* Jyotishpedia styles are lazy-loaded from styles/jyotishpedia.css */
 
 .chart-slot-select {
+  field-sizing: content;
   width: auto;
   min-width: 0;
   padding: 2px 6px;
@@ -3122,7 +3165,7 @@ input[type='time'] {
     gap: 4px;
   }
   .chart-card-head-left {
-    max-width: 56%;
+    max-width: 60%;
     gap: 3px;
   }
   .chart-slot-select {
@@ -4283,6 +4326,15 @@ input[type='time'] {
   .tabs-panel .chart-toolbar {
     flex-wrap: wrap;
     gap: 6px;
+  }
+  .tabs-panel .analysis-tabs {
+    width: 100%;
+    justify-content: space-between;
+    gap: 1px;
+  }
+  .analysis-tabs .chip {
+    flex: 1;
+    padding: 6px 3px;
   }
 
   .chart-meta-inline {

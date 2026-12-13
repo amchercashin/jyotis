@@ -75,7 +75,7 @@ export function GrahaInspector({
     return (
       <div>
         <div className="overview-triad">
-          <div><Term id="concept.lagna">{ru?'Лагна':'Lagna'}</Term><strong>{formatRashiName(chart.lagna.signIndex,locale,terminology)}</strong></div>
+          <div><Term id="concept.lagna">{ru?'Лагна':'Lagna'}</Term> · D-1<strong>{formatRashiName(chart.lagna.signIndex,locale,terminology)}</strong></div>
           <button type="button" onClick={()=>onSelectGraha?.(lagnesh)}>
             {ru?'Управитель лагны':'Lagna lord'}<strong>{formatGrahaName(lagnesh,locale,terminology)} · {ru?'дом':'H'} {chart.grahas[lagnesh].wholeSignHouse}</strong>
           </button>

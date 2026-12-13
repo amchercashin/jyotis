@@ -29,13 +29,13 @@ import { HoverTooltip } from './HoverTooltip.tsx';
 import { StorageBackupBanner } from './StorageBackupBanner.tsx';
 import {
   VedicChartSvg,
+  getChartViewMeta,
   getChartViewShortTab,
   type ChartLayers,
   type ChartStyle,
   type ChartViewId,
 } from './VedicChartSvg.tsx';
 
-const D1_META = SHODASHAVARGAS.find((v) => v.id === 'D1')!;
 const D9_META = SHODASHAVARGAS.find((v) => v.id === 'D9')!;
 
 interface ChartsStageProps {
@@ -127,22 +127,19 @@ export function ChartsStage({
     <>
       <optgroup label={t.coreChartsGroup}>
         <option value="D1">
-          D1 · {locale === 'ru' ? D1_META.ru : D1_META.en}
+          D-1 · {locale === 'ru' ? 'Раши' : 'Rashi'}
         </option>
         <option value="CHANDRA">{t.chandraChartLabel}</option>
         <option value="D9">
-          D9 · {locale === 'ru' ? D9_META.ru : D9_META.en}
+          D-9 · {locale === 'ru' ? D9_META.ru : D9_META.en}
         </option>
         <option value="CHALIT">{t.chalitChartLabel}</option>
         <option value="SURYA">{t.suryaChartLabel}</option>
       </optgroup>
       <optgroup label={t.vargaChartsGroup}>
         {REFINING_VARGAS.map((v) => (
-          <option key={v.id} value={v.id}>
-            {v.id} ·{' '}
-            {locale === 'ru'
-              ? `${v.ru} (${v.domainRu.split(',')[0]})`
-              : `${v.en} (${v.domainEn.split(',')[0]})`}
+          <option key={v.id} value={v.id} title={locale === 'ru' ? v.domainRu : v.domainEn}>
+            D-{v.division} · {v[locale]}
           </option>
         ))}
       </optgroup>
@@ -218,6 +215,7 @@ export function ChartsStage({
             <div className="charts-pair grid-2x2">
               {(isMobileViewport ? [mobileSlotIdx] : ([0, 1, 2, 3] as const)).map((slotIdx) => {
                 const viewId = chartSlots[slotIdx];
+                const meta = getChartViewMeta(viewId, locale);
                 const supportsMoonOverlay = viewId === 'D1' || viewId === 'CHALIT';
                 const isYogaLens = viewId === 'D1' || viewId === 'CHANDRA' || viewId === 'D9';
                 const slotYogas = isYogaLens && yogaReport ? yogaReport.byLens[viewId] : [];
@@ -233,7 +231,8 @@ export function ChartsStage({
                           onChange={(e) =>
                             onChangeChartSlot(slotIdx, e.target.value as ChartViewId)
                           }
-                          aria-label={`Chart slot ${slotIdx + 1}`}
+                          aria-label={`${locale === 'ru' ? 'Карта в окне' : 'Chart slot'} ${slotIdx + 1}`}
+                          title={`${meta[locale]} · ${locale === 'ru' ? meta.domainRu : meta.domainEn}`}
                         >
                           {renderChartOptions()}
                         </select>
@@ -277,7 +276,7 @@ export function ChartsStage({
                           />
                         )}
                       </div>
-                      <span className="tabular chart-slot-ref">
+                      <span className="tabular chart-slot-ref" title={formatSlotRefCaption(chart, viewId, locale, terminology)}>
                         {formatSlotRefCaption(chart, viewId, locale, terminology)}
                       </span>
                     </div>

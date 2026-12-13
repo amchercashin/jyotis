@@ -108,7 +108,7 @@ export function MobileTopbar({
               }}
               className="tabular"
             >
-              {birthDate} {birthTime.slice(0, 5)}
+              {birthDate} {birthTime}
             </div>
           )}
         </div>

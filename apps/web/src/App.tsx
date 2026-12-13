@@ -56,6 +56,11 @@ import { useChartEditor } from './hooks/useChartEditor.ts';
 import { useFocusTrap } from './hooks/useFocusTrap.ts';
 import { usePwaInstall } from './hooks/usePwaInstall.ts';
 import { useStorageHealth } from './hooks/useStorageHealth.ts';
+import {
+  formatIsoDateForDisplay,
+  formatIsoTimeForDisplay,
+  getDateFormatSpec,
+} from './utils/dateTimeInput.ts';
 import { useUiPreferences } from './hooks/useUiPreferences.ts';
 import { UI_TEXT } from './i18n/terms.ts';
 import { channelTitle } from './services/channel.ts';
@@ -974,6 +979,16 @@ export function App() {
 
   const displayChartTitle = anonymize ? t.nativeAnon : editor.chartName;
   const displayPlace = anonymize ? '' : editor.locationName;
+  const chartDate = formatIsoDateForDisplay(
+    editor.birthDate,
+    getDateFormatSpec(prefs.effectiveDateFormatId, locale),
+  );
+  const clock = formatIsoTimeForDisplay(editor.birthTime, prefs.effectiveClockFormat, true);
+  const chartTime = prefs.effectiveClockFormat === '12h' ? `${clock.text} ${clock.meridiem}` : clock.text;
+  const timeSuffix = ` (${editor.birthTime.slice(0, 5)})`;
+  const chartHeading = editor.activeId.startsWith('famous-') && displayChartTitle.endsWith(timeSuffix)
+    ? displayChartTitle.slice(0, -timeSuffix.length)
+    : displayChartTitle || t.unnamed;
 
   // Keep PDF filename clean and privacy-safe even when invoked directly via Cmd+P / Ctrl+P
   useEffect(() => {
@@ -1222,9 +1237,9 @@ export function App() {
           onDay={showDay}
           onPlain={()=>{prefs.setTableView('plain');switchMobileSection('table','table');}}
           mobileSection={mobileSection}
-          displayChartTitle={displayChartTitle}
-          birthDate={editor.birthDate}
-          birthTime={editor.birthTime}
+          displayChartTitle={chartHeading}
+          birthDate={chartDate}
+          birthTime={chartTime}
           hasChart={Boolean(res)}
           mobileMenuOpen={mobileMenuOpen}
           onToggleMobileMenu={() => setMobileMenuOpen((o) => !o)}
@@ -1486,9 +1501,9 @@ export function App() {
               bookmarks={bookmarks}
               mobileSection={mobileSection}
               isMobileViewport={isMobileViewport}
-              displayChartTitle={displayChartTitle}
-              birthDate={editor.birthDate}
-              birthTime={editor.birthTime}
+              displayChartTitle={chartHeading}
+              birthDate={chartDate}
+              birthTime={chartTime}
               utcOffsetMinutes={editor.utcOffsetMinutes}
               displayPlace={displayPlace}
               sensitivityBadge={sensitivityBadge}
@@ -1568,9 +1583,11 @@ export function App() {
               activeDrawer={activeDrawer}
               effectiveDrawerPinned={effectiveDrawerPinned}
               onOpenInputDrawer={() => setActiveDrawer('input')}
-              displayChartTitle={displayChartTitle}
-              birthDate={editor.birthDate}
-              birthTime={editor.birthTime}
+              displayChartTitle={chartHeading}
+              birthDate={chartDate}
+              birthTime={chartTime}
+              utcOffsetMinutes={editor.utcOffsetMinutes}
+              dirty={editor.hasUnsavedEdits}
               birthYear={editor.birthYear}
               displayPlace={displayPlace}
               sensitivityBadge={sensitivityBadge}
