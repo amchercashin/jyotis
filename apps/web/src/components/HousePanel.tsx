@@ -7,7 +7,7 @@ import {
   type RashiIndex,
   type VargaId,
 } from '@jyotish/core';
-import { castsFullAspect } from '@jyotish/rules';
+import { castsFullAspect } from '@jyotish/rules/aspects';
 import {
   formatGrahaName,
   formatGrahaShort,

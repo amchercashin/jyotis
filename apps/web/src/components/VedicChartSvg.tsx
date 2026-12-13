@@ -5,7 +5,8 @@ import type {
   RashiIndex,
   VargaId,
 } from '@jyotish/core';
-import { getFullAspectOffsets, type DetectedYoga } from '@jyotish/rules';
+import type { DetectedYoga } from '@jyotish/rules';
+import { getFullAspectOffsets } from '@jyotish/rules/aspects';
 import { ALL_GRAHAS, SHODASHAVARGAS, getVargaSignDignity } from '@jyotish/core';
 import {
   UI_TEXT,
