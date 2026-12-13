@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   BookOpen,
   Eye,
@@ -21,13 +22,17 @@ import {
 import type { AppUpdateSnapshot } from '../services/appUpdater.ts';
 import type { Platform } from '../services/storageProtection.ts';
 import type { Theme } from '../services/uiPrefs.ts';
-import type { MobileSection } from '../utils/chartHelpers.ts';
+import { formatOffsetStr, type MobileSection } from '../utils/chartHelpers.ts';
+import { InfoPopover } from './InfoPopover.tsx';
 
 interface MobileTopbarProps {
   mobileSection: MobileSection;
   displayChartTitle: string;
   birthDate: string;
   birthTime: string;
+  utcOffsetMinutes: number;
+  displayPlace: string;
+  landscapeBadge?: ReactNode;
   hasChart: boolean;
   mobileMenuOpen: boolean;
   onToggleMobileMenu: () => void;
@@ -60,6 +65,9 @@ export function MobileTopbar({
   displayChartTitle,
   birthDate,
   birthTime,
+  utcOffsetMinutes,
+  displayPlace,
+  landscapeBadge,
   hasChart,
   mobileMenuOpen,
   onToggleMobileMenu,
@@ -87,11 +95,12 @@ export function MobileTopbar({
   onPrint,
 }: MobileTopbarProps) {
   const t = UI_TEXT[locale];
-  const showActiveChartTitle = mobileSection !== 'charts' && mobileSection !== 'db';
+  const showActiveChartTitle = mobileSection !== 'db';
+  const contextLabel = locale === 'ru' ? 'Данные открытой карты' : 'Current chart details';
 
   return (
     <header className="topbar mobile-topbar no-print">
-      <div className="brand">
+      <div className={showActiveChartTitle ? 'brand current-chart' : 'brand'}>
         <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="brand-mark" />
         <div style={{ minWidth: 0 }}>
           <div className="brand-title">
@@ -112,8 +121,16 @@ export function MobileTopbar({
             </div>
           )}
         </div>
+        {showActiveChartTitle && (
+          <InfoPopover title={contextLabel} ariaLabel={contextLabel}>
+            <strong>{displayChartTitle}</strong>
+            <div className="tabular">{birthDate} {birthTime} · {formatOffsetStr(utcOffsetMinutes)}</div>
+            {displayPlace && <div>{displayPlace}</div>}
+          </InfoPopover>
+        )}
       </div>
 
+      {mobileSection === 'charts' && landscapeBadge}
       <div className="topbar-actions">
         <button type="button" className="btn" onClick={onDay}>
           <Sunrise size={15} /> {locale==='ru'?'День':'Day'}

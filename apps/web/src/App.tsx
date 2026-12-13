@@ -1340,6 +1340,9 @@ export function App() {
           displayChartTitle={chartHeading}
           birthDate={chartDate}
           birthTime={chartTime}
+          utcOffsetMinutes={editor.utcOffsetMinutes}
+          displayPlace={displayPlace}
+          landscapeBadge={layout.isMobileLandscape ? sensitivityBadge : null}
           hasChart={canExport}
           mobileMenuOpen={mobileMenuOpen}
           onToggleMobileMenu={() => setMobileMenuOpen((o) => !o)}
@@ -1610,12 +1613,9 @@ export function App() {
               bookmarks={bookmarks}
               mobileSection={mobileSection}
               isMobileViewport={isMobileViewport}
-              displayChartTitle={chartHeading}
-              birthDate={chartDate}
-              birthTime={chartTime}
               utcOffsetMinutes={editor.utcOffsetMinutes}
               displayPlace={displayPlace}
-              sensitivityBadge={sensitivityBadge}
+              sensitivityBadge={layout.isMobileLandscape ? null : sensitivityBadge}
               storageError={storageError}
               showStorageReminder={storageHealth.showReminder}
               reminderReason={storageHealth.reminderReason}

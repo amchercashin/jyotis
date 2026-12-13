@@ -42,9 +42,6 @@ interface ChartsStageProps {
   bookmarks: ReactNode;
   mobileSection: MobileSection;
   isMobileViewport: boolean;
-  displayChartTitle: string;
-  birthDate: string;
-  birthTime: string;
   utcOffsetMinutes: number;
   displayPlace: string;
   sensitivityBadge: ReactNode;
@@ -84,9 +81,6 @@ export function ChartsStage({
   bookmarks,
   mobileSection,
   isMobileViewport,
-  displayChartTitle,
-  birthDate,
-  birthTime,
   utcOffsetMinutes,
   displayPlace,
   sensitivityBadge,
@@ -148,44 +142,44 @@ export function ChartsStage({
 
   return (
     <section className={`charts-stage ${mobileSection !== 'charts' ? 'mobile-hide' : ''}`}>
-      {isMobileViewport && bookmarks}
-      {/* Mobile-only compact chart title & sensitivity bar */}
-      <div className="panel mobile-only-block" style={{ marginBottom: 8, padding: '8px 10px' }}>
-        <div className="chart-toolbar" style={{ marginBottom: 0 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-            <strong style={{ fontSize: 14.2 }}>{displayChartTitle}</strong>
-            <span className="tabular chart-meta-inline">
-              {birthDate} {birthTime} ({formatOffsetStr(utcOffsetMinutes)})
-              {displayPlace ? ` · ${displayPlace}` : ''}
-            </span>
+      {isMobileViewport && (
+        <div className="chart-context">
+          {bookmarks}
+          <div className="mobile-only-block chart-context-bar">
+            <div className="chart-toolbar">
+              <span className="tabular chart-meta-inline">
+                {formatOffsetStr(utcOffsetMinutes)}
+                {displayPlace ? ` · ${displayPlace}` : ''}
+              </span>
+              {sensitivityBadge}
+            </div>
           </div>
-          {sensitivityBadge}
-        </div>
-      </div>
 
-      {isMobileViewport && storageError && (
-        <div
-          className="notice-warn"
-          style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', margin: '0 0 8px' }}
-        >
-          {locale === 'ru'
-            ? 'Локальная база браузера недоступна — сохранённые карты могут не сохраниться после закрытия вкладки.'
-            : 'Local browser storage is unavailable — saved charts may not persist after closing this tab.'}
-        </div>
-      )}
+          {storageError && (
+            <div
+              className="notice-warn"
+              style={{ borderColor: 'var(--malefic)', color: 'var(--malefic)', margin: '0 0 8px' }}
+            >
+              {locale === 'ru'
+                ? 'Локальная база браузера недоступна — сохранённые карты могут не сохраниться после закрытия вкладки.'
+                : 'Local browser storage is unavailable — saved charts may not persist after closing this tab.'}
+            </div>
+          )}
 
-      {isMobileViewport && showStorageReminder && (
-        <div style={{ marginBottom: 8 }}>
-          <StorageBackupBanner
-            reason={reminderReason}
-            ownCount={ownCount}
-            unbackedCount={unbackedCount}
-            canShowInstallGuide={canShowInstallGuide}
-            locale={locale}
-            onDownloadBackup={onDownloadBackup}
-            onOpenInstall={onOpenInstall}
-            onSnooze={onSnoozeReminder}
-          />
+          {showStorageReminder && (
+            <div style={{ marginBottom: 8 }}>
+              <StorageBackupBanner
+                reason={reminderReason}
+                ownCount={ownCount}
+                unbackedCount={unbackedCount}
+                canShowInstallGuide={canShowInstallGuide}
+                locale={locale}
+                onDownloadBackup={onDownloadBackup}
+                onOpenInstall={onOpenInstall}
+                onSnooze={onSnoozeReminder}
+              />
+            </div>
+          )}
         </div>
       )}
 
