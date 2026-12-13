@@ -347,6 +347,8 @@ export function App() {
   // Seed IndexedDB & decode URL hash chart on mount
   const loadChartRef = useRef(editor.loadChartIntoEditor);
   loadChartRef.current = editor.loadChartIntoEditor;
+  const newChartRef = useRef(editor.handleNewChart);
+  newChartRef.current = editor.handleNewChart;
   const loadSharedRef = useRef(editor.loadSharedChart);
   loadSharedRef.current = editor.loadSharedChart;
 
@@ -360,8 +362,9 @@ export function App() {
         if (cancelled) return;
         setStorageError(null);
         setSavedCharts(list);
-        if (!shared && !dirtyRef.current && activeIdRef.current === initialId && list[0]) {
-          loadChartRef.current(list[0]);
+        if (!shared && !dirtyRef.current && activeIdRef.current === initialId) {
+          if (list[0]) loadChartRef.current(list[0]);
+          else newChartRef.current();
         }
       })
       .catch((err) => {
@@ -514,9 +517,9 @@ export function App() {
         editor.setSavedDraftSignature(makeRecordDraftSignature(saved));
       }
       showToast(
-        locale === 'ru'
-          ? `Карта «${saved.name}» сохранена локально`
-          : `Saved "${saved.name}" locally`,
+        anonymize
+          ? (locale === 'ru' ? 'Карта сохранена локально' : 'Chart saved locally')
+          : locale === 'ru' ? `Карта «${saved.name}» сохранена локально` : `Saved "${saved.name}" locally`,
       );
       return draftRef.current === editor.currentDraftSignature;
     } catch (err) {
@@ -567,7 +570,7 @@ export function App() {
       const list = await chartRepository.list();
       setStorageError(null);
       setSavedCharts(list);
-      showToast(`${t.addedToMyChartsToast}: «${saved.name}»`);
+      showToast(anonymize ? t.addedToMyChartsToast : `${t.addedToMyChartsToast}: «${saved.name}»`);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       setStorageError(msg);
@@ -603,15 +606,17 @@ export function App() {
   };
 
   const handleDeleteChart = async (rec: SavedChartRecord) => {
+    if (rec.id === editor.activeId && !canLeaveChart()) return;
     try {
       await chartRepository.softDelete(rec.id);
       const list = await chartRepository.list();
       setStorageError(null);
       setSavedCharts(list);
-      if (rec.id === editor.activeId && list[0]) {
-        editor.loadChartIntoEditor(list[0]);
+      if (rec.id === activeIdRef.current && draftRef.current === editor.currentDraftSignature) {
+        if (list[0]) editor.loadChartIntoEditor(list[0]);
+        else editor.handleNewChart();
       }
-      showToast(`${t.deletedToast}: «${rec.name}»`, {
+      showToast(anonymize ? t.deletedToast : `${t.deletedToast}: «${rec.name}»`, {
         undoLabel: t.undo,
         ms: 5200,
         onUndo: () => {
@@ -620,7 +625,6 @@ export function App() {
               await chartRepository.restore(rec);
               const refreshed = await chartRepository.list();
               setSavedCharts(refreshed);
-              editor.loadChartIntoEditor(rec);
               showToast(t.restoredToast);
             } catch (undoErr) {
               showToast(undoErr instanceof Error ? undoErr.message : String(undoErr));
@@ -672,8 +676,11 @@ export function App() {
       const saved = await chartRepository.save(rec);
       const list = await chartRepository.list();
       setSavedCharts(list);
-      editor.loadChartIntoEditor(saved);
-      showToast(locale === 'ru' ? `Импортирован файл ${file.name}` : `Imported ${file.name}`);
+      const keptDraft = dirtyRef.current || draftRef.current !== editor.currentDraftSignature;
+      if (!keptDraft) editor.loadChartIntoEditor(saved);
+      showToast(keptDraft
+        ? (locale === 'ru' ? 'Карта добавлена в базу. Черновик остался открыт.' : 'Chart imported. Your draft is still open.')
+        : locale === 'ru' ? 'Карта из .jhd открыта' : 'Opened .jhd chart');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'JHD parse error');
     }
@@ -700,6 +707,9 @@ export function App() {
   };
 
   const handleExportJson = async () => {
+    if (anonymize && !window.confirm(locale === 'ru'
+      ? 'Полная резервная копия включает имена, места и заметки всех сохранённых карт. Скачать её на это устройство?'
+      : 'A full backup includes names, places and notes for all saved charts. Download it to this device?')) return;
     try {
       const json = await chartRepository.exportJson();
       downloadTextFile(
@@ -726,23 +736,26 @@ export function App() {
         );
       }
       const hadOwnBefore = storageHealth.ownCount > 0;
-      const result = await chartRepository.importJson(await file.text(), locale);
+      const text = await file.text();
+      const result = await chartRepository.importJson(
+        text, locale, dirtyRef.current ? activeIdRef.current : undefined,
+      );
       const list = await chartRepository.list();
       setStorageError(null);
       setSavedCharts(list);
       storageHealth.recordBackupImport(hadOwnBefore);
 
       const updatedActive = result.records.find((r) => r.id === editor.activeId);
-      if (updatedActive) {
-        editor.loadChartIntoEditor(updatedActive);
-      } else if (!hadOwnBefore && result.records[0]) {
-        editor.loadChartIntoEditor(result.records[0]);
+      if (!dirtyRef.current && draftRef.current === editor.currentDraftSignature) {
+        const next = updatedActive ?? (!hadOwnBefore ? result.records[0] : undefined);
+        if (next) editor.loadChartIntoEditor(next);
       }
 
       const details =
         locale === 'ru'
           ? [
               result.added > 0 ? `новых: ${result.added}` : '',
+              result.copies > 0 ? `из них отдельных копий: ${result.copies}` : '',
               result.updated > 0 ? `обновлено: ${result.updated}` : '',
               result.skipped > 0 ? `пропущено: ${result.skipped}` : '',
             ]
@@ -750,6 +763,7 @@ export function App() {
               .join(', ')
           : [
               result.added > 0 ? `${result.added} added` : '',
+              result.copies > 0 ? `including ${result.copies} separate copies` : '',
               result.updated > 0 ? `${result.updated} updated` : '',
               result.skipped > 0 ? `${result.skipped} skipped` : '',
             ]
@@ -1494,6 +1508,8 @@ export function App() {
 
             {(isMobileViewport || activeDrawer === 'db') && (
               <ChartsDbDrawer
+                clockFormat={prefs.effectiveClockFormat}
+                dateFormat={prefs.effectiveDateFormatId}
                 locale={locale}
                 terminology={terminology}
                 canPinDrawer={layout.canPinDrawer}
@@ -1505,7 +1521,7 @@ export function App() {
                 anonymize={anonymize}
                 activeId={editor.activeId}
                 savedCharts={savedCharts}
-                filteredSaved={filteredSaved}
+                filteredSaved={anonymize ? savedCharts : filteredSaved}
                 savedChartIds={savedChartIds}
                 dbFilter={dbFilter}
                 onChangeDbFilter={setDbFilter}

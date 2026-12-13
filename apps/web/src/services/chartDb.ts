@@ -16,8 +16,8 @@ export { db, type IndexedCityRow, type MetaRow };
  * отпечаток перестаёт совпадать и карта считается пользовательской — обновления
  * библиотеки её никогда не перезапишут.
  */
-export function computeChartSeedFingerprint(record: SavedChartRecord): string {
-  const payload = JSON.stringify([
+function chartContentKey(record: SavedChartRecord): string {
+  return JSON.stringify([
     record.id,
     record.name,
     record.localDateTime,
@@ -37,6 +37,10 @@ export function computeChartSeedFingerprint(record: SavedChartRecord): string {
     record.presetId,
     ...(record.calcConfig ? [parseCustomConfig(record.calcConfig)] : []),
   ]);
+}
+
+export function computeChartSeedFingerprint(record: SavedChartRecord): string {
+  const payload = chartContentKey(record);
   let h1 = 0x811c9dc5;
   let h2 = 0x9e3779b9;
   for (let i = 0; i < payload.length; i++) {
@@ -115,18 +119,20 @@ const LEGACY_V1_DEMO_BY_ID = new Map<string, SavedChartRecord>(
 );
 
 function matchesTemplateRecord(record: SavedChartRecord, template: SavedChartRecord): boolean {
-  return (
-    record.name === template.name &&
-    record.localDateTime === template.localDateTime &&
-    record.locationName === template.locationName &&
-    record.notes === template.notes &&
-    record.updatedAt === template.updatedAt
-  );
+  return record.updatedAt === template.updatedAt && chartContentKey(record) === chartContentKey(template);
 }
 
 export function isUntouchedLegacyV1DemoChart(record: SavedChartRecord): boolean {
   const legacy = LEGACY_V1_DEMO_BY_ID.get(record.id);
-  return legacy ? matchesTemplateRecord(record, legacy) : false;
+  if (!legacy) return false;
+  // Some v1 exports omitted the generated offset note. User notes, tags
+  // and all calculation inputs must still match the original template.
+  return matchesTemplateRecord(
+    record.historicalNote === undefined && legacy.historicalNote
+      ? { ...record, historicalNote: legacy.historicalNote }
+      : record,
+    legacy,
+  );
 }
 
 /**
@@ -235,8 +241,64 @@ export interface ImportJsonResult {
   imported: number;
   added: number;
   updated: number;
+  copies: number;
   skipped: number;
   records: SavedChartRecord[];
+}
+
+/**
+ * Restore without overwriting another consultation. A changed copy of a
+ * starter may replace its pristine template, never a user's own version.
+ * Stable candidate IDs keep repeated imports idempotent. Compare the actual
+ * fields before reusing an ID, including for collisions inside one file.
+ */
+export function planBackupMerge(
+  existing: readonly SavedChartRecord[],
+  backup: ParsedChartsBackup,
+  protectedId?: string,
+): ImportJsonResult {
+  const byId = new Map(existing.map((record) => [record.id, record]));
+  const changes = new Map<string, SavedChartRecord>();
+  let skipped = backup.skipped;
+  let copies = 0;
+  for (const incoming of backup.valid) {
+    const local = byId.get(incoming.id);
+    let record = incoming;
+    if ((local && !local.deletedAt) || protectedId === incoming.id) {
+      if (isUntouchedDemoChart(incoming) ||
+          (local && chartContentKey(local) === chartContentKey(incoming))) {
+        skipped++;
+        continue;
+      }
+      if (!local || !isUntouchedDemoChart(local) || protectedId === incoming.id) {
+        const base = 'backup-' + computeChartSeedFingerprint(incoming).slice(5);
+        let id = base;
+        let suffix = 1;
+        let duplicate = false;
+        while (byId.has(id) || id === protectedId) {
+          const found = byId.get(id);
+          if (found && !found.deletedAt &&
+              chartContentKey(found) === chartContentKey({ ...incoming, id })) {
+            duplicate = true;
+            break;
+          }
+          id = base + '-' + (++suffix);
+        }
+        if (duplicate) {
+          skipped++;
+          continue;
+        }
+        copies++;
+        const { seedFingerprint: _discard, ...data } = incoming;
+        record = { ...data, id };
+      }
+    }
+    changes.set(record.id, record);
+    byId.set(record.id, record);
+  }
+  const records = [...changes.values()];
+  const updated = existing.filter((r) => !r.deletedAt && changes.has(r.id)).length;
+  return { imported: records.length, added: records.length - updated, updated, copies, skipped, records };
 }
 
 export interface ParsedChartsBackup {
@@ -254,7 +316,7 @@ export interface ChartRepository {
   softDelete(id: string): Promise<void>;
   restore(record: SavedChartRecord): Promise<void>;
   exportJson(): Promise<string>;
-  importJson(rawJson: string, locale?: 'ru' | 'en'): Promise<ImportJsonResult>;
+  importJson(rawJson: string, locale?: 'ru' | 'en', protectedId?: string): Promise<ImportJsonResult>;
 }
 
 const MAX_BACKUP_JSON_BYTES = 10 * 1024 * 1024;
@@ -517,20 +579,20 @@ export class IndexedDbChartRepository implements ChartRepository {
   }
 
   async softDelete(id: string): Promise<void> {
-    const existing = await db.charts.get(id);
-    if (!existing) return;
-    await db.charts.put({
-      ...existing,
-      deletedAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+    await db.transaction('rw', db.charts, async () => {
+      const existing = await db.charts.get(id);
+      if (!existing || existing.deletedAt) return;
+      const now = new Date().toISOString();
+      await db.charts.put({ ...existing, deletedAt: now, updatedAt: now });
     });
   }
 
   async restore(record: SavedChartRecord): Promise<void> {
-    const { deletedAt: _drop, ...clean } = record;
-    await db.charts.put({
-      ...clean,
-      updatedAt: new Date().toISOString(),
+    await db.transaction('rw', db.charts, async () => {
+      const latest = await db.charts.get(record.id);
+      if (latest && !latest.deletedAt) return;
+      const { deletedAt: _drop, ...clean } = latest ?? record;
+      await db.charts.put({ ...clean, updatedAt: new Date().toISOString() });
     });
   }
 
@@ -548,30 +610,14 @@ export class IndexedDbChartRepository implements ChartRepository {
     );
   }
 
-  async importJson(rawJson: string, locale: 'ru' | 'en' = 'ru'): Promise<ImportJsonResult> {
-    const { valid, skipped } = parseChartsBackupJson(rawJson, locale);
-
+  async importJson(rawJson: string, locale: 'ru' | 'en' = 'ru', protectedId?: string): Promise<ImportJsonResult> {
+    const backup = parseChartsBackupJson(rawJson, locale);
     return db.transaction('rw', [db.charts, db.meta], async () => {
-      let added = 0;
-      let updated = 0;
-      for (const rec of valid) {
-        const existing = await db.charts.get(rec.id);
-        if (existing && !existing.deletedAt) {
-          updated += 1;
-        } else {
-          added += 1;
-        }
-      }
-      await db.charts.bulkPut(valid);
+      const plan = planBackupMerge(await db.charts.toArray(), backup, protectedId);
+      if (plan.records.length) await db.charts.bulkPut(plan.records);
       await db.meta.put({ key: 'seeded_v1', value: 'true' });
       await db.meta.put({ key: 'seeded_v2', value: 'true' });
-      return {
-        imported: valid.length,
-        added,
-        updated,
-        skipped,
-        records: valid,
-      };
+      return plan;
     });
   }
 }

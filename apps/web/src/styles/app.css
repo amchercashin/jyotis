@@ -2056,6 +2056,7 @@ input[type='time'] {
 }
 
 .saved-item {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2076,7 +2077,27 @@ input[type='time'] {
   background: var(--accent-soft);
 }
 
+/* The name opens the whole row. Secondary actions stay separate keyboard targets. */
+.saved-item-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+}
+.saved-item-name:focus-visible::after {
+  outline: 2px solid var(--accent);
+}
+.saved-item .chart-pin, .saved-item .btn-icon, .saved-item .rodden-badge {
+  position: relative;
+  z-index: 1;
+}
 .saved-item-name {
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+  background: none;
+  padding: 0;
+  border: 0;
   font-weight: 600;
   font-size: 12.5px;
   overflow: hidden;
@@ -2092,6 +2113,15 @@ input[type='time'] {
   white-space: nowrap;
 }
 
+.saved-item:not(.lib-item) .saved-item-sub {
+  display: -webkit-box;
+  text-wrap: balance;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .saved-tags {
   align-items: center;
   display: flex;
@@ -2101,6 +2131,10 @@ input[type='time'] {
 }
 
 .tag-pill {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 10px;
   padding: 0 5px;
   border-radius: 4px;
@@ -2110,16 +2144,23 @@ input[type='time'] {
 }
 
 /* DB drawer: My Charts / Famous Library switcher & cards */
+.db-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
 .db-view-tabs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: 100%;
-  margin-bottom: 8px;
+  grid-template-columns: 1fr 1.1fr;
+  flex: 1;
+  min-width: 0;
 }
 
 .db-view-tabs .chip {
   text-align: center;
-  padding: 5px 6px;
+  padding: 5px 3px;
+  white-space: normal;
   font-size: 11.8px;
 }
 

@@ -6,14 +6,16 @@ import {
   type FamousChartCategory,
   type FamousChartEntry,
 } from '../data/roddenMeta.ts';
-import {
-  UI_TEXT,
-  formatRashiName,
-  type Locale,
-  type TerminologyStyle,
-} from '../i18n/terms.ts';
+import { UI_TEXT, formatRashiName, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
 import type { StorageStatus } from '../services/storageProtection.ts';
-import { formatOffsetStr, type DbPanelTab } from '../utils/chartHelpers.ts';
+import {
+  formatIsoDateForDisplay,
+  formatIsoTimeForDisplay,
+  getDateFormatSpec,
+  type ClockFormat,
+  type DateFormatId,
+} from '../utils/dateTimeInput.ts';
+import { formatOffsetStr, splitIsoLocal, type DbPanelTab } from '../utils/chartHelpers.ts';
 import { HoverTooltip } from './HoverTooltip.tsx';
 import { RoddenBadge } from './RoddenBadge.tsx';
 import { StorageStatusCard } from './StorageStatusCard.tsx';
@@ -22,6 +24,8 @@ import { Term } from './Term.tsx';
 interface ChartsDbDrawerProps {
   locale: Locale;
   terminology: TerminologyStyle;
+  clockFormat: ClockFormat;
+  dateFormat: DateFormatId;
   canPinDrawer: boolean;
   drawerPinned: boolean;
   onTogglePinDrawer: () => void;
@@ -67,6 +71,8 @@ interface ChartsDbDrawerProps {
 export function ChartsDbDrawer({
   locale,
   terminology,
+  clockFormat,
+  dateFormat,
   canPinDrawer,
   drawerPinned,
   onTogglePinDrawer,
@@ -109,15 +115,36 @@ export function ChartsDbDrawer({
   onSaveFamousToMyCharts,
 }: ChartsDbDrawerProps) {
   const t = UI_TEXT[locale];
+  const spec = getDateFormatSpec(dateFormat, locale);
+  const dateOf = (iso: string) => formatIsoDateForDisplay(iso.slice(0, 10), spec);
+  const timestamp = (iso: string) => {
+    const { time } = splitIsoLocal(iso);
+    const clock = formatIsoTimeForDisplay(time, clockFormat);
+    const meridiem = clockFormat === '12h' ? ' ' + clock.meridiem : '';
+    return dateOf(iso) + ' ' + clock.text + meridiem;
+  };
 
   return (
     <div className="panel drawer-panel drawer-db-panel">
-      <div className="panel-title">
-        <span>
-          {dbView === 'saved'
-            ? `${t.myChartsTab} (${savedCharts.length})`
-            : `${t.libraryTab} (${famousLibrary?.length ?? FAMOUS_CHARTS_COUNT})`}
-        </span>
+      <div className="db-head">
+        <div className="chip-group db-view-tabs" role="group" aria-label={t.chartsDb}>
+          <button
+            type="button"
+            aria-pressed={dbView === 'saved'}
+            className={`chip ${dbView === 'saved' ? 'active' : ''}`}
+            onClick={() => onChangeDbView('saved')}
+          >
+            {t.myChartsTab} ({savedCharts.length})
+          </button>
+          <button
+            type="button"
+            aria-pressed={dbView === 'library'}
+            className={`chip ${dbView === 'library' ? 'active' : ''}`}
+            onClick={() => onChangeDbView('library')}
+          >
+            {t.libraryTab} ({famousLibrary?.length ?? FAMOUS_CHARTS_COUNT})
+          </button>
+        </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
           {canPinDrawer && (
             <button
@@ -142,27 +169,6 @@ export function ChartsDbDrawer({
             <X size={13.5} />
           </button>
         </div>
-      </div>
-
-      <div className="chip-group db-view-tabs" role="tablist" aria-label={t.chartsDb}>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={dbView === 'saved'}
-          className={`chip ${dbView === 'saved' ? 'active' : ''}`}
-          onClick={() => onChangeDbView('saved')}
-        >
-          {t.myChartsTab} ({savedCharts.length})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={dbView === 'library'}
-          className={`chip ${dbView === 'library' ? 'active' : ''}`}
-          onClick={() => onChangeDbView('library')}
-        >
-          {t.libraryTab} ({famousLibrary?.length ?? FAMOUS_CHARTS_COUNT})
-        </button>
       </div>
 
       {dbView === 'saved' ? (
@@ -193,11 +199,11 @@ export function ChartsDbDrawer({
               onClick={onImportJsonClick}
               title={
                 locale === 'ru'
-                  ? 'Импорт JSON-бэкапа (добавляет новые и обновляет совпадающие карты)'
-                  : 'Import JSON backup (adds new and updates matching charts)'
+                  ? 'Восстановить из JSON. Разные версии карты сохранятся отдельно.'
+                  : 'Restore from JSON. Different versions of a chart are kept separately.'
               }
             >
-              ↑ {locale === 'ru' ? 'Восст.' : 'Restore'}
+              ↑ {locale === 'ru' ? 'Восстановить' : 'Restore'}
             </button>
           </div>
 
@@ -222,26 +228,37 @@ export function ChartsDbDrawer({
 
           <input
             className="input db-filter-input"
-            aria-label={
-              locale === 'ru'
-                ? 'Поиск по сохранённым картам'
-                : 'Search saved charts'
-            }
+            aria-label={locale === 'ru' ? 'Поиск по сохранённым картам' : 'Search saved charts'}
             placeholder={
-              locale === 'ru'
-                ? 'Поиск по имени, городу, тегам...'
-                : 'Search name, city, tags...'
+              locale === 'ru' ? 'Поиск по имени, городу, тегам...' : 'Search name, city, tags...'
             }
-            value={dbFilter}
+            value={anonymize ? '' : dbFilter}
+            disabled={anonymize}
             onChange={(e) => onChangeDbFilter(e.target.value)}
           />
 
           <div className="saved-list">
+            {!filteredSaved.length && (
+              <div className="lib-empty">
+                {savedCharts.length
+                  ? locale === 'ru'
+                    ? 'Совпадений нет'
+                    : 'No matching charts'
+                  : locale === 'ru'
+                    ? 'Здесь появятся сохранённые карты'
+                    : 'Saved charts will appear here'}
+              </div>
+            )}
             {filteredSaved.map((c) => {
               const pinned = pinnedCharts.includes(c.id);
-              const pinLabel = locale === 'ru'
-                ? (pinned ? 'Убрать из закладок' : 'В закладки')
-                : (pinned ? 'Remove bookmark' : 'Bookmark');
+              const pinLabel =
+                locale === 'ru'
+                  ? pinned
+                    ? 'Убрать из закладок'
+                    : 'В закладки'
+                  : pinned
+                    ? 'Remove bookmark'
+                    : 'Bookmark';
               const rawLib = !anonymize ? famousById.get(c.id) : undefined;
               const libEntry =
                 rawLib &&
@@ -250,43 +267,58 @@ export function ChartsDbDrawer({
                 Math.abs(c.coordinates.longitude - rawLib.coordinates.longitude) < 1e-3
                   ? rawLib
                   : undefined;
+              const suffix = ' (' + c.localDateTime.slice(11, 16) + ')';
+              const name = anonymize
+                ? t.native
+                : libEntry && c.name.endsWith(suffix) ? c.name.slice(0, -suffix.length) : c.name;
+              const when = timestamp(c.localDateTime);
+              const place =
+                !anonymize && c.locationName ? c.locationName : formatOffsetStr(c.utcOffsetMinutes);
+              const copy = c.id.startsWith('backup-')
+                ? locale === 'ru'
+                  ? ' · из копии'
+                  : ' · backup copy'
+                : '';
+              const description = name + copy + ' · ' + when + ' · ' + place;
               return (
-                <div
-                  key={c.id}
-                  role="button"
-                  tabIndex={0}
-                  className={`saved-item ${c.id === activeId ? 'active' : ''}`}
-                  onClick={() => onSelectSavedChart(c)}
-                  onKeyDown={(e) => {
-                    if (e.target !== e.currentTarget) return;
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onSelectSavedChart(c);
-                    }
-                  }}
-                >
+                <div key={c.id} className={`saved-item ${c.id === activeId ? 'active' : ''}`}>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div className="lib-item-head">
-                      <span className="saved-item-name">
-                        {anonymize ? t.native : c.name}
-                      </span>
+                      <button
+                        type="button"
+                        className="saved-item-name"
+                        title={description}
+                        aria-label={description}
+                        aria-current={c.id === activeId ? 'true' : undefined}
+                        onClick={() => onSelectSavedChart(c)}
+                      >
+                        {name}
+                      </button>
                       {libEntry && <RoddenBadge entry={libEntry} locale={locale} />}
                     </div>
                     <div className="saved-item-sub tabular">
-                      {c.localDateTime.replace('T', ' ').slice(0, 16)}
-                      {!anonymize && c.locationName
-                        ? ` · ${c.locationName}`
-                        : ` · ${formatOffsetStr(c.utcOffsetMinutes)}`}
+                      {when}
+                      {copy} · {place}
                     </div>
                     {!anonymize && (
                       <div className="saved-tags">
-                  {!anonymize && <button type="button" className={`btn chart-pin ${pinned ? 'btn-active' : ''}`}
-                    aria-label={pinLabel + ' · ' + c.name} aria-pressed={pinned}
-                    title={pinLabel} onClick={e=>{e.stopPropagation();onToggleChartPin(c.id);}}>
-                    {pinned ? <Check size={13}/> : <BookmarkPlus size={13}/>}
-                    {locale==='ru' ? (pinned?'В закладках':'В закладки') : (pinned?'Saved':'Bookmark')}
-                  </button>}
-
+                        <button
+                          type="button"
+                          className={`btn chart-pin ${pinned ? 'btn-active' : ''}`}
+                          aria-label={pinLabel + ' · ' + name}
+                          aria-pressed={pinned}
+                          title={pinLabel}
+                          onClick={() => onToggleChartPin(c.id)}
+                        >
+                          {pinned ? <Check size={13} /> : <BookmarkPlus size={13} />}
+                          {locale === 'ru'
+                            ? pinned
+                              ? 'В закладках'
+                              : 'В закладки'
+                            : pinned
+                              ? 'Bookmarked'
+                              : 'Bookmark'}
+                        </button>
                         {c.tags.slice(0, 3).map((tag) => (
                           <span key={tag} className="tag-pill">
                             #{tag}
@@ -299,11 +331,9 @@ export function ChartsDbDrawer({
                     type="button"
                     className="btn btn-icon"
                     style={{ border: 'none', background: 'transparent', padding: 4 }}
-                    aria-label={locale === 'ru' ? 'Удалить карту' : 'Delete chart'}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onDeleteChart(c);
-                    }}
+                    title={locale === 'ru' ? 'Удалить карту' : 'Delete chart'}
+                    aria-label={(locale === 'ru' ? 'Удалить карту · ' : 'Delete chart · ') + name}
+                    onClick={() => onDeleteChart(c)}
                   >
                     <Trash2 size={13} color="var(--muted)" />
                   </button>
@@ -391,25 +421,25 @@ export function ChartsDbDrawer({
                 return (
                   <div
                     key={entry.id}
-                    role="button"
-                    tabIndex={0}
                     className={`saved-item lib-item ${entry.id === activeId ? 'active' : ''}`}
-                    onClick={() => onOpenFamousChart(entry)}
-                    onKeyDown={(e) => {
-                      if (e.target !== e.currentTarget) return;
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onOpenFamousChart(entry);
-                      }
-                    }}
                   >
                     <div style={{ minWidth: 0, flex: 1 }}>
                       <div className="lib-item-head">
-                        <span className="saved-item-name">{entryName}</span>
+                        <button
+                          type="button"
+                          className="saved-item-name"
+                          title={
+                            entryName + ' · ' + timestamp(entry.localDateTime) + ' · ' + entryPlace
+                          }
+                          aria-current={entry.id === activeId ? 'true' : undefined}
+                          onClick={() => onOpenFamousChart(entry)}
+                        >
+                          {entryName}
+                        </button>
                         <RoddenBadge entry={entry} locale={locale} />
                       </div>
                       <div className="saved-item-sub tabular">
-                        {entry.localDateTime.slice(0, 10)} · {lagnaLabel} · {entryPlace}
+                        {dateOf(entry.localDateTime)} · {lagnaLabel} · {entryPlace}
                       </div>
                       <div className="lib-item-summary">{entrySummary}</div>
                     </div>
@@ -418,7 +448,7 @@ export function ChartsDbDrawer({
                       className={`btn btn-icon lib-save-btn ${isSaved ? 'is-saved' : ''}`}
                       style={{ border: 'none', background: 'transparent', padding: 4 }}
                       title={isSaved ? t.inMyCharts : t.addToMyCharts}
-                      aria-label={isSaved ? t.inMyCharts : t.addToMyCharts}
+                      aria-label={(isSaved ? t.inMyCharts : t.addToMyCharts) + ' · ' + entryName}
                       disabled={isSaved}
                       onClick={(e) => {
                         e.stopPropagation();
