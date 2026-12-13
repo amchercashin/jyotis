@@ -3573,6 +3573,11 @@ input[type='time'] {
 }
 
 .inspector-graha-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
   margin-top: 2px;
   font-size: 12px;
   color: var(--muted);

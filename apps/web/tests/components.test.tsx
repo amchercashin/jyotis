@@ -518,13 +518,14 @@ describe('React UI component interactions (happy-dom)', () => {
     try {
       const onNavigate = vi.fn();
       const onCopyLink = vi.fn();
-      const workspace = (termId: string) => (
+      const onClose = vi.fn();
+      const workspace = (termId: string, presentation: 'mobile-screen' | 'workspace' = 'workspace') => (
         <JyotishpediaWorkspace
           route={{ view: 'glossary', termId }}
           onCopyLink={onCopyLink}
           onNavigate={onNavigate}
-          onClose={() => {}}
-          presentation="workspace"
+          onClose={onClose}
+          presentation={presentation}
           locale="ru"
           terminology="localized"
           readingMode="parallel"
@@ -537,6 +538,7 @@ describe('React UI component interactions (happy-dom)', () => {
       );
       const { rerender } = render(workspace('yoga.pancha_mahapurusha'));
 
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'К карте' }));
       // Click primary source citation card (BPHS Ch. 75 v. 1-2) -> should emit chapter deep-link route
       const sourceBtn = screen.getByRole('button', { name: /БПХШ, гл\. 75, шл\. 1-2/i });
       fireEvent.click(sourceBtn);
@@ -558,6 +560,10 @@ describe('React UI component interactions (happy-dom)', () => {
       rerender(workspace('chart.D9'));
       expect(screen.getByRole('heading', { name: /Навамша/i })).toBeTruthy();
       expect((searchInput as HTMLInputElement).value).toBe('');
+      rerender(workspace('chart.D9', 'mobile-screen'));
+      expect(screen.getByRole('dialog').getAttribute('aria-modal')).toBe('true');
+      fireEvent.keyDown(window, { key: 'Escape' });
+      expect(onClose).toHaveBeenCalledOnce();
     } finally {
       fetchSpy.mockRestore();
     }

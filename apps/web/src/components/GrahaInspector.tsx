@@ -47,6 +47,7 @@ interface GrahaInspectorProps {
   retroStyle?: RetrogradeStyle;
   onSelectGraha?: (body: CelestialBody | null) => void;
   onClose?: () => void;
+  onShowOnChart?: () => void;
   grahaYogas?: readonly InspectorYogaChip[];
   showChartHighlightHint?: boolean;
   onDismissChartHighlightHint?: () => void;
@@ -63,6 +64,7 @@ export function GrahaInspector({
   retroStyle = 'parentheses',
   onSelectGraha,
   onClose,
+  onShowOnChart,
   grahaYogas,
   showChartHighlightHint = false,
   onDismissChartHighlightHint,
@@ -336,7 +338,12 @@ export function GrahaInspector({
           </div>
         </div>
         <div className="inspector-graha-sub">
-          {formatGrahaReferenceSubtitle(selectedGraha, locale, terminology)}
+          <span>{formatGrahaReferenceSubtitle(selectedGraha, locale, terminology)}</span>
+          {onShowOnChart && (
+            <button type="button" className="btn" onClick={onShowOnChart}>
+              {ru ? 'На карте' : 'Show on chart'}
+            </button>
+          )}
         </div>
       </div>
 

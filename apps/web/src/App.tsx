@@ -129,7 +129,13 @@ export function App() {
   const [extraTab, setExtraTab] = useState<'panchanga' | 'yogas' | 'notes'>('panchanga');
   const [mobileSection, setMobileSection] = useState<MobileSection>('charts');
   const [inspectorFirst, setInspectorFirst] = useState(false);
-  const [selectedGraha, setSelectedGraha] = useState<CelestialBody | null>(null);
+  const [selectedGraha, setGraha] = useState<CelestialBody | null>(null);
+  const [inlineOnPhone, setInlineOnPhone] = useState(false);
+  const mobileChartButton = useRef<HTMLButtonElement>(null);
+  const setSelectedGraha = useCallback((body: CelestialBody | null) => {
+    setInlineOnPhone(false);
+    setGraha(body);
+  }, []);
   const [pinnedYoga, setPinnedYoga] = useState<DetectedYoga | null>(null);
   const [hoveredYoga, setHoveredYoga] = useState<DetectedYoga | null>(null);
   const [yogaLensFilter, setYogaLensFilter] = useState<YogaLens | 'all'>('all');
@@ -211,7 +217,7 @@ export function App() {
     setSelectedGraha(null);
     setPinnedYoga(null);
     setHoveredYoga(null);
-  }, []);
+  }, [setSelectedGraha]);
 
   const editor = useChartEditor({
     locale,
@@ -476,7 +482,7 @@ export function App() {
   const mobileSheetOpen = Boolean(
     res &&
       selectedGraha &&
-      isMobileViewport && !pediaOpen &&
+      isMobileViewport && !pediaOpen && !inlineOnPhone &&
       !(layout.isMobileLandscape && mobileSection === 'charts'),
   );
   useFocusTrap(mobileSheetRef, mobileSheetOpen);
@@ -488,7 +494,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mobileSheetOpen]);
+  }, [mobileSheetOpen, setSelectedGraha]);
 
   // Keep current JD fresh for active Vimshottari dasha highlight
   const [nowJd, setNowJd] = useState(() => nowAsJdUt());
@@ -516,6 +522,14 @@ export function App() {
     },
     [isMobileViewport],
   );
+
+  // Keep the planet highlighted while making the whole chart visible. The
+  // same inspector stays available immediately below the chart on phones.
+  const returnToMobileChart = useCallback(() => {
+    setInlineOnPhone(true);
+    switchMobileSection('charts');
+    window.requestAnimationFrame(() => mobileChartButton.current?.focus({ preventScroll: true }));
+  }, [switchMobileSection]);
 
   // CRUD, import/export & share handlers
   const handleSaveChart = async (): Promise<boolean> => {
@@ -1025,7 +1039,7 @@ export function App() {
         switchMobileSection('charts');
       }
     },
-    [prefs.chartSlots, prefs.setChartSlot, isMobileViewport, switchMobileSection],
+    [prefs.chartSlots, prefs.setChartSlot, isMobileViewport, switchMobileSection, setSelectedGraha],
   );
 
   const selectedGrahaYogaChips = useMemo<InspectorYogaChip[]>(() => {
@@ -1204,7 +1218,7 @@ export function App() {
       openPedia,
       selectGraha: setSelectedGraha,
     }),
-    [locale, terminology, prefs.termHints, openPedia],
+    [locale, terminology, prefs.termHints, openPedia, setSelectedGraha],
   );
 
   const isPediaDocked = pediaOpen && pediaPresentation === 'docked';
@@ -1239,7 +1253,7 @@ export function App() {
           onNavigate={setPediaRoute}
           onClose={() => {
             closePedia();
-            if (isPediaMobileScreen) switchMobileSection('charts');
+            if (isPediaMobileScreen) returnToMobileChart();
           }}
           presentation={presentation}
           locale={locale}
@@ -1391,6 +1405,7 @@ export function App() {
               ? ({ '--pedia-dock-w': `${layout.pediaDockWidth}px` } as CSSProperties)
               : undefined
           }
+          inert={isPediaMobileScreen}
           className={`workspace no-print ${
             layout.effectivePanorama ? 'layout-panorama' : 'layout-2x2'
           } ${layout.splitAnalytics ? 'analytics-split' : ''} ${
@@ -1635,6 +1650,7 @@ export function App() {
             />
 
             <AnalyticsWorkspace
+              mobileSheetOpen={mobileSheetOpen}
               bookmarks={bookmarks}
               periodLookup={{
                 value: periodTime,
@@ -1764,6 +1780,7 @@ export function App() {
                 terminology={terminology}
                 retroStyle={prefs.retroStyle}
                 onSelectGraha={setSelectedGraha}
+                onShowOnChart={returnToMobileChart}
                 onClose={() => setSelectedGraha(null)}
                 grahaYogas={selectedGrahaYogaChips}
                 showChartHighlightHint={!prefs.dismissedHints.chartHighlight}
@@ -1910,9 +1927,11 @@ export function App() {
         />
 
         {/* MOBILE BOTTOM NAVIGATION */}
-        <nav className="mobile-nav no-print" aria-label="Mobile navigation">
+        <nav className="mobile-nav no-print" inert={isPediaMobileScreen} aria-label={locale === 'ru' ? 'Разделы' : 'Mobile navigation'}>
           <button
             type="button"
+            ref={mobileChartButton}
+            aria-current={mobileSection === 'charts' ? 'page' : undefined}
             className={`mobile-nav-btn ${mobileSection === 'charts' ? 'active' : ''}`}
             onClick={() => switchMobileSection('charts')}
           >
@@ -1921,6 +1940,7 @@ export function App() {
           </button>
           <button
             type="button"
+            aria-current={mobileSection === 'table' ? 'page' : undefined}
             className={`mobile-nav-btn ${mobileSection === 'table' ? 'active' : ''}`}
             onClick={() => switchMobileSection('table', 'table')}
           >
@@ -1929,6 +1949,7 @@ export function App() {
           </button>
           <button
             type="button"
+            aria-current={mobileSection === 'dasha' ? 'page' : undefined}
             className={`mobile-nav-btn ${mobileSection === 'dasha' ? 'active' : ''}`}
             onClick={() => switchMobileSection('dasha', 'dasha')}
           >
@@ -1937,6 +1958,7 @@ export function App() {
           </button>
           <button
             type="button"
+            aria-current={mobileSection === 'db' ? 'page' : undefined}
             className={`mobile-nav-btn ${mobileSection === 'db' ? 'active' : ''} ${
               storageHealth.showReminder || storageError ? 'has-dot' : ''
             }`}

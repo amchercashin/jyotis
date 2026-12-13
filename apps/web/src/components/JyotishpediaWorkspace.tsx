@@ -1,3 +1,4 @@
+import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALL_KNOWLEDGE_ENTRIES,
@@ -306,6 +307,8 @@ export function JyotishpediaWorkspace({
   // Keyboard shortcuts: Escape closes sidebar overlay (or closes fullscreen/mobile view), Alt+Left/Right navigates history
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const dialog = document.activeElement?.closest('[role="dialog"]');
+      if (e.defaultPrevented || (dialog && dialog !== shellRef.current)) return;
       if (e.altKey && e.key === 'ArrowLeft') {
         e.preventDefault();
         goBack();
@@ -563,9 +566,19 @@ export function JyotishpediaWorkspace({
   const isDocked = presentation === 'docked';
   const isMobile = presentation === 'mobile-screen';
   const isStandalone = presentation === 'standalone';
+  const shellRef = useRef<HTMLElement>(null);
+  const backToChartRef = useRef<HTMLButtonElement>(null);
+  useFocusTrap(shellRef, isMobile);
+  useEffect(() => {
+    if (presentation === 'workspace') {
+      backToChartRef.current?.focus({ preventScroll: true });
+    }
+  }, [presentation]);
 
   return (
     <section
+      ref={shellRef}
+      {...(isMobile ? { role: 'dialog', 'aria-modal': true } : {})}
       className={`pedia-shell presentation-${presentation} ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}
       aria-label={
         ru
@@ -590,6 +603,7 @@ export function JyotishpediaWorkspace({
         <div className="pedia-header-left">
           {!isStandalone && onClose && (
             <button
+              ref={backToChartRef}
               type="button"
               className={
                 isDocked ? 'btn pedia-back-to-chart' : 'btn btn-primary pedia-back-to-chart'

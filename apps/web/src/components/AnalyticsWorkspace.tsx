@@ -76,6 +76,7 @@ interface AnalyticsWorkspaceProps {
   nowJd: number;
   sunriseStr: string;
   sunsetStr: string;
+  mobileSheetOpen: boolean;
   mobileSection: MobileSection;
   onChangeMobileSection: (sec: MobileSection) => void;
   centerTab: CenterTab;
@@ -141,6 +142,7 @@ export function AnalyticsWorkspace({
   sunriseStr,
   sunsetStr,
   mobileSection,
+  mobileSheetOpen,
   onChangeMobileSection,
   centerTab,
   onChangeCenterTab,
@@ -726,10 +728,7 @@ export function AnalyticsWorkspace({
             <aside
               style={inspectorFirst && selectedGraha && !isMobileViewport ? { order: -1 } : undefined}
               className={`inspector-col ${
-                mobileSection === 'db' ||
-                (mobileSection !== 'charts' && !selectedGraha) ||
-                (selectedGraha !== null &&
-                  !(layout.isMobileLandscape && mobileSection === 'charts'))
+                mobileSection !== 'charts' || mobileSheetOpen
                   ? 'mobile-hide'
                   : ''
               }`}
