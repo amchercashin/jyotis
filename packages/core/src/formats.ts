@@ -22,6 +22,14 @@ import {
 } from './dasha.ts';
 import { assessChartSensitivity } from './sensitivity.ts';
 import { formatDms, type FullChartResult } from './chart.ts';
+import { calculateJaiminiSummary } from './jaimini.ts';
+import { calculateShadbala } from './shadbala.ts';
+import {
+  calculateCharaMahadashas,
+  calculateYoginiMahadashas,
+  findActiveCharaChain,
+  findActiveYoginiChain,
+} from './altDashas.ts';
 
 export const STORAGE_SCHEMA_VERSION = 1;
 
@@ -512,6 +520,21 @@ const DASHA_LEVEL_LABEL = {
   en: ['', 'Mahadasha', 'Antardasha', 'Pratyantardasha', 'Sookshmadasha', 'Pranadasha'],
 } as const;
 
+function englishOrdinal(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
+}
+
 export function serializeChartForAi(
   chart: FullChartResult,
   meta: {
@@ -683,6 +706,160 @@ export function serializeChartForAi(
     meta.eventLocalTime !== undefined
       ? periodLocalTimeToJd(meta.eventLocalTime, eventOffset)
       : meta.nowJdUt;
+
+  // ---------------------------------------------------------------------------
+  // v2.2 calculations for the consultation result: Shadbala/Bhavabala, Jaimini
+  // (karakas, Karakamsha, arudhas) and the active Chara/Yogini dasha chains.
+  // These are read-only consumers of the verified core APIs; no formulas live
+  // here. The status wording below is intentionally explicit: this is a BPHS 27
+  // implementation with documented conventions, not a JHora parity claim.
+  // ---------------------------------------------------------------------------
+  const shadbala = calculateShadbala(chart);
+  const jaimini = calculateJaiminiSummary(chart);
+  const pctOf = (ratio: number) => Math.round(ratio * 100);
+  const houseRu = (house: number) => `${house}-й дом`;
+  const houseEn = (house: number) => `${englishOrdinal(house)} house`;
+
+  lines.push(
+    '',
+    ru
+      ? '## Шадбала и Бхавабала · БПХШ 27 с допущениями'
+      : '## Shadbala & Bhavabala · BPHS 27 conventions',
+    ru
+      ? '**Статус:** реализация БПХШ 27 с зафиксированными допущениями; независимая сверка с JHora/экспертом не выполнялась — это не «паритет».'
+      : '**Status:** BPHS 27 implementation with documented conventions; no independent JHora/expert cross-check was performed — this is not a parity claim.',
+    ru
+      ? '**Допущения:** Натонната — видимое время от местной полуночи; Дриг — четверти ± плюс полный аспект Меркурия/Юпитера (у малефичного Меркурия −0.25d + 0.75d); Аяна — приближение через sin δ.'
+      : '**Conventions:** Natonnata = apparent time since local midnight; Drig = quarter ± plus full Mercury/Jupiter aspect (malefic Mercury −0.25d + 0.75d); Ayana approximated via sin δ.',
+    '',
+    ru
+      ? '### Шадбала (ранг · рупы / вирупа · норма БПХШ · % от нормы)'
+      : '### Shadbala (rank · rupas / virupas · BPHS norm · % of norm)',
+    ru
+      ? '| Ранг | Граха | Стхана | Диг | Кала | Чешта | Найсаргика | Дриг | Итого, вирупа | Итого, рупы | Норма, рупы / вирупа | % нормы |'
+      : '| Rank | Graha | Sthana | Dig | Kala | Cheshta | Naisargika | Drig | Total, virupas | Total, rupas | Norm, rupas / virupas | % of norm |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  );
+  for (const g of shadbala.orderedGrahas) {
+    lines.push(
+      `| ${g.rank} | ${gName(g.body)} | ${g.sthana.total.toFixed(1)} | ${g.dig.toFixed(1)} | ${g.kala.total.toFixed(1)} | ${g.cheshta.toFixed(1)} | ${g.naisargika.toFixed(1)} | ${g.drig.toFixed(1)} | ${g.totalVirupas.toFixed(1)} | ${g.totalRupas.toFixed(2)} | ${g.requiredRupas.toFixed(1)} / ${g.requiredVirupas} | ${pctOf(g.strengthRatio)}% |`,
+    );
+  }
+  const strongestGraha = shadbala.orderedGrahas[0]!;
+  const weakestGraha = shadbala.orderedGrahas[shadbala.orderedGrahas.length - 1]!;
+  lines.push(
+    ru
+      ? `- **Сильнейшая граха:** #${strongestGraha.rank} ${gName(strongestGraha.body)} — ${strongestGraha.totalRupas.toFixed(2)} рупы (${strongestGraha.totalVirupas.toFixed(1)} вирупа), ${pctOf(strongestGraha.strengthRatio)}% от нормы БПХШ (${strongestGraha.requiredRupas.toFixed(1)} рупы / ${strongestGraha.requiredVirupas} вирупа).`
+      : `- **Strongest graha:** #${strongestGraha.rank} ${gName(strongestGraha.body)} — ${strongestGraha.totalRupas.toFixed(2)} rupas (${strongestGraha.totalVirupas.toFixed(1)} virupas), ${pctOf(strongestGraha.strengthRatio)}% of the BPHS norm (${strongestGraha.requiredRupas.toFixed(1)} rupas / ${strongestGraha.requiredVirupas} virupas).`,
+    ru
+      ? `- **Слабейшая граха:** #${weakestGraha.rank} ${gName(weakestGraha.body)} — ${weakestGraha.totalRupas.toFixed(2)} рупы (${weakestGraha.totalVirupas.toFixed(1)} вирупа), ${pctOf(weakestGraha.strengthRatio)}% от нормы БПХШ.`
+      : `- **Weakest graha:** #${weakestGraha.rank} ${gName(weakestGraha.body)} — ${weakestGraha.totalRupas.toFixed(2)} rupas (${weakestGraha.totalVirupas.toFixed(1)} virupas), ${pctOf(weakestGraha.strengthRatio)}% of the BPHS norm.`,
+  );
+
+  const bhavasByRank = [...shadbala.bhavas].sort((a, b) => a.rank - b.rank);
+  const topBhavas = bhavasByRank.slice(0, 3);
+  const weakestBhava = bhavasByRank[bhavasByRank.length - 1]!;
+  const bhavaLine = (b: (typeof bhavasByRank)[number]) =>
+    `#${b.rank} ${ru ? houseRu(b.house) : houseEn(b.house)} — ${b.totalRupas.toFixed(2)} ${ru ? 'рупы' : 'rupas'} (${b.totalVirupas.toFixed(1)} ${ru ? 'вирупа' : 'virupas'})`;
+  lines.push(
+    '',
+    ru
+      ? '### Бхавабала (12 домов; рупы / вирупа; норма домов в БПХШ не задана)'
+      : '### Bhavabala (12 houses; rupas / virupas; no BPHS norm is defined for houses)',
+    ru
+      ? `- **Сильнейшие дома:** ${topBhavas.map(bhavaLine).join('; ')}.`
+      : `- **Strongest houses:** ${topBhavas.map(bhavaLine).join('; ')}.`,
+    ru
+      ? `- **Слабейший дом:** ${bhavaLine(weakestBhava)}.`
+      : `- **Weakest house:** ${bhavaLine(weakestBhava)}.`,
+    '',
+    ru
+      ? '| Ранг | Дом | Знак | Управитель | Рупы | Вирупа |'
+      : '| Rank | House | Sign | Lord | Rupas | Virupas |',
+    '| --- | --- | --- | --- | --- | --- |',
+  );
+  for (const b of bhavasByRank) {
+    lines.push(
+      `| ${b.rank} | ${b.house} | ${rName(b.signIndex)} | ${gName(b.lord)} | ${b.totalRupas.toFixed(2)} | ${b.totalVirupas.toFixed(1)} |`,
+    );
+  }
+
+  const ak = jaimini.atmakaraka;
+  const amk = jaimini.amatyakaraka;
+  const dk = jaimini.darakaraka;
+  const atAltDashaDate =
+    target == null
+      ? null
+      : meta.eventLocalTime !== undefined
+        ? ru
+          ? `на дату ${meta.eventLocalTime.replace('T', ' ')} ${offsetLabel(eventOffset)}`
+          : `at ${meta.eventLocalTime.replace('T', ' ')} ${offsetLabel(eventOffset)}`
+        : ru
+          ? `на ${periodDate(target).slice(0, 10)}`
+          : `as of ${periodDate(target).slice(0, 10)}`;
+  const arudhaLine = (p: (typeof jaimini.arudhas)[number]) =>
+    `${p.code} ${rName(p.signIndex)}${p.exceptionApplied ? '*' : ''}`;
+  lines.push(
+    '',
+    ru
+      ? '## Джаймини: караки, Каракамша, арудхи и Чара-даша'
+      : '## Jaimini: karakas, Karakamsha, arudhas and Chara Dasha',
+    ru
+      ? `- **Караки:** AK (Атмакарака) — ${ak ? gName(ak) : '—'} · AmK (Аматьякарака) — ${amk ? gName(amk) : '—'} · DK (Даракарака) — ${dk ? gName(dk) : '—'}.`
+      : `- **Karakas:** AK (Atmakaraka) — ${ak ? gName(ak) : '—'} · AmK (Amatyakaraka) — ${amk ? gName(amk) : '—'} · DK (Darakaraka) — ${dk ? gName(dk) : '—'}.`,
+    ru
+      ? `- **Каракамша (D-9):** ${jaimini.karakamshaSign !== null && jaimini.karakamshaHouseInD1 !== null ? `${rName(jaimini.karakamshaSign)} (${jaimini.karakamshaHouseInD1}-й дом от D-1 Лагны)` : '—'}.`
+      : `- **Karakamsha (D-9):** ${jaimini.karakamshaSign !== null && jaimini.karakamshaHouseInD1 !== null ? `${rName(jaimini.karakamshaSign)} (${houseEn(jaimini.karakamshaHouseInD1)} from the D-1 Lagna)` : '—'}.`,
+    ru
+      ? `- **Арудха-лагна (AL):** ${rName(jaimini.arudhaLagna.signIndex)}${jaimini.arudhaLagna.exceptionApplied ? ' (исключение 1/7→10/4)' : ''} · **Упапада-лагна (UL):** ${rName(jaimini.upapadaLagna.signIndex)}${jaimini.upapadaLagna.exceptionApplied ? ' (исключение 1/7→10/4)' : ''}.`
+      : `- **Arudha Lagna (AL):** ${rName(jaimini.arudhaLagna.signIndex)}${jaimini.arudhaLagna.exceptionApplied ? ' (1/7→10/4 exception)' : ''} · **Upapada Lagna (UL):** ${rName(jaimini.upapadaLagna.signIndex)}${jaimini.upapadaLagna.exceptionApplied ? ' (1/7→10/4 exception)' : ''}.`,
+    ru
+      ? `- **Все 12 арудх (Парашара; * — исключение 1/7→10/4):** ${jaimini.arudhas.map(arudhaLine).join(' · ')}.`
+      : `- **All 12 arudhas (Parashara; * — 1/7→10/4 exception applied):** ${jaimini.arudhas.map(arudhaLine).join(' · ')}.`,
+  );
+  if (target != null && atAltDashaDate !== null) {
+    const charaSummary = calculateCharaMahadashas(chart, 2);
+    const charaChain = findActiveCharaChain(chart, charaSummary, target, eventOffset);
+    const charaLevel = ru ? ['Махадаша', 'Антардаша'] : ['Mahadasha', 'Antardasha'];
+    if (charaChain.length > 0) {
+      lines.push(
+        ru
+          ? `- **Чара-даша (К.Н. Рао, ${atAltDashaDate}):** ${charaChain.map((p) => `${charaLevel[p.level - 1]}: ${rName(p.signIndex)} (${periodDate(p.startJd).slice(0, 10)} — ${periodDate(p.endJd).slice(0, 10)})`).join(' → ')}.`
+          : `- **Chara Dasha (K.N. Rao, ${atAltDashaDate}):** ${charaChain.map((p) => `${charaLevel[p.level - 1]}: ${rName(p.signIndex)} (${periodDate(p.startJd).slice(0, 10)} — ${periodDate(p.endJd).slice(0, 10)})`).join(' → ')}.`,
+      );
+    } else {
+      lines.push(
+        ru
+          ? `- **Чара-даша (К.Н. Рао, ${atAltDashaDate}):** активная цепочка не определена (дата вне двух 12-знаковых циклов).`
+          : `- **Chara Dasha (K.N. Rao, ${atAltDashaDate}):** no active chain (date is outside two 12-sign cycles).`,
+      );
+    }
+
+    const yoginiSummary = calculateYoginiMahadashas(chart, 3);
+    const yoginiChain = findActiveYoginiChain(yoginiSummary, target, eventOffset);
+    const yoginiLevel = ru
+      ? ['Махадаша', 'Антардаша', 'Пратьянтардаша']
+      : ['Mahadasha', 'Antardasha', 'Pratyantardasha'];
+    if (yoginiChain.length > 0) {
+      lines.push(
+        ru
+          ? `- **Йогини-даша (${atAltDashaDate}):** ${yoginiChain.map((p) => `${yoginiLevel[p.level - 1]}: ${p.yogini.ru} (${periodDate(p.startJd).slice(0, 10)} — ${periodDate(p.endJd).slice(0, 10)})`).join(' → ')}.`
+          : `- **Yogini Dasha (${atAltDashaDate}):** ${yoginiChain.map((p) => `${yoginiLevel[p.level - 1]}: ${p.yogini.en} (${periodDate(p.startJd).slice(0, 10)} — ${periodDate(p.endJd).slice(0, 10)})`).join(' → ')}.`,
+      );
+    } else {
+      lines.push(
+        ru
+          ? `- **Йогини-даша (${atAltDashaDate}):** активная цепочка не определена (дата вне трёх 36-летних циклов).`
+          : `- **Yogini Dasha (${atAltDashaDate}):** no active chain (date is outside three 36-year cycles).`,
+      );
+    }
+  }
+  lines.push(
+    ru
+      ? '- **Методика и статус:** караки — схема из настроек карты; арудхи — Парашара с исключением 1/7→10/4 по настройке; Чара-даша — правило К.Н. Рао (12 равных АД; первая — следующий знак, последняя — знак МД; направление — по 9-му знаку от МД; BPHS 51 иная). Независимая сверка с JHora/экспертом не выполнялась.'
+      : '- **Method & status:** karakas use the chart setting scheme; arudhas use Parashara with the 1/7→10/4 exception per chart setting; Chara Dasha uses the K.N. Rao rule (12 equal ADs; first = next sign, last = MD sign; direction from the 9th sign from the MD; BPHS 51 differs). No independent JHora/expert cross-check was performed.',
+  );
+
   const active =
     target == null
       ? []

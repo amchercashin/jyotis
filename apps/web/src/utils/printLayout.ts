@@ -15,16 +15,37 @@ export const A4_GEOMETRY = {
   printableHeightMm: 279,
   continuationHeaderMm: 7,
   continuationFooterMm: 5.5,
-  safetyBufferMm: 10.5,
-  /** Guaranteed safe content height budget on each continuation page (Page 2+) */
-  continuationBudgetMm: 256,
+  /**
+   * Safety room left between the planned block budget and the 279 mm printable
+   * height (279 - 7 header - 5.5 footer - 244 budget). Calibrated against the
+   * real 190 mm print column, where wrapping is ~10% taller than at screen width.
+   */
+  safetyBufferMm: 18.5,
+  /** Rendered `.print-page-body { gap: 2.8mm }` between adjacent blocks */
+  bodyGapMm: 2.8,
+  /**
+   * Safe content budget per continuation page (Page 2+). Block estimates plus
+   * the 2.8 mm body gaps must fit here. Verified against real A4 PDFs of all 36
+   * famous charts: no page overflows and planner page count === PDF page count.
+   */
+  continuationBudgetMm: 244,
 } as const;
+
+/**
+ * Reserved height (mm) for the compact v2.2 strength/Jaimini block
+ * (Shadbala, Bhavabala, Jaimini, active Chara/Yogini dasha chains).
+ * Measured against the real 190 mm print column: the section renders at ~39.8 mm
+ * in RU; the planner adds the 2.8 mm `.print-page-body` gap separately. 40 mm
+ * covers the section head, wrapping and rounding without over-reserving.
+ */
+export const STRENGTH_BLOCK_HEIGHT_MM = 40;
 
 export type YogaRowPair = readonly [DetectedYoga] | readonly [DetectedYoga, DetectedYoga];
 
 export type PrintBlock =
   | { readonly kind: 'dasha'; readonly heightMm: number }
   | { readonly kind: 'structure'; readonly heightMm: number }
+  | { readonly kind: 'strength'; readonly heightMm: number }
   | { readonly kind: 'chalitCusps'; readonly heightMm: number }
   | {
       readonly kind: 'yogas';
@@ -65,6 +86,8 @@ export interface PlanContinuationInput {
   readonly notes: string;
   readonly anonymize: boolean;
   readonly locale: Locale;
+  /** Optional override for the compact v2.2 strength/Jaimini block height. */
+  readonly strengthHeightMm?: number;
 }
 
 const NON_VARGA_VIEWS = new Set<string>(['CHANDRA', 'SURYA', 'CHALIT']);
@@ -181,6 +204,7 @@ function estimateSambandhaHeightMm(items: readonly DetectedYoga[], locale: Local
  */
 export function planPrintContinuationPages(input: PlanContinuationInput): PrintContinuationPage[] {
   const budget = A4_GEOMETRY.continuationBudgetMm;
+  const gapMm = A4_GEOMETRY.bodyGapMm;
   const pages: { blocks: PrintBlock[]; usedMm: number }[] = [{ blocks: [], usedMm: 0 }];
 
   const currentPage = () => pages[pages.length - 1]!;
@@ -191,12 +215,14 @@ export function planPrintContinuationPages(input: PlanContinuationInput): PrintC
   };
   const pushBlock = (block: PrintBlock) => {
     const page = currentPage();
-    if (page.blocks.length > 0 && page.usedMm + block.heightMm > budget) {
+    const gapBefore = page.blocks.length > 0 ? gapMm : 0;
+    if (page.blocks.length > 0 && page.usedMm + gapBefore + block.heightMm > budget) {
       startNewPage();
     }
     const target = currentPage();
+    const pageGap = target.blocks.length > 0 ? gapMm : 0;
     target.blocks.push(block);
-    target.usedMm += block.heightMm;
+    target.usedMm += pageGap + block.heightMm;
   };
 
   // 1. Vimshottari Dasha (Mahadashas + Active Antardashas when applicable)
@@ -205,6 +231,14 @@ export function planPrintContinuationPages(input: PlanContinuationInput): PrintC
 
   // 2. Structural Passport (Functional Nature + Time Sensitivity)
   pushBlock({ kind: 'structure', heightMm: 20 });
+
+  // 2b. v2.2 strength/Jaimini result: Shadbala, Bhavabala, Jaimini and current
+  // Chara/Yogini chains. Always included: the consultation result must not omit
+  // the verified v2.2 calculations.
+  pushBlock({
+    kind: 'strength',
+    heightMm: input.strengthHeightMm ?? STRENGTH_BLOCK_HEIGHT_MM,
+  });
 
   // 3. Sripati Bhava Chalit Cusps (when user enabled cusps or Chalit slot)
   if (input.includeChalitCusps) {
@@ -243,22 +277,24 @@ export function planPrintContinuationPages(input: PlanContinuationInput): PrintC
 
         while (idx < allRows.length) {
           const firstRowMm = estimateYogaRowHeightMm(allRows[idx]!, input.locale, dense);
+          const gapBefore = currentPage().blocks.length > 0 ? gapMm : 0;
           // Avoid orphan heading: ensure at least heading + 1 full row + trailing gap fit on current page
           if (
             currentPage().blocks.length > 0 &&
-            currentPage().usedMm + headingMm + trailingGapMm + firstRowMm > budget
+            currentPage().usedMm + gapBefore + headingMm + trailingGapMm + firstRowMm > budget
           ) {
             startNewPage();
           }
 
           const page = currentPage();
+          const pageGap = page.blocks.length > 0 ? gapMm : 0;
           const chunkRows: YogaRowPair[] = [];
           let chunkMm = headingMm + trailingGapMm;
 
           while (idx < allRows.length) {
             const row = allRows[idx]!;
             const rowMm = estimateYogaRowHeightMm(row, input.locale, dense);
-            if (chunkRows.length > 0 && page.usedMm + chunkMm + rowMm > budget) {
+            if (chunkRows.length > 0 && page.usedMm + pageGap + chunkMm + rowMm > budget) {
               break;
             }
             chunkRows.push(row);
@@ -274,7 +310,7 @@ export function planPrintContinuationPages(input: PlanContinuationInput): PrintC
             totalMajorCount: majorYogas.length,
             heightMm: chunkMm,
           });
-          page.usedMm += chunkMm;
+          page.usedMm += pageGap + chunkMm;
           continued = true;
         }
       }
@@ -296,7 +332,8 @@ export function planPrintContinuationPages(input: PlanContinuationInput): PrintC
     const totalNotesMm =
       headingMm + noteParagraphs.reduce((sum, p) => sum + estimateNoteParagraphHeightMm(p), 0) + 4;
 
-    const freeNow = budget - currentPage().usedMm;
+    const gapBeforeNotes = currentPage().blocks.length > 0 ? gapMm : 0;
+    const freeNow = budget - currentPage().usedMm - gapBeforeNotes;
     // Anti-stub: if full notes fit on 1 fresh page and current page has very little room left,
     // move the whole Notes section cleanly onto the next sheet instead of a 2–3 line stub.
     if (
@@ -312,21 +349,23 @@ export function planPrintContinuationPages(input: PlanContinuationInput): PrintC
     let continued = false;
     while (idx < noteParagraphs.length) {
       const firstParaMm = estimateNoteParagraphHeightMm(noteParagraphs[idx]!);
+      const gapBefore = currentPage().blocks.length > 0 ? gapMm : 0;
       if (
         currentPage().blocks.length > 0 &&
-        currentPage().usedMm + headingMm + firstParaMm + 4 > budget
+        currentPage().usedMm + gapBefore + headingMm + firstParaMm + 4 > budget
       ) {
         startNewPage();
       }
 
       const page = currentPage();
+      const pageGap = page.blocks.length > 0 ? gapMm : 0;
       const chunkParas: string[] = [];
       let chunkMm = headingMm + 4;
 
       while (idx < noteParagraphs.length) {
         const para = noteParagraphs[idx]!;
         const paraMm = estimateNoteParagraphHeightMm(para);
-        if (chunkParas.length > 0 && page.usedMm + chunkMm + paraMm > budget) {
+        if (chunkParas.length > 0 && page.usedMm + pageGap + chunkMm + paraMm > budget) {
           break;
         }
         chunkParas.push(para);
@@ -340,13 +379,14 @@ export function planPrintContinuationPages(input: PlanContinuationInput): PrintC
         paragraphs: chunkParas,
         heightMm: chunkMm,
       });
-      page.usedMm += chunkMm;
+      page.usedMm += pageGap + chunkMm;
       continued = true;
     }
   } else {
     // 6. Quiet ruled handwritten consultation-notes area on the final sheet ONLY if ample room remains
     const lastPage = currentPage();
-    const freeMm = budget - lastPage.usedMm;
+    const gapBeforeNotes = lastPage.blocks.length > 0 ? gapMm : 0;
+    const freeMm = budget - lastPage.usedMm - gapBeforeNotes;
     if (freeMm >= 38) {
       const lineCount = Math.min(7, Math.max(4, Math.floor((freeMm - 14) / 7.5)));
       const blockMm = 10 + lineCount * 7.5;
@@ -355,7 +395,7 @@ export function planPrintContinuationPages(input: PlanContinuationInput): PrintC
         lineCount,
         heightMm: blockMm,
       });
-      lastPage.usedMm += blockMm;
+      lastPage.usedMm += gapBeforeNotes + blockMm;
     }
   }
 

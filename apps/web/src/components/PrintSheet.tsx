@@ -3,10 +3,17 @@ import {
   ALL_GRAHAS,
   RASHIS,
   assessChartSensitivity,
+  calculateCharaMahadashas,
+  calculateJaiminiSummary,
+  calculateShadbala,
+  calculateYoginiMahadashas,
   expandVimshottariSubPeriods,
+  findActiveCharaChain,
   findActiveVimshottariChainFromSummary,
+  findActiveYoginiChain,
   formatDms,
   formatMinutesCompact,
+  jdUtToLocalDateTime,
   type CalendarSystem,
   type DashaPeriod,
   type FullChartResult,
@@ -103,6 +110,21 @@ function formatCompactDeg(degInSign: number): string {
   return `${String(d).padStart(2, '0')}°${String(m).padStart(2, '0')}'`;
 }
 
+function englishOrdinal(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
+}
+
 /**
  * Выделенный многостраничный A4-комплект для печати / сохранения в PDF.
  * - Лист 1 (фиксированная геометрия): шапка паспорта + все 4 карты (2×2) + Панчанга + таблица грах + микро-легенда.
@@ -161,6 +183,32 @@ export const PrintSheet = memo(function PrintSheet({
         : [],
     [activeMahadasha, chart.jdUt, chart.vimshottari?.utcOffsetMinutes],
   );
+
+  // v2.2 consultation result: Shadbala/Bhavabala, Jaimini (AK, Karakamsha,
+  // AL/UL) and active Chara/Yogini chains at the same "now" as Vimshottari.
+  // Read-only consumers of the verified core APIs; no formulas are duplicated.
+  const strength = useMemo(() => {
+    const shadbala = calculateShadbala(chart);
+    const jaimini = calculateJaiminiSummary(chart);
+    const charaChain = findActiveCharaChain(
+      chart,
+      calculateCharaMahadashas(chart, 2),
+      nowJdUt,
+      chart.utcOffsetMinutes,
+    );
+    const yoginiChain = findActiveYoginiChain(
+      calculateYoginiMahadashas(chart, 3),
+      nowJdUt,
+      chart.utcOffsetMinutes,
+    );
+    return {
+      shadbala,
+      jaimini,
+      charaChain,
+      yoginiChain,
+      asOfDate: jdUtToLocalDateTime(nowJdUt, chart.utcOffsetMinutes).date,
+    };
+  }, [chart, nowJdUt]);
 
   const hasChalitData = !chart.chalit.hasDegenerateHouses && chart.chalit.houses.length === 12;
   const includeChalitCusps = hasChalitData && (showChalitCusps || chartSlots.includes('CHALIT'));
@@ -516,6 +564,127 @@ export const PrintSheet = memo(function PrintSheet({
               ) : (
                 <div className="print-muted-line">—</div>
               )}
+            </div>
+          </section>
+        );
+      }
+
+      case 'strength': {
+        const { shadbala, jaimini, charaChain, yoginiChain, asOfDate } = strength;
+        const bhavasByRank = [...shadbala.bhavas].sort((a, b) => a.rank - b.rank);
+        const topBhavas = bhavasByRank.slice(0, 3);
+        const weakestBhava = bhavasByRank[bhavasByRank.length - 1]!;
+        const ak = jaimini.atmakaraka;
+        const amk = jaimini.amatyakaraka;
+        const dk = jaimini.darakaraka;
+        const arudhaStar = (applied: boolean) => (applied ? '*' : '');
+        const charaText =
+          charaChain.length > 0
+            ? charaChain
+                .map((p) => {
+                  const level =
+                    p.level === 1
+                      ? ru
+                        ? 'Махадаша'
+                        : 'Mahadasha'
+                      : ru
+                        ? 'Антардаша'
+                        : 'Antardasha';
+                  return `${level} ${formatRashiName(p.signIndex, locale, terminology)} (${p.startDate} — ${p.endDate})`;
+                })
+                .join(' → ')
+            : ru
+              ? 'активная цепочка не определена (вне двух 12-знаковых циклов)'
+              : 'no active chain (outside two 12-sign cycles)';
+        const yoginiLevel = ru
+          ? ['Махадаша', 'Антардаша', 'Пратьянтардаша']
+          : ['Mahadasha', 'Antardasha', 'Pratyantardasha'];
+        const yoginiText =
+          yoginiChain.length > 0
+            ? yoginiChain
+                .map((p) => `${yoginiLevel[p.level - 1]} ${ru ? p.yogini.ru : p.yogini.en}`)
+                .join(' → ')
+            : ru
+              ? 'активная цепочка не определена (вне трёх 36-летних циклов)'
+              : 'no active chain (outside three 36-year cycles)';
+
+        return (
+          <section key={key} className="print-section print-strength-section">
+            <div className="print-section-head">
+              <strong className="print-section-title">
+                {ru ? 'Шадбала · Бхавабала · Джаймини' : 'Shadbala · Bhavabala · Jaimini'}
+              </strong>
+              <span className="print-section-meta">
+                {ru
+                  ? 'БПХШ 27 с допущениями · без независимого JHora-эталона · не «паритет» · норма — для грах'
+                  : 'BPHS 27 conventions · no independent JHora reference · not parity · norm for grahas only'}
+              </span>
+            </div>
+            <div className="print-subbox print-strength-box">
+              <div className="print-strength-grahas tabular">
+                {shadbala.orderedGrahas.map((g) => (
+                  <div key={g.body} className="print-strength-graha">
+                    <span className="print-strength-rank">#{g.rank}</span>{' '}
+                    <strong>{formatGrahaName(g.body, locale, terminology)}</strong> —{' '}
+                    {g.totalRupas.toFixed(2)} {ru ? 'рупы' : 'rupas'} ({g.totalVirupas.toFixed(1)}{' '}
+                    {ru ? 'вирупа' : 'virupas'}) · {ru ? 'норма' : 'norm'}{' '}
+                    {g.requiredRupas.toFixed(1)} / {g.requiredVirupas} ·{' '}
+                    <strong>{Math.round(g.strengthRatio * 100)}%</strong>
+                  </div>
+                ))}
+              </div>
+              <div className="print-strength-line tabular">
+                <span className="print-k">
+                  {ru ? 'Бхавабала (рупы / вирупа):' : 'Bhavabala (rupas / virupas):'}
+                </span>{' '}
+                {topBhavas
+                  .map(
+                    (b) =>
+                      `#${b.rank} ${ru ? `${b.house}-й` : englishOrdinal(b.house)} — ${b.totalRupas.toFixed(2)} / ${b.totalVirupas.toFixed(1)}`,
+                  )
+                  .join(' · ')}
+                {' · '}#{weakestBhava.rank}{' '}
+                {ru ? `${weakestBhava.house}-й` : englishOrdinal(weakestBhava.house)} —{' '}
+                {weakestBhava.totalRupas.toFixed(2)} / {weakestBhava.totalVirupas.toFixed(1)}{' '}
+                {ru ? '(слабейший)' : '(weakest)'}
+              </div>
+              <div className="print-strength-line tabular">
+                <span className="print-k">{ru ? 'Джаймини:' : 'Jaimini:'}</span> AK{' '}
+                {ak ? formatGrahaName(ak, locale, terminology) : '—'} · AmK{' '}
+                {amk ? formatGrahaName(amk, locale, terminology) : '—'} · DK{' '}
+                {dk ? formatGrahaName(dk, locale, terminology) : '—'} ·{' '}
+                {ru ? 'Каракамша' : 'Karakamsha'}{' '}
+                {jaimini.karakamshaSign !== null && jaimini.karakamshaHouseInD1 !== null
+                  ? `${formatRashiName(jaimini.karakamshaSign, locale, terminology)} (D-9, ${
+                      ru
+                        ? `${jaimini.karakamshaHouseInD1}-й дом D-1`
+                        : `${englishOrdinal(jaimini.karakamshaHouseInD1)} house D-1`
+                    })`
+                  : '—'}{' '}
+                · AL {formatRashiName(jaimini.arudhaLagna.signIndex, locale, terminology)}
+                {arudhaStar(jaimini.arudhaLagna.exceptionApplied)} · UL{' '}
+                {formatRashiName(jaimini.upapadaLagna.signIndex, locale, terminology)}
+                {arudhaStar(jaimini.upapadaLagna.exceptionApplied)}
+              </div>
+              <div className="print-strength-line tabular">
+                <span className="print-k">
+                  {ru
+                    ? `Чара-даша (К.Н. Рао, на ${asOfDate}):`
+                    : `Chara Dasha (K.N. Rao, as of ${asOfDate}):`}
+                </span>{' '}
+                {charaText}
+              </div>
+              <div className="print-strength-line tabular">
+                <span className="print-k">
+                  {ru ? `Йогини-даша (на ${asOfDate}):` : `Yogini Dasha (as of ${asOfDate}):`}
+                </span>{' '}
+                {yoginiText}
+              </div>
+            </div>
+            <div className="print-strength-note">
+              {ru
+                ? 'Допущения: Натонната — от местной полуночи; Дриг — ±0.25 + полный аспект Меркурия/Юпитера; Аяна — sin δ; Чара-АД — 9-й знак от МД (К.Н. Рао; BPHS 51); * — искл. 1/7→10/4.'
+                : 'Conventions: Natonnata from local midnight; Drig = ±0.25 + full Mercury/Jupiter aspect; Ayana via sin δ; Chara AD = 9th sign from MD (K.N. Rao; BPHS 51); * = 1/7→10/4 exception.'}
             </div>
           </section>
         );

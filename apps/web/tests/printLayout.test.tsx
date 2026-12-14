@@ -9,6 +9,8 @@ import {
   PRESET_CLASSIC_RU,
   SEVEN_GRAHAS,
   buildAllShodashavargas,
+  calculateJaiminiSummary,
+  calculateShadbala,
   calculateVimshottariMahadashas,
   computeFunctionalNature,
   computePanchadhaMaitri,
@@ -27,6 +29,7 @@ import {
 } from '@jyotish/core';
 import { evaluateChartYogas, type ChartYogaReport, type DetectedYoga } from '@jyotish/rules';
 import { PrintSheet } from '../src/components/PrintSheet.tsx';
+import { formatGrahaName, formatRashiName } from '../src/i18n/terms.ts';
 import {
   A4_GEOMETRY,
   buildPrintDocumentTitle,
@@ -332,7 +335,7 @@ describe('A4 Print Layout Planner (printLayout.ts)', () => {
     );
   });
 
-  it('packs a typical chart cleanly onto 1 continuation sheet (2 A4 sheets total) within budget', () => {
+  it('packs a typical chart with the v2.2 strength block within the A4 budget (2 continuation sheets)', () => {
     const yogas = Array.from({ length: 8 }, (_, i) => makeSyntheticYoga(i, 'raja'));
     const sambandha = Array.from({ length: 3 }, (_, i) => makeSyntheticYoga(100 + i, 'sambandha'));
     const report: ChartYogaReport = {
@@ -349,12 +352,18 @@ describe('A4 Print Layout Planner (printLayout.ts)', () => {
       locale: 'ru',
     });
 
-    expect(pages).toHaveLength(1);
+    expect(pages).toHaveLength(2);
     expect(pages[0]!.pageNumber).toBe(2);
-    expect(pages[0]!.estimatedUsedMm).toBeLessThanOrEqual(A4_GEOMETRY.continuationBudgetMm);
-    expect(pages[0]!.blocks.some((b) => b.kind === 'dasha')).toBe(true);
-    expect(pages[0]!.blocks.some((b) => b.kind === 'yogas')).toBe(true);
-    expect(pages[0]!.blocks.some((b) => b.kind === 'sambandha')).toBe(true);
+    for (const page of pages) {
+      expect(page.estimatedUsedMm).toBeLessThanOrEqual(A4_GEOMETRY.continuationBudgetMm);
+    }
+    const allBlocks = pages.flatMap((p) => p.blocks.map((b) => b.kind));
+    expect(allBlocks).toContain('dasha');
+    expect(allBlocks).toContain('structure');
+    expect(allBlocks).toContain('strength');
+    expect(allBlocks).toContain('chalitCusps');
+    expect(allBlocks).toContain('yogas');
+    expect(allBlocks).toContain('sambandha');
   });
 
   it('splits yoga-heavy charts cleanly across whole A4 pages without exceeding budget or dropping yogas', () => {
@@ -508,6 +517,45 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
     expect(restText).toContain('Куспиды Бхава-чалит (Шрипати)');
     expect(restText).toContain('Важная заметка по ректификации.');
     expect(restText).toContain(`Стр. ${pages.length} / ${pages.length}`);
+
+    // v2.2 consultation block: units, ranks, top values, Jaimini and honest status.
+    const shadbala = calculateShadbala(chart);
+    const jaimini = calculateJaiminiSummary(chart);
+    const topGraha = shadbala.orderedGrahas[0]!;
+    const strongestBhava = [...shadbala.bhavas].sort((a, b) => a.rank - b.rank)[0]!;
+    expect(restText).toContain('Шадбала · Бхавабала · Джаймини');
+    expect(restText).toContain('БПХШ 27 с допущениями');
+    expect(restText).toContain('без независимого JHora-эталона');
+    expect(restText).toContain('не «паритет»');
+    expect(restText).toContain('рупы');
+    expect(restText).toContain('вирупа');
+    expect(restText).toContain(
+      `#1 ${formatGrahaName(topGraha.body, 'ru', 'localized')} — ${topGraha.totalRupas.toFixed(2)} рупы (${topGraha.totalVirupas.toFixed(1)} вирупа)`,
+    );
+    expect(restText).toContain(
+      `норма ${topGraha.requiredRupas.toFixed(1)} / ${topGraha.requiredVirupas}`,
+    );
+    expect(restText).toContain(`${Math.round(topGraha.strengthRatio * 100)}%`);
+    expect(restText).toContain(
+      `#1 ${strongestBhava.house}-й — ${strongestBhava.totalRupas.toFixed(2)} / ${strongestBhava.totalVirupas.toFixed(1)}`,
+    );
+    expect(restText).toContain('(слабейший)');
+    if (jaimini.atmakaraka) {
+      expect(restText).toContain(`AK ${formatGrahaName(jaimini.atmakaraka, 'ru', 'localized')}`);
+    }
+    if (jaimini.karakamshaSign !== null && jaimini.karakamshaHouseInD1 !== null) {
+      expect(restText).toContain(
+        `${formatRashiName(jaimini.karakamshaSign, 'ru', 'localized')} (D-9, ${jaimini.karakamshaHouseInD1}-й дом D-1)`,
+      );
+    }
+    expect(restText).toContain(
+      `AL ${formatRashiName(jaimini.arudhaLagna.signIndex, 'ru', 'localized')}`,
+    );
+    expect(restText).toContain(
+      `UL ${formatRashiName(jaimini.upapadaLagna.signIndex, 'ru', 'localized')}`,
+    );
+    expect(restText).toContain('Чара-даша (К.Н. Рао, на ');
+    expect(restText).toContain('Йогини-даша (на ');
   });
 
   it('handles anonymized historical charts cleanly (no active dasha, hides place & notes, South EN style)', () => {
@@ -549,6 +597,14 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
     expect(container.querySelectorAll('.print-chart-box svg')).toHaveLength(4);
     expect(text).not.toContain('Ulm, Germany');
     expect(text).not.toContain('Private client note');
+    const strengthText = container.querySelector('.print-strength-section')?.textContent ?? '';
+    expect(strengthText).toContain('Shadbala · Bhavabala · Jaimini');
+    expect(strengthText).toContain('BPHS 27 conventions');
+    expect(strengthText).toContain('no independent JHora reference');
+    expect(strengthText).toContain('not parity');
+    expect(strengthText).toContain('Chara Dasha (K.N. Rao, as of ');
+    expect(strengthText).toContain('rupas');
+    expect(strengthText).not.toMatch(/[А-Яа-яЁё]/);
     expect(text).toContain('Mahadashas (1–5)');
     expect(text).toContain('Mahadashas (6–10)');
     expect(text).toContain('℞ retro');

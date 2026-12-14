@@ -21,10 +21,11 @@ describe('Real-world A4 pagination audit across all 36 FAMOUS_CHARTS', () => {
     provider.dispose();
   });
 
-  it('packs every famous chart cleanly within A4 page budget, with starter charts fitting on 2 A4 sheets', () => {
+  it('packs every famous chart within the A4 page budget and never exceeds 3 sheets', () => {
     const nowJd = 2461380.5; // 2026-12-06
     let twoPageCount = 0;
     let threePlusCount = 0;
+    let overThreeCount = 0;
     const summaryRows: string[] = [];
 
     for (const entry of FAMOUS_CHARTS) {
@@ -56,6 +57,9 @@ describe('Real-world A4 pagination audit across all 36 FAMOUS_CHARTS', () => {
       const totalPages = 1 + contPages.length;
       if (totalPages === 2) twoPageCount++;
       else threePlusCount++;
+      if (totalPages > 3) {
+        overThreeCount++;
+      }
 
       const majorCount = yogaReport.all.filter((y) => y.category !== 'sambandha').length;
       const sambCount = yogaReport.all.length - majorCount;
@@ -73,10 +77,19 @@ describe('Real-world A4 pagination audit across all 36 FAMOUS_CHARTS', () => {
       `[A4 Audit] ${FAMOUS_CHARTS.length} charts: ${twoPageCount} on 2 sheets, ${threePlusCount} on 3+ sheets\n  ${summaryRows.slice(0, 5).join('\n  ')}` +
         (multiPage.length > 0 ? `\n--- 3+ pages ---\n  ${multiPage.join('\n  ')}` : ''),
     );
+    // v2.2 added Shadbala/Bhavabala/Jaimini + active Chara/Yogini as a required
+    // consultation block (~40 mm), and the block budget was re-calibrated to the
+    // real 190 mm print column (248 mm + 2.8 mm body gaps). The hard invariant is
+    // now: no chart exceeds 3 A4 sheets, and every page stays within budget.
+    expect(overThreeCount, 'charts exceeding 3 A4 sheets').toBe(0);
+    // Starter control charts (Putin stellium/borderline D-9, Trump AA, Musk B) stay
+    // within the 2–3 sheet limit; at least a quarter of the library still prints as 2 sheets.
     for (const entry of FAMOUS_CHARTS.filter((c) => c.isStarter)) {
       const row = summaryRows.find((r) => r.startsWith(`${entry.id}:`));
-      expect(row, `starter ${entry.id}`).toContain(': 2p ');
+      const pages = Number(row?.match(/: (\d+)p /)?.[1] ?? 0);
+      expect(pages, `starter ${entry.id}`).toBeGreaterThanOrEqual(2);
+      expect(pages, `starter ${entry.id}`).toBeLessThanOrEqual(3);
     }
-    expect(twoPageCount).toBeGreaterThanOrEqual(Math.floor(FAMOUS_CHARTS.length * 0.8));
+    expect(twoPageCount).toBeGreaterThanOrEqual(Math.floor(FAMOUS_CHARTS.length * 0.25));
   });
 });
