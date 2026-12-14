@@ -26,6 +26,7 @@ import {
 import type { PediaRoute, TreatiseChapterDoc } from '@jyotish/knowledge';
 import { evaluateChartYogas } from '@jyotish/rules';
 import AshtakavargaPanel from '../src/components/AshtakavargaPanel.tsx';
+import { AskAiModal } from '../src/components/AskAiModal.tsx';
 import { ChapterReader } from '../src/components/ChapterReader.tsx';
 import { ChartLegendPopover } from '../src/components/ChartLegendPopover.tsx';
 import { DateInput, TimeInput } from '../src/components/DateTimeInputs.tsx';
@@ -1175,5 +1176,70 @@ describe('React UI component interactions (happy-dom)', () => {
     // First house (top diamond) now carries sign 7 (Libra, index 6) due to rotation
     const texts = Array.from(container.querySelectorAll('text')).map((el) => el.textContent);
     expect(texts).toContain('7');
+  });
+
+  it('AskAiModal passport includes v2.2 Shadbala/Jaimini sections and never leaks anonymized PII', () => {
+    const base = makeTestChart();
+    // Full panchanga is required by the AI passport serializer; makeTestChart
+    // only carries the tithi for focused component tests.
+    const chart: FullChartResult = {
+      ...base,
+      panchanga: {
+        ...base.panchanga,
+        vara: {
+          weekday: 1,
+          ru: 'Понедельник',
+          en: 'Monday',
+          sanskrit: 'Сомавара',
+          sanskritRu: 'Сомавара',
+          sanskritEn: 'Somavara',
+          iast: 'Somavāra',
+          devanagari: 'सोमवार',
+          lord: 'Moon',
+          isBeforeSunrise: false,
+        },
+        nakshatra: {
+          info: base.grahas.Moon.nakshatra,
+          pada: base.grahas.Moon.pada,
+          remainingFraction: 0.42,
+        },
+        yoga: { number: 3, ru: 'Аюшман', en: 'Ayushman', remainingFraction: 0.3 },
+        karana: { number: 2, ru: 'Бава', en: 'Bava', isFixed: false },
+        isDayBirth: true,
+      },
+    };
+    const { container } = render(
+      <AskAiModal
+        open={true}
+        onClose={() => {}}
+        chart={chart}
+        yogaReport={null}
+        meta={{
+          name: 'Иван Секретный',
+          localDateTime: '2000-01-01T12:00:00',
+          locationName: 'Секретный Город',
+          utcOffsetMinutes: 180,
+          calendar: 'auto',
+          corridorMinutes: 0,
+        }}
+        nowJdUt={chart.jdUt + 40 * 365.2425}
+        hideIdentity={true}
+        locale="ru"
+        terminology="localized"
+        onToast={() => {}}
+      />,
+    );
+    const passport = container.querySelector('.ai-passport-textarea') as HTMLTextAreaElement | null;
+    expect(passport).not.toBeNull();
+    const md = passport?.value ?? '';
+    expect(md).toContain('## Шадбала и Бхавабала · БПХШ 27 с допущениями');
+    expect(md).toContain('## Джаймини: караки, Каракамша, арудхи и Чара-даша');
+    expect(md).toContain('не «паритет»');
+    expect(md).toContain('рупы');
+    expect(md).toContain('вирупа');
+    expect(md).toContain('Чара-даша (К.Н. Рао, на ');
+    expect(md).not.toContain('Иван Секретный');
+    expect(md).not.toContain('Секретный Город');
+    expect(md).toContain('Натив (обезличено)');
   });
 });
