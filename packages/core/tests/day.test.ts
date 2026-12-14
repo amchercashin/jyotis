@@ -1,6 +1,13 @@
 import { beforeAll, afterAll, it, expect } from 'vitest';
 import { SwissEphemerisWasmProvider } from '@jyotish/ephemeris-swisseph-wasm';
-import { calculateDay, cityDayBounds, cityDate, LIMBS, PRESET_CLASSIC_RU } from '../src/index.ts';
+import {
+  calculateDay,
+  cityDayBounds,
+  cityDate,
+  horaWindows,
+  LIMBS,
+  PRESET_CLASSIC_RU,
+} from '../src/index.ts';
 const provider = new SwissEphemerisWasmProvider();
 beforeAll(async () => {
   await provider.init();
@@ -63,6 +70,63 @@ it('does not invent sunrise windows in the polar night', () => {
   });
   expect(day.rahu).toBeNull();
   expect(day.horas).toEqual([]);
+  expect(day.civilHoras).toEqual([]);
   expect(day.spans.vara).toEqual([]);
   expect(day.spans.tithi.length).toBeGreaterThan(0);
 });
+
+it('matches published New Delhi night horas and continues the weekday cycle across midnight', () => {
+  // https://www.drikpanchang.com/muhurat/hora.html?date=14%2F12%2F2026
+  const get = (date: string) =>
+    calculateDay(provider, {
+      date,
+      timeZone: 'Asia/Kolkata',
+      observer: { latitude: 28.6139, longitude: 77.209 },
+      config: PRESET_CLASSIC_RU,
+    });
+  const day = get('2026-12-14');
+  const evening = day.civilHoras.filter((h) => h.start >= day.set!);
+  expect(evening.map((h) => h.lord)).toEqual([
+    'Venus',
+    'Mercury',
+    'Moon',
+    'Saturn',
+    'Jupiter',
+    'Mars',
+  ]);
+  for (const [i, min] of [1046, 1114, 1183, 1251, 1319, 1388].entries()) {
+    // Refraction models and rounding may differ by one or two minutes.
+    expect(Math.abs((evening[i]!.start - day.start) / 60000 - min)).toBeLessThan(2);
+  }
+  expect(evening.at(-1)!.end).toBe(day.end);
+  const next = get('2026-12-15');
+  expect(next.civilHoras[0]!.lord).toBe('Mars');
+  expect(next.civilHoras[0]!.start).toBe(day.end);
+  expect(Math.abs((next.civilHoras[0]!.end - next.start) / 60000 - 16)).toBeLessThan(2);
+  expect(next.horas[0]!.lord).toBe('Mars');
+  expect(next.approximate).toBe(false);
+});
+
+it.each(['2025-03-09', '2025-11-02'])(
+  'covers each instant of a New York clock change on %s once',
+  (date) => {
+    const day = calculateDay(provider, {
+      date,
+      timeZone: 'America/New_York',
+      observer: { latitude: 40.7128, longitude: -74.006 },
+      config: PRESET_CLASSIC_RU,
+    });
+    expect(day.civilHoras[0]!.start).toBe(day.start);
+    expect(day.civilHoras.at(-1)!.end).toBe(day.end);
+    for (const [i, h] of day.civilHoras.entries()) {
+      if (i) expect(h.start).toBe(day.civilHoras[i - 1]!.end);
+      expect(h.start).toBeLessThan(h.end);
+      expect(h.night).toBe(h.start < day.rise! || h.start >= day.set!);
+    }
+    for (const h of day.civilHoras) {
+      for (const segment of horaWindows(day, h.lord)) {
+        expect(segment.start >= day.rahu!.end || segment.end <= day.rahu!.start).toBe(true);
+      }
+    }
+  },
+);

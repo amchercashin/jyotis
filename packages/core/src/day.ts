@@ -4,6 +4,7 @@ import type {
   GeoCoordinates,
 } from '@jyotish/ephemeris-interface';
 import { calculatePanchanga, type PanchangaResult } from './panchanga.ts';
+import type { SevenGraha } from './zodiac.ts';
 
 const JD_EPOCH = 2440587.5;
 const DAY = 86400000;
@@ -63,13 +64,51 @@ export interface DaySpan {
   number: number;
 }
 
+const cycle = ['Sun', 'Venus', 'Mercury', 'Moon', 'Saturn', 'Jupiter', 'Mars'] as const;
+
+export interface Hora {
+  readonly start: number;
+  readonly end: number;
+  readonly lord: SevenGraha;
+  readonly night: boolean;
+}
+
+// Divide elapsed time, not the span between wall-clock readings. In particular,
+// a night in which DST ends is longer even though a clock repeats the same hour.
+function divideHoras(start: number, end: number, first: SevenGraha, night: boolean): Hora[] {
+  const offset = cycle.indexOf(first) + (night ? 12 : 0);
+  return Array.from({ length: 12 }, (_, i) => ({
+    start: start + ((end - start) * i) / 12,
+    end: start + ((end - start) * (i + 1)) / 12,
+    lord: cycle[(offset + i) % 7]!,
+    night,
+  }));
+}
+
+/** Find whole or partial matching horas, excluding any overlap with Rahu Kalam. */
+export function horaWindows(day: Pick<DayResult, 'civilHoras' | 'rahu'>, lord: SevenGraha): Hora[] {
+  const skip = day.rahu;
+  return day.civilHoras
+    .filter((h) => h.lord === lord)
+    .flatMap((h) => {
+      if (!skip || h.start >= skip.end || h.end <= skip.start) return [h];
+      return [
+        { ...h, end: skip.start },
+        { ...h, start: skip.end },
+      ].filter((x) => x.end > x.start);
+    });
+}
+
 export function calculateDay(
   provider: EphemerisProvider,
   { date, timeZone, observer, config }: DayRequest,
 ) {
   const { start, end, weekday } = cityDayBounds(date, timeZone);
   // Never turn polar fallback times into recommendations.
-  const sun = provider.calcSunRiseSet(toJd(start), observer, { ...config, polarFallback: 'none' });
+  const actualSun = (ms: number) =>
+    provider.calcSunRiseSet(toJd(ms), observer, { ...config, polarFallback: 'none' });
+  const sun = actualSun(start);
+  const previousWeekday = new Date(cityDate(start - 1, timeZone) + 'T00:00:00Z').getUTCDay();
   const inDay = (jd: number | null) =>
     jd !== null && fromJd(jd) >= start && fromJd(jd) < end && !sun.usedFallback ? fromJd(jd) : null;
   const rise = inDay(sun.sunriseJdUt),
@@ -80,20 +119,23 @@ export function calculateDay(
     rise !== null && eighth > 0
       ? { start: rise + (part - 1) * eighth, end: rise + part * eighth }
       : null;
+  let approximate = false;
   function at(ms: number) {
     const jd = toJd(ms);
     const before = rise !== null && ms < rise;
-    const sunLon = provider.calcPlanet(jd, 'Sun', config, observer).longitude;
-    const moonLon = provider.calcPlanet(jd, 'Moon', config, observer).longitude;
+    const sunPos = provider.calcPlanet(jd, 'Sun', config, observer);
+    const moonPos = provider.calcPlanet(jd, 'Moon', config, observer);
+    if (sunPos.ephemerisSource === 'moshier' || moonPos.ephemerisSource === 'moshier')
+      approximate = true;
     // Only the five limbs are needed, skip upagraha house calculations.
     return calculatePanchanga(
       provider,
-      sunLon,
-      moonLon,
+      sunPos.longitude,
+      moonPos.longitude,
       observer,
       config,
       { isDayBirth: false, intervalStartJd: null, intervalEndJd: null },
-      before ? (weekday + 6) % 7 : weekday,
+      before ? previousWeekday : weekday,
       before,
     );
   }
@@ -136,17 +178,37 @@ export function calculateDay(
     }
     left = right;
   }
-  // Twelve proportional daytime horas, beginning with the weekday lord.
-  const cycle = ['Sun', 'Venus', 'Mercury', 'Moon', 'Saturn', 'Jupiter', 'Mars'] as const;
-  const first = cycle.indexOf(spans.vara.length ? at(rise!).vara.lord : 'Sun');
-  const horas =
-    rise !== null && set !== null && set > rise
-      ? Array.from({ length: 12 }, (_, i) => ({
-          start: rise + ((set - rise) * i) / 12,
-          end: rise + ((set - rise) * (i + 1)) / 12,
-          lord: cycle[(first + i) % 7]!,
-        }))
-      : [];
-  return { date, start, end, rise, set, rahu, spans, weekday, horas };
+  const horas: Hora[] = [];
+  const civilHoras: Hora[] = [];
+  if (rise !== null && set !== null && set > rise) {
+    const lord = at(rise).vara.lord;
+    horas.push(...divideHoras(rise, set, lord, false));
+
+    // Only actual neighbouring events are usable. The calendar follows
+    // midnight-to-midnight, but the planetary sequence restarts at sunrise.
+    const addNight = (sunset: number, dawn: number, dayLord: SevenGraha) => {
+      if (dawn <= sunset || dawn - sunset > DAY) return;
+      for (const h of divideHoras(sunset, dawn, dayLord, true)) {
+        const a = Math.max(start, h.start),
+          b = Math.min(end, h.end);
+        if (b > a) civilHoras.push({ ...h, start: a, end: b });
+      }
+    };
+    const previous = actualSun(rise - 1.25 * DAY);
+    if (
+      !previous.usedFallback &&
+      previous.sunsetJdUt !== null &&
+      previous.sunriseJdUt !== null &&
+      fromJd(previous.sunriseJdUt) < start
+    ) {
+      addNight(fromJd(previous.sunsetJdUt), rise, initial.vara.lord);
+    }
+    civilHoras.push(...horas);
+    const next = actualSun(set + 1000);
+    if (!next.usedFallback && next.sunriseJdUt !== null) {
+      addNight(set, fromJd(next.sunriseJdUt), lord);
+    }
+  }
+  return { date, start, end, rise, set, rahu, spans, weekday, horas, civilHoras, approximate };
 }
 export type DayResult = ReturnType<typeof calculateDay>;
