@@ -20,91 +20,143 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "रामकृष्णादयो ये ह्यवतारा रमापतेः।\nतेऽपि जीवांशसंयुक्ताः किंवा ब्रूहि मुनिश्वर",
-      "iast": "rāmakṛṣṇādayo ye hyavatārā ramāpateḥ|\nte'pi jīvāṃśasaṃyuktāḥ kiṃvā brūhi muniśvara"
+      "iast": "rāmakṛṣṇādayo ye hyavatārā ramāpateḥ|\nte'pi jīvāṃśasaṃyuktāḥ kiṃvā brūhi muniśvara",
+      "workingTranslation": {
+        "ru": "Скажи, о владыка мудрецов, Рама, Кришна и другие аватары супруга Рамы — в них тоже есть доля дживы или нет?",
+        "en": "Tell me, lord of sages, do Rāma, Kṛṣṇa and the other avatāras of Ramā’s consort also have a portion of the jīva, or do they not?"
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "रामः कृष्णश्च भो विप्र नृसिंहः सूकरस्तथा।\nएते पूर्णावताराश्च ह्यन्ये जीवांशकान्विताः",
-      "iast": "rāmaḥ kṛṣṇaśca bho vipra nṛsiṃhaḥ sūkarastathā|\nete pūrṇāvatārāśca hyanye jīvāṃśakānvitāḥ"
+      "iast": "rāmaḥ kṛṣṇaśca bho vipra nṛsiṃhaḥ sūkarastathā|\nete pūrṇāvatārāśca hyanye jīvāṃśakānvitāḥ",
+      "workingTranslation": {
+        "ru": "Рама и Кришна, о брахман, а также Нрисимха и Сукара (Вепрь) — полные аватары. В остальных есть доля дживы.",
+        "en": "Rāma and Kṛṣṇa, Brahmin, and likewise Nṛsiṃha and Sūkara (the Boar), are full avatāras. The others have a portion of the jīva."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "अवताराण्यनेकानि ह्यजस्य परमात्मनः।\nजीवानां कर्मफलदो ग्रहरूपी जनार्दनः",
-      "iast": "avatārāṇyanekāni hyajasya paramātmanaḥ|\njīvānāṃ karmaphalado graharūpī janārdanaḥ"
+      "iast": "avatārāṇyanekāni hyajasya paramātmanaḥ|\njīvānāṃ karmaphalado graharūpī janārdanaḥ",
+      "workingTranslation": {
+        "ru": "Много аватар у нерождённого Параматмана. Приняв облик грах, Джанардана воздаёт дживам плоды их деяний.",
+        "en": "The unborn Paramātman has many avatāras. In the form of the grahas, Janārdana gives the jīvas the fruits of their deeds."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "दैत्यानां बलनाशाय देवानां बलबृद्धये।\nधर्मसंस्तापनार्थाय ग्रहाज्जाताः शुभाः क्रमात्",
-      "iast": "daityānāṃ balanāśāya devānāṃ balabṛddhaye|\ndharmasaṃstāpanārthāya grahājjātāḥ śubhāḥ kramāt"
+      "iast": "daityānāṃ balanāśāya devānāṃ balabṛddhaye|\ndharmasaṃstāpanārthāya grahājjātāḥ śubhāḥ kramāt",
+      "workingTranslation": {
+        "ru": "Чтобы сокрушить мощь дайтьев, умножить силу богов и утвердить дхарму, от грах родились благие [аватары]. Вот их порядок…",
+        "en": "To break the might of the Daityas, increase the strength of the gods and establish dharma, the auspicious [avatāras] were born of the grahas in the following order…"
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "रामोऽवतारः सूर्यस्य चन्द्रस्य यदुनायकः।\nनृसिंहो भूमिपुत्रस्य बुद्धः सोमसुतस्य च",
-      "iast": "rāmo'vatāraḥ sūryasya candrasya yadunāyakaḥ|\nnṛsiṃho bhūmiputrasya buddhaḥ somasutasya ca"
+      "iast": "rāmo'vatāraḥ sūryasya candrasya yadunāyakaḥ|\nnṛsiṃho bhūmiputrasya buddhaḥ somasutasya ca",
+      "workingTranslation": {
+        "ru": "Рама — аватара Сурьи, Ядунаяка (предводитель ядавов) — Чандры, Нрисимха — Бхумипутры (сына Земли), а Будда — Сомасуты (сына Сомы).",
+        "en": "Rāma is the avatāra of Sūrya, Yadunāyaka (leader of the Yadus) of Candra, Nṛsiṃha of Bhūmiputra (son of Earth), and Buddha of Somasuta (son of Soma)."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "वामनो विबुधेज्यस्य भार्गवो भार्गवस्य च।\nकूर्मो भास्करपुत्रस्य सैंहिकेयस्य सूकरः",
-      "iast": "vāmano vibudhejyasya bhārgavo bhārgavasya ca|\nkūrmo bhāskaraputrasya saiṃhikeyasya sūkaraḥ"
+      "iast": "vāmano vibudhejyasya bhārgavo bhārgavasya ca|\nkūrmo bhāskaraputrasya saiṃhikeyasya sūkaraḥ",
+      "workingTranslation": {
+        "ru": "Вамана — аватара Вибудхеджьи, Бхаргава — Бхаргавы, Курма (Черепаха) — Бхаскарапутры, Сукара — Саймхикеи.",
+        "en": "Vāmana is the avatāra of Vibudhejya, Bhārgava of Bhārgava, Kūrma (the Tortoise) of Bhāskaraputra, and Sūkara of Saiṃhikeya."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "केतोर्मीनावतारश्च ये चान्ये तेऽपि खेटजाः।\nपरात्मांशोऽधिको येषु ते सर्वे खेचराभिधः",
-      "iast": "ketormīnāvatāraśca ye cānye te'pi kheṭajāḥ|\nparātmāṃśo'dhiko yeṣu te sarve khecarābhidhaḥ"
+      "iast": "ketormīnāvatāraśca ye cānye te'pi kheṭajāḥ|\nparātmāṃśo'dhiko yeṣu te sarve khecarābhidhaḥ",
+      "workingTranslation": {
+        "ru": "Аватара Кету — Мина (Рыба). И все прочие [аватары] тоже рождены от кхет. Всех, в ком преобладает доля высшего Я, называют кхечарами (странниками неба).",
+        "en": "The avatāra of Ketu is Mīna (the Fish). All the other [avatāras] too are born of the kheṭas. All in whom the portion of the supreme Self predominates are called khecaras (wanderers of the sky)."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "जीवांशोह्यधिको येषु जीवास्ते चै प्रकीर्तितः।\nसूर्यादिभो ग्रहेभ्यश्च परमात्मांशनिःसृताः",
-      "iast": "jīvāṃśohyadhiko yeṣu jīvāste cai prakīrtitaḥ|\nsūryādibho grahebhyaśca paramātmāṃśaniḥsṛtāḥ"
+      "iast": "jīvāṃśohyadhiko yeṣu jīvāste cai prakīrtitaḥ|\nsūryādibho grahebhyaśca paramātmāṃśaniḥsṛtāḥ",
+      "workingTranslation": {
+        "ru": "Тех же, в ком преобладает доля дживы, именуют дживами. Доли Параматмана, исшедшие из грах, начиная с Сурьи…",
+        "en": "Those in whom the portion of the jīva predominates are called jīvas. The portions of Paramātman that issue from the grahas beginning with Sūrya…"
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "रामकृष्णादयः सर्व ह्यवतारा भवन्ति चै।\nतत्रैव ते विलीयन्ते पुनः कार्योत्तर सदा",
-      "iast": "rāmakṛṣṇādayaḥ sarva hyavatārā bhavanti cai|\ntatraiva te vilīyante punaḥ kāryottara sadā"
+      "iast": "rāmakṛṣṇādayaḥ sarva hyavatārā bhavanti cai|\ntatraiva te vilīyante punaḥ kāryottara sadā",
+      "workingTranslation": {
+        "ru": "…становятся всеми аватарами — Рамой, Кришной и другими. Исполнив своё дело, они всякий раз вновь растворяются там же.",
+        "en": "…become all the avatāras, Rāma, Kṛṣṇa and the rest. Whenever their task is done, they dissolve again into the very source from which they came."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "जीवांशनिःसृतास्तेषां तेभ्यो जाता नरादयः।\nतेऽपि तत्रैव लीयन्ते तेऽव्यक्ते समयन्ति हि",
-      "iast": "jīvāṃśaniḥsṛtāsteṣāṃ tebhyo jātā narādayaḥ|\nte'pi tatraiva līyante te'vyakte samayanti hi"
+      "iast": "jīvāṃśaniḥsṛtāsteṣāṃ tebhyo jātā narādayaḥ|\nte'pi tatraiva līyante te'vyakte samayanti hi",
+      "workingTranslation": {
+        "ru": "Из них исходят и доли дживы, от которых рождаются люди и прочие существа. Они тоже растворяются там же, а те [грахи] сходятся в непроявленном.",
+        "en": "From them also issue portions of the jīva, from which humans and other beings are born. They too dissolve there, and those [grahas] come together in the unmanifest."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "इदं ते कथितं विप्र सर्वं यस्मिन् भवेदिति।\nभूतान्यपि भविष्यन्ति तत्तज्जातन्ति तद्विदः",
-      "iast": "idaṃ te kathitaṃ vipra sarvaṃ yasmin bhavediti|\nbhūtānyapi bhaviṣyanti tattajjātanti tadvidaḥ"
+      "iast": "idaṃ te kathitaṃ vipra sarvaṃ yasmin bhavediti|\nbhūtānyapi bhaviṣyanti tattajjātanti tadvidaḥ",
+      "workingTranslation": {
+        "ru": "Вот я и поведал тебе, о брахман, в чём всё это берёт начало. Сведущие в этом знают во всех подробностях и то, что было, и то, что будет.",
+        "en": "I have now told you, Brahmin, in what all this comes to be. Those versed in this know each particular, both past and future."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "विना तज्ज्यैतिषं नान्यो ज्ञातुं शक्नोति कर्हिचित्।\nतत्मादवश्यमध्येयं ब्राह्मणेश्च विशेषतः",
-      "iast": "vinā tajjyaitiṣaṃ nānyo jñātuṃ śaknoti karhicit|\ntatmādavaśyamadhyeyaṃ brāhmaṇeśca viśeṣataḥ"
+      "iast": "vinā tajjyaitiṣaṃ nānyo jñātuṃ śaknoti karhicit|\ntatmādavaśyamadhyeyaṃ brāhmaṇeśca viśeṣataḥ",
+      "workingTranslation": {
+        "ru": "Без джйотиши никто другой никогда не сможет этого узнать. Поэтому её непременно следует изучать, особенно брахманам.",
+        "en": "Without jyotiṣa no one else can ever know this. It must therefore be studied, especially by Brahmins."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "यो नरः शास्त्रमज्ञात्वा ज्यौतिषं खलु निन्दति।\nरौरवं नरकं भुक्त्वा चान्धत्वं चान्यजन्मनि",
-      "iast": "yo naraḥ śāstramajñātvā jyautiṣaṃ khalu nindati|\nrauravaṃ narakaṃ bhuktvā cāndhatvaṃ cānyajanmani"
+      "iast": "yo naraḥ śāstramajñātvā jyautiṣaṃ khalu nindati|\nrauravaṃ narakaṃ bhuktvā cāndhatvaṃ cānyajanmani",
+      "workingTranslation": {
+        "ru": "Человек, который поносит джйотишу, не зная шастры, изведав муки ада Раурава, [испытает] и слепоту в другом рождении.",
+        "en": "A man who reviles jyotiṣa without knowing the śāstra, after suffering the torments of the hell called Raurava, [will suffer] blindness too in another birth."
+      }
     }
   ]
 }

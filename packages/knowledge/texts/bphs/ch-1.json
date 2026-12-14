@@ -20,168 +20,264 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथैकदा मुनिश्रेष्ठं त्रिकलज्ञं पराशरम् ।\nपप्रच्छोपेत्य मैत्रेयः प्रणिपत्य कृताञ्जलिः",
-      "iast": "athaikadā muniśreṣṭhaṃ trikalajñaṃ parāśaram |\npapracchopetya maitreyaḥ praṇipatya kṛtāñjaliḥ"
+      "iast": "athaikadā muniśreṣṭhaṃ trikalajñaṃ parāśaram |\npapracchopetya maitreyaḥ praṇipatya kṛtāñjaliḥ",
+      "workingTranslation": {
+        "ru": "Однажды Майтрея подошёл к Парашаре, лучшему из мудрецов, ведающему прошлое, настоящее и будущее, поклонился ему и, сложив ладони, спросил…",
+        "en": "One day Maitreya approached Parāśara, foremost of sages, who knew past, present and future. He bowed and, with palms joined, asked…"
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "भगवन्परमं पुण्यं गुह्यं वेदाङ्गमुत्तमम् ।\nत्रिस्कन्धं ज्यौतिषं होरा गणितं संहितेति च",
-      "iast": "bhagavanparamaṃ puṇyaṃ guhyaṃ vedāṅgamuttamam |\ntriskandhaṃ jyautiṣaṃ horā gaṇitaṃ saṃhiteti ca"
+      "iast": "bhagavanparamaṃ puṇyaṃ guhyaṃ vedāṅgamuttamam |\ntriskandhaṃ jyautiṣaṃ horā gaṇitaṃ saṃhiteti ca",
+      "workingTranslation": {
+        "ru": "О досточтимый, джйотиша — в высшей степени священная и сокровенная, лучшая из веданг. У неё три раздела — хора, ганита и самхита.",
+        "en": "Venerable one, jyotiṣa is most sacred and secret, the finest of the vedāṅgas. Its three branches are horā, gaṇita and saṃhitā."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "एतेष्वपि त्रिषु श्रेष्ठा होरेति श्रूयते मुने ।\nत्वत्तस्तां श्रोतुमिच्छामि कृपया वद मे प्रभो",
-      "iast": "eteṣvapi triṣu śreṣṭhā horeti śrūyate mune |\ntvattastāṃ śrotumicchāmi kṛpayā vada me prabho"
+      "iast": "eteṣvapi triṣu śreṣṭhā horeti śrūyate mune |\ntvattastāṃ śrotumicchāmi kṛpayā vada me prabho",
+      "workingTranslation": {
+        "ru": "Из этих трёх лучшей, как я слышал, считается хора, о мудрец. О ней я хочу услышать от тебя. Будь милостив, расскажи мне, владыка.",
+        "en": "Of these three, I hear that horā is the finest, O sage. I wish to hear of it from you. Be so kind as to tell me, my lord."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "कथं सृष्टिरियं जाता जगतश्च लयः कथम् ।\nखस्थानां भूस्थितानां च सम्बन्धं वद विस्तरात्",
-      "iast": "kathaṃ sṛṣṭiriyaṃ jātā jagataśca layaḥ katham |\nkhasthānāṃ bhūsthitānāṃ ca sambandhaṃ vada vistarāt"
+      "iast": "kathaṃ sṛṣṭiriyaṃ jātā jagataśca layaḥ katham |\nkhasthānāṃ bhūsthitānāṃ ca sambandhaṃ vada vistarāt",
+      "workingTranslation": {
+        "ru": "Как возникло это творение? Как мир приходит к растворению? Расскажи подробно, как связано то, что на небе, с тем, что на земле.",
+        "en": "How did this creation come into being? How does the world dissolve? Tell me in detail how what is in the heavens relates to what is on earth."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "साधु पृष्टं त्वया विप्र लोकानुग्रहकारिना ।\nअथाहं परमं ब्रह्म तच्छक्तिं भारतीं पुनः",
-      "iast": "sādhu pṛṣṭaṃ tvayā vipra lokānugrahakārinā |\nathāhaṃ paramaṃ brahma tacchaktiṃ bhāratīṃ punaḥ"
+      "iast": "sādhu pṛṣṭaṃ tvayā vipra lokānugrahakārinā |\nathāhaṃ paramaṃ brahma tacchaktiṃ bhāratīṃ punaḥ",
+      "workingTranslation": {
+        "ru": "Хорош твой вопрос, о брахман, ты задал его на благо людям. И вот, склонившись перед высшим Брахманом, перед его шакти (силой) Бхарати, а затем…",
+        "en": "Well asked, Brahmin, for you have the welfare of the world at heart. Now, having bowed to the supreme Brahman, to his śakti (power) Bhāratī, and then…"
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "सूर्य नत्वा ग्रहपतिं जगदुत्पत्तिकारणम् ।\nवक्ष्यामि वेदनयनं यथा ब्रह्ममुखाच्छ्रुतम्",
-      "iast": "sūrya natvā grahapatiṃ jagadutpattikāraṇam |\nvakṣyāmi vedanayanaṃ yathā brahmamukhācchrutam"
+      "iast": "sūrya natvā grahapatiṃ jagadutpattikāraṇam |\nvakṣyāmi vedanayanaṃ yathā brahmamukhācchrutam",
+      "workingTranslation": {
+        "ru": "…перед Сурьей (Солнцем), владыкой грах, причиной возникновения мира, я изложу учение, которое служит оком Вед, как услышал его из уст Брахмы.",
+        "en": "…to Sūrya (the Sun), lord of the grahas and cause of the world’s coming into being, I shall expound the eye of the Vedas as I heard it from Brahmā’s own lips."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "शान्ताय गुरुभक्ताय सर्वदा सत्यवादिने ।\nआस्तिकाय प्रदतव्यं ततः श्रेयो ह्यवाप्स्यति",
-      "iast": "śāntāya gurubhaktāya sarvadā satyavādine |\nāstikāya pradatavyaṃ tataḥ śreyo hyavāpsyati"
+      "iast": "śāntāya gurubhaktāya sarvadā satyavādine |\nāstikāya pradatavyaṃ tataḥ śreyo hyavāpsyati",
+      "workingTranslation": {
+        "ru": "Передавать его следует тому, кто спокоен, предан наставнику, всегда говорит правду и исполнен веры. Тогда он обретёт благо.",
+        "en": "It should be imparted to one who is calm, devoted to the teacher, always truthful and steadfast in belief. He will then attain what is good."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "न देयं परशिष्याय नास्तिकाय शठय वा ।\nदत्ते प्रतिदिनं दुःखं जायते नात्र संशयः",
-      "iast": "na deyaṃ paraśiṣyāya nāstikāya śaṭhaya vā |\ndatte pratidinaṃ duḥkhaṃ jāyate nātra saṃśayaḥ"
+      "iast": "na deyaṃ paraśiṣyāya nāstikāya śaṭhaya vā |\ndatte pratidinaṃ duḥkhaṃ jāyate nātra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Не следует передавать его чужому ученику, неверующему или обманщику. Если передать, каждый день будет приносить страдания. В этом нет сомнения.",
+        "en": "It must not be imparted to another’s pupil, an unbeliever or a deceiver. If it is, each day will bring suffering. Of this there is no doubt."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "एकोऽव्यक्तात्मको विष्णुरनादिः प्रभुरीश्वरः ।\nशुद्धसत्वो जगत्स्वामी निर्गुणस्त्रिगुणान्वितः",
-      "iast": "eko'vyaktātmako viṣṇuranādiḥ prabhurīśvaraḥ |\nśuddhasatvo jagatsvāmī nirguṇastriguṇānvitaḥ"
+      "iast": "eko'vyaktātmako viṣṇuranādiḥ prabhurīśvaraḥ |\nśuddhasatvo jagatsvāmī nirguṇastriguṇānvitaḥ",
+      "workingTranslation": {
+        "ru": "Един Вишну, непроявленный по своей природе, безначальный, владыка и повелитель, господин мира. Он — чистая саттва, свободен от гун и наделён тремя гунами.",
+        "en": "Viṣṇu is one, unmanifest by nature, without beginning, lord and ruler, master of the world. He is pure sattva, free of guṇas and endowed with the three guṇas."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "संसारकारकः श्रीमान्निमित्तात्मा प्रतापवान् ।\nएकांशेन जगत्सर्व सृजत्यवति लीलया",
-      "iast": "saṃsārakārakaḥ śrīmānnimittātmā pratāpavān |\nekāṃśena jagatsarva sṛjatyavati līlayā"
+      "iast": "saṃsārakārakaḥ śrīmānnimittātmā pratāpavān |\nekāṃśena jagatsarva sṛjatyavati līlayā",
+      "workingTranslation": {
+        "ru": "Славный и могучий, он приводит в движение сансару и сам служит её действующей причиной. Одной лишь своей частью он играючи творит и хранит весь мир.",
+        "en": "Glorious and mighty, he sets saṃsāra in motion and is himself its efficient cause. In play, with a single part of himself, he creates and sustains the whole world."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "त्रिपादं तस्य देवत्य ह्यमृतं तत्त्वदर्शिनः ।\nविदन्ति तत्प्रमाणं च सप्रधानं तथैकपात्",
-      "iast": "tripādaṃ tasya devatya hyamṛtaṃ tattvadarśinaḥ |\nvidanti tatpramāṇaṃ ca sapradhānaṃ tathaikapāt"
+      "iast": "tripādaṃ tasya devatya hyamṛtaṃ tattvadarśinaḥ |\nvidanti tatpramāṇaṃ ca sapradhānaṃ tathaikapāt",
+      "workingTranslation": {
+        "ru": "Постигшие истину знают, что три четверти этого божества бессмертны. Знают они и его меру — одна четверть связана с прадханой (первоматерией).",
+        "en": "Those who see the truth know that three quarters of this deity are immortal. They also know its measure — one quarter is joined to pradhāna (primordial matter)."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "व्यक्ताव्यक्तात्मको विष्णुर्वासुदेवस्तु गीयते ।\nयदव्यक्तात्मको विष्णुः शक्तितद्वयसमन्वितः",
-      "iast": "vyaktāvyaktātmako viṣṇurvāsudevastu gīyate |\nyadavyaktātmako viṣṇuḥ śaktitadvayasamanvitaḥ"
+      "iast": "vyaktāvyaktātmako viṣṇurvāsudevastu gīyate |\nyadavyaktātmako viṣṇuḥ śaktitadvayasamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Вишну, чья природа и проявлена, и непроявлена, воспевают как Васудеву. В своей непроявленной природе Вишну наделён двумя шакти…",
+        "en": "Viṣṇu, whose nature is both manifest and unmanifest, is praised as Vāsudeva. In his unmanifest nature Viṣṇu is endowed with two śaktis…"
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "व्यक्तात्मकस्त्रिभिर्युक्तः कथ्यतेऽनन्तशक्तिमान् ।\nसत्त्वप्रधाना श्रीशक्तिर्भूशक्तिश्च रजोगुणा",
-      "iast": "vyaktātmakastribhiryuktaḥ kathyate'nantaśaktimān |\nsattvapradhānā śrīśaktirbhūśaktiśca rajoguṇā"
+      "iast": "vyaktātmakastribhiryuktaḥ kathyate'nantaśaktimān |\nsattvapradhānā śrīśaktirbhūśaktiśca rajoguṇā",
+      "workingTranslation": {
+        "ru": "…а в проявленной — тремя. Его называют обладателем безграничной силы. В Шри-шакти преобладает саттва, а свойство Бху-шакти — раджас.",
+        "en": "…and in his manifest nature with three. He is said to possess boundless power. Sattva predominates in Śrī-śakti, and the guṇa of Bhū-śakti is rajas."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "शक्तिस्तृतीया या प्राक्ता नीलाख्या ध्वान्तरूपिणी ।\nवासुदेवश्चतुर्थोऽभूच्छ्रीशक्त्या प्रेरितो यदा",
-      "iast": "śaktistṛtīyā yā prāktā nīlākhyā dhvāntarūpiṇī |\nvāsudevaścaturtho'bhūcchrīśaktyā prerito yadā"
+      "iast": "śaktistṛtīyā yā prāktā nīlākhyā dhvāntarūpiṇī |\nvāsudevaścaturtho'bhūcchrīśaktyā prerito yadā",
+      "workingTranslation": {
+        "ru": "Третья из названных шакти зовётся Нила, она воплощает тьму. Когда же Васудева, побуждаемый Шри-шакти, стал четвёртым…",
+        "en": "The third śakti spoken of is called Nīlā. She is darkness embodied. When Vāsudeva, moved by Śrī-śakti, became the fourth…"
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "संकर्षणश्च प्रद्युम्नोऽनिरुद्ध इति मूर्तिधृक् ।\nतमःशक्त्याऽन्विता विष्णुर्देवः संकर्षणाभिधः",
-      "iast": "saṃkarṣaṇaśca pradyumno'niruddha iti mūrtidhṛk |\ntamaḥśaktyā'nvitā viṣṇurdevaḥ saṃkarṣaṇābhidhaḥ"
+      "iast": "saṃkarṣaṇaśca pradyumno'niruddha iti mūrtidhṛk |\ntamaḥśaktyā'nvitā viṣṇurdevaḥ saṃkarṣaṇābhidhaḥ",
+      "workingTranslation": {
+        "ru": "…он принял образы Санкаршаны, Прадьюмны и Анируддхи. Бог Вишну в соединении с силой тамаса именуется Санкаршаной…",
+        "en": "…he took the forms of Saṃkarṣaṇa, Pradyumna and Aniruddha. The god Viṣṇu, united with the power of tamas, is called Saṃkarṣaṇa…"
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "प्रद्युम्नो रजसा शक्त्याऽनिरुद्धः सत्त्वया युतः ।\nमहान्संकर्षणाज्जातः प्रद्युम्नाद्यदहंअकृतिः",
-      "iast": "pradyumno rajasā śaktyā'niruddhaḥ sattvayā yutaḥ |\nmahānsaṃkarṣaṇājjātaḥ pradyumnādyadahaṃakṛtiḥ"
+      "iast": "pradyumno rajasā śaktyā'niruddhaḥ sattvayā yutaḥ |\nmahānsaṃkarṣaṇājjātaḥ pradyumnādyadahaṃakṛtiḥ",
+      "workingTranslation": {
+        "ru": "…с силой раджаса — Прадьюмной, с саттвой — Анируддхой. От Санкаршаны родился Махат (Великое начало), от Прадьюмны — ахамкрити (сознание «я»).",
+        "en": "…with the power of rajas, Pradyumna, and with sattva, Aniruddha. From Saṃkarṣaṇa arose Mahat (the Great Principle), and from Pradyumna, ahaṃkṛti (the sense of “I”)."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "अनिरुद्धात्स्वयं जातो ब्रह्माहंकाकमूर्तिधृक् ।\nसर्वषु सर्वशक्तिश्च स्वशक्त्याऽधिकया युतः",
-      "iast": "aniruddhātsvayaṃ jāto brahmāhaṃkākamūrtidhṛk |\nsarvaṣu sarvaśaktiśca svaśaktyā'dhikayā yutaḥ"
+      "iast": "aniruddhātsvayaṃ jāto brahmāhaṃkākamūrtidhṛk |\nsarvaṣu sarvaśaktiśca svaśaktyā'dhikayā yutaḥ",
+      "workingTranslation": {
+        "ru": "От Анируддхи родился сам Брахма, принявший облик аханкары. Во всех [трёх] есть все силы, но в каждом преобладает его собственная.",
+        "en": "From Aniruddha was born Brahmā himself, who took the form of ahaṃkāra. All powers are present in all [three], but each has his own in greater measure."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "अहंकारस्त्रिध भूत्वा सर्वमेतद्विस्तरात् ।\nसात्त्विको राजसश्चैव तामसश्चेदहंकृतिः",
-      "iast": "ahaṃkārastridha bhūtvā sarvametadvistarāt |\nsāttviko rājasaścaiva tāmasaścedahaṃkṛtiḥ"
+      "iast": "ahaṃkārastridha bhūtvā sarvametadvistarāt |\nsāttviko rājasaścaiva tāmasaścedahaṃkṛtiḥ",
+      "workingTranslation": {
+        "ru": "Аханкара, став троякой, [развернула] всё это во всём многообразии. Ахамкрити бывает саттвической, раджасической и тамасической.",
+        "en": "Ahaṃkāra, becoming threefold, [unfolded] all this in its full variety. Ahaṃkṛti is sāttvika, rājasa and tāmasa."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "देवा वैकारिकाज्जातास्तैजसादिन्द्रियाणि ।\nतामसच्चैवभू तानि खादीनि स्वस्वशक्तिभिः",
-      "iast": "devā vaikārikājjātāstaijasādindriyāṇi |\ntāmasaccaivabhū tāni khādīni svasvaśaktibhiḥ"
+      "iast": "devā vaikārikājjātāstaijasādindriyāṇi |\ntāmasaccaivabhū tāni khādīni svasvaśaktibhiḥ",
+      "workingTranslation": {
+        "ru": "Из вайкарики родились боги, из тайджасы — индрии (органы чувств и действия), из тамасической [аханкары] — стихии, начиная с пространства, каждая со своей силой.",
+        "en": "From vaikārika arose the gods, from taijasa the indriyas (faculties of perception and action), and from tāmasa [ahaṃkāra] the elements, beginning with space, each with its own power."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "श्रीशक्त्या सहितो विष्णुः सदा पाति जगत्त्रयम् ।\nभूशक्त्या सृजते ब्रह्मा नीलशक्त्या शिवोऽत्ति हि",
-      "iast": "śrīśaktyā sahito viṣṇuḥ sadā pāti jagattrayam |\nbhūśaktyā sṛjate brahmā nīlaśaktyā śivo'tti hi"
+      "iast": "śrīśaktyā sahito viṣṇuḥ sadā pāti jagattrayam |\nbhūśaktyā sṛjate brahmā nīlaśaktyā śivo'tti hi",
+      "workingTranslation": {
+        "ru": "Вместе со Шри-шакти Вишну вечно хранит три мира. С Бху-шакти Брахма творит их, а с Нила-шакти Шива их пожирает.",
+        "en": "With Śrī-śakti, Viṣṇu ever protects the three worlds. With Bhū-śakti, Brahmā creates them, and with Nīlā-śakti, Śiva devours them."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "सर्वेषु चैव जीवेषु परमात्मा विराजते ।\nसर्वं हि तदिदं ब्रह्मन्स्थितं हि परमात्मनि",
-      "iast": "sarveṣu caiva jīveṣu paramātmā virājate |\nsarvaṃ hi tadidaṃ brahmansthitaṃ hi paramātmani"
+      "iast": "sarveṣu caiva jīveṣu paramātmā virājate |\nsarvaṃ hi tadidaṃ brahmansthitaṃ hi paramātmani",
+      "workingTranslation": {
+        "ru": "Во всех без исключения дживах (живых существах) сияет Параматман (высшее Я). И всё это, о брахман, пребывает в Параматмане.",
+        "en": "Paramātman (the supreme Self) shines in every jīva (living being). All this, Brahmin, abides in Paramātman."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "सर्वेषु चैव जीवेषु स्थितंह्यंशद्वयं क्वचित् ।\nजीवांशो ह्यधिकस्तद्वत्परमात्मांशकः किल",
-      "iast": "sarveṣu caiva jīveṣu sthitaṃhyaṃśadvayaṃ kvacit |\njīvāṃśo hyadhikastadvatparamātmāṃśakaḥ kila"
+      "iast": "sarveṣu caiva jīveṣu sthitaṃhyaṃśadvayaṃ kvacit |\njīvāṃśo hyadhikastadvatparamātmāṃśakaḥ kila",
+      "workingTranslation": {
+        "ru": "Во всех дживах присутствуют две доли. В одних преобладает доля дживы, в других же — доля Параматмана.",
+        "en": "Two portions are present in every jīva. In some the portion of the individual self predominates, in others that of Paramātman."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "सूर्यादयो ग्रहाः सर्वे ब्रह्मकामद्विषादयः ।\nएते चान्ये च बहवः परमात्मांशकाधिकाः",
-      "iast": "sūryādayo grahāḥ sarve brahmakāmadviṣādayaḥ |\nete cānye ca bahavaḥ paramātmāṃśakādhikāḥ"
+      "iast": "sūryādayo grahāḥ sarve brahmakāmadviṣādayaḥ |\nete cānye ca bahavaḥ paramātmāṃśakādhikāḥ",
+      "workingTranslation": {
+        "ru": "Все грахи, начиная с Сурьи, Брахма, враг Камы и прочие — в них и во многих других преобладает доля Параматмана.",
+        "en": "All the grahas beginning with Sūrya, Brahmā, the foe of Kāma and the rest — in these and in many others the portion of Paramātman predominates."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "शक्तयश्च तथैतेषमधिकांशाः श्रियादयः ।\nस्वस्वशक्तिषु चान्यासु ज्ञेया जीवांशकाधिकाः",
-      "iast": "śaktayaśca tathaiteṣamadhikāṃśāḥ śriyādayaḥ |\nsvasvaśaktiṣu cānyāsu jñeyā jīvāṃśakādhikāḥ"
+      "iast": "śaktayaśca tathaiteṣamadhikāṃśāḥ śriyādayaḥ |\nsvasvaśaktiṣu cānyāsu jñeyā jīvāṃśakādhikāḥ",
+      "workingTranslation": {
+        "ru": "Так же и в их шакти, начиная со Шри, преобладает [доля Параматмана]. В других же присущих им шакти, знай, преобладает доля дживы.",
+        "en": "Likewise in their śaktis, beginning with Śrī, the [portion of Paramātman] predominates. Know that in their other respective śaktis the portion of the jīva predominates."
+      }
     }
   ]
 }

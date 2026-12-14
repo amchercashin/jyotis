@@ -1,0 +1,190 @@
+{
+  "range": "1-24",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Однажды Майтрея подошёл к Парашаре, лучшему из мудрецов, ведающему прошлое, настоящее и будущее, поклонился ему и, сложив ладони, спросил…",
+      "en": "One day Maitreya approached Parāśara, foremost of sages, who knew past, present and future. He bowed and, with palms joined, asked…",
+      "notes": "В trikalajña принято чтение trikālajña, буквально «знающий три времени».",
+      "uncertainties": []
+    },
+    {
+      "number": "2",
+      "ru": "О досточтимый, джйотиша — в высшей степени священная и сокровенная, лучшая из веданг. У неё три раздела — хора, ганита и самхита.",
+      "en": "Venerable one, jyotiṣa is most sacred and secret, the finest of the vedāṅgas. Its three branches are horā, gaṇita and saṃhitā.",
+      "notes": "В тексте форма jyautiṣa.",
+      "uncertainties": []
+    },
+    {
+      "number": "3",
+      "ru": "Из этих трёх лучшей, как я слышал, считается хора, о мудрец. О ней я хочу услышать от тебя. Будь милостив, расскажи мне, владыка.",
+      "en": "Of these three, I hear that horā is the finest, O sage. I wish to hear of it from you. Be so kind as to tell me, my lord.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "4",
+      "ru": "Как возникло это творение? Как мир приходит к растворению? Расскажи подробно, как связано то, что на небе, с тем, что на земле.",
+      "en": "How did this creation come into being? How does the world dissolve? Tell me in detail how what is in the heavens relates to what is on earth.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "5",
+      "ru": "Хорош твой вопрос, о брахман, ты задал его на благо людям. И вот, склонившись перед высшим Брахманом, перед его шакти (силой) Бхарати, а затем…",
+      "en": "Well asked, Brahmin, for you have the welfare of the world at heart. Now, having bowed to the supreme Brahman, to his śakti (power) Bhāratī, and then…",
+      "notes": "Здесь начинается ответ. Деепричастие natvā для всего ряда взято из следующей строфы.",
+      "uncertainties": []
+    },
+    {
+      "number": "6",
+      "ru": "…перед Сурьей (Солнцем), владыкой грах, причиной возникновения мира, я изложу учение, которое служит оком Вед, как услышал его из уст Брахмы.",
+      "en": "…to Sūrya (the Sun), lord of the grahas and cause of the world’s coming into being, I shall expound the eye of the Vedas as I heard it from Brahmā’s own lips.",
+      "notes": "sūrya понято как sūryaṃ по согласованию с grahapatim. «Око Вед» — обозначение джйотиши.",
+      "uncertainties": []
+    },
+    {
+      "number": "7",
+      "ru": "Передавать его следует тому, кто спокоен, предан наставнику, всегда говорит правду и исполнен веры. Тогда он обретёт благо.",
+      "en": "It should be imparted to one who is calm, devoted to the teacher, always truthful and steadfast in belief. He will then attain what is good.",
+      "notes": "āstika и nāstika в следующей строфе переданы через веру и неверие. Объект веры не назван.",
+      "uncertainties": [
+        "Не уточнено, кто обретёт благо — ученик или наставник."
+      ]
+    },
+    {
+      "number": "8",
+      "ru": "Не следует передавать его чужому ученику, неверующему или обманщику. Если передать, каждый день будет приносить страдания. В этом нет сомнения.",
+      "en": "It must not be imparted to another’s pupil, an unbeliever or a deceiver. If it is, each day will bring suffering. Of this there is no doubt.",
+      "notes": "В ряду дательных śaṭhaya прочитано как śaṭhāya.",
+      "uncertainties": []
+    },
+    {
+      "number": "9",
+      "ru": "Един Вишну, непроявленный по своей природе, безначальный, владыка и повелитель, господин мира. Он — чистая саттва, свободен от гун и наделён тремя гунами.",
+      "en": "Viṣṇu is one, unmanifest by nature, without beginning, lord and ruler, master of the world. He is pure sattva, free of guṇas and endowed with the three guṇas.",
+      "notes": "Сохранено соположение nirguṇa и triguṇānvita. В śuddhasatva принято sattva.",
+      "uncertainties": []
+    },
+    {
+      "number": "10",
+      "ru": "Славный и могучий, он приводит в движение сансару и сам служит её действующей причиной. Одной лишь своей частью он играючи творит и хранит весь мир.",
+      "en": "Glorious and mighty, he sets saṃsāra in motion and is himself its efficient cause. In play, with a single part of himself, he creates and sustains the whole world.",
+      "notes": "nimitta понято как действующая причина, sarva — как sarvaṃ при jagat.",
+      "uncertainties": []
+    },
+    {
+      "number": "11",
+      "ru": "Постигшие истину знают, что три четверти этого божества бессмертны. Знают они и его меру — одна четверть связана с прадханой (первоматерией).",
+      "en": "Those who see the truth know that three quarters of this deity are immortal. They also know its measure — one quarter is joined to pradhāna (primordial matter).",
+      "notes": "Предполагается devasya вместо devatya. Для ekapāt сохранён образ четверти в соответствии с tripādam.",
+      "uncertainties": [
+        "Связь tatpramāṇam с последующим sapradhānam не вполне ясна."
+      ]
+    },
+    {
+      "number": "12",
+      "ru": "Вишну, чья природа и проявлена, и непроявлена, воспевают как Васудеву. В своей непроявленной природе Вишну наделён двумя шакти…",
+      "en": "Viṣṇu, whose nature is both manifest and unmanifest, is praised as Vāsudeva. In his unmanifest nature Viṣṇu is endowed with two śaktis…",
+      "notes": "Тёмное śaktitadvaya передано по предполагаемому śaktidvaya с опорой на противопоставление tribhiḥ в следующей строфе.",
+      "uncertainties": [
+        "Чтение śaktitadvaya и состав этой пары сомнительны."
+      ]
+    },
+    {
+      "number": "13",
+      "ru": "…а в проявленной — тремя. Его называют обладателем безграничной силы. В Шри-шакти преобладает саттва, а свойство Бху-шакти — раджас.",
+      "en": "…and in his manifest nature with three. He is said to possess boundless power. Sattva predominates in Śrī-śakti, and the guṇa of Bhū-śakti is rajas.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "14",
+      "ru": "Третья из названных шакти зовётся Нила, она воплощает тьму. Когда же Васудева, побуждаемый Шри-шакти, стал четвёртым…",
+      "en": "The third śakti spoken of is called Nīlā. She is darkness embodied. When Vāsudeva, moved by Śrī-śakti, became the fourth…",
+      "notes": "prāktā принято за proktā. Сохранено порядковое caturthaḥ.",
+      "uncertainties": [
+        "Возможно, имеется в виду, что вместе с тремя следующими формами Васудева составил четверицу."
+      ]
+    },
+    {
+      "number": "15",
+      "ru": "…он принял образы Санкаршаны, Прадьюмны и Анируддхи. Бог Вишну в соединении с силой тамаса именуется Санкаршаной…",
+      "en": "…he took the forms of Saṃkarṣaṇa, Pradyumna and Aniruddha. The god Viṣṇu, united with the power of tamas, is called Saṃkarṣaṇa…",
+      "notes": "anvitā понято как anvitaḥ при viṣṇuḥ.",
+      "uncertainties": []
+    },
+    {
+      "number": "16",
+      "ru": "…с силой раджаса — Прадьюмной, с саттвой — Анируддхой. От Санкаршаны родился Махат (Великое начало), от Прадьюмны — ахамкрити (сознание «я»).",
+      "en": "…with the power of rajas, Pradyumna, and with sattva, Aniruddha. From Saṃkarṣaṇa arose Mahat (the Great Principle), and from Pradyumna, ahaṃkṛti (the sense of “I”).",
+      "notes": "mahān понят как имя начала mahat. Для ahaṃakṛtiḥ принято ahaṃkṛtiḥ по параллели в ст. 18.",
+      "uncertainties": [
+        "Конец pradyumnādyadahaṃakṛtiḥ повреждён, функция yad неясна."
+      ]
+    },
+    {
+      "number": "17",
+      "ru": "От Анируддхи родился сам Брахма, принявший облик аханкары. Во всех [трёх] есть все силы, но в каждом преобладает его собственная.",
+      "en": "From Aniruddha was born Brahmā himself, who took the form of ahaṃkāra. All powers are present in all [three], but each has his own in greater measure.",
+      "notes": "В brahmāhaṃkāka предполагается brahmā + ahaṃkāra, в sarvaṣu — sarveṣu.",
+      "uncertainties": [
+        "Неясно, к какому именно ряду относится «во всех»."
+      ]
+    },
+    {
+      "number": "18",
+      "ru": "Аханкара, став троякой, [развернула] всё это во всём многообразии. Ахамкрити бывает саттвической, раджасической и тамасической.",
+      "en": "Ahaṃkāra, becoming threefold, [unfolded] all this in its full variety. Ahaṃkṛti is sāttvika, rājasa and tāmasa.",
+      "notes": "tridha принято за tridhā. Аханкара и ахамкрити здесь обозначают одно и то же начало.",
+      "uncertainties": [
+        "В первой строке недостаёт сказуемого, в конце ca + id не вполне ясно."
+      ]
+    },
+    {
+      "number": "19",
+      "ru": "Из вайкарики родились боги, из тайджасы — индрии (органы чувств и действия), из тамасической [аханкары] — стихии, начиная с пространства, каждая со своей силой.",
+      "en": "From vaikārika arose the gods, from taijasa the indriyas (faculties of perception and action), and from tāmasa [ahaṃkāra] the elements, beginning with space, each with its own power.",
+      "notes": "tāmasaccaivabhū tāni прочитано как tāmasāc caiva bhūtāni. В khādīni выделено kha «пространство».",
+      "uncertainties": []
+    },
+    {
+      "number": "20",
+      "ru": "Вместе со Шри-шакти Вишну вечно хранит три мира. С Бху-шакти Брахма творит их, а с Нила-шакти Шива их пожирает.",
+      "en": "With Śrī-śakti, Viṣṇu ever protects the three worlds. With Bhū-śakti, Brahmā creates them, and with Nīlā-śakti, Śiva devours them.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "21",
+      "ru": "Во всех без исключения дживах (живых существах) сияет Параматман (высшее Я). И всё это, о брахман, пребывает в Параматмане.",
+      "en": "Paramātman (the supreme Self) shines in every jīva (living being). All this, Brahmin, abides in Paramātman.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "22",
+      "ru": "Во всех дживах присутствуют две доли. В одних преобладает доля дживы, в других же — доля Параматмана.",
+      "en": "Two portions are present in every jīva. In some the portion of the individual self predominates, in others that of Paramātman.",
+      "notes": "Здесь jīva также обозначает индивидуальное начало в живом существе. Второе «в других» подразумевается по kvacit … tadvat.",
+      "uncertainties": []
+    },
+    {
+      "number": "23",
+      "ru": "Все грахи, начиная с Сурьи, Брахма, враг Камы и прочие — в них и во многих других преобладает доля Параматмана.",
+      "en": "All the grahas beginning with Sūrya, Brahmā, the foe of Kāma and the rest — in these and in many others the portion of Paramātman predominates.",
+      "notes": "Kāmadviṣ «враг Камы» — эпитет Шивы.",
+      "uncertainties": []
+    },
+    {
+      "number": "24",
+      "ru": "Так же и в их шакти, начиная со Шри, преобладает [доля Параматмана]. В других же присущих им шакти, знай, преобладает доля дживы.",
+      "en": "Likewise in their śaktis, beginning with Śrī, the [portion of Paramātman] predominates. Know that in their other respective śaktis the portion of the jīva predominates.",
+      "notes": "eteṣam принято за eteṣām. Название первой доли восполнено по предыдущей строфе.",
+      "uncertainties": [
+        "Во второй строке нарушено согласование с местным падежом śaktiṣu. Кого именно характеризует jīvāṃśakādhikāḥ, неясно."
+      ]
+    }
+  ]
+}

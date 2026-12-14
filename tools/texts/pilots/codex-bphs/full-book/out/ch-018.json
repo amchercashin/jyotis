@@ -1,0 +1,232 @@
+{
+  "range": "1-28",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Теперь, о брахман, расскажу о плодах шестой бхавы — о болезнях, ранах и прочих телесных недугах. Слушай, сосредоточив ум на одном.",
+      "en": "Now, Brahmin, I shall tell you what arises from the sixth bhāva — illness, wounds and other afflictions of the body. Listen with undivided attention.",
+      "notes": "Входной файл главы 18 озаглавлен «Седьмой дом», но все 28 его строф дословно совпадают с главой 17, включая номера и обе записи санскрита. Перевод повторён в соответствии с источником.",
+      "uncertainties": [
+        "Собственного изложения о седьмом доме в этом входном файле нет. Причина повтора не установлена."
+      ]
+    },
+    {
+      "number": "2",
+      "ru": "Если владыка шестого [дома] стоит в своём доме, в Дехе или в восьмом [доме], рана появится на той части тела, которая соответствует шестому раши.",
+      "en": "If the lord of the sixth [house] occupies his own house, Deha or the eighth [house], a wound will appear on the part of the body corresponding to the sixth rāśi.",
+      "notes": "vraṇā при bhavet понято как единственное vraṇaḥ, samāśrate — как samāśrite.",
+      "uncertainties": [
+        "Возможно, имеется в виду тело человека, связанного с шестым раши. Слово «часть» подразумевается."
+      ]
+    },
+    {
+      "number": "3",
+      "ru": "Так же, если владыки бхав отца и прочих [родных] соединены каждый со своим каракой, а также с владыкой ран и связаны с шестым и восьмым [домами]…",
+      "en": "Likewise, if the lords of the bhāvas of the father and other [relatives] are each joined to the corresponding kāraka as well as to the lord of wounds and are connected with the sixth and eighth [houses]…",
+      "notes": "«Владыка ран» передаёт vraṇādhipa. В ṣaṣṭhāṣṭamayutāḥ характер связи не уточнён.",
+      "uncertainties": []
+    },
+    {
+      "number": "4",
+      "ru": "…им тоже следует предсказать рану. При Адитье — рану на голове, при Инду — на лице, при Бхауме — на шее, при Джне — у пупка…",
+      "en": "…predict a wound for them too. With Āditya, a wound on the head, with Indu on the face, with Bhauma on the neck, with Jña at the navel…",
+      "notes": "Раздельное āditye na прочитано слитно как ādityena по ряду творительных падежей. Адитья — Сурья.",
+      "uncertainties": [
+        "Если na считать отрицанием, смысл первого соответствия станет обратным."
+      ]
+    },
+    {
+      "number": "5",
+      "ru": "…при Гуру — на носу, при Бхригу — на глазу, при Шани — на стопе, при Раху — на животе и при Кету там же.",
+      "en": "…with Guru on the nose, with Bhṛgu on the eye, with Śani on the foot, with Rāhu on the belly and with Ketu there as well.",
+      "notes": "pade связано с śaninā в следующей строке, tathā — с ближайшим kukṣau.",
+      "uncertainties": []
+    },
+    {
+      "number": "6",
+      "ru": "Если владыка лагны стоит в кшетре Куджи или в знаке Будхи, то, где бы он ни находился, под взглядом Джни он приносит боль во рту.",
+      "en": "If the lord of the lagna occupies Kuja’s kṣetra or Budha’s sign, then wherever he is placed, under Jña’s aspect he brings pain in the mouth.",
+      "notes": "mukha может обозначать рот или лицо. Сохранено обобщение yatra kutra после указания двух положений.",
+      "uncertainties": [
+        "Возможно, взгляд Джни при любом положении задаёт отдельное условие."
+      ]
+    },
+    {
+      "number": "7",
+      "ru": "Если оба владыки лагны, Куджа и Будха, соединены с Чандрой вместе с Раху и Шани, следует предсказать куштху (кожный недуг).",
+      "en": "If the two lords of the lagna, Kuja and Budha, are joined to Candra together with Rāhu and Śani, predict kuṣṭha (a skin ailment).",
+      "notes": "Сохранено двойственное lagnādhipau. kuṣṭha и его разновидности переданы без отождествления с конкретными современными диагнозами.",
+      "uncertainties": [
+        "Неясно, в каком смысле Куджа и Будха оба названы владыками лагны."
+      ]
+    },
+    {
+      "number": "8",
+      "ru": "Когда Шашин стоит в лагне вместе с Тамасом, без владыки лагны, [возникает] белая куштха, а с Шани — чёрная куштха…",
+      "en": "When Śaśin occupies the lagna with Tamas, without the lord of the lagna, white kuṣṭha [arises], and with Śani, black kuṣṭha…",
+      "notes": "tamas «тьма» принято за имя Раху по ряду грах. sveta прочитано как śveta.",
+      "uncertainties": []
+    },
+    {
+      "number": "9",
+      "ru": "…с Куджей — красная куштха. Так суди о каждом случае. Если в лагне владыки шестого и восьмого [домов] соединены с Рави…",
+      "en": "…with Kuja, red kuṣṭha. Judge each case in this way. If the lords of the sixth and eighth [houses] are joined to Ravi in the lagna…",
+      "notes": "В ādhośau принято чтение ādhīśau.",
+      "uncertainties": []
+    },
+    {
+      "number": "10",
+      "ru": "…[грозит] беда от лихорадки, при Кудже — опухший узел или же рана от оружия. При Будхе предскажи [расстройство] питты, при Гуру — отсутствие болезни.",
+      "en": "…[there is] danger from fever, with Kuja a swelling or a wound from a weapon. With Budha predict [a disorder of] pitta, with Guru freedom from disease.",
+      "notes": "gaṇḍa может означать как опасность, так и припухлость. granthi — узел, уплотнение.",
+      "uncertainties": [
+        "Возможен разбор jvaragaṇḍa как двух недугов — лихорадки и припухлости."
+      ]
+    },
+    {
+      "number": "11",
+      "ru": "При Шукре [беда] от женщин, при Шашине — от ветра. Если [есть] соединение, беда от чандалы [грозит] области пупка. При соединении с Тамасом и Кету — опасность.",
+      "en": "With Śukra [trouble comes] from women, with Śaśin from wind. If [there is] a conjunction, trouble from a Caṇḍāla [threatens] the navel. With Tamas and Ketu there is danger.",
+      "notes": "Сохранено śaśinā «с Шашином». caṇḍāla — название социальной группы. Границы фраз проведены предположительно.",
+      "uncertainties": [
+        "Стих синтаксически нарушен. Неясно, к чему относятся vāyunā, saṃyutaḥ и nābhau. В следующем стихе Чандре приписан иной результат."
+      ]
+    },
+    {
+      "number": "12",
+      "ru": "При Чандре беда бывает от воды, от капхи, слизи и тому подобного. Так же и для знаков отца и прочих [родных] по соединению с соответствующим каракой…",
+      "en": "With Candra danger comes from water, from kapha, phlegm and the like. Likewise for the signs of the father and other [relatives], according to the conjunction with each corresponding kāraka…",
+      "notes": "Сохранены рядом kapha и śleṣman, близкие по значению. В pitrādibhānām принято bha «знак», возможно также bhāvānām «домов».",
+      "uncertainties": []
+    },
+    {
+      "number": "13",
+      "ru": "…предскажи им беду. Так здесь следует рассуждать мудрым. Если в доме Роги (болезни) пагубная [граха], его владыка соединён с пагубной [грахой]…",
+      "en": "…predict danger for them. This is how the wise should reason here. If a malefic [graha] occupies the house of Roga (illness), its lord is joined to a malefic…",
+      "notes": "В evamuhyam предполагается evam ūhyam. Рога — шестой дом.",
+      "uncertainties": []
+    },
+    {
+      "number": "14",
+      "ru": "…а Манда соединён с Раху, [человек] постоянно болеет. Если Бхаума стоит в доме Роги, а владыка этого дома связан с Рандхрой…",
+      "en": "…and Manda is joined to Rāhu, [the person] is constantly ill. If Bhauma occupies the house of Roga and its lord is connected with Randhra…",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "15",
+      "ru": "…на шестом и двенадцатом годах жизни человек болеет лихорадкой. Если Джива в шестом доме, а Чандра занимает его дом…",
+      "en": "…the person suffers from fever in the sixth and twelfth years of life. If Jīva is in the sixth house and Candra occupies his house…",
+      "notes": "ṣaḍvarṣe передано по аналогии с dvādaśe varṣe как указание на год жизни.",
+      "uncertainties": [
+        "tadgṛhe может обозначать дом Дживы либо тот же шестой дом."
+      ]
+    },
+    {
+      "number": "16",
+      "ru": "…на двадцать втором и девятнадцатом годах предскажи куштху. Если Раху в доме Роги, в кендре Манди…",
+      "en": "…predict kuṣṭha in the twenty-second and nineteenth years. If Rāhu occupies the house of Roga, Māndi is in a kendra…",
+      "notes": "Повреждённое dvāviṃśaukonaviṃśe понято как dvāviṃśe и ekonaviṃśe, с сохранением порядка.",
+      "uncertainties": [
+        "Сочетание чисел прочитано предположительно. Перед второй парой условий в санскрите нет союза."
+      ]
+    },
+    {
+      "number": "17",
+      "ru": "…а владыка лагны в знаке Наши (гибели), на двадцать шестом [году] — истощающая болезнь. Если владыка Вьяи в знаке Роги, а его владыка в знаке Вьяи…",
+      "en": "…and the lord of the lagna is in the sign of Nāśa (destruction), a wasting illness [occurs] in the twenty-sixth [year]. If the lord of Vyaya is in the sign of Roga and its lord in the sign of Vyaya…",
+      "notes": "Наша понята как восьмой дом. kṣayaroga буквально «болезнь истощения».",
+      "uncertainties": []
+    },
+    {
+      "number": "18",
+      "ru": "…когда до тридцати лет останется год предскажи болезнь гулма. Если Чандра находится в доме Рипу и соединён с Шашином…",
+      "en": "…at thirty years less one, predict the disease called gulma. If Candra occupies the house of Ripu and is joined to Śaśin…",
+      "notes": "В ripusthenagate принято ripusthānagate. triṃśadvarṣaikonavarṣe предположительно означает 29-й год. Чандра и Шашин — имена Луны.",
+      "uncertainties": [
+        "Возможны два указания возраста. Соединение Луны с самой собой указывает на вероятную порчу одного из имён."
+      ]
+    },
+    {
+      "number": "19",
+      "ru": "…на пятьдесят пятом году предскажи красную куштху. Если владыка лагны в самом раши лагны, а Манда связан с Шатру…",
+      "en": "…predict red kuṣṭha in the fifty-fifth year. If the lord of the lagna occupies the very rāśi of the lagna and Manda is connected with Śatru…",
+      "notes": "śatru принято за обозначение шестого дома.",
+      "uncertainties": [
+        "Возможен и смысл «Манда соединён с врагом»."
+      ]
+    },
+    {
+      "number": "20",
+      "ru": "…на пятьдесят девятом году [человек] страдает от болезни ваты. Если владыка Рандхры в знаке Рипу, владыка Вьяи в лагне…",
+      "en": "…in the fifty-ninth year [the person] is afflicted by a disorder of vāta. If the lord of Randhra is in the sign of Ripu, the lord of Vyaya in the lagna…",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "21",
+      "ru": "…а Чандра соединён с владыкой шестого [дома], в год, обозначенный числом Васу, [грозит] опасность от зверя. Если Раху в шестом или восьмом [доме], а Шани в восьмом от него…",
+      "en": "…and Candra is joined to the lord of the sixth [house], in the year denoted by the number of the Vasus [there is] danger from a wild animal. If Rāhu is in the sixth or eighth [house] and Śani in the eighth from him…",
+      "notes": "ṣaṣṭheśsaṃyukte и rahuḥ поняты как ṣaṣṭheśasaṃyukte и rāhuḥ. Число Васу, вероятно, обозначает восьмой год.",
+      "uncertainties": []
+    },
+    {
+      "number": "22",
+      "ru": "…то в первый и второй годы от рождения, о брахман, ребёнку грозит огонь, а на третьем году ему причинят вред птицы.",
+      "en": "…in the first and second years after birth, Brahmin, the child faces danger from fire, and in the third year suffers harm from birds.",
+      "notes": "vastare принято за vatsare. pakṣidoṣa передано буквально как вред от птиц.",
+      "uncertainties": []
+    },
+    {
+      "number": "23",
+      "ru": "Когда Сурья находится в шестом или восьмом [доме], а в двенадцатом от него Чандра, предскажи страх перед водой на пятом и девятом годах.",
+      "en": "When Sūrya occupies the sixth or eighth [house] and Candra is in the twelfth from him, predict fear of water in the fifth and ninth years.",
+      "notes": "В tadvyaye принято значение двенадцатого места от Сурьи.",
+      "uncertainties": [
+        "Согласование candrasaṃyutaḥ с местным падежом нарушено. Подлежащее явно не названо."
+      ]
+    },
+    {
+      "number": "24",
+      "ru": "Если в восьмом [доме] Манда или в двенадцатом от него Куджа, на тридцатом и десятом годах предскажи волдыри и тому подобное.",
+      "en": "If Manda occupies the eighth [house] or Kuja the twelfth from him, predict blisters and the like in the thirtieth and tenth years.",
+      "notes": "В sphoṭaka выбрано значение кожного высыпания. Числа переданы в порядке источника.",
+      "uncertainties": [
+        "Возможно, Манда в восьмом доме служит общей точкой отсчёта, а не отдельным условием."
+      ]
+    },
+    {
+      "number": "25",
+      "ru": "Если владыка Рандхры соединён с Раху, а его амша находится в коне от Рандхры, на двадцать втором и восемнадцатом годах [человека] мучают уплотнения, расстройства мочеиспускания и прочие недуги.",
+      "en": "If the lord of Randhra is joined to Rāhu and his aṃśa occupies a koṇa from Randhra, in the twenty-second and eighteenth years [the person] suffers from swellings, urinary ailments and the like.",
+      "notes": "granthi и meha поняты как два вида недугов.",
+      "uncertainties": [
+        "Неясно, к кому относится tad в tadaṃśe и как понимать положение самой амши."
+      ]
+    },
+    {
+      "number": "26",
+      "ru": "Если владыка Лабхи в Рипу-бхаве, а владыка Роги в раши Лабхи, на тридцать первом году [предстоят] денежные расходы из-за врага.",
+      "en": "If the lord of Lābha occupies Ripu-bhāva and the lord of Roga the rāśi of Lābha, the thirty-first year [brings] expenditure on account of an enemy.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "27",
+      "ru": "Если владыка Суты в Рипу-бхаве, владыка шестого [дома] соединён с Гуру, а владыка Вьяи в бхаве лагны, сын человека станет его врагом.",
+      "en": "If the lord of Suta occupies Ripu-bhāva, the lord of the sixth [house] is joined to Guru and the lord of Vyaya is in the bhāva of the lagna, the person’s son becomes his enemy.",
+      "notes": "Сута «сын» — пятый дом.",
+      "uncertainties": []
+    },
+    {
+      "number": "28",
+      "ru": "Когда владыка лагны в шестом раши, а владыка этого раши тоже в шестом, говорят о страхе перед собакой на десятом и девятнадцатом годах.",
+      "en": "When the lord of the lagna occupies the sixth rāśi and its lord is also in the sixth, fear of a dog is foretold in the tenth and nineteenth years.",
+      "notes": "daśamaikonaviṃśe понято как сочетание daśama и ekonaviṃśa. Сохранено двукратное упоминание шестого раши.",
+      "uncertainties": [
+        "В стяжении двух числительных связь между ними не выражена."
+      ]
+    }
+  ]
+}

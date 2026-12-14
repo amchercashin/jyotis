@@ -23,7 +23,7 @@ const muhurta = docs('muhurta_chintamani');
 
 describe('Sanskrit reading editions', () => {
   it.each([
-    ['bphs', bphs, 3904, 174, 126],
+    ['bphs', bphs, 3904, 174, 498],
     ['muhurta_chintamani', muhurta, 488, 29, 0],
   ] as const)(
     'checks the pinned sources, layers and anchors in %s',
@@ -85,6 +85,11 @@ describe('Sanskrit reading editions', () => {
     const chapter3 = bphs[2]!;
     expect(chapter3.intro?.ru).toContain('Пилотный AI-перевод');
     expect(chapter3.passages.filter((v) => v.workingTranslation?.ru)).toHaveLength(74);
+    for (const doc of bphs.slice(0, 19)) {
+      expect(doc.passages.every((v) => v.workingTranslation?.ru && v.workingTranslation.en)).toBe(
+        true,
+      );
+    }
     expect(chapter3.passages.filter((v) => v.commentary?.ru && v.commentary.en)).toHaveLength(6);
     expect(chapter3.passages.filter((v) => v.commentary?.ru).map((v) => v.number)).toEqual([
       '22',

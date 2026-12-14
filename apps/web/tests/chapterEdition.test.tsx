@@ -74,7 +74,7 @@ describe('chapter edition and load state', () => {
     const { rerender } = render(show(citation));
     expect(screen.getByText('Загрузка текста главы…')).toBeTruthy();
     expect(screen.queryByText('R. Santhanam (1984)')).toBeNull();
-    expect(await screen.findByText(/^По месту неба \[десятому дому\]/)).toBeTruthy();
+    expect(await screen.findByText(/^По дому Вьомы судят/)).toBeTruthy();
     expect(
       screen.getAllByText('Рабочий перевод с санскрита · без рецензии').length,
     ).toBeGreaterThan(0);
@@ -87,7 +87,7 @@ describe('chapter edition and load state', () => {
       edition: 'local',
     });
     rerender(show(local));
-    expect(screen.queryByText(/^По месту неба \[десятому дому\]/)).toBeNull();
+    expect(screen.queryByText(/^По дому Вьомы судят/)).toBeNull();
     expect(await screen.findByText('Личный текст')).toBeTruthy();
     expect(screen.getByText('В этой редакции такого номера нет')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Скопировать ссылку на раздел' }));
@@ -133,7 +133,7 @@ describe('chapter edition and load state', () => {
     expect(await screen.findByText('Загрузить ещё раз')).toBeTruthy();
     successful = true;
     fireEvent.click(screen.getByText('Загрузить ещё раз'));
-    expect(await screen.findByText(/^По месту неба \[десятому дому\]/)).toBeTruthy();
+    expect(await screen.findByText(/^По дому Вьомы судят/)).toBeTruthy();
     expect(network).toHaveBeenCalledTimes(3);
   });
 });

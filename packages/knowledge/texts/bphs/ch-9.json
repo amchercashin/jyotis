@@ -20,315 +20,495 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "आदौ जन्माङ्गतो विप्र रिष्टाऽरिष्टं विचारयेत्।\nततस्तन्वादिभावानां जातकस्य फलं वदेत्",
-      "iast": "ādau janmāṅgato vipra riṣṭā'riṣṭaṃ vicārayet|\ntatastanvādibhāvānāṃ jātakasya phalaṃ vadet"
+      "iast": "ādau janmāṅgato vipra riṣṭā'riṣṭaṃ vicārayet|\ntatastanvādibhāvānāṃ jātakasya phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Прежде всего, о брахман, по лагне рождения рассмотри, грозит ли беда или нет. Затем поведай, какие плоды сулят рождённому бхавы, начиная с Тану.",
+        "en": "First, Brahmin, examine the birth lagna for danger or its absence. Then tell what results the bhāvas beginning with Tanu hold for the person born."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "चतुर्विंशतिवर्षाणि यावद् गच्छन्ति जन्मतः।\nजन्मारिष्टं तु तावत् स्यादायुर्दायुं न चिन्तयेत्",
-      "iast": "caturviṃśativarṣāṇi yāvad gacchanti janmataḥ|\njanmāriṣṭaṃ tu tāvat syādāyurdāyuṃ na cintayet"
+      "iast": "caturviṃśativarṣāṇi yāvad gacchanti janmataḥ|\njanmāriṣṭaṃ tu tāvat syādāyurdāyuṃ na cintayet",
+      "workingTranslation": {
+        "ru": "Пока со дня рождения не минует двадцать четыре года, сохраняется угроза джанмаришты (беды, связанной с рождением). До тех пор не следует исчислять срок жизни.",
+        "en": "Until twenty-four years have passed since birth, the danger of janmāriṣṭa (misfortune attending birth) remains. Until then one should not calculate the lifespan."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "षष्ठाष्टरिष्फगश्चन्द्रः क्रूरौः खेटैश्च वीक्षितः।\nजातस्य मृत्युदः सद्यस्त्वष्टर्षैः शुभक्षितः",
-      "iast": "ṣaṣṭhāṣṭariṣphagaścandraḥ krūrauḥ kheṭaiśca vīkṣitaḥ|\njātasya mṛtyudaḥ sadyastvaṣṭarṣaiḥ śubhakṣitaḥ"
+      "iast": "ṣaṣṭhāṣṭariṣphagaścandraḥ krūrauḥ kheṭaiśca vīkṣitaḥ|\njātasya mṛtyudaḥ sadyastvaṣṭarṣaiḥ śubhakṣitaḥ",
+      "workingTranslation": {
+        "ru": "Чандра в шестом, восьмом [доме] или в Ришпхе под взглядом суровых кхет несёт рождённому немедленную смерть, а под взглядом благих — через восемь лет.",
+        "en": "Candra in the sixth or eighth [house] or in Riṣpha, aspected by fierce kheṭas, brings immediate death to the newborn. Aspected by benefics, he brings death in eight years."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "शशिवन्मृत्युदाः सौम्याश्चेद्वक्राः क्रूरवीक्षिताः।\nशिशोर्जातस्य मासेन लग्ने सौम्यविवर्जिते",
-      "iast": "śaśivanmṛtyudāḥ saumyāścedvakrāḥ krūravīkṣitāḥ|\nśiśorjātasya māsena lagne saumyavivarjite"
+      "iast": "śaśivanmṛtyudāḥ saumyāścedvakrāḥ krūravīkṣitāḥ|\nśiśorjātasya māsena lagne saumyavivarjite",
+      "workingTranslation": {
+        "ru": "Если благие [грахи] ретроградны и на них смотрят суровые, а в лагне нет благой [грахи], то и они, подобно Шашину, несут новорождённому смерть в течение месяца.",
+        "en": "If benefic [grahas] are retrograde and aspected by fierce ones, and the lagna is without a benefic, they too, like Śaśin, bring death to the newborn within a month."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "यस्य जन्मनि धीस्थाः स्युः सूर्यार्कीन्दुकुजाभधाः।\nतस्य त्वाशु जनित्री च भ्राता च निधनं व्रजेत्",
-      "iast": "yasya janmani dhīsthāḥ syuḥ sūryārkīndukujābhadhāḥ|\ntasya tvāśu janitrī ca bhrātā ca nidhanaṃ vrajet"
+      "iast": "yasya janmani dhīsthāḥ syuḥ sūryārkīndukujābhadhāḥ|\ntasya tvāśu janitrī ca bhrātā ca nidhanaṃ vrajet",
+      "workingTranslation": {
+        "ru": "Если при рождении в Дхи (пятом доме) стоят Сурья, Арки, Инду и Куджа, то мать и брат рождённого вскоре умрут.",
+        "en": "If Sūrya, Ārki, Indu and Kuja occupy Dhī (the fifth house) at birth, the mother and brother of the person born will soon die."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "पापेक्षितो युतो भौमो लग्नगो न शुभेक्षितः।\nमृत्युदस्त्वष्टमस्थोऽपि सौरेणार्केण वा युतः",
-      "iast": "pāpekṣito yuto bhaumo lagnago na śubhekṣitaḥ|\nmṛtyudastvaṣṭamastho'pi saureṇārkeṇa vā yutaḥ"
+      "iast": "pāpekṣito yuto bhaumo lagnago na śubhekṣitaḥ|\nmṛtyudastvaṣṭamastho'pi saureṇārkeṇa vā yutaḥ",
+      "workingTranslation": {
+        "ru": "Бхаума в лагне под взглядом пагубной [грахи], в соединении [с ней] и без взгляда благой несёт смерть. Так же и в восьмом [доме], если он соединён с Саурой или Аркой.",
+        "en": "Bhauma in the lagna, aspected by a malefic [graha], joined [to it] and without a benefic’s aspect, brings death. So too in the eighth [house] when joined to Saura or Arka."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "चन्द्रसूर्यग्रहे राहुश्चन्द्रसूर्ययुतो यदि।\nसौरिभौमेक्षितं लग्नं पक्षमेकं स जीवति",
-      "iast": "candrasūryagrahe rāhuścandrasūryayuto yadi|\nsauribhaumekṣitaṃ lagnaṃ pakṣamekaṃ sa jīvati"
+      "iast": "candrasūryagrahe rāhuścandrasūryayuto yadi|\nsauribhaumekṣitaṃ lagnaṃ pakṣamekaṃ sa jīvati",
+      "workingTranslation": {
+        "ru": "Если при затмении Чандры или Сурьи Раху соединён с Чандрой или Сурьей, а на лагну смотрят Саури и Бхаума, [ребёнок] проживёт одну пакшу (половину лунного месяца).",
+        "en": "If at an eclipse of Candra or Sūrya, Rāhu is joined to Candra or Sūrya and Sauri and Bhauma aspect the lagna, [the child] lives for one pakṣa (half a lunar month)."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "कर्मस्थाने स्थितः सौरिः शत्रुस्थाने कलानिधिः।\nक्षितिजः सप्तमस्थाने सह मात्रा विपद्यते",
-      "iast": "karmasthāne sthitaḥ sauriḥ śatrusthāne kalānidhiḥ|\nkṣitijaḥ saptamasthāne saha mātrā vipadyate"
+      "iast": "karmasthāne sthitaḥ sauriḥ śatrusthāne kalānidhiḥ|\nkṣitijaḥ saptamasthāne saha mātrā vipadyate",
+      "workingTranslation": {
+        "ru": "Когда Саури в доме Кармы, Каланидхи в доме Шатру (врага), а Кшитиджа на седьмом месте, [ребёнок] погибает вместе с матерью.",
+        "en": "When Sauri is in the house of Karma, Kalānidhi in the house of Śatru (the enemy) and Kṣitija in the seventh place, [the child] dies together with the mother."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "लग्ने भास्करपुत्रश्च निधने चन्द्रमा यदि।\nतृतीयस्थो यदा जीवः स याति यममन्दिरम्",
-      "iast": "lagne bhāskaraputraśca nidhane candramā yadi|\ntṛtīyastho yadā jīvaḥ sa yāti yamamandiram"
+      "iast": "lagne bhāskaraputraśca nidhane candramā yadi|\ntṛtīyastho yadā jīvaḥ sa yāti yamamandiram",
+      "workingTranslation": {
+        "ru": "Если в лагне Бхаскарапутра, в Нидхане (доме смерти) Чандрамас, а на третьем месте Джива, [ребёнок] идёт в обитель Ямы.",
+        "en": "If Bhāskaraputra is in the lagna, Candramas in Nidhana (the house of death) and Jīva in the third, [the child] goes to the abode of Yama."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "होरायां नवमे सूर्यः सप्तमस्थः शनैश्चरः।\nएकादशे गुरुः सुक्रो मासमेकं स जीवति",
-      "iast": "horāyāṃ navame sūryaḥ saptamasthaḥ śanaiścaraḥ|\nekādaśe guruḥ sukro māsamekaṃ sa jīvati"
+      "iast": "horāyāṃ navame sūryaḥ saptamasthaḥ śanaiścaraḥ|\nekādaśe guruḥ sukro māsamekaṃ sa jīvati",
+      "workingTranslation": {
+        "ru": "Если в хоре Сурья на девятом месте, Шанайшчара на седьмом, а Гуру и Шукра на одиннадцатом, [ребёнок] проживёт один месяц.",
+        "en": "If in the horā Sūrya is in the ninth, Śanaiścara in the seventh, and Guru and Śukra in the eleventh, [the child] lives for one month."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "व्यये सर्वे ग्रहा नेष्टाः सूर्येशुक्रेन्दुराहवः।\nविशेषान्नाशकर्तारो दृष्ट्या वा भङ्गकारिणः",
-      "iast": "vyaye sarve grahā neṣṭāḥ sūryeśukrendurāhavaḥ|\nviśeṣānnāśakartāro dṛṣṭyā vā bhaṅgakāriṇaḥ"
+      "iast": "vyaye sarve grahā neṣṭāḥ sūryeśukrendurāhavaḥ|\nviśeṣānnāśakartāro dṛṣṭyā vā bhaṅgakāriṇaḥ",
+      "workingTranslation": {
+        "ru": "В Вьяе все грахи неблагоприятны. Особенно губительны Сурья, Шукра, Инду и Раху. Они могут также одним взглядом вызвать разрушение.",
+        "en": "All grahas are unfavourable in Vyaya. Sūrya, Śukra, Indu and Rāhu are especially destructive. They may also cause a disruption by their aspect."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "पापान्वितः शशी धर्मे द्यूनलग्नगतो यदि।\nशुभैरवेक्षितयुतस्तदा मृत्युप्रदः शिशोः",
-      "iast": "pāpānvitaḥ śaśī dharme dyūnalagnagato yadi|\nśubhairavekṣitayutastadā mṛtyupradaḥ śiśoḥ"
+      "iast": "pāpānvitaḥ śaśī dharme dyūnalagnagato yadi|\nśubhairavekṣitayutastadā mṛtyupradaḥ śiśoḥ",
+      "workingTranslation": {
+        "ru": "Если Шашин вместе с пагубной [грахой] находится в Дхарме, Дьюне или лагне и благие [грахи] смотрят на него и соединены с ним, он несёт младенцу смерть.",
+        "en": "If Śaśin is with a malefic [graha] in Dharma, Dyūna or the lagna, and benefic [grahas] aspect him and are joined to him, he brings death to the infant."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "सन्ध्यायां चन्द्रहोरायां गण्डान्ते निधनाय वै।\nप्रत्येकं चन्द्रपापैश्च केन्द्रगैः स्याद्विनाशनम्",
-      "iast": "sandhyāyāṃ candrahorāyāṃ gaṇḍānte nidhanāya vai|\npratyekaṃ candrapāpaiśca kendragaiḥ syādvināśanam"
+      "iast": "sandhyāyāṃ candrahorāyāṃ gaṇḍānte nidhanāya vai|\npratyekaṃ candrapāpaiśca kendragaiḥ syādvināśanam",
+      "workingTranslation": {
+        "ru": "[Рождение] в сумерки, в хору Чандры, в ганданте ведёт к смерти. В каждом из этих случаев Чандра и пагубные [грахи] в кендрах приносят гибель.",
+        "en": "[Birth] at twilight, in Candra’s horā, at a gaṇḍānta, leads to death. In each case Candra and malefic [grahas] in kendras bring destruction."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "रवेस्तु मण्डलार्द्धास्तात् सायं संध्या त्रिनाडिका।\nतथैवार्द्धोदयात् पूर्वं प्रातः संध्या त्रिनाडिका",
-      "iast": "ravestu maṇḍalārddhāstāt sāyaṃ saṃdhyā trināḍikā|\ntathaivārddhodayāt pūrvaṃ prātaḥ saṃdhyā trināḍikā"
+      "iast": "ravestu maṇḍalārddhāstāt sāyaṃ saṃdhyā trināḍikā|\ntathaivārddhodayāt pūrvaṃ prātaḥ saṃdhyā trināḍikā",
+      "workingTranslation": {
+        "ru": "Вечерние сумерки длятся три надики с того мига, как зайдёт половина диска Рави. Так же и утренние сумерки — три надики до того, как взойдёт половина диска.",
+        "en": "Evening twilight lasts three nāḍikās from the moment half of Ravi’s disc has set. Likewise, morning twilight lasts for the three nāḍikās before half the disc has risen."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "चक्रपूर्वापरार्द्धेषु क्रूरसौम्येषु कीटभे।\nलग्नगे निधनं याति नाऽत्र कार्या विचारणा",
-      "iast": "cakrapūrvāparārddheṣu krūrasaumyeṣu kīṭabhe|\nlagnage nidhanaṃ yāti nā'tra kāryā vicāraṇā"
+      "iast": "cakrapūrvāparārddheṣu krūrasaumyeṣu kīṭabhe|\nlagnage nidhanaṃ yāti nā'tra kāryā vicāraṇā",
+      "workingTranslation": {
+        "ru": "Если в восточной половине круга находятся суровые [грахи], в западной — благие, а в лагне — знак Киты, [рождённый] умирает. Здесь нечего больше раздумывать.",
+        "en": "If fierce [grahas] occupy the eastern half of the circle, benefics the western half, and the sign Kīṭa is in the lagna, [the person born] dies. No further deliberation is needed here."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "व्ययशत्रुगतैः क्रूरैर्मृत्युद्रव्यगतैरपि।\nपापमध्यगते लग्ने सत्यमेव मृतिं वदेत्",
-      "iast": "vyayaśatrugataiḥ krūrairmṛtyudravyagatairapi|\npāpamadhyagate lagne satyameva mṛtiṃ vadet"
+      "iast": "vyayaśatrugataiḥ krūrairmṛtyudravyagatairapi|\npāpamadhyagate lagne satyameva mṛtiṃ vadet",
+      "workingTranslation": {
+        "ru": "Если суровые [грахи] в Вьяе и Шатру, а также в Мритью и Дравье, а лагна между пагубными [грахами], следует с уверенностью предсказать смерть.",
+        "en": "If fierce [grahas] occupy Vyaya and Śatru, and also Mṛtyu and Dravya, with the lagna between malefics, one should predict death with certainty."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "लग्नसप्तमगौ पापौ चन्द्रोऽपि क्रूरसंयुतः।\nयदा नावेक्षितः सौम्यैः शीघ्रान्मृत्युर्भवेत्तदा",
-      "iast": "lagnasaptamagau pāpau candro'pi krūrasaṃyutaḥ|\nyadā nāvekṣitaḥ saumyaiḥ śīghrānmṛtyurbhavettadā"
+      "iast": "lagnasaptamagau pāpau candro'pi krūrasaṃyutaḥ|\nyadā nāvekṣitaḥ saumyaiḥ śīghrānmṛtyurbhavettadā",
+      "workingTranslation": {
+        "ru": "Когда две пагубные [грахи] стоят в лагне и в седьмом [доме], а Чандра также соединён с суровой [грахой] и на него не смотрят благие, смерть наступает скоро.",
+        "en": "When two malefic [grahas] occupy the lagna and the seventh [house], and Candra too is joined to a fierce [graha] and is not aspected by benefics, death comes quickly."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "क्षीणे शशिनि लग्नस्थे पापैः केन्द्राष्टसंस्थितैः।\nयो जातो मृत्युमाप्नोति स विप्रेश न संशयः",
-      "iast": "kṣīṇe śaśini lagnasthe pāpaiḥ kendrāṣṭasaṃsthitaiḥ|\nyo jāto mṛtyumāpnoti sa vipreśa na saṃśayaḥ"
+      "iast": "kṣīṇe śaśini lagnasthe pāpaiḥ kendrāṣṭasaṃsthitaiḥ|\nyo jāto mṛtyumāpnoti sa vipreśa na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если при рождении убывающий Шашин стоит в лагне, а пагубные [грахи] — в кендрах и восьмом [доме], рождённый умирает, о первый из брахманов. В этом нет сомнения.",
+        "en": "One born with the waning Śaśin in the lagna and malefic [grahas] in the kendras and the eighth [house] meets death, chief of Brahmins. Of this there is no doubt."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "पापयोर्मध्यगश्चन्द्रो लग्नाष्टान्तिमसप्तमः।\nअचिरान्मृत्युमाप्नोति यो जातः स शिशुस्तदा",
-      "iast": "pāpayormadhyagaścandro lagnāṣṭāntimasaptamaḥ|\nacirānmṛtyumāpnoti yo jātaḥ sa śiśustadā"
+      "iast": "pāpayormadhyagaścandro lagnāṣṭāntimasaptamaḥ|\nacirānmṛtyumāpnoti yo jātaḥ sa śiśustadā",
+      "workingTranslation": {
+        "ru": "Если Чандра между двумя пагубными [грахами] в лагне, восьмом, последнем или седьмом [доме], ребёнок, родившийся в это время, вскоре умирает.",
+        "en": "If Candra is between two malefic [grahas] in the lagna, the eighth, the last or the seventh [house], the child born then dies before long."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "पापद्वयमध्यगते चन्द्रे लग्नसमाश्रिते।\nसप्ताष्टमेन पापेन मात्रा सह मृतः शिशुः",
-      "iast": "pāpadvayamadhyagate candre lagnasamāśrite|\nsaptāṣṭamena pāpena mātrā saha mṛtaḥ śiśuḥ"
+      "iast": "pāpadvayamadhyagate candre lagnasamāśrite|\nsaptāṣṭamena pāpena mātrā saha mṛtaḥ śiśuḥ",
+      "workingTranslation": {
+        "ru": "Если Чандра находится в лагне между двумя пагубными [грахами], а ещё одна пагубная [граха] — в седьмом или восьмом [доме], младенец умирает вместе с матерью.",
+        "en": "If Candra occupies the lagna between two malefic [grahas], with another malefic in the seventh or eighth [house], the infant dies with the mother."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "शनैश्चरार्कभौमेषु रिष्फधर्माष्टमेषु च।\nशभैरवीक्ष्यमाणेषु यो जातो निधनंगतः",
-      "iast": "śanaiścarārkabhaumeṣu riṣphadharmāṣṭameṣu ca|\nśabhairavīkṣyamāṇeṣu yo jāto nidhanaṃgataḥ"
+      "iast": "śanaiścarārkabhaumeṣu riṣphadharmāṣṭameṣu ca|\nśabhairavīkṣyamāṇeṣu yo jāto nidhanaṃgataḥ",
+      "workingTranslation": {
+        "ru": "Кто родился, когда Шанайшчара, Арка и Бхаума стояли соответственно в Ришпхе, Дхарме и восьмом [доме] и на них не смотрели благие [грахи], тот умирает.",
+        "en": "One born when Śanaiścara, Arka and Bhauma are respectively in Riṣpha, Dharma and the eighth [house], without an aspect from benefic [grahas], meets death."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "यद्द्रेष्काणे च यामित्रे यस्य स्याद्दारुणो ग्रहः।\nक्षीणचन्द्रो विलग्नस्थः सद्यो हरति जीवतम्",
-      "iast": "yaddreṣkāṇe ca yāmitre yasya syāddāruṇo grahaḥ|\nkṣīṇacandro vilagnasthaḥ sadyo harati jīvatam"
+      "iast": "yaddreṣkāṇe ca yāmitre yasya syāddāruṇo grahaḥ|\nkṣīṇacandro vilagnasthaḥ sadyo harati jīvatam",
+      "workingTranslation": {
+        "ru": "Если у кого в дрешкане и в Ямитре стоит грозная граха, то убывающий Чандра в лагне тотчас отнимает у него жизнь.",
+        "en": "If a dreadful graha occupies the dreṣkāṇa and Yāmitra, the waning Candra in the lagna takes that person’s life at once."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "आपोक्लिमस्थिताः सर्वे ग्रहा बलविवर्जिताः।\nषण्मासं व द्विमासं व तस्यायुः समुदाहृतम्",
-      "iast": "āpoklimasthitāḥ sarve grahā balavivarjitāḥ|\nṣaṇmāsaṃ va dvimāsaṃ va tasyāyuḥ samudāhṛtam"
+      "iast": "āpoklimasthitāḥ sarve grahā balavivarjitāḥ|\nṣaṇmāsaṃ va dvimāsaṃ va tasyāyuḥ samudāhṛtam",
+      "workingTranslation": {
+        "ru": "Когда все грахи находятся в домах апоклима и лишены силы, срок жизни [рождённого], как сказано, — шесть месяцев или два месяца.",
+        "en": "When all the grahas occupy the āpoklima houses and lack strength, the lifespan [of the person born] is said to be six months or two months."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "त्रिभिः पापग्रहैः सूतौ चन्द्रमा यदि दृश्यते।\nमातृनाशो भवेत्तस्य शुभर्दृष्टे शुभं वदेत्",
-      "iast": "tribhiḥ pāpagrahaiḥ sūtau candramā yadi dṛśyate|\nmātṛnāśo bhavettasya śubhardṛṣṭe śubhaṃ vadet"
+      "iast": "tribhiḥ pāpagrahaiḥ sūtau candramā yadi dṛśyate|\nmātṛnāśo bhavettasya śubhardṛṣṭe śubhaṃ vadet",
+      "workingTranslation": {
+        "ru": "Если при родах на Чандрамаса смотрят три пагубные грахи, [рождённый] потеряет мать. Если на Чандрамаса смотрят благие, предскажи благо.",
+        "en": "If three malefic grahas aspect Candramas at delivery, [the child] will lose its mother. If benefics aspect him, predict good fortune."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "धने राहुर्बुधः शुक्रः सौरिः सूर्यो यदा स्थितः।\nतस्य मातुर्भवेन्मृत्युर्मृते पितरि जायते",
-      "iast": "dhane rāhurbudhaḥ śukraḥ sauriḥ sūryo yadā sthitaḥ|\ntasya māturbhavenmṛtyurmṛte pitari jāyate"
+      "iast": "dhane rāhurbudhaḥ śukraḥ sauriḥ sūryo yadā sthitaḥ|\ntasya māturbhavenmṛtyurmṛte pitari jāyate",
+      "workingTranslation": {
+        "ru": "Когда Раху, Будха, Шукра, Саури и Сурья стоят в Дхане, мать [ребёнка] умрёт, а сам он родится, когда отец уже умер.",
+        "en": "When Rāhu, Budha, Śukra, Sauri and Sūrya occupy Dhana, the [child’s] mother will die, and the child is born after the father’s death."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "पापात्सप्तमरन्ध्रस्थे चन्द्रे पापसमन्विते।\nबलिभिः पापकैर्दृष्टे जातो भवति मातृहा",
-      "iast": "pāpātsaptamarandhrasthe candre pāpasamanvite|\nbalibhiḥ pāpakairdṛṣṭe jāto bhavati mātṛhā"
+      "iast": "pāpātsaptamarandhrasthe candre pāpasamanvite|\nbalibhiḥ pāpakairdṛṣṭe jāto bhavati mātṛhā",
+      "workingTranslation": {
+        "ru": "Если Чандра стоит в седьмом [доме] или в Рандхре от пагубной [грахи], соединён с пагубной [грахой] и на него смотрят сильные пагубные [грахи], рождённый становится причиной гибели матери.",
+        "en": "If Candra is in the seventh [house] or in Randhra from a malefic [graha], joined to a malefic and aspected by strong malefics, the person born brings about the mother’s death."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "उच्चस्थो वाऽथ नीचस्थः सप्तमस्थो यदारविः।\nपानहीनो भवेद्बाल अजाक्षीरेण जीवति",
-      "iast": "uccastho vā'tha nīcasthaḥ saptamastho yadāraviḥ|\npānahīno bhavedbāla ajākṣīreṇa jīvati"
+      "iast": "uccastho vā'tha nīcasthaḥ saptamastho yadāraviḥ|\npānahīno bhavedbāla ajākṣīreṇa jīvati",
+      "workingTranslation": {
+        "ru": "Когда Рави стоит в седьмом [доме], в учче или в ниче, младенец лишён [материнского] молока и живёт на козьем.",
+        "en": "When Ravi occupies the seventh [house] in ucca or in nīca, the infant is deprived of [the mother’s] milk and lives on goat’s milk."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "चन्द्राच्चतुर्थगः पापो रिपुक्षेत्रे यदा भवेत्।\nतदा मातृवधं कुर्यात् केन्द्रे यदि शुभो न चेत्",
-      "iast": "candrāccaturthagaḥ pāpo ripukṣetre yadā bhavet|\ntadā mātṛvadhaṃ kuryāt kendre yadi śubho na cet"
+      "iast": "candrāccaturthagaḥ pāpo ripukṣetre yadā bhavet|\ntadā mātṛvadhaṃ kuryāt kendre yadi śubho na cet",
+      "workingTranslation": {
+        "ru": "Если в четвёртом от Чандры стоит пагубная [граха] в кшетре врага, она погубит мать, если только в кендре нет благой [грахи].",
+        "en": "If a malefic [graha] occupies an enemy’s kṣetra in the fourth from Candra, it will cause the mother’s death unless a benefic occupies a kendra."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "द्वादशे रिपुभावे च यदा पापग्रहो भवेत्।\nतदा मातुर्भयं विद्याच्चतुर्थे दशमे पितुः",
-      "iast": "dvādaśe ripubhāve ca yadā pāpagraho bhavet|\ntadā māturbhayaṃ vidyāccaturthe daśame pituḥ"
+      "iast": "dvādaśe ripubhāve ca yadā pāpagraho bhavet|\ntadā māturbhayaṃ vidyāccaturthe daśame pituḥ",
+      "workingTranslation": {
+        "ru": "Когда пагубная граха находится в двенадцатом [доме] и в Рипу-бхаве, знай, что опасность грозит матери, а в четвёртом и десятом — отцу.",
+        "en": "When a malefic graha is in the twelfth [house] and in Ripu-bhāva, know that danger threatens the mother. In the fourth and tenth it threatens the father."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "लग्ने क्रूरो व्यये क्रूरो धने सौम्यस्तथैव च।\nसप्तमे भवने क्रूरः परिवारक्षयंकरः",
-      "iast": "lagne krūro vyaye krūro dhane saumyastathaiva ca|\nsaptame bhavane krūraḥ parivārakṣayaṃkaraḥ"
+      "iast": "lagne krūro vyaye krūro dhane saumyastathaiva ca|\nsaptame bhavane krūraḥ parivārakṣayaṃkaraḥ",
+      "workingTranslation": {
+        "ru": "Суровая [граха] в лагне, суровая в Вьяе, благая в Дхане и суровая в седьмом доме — [такое сочетание] ведёт к гибели семьи.",
+        "en": "A fierce [graha] in the lagna, a fierce one in Vyaya, a benefic in Dhana and a fierce one in the seventh house — [this combination] brings ruin to the family."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "लग्नस्थे च गुरौ सौरौ धने राहौ तृतीयगे।\nइति चेञ्जन्मकाले स्यान्माता तस्य न जीवति",
-      "iast": "lagnasthe ca gurau saurau dhane rāhau tṛtīyage|\niti ceñjanmakāle syānmātā tasya na jīvati"
+      "iast": "lagnasthe ca gurau saurau dhane rāhau tṛtīyage|\niti ceñjanmakāle syānmātā tasya na jīvati",
+      "workingTranslation": {
+        "ru": "Если при рождении Гуру в лагне, Саура в Дхане, а Раху на третьем месте, мать [ребёнка] не выживет.",
+        "en": "If at birth Guru is in the lagna, Saura in Dhana and Rāhu in the third, the [child’s] mother will not survive."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "क्षीणचन्द्रात्त्रिकोणस्थैः पापैः सौम्यविवर्जितैः।\nमाता परित्यजेद्बलं षण्मासाच्च न संशयः",
-      "iast": "kṣīṇacandrāttrikoṇasthaiḥ pāpaiḥ saumyavivarjitaiḥ|\nmātā parityajedbalaṃ ṣaṇmāsācca na saṃśayaḥ"
+      "iast": "kṣīṇacandrāttrikoṇasthaiḥ pāpaiḥ saumyavivarjitaiḥ|\nmātā parityajedbalaṃ ṣaṇmāsācca na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Когда в триконе от убывающего Чандры стоят пагубные [грахи] без благих, мать через шесть месяцев оставит ребёнка. В этом нет сомнения.",
+        "en": "When malefic [grahas] occupy a trikoṇa from the waning Candra without benefics, the mother will leave the child after six months. There is no doubt of it."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "एकांशकस्थौ मन्दारौ यत्र कुत्रस्थितौ यदा।\nशशिकेन्द्रगतौ तौ वा द्विमातृभ्यां न जीवति",
-      "iast": "ekāṃśakasthau mandārau yatra kutrasthitau yadā|\nśaśikendragatau tau vā dvimātṛbhyāṃ na jīvati"
+      "iast": "ekāṃśakasthau mandārau yatra kutrasthitau yadā|\nśaśikendragatau tau vā dvimātṛbhyāṃ na jīvati",
+      "workingTranslation": {
+        "ru": "Если Манда и Ара находятся в одной амшаке, где бы они ни стояли, или оба в кендре от Шашина, [ребёнок] не выживет и с двумя матерями.",
+        "en": "If Manda and Āra are in a single aṃśaka, wherever they may be, or if both are in a kendra from Śaśin, [the child] will not survive even with two mothers."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "लग्ने सन्दो मदे भौमः षष्ठस्थाने च चन्द्रमाः।\nइति चेज्जन्मकाले स्यात् पिता तस्य न जीवति",
-      "iast": "lagne sando made bhaumaḥ ṣaṣṭhasthāne ca candramāḥ|\niti cejjanmakāle syāt pitā tasya na jīvati"
+      "iast": "lagne sando made bhaumaḥ ṣaṣṭhasthāne ca candramāḥ|\niti cejjanmakāle syāt pitā tasya na jīvati",
+      "workingTranslation": {
+        "ru": "Если при рождении в лагне Манда, в Маде Бхаума, а на шестом месте Чандрамас, отец [ребёнка] не выживет.",
+        "en": "If at birth Manda is in the lagna, Bhauma in Mada and Candramas in the sixth place, the [child’s] father will not survive."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "लग्ने जीवो धने मन्दरविभौमबुधास्तथा।\nविवाहसमये तस्य बालस्य म्रियते पिता",
-      "iast": "lagne jīvo dhane mandaravibhaumabudhāstathā|\nvivāhasamaye tasya bālasya mriyate pitā"
+      "iast": "lagne jīvo dhane mandaravibhaumabudhāstathā|\nvivāhasamaye tasya bālasya mriyate pitā",
+      "workingTranslation": {
+        "ru": "Если Джива стоит в лагне, а Манда, Рави, Бхаума и Будха — в Дхане, отец этого ребёнка умрёт в пору его свадьбы.",
+        "en": "If Jīva is in the lagna and Manda, Ravi, Bhauma and Budha are in Dhana, the child’s father dies at the time of the child’s wedding."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "सूर्यः पापेन संयुक्तो ह्यथवा पापमध्यगः।\nसूर्यात् सप्तमगः पापस्तदा पितृवधो भवेत्",
-      "iast": "sūryaḥ pāpena saṃyukto hyathavā pāpamadhyagaḥ|\nsūryāt saptamagaḥ pāpastadā pitṛvadho bhavet"
+      "iast": "sūryaḥ pāpena saṃyukto hyathavā pāpamadhyagaḥ|\nsūryāt saptamagaḥ pāpastadā pitṛvadho bhavet",
+      "workingTranslation": {
+        "ru": "Если Сурья соединён с пагубной [грахой] или находится между пагубными, а седьмое место от Сурьи занимает пагубная [граха], отец погибнет.",
+        "en": "If Sūrya is joined to a malefic [graha] or lies between malefics, and a malefic occupies the seventh from Sūrya, the father will die."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "सप्तमे भवने सूर्यः कर्मस्थो भूमनन्दनः।\nराहुर्व्यये च युस्यैव पिता कष्टेन जीवति",
-      "iast": "saptame bhavane sūryaḥ karmastho bhūmanandanaḥ|\nrāhurvyaye ca yusyaiva pitā kaṣṭena jīvati"
+      "iast": "saptame bhavane sūryaḥ karmastho bhūmanandanaḥ|\nrāhurvyaye ca yusyaiva pitā kaṣṭena jīvati",
+      "workingTranslation": {
+        "ru": "У того, у кого Сурья в седьмом доме, Бхуманандана в Карме, а Раху в Вьяе, отец живёт в тяготах.",
+        "en": "For one with Sūrya in the seventh house, Bhūmanandana in Karma and Rāhu in Vyaya, the father’s life is full of hardship."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "दशमस्थो यदा भौमः शत्रुक्षेत्रसमास्रितः।\nम्रियते तस्य जातस्य पिता शीघ्रं न संशयः",
-      "iast": "daśamastho yadā bhaumaḥ śatrukṣetrasamāsritaḥ|\nmriyate tasya jātasya pitā śīghraṃ na saṃśayaḥ"
+      "iast": "daśamastho yadā bhaumaḥ śatrukṣetrasamāsritaḥ|\nmriyate tasya jātasya pitā śīghraṃ na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если Бхаума занимает в десятом [доме] кшетру врага, отец рождённого вскоре умрёт. В этом нет сомнения.",
+        "en": "If Bhauma occupies an enemy’s kṣetra in the tenth [house], the father of the person born will soon die. Of this there is no doubt."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "रिपुस्थाने यदा चन्द्रो लग्नस्थाने शनैश्चरः।\nकुजश्च सप्तमे स्थाने पिता तस्य न जीवति",
-      "iast": "ripusthāne yadā candro lagnasthāne śanaiścaraḥ|\nkujaśca saptame sthāne pitā tasya na jīvati"
+      "iast": "ripusthāne yadā candro lagnasthāne śanaiścaraḥ|\nkujaśca saptame sthāne pitā tasya na jīvati",
+      "workingTranslation": {
+        "ru": "Если Чандра в доме Рипу, Шанайшчара в лагне, а Куджа на седьмом месте, отец [ребёнка] не выживет.",
+        "en": "If Candra is in the house of Ripu, Śanaiścara in the lagna and Kuja in the seventh place, the [child’s] father will not survive."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "भौमांशकस्थिते भानौ शनिना च निरीक्षिते।\nप्राग्जन्मनो निवृत्तिः स्यान्मृत्युर्वाऽपि शिशोः पितुः",
-      "iast": "bhaumāṃśakasthite bhānau śaninā ca nirīkṣite|\nprāgjanmano nivṛttiḥ syānmṛtyurvā'pi śiśoḥ pituḥ"
+      "iast": "bhaumāṃśakasthite bhānau śaninā ca nirīkṣite|\nprāgjanmano nivṛttiḥ syānmṛtyurvā'pi śiśoḥ pituḥ",
+      "workingTranslation": {
+        "ru": "Если Бхану стоит в амшаке Бхаумы и на него смотрит Шани, отец ребёнка уйдёт или даже умрёт ещё до его рождения.",
+        "en": "If Bhānu occupies an aṃśaka of Bhauma and Śani aspects him, the child’s father will depart or even die before the child is born."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "चतुर्थे दशमे पापौ द्वादशे च यदा स्थितौ।\nपितरं मातरं हत्वा देशाद्देशान्तरं व्रजेत्",
-      "iast": "caturthe daśame pāpau dvādaśe ca yadā sthitau|\npitaraṃ mātaraṃ hatvā deśāddeśāntaraṃ vrajet"
+      "iast": "caturthe daśame pāpau dvādaśe ca yadā sthitau|\npitaraṃ mātaraṃ hatvā deśāddeśāntaraṃ vrajet",
+      "workingTranslation": {
+        "ru": "Когда две пагубные [грахи] стоят в четвёртом, десятом и двенадцатом [домах], [рождённый], погубив отца и мать, уйдёт из одной страны в другую.",
+        "en": "When two malefic [grahas] occupy the fourth, tenth and twelfth [houses], [the person born], having brought about the death of father and mother, will go from one land to another."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "राहुजीवौ रिपुक्षेत्रे लग्ने वाऽथ चतुर्थके।\nत्रयोविंशतिमे वर्षे पुत्रस्तातं न पश्यति",
-      "iast": "rāhujīvau ripukṣetre lagne vā'tha caturthake|\ntrayoviṃśatime varṣe putrastātaṃ na paśyati"
+      "iast": "rāhujīvau ripukṣetre lagne vā'tha caturthake|\ntrayoviṃśatime varṣe putrastātaṃ na paśyati",
+      "workingTranslation": {
+        "ru": "Если Раху и Джива в кшетре врага, в лагне или в четвёртом [доме], на двадцать третьем году сын не видит отца.",
+        "en": "If Rāhu and Jīva are in an enemy’s kṣetra, in the lagna or in the fourth [house], the son does not see his father in his twenty-third year."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "भानुः पिता च जन्तूनां चन्द्रो माता तथैव च।\nपापदृष्टियुतो भानुः पापमध्यगतोऽपि वा",
-      "iast": "bhānuḥ pitā ca jantūnāṃ candro mātā tathaiva ca|\npāpadṛṣṭiyuto bhānuḥ pāpamadhyagato'pi vā"
+      "iast": "bhānuḥ pitā ca jantūnāṃ candro mātā tathaiva ca|\npāpadṛṣṭiyuto bhānuḥ pāpamadhyagato'pi vā",
+      "workingTranslation": {
+        "ru": "Для живых существ Бхану — отец, а Чандра — мать. Если Бхану находится под взглядом пагубной [грахи] или же между пагубными…",
+        "en": "For living beings Bhānu is the father and Candra the mother. If Bhānu is aspected by a malefic [graha] or lies between malefics…"
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "पित्ररिष्टं विजानीयाच्छिशोर्जातस्य निश्चितम्।\nभानोः षष्ठष्टमर्क्षस्थैः पापैः सौम्यविवर्जितैः।\nसुखभावगतैर्वाऽपि पित्ररिष्टं विनिर्दिशेत्",
-      "iast": "pitrariṣṭaṃ vijānīyācchiśorjātasya niścitam|\nbhānoḥ ṣaṣṭhaṣṭamarkṣasthaiḥ pāpaiḥ saumyavivarjitaiḥ|\nsukhabhāvagatairvā'pi pitrariṣṭaṃ vinirdiśet"
+      "iast": "pitrariṣṭaṃ vijānīyācchiśorjātasya niścitam|\nbhānoḥ ṣaṣṭhaṣṭamarkṣasthaiḥ pāpaiḥ saumyavivarjitaiḥ|\nsukhabhāvagatairvā'pi pitrariṣṭaṃ vinirdiśet",
+      "workingTranslation": {
+        "ru": "…знай наверняка, что отцу новорождённого грозит беда. Если пагубные [грахи] без благих стоят в шестом и восьмом знаках от Бхану или в Сукха-бхаве, также предскажи беду отцу.",
+        "en": "…know for certain that danger threatens the newborn’s father. If malefic [grahas] without benefics occupy the sixth and eighth signs from Bhānu or Sukha-bhāva, likewise foretell danger to the father."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "एवं चन्द्रात् स्थितैः पापैर्मातु कष्टं विचारयेत्।\nबलाऽबलविवेकेन कष्टं वा मृत्युमादिशेत्",
-      "iast": "evaṃ candrāt sthitaiḥ pāpairmātu kaṣṭaṃ vicārayet|\nbalā'balavivekena kaṣṭaṃ vā mṛtyumādiśet"
+      "iast": "evaṃ candrāt sthitaiḥ pāpairmātu kaṣṭaṃ vicārayet|\nbalā'balavivekena kaṣṭaṃ vā mṛtyumādiśet",
+      "workingTranslation": {
+        "ru": "По такому же положению пагубных [грах] от Чандры суди о бедах матери. Различив силу и слабость, предскажи страдание или смерть.",
+        "en": "From the same positions of the malefic [grahas] relative to Candra, judge the mother’s hardships. Weigh strength and weakness and predict suffering or death."
+      }
     }
   ]
 }

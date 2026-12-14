@@ -1,0 +1,79 @@
+{
+  "range": "1-9",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Так я рассказал об ариште (угрозе беды). Теперь расскажу и о том, что её устраняет. Рассмотрев это, сведущий скажет, грозит ли беда рождённым или нет.",
+      "en": "Thus I have spoken of ariṣṭa (danger of misfortune). Now I shall tell what cancels it. Having examined this, the discerning can say whether those born face danger or not.",
+      "notes": "samālokyaṃ принято за samālokya и riṣtā'riṣṭaṃ за riṣṭāriṣṭam по параллели с 9.1. budhaḥ здесь «сведущий».",
+      "uncertainties": []
+    },
+    {
+      "number": "2",
+      "ru": "Если хоть один из троих — Джня, Арья или Шукра — в кендре от лагны, он рассеивает всякую аришту, как Бхаскара тьму.",
+      "en": "If even one of the three, Jña, Ārya or Śukra, occupies a kendra from the lagna, he dispels all ariṣṭa as Bhāskara dispels darkness.",
+      "notes": "jñārya разделено на Jña (Будха) и Ārya (Гуру). Бхаскара — Сурья.",
+      "uncertainties": []
+    },
+    {
+      "number": "3",
+      "ru": "Один лишь сильный Джива в лагне уничтожает всё скопище бед, как поклон Шулину, совершённый с преданностью, истребляет грехи.",
+      "en": "A strong Jīva alone in the lagna destroys a whole host of misfortunes, just as a devoted bow to Śūlin wipes away sins.",
+      "notes": "Шулин «носитель трезубца» — Шива. pāpakṣayam «исчезновение греха» передано как результат поклона.",
+      "uncertainties": [
+        "Винительный pāpakṣayam с hanti синтаксически затруднителен. Сравнение передано по смыслу."
+      ]
+    },
+    {
+      "number": "4",
+      "ru": "Один лишь владыка лагны, если он силён и стоит в кендре, уничтожает всю аришту, как Пинакин уничтожил Трипуру.",
+      "en": "The lord of the lagna alone, strong and placed in a kendra, destroys all ariṣṭa as Pinākin destroyed Tripura.",
+      "notes": "Пинакин «владеющий [луком] Пинакой» — Шива. Трипура — тройной город.",
+      "uncertainties": []
+    },
+    {
+      "number": "5",
+      "ru": "Рождение ночью в светлую пакшу, когда на лагну смотрит благая [граха], а в тёмную пакшу — наоборот, также устраняет аришту.",
+      "en": "Birth at night in the bright pakṣa, with the lagna aspected by a benefic [graha], and the reverse in the dark pakṣa, likewise cancels ariṣṭa.",
+      "notes": "",
+      "uncertainties": [
+        "По смыслу viparītam может подразумевать рождение днём. Неясно, касается ли перемена также взгляда на лагну."
+      ]
+    },
+    {
+      "number": "6",
+      "ru": "Если ребёнок родится с Тулой в лагне, когда Сурья в доме Вьяи, он проживёт сто лет. Долгой будет жизнь этого ребёнка.",
+      "en": "A child born with Tulā in the lagna while Sūrya is in the house of Vyaya will live a hundred years. Long will be that child’s life.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "7",
+      "ru": "Когда Гуру и Бхаума соединены или на Куджу смотрит Гуру, [Куджа], уничтожив аришту без остатка, принесёт благо матери.",
+      "en": "When Guru and Bhauma are joined or Guru aspects Kuja, [Kuja] will destroy every trace of ariṣṭa and bring good fortune to the mother.",
+      "notes": "В gurudṛṛṭo и śubhakrad предположены gurudṛṣṭo и śubhakṛd. Бхаума и Куджа — два имени одной грахи.",
+      "uncertainties": [
+        "Единственное число во второй строке отнесено к Кудже. Подразумеваться может и само сочетание."
+      ]
+    },
+    {
+      "number": "8",
+      "ru": "Когда пагубная [граха] в четвёртом или десятом [доме] стоит между благими, а благие занимают кендры и триконы, эта йога приносит счастье отцу.",
+      "en": "When a malefic [graha] in the fourth or tenth [house] stands between benefics, with benefics in kendras and trikoṇas, this yoga brings happiness to the father.",
+      "notes": "В caturthadaśame при единственном pāpaḥ предполагаются два возможных положения.",
+      "uncertainties": [
+        "Возможно, четвёртый и десятый дома подразумеваются вместе."
+      ]
+    },
+    {
+      "number": "9",
+      "ru": "Когда пагубные [грахи] находятся между благими, а благие — в кендрах и триконах, [эта йога] тотчас уничтожает аришту, но не плод, происходящий от данной бхавы.",
+      "en": "When malefic [grahas] lie between benefics and benefics occupy kendras and trikoṇas, [this yoga] at once cancels ariṣṭa, but not the result arising from the bhāva in question.",
+      "notes": "Подлежащее восполнено по yogaḥ в предыдущей строфе. Отрицание na отнесено к tadbhāvotthaphalam.",
+      "uncertainties": [
+        "Конечное na tat допускает и чтение «такой плод от этой бхавы не [возникает]»."
+      ]
+    }
+  ]
+}

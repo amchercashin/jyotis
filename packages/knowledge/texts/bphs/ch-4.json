@@ -20,210 +20,330 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अहोरात्रस्य पूर्वान्त्यलोपाद् होराऽवशिष्यते।\nतस्य विज्ञानमात्रेण जातकर्मफलं वदेत्",
-      "iast": "ahorātrasya pūrvāntyalopād horā'vaśiṣyate|\ntasya vijñānamātreṇa jātakarmaphalaṃ vadet"
+      "iast": "ahorātrasya pūrvāntyalopād horā'vaśiṣyate|\ntasya vijñānamātreṇa jātakarmaphalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Если у слова «ахоратра» (сутки) отбросить начало и конец, останется «хора». Достаточно постичь её, чтобы сказать, каковы плоды деяний рождённого.",
+        "en": "Drop the beginning and end of the word ahorātra (a day and a night), and horā remains. Knowledge of this alone suffices to tell what fruits the deeds of the person born will bear."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "यदव्यक्तात्मको विष्णुः कालरुपो जनार्दनः।\nतस्याङ्गानि निबोध त्वं क्रमान्मेषादिराश्यः",
-      "iast": "yadavyaktātmako viṣṇuḥ kālarupo janārdanaḥ|\ntasyāṅgāni nibodha tvaṃ kramānmeṣādirāśyaḥ"
+      "iast": "yadavyaktātmako viṣṇuḥ kālarupo janārdanaḥ|\ntasyāṅgāni nibodha tvaṃ kramānmeṣādirāśyaḥ",
+      "workingTranslation": {
+        "ru": "Вишну, непроявленный по своей природе, — это Джанардана в образе Времени. Узнай по порядку части его тела — раши (знаки), начиная с Меши.",
+        "en": "Viṣṇu, unmanifest by nature, is Janārdana in the form of Time. Learn in order the parts of his body, the rāśis (signs) beginning with Meṣa."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "मेषो वृषश्च मिथुनः कर्कसिंहकुमारिकाः।\nतुलालिऽश्च धनुर्नक्रे कुम्भो मीनस्ततः परम्",
-      "iast": "meṣo vṛṣaśca mithunaḥ karkasiṃhakumārikāḥ|\ntulāli'śca dhanurnakre kumbho mīnastataḥ param"
+      "iast": "meṣo vṛṣaśca mithunaḥ karkasiṃhakumārikāḥ|\ntulāli'śca dhanurnakre kumbho mīnastataḥ param",
+      "workingTranslation": {
+        "ru": "Меша (Овен), Вриша (Телец), Митхуна (Близнецы), Карка (Рак), Симха (Лев), Кумарика (Дева), Тула (Весы), Али (Скорпион), Дханус (Стрелец), Накра (Козерог), Кумбха (Водолей) и, наконец, Мина (Рыбы).",
+        "en": "Meṣa (Aries), Vṛṣa (Taurus), Mithuna (Gemini), Karka (Cancer), Siṃha (Leo), Kumārikā (Virgo), Tulā (Libra), Ali (Scorpio), Dhanus (Sagittarius), Nakra (Capricorn), Kumbha (Aquarius) and finally Mīna (Pisces)."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "शीर्षानने तथा बाहू हृत्क्रोडकटिबस्तयः।\nगुह्योरुयुगले जानुयुग्मे वै जङ्घके तथा",
-      "iast": "śīrṣānane tathā bāhū hṛtkroḍakaṭibastayaḥ|\nguhyoruyugale jānuyugme vai jaṅghake tathā"
+      "iast": "śīrṣānane tathā bāhū hṛtkroḍakaṭibastayaḥ|\nguhyoruyugale jānuyugme vai jaṅghake tathā",
+      "workingTranslation": {
+        "ru": "Голова и лицо, затем обе руки, сердце, грудь, поясница, мочевой пузырь, половые органы, оба бедра, оба колена, обе голени…",
+        "en": "The head and face, then the two arms, heart, chest, waist, bladder, genitals, both thighs, both knees, both lower legs…"
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "चरनौ द्वौ तथा मेषात् ज्ञेयाः शीर्षादयः क्रमात्।\nचरस्थिरद्विस्वभावाः क्रूराक्रूरौ नरस्त्रियौ",
-      "iast": "caranau dvau tathā meṣāt jñeyāḥ śīrṣādayaḥ kramāt|\ncarasthiradvisvabhāvāḥ krūrākrūrau narastriyau"
+      "iast": "caranau dvau tathā meṣāt jñeyāḥ śīrṣādayaḥ kramāt|\ncarasthiradvisvabhāvāḥ krūrākrūrau narastriyau",
+      "workingTranslation": {
+        "ru": "…и обе стопы. Так следует соотносить части тела, начиная с головы, с раши по порядку от Меши. [Раши бывают] подвижными, неподвижными и двойственными, суровыми и мягкими, мужскими и женскими.",
+        "en": "…and both feet. Thus the parts beginning with the head are to be assigned in order to the rāśis beginning with Meṣa. [The rāśis are] movable, fixed and of dual nature, fierce and gentle, male and female."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "पित्तानिलत्रिधात्वौक्यश्लेष्मिकाश्च क्रियादयः।\nरक्तवर्णो बृहद्गात्रश्चतुष्पाद्रात्रिविक्रमी",
-      "iast": "pittānilatridhātvaukyaśleṣmikāśca kriyādayaḥ|\nraktavarṇo bṛhadgātraścatuṣpādrātrivikramī"
+      "iast": "pittānilatridhātvaukyaśleṣmikāśca kriyādayaḥ|\nraktavarṇo bṛhadgātraścatuṣpādrātrivikramī",
+      "workingTranslation": {
+        "ru": "Начиная с Крии, [раши соответствуют] питте, ветру, единству трёх дхату и слизи. Красный, крупного сложения, четвероногий, могучий ночью…",
+        "en": "Beginning with Kriyā, [the rāśis correspond to] pitta, wind, the union of the three dhātus, and phlegm. Red, large of frame, four-footed, mighty at night…"
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "पूर्ववासी नृपज्ञातिः शैलचारी रजोगुणी।\nपृष्ठोदयी पावकी च मेषराशिः कुजाधिपः",
-      "iast": "pūrvavāsī nṛpajñātiḥ śailacārī rajoguṇī|\npṛṣṭhodayī pāvakī ca meṣarāśiḥ kujādhipaḥ"
+      "iast": "pūrvavāsī nṛpajñātiḥ śailacārī rajoguṇī|\npṛṣṭhodayī pāvakī ca meṣarāśiḥ kujādhipaḥ",
+      "workingTranslation": {
+        "ru": "…он обитает на востоке, принадлежит к царскому роду, странствует в горах. Его гуна — раджас. Он восходит спиной вперёд и принадлежит огню. Таков раши Меша, его владыка — Куджа.",
+        "en": "…he dwells in the east, is of royal lineage and roams the mountains. His guṇa is rajas. He rises back first and belongs to fire. Such is the rāśi Meṣa, ruled by Kuja."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "श्वेतः शुक्राधिपो दीर्घश्चतुष्पाच्छर्वरीबली।\nयाम्येट् ग्राम्यो वणिग्भूमिरजः पृष्ठोदयो वृषः",
-      "iast": "śvetaḥ śukrādhipo dīrghaścatuṣpāccharvarībalī|\nyāmyeṭ grāmyo vaṇigbhūmirajaḥ pṛṣṭhodayo vṛṣaḥ"
+      "iast": "śvetaḥ śukrādhipo dīrghaścatuṣpāccharvarībalī|\nyāmyeṭ grāmyo vaṇigbhūmirajaḥ pṛṣṭhodayo vṛṣaḥ",
+      "workingTranslation": {
+        "ru": "Вриша белый, его владыка — Шукра. Он длинный, четвероногий, силён ночью, правит югом, живёт в деревне. Он торговец, его стихия — земля, гуна — раджас. Восходит он спиной вперёд.",
+        "en": "Vṛṣa is white and ruled by Śukra. He is long, four-footed and strong at night. He rules the south and lives in a village. He is a merchant, his element is earth and his guṇa is rajas. He rises back first."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "शीर्षोदयी नृमिथुनं सगदं च सवीणकम्।\nप्रत्यग्वायुर्द्विपाद्रात्रिबली ग्रामव्रजोऽनिली",
-      "iast": "śīrṣodayī nṛmithunaṃ sagadaṃ ca savīṇakam|\npratyagvāyurdvipādrātribalī grāmavrajo'nilī"
+      "iast": "śīrṣodayī nṛmithunaṃ sagadaṃ ca savīṇakam|\npratyagvāyurdvipādrātribalī grāmavrajo'nilī",
+      "workingTranslation": {
+        "ru": "Головой вперёд восходит человеческая пара с палицей и виной (струнным инструментом). [Этот раши] связан с западом и ветром, двуног, силён ночью, ходит по деревням и пастушьим стоянкам, по природе воздушен…",
+        "en": "A human couple bearing a club and a vīṇā (a stringed instrument) rises head first. [This rāśi] belongs to the west and to wind, is two-footed, strong at night, frequents villages and cattle camps and is airy by nature…"
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "समगात्रो हरिद्विर्णो मिथुनाख्यो बुधाधिपः।\nपाटलो वनचारी च ब्राह्मणो निशि वीर्यवान्",
-      "iast": "samagātro haridvirṇo mithunākhyo budhādhipaḥ|\npāṭalo vanacārī ca brāhmaṇo niśi vīryavān"
+      "iast": "samagātro haridvirṇo mithunākhyo budhādhipaḥ|\npāṭalo vanacārī ca brāhmaṇo niśi vīryavān",
+      "workingTranslation": {
+        "ru": "…сложен соразмерно, зелёного цвета. Имя ему Митхуна, его владыка — Будха. [Следующий раши] розовый, бродит по лесу, он брахман, силён ночью…",
+        "en": "…well proportioned and green in colour. His name is Mithuna and his ruler is Budha. [The next rāśi] is pink, roams the forest, is a Brahmin and is strong at night…"
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "बहुपादचरः स्थौल्यतनुः सत्त्वगुणी जली।\nपृष्ठोदयी कर्कराशिर्मृगांकाऽधिपतिः स्मृतः",
-      "iast": "bahupādacaraḥ sthaulyatanuḥ sattvaguṇī jalī|\npṛṣṭhodayī karkarāśirmṛgāṃkā'dhipatiḥ smṛtaḥ"
+      "iast": "bahupādacaraḥ sthaulyatanuḥ sattvaguṇī jalī|\npṛṣṭhodayī karkarāśirmṛgāṃkā'dhipatiḥ smṛtaḥ",
+      "workingTranslation": {
+        "ru": "…ходит на множестве ног, тучен, его гуна — саттва, стихия — вода. Он восходит спиной вперёд. Это раши Карка, его владыкой считают Мриганку (Луну).",
+        "en": "…walks on many legs and is stout. His guṇa is sattva and his element is water. He rises back first. This is the rāśi Karka, whose ruler is said to be Mṛgāṅka (the Moon)."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "सिंहः सूर्याधिपः सत्त्वी चतुष्पात् क्षत्रियो वनी।\nशीर्षोदयी बृहद्गात्रःपाण्डुः पूर्वेड् द्युवीर्यवान्",
-      "iast": "siṃhaḥ sūryādhipaḥ sattvī catuṣpāt kṣatriyo vanī|\nśīrṣodayī bṛhadgātraḥpāṇḍuḥ pūrveḍ dyuvīryavān"
+      "iast": "siṃhaḥ sūryādhipaḥ sattvī catuṣpāt kṣatriyo vanī|\nśīrṣodayī bṛhadgātraḥpāṇḍuḥ pūrveḍ dyuvīryavān",
+      "workingTranslation": {
+        "ru": "Симхой правит Сурья. Симхе присуща саттва. Он четвероногий, кшатрий, живёт в лесу, восходит головой вперёд. Он крупный, бледный, правит востоком и силён днём.",
+        "en": "Sūrya rules Siṃha. Siṃha is endowed with sattva. He is four-footed, a Kṣatriya and a forest dweller. He rises head first, is large of frame and pale, rules the east and is strong by day."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "पार्वतीयाथ कन्याख्या राशिर्दिनबलान्विता।\nशीर्षोदया च मध्यांगा द्विपाद्याम्यचरा च सा",
-      "iast": "pārvatīyātha kanyākhyā rāśirdinabalānvitā|\nśīrṣodayā ca madhyāṃgā dvipādyāmyacarā ca sā"
+      "iast": "pārvatīyātha kanyākhyā rāśirdinabalānvitā|\nśīrṣodayā ca madhyāṃgā dvipādyāmyacarā ca sā",
+      "workingTranslation": {
+        "ru": "Далее идёт горная жительница Канья (Дева). Этот раши силён днём. Она восходит головой вперёд, среднего сложения, двуногая, странствует на юге.",
+        "en": "Next comes the mountain dweller called Kanyā (the Maiden), a rāśi strong by day. She rises head first, is of medium build, walks on two feet and roams the south."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "सा सस्यदहना वैश्या चित्रवर्णा प्रभञ्जिनी।\nकुमारी तमसा युक्ता बालभावा बुधाधिपा",
-      "iast": "sā sasyadahanā vaiśyā citravarṇā prabhañjinī|\nkumārī tamasā yuktā bālabhāvā budhādhipā"
+      "iast": "sā sasyadahanā vaiśyā citravarṇā prabhañjinī|\nkumārī tamasā yuktā bālabhāvā budhādhipā",
+      "workingTranslation": {
+        "ru": "При ней зерно и огонь. Она из варны вайшьев, пёстрой окраски, бурная, как ветер. Она юная дева с нравом ребёнка, ей присущ тамас. Её владыка — Будха.",
+        "en": "She bears grain and fire. She is a Vaiśya, many-coloured and tempestuous as the wind. She is a young maiden with the disposition of a child, endowed with tamas. Her ruler is Budha."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "शीर्षोदयी द्युवीर्याढ्यस्तुलः कृष्णो रजोगुणी।\nपश्चिमो भूचरो घाती शूद्रो मध्यतनुर्द्विपात्",
-      "iast": "śīrṣodayī dyuvīryāḍhyastulaḥ kṛṣṇo rajoguṇī|\npaścimo bhūcaro ghātī śūdro madhyatanurdvipāt"
+      "iast": "śīrṣodayī dyuvīryāḍhyastulaḥ kṛṣṇo rajoguṇī|\npaścimo bhūcaro ghātī śūdro madhyatanurdvipāt",
+      "workingTranslation": {
+        "ru": "Тула восходит головой вперёд, полон сил днём, чёрный, его гуна — раджас. Он с запада, ходит по земле, наносит удары. Он шудра, среднего сложения, двуногий…",
+        "en": "Tula rises head first, is full of vigour by day and is black. His guṇa is rajas. He belongs to the west, walks the earth and strikes blows. He is a Śūdra, of medium build and two-footed…"
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "शुक्राऽधिपोऽथ स्वल्पांगो बहुपाद्ब्राह्मणो बिली।\nसौम्यस्थो दिनवीर्याढ्यः पिशंगो जलभूवः",
-      "iast": "śukrā'dhipo'tha svalpāṃgo bahupādbrāhmaṇo bilī|\nsaumyastho dinavīryāḍhyaḥ piśaṃgo jalabhūvaḥ"
+      "iast": "śukrā'dhipo'tha svalpāṃgo bahupādbrāhmaṇo bilī|\nsaumyastho dinavīryāḍhyaḥ piśaṃgo jalabhūvaḥ",
+      "workingTranslation": {
+        "ru": "…его владыка — Шукра. [Следующий раши] мал телом, многоног, он брахман, живёт в норе, обитает на севере, полон сил днём, рыжевато-бурый, рождён в воде…",
+        "en": "…his ruler is Śukra. [The next rāśi] is small of body and many-legged, a Brahmin who lives in a burrow. He dwells in the north, is full of vigour by day, tawny and born of water…"
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "रोमस्वाढ्योऽतितीक्ष्णाग्रो वृश्चिकश्च कुजाधिपः।\nपृष्ठोदयी त्वथ धनुर्गुरुस्वामी च सात्त्विकः",
-      "iast": "romasvāḍhyo'titīkṣṇāgro vṛścikaśca kujādhipaḥ|\npṛṣṭhodayī tvatha dhanurgurusvāmī ca sāttvikaḥ"
+      "iast": "romasvāḍhyo'titīkṣṇāgro vṛścikaśca kujādhipaḥ|\npṛṣṭhodayī tvatha dhanurgurusvāmī ca sāttvikaḥ",
+      "workingTranslation": {
+        "ru": "…покрыт густыми волосками, с чрезвычайно острым кончиком [жала]. Это Вришчика, его владыка — Куджа. Далее Дханус восходит спиной вперёд, его владыка — Гуру, ему присуща саттва.",
+        "en": "…thickly covered in hair, with an exceedingly sharp tip [to his sting]. This is Vṛścika, ruled by Kuja. Next, Dhanus rises back first, is ruled by Guru and is endowed with sattva."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "पिंगलो निशिवीर्याढ्यः पावकः क्षत्रियो द्विपाद्।\nआदावन्ते चतुष्पादः समगात्रो धनुर्धरः",
-      "iast": "piṃgalo niśivīryāḍhyaḥ pāvakaḥ kṣatriyo dvipād|\nādāvante catuṣpādaḥ samagātro dhanurdharaḥ"
+      "iast": "piṃgalo niśivīryāḍhyaḥ pāvakaḥ kṣatriyo dvipād|\nādāvante catuṣpādaḥ samagātro dhanurdharaḥ",
+      "workingTranslation": {
+        "ru": "Он рыжевато-жёлтый, полон сил ночью, огненный, кшатрий. В начале он двуногий, в конце четвероногий, соразмерно сложен и несёт лук.",
+        "en": "He is tawny yellow, full of vigour at night, fiery, a Kṣatriya. Two-footed at the beginning and four-footed at the end, he is well proportioned and carries a bow."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "पूर्वस्थो वसुधाचारी तेजस्वी ब्रह्मणा कृतः।\nमन्दाधिपस्तमी भौमी याम्येट् च निशि वीर्यवान्",
-      "iast": "pūrvastho vasudhācārī tejasvī brahmaṇā kṛtaḥ|\nmandādhipastamī bhaumī yāmyeṭ ca niśi vīryavān"
+      "iast": "pūrvastho vasudhācārī tejasvī brahmaṇā kṛtaḥ|\nmandādhipastamī bhaumī yāmyeṭ ca niśi vīryavān",
+      "workingTranslation": {
+        "ru": "Он обитает на востоке, ходит по земле, сияет, сотворён Брахмой. [Следующий раши] под властью Манды, ему присущ тамас, его стихия — земля. Он правит югом и силён ночью…",
+        "en": "He dwells in the east, walks the earth, is radiant and was made by Brahmā. [The next rāśi] is ruled by Manda, endowed with tamas and of the earth element. He rules the south and is strong at night…"
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "पृष्ठोदयी बृहद्गात्रः कर्बुरो वनभूचरः।\nआदौ चतुष्पदोन्ते तु विपदो जलगो मतः",
-      "iast": "pṛṣṭhodayī bṛhadgātraḥ karburo vanabhūcaraḥ|\nādau catuṣpadonte tu vipado jalago mataḥ"
+      "iast": "pṛṣṭhodayī bṛhadgātraḥ karburo vanabhūcaraḥ|\nādau catuṣpadonte tu vipado jalago mataḥ",
+      "workingTranslation": {
+        "ru": "…восходит спиной вперёд, крупного сложения, пёстрый, бродит по лесной земле. Считается, что в начале он четвероногий, а в конце безногий и движется в воде.",
+        "en": "…rises back first, is large of frame and mottled, and roams the forest floor. He is said to have four feet at the beginning and none at the end, where he moves through water."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "कुम्भः कुम्भी नरो बभ्रुवर्णो मध्यतनुर्द्विपात्।\nद्युवीर्यो जलमध्यस्थो वातशीर्षोदयी तमः",
-      "iast": "kumbhaḥ kumbhī naro babhruvarṇo madhyatanurdvipāt|\ndyuvīryo jalamadhyastho vātaśīrṣodayī tamaḥ"
+      "iast": "kumbhaḥ kumbhī naro babhruvarṇo madhyatanurdvipāt|\ndyuvīryo jalamadhyastho vātaśīrṣodayī tamaḥ",
+      "workingTranslation": {
+        "ru": "Кумбха — человек с кувшином, бурый, среднего сложения, двуногий. Он силён днём, стоит посреди воды, связан с ветром, восходит головой вперёд. Его гуна — тамас.",
+        "en": "Kumbha is a man carrying a pitcher, brown, of medium build and two-footed. He is strong by day, stands in the midst of water, is associated with wind and rises head first. His guṇa is tamas."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "शूद्रः पश्चिमदेशस्य स्वामी दैवाकरिः स्मृतः।\nमीनौ पुच्छास्यसंलग्नौ मीनराशिर्दिवाबली",
-      "iast": "śūdraḥ paścimadeśasya svāmī daivākariḥ smṛtaḥ|\nmīnau pucchāsyasaṃlagnau mīnarāśirdivābalī"
+      "iast": "śūdraḥ paścimadeśasya svāmī daivākariḥ smṛtaḥ|\nmīnau pucchāsyasaṃlagnau mīnarāśirdivābalī",
+      "workingTranslation": {
+        "ru": "Он шудра из западных краёв. Его владыкой считают Дайвакари (сына Солнца). Две рыбы, у каждой рот у хвоста другой, — это раши Мина. Он силён днём…",
+        "en": "He is a Śūdra of the western lands. His ruler is said to be Daivākari (son of the Sun). Two fish, each with its mouth against the other’s tail, form the rāśi Mīna. He is strong by day…"
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "जली सत्त्वगुणाढ्यश्च स्वस्थो जलचरो द्विजः।\nअपदो मध्यदेही च सौम्यस्थो ह्युभयोदयी",
-      "iast": "jalī sattvaguṇāḍhyaśca svastho jalacaro dvijaḥ|\napado madhyadehī ca saumyastho hyubhayodayī"
+      "iast": "jalī sattvaguṇāḍhyaśca svastho jalacaro dvijaḥ|\napado madhyadehī ca saumyastho hyubhayodayī",
+      "workingTranslation": {
+        "ru": "…принадлежит воде, исполнен саттвы, спокоен, движется в воде. Он дваждырождённый, безногий, среднего сложения, обитает на севере и восходит обоими концами сразу…",
+        "en": "…belongs to water, abounds in sattva, is at ease and moves through water. He is twice-born, footless and of medium build. He dwells in the north and rises with both ends at once…"
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "सुराचार्याधिपश्चेति राशीनां गदिता गुणाः।\nत्रिंशद्भागात्मकानां च स्थूलसूक्ष्मफलाय च",
-      "iast": "surācāryādhipaśceti rāśīnāṃ gaditā guṇāḥ|\ntriṃśadbhāgātmakānāṃ ca sthūlasūkṣmaphalāya ca"
+      "iast": "surācāryādhipaśceti rāśīnāṃ gaditā guṇāḥ|\ntriṃśadbhāgātmakānāṃ ca sthūlasūkṣmaphalāya ca",
+      "workingTranslation": {
+        "ru": "…его владыка — Сурачарья (наставник богов). Так изложены свойства раши, каждый из которых заключает в себе тридцать градусов, чтобы [судить о] плодах в общих чертах и в тонкостях.",
+        "en": "…his ruler is Surācārya (teacher of the gods). Thus the qualities of the rāśis, each comprising thirty degrees, have been set out so that [one may judge] the results both in outline and in detail."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "अथातः सम्प्रवक्ष्यामि शृणुष्व मुनिपुंगव।\nजन्मलग्नं च संशोध्य निषेकं परिशोधयेत्",
-      "iast": "athātaḥ sampravakṣyāmi śṛṇuṣva munipuṃgava|\njanmalagnaṃ ca saṃśodhya niṣekaṃ pariśodhayet"
+      "iast": "athātaḥ sampravakṣyāmi śṛṇuṣva munipuṃgava|\njanmalagnaṃ ca saṃśodhya niṣekaṃ pariśodhayet",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу вот о чём. Слушай, лучший из мудрецов. Уточнив джанма-лагну (лагну рождения), следует установить время нишеки (зачатия).",
+        "en": "Now I shall explain what follows. Listen, foremost of sages. Having ascertained the janma-lagna (lagna at birth), one should determine the time of niṣeka (conception)."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "तदहं संप्रवक्ष्यामि मैत्रेय त्वं विधारय।\nजन्मलग्नात् परिज्ञानं निषेकं सर्व्जन्तु यत्",
-      "iast": "tadahaṃ saṃpravakṣyāmi maitreya tvaṃ vidhāraya|\njanmalagnāt parijñānaṃ niṣekaṃ sarvjantu yat"
+      "iast": "tadahaṃ saṃpravakṣyāmi maitreya tvaṃ vidhāraya|\njanmalagnāt parijñānaṃ niṣekaṃ sarvjantu yat",
+      "workingTranslation": {
+        "ru": "Я расскажу тебе, Майтрея, а ты хорошо запомни, как по джанма-лагне узнать [время] зачатия любого живого существа.",
+        "en": "I shall tell you, Maitreya, and you must keep it well in mind, how to learn from the janma-lagna the [time of] conception of any living being."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "यस्मिन् भावे स्थितो मन्दस्तस्य मान्देर्यदन्तरम्।\nलग्नभाग्यान्तरं योज्यं यच्च राश्यादि जायते",
-      "iast": "yasmin bhāve sthito mandastasya mānderyadantaram|\nlagnabhāgyāntaraṃ yojyaṃ yacca rāśyādi jāyate"
+      "iast": "yasmin bhāve sthito mandastasya mānderyadantaram|\nlagnabhāgyāntaraṃ yojyaṃ yacca rāśyādi jāyate",
+      "workingTranslation": {
+        "ru": "Возьми разность между бхавой (домом), где находится Манда, и Манди. Прибавь разность между лагной и Бхагьей. Сколько получится в раши и их долях…",
+        "en": "Take the difference between the bhāva (house) occupied by Manda and Māndi. Add the difference between the lagna and Bhāgya. Whatever the sum comes to in rāśis and their subdivisions…"
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "मासादि तन्मितं ज्ञेयं जन्मतः प्रक् निषेकजम्।\nयद्यदृश्यदलेङ्गेशस्तदेन्दोर्भुक्तभागयुक्",
-      "iast": "māsādi tanmitaṃ jñeyaṃ janmataḥ prak niṣekajam|\nyadyadṛśyadaleṅgeśastadendorbhuktabhāgayuk"
+      "iast": "māsādi tanmitaṃ jñeyaṃ janmataḥ prak niṣekajam|\nyadyadṛśyadaleṅgeśastadendorbhuktabhāgayuk",
+      "workingTranslation": {
+        "ru": "…столько месяцев и их долей, знай, отделяет зачатие от рождения, если считать назад от рождения. Если владыка лагны в невидимой половине, прибавь долю [раши], уже пройденную Инду (Луной).",
+        "en": "…know that the interval back from birth to conception is that many months and fractions of a month. If the lord of the lagna is in the invisible half, add the portion [of the rāśi] already traversed by Indu (the Moon)."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "तत्काले साधयेल्लग्नं शोधयेत् पूर्ववत्तनुम्।\nतस्माच्छुभाशुभं वाच्यं गर्भस्थस्य विशेषतः",
-      "iast": "tatkāle sādhayellagnaṃ śodhayet pūrvavattanum|\ntasmācchubhāśubhaṃ vācyaṃ garbhasthasya viśeṣataḥ"
+      "iast": "tatkāle sādhayellagnaṃ śodhayet pūrvavattanum|\ntasmācchubhāśubhaṃ vācyaṃ garbhasthasya viśeṣataḥ",
+      "workingTranslation": {
+        "ru": "Вычисли лагну на то время и, как прежде, уточни Тану (первый дом). По нему следует судить о благом и дурном, в особенности для того, кто во чреве.",
+        "en": "Calculate the lagna for that time and refine Tanu (the first house) as before. From it one should judge good and ill, especially for the one in the womb."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "शुभाशुभं वदेत् पित्रोर्जीवनं मरणं तथा।\nएवं निषेकलग्नेन सम्यग् ज्ञेयं स्वकल्पनात्",
-      "iast": "śubhāśubhaṃ vadet pitrorjīvanaṃ maraṇaṃ tathā|\nevaṃ niṣekalagnena samyag jñeyaṃ svakalpanāt"
+      "iast": "śubhāśubhaṃ vadet pitrorjīvanaṃ maraṇaṃ tathā|\nevaṃ niṣekalagnena samyag jñeyaṃ svakalpanāt",
+      "workingTranslation": {
+        "ru": "Следует поведать о благе и несчастьях родителей, а также о жизни и смерти. Так по нишека-лагне и собственному разумению следует верно судить обо всём этом.",
+        "en": "One should tell of good and ill for the parents, and also of life and death. In this way, from the niṣeka-lagna and by one’s own judgement, one should understand all this correctly."
+      }
     }
   ]
 }

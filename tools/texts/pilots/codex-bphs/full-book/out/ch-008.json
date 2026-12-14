@@ -1,0 +1,75 @@
+{
+  "range": "1-9",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Теперь расскажу по отдельности, чем различаются дришти раши, начиная с Меши, в каждой группе, начиная с подвижных. Слушай, лучший из дваждырождённых.",
+      "en": "Now I shall explain separately how the dṛṣṭis of the rāśis beginning with Meṣa differ in each group, starting with the movable signs. Listen, best of the twice-born.",
+      "notes": "śrṛṇu принято за śṛṇu. Сохранены оба указания на начало ряда.",
+      "uncertainties": []
+    },
+    {
+      "number": "2",
+      "ru": "О брахман, раши смотрят на [знак] перед собой и на два боковых знака. Как подвижный смотрит на неподвижные, так и неподвижный смотрит на подвижные.",
+      "en": "Brahmin, the rāśis look at the [sign] facing them and at the two signs to the sides. Just as a movable sign looks at fixed ones, so a fixed sign looks at movable ones.",
+      "notes": "pārśvabhe прочитано как двойственное число. Для abhimukha сохранено пространственное значение без замены номером дома.",
+      "uncertainties": []
+    },
+    {
+      "number": "3",
+      "ru": "Двойственный [раши] смотрит на двойственные, кроме себя самого. Кхеты, находящиеся в этих [раши], смотрят так же, исключая соседний [знак].",
+      "en": "A dual [rāśi] looks at the dual ones, excluding itself. The kheṭas occupying these [rāśis] look in the same way, leaving out the adjacent [sign].",
+      "notes": "Вместо ātmānām принято ātmānam после vinā. samīpastham отнесено к знаку по контексту ст. 2.",
+      "uncertainties": [
+        "Возможно, исключение соседнего знака относится и к самим раши в ст. 2. Существительное в оригинале отсутствует."
+      ]
+    },
+    {
+      "number": "4",
+      "ru": "Кхеты в подвижных [раши] смотрят на те, что находятся в неподвижных. Точно так же кхеты в неподвижных смотрят на те, что в подвижных.",
+      "en": "Kheṭas in movable [rāśis] look at those in fixed ones. In the same way, kheṭas in fixed ones look at those in movable ones.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "5",
+      "ru": "Сурья и прочие [кхеты], находясь в двойственных [раши], смотрят на те, что находятся в двойственных. Кхеты смотрят, исключая ближайшее [положение]. Так гласит предание.",
+      "en": "Sūrya and the other [kheṭas] in dual [rāśis] look at those in dual ones. The kheṭas cast their glance excluding the nearest [position]. Such is the teaching handed down.",
+      "notes": "paśyanyubhaya прочитано как paśyanty ubhaya. ubhaya здесь то же, что dvisvabhāva.",
+      "uncertainties": [
+        "У nikaṭastham нет явного определяемого слова. Возможен как соседний знак, так и находящаяся рядом кхета."
+      ]
+    },
+    {
+      "number": "6",
+      "ru": "Расскажу о дришти-чакре (схеме взглядов) в точности так, как изложил Брахма. Достаточно её начертить, и различия между дришти станут ясны.",
+      "en": "I shall describe the dṛṣṭi-cakra (diagram of aspects) just as Brahmā taught it. Simply laying it out makes the differences between the dṛṣṭis clear.",
+      "notes": "yayāvad прочитано как yathāvad.",
+      "uncertainties": []
+    },
+    {
+      "number": "7",
+      "ru": "На востоке впиши Мешу и Вришу, на севере — Карку и Симху, на западе, о брахман, — Тулу и Али, на юге — Мригу и Кумбху.",
+      "en": "Write Meṣa and Vṛṣa in the east, Karka and Siṃha in the north, Tulā and Ali in the west, Brahmin, and Mṛga and Kumbha in the south.",
+      "notes": "Мрига здесь обозначает Козерога, по месту между Чапой и Кумбхой.",
+      "uncertainties": []
+    },
+    {
+      "number": "8",
+      "ru": "В углу Иши (на северо-востоке) помести Митхуну, на северо-западе — Каньяку. Вписав Чапу на юго-западе, в углу Вахни (на юго-востоке) впиши Чхашу.",
+      "en": "Put Mithuna in Īśa’s corner (northeast) and Kanyakā in the northwest. Having written Cāpa in the southwest, write Chaṣa in Vahni’s corner (southeast).",
+      "notes": "naurṛrtyāṃ понято как nairṛtyām. По месту в ряду chaṣa обозначает Рыб, Каньяка — Деву.",
+      "uncertainties": [
+        "Возможна описка chaṣa вместо jhaṣa «рыба». Написание источника сохранено."
+      ]
+    },
+    {
+      "number": "9",
+      "ru": "Начерти так дришти-чакру в виде четырёхугольника или круга, а затем рассмотри по ней дришти.",
+      "en": "Lay out the dṛṣṭi-cakra in this way, either as a quadrilateral or as a circle, and then use it to examine the dṛṣṭis.",
+      "notes": "",
+      "uncertainties": []
+    }
+  ]
+}

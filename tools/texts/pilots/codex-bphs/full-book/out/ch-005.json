@@ -1,0 +1,186 @@
+{
+  "range": "1-24",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Теперь, лучший из дваждырождённых, я расскажу тебе по отдельности о лагнах, которые зовутся бхава-лагной, хора-лагной и гхати-лагной.",
+      "en": "Now, best of the twice-born, I shall tell you separately about the lagnas called bhāva-lagna, horā-lagna and ghaṭī-lagna.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "2",
+      "ru": "От восхода Сурьи до самого рождения [лагна] продвигается [на один раши] за каждые пять гхатик. Это и есть бхава-лагна.",
+      "en": "From the rising of Sūrya until birth, [the lagna] advances [one rāśi] every five ghaṭikās. This is the bhāva-lagna.",
+      "notes": "Единица перемещения восполнена по действию в ст. 3. ghaṭikā и ghaṭī — названия одной меры времени.",
+      "uncertainties": []
+    },
+    {
+      "number": "3",
+      "ru": "Раздели искомое [время] в гхати и их долях на пять. Результат в раши и их долях прибавь к положению Сурьи при восходе. Такова сфута бхава-лагны, её точное положение.",
+      "en": "Divide the given [time] in ghaṭīs and their fractions by five. Add the result in rāśis and their subdivisions to the position of Sūrya at sunrise. This gives the sphuṭa, the exact position of the bhāva-lagna.",
+      "notes": "bha в bhādijam принято в значении «раши», как и далее в этой главе.",
+      "uncertainties": []
+    },
+    {
+      "number": "4",
+      "ru": "Так же, о дваждырождённый, лагну, которая от восхода Арки продвигается [на один раши] за две с половиной гхатики, называют хора-лагной.",
+      "en": "Likewise, twice-born one, the lagna that advances [one rāśi] every two and a half ghaṭikās from the rising of Arka is called the horā-lagna.",
+      "notes": "Арка и Бхану — эпитеты Сурьи.",
+      "uncertainties": []
+    },
+    {
+      "number": "5",
+      "ru": "Удвой искомое [время] в гхати и их долях и раздели на пять. Результат в раши и их долях прибавь к положению Бхану при восходе. Такова сфута хора-лагны.",
+      "en": "Double the given [time] in ghaṭīs and their fractions and divide by five. Add the result in rāśis and their subdivisions to the position of Bhānu at sunrise. This gives the sphuṭa of the horā-lagna.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "6",
+      "ru": "Расскажу о гхати-лагне. Слушай, лучший из дваждырождённых. От восхода Сурьи и вплоть до часа рождения, по порядку…",
+      "en": "I shall tell you about the ghaṭī-lagna. Listen, best of the twice-born. From the rising of Sūrya until the moment of birth, step by step…",
+      "notes": "sṛnu и sūryodayat прочитаны как śṛṇu и sūryodayāt.",
+      "uncertainties": []
+    },
+    {
+      "number": "7",
+      "ru": "…по одному раши за каждую гхатику с учётом их долей движется лагна, которую Нарада и другие назвали гхатика-лагной.",
+      "en": "…the lagna advances one rāśi for each ghaṭikā, with subdivisions in proportion. This is what Nārada and others called the ghaṭikā-lagna.",
+      "notes": "Сохранено более полное название ghaṭikā-lagna.",
+      "uncertainties": []
+    },
+    {
+      "number": "8",
+      "ru": "Число раши равно числу гхати, число градусов — половине числа пал. Прибавь это к положению Бхану при восходе. Такова сфута гхати-лагны.",
+      "en": "The number of rāśis equals the number of ghaṭīs, and the number of degrees is half the number of palas. Add this to the position of Bhānu at sunrise. This gives the sphuṭa of the ghaṭī-lagna.",
+      "notes": "bhanau прочитано как bhānau. aṃśaka здесь градус, pala — единица времени.",
+      "uncertainties": []
+    },
+    {
+      "number": "9",
+      "ru": "Для каждой из этих лагн по очереди начерти отдельную сетку бхав. Грахи помести в те раши, где они находятся, как и для раши-лагны.",
+      "en": "For each of these lagnas in turn, draw a separate grid of bhāvas. Place the grahas in the rāśis they occupy, just as for the rāśi-lagna.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "10",
+      "ru": "Теперь я расскажу тебе о даше раши, именуемой Варнада. Одного знания этой даши достаточно, чтобы судить о продолжительности жизни.",
+      "en": "Now I shall tell you about the daśā of the rāśis called Varṇada. Knowledge of this daśā alone suffices to judge the length of life.",
+      "notes": "daśā — период. āyurbhavaṃ phalam понято как результат, относящийся к сроку жизни.",
+      "uncertainties": []
+    },
+    {
+      "number": "11",
+      "ru": "Для рождённых с лагной в нечётном [раши] считай от Меши в прямом порядке. Для рождённых с лагной в чётном — от Мины в обратном.",
+      "en": "For those born with the lagna in an odd [rāśi], count forward from Meṣa. For those born with the lagna in an even one, count backward from Mīna.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "12",
+      "ru": "Пусть сведущий ведёт счёт от Меши или Мины до джанма-лагны. Тем же способом досчитав и до хора-лагны, затем…",
+      "en": "Let the wise count from Meṣa or Mīna up to the janma-lagna. Having counted in the same way up to the horā-lagna, then…",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "13",
+      "ru": "…если оба числа одной чётности, то есть оба нечётные или оба чётные, пусть сложит их, а если разной — вычтет одно из другого.",
+      "en": "…if the two counts are of the same kind, both odd or both even, let them be added. If they differ in kind, subtract one from the other.",
+      "notes": "sayātīye понято как sajātīye по противопоставлению vaijātye.",
+      "uncertainties": [
+        "Не сказано, которое число вычитать из которого."
+      ]
+    },
+    {
+      "number": "14",
+      "ru": "Раши, к которому затем придёшь, [считая] от Меши или Мины, и есть Варнада. Теперь объясню, для чего это нужно. Слушай, лучший из дваждырождённых. Варнада-дашу следует вести от более сильного из двух раши — хора-лагны и лагны [рождения].",
+      "en": "The rāśi then reached by [counting] from Meṣa or Mīna is Varṇada. I shall explain its use. Listen, foremost of the twice-born. Begin the Varṇada-daśā from the stronger of the two rāśis, that of the horā-lagna and that of the [birth] lagna.",
+      "notes": "В трёхстрочной строфе sṛṇu принято за śṛṇu. horālagnabhayoḥ разобрано как два раши по контексту ст. 12.",
+      "uncertainties": [
+        "Здесь не уточняется, как выбрать исходный раши для нового счёта."
+      ]
+    },
+    {
+      "number": "15",
+      "ru": "Каков по счёту Варнада от лагны, по такому числу и ведут дашу, различая прямой и обратный порядок для нечётного и чётного [раши] соответственно.",
+      "en": "The ordinal place of Varṇada from the lagna gives the count for the daśā. Proceed forward for an odd [rāśi] and backward for an even one.",
+      "notes": "В kramayutkrama предполагается kramavyutkrama по ст. 23, в ojayugmayo — ojayugmayoḥ.",
+      "uncertainties": [
+        "Не вполне ясно, задаёт ли число также длительность периода и к какому раши относится чётность."
+      ]
+    },
+    {
+      "number": "16",
+      "ru": "Если в триконе от Варнады есть дришти (взгляд) пагубной [грахи] или соединение с пагубной [грахой], жизнь человека длится лишь до этого раши.",
+      "en": "If a trikoṇa from Varṇada receives the dṛṣṭi (aspect) of a malefic [graha] or has a conjunction with a malefic [graha], the person’s life lasts only up to that rāśi.",
+      "notes": "varṇdasya прочитано как varṇadasya. Здесь yoga в сочетании pāpayoga передано как соединение.",
+      "uncertainties": [
+        "Союз между двумя условиями отсутствует. Возможна и их совокупность."
+      ]
+    },
+    {
+      "number": "17",
+      "ru": "Как по Рудра-шуле определяют срок жизни, смерть и прочее, так же [судят] и по Варнаде, когда в триконе есть соединение с пагубной [грахой].",
+      "en": "Just as the length of life, death and other matters are determined by Rudra-śūla, so [one judges] from Varṇada when there is contact with a malefic [graha] in a trikoṇa.",
+      "notes": "varṇadasyapi прочитано как varṇadasyāpi. Рудра-шула — буквально «трезубец Рудры».",
+      "uncertainties": []
+    },
+    {
+      "number": "18",
+      "ru": "О брахман, от Варнады тоже следует судить о плодах, как от лагны. По седьмой бхаве от Варнады суди о сроке жизни супруга.",
+      "en": "Brahmin, judge the results from Varṇada too, just as from the lagna. From the seventh bhāva from Varṇada judge the lifespan of the spouse.",
+      "notes": "bhāvat здесь и в ст. 19 прочитано как bhāvāt. kalatra — супруг или супруга.",
+      "uncertainties": []
+    },
+    {
+      "number": "19",
+      "ru": "По одиннадцатой — о сроке жизни старшего брата, по третьей — младшего, по пятой узнай срок жизни сына, по четвёртой бхаве — матери…",
+      "en": "From the eleventh judge the lifespan of the elder brother, from the third that of the younger. Learn the son’s lifespan from the fifth and the mother’s from the fourth bhāva…",
+      "notes": "agraja и yavīyas — буквально «родившийся раньше» и «младший». āyus продолжает ряд из ст. 18.",
+      "uncertainties": []
+    },
+    {
+      "number": "20",
+      "ru": "…а по девятой бхаве — отца. Так следует судить о сроке жизни. Когда даша шула-раши сильна, [грозит] беда.",
+      "en": "…and the father’s from the ninth bhāva. Thus one should judge the length of life. When the daśā of the śūla-rāśi is strong, misfortune [threatens].",
+      "notes": "В pravalāyām предполагается prabalāyām. ariṣṭaka — несчастье, в этом контексте возможна угроза жизни.",
+      "uncertainties": [
+        "Не уточнено, что именно делает дашу сильной."
+      ]
+    },
+    {
+      "number": "21",
+      "ru": "Так следует установить Варнада-дашу для бхав, начиная с Тану. Как и прежде, надлежит узнать, какие плоды, благие и дурные, ждут воплощённых существ.",
+      "en": "In this way determine the Varṇada-daśā for the bhāvas beginning with Tanu. As before, ascertain what results, good and ill, await embodied beings.",
+      "notes": "В тексте varṇā daśā. По окружению принято varṇadā daśā.",
+      "uncertainties": [
+        "Возможен самостоятельный краткий вариант названия."
+      ]
+    },
+    {
+      "number": "22",
+      "ru": "У грах нет Варнада-даши, это даша раши. Разделив дашу раши на число [частей], обозначенное словом «Арка», назови антардаши (подпериоды) по порядку.",
+      "en": "The grahas have no Varṇada-daśā. It is a daśā of the rāśis. Divide the daśā of a rāśi into as many [parts] as the word “Arka” denotes and state the antardaśās (subperiods) in order.",
+      "notes": "В grahanāṃ и varṇdā предполагаются grahāṇāṃ и varṇadā. В arkadhā слово arka «Солнце» предположительно обозначает двенадцать по числу Адитьев.",
+      "uncertainties": []
+    },
+    {
+      "number": "23",
+      "ru": "Установив так антардаши и дальнейшие [деления], по ним предскажи плоды. Записывая антардаши, также различай прямой и обратный порядок.",
+      "en": "Having thus determined the antardaśās and further [divisions], predict the results from them. In writing down the antardaśās too, distinguish between forward and reverse order.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "24",
+      "ru": "Лагна, восходящая в каждом данном месте, именуется здесь джанма-лагной. Для бхава-лагны, хора-лагны и прочих лагн способ расчёта повсюду один.",
+      "en": "The lagna rising at the particular place in question is here called the janma-lagna. The method for the bhāva-lagna, horā-lagna and the other lagnas is the same everywhere.",
+      "notes": "В janmalagnamimihocyate предполагается janmalagnam ihocyate с повтором слога.",
+      "uncertainties": []
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "range": "1-30",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Если у слова «ахоратра» (сутки) отбросить начало и конец, останется «хора». Достаточно постичь её, чтобы сказать, каковы плоды деяний рождённого.",
+      "en": "Drop the beginning and end of the word ahorātra (a day and a night), and horā remains. Knowledge of this alone suffices to tell what fruits the deeds of the person born will bear.",
+      "notes": "В слове ahorātra отбрасываются a и tra. jātakarmaphalam понято как jāta-karma-phalam.",
+      "uncertainties": [
+        "Возможен иной разбор — «плод деяний при рождении»."
+      ]
+    },
+    {
+      "number": "2",
+      "ru": "Вишну, непроявленный по своей природе, — это Джанардана в образе Времени. Узнай по порядку части его тела — раши (знаки), начиная с Меши.",
+      "en": "Viṣṇu, unmanifest by nature, is Janārdana in the form of Time. Learn in order the parts of his body, the rāśis (signs) beginning with Meṣa.",
+      "notes": "Формы kālarupo и rāśyaḥ прочитаны как kālarūpo и rāśayaḥ.",
+      "uncertainties": []
+    },
+    {
+      "number": "3",
+      "ru": "Меша (Овен), Вриша (Телец), Митхуна (Близнецы), Карка (Рак), Симха (Лев), Кумарика (Дева), Тула (Весы), Али (Скорпион), Дханус (Стрелец), Накра (Козерог), Кумбха (Водолей) и, наконец, Мина (Рыбы).",
+      "en": "Meṣa (Aries), Vṛṣa (Taurus), Mithuna (Gemini), Karka (Cancer), Siṃha (Leo), Kumārikā (Virgo), Tulā (Libra), Ali (Scorpio), Dhanus (Sagittarius), Nakra (Capricorn), Kumbha (Aquarius) and finally Mīna (Pisces).",
+      "notes": "Необычное tulāli'ś разделено на Tulā и Ali. Сохранены названия именно этого перечня.",
+      "uncertainties": []
+    },
+    {
+      "number": "4",
+      "ru": "Голова и лицо, затем обе руки, сердце, грудь, поясница, мочевой пузырь, половые органы, оба бедра, оба колена, обе голени…",
+      "en": "The head and face, then the two arms, heart, chest, waist, bladder, genitals, both thighs, both knees, both lower legs…",
+      "notes": "kroḍa передано как «грудь», basti — буквально «мочевой пузырь».",
+      "uncertainties": [
+        "При отдельном счёте basti и guhya частей оказывается больше, чем раши. Граница между ними не указана."
+      ]
+    },
+    {
+      "number": "5",
+      "ru": "…и обе стопы. Так следует соотносить части тела, начиная с головы, с раши по порядку от Меши. [Раши бывают] подвижными, неподвижными и двойственными, суровыми и мягкими, мужскими и женскими.",
+      "en": "…and both feet. Thus the parts beginning with the head are to be assigned in order to the rāśis beginning with Meṣa. [The rāśis are] movable, fixed and of dual nature, fierce and gentle, male and female.",
+      "notes": "caranau принято за caraṇau. akrūra буквально «несуровый».",
+      "uncertainties": []
+    },
+    {
+      "number": "6",
+      "ru": "Начиная с Крии, [раши соответствуют] питте, ветру, единству трёх дхату и слизи. Красный, крупного сложения, четвероногий, могучий ночью…",
+      "en": "Beginning with Kriyā, [the rāśis correspond to] pitta, wind, the union of the three dhātus, and phlegm. Red, large of frame, four-footed, mighty at night…",
+      "notes": "Крия — другое имя Меши. В tridhātvaukya предположено tridhātvaikya, буквально «единство трёх составляющих».",
+      "uncertainties": [
+        "Значение aukya предположительно. Второе полустишие начинает описание Меши."
+      ]
+    },
+    {
+      "number": "7",
+      "ru": "…он обитает на востоке, принадлежит к царскому роду, странствует в горах. Его гуна — раджас. Он восходит спиной вперёд и принадлежит огню. Таков раши Меша, его владыка — Куджа.",
+      "en": "…he dwells in the east, is of royal lineage and roams the mountains. His guṇa is rajas. He rises back first and belongs to fire. Such is the rāśi Meṣa, ruled by Kuja.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "8",
+      "ru": "Вриша белый, его владыка — Шукра. Он длинный, четвероногий, силён ночью, правит югом, живёт в деревне. Он торговец, его стихия — земля, гуна — раджас. Восходит он спиной вперёд.",
+      "en": "Vṛṣa is white and ruled by Śukra. He is long, four-footed and strong at night. He rules the south and lives in a village. He is a merchant, his element is earth and his guṇa is rajas. He rises back first.",
+      "notes": "yāmyeṭ понято как «владыка юга» по аналогии с pūrveḍ в ст. 12. В vaṇigbhūmirajaḥ выделено три признака.",
+      "uncertainties": []
+    },
+    {
+      "number": "9",
+      "ru": "Головой вперёд восходит человеческая пара с палицей и виной (струнным инструментом). [Этот раши] связан с западом и ветром, двуног, силён ночью, ходит по деревням и пастушьим стоянкам, по природе воздушен…",
+      "en": "A human couple bearing a club and a vīṇā (a stringed instrument) rises head first. [This rāśi] belongs to the west and to wind, is two-footed, strong at night, frequents villages and cattle camps and is airy by nature…",
+      "notes": "Сохранены оба обозначения ветра, vāyu и anilī. grāmavraja можно понять и как «идущий в деревню».",
+      "uncertainties": [
+        "Деление признаков в pratyagvāyur и grāmavrajaḥ не вполне ясно."
+      ]
+    },
+    {
+      "number": "10",
+      "ru": "…сложен соразмерно, зелёного цвета. Имя ему Митхуна, его владыка — Будха. [Следующий раши] розовый, бродит по лесу, он брахман, силён ночью…",
+      "en": "…well proportioned and green in colour. His name is Mithuna and his ruler is Budha. [The next rāśi] is pink, roams the forest, is a Brahmin and is strong at night…",
+      "notes": "В haridvirṇo предполагается haridvarṇo.",
+      "uncertainties": []
+    },
+    {
+      "number": "11",
+      "ru": "…ходит на множестве ног, тучен, его гуна — саттва, стихия — вода. Он восходит спиной вперёд. Это раши Карка, его владыкой считают Мриганку (Луну).",
+      "en": "…walks on many legs and is stout. His guṇa is sattva and his element is water. He rises back first. This is the rāśi Karka, whose ruler is said to be Mṛgāṅka (the Moon).",
+      "notes": "В mṛgāṃkā'dhipatiḥ предполагается сложение Mṛgāṅka и adhipati.",
+      "uncertainties": []
+    },
+    {
+      "number": "12",
+      "ru": "Симхой правит Сурья. Симхе присуща саттва. Он четвероногий, кшатрий, живёт в лесу, восходит головой вперёд. Он крупный, бледный, правит востоком и силён днём.",
+      "en": "Sūrya rules Siṃha. Siṃha is endowed with sattva. He is four-footed, a Kṣatriya and a forest dweller. He rises head first, is large of frame and pale, rules the east and is strong by day.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "13",
+      "ru": "Далее идёт горная жительница Канья (Дева). Этот раши силён днём. Она восходит головой вперёд, среднего сложения, двуногая, странствует на юге.",
+      "en": "Next comes the mountain dweller called Kanyā (the Maiden), a rāśi strong by day. She rises head first, is of medium build, walks on two feet and roams the south.",
+      "notes": "В описании Каньи оригинал переходит к женскому роду.",
+      "uncertainties": []
+    },
+    {
+      "number": "14",
+      "ru": "При ней зерно и огонь. Она из варны вайшьев, пёстрой окраски, бурная, как ветер. Она юная дева с нравом ребёнка, ей присущ тамас. Её владыка — Будха.",
+      "en": "She bears grain and fire. She is a Vaiśya, many-coloured and tempestuous as the wind. She is a young maiden with the disposition of a child, endowed with tamas. Her ruler is Budha.",
+      "notes": "В sasyadahanā выделены sasya «зерно, посев» и dahana «огонь». prabhañjinī связано с образом бурного ветра.",
+      "uncertainties": [
+        "Возможен разбор «сжигающая посевы» и буквальное «сокрушающая»."
+      ]
+    },
+    {
+      "number": "15",
+      "ru": "Тула восходит головой вперёд, полон сил днём, чёрный, его гуна — раджас. Он с запада, ходит по земле, наносит удары. Он шудра, среднего сложения, двуногий…",
+      "en": "Tula rises head first, is full of vigour by day and is black. His guṇa is rajas. He belongs to the west, walks the earth and strikes blows. He is a Śūdra, of medium build and two-footed…",
+      "notes": "Здесь в отличие от Tulā в перечне стоит мужское tulaḥ. ghātī — «наносящий удар», также «убивающий».",
+      "uncertainties": [
+        "Оттенок ghātī в этом перечне неясен."
+      ]
+    },
+    {
+      "number": "16",
+      "ru": "…его владыка — Шукра. [Следующий раши] мал телом, многоног, он брахман, живёт в норе, обитает на севере, полон сил днём, рыжевато-бурый, рождён в воде…",
+      "en": "…his ruler is Śukra. [The next rāśi] is small of body and many-legged, a Brahmin who lives in a burrow. He dwells in the north, is full of vigour by day, tawny and born of water…",
+      "notes": "saumya обозначает север. В jalabhūvaḥ предполагается значение «возникший из воды».",
+      "uncertainties": [
+        "Не исключено сочетание «вода и земля» при ином делении jalabhūvaḥ."
+      ]
+    },
+    {
+      "number": "17",
+      "ru": "…покрыт густыми волосками, с чрезвычайно острым кончиком [жала]. Это Вришчика, его владыка — Куджа. Далее Дханус восходит спиной вперёд, его владыка — Гуру, ему присуща саттва.",
+      "en": "…thickly covered in hair, with an exceedingly sharp tip [to his sting]. This is Vṛścika, ruled by Kuja. Next, Dhanus rises back first, is ruled by Guru and is endowed with sattva.",
+      "notes": "romasvāḍhyaḥ понято по roma «волос» и āḍhya «богатый». Само жало в слове agra «остриё» не названо.",
+      "uncertainties": []
+    },
+    {
+      "number": "18",
+      "ru": "Он рыжевато-жёлтый, полон сил ночью, огненный, кшатрий. В начале он двуногий, в конце четвероногий, соразмерно сложен и несёт лук.",
+      "en": "He is tawny yellow, full of vigour at night, fiery, a Kṣatriya. Two-footed at the beginning and four-footed at the end, he is well proportioned and carries a bow.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "19",
+      "ru": "Он обитает на востоке, ходит по земле, сияет, сотворён Брахмой. [Следующий раши] под властью Манды, ему присущ тамас, его стихия — земля. Он правит югом и силён ночью…",
+      "en": "He dwells in the east, walks the earth, is radiant and was made by Brahmā. [The next rāśi] is ruled by Manda, endowed with tamas and of the earth element. He rules the south and is strong at night…",
+      "notes": "По месту в ряду здесь и в ст. 20 описана Накра, но сам текст имя не повторяет. bhaumī понято как «земной», несмотря на смену рода.",
+      "uncertainties": []
+    },
+    {
+      "number": "20",
+      "ru": "…восходит спиной вперёд, крупного сложения, пёстрый, бродит по лесной земле. Считается, что в начале он четвероногий, а в конце безногий и движется в воде.",
+      "en": "…rises back first, is large of frame and mottled, and roams the forest floor. He is said to have four feet at the beginning and none at the end, where he moves through water.",
+      "notes": "catuṣpadonte разделено как catuṣpado 'nte. В vipado принято vi- в значении отсутствия ног.",
+      "uncertainties": [
+        "Форма vipado необычна, чтение «безногий» предположительно."
+      ]
+    },
+    {
+      "number": "21",
+      "ru": "Кумбха — человек с кувшином, бурый, среднего сложения, двуногий. Он силён днём, стоит посреди воды, связан с ветром, восходит головой вперёд. Его гуна — тамас.",
+      "en": "Kumbha is a man carrying a pitcher, brown, of medium build and two-footed. He is strong by day, stands in the midst of water, is associated with wind and rises head first. His guṇa is tamas.",
+      "notes": "В vātaśīrṣodayī различены два признака, vāta и śīrṣodayī.",
+      "uncertainties": []
+    },
+    {
+      "number": "22",
+      "ru": "Он шудра из западных краёв. Его владыкой считают Дайвакари (сына Солнца). Две рыбы, у каждой рот у хвоста другой, — это раши Мина. Он силён днём…",
+      "en": "He is a Śūdra of the western lands. His ruler is said to be Daivākari (son of the Sun). Two fish, each with its mouth against the other’s tail, form the rāśi Mīna. He is strong by day…",
+      "notes": "Дайвакари — Шани. Возможна связь paścimadeśasya со svāmī — «владыка западной страны».",
+      "uncertainties": []
+    },
+    {
+      "number": "23",
+      "ru": "…принадлежит воде, исполнен саттвы, спокоен, движется в воде. Он дваждырождённый, безногий, среднего сложения, обитает на севере и восходит обоими концами сразу…",
+      "en": "…belongs to water, abounds in sattva, is at ease and moves through water. He is twice-born, footless and of medium build. He dwells in the north and rises with both ends at once…",
+      "notes": "svastha передано как «спокойный», возможно также «пребывающий на своём месте». dvija — буквально «дваждырождённый».",
+      "uncertainties": []
+    },
+    {
+      "number": "24",
+      "ru": "…его владыка — Сурачарья (наставник богов). Так изложены свойства раши, каждый из которых заключает в себе тридцать градусов, чтобы [судить о] плодах в общих чертах и в тонкостях.",
+      "en": "…his ruler is Surācārya (teacher of the gods). Thus the qualities of the rāśis, each comprising thirty degrees, have been set out so that [one may judge] the results both in outline and in detail.",
+      "notes": "Сурачарья — Гуру. bhāga здесь угловая мера.",
+      "uncertainties": []
+    },
+    {
+      "number": "25",
+      "ru": "Теперь я расскажу вот о чём. Слушай, лучший из мудрецов. Уточнив джанма-лагну (лагну рождения), следует установить время нишеки (зачатия).",
+      "en": "Now I shall explain what follows. Listen, foremost of sages. Having ascertained the janma-lagna (lagna at birth), one should determine the time of niṣeka (conception).",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "26",
+      "ru": "Я расскажу тебе, Майтрея, а ты хорошо запомни, как по джанма-лагне узнать [время] зачатия любого живого существа.",
+      "en": "I shall tell you, Maitreya, and you must keep it well in mind, how to learn from the janma-lagna the [time of] conception of any living being.",
+      "notes": "Вторая строка синтаксически неровна. В sarvjantu предполагается sarva-jantu, а yat соотнесено с tad первой строки.",
+      "uncertainties": [
+        "Падежные связи niṣekaṃ sarvjantu yat восстановлены по смыслу."
+      ]
+    },
+    {
+      "number": "27",
+      "ru": "Возьми разность между бхавой (домом), где находится Манда, и Манди. Прибавь разность между лагной и Бхагьей. Сколько получится в раши и их долях…",
+      "en": "Take the difference between the bhāva (house) occupied by Manda and Māndi. Add the difference between the lagna and Bhāgya. Whatever the sum comes to in rāśis and their subdivisions…",
+      "notes": "Различены Манда (Шани) и Манди. Бхагья — девятая бхава.",
+      "uncertainties": [
+        "tasya может относиться к самому Манде или к занимаемой им бхаве. Точка отсчёта внутри бхавы и направление вычитания не указаны."
+      ]
+    },
+    {
+      "number": "28",
+      "ru": "…столько месяцев и их долей, знай, отделяет зачатие от рождения, если считать назад от рождения. Если владыка лагны в невидимой половине, прибавь долю [раши], уже пройденную Инду (Луной).",
+      "en": "…know that the interval back from birth to conception is that many months and fractions of a month. If the lord of the lagna is in the invisible half, add the portion [of the rāśi] already traversed by Indu (the Moon).",
+      "notes": "prak принято за prāk, daleṅgeśaḥ разделено как dale 'ṅgeśaḥ. aṅgeśa — владыка первого дома.",
+      "uncertainties": [
+        "Не оговорено, в каких единицах прибавляется пройденная Инду часть."
+      ]
+    },
+    {
+      "number": "29",
+      "ru": "Вычисли лагну на то время и, как прежде, уточни Тану (первый дом). По нему следует судить о благом и дурном, в особенности для того, кто во чреве.",
+      "en": "Calculate the lagna for that time and refine Tanu (the first house) as before. From it one should judge good and ill, especially for the one in the womb.",
+      "notes": "tanu «тело» прочитано как название первой бхавы.",
+      "uncertainties": [
+        "Возможно также, что под tanu имеется в виду сама лагна."
+      ]
+    },
+    {
+      "number": "30",
+      "ru": "Следует поведать о благе и несчастьях родителей, а также о жизни и смерти. Так по нишека-лагне и собственному разумению следует верно судить обо всём этом.",
+      "en": "One should tell of good and ill for the parents, and also of life and death. In this way, from the niṣeka-lagna and by one’s own judgement, one should understand all this correctly.",
+      "notes": "svakalpanāt допускает как «по собственному разумению», так и «по собственному расчёту».",
+      "uncertainties": [
+        "Неясно, к кому именно относятся жизнь и смерть."
+      ]
+    }
+  ]
+}

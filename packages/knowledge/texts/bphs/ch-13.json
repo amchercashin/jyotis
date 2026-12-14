@@ -20,91 +20,143 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "धनभावफलं वच्मि स्रृणु त्वं द्विजसत्तम।\nधनेशो धनभावस्थः केन्द्रकोणगतोऽपि वा",
-      "iast": "dhanabhāvaphalaṃ vacmi srṛṇu tvaṃ dvijasattama|\ndhaneśo dhanabhāvasthaḥ kendrakoṇagato'pi vā"
+      "iast": "dhanabhāvaphalaṃ vacmi srṛṇu tvaṃ dvijasattama|\ndhaneśo dhanabhāvasthaḥ kendrakoṇagato'pi vā",
+      "workingTranslation": {
+        "ru": "Расскажу о плодах Дхана-бхавы. Слушай, лучший из дваждырождённых. Если владыка Дханы в самой Дхана-бхаве, в кендре или коне…",
+        "en": "I shall tell you the results of Dhana-bhāva. Listen, best of the twice-born. If the lord of Dhana is in Dhana-bhāva itself, in a kendra or in a koṇa…"
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "धनवृद्धिकरो ज्ञेयस्त्रिकस्थो धनहानिकृत्।\nधनदश्च धने सौम्यः पापो धनविनाशकृत्",
-      "iast": "dhanavṛddhikaro jñeyastrikastho dhanahānikṛt|\ndhanadaśca dhane saumyaḥ pāpo dhanavināśakṛt"
+      "iast": "dhanavṛddhikaro jñeyastrikastho dhanahānikṛt|\ndhanadaśca dhane saumyaḥ pāpo dhanavināśakṛt",
+      "workingTranslation": {
+        "ru": "…знай, что он умножает богатство. В трике он приносит убыток. Благая [граха] в Дхане даёт богатство, пагубная его уничтожает.",
+        "en": "…know that he increases wealth. In a trika he causes loss. A benefic [graha] in Dhana gives wealth, a malefic destroys it."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "धनाधिपो गुरुर्यस्य धनभावगतो भवेत्।\nभौमेन सहितो वाऽपि धनवान् स नरो भवेत्",
-      "iast": "dhanādhipo gururyasya dhanabhāvagato bhavet|\nbhaumena sahito vā'pi dhanavān sa naro bhavet"
+      "iast": "dhanādhipo gururyasya dhanabhāvagato bhavet|\nbhaumena sahito vā'pi dhanavān sa naro bhavet",
+      "workingTranslation": {
+        "ru": "Если Гуру, владыка Дханы, находится в Дхана-бхаве или соединён с Бхаумой, человек будет богат.",
+        "en": "If Guru as lord of Dhana occupies Dhana-bhāva or is joined to Bhauma, the person will be wealthy."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "धनेशे लाभभावस्थे लाभेशे वा धनं गते।\nतावुभौ केन्द्रकोणस्थौ धनवान् स नरो भवेत्",
-      "iast": "dhaneśe lābhabhāvasthe lābheśe vā dhanaṃ gate|\ntāvubhau kendrakoṇasthau dhanavān sa naro bhavet"
+      "iast": "dhaneśe lābhabhāvasthe lābheśe vā dhanaṃ gate|\ntāvubhau kendrakoṇasthau dhanavān sa naro bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Лабха-бхаве или владыка Лабхи в Дхане, [либо] оба они в кендре или коне, человек будет богат.",
+        "en": "If the lord of Dhana is in Lābha-bhāva or the lord of Lābha in Dhana, [or] both are in a kendra or koṇa, the person will be wealthy."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "धनेशे केन्द्रराशिस्थे लाभेशे तत्त्रिकोणगे।\nगुरुशुक्रयुते दृष्टे धनलाभमुदीरयेत्",
-      "iast": "dhaneśe kendrarāśisthe lābheśe tattrikoṇage|\nguruśukrayute dṛṣṭe dhanalābhamudīrayet"
+      "iast": "dhaneśe kendrarāśisthe lābheśe tattrikoṇage|\nguruśukrayute dṛṣṭe dhanalābhamudīrayet",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в угловом раши, владыка Лабхи в триконе от него и [последний] соединён с Гуру и Шукрой или под их взглядом, предскажи обретение богатства.",
+        "en": "If the lord of Dhana occupies an angular rāśi and the lord of Lābha a trikoṇa from it, with [the latter] joined to or aspected by Guru and Śukra, predict a gain of wealth."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "धनेशो रिपुभावस्थो लाभेशस्तद्गतो यदि।\nधनायौ पापयुक्तौ वा दृष्टौ निर्धन एव सः",
-      "iast": "dhaneśo ripubhāvastho lābheśastadgato yadi|\ndhanāyau pāpayuktau vā dṛṣṭau nirdhana eva saḥ"
+      "iast": "dhaneśo ripubhāvastho lābheśastadgato yadi|\ndhanāyau pāpayuktau vā dṛṣṭau nirdhana eva saḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Рипу-бхаве и владыка Лабхи там же, либо Дхана и Ая заняты пагубными [грахами] или под их взглядом, человек поистине беден.",
+        "en": "If the lord of Dhana occupies Ripu-bhāva and the lord of Lābha is there too, or if Dhana and Āya are occupied or aspected by malefic [grahas], the person is poor indeed."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "धनलाभाधिपावस्तौ पापग्रहसमन्वितौ।\nजन्मप्रभृतिदारिद्रं भिक्षान्नं लभते नरः",
-      "iast": "dhanalābhādhipāvastau pāpagrahasamanvitau|\njanmaprabhṛtidāridraṃ bhikṣānnaṃ labhate naraḥ"
+      "iast": "dhanalābhādhipāvastau pāpagrahasamanvitau|\njanmaprabhṛtidāridraṃ bhikṣānnaṃ labhate naraḥ",
+      "workingTranslation": {
+        "ru": "Если оба владыки, Дханы и Лабхи, зашли и соединены с пагубными грахами, человек с рождения терпит нужду и добывает еду подаянием.",
+        "en": "If the lords of Dhana and Lābha have both set and are joined to malefic grahas, the person lives in poverty from birth and obtains food by begging."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "षष्ठेऽष्टमे व्यये वाऽपि धनलाभाधिपौ यदि।\nलाभे कुजोधने राहू राजदण्डाद् धनक्षयः",
-      "iast": "ṣaṣṭhe'ṣṭame vyaye vā'pi dhanalābhādhipau yadi|\nlābhe kujodhane rāhū rājadaṇḍād dhanakṣayaḥ"
+      "iast": "ṣaṣṭhe'ṣṭame vyaye vā'pi dhanalābhādhipau yadi|\nlābhe kujodhane rāhū rājadaṇḍād dhanakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыки Дханы и Лабхи в шестом, восьмом [доме] или в Вьяе, Куджа в Лабхе, а Раху в Дхане, царская кара приведёт к утрате богатства.",
+        "en": "If the lords of Dhana and Lābha are in the sixth or eighth [house] or in Vyaya, with Kuja in Lābha and Rāhu in Dhana, punishment by the king will bring loss of wealth."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "लाभे जीवे धने शुक्रे धनेशे शुभसंयुते।\nव्यये च शुभसंयुक्ते धर्मकार्ये धनव्ययः",
-      "iast": "lābhe jīve dhane śukre dhaneśe śubhasaṃyute|\nvyaye ca śubhasaṃyukte dharmakārye dhanavyayaḥ"
+      "iast": "lābhe jīve dhane śukre dhaneśe śubhasaṃyute|\nvyaye ca śubhasaṃyukte dharmakārye dhanavyayaḥ",
+      "workingTranslation": {
+        "ru": "Если Джива в Лабхе, Шукра в Дхане, владыка Дханы соединён с благой [грахой] и в Вьяе также находится благая [граха], богатство расходуется на дела дхармы.",
+        "en": "If Jīva is in Lābha, Śukra in Dhana, the lord of Dhana joined to a benefic [graha] and Vyaya likewise occupied by a benefic, wealth is spent on works of dharma."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "स्वभोच्चस्थे धनाधीशे जातको जनपोषकः।\nपरोपकारी ख्यातश्च विज्ञेयो द्विजसत्तम",
-      "iast": "svabhoccasthe dhanādhīśe jātako janapoṣakaḥ|\nparopakārī khyātaśca vijñeyo dvijasattama"
+      "iast": "svabhoccasthe dhanādhīśe jātako janapoṣakaḥ|\nparopakārī khyātaśca vijñeyo dvijasattama",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в собственном знаке или в учче, знай, лучший из дваждырождённых, что рождённый кормит людей, помогает другим и пользуется славой.",
+        "en": "If the lord of Dhana is in his own sign or in ucca, know, best of the twice-born, that the person born nourishes people, benefits others and is renowned."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "स्थिते पारावतांशादौ धनेशे शुभसंयुते।\nतद्गृहे सर्वसम्पत्तिर्विनाऽयासेन जायते",
-      "iast": "sthite pārāvatāṃśādau dhaneśe śubhasaṃyute|\ntadgṛhe sarvasampattirvinā'yāsena jāyate"
+      "iast": "sthite pārāvatāṃśādau dhaneśe śubhasaṃyute|\ntadgṛhe sarvasampattirvinā'yāsena jāyate",
+      "workingTranslation": {
+        "ru": "Когда владыка Дханы пребывает в Параватамше или одной из следующих [амш] и соединён с благой [грахой], всякий достаток приходит в дом такого человека без труда.",
+        "en": "When the lord of Dhana is in Pārāvatāṃśa or one of the following [aṃśas] and is joined to a benefic [graha], every kind of wealth comes to the person’s home without effort."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "नेत्रेशे बलसंयुक्ते शोभनाक्षो भवेन्नरः।\nषष्ठाष्टमव्ययस्थे च नेत्रवैकल्यवान् भवेत्",
-      "iast": "netreśe balasaṃyukte śobhanākṣo bhavennaraḥ|\nṣaṣṭhāṣṭamavyayasthe ca netravaikalyavān bhavet"
+      "iast": "netreśe balasaṃyukte śobhanākṣo bhavennaraḥ|\nṣaṣṭhāṣṭamavyayasthe ca netravaikalyavān bhavet",
+      "workingTranslation": {
+        "ru": "Если силён владыка Нетры (глаз), у человека красивые глаза. Если он в шестом, восьмом [доме] или в Вьяе, у человека изъян зрения.",
+        "en": "If the lord of Netra (the eyes) is strong, the person has beautiful eyes. If he is in the sixth or eighth [house] or in Vyaya, the person has impaired sight."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "धनेशे पापसंयुक्ते धने पापसमन्विते।\nपिशुनोऽसत्यवादी च वातव्याधिसमन्वितः",
-      "iast": "dhaneśe pāpasaṃyukte dhane pāpasamanvite|\npiśuno'satyavādī ca vātavyādhisamanvitaḥ"
+      "iast": "dhaneśe pāpasaṃyukte dhane pāpasamanvite|\npiśuno'satyavādī ca vātavyādhisamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Когда владыка Дханы соединён с пагубной [грахой] и в самой Дхане стоит пагубная [граха], человек злословит, говорит неправду и страдает от недуга, связанного с ватой.",
+        "en": "When the lord of Dhana is joined to a malefic [graha] and a malefic occupies Dhana itself, the person slanders others, speaks falsely and suffers from a disorder of vāta."
+      }
     }
   ]
 }

@@ -20,98 +20,154 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "उक्तं तृतीयभावस्य फलं संक्षेपतो मया।\nसुखभावफलं चाऽथ कथयामि द्विजोत्तम",
-      "iast": "uktaṃ tṛtīyabhāvasya phalaṃ saṃkṣepato mayā|\nsukhabhāvaphalaṃ cā'tha kathayāmi dvijottama"
+      "iast": "uktaṃ tṛtīyabhāvasya phalaṃ saṃkṣepato mayā|\nsukhabhāvaphalaṃ cā'tha kathayāmi dvijottama",
+      "workingTranslation": {
+        "ru": "Я вкратце изложил плоды третьей бхавы. Теперь, лучший из дваждырождённых, расскажу о плодах Сукха-бхавы.",
+        "en": "I have briefly set out the results of the third bhāva. Now, best of the twice-born, I shall tell you the results of Sukha-bhāva."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "सुखेशे सुखभावस्थे लग्नेशे तद्गतेऽपि वा।\nशुभदृष्टे च जातस्य पूर्णं गृहसुखं वदेत्",
-      "iast": "sukheśe sukhabhāvasthe lagneśe tadgate'pi vā|\nśubhadṛṣṭe ca jātasya pūrṇaṃ gṛhasukhaṃ vadet"
+      "iast": "sukheśe sukhabhāvasthe lagneśe tadgate'pi vā|\nśubhadṛṣṭe ca jātasya pūrṇaṃ gṛhasukhaṃ vadet",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Сукха-бхаве или там находится владыка лагны и на него падает благой взгляд, предскажи рождённому полное счастье в доме.",
+        "en": "If the lord of Sukha occupies Sukha-bhāva or the lord of the lagna is there, with a benefic aspect upon him, predict complete domestic happiness for the person born."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "स्वगेहे स्वांशके स्वोच्चे सुखस्थानाधिपो यदि।\nभूमियानगृहादीनां सुखं वाद्यभवं तथा",
-      "iast": "svagehe svāṃśake svocce sukhasthānādhipo yadi|\nbhūmiyānagṛhādīnāṃ sukhaṃ vādyabhavaṃ tathā"
+      "iast": "svagehe svāṃśake svocce sukhasthānādhipo yadi|\nbhūmiyānagṛhādīnāṃ sukhaṃ vādyabhavaṃ tathā",
+      "workingTranslation": {
+        "ru": "Если владыка дома Сукхи в собственном доме, в своей амшаке или в своей учче, [человеку доставят] радость земля, повозки, жилище и прочее, а также звучание музыкальных инструментов.",
+        "en": "If the lord of the house of Sukha is in his own house, his own aṃśaka or his own ucca, [the person will enjoy] land, carriages, a dwelling and the like, as well as the sound of musical instruments."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "कर्माधिपेन संयुक्ते केन्द्रे कोणे गृहाधिपे।\nविचित्रसौधप्राकारैर्मण्डितं तद्गृहं वदेत्",
-      "iast": "karmādhipena saṃyukte kendre koṇe gṛhādhipe|\nvicitrasaudhaprākārairmaṇḍitaṃ tadgṛhaṃ vadet"
+      "iast": "karmādhipena saṃyukte kendre koṇe gṛhādhipe|\nvicitrasaudhaprākārairmaṇḍitaṃ tadgṛhaṃ vadet",
+      "workingTranslation": {
+        "ru": "Если владыка Грихи в кендре или коне соединён с владыкой Кармы, скажи, что жилище человека украсят затейливые палаты и стены ограды.",
+        "en": "If the lord of Gṛha is in a kendra or koṇa joined to the lord of Karma, say that the person’s home will be adorned with elaborate halls and enclosing walls."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "बन्धुस्थानेश्वरे सौम्ये शुभग्रहयुतेक्षिते।\nशशिजे लग्नसंयुक्ते बन्धुपूज्यो भवेन्नरः",
-      "iast": "bandhusthāneśvare saumye śubhagrahayutekṣite|\nśaśije lagnasaṃyukte bandhupūjyo bhavennaraḥ"
+      "iast": "bandhusthāneśvare saumye śubhagrahayutekṣite|\nśaśije lagnasaṃyukte bandhupūjyo bhavennaraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка дома Бандху благой, соединён с благой грахой и под её взглядом, а Шашиджа в лагне, человек будет в почёте у родных.",
+        "en": "If the lord of the house of Bandhu is a benefic, joined to and aspected by a benefic graha, and Śaśija is in the lagna, the person will be honoured by relatives."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "मातुःस्थाने शुभयुते तदीशे स्वोच्चराशिगे।\nकारके बलसंयुक्ते मातुर्दीर्घायुरादिशेत्",
-      "iast": "mātuḥsthāne śubhayute tadīśe svoccarāśige|\nkārake balasaṃyukte māturdīrghāyurādiśet"
+      "iast": "mātuḥsthāne śubhayute tadīśe svoccarāśige|\nkārake balasaṃyukte māturdīrghāyurādiśet",
+      "workingTranslation": {
+        "ru": "Если в доме матери благая [граха], его владыка в раши своей уччи, а карака силён, предскажи матери долгую жизнь.",
+        "en": "If a benefic [graha] occupies the mother’s house, its lord is in the rāśi of his ucca and the kāraka is strong, predict a long life for the mother."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "सुखेशे केन्द्रभावस्थे तथ केन्द्रस्थितो भृगुः।\nशशिजे स्वोच्चराशिस्थे मातुः पूर्णं सुखं वदेत्",
-      "iast": "sukheśe kendrabhāvasthe tatha kendrasthito bhṛguḥ|\nśaśije svoccarāśisthe mātuḥ pūrṇaṃ sukhaṃ vadet"
+      "iast": "sukheśe kendrabhāvasthe tatha kendrasthito bhṛguḥ|\nśaśije svoccarāśisthe mātuḥ pūrṇaṃ sukhaṃ vadet",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в одной из кендр, Бхригу тоже в кендре, а Шашиджа в раши своей уччи, предскажи матери полное счастье.",
+        "en": "If the lord of Sukha occupies a kendra, Bhṛgu is likewise in a kendra and Śaśija is in the rāśi of his ucca, predict complete happiness for the mother."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "सुखे रवियुते मन्दे चन्द्रे भाग्यगते सति।\nलाभस्थानगतो भौमो गोमहिष्यादिलाभकृत्",
-      "iast": "sukhe raviyute mande candre bhāgyagate sati|\nlābhasthānagato bhaumo gomahiṣyādilābhakṛt"
+      "iast": "sukhe raviyute mande candre bhāgyagate sati|\nlābhasthānagato bhaumo gomahiṣyādilābhakṛt",
+      "workingTranslation": {
+        "ru": "Когда Манда в Сукхе соединён с Рави, а Чандра в Бхагье, Бхаума в доме Лабхи приносит коров, буйволиц и другой скот.",
+        "en": "When Manda is joined to Ravi in Sukha and Candra occupies Bhāgya, Bhauma in the house of Lābha brings cows, she-buffaloes and other livestock."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "चरगेहसमायुक्तो सुखे तद्राशिनायके।\nषष्ठे व्यये स्थिते भौमे नरः प्राप्नोति मूकताम्",
-      "iast": "caragehasamāyukto sukhe tadrāśināyake|\nṣaṣṭhe vyaye sthite bhaume naraḥ prāpnoti mūkatām"
+      "iast": "caragehasamāyukto sukhe tadrāśināyake|\nṣaṣṭhe vyaye sthite bhaume naraḥ prāpnoti mūkatām",
+      "workingTranslation": {
+        "ru": "Если Сукха приходится на подвижный знак и в ней стоит владыка этого раши, а Бхаума в шестом [доме] или в Вьяе, человек теряет дар речи.",
+        "en": "If Sukha falls in a movable sign and its rāśi lord is there, while Bhauma occupies the sixth [house] or Vyaya, the person loses the power of speech."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "लग्नस्थानाधिपे सौम्ये सुखेशे नीचराशिगे।\nकारके व्ययभावस्थे सुखेशे लाभसङ्गते",
-      "iast": "lagnasthānādhipe saumye sukheśe nīcarāśige|\nkārake vyayabhāvasthe sukheśe lābhasaṅgate"
+      "iast": "lagnasthānādhipe saumye sukheśe nīcarāśige|\nkārake vyayabhāvasthe sukheśe lābhasaṅgate",
+      "workingTranslation": {
+        "ru": "Если владыка лагны благой, владыка Сукхи в раши ничи, карака в Вьяя-бхаве, а владыка Сукхи связан с Лабхой…",
+        "en": "If the lord of the lagna is a benefic, the lord of Sukha occupies the rāśi of his nīca, the kāraka is in Vyaya-bhāva and the lord of Sukha is connected with Lābha…"
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "द्वदशे वत्सरे प्राप्ते वाहनस्य सुखं वदेत्।\nवाहने सूर्यसंयुक्ते स्वोच्चे तद्भावनायके",
-      "iast": "dvadaśe vatsare prāpte vāhanasya sukhaṃ vadet|\nvāhane sūryasaṃyukte svocce tadbhāvanāyake"
+      "iast": "dvadaśe vatsare prāpte vāhanasya sukhaṃ vadet|\nvāhane sūryasaṃyukte svocce tadbhāvanāyake",
+      "workingTranslation": {
+        "ru": "…когда наступит двенадцатый год, предскажи радость от средства передвижения. Если в Вахане Сурья, а владыка этой бхавы в своей учче…",
+        "en": "…predict the pleasure of a conveyance when the twelfth year begins. If Sūrya occupies Vāhana and the lord of this bhāva is in his own ucca…"
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "शुक्रेण सण्युते वर्षे द्वात्रिंशे वाहनं भवेत्।\nकर्मेशेन युते बन्धुनाथे तुङ्गांशसंयुते",
-      "iast": "śukreṇa saṇyute varṣe dvātriṃśe vāhanaṃ bhavet|\nkarmeśena yute bandhunāthe tuṅgāṃśasaṃyute"
+      "iast": "śukreṇa saṇyute varṣe dvātriṃśe vāhanaṃ bhavet|\nkarmeśena yute bandhunāthe tuṅgāṃśasaṃyute",
+      "workingTranslation": {
+        "ru": "…и соединён с Шукрой, на тридцать втором году появится средство передвижения. Если владыка Бандху соединён с владыкой Кармы и занимает амшу возвышения…",
+        "en": "…and joined to Śukra, a conveyance will come in the thirty-second year. If the lord of Bandhu is joined to the lord of Karma and occupies an aṃśa of exaltation…"
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "द्विचत्वारिंशके वर्षे नरो वाहनभाग् भवेत्।\nलाभेशे सुखराशिस्थे सुखेशे लाभसंयुते",
-      "iast": "dvicatvāriṃśake varṣe naro vāhanabhāg bhavet|\nlābheśe sukharāśisthe sukheśe lābhasaṃyute"
+      "iast": "dvicatvāriṃśake varṣe naro vāhanabhāg bhavet|\nlābheśe sukharāśisthe sukheśe lābhasaṃyute",
+      "workingTranslation": {
+        "ru": "…на сорок втором году человек обретёт средство передвижения. Если владыка Лабхи стоит в раши Сукхи, а владыка Сукхи связан с Лабхой…",
+        "en": "…the person will acquire a conveyance in the forty-second year. If the lord of Lābha occupies the rāśi of Sukha and the lord of Sukha is connected with Lābha…"
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "द्वादशे वस्तरे प्राप्ते जातो वाहनभाग् भवेत्।\nशुभं शुभत्वे भावस्य पापत्वे फलमन्यथा",
-      "iast": "dvādaśe vastare prāpte jāto vāhanabhāg bhavet|\nśubhaṃ śubhatve bhāvasya pāpatve phalamanyathā"
+      "iast": "dvādaśe vastare prāpte jāto vāhanabhāg bhavet|\nśubhaṃ śubhatve bhāvasya pāpatve phalamanyathā",
+      "workingTranslation": {
+        "ru": "…с наступлением двенадцатого года рождённый обретёт средство передвижения. Когда бхава благоприятна, плод благой, когда пагубна — иной.",
+        "en": "…the person born will acquire a conveyance at the start of the twelfth year. When the bhāva is favourable the result is good, and when it is malefic the result is otherwise."
+      }
     }
   ]
 }

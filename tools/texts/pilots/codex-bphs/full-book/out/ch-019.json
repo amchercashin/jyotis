@@ -1,0 +1,117 @@
+{
+  "range": "1-15",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Теперь, лучший из дваждырождённых, расскажу о плодах Аюр-бхавы (дома жизни). Владыка дома жизни в кендре даёт долгую жизнь.",
+      "en": "Now, best of the twice-born, I shall tell you the results of Āyur-bhāva (the house of life). The lord of the house of life in a kendra grants long life.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "2",
+      "ru": "Если владыка дома жизни находится там же вместе с пагубными [грахами], он делает жизнь рождённого короткой. Так же [действует] и владыка лагны, находясь здесь.",
+      "en": "When the lord of the house of life is in that very place with malefic [grahas], he makes the life of the person born short. So too [does] the lord of the lagna when placed here.",
+      "notes": "",
+      "uncertainties": [
+        "tatraiva и atra могут указывать на кендру из ст. 1 или на сам дом жизни. Последняя фраза может быть добавочным условием."
+      ]
+    },
+    {
+      "number": "3",
+      "ru": "Так же пусть знатоки, опираясь на рассуждение, судят по Шани. Подобным образом о сроке жизни следует судить и по владыке Кармы.",
+      "en": "Let the discerning reason in the same way from Śani. Likewise judge the lifespan from the lord of Karma.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "4",
+      "ru": "Владыка шестого [дома] в шестом или в Вьяе, владыка Вьяи в Рипу, в Вьяе, в лагне или в восьмом [доме] даёт долгую жизнь.",
+      "en": "The lord of the sixth [house] in the sixth or in Vyaya, or the lord of Vyaya in Ripu, Vyaya, the lagna or the eighth [house], grants long life.",
+      "notes": "",
+      "uncertainties": [
+        "Последние два места могут относиться к обоим владыкам. В тексте сказуемое в единственном числе."
+      ]
+    },
+    {
+      "number": "5",
+      "ru": "Владыка лагны, а также владыка восьмого [дома] непременно дарует долголетие, если занимает своё место, собственную амшаку, [место] дружественного владыки или дом друга.",
+      "en": "The lord of the lagna, and likewise the lord of the eighth [house], surely grants long life when in his own place, his own aṃśaka, the [place] of a friendly lord or a friend’s house.",
+      "notes": "Сохранены два выражения mitreśe и mitramandire.",
+      "uncertainties": [
+        "Первое из них допускает смысл «при дружественном владыке». Возможно, речь об амшаке друга."
+      ]
+    },
+    {
+      "number": "6",
+      "ru": "Владыки лагны, восьмого [дома] и Кармы, а также Манда, находясь в кендрах, триконах или в Лабхе, тоже сулят долгую жизнь.",
+      "en": "The lords of the lagna, the eighth [house] and Karma, together with Manda, likewise promise long life when placed in kendras, trikoṇas or Lābha.",
+      "notes": "В начале сложного слова lagnāṣṭamapa элемент pa «владыка» отнесён и к лагне, и к восьмому дому.",
+      "uncertainties": []
+    },
+    {
+      "number": "7",
+      "ru": "Так, о знаток, названы разнообразные йоги срока жизни. Предсказывай срок жизни по той из них, которая сильнее.",
+      "en": "Thus, learned one, the many kinds of yogas governing lifespan have been set out. Predict the lifespan according to whichever of them is strongest.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "8",
+      "ru": "Когда владыка восьмого [дома] в кендре, а владыка лагны лишён силы, человек проживёт двадцать лет, самое большее — тридцать два.",
+      "en": "When the lord of the eighth [house] is in a kendra and the lord of the lagna lacks strength, the person will live twenty years, at most thirty-two.",
+      "notes": "balavarjate прочитано как balavarjite. Сохранены оба числа, paramāyuṣam понято как предельный срок.",
+      "uncertainties": []
+    },
+    {
+      "number": "9",
+      "ru": "Если владыка Рандхры в раши ничи, Рандхра занята пагубными грахами, а владыка лагны слаб, жизнь человека непременно будет короткой.",
+      "en": "If the lord of Randhra occupies the rāśi of his nīca, Randhra is occupied by malefic grahas and the lord of the lagna is weak, the person’s life will certainly be short.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "10",
+      "ru": "Если владыка Рандхры соединён с пагубной [грахой], сама Рандхра занята пагубными грахами, а Вьяя захвачена суровыми грахами, смерть наступает сразу после рождения.",
+      "en": "If the lord of Randhra is joined to a malefic [graha], Randhra itself is occupied by malefic grahas and Vyaya is overrun by fierce grahas, death comes as soon as the child is born.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "11",
+      "ru": "Если пагубные [грахи] в кендрах и триконах, благие — в шестом и восьмом [домах], а владыка Рандхры в ниче стоит в лагне, новорождённый тотчас умирает.",
+      "en": "If malefic [grahas] occupy the kendras and trikoṇas, benefics the sixth and eighth [houses], and the lord of Randhra in his nīca occupies the lagna, the newborn dies at once.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "12",
+      "ru": "Если пятый [дом] занят пагубной [грахой], владыка Рандхры соединён с пагубной [грахой] и в Рандхре стоят пагубные грахи, жизнь будет короткой.",
+      "en": "If a malefic [graha] occupies the fifth [house], the lord of Randhra is joined to a malefic and malefic grahas occupy Randhra, life will be short.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "13",
+      "ru": "Если владыка Рандхры в самом раши Рандхры, а Чандра соединён с пагубной [грахой] и лишён благого взгляда, смерть наступит к концу месяца.",
+      "en": "If the lord of Randhra occupies the rāśi of Randhra itself and Candra is joined to a malefic [graha] without a benefic aspect, death comes at the end of the month.",
+      "notes": "Отсутствие благого взгляда отнесено к Чандре по ближайшему согласованию.",
+      "uncertainties": []
+    },
+    {
+      "number": "14",
+      "ru": "Если владыка лагны в раши своей уччи, Чандра в Лабхе, а Джива в доме Рандхры, жизнь, без сомнения, будет долгой.",
+      "en": "If the lord of the lagna occupies the rāśi of his ucca, Candra is in Lābha and Jīva is in the house of Randhra, life will be long beyond doubt.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "15",
+      "ru": "Очень сильный владыка лагны под взглядом благих грах, стоящих в кендрах, даёт долгую жизнь вместе с богатством и всеми добродетелями.",
+      "en": "A very strong lord of the lagna, aspected by benefic grahas in kendras, grants long life along with wealth and every virtue.",
+      "notes": "",
+      "uncertainties": []
+    }
+  ]
+}

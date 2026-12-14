@@ -1,0 +1,365 @@
+{
+  "range": "1-45",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Прежде всего, о брахман, по лагне рождения рассмотри, грозит ли беда или нет. Затем поведай, какие плоды сулят рождённому бхавы, начиная с Тану.",
+      "en": "First, Brahmin, examine the birth lagna for danger or its absence. Then tell what results the bhāvas beginning with Tanu hold for the person born.",
+      "notes": "janmāṅga понято как лагна рождения. В паре riṣṭa и ariṣṭa второе слово прочитано с отрицанием.",
+      "uncertainties": [
+        "Отдельно ariṣṭa, в том числе в следующей строфе, само означает беду или угрозу."
+      ]
+    },
+    {
+      "number": "2",
+      "ru": "Пока со дня рождения не минует двадцать четыре года, сохраняется угроза джанмаришты (беды, связанной с рождением). До тех пор не следует исчислять срок жизни.",
+      "en": "Until twenty-four years have passed since birth, the danger of janmāriṣṭa (misfortune attending birth) remains. Until then one should not calculate the lifespan.",
+      "notes": "Тёмное āyurdāyuṃ понято как указание на определение срока жизни, возможно āyurdāya.",
+      "uncertainties": [
+        "Окончание āyurdāyuṃ ненадёжно."
+      ]
+    },
+    {
+      "number": "3",
+      "ru": "Чандра в шестом, восьмом [доме] или в Ришпхе под взглядом суровых кхет несёт рождённому немедленную смерть, а под взглядом благих — через восемь лет.",
+      "en": "Candra in the sixth or eighth [house] or in Riṣpha, aspected by fierce kheṭas, brings immediate death to the newborn. Aspected by benefics, he brings death in eight years.",
+      "notes": "Приняты krūraiḥ, aṣṭavarṣaiḥ и śubhekṣitaḥ вместо krūrauḥ, aṣṭarṣaiḥ и śubhakṣitaḥ.",
+      "uncertainties": [
+        "Обозначение лет повреждено. Неясно, заменяет ли благой взгляд суровый или добавляется к нему."
+      ]
+    },
+    {
+      "number": "4",
+      "ru": "Если благие [грахи] ретроградны и на них смотрят суровые, а в лагне нет благой [грахи], то и они, подобно Шашину, несут новорождённому смерть в течение месяца.",
+      "en": "If benefic [grahas] are retrograde and aspected by fierce ones, and the lagna is without a benefic, they too, like Śaśin, bring death to the newborn within a month.",
+      "notes": "saumya во множественном числе и при противопоставлении krūra понято как «благой».",
+      "uncertainties": []
+    },
+    {
+      "number": "5",
+      "ru": "Если при рождении в Дхи (пятом доме) стоят Сурья, Арки, Инду и Куджа, то мать и брат рождённого вскоре умрут.",
+      "en": "If Sūrya, Ārki, Indu and Kuja occupy Dhī (the fifth house) at birth, the mother and brother of the person born will soon die.",
+      "notes": "В конце сложного слова kujābhadhāḥ предполагается kujābhidhāḥ «именуемые … и Куджей».",
+      "uncertainties": []
+    },
+    {
+      "number": "6",
+      "ru": "Бхаума в лагне под взглядом пагубной [грахи], в соединении [с ней] и без взгляда благой несёт смерть. Так же и в восьмом [доме], если он соединён с Саурой или Аркой.",
+      "en": "Bhauma in the lagna, aspected by a malefic [graha], joined [to it] and without a benefic’s aspect, brings death. So too in the eighth [house] when joined to Saura or Arka.",
+      "notes": "Бхаума — Куджа, Саура — Шани.",
+      "uncertainties": [
+        "При yutaḥ в первой строке не назван второй участник соединения."
+      ]
+    },
+    {
+      "number": "7",
+      "ru": "Если при затмении Чандры или Сурьи Раху соединён с Чандрой или Сурьей, а на лагну смотрят Саури и Бхаума, [ребёнок] проживёт одну пакшу (половину лунного месяца).",
+      "en": "If at an eclipse of Candra or Sūrya, Rāhu is joined to Candra or Sūrya and Sauri and Bhauma aspect the lagna, [the child] lives for one pakṣa (half a lunar month).",
+      "notes": "graha в первом сложном слове означает затмение. Саури — эпитет Шани.",
+      "uncertainties": [
+        "Обе пары имён прочитаны распределительно, возможна и совместная связь."
+      ]
+    },
+    {
+      "number": "8",
+      "ru": "Когда Саури в доме Кармы, Каланидхи в доме Шатру (врага), а Кшитиджа на седьмом месте, [ребёнок] погибает вместе с матерью.",
+      "en": "When Sauri is in the house of Karma, Kalānidhi in the house of Śatru (the enemy) and Kṣitija in the seventh place, [the child] dies together with the mother.",
+      "notes": "Каланидхи — Чандра, Кшитиджа — Куджа. Шатру — шестой дом.",
+      "uncertainties": []
+    },
+    {
+      "number": "9",
+      "ru": "Если в лагне Бхаскарапутра, в Нидхане (доме смерти) Чандрамас, а на третьем месте Джива, [ребёнок] идёт в обитель Ямы.",
+      "en": "If Bhāskaraputra is in the lagna, Candramas in Nidhana (the house of death) and Jīva in the third, [the child] goes to the abode of Yama.",
+      "notes": "Нидхана — восьмой дом. Сохранена форма имени Candramas.",
+      "uncertainties": []
+    },
+    {
+      "number": "10",
+      "ru": "Если в хоре Сурья на девятом месте, Шанайшчара на седьмом, а Гуру и Шукра на одиннадцатом, [ребёнок] проживёт один месяц.",
+      "en": "If in the horā Sūrya is in the ninth, Śanaiścara in the seventh, and Guru and Śukra in the eleventh, [the child] lives for one month.",
+      "notes": "sukro прочитано как śukro. Шанайшчара — Шани.",
+      "uncertainties": [
+        "Отношение horāyām к navame неясно. Возможно, хора здесь служит началом отсчёта."
+      ]
+    },
+    {
+      "number": "11",
+      "ru": "В Вьяе все грахи неблагоприятны. Особенно губительны Сурья, Шукра, Инду и Раху. Они могут также одним взглядом вызвать разрушение.",
+      "en": "All grahas are unfavourable in Vyaya. Sūrya, Śukra, Indu and Rāhu are especially destructive. They may also cause a disruption by their aspect.",
+      "notes": "В sūryeśukrendurāhavaḥ предполагается sūryaśukrendurāhavaḥ.",
+      "uncertainties": [
+        "Не названо, что нарушается. bhaṅga может означать и отмену неблагоприятного действия."
+      ]
+    },
+    {
+      "number": "12",
+      "ru": "Если Шашин вместе с пагубной [грахой] находится в Дхарме, Дьюне или лагне и благие [грахи] смотрят на него и соединены с ним, он несёт младенцу смерть.",
+      "en": "If Śaśin is with a malefic [graha] in Dharma, Dyūna or the lagna, and benefic [grahas] aspect him and are joined to him, he brings death to the infant.",
+      "notes": "Дьюна — седьмой дом. В śubhair avekṣitayutaḥ прочитано положительное avekṣita «наблюдаемый».",
+      "uncertainties": [
+        "Возможно иное членение śubhair a-vekṣita… с отрицанием. В тексте нет однозначного указания на отсутствие благого влияния."
+      ]
+    },
+    {
+      "number": "13",
+      "ru": "[Рождение] в сумерки, в хору Чандры, в ганданте ведёт к смерти. В каждом из этих случаев Чандра и пагубные [грахи] в кендрах приносят гибель.",
+      "en": "[Birth] at twilight, in Candra’s horā, at a gaṇḍānta, leads to death. In each case Candra and malefic [grahas] in kendras bring destruction.",
+      "notes": "gaṇḍānta оставлено как название пограничного положения. pratyekam отнесено к названным обстоятельствам.",
+      "uncertainties": [
+        "Неясно, должны ли все три условия совпасть. Возможно также «по одному в каждой кендре»."
+      ]
+    },
+    {
+      "number": "14",
+      "ru": "Вечерние сумерки длятся три надики с того мига, как зайдёт половина диска Рави. Так же и утренние сумерки — три надики до того, как взойдёт половина диска.",
+      "en": "Evening twilight lasts three nāḍikās from the moment half of Ravi’s disc has set. Likewise, morning twilight lasts for the three nāḍikās before half the disc has risen.",
+      "notes": "nāḍikā — мера времени. Сохранены разные точки отсчёта до и после положения половины диска на горизонте.",
+      "uncertainties": []
+    },
+    {
+      "number": "15",
+      "ru": "Если в восточной половине круга находятся суровые [грахи], в западной — благие, а в лагне — знак Киты, [рождённый] умирает. Здесь нечего больше раздумывать.",
+      "en": "If fierce [grahas] occupy the eastern half of the circle, benefics the western half, and the sign Kīṭa is in the lagna, [the person born] dies. No further deliberation is needed here.",
+      "notes": "Kīṭa «насекомое» здесь обозначает Скорпиона. pūrva и apara поняты как восток и запад соответственно.",
+      "uncertainties": [
+        "Возможен смысл «первая и вторая половины круга»."
+      ]
+    },
+    {
+      "number": "16",
+      "ru": "Если суровые [грахи] в Вьяе и Шатру, а также в Мритью и Дравье, а лагна между пагубными [грахами], следует с уверенностью предсказать смерть.",
+      "en": "If fierce [grahas] occupy Vyaya and Śatru, and also Mṛtyu and Dravya, with the lagna between malefics, one should predict death with certainty.",
+      "notes": "Дравья «имущество» — второй дом. api прочитано как присоединение второй пары.",
+      "uncertainties": [
+        "Неясно, даны ли две пары как отдельные условия."
+      ]
+    },
+    {
+      "number": "17",
+      "ru": "Когда две пагубные [грахи] стоят в лагне и в седьмом [доме], а Чандра также соединён с суровой [грахой] и на него не смотрят благие, смерть наступает скоро.",
+      "en": "When two malefic [grahas] occupy the lagna and the seventh [house], and Candra too is joined to a fierce [graha] and is not aspected by benefics, death comes quickly.",
+      "notes": "śīghrān понято как śīghrāt перед m.",
+      "uncertainties": []
+    },
+    {
+      "number": "18",
+      "ru": "Если при рождении убывающий Шашин стоит в лагне, а пагубные [грахи] — в кендрах и восьмом [доме], рождённый умирает, о первый из брахманов. В этом нет сомнения.",
+      "en": "One born with the waning Śaśin in the lagna and malefic [grahas] in the kendras and the eighth [house] meets death, chief of Brahmins. Of this there is no doubt.",
+      "notes": "kṣīṇa буквально «истощённый». В отношении Луны принято «убывающий».",
+      "uncertainties": []
+    },
+    {
+      "number": "19",
+      "ru": "Если Чандра между двумя пагубными [грахами] в лагне, восьмом, последнем или седьмом [доме], ребёнок, родившийся в это время, вскоре умирает.",
+      "en": "If Candra is between two malefic [grahas] in the lagna, the eighth, the last or the seventh [house], the child born then dies before long.",
+      "notes": "Сохранён порядок мест. Последний дом — двенадцатый.",
+      "uncertainties": []
+    },
+    {
+      "number": "20",
+      "ru": "Если Чандра находится в лагне между двумя пагубными [грахами], а ещё одна пагубная [граха] — в седьмом или восьмом [доме], младенец умирает вместе с матерью.",
+      "en": "If Candra occupies the lagna between two malefic [grahas], with another malefic in the seventh or eighth [house], the infant dies with the mother.",
+      "notes": "Единственное pāpena при saptāṣṭamena передано через альтернативу двух положений.",
+      "uncertainties": [
+        "Не исключено, что подразумеваются оба дома."
+      ]
+    },
+    {
+      "number": "21",
+      "ru": "Кто родился, когда Шанайшчара, Арка и Бхаума стояли соответственно в Ришпхе, Дхарме и восьмом [доме] и на них не смотрели благие [грахи], тот умирает.",
+      "en": "One born when Śanaiścara, Arka and Bhauma are respectively in Riṣpha, Dharma and the eighth [house], without an aspect from benefic [grahas], meets death.",
+      "notes": "śabhair прочитано как śubhair перед avīkṣyamāṇeṣu. Два ряда соотнесены по порядку.",
+      "uncertainties": []
+    },
+    {
+      "number": "22",
+      "ru": "Если у кого в дрешкане и в Ямитре стоит грозная граха, то убывающий Чандра в лагне тотчас отнимает у него жизнь.",
+      "en": "If a dreadful graha occupies the dreṣkāṇa and Yāmitra, the waning Candra in the lagna takes that person’s life at once.",
+      "notes": "Ямитра — седьмой дом, vilagna здесь лагна. В jīvatam предполагается jīvitam.",
+      "uncertainties": [
+        "Неясно, о какой дрешкане говорится и как соотносятся два места при одной грахе. Возможен смысл «в противоположной дрешкане»."
+      ]
+    },
+    {
+      "number": "23",
+      "ru": "Когда все грахи находятся в домах апоклима и лишены силы, срок жизни [рождённого], как сказано, — шесть месяцев или два месяца.",
+      "en": "When all the grahas occupy the āpoklima houses and lack strength, the lifespan [of the person born] is said to be six months or two months.",
+      "notes": "Оба va прочитаны как vā. Указаны две альтернативы, порядок сохранён.",
+      "uncertainties": []
+    },
+    {
+      "number": "24",
+      "ru": "Если при родах на Чандрамаса смотрят три пагубные грахи, [рождённый] потеряет мать. Если на Чандрамаса смотрят благие, предскажи благо.",
+      "en": "If three malefic grahas aspect Candramas at delivery, [the child] will lose its mother. If benefics aspect him, predict good fortune.",
+      "notes": "В śubhardṛṣṭe принято śubhair dṛṣṭe.",
+      "uncertainties": []
+    },
+    {
+      "number": "25",
+      "ru": "Когда Раху, Будха, Шукра, Саури и Сурья стоят в Дхане, мать [ребёнка] умрёт, а сам он родится, когда отец уже умер.",
+      "en": "When Rāhu, Budha, Śukra, Sauri and Sūrya occupy Dhana, the [child’s] mother will die, and the child is born after the father’s death.",
+      "notes": "При ряде имён sthitaḥ стоит в единственном числе. mṛte pitari понято как абсолютный местный падеж.",
+      "uncertainties": []
+    },
+    {
+      "number": "26",
+      "ru": "Если Чандра стоит в седьмом [доме] или в Рандхре от пагубной [грахи], соединён с пагубной [грахой] и на него смотрят сильные пагубные [грахи], рождённый становится причиной гибели матери.",
+      "en": "If Candra is in the seventh [house] or in Randhra from a malefic [graha], joined to a malefic and aspected by strong malefics, the person born brings about the mother’s death.",
+      "notes": "mātṛhā буквально «убийца матери». pāpāt принято за исходную точку счёта для обоих мест.",
+      "uncertainties": []
+    },
+    {
+      "number": "27",
+      "ru": "Когда Рави стоит в седьмом [доме], в учче или в ниче, младенец лишён [материнского] молока и живёт на козьем.",
+      "en": "When Ravi occupies the seventh [house] in ucca or in nīca, the infant is deprived of [the mother’s] milk and lives on goat’s milk.",
+      "notes": "yadāraviḥ разделено на yadā raviḥ. pānahīna «лишённый питья» уточнено по упоминанию молока во второй строке.",
+      "uncertainties": []
+    },
+    {
+      "number": "28",
+      "ru": "Если в четвёртом от Чандры стоит пагубная [граха] в кшетре врага, она погубит мать, если только в кендре нет благой [грахи].",
+      "en": "If a malefic [graha] occupies an enemy’s kṣetra in the fourth from Candra, it will cause the mother’s death unless a benefic occupies a kendra.",
+      "notes": "В неровном yadi … na cet принято единое условие «если нет».",
+      "uncertainties": []
+    },
+    {
+      "number": "29",
+      "ru": "Когда пагубная граха находится в двенадцатом [доме] и в Рипу-бхаве, знай, что опасность грозит матери, а в четвёртом и десятом — отцу.",
+      "en": "When a malefic graha is in the twelfth [house] and in Ripu-bhāva, know that danger threatens the mother. In the fourth and tenth it threatens the father.",
+      "notes": "Рипу «враг» — шестой дом. Единственное число понято как общее указание для названных мест.",
+      "uncertainties": [
+        "Союз ca не позволяет уверенно решить, достаточно ли одного из двух положений."
+      ]
+    },
+    {
+      "number": "30",
+      "ru": "Суровая [граха] в лагне, суровая в Вьяе, благая в Дхане и суровая в седьмом доме — [такое сочетание] ведёт к гибели семьи.",
+      "en": "A fierce [graha] in the lagna, a fierce one in Vyaya, a benefic in Dhana and a fierce one in the seventh house — [this combination] brings ruin to the family.",
+      "notes": "parivāra — также домочадцы, окружение.",
+      "uncertainties": []
+    },
+    {
+      "number": "31",
+      "ru": "Если при рождении Гуру в лагне, Саура в Дхане, а Раху на третьем месте, мать [ребёнка] не выживет.",
+      "en": "If at birth Guru is in the lagna, Saura in Dhana and Rāhu in the third, the [child’s] mother will not survive.",
+      "notes": "В saurau виден местный падеж от Saura. Связь с dhane принята по порядку слов.",
+      "uncertainties": []
+    },
+    {
+      "number": "32",
+      "ru": "Когда в триконе от убывающего Чандры стоят пагубные [грахи] без благих, мать через шесть месяцев оставит ребёнка. В этом нет сомнения.",
+      "en": "When malefic [grahas] occupy a trikoṇa from the waning Candra without benefics, the mother will leave the child after six months. There is no doubt of it.",
+      "notes": "Вместо balaṃ «силу» предположено bālaṃ «ребёнка».",
+      "uncertainties": [
+        "Буквальное чтение «мать лишится сил» также возможно."
+      ]
+    },
+    {
+      "number": "33",
+      "ru": "Если Манда и Ара находятся в одной амшаке, где бы они ни стояли, или оба в кендре от Шашина, [ребёнок] не выживет и с двумя матерями.",
+      "en": "If Manda and Āra are in a single aṃśaka, wherever they may be, or if both are in a kendra from Śaśin, [the child] will not survive even with two mothers.",
+      "notes": "Ара — Куджа. aṃśaka означает долю, её вид не назван. dvimātṛbhyām прочитано как творительный двойственного числа.",
+      "uncertainties": [
+        "Фраза «с двумя матерями» неясна. Возможен и смысл разлуки с обеими матерями."
+      ]
+    },
+    {
+      "number": "34",
+      "ru": "Если при рождении в лагне Манда, в Маде Бхаума, а на шестом месте Чандрамас, отец [ребёнка] не выживет.",
+      "en": "If at birth Manda is in the lagna, Bhauma in Mada and Candramas in the sixth place, the [child’s] father will not survive.",
+      "notes": "Вместо sando предположено mando. Мада — седьмой дом.",
+      "uncertainties": [
+        "Имя первой грахи восстановлено по близости начертаний и сходному перечню в ст. 39."
+      ]
+    },
+    {
+      "number": "35",
+      "ru": "Если Джива стоит в лагне, а Манда, Рави, Бхаума и Будха — в Дхане, отец этого ребёнка умрёт в пору его свадьбы.",
+      "en": "If Jīva is in the lagna and Manda, Ravi, Bhauma and Budha are in Dhana, the child’s father dies at the time of the child’s wedding.",
+      "notes": "Брак отнесён к ребёнку по tasya bālasya.",
+      "uncertainties": []
+    },
+    {
+      "number": "36",
+      "ru": "Если Сурья соединён с пагубной [грахой] или находится между пагубными, а седьмое место от Сурьи занимает пагубная [граха], отец погибнет.",
+      "en": "If Sūrya is joined to a malefic [graha] or lies between malefics, and a malefic occupies the seventh from Sūrya, the father will die.",
+      "notes": "",
+      "uncertainties": [
+        "Связь второй строки с первой не выражена союзом. Это может быть и самостоятельное условие."
+      ]
+    },
+    {
+      "number": "37",
+      "ru": "У того, у кого Сурья в седьмом доме, Бхуманандана в Карме, а Раху в Вьяе, отец живёт в тяготах.",
+      "en": "For one with Sūrya in the seventh house, Bhūmanandana in Karma and Rāhu in Vyaya, the father’s life is full of hardship.",
+      "notes": "yusyaiva прочитано как yasyaiva. Бхуманандана — эпитет Куджи.",
+      "uncertainties": []
+    },
+    {
+      "number": "38",
+      "ru": "Если Бхаума занимает в десятом [доме] кшетру врага, отец рождённого вскоре умрёт. В этом нет сомнения.",
+      "en": "If Bhauma occupies an enemy’s kṣetra in the tenth [house], the father of the person born will soon die. Of this there is no doubt.",
+      "notes": "samāsritaḥ принято за samāśritaḥ.",
+      "uncertainties": []
+    },
+    {
+      "number": "39",
+      "ru": "Если Чандра в доме Рипу, Шанайшчара в лагне, а Куджа на седьмом месте, отец [ребёнка] не выживет.",
+      "en": "If Candra is in the house of Ripu, Śanaiścara in the lagna and Kuja in the seventh place, the [child’s] father will not survive.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "40",
+      "ru": "Если Бхану стоит в амшаке Бхаумы и на него смотрит Шани, отец ребёнка уйдёт или даже умрёт ещё до его рождения.",
+      "en": "If Bhānu occupies an aṃśaka of Bhauma and Śani aspects him, the child’s father will depart or even die before the child is born.",
+      "notes": "prāg janmanaḥ понято как время обоих событий.",
+      "uncertainties": [
+        "nivṛtti может означать уход, отступление от дел или прекращение чего-либо. Обстоятельства не указаны."
+      ]
+    },
+    {
+      "number": "41",
+      "ru": "Когда две пагубные [грахи] стоят в четвёртом, десятом и двенадцатом [домах], [рождённый], погубив отца и мать, уйдёт из одной страны в другую.",
+      "en": "When two malefic [grahas] occupy the fourth, tenth and twelfth [houses], [the person born], having brought about the death of father and mother, will go from one land to another.",
+      "notes": "Сохранено двойственное число pāpau и sthitau при трёх указанных местах.",
+      "uncertainties": [
+        "Распределение двух грах по трём домам неясно. Текст может быть неполон."
+      ]
+    },
+    {
+      "number": "42",
+      "ru": "Если Раху и Джива в кшетре врага, в лагне или в четвёртом [доме], на двадцать третьем году сын не видит отца.",
+      "en": "If Rāhu and Jīva are in an enemy’s kṣetra, in the lagna or in the fourth [house], the son does not see his father in his twenty-third year.",
+      "notes": "",
+      "uncertainties": [
+        "Неясно, относится ли ripukṣetre к обоим названным домам или это самостоятельное положение."
+      ]
+    },
+    {
+      "number": "43",
+      "ru": "Для живых существ Бхану — отец, а Чандра — мать. Если Бхану находится под взглядом пагубной [грахи] или же между пагубными…",
+      "en": "For living beings Bhānu is the father and Candra the mother. If Bhānu is aspected by a malefic [graha] or lies between malefics…",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "44",
+      "ru": "…знай наверняка, что отцу новорождённого грозит беда. Если пагубные [грахи] без благих стоят в шестом и восьмом знаках от Бхану или в Сукха-бхаве, также предскажи беду отцу.",
+      "en": "…know for certain that danger threatens the newborn’s father. If malefic [grahas] without benefics occupy the sixth and eighth signs from Bhānu or Sukha-bhāva, likewise foretell danger to the father.",
+      "notes": "ṣaṣṭhaṣṭama принято за ṣaṣṭhāṣṭama. Сукха «счастье» — четвёртый дом.",
+      "uncertainties": [
+        "Не вполне ясно, ведётся ли отсчёт Сукха-бхавы тоже от Бхану."
+      ]
+    },
+    {
+      "number": "45",
+      "ru": "По такому же положению пагубных [грах] от Чандры суди о бедах матери. Различив силу и слабость, предскажи страдание или смерть.",
+      "en": "From the same positions of the malefic [grahas] relative to Candra, judge the mother’s hardships. Weigh strength and weakness and predict suffering or death.",
+      "notes": "mātu понято как mātuḥ. Не уточняется, чью именно силу следует оценить.",
+      "uncertainties": []
+    }
+  ]
+}

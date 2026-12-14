@@ -1,0 +1,114 @@
+{
+  "range": "1-14",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Я вкратце изложил плоды третьей бхавы. Теперь, лучший из дваждырождённых, расскажу о плодах Сукха-бхавы.",
+      "en": "I have briefly set out the results of the third bhāva. Now, best of the twice-born, I shall tell you the results of Sukha-bhāva.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "2",
+      "ru": "Если владыка Сукхи в Сукха-бхаве или там находится владыка лагны и на него падает благой взгляд, предскажи рождённому полное счастье в доме.",
+      "en": "If the lord of Sukha occupies Sukha-bhāva or the lord of the lagna is there, with a benefic aspect upon him, predict complete domestic happiness for the person born.",
+      "notes": "",
+      "uncertainties": [
+        "Неясно, относится ли śubhadṛṣṭe к обоим вариантам или лишь ко второму."
+      ]
+    },
+    {
+      "number": "3",
+      "ru": "Если владыка дома Сукхи в собственном доме, в своей амшаке или в своей учче, [человеку доставят] радость земля, повозки, жилище и прочее, а также звучание музыкальных инструментов.",
+      "en": "If the lord of the house of Sukha is in his own house, his own aṃśaka or his own ucca, [the person will enjoy] land, carriages, a dwelling and the like, as well as the sound of musical instruments.",
+      "notes": "В vādyabhavam принято vādya «музыкальный инструмент». Первое упоминание дома относится к положению владыки, второе — к жилищу.",
+      "uncertainties": []
+    },
+    {
+      "number": "4",
+      "ru": "Если владыка Грихи в кендре или коне соединён с владыкой Кармы, скажи, что жилище человека украсят затейливые палаты и стены ограды.",
+      "en": "If the lord of Gṛha is in a kendra or koṇa joined to the lord of Karma, say that the person’s home will be adorned with elaborate halls and enclosing walls.",
+      "notes": "В gṛhādhipa слово gṛha «дом» понято как обозначение четвёртой бхавы.",
+      "uncertainties": []
+    },
+    {
+      "number": "5",
+      "ru": "Если владыка дома Бандху благой, соединён с благой грахой и под её взглядом, а Шашиджа в лагне, человек будет в почёте у родных.",
+      "en": "If the lord of the house of Bandhu is a benefic, joined to and aspected by a benefic graha, and Śaśija is in the lagna, the person will be honoured by relatives.",
+      "notes": "Шашиджа «сын Шашина» — Будха. saumye понято как характеристика владыки.",
+      "uncertainties": [
+        "Возможен разбор с именем Саумья. В yutekṣite не указано, обязательны ли оба условия."
+      ]
+    },
+    {
+      "number": "6",
+      "ru": "Если в доме матери благая [граха], его владыка в раши своей уччи, а карака силён, предскажи матери долгую жизнь.",
+      "en": "If a benefic [graha] occupies the mother’s house, its lord is in the rāśi of his ucca and the kāraka is strong, predict a long life for the mother.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "7",
+      "ru": "Если владыка Сукхи в одной из кендр, Бхригу тоже в кендре, а Шашиджа в раши своей уччи, предскажи матери полное счастье.",
+      "en": "If the lord of Sukha occupies a kendra, Bhṛgu is likewise in a kendra and Śaśija is in the rāśi of his ucca, predict complete happiness for the mother.",
+      "notes": "tatha принято за tathā.",
+      "uncertainties": [
+        "Возможен смысл «полное счастье от матери»."
+      ]
+    },
+    {
+      "number": "8",
+      "ru": "Когда Манда в Сукхе соединён с Рави, а Чандра в Бхагье, Бхаума в доме Лабхи приносит коров, буйволиц и другой скот.",
+      "en": "When Manda is joined to Ravi in Sukha and Candra occupies Bhāgya, Bhauma in the house of Lābha brings cows, she-buffaloes and other livestock.",
+      "notes": "raviyute отнесено к mande по согласованию.",
+      "uncertainties": []
+    },
+    {
+      "number": "9",
+      "ru": "Если Сукха приходится на подвижный знак и в ней стоит владыка этого раши, а Бхаума в шестом [доме] или в Вьяе, человек теряет дар речи.",
+      "en": "If Sukha falls in a movable sign and its rāśi lord is there, while Bhauma occupies the sixth [house] or Vyaya, the person loses the power of speech.",
+      "notes": "В caragehasamāyukto предположено окончание местного падежа, согласованное с sukhe.",
+      "uncertainties": [
+        "Связь подвижного знака, Сукхи и её владыки нарушена. Предложенное распределение положений предположительно."
+      ]
+    },
+    {
+      "number": "10",
+      "ru": "Если владыка лагны благой, владыка Сукхи в раши ничи, карака в Вьяя-бхаве, а владыка Сукхи связан с Лабхой…",
+      "en": "If the lord of the lagna is a benefic, the lord of Sukha occupies the rāśi of his nīca, the kāraka is in Vyaya-bhāva and the lord of Sukha is connected with Lābha…",
+      "notes": "Упоминание владыки Сукхи повторяется в обеих строках. В lābhasaṅgate выбрано общее «связан с Лабхой».",
+      "uncertainties": [
+        "Возможны отдельные сочетания. saumye может обозначать Будху."
+      ]
+    },
+    {
+      "number": "11",
+      "ru": "…когда наступит двенадцатый год, предскажи радость от средства передвижения. Если в Вахане Сурья, а владыка этой бхавы в своей учче…",
+      "en": "…predict the pleasure of a conveyance when the twelfth year begins. If Sūrya occupies Vāhana and the lord of this bhāva is in his own ucca…",
+      "notes": "dvadaśe принято за dvādaśe. Вахана «средство передвижения» здесь название четвёртого дома.",
+      "uncertainties": []
+    },
+    {
+      "number": "12",
+      "ru": "…и соединён с Шукрой, на тридцать втором году появится средство передвижения. Если владыка Бандху соединён с владыкой Кармы и занимает амшу возвышения…",
+      "en": "…and joined to Śukra, a conveyance will come in the thirty-second year. If the lord of Bandhu is joined to the lord of Karma and occupies an aṃśa of exaltation…",
+      "notes": "saṇyute прочитано как saṃyute. tuṅga «высокий» в tuṅgāṃśa понято как возвышение.",
+      "uncertainties": []
+    },
+    {
+      "number": "13",
+      "ru": "…на сорок втором году человек обретёт средство передвижения. Если владыка Лабхи стоит в раши Сукхи, а владыка Сукхи связан с Лабхой…",
+      "en": "…the person will acquire a conveyance in the forty-second year. If the lord of Lābha occupies the rāśi of Sukha and the lord of Sukha is connected with Lābha…",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "14",
+      "ru": "…с наступлением двенадцатого года рождённый обретёт средство передвижения. Когда бхава благоприятна, плод благой, когда пагубна — иной.",
+      "en": "…the person born will acquire a conveyance at the start of the twelfth year. When the bhāva is favourable the result is good, and when it is malefic the result is otherwise.",
+      "notes": "vastare прочитано как vatsare. Второе упоминание двенадцатого года сохранено.",
+      "uncertainties": []
+    }
+  ]
+}

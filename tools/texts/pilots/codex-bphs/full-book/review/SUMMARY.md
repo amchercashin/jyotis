@@ -1,5 +1,11 @@
 # Сводка независимого ревью Codex-перевода · батч 1
 
+**Обновление 15.12.2026:** все пять minor-замечаний приняты Codex после сверки
+с санскритом и исправлены (`ch-004.fixes.md`, `ch-007.fixes.md`,
+`ch-012.fixes.md`, `ch-013.fixes.md`); `validate.py --all` снова `OK`.
+18 глав / 408 стихов интегрированы в корпус — см.
+[docs/reviews/bphs-codex-batch-1-review.md](../../../../../../docs/reviews/bphs-codex-batch-1-review.md).
+
 **Дата:** 14.12.2026 · **Проверено:** 18 глав (001–002, 004–019), 408 стихов ·
 **Метод:** слепая сверка `input/` ↔ `out/` восемью отдельными ревьюерами; они
 не читали `bphs-3/`, `renderings.tsv`, `synopses.tsv`, `packages/knowledge/texts/`

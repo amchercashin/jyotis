@@ -1,0 +1,417 @@
+{
+  "range": "1-53",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "О мудрец, я услышал от тебя о свойствах грах и о свойствах раши. Теперь хочу услышать о делениях бхав. Будь милостив, расскажи о них.",
+      "en": "Sage, I have heard from you about the qualities of the grahas and those of the rāśis. I wish to hear about the divisions of the bhāvas. Please tell me about them.",
+      "notes": "По параллели с grahaguṇāḥ в rāśiguṇa восполнено окончание множественного числа. śrotam принято за śrotum.",
+      "uncertainties": []
+    },
+    {
+      "number": "2",
+      "ru": "Я расскажу тебе о шестнадцати варгах (делениях), о которых поведал Брахма, праотец мира. Слушай, Майтрея.",
+      "en": "I shall tell you of the sixteen vargas (divisions) taught by Brahmā, grandsire of the world. Listen, Maitreya.",
+      "notes": "srūyatām прочитано как śrūyatām.",
+      "uncertainties": []
+    },
+    {
+      "number": "3",
+      "ru": "Кшетра, хора, дрешкана, турьямша, саптамамшака, навамша, дашамамша, сурьямша, шодашамшака…",
+      "en": "Kṣetra, horā, dreṣkāṇa, turyāṃśa, saptamāṃśaka, navāṃśa, daśamāṃśa, sūryāṃśa, ṣoḍaśāṃśaka…",
+      "notes": "В sūryāmśaḥ принято написание sūryāṃśaḥ. По месту в ряду «доля Сурьи» соответствует двадашамше в ст. 15.",
+      "uncertainties": []
+    },
+    {
+      "number": "4",
+      "ru": "…вимшамша, ведавахвамша, бхамша, затем тримшамшака, кхаведамша, акшаведамша и, наконец, шаштьямша.",
+      "en": "…viṃśāṃśa, vedavāhvaṃśa, bhāṃśa, then triṃśāṃśaka, khavedāṃśa, akṣavedāṃśa and finally ṣaṣṭhyaṃśa.",
+      "notes": "Сохранено vedavāhvaṃśa. По месту в перечне это, вероятно, сиддхамшака ст. 22. В khaveda и akṣaveda вероятны числа 40 и 45.",
+      "uncertainties": [
+        "Возможно vedabāhvaṃśa, от veda и bāhu, то есть 24. Форма источника не вполне прозрачна."
+      ]
+    },
+    {
+      "number": "5",
+      "ru": "Раши служит кшетрой (полем) той кхеты, которая им правит. В нечётном раши [хоры принадлежат] Сурье и Инду, в чётном — в обратном порядке.",
+      "en": "A rāśi is the kṣetra (field) of the kheṭa that rules it. In an odd rāśi [the horās belong to] Sūrya and Indu, in an even one the order is reversed.",
+      "notes": "Предмет второй строки назван в ст. 6.",
+      "uncertainties": []
+    },
+    {
+      "number": "6",
+      "ru": "Владыками хоры Чандры называют предков, а хоры Сурьи — богов. Хора составляет половину раши. Всего хор насчитывают двадцать четыре. От Меши они проходят два полных круга.",
+      "en": "The ancestors are called the lords of Candra’s horā, and the gods those of Sūrya’s. A horā is half a rāśi. There are said to be twenty-four horās. Beginning with Meṣa they make two full circuits.",
+      "notes": "В tāś caturviṃśatiḥ smṛtā подразумевается множественное smṛtāḥ.",
+      "uncertainties": []
+    },
+    {
+      "number": "7",
+      "ru": "Дрешканы образуются от деления раши на три части. Их, как сказано, тридцать шесть. От Меши по порядку они проходят три полных круга.",
+      "en": "Dreṣkāṇas are formed by dividing a rāśi into three. They are said to number thirty-six. In sequence from Meṣa they make three full circuits.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "8",
+      "ru": "Они принадлежат по порядку самому раши, пятому и девятому от него. В [раши], начиная с подвижных, владыки дрешкан — Нарада, Агасти и Дурвасас.",
+      "en": "They belong in turn to the rāśi itself, the fifth from it and the ninth. In [rāśis] beginning with the movable ones, the lords of the dreṣkāṇas are Nārada, Agasti and Durvāsas.",
+      "notes": "Сохранена форма Agasti. cara-ādi отсылает к ряду «подвижные, неподвижные, двойственные».",
+      "uncertainties": [
+        "Прямо не сказано, меняется ли порядок трёх имён с типом раши."
+      ]
+    },
+    {
+      "number": "9",
+      "ru": "В [раши], начиная с Крии, турьямшами правят владыки кендр (угловых домов), считая от самого раши. [Их божества] — Санака, Сананда, Кумара и Санатана.",
+      "en": "In [rāśis] beginning with Kriyā the turyāṃśas are ruled by the lords of the kendras (angular houses), starting with the rāśi itself. [Their deities] are Sanaka, Sananda, Kumāra and Sanātana.",
+      "notes": "ṛkṣa здесь и в ст. 10 обозначает раши. Имена второго ряда сохранены в данных формах.",
+      "uncertainties": []
+    },
+    {
+      "number": "10",
+      "ru": "В нечётном знаке владык саптамш следует отсчитывать от его собственного владыки, а в чётном раши — от владыки седьмого знака [от него].",
+      "en": "In an odd sign count the lords of the saptāṃśas from its own lord. In an even rāśi begin with the lord of the seventh sign [from it].",
+      "notes": "gṛha и ṛkṣa здесь — знак. Сохранено сокращённое название saptāṃśa в отличие от saptamāṃśaka в перечне.",
+      "uncertainties": []
+    },
+    {
+      "number": "11",
+      "ru": "В нечётном [раши] идут солёная вода, молоко, простокваша, топлёное масло, то, что рождается из сока сахарного тростника, хмельной напиток и чистая вода. В чётном начинают с чистой воды.",
+      "en": "In an odd [rāśi] come salt water, milk, curds, clarified butter, what is produced from sugarcane juice, an intoxicating drink and pure water. In an even one the series begins with pure water.",
+      "notes": "kṣāra понято как солёная вода, dadhi — сквашенное молоко. Для madhya предположено madya «хмельной напиток».",
+      "uncertainties": [
+        "При буквальном madhya «середина» шестой член ряда неясен. Не уточнено, что именно получают из тростникового сока."
+      ]
+    },
+    {
+      "number": "12",
+      "ru": "Пусть знатоки отсчитывают владык навамш в подвижном [раши] от него самого, в неподвижном — от девятого от него, в двойственном — от пятого. В знаках, начиная с подвижных, [идут] боги, люди и ракшасы.",
+      "en": "Let the discerning count the lords of the navāṃśas in a movable [rāśi] from that rāśi itself, in a fixed one from its ninth, and in a dual one from its fifth. In signs beginning with the movable ones [come] gods, humans and rākṣasas.",
+      "notes": "vicakṣaṇauḥ принято за vicakṣaṇaiḥ. В nṛrākṣasāḥ различены люди и ракшасы.",
+      "uncertainties": []
+    },
+    {
+      "number": "13",
+      "ru": "В нечётном [раши] дашамамши считают от него самого, в чётном — от девятого от него. Десять хранителей направлений, начиная с востока, — Индра, Агни, Яма, Ракшаса…",
+      "en": "In an odd [rāśi] the daśamāṃśas are counted from the rāśi itself, in an even one from its ninth. The ten guardians of the directions, beginning in the east, are Indra, Agni, Yama, Rākṣasa…",
+      "notes": "caije и yugma по контексту прочитаны как coje и yugme.",
+      "uncertainties": []
+    },
+    {
+      "number": "14",
+      "ru": "…Варуна, Марута, Кубера, Ишана, Падмаджа и Ананта. В нечётном [раши] они идут по порядку, а в чётном — в обратном.",
+      "en": "…Varuṇa, Māruta, Kubera, Īśāna, Padmaja and Ananta. In an odd [rāśi] they follow this order, in an even one the reverse.",
+      "notes": "В kramādīye предполагается kramād oje по противопоставлению same.",
+      "uncertainties": [
+        "Слово со значением «нечётный» восстановлено предположительно."
+      ]
+    },
+    {
+      "number": "15",
+      "ru": "Счёт двадашамш следует начинать всякий раз от соответствующей кшетры. Их владыки по порядку — Ганеша, Ашвины, Яма и змеи.",
+      "en": "Count the dvādaśāṃśas in each case from the kṣetra in question. Their lords in order are Gaṇeśa, the Aśvins, Yama and the serpents.",
+      "notes": "aghīśāḥ принято за adhīśāḥ. Конец сложного слова разделён на aśvi, yama и ahayaḥ.",
+      "uncertainties": []
+    },
+    {
+      "number": "16",
+      "ru": "В [раши], начиная с подвижных, шодашамши следует считать соответственно от Аджи, Симхи и Ашвина. В нечётном [раши идут] Аджа, Вишну, Хара и Сурья, в чётном — в обратном порядке.",
+      "en": "In [rāśis] beginning with the movable ones, reckon the ṣoḍaśāṃśas respectively from Aja, Siṃha and Aśvin. In an odd [rāśi come] Aja, Viṣṇu, Hara and Sūrya, in an even one the reverse.",
+      "notes": "В первом ряду Aja «козёл» — Меша, во втором Aja «нерождённый» — Брахма. sūrye прочитано как sūryaḥ перед hi.",
+      "uncertainties": [
+        "В aśvito предполагается aśvin «обладающий конём», вероятно Дханус. Разбор не бесспорен."
+      ]
+    },
+    {
+      "number": "17",
+      "ru": "Теперь о владыках двадцати долей, которых назвал Брахма. В подвижном [раши считай] от Крии, в неподвижном — от Чапы, в двойственном — от Мригендры.",
+      "en": "Now for the lords of the twenty parts as given by Brahmā. In a movable [rāśi count] from Kriyā, in a fixed one from Cāpa, in a dual one from Mṛgendra.",
+      "notes": "Вместо cāpān и mṛgundrād приняты cāpāt и mṛgendrāt. Чапа «лук» — Дханус, Мригендра «царь зверей» — Симха.",
+      "uncertainties": [
+        "Восстановление имени Mṛgendra предположительно."
+      ]
+    },
+    {
+      "number": "18",
+      "ru": "Кали, Гаури, Лакшми, Виджая, Вимала, Сати, Тара, Джваламукхи, Швета, Лалита, Багаламукхи…",
+      "en": "Kālī, Gaurī, Lakṣmī, Vijayā, Vimalā, Satī, Tārā, Jvālāmukhī, Śvetā, Lalitā, Bagalāmukhī…",
+      "notes": "lakṣmīvijayā разделено на два имени. В этой строке и следующей строфе дан общий ряд.",
+      "uncertainties": []
+    },
+    {
+      "number": "19",
+      "ru": "…Пратьянгира, Шачи, Раудри, Бхавани, Варада, Джая, Трипура и Сумукхи — так следует считать в нечётном [раши].",
+      "en": "…Pratyaṅgirā, Śacī, Raudrī, Bhavānī, Varadā, Jayā, Tripurā and Sumukhī. Such is the reckoning in an odd [rāśi].",
+      "notes": "Даже при разделении Лакшми и Виджаи в ст. 18–19 получается 19 имён.",
+      "uncertainties": [
+        "Возможно, в ряду для двадцати долей пропущено имя. Место пропуска не установлено."
+      ]
+    },
+    {
+      "number": "20",
+      "ru": "В чётном раши — Дая, Медха, Чхиннаширша, Пишачини, Дхумавати, Матанги, Бала, Бхадра, Аруна, Анала…",
+      "en": "In an even rāśi, Dayā, Medhā, Chinnaśīrṣā, Piśācinī, Dhūmāvatī, Mātaṅgī, Bālā, Bhadrā, Aruṇā, Analā…",
+      "notes": "Стяжение bhadra'ruṇānalā разделено предположительно на три имени. Так в ст. 20–21 получается двадцать имён.",
+      "uncertainties": [
+        "Границы и окончания последних имён не вполне ясны."
+      ]
+    },
+    {
+      "number": "21",
+      "ru": "…Пингала, Чхуччхука, Гхора, Варахи, Вайшнави, Сита, Бхуванеши, Бхайрави, Мангала и Апараджита.",
+      "en": "…Piṅgalā, Chucchukā, Ghorā, Vārāhī, Vaiṣṇavī, Sitā, Bhuvaneśī, Bhairavī, Maṅgalā and Aparājitā.",
+      "notes": "Сохранены необычное Chucchukā и Sitā с кратким i.",
+      "uncertainties": []
+    },
+    {
+      "number": "22",
+      "ru": "Владык сиддхамшак считают от Симхи, если граха в нечётном раши, и от Карки, если кхета в чётном. Сканда, Паршудхара, Анала…",
+      "en": "Count the lords of the siddhāṃśakas from Siṃha when the graha is in an odd rāśi, and from Karka when the kheṭa is in an even one. Skanda, Parśudhara, Anala…",
+      "notes": "В karkad предполагается karkād. parśudhara буквально «несущий топор».",
+      "uncertainties": []
+    },
+    {
+      "number": "23",
+      "ru": "…Вишвакарман, Бхага, Митра, Мая, Антака, Вришадхваджа, Говинда, Мадана, Бхима — таков прямой порядок в нечётном [раши], начиная с Симхи. В чётном раши, начиная с Карки, веди счёт в обратном порядке от Бхимы.",
+      "en": "…Viśvakarman, Bhaga, Mitra, Maya, Antaka, Vṛṣadhvaja, Govinda, Madana, Bhīma. This is the forward order for an odd [rāśi], starting at Siṃha. For an even rāśi, starting at Karka, reckon in reverse order from Bhīma.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "24",
+      "ru": "По порядку владыками бхамш названы Дасра, Яма, Вахни, Питамаха, Чандра, Иша, Адити, Джива, Ахи, предки, Бхага…",
+      "en": "The lords of the bhāṃśas are named in order as Dasra, Yama, Vahni, Pitāmaha, Candra, Īśa, Aditi, Jīva, Ahi, the ancestors, Bhaga…",
+      "notes": "В candreśāditijīvāhi выделены пять имён. Джива здесь имя божества.",
+      "uncertainties": []
+    },
+    {
+      "number": "25",
+      "ru": "…Арьяман, Арка, Тваштри, Марут, Шакра и Агни, Митра, Васава, Ниррити, Удака, Вишве, Аджа, Говинда, Васу, Амбупа…",
+      "en": "…Aryaman, Arka, Tvaṣṭṛ, Marut, Śakra and Agni, Mitra, Vāsava, Nirṛti, Udaka, Viśve, Aja, Govinda, the Vasus, Ambupa…",
+      "notes": "tvaṣṭṭa передано как имя Tvaṣṭṛ. Śakra и Agni поняты как пара, а Viśve и Aja разделены по апострофу.",
+      "uncertainties": [
+        "Даже при счёте пары за одно место и групп за единицу в ст. 24–26 выходит 28 позиций. Деление viśve'ja сомнительно."
+      ]
+    },
+    {
+      "number": "26",
+      "ru": "…затем ещё названы Аджапада, Ахирбудхнья и Пушан. Владыки накшатр и есть владыки бхамш, по порядку подвижных раши, начиная с Меши.",
+      "en": "…then come Ajapāda, Ahirbudhnya and Pūṣan. The lords of the nakṣatras are the lords of the bhāṃśas, in the order of the movable rāśis beginning with Meṣa.",
+      "notes": "В ajapād выделен эпитет Ajapāda. В meṣādicarabhakramāt bha означает раши.",
+      "uncertainties": [
+        "Не поясняется, как распределять весь предыдущий ряд по подвижным раши."
+      ]
+    },
+    {
+      "number": "27",
+      "ru": "В нечётном [раши] владыки тримшамш — Куджа, Арки, Иджья, Джня и Бхаргава. Им отведено по порядку пять, пять, восемь, семь и «акша» градусов. В чётном порядок обратный.",
+      "en": "In an odd [rāśi] the lords of the triṃśāṃśas are Kuja, Ārki, Ijya, Jña and Bhārgava. Their shares in degrees are five, five, eight, seven and “akṣa” respectively. In an even one the order is reversed.",
+      "notes": "В kujarkījyajña предполагается kuja + ārki + ijya + jña. Арки — Шани, Иджья — Гуру, Джня — Будха. Для akṣa вероятно пять, что даёт в сумме тридцать.",
+      "uncertainties": []
+    },
+    {
+      "number": "28",
+      "ru": "Вахни, Самира, Шакра, Дханада и Джалада — таков порядок в нечётных [раши], в чётном раши — обратный.",
+      "en": "Vahni, Samīra, Śakra, Dhanada and Jalada are to be taken in this order in odd [rāśis] and in reverse in an even rāśi.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "29",
+      "ru": "Владык сорока делений в нечётном [раши] отсчитывай от Крии, в чётном — от Тулы, каждое [деление] со своим владыкой.",
+      "en": "Reckon the lords of the forty divisions from Kriyā in an odd [rāśi] and from Tulā in an even one, each [division] with its own ruler.",
+      "notes": "В svasvādhipa по смыслу различены правители знаков и собственные владыки делений.",
+      "uncertainties": [
+        "Не вполне ясно, к чему относится определение svasvādhipasamanvitāḥ."
+      ]
+    },
+    {
+      "number": "30",
+      "ru": "Вишну, Чандра, Маричи, Тваштри, Дхатри, Шива, Рави, Яма, Якша, Гандхарва, Кала и Варуна.",
+      "en": "Viṣṇu, Candra, Marīci, Tvaṣṭṛ, Dhātṛ, Śiva, Ravi, Yama, Yakṣa, Gandharva, Kāla and Varuṇa.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "31",
+      "ru": "Так же и для долей акшаведы — в подвижном раши [считай] владык от Крии, в неподвижном от Симхи, в двойственном от Чапы. В подвижном [идут] Видхи, Иша и Вишну…",
+      "en": "Likewise for the akṣaveda divisions, [count] the lords from Kriyā in a movable rāśi, from Siṃha in a fixed one and from Cāpa in a dual one. In a movable one [come] Vidhi, Īśa and Viṣṇu…",
+      "notes": "dvibhecāpāt разделено как dvibhe cāpāt. Видхи — имя Брахмы.",
+      "uncertainties": []
+    },
+    {
+      "number": "32",
+      "ru": "…в неподвижном — Иша, Ачьюта и Сураджйештха, в двойственном — Вишну, Ка и Иша. Знай, лучший из дваждырождённых, что ряд богов повторяется пятнадцать раз.",
+      "en": "…in a fixed one, Īśa, Acyuta and Surajyeṣṭha, and in a dual one, Viṣṇu, Ka and Īśa. Know, best of the twice-born, that the sequence of gods repeats fifteen times.",
+      "notes": "viṣṇukeśāḥ разделено на Viṣṇu, Ka и Īśa, что даёт перестановку той же троицы. Ка и Сураджйештха — Брахма, Ачьюта — Вишну.",
+      "uncertainties": [
+        "Стяжение keśāḥ допускает иное деление."
+      ]
+    },
+    {
+      "number": "33",
+      "ru": "Отбрось целые раши в положении кхеты, удвой оставшиеся градусы с их долями и раздели на число «Арка». К остатку прибавь единицу. Владыки знаков, [отсчитанных] от данного раши, считаются владыками шаштьямш.",
+      "en": "Discard the whole rāśis in the position of the kheṭa, double the remaining degrees and their fractions, and divide by the number “Arka”. Add one to the remainder. The lords of the signs [counted] from that rāśi are held to be the lords of the ṣaṣṭyaṃśas.",
+      "notes": "Для arka предполагается двенадцать. В ṣaṣṭyaṃśāpāḥ принято ṣaṣṭyaṃśapāḥ. Формы ṣaṣṭhyaṃśa и ṣaṣṭyaṃśa переданы по-русски одинаково.",
+      "uncertainties": [
+        "Переход от остатка к счёту знаков от данного раши выражен неполно."
+      ]
+    },
+    {
+      "number": "34",
+      "ru": "Гхора, Ракшаса, Дева, Кубера, Якша, Киннара, Бхрашта, Кулагхна, Гарала, Вахни, Майя, Пуришака…",
+      "en": "Ghora, Rākṣasa, Deva, Kubera, Yakṣa, Kinnara, Bhraṣṭa, Kulaghna, Garala, Vahni, Māyā, Purīṣaka…",
+      "notes": "rākṣaśo принято за rākṣaso. Здесь начинается перечень имён, повторяющиеся имена сохранены.",
+      "uncertainties": []
+    },
+    {
+      "number": "35",
+      "ru": "…Апампати, Марутван, Кала, Сарпа, Амрита, Индука, Мриду, Комала, Херамба, Брахма, Вишну, Махешвара…",
+      "en": "…Apāmpati, Marutvān, Kāla, Sarpa, Amṛta, Induka, Mṛdu, Komala, Heramba, Brahmā, Viṣṇu, Maheśvara…",
+      "notes": "sarpāmṛtendukāḥ разделено на Sarpa, Amṛta и Induka.",
+      "uncertainties": []
+    },
+    {
+      "number": "36",
+      "ru": "…Дева, Ардра, Калинаша, Кшитиша, Камалакара, Гулика, Мритьюкала, Давагни и [тот, кого] зовут Гхора…",
+      "en": "…Deva, Ārdra, Kalināśa, Kṣitīśa, Kamalākara, Gulika, Mṛtyukāla, Dāvāgni and [the one] called Ghora…",
+      "notes": "По форме единственного числа mṛtyukālaḥ принято за одно имя, а ghorasaṃjñakaḥ — за отдельный член ряда.",
+      "uncertainties": [
+        "Возможны два имени Мритью и Кала, а также чтение «Давагни, именуемый Гхорой». От этого зависит счёт."
+      ]
+    },
+    {
+      "number": "37",
+      "ru": "…Яма, Кантака, Судха, Амрита, Пурнанишакара, Вишадагдха, Куланта, Мукхья, Вамшакшая…",
+      "en": "…Yama, Kaṇṭaka, Sudhā, Amṛta, Pūrṇaniśākara, Viṣadagdha, Kulānta, Mukhya, Vaṃśakṣaya…",
+      "notes": "В kaṇṭakasudhā'mṛtau двойственное число отнесено к последним двум именам. mukhyaḥ «главный» принято за имя.",
+      "uncertainties": [
+        "Возможно, mukhyaḥ определяет соседнее имя. Деление цепочки kaṇṭakasudhā'mṛtau также не вполне надёжно."
+      ]
+    },
+    {
+      "number": "38",
+      "ru": "…Утпата, Кала, Саумья, Комала, Шитала, Караладамштра, Чандрасья, Правина, Калапавака…",
+      "en": "…Utpāta, Kāla, Saumya, Komala, Śītala, Karāladaṃṣṭra, Candrāsya, Pravīṇa, Kālapāvaka…",
+      "notes": "В karāladaṃṣṭracandrāsyau выделены два имени по форме двойственного числа.",
+      "uncertainties": []
+    },
+    {
+      "number": "39",
+      "ru": "…Дандабхрит, Нирмала, Саумья, Крура, Атишитала, Амрита, Пайодхи, Бхрамана и Чандралекха — вот владыки [долей] нечётного раши.",
+      "en": "…Daṇḍabhṛt, Nirmala, Saumya, Krūra, Atiśītala, Amṛta, Payodhi, Bhramaṇa and Candralekhā. These are the lords [of the divisions] of an odd rāśi.",
+      "notes": "При выбранных границах имён в ст. 34–39 получается 60 позиций. Это не устраняет неоднозначности ст. 36–37.",
+      "uncertainties": []
+    },
+    {
+      "number": "40",
+      "ru": "В чётном раши владык шаштьямш следует брать в обратном порядке. Так они перечислены. В нечётном [раши] владыки шаштьямш [идут] от его владыки, в чётном — в обратном порядке.",
+      "en": "In an even rāśi take the lords of the ṣaṣṭyaṃśas in reverse order. Thus they have been enumerated. In an odd [rāśi] the rulers of the ṣaṣṭyaṃśas [begin] with its own ruler, in an even one the order is reversed.",
+      "notes": "Вторая строка сохранена, хотя кажется повтором. В tadīśādavyatpayaḥ предположено tadīśād vyatyayaḥ по первой строке.",
+      "uncertainties": [
+        "Конец повреждён. Неясно, совпадает ли правило для svāmin с правилом для īśa."
+      ]
+    },
+    {
+      "number": "41",
+      "ru": "Грахи, попавшие в благие шаштьямши, приносят благие плоды. Кхачарины (странники неба), попавшие в суровые шаштьямши, несут гибель.",
+      "en": "Grahas occupying auspicious ṣaṣṭyaṃśas yield auspicious results. Khacārins (wanderers of the sky) occupying fierce ṣaṣṭyaṃśas bring destruction.",
+      "notes": "В обеих строках по параллелизму принято ṣaṣṭyaṃśa-saṃyukta. Объект nāśayanti не назван.",
+      "uncertainties": []
+    },
+    {
+      "number": "42",
+      "ru": "Я расскажу о разновидностях варг. Запомни, Майтрея. Есть шесть варг, семь варг, варги направлений и варги царей.",
+      "en": "I shall explain the different sets of vargas. Remember them, Maitreya. There are the six vargas, the seven vargas, the vargas of the directions and the vargas of the kings.",
+      "notes": "По последующим рядам diś «направления» означает десять, nṛpa «цари» — шестнадцать.",
+      "uncertainties": []
+    },
+    {
+      "number": "43",
+      "ru": "Когда варги сочетаются, в группе из шести возникают Кимшука и другие [йоги]. Сочетание двух носит имя Кимшука, трёх — Вьянджана…",
+      "en": "When vargas combine, Kiṃśuka and the other [yogas] arise in the set of six. A combination of two is called Kiṃśuka, of three Vyañjana…",
+      "notes": "ṣaḍavarge понято как ṣaḍvarge. Слово «йога» появляется прямо в ст. 44.",
+      "uncertainties": []
+    },
+    {
+      "number": "44",
+      "ru": "…четырёх — Чамара, пяти — Чхатра. При шести возникает Кундала-йога, а при семи — [йога] по имени Мукута…",
+      "en": "…of four, Cāmara, and of five, Chatra. Six give rise to Kuṇḍala-yoga, and seven to [the yoga] called Mukuṭa…",
+      "notes": "Указание на группу из семи стоит в начале следующей строфы.",
+      "uncertainties": []
+    },
+    {
+      "number": "45",
+      "ru": "…в группе из семи варг. Далее, в группе варг направлений, имена начинаются с Париджаты. При двух получается Париджата, при трёх — Уттама…",
+      "en": "…in the set of seven vargas. Next, in the set of vargas of the directions, the names begin with Pārijāta. Two give Pārijāta, three give Uttama…",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "46",
+      "ru": "…при четырёх — Гопура, при числе «стрелы» — Симхасана. При шести получается Паравата, а при семи — Девалока…",
+      "en": "…four give Gopura, the number of the “arrows” gives Siṃhāsana. Six give Pārāvata and seven Devaloka…",
+      "notes": "śarauḥ прочитано как śaraiḥ. «Стрелы» между четырьмя и шестью обозначают пять.",
+      "uncertainties": []
+    },
+    {
+      "number": "47",
+      "ru": "…при числе Васу — Брахмалока, при девяти — Шакравахана, при числе направлений — Шридхама-йога. Теперь в группе из шестнадцати варг…",
+      "en": "…the number of the Vasus gives Brahmaloka, nine give Śakravāhana and the number of the directions gives Śrīdhāma-yoga. Now in the set of sixteen vargas…",
+      "notes": "В этом ряду Васу соответствуют восьми, направления — десяти.",
+      "uncertainties": []
+    },
+    {
+      "number": "48",
+      "ru": "…две дают Бхедаку, три — то, что зовётся Кумума, четыре — Нагапушпу, пять — то, что зовётся Кандука.",
+      "en": "…two give Bhedaka, three what is called Kumuma, four give Nāgapuṣpa and five what is called Kanduka.",
+      "notes": "В kumumākhyakam сохранено Kumuma.",
+      "uncertainties": [
+        "Возможна описка вместо kusuma «цветок»."
+      ]
+    },
+    {
+      "number": "49",
+      "ru": "При шести получается Керала, при семи — Кальпаврикшака, при восьми — Чанданава, при девяти — Пурначандрака.",
+      "en": "Six give Kerala, seven Kalpavṛkṣaka, eight Candanava and nine Pūrṇacandraka.",
+      "notes": "Сохранено candanavaṃ как название Candanava.",
+      "uncertainties": [
+        "Возможно, в candanavaṃ нарушен порядок слогов или пропущен слог."
+      ]
+    },
+    {
+      "number": "50",
+      "ru": "При числе направлений [йога] зовётся Уччайхшравас, при числе Рудр — Дханвантари, при числе Сурий — Сурьяканта, при числе Вишвов — Видрума.",
+      "en": "With the number of the directions [the yoga] is called Uccaiḥśravas, with that of the Rudras Dhanvantari, with that of the Sūryas Sūryakānta and with that of the Viśvas Vidruma.",
+      "notes": "По месту в ряду числам направлений, Рудр, Сурий и Вишвов соответствуют 10, 11, 12 и 13.",
+      "uncertainties": []
+    },
+    {
+      "number": "51",
+      "ru": "При числе Шакр — Шакрасимхасана, при числе титхи — Голока, при числе царей — Шриваллабха. Так изложены различные группы варг.",
+      "en": "The number of the Śakras gives Śakrasiṃhāsana, the number of tithis Goloka and the number of kings Śrīvallabha. Thus the different sets of vargas have been described.",
+      "notes": "По порядку ряда здесь предполагаются 14, 15 и 16. srīvallabha прочитано как śrīvallabha.",
+      "uncertainties": []
+    },
+    {
+      "number": "52",
+      "ru": "Сведущему следует учитывать благие варги владыки собственной уччи (возвышения), мулатриконы и собственного дома, а также [варги] владык кендр от своей арудхи.",
+      "en": "The discerning should include the auspicious vargas of the lord of one’s own ucca (exaltation), mūlatrikoṇa and own house, as well as [the vargas] of the lords of the kendras from one’s own ārūḍha.",
+      "notes": "svāruḍhāt понято как svārūḍhāt. У слова adhipateḥ в тексте единственное число.",
+      "uncertainties": [
+        "Неясно, ко всему ли первому ряду относится adhipateḥ или только к «собственному дому». Не определён и носитель sva."
+      ]
+    },
+    {
+      "number": "53",
+      "ru": "[Варги], происходящие от тех [грах], которые зашли, побеждены другой грахой, находятся в ниче (падении), слабы или пребывают в состояниях, начиная с шаяны (лежания), разрушают йогу.",
+      "en": "[Vargas] arising from [grahas] that have set, have been defeated by another graha, are in nīca (debilitation), are weak or are in states beginning with śayana (lying down) destroy the yoga.",
+      "notes": "Подлежащее для utpannāḥ и yoganāśakāḥ восполнено по vargāḥ в ст. 52. astaṃgata передано буквально как «зашедший».",
+      "uncertainties": [
+        "Не уточнено, какие именно состояния входят в śayanādi."
+      ]
+    }
+  ]
+}

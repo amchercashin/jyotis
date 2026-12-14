@@ -20,105 +20,165 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "सपापो देहपोऽष्टारिव्ययगो देहसौख्यहृत्।\nकेन्द्रे कोणे स्थितोऽङ्गेशः सदा देहसुखं दिशेत्",
-      "iast": "sapāpo dehapo'ṣṭārivyayago dehasaukhyahṛt|\nkendre koṇe sthito'ṅgeśaḥ sadā dehasukhaṃ diśet"
+      "iast": "sapāpo dehapo'ṣṭārivyayago dehasaukhyahṛt|\nkendre koṇe sthito'ṅgeśaḥ sadā dehasukhaṃ diśet",
+      "workingTranslation": {
+        "ru": "Если владыка Дехи (тела) вместе с пагубной [грахой] стоит в восьмом [доме], в Ари или Вьяе, он лишает телесного благополучия. Владыка Анги в кендре или коне всегда сулит телесное благополучие.",
+        "en": "The lord of Deha (the body), if with a malefic [graha] in the eighth [house], Ari or Vyaya, takes away bodily well-being. The lord of Aṅga in a kendra or koṇa always promises bodily well-being."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत्।\nशुभः केन्द्रत्रिकोणस्था सर्वरोगहराः स्मृताः",
-      "iast": "lagnapo'staṅgato nīce śatrubhe rogakṛd bhavet|\nśubhaḥ kendratrikoṇasthā sarvarogaharāḥ smṛtāḥ"
+      "iast": "lagnapo'staṅgato nīce śatrubhe rogakṛd bhavet|\nśubhaḥ kendratrikoṇasthā sarvarogaharāḥ smṛtāḥ",
+      "workingTranslation": {
+        "ru": "Владыка лагны, если он зашёл, находится в ниче или в знаке врага, вызывает болезни. Благие [грахи] в кендрах и триконах, как считается, избавляют от всех болезней.",
+        "en": "The lord of the lagna causes illness if he has set, is in nīca or occupies an enemy’s sign. Benefic [grahas] in kendras and trikoṇas are said to remove all illness."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "लग्ने चन्द्रेऽथव क्रूरग्रहैर्दृष्टेऽथवा युते।\nशुभदृष्टिविहीने च जन्तोर्देहसुखं न हि",
-      "iast": "lagne candre'thava krūragrahairdṛṣṭe'thavā yute|\nśubhadṛṣṭivihīne ca jantordehasukhaṃ na hi"
+      "iast": "lagne candre'thava krūragrahairdṛṣṭe'thavā yute|\nśubhadṛṣṭivihīne ca jantordehasukhaṃ na hi",
+      "workingTranslation": {
+        "ru": "Если лагна или Чандра под взглядом суровых грах либо в соединении с ними и при этом лишены благого взгляда, не знать человеку телесного благополучия.",
+        "en": "If the lagna or Candra is aspected by fierce grahas or joined to them and lacks a benefic aspect, the person knows no bodily well-being."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "लग्ने सौम्ये सुरूपः स्यात् क्रूरेरूपविवर्जितः।\nसौम्यखेटैर्युते दृष्टे लग्ने देहसुखान्वितः",
-      "iast": "lagne saumye surūpaḥ syāt krūrerūpavivarjitaḥ|\nsaumyakheṭairyute dṛṣṭe lagne dehasukhānvitaḥ"
+      "iast": "lagne saumye surūpaḥ syāt krūrerūpavivarjitaḥ|\nsaumyakheṭairyute dṛṣṭe lagne dehasukhānvitaḥ",
+      "workingTranslation": {
+        "ru": "Если в лагне благая [граха], человек красив, если суровая — лишён красоты. Когда лагну занимают благие кхеты и они смотрят на неё, человек наделён телесным благополучием.",
+        "en": "With a benefic [graha] in the lagna a person is handsome, with a fierce one devoid of beauty. When benefic kheṭas occupy and aspect the lagna, the person enjoys bodily well-being."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "लग्नेशो ज्ञा गुरुर्वाऽपि शुक्रो वा केन्द्रकोणगः।\nदीर्घायुर्धनवान् जातो बुद्धिमान् राजवल्लभः",
-      "iast": "lagneśo jñā gururvā'pi śukro vā kendrakoṇagaḥ|\ndīrghāyurdhanavān jāto buddhimān rājavallabhaḥ"
+      "iast": "lagneśo jñā gururvā'pi śukro vā kendrakoṇagaḥ|\ndīrghāyurdhanavān jāto buddhimān rājavallabhaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны, Джня, Гуру или Шукра стоит в кендре или коне, рождённый долговечен, богат, умён и любим царём.",
+        "en": "If the lord of the lagna, Jña, Guru or Śukra occupies a kendra or koṇa, the person born is long-lived, wealthy, intelligent and dear to the king."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "लग्नेशे चरराशिस्थे शुभग्रहनिरीक्षिते।\nकीर्तिश्रीमान् महाभोगी देहसौख्यसमन्वितः",
-      "iast": "lagneśe cararāśisthe śubhagrahanirīkṣite|\nkīrtiśrīmān mahābhogī dehasaukhyasamanvitaḥ"
+      "iast": "lagneśe cararāśisthe śubhagrahanirīkṣite|\nkīrtiśrīmān mahābhogī dehasaukhyasamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в подвижном раши и на него смотрит благая граха, человек обладает славой и богатством, наслаждается многими благами и телесным благополучием.",
+        "en": "If the lord of the lagna occupies a movable rāśi and a benefic graha aspects him, the person has fame and wealth, enjoys great pleasures and knows bodily well-being."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "बुधो जीवोऽथवा शुक्रो लग्ने चन्द्रसमन्वितः।\nलग्नात् केन्द्रगतो वाऽपि राजलक्षणसंयुतः",
-      "iast": "budho jīvo'thavā śukro lagne candrasamanvitaḥ|\nlagnāt kendragato vā'pi rājalakṣaṇasaṃyutaḥ"
+      "iast": "budho jīvo'thavā śukro lagne candrasamanvitaḥ|\nlagnāt kendragato vā'pi rājalakṣaṇasaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Если Будха, Джива или Шукра вместе с Чандрой в лагне либо в кендре от лагны, [рождённый] наделён признаками царя.",
+        "en": "If Budha, Jīva or Śukra is with Candra in the lagna or in a kendra from the lagna, [the person born] bears the marks of a king."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "ससौरे सकुजे वापि लग्ने मेषे वृषे हरौ।\nराश्यंशसदृशौ गात्रे स जातो नालविष्टितः",
-      "iast": "sasaure sakuje vāpi lagne meṣe vṛṣe harau|\nrāśyaṃśasadṛśau gātre sa jāto nālaviṣṭitaḥ"
+      "iast": "sasaure sakuje vāpi lagne meṣe vṛṣe harau|\nrāśyaṃśasadṛśau gātre sa jāto nālaviṣṭitaḥ",
+      "workingTranslation": {
+        "ru": "Когда в лагне Меша, Вриша или Хари вместе с Саурой либо Куджей, [ребёнок] рождается обвитым пуповиной в той части тела, которая соответствует раши и амше.",
+        "en": "When Meṣa, Vṛṣa or Hari rises with Saura or Kuja, [the child] is born with the umbilical cord wound around the part of the body corresponding to the rāśi and aṃśa."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "चतुष्पदगतो भानुः परे वीर्यसमन्विताः।\nद्विस्वभावगता जातौ यमलाविति निर्दिशेत्",
-      "iast": "catuṣpadagato bhānuḥ pare vīryasamanvitāḥ|\ndvisvabhāvagatā jātau yamalāviti nirdiśet"
+      "iast": "catuṣpadagato bhānuḥ pare vīryasamanvitāḥ|\ndvisvabhāvagatā jātau yamalāviti nirdiśet",
+      "workingTranslation": {
+        "ru": "Если Бхану в четвероногом [раши], а остальные [грахи] сильны и находятся в двойственных, следует сказать, что родились близнецы.",
+        "en": "If Bhānu occupies a four-footed [rāśi] and the other [grahas] are strong and occupy dual ones, declare that twins have been born."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "रवौन्दू एकभावस्थावेकंशकसमन्वितौ।\nत्रिमात्रा च थिभिर्मासैः पित्रा भ्रात्रा च पोषितः",
-      "iast": "ravaundū ekabhāvasthāvekaṃśakasamanvitau|\ntrimātrā ca thibhirmāsaiḥ pitrā bhrātrā ca poṣitaḥ"
+      "iast": "ravaundū ekabhāvasthāvekaṃśakasamanvitau|\ntrimātrā ca thibhirmāsaiḥ pitrā bhrātrā ca poṣitaḥ",
+      "workingTranslation": {
+        "ru": "Когда Рави и Инду в одной бхаве и в одной амшаке, [ребёнка] растят три матери, а через три месяца — отец и брат.",
+        "en": "When Ravi and Indu occupy the same bhāva and the same aṃśaka, [the child] is reared by three mothers, and after three months by the father and brother."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः।\nअथ जातनरस्याङ्गे व्रणचिह्नादिकं ब्रुवे",
-      "iast": "evameva phalaṃ vācyaṃ candrādapi sadā budhaiḥ|\natha jātanarasyāṅge vraṇacihnādikaṃ bruve"
+      "iast": "evameva phalaṃ vācyaṃ candrādapi sadā budhaiḥ|\natha jātanarasyāṅge vraṇacihnādikaṃ bruve",
+      "workingTranslation": {
+        "ru": "Сведущим всегда следует предсказывать такие же плоды и от Чандры. Теперь я скажу о ранах, отметинах и прочем на теле рождённого.",
+        "en": "The discerning should always predict these same results from Candra as well. Now I shall speak of wounds, marks and the like on the body of the person born."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "शिरो नेत्रे तथ कर्णौ नासिके च कपोलकौ।\nहनूर्मुखं च लग्नाद्या तनावाद्यदृकाणके",
-      "iast": "śiro netre tatha karṇau nāsike ca kapolakau|\nhanūrmukhaṃ ca lagnādyā tanāvādyadṛkāṇake"
+      "iast": "śiro netre tatha karṇau nāsike ca kapolakau|\nhanūrmukhaṃ ca lagnādyā tanāvādyadṛkāṇake",
+      "workingTranslation": {
+        "ru": "Когда Тану в первой дриканаке, [домам], начиная с лагны, соответствуют голова, оба глаза, оба уха, обе ноздри, обе щеки, обе челюсти и рот.",
+        "en": "When Tanu is in the first dṛkāṇaka, [the houses] beginning with the lagna correspond to the head, both eyes, both ears, both nostrils, both cheeks, the two jaws and the mouth."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "मध्यद्रेष्काणगे लग्ने कण्ठोंऽसौ च भुजौ तथा।\nपार्श्वे च हृदये क्रोडे नाभिश्चेति यथाक्रमम्",
-      "iast": "madhyadreṣkāṇage lagne kaṇṭhoṃ'sau ca bhujau tathā|\npārśve ca hṛdaye kroḍe nābhiśceti yathākramam"
+      "iast": "madhyadreṣkāṇage lagne kaṇṭhoṃ'sau ca bhujau tathā|\npārśve ca hṛdaye kroḍe nābhiśceti yathākramam",
+      "workingTranslation": {
+        "ru": "Когда лагна в средней дрешкане, по порядку идут шея, оба плеча, обе руки, бока, две стороны области сердца, две стороны груди и пупок.",
+        "en": "When the lagna is in the middle dreṣkāṇa the order is neck, both shoulders, both arms, flanks, the two sides of the heart region, the two sides of the breast and the navel."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "वस्तिर्लिङ्गगुदे मुष्कावूरू जानू च जंघके।\nपादश्चेत्युदितैर्वाममङ्गं ज्ञेयं तृतीयके",
-      "iast": "vastirliṅgagude muṣkāvūrū jānū ca jaṃghake|\npādaścetyuditairvāmamaṅgaṃ jñeyaṃ tṛtīyake"
+      "iast": "vastirliṅgagude muṣkāvūrū jānū ca jaṃghake|\npādaścetyuditairvāmamaṅgaṃ jñeyaṃ tṛtīyake",
+      "workingTranslation": {
+        "ru": "В третьей [дрешкане] — мочевой пузырь, половой член и задний проход, оба яичка, оба бедра, оба колена, обе голени и стопа. По уже взошедшим [знакам] определяй левую сторону тела.",
+        "en": "In the third [dreṣkāṇa] come the bladder, penis and anus, both testicles, both thighs, both knees, both lower legs and the foot. Identify the left side of the body by the [signs] that have risen."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "यस्मिन्नङ्गे स्थितः पापो व्रणं तत्र समादिशेत्।\nनियतं सबुधैः क्रूरैः सौम्यैर्लक्ष्म वदेद् बुधः",
-      "iast": "yasminnaṅge sthitaḥ pāpo vraṇaṃ tatra samādiśet|\nniyataṃ sabudhaiḥ krūraiḥ saumyairlakṣma vaded budhaḥ"
+      "iast": "yasminnaṅge sthitaḥ pāpo vraṇaṃ tatra samādiśet|\nniyataṃ sabudhaiḥ krūraiḥ saumyairlakṣma vaded budhaḥ",
+      "workingTranslation": {
+        "ru": "В какой части тела находится пагубная [граха], там предскажи рану. При суровых [грахах] с Будхой [рана] несомненна, при благих сведущий предскажет отметину.",
+        "en": "Predict a wound in the part of the body occupied by a malefic [graha]. With fierce [grahas] accompanied by Budha, [a wound] is certain. With benefics the discerning will predict a mark."
+      }
     }
   ]
 }

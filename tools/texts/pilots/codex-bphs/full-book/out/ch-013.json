@@ -1,0 +1,103 @@
+{
+  "range": "1-13",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Расскажу о плодах Дхана-бхавы. Слушай, лучший из дваждырождённых. Если владыка Дханы в самой Дхана-бхаве, в кендре или коне…",
+      "en": "I shall tell you the results of Dhana-bhāva. Listen, best of the twice-born. If the lord of Dhana is in Dhana-bhāva itself, in a kendra or in a koṇa…",
+      "notes": "srṛṇu принято за śṛṇu.",
+      "uncertainties": []
+    },
+    {
+      "number": "2",
+      "ru": "…знай, что он умножает богатство. В трике он приносит убыток. Благая [граха] в Дхане даёт богатство, пагубная его уничтожает.",
+      "en": "…know that he increases wealth. In a trika he causes loss. A benefic [graha] in Dhana gives wealth, a malefic destroys it.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "3",
+      "ru": "Если Гуру, владыка Дханы, находится в Дхана-бхаве или соединён с Бхаумой, человек будет богат.",
+      "en": "If Guru as lord of Dhana occupies Dhana-bhāva or is joined to Bhauma, the person will be wealthy.",
+      "notes": "",
+      "uncertainties": [
+        "Возможно, dhanādhipaḥ и guruḥ обозначают разных участников. Выбран разбор с приложением по единственному числу."
+      ]
+    },
+    {
+      "number": "4",
+      "ru": "Если владыка Дханы в Лабха-бхаве или владыка Лабхи в Дхане, [либо] оба они в кендре или коне, человек будет богат.",
+      "en": "If the lord of Dhana is in Lābha-bhāva or the lord of Lābha in Dhana, [or] both are in a kendra or koṇa, the person will be wealthy.",
+      "notes": "Вторая строка прочитана как ещё одно условие богатства. Перед tāv ubhau союза нет.",
+      "uncertainties": []
+    },
+    {
+      "number": "5",
+      "ru": "Если владыка Дханы в угловом раши, владыка Лабхи в триконе от него и [последний] соединён с Гуру и Шукрой или под их взглядом, предскажи обретение богатства.",
+      "en": "If the lord of Dhana occupies an angular rāśi and the lord of Lābha a trikoṇa from it, with [the latter] joined to or aspected by Guru and Śukra, predict a gain of wealth.",
+      "notes": "tattrikoṇage понято как «в триконе от него».",
+      "uncertainties": [
+        "Неясно, к которому из двух владык относятся yute и dṛṣṭe и требуется ли одновременное выполнение обоих условий."
+      ]
+    },
+    {
+      "number": "6",
+      "ru": "Если владыка Дханы в Рипу-бхаве и владыка Лабхи там же, либо Дхана и Ая заняты пагубными [грахами] или под их взглядом, человек поистине беден.",
+      "en": "If the lord of Dhana occupies Ripu-bhāva and the lord of Lābha is there too, or if Dhana and Āya are occupied or aspected by malefic [grahas], the person is poor indeed.",
+      "notes": "Дхана и Ая — второй и одиннадцатый дома.",
+      "uncertainties": [
+        "Двойственное dhanāyau может обозначать и самих владык этих домов."
+      ]
+    },
+    {
+      "number": "7",
+      "ru": "Если оба владыки, Дханы и Лабхи, зашли и соединены с пагубными грахами, человек с рождения терпит нужду и добывает еду подаянием.",
+      "en": "If the lords of Dhana and Lābha have both set and are joined to malefic grahas, the person lives in poverty from birth and obtains food by begging.",
+      "notes": "adhipāv astau прочитано как двойственное число от adhipa и asta.",
+      "uncertainties": []
+    },
+    {
+      "number": "8",
+      "ru": "Если владыки Дханы и Лабхи в шестом, восьмом [доме] или в Вьяе, Куджа в Лабхе, а Раху в Дхане, царская кара приведёт к утрате богатства.",
+      "en": "If the lords of Dhana and Lābha are in the sixth or eighth [house] or in Vyaya, with Kuja in Lābha and Rāhu in Dhana, punishment by the king will bring loss of wealth.",
+      "notes": "В kujodhane выделены kujo dhane, rāhū принято за rāhuḥ. rājadaṇḍa может означать и взысканный царём штраф.",
+      "uncertainties": []
+    },
+    {
+      "number": "9",
+      "ru": "Если Джива в Лабхе, Шукра в Дхане, владыка Дханы соединён с благой [грахой] и в Вьяе также находится благая [граха], богатство расходуется на дела дхармы.",
+      "en": "If Jīva is in Lābha, Śukra in Dhana, the lord of Dhana joined to a benefic [graha] and Vyaya likewise occupied by a benefic, wealth is spent on works of dharma.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "10",
+      "ru": "Если владыка Дханы в собственном знаке или в учче, знай, лучший из дваждырождённых, что рождённый кормит людей, помогает другим и пользуется славой.",
+      "en": "If the lord of Dhana is in his own sign or in ucca, know, best of the twice-born, that the person born nourishes people, benefits others and is renowned.",
+      "notes": "svabhocca разделено на svabha и ucca.",
+      "uncertainties": []
+    },
+    {
+      "number": "11",
+      "ru": "Когда владыка Дханы пребывает в Параватамше или одной из следующих [амш] и соединён с благой [грахой], всякий достаток приходит в дом такого человека без труда.",
+      "en": "When the lord of Dhana is in Pārāvatāṃśa or one of the following [aṃśas] and is joined to a benefic [graha], every kind of wealth comes to the person’s home without effort.",
+      "notes": "Паравата названа среди сочетаний варг в 6.46. Здесь сохранена форма Pārāvatāṃśa.",
+      "uncertainties": []
+    },
+    {
+      "number": "12",
+      "ru": "Если силён владыка Нетры (глаз), у человека красивые глаза. Если он в шестом, восьмом [доме] или в Вьяе, у человека изъян зрения.",
+      "en": "If the lord of Netra (the eyes) is strong, the person has beautiful eyes. If he is in the sixth or eighth [house] or in Vyaya, the person has impaired sight.",
+      "notes": "netreśa по контексту — владыка второго дома. netravaikalya может обозначать и физический изъян глаз.",
+      "uncertainties": []
+    },
+    {
+      "number": "13",
+      "ru": "Когда владыка Дханы соединён с пагубной [грахой] и в самой Дхане стоит пагубная [граха], человек злословит, говорит неправду и страдает от недуга, связанного с ватой.",
+      "en": "When the lord of Dhana is joined to a malefic [graha] and a malefic occupies Dhana itself, the person slanders others, speaks falsely and suffers from a disorder of vāta.",
+      "notes": "vāta здесь «ветер» как телесное начало. Конкретная болезнь не названа.",
+      "uncertainties": []
+    }
+  ]
+}

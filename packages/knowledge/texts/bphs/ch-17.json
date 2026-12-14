@@ -20,196 +20,308 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथ विप्र फलं वक्ष्ये षष्ठभावसमुद्भवम्।\nदेहे रोगव्रणाद्यं तत् श्रूयतामेकचेतसा",
-      "iast": "atha vipra phalaṃ vakṣye ṣaṣṭhabhāvasamudbhavam|\ndehe rogavraṇādyaṃ tat śrūyatāmekacetasā"
+      "iast": "atha vipra phalaṃ vakṣye ṣaṣṭhabhāvasamudbhavam|\ndehe rogavraṇādyaṃ tat śrūyatāmekacetasā",
+      "workingTranslation": {
+        "ru": "Теперь, о брахман, расскажу о плодах шестой бхавы — о болезнях, ранах и прочих телесных недугах. Слушай, сосредоточив ум на одном.",
+        "en": "Now, Brahmin, I shall tell you what arises from the sixth bhāva — illness, wounds and other afflictions of the body. Listen with undivided attention."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "षष्ठाधिपः स्वगेहे वा देहे वाऽप्यष्टमे स्थितः।\nतदा व्रणा भवेद्देहे षष्ठराशिसमाश्रते",
-      "iast": "ṣaṣṭhādhipaḥ svagehe vā dehe vā'pyaṣṭame sthitaḥ|\ntadā vraṇā bhaveddehe ṣaṣṭharāśisamāśrate"
+      "iast": "ṣaṣṭhādhipaḥ svagehe vā dehe vā'pyaṣṭame sthitaḥ|\ntadā vraṇā bhaveddehe ṣaṣṭharāśisamāśrate",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] стоит в своём доме, в Дехе или в восьмом [доме], рана появится на той части тела, которая соответствует шестому раши.",
+        "en": "If the lord of the sixth [house] occupies his own house, Deha or the eighth [house], a wound will appear on the part of the body corresponding to the sixth rāśi."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "एवं पित्रादिभावेशास्तत्तत्कारकसंयुताः।\nव्रणाधिपयुताश्चापि षष्ठाष्टमयुता यदि",
-      "iast": "evaṃ pitrādibhāveśāstattatkārakasaṃyutāḥ|\nvraṇādhipayutāścāpi ṣaṣṭhāṣṭamayutā yadi"
+      "iast": "evaṃ pitrādibhāveśāstattatkārakasaṃyutāḥ|\nvraṇādhipayutāścāpi ṣaṣṭhāṣṭamayutā yadi",
+      "workingTranslation": {
+        "ru": "Так же, если владыки бхав отца и прочих [родных] соединены каждый со своим каракой, а также с владыкой ран и связаны с шестым и восьмым [домами]…",
+        "en": "Likewise, if the lords of the bhāvas of the father and other [relatives] are each joined to the corresponding kāraka as well as to the lord of wounds and are connected with the sixth and eighth [houses]…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "तेषामपि व्रणं वाच्यमादित्ये न शिरोव्रणम्।\nइन्दुना च मुखे कण्ठे भौमेन ज्ञेन नाभिषु",
-      "iast": "teṣāmapi vraṇaṃ vācyamāditye na śirovraṇam|\nindunā ca mukhe kaṇṭhe bhaumena jñena nābhiṣu"
+      "iast": "teṣāmapi vraṇaṃ vācyamāditye na śirovraṇam|\nindunā ca mukhe kaṇṭhe bhaumena jñena nābhiṣu",
+      "workingTranslation": {
+        "ru": "…им тоже следует предсказать рану. При Адитье — рану на голове, при Инду — на лице, при Бхауме — на шее, при Джне — у пупка…",
+        "en": "…predict a wound for them too. With Āditya, a wound on the head, with Indu on the face, with Bhauma on the neck, with Jña at the navel…"
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "गुरुणा नासिकायां च भृगुणा नयने पदे।\nशनिना राहुणा कुक्षौ केतुना च तथा भवेत्",
-      "iast": "guruṇā nāsikāyāṃ ca bhṛguṇā nayane pade|\nśaninā rāhuṇā kukṣau ketunā ca tathā bhavet"
+      "iast": "guruṇā nāsikāyāṃ ca bhṛguṇā nayane pade|\nśaninā rāhuṇā kukṣau ketunā ca tathā bhavet",
+      "workingTranslation": {
+        "ru": "…при Гуру — на носу, при Бхригу — на глазу, при Шани — на стопе, при Раху — на животе и при Кету там же.",
+        "en": "…with Guru on the nose, with Bhṛgu on the eye, with Śani on the foot, with Rāhu on the belly and with Ketu there as well."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "लग्नाधिपः कुजक्षेत्रे बुधभे यदि संस्थितः।\nयत्र कुत्र स्थितो ज्ञेन वीक्षितो मुखरुक्प्रदः",
-      "iast": "lagnādhipaḥ kujakṣetre budhabhe yadi saṃsthitaḥ|\nyatra kutra sthito jñena vīkṣito mukharukpradaḥ"
+      "iast": "lagnādhipaḥ kujakṣetre budhabhe yadi saṃsthitaḥ|\nyatra kutra sthito jñena vīkṣito mukharukpradaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны стоит в кшетре Куджи или в знаке Будхи, то, где бы он ни находился, под взглядом Джни он приносит боль во рту.",
+        "en": "If the lord of the lagna occupies Kuja’s kṣetra or Budha’s sign, then wherever he is placed, under Jña’s aspect he brings pain in the mouth."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "लग्नाधिपौ कुजबुधौ चन्द्रेण यदि संयुतौ।\nराहुणा शनिना सार्द्धं कुष्ठं तत्र विनिर्दिशेत्",
-      "iast": "lagnādhipau kujabudhau candreṇa yadi saṃyutau|\nrāhuṇā śaninā sārddhaṃ kuṣṭhaṃ tatra vinirdiśet"
+      "iast": "lagnādhipau kujabudhau candreṇa yadi saṃyutau|\nrāhuṇā śaninā sārddhaṃ kuṣṭhaṃ tatra vinirdiśet",
+      "workingTranslation": {
+        "ru": "Если оба владыки лагны, Куджа и Будха, соединены с Чандрой вместе с Раху и Шани, следует предсказать куштху (кожный недуг).",
+        "en": "If the two lords of the lagna, Kuja and Budha, are joined to Candra together with Rāhu and Śani, predict kuṣṭha (a skin ailment)."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "लग्नाधिपं विना लग्ने स्थितश्चेत्तमसा शशी।\nस्वेतकुष्ठं तदा कृष्णकुष्ठं च शनिना सह",
-      "iast": "lagnādhipaṃ vinā lagne sthitaścettamasā śaśī|\nsvetakuṣṭhaṃ tadā kṛṣṇakuṣṭhaṃ ca śaninā saha"
+      "iast": "lagnādhipaṃ vinā lagne sthitaścettamasā śaśī|\nsvetakuṣṭhaṃ tadā kṛṣṇakuṣṭhaṃ ca śaninā saha",
+      "workingTranslation": {
+        "ru": "Когда Шашин стоит в лагне вместе с Тамасом, без владыки лагны, [возникает] белая куштха, а с Шани — чёрная куштха…",
+        "en": "When Śaśin occupies the lagna with Tamas, without the lord of the lagna, white kuṣṭha [arises], and with Śani, black kuṣṭha…"
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "कुजेन रक्तकुष्ठं स्यात्तत्तदेवं विचारयेत्।\nलग्ने षष्ठाष्टमाधोशौ रविणा यदि संयुतौ",
-      "iast": "kujena raktakuṣṭhaṃ syāttattadevaṃ vicārayet|\nlagne ṣaṣṭhāṣṭamādhośau raviṇā yadi saṃyutau"
+      "iast": "kujena raktakuṣṭhaṃ syāttattadevaṃ vicārayet|\nlagne ṣaṣṭhāṣṭamādhośau raviṇā yadi saṃyutau",
+      "workingTranslation": {
+        "ru": "…с Куджей — красная куштха. Так суди о каждом случае. Если в лагне владыки шестого и восьмого [домов] соединены с Рави…",
+        "en": "…with Kuja, red kuṣṭha. Judge each case in this way. If the lords of the sixth and eighth [houses] are joined to Ravi in the lagna…"
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "ज्वरगण्डः कुजे ग्रन्थिः शस्त्रव्रणमथापि वा।\nबुधेन पित्तं गुरुणा रोगाभावं विनिर्दिशेत्",
-      "iast": "jvaragaṇḍaḥ kuje granthiḥ śastravraṇamathāpi vā|\nbudhena pittaṃ guruṇā rogābhāvaṃ vinirdiśet"
+      "iast": "jvaragaṇḍaḥ kuje granthiḥ śastravraṇamathāpi vā|\nbudhena pittaṃ guruṇā rogābhāvaṃ vinirdiśet",
+      "workingTranslation": {
+        "ru": "…[грозит] беда от лихорадки, при Кудже — опухший узел или же рана от оружия. При Будхе предскажи [расстройство] питты, при Гуру — отсутствие болезни.",
+        "en": "…[there is] danger from fever, with Kuja a swelling or a wound from a weapon. With Budha predict [a disorder of] pitta, with Guru freedom from disease."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "स्त्रीभिः शुक्रेण शशिना वायुना संयुतो यदि।\nगण्डश्चाण्डालतो नाभौ तमःकेतुयुते भयम्",
-      "iast": "strībhiḥ śukreṇa śaśinā vāyunā saṃyuto yadi|\ngaṇḍaścāṇḍālato nābhau tamaḥketuyute bhayam"
+      "iast": "strībhiḥ śukreṇa śaśinā vāyunā saṃyuto yadi|\ngaṇḍaścāṇḍālato nābhau tamaḥketuyute bhayam",
+      "workingTranslation": {
+        "ru": "При Шукре [беда] от женщин, при Шашине — от ветра. Если [есть] соединение, беда от чандалы [грозит] области пупка. При соединении с Тамасом и Кету — опасность.",
+        "en": "With Śukra [trouble comes] from women, with Śaśin from wind. If [there is] a conjunction, trouble from a Caṇḍāla [threatens] the navel. With Tamas and Ketu there is danger."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "चन्द्रेण गण्डः सलिलैः कफश्लेष्मादिना भवेत्।\nएवं पित्रादिभानां तत्तत्कारकयोगतः",
-      "iast": "candreṇa gaṇḍaḥ salilaiḥ kaphaśleṣmādinā bhavet|\nevaṃ pitrādibhānāṃ tattatkārakayogataḥ"
+      "iast": "candreṇa gaṇḍaḥ salilaiḥ kaphaśleṣmādinā bhavet|\nevaṃ pitrādibhānāṃ tattatkārakayogataḥ",
+      "workingTranslation": {
+        "ru": "При Чандре беда бывает от воды, от капхи, слизи и тому подобного. Так же и для знаков отца и прочих [родных] по соединению с соответствующим каракой…",
+        "en": "With Candra danger comes from water, from kapha, phlegm and the like. Likewise for the signs of the father and other [relatives], according to the conjunction with each corresponding kāraka…"
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "गण्डं तेषां वदेदेवमुह्यमत्र मनीषिभिः।\nरोगस्थानगते पापे तदीशे पापसंयुते",
-      "iast": "gaṇḍaṃ teṣāṃ vadedevamuhyamatra manīṣibhiḥ|\nrogasthānagate pāpe tadīśe pāpasaṃyute"
+      "iast": "gaṇḍaṃ teṣāṃ vadedevamuhyamatra manīṣibhiḥ|\nrogasthānagate pāpe tadīśe pāpasaṃyute",
+      "workingTranslation": {
+        "ru": "…предскажи им беду. Так здесь следует рассуждать мудрым. Если в доме Роги (болезни) пагубная [граха], его владыка соединён с пагубной [грахой]…",
+        "en": "…predict danger for them. This is how the wise should reason here. If a malefic [graha] occupies the house of Roga (illness), its lord is joined to a malefic…"
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "राहुणा संयुते मन्दे सर्वदा रोगसंयुतः।\nरोगस्थानगते भौमे तदीशे रंध्रसंयुते",
-      "iast": "rāhuṇā saṃyute mande sarvadā rogasaṃyutaḥ|\nrogasthānagate bhaume tadīśe raṃdhrasaṃyute"
+      "iast": "rāhuṇā saṃyute mande sarvadā rogasaṃyutaḥ|\nrogasthānagate bhaume tadīśe raṃdhrasaṃyute",
+      "workingTranslation": {
+        "ru": "…а Манда соединён с Раху, [человек] постоянно болеет. Если Бхаума стоит в доме Роги, а владыка этого дома связан с Рандхрой…",
+        "en": "…and Manda is joined to Rāhu, [the person] is constantly ill. If Bhauma occupies the house of Roga and its lord is connected with Randhra…"
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "षड्वर्षे द्वादशे वर्षे ज्वररोगी भवेन्नरः।\nषष्ठस्थानगते जीवे तद्गृहे चन्द्रसंयुते",
-      "iast": "ṣaḍvarṣe dvādaśe varṣe jvararogī bhavennaraḥ|\nṣaṣṭhasthānagate jīve tadgṛhe candrasaṃyute"
+      "iast": "ṣaḍvarṣe dvādaśe varṣe jvararogī bhavennaraḥ|\nṣaṣṭhasthānagate jīve tadgṛhe candrasaṃyute",
+      "workingTranslation": {
+        "ru": "…на шестом и двенадцатом годах жизни человек болеет лихорадкой. Если Джива в шестом доме, а Чандра занимает его дом…",
+        "en": "…the person suffers from fever in the sixth and twelfth years of life. If Jīva is in the sixth house and Candra occupies his house…"
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "द्वाविंशौकोनविंशेऽब्दे कुष्ठरोगं विनिर्दिशेत्।\nरोगस्थानं गतो राहुः केन्द्रे मान्दिसमन्विते",
-      "iast": "dvāviṃśaukonaviṃśe'bde kuṣṭharogaṃ vinirdiśet|\nrogasthānaṃ gato rāhuḥ kendre māndisamanvite"
+      "iast": "dvāviṃśaukonaviṃśe'bde kuṣṭharogaṃ vinirdiśet|\nrogasthānaṃ gato rāhuḥ kendre māndisamanvite",
+      "workingTranslation": {
+        "ru": "…на двадцать втором и девятнадцатом годах предскажи куштху. Если Раху в доме Роги, в кендре Манди…",
+        "en": "…predict kuṣṭha in the twenty-second and nineteenth years. If Rāhu occupies the house of Roga, Māndi is in a kendra…"
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "लग्नेशे नाशराशिस्थे षड्विंशे क्षयरोगता।\nव्ययेशे रोगराशिस्थे तदीशे व्ययराशिगे",
-      "iast": "lagneśe nāśarāśisthe ṣaḍviṃśe kṣayarogatā|\nvyayeśe rogarāśisthe tadīśe vyayarāśige"
+      "iast": "lagneśe nāśarāśisthe ṣaḍviṃśe kṣayarogatā|\nvyayeśe rogarāśisthe tadīśe vyayarāśige",
+      "workingTranslation": {
+        "ru": "…а владыка лагны в знаке Наши (гибели), на двадцать шестом [году] — истощающая болезнь. Если владыка Вьяи в знаке Роги, а его владыка в знаке Вьяи…",
+        "en": "…and the lord of the lagna is in the sign of Nāśa (destruction), a wasting illness [occurs] in the twenty-sixth [year]. If the lord of Vyaya is in the sign of Roga and its lord in the sign of Vyaya…"
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "त्रिंशद्वर्षैकोनवर्षे गुल्मरोगं विनिर्दिशेत्।\nरिपुस्थेनगते चन्द्रे शशिना संयुते सति",
-      "iast": "triṃśadvarṣaikonavarṣe gulmarogaṃ vinirdiśet|\nripusthenagate candre śaśinā saṃyute sati"
+      "iast": "triṃśadvarṣaikonavarṣe gulmarogaṃ vinirdiśet|\nripusthenagate candre śaśinā saṃyute sati",
+      "workingTranslation": {
+        "ru": "…когда до тридцати лет останется год предскажи болезнь гулма. Если Чандра находится в доме Рипу и соединён с Шашином…",
+        "en": "…at thirty years less one, predict the disease called gulma. If Candra occupies the house of Ripu and is joined to Śaśin…"
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "पञ्चपञ्चाशदब्देषु रक्तकुष्ठं विनिर्दिशेत्।\nलग्नेशे लग्नराशिस्थे मन्दे शत्रुसमन्विते",
-      "iast": "pañcapañcāśadabdeṣu raktakuṣṭhaṃ vinirdiśet|\nlagneśe lagnarāśisthe mande śatrusamanvite"
+      "iast": "pañcapañcāśadabdeṣu raktakuṣṭhaṃ vinirdiśet|\nlagneśe lagnarāśisthe mande śatrusamanvite",
+      "workingTranslation": {
+        "ru": "…на пятьдесят пятом году предскажи красную куштху. Если владыка лагны в самом раши лагны, а Манда связан с Шатру…",
+        "en": "…predict red kuṣṭha in the fifty-fifth year. If the lord of the lagna occupies the very rāśi of the lagna and Manda is connected with Śatru…"
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "एकोनषष्टिवर्षे तु वातरोगार्दितो भवेत्।\nरंध्रेशे रिपुराशिस्थे व्ययेशे लग्नसंस्थिते",
-      "iast": "ekonaṣaṣṭivarṣe tu vātarogārdito bhavet|\nraṃdhreśe ripurāśisthe vyayeśe lagnasaṃsthite"
+      "iast": "ekonaṣaṣṭivarṣe tu vātarogārdito bhavet|\nraṃdhreśe ripurāśisthe vyayeśe lagnasaṃsthite",
+      "workingTranslation": {
+        "ru": "…на пятьдесят девятом году [человек] страдает от болезни ваты. Если владыка Рандхры в знаке Рипу, владыка Вьяи в лагне…",
+        "en": "…in the fifty-ninth year [the person] is afflicted by a disorder of vāta. If the lord of Randhra is in the sign of Ripu, the lord of Vyaya in the lagna…"
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "चन्द्रे षष्ठेश्संयुक्ते वसुवर्षे मृगाद्भयम्।\nषष्ठाष्टमगतो रहुस्तस्मादष्टगते शनौ",
-      "iast": "candre ṣaṣṭheśsaṃyukte vasuvarṣe mṛgādbhayam|\nṣaṣṭhāṣṭamagato rahustasmādaṣṭagate śanau"
+      "iast": "candre ṣaṣṭheśsaṃyukte vasuvarṣe mṛgādbhayam|\nṣaṣṭhāṣṭamagato rahustasmādaṣṭagate śanau",
+      "workingTranslation": {
+        "ru": "…а Чандра соединён с владыкой шестого [дома], в год, обозначенный числом Васу, [грозит] опасность от зверя. Если Раху в шестом или восьмом [доме], а Шани в восьмом от него…",
+        "en": "…and Candra is joined to the lord of the sixth [house], in the year denoted by the number of the Vasus [there is] danger from a wild animal. If Rāhu is in the sixth or eighth [house] and Śani in the eighth from him…"
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "जातस्य जन्मतो विप्र प्रथमे च द्वितीयके।\nवस्तरेऽग्निभयं तस्य त्रिवर्षे पक्षिदोषभाक्",
-      "iast": "jātasya janmato vipra prathame ca dvitīyake|\nvastare'gnibhayaṃ tasya trivarṣe pakṣidoṣabhāk"
+      "iast": "jātasya janmato vipra prathame ca dvitīyake|\nvastare'gnibhayaṃ tasya trivarṣe pakṣidoṣabhāk",
+      "workingTranslation": {
+        "ru": "…то в первый и второй годы от рождения, о брахман, ребёнку грозит огонь, а на третьем году ему причинят вред птицы.",
+        "en": "…in the first and second years after birth, Brahmin, the child faces danger from fire, and in the third year suffers harm from birds."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "षष्ठाष्टमगते सूर्ये तद्व्यये चन्द्रसंयुतः।\nपंचमे नवमेऽब्दे तु जलभीतिं विनिर्दिशेत्",
-      "iast": "ṣaṣṭhāṣṭamagate sūrye tadvyaye candrasaṃyutaḥ|\npaṃcame navame'bde tu jalabhītiṃ vinirdiśet"
+      "iast": "ṣaṣṭhāṣṭamagate sūrye tadvyaye candrasaṃyutaḥ|\npaṃcame navame'bde tu jalabhītiṃ vinirdiśet",
+      "workingTranslation": {
+        "ru": "Когда Сурья находится в шестом или восьмом [доме], а в двенадцатом от него Чандра, предскажи страх перед водой на пятом и девятом годах.",
+        "en": "When Sūrya occupies the sixth or eighth [house] and Candra is in the twelfth from him, predict fear of water in the fifth and ninth years."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "अष्टमे मन्दसंयुक्ते तस्माद्वा द्वादशे कुजः।\nत्रिंशाब्दे दशमेऽब्दे तु स्फोटकादि विनिर्दिशेत्",
-      "iast": "aṣṭame mandasaṃyukte tasmādvā dvādaśe kujaḥ|\ntriṃśābde daśame'bde tu sphoṭakādi vinirdiśet"
+      "iast": "aṣṭame mandasaṃyukte tasmādvā dvādaśe kujaḥ|\ntriṃśābde daśame'bde tu sphoṭakādi vinirdiśet",
+      "workingTranslation": {
+        "ru": "Если в восьмом [доме] Манда или в двенадцатом от него Куджа, на тридцатом и десятом годах предскажи волдыри и тому подобное.",
+        "en": "If Manda occupies the eighth [house] or Kuja the twelfth from him, predict blisters and the like in the thirtieth and tenth years."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "रंध्रेशे राहुसंयुक्ते तदंशे रंध्रकोणगे।\nद्वाविंशेऽष्टादशे वर्षे ग्रन्थिमेहादिपीडनम्",
-      "iast": "raṃdhreśe rāhusaṃyukte tadaṃśe raṃdhrakoṇage|\ndvāviṃśe'ṣṭādaśe varṣe granthimehādipīḍanam"
+      "iast": "raṃdhreśe rāhusaṃyukte tadaṃśe raṃdhrakoṇage|\ndvāviṃśe'ṣṭādaśe varṣe granthimehādipīḍanam",
+      "workingTranslation": {
+        "ru": "Если владыка Рандхры соединён с Раху, а его амша находится в коне от Рандхры, на двадцать втором и восемнадцатом годах [человека] мучают уплотнения, расстройства мочеиспускания и прочие недуги.",
+        "en": "If the lord of Randhra is joined to Rāhu and his aṃśa occupies a koṇa from Randhra, in the twenty-second and eighteenth years [the person] suffers from swellings, urinary ailments and the like."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "लाभेशे रिपुभावस्थे रोगेशे लाभराशिगे।\nएकत्रिंशत्समे वर्षे शत्रुमूलाद्धनव्ययः",
-      "iast": "lābheśe ripubhāvasthe rogeśe lābharāśige|\nekatriṃśatsame varṣe śatrumūlāddhanavyayaḥ"
+      "iast": "lābheśe ripubhāvasthe rogeśe lābharāśige|\nekatriṃśatsame varṣe śatrumūlāddhanavyayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Рипу-бхаве, а владыка Роги в раши Лабхи, на тридцать первом году [предстоят] денежные расходы из-за врага.",
+        "en": "If the lord of Lābha occupies Ripu-bhāva and the lord of Roga the rāśi of Lābha, the thirty-first year [brings] expenditure on account of an enemy."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "सुतेशे रिपुभावस्थे षष्ठेशे गुरुसंयुते।\nव्ययेशे लग्नभावस्थे तस्य पुत्रो रिपुर्भवेत्",
-      "iast": "suteśe ripubhāvasthe ṣaṣṭheśe gurusaṃyute|\nvyayeśe lagnabhāvasthe tasya putro ripurbhavet"
+      "iast": "suteśe ripubhāvasthe ṣaṣṭheśe gurusaṃyute|\nvyayeśe lagnabhāvasthe tasya putro ripurbhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в Рипу-бхаве, владыка шестого [дома] соединён с Гуру, а владыка Вьяи в бхаве лагны, сын человека станет его врагом.",
+        "en": "If the lord of Suta occupies Ripu-bhāva, the lord of the sixth [house] is joined to Guru and the lord of Vyaya is in the bhāva of the lagna, the person’s son becomes his enemy."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "लग्नेशे षष्ठराशिस्थे तदीशे षष्ठराशिगे।\nदशमैकोनविंशेऽब्दे शुनकाद्भीतिरुच्यते",
-      "iast": "lagneśe ṣaṣṭharāśisthe tadīśe ṣaṣṭharāśige|\ndaśamaikonaviṃśe'bde śunakādbhītirucyate"
+      "iast": "lagneśe ṣaṣṭharāśisthe tadīśe ṣaṣṭharāśige|\ndaśamaikonaviṃśe'bde śunakādbhītirucyate",
+      "workingTranslation": {
+        "ru": "Когда владыка лагны в шестом раши, а владыка этого раши тоже в шестом, говорят о страхе перед собакой на десятом и девятнадцатом годах.",
+        "en": "When the lord of the lagna occupies the sixth rāśi and its lord is also in the sixth, fear of a dog is foretold in the tenth and nineteenth years."
+      }
     }
   ]
 }

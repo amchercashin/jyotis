@@ -33,8 +33,10 @@
 
 - В [renderings.tsv](../../tools/texts/renderings.tsv) добавлено 70 переводов
   (все стихи главы, кроме четырёх уже существовавших 3.3–3.6; их не
-  перезаписывали). В гл. 3 теперь 74/74 `workingTranslation`; всего в корпусе
-  **126** рабочих переводов (было 56). Это же число отражено в `manifest.json`.
+  перезаписывали). В гл. 3 теперь 74/74 `workingTranslation`. После
+  Codex-батча 1 (гл. 1–2, 4–19; см.
+  [отчёт](bphs-codex-batch-1-review.md)) всего в корпусе **498** рабочих
+  переводов. Это же число отражено в `manifest.json`.
 - [renderings-notes.tsv](../../tools/texts/renderings-notes.tsv) — шесть
   примечаний (RU/EN) к `uncertain`-стихам 22, 55, 71, 72, 73, 74.
   [build.py](../../tools/texts/build.py) кладёт их в поле `commentary`; читалка

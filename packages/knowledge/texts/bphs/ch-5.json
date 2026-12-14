@@ -20,168 +20,264 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथाहं सम्प्रवक्ष्यामि तवाग्रे द्विजसत्तम।\nभावहोराघटीसंज्ञलग्नानीति पृथक् पृथक्",
-      "iast": "athāhaṃ sampravakṣyāmi tavāgre dvijasattama|\nbhāvahorāghaṭīsaṃjñalagnānīti pṛthak pṛthak"
+      "iast": "athāhaṃ sampravakṣyāmi tavāgre dvijasattama|\nbhāvahorāghaṭīsaṃjñalagnānīti pṛthak pṛthak",
+      "workingTranslation": {
+        "ru": "Теперь, лучший из дваждырождённых, я расскажу тебе по отдельности о лагнах, которые зовутся бхава-лагной, хора-лагной и гхати-лагной.",
+        "en": "Now, best of the twice-born, I shall tell you separately about the lagnas called bhāva-lagna, horā-lagna and ghaṭī-lagna."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "सूर्योदयं समारभ्य घटिकानां तु पंचकम्।\nप्रयाति जन्मपर्यन्तं भावलग्नं तदेव हि",
-      "iast": "sūryodayaṃ samārabhya ghaṭikānāṃ tu paṃcakam|\nprayāti janmaparyantaṃ bhāvalagnaṃ tadeva hi"
+      "iast": "sūryodayaṃ samārabhya ghaṭikānāṃ tu paṃcakam|\nprayāti janmaparyantaṃ bhāvalagnaṃ tadeva hi",
+      "workingTranslation": {
+        "ru": "От восхода Сурьи до самого рождения [лагна] продвигается [на один раши] за каждые пять гхатик. Это и есть бхава-лагна.",
+        "en": "From the rising of Sūrya until birth, [the lagna] advances [one rāśi] every five ghaṭikās. This is the bhāva-lagna."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "इष्टं घट्यादिकं भक्त्वा पंचभिर्भादिजं फलम्।\nयोज्यमौदयिके सूर्ये भावलग्नं स्फुटं च तत्",
-      "iast": "iṣṭaṃ ghaṭyādikaṃ bhaktvā paṃcabhirbhādijaṃ phalam|\nyojyamaudayike sūrye bhāvalagnaṃ sphuṭaṃ ca tat"
+      "iast": "iṣṭaṃ ghaṭyādikaṃ bhaktvā paṃcabhirbhādijaṃ phalam|\nyojyamaudayike sūrye bhāvalagnaṃ sphuṭaṃ ca tat",
+      "workingTranslation": {
+        "ru": "Раздели искомое [время] в гхати и их долях на пять. Результат в раши и их долях прибавь к положению Сурьи при восходе. Такова сфута бхава-лагны, её точное положение.",
+        "en": "Divide the given [time] in ghaṭīs and their fractions by five. Add the result in rāśis and their subdivisions to the position of Sūrya at sunrise. This gives the sphuṭa, the exact position of the bhāva-lagna."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "तथा सार्धद्विघटिकामितादर्कोदयाद् द्विज।\nप्रयाति लग्नं तन्नाम होरालग्नं प्रचक्षते",
-      "iast": "tathā sārdhadvighaṭikāmitādarkodayād dvija|\nprayāti lagnaṃ tannāma horālagnaṃ pracakṣate"
+      "iast": "tathā sārdhadvighaṭikāmitādarkodayād dvija|\nprayāti lagnaṃ tannāma horālagnaṃ pracakṣate",
+      "workingTranslation": {
+        "ru": "Так же, о дваждырождённый, лагну, которая от восхода Арки продвигается [на один раши] за две с половиной гхатики, называют хора-лагной.",
+        "en": "Likewise, twice-born one, the lagna that advances [one rāśi] every two and a half ghaṭikās from the rising of Arka is called the horā-lagna."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "इष्टघट्यादिकं द्विघ्नं पञ्चाप्तं भादिकं च यत्।\nयोज्यमौदयिके भानौ होरालग्नं स्फुटं हि तत्",
-      "iast": "iṣṭaghaṭyādikaṃ dvighnaṃ pañcāptaṃ bhādikaṃ ca yat|\nyojyamaudayike bhānau horālagnaṃ sphuṭaṃ hi tat"
+      "iast": "iṣṭaghaṭyādikaṃ dvighnaṃ pañcāptaṃ bhādikaṃ ca yat|\nyojyamaudayike bhānau horālagnaṃ sphuṭaṃ hi tat",
+      "workingTranslation": {
+        "ru": "Удвой искомое [время] в гхати и их долях и раздели на пять. Результат в раши и их долях прибавь к положению Бхану при восходе. Такова сфута хора-лагны.",
+        "en": "Double the given [time] in ghaṭīs and their fractions and divide by five. Add the result in rāśis and their subdivisions to the position of Bhānu at sunrise. This gives the sphuṭa of the horā-lagna."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "कथयामि घटीलग्नं सृनु त्वं द्विजसत्तम।\nसूर्योदयत् समारभ्य जन्मकालावधि क्रमात्",
-      "iast": "kathayāmi ghaṭīlagnaṃ sṛnu tvaṃ dvijasattama|\nsūryodayat samārabhya janmakālāvadhi kramāt"
+      "iast": "kathayāmi ghaṭīlagnaṃ sṛnu tvaṃ dvijasattama|\nsūryodayat samārabhya janmakālāvadhi kramāt",
+      "workingTranslation": {
+        "ru": "Расскажу о гхати-лагне. Слушай, лучший из дваждырождённых. От восхода Сурьи и вплоть до часа рождения, по порядку…",
+        "en": "I shall tell you about the ghaṭī-lagna. Listen, best of the twice-born. From the rising of Sūrya until the moment of birth, step by step…"
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "एकैकघटिकामानात् लग्नं यद्याति भादिकम्।\nतदेव घटिकालग्नं कथितं नारदादिभिः",
-      "iast": "ekaikaghaṭikāmānāt lagnaṃ yadyāti bhādikam|\ntadeva ghaṭikālagnaṃ kathitaṃ nāradādibhiḥ"
+      "iast": "ekaikaghaṭikāmānāt lagnaṃ yadyāti bhādikam|\ntadeva ghaṭikālagnaṃ kathitaṃ nāradādibhiḥ",
+      "workingTranslation": {
+        "ru": "…по одному раши за каждую гхатику с учётом их долей движется лагна, которую Нарада и другие назвали гхатика-лагной.",
+        "en": "…the lagna advances one rāśi for each ghaṭikā, with subdivisions in proportion. This is what Nārada and others called the ghaṭikā-lagna."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "राशयस्तु घटीतुल्याः पलार्धप्रमितांशकाः।\nयोज्यमौदयिके भनौ घटीलग्नं स्फुटं हि तत्",
-      "iast": "rāśayastu ghaṭītulyāḥ palārdhapramitāṃśakāḥ|\nyojyamaudayike bhanau ghaṭīlagnaṃ sphuṭaṃ hi tat"
+      "iast": "rāśayastu ghaṭītulyāḥ palārdhapramitāṃśakāḥ|\nyojyamaudayike bhanau ghaṭīlagnaṃ sphuṭaṃ hi tat",
+      "workingTranslation": {
+        "ru": "Число раши равно числу гхати, число градусов — половине числа пал. Прибавь это к положению Бхану при восходе. Такова сфута гхати-лагны.",
+        "en": "The number of rāśis equals the number of ghaṭīs, and the number of degrees is half the number of palas. Add this to the position of Bhānu at sunrise. This gives the sphuṭa of the ghaṭī-lagna."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "क्रमादेषां च लग्नानां भावकोष्ठं पृथक् लिखेत्।\nये ग्रहा यत्र भे तत्र ते स्थाप्या राशिलग्नवत्",
-      "iast": "kramādeṣāṃ ca lagnānāṃ bhāvakoṣṭhaṃ pṛthak likhet|\nye grahā yatra bhe tatra te sthāpyā rāśilagnavat"
+      "iast": "kramādeṣāṃ ca lagnānāṃ bhāvakoṣṭhaṃ pṛthak likhet|\nye grahā yatra bhe tatra te sthāpyā rāśilagnavat",
+      "workingTranslation": {
+        "ru": "Для каждой из этих лагн по очереди начерти отдельную сетку бхав. Грахи помести в те раши, где они находятся, как и для раши-лагны.",
+        "en": "For each of these lagnas in turn, draw a separate grid of bhāvas. Place the grahas in the rāśis they occupy, just as for the rāśi-lagna."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "वर्णदाख्यदशां भानां कथयाम्यथ तेऽग्रतः।\nयस्य विज्ञानमात्रेण वदेदायुर्भवं फलम्",
-      "iast": "varṇadākhyadaśāṃ bhānāṃ kathayāmyatha te'grataḥ|\nyasya vijñānamātreṇa vadedāyurbhavaṃ phalam"
+      "iast": "varṇadākhyadaśāṃ bhānāṃ kathayāmyatha te'grataḥ|\nyasya vijñānamātreṇa vadedāyurbhavaṃ phalam",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу тебе о даше раши, именуемой Варнада. Одного знания этой даши достаточно, чтобы судить о продолжительности жизни.",
+        "en": "Now I shall tell you about the daśā of the rāśis called Varṇada. Knowledge of this daśā alone suffices to judge the length of life."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "ओजलग्नप्रसूतानां मेषादेर्गणयेत् क्रमात्।\nसमलग्नप्रसूतानाम् मीनादेरपसव्यतः",
-      "iast": "ojalagnaprasūtānāṃ meṣādergaṇayet kramāt|\nsamalagnaprasūtānām mīnāderapasavyataḥ"
+      "iast": "ojalagnaprasūtānāṃ meṣādergaṇayet kramāt|\nsamalagnaprasūtānām mīnāderapasavyataḥ",
+      "workingTranslation": {
+        "ru": "Для рождённых с лагной в нечётном [раши] считай от Меши в прямом порядке. Для рождённых с лагной в чётном — от Мины в обратном.",
+        "en": "For those born with the lagna in an odd [rāśi], count forward from Meṣa. For those born with the lagna in an even one, count backward from Mīna."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "मेषमीनादितो जन्मलग्नान्तं गणयेत् सुधीः।\nतथैव होरालग्नान्तं गणयित्वा ततः परम्",
-      "iast": "meṣamīnādito janmalagnāntaṃ gaṇayet sudhīḥ|\ntathaiva horālagnāntaṃ gaṇayitvā tataḥ param"
+      "iast": "meṣamīnādito janmalagnāntaṃ gaṇayet sudhīḥ|\ntathaiva horālagnāntaṃ gaṇayitvā tataḥ param",
+      "workingTranslation": {
+        "ru": "Пусть сведущий ведёт счёт от Меши или Мины до джанма-лагны. Тем же способом досчитав и до хора-лагны, затем…",
+        "en": "Let the wise count from Meṣa or Mīna up to the janma-lagna. Having counted in the same way up to the horā-lagna, then…"
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "ओजत्वेन समत्वेन सयातीये उभे यदि।\nतर्हि संख्ये योजयीत वैजात्ये तु वियोजयेत्",
-      "iast": "ojatvena samatvena sayātīye ubhe yadi|\ntarhi saṃkhye yojayīta vaijātye tu viyojayet"
+      "iast": "ojatvena samatvena sayātīye ubhe yadi|\ntarhi saṃkhye yojayīta vaijātye tu viyojayet",
+      "workingTranslation": {
+        "ru": "…если оба числа одной чётности, то есть оба нечётные или оба чётные, пусть сложит их, а если разной — вычтет одно из другого.",
+        "en": "…if the two counts are of the same kind, both odd or both even, let them be added. If they differ in kind, subtract one from the other."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "मेषमीनादितः पश्चाद्यो राशिः स तु वर्णदः।\nएतत्प्रयोजनं वक्ष्ये सृणु त्वं द्विजपुंगवः।\nहोरालग्नभयोर्नेया सबलाद्वर्णदा दशा",
-      "iast": "meṣamīnāditaḥ paścādyo rāśiḥ sa tu varṇadaḥ|\netatprayojanaṃ vakṣye sṛṇu tvaṃ dvijapuṃgavaḥ|\nhorālagnabhayorneyā sabalādvarṇadā daśā"
+      "iast": "meṣamīnāditaḥ paścādyo rāśiḥ sa tu varṇadaḥ|\netatprayojanaṃ vakṣye sṛṇu tvaṃ dvijapuṃgavaḥ|\nhorālagnabhayorneyā sabalādvarṇadā daśā",
+      "workingTranslation": {
+        "ru": "Раши, к которому затем придёшь, [считая] от Меши или Мины, и есть Варнада. Теперь объясню, для чего это нужно. Слушай, лучший из дваждырождённых. Варнада-дашу следует вести от более сильного из двух раши — хора-лагны и лагны [рождения].",
+        "en": "The rāśi then reached by [counting] from Meṣa or Mīna is Varṇada. I shall explain its use. Listen, foremost of the twice-born. Begin the Varṇada-daśā from the stronger of the two rāśis, that of the horā-lagna and that of the [birth] lagna."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "यत्संख्ये वर्णदो लग्नात् तत्तत्संख्याक्रमेण तु।\nक्रमयुत्क्रमभेदेन दशा स्यादोजयुग्मयो",
-      "iast": "yatsaṃkhye varṇado lagnāt tattatsaṃkhyākrameṇa tu|\nkramayutkramabhedena daśā syādojayugmayo"
+      "iast": "yatsaṃkhye varṇado lagnāt tattatsaṃkhyākrameṇa tu|\nkramayutkramabhedena daśā syādojayugmayo",
+      "workingTranslation": {
+        "ru": "Каков по счёту Варнада от лагны, по такому числу и ведут дашу, различая прямой и обратный порядок для нечётного и чётного [раши] соответственно.",
+        "en": "The ordinal place of Varṇada from the lagna gives the count for the daśā. Proceed forward for an odd [rāśi] and backward for an even one."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "पापदृष्टिः पापयोगो वर्ण्दस्य त्रिकोणके।\nयदि स्यात् तर्हि तद्राशिपर्यन्तं तस्य जीवनं",
-      "iast": "pāpadṛṣṭiḥ pāpayogo varṇdasya trikoṇake|\nyadi syāt tarhi tadrāśiparyantaṃ tasya jīvanaṃ"
+      "iast": "pāpadṛṣṭiḥ pāpayogo varṇdasya trikoṇake|\nyadi syāt tarhi tadrāśiparyantaṃ tasya jīvanaṃ",
+      "workingTranslation": {
+        "ru": "Если в триконе от Варнады есть дришти (взгляд) пагубной [грахи] или соединение с пагубной [грахой], жизнь человека длится лишь до этого раши.",
+        "en": "If a trikoṇa from Varṇada receives the dṛṣṭi (aspect) of a malefic [graha] or has a conjunction with a malefic [graha], the person’s life lasts only up to that rāśi."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "रुद्रशूले यथैवायुर्मरणादि निरूप्यते।\nतथैव वर्णदस्यपि त्रिकोणे पापसंगमे",
-      "iast": "rudraśūle yathaivāyurmaraṇādi nirūpyate|\ntathaiva varṇadasyapi trikoṇe pāpasaṃgame"
+      "iast": "rudraśūle yathaivāyurmaraṇādi nirūpyate|\ntathaiva varṇadasyapi trikoṇe pāpasaṃgame",
+      "workingTranslation": {
+        "ru": "Как по Рудра-шуле определяют срок жизни, смерть и прочее, так же [судят] и по Варнаде, когда в триконе есть соединение с пагубной [грахой].",
+        "en": "Just as the length of life, death and other matters are determined by Rudra-śūla, so [one judges] from Varṇada when there is contact with a malefic [graha] in a trikoṇa."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "वर्णदादपि भो विप्र लग्नवच्चिन्तयेत् फलम्।\nवर्णदात् सप्तमाद् भावत् कलत्रायुर्विचिन्तयेत्",
-      "iast": "varṇadādapi bho vipra lagnavaccintayet phalam|\nvarṇadāt saptamād bhāvat kalatrāyurvicintayet"
+      "iast": "varṇadādapi bho vipra lagnavaccintayet phalam|\nvarṇadāt saptamād bhāvat kalatrāyurvicintayet",
+      "workingTranslation": {
+        "ru": "О брахман, от Варнады тоже следует судить о плодах, как от лагны. По седьмой бхаве от Варнады суди о сроке жизни супруга.",
+        "en": "Brahmin, judge the results from Varṇada too, just as from the lagna. From the seventh bhāva from Varṇada judge the lifespan of the spouse."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "एकादशादग्रजस्य तृतीयात्तु यवीयसः।\nसुतस्य पंचमे विद्यान्मातुश्चतुर्थभावत्",
-      "iast": "ekādaśādagrajasya tṛtīyāttu yavīyasaḥ|\nsutasya paṃcame vidyānmātuścaturthabhāvat"
+      "iast": "ekādaśādagrajasya tṛtīyāttu yavīyasaḥ|\nsutasya paṃcame vidyānmātuścaturthabhāvat",
+      "workingTranslation": {
+        "ru": "По одиннадцатой — о сроке жизни старшего брата, по третьей — младшего, по пятой узнай срок жизни сына, по четвёртой бхаве — матери…",
+        "en": "From the eleventh judge the lifespan of the elder brother, from the third that of the younger. Learn the son’s lifespan from the fifth and the mother’s from the fourth bhāva…"
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "पितुश्च नवमाद् भावादयुरेवं विचिन्तयेत्।\nशूलराशिदशायां वै प्रवलायामरिष्टकम्",
-      "iast": "pituśca navamād bhāvādayurevaṃ vicintayet|\nśūlarāśidaśāyāṃ vai pravalāyāmariṣṭakam"
+      "iast": "pituśca navamād bhāvādayurevaṃ vicintayet|\nśūlarāśidaśāyāṃ vai pravalāyāmariṣṭakam",
+      "workingTranslation": {
+        "ru": "…а по девятой бхаве — отца. Так следует судить о сроке жизни. Когда даша шула-раши сильна, [грозит] беда.",
+        "en": "…and the father’s from the ninth bhāva. Thus one should judge the length of life. When the daśā of the śūla-rāśi is strong, misfortune [threatens]."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "एवं तन्वादिभावानां कर्तव्या वर्णा दशा।\nपूर्ववच्च फलं ज्ञेयं देहिनां च शुभाशुभम्",
-      "iast": "evaṃ tanvādibhāvānāṃ kartavyā varṇā daśā|\npūrvavacca phalaṃ jñeyaṃ dehināṃ ca śubhāśubham"
+      "iast": "evaṃ tanvādibhāvānāṃ kartavyā varṇā daśā|\npūrvavacca phalaṃ jñeyaṃ dehināṃ ca śubhāśubham",
+      "workingTranslation": {
+        "ru": "Так следует установить Варнада-дашу для бхав, начиная с Тану. Как и прежде, надлежит узнать, какие плоды, благие и дурные, ждут воплощённых существ.",
+        "en": "In this way determine the Varṇada-daśā for the bhāvas beginning with Tanu. As before, ascertain what results, good and ill, await embodied beings."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "ग्रहनां वर्णदा नैव राशीनां वर्ण्दा दशा।\nकृत्वार्कधा राशिदशां क्रमादन्तर्दशां वदेत्",
-      "iast": "grahanāṃ varṇadā naiva rāśīnāṃ varṇdā daśā|\nkṛtvārkadhā rāśidaśāṃ kramādantardaśāṃ vadet"
+      "iast": "grahanāṃ varṇadā naiva rāśīnāṃ varṇdā daśā|\nkṛtvārkadhā rāśidaśāṃ kramādantardaśāṃ vadet",
+      "workingTranslation": {
+        "ru": "У грах нет Варнада-даши, это даша раши. Разделив дашу раши на число [частей], обозначенное словом «Арка», назови антардаши (подпериоды) по порядку.",
+        "en": "The grahas have no Varṇada-daśā. It is a daśā of the rāśis. Divide the daśā of a rāśi into as many [parts] as the word “Arka” denotes and state the antardaśās (subperiods) in order."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "एवमन्तर्दशादिं च कृत्वा तेन फलं वदेत्।\nक्रमव्युत्क्रमभेदेन लिखेदन्तर्दशामपि",
-      "iast": "evamantardaśādiṃ ca kṛtvā tena phalaṃ vadet|\nkramavyutkramabhedena likhedantardaśāmapi"
+      "iast": "evamantardaśādiṃ ca kṛtvā tena phalaṃ vadet|\nkramavyutkramabhedena likhedantardaśāmapi",
+      "workingTranslation": {
+        "ru": "Установив так антардаши и дальнейшие [деления], по ним предскажи плоды. Записывая антардаши, также различай прямой и обратный порядок.",
+        "en": "Having thus determined the antardaśās and further [divisions], predict the results from them. In writing down the antardaśās too, distinguish between forward and reverse order."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "स्वस्वदेशोद्भवं लग्नं जन्मलग्नमिमिहोच्यते।\nभावहोरादिलग्नानां सर्वत्रैव समक्रिया",
-      "iast": "svasvadeśodbhavaṃ lagnaṃ janmalagnamimihocyate|\nbhāvahorādilagnānāṃ sarvatraiva samakriyā"
+      "iast": "svasvadeśodbhavaṃ lagnaṃ janmalagnamimihocyate|\nbhāvahorādilagnānāṃ sarvatraiva samakriyā",
+      "workingTranslation": {
+        "ru": "Лагна, восходящая в каждом данном месте, именуется здесь джанма-лагной. Для бхава-лагны, хора-лагны и прочих лагн способ расчёта повсюду один.",
+        "en": "The lagna rising at the particular place in question is here called the janma-lagna. The method for the bhāva-lagna, horā-lagna and the other lagnas is the same everywhere."
+      }
     }
   ]
 }

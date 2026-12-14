@@ -20,63 +20,99 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "इत्यरिष्टं मया प्रोक्तं तद्भङ्गश्चापि कथ्यते।\nयत् समालोक्यं जातानां रिष्ताऽरिष्टं वदेद्बुधः",
-      "iast": "ityariṣṭaṃ mayā proktaṃ tadbhaṅgaścāpi kathyate|\nyat samālokyaṃ jātānāṃ riṣtā'riṣṭaṃ vadedbudhaḥ"
+      "iast": "ityariṣṭaṃ mayā proktaṃ tadbhaṅgaścāpi kathyate|\nyat samālokyaṃ jātānāṃ riṣtā'riṣṭaṃ vadedbudhaḥ",
+      "workingTranslation": {
+        "ru": "Так я рассказал об ариште (угрозе беды). Теперь расскажу и о том, что её устраняет. Рассмотрев это, сведущий скажет, грозит ли беда рождённым или нет.",
+        "en": "Thus I have spoken of ariṣṭa (danger of misfortune). Now I shall tell what cancels it. Having examined this, the discerning can say whether those born face danger or not."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "एकोऽपि ज्ञार्यशुक्राणां लग्नात् केन्द्रगतो यदि।\nअरिष्टं निखिलं हन्ति तिमिरं भास्करो यथा",
-      "iast": "eko'pi jñāryaśukrāṇāṃ lagnāt kendragato yadi|\nariṣṭaṃ nikhilaṃ hanti timiraṃ bhāskaro yathā"
+      "iast": "eko'pi jñāryaśukrāṇāṃ lagnāt kendragato yadi|\nariṣṭaṃ nikhilaṃ hanti timiraṃ bhāskaro yathā",
+      "workingTranslation": {
+        "ru": "Если хоть один из троих — Джня, Арья или Шукра — в кендре от лагны, он рассеивает всякую аришту, как Бхаскара тьму.",
+        "en": "If even one of the three, Jña, Ārya or Śukra, occupies a kendra from the lagna, he dispels all ariṣṭa as Bhāskara dispels darkness."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "एक एव बली जीवो लग्नस्थो रिष्टसंचयम्।\nहन्ति पापक्षयं भक्त्या प्रणाम इव शूलिनः",
-      "iast": "eka eva balī jīvo lagnastho riṣṭasaṃcayam|\nhanti pāpakṣayaṃ bhaktyā praṇāma iva śūlinaḥ"
+      "iast": "eka eva balī jīvo lagnastho riṣṭasaṃcayam|\nhanti pāpakṣayaṃ bhaktyā praṇāma iva śūlinaḥ",
+      "workingTranslation": {
+        "ru": "Один лишь сильный Джива в лагне уничтожает всё скопище бед, как поклон Шулину, совершённый с преданностью, истребляет грехи.",
+        "en": "A strong Jīva alone in the lagna destroys a whole host of misfortunes, just as a devoted bow to Śūlin wipes away sins."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "एक एव विलग्नेशः केन्द्रसंस्थो बलान्वितः।\nअरिष्टं निखिलं हन्ति पिनाकी त्रिपुरं यथा",
-      "iast": "eka eva vilagneśaḥ kendrasaṃstho balānvitaḥ|\nariṣṭaṃ nikhilaṃ hanti pinākī tripuraṃ yathā"
+      "iast": "eka eva vilagneśaḥ kendrasaṃstho balānvitaḥ|\nariṣṭaṃ nikhilaṃ hanti pinākī tripuraṃ yathā",
+      "workingTranslation": {
+        "ru": "Один лишь владыка лагны, если он силён и стоит в кендре, уничтожает всю аришту, как Пинакин уничтожил Трипуру.",
+        "en": "The lord of the lagna alone, strong and placed in a kendra, destroys all ariṣṭa as Pinākin destroyed Tripura."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "शुक्लपक्षे क्षपाजन्म लग्ने सौम्यनिरीक्षिते।\nविपरीतं कृष्णपक्षे तथारिष्टविनाशनं",
-      "iast": "śuklapakṣe kṣapājanma lagne saumyanirīkṣite|\nviparītaṃ kṛṣṇapakṣe tathāriṣṭavināśanaṃ"
+      "iast": "śuklapakṣe kṣapājanma lagne saumyanirīkṣite|\nviparītaṃ kṛṣṇapakṣe tathāriṣṭavināśanaṃ",
+      "workingTranslation": {
+        "ru": "Рождение ночью в светлую пакшу, когда на лагну смотрит благая [граха], а в тёмную пакшу — наоборот, также устраняет аришту.",
+        "en": "Birth at night in the bright pakṣa, with the lagna aspected by a benefic [graha], and the reverse in the dark pakṣa, likewise cancels ariṣṭa."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "व्ययस्थाने यदा सूर्यस्तुलालग्ने तु जायते।\nजीवेत् स शतवर्षाणि दीर्घायुर्बालको भवेत्",
-      "iast": "vyayasthāne yadā sūryastulālagne tu jāyate|\njīvet sa śatavarṣāṇi dīrghāyurbālako bhavet"
+      "iast": "vyayasthāne yadā sūryastulālagne tu jāyate|\njīvet sa śatavarṣāṇi dīrghāyurbālako bhavet",
+      "workingTranslation": {
+        "ru": "Если ребёнок родится с Тулой в лагне, когда Сурья в доме Вьяи, он проживёт сто лет. Долгой будет жизнь этого ребёнка.",
+        "en": "A child born with Tulā in the lagna while Sūrya is in the house of Vyaya will live a hundred years. Long will be that child’s life."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "गुरुभौमौ यदा युक्तौ गुरुदृऋटोऽथवा कुजः।\nहत्वाऽरिष्टमशेषं च जनन्याः शुभक्रद्भवेत्",
-      "iast": "gurubhaumau yadā yuktau gurudṛṛṭo'thavā kujaḥ|\nhatvā'riṣṭamaśeṣaṃ ca jananyāḥ śubhakradbhavet"
+      "iast": "gurubhaumau yadā yuktau gurudṛṛṭo'thavā kujaḥ|\nhatvā'riṣṭamaśeṣaṃ ca jananyāḥ śubhakradbhavet",
+      "workingTranslation": {
+        "ru": "Когда Гуру и Бхаума соединены или на Куджу смотрит Гуру, [Куджа], уничтожив аришту без остатка, принесёт благо матери.",
+        "en": "When Guru and Bhauma are joined or Guru aspects Kuja, [Kuja] will destroy every trace of ariṣṭa and bring good fortune to the mother."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "चतुर्थदशमे पापः सौम्यमध्ये यदा भवेत्।\nपितुः सौख्यकरो योगः शुभैः केन्द्रत्रिकोणगैः",
-      "iast": "caturthadaśame pāpaḥ saumyamadhye yadā bhavet|\npituḥ saukhyakaro yogaḥ śubhaiḥ kendratrikoṇagaiḥ"
+      "iast": "caturthadaśame pāpaḥ saumyamadhye yadā bhavet|\npituḥ saukhyakaro yogaḥ śubhaiḥ kendratrikoṇagaiḥ",
+      "workingTranslation": {
+        "ru": "Когда пагубная [граха] в четвёртом или десятом [доме] стоит между благими, а благие занимают кендры и триконы, эта йога приносит счастье отцу.",
+        "en": "When a malefic [graha] in the fourth or tenth [house] stands between benefics, with benefics in kendras and trikoṇas, this yoga brings happiness to the father."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "सौम्यान्तरगतैः पापैः शुभैः केन्द्रत्रिकोणगैः।\nसद्यो नाशयतेऽरिष्टं तद्भावोत्थफलं न तत्",
-      "iast": "saumyāntaragataiḥ pāpaiḥ śubhaiḥ kendratrikoṇagaiḥ|\nsadyo nāśayate'riṣṭaṃ tadbhāvotthaphalaṃ na tat"
+      "iast": "saumyāntaragataiḥ pāpaiḥ śubhaiḥ kendratrikoṇagaiḥ|\nsadyo nāśayate'riṣṭaṃ tadbhāvotthaphalaṃ na tat",
+      "workingTranslation": {
+        "ru": "Когда пагубные [грахи] находятся между благими, а благие — в кендрах и триконах, [эта йога] тотчас уничтожает аришту, но не плод, происходящий от данной бхавы.",
+        "en": "When malefic [grahas] lie between benefics and benefics occupy kendras and trikoṇas, [this yoga] at once cancels ariṣṭa, but not the result arising from the bhāva in question."
+      }
     }
   ]
 }

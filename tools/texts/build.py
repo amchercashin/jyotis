@@ -235,7 +235,7 @@ def build(cache):
         muhurta.TREATISE: build_muhurta(cache, documents),
     }
     documents["manifest.json"] = {
-        "schemaVersion": 1, "updatedAt": "2026-12-14", "treatises": treatises,
+        "schemaVersion": 1, "updatedAt": "2026-12-15", "treatises": treatises,
     }
     for asset, content in documents.items():
         (OUT / asset).parent.mkdir(exist_ok=True, parents=True)

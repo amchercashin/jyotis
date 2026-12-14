@@ -20,105 +20,165 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथ विक्रमभावस्य फलं वक्ष्यामि भो द्विज।\nसहजे सौम्ययुग्दृष्टे भ्रातृमान् विक्रमी नरः",
-      "iast": "atha vikramabhāvasya phalaṃ vakṣyāmi bho dvija|\nsahaje saumyayugdṛṣṭe bhrātṛmān vikramī naraḥ"
+      "iast": "atha vikramabhāvasya phalaṃ vakṣyāmi bho dvija|\nsahaje saumyayugdṛṣṭe bhrātṛmān vikramī naraḥ",
+      "workingTranslation": {
+        "ru": "Теперь, о дваждырождённый, расскажу о плодах Викрама-бхавы. Если Сахаджу занимает благая [граха] и на неё падает благой взгляд, у человека есть братья, и сам он отважен.",
+        "en": "Now, twice-born one, I shall tell you the results of Vikrama-bhāva. If Sahaja is occupied and aspected by benefic [grahas], the person has brothers and is courageous."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "सभौमो भ्रातृभावेशो भ्रातृभावं प्रपश्यति।\nभ्रात्र्क्षेत्रगतो वाऽपि भ्रातृभावं विनिर्दिशेत्",
-      "iast": "sabhaumo bhrātṛbhāveśo bhrātṛbhāvaṃ prapaśyati|\nbhrātrkṣetragato vā'pi bhrātṛbhāvaṃ vinirdiśet"
+      "iast": "sabhaumo bhrātṛbhāveśo bhrātṛbhāvaṃ prapaśyati|\nbhrātrkṣetragato vā'pi bhrātṛbhāvaṃ vinirdiśet",
+      "workingTranslation": {
+        "ru": "Если владыка Бхратри-бхавы (дома братьев) вместе с Бхаумой смотрит на дом братьев или сам находится в кшетре братьев, предскажи, что у человека будут братья.",
+        "en": "If the lord of Bhrātṛ-bhāva (the house of brothers), together with Bhauma, aspects the house of brothers or occupies the kṣetra of brothers, predict that the person will have brothers."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "पापयोगेन तौ पापक्षेत्रयोगेन वा पुनः।\nउत्पाट्य सहजान् सद्यो निहन्तरौ न संशयः",
-      "iast": "pāpayogena tau pāpakṣetrayogena vā punaḥ|\nutpāṭya sahajān sadyo nihantarau na saṃśayaḥ"
+      "iast": "pāpayogena tau pāpakṣetrayogena vā punaḥ|\nutpāṭya sahajān sadyo nihantarau na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "В соединении с пагубной [грахой] или в кшетре пагубной [грахи] эти двое тут же искореняют и губят братьев и сестёр. В этом нет сомнения.",
+        "en": "Joined to a malefic [graha] or placed in a malefic’s kṣetra, these two at once uproot and destroy the siblings. Of this there is no doubt."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "स्त्रीग्रहो भ्रातृभावेशः स्त्रीग्रहो भ्रातृभावगः।\nभगिनी स्यात् तथा भ्राता पुंगृहे पुंग्रहो यदि",
-      "iast": "strīgraho bhrātṛbhāveśaḥ strīgraho bhrātṛbhāvagaḥ|\nbhaginī syāt tathā bhrātā puṃgṛhe puṃgraho yadi"
+      "iast": "strīgraho bhrātṛbhāveśaḥ strīgraho bhrātṛbhāvagaḥ|\nbhaginī syāt tathā bhrātā puṃgṛhe puṃgraho yadi",
+      "workingTranslation": {
+        "ru": "Если домом братьев правит женская граха и в нём стоит женская граха, будет сестра. Так же будет брат, если в мужском знаке стоит мужская граха.",
+        "en": "If a female graha rules the house of brothers and a female graha occupies it, there will be a sister. Likewise, if a male graha occupies a male sign, there will be a brother."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "मिश्रे मिश्रफलं वाच्यं बलाबलविनिर्णयात्।\nमृतौ कुजतृतीयेशौ सहोदरविनाशकौ",
-      "iast": "miśre miśraphalaṃ vācyaṃ balābalavinirṇayāt|\nmṛtau kujatṛtīyeśau sahodaravināśakau"
+      "iast": "miśre miśraphalaṃ vācyaṃ balābalavinirṇayāt|\nmṛtau kujatṛtīyeśau sahodaravināśakau",
+      "workingTranslation": {
+        "ru": "В смешанном случае предскажи смешанный плод, определив силу и слабость [грах]. Куджа и владыка третьего [дома], находясь в Мрити, губят братьев и сестёр.",
+        "en": "In a mixed case, predict a mixed result after assessing strength and weakness [of the grahas]. Kuja and the lord of the third [house] in Mṛti destroy the siblings."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "केन्द्रत्रिकोणगे वाऽपि स्वोच्चमित्रस्ववर्गगे।\nकारके सहजेशे या भ्रातृसौख्यं विनिर्दिशेत्",
-      "iast": "kendratrikoṇage vā'pi svoccamitrasvavargage|\nkārake sahajeśe yā bhrātṛsaukhyaṃ vinirdiśet"
+      "iast": "kendratrikoṇage vā'pi svoccamitrasvavargage|\nkārake sahajeśe yā bhrātṛsaukhyaṃ vinirdiśet",
+      "workingTranslation": {
+        "ru": "Если карака (показатель) или владыка Сахаджи находится в кендре, триконе, своей учче, [варге] друга или собственной варге, следует предсказать радость от братьев.",
+        "en": "If the kāraka (significator) or the lord of Sahaja occupies a kendra, a trikoṇa, his own ucca, a friend’s [varga] or his own varga, predict happiness from brothers."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "भ्रातृभे बुधसंयुक्ते तदीशे चन्द्रसंयुते।\nकारके मन्दसंयुक्ते भगिन्येकाग्रतो भवेत्",
-      "iast": "bhrātṛbhe budhasaṃyukte tadīśe candrasaṃyute|\nkārake mandasaṃyukte bhaginyekāgrato bhavet"
+      "iast": "bhrātṛbhe budhasaṃyukte tadīśe candrasaṃyute|\nkārake mandasaṃyukte bhaginyekāgrato bhavet",
+      "workingTranslation": {
+        "ru": "Если в знаке братьев Будха, его владыка соединён с Чандрой, а карака — с Мандой, раньше [самого человека] родится одна сестра…",
+        "en": "If Budha is in the sign of brothers, its lord is joined to Candra and the kāraka to Manda, one sister will be born before [the person in question]…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "पश्चात् सहोदरोऽप्येकस्तृतीयस्तु मृतो भवेत्।\nकारके राहुसंयुक्ते सहजेशे तु नीचगे",
-      "iast": "paścāt sahodaro'pyekastṛtīyastu mṛto bhavet|\nkārake rāhusaṃyukte sahajeśe tu nīcage"
+      "iast": "paścāt sahodaro'pyekastṛtīyastu mṛto bhavet|\nkārake rāhusaṃyukte sahajeśe tu nīcage",
+      "workingTranslation": {
+        "ru": "…после него — ещё один брат, а третий [ребёнок] умрёт. Если карака соединён с Раху, а владыка Сахаджи находится в ниче…",
+        "en": "…after him there will be one brother, but the third [child] will die. If the kāraka is joined to Rāhu and the lord of Sahaja is in nīca…"
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "पश्चात् सहोदराभावं पूर्वं तु तत्त्रयं वदेत्।\nभ्रातृस्थानाधिपे केन्द्रे कारके तत्त्रिकोणगे",
-      "iast": "paścāt sahodarābhāvaṃ pūrvaṃ tu tattrayaṃ vadet|\nbhrātṛsthānādhipe kendre kārake tattrikoṇage"
+      "iast": "paścāt sahodarābhāvaṃ pūrvaṃ tu tattrayaṃ vadet|\nbhrātṛsthānādhipe kendre kārake tattrikoṇage",
+      "workingTranslation": {
+        "ru": "…предскажи, что младших братьев и сестёр не будет, а старших будет трое. Если владыка дома братьев в кендре, а карака в триконе от него…",
+        "en": "…predict that there will be no younger siblings but three older ones. If the lord of the house of brothers occupies a kendra and the kāraka a trikoṇa from it…"
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "जीवेन सहिते चोच्चे ज्ञेया द्वादश सोदराः।\nतत्र ज्येष्ठद्वियं तद्वज्जातकाच्च तृतीयकम्",
-      "iast": "jīvena sahite cocce jñeyā dvādaśa sodarāḥ|\ntatra jyeṣṭhadviyaṃ tadvajjātakācca tṛtīyakam"
+      "iast": "jīvena sahite cocce jñeyā dvādaśa sodarāḥ|\ntatra jyeṣṭhadviyaṃ tadvajjātakācca tṛtīyakam",
+      "workingTranslation": {
+        "ru": "…и при этом [карака] соединён с Дживой и находится в учче, знай, что братьев и сестёр двенадцать. Из них двое старших, а также третий, считая от самого рождённого…",
+        "en": "…and [the kāraka] is joined to Jīva and in ucca, know that there are twelve siblings. Of these, the two eldest and also the third counting from the person born…"
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "सप्तमं नवमं चैव द्वादशं च मृतं वदेत्।\nशेषाः सहोदराः षड् वै भवेयुर्दीर्घजीवनाः",
-      "iast": "saptamaṃ navamaṃ caiva dvādaśaṃ ca mṛtaṃ vadet|\nśeṣāḥ sahodarāḥ ṣaḍ vai bhaveyurdīrghajīvanāḥ"
+      "iast": "saptamaṃ navamaṃ caiva dvādaśaṃ ca mṛtaṃ vadet|\nśeṣāḥ sahodarāḥ ṣaḍ vai bhaveyurdīrghajīvanāḥ",
+      "workingTranslation": {
+        "ru": "…седьмой, девятый и двенадцатый, скажи, умрут. Остальные шестеро братьев и сестёр проживут долго.",
+        "en": "…the seventh, ninth and twelfth, you should say, will die. The other six siblings will live long lives."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "व्ययेशेन युतो भौमो गुरुणा सहितोऽपि वा।\nभ्रातृभावे स्थिते चन्द्रे सप्तसंख्यास्तु सोदराः",
-      "iast": "vyayeśena yuto bhaumo guruṇā sahito'pi vā|\nbhrātṛbhāve sthite candre saptasaṃkhyāstu sodarāḥ"
+      "iast": "vyayeśena yuto bhaumo guruṇā sahito'pi vā|\nbhrātṛbhāve sthite candre saptasaṃkhyāstu sodarāḥ",
+      "workingTranslation": {
+        "ru": "Если Бхаума соединён с владыкой Вьяи или с Гуру, а Чандра стоит в доме братьев, братьев и сестёр будет семеро.",
+        "en": "If Bhauma is joined to the lord of Vyaya or to Guru, and Candra occupies the house of brothers, there will be seven siblings."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "भ्रातृस्थाने शशियुते केवलं पुङ्ग्रहेक्षिते।\nसहजा भ्रातरो ज्ञेयाः शुक्रयुक्तेक्षितेऽन्यथा",
-      "iast": "bhrātṛsthāne śaśiyute kevalaṃ puṅgrahekṣite|\nsahajā bhrātaro jñeyāḥ śukrayuktekṣite'nyathā"
+      "iast": "bhrātṛsthāne śaśiyute kevalaṃ puṅgrahekṣite|\nsahajā bhrātaro jñeyāḥ śukrayuktekṣite'nyathā",
+      "workingTranslation": {
+        "ru": "Когда в доме братьев Шашин и на этот дом смотрит только мужская граха, знай, что родятся братья. Если же в нём Шукра и на него падает взгляд Шукры, будет иначе.",
+        "en": "When Śaśin occupies the house of brothers and only a male graha aspects it, know that the siblings will be brothers. If Śukra occupies and aspects the house, it will be otherwise."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "अग्रे जातं रविर्हन्ति पृष्ठे जातं शनैश्चरः।\nअग्रजं पृष्ठजं हन्ति सहजस्थो धरासुतः",
-      "iast": "agre jātaṃ ravirhanti pṛṣṭhe jātaṃ śanaiścaraḥ|\nagrajaṃ pṛṣṭhajaṃ hanti sahajastho dharāsutaḥ"
+      "iast": "agre jātaṃ ravirhanti pṛṣṭhe jātaṃ śanaiścaraḥ|\nagrajaṃ pṛṣṭhajaṃ hanti sahajastho dharāsutaḥ",
+      "workingTranslation": {
+        "ru": "Рави губит того, кто родился раньше, Шанайшчара — того, кто родился позже. Дхарасута в Сахадже губит и старшего, и младшего.",
+        "en": "Ravi destroys the one born earlier, Śanaiścara the one born later. Dharāsuta in Sahaja destroys both the elder and the younger."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "एतेषां विप्र योगानां बलाबलविनिर्णयात्।\nभ्रातृणां भगिनीनां वा जातकस्य फलं वदेत्",
-      "iast": "eteṣāṃ vipra yogānāṃ balābalavinirṇayāt|\nbhrātṛṇāṃ bhaginīnāṃ vā jātakasya phalaṃ vadet"
+      "iast": "eteṣāṃ vipra yogānāṃ balābalavinirṇayāt|\nbhrātṛṇāṃ bhaginīnāṃ vā jātakasya phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "О брахман, взвесив силу и слабость этих йог, поведай, что они сулят братьям или сёстрам рождённого.",
+        "en": "Brahmin, after weighing the strength and weakness of these yogas, predict the outcome for the brothers or sisters of the person born."
+      }
     }
   ]
 }

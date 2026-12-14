@@ -1,0 +1,129 @@
+{
+  "range": "1-15",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Если владыка Дехи (тела) вместе с пагубной [грахой] стоит в восьмом [доме], в Ари или Вьяе, он лишает телесного благополучия. Владыка Анги в кендре или коне всегда сулит телесное благополучие.",
+      "en": "The lord of Deha (the body), if with a malefic [graha] in the eighth [house], Ari or Vyaya, takes away bodily well-being. The lord of Aṅga in a kendra or koṇa always promises bodily well-being.",
+      "notes": "Деха и Анга — обозначения первого дома. Сохранены оба названия.",
+      "uncertainties": [
+        "Возможен разбор, при котором соединение с пагубной грахой и положение в этих домах — отдельные условия."
+      ]
+    },
+    {
+      "number": "2",
+      "ru": "Владыка лагны, если он зашёл, находится в ниче или в знаке врага, вызывает болезни. Благие [грахи] в кендрах и триконах, как считается, избавляют от всех болезней.",
+      "en": "The lord of the lagna causes illness if he has set, is in nīca or occupies an enemy’s sign. Benefic [grahas] in kendras and trikoṇas are said to remove all illness.",
+      "notes": "śubhaḥ прочитано как śubhāḥ по множественному sarvarogaharāḥ.",
+      "uncertainties": []
+    },
+    {
+      "number": "3",
+      "ru": "Если лагна или Чандра под взглядом суровых грах либо в соединении с ними и при этом лишены благого взгляда, не знать человеку телесного благополучия.",
+      "en": "If the lagna or Candra is aspected by fierce grahas or joined to them and lacks a benefic aspect, the person knows no bodily well-being.",
+      "notes": "athava принято за athavā. Альтернатива отнесена к лагне и Чандре.",
+      "uncertainties": []
+    },
+    {
+      "number": "4",
+      "ru": "Если в лагне благая [граха], человек красив, если суровая — лишён красоты. Когда лагну занимают благие кхеты и они смотрят на неё, человек наделён телесным благополучием.",
+      "en": "With a benefic [graha] in the lagna a person is handsome, with a fierce one devoid of beauty. When benefic kheṭas occupy and aspect the lagna, the person enjoys bodily well-being.",
+      "notes": "krūrerūpa разделено как krūre rūpa. При yute dṛṣṭe союз отсутствует.",
+      "uncertainties": [
+        "Занятие лагны и взгляд на неё могут быть альтернативами."
+      ]
+    },
+    {
+      "number": "5",
+      "ru": "Если владыка лагны, Джня, Гуру или Шукра стоит в кендре или коне, рождённый долговечен, богат, умён и любим царём.",
+      "en": "If the lord of the lagna, Jña, Guru or Śukra occupies a kendra or koṇa, the person born is long-lived, wealthy, intelligent and dear to the king.",
+      "notes": "Вместо jñā предполагается jño, именительный от Jña.",
+      "uncertainties": [
+        "Возможно, перечислены только те случаи, когда владыкой лагны служит один из трёх названных."
+      ]
+    },
+    {
+      "number": "6",
+      "ru": "Если владыка лагны в подвижном раши и на него смотрит благая граха, человек обладает славой и богатством, наслаждается многими благами и телесным благополучием.",
+      "en": "If the lord of the lagna occupies a movable rāśi and a benefic graha aspects him, the person has fame and wealth, enjoys great pleasures and knows bodily well-being.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "7",
+      "ru": "Если Будха, Джива или Шукра вместе с Чандрой в лагне либо в кендре от лагны, [рождённый] наделён признаками царя.",
+      "en": "If Budha, Jīva or Śukra is with Candra in the lagna or in a kendra from the lagna, [the person born] bears the marks of a king.",
+      "notes": "",
+      "uncertainties": [
+        "Неясно, требуется ли соединение с Чандрой и при втором положении."
+      ]
+    },
+    {
+      "number": "8",
+      "ru": "Когда в лагне Меша, Вриша или Хари вместе с Саурой либо Куджей, [ребёнок] рождается обвитым пуповиной в той части тела, которая соответствует раши и амше.",
+      "en": "When Meṣa, Vṛṣa or Hari rises with Saura or Kuja, [the child] is born with the umbilical cord wound around the part of the body corresponding to the rāśi and aṃśa.",
+      "notes": "Хари «лев» соотнесён с Симхой. nālaviṣṭitaḥ прочитано как nālaveṣṭitaḥ. Для связи с gātre предполагается sadṛśe вместо sadṛśau.",
+      "uncertainties": [
+        "Возможно, речь о сходстве самих раши и амши. Падежная связь нарушена."
+      ]
+    },
+    {
+      "number": "9",
+      "ru": "Если Бхану в четвероногом [раши], а остальные [грахи] сильны и находятся в двойственных, следует сказать, что родились близнецы.",
+      "en": "If Bhānu occupies a four-footed [rāśi] and the other [grahas] are strong and occupy dual ones, declare that twins have been born.",
+      "notes": "jātau и yamalau поняты как формы двойственного числа.",
+      "uncertainties": []
+    },
+    {
+      "number": "10",
+      "ru": "Когда Рави и Инду в одной бхаве и в одной амшаке, [ребёнка] растят три матери, а через три месяца — отец и брат.",
+      "en": "When Ravi and Indu occupy the same bhāva and the same aṃśaka, [the child] is reared by three mothers, and after three months by the father and brother.",
+      "notes": "ravaundū и ekaṃśaka прочитаны как ravīndū и ekāṃśaka. В trimātrā предположено указание на трёх матерей, в thibhir — tribhir.",
+      "uncertainties": [
+        "Вторая строка сильно повреждена. Число матерей, срок и последовательность участия отца и брата ненадёжны."
+      ]
+    },
+    {
+      "number": "11",
+      "ru": "Сведущим всегда следует предсказывать такие же плоды и от Чандры. Теперь я скажу о ранах, отметинах и прочем на теле рождённого.",
+      "en": "The discerning should always predict these same results from Candra as well. Now I shall speak of wounds, marks and the like on the body of the person born.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "12",
+      "ru": "Когда Тану в первой дриканаке, [домам], начиная с лагны, соответствуют голова, оба глаза, оба уха, обе ноздри, обе щеки, обе челюсти и рот.",
+      "en": "When Tanu is in the first dṛkāṇaka, [the houses] beginning with the lagna correspond to the head, both eyes, both ears, both nostrils, both cheeks, the two jaws and the mouth.",
+      "notes": "tatha принято за tathā. nāsike и hanū поняты как парные части. В dṛkāṇaka сохранён вариант названия.",
+      "uncertainties": []
+    },
+    {
+      "number": "13",
+      "ru": "Когда лагна в средней дрешкане, по порядку идут шея, оба плеча, обе руки, бока, две стороны области сердца, две стороны груди и пупок.",
+      "en": "When the lagna is in the middle dreṣkāṇa the order is neck, both shoulders, both arms, flanks, the two sides of the heart region, the two sides of the breast and the navel.",
+      "notes": "В kaṇṭhoṃ'sau выделены kaṇṭhaḥ и aṃsau. Двойственные hṛdaye и kroḍe поняты как две стороны каждой области.",
+      "uncertainties": [
+        "Формы hṛdaye и kroḍe можно принять и за местный падеж единственного числа."
+      ]
+    },
+    {
+      "number": "14",
+      "ru": "В третьей [дрешкане] — мочевой пузырь, половой член и задний проход, оба яичка, оба бедра, оба колена, обе голени и стопа. По уже взошедшим [знакам] определяй левую сторону тела.",
+      "en": "In the third [dreṣkāṇa] come the bladder, penis and anus, both testicles, both thighs, both knees, both lower legs and the foot. Identify the left side of the body by the [signs] that have risen.",
+      "notes": "vasti — вариант basti. pādaḥ в тексте стоит в единственном числе.",
+      "uncertainties": [
+        "При uditaiḥ определяемое слово пропущено. Возможны и уже взошедшие дома."
+      ]
+    },
+    {
+      "number": "15",
+      "ru": "В какой части тела находится пагубная [граха], там предскажи рану. При суровых [грахах] с Будхой [рана] несомненна, при благих сведущий предскажет отметину.",
+      "en": "Predict a wound in the part of the body occupied by a malefic [graha]. With fierce [grahas] accompanied by Budha, [a wound] is certain. With benefics the discerning will predict a mark.",
+      "notes": "В sabudhaiḥ принято имя Будхи, а budhaḥ в конце означает знатока. lakṣma — отличительный знак на теле.",
+      "uncertainties": [
+        "Слово niyatam может усиливать и предсказание первой строки."
+      ]
+    }
+  ]
+}

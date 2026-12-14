@@ -1,0 +1,127 @@
+{
+  "range": "1-15",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Теперь, о дваждырождённый, расскажу о плодах Викрама-бхавы. Если Сахаджу занимает благая [граха] и на неё падает благой взгляд, у человека есть братья, и сам он отважен.",
+      "en": "Now, twice-born one, I shall tell you the results of Vikrama-bhāva. If Sahaja is occupied and aspected by benefic [grahas], the person has brothers and is courageous.",
+      "notes": "В saumyayugdṛṣṭe соединение и взгляд названы без союза.",
+      "uncertainties": [
+        "Возможно, достаточно одного из двух условий."
+      ]
+    },
+    {
+      "number": "2",
+      "ru": "Если владыка Бхратри-бхавы (дома братьев) вместе с Бхаумой смотрит на дом братьев или сам находится в кшетре братьев, предскажи, что у человека будут братья.",
+      "en": "If the lord of Bhrātṛ-bhāva (the house of brothers), together with Bhauma, aspects the house of brothers or occupies the kṣetra of brothers, predict that the person will have brothers.",
+      "notes": "В bhrātrkṣetra предполагается bhrātṛkṣetra. Заключительное bhrātṛbhāvam прочитано как «наличие братьев».",
+      "uncertainties": [
+        "Неясно, требуется ли присутствие Бхаумы и при втором условии."
+      ]
+    },
+    {
+      "number": "3",
+      "ru": "В соединении с пагубной [грахой] или в кшетре пагубной [грахи] эти двое тут же искореняют и губят братьев и сестёр. В этом нет сомнения.",
+      "en": "Joined to a malefic [graha] or placed in a malefic’s kṣetra, these two at once uproot and destroy the siblings. Of this there is no doubt.",
+      "notes": "tau отнесено к Бхауме и владыке дома братьев. Для sahaja принято общее «братья и сёстры».",
+      "uncertainties": []
+    },
+    {
+      "number": "4",
+      "ru": "Если домом братьев правит женская граха и в нём стоит женская граха, будет сестра. Так же будет брат, если в мужском знаке стоит мужская граха.",
+      "en": "If a female graha rules the house of brothers and a female graha occupies it, there will be a sister. Likewise, if a male graha occupies a male sign, there will be a brother.",
+      "notes": "Сохранено различие условий в двух строках. Во второй говорится о знаке, а не о его владыке.",
+      "uncertainties": []
+    },
+    {
+      "number": "5",
+      "ru": "В смешанном случае предскажи смешанный плод, определив силу и слабость [грах]. Куджа и владыка третьего [дома], находясь в Мрити, губят братьев и сестёр.",
+      "en": "In a mixed case, predict a mixed result after assessing strength and weakness [of the grahas]. Kuja and the lord of the third [house] in Mṛti destroy the siblings.",
+      "notes": "mṛtau принято как местный падеж от mṛti «смерть», название восьмого дома.",
+      "uncertainties": [
+        "Возможен также разбор mṛtau как двойственного числа «оба мертвы»."
+      ]
+    },
+    {
+      "number": "6",
+      "ru": "Если карака (показатель) или владыка Сахаджи находится в кендре, триконе, своей учче, [варге] друга или собственной варге, следует предсказать радость от братьев.",
+      "en": "If the kāraka (significator) or the lord of Sahaja occupies a kendra, a trikoṇa, his own ucca, a friend’s [varga] or his own varga, predict happiness from brothers.",
+      "notes": "Вместо yā принято vā. В svoccamitrasvavargage последнее varga распространено и на mitra.",
+      "uncertainties": [
+        "При mitra может подразумеваться просто знак друга."
+      ]
+    },
+    {
+      "number": "7",
+      "ru": "Если в знаке братьев Будха, его владыка соединён с Чандрой, а карака — с Мандой, раньше [самого человека] родится одна сестра…",
+      "en": "If Budha is in the sign of brothers, its lord is joined to Candra and the kāraka to Manda, one sister will be born before [the person in question]…",
+      "notes": "agrataḥ понято как указание на старшинство относительно рождённого.",
+      "uncertainties": []
+    },
+    {
+      "number": "8",
+      "ru": "…после него — ещё один брат, а третий [ребёнок] умрёт. Если карака соединён с Раху, а владыка Сахаджи находится в ниче…",
+      "en": "…after him there will be one brother, but the third [child] will die. If the kāraka is joined to Rāhu and the lord of Sahaja is in nīca…",
+      "notes": "",
+      "uncertainties": [
+        "Неясно, входит ли сам рождённый в счёт при слове «третий»."
+      ]
+    },
+    {
+      "number": "9",
+      "ru": "…предскажи, что младших братьев и сестёр не будет, а старших будет трое. Если владыка дома братьев в кендре, а карака в триконе от него…",
+      "en": "…predict that there will be no younger siblings but three older ones. If the lord of the house of brothers occupies a kendra and the kāraka a trikoṇa from it…",
+      "notes": "paścāt и pūrvam поняты как указания на младших и старших. tattrayam — «трое таких».",
+      "uncertainties": []
+    },
+    {
+      "number": "10",
+      "ru": "…и при этом [карака] соединён с Дживой и находится в учче, знай, что братьев и сестёр двенадцать. Из них двое старших, а также третий, считая от самого рождённого…",
+      "en": "…and [the kāraka] is joined to Jīva and in ucca, know that there are twelve siblings. Of these, the two eldest and also the third counting from the person born…",
+      "notes": "В jyeṣṭhadviyaṃ предполагается jyeṣṭhadvayam. Ближайшее определяемое для sahite и ucce — карака.",
+      "uncertainties": [
+        "Неясно, относится ли отсчёт от рождённого также к последующим порядковым числам."
+      ]
+    },
+    {
+      "number": "11",
+      "ru": "…седьмой, девятый и двенадцатый, скажи, умрут. Остальные шестеро братьев и сестёр проживут долго.",
+      "en": "…the seventh, ninth and twelfth, you should say, will die. The other six siblings will live long lives.",
+      "notes": "Вместе с двумя старшими в ст. 10–11 названы шесть из двенадцати. Сами порядковые числа сохранены.",
+      "uncertainties": []
+    },
+    {
+      "number": "12",
+      "ru": "Если Бхаума соединён с владыкой Вьяи или с Гуру, а Чандра стоит в доме братьев, братьев и сестёр будет семеро.",
+      "en": "If Bhauma is joined to the lord of Vyaya or to Guru, and Candra occupies the house of brothers, there will be seven siblings.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "13",
+      "ru": "Когда в доме братьев Шашин и на этот дом смотрит только мужская граха, знай, что родятся братья. Если же в нём Шукра и на него падает взгляд Шукры, будет иначе.",
+      "en": "When Śaśin occupies the house of brothers and only a male graha aspects it, know that the siblings will be brothers. If Śukra occupies and aspects the house, it will be otherwise.",
+      "notes": "anyathā «иначе» сохранено без дополнительного пояснения в переводе.",
+      "uncertainties": [
+        "śukrayuktekṣite может также означать, что Шукра либо занимает дом, либо смотрит на него. Возможно и различие между участниками соединения и взгляда."
+      ]
+    },
+    {
+      "number": "14",
+      "ru": "Рави губит того, кто родился раньше, Шанайшчара — того, кто родился позже. Дхарасута в Сахадже губит и старшего, и младшего.",
+      "en": "Ravi destroys the one born earlier, Śanaiścara the one born later. Dharāsuta in Sahaja destroys both the elder and the younger.",
+      "notes": "Дхарасута «сын Земли» — Куджа. sahajasthaḥ явно стоит только при последнем имени.",
+      "uncertainties": [
+        "Возможно, положение в Сахадже подразумевается для всех троих."
+      ]
+    },
+    {
+      "number": "15",
+      "ru": "О брахман, взвесив силу и слабость этих йог, поведай, что они сулят братьям или сёстрам рождённого.",
+      "en": "Brahmin, after weighing the strength and weakness of these yogas, predict the outcome for the brothers or sisters of the person born.",
+      "notes": "",
+      "uncertainties": []
+    }
+  ]
+}

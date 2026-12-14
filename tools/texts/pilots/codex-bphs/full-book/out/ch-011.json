@@ -1,0 +1,138 @@
+{
+  "range": "1-16",
+  "translator": "codex-whole",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "О мудрец, я услышал от тебя об ариште и о том, что её устраняет. Скажи мне, о каких именно плодах следует судить по каждой бхаве.",
+      "en": "Sage, I have heard from you about ariṣṭa and what cancels it. Tell me which particular results one should judge from each bhāva.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "2",
+      "ru": "По бхаве лагны следует судить о теле, облике, знании, цвете лица, силе и слабости, счастье, страдании и нраве.",
+      "en": "From the bhāva of the lagna judge the body, appearance, knowledge, complexion, strength and weakness, happiness, suffering and disposition.",
+      "notes": "varṇa в ряду телесных признаков понято как цвет лица. Возможно также значение «сословие».",
+      "uncertainties": []
+    },
+    {
+      "number": "3",
+      "ru": "Богатство и зерно, домочадцы, сети смерти, недруги, металлы, драгоценные камни и всё тому подобное — обо всём этом суди по дому Дханы.",
+      "en": "Judge wealth and grain, members of the household, the snares of death, enemies, metals, precious stones and all such things from the house of Dhana.",
+      "notes": "mṛtyujālam передано буквально. dhātu рядом с ratna понято как металл.",
+      "uncertainties": [
+        "Возможен разбор с отдельным jāla «сеть, множество»."
+      ]
+    },
+    {
+      "number": "4",
+      "ru": "По Душчикье знаток судит об отваге, слугах, братьях и других [близких], о наставлении, отправлении в путь и о смерти обоих родителей.",
+      "en": "From Duścikya the discerning judge courage, servants, brothers and others [close at hand], instruction, setting out on a journey and the death of both parents.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "5",
+      "ru": "По четвёртому [дому] суди о средствах передвижения, родных, счастье матери и прочем, а также о кладе, поле и доме.",
+      "en": "From the fourth [house] judge means of conveyance, relatives, the mother’s happiness and the like, as well as treasure, land and a dwelling.",
+      "notes": "Здесь kṣetra и gṛha — земля и жилище. nidhi понято как nidhim.",
+      "uncertainties": [
+        "mātṛsaukhya может означать и счастье, которое приносит мать."
+      ]
+    },
+    {
+      "number": "6",
+      "ru": "По дому Путры сведущий судит о янтре и мантре, об учёности, умении направлять свой ум, о сыне, утрате царства и прочем.",
+      "en": "From the house of Putra the discerning judge yantra and mantra, learning, the ability to direct the intellect, a son, loss of a kingdom and the like.",
+      "notes": "buddheḥ prabandhakam понято как управление умом. В apabhrāṃśa предполагается apabhraṃśa «утрата, падение».",
+      "uncertainties": [
+        "Возможны «сочинение как плод ума» и иное членение putrarājyāpabhrāṃśa, при котором утрата касается также сына."
+      ]
+    },
+    {
+      "number": "7",
+      "ru": "По шестой бхаве суди о дяде по матери, страхе смерти, врагах, ранах и тому подобном, а также о мачехе.",
+      "en": "From the sixth bhāva judge the maternal uncle, fear of death, enemies, wounds and the like, and also the stepmother.",
+      "notes": "В mātulāntakaśaṃkānām выделены mātula и antakaśaṅkā. sapatnīmātaram понято как другую жену отца.",
+      "uncertainties": [
+        "Первое сложное слово стоит в родительном падеже среди винительных. Возможно «опасения за жизнь дяди по матери». Смысл последнего родства тоже не вполне ясен."
+      ]
+    },
+    {
+      "number": "8",
+      "ru": "По Джая-бхаве суди о жене, путешествии, торговле, поиске пропавшего и о смерти собственного тела.",
+      "en": "From Jāyā-bhāva judge the wife, a journey, trade, the search for what is lost and the death of one’s own body.",
+      "notes": "Джая «жена» — название седьмой бхавы. naṣṭavīkṣaṇa — также «обнаружение пропавшего».",
+      "uncertainties": []
+    },
+    {
+      "number": "9",
+      "ru": "По Рандхре знаток судит о сроке жизни, битве, враге, крепости, имуществе умершего, дальнейшем пути, о том, что за ним следует, и обо всём подобном.",
+      "en": "From Randhra the discerning judge the lifespan, battle, the enemy, a fortress, the property of the dead, the onward path, what follows it and all such matters.",
+      "notes": "āyu прочитано как āyus. В gatyanukādikam предположительно выделены gati «путь, участь» и anuka «следующий за».",
+      "uncertainties": [
+        "Конец перечня тёмен. durga может также обозначать трудность или опасное место."
+      ]
+    },
+    {
+      "number": "10",
+      "ru": "По дому Дхармы суди об удаче, брате жены, дхарме, жене брата и других [родственниках], паломничествах к святым местам и обо всём подобном.",
+      "en": "From the house of Dharma judge good fortune, one’s wife’s brother, dharma, one’s brother’s wife and other [relatives], pilgrimages to sacred places and all such matters.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "11",
+      "ru": "По дому Вьомы судят о царской власти, небе, занятии, почёте, а также об отце, жизни на чужбине и долге.",
+      "en": "From the house of Vyoma judge kingship, the sky, livelihood, honour, the father, residence abroad and debt.",
+      "notes": "В ākāśaṃvṛttiṃ разделены ākāśam и vṛttim. Вьома «небо» — десятый дом.",
+      "uncertainties": [
+        "Возможно, mānaṃ pituḥ означает «почёт отца». Связь ākāśam с занятием неясна."
+      ]
+    },
+    {
+      "number": "12",
+      "ru": "По дому Бхавы судят о приобретении разных вещей, о жене сына и прочих [родных], о доходе и о приросте скота.",
+      "en": "From the house of Bhava judge the acquisition of various goods, the son’s wife and other [kin], income and the increase of livestock.",
+      "notes": "В первом bhava принято значение «появление, приобретение», во втором — имя одиннадцатого дома.",
+      "uncertainties": [
+        "putrajāyā может также означать «сын и жена». Влияние родительных падежей на āyam и vṛddhim неоднозначно."
+      ]
+    },
+    {
+      "number": "13",
+      "ru": "Расходы, дела врагов, потери, конец и прочее — обо всём этом разумному всегда следует узнавать по Вьяе.",
+      "en": "Expenditure, the affairs of enemies, loss, the end and the like — all this the wise should invariably learn from Vyaya.",
+      "notes": "В vairivṛttāntariḥpham выделены vairivṛttānta и riḥpha. В конце предполагается jñātavyam iti вместо jñātavyam ini.",
+      "uncertainties": [
+        "riḥpha может быть вторым обозначением самого дома. Что имеется в виду под «концом», не уточнено."
+      ]
+    },
+    {
+      "number": "14",
+      "ru": "Если в какой-либо бхаве находятся благие [грахи] или на неё падает их взгляд либо взгляд её владыки, если её владыка молод, достиг расцвета, царствует или ещё отрок…",
+      "en": "If a bhāva is occupied or aspected by benefic [grahas] or receives its own lord’s aspect, if its lord is young, in his prime, reigning or still a boy…",
+      "notes": "patidṛṣṭayuk понято как «наделённая взглядом владыки». yuvā, pravṛddha, rājyastha и kumāra описывают состояния владыки.",
+      "uncertainties": [
+        "Не установлено, является ли rājyastha специальным названием состояния или указанием на место."
+      ]
+    },
+    {
+      "number": "15",
+      "ru": "…то, судя по этому взгляду, сведущий предскажет счастье в делах соответствующей бхавы. Если же владыка бхавы утратил силу, соединён с владыками трики и им подобными…",
+      "en": "…then, judging by that aspect, the discerning will predict happiness in the affairs of the corresponding bhāva. But if the lord of a bhāva has lost his strength, is joined with the lords of the trika and the like…",
+      "notes": "В bhābasaukhya принято bhāvasaukhya. naṣṭa буквально «погибший, утраченный».",
+      "uncertainties": [
+        "tadīkṣaṇa может означать и «рассмотрев это», то есть всю совокупность условий."
+      ]
+    },
+    {
+      "number": "16",
+      "ru": "…не смотрит как следует на свою бхаву, спит, стар, мёртв или поражён, то с уверенностью скажи, что плод этой бхавы утрачен.",
+      "en": "…does not properly aspect his bhāva, is asleep, old, dead or afflicted, then declare with certainty that the result of that bhāva is lost.",
+      "notes": "vṛddhomṛto разделено на vṛddho и mṛto. Определения относятся к владыке бхавы.",
+      "uncertainties": []
+    }
+  ]
+}
