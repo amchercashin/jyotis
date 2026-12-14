@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import './askAiModal.css';
 import type { CalendarSystem, FullChartResult } from '@jyotish/core';
 import { serializeChartForAi } from '@jyotish/core/ai-passport';
 import { formatSourceRef } from '@jyotish/knowledge/sources';

@@ -1,3 +1,4 @@
+import './calcSettingsModal.css';
 import {
   type AyanamshaId,
   type CalculationConfig,

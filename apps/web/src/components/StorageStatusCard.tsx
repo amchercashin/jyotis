@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import './storageCard.css';
 import {
   AlertTriangle,
   ChevronDown,

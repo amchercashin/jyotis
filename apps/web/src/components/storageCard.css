@@ -1,0 +1,222 @@
+/* Local Storage Status, Backup & App Version Cards (lazy-loaded) */
+.storage-card {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.storage-card.compact {
+  margin-bottom: 8px;
+}
+
+.storage-card.full {
+  padding: 11px 12px;
+}
+
+.storage-card.tone-warn {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+}
+
+.storage-card.tone-danger {
+  border-color: color-mix(in srgb, var(--malefic) 42%, transparent);
+  background: var(--malefic-soft);
+}
+
+.storage-card-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+}
+
+.storage-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.storage-card.full .storage-icon {
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+}
+
+.storage-icon.tone-ok {
+  background: var(--benefic-soft);
+  color: var(--benefic);
+}
+
+.storage-icon.tone-warn {
+  background: var(--drishti-fill);
+  color: var(--warn-ink);
+}
+
+.storage-icon.tone-danger {
+  background: var(--malefic-soft);
+  color: var(--malefic);
+}
+
+.storage-card-titles {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.storage-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.storage-card.full .storage-card-title-row {
+  font-size: 13px;
+}
+
+.storage-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.storage-chevron {
+  color: var(--muted);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.storage-mode-pill {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.storage-status-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.storage-status-badge.tone-ok {
+  background: var(--benefic-soft);
+  color: var(--benefic);
+}
+
+.storage-status-badge.tone-warn {
+  background: var(--drishti-fill);
+  color: var(--warn-ink);
+}
+
+.storage-status-badge.tone-danger {
+  background: var(--malefic-soft);
+  color: var(--malefic);
+}
+
+.storage-card-body {
+  padding: 0 8px 8px;
+  border-top: 1px solid var(--border);
+  margin-top: 2px;
+  padding-top: 7px;
+}
+
+.storage-card-lead {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.storage-card-detail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.storage-card-ios-note {
+  margin: 6px 0 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--warn-border);
+  background: var(--surface);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--warn-ink);
+}
+
+.storage-full-top {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.storage-full-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.storage-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.storage-privacy-note {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.app-version-date {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.app-cache-confirm {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}

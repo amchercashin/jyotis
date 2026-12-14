@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './storageCard.css';
 import {
   Bug,
   CheckCircle2,

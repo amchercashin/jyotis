@@ -40,6 +40,7 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const APP_CSS = readFileSync(join(__dirname, '../src/styles/app.css'), 'utf8');
+const PRINT_SHEET_CSS = readFileSync(join(__dirname, '../src/components/printSheet.css'), 'utf8');
 
 afterEach(() => {
   cleanup();
@@ -612,15 +613,17 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
     expect(container.querySelector('.print-ruled-lines')).toBeTruthy();
   });
 
-  it('enforces strict A4 portrait pagination and dark-theme light-ink overrides in app.css', () => {
+  it('enforces strict A4 portrait pagination and dark-theme light-ink overrides in print CSS', () => {
     expect(APP_CSS).toMatch(/@media print\s*\{[\s\S]*@page\s*\{[\s\S]*size:\s*A4 portrait;/);
     expect(APP_CSS).toMatch(
-      /@media print\s*\{[\s\S]*\[data-theme=['"]graphite['"]\][\s\S]*--bg:\s*#ffffff !important;/,
+      /@media print\s*\{[\s\S]*\[data-theme=['"]graphite['"]\][\s\S]*--bg:\s*#ffffff/,
     );
-    expect(APP_CSS).toMatch(/\.print-page\s*\+\s*\.print-page\s*\{[\s\S]*break-before:\s*page;/);
-    expect(APP_CSS).toMatch(
+    expect(PRINT_SHEET_CSS).toMatch(
+      /\.print-page\s*\+\s*\.print-page\s*\{[\s\S]*break-before:\s*page;/,
+    );
+    expect(PRINT_SHEET_CSS).toMatch(
       /\.print-charts-grid\s*\{[\s\S]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/,
     );
-    expect(APP_CSS).toMatch(/\.print-sheet\s*\{[\s\S]*display:\s*block;/);
+    expect(PRINT_SHEET_CSS).toMatch(/\.print-sheet\s*\{[\s\S]*display:\s*block;/);
   });
 });

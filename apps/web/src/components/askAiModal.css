@@ -1,0 +1,11 @@
+/* Ask AI Modal textarea styles (lazy-loaded with AskAiModal.tsx) */
+.ai-passport-textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  .ai-passport-textarea {
+    font-size: 16px;
+  }
+}

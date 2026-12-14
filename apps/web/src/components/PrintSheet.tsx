@@ -1,4 +1,5 @@
 import { memo, useMemo } from 'react';
+import './printSheet.css';
 import {
   ALL_GRAHAS,
   RASHIS,

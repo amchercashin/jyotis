@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import './dateTimeInputs.css';
 import type { CalendarSystem } from '@jyotish/core';
 import { Calendar } from 'lucide-react';
 import type { Locale } from '../i18n/terms.ts';

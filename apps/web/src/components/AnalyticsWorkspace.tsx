@@ -36,9 +36,9 @@ import { InfoPopover } from './InfoPopover.tsx';
 import { StorageBackupBanner } from './StorageBackupBanner.tsx';
 import { Term } from './Term.tsx';
 import type { ChartViewId } from './VedicChartSvg.tsx';
-import { YogasPanel } from './YogasPanel.tsx';
 
 const DashaTree = lazy(() => import('./DashaTree.tsx').then((m) => ({ default: m.DashaTree })));
+const YogasPanel = lazy(() => import('./YogasPanel.tsx').then((m) => ({ default: m.YogasPanel })));
 
 import type { TableView } from '../services/uiPrefs.ts';
 import type { PeriodLookup } from './DashaTree.tsx';
@@ -399,19 +399,23 @@ export function AnalyticsWorkspace({
   const renderYogasContent = () => {
     if (!yogaReport) return null;
     return (
-      <YogasPanel
-        report={yogaReport}
-        locale={locale}
-        activeYogaId={pinnedYoga?.id ?? null}
-        lensFilter={yogaLensFilter}
-        onChangeLensFilter={onChangeYogaLensFilter}
-        onHoverYoga={onHoverYoga}
-        onPinYoga={onPinYoga}
-        onShowOnChart={onShowYogaOnChart}
-        onOpenPedia={onOpenPedia}
-        hint={yogasHint}
-        onDismissHint={onDismissYogasHint}
-      />
+      <ChunkErrorBoundary locale={locale} onReloadApp={onReloadApp}>
+        <Suspense fallback={null}>
+          <YogasPanel
+            report={yogaReport}
+            locale={locale}
+            activeYogaId={pinnedYoga?.id ?? null}
+            lensFilter={yogaLensFilter}
+            onChangeLensFilter={onChangeYogaLensFilter}
+            onHoverYoga={onHoverYoga}
+            onPinYoga={onPinYoga}
+            onShowOnChart={onShowYogaOnChart}
+            onOpenPedia={onOpenPedia}
+            hint={yogasHint}
+            onDismissHint={onDismissYogasHint}
+          />
+        </Suspense>
+      </ChunkErrorBoundary>
     );
   };
 

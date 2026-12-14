@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import './pwaInstallModal.css';
 import {
   AlertTriangle,
   CheckCircle2,

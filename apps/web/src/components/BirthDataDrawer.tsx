@@ -1,4 +1,5 @@
 import type { CalendarSystem } from '@jyotish/core';
+import './birthDataDrawer.css';
 import type { TimezoneResolution } from '@jyotish/geo';
 import type { CityRecord } from '@jyotish/geo/cities';
 import { Download, Pin, PinOff, Save, X } from 'lucide-react';

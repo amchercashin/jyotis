@@ -1,4 +1,5 @@
 import type { SavedChartRecord } from '@jyotish/core';
+import './chartsDbDrawer.css';
 import { BookmarkPlus, Check, FileUp, Folder, Pin, PinOff, Trash2, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {

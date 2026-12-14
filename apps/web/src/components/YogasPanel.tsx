@@ -4,6 +4,7 @@ import type { ChartYogaReport, DetectedYoga, YogaCategory, YogaLens } from '@jyo
 import { BookOpen, Eye, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import type { Locale } from '../i18n/terms.ts';
+import './yogasPanel.css';
 import { InfoPopover } from './InfoPopover.tsx';
 
 interface YogasPanelProps {

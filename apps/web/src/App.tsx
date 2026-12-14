@@ -29,17 +29,12 @@ import {
 } from 'react';
 import { ActivityRail } from './components/ActivityRail.tsx';
 import { AnalyticsWorkspace } from './components/AnalyticsWorkspace.tsx';
-import { AppVersionCard } from './components/AppVersionCard.tsx';
-import { BirthDataDrawer } from './components/BirthDataDrawer.tsx';
-import { ChartsDbDrawer } from './components/ChartsDbDrawer.tsx';
 import { ChartsStage } from './components/ChartsStage.tsx';
 import { ChunkErrorBoundary } from './components/ChunkErrorBoundary.tsx';
 import { GrahaInspector, type InspectorYogaChip } from './components/GrahaInspector.tsx';
 import { MobileTopbar } from './components/MobileTopbar.tsx';
-import { PwaInstallModal } from './components/PwaInstallModal.tsx';
 import { PwaUpdateBanner } from './components/PwaUpdateBanner.tsx';
 import { SensitivityPopover } from './components/SensitivityPopover.tsx';
-import { StorageStatusCard } from './components/StorageStatusCard.tsx';
 import { TermContextProvider } from './components/TermContext.tsx';
 import type { ChartLayers, ChartViewId } from './components/VedicChartSvg.tsx';
 import {
@@ -103,6 +98,16 @@ const loadJyotishpediaWorkspace = () =>
   import('./components/JyotishpediaWorkspace.tsx').then((m) => ({
     default: m.JyotishpediaWorkspace,
   }));
+const loadBirthDataDrawer = () =>
+  import('./components/BirthDataDrawer.tsx').then((m) => ({ default: m.BirthDataDrawer }));
+const loadChartsDbDrawer = () =>
+  import('./components/ChartsDbDrawer.tsx').then((m) => ({ default: m.ChartsDbDrawer }));
+const loadPwaInstallModal = () =>
+  import('./components/PwaInstallModal.tsx').then((m) => ({ default: m.PwaInstallModal }));
+const loadStorageStatusCard = () =>
+  import('./components/StorageStatusCard.tsx').then((m) => ({ default: m.StorageStatusCard }));
+const loadAppVersionCard = () =>
+  import('./components/AppVersionCard.tsx').then((m) => ({ default: m.AppVersionCard }));
 
 let famousChartsModulePromise: Promise<typeof import('./data/famousCharts.ts')> | null = null;
 function loadFamousChartsModule(): Promise<typeof import('./data/famousCharts.ts')> {
@@ -121,6 +126,11 @@ const AskAiModal = lazy(loadAskAiModal);
 const CalcSettingsModal = lazy(loadCalcSettingsModal);
 const PrintSheet = lazy(loadPrintSheet);
 const JyotishpediaWorkspace = lazy(loadJyotishpediaWorkspace);
+const BirthDataDrawer = lazy(loadBirthDataDrawer);
+const ChartsDbDrawer = lazy(loadChartsDbDrawer);
+const PwaInstallModal = lazy(loadPwaInstallModal);
+const StorageStatusCard = lazy(loadStorageStatusCard);
+const AppVersionCard = lazy(loadAppVersionCard);
 
 export function App() {
   // Navigation, drawer, selection, and modal state
@@ -1406,15 +1416,22 @@ export function App() {
   }, [birthTimeShiftSec, effectiveLocalDateTimeIso, editor, locale, showToast]);
 
   const focusUtcField = useCallback(() => {
-    // Wait for the input drawer / mobile data tab to mount, then take the user
+    // Wait for the lazy input drawer / mobile data tab to mount, then take the user
     // straight to the problematic UTC field instead of just re-opening a panel.
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        const input = document.querySelector<HTMLInputElement>('[data-utc-offset-input]');
-        input?.focus({ preventScroll: true });
-        input?.scrollIntoView({ block: 'center', behavior: 'auto' });
-      });
-    });
+    void loadBirthDataDrawer();
+    let attempts = 0;
+    const tryFocus = () => {
+      const input = document.querySelector<HTMLInputElement>('[data-utc-offset-input]');
+      if (input) {
+        input.focus({ preventScroll: true });
+        input.scrollIntoView({ block: 'center', behavior: 'auto' });
+        return;
+      }
+      if (++attempts < 30) {
+        window.requestAnimationFrame(tryFocus);
+      }
+    };
+    window.requestAnimationFrame(() => window.requestAnimationFrame(tryFocus));
   }, []);
 
   const sensitivityBadge = useMemo(() => {
@@ -1932,137 +1949,157 @@ export function App() {
             )}
 
             {showBirthDrawer && (
-              <BirthDataDrawer
-                locale={locale}
-                isMobileViewport={isMobileViewport}
-                canPinDrawer={layout.canPinDrawer}
-                drawerPinned={prefs.drawerPinned}
-                onTogglePinDrawer={() => prefs.setDrawerPinned((p) => !p)}
-                onCloseDrawer={() => setActiveDrawer(null)}
-                onNewChart={() => {
-                  if (canLeaveChart()) editor.handleNewChart();
-                }}
-                anonymize={anonymize}
-                onShowIdentity={toggleIdentity}
-                displayChartTitle={displayChartTitle}
-                activeId={editor.activeId}
-                formResetSeq={editor.formResetSeq}
-                hidden={!isMobileViewport && activeDrawer !== 'input'}
-                onDateValidity={setDateValid}
-                onTimeValidity={setTimeValid}
-                saveBlocked={saveBlocked}
-                zoneProblem={zoneProblem}
-                chartName={editor.chartName}
-                onChangeChartName={editor.setChartName}
-                birthDate={editor.birthDate}
-                onChangeBirthDate={editor.setBirthDate}
-                birthTime={editor.birthTime}
-                onChangeBirthTime={editor.setBirthTime}
-                birthYear={editor.birthYear}
-                calendar={editor.calendar}
-                onChangeCalendar={editor.setCalendar}
-                effectiveDateFormatId={prefs.effectiveDateFormatId}
-                effectiveClockFormat={prefs.effectiveClockFormat}
-                onCycleEnDateFormat={prefs.handleCycleEnDateFormat}
-                onToggleClockFormat={prefs.handleToggleClockFormat}
-                locationName={editor.locationName}
-                locationCarriedOver={editor.locationCarriedOver}
-                regionCode={editor.regionCode}
-                latitude={editor.latitude}
-                longitude={editor.longitude}
-                latText={editor.latText}
-                onChangeLatText={editor.setLatText}
-                lonText={editor.lonText}
-                onChangeLonText={editor.setLonText}
-                latFocusedRef={editor.latFocusedRef}
-                lonFocusedRef={editor.lonFocusedRef}
-                onManualCoordsChange={editor.handleManualCoordsChange}
-                ianaTimezone={editor.ianaTimezone}
-                utcOffsetMinutes={editor.utcOffsetMinutes}
-                onChangeUtcOffsetMinutes={editor.setUtcOffsetMinutes}
-                offsetText={editor.offsetText}
-                onChangeOffsetText={editor.setOffsetText}
-                offsetFocusedRef={editor.offsetFocusedRef}
-                isManualOffset={editor.isManualOffset}
-                onChangeIsManualOffset={editor.setIsManualOffset}
-                tzResolution={tzResolution}
-                tzCompactSummary={
-                  anonymize && !editor.isManualOffset ? undefined : tzCompactSummary
-                }
-                tzExplanation={tzExplanation}
-                tzSourceLabel={tzSourceLabel}
-                cityQuery={editor.cityQuery}
-                onChangeCityQuery={editor.setCityQuery}
-                cityResults={editor.cityResults}
-                cityDropdownOpen={editor.cityDropdownOpen}
-                onChangeCityDropdownOpen={editor.setCityDropdownOpen}
-                cityActiveIdx={editor.cityActiveIdx}
-                onChangeCityActiveIdx={editor.setCityActiveIdx}
-                citiesIndexing={editor.citiesIndexing}
-                citiesError={editor.citiesError}
-                onRetryCitiesIndex={editor.retryCitiesIndex}
-                osmSearching={editor.osmSearching}
-                onSelectCity={editor.handleSelectCity}
-                onSearchOsm={() => void editor.handleSearchOsm()}
-                onScheduleCloseCityDropdown={editor.scheduleCloseCityDropdown}
-                folder={editor.folder}
-                onChangeFolder={editor.setFolder}
-                existingFolders={existingFolders}
-                tagsInput={editor.tagsInput}
-                onChangeTagsInput={editor.setTagsInput}
-                onSaveChart={() => void handleSaveChart()}
-                onExportJhd={handleExportJhd}
-              />
+              <ChunkErrorBoundary locale={locale} onReloadApp={handleSafeReloadApp}>
+                <Suspense
+                  fallback={
+                    <div className="panel" style={{ padding: 12 }} role="status">
+                      {locale === 'ru' ? 'Загрузка формы…' : 'Loading form…'}
+                    </div>
+                  }
+                >
+                  <BirthDataDrawer
+                    locale={locale}
+                    isMobileViewport={isMobileViewport}
+                    canPinDrawer={layout.canPinDrawer}
+                    drawerPinned={prefs.drawerPinned}
+                    onTogglePinDrawer={() => prefs.setDrawerPinned((p) => !p)}
+                    onCloseDrawer={() => setActiveDrawer(null)}
+                    onNewChart={() => {
+                      if (canLeaveChart()) editor.handleNewChart();
+                    }}
+                    anonymize={anonymize}
+                    onShowIdentity={toggleIdentity}
+                    displayChartTitle={displayChartTitle}
+                    activeId={editor.activeId}
+                    formResetSeq={editor.formResetSeq}
+                    hidden={!isMobileViewport && activeDrawer !== 'input'}
+                    onDateValidity={setDateValid}
+                    onTimeValidity={setTimeValid}
+                    saveBlocked={saveBlocked}
+                    zoneProblem={zoneProblem}
+                    chartName={editor.chartName}
+                    onChangeChartName={editor.setChartName}
+                    birthDate={editor.birthDate}
+                    onChangeBirthDate={editor.setBirthDate}
+                    birthTime={editor.birthTime}
+                    onChangeBirthTime={editor.setBirthTime}
+                    birthYear={editor.birthYear}
+                    calendar={editor.calendar}
+                    onChangeCalendar={editor.setCalendar}
+                    effectiveDateFormatId={prefs.effectiveDateFormatId}
+                    effectiveClockFormat={prefs.effectiveClockFormat}
+                    onCycleEnDateFormat={prefs.handleCycleEnDateFormat}
+                    onToggleClockFormat={prefs.handleToggleClockFormat}
+                    locationName={editor.locationName}
+                    locationCarriedOver={editor.locationCarriedOver}
+                    regionCode={editor.regionCode}
+                    latitude={editor.latitude}
+                    longitude={editor.longitude}
+                    latText={editor.latText}
+                    onChangeLatText={editor.setLatText}
+                    lonText={editor.lonText}
+                    onChangeLonText={editor.setLonText}
+                    latFocusedRef={editor.latFocusedRef}
+                    lonFocusedRef={editor.lonFocusedRef}
+                    onManualCoordsChange={editor.handleManualCoordsChange}
+                    ianaTimezone={editor.ianaTimezone}
+                    utcOffsetMinutes={editor.utcOffsetMinutes}
+                    onChangeUtcOffsetMinutes={editor.setUtcOffsetMinutes}
+                    offsetText={editor.offsetText}
+                    onChangeOffsetText={editor.setOffsetText}
+                    offsetFocusedRef={editor.offsetFocusedRef}
+                    isManualOffset={editor.isManualOffset}
+                    onChangeIsManualOffset={editor.setIsManualOffset}
+                    tzResolution={tzResolution}
+                    tzCompactSummary={
+                      anonymize && !editor.isManualOffset ? undefined : tzCompactSummary
+                    }
+                    tzExplanation={tzExplanation}
+                    tzSourceLabel={tzSourceLabel}
+                    cityQuery={editor.cityQuery}
+                    onChangeCityQuery={editor.setCityQuery}
+                    cityResults={editor.cityResults}
+                    cityDropdownOpen={editor.cityDropdownOpen}
+                    onChangeCityDropdownOpen={editor.setCityDropdownOpen}
+                    cityActiveIdx={editor.cityActiveIdx}
+                    onChangeCityActiveIdx={editor.setCityActiveIdx}
+                    citiesIndexing={editor.citiesIndexing}
+                    citiesError={editor.citiesError}
+                    onRetryCitiesIndex={editor.retryCitiesIndex}
+                    osmSearching={editor.osmSearching}
+                    onSelectCity={editor.handleSelectCity}
+                    onSearchOsm={() => void editor.handleSearchOsm()}
+                    onScheduleCloseCityDropdown={editor.scheduleCloseCityDropdown}
+                    folder={editor.folder}
+                    onChangeFolder={editor.setFolder}
+                    existingFolders={existingFolders}
+                    tagsInput={editor.tagsInput}
+                    onChangeTagsInput={editor.setTagsInput}
+                    onSaveChart={() => void handleSaveChart()}
+                    onExportJhd={handleExportJhd}
+                  />
+                </Suspense>
+              </ChunkErrorBoundary>
             )}
 
             {showDbDrawer && (
-              <ChartsDbDrawer
-                hideViewTabs={isMobileViewport}
-                clockFormat={prefs.effectiveClockFormat}
-                dateFormat={prefs.effectiveDateFormatId}
-                locale={locale}
-                terminology={terminology}
-                canPinDrawer={layout.canPinDrawer}
-                drawerPinned={prefs.drawerPinned}
-                onTogglePinDrawer={() => prefs.setDrawerPinned((p) => !p)}
-                onCloseDrawer={() => setActiveDrawer(null)}
-                dbView={dbView}
-                onChangeDbView={setDbView}
-                anonymize={anonymize}
-                activeId={editor.activeId}
-                savedCharts={savedCharts}
-                filteredSaved={anonymize ? savedCharts : filteredSaved}
-                savedChartIds={savedChartIds}
-                dbFilter={dbFilter}
-                onChangeDbFilter={setDbFilter}
-                famousLibrary={famousLibrary}
-                famousById={famousById}
-                filteredLibrary={filteredLibrary}
-                libraryFilter={libraryFilter}
-                onChangeLibraryFilter={setLibraryFilter}
-                libraryCategory={libraryCategory}
-                onChangeLibraryCategory={setLibraryCategory}
-                libraryOnlyVerified={libraryOnlyVerified}
-                onToggleLibraryOnlyVerified={() => setLibraryOnlyVerified((v) => !v)}
-                storageStatus={storageHealth.status}
-                standalone={pwaInstall.standalone}
-                canNativeInstall={pwaInstall.canNativeInstall}
-                canShowInstallGuide={pwaInstall.canShowInstallGuide}
-                ownChartsCount={storageHealth.ownCount}
-                unbackedCount={storageHealth.unbackedCount}
-                lastBackupAt={storageHealth.lastBackupAt}
-                onRequestStorageProtection={() => void handleRequestStorageProtection()}
-                onOpenInstall={handleOpenInstall}
-                onImportJhdClick={() => jhdInputRef.current?.click()}
-                onExportJson={() => void handleExportJson()}
-                onImportJsonClick={() => jsonInputRef.current?.click()}
-                pinnedCharts={prefs.pinnedCharts}
-                onToggleChartPin={prefs.toggleChartPin}
-                onSelectSavedChart={openSavedChart}
-                onDeleteChart={(c) => void handleDeleteChart(c)}
-                onOpenFamousChart={handleOpenFamousChart}
-                onSaveFamousToMyCharts={(entry) => void handleSaveFamousToMyCharts(entry)}
-              />
+              <ChunkErrorBoundary locale={locale} onReloadApp={handleSafeReloadApp}>
+                <Suspense
+                  fallback={
+                    <div className="panel" style={{ padding: 12 }} role="status">
+                      {locale === 'ru' ? 'Загрузка базы карт…' : 'Loading chart library…'}
+                    </div>
+                  }
+                >
+                  <ChartsDbDrawer
+                    hideViewTabs={isMobileViewport}
+                    clockFormat={prefs.effectiveClockFormat}
+                    dateFormat={prefs.effectiveDateFormatId}
+                    locale={locale}
+                    terminology={terminology}
+                    canPinDrawer={layout.canPinDrawer}
+                    drawerPinned={prefs.drawerPinned}
+                    onTogglePinDrawer={() => prefs.setDrawerPinned((p) => !p)}
+                    onCloseDrawer={() => setActiveDrawer(null)}
+                    dbView={dbView}
+                    onChangeDbView={setDbView}
+                    anonymize={anonymize}
+                    activeId={editor.activeId}
+                    savedCharts={savedCharts}
+                    filteredSaved={anonymize ? savedCharts : filteredSaved}
+                    savedChartIds={savedChartIds}
+                    dbFilter={dbFilter}
+                    onChangeDbFilter={setDbFilter}
+                    famousLibrary={famousLibrary}
+                    famousById={famousById}
+                    filteredLibrary={filteredLibrary}
+                    libraryFilter={libraryFilter}
+                    onChangeLibraryFilter={setLibraryFilter}
+                    libraryCategory={libraryCategory}
+                    onChangeLibraryCategory={setLibraryCategory}
+                    libraryOnlyVerified={libraryOnlyVerified}
+                    onToggleLibraryOnlyVerified={() => setLibraryOnlyVerified((v) => !v)}
+                    storageStatus={storageHealth.status}
+                    standalone={pwaInstall.standalone}
+                    canNativeInstall={pwaInstall.canNativeInstall}
+                    canShowInstallGuide={pwaInstall.canShowInstallGuide}
+                    ownChartsCount={storageHealth.ownCount}
+                    unbackedCount={storageHealth.unbackedCount}
+                    lastBackupAt={storageHealth.lastBackupAt}
+                    onRequestStorageProtection={() => void handleRequestStorageProtection()}
+                    onOpenInstall={handleOpenInstall}
+                    onImportJhdClick={() => jhdInputRef.current?.click()}
+                    onExportJson={() => void handleExportJson()}
+                    onImportJsonClick={() => jsonInputRef.current?.click()}
+                    pinnedCharts={prefs.pinnedCharts}
+                    onToggleChartPin={prefs.toggleChartPin}
+                    onSelectSavedChart={openSavedChart}
+                    onDeleteChart={(c) => void handleDeleteChart(c)}
+                    onOpenFamousChart={handleOpenFamousChart}
+                    onSaveFamousToMyCharts={(entry) => void handleSaveFamousToMyCharts(entry)}
+                  />
+                </Suspense>
+              </ChunkErrorBoundary>
             )}
           </aside>
 
@@ -2496,17 +2533,28 @@ export function App() {
           </ChunkErrorBoundary>
         )}
 
-        <PwaInstallModal
-          open={installModalOpen}
-          onClose={() => setInstallModalOpen(false)}
-          platform={pwaInstall.platform}
-          macSafari={pwaInstall.macSafari}
-          canNativeInstall={pwaInstall.canNativeInstall}
-          ownChartsCount={storageHealth.ownCount}
-          locale={locale}
-          onNativeInstall={() => void pwaInstall.promptNativeInstall()}
-          onExportBackup={() => void handleExportJson()}
-        />
+        {installModalOpen && (
+          <ChunkErrorBoundary
+            modal
+            locale={locale}
+            onReloadApp={handleSafeReloadApp}
+            onDismiss={() => setInstallModalOpen(false)}
+          >
+            <Suspense fallback={null}>
+              <PwaInstallModal
+                open={installModalOpen}
+                onClose={() => setInstallModalOpen(false)}
+                platform={pwaInstall.platform}
+                macSafari={pwaInstall.macSafari}
+                canNativeInstall={pwaInstall.canNativeInstall}
+                ownChartsCount={storageHealth.ownCount}
+                locale={locale}
+                onNativeInstall={() => void pwaInstall.promptNativeInstall()}
+                onExportBackup={() => void handleExportJson()}
+              />
+            </Suspense>
+          </ChunkErrorBoundary>
+        )}
 
         <PwaUpdateBanner
           locale={locale}
