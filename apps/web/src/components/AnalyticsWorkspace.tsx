@@ -8,7 +8,15 @@ import {
 import type { PediaRoute } from '@jyotish/knowledge/routing';
 import type { ChartYogaReport, DetectedYoga, YogaLens } from '@jyotish/rules';
 import { ChevronDown, Compass, Save } from 'lucide-react';
-import { lazy, type ReactNode, Suspense, useLayoutEffect, useRef, useState } from 'react';
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  lazy,
+  type ReactNode,
+  Suspense,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import {
   formatAyanamshaName,
   formatGrahaName,
@@ -39,6 +47,25 @@ import type { ChartViewId } from './VedicChartSvg.tsx';
 
 const DashaTree = lazy(() => import('./DashaTree.tsx').then((m) => ({ default: m.DashaTree })));
 const YogasPanel = lazy(() => import('./YogasPanel.tsx').then((m) => ({ default: m.YogasPanel })));
+
+export function handleTabStripKeyDown(e: ReactKeyboardEvent<HTMLDivElement>) {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') {
+    return;
+  }
+  const buttons = Array.from(
+    e.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'),
+  );
+  if (buttons.length <= 1) return;
+  const currentIndex = buttons.indexOf(e.target as HTMLButtonElement);
+  if (currentIndex === -1) return;
+  e.preventDefault();
+  let nextIndex = currentIndex;
+  if (e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % buttons.length;
+  else if (e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+  else if (e.key === 'Home') nextIndex = 0;
+  else if (e.key === 'End') nextIndex = buttons.length - 1;
+  buttons[nextIndex]?.focus();
+}
 
 import type { TableView } from '../services/uiPrefs.ts';
 import type { PeriodLookup } from './DashaTree.tsx';
@@ -115,6 +142,7 @@ interface AnalyticsWorkspaceProps {
   onOpenPedia: (target: string | PediaRoute) => void;
   notes: string;
   onChangeNotes: (v: string) => void;
+  saveBlocked?: boolean;
   onSaveChart: () => void;
   onReloadApp: () => void;
 }
@@ -190,6 +218,7 @@ export function AnalyticsWorkspace({
   onOpenPedia,
   notes,
   onChangeNotes,
+  saveBlocked = false,
   onSaveChart,
   onReloadApp,
 }: AnalyticsWorkspaceProps) {
@@ -591,7 +620,12 @@ export function AnalyticsWorkspace({
         onChange={(e) => onChangeNotes(e.target.value)}
       />
       <div style={{ marginTop: 8 }}>
-        <button type="button" className="btn btn-primary" onClick={onSaveChart}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          disabled={saveBlocked}
+          onClick={onSaveChart}
+        >
           <Save size={14} /> {t.saveChart}
         </button>
       </div>
@@ -654,15 +688,12 @@ export function AnalyticsWorkspace({
   const renderPanchangaNotesPanel = () => (
     <section className="panel extra-panel">
       <div className="chart-toolbar" style={{ marginBottom: 8 }}>
-        <div className="chip-group compact-chips">
-          <button
-            type="button"
-            className={`chip ${extraTab === 'panchanga' ? 'active' : ''}`}
-            onClick={() => onChangeExtraTab('panchanga')}
-            aria-pressed={extraTab === 'panchanga'}
-          >
-            {t.panchangaTab}
-          </button>
+        <div
+          className="chip-group compact-chips"
+          role="toolbar"
+          aria-label={locale === 'ru' ? 'Дополнительные разделы' : 'Additional sections'}
+          onKeyDown={handleTabStripKeyDown}
+        >
           <button
             type="button"
             className={`chip ${extraTab === 'yogas' ? 'active' : ''}`}
@@ -671,6 +702,14 @@ export function AnalyticsWorkspace({
           >
             ✦ {t.yogasTab}
             {yogaReport ? ` (${yogaReport.all.length})` : ''}
+          </button>
+          <button
+            type="button"
+            className={`chip ${extraTab === 'panchanga' ? 'active' : ''}`}
+            onClick={() => onChangeExtraTab('panchanga')}
+            aria-pressed={extraTab === 'panchanga'}
+          >
+            {t.panchangaTab}
           </button>
           <button
             type="button"
@@ -695,8 +734,8 @@ export function AnalyticsWorkspace({
           </button>
         )}
       </div>
-      {extraTab === 'panchanga' && renderPanchangaContent()}
       {extraTab === 'yogas' && renderYogasContent()}
+      {extraTab === 'panchanga' && renderPanchangaContent()}
       {extraTab === 'notes' && renderNotesContent()}
     </section>
   );
@@ -704,7 +743,7 @@ export function AnalyticsWorkspace({
   const renderDedicatedDashaPanel = () => (
     <section className="panel dasha-panel">
       <div className="panel-title">
-        <span>{locale === 'ru' ? 'Вимшоттари и транзиты' : 'Vimshottari & transits'}</span>
+        <span>{locale === 'ru' ? 'Даши и транзиты' : 'Dashas & transits'}</span>
       </div>
       {renderDashaContent()}
     </section>
@@ -868,7 +907,12 @@ export function AnalyticsWorkspace({
               >
                 {(!isMobileViewport || centerTab !== 'dasha') && (
                   <div className="chart-toolbar" style={{ marginBottom: 8 }}>
-                    <div className="chip-group compact-chips analysis-tabs">
+                    <div
+                      className="chip-group compact-chips analysis-tabs"
+                      role="toolbar"
+                      aria-label={locale === 'ru' ? 'Разделы анализа' : 'Analysis sections'}
+                      onKeyDown={handleTabStripKeyDown}
+                    >
                       <button
                         type="button"
                         className={`chip ${centerTab === 'table' ? 'active' : ''}`}
@@ -911,7 +955,7 @@ export function AnalyticsWorkspace({
                         }}
                         aria-pressed={centerTab === 'yogas'}
                       >
-                        {t.yogasTab}
+                        ✦ {t.yogasTab}
                         {yogaReport ? ` (${yogaReport.all.length})` : ''}
                       </button>
                       {!isMobileViewport && (
@@ -984,7 +1028,12 @@ export function AnalyticsWorkspace({
               <div className="analytics-col analytics-col-primary">
                 <section className="panel tabs-panel">
                   <div className="chart-toolbar" style={{ marginBottom: 8 }}>
-                    <div className="chip-group compact-chips">
+                    <div
+                      className="chip-group compact-chips"
+                      role="toolbar"
+                      aria-label={locale === 'ru' ? 'Разделы анализа' : 'Analysis sections'}
+                      onKeyDown={handleTabStripKeyDown}
+                    >
                       <button
                         type="button"
                         className={`chip ${effectivePrimaryTab === 'table' ? 'active' : ''}`}
@@ -1065,7 +1114,12 @@ export function AnalyticsWorkspace({
               <div className="analytics-col analytics-col-primary">
                 <section className="panel tabs-panel">
                   <div className="chart-toolbar" style={{ marginBottom: 8 }}>
-                    <div className="chip-group compact-chips">
+                    <div
+                      className="chip-group compact-chips"
+                      role="toolbar"
+                      aria-label={locale === 'ru' ? 'Таблицы карты' : 'Chart tables'}
+                      onKeyDown={handleTabStripKeyDown}
+                    >
                       <button
                         type="button"
                         className={`chip ${splitPrimaryTab === 'table' ? 'active' : ''}`}
@@ -1119,7 +1173,12 @@ export function AnalyticsWorkspace({
               <div className="analytics-col analytics-col-primary">
                 <section className="panel tabs-panel">
                   <div className="chart-toolbar" style={{ marginBottom: 8 }}>
-                    <div className="chip-group compact-chips">
+                    <div
+                      className="chip-group compact-chips"
+                      role="toolbar"
+                      aria-label={locale === 'ru' ? 'Таблицы карты' : 'Chart tables'}
+                      onKeyDown={handleTabStripKeyDown}
+                    >
                       <button
                         type="button"
                         className={`chip ${splitPrimaryTab === 'table' ? 'active' : ''}`}

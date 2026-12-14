@@ -1412,6 +1412,7 @@ export function App() {
                   onOpenPedia={openPedia}
                   notes={editor.notes}
                   onChangeNotes={editor.setNotes}
+                  saveBlocked={saveBlocked}
                   onSaveChart={() => void handleSaveChart()}
                   onReloadApp={handleSafeReloadApp}
                 />

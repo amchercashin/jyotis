@@ -31,6 +31,7 @@ import AshtakavargaPanel from '../src/components/AshtakavargaPanel.tsx';
 import { AskAiModal } from '../src/components/AskAiModal.tsx';
 import { ChapterReader } from '../src/components/ChapterReader.tsx';
 import { ChartLegendPopover } from '../src/components/ChartLegendPopover.tsx';
+import { ChartsStage } from '../src/components/ChartsStage.tsx';
 import { DashaTree } from '../src/components/DashaTree.tsx';
 import { DateInput, TimeInput } from '../src/components/DateTimeInputs.tsx';
 import { GrahaInspector } from '../src/components/GrahaInspector.tsx';
@@ -1448,5 +1449,159 @@ describe('React UI component interactions (happy-dom)', () => {
     expect(text).toContain('moolatrikona');
     expect(text).toContain('2nd from Moon');
     expect(text).not.toMatch(/\b\d+-th\b|\b1th\b|\b2th\b|\b3th\b/);
+  });
+
+  it('VedicChartSvg adapts karaka suffixes in crowded houses while preserving tooltips and adds South Arudha backdrop', () => {
+    const base = makeTestChart();
+    // Place 6 grahas in sign 0 (Aries, South square & North diamond) and 1 graha alone in sign 2 (Gemini)
+    const crowdedGrahas = { ...base.grahas };
+    const crowdedD1Grahas = { ...base.vargas.D1.grahas };
+    for (const body of ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus'] as const) {
+      crowdedGrahas[body] = {
+        ...crowdedGrahas[body],
+        signIndex: 0,
+        wholeSignHouse: 1,
+      };
+      crowdedD1Grahas[body] = {
+        ...crowdedD1Grahas[body],
+        signIndex: 0,
+        house: 1,
+      };
+    }
+    crowdedGrahas.Saturn = {
+      ...crowdedGrahas.Saturn,
+      signIndex: 2,
+      wholeSignHouse: 3,
+      degreeInSign: 29.1,
+    };
+    crowdedD1Grahas.Saturn = {
+      ...crowdedD1Grahas.Saturn,
+      signIndex: 2,
+      house: 3,
+    };
+    const chart: FullChartResult = {
+      ...base,
+      grahas: crowdedGrahas,
+      vargas: {
+        ...base.vargas,
+        D1: { ...base.vargas.D1, grahas: crowdedD1Grahas },
+      },
+    };
+    const layers = {
+      degrees: true,
+      statuses: true,
+      chalitShift: false,
+      moonHouses: false,
+      upagrahas: false,
+      yogaMarkers: false,
+      transits: false,
+      charaKarakas: true,
+      ashtakavargaSav: false,
+      arudhas: true,
+      rashiDrishti: false,
+    };
+
+    const { container } = render(
+      <VedicChartSvg
+        chart={chart}
+        varga="D1"
+        style="south"
+        retroStyle="parentheses"
+        layers={layers}
+        locale="ru"
+        terminology="localized"
+        selectedGraha={null}
+        onSelectGraha={() => {}}
+      />,
+    );
+
+    const texts = Array.from(container.querySelectorAll('text')).map((el) => el.textContent ?? '');
+    const titles = Array.from(container.querySelectorAll('title')).map(
+      (el) => el.textContent ?? '',
+    );
+    // Saturn (alone in sign 2, degree 29.1° -> AK) keeps its inline AK badge
+    expect(texts.some((t) => t.includes('AK'))).toBe(true);
+    // Crowded sign 0 (6 planets in a South square) omits inline AmK..DK to avoid overlap,
+    // while tooltips still expose the karaka label on hover.
+    expect(texts.some((t) => /\b(AmK|BK|MK|PK|GK|DK)\b/.test(t))).toBe(false);
+    expect(titles.some((t) => t.includes('(AmK)'))).toBe(true);
+    // South Indian Arudha overlay renders a surface pill backdrop rect before its text
+    const arudhaTitle = Array.from(container.querySelectorAll('title')).find((el) =>
+      (el.textContent ?? '').includes('Арудха-пады'),
+    );
+    expect(arudhaTitle?.parentElement?.querySelector('rect')).not.toBeNull();
+  });
+
+  it('ChartsStage shows active overlay count and 1-click reset when 2+ overlays are enabled', () => {
+    const chart = makeTestChart();
+    const onToggleLayer = vi.fn();
+    const onRotateD1Sign = vi.fn();
+    const emptyYogaMap = new Map<RashiIndex, number>();
+
+    render(
+      <ChartsStage
+        bookmarks={null}
+        mobileSection="charts"
+        isMobileViewport={false}
+        utcOffsetMinutes={180}
+        displayPlace="Москва"
+        sensitivityBadge={null}
+        storageError={null}
+        showStorageReminder={false}
+        reminderReason={null}
+        ownCount={0}
+        unbackedCount={0}
+        canShowInstallGuide={false}
+        onDownloadBackup={() => {}}
+        onOpenInstall={() => {}}
+        onSnoozeReminder={() => {}}
+        chart={chart}
+        chartSlots={['D1', 'D9', 'CHALIT', 'CHANDRA']}
+        onChangeChartSlot={() => {}}
+        mobileSlotIdx={0}
+        onChangeMobileSlotIdx={() => {}}
+        chartStyle="north"
+        retroStyle="parentheses"
+        layers={{
+          degrees: true,
+          statuses: true,
+          chalitShift: false,
+          moonHouses: true,
+          upagrahas: false,
+          yogaMarkers: true,
+          transits: false,
+          charaKarakas: true,
+          ashtakavargaSav: false,
+          arudhas: true,
+          rashiDrishti: false,
+        }}
+        onToggleLayer={onToggleLayer}
+        locale="ru"
+        terminology="localized"
+        selectedGraha={null}
+        onSelectGraha={() => {}}
+        compactCharts={false}
+        yogaReport={null}
+        activeYoga={null}
+        pinnedYoga={null}
+        yogaCountByLensSign={{ D1: emptyYogaMap, CHANDRA: emptyYogaMap, D9: emptyYogaMap }}
+        onHoverYoga={() => {}}
+        onPinYoga={() => {}}
+        onOpenAllYogas={() => {}}
+        rotatedD1Sign={3}
+        onRotateD1Sign={onRotateD1Sign}
+      />,
+    );
+
+    const layersBtn = screen.getByRole('button', { name: 'Переключить слои карты' });
+    expect(layersBtn.textContent).toContain('Слои · 4');
+    fireEvent.click(layersBtn);
+    const resetBtn = screen.getByRole('button', { name: 'Сбросить слои' });
+    fireEvent.click(resetBtn);
+    expect(onToggleLayer).toHaveBeenCalledWith('charaKarakas');
+    expect(onToggleLayer).toHaveBeenCalledWith('arudhas');
+    expect(onToggleLayer).toHaveBeenCalledWith('moonHouses');
+    expect(onToggleLayer).toHaveBeenCalledTimes(3);
+    expect(onRotateD1Sign).toHaveBeenCalledWith(null);
   });
 });

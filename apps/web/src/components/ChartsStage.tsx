@@ -146,19 +146,30 @@ export function ChartsStage({
 }: ChartsStageProps) {
   const t = UI_TEXT[locale];
   const ru = locale === 'ru';
-  const hasActiveExtraOverlay = Boolean(
-    layers.transits ||
-      layers.charaKarakas ||
-      layers.ashtakavargaSav ||
-      layers.moonHouses ||
-      layers.arudhas ||
-      layers.rashiDrishti ||
-      (rotatedD1Sign !== null && chart && rotatedD1Sign !== chart.lagna.signIndex),
-  );
   const rotatedHouseNumber =
     chart && rotatedD1Sign !== null && rotatedD1Sign !== chart.lagna.signIndex
       ? ((rotatedD1Sign - chart.lagna.signIndex + 12) % 12) + 1
       : null;
+  const extraOverlayKeys = (
+    [
+      'transits',
+      'charaKarakas',
+      'arudhas',
+      'rashiDrishti',
+      'ashtakavargaSav',
+      'moonHouses',
+    ] as const
+  ).filter((key) => Boolean(layers[key]));
+  const activeExtraCount = extraOverlayKeys.length + (rotatedHouseNumber ? 1 : 0);
+  const hasActiveExtraOverlay = activeExtraCount > 0;
+  const resetExtraOverlays = () => {
+    for (const key of extraOverlayKeys) {
+      onToggleLayer(key);
+    }
+    if (rotatedHouseNumber && onRotateD1Sign) {
+      onRotateD1Sign(null);
+    }
+  };
 
   const renderChartOptions = () => (
     <>
@@ -300,6 +311,7 @@ export function ChartsStage({
                                 >
                                   <Layers size={12.5} />
                                   {ru ? 'Слои' : 'Layers'}
+                                  {activeExtraCount >= 2 ? ` · ${activeExtraCount}` : ''}
                                 </span>
                               }
                               title={ru ? 'Слои на карте' : 'Chart layers'}
@@ -354,6 +366,22 @@ export function ChartsStage({
                                   </label>
                                 ))}
                               </div>
+                              {activeExtraCount >= 2 && (
+                                <div className="chart-layers-reset-row">
+                                  <span>
+                                    {ru
+                                      ? `Активно доп. слоёв: ${activeExtraCount}`
+                                      : `Active overlays: ${activeExtraCount}`}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    className="field-micro-action"
+                                    onClick={resetExtraOverlays}
+                                  >
+                                    {ru ? 'Сбросить слои' : 'Reset overlays'}
+                                  </button>
+                                </div>
+                              )}
                               {onRotateD1Sign && chart && (
                                 <div className="chart-rotate-picker">
                                   <div className="chart-rotate-picker-head">

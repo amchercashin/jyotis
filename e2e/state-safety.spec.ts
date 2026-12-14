@@ -42,6 +42,54 @@ async function draftKeys(page: Page) {
   );
 }
 
+/**
+ * Clicks the Share button and returns the copied URL.
+ * Chromium allows programmatic `navigator.clipboard.readText()` with granted permissions;
+ * WebKit blocks `readText()` outside a native paste gesture, so we passively observe the
+ * text passed to `writeText` / `execCommand('copy')` while letting the real copy run.
+ */
+async function copyShareLink(page: Page, browserName: string): Promise<string> {
+  if (browserName === 'webkit') {
+    await page.evaluate(() => {
+      const w = window as unknown as { __pwCopiedText?: string; __pwClipboardPatched?: boolean };
+      w.__pwCopiedText = '';
+      if (w.__pwClipboardPatched) return;
+      w.__pwClipboardPatched = true;
+      const clip = navigator.clipboard;
+      if (clip?.writeText) {
+        const origWrite = clip.writeText.bind(clip);
+        Object.defineProperty(clip, 'writeText', {
+          configurable: true,
+          value: async (text: string) => {
+            w.__pwCopiedText = text;
+            return origWrite(text);
+          },
+        });
+      }
+      const origExec = document.execCommand.bind(document);
+      document.execCommand = (commandId: string, showUI?: boolean, value?: string) => {
+        if (commandId === 'copy') {
+          const active = document.activeElement;
+          if (active instanceof HTMLTextAreaElement || active instanceof HTMLInputElement) {
+            w.__pwCopiedText = active.value;
+          } else {
+            w.__pwCopiedText = window.getSelection()?.toString() ?? '';
+          }
+        }
+        return origExec(commandId, showUI, value);
+      };
+    });
+  }
+  await page.getByRole('button', { name: 'Ссылка' }).click();
+  await expect(page.locator('.toast')).toContainText('скопирована');
+  if (browserName === 'webkit') {
+    return page.evaluate(
+      () => (window as unknown as { __pwCopiedText?: string }).__pwCopiedText ?? '',
+    );
+  }
+  return page.evaluate(() => navigator.clipboard.readText());
+}
+
 test('S1: a new chart keeps the previous city visible and warns instead of inheriting silently', async ({
   page,
 }) => {
@@ -122,6 +170,7 @@ test('S2b: discarding the restored draft via toast clears it and returns to the 
 test('S3: #chart is consumed, loads the snapshot, and Save+reload does not fork it', async ({
   page,
   browser,
+  browserName,
 }) => {
   await waitForApp(page);
   await page.getByRole('button', { name: 'Новая карта' }).click();
@@ -129,9 +178,7 @@ test('S3: #chart is consumed, loads the snapshot, and Save+reload does not fork 
   await page.getByRole('button', { name: 'Сохранить карту' }).first().click();
   await expect(page.locator('.toast')).toContainText('сохранена локально');
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Ссылка' }).click();
-  await expect(page.locator('.toast')).toContainText('скопирована');
-  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const link = await copyShareLink(page, browserName);
   expect(link).toContain('#chart=');
 
   const recipient = await browser.newContext({
@@ -167,6 +214,7 @@ test('S3: #chart is consumed, loads the snapshot, and Save+reload does not fork 
 test('S3b: a chart hash pasted into an open dirty tab asks first and consumes the hash', async ({
   page,
   context,
+  browserName,
 }) => {
   await waitForApp(page);
   const target = await context.newPage();
@@ -176,9 +224,7 @@ test('S3b: a chart hash pasted into an open dirty tab asks first and consumes th
   await target.getByRole('button', { name: 'Сохранить карту' }).first().click();
   await expect(target.locator('.toast')).toContainText('сохранена локально');
   await target.keyboard.press('Escape');
-  await target.getByRole('button', { name: 'Ссылка' }).click();
-  await expect(target.locator('.toast')).toContainText('скопирована');
-  const link = await target.evaluate(() => navigator.clipboard.readText());
+  const link = await copyShareLink(target, browserName);
   const hash = link.split('#')[1]!;
   await target.close();
 
@@ -267,6 +313,7 @@ test('S5: a preview time shift blocks Save, Share, Print and AI', async ({ page 
 test('S3c: an unsaved shared-link snapshot survives a reload without Save', async ({
   page,
   browser,
+  browserName,
 }) => {
   await waitForApp(page);
   await page.getByRole('button', { name: 'Новая карта' }).click();
@@ -274,9 +321,7 @@ test('S3c: an unsaved shared-link snapshot survives a reload without Save', asyn
   await page.getByRole('button', { name: 'Сохранить карту' }).first().click();
   await expect(page.locator('.toast')).toContainText('сохранена локально');
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Ссылка' }).click();
-  await expect(page.locator('.toast')).toContainText('скопирована');
-  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const link = await copyShareLink(page, browserName);
   expect(link).toContain('#chart=');
 
   const recipient = await browser.newContext({ viewport: { width: 1440, height: 900 } });

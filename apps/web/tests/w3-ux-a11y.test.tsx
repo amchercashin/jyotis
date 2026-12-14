@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { handleTabStripKeyDown } from '../src/components/AnalyticsWorkspace.tsx';
 import { ModeSwitch } from '../src/components/ModeSwitch.tsx';
 import { buildSimpleTodayQuery } from '../src/utils/simpleToday.ts';
 
@@ -196,5 +197,80 @@ describe('W3: "Проверить UTC" is reachable and focuses the field (U9)',
     expect(app).toContain("document.querySelector<HTMLInputElement>('[data-utc-offset-input]')");
     expect(drawer).toContain('data-utc-offset-input="true"');
     expect(drawer).toContain('Часовой пояс (UTC), формат ±ЧЧ:ММ');
+  });
+});
+
+describe('UX/a11y polish: unified tab order, keyboard toolbar navigation, live toast & link styling', () => {
+  it('keeps unified tab order (yogas -> panchanga -> notes) and Dasha panel naming across all layouts', () => {
+    const analytics = read('src/components/AnalyticsWorkspace.tsx');
+    const extraPanel = analytics.slice(
+      analytics.indexOf('const renderPanchangaNotesPanel = () =>'),
+      analytics.indexOf('const renderDedicatedDashaPanel = () =>'),
+    );
+    const yogasIdx = extraPanel.indexOf("onChangeExtraTab('yogas')");
+    const panchangaIdx = extraPanel.indexOf("onChangeExtraTab('panchanga')");
+    const notesIdx = extraPanel.indexOf("onChangeExtraTab('notes')");
+    expect(yogasIdx).toBeGreaterThan(-1);
+    expect(panchangaIdx).toBeGreaterThan(yogasIdx);
+    expect(notesIdx).toBeGreaterThan(panchangaIdx);
+
+    const dashaStart = analytics.indexOf('const renderDedicatedDashaPanel = () =>');
+    const dedicatedDasha = analytics.slice(dashaStart, analytics.indexOf('return (', dashaStart));
+    expect(dedicatedDasha).toContain('Даши и транзиты');
+    expect(dedicatedDasha).toContain('Dashas & transits');
+    expect(dedicatedDasha).not.toContain('Вимшоттари и транзиты');
+
+    // Non-split yogas tab shares the same ✦ icon prefix as split layouts, and Notes Save respects saveBlocked.
+    expect(analytics).toContain('✦ {t.yogasTab}');
+    expect(analytics).toContain('disabled={saveBlocked}');
+    expect(analytics.match(/role="toolbar"/g)?.length ?? 0).toBeGreaterThanOrEqual(5);
+  });
+
+  it('cycles focus across toolbar buttons with ArrowRight, ArrowLeft, Home and End', () => {
+    render(
+      <div role="toolbar" aria-label="Tabs" onKeyDown={handleTabStripKeyDown}>
+        <button type="button">One</button>
+        <button type="button">Two</button>
+        <button type="button" disabled>
+          Disabled
+        </button>
+        <button type="button">Three</button>
+      </div>,
+    );
+    const one = screen.getByRole('button', { name: 'One' });
+    const two = screen.getByRole('button', { name: 'Two' });
+    const three = screen.getByRole('button', { name: 'Three' });
+
+    one.focus();
+    fireEvent.keyDown(one, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(two);
+
+    // Skips disabled button automatically
+    fireEvent.keyDown(two, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(three);
+
+    // Wraps to first
+    fireEvent.keyDown(three, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(one);
+
+    // Wraps backward to last
+    fireEvent.keyDown(one, { key: 'ArrowLeft' });
+    expect(document.activeElement).toBe(three);
+
+    fireEvent.keyDown(three, { key: 'Home' });
+    expect(document.activeElement).toBe(one);
+
+    fireEvent.keyDown(one, { key: 'End' });
+    expect(document.activeElement).toBe(three);
+  });
+
+  it('adds polite atomic live-region attributes to toasts and styles AppVersionCard links', () => {
+    const overlays = read('src/components/AppOverlays.tsx');
+    const storageCss = read('src/components/storageCard.css');
+    expect(overlays).toContain(
+      'className="toast no-print" role="status" aria-live="polite" aria-atomic="true"',
+    );
+    expect(storageCss).toContain('.app-version-links a');
+    expect(storageCss).toContain('color: var(--accent);');
   });
 });

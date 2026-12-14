@@ -386,6 +386,7 @@ interface PositionedItem {
   fontSize: number;
   textAnchor: 'start' | 'middle' | 'end';
   showDeg: boolean;
+  showKaraka: boolean;
   hitW: number;
   hitH: number;
 }
@@ -414,16 +415,18 @@ function layoutItemsForShape(
     const baseY = isTop ? 8 : 392;
     const dir = isTop ? 1 : -1;
 
-    const showDeg = wantDegrees && !compact && (hasKaraka ? count <= 1 : count <= 2);
+    const showKaraka = !compact && count <= 3;
+    const hasVisibleKaraka = showKaraka && hasKaraka;
+    const showDeg = wantDegrees && !compact && (hasVisibleKaraka ? count <= 1 : count <= 2);
     const fontSize =
       count <= 1
         ? 12.2
         : count === 2
-          ? hasKaraka
+          ? hasVisibleKaraka
             ? 10.8
             : 11.8
           : count === 3
-            ? hasKaraka
+            ? hasVisibleKaraka
               ? 10.0
               : hasDenseStatus
                 ? 10.2
@@ -470,6 +473,7 @@ function layoutItemsForShape(
           fontSize,
           textAnchor: 'middle',
           showDeg,
+          showKaraka,
           hitW: Math.max(24, colW),
           hitH: Math.max(16, lineHeight),
         });
@@ -485,12 +489,24 @@ function layoutItemsForShape(
     const outerX = isLeft ? 16 : 384;
     const innerX = isLeft ? 45 : 355;
 
+    const showKaraka = !compact && count <= 4;
+    const hasVisibleKaraka = showKaraka && hasKaraka;
     const showDeg =
-      wantDegrees && !compact && (hasKaraka ? count <= 1 : count <= (hasDenseStatus ? 2 : 3));
+      wantDegrees &&
+      !compact &&
+      (hasVisibleKaraka ? count <= 1 : count <= (hasDenseStatus ? 2 : 3));
 
     if (count <= 5) {
       const fontSize =
-        count <= 2 ? (hasKaraka ? 11.2 : 12.0) : count <= 4 ? (hasKaraka ? 10.2 : 11.2) : 10.4;
+        count <= 2
+          ? hasVisibleKaraka
+            ? 11.2
+            : 12.0
+          : count <= 4
+            ? hasVisibleKaraka
+              ? 10.2
+              : 11.2
+            : 10.4;
       const lineHeight = count <= 3 ? 15.8 : 14.0;
       const startY = cy - ((count - 1) * lineHeight) / 2 + fontSize * 0.35;
       return items.map((item, idx) => ({
@@ -500,6 +516,7 @@ function layoutItemsForShape(
         fontSize,
         textAnchor: anchor,
         showDeg,
+        showKaraka,
         hitW: 48,
         hitH: Math.max(16, lineHeight),
       }));
@@ -521,6 +538,7 @@ function layoutItemsForShape(
         fontSize,
         textAnchor: anchor,
         showDeg: false,
+        showKaraka: false,
         hitW: 28,
         hitH: 14,
       });
@@ -535,6 +553,7 @@ function layoutItemsForShape(
         fontSize,
         textAnchor: anchor,
         showDeg: false,
+        showKaraka: false,
         hitW: 26,
         hitH: 14,
       });
@@ -548,19 +567,21 @@ function layoutItemsForShape(
   let fontSize = 12;
   let lineHeight = 16;
   let showDeg = wantDegrees && !compact;
+  const showKaraka = !compact && (shape === 'square' ? count <= 4 : count <= 5);
+  const hasVisibleKaraka = showKaraka && hasKaraka;
 
   if (shape === 'square') {
     if (count <= 2) {
       cols = 1;
-      fontSize = hasKaraka ? 11.8 : 12.4;
+      fontSize = hasVisibleKaraka ? 11.8 : 12.4;
       lineHeight = 17;
-      showDeg = wantDegrees && !compact && (!hasKaraka || count === 1);
-    } else if (count === 3 && (hasKaraka || hasDenseStatus)) {
+      showDeg = wantDegrees && !compact && (!hasVisibleKaraka || count === 1);
+    } else if (count === 3 && (hasVisibleKaraka || hasDenseStatus)) {
       cols = 1;
       fontSize = 10.6;
       lineHeight = 15;
       showDeg = false;
-    } else if (count === 4 && hasKaraka) {
+    } else if (count === 4 && hasVisibleKaraka) {
       cols = 1;
       fontSize = 10.0;
       lineHeight = 13.8;
@@ -572,7 +593,7 @@ function layoutItemsForShape(
       showDeg = false;
     } else if (count <= 6) {
       cols = 2;
-      fontSize = hasKaraka ? 9.8 : 10.6;
+      fontSize = 10.6;
       lineHeight = 14.2;
       showDeg = false;
     } else {
@@ -585,22 +606,22 @@ function layoutItemsForShape(
     // Diamond
     if (count <= 2) {
       cols = 1;
-      fontSize = hasKaraka ? 12.2 : 12.8;
+      fontSize = hasVisibleKaraka ? 12.2 : 12.8;
       lineHeight = items.some((it) => it.isTransit) ? 20 : 17;
-      showDeg = wantDegrees && !compact && (!hasKaraka || count === 1);
-    } else if (count === 3 && hasKaraka) {
+      showDeg = wantDegrees && !compact && (!hasVisibleKaraka || count === 1);
+    } else if (count === 3 && hasVisibleKaraka) {
       cols = 1;
       fontSize = 11.0;
       lineHeight = 15.6;
       showDeg = false;
     } else if (count <= 4) {
       cols = 2;
-      fontSize = hasKaraka ? 10.6 : 11.4;
+      fontSize = hasVisibleKaraka ? 10.6 : 11.4;
       lineHeight = 15.8;
-      showDeg = wantDegrees && !compact && !hasKaraka && count <= 3;
+      showDeg = wantDegrees && !compact && !hasVisibleKaraka && count <= 3;
     } else if (count <= 6) {
       cols = 2;
-      fontSize = hasKaraka ? 10.0 : 10.8;
+      fontSize = hasVisibleKaraka ? 10.0 : 10.8;
       lineHeight = 14.2;
       showDeg = false;
     } else {
@@ -625,6 +646,7 @@ function layoutItemsForShape(
       fontSize,
       textAnchor: 'middle',
       showDeg,
+      showKaraka,
       hitW: Math.max(26, colW),
       hitH: Math.max(16, lineHeight),
     };
@@ -994,15 +1016,15 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   const getNorthArudhaPos = (h: NorthHouseGeom) => {
     if (h.house === 1) return { x: 248, y: 66, anchor: 'end' as const };
     if (h.house === 2) return { x: 38, y: 21, anchor: 'start' as const };
-    if (h.house === 3) return { x: 14, y: 82, anchor: 'start' as const };
+    if (h.house === 3) return { x: 14, y: 59, anchor: 'start' as const };
     if (h.house === 4) return { x: 104, y: 134, anchor: 'middle' as const };
-    if (h.house === 5) return { x: 14, y: 318, anchor: 'start' as const };
+    if (h.house === 5) return { x: 14, y: 349, anchor: 'start' as const };
     if (h.house === 6) return { x: 38, y: 384, anchor: 'start' as const };
     if (h.house === 7) return { x: 248, y: 338, anchor: 'end' as const };
     if (h.house === 8) return { x: 362, y: 384, anchor: 'end' as const };
-    if (h.house === 9) return { x: 386, y: 318, anchor: 'end' as const };
+    if (h.house === 9) return { x: 386, y: 349, anchor: 'end' as const };
     if (h.house === 10) return { x: 296, y: 134, anchor: 'middle' as const };
-    if (h.house === 11) return { x: 386, y: 82, anchor: 'end' as const };
+    if (h.house === 11) return { x: 386, y: 59, anchor: 'end' as const };
     return { x: 362, y: 21, anchor: 'end' as const };
   };
 
@@ -1045,168 +1067,172 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   ) => {
     const positioned = layoutItemsForShape(items, cx, cy, boxW, shape, wantDeg, compact);
 
-    return positioned.map(({ item, x, y, fontSize, textAnchor, showDeg, hitW, hitH }) => {
-      const isSelected = !item.isTransit && item.body !== undefined && item.body === selectedGraha;
-      const isTransitSelected =
-        Boolean(item.isTransit) && item.body !== undefined && item.body === selectedGraha;
-      const isYogaGraha = !item.isTransit && item.body !== undefined && yogaGrahaSet.has(item.body);
-      const tailParts: string[] = [];
-      if (item.statusText) tailParts.push(item.statusText);
-      if (showDeg && item.degText) tailParts.push(item.degText);
-      if (item.karakaText && !compact) tailParts.push(item.karakaText);
-      const tail = tailParts.length > 0 ? ` ${tailParts.join(' ')}` : '';
-      const approxLen =
-        (item.isRetro
-          ? item.label.length + (retroStyle === 'parentheses' ? 2 : 1)
-          : item.label.length) + tail.length;
+    return positioned.map(
+      ({ item, x, y, fontSize, textAnchor, showDeg, showKaraka, hitW, hitH }) => {
+        const isSelected =
+          !item.isTransit && item.body !== undefined && item.body === selectedGraha;
+        const isTransitSelected =
+          Boolean(item.isTransit) && item.body !== undefined && item.body === selectedGraha;
+        const isYogaGraha =
+          !item.isTransit && item.body !== undefined && yogaGrahaSet.has(item.body);
+        const tailParts: string[] = [];
+        if (item.statusText) tailParts.push(item.statusText);
+        if (showDeg && item.degText) tailParts.push(item.degText);
+        if (showKaraka && item.karakaText) tailParts.push(item.karakaText);
+        const tail = tailParts.length > 0 ? ` ${tailParts.join(' ')}` : '';
+        const approxLen =
+          (item.isRetro
+            ? item.label.length + (retroStyle === 'parentheses' ? 2 : 1)
+            : item.label.length) + tail.length;
 
-      const hitX =
-        textAnchor === 'start' ? x - 2 : textAnchor === 'end' ? x - hitW + 2 : x - hitW / 2;
-      const pillW = Math.min(hitW + 4, Math.max(22, approxLen * fontSize * 0.62 + 8));
-      const rawPillX =
-        textAnchor === 'start' ? x - 3 : textAnchor === 'end' ? x - pillW + 3 : x - pillW / 2;
-      const pillX = Math.max(11, Math.min(389 - pillW, rawPillX));
-      const drawX = item.isTransit ? pillX + pillW / 2 : x;
-      const drawAnchor: 'start' | 'middle' | 'end' = item.isTransit ? 'middle' : textAnchor;
+        const hitX =
+          textAnchor === 'start' ? x - 2 : textAnchor === 'end' ? x - hitW + 2 : x - hitW / 2;
+        const pillW = Math.min(hitW + 4, Math.max(22, approxLen * fontSize * 0.62 + 8));
+        const rawPillX =
+          textAnchor === 'start' ? x - 3 : textAnchor === 'end' ? x - pillW + 3 : x - pillW / 2;
+        const pillX = Math.max(11, Math.min(389 - pillW, rawPillX));
+        const drawX = item.isTransit ? pillX + pillW / 2 : x;
+        const drawAnchor: 'start' | 'middle' | 'end' = item.isTransit ? 'middle' : textAnchor;
 
-      const grahaTooltip = item.body
-        ? (() => {
-            const fullName = formatGrahaName(item.body, locale, terminology);
-            if (item.isTransit) {
-              const degLabel = item.transitFullDeg ? ` ${item.transitFullDeg}` : '';
+        const grahaTooltip = item.body
+          ? (() => {
+              const fullName = formatGrahaName(item.body, locale, terminology);
+              if (item.isTransit) {
+                const degLabel = item.transitFullDeg ? ` ${item.transitFullDeg}` : '';
+                return locale === 'ru'
+                  ? `Транзит: ${fullName}${degLabel} — нажмите, чтобы выделить натальную планету`
+                  : `Transit: ${fullName}${degLabel} — click to highlight natal planet`;
+              }
+              const karakaSuffix = item.karakaText ? ` (${item.karakaText})` : '';
+              if (isSelected) {
+                return locale === 'ru'
+                  ? `${fullName}${karakaSuffix} (выбрана) — нажмите ещё раз, чтобы снять подсветку`
+                  : `${fullName}${karakaSuffix} (selected) — click again to clear highlight`;
+              }
               return locale === 'ru'
-                ? `Транзит: ${fullName}${degLabel} — нажмите, чтобы выделить натальную планету`
-                : `Transit: ${fullName}${degLabel} — click to highlight natal planet`;
-            }
-            const karakaSuffix = item.karakaText ? ` (${item.karakaText})` : '';
-            if (isSelected) {
-              return locale === 'ru'
-                ? `${fullName}${karakaSuffix} (выбрана) — нажмите ещё раз, чтобы снять подсветку`
-                : `${fullName}${karakaSuffix} (selected) — click again to clear highlight`;
-            }
-            return locale === 'ru'
-              ? `${fullName}${karakaSuffix} — нажмите, чтобы подсветить дом и аспекты (дришти)`
-              : `${fullName}${karakaSuffix} — click to highlight house and aspects (drishti)`;
-          })()
-        : null;
+                ? `${fullName}${karakaSuffix} — нажмите, чтобы подсветить дом и аспекты (дришти)`
+                : `${fullName}${karakaSuffix} — click to highlight house and aspects (drishti)`;
+            })()
+          : null;
 
-      const body = item.body;
-      const inner = (
-        <>
-          {grahaTooltip && <title>{grahaTooltip}</title>}
-          {item.isTransit && (
-            <rect
-              x={pillX}
-              y={y - fontSize * 0.9}
-              width={pillW}
-              height={fontSize * 1.24}
-              rx={3.5}
-              fill="var(--moon-soft)"
-              stroke="var(--moon-layer)"
-              strokeWidth={isTransitSelected ? 1.3 : 0.9}
-              strokeDasharray="2.5 1.6"
-              vectorEffect="non-scaling-stroke"
-            />
-          )}
-          {isYogaGraha && (
-            <rect
-              x={pillX}
-              y={y - fontSize * 0.92}
-              width={pillW}
-              height={fontSize * 1.28}
-              rx={4}
-              fill="var(--surface)"
-              stroke={yogaToneStroke}
-              strokeWidth={1.25}
-              vectorEffect="non-scaling-stroke"
-            />
-          )}
-          {body && (
-            <rect x={hitX} y={y - hitH * 0.72} width={hitW} height={hitH} fill="transparent" />
-          )}
-          <text
-            x={drawX}
-            y={y}
-            textAnchor={drawAnchor}
-            fontSize={fontSize}
-            fontWeight={isSelected || isYogaGraha ? 700 : 600}
-            fill={isYogaGraha ? yogaToneStroke : getItemColor(item, isSelected)}
-            style={{
-              userSelect: 'none',
-              textDecoration: isSelected ? 'underline' : 'none',
-            }}
-          >
-            {item.isRetro ? (
-              retroStyle === 'parentheses' ? (
-                `(${item.label})${tail}`
-              ) : retroStyle === 'rx' ? (
-                <>
-                  {item.label}
-                  <tspan dx={fontSize * 0.08} fontSize={fontSize * 0.92}>
-                    ℞
-                  </tspan>
-                  {tail}
-                </>
-              ) : (
-                <>
-                  {item.label}
-                  <tspan fontSize={fontSize * 0.68} dy={-fontSize * 0.28}>
-                    R
-                  </tspan>
-                  {tail && <tspan dy={fontSize * 0.28}>{tail}</tspan>}
-                </>
-              )
-            ) : (
-              `${item.label}${tail}`
+        const body = item.body;
+        const inner = (
+          <>
+            {grahaTooltip && <title>{grahaTooltip}</title>}
+            {item.isTransit && (
+              <rect
+                x={pillX}
+                y={y - fontSize * 0.9}
+                width={pillW}
+                height={fontSize * 1.24}
+                rx={3.5}
+                fill="var(--moon-soft)"
+                stroke="var(--moon-layer)"
+                strokeWidth={isTransitSelected ? 1.3 : 0.9}
+                strokeDasharray="2.5 1.6"
+                vectorEffect="non-scaling-stroke"
+              />
             )}
-          </text>
-        </>
-      );
-
-      if (!body) {
-        return (
-          <g key={item.key} style={{ cursor: 'default' }}>
-            {inner}
-          </g>
+            {isYogaGraha && (
+              <rect
+                x={pillX}
+                y={y - fontSize * 0.92}
+                width={pillW}
+                height={fontSize * 1.28}
+                rx={4}
+                fill="var(--surface)"
+                stroke={yogaToneStroke}
+                strokeWidth={1.25}
+                vectorEffect="non-scaling-stroke"
+              />
+            )}
+            {body && (
+              <rect x={hitX} y={y - hitH * 0.72} width={hitW} height={hitH} fill="transparent" />
+            )}
+            <text
+              x={drawX}
+              y={y}
+              textAnchor={drawAnchor}
+              fontSize={fontSize}
+              fontWeight={isSelected || isYogaGraha ? 700 : 600}
+              fill={isYogaGraha ? yogaToneStroke : getItemColor(item, isSelected)}
+              style={{
+                userSelect: 'none',
+                textDecoration: isSelected ? 'underline' : 'none',
+              }}
+            >
+              {item.isRetro ? (
+                retroStyle === 'parentheses' ? (
+                  `(${item.label})${tail}`
+                ) : retroStyle === 'rx' ? (
+                  <>
+                    {item.label}
+                    <tspan dx={fontSize * 0.08} fontSize={fontSize * 0.92}>
+                      ℞
+                    </tspan>
+                    {tail}
+                  </>
+                ) : (
+                  <>
+                    {item.label}
+                    <tspan fontSize={fontSize * 0.68} dy={-fontSize * 0.28}>
+                      R
+                    </tspan>
+                    {tail && <tspan dy={fontSize * 0.28}>{tail}</tspan>}
+                  </>
+                )
+              ) : (
+                `${item.label}${tail}`
+              )}
+            </text>
+          </>
         );
-      }
 
-      return (
-        <g
-          key={item.key}
-          role="button"
-          tabIndex={0}
-          aria-label={grahaTooltip ?? undefined}
-          aria-pressed={isSelected}
-          style={{ cursor: 'pointer' }}
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelectGraha(body === selectedGraha ? null : body);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
+        if (!body) {
+          return (
+            <g key={item.key} style={{ cursor: 'default' }}>
+              {inner}
+            </g>
+          );
+        }
+
+        return (
+          <g
+            key={item.key}
+            role="button"
+            tabIndex={0}
+            aria-label={grahaTooltip ?? undefined}
+            aria-pressed={isSelected}
+            style={{ cursor: 'pointer' }}
+            onClick={(e) => {
               e.stopPropagation();
               onSelectGraha(body === selectedGraha ? null : body);
-            }
-          }}
-        >
-          {inner}
-          <rect
-            className="chart-focus-ring"
-            x={(item.isTransit ? Math.min(hitX, pillX) : hitX) - 2}
-            y={y - hitH * 0.72 - 1}
-            width={(item.isTransit ? Math.max(hitW, pillW) : hitW) + 4}
-            height={hitH + 2}
-            rx={4}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth={1.8}
-            vectorEffect="non-scaling-stroke"
-          />
-        </g>
-      );
-    });
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                onSelectGraha(body === selectedGraha ? null : body);
+              }
+            }}
+          >
+            {inner}
+            <rect
+              className="chart-focus-ring"
+              x={(item.isTransit ? Math.min(hitX, pillX) : hitX) - 2}
+              y={y - hitH * 0.72 - 1}
+              width={(item.isTransit ? Math.max(hitW, pillW) : hitW) + 4}
+              height={hitH + 2}
+              rx={4}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth={1.8}
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
+        );
+      },
+    );
   };
 
   // Single-focus curved connection arc between two signs when a pairwise yoga is highlighted
@@ -1394,14 +1420,27 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                     (() => {
                       const ar = getArudhaDisplay(signIndex);
                       if (!ar) return null;
+                      const arFontSize = isLagna ? 9.2 : 10.2;
+                      const arX = x + cell - 20;
+                      const arY = y + 12.5;
+                      const arW = ar.text.length * (arFontSize * 0.58) + 7;
                       return (
                         <g style={{ userSelect: 'none' }}>
                           <title>{ar.tip}</title>
+                          <rect
+                            x={arX - arW + 3}
+                            y={arY - arFontSize * 0.8}
+                            width={arW}
+                            height={arFontSize + 1.5}
+                            rx={3}
+                            fill="var(--surface)"
+                            fillOpacity={0.86}
+                          />
                           <text
-                            x={x + cell - 20}
-                            y={y + 12.5}
+                            x={arX}
+                            y={arY}
                             textAnchor="end"
-                            fontSize={10.2}
+                            fontSize={arFontSize}
                             fontWeight={ar.isMajor ? 700 : 600}
                             fill={ar.isMajor ? 'var(--accent)' : 'var(--muted)'}
                           >

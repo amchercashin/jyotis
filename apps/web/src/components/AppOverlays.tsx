@@ -556,7 +556,7 @@ export function AppOverlays({
 
       {/* TOAST WITH OPTIONAL UNDO */}
       {toast && (
-        <div className="toast no-print" role="status">
+        <div className="toast no-print" role="status" aria-live="polite" aria-atomic="true">
           <span>{toast.message}</span>
           {toast.undoLabel && toast.onUndo && (
             <button

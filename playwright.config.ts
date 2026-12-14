@@ -3,12 +3,14 @@ import { defineConfig } from '@playwright/test';
 /**
  * State-safety E2E suite.
  *
- * Locally it uses the installed Google Chrome (`channel: 'chrome'`) so no
+ * Locally it defaults to the installed Google Chrome (`channel: 'chrome'`) so no
  * browser download is required. CI runs the Playwright-managed Chromium
- * (`pnpm exec playwright install --with-deps chromium`) or set
- * `PW_CHANNEL=chromium` to test that path locally. WebKit is not covered.
+ * (`PW_CHANNEL=chromium`). Set `PW_BROWSER=webkit` (after `playwright install webkit`)
+ * to run the same suite against desktop WebKit.
  */
-const useSystemChrome = !process.env.CI && process.env.PW_CHANNEL !== 'chromium';
+const requestedBrowser = process.env.PW_BROWSER === 'webkit' ? 'webkit' : 'chromium';
+const isWebKit = requestedBrowser === 'webkit';
+const useSystemChrome = !isWebKit && !process.env.CI && process.env.PW_CHANNEL !== 'chromium';
 const e2ePort = Number(process.env.E2E_PORT ?? 5179);
 const baseURL = `http://127.0.0.1:${e2ePort}`;
 
@@ -21,10 +23,11 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL,
+    browserName: requestedBrowser,
     ...(useSystemChrome ? { channel: 'chrome' as const } : {}),
     headless: true,
     viewport: { width: 1440, height: 900 },
-    permissions: ['clipboard-read', 'clipboard-write'],
+    ...(isWebKit ? {} : { permissions: ['clipboard-read', 'clipboard-write'] }),
   },
   webServer: {
     // Use a dedicated strict port and never reuse an arbitrary dev server:

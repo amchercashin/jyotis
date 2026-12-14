@@ -19,7 +19,8 @@
     "build:pages": "node tools/pages/build.mjs",
     "build:web": "pnpm --filter @jyotish/web build",
     "check:bundle": "node tools/verify/check-bundle-budget.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:webkit": "PW_BROWSER=webkit playwright test"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
