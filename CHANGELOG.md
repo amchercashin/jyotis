@@ -8,14 +8,33 @@ semver, даты — ISO 8601. До 2.3.0 история версий не ве�
 
 ## [Unreleased]
 
+### Added
+
+- **Поддержка Playwright WebKit E2E (`pnpm test:e2e:webkit`, `PW_BROWSER=webkit`):**
+  12/12 сценариев `e2e/state-safety.spec.ts` проверены в локальном macOS desktop
+  WebKit 27.2 (с пассивным наблюдением копирования ссылки вместо запрещённого в
+  WebKit программного `clipboard.readText()`).
+- **Адаптация плотности SVG-слоёв и быстрый сброс:** в перегруженных домах
+  `VedicChartSvg` автоматически скрывает встроенные подписи Чара-карак (сохраняя
+  их в `<title>` и инспекторе); у арудх южного стиля добавлена подложка от
+  коллизии с `Asc`; кнопка «Слои» показывает счётчик `Слои · N` и строку
+  «Сбросить слои» внутри поповера при ≥ 2 активных доп. слоях.
+
 ### Changed
 
+- **Унификация вкладок и доступность (`feat/ux-a11y-webkit-polish`):**
+  - Единый порядок вкладок во всех раскладках (`✦ Йоги` → `Панчанга` →
+    `Заметки`), единый префикс `✦` и заголовок «Даши и транзиты» на выделенной
+    панели даш.
+  - Стрелочная навигация (`ArrowLeft`/`ArrowRight`/`Home`/`End`) и
+    `role="toolbar"` на панелях вкладок аналитики; `aria-live="polite"
+    aria-atomic="true"` на тостах; тематический цвет ссылок в `AppVersionCard`.
 - **Инженерный запас и поддерживаемость (`refactor/engineering-headroom`):**
-  - Высвобождены бюджеты бандла: `Main CSS` `98.4 → 73.3 / 100 кБ` (−25.1 кБ;
-    стили `PrintSheet`, `YogasPanel`, `StorageStatusCard`/`AppVersionCard`,
+  - Высвобождены бюджеты бандла: `Main CSS` `98.4 → 73.5 / 100 кБ` (стили
+    `PrintSheet`, `YogasPanel`, `StorageStatusCard`/`AppVersionCard`,
     `PwaInstallModal`, `CalcSettingsModal`, `ChartsDbDrawer`, `BirthDataDrawer`,
     `DateTimeInputs`, `AskAiModal` вынесены в отдельные ленивые `.css`) и
-    `Main entry JS` `442.5 → 383.7 / 450 кБ` (−58.8 кБ; лениво загружаются
+    `Main entry JS` `442.5 → 385.3 / 450 кБ` (лениво загружаются
     `BirthDataDrawer`, `ChartsDbDrawer`, `StorageStatusCard`, `AppVersionCard`,
     `PwaInstallModal`, `YogasPanel`).
   - `apps/web/src/App.tsx` декомпозирован с `2 606` до `1 564` строк (−40%) с
@@ -24,6 +43,12 @@ semver, даты — ISO 8601. До 2.3.0 история версий не ве�
     `AppOverlays`) и фиксом порядка эффектов ре-локализации при гидратации.
   - Устранены все 110 предупреждений и 38 infos Biome (`pnpm lint` — 0 ошибок,
     0 warnings, 0 infos на 218 файлах).
+
+### Fixed
+
+- **Кнопка «Сохранить карту» во вкладке «Заметки»:** передан `saveBlocked` в
+  `AnalyticsWorkspace`, чтобы кнопка отключалась во время расчёта, пробного
+  сдвига времени и при некорректной зоне/дате (выявлено прогоном WebKit E2E).
 
 ## [2.3.0] — 2026-12-14
 
