@@ -4,9 +4,10 @@ import {
   type CelestialBody,
   type FullChartResult,
   type RashiIndex,
+  type TransitResult,
 } from '@jyotish/core';
 import type { ChartYogaReport, DetectedYoga, YogaLens } from '@jyotish/rules';
-import { X } from 'lucide-react';
+import { Layers, X } from 'lucide-react';
 import {
   TERM_EXPLANATIONS,
   UI_TEXT,
@@ -26,6 +27,7 @@ import {
 import { ChartLegendPopover } from './ChartLegendPopover.tsx';
 import { ChartYogasPopover } from './ChartYogasPopover.tsx';
 import { HoverTooltip } from './HoverTooltip.tsx';
+import { InfoPopover } from './InfoPopover.tsx';
 import { StorageBackupBanner } from './StorageBackupBanner.tsx';
 import {
   VedicChartSvg,
@@ -75,6 +77,13 @@ interface ChartsStageProps {
   onHoverYoga: (y: DetectedYoga | null) => void;
   onPinYoga: (y: DetectedYoga | null) => void;
   onOpenAllYogas: (lens: YogaLens) => void;
+  transitSky?: TransitResult | null;
+  transitLabel?: string;
+  transitIsNow?: boolean;
+  onShiftTransit?: (unit: 'day' | 'month' | 'year', delta: number) => void;
+  onResetTransitNow?: () => void;
+  showTransitOverlayHint?: boolean;
+  onDismissTransitOverlayHint?: () => void;
 }
 
 export function ChartsStage({
@@ -114,8 +123,19 @@ export function ChartsStage({
   onHoverYoga,
   onPinYoga,
   onOpenAllYogas,
+  transitSky = null,
+  transitLabel,
+  transitIsNow = true,
+  onShiftTransit,
+  onResetTransitNow,
+  showTransitOverlayHint = false,
+  onDismissTransitOverlayHint,
 }: ChartsStageProps) {
   const t = UI_TEXT[locale];
+  const ru = locale === 'ru';
+  const hasActiveExtraOverlay = Boolean(
+    layers.transits || layers.charaKarakas || layers.ashtakavargaSav,
+  );
 
   const renderChartOptions = () => (
     <>
@@ -244,13 +264,71 @@ export function ChartsStage({
                           </HoverTooltip>
                         )}
                         {(isMobileViewport || slotIdx === 0) && (
-                          <ChartLegendPopover
-                            locale={locale}
-                            ketuAspects={chart.config.ketuAspects !== false}
-                            retroStyle={retroStyle}
-                            align="left"
-                            triggerClassName="chart-legend-btn"
-                          />
+                          <>
+                            <InfoPopover
+                              trigger={
+                                <span
+                                  style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: 3,
+                                  }}
+                                >
+                                  <Layers size={12.5} />
+                                  {ru ? 'Слои' : 'Layers'}
+                                </span>
+                              }
+                              title={ru ? 'Слои на карте' : 'Chart layers'}
+                              ariaLabel={ru ? 'Переключить слои карты' : 'Toggle chart layers'}
+                              align="left"
+                              width={264}
+                              triggerClassName={`chart-layers-btn ${hasActiveExtraOverlay ? 'active' : ''}`}
+                            >
+                              <div className="chart-layers-list">
+                                {(
+                                  [
+                                    ['transits', ru ? 'Транзиты (Гочара)' : 'Transits (Gochara)'],
+                                    [
+                                      'charaKarakas',
+                                      ru ? 'Чара-караки (AK…DK)' : 'Chara karakas (AK…DK)',
+                                    ],
+                                    [
+                                      'ashtakavargaSav',
+                                      ru ? 'Аштакаварга (SAV / BAV)' : 'Ashtakavarga (SAV / BAV)',
+                                    ],
+                                    [
+                                      'moonHouses',
+                                      ru ? 'Дома от Луны (☾)' : 'Houses from Moon (☾)',
+                                    ],
+                                    ['degrees', t.layerDegrees],
+                                    ['statuses', t.layerStatuses],
+                                    ['chalitShift', ru ? 'Сдвиг Чалит (*)' : 'Chalit shift (*)'],
+                                    [
+                                      'upagrahas',
+                                      ru ? 'Гулика/Манди (Gk/Md)' : 'Gulika/Mandi (Gk/Md)',
+                                    ],
+                                    ['yogaMarkers', ru ? 'Метки йог (✦)' : 'Yoga markers (✦)'],
+                                  ] as const
+                                ).map(([key, label]) => (
+                                  <label key={key} className="chart-layers-item">
+                                    <input
+                                      type="checkbox"
+                                      checked={Boolean(layers[key])}
+                                      onChange={() => onToggleLayer(key)}
+                                    />
+                                    <span>{label}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            </InfoPopover>
+                            <ChartLegendPopover
+                              locale={locale}
+                              ketuAspects={chart.config.ketuAspects !== false}
+                              retroStyle={retroStyle}
+                              align="left"
+                              triggerClassName="chart-legend-btn"
+                            />
+                          </>
                         )}
                         {isYogaLens && slotYogas.length > 0 && (
                           <ChartYogasPopover
@@ -286,6 +364,11 @@ export function ChartsStage({
                         onSelectGraha={onSelectGraha}
                         compact={compactCharts}
                         highlightedYoga={slotActiveYoga}
+                        transitSky={
+                          layers.transits && (viewId === 'D1' || viewId === 'CHANDRA')
+                            ? transitSky
+                            : null
+                        }
                         {...(isYogaLens ? { yogaCountBySign: yogaCountByLensSign[viewId] } : {})}
                       />
                       {slotActiveYoga && (
@@ -313,6 +396,81 @@ export function ChartsStage({
                 );
               })}
             </div>
+
+            {layers.transits && onShiftTransit && onResetTransitNow && (
+              <div className="transit-scrubber-wrap">
+                {showTransitOverlayHint && onDismissTransitOverlayHint && (
+                  <div className="pos-hint" style={{ marginBottom: 6 }}>
+                    <span>
+                      {ru
+                        ? 'Пунктирные голубые метки на D-1 и Чандре — транзитные планеты (Гочара) на дату события. Полная легенда — в ⓘ.'
+                        : 'Dashed blue tags on D-1 and Chandra show transiting planets (Gochara) for the event date. Full legend in ⓘ.'}
+                    </span>
+                    <button type="button" onClick={onDismissTransitOverlayHint}>
+                      {ru ? 'Понятно' : 'Got it'}
+                    </button>
+                  </div>
+                )}
+                <div
+                  className="transit-scrubber tabular"
+                  role="group"
+                  aria-label={ru ? 'Шаг даты транзитов' : 'Transit date step'}
+                >
+                  <span className="transit-scrubber-label">
+                    <strong>{ru ? 'Гочара' : 'Gochara'}</strong>
+                    {transitLabel && <> · {transitLabel}</>}
+                  </span>
+                  <div className="transit-scrubber-btns">
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() => onShiftTransit('year', -1)}
+                    >
+                      {ru ? '−1г' : '−1y'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() => onShiftTransit('month', -1)}
+                    >
+                      {ru ? '−1м' : '−1m'}
+                    </button>
+                    <button type="button" className="btn" onClick={() => onShiftTransit('day', -1)}>
+                      {ru ? '−1д' : '−1d'}
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn ${transitIsNow ? 'btn-active' : ''}`}
+                      onClick={onResetTransitNow}
+                    >
+                      {ru ? 'Сейчас' : 'Now'}
+                    </button>
+                    <button type="button" className="btn" onClick={() => onShiftTransit('day', 1)}>
+                      {ru ? '+1д' : '+1d'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() => onShiftTransit('month', 1)}
+                    >
+                      {ru ? '+1м' : '+1m'}
+                    </button>
+                    <button type="button" className="btn" onClick={() => onShiftTransit('year', 1)}>
+                      {ru ? '+1г' : '+1y'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      aria-label={ru ? 'Скрыть слой транзитов' : 'Hide transit layer'}
+                      title={ru ? 'Скрыть слой транзитов' : 'Hide transit layer'}
+                      onClick={() => onToggleLayer('transits')}
+                    >
+                      <X size={12} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </>
         )}
       </div>

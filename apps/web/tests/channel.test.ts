@@ -91,6 +91,9 @@ describe('Published URLs', () => {
       chalitShift: false,
       moonHouses: true,
       yogaMarkers: true,
+      charaKarakas: false,
+      ashtakavargaSav: false,
+      transits: false,
     });
     expect(prefs.desktopLayout).toBe('panorama');
     expect(prefs.dismissedHints.chartHighlight).toBe(true);

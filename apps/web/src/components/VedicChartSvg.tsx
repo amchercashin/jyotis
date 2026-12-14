@@ -1,8 +1,22 @@
-import { memo, useId } from 'react';
-import type { CelestialBody, FullChartResult, RashiIndex, VargaId } from '@jyotish/core';
+import { memo, useId, useMemo } from 'react';
+import type {
+  CelestialBody,
+  FullChartResult,
+  RashiIndex,
+  SevenGraha,
+  TransitResult,
+  VargaId,
+} from '@jyotish/core';
 import type { DetectedYoga } from '@jyotish/rules';
 import { getFullAspectOffsets } from '@jyotish/rules/aspects';
-import { ALL_GRAHAS, SHODASHAVARGAS, getVargaSignDignity } from '@jyotish/core';
+import {
+  ALL_GRAHAS,
+  SHODASHAVARGAS,
+  calculateAshtakavarga,
+  charaKarakas,
+  formatDms,
+  getVargaSignDignity,
+} from '@jyotish/core';
 import {
   UI_TEXT,
   formatGrahaName,
@@ -23,6 +37,9 @@ export interface ChartLayers {
   chalitShift: boolean;
   moonHouses: boolean;
   yogaMarkers?: boolean;
+  charaKarakas?: boolean;
+  ashtakavargaSav?: boolean;
+  transits?: boolean;
 }
 
 export function getChartViewLagnaSign(chart: FullChartResult, view: ChartViewId): RashiIndex {
@@ -98,9 +115,12 @@ interface CellItem {
   body?: CelestialBody;
   label: string;
   isRetro?: boolean;
+  isTransit?: boolean;
   degText?: string;
   statusText?: string;
-  tone: 'default' | 'benefic' | 'malefic' | 'upagraha';
+  karakaText?: string;
+  transitFullDeg?: string;
+  tone: 'default' | 'benefic' | 'malefic' | 'upagraha' | 'transit';
 }
 
 interface VedicChartSvgProps {
@@ -118,6 +138,8 @@ interface VedicChartSvgProps {
   highlightedYoga?: DetectedYoga | null;
   /** Опциональная карта количества йог по знакам для тихих угловых микро-меток (когда включён слой yogaMarkers) */
   yogaCountBySign?: ReadonlyMap<RashiIndex, number>;
+  /** Опциональные транзитные положения планет для слоя Гочары поверх D-1 / Чандры */
+  transitSky?: TransitResult | null;
 }
 
 export function getAspectOffsets(
@@ -582,6 +604,7 @@ function buildItemsBySign(
   chart: FullChartResult,
   view: ChartViewId,
   layers: ChartLayers,
+  transitSky?: TransitResult | null,
 ): { itemsBySign: Map<RashiIndex, CellItem[]>; lagnaSign: RashiIndex } {
   const map = new Map<RashiIndex, CellItem[]>();
   const isChalit = view === 'CHALIT';
@@ -590,6 +613,10 @@ function buildItemsBySign(
   const isRashiBase = isD1 || isRashiRotated || isChalit;
   const vargaChart = isRashiBase ? chart.vargas.D1 : chart.vargas[view];
   const lagnaSign = getChartViewLagnaSign(chart, view);
+  const karakaMap =
+    layers.charaKarakas && isRashiBase
+      ? charaKarakas(chart.grahas, chart.config.charaKarakaScheme)
+      : null;
 
   for (const body of ALL_GRAHAS) {
     const g = chart.grahas[body];
@@ -622,6 +649,7 @@ function buildItemsBySign(
           ? 'malefic'
           : 'default';
 
+    const karakaRole = karakaMap?.[body];
     const list = map.get(signIndex) ?? [];
     list.push({
       key: body,
@@ -630,9 +658,29 @@ function buildItemsBySign(
       ...(isRetro ? { isRetro: true } : {}),
       ...(isRashiBase ? { degText: `${String(degInt).padStart(2, '0')}°` } : {}),
       ...(statusParts.length > 0 ? { statusText: statusParts.join('') } : {}),
+      ...(karakaRole ? { karakaText: karakaRole } : {}),
       tone,
     });
     map.set(signIndex, list);
+  }
+
+  if (layers.transits && transitSky && (isD1 || view === 'CHANDRA')) {
+    for (const body of ALL_GRAHAS) {
+      const tp = transitSky.grahas[body];
+      const degInt = Math.floor(tp.degreeInSign);
+      const list = map.get(tp.signIndex) ?? [];
+      list.push({
+        key: `tr-${body}`,
+        body,
+        isTransit: true,
+        label: formatGrahaShort(body),
+        ...(tp.isRetrograde && body !== 'Rahu' && body !== 'Ketu' ? { isRetro: true } : {}),
+        degText: `${String(degInt).padStart(2, '0')}°`,
+        transitFullDeg: formatDms(Math.min(30 - 1 / 3600, tp.degreeInSign)),
+        tone: 'transit',
+      });
+      map.set(tp.signIndex, list);
+    }
   }
 
   if (layers.upagrahas && !isChalit) {
@@ -684,6 +732,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   compact = false,
   highlightedYoga = null,
   yogaCountBySign,
+  transitSky = null,
 }: VedicChartSvgProps) {
   const clipId = useId();
   const isChalit = varga === 'CHALIT';
@@ -691,7 +740,16 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   const isRashiBase = varga === 'D1' || isRashiRotated || isChalit;
   const vargaMeta = getChartViewMeta(varga, locale);
   const showMoonOverlay = layers.moonHouses && (varga === 'D1' || isChalit);
+  const showAvOverlay =
+    Boolean(layers.ashtakavargaSav) && (varga === 'D1' || varga === 'CHANDRA' || varga === 'SURYA');
   const moonSignIndex = chart.grahas.Moon.signIndex;
+
+  const avData = useMemo(
+    () => (showAvOverlay ? calculateAshtakavarga(chart) : null),
+    [showAvOverlay, chart],
+  );
+  const selectedSevenGraha: SevenGraha | null =
+    selectedGraha && selectedGraha !== 'Rahu' && selectedGraha !== 'Ketu' ? selectedGraha : null;
 
   const activeYoga = highlightedYoga && highlightedYoga.lens === varga ? highlightedYoga : null;
   const yogaSignSet = new Set<RashiIndex>(activeYoga ? activeYoga.signs : []);
@@ -717,7 +775,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   const showYogaMarkers =
     Boolean(layers.yogaMarkers) && Boolean(yogaCountBySign && yogaCountBySign.size > 0);
 
-  const { itemsBySign, lagnaSign } = buildItemsBySign(chart, varga, layers);
+  const { itemsBySign, lagnaSign } = buildItemsBySign(chart, varga, layers, transitSky);
 
   // Compute aspected signs when a graha is selected
   const selectedSign: RashiIndex | null = selectedGraha
@@ -777,11 +835,52 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   };
 
   const getItemColor = (item: CellItem, isSelected: boolean) => {
+    if (item.tone === 'transit') return 'var(--moon-layer)';
     if (isSelected) return 'var(--accent)';
     if (item.tone === 'benefic') return 'var(--benefic)';
     if (item.tone === 'malefic') return 'var(--malefic)';
     if (item.tone === 'upagraha') return 'var(--muted)';
     return 'var(--ink)';
+  };
+
+  const getAvDisplay = (signIndex: RashiIndex) => {
+    if (!avData) return null;
+    const savScore = avData.sav[signIndex]!;
+    if (selectedSevenGraha) {
+      const bavScore = avData.bav[selectedSevenGraha][signIndex]!;
+      const pName = formatGrahaName(selectedSevenGraha, locale, terminology);
+      return {
+        text: `${bavScore}/${savScore}`,
+        fill: bavScore >= 5 ? 'var(--benefic)' : bavScore <= 2 ? 'var(--malefic)' : 'var(--muted)',
+        tip:
+          locale === 'ru'
+            ? `Аштакаварга · BAV ${pName}: ${bavScore}/8 · SAV: ${savScore}`
+            : `Ashtakavarga · ${pName} BAV: ${bavScore}/8 · SAV: ${savScore}`,
+      };
+    }
+    return {
+      text: String(savScore),
+      fill: savScore >= 30 ? 'var(--benefic)' : savScore <= 24 ? 'var(--malefic)' : 'var(--muted)',
+      tip:
+        locale === 'ru'
+          ? `Сарваштакаварга (SAV): ${savScore} бинду`
+          : `Sarvashtakavarga (SAV): ${savScore} bindus`,
+    };
+  };
+
+  const getNorthAvPos = (h: NorthHouseGeom) => {
+    if (h.house === 1) return { x: 118, y: 107, anchor: 'start' as const };
+    if (h.house === 2) return { x: 184, y: 19, anchor: 'end' as const };
+    if (h.house === 3) return { x: 12, y: showMoonOverlay ? 160 : 173, anchor: 'start' as const };
+    if (h.house === 4) return { x: 104, y: 282, anchor: 'middle' as const };
+    if (h.house === 5) return { x: 12, y: showMoonOverlay ? 245 : 233, anchor: 'start' as const };
+    if (h.house === 6) return { x: 184, y: 387, anchor: 'end' as const };
+    if (h.house === 7) return { x: 118, y: 299, anchor: 'start' as const };
+    if (h.house === 8) return { x: 216, y: 387, anchor: 'start' as const };
+    if (h.house === 9) return { x: 388, y: showMoonOverlay ? 245 : 233, anchor: 'end' as const };
+    if (h.house === 10) return { x: 296, y: 282, anchor: 'middle' as const };
+    if (h.house === 11) return { x: 388, y: showMoonOverlay ? 160 : 173, anchor: 'end' as const };
+    return { x: 216, y: 19, anchor: 'start' as const };
   };
 
   // Cycle or select planet when user taps anywhere inside a house/sign polygon
@@ -809,11 +908,14 @@ export const VedicChartSvg = memo(function VedicChartSvg({
     const positioned = layoutItemsForShape(items, cx, cy, boxW, shape, wantDeg, compact);
 
     return positioned.map(({ item, x, y, fontSize, textAnchor, showDeg, hitW, hitH }) => {
-      const isSelected = item.body !== undefined && item.body === selectedGraha;
-      const isYogaGraha = item.body !== undefined && yogaGrahaSet.has(item.body);
+      const isSelected = !item.isTransit && item.body !== undefined && item.body === selectedGraha;
+      const isTransitSelected =
+        Boolean(item.isTransit) && item.body !== undefined && item.body === selectedGraha;
+      const isYogaGraha = !item.isTransit && item.body !== undefined && yogaGrahaSet.has(item.body);
       const tailParts: string[] = [];
       if (item.statusText) tailParts.push(item.statusText);
       if (showDeg && item.degText) tailParts.push(item.degText);
+      if (item.karakaText && !compact) tailParts.push(item.karakaText);
       const tail = tailParts.length > 0 ? ` ${tailParts.join(' ')}` : '';
       const approxLen =
         (item.isRetro
@@ -829,14 +931,21 @@ export const VedicChartSvg = memo(function VedicChartSvg({
       const grahaTooltip = item.body
         ? (() => {
             const fullName = formatGrahaName(item.body, locale, terminology);
+            if (item.isTransit) {
+              const degLabel = item.transitFullDeg ? ` ${item.transitFullDeg}` : '';
+              return locale === 'ru'
+                ? `Транзит: ${fullName}${degLabel} — нажмите, чтобы выделить натальную планету`
+                : `Transit: ${fullName}${degLabel} — click to highlight natal planet`;
+            }
+            const karakaSuffix = item.karakaText ? ` (${item.karakaText})` : '';
             if (isSelected) {
               return locale === 'ru'
-                ? `${fullName} (выбрана) — нажмите ещё раз, чтобы снять подсветку`
-                : `${fullName} (selected) — click again to clear highlight`;
+                ? `${fullName}${karakaSuffix} (выбрана) — нажмите ещё раз, чтобы снять подсветку`
+                : `${fullName}${karakaSuffix} (selected) — click again to clear highlight`;
             }
             return locale === 'ru'
-              ? `${fullName} — нажмите, чтобы подсветить дом и аспекты (дришти)`
-              : `${fullName} — click to highlight house and aspects (drishti)`;
+              ? `${fullName}${karakaSuffix} — нажмите, чтобы подсветить дом и аспекты (дришти)`
+              : `${fullName}${karakaSuffix} — click to highlight house and aspects (drishti)`;
           })()
         : null;
 
@@ -844,6 +953,20 @@ export const VedicChartSvg = memo(function VedicChartSvg({
       const inner = (
         <>
           {grahaTooltip && <title>{grahaTooltip}</title>}
+          {item.isTransit && (
+            <rect
+              x={pillX}
+              y={y - fontSize * 0.9}
+              width={pillW}
+              height={fontSize * 1.24}
+              rx={3.5}
+              fill="var(--moon-soft)"
+              stroke="var(--moon-layer)"
+              strokeWidth={isTransitSelected ? 1.3 : 0.9}
+              strokeDasharray="2.5 1.6"
+              vectorEffect="non-scaling-stroke"
+            />
+          )}
           {isYogaGraha && (
             <rect
               x={pillX}
@@ -1141,6 +1264,26 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                       ☾{moonHouseNum}
                     </text>
                   )}
+                  {showAvOverlay &&
+                    (() => {
+                      const av = getAvDisplay(signIndex);
+                      if (!av) return null;
+                      return (
+                        <text
+                          x={x + cell / 2}
+                          y={y + 12}
+                          textAnchor="middle"
+                          fontSize={8.2}
+                          fontWeight={700}
+                          fill={av.fill}
+                          opacity={0.92}
+                          style={{ userSelect: 'none' }}
+                        >
+                          <title>{av.tip}</title>
+                          {av.text}
+                        </text>
+                      );
+                    })()}
                   {houseYogas > 0 && !aspectLabel && (
                     <text
                       x={x + 6}
@@ -1313,6 +1456,27 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                   ☾{moonHouseNum}
                 </text>
               )}
+              {showAvOverlay &&
+                (() => {
+                  const av = getAvDisplay(signIndex);
+                  if (!av) return null;
+                  const pos = getNorthAvPos(h);
+                  return (
+                    <text
+                      x={pos.x}
+                      y={pos.y}
+                      textAnchor={pos.anchor}
+                      fontSize={8.2}
+                      fontWeight={700}
+                      fill={av.fill}
+                      opacity={0.92}
+                      style={{ userSelect: 'none' }}
+                    >
+                      <title>{av.tip}</title>
+                      {av.text}
+                    </text>
+                  );
+                })()}
               {houseYogas > 0 && !aspectLabel && (
                 <text
                   x={h.badgeX}

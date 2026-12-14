@@ -10,7 +10,7 @@ import { resolveTimezone, type TzDatabase } from '@jyotish/geo';
 import { EventControls } from '../src/components/EventControls.tsx';
 import { NOW_AT_BIRTHPLACE, useEventTime, type EventSelection } from '../src/hooks/useEventTime.ts';
 import * as geo from '../src/services/geoService.ts';
-import { adjacentEventTime, periodDisplay } from '../src/utils/periodDates.ts';
+import { adjacentEventTime, periodDisplay, shiftEventTime } from '../src/utils/periodDates.ts';
 
 const db = JSON.parse(
   gunzipSync(
@@ -57,6 +57,10 @@ describe('time of an event stays independent of the birth editor', () => {
     expect(adjacentEventTime('9999-12-31T00:01', 1)).toBeNull();
     expect(adjacentEventTime('0001-01-01T00:01', -1)).toBeNull();
     expect(adjacentEventTime('', 1)).toBeNull();
+    expect(shiftEventTime('2025-01-31T10:15', 'month', 1)).toBe('2025-02-28T10:15');
+    expect(shiftEventTime('2024-01-31T10:15', 'month', 1)).toBe('2024-02-29T10:15');
+    expect(shiftEventTime('2024-02-29T10:15', 'year', 1)).toBe('2025-02-28T10:15');
+    expect(shiftEventTime('2026-06-15T12:00', 'day', -7)).toBe('2026-06-08T12:00');
   });
   it('tracks one current instant across cities and shows full local minutes', () => {
     const { result, rerender } = renderHook((s: EventSelection) => useEventTime(s, birth, jd), {

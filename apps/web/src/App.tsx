@@ -13,6 +13,7 @@ import {
   type CelestialBody,
   type RashiIndex,
   type SavedChartRecord,
+  type TransitResult,
   type TzUncertaintyContext,
 } from '@jyotish/core';
 import { formatOffsetSeconds } from '@jyotish/geo/format';
@@ -49,7 +50,7 @@ import { STARTER_CHARTS_BY_ID } from './data/starterCharts.ts';
 import { useChartCalculation } from './hooks/useChartCalculation.ts';
 import { useChartPersistence } from './hooks/useChartPersistence.ts';
 import { useEventTime, NOW_AT_BIRTHPLACE } from './hooks/useEventTime.ts';
-import { periodDisplay } from './utils/periodDates.ts';
+import { periodDisplay, shiftEventTime } from './utils/periodDates.ts';
 import { useChartEditor } from './hooks/useChartEditor.ts';
 import { useFocusTrap } from './hooks/useFocusTrap.ts';
 import { usePwaInstall } from './hooks/usePwaInstall.ts';
@@ -66,6 +67,7 @@ import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.
 import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
 import { chartRepository } from './services/chartDb.ts';
 import { safeCopyText } from './services/clipboard.ts';
+import { sharedComputeService } from './services/computeService.ts';
 import { ensureOfflineCitiesIndexed } from './services/geoService.ts';
 import {
   buildPrintDocumentTitle,
@@ -534,6 +536,57 @@ export function App() {
       editor.utcOffsetMinutes,
     ],
   );
+
+  // On-demand transit sky synced with EventControls when the SVG transit overlay is enabled
+  const transitOverlayQuery = useMemo(
+    () =>
+      prefs.layers.transits && res && eventClock.targetJd !== null
+        ? {
+            request: {
+              jdUt: eventClock.targetJd,
+              observer: eventClock.observer,
+              config: res.config,
+            },
+            ephe: epheStatus.status,
+          }
+        : null,
+    [prefs.layers.transits, res, eventClock.targetJd, eventClock.observer, epheStatus.status],
+  );
+  const [transitOverlayState, setTransitOverlayState] = useState<{
+    query: NonNullable<typeof transitOverlayQuery>;
+    sky: TransitResult | null;
+  } | null>(null);
+  useEffect(() => {
+    if (!transitOverlayQuery) return;
+    let active = true;
+    void sharedComputeService.calcTransits(transitOverlayQuery.request).then(
+      ({ result }) => {
+        if (active) setTransitOverlayState({ query: transitOverlayQuery, sky: result });
+      },
+      () => {
+        if (active) setTransitOverlayState({ query: transitOverlayQuery, sky: null });
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [transitOverlayQuery]);
+  const chartTransitSky =
+    transitOverlayQuery && transitOverlayState?.query === transitOverlayQuery
+      ? transitOverlayState.sky
+      : null;
+  const chartTransitLabel =
+    eventClock.targetJd !== null ? formatPeriod(eventClock.targetJd, true) : undefined;
+  const handleShiftTransit = useCallback(
+    (unit: 'day' | 'month' | 'year', delta: number) => {
+      const next = shiftEventTime(eventClock.date, unit, delta);
+      if (next) setEvent((prev) => ({ ...prev, time: next, fold: null }));
+    },
+    [eventClock.date],
+  );
+  const handleResetTransitNow = useCallback(() => {
+    setEvent((prev) => ({ ...prev, time: null, fold: null }));
+  }, []);
 
   const switchMobileSection = useCallback(
     (sec: MobileSection, tab?: CenterTab) => {
@@ -1467,6 +1520,13 @@ export function App() {
                   yogaCountByLensSign={yogaCountByLensSign}
                   onHoverYoga={setHoveredYoga}
                   onPinYoga={setPinnedYoga}
+                  transitSky={chartTransitSky}
+                  {...(chartTransitLabel ? { transitLabel: chartTransitLabel } : {})}
+                  transitIsNow={event.time === null}
+                  onShiftTransit={handleShiftTransit}
+                  onResetTransitNow={handleResetTransitNow}
+                  showTransitOverlayHint={!prefs.dismissedHints.transitOverlay}
+                  onDismissTransitOverlayHint={prefs.dismissTransitOverlay}
                   onOpenAllYogas={(lens) => {
                     setYogaLensFilter(lens);
                     setCenterTab('yogas');

@@ -994,4 +994,68 @@ describe('React UI component interactions (happy-dom)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Открыть полный рабочий стол астролога/i }));
     expect(onSwitchToAstrologer).toHaveBeenCalledWith({ openHouse: 10 });
   });
+
+  it('renders Chara Karakas, SAV/BAV scores, and dashed Transit overlay on VedicChartSvg in North and South styles', () => {
+    const chart = makeTestChart();
+    const transitSky = {
+      jdUt: chart.jdUt + 365,
+      ephemerisSource: 'swieph' as const,
+      grahas: Object.fromEntries(
+        Object.entries(chart.grahas).map(([body, g]) => [
+          body,
+          {
+            ...g,
+            signIndex: ((g.signIndex + 1) % 12) as 0,
+            degreeInSign: 12.5,
+          },
+        ]),
+      ),
+    };
+    const onSelect = vi.fn();
+    const layers = {
+      degrees: true,
+      statuses: true,
+      upagrahas: false,
+      chalitShift: false,
+      moonHouses: true,
+      charaKarakas: true,
+      ashtakavargaSav: true,
+      transits: true,
+    };
+
+    const { container, rerender } = render(
+      <VedicChartSvg
+        chart={chart}
+        varga="D1"
+        style="north"
+        layers={layers}
+        locale="ru"
+        terminology="localized"
+        selectedGraha={null}
+        onSelectGraha={onSelect}
+        transitSky={transitSky as never}
+      />,
+    );
+    expect(container.textContent).toContain('AK');
+    expect(container.querySelectorAll('rect[stroke-dasharray="2.5 1.6"]')).toHaveLength(9);
+    // SAV numbers appear in house corners
+    expect(container.innerHTML).toContain('Сарваштакаварга (SAV)');
+
+    // Selecting Jupiter switches AV badges to BAV/SAV and South style also renders cleanly
+    rerender(
+      <VedicChartSvg
+        chart={chart}
+        varga="D1"
+        style="south"
+        layers={layers}
+        locale="ru"
+        terminology="localized"
+        selectedGraha="Jupiter"
+        onSelectGraha={onSelect}
+        transitSky={transitSky as never}
+      />,
+    );
+    expect(container.innerHTML).toContain('BAV Юпитер');
+    expect(container.querySelectorAll('rect[stroke-dasharray="2.5 1.6"]')).toHaveLength(9);
+  });
 });

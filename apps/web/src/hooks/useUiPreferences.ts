@@ -235,6 +235,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
       ),
 
     dismissTransits: () => setDismissedHints((prev) => ({ ...prev, transits: true })),
+    dismissTransitOverlay: () => setDismissedHints((prev) => ({ ...prev, transitOverlay: true })),
     dismissPeriodLookup: () => setDismissedHints((prev) => ({ ...prev, periodLookup: true })),
     dismissTableHint: (key: 'positions' | 'houses' | 'vargas' | 'nakshatras' | 'ashtakavarga') =>
       setDismissedHints((prev) => ({ ...prev, [key]: true })),

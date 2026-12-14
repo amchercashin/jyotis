@@ -37,6 +37,7 @@ export interface DismissedHints {
   ashtakavarga?: boolean;
   periodLookup?: boolean;
   transits?: boolean;
+  transitOverlay?: boolean;
   /** Контекстная мини-легенда подсветки домов при первом клике по грахе */
   chartHighlight: boolean;
 }
@@ -125,6 +126,9 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
     chalitShift: true,
     moonHouses: false,
     yogaMarkers: false,
+    charaKarakas: false,
+    ashtakavargaSav: false,
+    transits: false,
   },
   drawerPinned: false,
   termHints: true,
@@ -217,6 +221,10 @@ export function loadUiPrefs(): UiPrefs {
           ? rawLayers.moonHouses
           : DEFAULT_UI_PREFS.layers.moonHouses,
       yogaMarkers: typeof rawLayers?.yogaMarkers === 'boolean' ? rawLayers.yogaMarkers : false,
+      charaKarakas: typeof rawLayers?.charaKarakas === 'boolean' ? rawLayers.charaKarakas : false,
+      ashtakavargaSav:
+        typeof rawLayers?.ashtakavargaSav === 'boolean' ? rawLayers.ashtakavargaSav : false,
+      transits: typeof rawLayers?.transits === 'boolean' ? rawLayers.transits : false,
     };
     const drawerPinned = typeof obj?.drawerPinned === 'boolean' ? obj.drawerPinned : false;
     const termHints = typeof obj?.termHints === 'boolean' ? obj.termHints : true;
@@ -246,6 +254,7 @@ export function loadUiPrefs(): UiPrefs {
     const dismissedHints: DismissedHints = {
       ...(rawHints?.privacy === true ? { privacy: true } : {}),
       ...(rawHints?.transits === true ? { transits: true } : {}),
+      ...(rawHints?.transitOverlay === true ? { transitOverlay: true } : {}),
       ...(rawHints?.periodLookup === true ? { periodLookup: true } : {}),
       ...(rawHints?.houses === true ? { houses: true } : {}),
       ...(rawHints?.ashtakavarga === true ? { ashtakavarga: true } : {}),

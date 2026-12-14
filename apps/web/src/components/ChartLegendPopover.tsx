@@ -96,6 +96,36 @@ export function ChartLegendPopover({
                 </span>
               </div>
             </div>
+            <div className="legend-row">
+              <span
+                className="legend-swatch moon tabular"
+                aria-hidden="true"
+                style={{ borderStyle: 'dashed' }}
+              >
+                Sa
+              </span>
+              <div className="legend-desc">
+                <strong>{isRu ? 'Слой транзитов (Гочара)' : 'Transit overlay (Gochara)'}</strong>
+                <span>
+                  {isRu
+                    ? ' — пунктирная голубая рамка на D-1 и Чандре отмечает текущие или выбранные транзитные планеты.'
+                    : ' — dashed blue badge on D-1 and Chandra marks transiting planets for the active event date.'}
+                </span>
+              </div>
+            </div>
+            <div className="legend-row">
+              <span className="legend-swatch own tabular" aria-hidden="true">
+                28
+              </span>
+              <div className="legend-desc">
+                <strong>{isRu ? 'Баллы SAV / BAV и караки' : 'SAV / BAV scores & karakas'}</strong>
+                <span>
+                  {isRu
+                    ? ' — в меню «Слои» можно включить баллы Аштакаварги в знаках (при клике на планету — BAV/SAV) и роли чара-карак (AK…DK).'
+                    : ' — enable Ashtakavarga scores (BAV/SAV when a planet is selected) and Chara Karakas (AK…DK) in the Layers menu.'}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 

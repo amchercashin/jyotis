@@ -331,6 +331,9 @@ export function CalcSettingsModal({
                 [
                   ['degrees', t.layerDegrees],
                   ['statuses', t.layerStatuses],
+                  ['charaKarakas', ru ? 'Чара-караки (AK…DK)' : 'Chara karakas (AK…DK)'],
+                  ['ashtakavargaSav', ru ? 'Аштакаварга (SAV / BAV)' : 'Ashtakavarga (SAV / BAV)'],
+                  ['transits', ru ? 'Транзиты (Гочара)' : 'Transits (Gochara)'],
                   ['upagrahas', ru ? 'Гулика/Манди (Gk/Md)' : 'Gulika/Mandi (Gk/Md)'],
                   ['chalitShift', ru ? 'Сдвиг Чалит (*)' : 'Chalit Shift (*)'],
                   ['yogaMarkers', ru ? 'Метки йог на домах (✦)' : 'House yoga dots (✦)'],
