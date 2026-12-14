@@ -2,18 +2,19 @@
 
 > [!WARNING]
 > **Статус (14.12.2026): архитектурный замысел + частично as-built; это не ТЗ текущего кода.**
-> Документ сохраняет исходный проект устройства. В v2.2 / кандидате 2.3.0
-> **не реализованы**: `AES-GCM`/шифрованный бэкап, `Fast/Full`-пайплайн как
-> 60 fps-скраббер, перенос правил йог в Web Worker, `AstroModule Registry`,
-> `ChartRepository`, `RemoteComputeAdapter`, `CloudSyncRepository`, ректификация,
-> «двойной контур» в CI, `golden/`-тесты JHora, `tools/build-swisseph-wasm/`.
+> Документ сохраняет исходный проект устройства. В кандидате 2.3.0
+> (`integration/v2.3-review`) **не реализованы**: `AES-GCM`/шифрованный бэкап,
+> `Fast/Full`-пайплайн как 60 fps-скраббер, перенос правил йог в Web Worker,
+> `AstroModule Registry`, `ChartRepository`, `RemoteComputeAdapter`,
+> `CloudSyncRepository`, ректификация, второй контур (JHora-golden) в CI,
+> `golden/`-тесты JHora, `tools/build-swisseph-wasm/`.
 > Не используйте этот текст как описание as-built — сверяйтесь с [README](../README.md),
 > [docs/07-release-plan.md](07-release-plan.md) и [docs/verification.md](verification.md).
 > Ниже такие места помечены `[замысел]`; что подтверждено — только в verification.md.
 
 ## 1. Общая архитектура и слои
 
-Приложение строится как **local-first статическое PWA** с чистым разделением на независимые пакеты внутри монорепы (`pnpm workspaces`). Эфемеридные расчёты, транзиты и «День» выполняются в Web Worker на устройстве пользователя; правила йог в v2.2 считаются в основном потоке. Обязательного бэкенда нет.
+Приложение строится как **local-first статическое PWA** с чистым разделением на независимые пакеты внутри монорепы (`pnpm workspaces`). Эфемеридные расчёты, транзиты и «День» выполняются в Web Worker на устройстве пользователя; правила йог в кандидате 2.3.0 считаются в основном потоке. Обязательного бэкенда нет.
 
 ```mermaid
 flowchart TB
@@ -102,10 +103,11 @@ jyotis/
 - Исходный код `core`, `rules`, `geo`, `apps/web` и код `knowledge` — **MIT**; тексты `packages/knowledge/texts/**` и `tools/texts/*.tsv` — **CC BY-SA 4.0** (смешанный пакет, см. `packages/knowledge/LICENSE`). GeoNames — CC BY 4.0, OSM/Nominatim — ODbL 1.0.
 - **Замысел [требует юридической проверки]:** запуск коммерческого PRO-слоя в «отдельном приватном репозитории плагинов» якобы снимает AGPL-обязанности. Это не подтверждено; возможные варианты — коммерческая лицензия Swiss Ephemeris у Astrodienst или провайдер без AGPL (например, JPL DE440). Условия AGPL для платного слоя не проверены.
 
-**As-built (v2.2) фактическое дерево:** `packages/core/src/*.ts` — плоский набор
+**As-built (кандидат 2.3.0) фактическое дерево:** `packages/core/src/*.ts` — плоский набор
 (`chart`, `vargas`, `dasha`, `altDashas`, `ashtakavarga`, `shadbala`, `jaimini`,
 `transits`, `transitInsights`, `panchanga`, `chalit`, `day`, `sensitivity`,
-`zodiac`, `config`, `formats`, `index`); подкаталогов `config/`, `dashas/`,
+`zodiac`, `config`, `formats`, `aiPassport`, `index`; паспорт для ИИ вынесен в
+subpath `@jyotish/core/ai-passport`); подкаталогов `config/`, `dashas/`,
 `strength/`, `jaimini/`, `rectification/`, `formats/`, `serializer/` и
 `tests/golden/` нет. `tools/build-swisseph-wasm/` отсутствует: сборка WASM —
 `packages/ephemeris-swisseph-wasm/scripts/build-wasm.sh` (требует внешние
@@ -373,17 +375,33 @@ modifierLabels:
 
 ---
 
-## 11. Верификация точности: замысел и фактическое состояние
+## 11. Верификация точности: фактическое состояние (кандидат 2.3.0)
 
-**Фактически в v2.2 / кандидате 2.3.0 этот контур в CI не запускается и не
-подтверждён.** CI (`.github/workflows/ci.yml`) выполняет `lint`, `format:check`,
-`typecheck`, `vitest`, `build:web`, `check:bundle`. `verify:ephemeris` — ручной
-скрипт, требующий внешний `.tools/swisseph-src`; `packages/core/tests/golden/`
-отсутствует; 15–20 JHora-карт и эталонных таблиц нет. Статусы и ограничения —
-[docs/verification.md](verification.md). W1 (C11) должен сделать `verify:ephemeris`
-воспроизводимым и добавить эталонные фикстуры; до этого никакие «100 %» и
-«паритет с JHora» не заявляются.
+**Контур 1 — астрономия — реализован (W1, C11) и проверен локально.** В
+репозитории есть 50-кейсовый fixture `tools/verify/ephemeris-reference.json` с
+нативным C-выходом (pinned Swiss Ephemeris 2.10.04, commit
+`255717a309b3f14d1c7610baa1810b1d74510437`). `ephemeris-reference.test.ts` входит
+в каждый `pnpm test`; допуски: аянамша/долгота/широта/асцендент ≤ 0.1″, скорость
+≤ 0.001°/день, восход/закат ≤ 1 с. `node tools/verify/verify-ephemeris.mjs
+--no-write` на 50 кейсах — PASS (max diff ≤ 1.2e-6″, sunrise 0 с). Нативный
+прогон идёт вручную или в workflow `ephemeris-native-verify.yml`
+(weekly/manual); **на GitHub он ещё не наблюдался**. Сравниваются аянамша,
+долгота/широта/скорость 7 грах + истинный Раху, whole-sign Лагна/MC, восход и
+закат; не сравниваются mean node, topocentric, другие системы домов, куспиды
+кроме Asc/MC, а вне 1800–2399 используется Moshier-fallback вне допусков (см.
+`tools/verify/README.md`). Астрономия ≠ астрологическая школа.
 
-**Исходный замысел (не подтверждён):** запускать в CI на каждый коммит:
-1. **Контур 1 — Астрономия (`tools/verify`):** сверка нашего `swisseph-wasm` с нативным `pyswisseph` на 50 датах (1700–2100 гг., экватор, > 67°N полярный круг, южное полушарие). Допуск: долгота `≤ 0.1"`, восход `≤ 1 с`.
-2. **Контур 2 — Астрология («Золотые карты JHora»):** 15–20 контрольных `.jhd`-карт (пограничные Лагны, ночные рождения до рассвета, реформы часовых поясов СССР, стеллиумы, затмения) с эталонными таблицами из JHora. Сверка: 16 варг (100%), даши (`≤ 1 ч`, целевой `≤ 1 мин`), BAV/SAV (100%), Джаймини и Панчанга (100%), а с v1.1 — Шадбала (`≤ 0.5` шаштиамши) и Нараяна-даша.
+**Контур 2 — астрология / JHora — не реализован.** `packages/core/tests/golden/`
+отсутствует; 15–20 контрольных `.jhd`-карт и эталонных таблиц JHora нет.
+Reference-тесты W1 (`v22-reference.test.ts`) проверяют выбранные правила и
+school-допущения (Natonnata по солнечному полудню, Drig с малефичным Меркурием,
+Чара по 9-му знаку, окна Саде-Сати, Аяна через sin δ), но не являются
+независимой сверкой с JHora. Никакие «100 %» и «паритет с JHora» не заявляются;
+подробности — [docs/verification.md](verification.md).
+
+**Целевой контур 2 (не подтверждён):** 15–20 контрольных `.jhd`-карт
+(пограничные Лагны, ночные рождения до рассвета, реформы часовых поясов СССР,
+стеллиумы, затмения) с эталонными таблицами из JHora. Сверка: 16 варг (100 %),
+даши (`≤ 1 ч`, целевой `≤ 1 мин`), BAV/SAV (100 %), Джаймини и Панчанга (100 %),
+а с v1.1 — Шадбала (`≤ 0.5` шаштиамши) и Нараяна-даша. Это внешний блокер, а не
+текущее состояние.

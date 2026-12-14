@@ -29,11 +29,12 @@
 
 ## 2. Инженерные границы репозитория
 
-- **Актуальный статус и план:** [docs/07-release-plan.md](docs/07-release-plan.md); **что и чем проверено:** [docs/verification.md](docs/verification.md); **как участвовать:** [CONTRIBUTING.md](CONTRIBUTING.md). Definition of Done и release-гигиена — там же.
+- **Актуальный статус и план:** [docs/07-release-plan.md](docs/07-release-plan.md); **что и чем проверено:** [docs/verification.md](docs/verification.md); **отчёт интеграции 2.3:** [docs/reviews/v2.3-integration-report.md](docs/reviews/v2.3-integration-report.md); **как участвовать:** [CONTRIBUTING.md](CONTRIBUTING.md). Definition of Done и release-гигиена — там же.
 - [docs/01-vision-and-product.md](docs/01-vision-and-product.md) и [docs/02-architecture.md](docs/02-architecture.md) — **исторический замысел/архитектурные заметки, а не ТЗ текущего кода**: часть описанного (AES-GCM, worker-йоги, Fast/Full, CI-верификация, ректификация, «1-в-1») не реализована. Перед реализацией сверяйтесь с кодом и docs/verification; не цитируйте их как обещание.
 - Пакеты `@jyotish/core`, `@jyotish/geo`, `@jyotish/knowledge` и `@jyotish/rules` должны оставаться изоморфными (без DOM-зависимостей).
 - Персистентные настройки интерфейса и флаги скрытых подсказок (`dismissedHints`) хранить через `apps/web/src/services/uiPrefs.ts` с безопасным fallback при повреждённом/старом JSON.
 - Не заявлять «проверено», «паритет с JHora» или «1-в-1 с Astro.Expert», пока в `docs/verification.md` нет артефакта сверки с настройками и допусками. Новые формулы без независимого эталона — только с пометкой «beta / не сверено».
+- **School-допущения W1 должны оставаться явными** (в UI, печати, ИИ-паспорте и docs): Natonnata — по видимому времени от местной полуночи/солнечному полудню; Drig — с зафиксированным вариантом для малефичного Меркурия; Чара-АД — по 9-му знаку от знака МД (К.Н. Рао); окна Саде-Сати — по реальным ingress с ретроградными возвратами; Аяна — приближение через sin δ. Отсутствие JHora-эталона не отменяет их раскрытие и не превращает в «паритет».
 - Новые/изменённые тексты, переводы и цитаты — с атрибуцией и записью в `NOTICE.md`/`tools/texts/README.md`; код — MIT (кроме `packages/ephemeris-swisseph-wasm` — AGPL-3.0-only), тексты — CC BY-SA 4.0.
 
 ## 3. Definition of Done и документация
@@ -42,5 +43,6 @@
 - Держите изменение узким: один вертикальный срез — один PR; крупные пачки и «заодно» не приветствуются. Шаблон — [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md).
 - Статусы в docs/07 меняются только с датой, владельцем и ссылкой на артефакт (лог, скриншот, запись пилота). Пилот, независимый эталон, юрист и готовность платить — внешние блокеры; кодом они не закрываются.
 - Версия и CHANGELOG: при подготовке релиза — bump версии, запись в [CHANGELOG.md](CHANGELOG.md), тег и деплой только по решению владельца (см. [docs/release-checklist.md](docs/release-checklist.md)). Не пушить и не деплоить из рабочих веток без явного разрешения.
-- Перед завершением изменений прогонять `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm build:web`, `pnpm check:bundle`; для публикации/лицензий — `pnpm build:pages` и проверку `LICENSE`/`NOTICE.md`/`LICENSES/` в `dist/pages`.
+- Перед завершением изменений прогонять `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm build:web`, `pnpm check:bundle`; для state/PWA — `pnpm test:e2e` (Chrome; в CI — bundled Chromium); для публикации/лицензий — `pnpm build:pages` и проверку `LICENSE`/`NOTICE.md`/`LICENSES/` в `dist/pages`.
+- Для изменений расчётов: reference-тесты (`v22-reference.test.ts`, `ephemeris-reference.test.ts`) и `node tools/verify/verify-ephemeris.mjs --no-write` (нужен pinned `.tools/swisseph-src` + `clang`). Не заменяйте school-эталон астрономической сверкой и не называйте `verify` проверкой астрологической школы; JHora-эталон — отдельный внешний блокер.
 - Ошибки и идеи — через `.github/ISSUE_TEMPLATE`; errata по текстам — `errata.yml`. Не публиковать персональные данные клиентов.

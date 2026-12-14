@@ -48,10 +48,16 @@ PR готов к ревью, когда одновременно выполне�
 - поведение реализовано и покрыто тестом (или явно объяснено, почему тест
   невозможен, и какой ручной артефакт приложен);
 - `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`,
-  `pnpm build:web`, `pnpm check:bundle` проходят;
+  `pnpm build:web`, `pnpm check:bundle` проходят; для изменений состояния,
+  сохранения, PWA или мобильных сценариев — также `pnpm test:e2e`;
 - затронутая документация обновлена в том же PR: README/AGENTS, docs/07,
   docs/verification, а для формул — указан независимый эталон или честный статус
   «beta / не сверено»;
+- для изменений расчётов — reference-тесты (`v22-reference.test.ts`,
+  `ephemeris-reference.test.ts`) и `node tools/verify/verify-ephemeris.mjs
+  --no-write` (нужен pinned `.tools/swisseph-src` и `clang`); school-допущения
+  (Natonnata, Drig Mercury, Chara по 9-му знаку, окна Саде-Сати, Аяна) должны
+  оставаться явными в UI/печати/ИИ-паспорте и docs;
 - для UI — проверены мобильный (375), десктоп (1280/1440), обе темы и RU/EN;
 - нет персональных данных, секретов и случайных файлов;
 - в описании PR — «что проверено / чем / что не проверено».
@@ -59,7 +65,8 @@ PR готов к ревью, когда одновременно выполне�
 Не заявляйте «паритет с JHora», «100 % проверено» или «1-в-1 с Astro.Expert» без
 закреплённого артефакта сверки. Оригинальное видение и дорожная карта —
 [docs/01](docs/01-vision-and-product.md), [docs/03](docs/03-roadmap.md) — являются
-историческим замыслом, а не ТЗ текущего кода.
+историческим замыслом, а не ТЗ текущего кода. Астрономическая сверка (Contour 1)
+не проверяет астрологическую школу и не заменяет JHora-эталон.
 
 ## Стиль и границы
 
@@ -84,15 +91,19 @@ pnpm lint
 pnpm format:check
 pnpm typecheck
 pnpm test
+pnpm test:e2e             # state-safety: Chrome локально; в CI — Chromium
 pnpm build:web
 pnpm check:bundle
 pnpm build:pages          # проверяет dist/pages и наличие LICENSE/NOTICE
+node tools/verify/verify-ephemeris.mjs --no-write   # Contour 1, нужен .tools/swisseph-src + clang
 ```
 
-`pnpm verify:ephemeris` — ручной скрипт сверки с нативной Swiss Ephemeris; он
-требует внешний `.tools/swisseph-src` и в CI не входит. Не считайте его
-пройденным, пока не приложен лог. Статусы и ограничения — в
-[docs/verification.md](docs/verification.md).
+`verify-ephemeris` требует внешний `.tools/swisseph-src` (pinned Swiss Ephemeris
+2.10.04, `255717a`) и `clang`; его нативный прогон идёт в manual/weekly workflow
+`ephemeris-native-verify.yml`. В каждом `pnpm test` уже входит независимый
+fixture-тест `ephemeris-reference.test.ts`. Не считайте нативный прогон
+пройденным, пока не приложен лог; он проверяет астрономию, а не астрологическую
+школу. Статусы и ограничения — в [docs/verification.md](docs/verification.md).
 
 ## Процесс для сопровождающих
 
