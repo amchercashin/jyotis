@@ -66,6 +66,20 @@ python3 validate.py out/ch-003.json
 
 Или открой `chapter-3/` в Codex-приложении и вставь `chapter-3/PROMPT.md`; для веб-чата без доступа к файлам есть `chapter-3/PROMPT_SELF_CONTAINED.md` (тот же промт + `STYLE_GUIDE.md` + полный `source.json` 74 стиха внутри). Результат — `chapter-3/out/ch-003.json`; для сверки с C/D его можно положить как `tools/texts/pilots/bphs-3/whole-pass/codex.json` (не перезаписывая `c.json` и `d.json`).
 
+## После прохода Codex: ревью и закрытие
+
+1. **Отдельное независимое ревью** (Gemini, другое окно или DeepSeek — не
+   Codex и без истории пилота): промт — [REVIEW_PROMPT.md](REVIEW_PROMPT.md).
+   Ревьюер только пишет отчёт, `out/*.json` не меняет.
+2. **Правки по замечаниям** — Codex в той же рабочей папке: промт —
+   [FIX_PROMPT.md](FIX_PROMPT.md). Codex сам сверяет каждое замечание по
+   санскриту, вносит минимальные правки или отклоняет с причиной; после
+   правок `validate.py` должен снова дать `OK`.
+3. **Финальная интеграция** — интегратор (я): добавить принятые `out/ch-XXX.json`
+   в `tools/texts/renderings.tsv`, запустить `tools/texts/build.py` и тесты,
+   обновить счётчики и документацию, запушить `main` и проверить live-версию.
+   Последний шаг — не Codex.
+
 ## Что важно не делать
 
 - Не давать Codex `tools/texts/pilots/bphs-3/` (там `whole-pass`, `blind-pass-*`, `adjudication`, `glossary.tsv`), `tools/texts/renderings.tsv`, `tools/texts/synopses.tsv`, `packages/knowledge/texts/`, `docs/`. Промт это запрещает, но лучше не подкладывать их и в рабочую папку.
