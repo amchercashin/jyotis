@@ -215,9 +215,9 @@ export function EventControls({
               if (entered !== null) change({ ...selection, fixed: entered, fold: null });
             }}
           >
-            <label htmlFor={panelId + '-manual'}>{ru ? 'Вручную · UTC' : 'Manual · UTC'}</label>
+            <label htmlFor={`${panelId}-manual`}>{ru ? 'Вручную · UTC' : 'Manual · UTC'}</label>
             <input
-              id={panelId + '-manual'}
+              id={`${panelId}-manual`}
               type="text"
               className="input tabular"
               placeholder="+05:30"

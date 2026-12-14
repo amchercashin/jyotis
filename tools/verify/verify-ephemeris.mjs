@@ -142,12 +142,9 @@ testCases.push({
   sunriseMode: 'upper_limb_refraction',
 });
 
-const stdinPayload =
-  testCases
-    .map(
-      (c) => `${c.year} ${c.month} ${c.day} ${c.hour} ${c.lat} ${c.lon} ${c.sidMode} ${c.rsmiMod}`,
-    )
-    .join('\n') + '\n';
+const stdinPayload = `${testCases
+  .map((c) => `${c.year} ${c.month} ${c.day} ${c.hour} ${c.lat} ${c.lon} ${c.sidMode} ${c.rsmiMod}`)
+  .join('\n')}\n`;
 
 const refRun = spawnSync(REF_BIN, [EPHE_DIR], {
   input: stdinPayload,

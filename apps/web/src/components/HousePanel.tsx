@@ -173,7 +173,7 @@ export function HousePanel({
               ? 'БПХШ — «Брихат-Парашара-хора-шастра». Ссылка у темы ведёт к стиху. Список тем краткий. Варги для перехода подобраны редакцией по теме.'
               : 'BPHS is Brihat Parashara Hora Shastra. Select the verse beside a topic for the text. Topics are abbreviated. Varga shortcuts are editorial suggestions.'}
           </p>
-          <p>{ALL_GRAHAS.map((b) => formatGrahaShort(b) + ' — ' + name(b)).join(' · ')}</p>
+          <p>{ALL_GRAHAS.map((b) => `${formatGrahaShort(b)} — ${name(b)}`).join(' · ')}</p>
           <button type="button" className="btn" onClick={() => openSource(14)}>
             {ru ? 'Как читать дом · БПХШ 11.14' : 'Reading a house · BPHS 11.14'}
           </button>

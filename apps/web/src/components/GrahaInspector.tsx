@@ -316,9 +316,9 @@ export function GrahaInspector({
       view === 'CHALIT' ? chalitHouse : ((sign - getChartViewLagnaSign(chart, view) + 12) % 12) + 1;
     return {
       id: view + index,
-      termId: 'chart.' + view,
+      termId: `chart.${view}`,
       label: getChartViewShortTab(view, locale),
-      house: ru ? house + ' дом' : 'H' + house,
+      house: ru ? `${house} дом` : `H${house}`,
       sign: formatRashiName(sign, locale, terminology),
       tag: rotated
         ? null

@@ -220,7 +220,7 @@ export function Term({
             {showBadgeIcon && <Info size={10.5} className="info-circle-icon" />}
           </>
         ) : (
-          <>{children}</>
+          children
         )
       }
     >

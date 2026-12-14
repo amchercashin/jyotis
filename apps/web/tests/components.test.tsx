@@ -615,7 +615,7 @@ describe('React UI component interactions (happy-dom)', () => {
     const cells = (house: number) =>
       screen
         .getByRole('button', {
-          name: new RegExp('^Дом ' + house + ' ·'),
+          name: new RegExp(`^Дом ${house} ·`),
         })
         .closest('tr')!
         .querySelectorAll('td');

@@ -89,7 +89,7 @@ export function AskAiModal({
   const [includeName, setIncludeName] = useState(false);
   const anonymize = hideIdentity || !includeName;
   const [customQuestion, setCustomQuestion] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [copiedPassport, setCopiedPassport] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const copiedTimerRef = useRef<number | null>(null);
@@ -163,23 +163,21 @@ export function AskAiModal({
     [chart, meta, locale, terminology, nowJdUt, anonymize, yogasSummary, questionTemplate],
   );
 
-  useEffect(() => {
-    setCopied(false);
-  }, [passport]);
+  const copied = copiedPassport === passport;
 
   if (!open) return null;
 
   const handleCopy = async () => {
     const ok = await safeCopyText(passport);
     if (ok) {
-      setCopied(true);
+      setCopiedPassport(passport);
       onToast(t.copiedAiToast);
       if (copiedTimerRef.current !== null) {
         window.clearTimeout(copiedTimerRef.current);
       }
       copiedTimerRef.current = window.setTimeout(() => {
         copiedTimerRef.current = null;
-        setCopied(false);
+        setCopiedPassport(null);
       }, 2000);
     } else {
       textareaRef.current?.focus();

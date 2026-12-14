@@ -394,7 +394,7 @@ export function planBackupMerge(
         continue;
       }
       if (!local || !isUntouchedDemoChart(local) || protectedId === incoming.id) {
-        const base = 'backup-' + computeChartSeedFingerprint(incoming).slice(5);
+        const base = `backup-${computeChartSeedFingerprint(incoming).slice(5)}`;
         let id = base;
         let suffix = 1;
         let duplicate = false;
@@ -408,7 +408,7 @@ export function planBackupMerge(
             duplicate = true;
             break;
           }
-          id = base + '-' + ++suffix;
+          id = `${base}-${++suffix}`;
         }
         if (duplicate) {
           skipped++;
@@ -731,9 +731,7 @@ export class IndexedDbChartRepository implements ChartRepository {
         utcOffsetMinutes: record.utcOffsetMinutes,
         isManualOffset: record.isManualOffset,
         ...(record.historicalNote !== undefined ? { historicalNote: record.historicalNote } : {}),
-        ...(record.folder && record.folder.trim()
-          ? { folder: record.folder.trim().slice(0, 64) }
-          : {}),
+        ...(record.folder?.trim() ? { folder: record.folder.trim().slice(0, 64) } : {}),
         tags: [...(record.tags ?? [])],
         notes: record.notes,
         presetId: record.presetId,

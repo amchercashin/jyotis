@@ -29,6 +29,11 @@ interface HoverTooltipProps {
  * Никогда не обрезается контейнерами overflow и не выходит за края viewport.
  * На сенсорных устройствах (pointer: coarse / hover: none) не мешает тапу.
  */
+const canHover = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(hover: hover)').matches;
+
 export function HoverTooltip({
   title,
   content,
@@ -50,11 +55,6 @@ export function HoverTooltip({
       timerRef.current = null;
     }
   }, []);
-
-  const canHover = () =>
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(hover: hover)').matches;
 
   const scheduleShow = useCallback(() => {
     if (disabled || !canHover()) return;

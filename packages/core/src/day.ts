@@ -22,7 +22,7 @@ export function cityDate(ms: number, timeZone: string): string {
 
 /** Find the first real instant of the city's civil day, including days with no 00:00. */
 export function cityDayBounds(date: string, timeZone: string) {
-  const approximate = Date.parse(date + 'T00:00:00Z');
+  const approximate = Date.parse(`${date}T00:00:00Z`);
   if (!Number.isFinite(approximate) || new Date(approximate).toISOString().slice(0, 10) !== date)
     throw new RangeError('Invalid date');
   const format = new Intl.DateTimeFormat('sv-SE', {

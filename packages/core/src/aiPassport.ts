@@ -142,7 +142,7 @@ export function serializeChartForAi(
     const pad = (n: number) => String(n).padStart(2, '0');
     return (
       `UTC${offSign}${pad(Math.floor(offSec / 3600))}:${pad(Math.floor((offSec % 3600) / 60))}` +
-      (offSec % 60 ? ':' + pad(offSec % 60) : '')
+      (offSec % 60 ? `:${pad(offSec % 60)}` : '')
     );
   };
   const offStr = offsetLabel(meta.utcOffsetMinutes);
@@ -206,7 +206,7 @@ export function serializeChartForAi(
       : `- **Functional:** Yogakaraka: ${chart.functionalNature.yogakarakas.map(gName).join(', ') || 'none'} | Marakas: ${chart.functionalNature.marakas.map(gName).join(', ')} | Badhakesha (House ${chart.functionalNature.badhakaHouse}): ${gName(chart.functionalNature.badhakesha)}`,
   ];
 
-  const roles = ALL_GRAHAS.flatMap((b) => (karakas[b] ? [karakas[b] + ' ' + gName(b)] : []));
+  const roles = ALL_GRAHAS.flatMap((b) => (karakas[b] ? [`${karakas[b]} ${gName(b)}`] : []));
   lines.push(
     `- **${ru ? 'Чара-караки' : 'Chara karakas'} (${chart.config.charaKarakaScheme}):** ${roles.join(', ')}`,
   );

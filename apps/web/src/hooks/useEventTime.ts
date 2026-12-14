@@ -77,7 +77,7 @@ export function useEventTime(selection: EventSelection, birth: BirthLocation, no
   const query = useMemo(
     () =>
       time && !invalid && fixedOffset === null
-        ? { zone, local: toGregorianLocalDateTime(time + ':00'), longitude, regionCode, retry }
+        ? { zone, local: toGregorianLocalDateTime(`${time}:00`), longitude, regionCode, retry }
         : null,
     [time, invalid, zone, fixedOffset, longitude, regionCode, retry],
   );

@@ -57,7 +57,7 @@ const example: DayCity = {
   ianaTimezone: 'Europe/Moscow',
 };
 const shift = (date: string, days: number) =>
-  new Date(Date.parse(date + 'T00:00:00Z') + days * 86400000).toISOString().slice(0, 10);
+  new Date(Date.parse(`${date}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
 
 export default function DayPanel({
   locale,
@@ -86,7 +86,7 @@ export default function DayPanel({
   const zone = place.ianaTimezone;
   const today = cityDate(clock, zone);
   const date = picked ?? today;
-  const label = (c: DayCity) => (ru ? c.nameRu || c.nameEn : c.nameEn) + ', ' + c.country;
+  const label = (c: DayCity) => `${ru ? c.nameRu || c.nameEn : c.nameEn}, ${c.country}`;
   const request = useMemo(
     () => ({
       calculation: {
@@ -391,7 +391,7 @@ export default function DayPanel({
                     return (
                       <div
                         key={h.start}
-                        className={'day-row day-hour' + (active ? ' day-active' : '')}
+                        className={`day-row day-hour${active ? ' day-active' : ''}`}
                       >
                         <span className="tabular">{range(h.start, h.end)}</span>
                         <b>{formatGrahaName(h.lord, locale, terminology)}</b>
@@ -408,7 +408,7 @@ export default function DayPanel({
                 {LIMBS.map((key) => (
                   <div className="day-row" key={key}>
                     <strong>
-                      <Term id={key === 'nakshatra' ? 'concept.nakshatra' : 'panchanga.' + key}>
+                      <Term id={key === 'nakshatra' ? 'concept.nakshatra' : `panchanga.${key}`}>
                         {limbLabels[key]}
                       </Term>
                     </strong>

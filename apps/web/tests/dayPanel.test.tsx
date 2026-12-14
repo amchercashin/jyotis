@@ -11,7 +11,7 @@ afterEach(() => {
 });
 
 const example = (req: DayRequest): DayResult => {
-  const start = Date.parse(req.date + 'T00:00:00+03:00');
+  const start = Date.parse(`${req.date}T00:00:00+03:00`);
   const hour = 3600000;
   const horas = [
     { start: start + 6 * hour, end: start + 7 * hour, lord: 'Venus', night: false },

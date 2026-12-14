@@ -428,6 +428,8 @@
   font-size: 12px;
   cursor: pointer;
   text-align: left;
+  flex-shrink: 0;
+  line-height: 1.4;
 }
 
 .pedia-chapter-tree-item:hover {
@@ -1299,10 +1301,6 @@ a.pedia-source-card .pedia-source-card-top {
   max-height: min(47dvh, 460px);
   overflow: auto;
   scroll-padding-top: 40px;
-}
-.pedia-chapter-tree-item {
-  flex-shrink: 0;
-  line-height: 1.4;
 }
 .pedia-chapter-search {
   position: sticky;

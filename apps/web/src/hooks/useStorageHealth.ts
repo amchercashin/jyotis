@@ -52,6 +52,7 @@ export function useStorageHealth(params: {
 
   // Первичное чтение текущего статуса persist()
   useEffect(() => {
+    void standalone;
     let alive = true;
     void getProtectionState().then((s) => {
       if (alive) setProtectionState(s);

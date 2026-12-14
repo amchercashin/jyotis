@@ -243,6 +243,7 @@ export function JyotishpediaWorkspace({
   const readingPaneRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    void localVersion;
     let cancelled = false;
     void loadCorpusManifest().then((m) => {
       if (!cancelled) setManifest(m);
@@ -253,6 +254,7 @@ export function JyotishpediaWorkspace({
   }, [localVersion]);
 
   useEffect(() => {
+    void localVersion;
     let cancelled = false;
     void listLocalChapters().then((items) => {
       if (!cancelled) setLocalChapters(items);
@@ -458,11 +460,19 @@ export function JyotishpediaWorkspace({
       ),
   );
   useEffect(() => {
+    void activeTreatiseId;
     setChapterQuery('');
     setExpandedIndex(Boolean(activeChapterKey));
   }, [activeTreatiseId, activeChapterKey]);
   useEffect(() => {
-    if (sidebarOpen && expandedIndex && activeChapterKey && !chapterFilter) {
+    void sidebarMode;
+    if (
+      sidebarOpen &&
+      expandedIndex &&
+      activeChapterKey &&
+      !chapterFilter &&
+      activeTreatiseChapters.length > 0
+    ) {
       treeRef.current?.querySelector('.active')?.scrollIntoView({ block: 'nearest' });
     }
   }, [

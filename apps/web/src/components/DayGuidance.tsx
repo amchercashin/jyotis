@@ -86,7 +86,7 @@ export function DayGuidance({
   const heading = () => {
     if (inRahu && result.rahu)
       return (ru ? 'Раху-кала до ' : 'Rahu Kalam until ') + time(result.rahu.end);
-    if (goal) return (ru ? 'Хора для занятия' : 'Planetary hour') + ' · ' + planet(goal);
+    if (goal) return `${ru ? 'Хора для занятия' : 'Planetary hour'} · ${planet(goal)}`;
     if (!featured) return ru ? 'На этот день' : 'For this date';
     const when = today
       ? (ru ? 'до ' : 'until ') + time(featured.end)

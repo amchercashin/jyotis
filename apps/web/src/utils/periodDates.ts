@@ -56,7 +56,7 @@ export function periodDisplay(
   const date = (value: string) => formatIsoDateForDisplay(value.slice(0, 10), spec);
   const dateTime = (value: string) => {
     const time = formatIsoTimeForDisplay(value.slice(11, 16), clock);
-    return date(value) + ' ' + time.text + (clock === '12h' ? ' ' + time.meridiem : '');
+    return `${date(value)} ${time.text}${clock === '12h' ? ` ${time.meridiem}` : ''}`;
   };
   return (jd: number, full = true) => {
     const raw = jdUtToLocalDateTime(jd, offset);

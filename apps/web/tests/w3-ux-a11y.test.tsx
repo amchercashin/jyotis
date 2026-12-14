@@ -118,7 +118,7 @@ describe('W3: print, reduced-motion, focus and contrast hardening (U7/U8/U9)', (
   it('does not hide the workspace for native Cmd/Ctrl+P before the print sheet exists', () => {
     expect(css).toMatch(/html:has\(\.print-sheet\) \.workspace/);
     expect(css).toMatch(/html:not\(:has\(\.print-sheet\)\) \.workspace/);
-    expect(css).toContain('overflow: visible !important;');
+    expect(css).toMatch(/html:not\(:has\(\.print-sheet\)\)[\s\S]*overflow:\s*visible;/);
     expect(css).toMatch(/@media print\s*\{/);
   });
 

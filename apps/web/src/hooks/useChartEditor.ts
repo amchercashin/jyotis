@@ -129,6 +129,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
 
   // Offline city search effect
   useEffect(() => {
+    void citiesRetrySeq;
     if (!cityDropdownOpen) return;
     let active = true;
     searchOfflineCities(cityQuery, 10)
@@ -569,6 +570,9 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
   // Debounced autosave of the active draft. Saving / discarding / switching a
   // chart makes the editor clean and clears the stored draft immediately.
   useEffect(() => {
+    void currentDraftSignature;
+    void savedDraftSignature;
+    void savedUpdatedAt;
     if (!draftHydrated) return;
     if (!hasUnsavedEdits) {
       clearChartDraft();

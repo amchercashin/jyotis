@@ -94,7 +94,7 @@
   padding: 2px 5px;
   gap: 6px;
 }
-.day-row > div > div > span:first-child {
+.day-row > :where(div) > :where(div) > span:where(:first-child) {
   color: var(--muted);
 }
 .day-active {

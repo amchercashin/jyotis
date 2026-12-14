@@ -217,8 +217,7 @@ export function AnalyticsWorkspace({
   ]
     .filter(Boolean)
     .join(' · ');
-  const clearLabel =
-    (locale === 'ru' ? 'Снять выделение' : 'Clear highlight') + ' · ' + highlighted;
+  const clearLabel = `${locale === 'ru' ? 'Снять выделение' : 'Clear highlight'} · ${highlighted}`;
   const clearHighlight = highlighted && (
     <button
       type="button"

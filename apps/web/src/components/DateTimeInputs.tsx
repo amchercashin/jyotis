@@ -108,7 +108,7 @@ export function DateInput({
   // Restore caret position synchronously after controlled formatting edits
   useLayoutEffect(() => {
     if (pendingCursorRef.current !== null && inputRef.current) {
-      const pos = pendingCursorRef.current;
+      const pos = Math.min(pendingCursorRef.current, text.length);
       pendingCursorRef.current = null;
       try {
         inputRef.current.setSelectionRange(pos, pos);
@@ -365,7 +365,7 @@ export function TimeInput({
 
   useLayoutEffect(() => {
     if (pendingCursorRef.current !== null && inputRef.current) {
-      const pos = pendingCursorRef.current;
+      const pos = Math.min(pendingCursorRef.current, text.length);
       pendingCursorRef.current = null;
       try {
         inputRef.current.setSelectionRange(pos, pos);

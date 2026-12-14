@@ -210,7 +210,7 @@ export function ChapterReader({
   }, [readingMode, hasSanskritLayer, hasTranslationLayer]);
 
   useEffect(() => {
-    if (!verseRef || passageMatches.size === 0) return;
+    if (!doc || !treatiseId || !chapter || !verseRef || passageMatches.size === 0) return;
     const node = firstMatchRef.current;
     if (node && typeof node.scrollIntoView === 'function') {
       const raf = window.requestAnimationFrame(() => {

@@ -313,7 +313,7 @@ describe('AppUpdaterController browser behaviors', () => {
     ctrl.init();
 
     // Simulate clientsClaim() firing controllerchange during first-ever install
-    for (const cb of swListeners['controllerchange'] ?? []) {
+    for (const cb of swListeners.controllerchange ?? []) {
       cb();
     }
 

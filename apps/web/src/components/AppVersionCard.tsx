@@ -28,7 +28,7 @@ interface AppVersionCardProps {
   onCheckUpdates: () => Promise<void>;
   onApplyUpdate: () => void;
   onSaveAndUpdate: () => Promise<void>;
-  onForceRefreshCache: () => Promise<boolean | void>;
+  onForceRefreshCache: () => Promise<unknown>;
 }
 
 function formatBuildDate(iso: string, locale: Locale): string {

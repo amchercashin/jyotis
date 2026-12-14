@@ -92,7 +92,7 @@ export function isRemoteBuildNewer(
   localBuildId: string,
   remote: RemoteVersionInfo | null,
 ): boolean {
-  if (!remote || !remote.buildId) return false;
+  if (!remote?.buildId) return false;
   if (!localBuildId || localBuildId === 'dev' || remote.buildId === 'dev') return false;
   return remote.buildId !== localBuildId;
 }

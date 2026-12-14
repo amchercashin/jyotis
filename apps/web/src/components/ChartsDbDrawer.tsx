@@ -139,8 +139,8 @@ export function ChartsDbDrawer({
   const timestamp = (iso: string) => {
     const { time } = splitIsoLocal(iso);
     const clock = formatIsoTimeForDisplay(time, clockFormat);
-    const meridiem = clockFormat === '12h' ? ' ' + clock.meridiem : '';
-    return dateOf(iso) + ' ' + clock.text + meridiem;
+    const meridiem = clockFormat === '12h' ? ` ${clock.meridiem}` : '';
+    return `${dateOf(iso)} ${clock.text}${meridiem}`;
   };
 
   return (
@@ -329,7 +329,7 @@ export function ChartsDbDrawer({
                 Math.abs(c.coordinates.longitude - rawLib.coordinates.longitude) < 1e-3
                   ? rawLib
                   : undefined;
-              const suffix = ' (' + c.localDateTime.slice(11, 16) + ')';
+              const suffix = ` (${c.localDateTime.slice(11, 16)})`;
               const name = anonymize
                 ? t.native
                 : libEntry && c.name.endsWith(suffix)
@@ -343,7 +343,7 @@ export function ChartsDbDrawer({
                   ? ' · из копии'
                   : ' · backup copy'
                 : '';
-              const description = name + copy + ' · ' + when + ' · ' + place;
+              const description = `${name + copy} · ${when} · ${place}`;
               return (
                 <div key={c.id} className={`saved-item ${c.id === activeId ? 'active' : ''}`}>
                   <div style={{ minWidth: 0, flex: 1 }}>
@@ -374,7 +374,7 @@ export function ChartsDbDrawer({
                         <button
                           type="button"
                           className={`btn chart-pin ${pinned ? 'btn-active' : ''}`}
-                          aria-label={pinLabel + ' · ' + name}
+                          aria-label={`${pinLabel} · ${name}`}
                           aria-pressed={pinned}
                           title={pinLabel}
                           onClick={() => onToggleChartPin(c.id)}
@@ -498,9 +498,7 @@ export function ChartsDbDrawer({
                         <button
                           type="button"
                           className="saved-item-name"
-                          title={
-                            entryName + ' · ' + timestamp(entry.localDateTime) + ' · ' + entryPlace
-                          }
+                          title={`${entryName} · ${timestamp(entry.localDateTime)} · ${entryPlace}`}
                           aria-current={entry.id === activeId ? 'true' : undefined}
                           onClick={() => onOpenFamousChart(entry)}
                         >
@@ -518,7 +516,7 @@ export function ChartsDbDrawer({
                       className={`btn btn-icon lib-save-btn ${isSaved ? 'is-saved' : ''}`}
                       style={{ border: 'none', background: 'transparent', padding: 4 }}
                       title={isSaved ? t.inMyCharts : t.addToMyCharts}
-                      aria-label={(isSaved ? t.inMyCharts : t.addToMyCharts) + ' · ' + entryName}
+                      aria-label={`${isSaved ? t.inMyCharts : t.addToMyCharts} · ${entryName}`}
                       disabled={isSaved}
                       onClick={(e) => {
                         e.stopPropagation();

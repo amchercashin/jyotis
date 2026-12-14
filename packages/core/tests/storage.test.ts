@@ -70,7 +70,7 @@ describe('Reproducible chart inputs', () => {
     const raw = decodeChartFromHash(encodeChartToHash(example));
     const alter = (fields: Partial<SharedChartPayload>) => {
       const encoded = Buffer.from(JSON.stringify({ ...raw, ...fields })).toString('base64url');
-      return decodeChartFromHash('#chart=' + encoded);
+      return decodeChartFromHash(`#chart=${encoded}`);
     };
     expect(alter({ c: 'gregorian' })).toBeNull();
     expect(alter({ dt: '1900-02-29T24:01:01' })).toBeNull();
