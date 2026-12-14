@@ -54,6 +54,8 @@ import {
 } from './data/roddenMeta.ts';
 import { STARTER_CHARTS_BY_ID } from './data/starterCharts.ts';
 import { useChartCalculation } from './hooks/useChartCalculation.ts';
+import { useEventTime, NOW_AT_BIRTHPLACE } from './hooks/useEventTime.ts';
+import { periodDisplay } from './utils/periodDates.ts';
 import { useChartEditor } from './hooks/useChartEditor.ts';
 import { useFocusTrap } from './hooks/useFocusTrap.ts';
 import { usePwaInstall } from './hooks/usePwaInstall.ts';
@@ -212,9 +214,9 @@ export function App() {
   const [dateValid, setDateValid] = useState(true);
   const [timeValid, setTimeValid] = useState(true);
   const [inspectedHouse, setInspectedHouse] = useState<number | null>(null);
-  const [periodTime, setPeriodTime] = useState<string | null>(null);
+  const [event, setEvent] = useState(NOW_AT_BIRTHPLACE);
   const clearSelection = useCallback(() => {
-    setPeriodTime(null);
+    setEvent(NOW_AT_BIRTHPLACE);
     setInspectedHouse(null);
     setSelectedGraha(null);
     setPinnedYoga(null);
@@ -512,6 +514,11 @@ export function App() {
       document.removeEventListener('visibilitychange', onVis);
     };
   }, []);
+
+  const eventClock = useEventTime(event, editor, nowJd);
+  const formatPeriod = useMemo(() => periodDisplay(
+    locale, prefs.effectiveDateFormatId, prefs.effectiveClockFormat, eventClock.offset ?? editor.utcOffsetMinutes,
+  ), [locale, prefs.effectiveDateFormatId, prefs.effectiveClockFormat, eventClock.offset, editor.utcOffsetMinutes]);
 
   const switchMobileSection = useCallback(
     (sec: MobileSection, tab?: CenterTab) => {
@@ -1657,8 +1664,11 @@ export function App() {
               mobileSheetOpen={mobileSheetOpen}
               bookmarks={bookmarks}
               periodLookup={{
-                value: periodTime,
-                onChange: setPeriodTime,
+                selection: event,
+                clock: eventClock,
+                anonymize,
+                format: formatPeriod,
+                onChange: setEvent,
                 hint: !prefs.dismissedHints.periodLookup,
                 dismiss: prefs.dismissPeriodLookup,
                 inspect: (body) => { setInspectorFirst(true); setSelectedGraha(body); },
@@ -1719,7 +1729,6 @@ export function App() {
               terminology={terminology}
               retroStyle={prefs.retroStyle}
               anonymize={anonymize}
-              nowJd={nowJd}
               sunriseStr={sunriseStr}
               sunsetStr={sunsetStr}
               mobileSection={mobileSection}
@@ -1814,7 +1823,8 @@ export function App() {
                   name: editor.chartName,
                   calendar: editor.calendar,
                   corridorMinutes: timeCorridorMin,
-                  ...(periodTime !== null ? { eventLocalTime: periodTime } : {}),
+                  ...(event.time !== null ? { eventLocalTime: eventClock.targetJd === null ? '' : event.time } : {}),
+                  ...(eventClock.offset !== null ? { eventOffsetMinutes: eventClock.offset } : {}),
                   localDateTime: editor.localDateTimeIso,
                   locationName: editor.locationName,
                   utcOffsetMinutes: editor.utcOffsetMinutes,

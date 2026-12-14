@@ -1,8 +1,6 @@
 import { memo, useMemo, useState } from 'react';
 import {
   expandVimshottariSubPeriods,
-  jdUtToLocalDateTime,
-  periodLocalTimeToJd,
   type CelestialBody,
   findActiveVimshottariChainFromSummary,
   type DashaPeriod,
@@ -10,8 +8,7 @@ import {
 } from '@jyotish/core';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { formatGrahaName, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
-import { InfoPopover } from './InfoPopover.tsx';
-import { formatOffsetStr } from '../utils/chartHelpers.ts';
+import { EventControls, type EventControlsProps } from './EventControls.tsx';
 import './dasha.css';
 import { Term } from './Term.tsx';
 
@@ -24,19 +21,15 @@ const LEVEL_TERM_IDS = [
   'dasha.pranadasha',
 ] as const;
 
-export interface PeriodLookup {
-  value: string | null;
-  onChange: (value: string | null) => void;
+export interface PeriodLookup extends EventControlsProps {
   inspect: (body: CelestialBody) => void;
-  hint: boolean;
-  dismiss: () => void;
+  format: (jd: number, full?: boolean) => string;
 }
 
 interface DashaTreeProps {
   lookup: PeriodLookup;
   vimshottari: VimshottariSummary;
   birthJdUt: number;
-  nowJdUt: number;
   locale: Locale;
   terminology: TerminologyStyle;
 }
@@ -54,6 +47,7 @@ const DashaNode = memo(function DashaNode({
   locale,
   terminology,
   defaultExpanded,
+  format,
 }: {
   period: DashaPeriod;
   birthJdUt: number;
@@ -62,6 +56,7 @@ const DashaNode = memo(function DashaNode({
   locale: Locale;
   terminology: TerminologyStyle;
   defaultExpanded: boolean;
+  format: PeriodLookup['format'];
 }) {
   const isNow = nowJdUt !== null && nowJdUt >= period.startJd && nowJdUt < period.endJd;
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -72,59 +67,47 @@ const DashaNode = memo(function DashaNode({
     [expanded, canExpand, period, birthJdUt, utcOffsetMinutes],
   );
 
-  const rowContent = (
-    <>
-      <div className="dasha-title">
-        {canExpand ? (
-          expanded ? (
-            <ChevronDown size={14} style={{ flexShrink: 0 }} />
-          ) : (
-            <ChevronRight size={14} style={{ flexShrink: 0 }} />
-          )
-        ) : (
-          <span style={{ width: 14, display: 'inline-block', flexShrink: 0 }} />
-        )}
-        <span>{formatGrahaName(period.lord, locale, terminology)}</span>
-        <span className="dasha-level">
-          <Term id={LEVEL_TERM_IDS[period.level] ?? 'dasha.mahadasha'}>
-            {LEVEL_NAMES[locale][period.level]}
-          </Term>
-        </span>
-      </div>
-      <span className="dasha-dates" title={`${period.startDateTime} — ${period.endDateTime}`}>
-        {period.startDate} — {period.endDate}
-      </span>
-    </>
-  );
-
+  const name = formatGrahaName(period.lord, locale, terminology);
+  const times = `${format(period.startJd)} — ${format(period.endJd)}`;
+  const label = LEVEL_NAMES[locale][period.level];
   return (
     <div>
-      {canExpand ? (
-        <div
-          role="button"
-          tabIndex={0}
-          aria-expanded={expanded}
-          className={`dasha-row tabular ${isNow ? 'active-now' : ''}`}
-          onClick={() => setExpanded((e) => !e)}
-          onKeyDown={(e) => {
-            if (e.target !== e.currentTarget) return;
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              setExpanded((prev) => !prev);
-            }
-          }}
-        >
-          {rowContent}
+      <div
+        className={`dasha-row tabular ${isNow ? 'active-now' : ''}`}
+        aria-current={isNow ? 'time' : undefined}
+      >
+        <div className="dasha-title">
+          {canExpand ? (
+            <button
+              type="button"
+              className="dasha-open"
+              aria-expanded={expanded}
+              aria-label={`${label} · ${name} · ${times}`}
+              onClick={() => setExpanded((prev) => !prev)}
+            >
+              {expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+              {name}
+            </button>
+          ) : (
+            <span className="dasha-leaf">{name}</span>
+          )}
+          <span className="dasha-level">
+            <Term id={LEVEL_TERM_IDS[period.level] ?? 'dasha.mahadasha'}>{label}</Term>
+          </span>
         </div>
-      ) : (
-        <div className={`dasha-row tabular ${isNow ? 'active-now' : ''}`}>{rowContent}</div>
-      )}
+        <span className="dasha-dates" title={times}>
+          {period.level >= 4
+            ? times
+            : `${format(period.startJd, false)} — ${format(period.endJd, false)}`}
+        </span>
+      </div>
       {expanded && children.length > 0 && (
         <div className="dasha-children">
           {children.map((ch) => (
             <DashaNode
               key={`${ch.level}-${ch.lord}-${ch.rawStartJd}`}
               period={ch}
+              format={format}
               birthJdUt={birthJdUt}
               utcOffsetMinutes={utcOffsetMinutes}
               nowJdUt={nowJdUt}
@@ -144,15 +127,12 @@ const DashaNode = memo(function DashaNode({
 export const DashaTree = memo(function DashaTree({
   vimshottari,
   birthJdUt,
-  nowJdUt,
   locale,
   terminology,
   lookup,
 }: DashaTreeProps) {
   const ru = locale === 'ru';
-  const offset = vimshottari.utcOffsetMinutes;
-  const date = lookup.value ?? jdUtToLocalDateTime(nowJdUt, offset).dateTime.replace(' ', 'T');
-  const target = lookup.value === null ? nowJdUt : periodLocalTimeToJd(date, offset);
+  const { offset, targetJd: target } = lookup.clock;
   const balYears = Math.floor(vimshottari.balanceYears);
   const balMonths = Math.floor((vimshottari.balanceYears - balYears) * 12);
   const activeChain = useMemo(
@@ -160,56 +140,9 @@ export const DashaTree = memo(function DashaTree({
       target === null ? [] : findActiveVimshottariChainFromSummary(vimshottari, birthJdUt, target),
     [vimshottari, birthJdUt, target],
   );
-  const label = ru ? 'Дата события' : 'Event date';
-  const help = ru ? 'Как проверить период' : 'How to check a period';
   return (
     <div className="dasha-lookup">
-      <div className="period-time">
-        <label>
-          <span>
-            {label} · {formatOffsetStr(offset)}
-          </span>
-          <input
-            className="input tabular"
-            type="datetime-local"
-            aria-label={label}
-            value={date}
-            onChange={(e) => lookup.onChange(e.currentTarget.value)}
-          />
-        </label>
-        <button
-          className="btn"
-          type="button"
-          aria-pressed={lookup.value === null}
-          onClick={() => lookup.onChange(null)}
-        >
-          {ru ? 'Сейчас' : 'Now'}
-        </button>
-        <InfoPopover ariaLabel={help} title={help}>
-          <p>
-            {ru
-              ? 'Все пять периодов рассчитаны на выбранный момент. Их даты показаны с постоянным смещением времени рождения. Для события в другом часовом поясе или при смене летнего времени пересчитайте часы в указанное UTC-смещение.'
-              : 'All five periods use the selected instant. Dates keep the fixed UTC offset at birth. For events in another time zone or with daylight saving changes, convert the time to the offset shown.'}
-          </p>
-          <p>
-            {ru
-              ? 'Имя управителя открывает его в карте. Стрелка в дереве раскрывает подпериоды. Начало входит в период, конец относится к следующему. Время округлено до минуты.'
-              : 'Choose a lord to inspect it on the chart. Expand the tree with the arrows. Each period includes its start and excludes its end. Times are rounded to the minute.'}
-          </p>
-        </InfoPopover>
-      </div>
-      {lookup.hint && (
-        <div className="pos-hint">
-          <span>
-            {ru
-              ? 'Дата меняет только периоды. Нажмите имя управителя для разбора в карте. О времени и границах — в ⓘ.'
-              : 'This date only changes periods. Select a lord to inspect it on the chart. See ⓘ for timing and boundaries.'}
-          </span>
-          <button type="button" onClick={lookup.dismiss}>
-            {ru ? 'Понятно' : 'Got it'}
-          </button>
-        </div>
-      )}
+      <EventControls {...lookup} locale={locale} />
       {activeChain.length ? (
         <div className="period-chain tabular" aria-live="polite">
           {activeChain.map((period) => (
@@ -225,25 +158,24 @@ export const DashaTree = memo(function DashaTree({
                 {formatGrahaName(period.lord, locale, terminology)}
               </button>
               <span className="period-boundaries">
-                {period.startDateTime} — {period.endDateTime}
+                <span>{lookup.format(period.startJd)}</span> —{' '}
+                <span>{lookup.format(period.endJd)}</span>
               </span>
             </div>
           ))}
         </div>
       ) : (
-        <p className="notice-warn" role="status">
-          {target === null
-            ? ru
-              ? 'Укажите дату и время события.'
-              : 'Enter the event date and time.'
-            : target < birthJdUt
+        target !== null && (
+          <p className="notice-warn" role="status">
+            {target < birthJdUt
               ? ru
                 ? 'Событие раньше рождения.'
                 : 'The event precedes birth.'
               : ru
                 ? 'Дата за пределами рассчитанных периодов.'
                 : 'The date falls outside the computed periods.'}
-        </p>
+          </p>
+        )
       )}
       <div className="period-meta tabular">
         <span>
@@ -266,20 +198,23 @@ export const DashaTree = memo(function DashaTree({
               : `Year · ${vimshottari.daysPerYear}d`}
         </Term>
       </div>
-      <div key={`${activeChain[0]?.startJd}-${activeChain[1]?.startJd}`}>
-        {vimshottari.mahadashas.map((md) => (
-          <DashaNode
-            key={`${md.lord}-${md.rawStartJd}`}
-            period={md}
-            birthJdUt={birthJdUt}
-            utcOffsetMinutes={offset}
-            nowJdUt={target}
-            locale={locale}
-            terminology={terminology}
-            defaultExpanded={target !== null && target >= md.startJd && target < md.endJd}
-          />
-        ))}
-      </div>
+      {target !== null && offset !== null && (
+        <div key={`${activeChain[0]?.startJd}-${activeChain[1]?.startJd}`}>
+          {vimshottari.mahadashas.map((md) => (
+            <DashaNode
+              key={`${md.lord}-${md.rawStartJd}`}
+              period={md}
+              format={lookup.format}
+              birthJdUt={birthJdUt}
+              utcOffsetMinutes={offset}
+              nowJdUt={target}
+              locale={locale}
+              terminology={terminology}
+              defaultExpanded={target >= md.startJd && target < md.endJd}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 });

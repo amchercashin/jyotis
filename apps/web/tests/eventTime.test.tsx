@@ -9,7 +9,7 @@ import { periodLocalTimeToJd } from '@jyotish/core';
 import { resolveTimezone, type TzDatabase } from '@jyotish/geo';
 import { NOW_AT_BIRTHPLACE, useEventTime, type EventSelection } from '../src/hooks/useEventTime.ts';
 import * as geo from '../src/services/geoService.ts';
-import { periodDisplay } from '../src/utils/periodDates.ts';
+import { adjacentEventTime, periodDisplay } from '../src/utils/periodDates.ts';
 
 const db = JSON.parse(
   gunzipSync(
@@ -49,6 +49,14 @@ afterEach(() => {
 });
 
 describe('time of an event stays independent of the birth editor', () => {
+  it('steps by a local day, including leap days, the calendar change and range limits', () => {
+    expect(adjacentEventTime('2024-03-01T02:30', -1)).toBe('2024-02-29T02:30');
+    expect(adjacentEventTime('2024-03-09T02:30', 1)).toBe('2024-03-10T02:30');
+    expect(adjacentEventTime('1582-10-04T23:45', 1)).toBe('1582-10-15T23:45');
+    expect(adjacentEventTime('9999-12-31T00:01', 1)).toBeNull();
+    expect(adjacentEventTime('0001-01-01T00:01', -1)).toBeNull();
+    expect(adjacentEventTime('', 1)).toBeNull();
+  });
   it('tracks one current instant across cities and shows full local minutes', () => {
     const { result, rerender } = renderHook((s: EventSelection) => useEventTime(s, birth, jd), {
       initialProps: NOW_AT_BIRTHPLACE,

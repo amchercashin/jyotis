@@ -7,6 +7,7 @@ import {
   SEVEN_GRAHAS,
   SHODASHAVARGAS,
   buildAllShodashavargas,
+  calculateVimshottariMahadashas,
   computeFunctionalNature,
   computePanchadhaMaitri,
   getBaseDignity,
@@ -27,6 +28,9 @@ import AshtakavargaPanel from '../src/components/AshtakavargaPanel.tsx';
 import { ChapterReader } from '../src/components/ChapterReader.tsx';
 import { ChartLegendPopover } from '../src/components/ChartLegendPopover.tsx';
 import { DateInput, TimeInput } from '../src/components/DateTimeInputs.tsx';
+import { DashaTree } from '../src/components/DashaTree.tsx';
+import { NOW_AT_BIRTHPLACE } from '../src/hooks/useEventTime.ts';
+import { periodDisplay } from '../src/utils/periodDates.ts';
 import { GrahaInspector } from '../src/components/GrahaInspector.tsx';
 import { InfoPopover } from '../src/components/InfoPopover.tsx';
 import { HousePanel } from '../src/components/HousePanel.tsx';
@@ -143,7 +147,7 @@ function makeTestChart(): FullChartResult {
       shiftedGrahas: [],
       hasDegenerateHouses: false,
     },
-    vimshottari: {} as FullChartResult['vimshottari'],
+    vimshottari: calculateVimshottariMahadashas(2451545, lons.Moon),
     sensitivity: {} as FullChartResult['sensitivity'],
   };
 }
@@ -156,6 +160,40 @@ const DEFAULT_TERM_CTX = {
 };
 
 describe('React UI component interactions (happy-dom)', () => {
+  it('separates glossary, periods, local event day and chart actions', () => {
+    const chart = makeTestChart();
+    const inspect = vi.fn();
+    const onChange = vi.fn();
+    const lookup = {
+      selection: { ...NOW_AT_BIRTHPLACE, time: '2000-01-01T12:00', fixed: 0 },
+      clock: {
+        date: '2000-01-01T12:00', targetJd: chart.jdUt, offset: 0, observer: { latitude: 0, longitude: 0 },
+        choices: [], problem: null, resolution: null, fixed: true, retry: vi.fn(),
+      },
+      anonymize: false, inspect, onChange, hint: false, dismiss: vi.fn(),
+      format: periodDisplay('ru', 'dmy-dot', '24h', 0),
+    };
+    const { container } = render(
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <DashaTree vimshottari={chart.vimshottari} birthJdUt={chart.jdUt}
+          lookup={lookup} locale="ru" terminology="localized" />
+      </TermContextProvider>
+    );
+    const chain = screen.getAllByTitle('Разобрать в карте');
+    expect(chain).toHaveLength(5);
+    fireEvent.click(chain[0]!);
+    expect(inspect).toHaveBeenCalledWith(chart.vimshottari.birthLord);
+    fireEvent.click(screen.getByRole('button', { name: 'На день позже' }));
+    expect(onChange).toHaveBeenCalledWith({ ...lookup.selection, time: '2000-01-02T12:00' });
+    const row = container.querySelector('.dasha-row')!;
+    const expand = row.querySelector('.dasha-open')!;
+    expect(expand.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(row.querySelector('.dasha-level button')!);
+    expect(expand.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.keyDown(window, {key:'Escape'});
+    fireEvent.click(expand);
+    expect(expand.getAttribute('aria-expanded')).toBe('false');
+  });
   it('InfoPopover capture-phase Escape closes ONLY the popover and never bubbles to parent modal', () => {
     const parentEscape = vi.fn();
     window.addEventListener('keydown', parentEscape);

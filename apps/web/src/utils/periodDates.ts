@@ -1,4 +1,4 @@
-import { jdUtToLocalDateTime } from '@jyotish/core';
+import { jdUtToLocalDateTime, periodLocalTimeToJd } from '@jyotish/core';
 import type { Locale } from '../i18n/terms.ts';
 import {
   formatIsoDateForDisplay,
@@ -7,6 +7,14 @@ import {
   type ClockFormat,
   type DateFormatId,
 } from './dateTimeInput.ts';
+
+/** Shift the date on the wall clock. A civil day can be shorter or longer than 24h. */
+export function adjacentEventTime(value: string, step: -1 | 1) {
+  const wall = periodLocalTimeToJd(value, 0);
+  if (wall === null) return null;
+  const next = jdUtToLocalDateTime(wall + step).dateTime.replace(' ', 'T');
+  return next.length === 16 && next >= '0001-01-01T00:00' ? next : null;
+}
 
 export function periodDisplay(
   locale: Locale,

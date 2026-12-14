@@ -2,7 +2,6 @@
   container: dasha / inline-size;
   font-size: 12px;
 }
-.period-time,
 .period-meta {
   display: flex;
   align-items: center;
@@ -11,18 +10,130 @@
   color: var(--ink-secondary);
   margin-bottom: 8px;
 }
-.period-time label {
-  display: flex;
+.period-time {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
-  flex-wrap: wrap;
   gap: 4px 8px;
+  margin-bottom: 8px;
+}
+.period-time label {
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.event-date-picker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 3px;
+}
+.period-time .event-date-picker .btn {
+  padding-inline: 5px;
 }
 .period-time input {
-  width: max-content;
-  max-width: 100%;
-  padding: 4px 6px;
-  font-size: 12px;
+  min-width: 0;
+  width: 100%;
+  padding: 4px;
+  font-size: 13px;
 }
+.period-time .btn {
+  padding: 5px 8px;
+}
+.event-zone-button {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  padding: 4px 0;
+  font: inherit;
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  cursor: pointer;
+}
+.event-zone-button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.event-zone-button :is(strong, svg) {
+  flex: none;
+}
+.event-zone-button:is(:hover, [aria-expanded="true"]) {
+  text-decoration: underline;
+}
+.event-zone,
+.event-fold {
+  margin-bottom: 8px;
+  background: var(--surface-2);
+  padding: 8px;
+  border-radius: 8px;
+}
+.event-zone-actions,
+.event-offset,
+.event-fold {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.event-zone-actions,
+.event-offset {
+  margin-top: 7px;
+}
+.event-zone input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  min-width: 0;
+  padding: 6px;
+}
+.event-offset input {
+  width: 6.4em;
+}
+.event-offset-help {
+  color: var(--malefic);
+}
+.event-fold span {
+  flex-basis: 100%;
+}
+.period-boundaries span {
+  white-space: nowrap;
+}
+.dasha-lookup .dasha-row {
+  position: relative;
+  cursor: default;
+}
+.dasha-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.dasha-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.dasha-title .dasha-level {
+  position: relative;
+}
+.dasha-leaf {
+  padding-left: 19px;
+}
+.dasha-row:has(.dasha-open:focus-visible) {
+  outline: 2px solid var(--accent);
+}
+.event-fold .btn[aria-pressed="true"],
 .period-time .btn[aria-pressed="true"] {
   color: var(--accent);
   background: var(--accent-soft);
@@ -80,11 +191,12 @@
     grid-column: 1 / -1;
   }
   .period-time {
-    align-items: end;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px 6px;
   }
-  .period-time label {
-    flex-direction: column;
-    align-items: start;
+  .event-date-picker {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .dasha-lookup .dasha-row {
     flex-wrap: wrap;
@@ -94,8 +206,13 @@
     margin-left: 4px;
   }
 }
-@media (max-width: 820px) {
-  .period-time input {
+@media (max-width: 960px) {
+  .period-time .event-date-picker .btn {
+    min-width: 32px;
+    min-height: 36px;
+  }
+  .period-time input,
+  .event-zone input {
     font-size: 16px;
   }
 }

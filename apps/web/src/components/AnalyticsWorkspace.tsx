@@ -2,7 +2,6 @@ import { Suspense, lazy, useRef, useLayoutEffect, type ReactNode } from 'react';
 import {
   formatDms,
   findActiveVimshottariChainFromSummary,
-  periodLocalTimeToJd,
   type CelestialBody,
   type FullChartResult,
   type RashiIndex,
@@ -73,7 +72,6 @@ interface AnalyticsWorkspaceProps {
   terminology: TerminologyStyle;
   retroStyle: RetrogradeStyle;
   anonymize: boolean;
-  nowJd: number;
   sunriseStr: string;
   sunsetStr: string;
   mobileSheetOpen: boolean;
@@ -138,7 +136,6 @@ export function AnalyticsWorkspace({
   terminology,
   retroStyle,
   anonymize,
-  nowJd,
   sunriseStr,
   sunsetStr,
   mobileSection,
@@ -282,7 +279,6 @@ export function AnalyticsWorkspace({
               lookup={periodLookup}
               vimshottari={chart.vimshottari}
               birthJdUt={chart.jdUt}
-              nowJdUt={nowJd}
               locale={locale}
               terminology={terminology}
             />
@@ -480,9 +476,7 @@ export function AnalyticsWorkspace({
     </div>
   );
 
-  const targetJd = periodLookup.value !== null && chart
-    ? periodLocalTimeToJd(periodLookup.value, chart.vimshottari.utcOffsetMinutes)
-    : nowJd;
+  const { targetJd, offset } = periodLookup.clock;
   const period = chart && targetJd !== null ? findActiveVimshottariChainFromSummary(chart.vimshottari, chart.jdUt, targetJd, 2) : [];
   const renderInspectorPanel = () => (
     <div className="panel inspector-panel">
@@ -491,8 +485,8 @@ export function AnalyticsWorkspace({
           onChangeCenterTab('dasha');
           if (isMobileViewport) {onChangeMobileSection('dasha'); window.scrollTo(0,0);}
         }}>
-          <span>{periodLookup.value
-            ? `${t.dashaTab} · ${periodLookup.value.replace('T',' ')}`
+          <span>{periodLookup.selection.time && targetJd !== null && offset !== null
+            ? `${t.dashaTab} · ${periodLookup.format(targetJd)} · ${formatOffsetStr(offset)}`
             : (locale==='ru'?'Вимшоттари сейчас':'Vimshottari now')}</span>
           <strong>{period.map(p=>formatGrahaName(p.lord,locale,terminology)).join(' / ')} →</strong>
         </button>
