@@ -95,17 +95,19 @@ describe('W3: Simple "today" is never the event-date sky (U3)', () => {
 
   it('App wires Simple to the now-based query and passes explicit date/place labels', () => {
     const app = read('src/App.tsx');
-    expect(app).toContain('buildSimpleTodayQuery');
+    const transitHook = read('src/hooks/useTransitState.ts');
+    expect(app).toContain('useTransitState');
     expect(app).toContain('todayDateLabel={simpleTodayDate}');
     expect(app).toContain('todayPlaceLabel={simpleTodayPlace}');
     expect(app).toContain('transitSky={simpleTodaySky}');
+    expect(transitHook).toContain('buildSimpleTodayQuery');
     // The transit overlay (event-date) query no longer includes Simple mode.
-    const overlayBlock = app.slice(
-      app.indexOf('const transitOverlayQuery = useMemo'),
-      app.indexOf('const chartTransitSky'),
+    const overlayBlock = transitHook.slice(
+      transitHook.indexOf('const transitOverlayQuery = useMemo'),
+      transitHook.indexOf('const chartTransitSky'),
     );
-    expect(overlayBlock).not.toContain("prefs.experienceMode === 'simple'");
-    expect(overlayBlock).toContain('prefs.layers.transits');
+    expect(overlayBlock).not.toContain("experienceMode === 'simple'");
+    expect(overlayBlock).toContain('transitsLayerEnabled');
   });
 });
 
@@ -152,12 +154,13 @@ describe('W3: print, reduced-motion, focus and contrast hardening (U7/U8/U9)', (
   it('renames the mobile Dasha tab and splits mobile input/DB into segments', () => {
     const terms = read('src/i18n/terms.ts');
     const app = read('src/App.tsx');
+    const sidebar = read('src/components/AppSidebar.tsx');
     expect(terms).toMatch(/dashaTab: 'Даши'/);
     expect(terms).toMatch(/dashaTab: 'Dashas'/);
-    expect(app).toContain('mobile-db-tabs');
+    expect(sidebar).toContain('mobile-db-tabs');
     expect(app).toContain("setMobileDbTab('data')");
     expect(app).toContain("setMobileDbTab('saved')");
-    expect(app).toContain('hideViewTabs={isMobileViewport}');
+    expect(sidebar).toContain('hideViewTabs={isMobileViewport}');
   });
 });
 
