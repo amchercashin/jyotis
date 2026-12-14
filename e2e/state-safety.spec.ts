@@ -8,11 +8,14 @@ async function waitForApp(page: Page) {
   await expect(
     page.getByRole('button', { name: mobile ? 'Ввод / База' : 'Новая карта' }),
   ).toBeVisible();
+  // Wait for the first real calculation (not a fixed delay) so Save/AI/share
+  // are enabled and the chart is rendered before interacting with it.
+  await expect(page.locator('.charts-panel svg').first()).toBeVisible({ timeout: 25_000 });
   if (!mobile) {
     await expect(page.locator('.right-meta-who strong')).not.toBeEmpty();
+    await expect(page.getByRole('button', { name: 'Ссылка' })).toBeEnabled();
   }
-  // Let the first ephemeris calculation settle so Save/AI/share are enabled.
-  await page.waitForTimeout(2200);
+  await page.waitForTimeout(250);
 }
 
 async function savedCharts(page: Page) {
@@ -159,6 +162,46 @@ test('S3: #chart is consumed, loads the snapshot, and Save+reload does not fork 
   } finally {
     await recipient.close();
   }
+});
+
+test('S3b: a chart hash pasted into an open dirty tab asks first and consumes the hash', async ({
+  page,
+  context,
+}) => {
+  await waitForApp(page);
+  const target = await context.newPage();
+  await waitForApp(target);
+  await target.getByRole('button', { name: 'Новая карта' }).click();
+  await target.getByLabel('Имя / название').fill('E2E Hash Target');
+  await target.getByRole('button', { name: 'Сохранить карту' }).first().click();
+  await expect(target.locator('.toast')).toContainText('сохранена локально');
+  await target.keyboard.press('Escape');
+  await target.getByRole('button', { name: 'Ссылка' }).click();
+  await expect(target.locator('.toast')).toContainText('скопирована');
+  const link = await target.evaluate(() => navigator.clipboard.readText());
+  const hash = link.split('#')[1]!;
+  await target.close();
+
+  await page.getByRole('button', { name: /^Заметки/ }).click();
+  await page.locator('textarea[aria-label="Заметки"]').fill('Черновик перед переходом');
+  await page.waitForTimeout(500);
+
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await page.evaluate((h) => {
+    location.hash = h;
+  }, hash);
+  await expect(page.locator('.right-meta-who strong')).toContainText('Владимир Путин');
+  expect(await page.evaluate(() => location.hash)).toBe('');
+  await expect(page.locator('textarea[aria-label="Заметки"]')).toHaveValue(
+    'Черновик перед переходом',
+  );
+
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.evaluate((h) => {
+    location.hash = h;
+  }, hash);
+  await expect(page.locator('.right-meta-who strong')).toContainText('E2E Hash Target');
+  expect(await page.evaluate(() => location.hash)).toBe('');
 });
 
 test('S4: a second tab receives updates and resolves a concurrent save with a separate copy', async ({

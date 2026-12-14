@@ -505,6 +505,9 @@ export function App() {
   // data, but the native prompt prevents an accidental silent reload/close.
   useEffect(() => {
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      // App-triggered updates/reloads already asked the user (or saved the
+      // chart); do not show a second browser prompt on top of that flow.
+      if (sharedAppUpdater.getSnapshot().status === 'applying') return;
       if (!dirtyRef.current) return;
       e.preventDefault();
       e.returnValue = '';

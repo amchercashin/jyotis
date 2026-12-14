@@ -11,7 +11,10 @@ export interface ChartDraft {
   readonly v: 1;
   readonly savedAt: string;
   readonly record: SavedChartRecord;
-  /** The saved signature the draft was based on; `null` for a never-saved chart. */
+  /**
+   * The signature the draft was based on (for a never-saved chart — its
+   * starting signature). `null` is tolerated for forward-compatible drafts.
+   */
   readonly baseSignature: string | null;
   /** The saved record `updatedAt` used for optimistic concurrency; `null` for a new/shared chart. */
   readonly baseUpdatedAt: string | null;
