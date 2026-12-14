@@ -25,7 +25,7 @@ import {
   type PediaRoute,
 } from '@jyotish/knowledge/routing';
 import type { DetectedYoga, YogaLens } from '@jyotish/rules';
-import { Database, Layers, Table2, Timer } from 'lucide-react';
+import { Database, Layers, Plus, Table2, Timer, X } from 'lucide-react';
 import { ActivityRail } from './components/ActivityRail.tsx';
 import { AnalyticsWorkspace } from './components/AnalyticsWorkspace.tsx';
 import { AppVersionCard } from './components/AppVersionCard.tsx';
@@ -65,7 +65,7 @@ import { UI_TEXT } from './i18n/terms.ts';
 import { channelTitle } from './services/channel.ts';
 import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.ts';
 import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
-import { chartRepository } from './services/chartDb.ts';
+import { DEMO_CHARTS, chartRepository } from './services/chartDb.ts';
 import { safeCopyText } from './services/clipboard.ts';
 import { sharedComputeService } from './services/computeService.ts';
 import { ensureOfflineCitiesIndexed } from './services/geoService.ts';
@@ -74,6 +74,8 @@ import {
   formatOffsetStr,
   jdToLocalTimeStr,
   nowAsJdUt,
+  shiftIsoLocalDateTimeSeconds,
+  splitIsoLocal,
   type CenterTab,
   type DbPanelTab,
   type DrawerTab,
@@ -202,8 +204,10 @@ export function App() {
   const [timeValid, setTimeValid] = useState(true);
   const [inspectedHouse, setInspectedHouse] = useState<number | null>(null);
   const [event, setEvent] = useState(NOW_AT_BIRTHPLACE);
+  const [birthTimeShiftSec, setBirthTimeShiftSec] = useState(0);
   const clearSelection = useCallback(() => {
     setEvent(NOW_AT_BIRTHPLACE);
+    setBirthTimeShiftSec(0);
     setInspectedHouse(null);
     setSelectedGraha(null);
     setPinnedYoga(null);
@@ -215,6 +219,19 @@ export function App() {
     showToast,
     onChartSwitched: clearSelection,
   });
+
+  // Reset preview time shift whenever the user directly edits birth date/time
+  const rawBirthIsoRef = useRef(editor.localDateTimeIso);
+  if (rawBirthIsoRef.current !== editor.localDateTimeIso) {
+    rawBirthIsoRef.current = editor.localDateTimeIso;
+    if (birthTimeShiftSec !== 0) {
+      setBirthTimeShiftSec(0);
+    }
+  }
+  const effectiveLocalDateTimeIso =
+    birthTimeShiftSec !== 0
+      ? shiftIsoLocalDateTimeSeconds(editor.localDateTimeIso, birthTimeShiftSec)
+      : editor.localDateTimeIso;
 
   const toggleIdentity = () => {
     prefs.setHideIdentity(!anonymize);
@@ -238,8 +255,8 @@ export function App() {
   // WASM Swiss Ephemeris calculation + historical TZ + lazy yogas
   const { calcState, tzResolution, zoneFailed, validDate, epheStatus, epheSyncBanner, yogaReport } =
     useChartCalculation({
-      subjectKey: editor.activeId + '/' + editor.formResetSeq,
-      localDateTimeIso: editor.localDateTimeIso,
+      subjectKey: `${editor.activeId}/${editor.formResetSeq}`,
+      localDateTimeIso: effectiveLocalDateTimeIso,
       calendar: editor.calendar,
       ianaTimezone: editor.ianaTimezone,
       regionCode: editor.regionCode,
@@ -946,6 +963,26 @@ export function App() {
           : prefs.tableView === 'ashtakavarga'
             ? 'ashtakavarga'
             : 'positions';
+  const shiftedDisplayTime = useMemo(() => {
+    if (birthTimeShiftSec === 0) return undefined;
+    const { time } = splitIsoLocal(effectiveLocalDateTimeIso);
+    const fmt = formatIsoTimeForDisplay(time, prefs.effectiveClockFormat);
+    return prefs.effectiveClockFormat === '12h' ? `${fmt.text} ${fmt.meridiem}` : fmt.text;
+  }, [birthTimeShiftSec, effectiveLocalDateTimeIso, prefs.effectiveClockFormat]);
+
+  const handleApplyBirthTimeShift = useCallback(() => {
+    if (birthTimeShiftSec === 0) return;
+    const { date, time } = splitIsoLocal(effectiveLocalDateTimeIso);
+    editor.setBirthDate(date);
+    editor.setBirthTime(time);
+    setBirthTimeShiftSec(0);
+    showToast(
+      locale === 'ru'
+        ? `Сдвиг применён (${time}). Нажмите «Сохранить карту», чтобы зафиксировать.`
+        : `Shift applied (${time}). Click "Save chart" to persist.`,
+    );
+  }, [birthTimeShiftSec, effectiveLocalDateTimeIso, editor, locale, showToast]);
+
   const sensitivityBadge = useMemo(() => {
     if (incomplete || zoneProblem) {
       const label = incomplete
@@ -976,6 +1013,11 @@ export function App() {
         tzUncertainty={tzUncertainty}
         locale={locale}
         terminology={terminology}
+        timeShiftSeconds={birthTimeShiftSec}
+        {...(shiftedDisplayTime ? { shiftedTimeLabel: shiftedDisplayTime } : {})}
+        onShiftTimeSeconds={(delta) => setBirthTimeShiftSec((prev) => prev + delta)}
+        onResetTimeShift={() => setBirthTimeShiftSec(0)}
+        onApplyTimeShift={handleApplyBirthTimeShift}
       />
     );
   }, [
@@ -988,6 +1030,9 @@ export function App() {
     zoneProblem,
     isMobileViewport,
     switchMobileSection,
+    birthTimeShiftSec,
+    shiftedDisplayTime,
+    handleApplyBirthTimeShift,
   ]);
 
   const termContextValue = useMemo(
@@ -1056,6 +1101,87 @@ export function App() {
       </Suspense>
     </ChunkErrorBoundary>
   );
+
+  const isDemoChart = useMemo(
+    () => DEMO_CHARTS.some((d) => d.id === editor.activeId),
+    [editor.activeId],
+  );
+
+  const openNewChartFlow = useCallback(() => {
+    setDayOpen(false);
+    if (pediaOpen && pediaPresentation === 'workspace') closePedia();
+    if (!canLeaveChart()) return;
+    editor.handleNewChart();
+    if (isMobileViewport) {
+      switchMobileSection('db');
+    } else {
+      setActiveDrawer('input');
+    }
+  }, [
+    pediaOpen,
+    pediaPresentation,
+    closePedia,
+    canLeaveChart,
+    editor,
+    isMobileViewport,
+    switchMobileSection,
+  ]);
+
+  const demoWelcomeBanner =
+    isDemoChart &&
+    storageHealth.ownCount === 0 &&
+    !prefs.dismissedHints.demoWelcome &&
+    !anonymize ? (
+      <div
+        className="demo-welcome-banner"
+        role="region"
+        aria-label={locale === 'ru' ? 'Демо-карта' : 'Demo chart'}
+      >
+        <span className="demo-welcome-copy">
+          <strong>{locale === 'ru' ? 'Открыт пример карты.' : 'Demo chart open.'}</strong>{' '}
+          {locale === 'ru'
+            ? 'Постройте свою или попробуйте упрощённый обзор.'
+            : 'Build your own chart or try Simple mode.'}
+        </span>
+        <div className="demo-welcome-actions">
+          <button type="button" className="btn btn-primary" onClick={openNewChartFlow}>
+            <Plus size={12.5} /> {locale === 'ru' ? 'Построить свою карту' : 'Build your chart'}
+          </button>
+          <button type="button" className="btn" onClick={() => prefs.setExperienceMode('simple')}>
+            {locale === 'ru' ? 'Простой режим' : 'Simple mode'}
+          </button>
+          <button
+            type="button"
+            className="btn"
+            aria-label={t.close}
+            title={t.close}
+            onClick={prefs.dismissDemoWelcome}
+          >
+            <X size={12} />
+          </button>
+        </div>
+      </div>
+    ) : null;
+
+  const dayChartCity = useMemo(() => {
+    if (anonymize || !editor.locationName.trim()) return null;
+    const shortName = editor.locationName.split(',')[0]?.trim() || editor.locationName.trim();
+    return {
+      nameRu: shortName,
+      nameEn: shortName,
+      country: editor.countryCode ?? '',
+      latitude: editor.latitude,
+      longitude: editor.longitude,
+      ianaTimezone: editor.ianaTimezone,
+    };
+  }, [
+    anonymize,
+    editor.locationName,
+    editor.countryCode,
+    editor.latitude,
+    editor.longitude,
+    editor.ianaTimezone,
+  ]);
 
   const bookmarks = !anonymize && prefs.pinnedCharts.some((id) => savedChartIds.has(id)) && (
     <nav
@@ -1135,6 +1261,7 @@ export function App() {
                 dateFormatId={prefs.effectiveDateFormatId}
                 suspended={pediaOpen}
                 city={prefs.dayCity}
+                chartCity={dayChartCity}
                 onCity={prefs.setDayCity}
                 auto={prefs.startWithDay}
                 onAuto={prefs.setStartWithDay}
@@ -1458,6 +1585,8 @@ export function App() {
                     retroStyle={prefs.retroStyle}
                     selectedGraha={selectedGraha}
                     onSelectGraha={setSelectedGraha}
+                    isDemoChart={isDemoChart}
+                    onCreateNewChart={openNewChartFlow}
                     onOpenInput={() => {
                       if (isMobileViewport) switchMobileSection('db');
                       else setActiveDrawer('input');
@@ -1538,6 +1667,7 @@ export function App() {
                 <AnalyticsWorkspace
                   mobileSheetOpen={mobileSheetOpen}
                   bookmarks={bookmarks}
+                  demoWelcomeBanner={demoWelcomeBanner}
                   showChakrasTable={prefs.showChakrasTable}
                   ashtakavargaHint={!prefs.dismissedHints.ashtakavarga}
                   onDismissAshtakavargaHint={() => prefs.dismissTableHint('ashtakavarga')}

@@ -393,6 +393,8 @@ function layoutItemsForShape(
 ): PositionedItem[] {
   const count = items.length;
   if (count === 0) return [];
+  const hasKaraka = !compact && items.some((it) => Boolean(it.karakaText));
+  const hasDenseStatus = items.some((it) => (it.statusText?.length ?? 0) >= 2);
 
   // 1. Wide triangles (Houses 2, 6, 8, 12): trapezoidal rows from wide base toward narrow apex
   if (shape === 'wide_tri_top' || shape === 'wide_tri_bottom') {
@@ -400,9 +402,24 @@ function layoutItemsForShape(
     const baseY = isTop ? 8 : 392;
     const dir = isTop ? 1 : -1;
 
-    const showDeg = wantDegrees && !compact && count <= 3;
-    const fontSize = count <= 2 ? 11 : count <= 4 ? 9.6 : count <= 6 ? 8.8 : 8.1;
-    const lineHeight = count <= 4 ? 13 : 11.4;
+    const showDeg = wantDegrees && !compact && (hasKaraka ? count <= 1 : count <= 2);
+    const fontSize =
+      count <= 1
+        ? 11
+        : count === 2
+          ? hasKaraka
+            ? 9.4
+            : 10.6
+          : count === 3
+            ? hasKaraka
+              ? 8.9
+              : 9.6
+            : count <= 4
+              ? 9.0
+              : count <= 6
+                ? 8.4
+                : 7.9;
+    const lineHeight = count <= 4 ? 12.6 : 11.2;
 
     // Distribute items across trapezoidal rows: widest row closest to horizontal outer wall
     let rowCapacities: number[];
@@ -451,14 +468,15 @@ function layoutItemsForShape(
   if (shape === 'tall_tri_left' || shape === 'tall_tri_right') {
     const isLeft = shape === 'tall_tri_left';
     const anchor: 'start' | 'end' = isLeft ? 'start' : 'end';
-    const outerX = isLeft ? 14 : 386;
-    const innerX = isLeft ? 44 : 356;
+    const outerX = isLeft ? 16 : 384;
+    const innerX = isLeft ? 45 : 355;
 
-    const showDeg = wantDegrees && !compact && count <= 4;
+    const showDeg = wantDegrees && !compact && (hasKaraka ? count <= 1 : count <= 3);
 
     if (count <= 5) {
-      const fontSize = count <= 2 ? 11 : count <= 4 ? 9.8 : 9.0;
-      const lineHeight = count <= 3 ? 15 : 13;
+      const fontSize =
+        count <= 2 ? (hasKaraka ? 9.8 : 10.8) : count <= 4 ? (hasKaraka ? 8.9 : 9.6) : 8.6;
+      const lineHeight = count <= 3 ? 14.5 : 12.8;
       const startY = cy - ((count - 1) * lineHeight) / 2 + fontSize * 0.35;
       return items.map((item, idx) => ({
         item,
@@ -519,46 +537,61 @@ function layoutItemsForShape(
   if (shape === 'square') {
     if (count <= 2) {
       cols = 1;
-      fontSize = 12;
-      lineHeight = 16.5;
-      showDeg = wantDegrees && !compact;
+      fontSize = hasKaraka ? 10.6 : 11.8;
+      lineHeight = 15.8;
+      showDeg = wantDegrees && !compact && (!hasKaraka || count === 1);
+    } else if (count === 3 && (hasKaraka || hasDenseStatus)) {
+      cols = 1;
+      fontSize = 9.2;
+      lineHeight = 13.4;
+      showDeg = false;
+    } else if (count === 4 && hasKaraka) {
+      cols = 1;
+      fontSize = 8.4;
+      lineHeight = 12;
+      showDeg = false;
     } else if (count <= 4) {
       cols = 2;
-      fontSize = 10.2;
-      lineHeight = 14.5;
+      fontSize = 9.6;
+      lineHeight = 14;
       showDeg = false;
     } else if (count <= 6) {
       cols = 2;
-      fontSize = 9.2;
-      lineHeight = 13.5;
+      fontSize = hasKaraka ? 8.2 : 9.0;
+      lineHeight = 12.6;
       showDeg = false;
     } else {
       cols = 2;
-      fontSize = 8.4;
-      lineHeight = 12.4;
+      fontSize = 7.9;
+      lineHeight = 11.8;
       showDeg = false;
     }
   } else {
     // Diamond
     if (count <= 2) {
       cols = 1;
-      fontSize = 12;
-      lineHeight = 16.5;
-      showDeg = wantDegrees && !compact;
+      fontSize = hasKaraka ? 11 : 12;
+      lineHeight = 16.2;
+      showDeg = wantDegrees && !compact && (!hasKaraka || count === 1);
+    } else if (count === 3 && hasKaraka) {
+      cols = 1;
+      fontSize = 9.8;
+      lineHeight = 14;
+      showDeg = false;
     } else if (count <= 4) {
       cols = 2;
-      fontSize = 10.5;
-      lineHeight = 14.8;
-      showDeg = wantDegrees && !compact && count <= 3;
+      fontSize = hasKaraka ? 9.2 : 10.2;
+      lineHeight = 14.4;
+      showDeg = wantDegrees && !compact && !hasKaraka && count <= 3;
     } else if (count <= 6) {
       cols = 2;
-      fontSize = 9.5;
-      lineHeight = 13.4;
+      fontSize = hasKaraka ? 8.6 : 9.4;
+      lineHeight = 13;
       showDeg = false;
     } else {
       cols = 3;
-      fontSize = 8.4;
-      lineHeight = 12.2;
+      fontSize = 8.2;
+      lineHeight = 12;
       showDeg = false;
     }
   }
@@ -869,18 +902,18 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   };
 
   const getNorthAvPos = (h: NorthHouseGeom) => {
-    if (h.house === 1) return { x: 118, y: 107, anchor: 'start' as const };
-    if (h.house === 2) return { x: 184, y: 19, anchor: 'end' as const };
-    if (h.house === 3) return { x: 12, y: showMoonOverlay ? 160 : 173, anchor: 'start' as const };
-    if (h.house === 4) return { x: 104, y: 282, anchor: 'middle' as const };
-    if (h.house === 5) return { x: 12, y: showMoonOverlay ? 245 : 233, anchor: 'start' as const };
-    if (h.house === 6) return { x: 184, y: 387, anchor: 'end' as const };
-    if (h.house === 7) return { x: 118, y: 299, anchor: 'start' as const };
-    if (h.house === 8) return { x: 216, y: 387, anchor: 'start' as const };
-    if (h.house === 9) return { x: 388, y: showMoonOverlay ? 245 : 233, anchor: 'end' as const };
-    if (h.house === 10) return { x: 296, y: 282, anchor: 'middle' as const };
-    if (h.house === 11) return { x: 388, y: showMoonOverlay ? 160 : 173, anchor: 'end' as const };
-    return { x: 216, y: 19, anchor: 'start' as const };
+    if (h.house === 1) return { x: 126, y: 107, anchor: 'start' as const };
+    if (h.house === 2) return { x: 162, y: 21, anchor: 'end' as const };
+    if (h.house === 3) return { x: 14, y: showMoonOverlay ? 152 : 162, anchor: 'start' as const };
+    if (h.house === 4) return { x: 104, y: 274, anchor: 'middle' as const };
+    if (h.house === 5) return { x: 14, y: showMoonOverlay ? 255 : 245, anchor: 'start' as const };
+    if (h.house === 6) return { x: 162, y: 384, anchor: 'end' as const };
+    if (h.house === 7) return { x: 126, y: 299, anchor: 'start' as const };
+    if (h.house === 8) return { x: 238, y: 384, anchor: 'start' as const };
+    if (h.house === 9) return { x: 386, y: showMoonOverlay ? 255 : 245, anchor: 'end' as const };
+    if (h.house === 10) return { x: 296, y: 274, anchor: 'middle' as const };
+    if (h.house === 11) return { x: 386, y: showMoonOverlay ? 152 : 162, anchor: 'end' as const };
+    return { x: 238, y: 21, anchor: 'start' as const };
   };
 
   // Cycle or select planet when user taps anywhere inside a house/sign polygon
@@ -925,8 +958,11 @@ export const VedicChartSvg = memo(function VedicChartSvg({
       const hitX =
         textAnchor === 'start' ? x - 2 : textAnchor === 'end' ? x - hitW + 2 : x - hitW / 2;
       const pillW = Math.min(hitW + 4, Math.max(22, approxLen * fontSize * 0.62 + 8));
-      const pillX =
+      const rawPillX =
         textAnchor === 'start' ? x - 3 : textAnchor === 'end' ? x - pillW + 3 : x - pillW / 2;
+      const pillX = Math.max(11, Math.min(389 - pillW, rawPillX));
+      const drawX = item.isTransit ? pillX + pillW / 2 : x;
+      const drawAnchor: 'start' | 'middle' | 'end' = item.isTransit ? 'middle' : textAnchor;
 
       const grahaTooltip = item.body
         ? (() => {
@@ -984,9 +1020,9 @@ export const VedicChartSvg = memo(function VedicChartSvg({
             <rect x={hitX} y={y - hitH * 0.72} width={hitW} height={hitH} fill="transparent" />
           )}
           <text
-            x={x}
+            x={drawX}
             y={y}
-            textAnchor={textAnchor}
+            textAnchor={drawAnchor}
             fontSize={fontSize}
             fontWeight={isSelected || isYogaGraha ? 700 : 600}
             fill={isYogaGraha ? yogaToneStroke : getItemColor(item, isSelected)}
@@ -1268,20 +1304,31 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                     (() => {
                       const av = getAvDisplay(signIndex);
                       if (!av) return null;
+                      const avW = av.text.length * 5.2 + 6;
                       return (
-                        <text
-                          x={x + cell / 2}
-                          y={y + 12}
-                          textAnchor="middle"
-                          fontSize={8.2}
-                          fontWeight={700}
-                          fill={av.fill}
-                          opacity={0.92}
-                          style={{ userSelect: 'none' }}
-                        >
+                        <g style={{ userSelect: 'none' }}>
                           <title>{av.tip}</title>
-                          {av.text}
-                        </text>
+                          <rect
+                            x={x + cell / 2 - avW / 2}
+                            y={y + cell - 14.5}
+                            width={avW}
+                            height={11}
+                            rx={3}
+                            fill="var(--surface)"
+                            fillOpacity={0.86}
+                          />
+                          <text
+                            x={x + cell / 2}
+                            y={y + cell - 6}
+                            textAnchor="middle"
+                            fontSize={8.2}
+                            fontWeight={700}
+                            fill={av.fill}
+                            opacity={0.94}
+                          >
+                            {av.text}
+                          </text>
+                        </g>
                       );
                     })()}
                   {houseYogas > 0 && !aspectLabel && (
@@ -1297,7 +1344,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                       ✦
                     </text>
                   )}
-                  {renderPositioned(items, x + cell / 2, y + cell / 2 + 5, cell - 10, 'square')}
+                  {renderPositioned(items, x + cell / 2, y + cell / 2 + 1, cell - 10, 'square')}
                 </g>
               );
             })}
@@ -1461,20 +1508,37 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                   const av = getAvDisplay(signIndex);
                   if (!av) return null;
                   const pos = getNorthAvPos(h);
+                  const avW = av.text.length * 5.2 + 6;
+                  const avBgX =
+                    pos.anchor === 'start'
+                      ? pos.x - 3
+                      : pos.anchor === 'end'
+                        ? pos.x - avW + 3
+                        : pos.x - avW / 2;
                   return (
-                    <text
-                      x={pos.x}
-                      y={pos.y}
-                      textAnchor={pos.anchor}
-                      fontSize={8.2}
-                      fontWeight={700}
-                      fill={av.fill}
-                      opacity={0.92}
-                      style={{ userSelect: 'none' }}
-                    >
+                    <g style={{ userSelect: 'none' }}>
                       <title>{av.tip}</title>
-                      {av.text}
-                    </text>
+                      <rect
+                        x={avBgX}
+                        y={pos.y - 8.2}
+                        width={avW}
+                        height={10.5}
+                        rx={3}
+                        fill="var(--surface)"
+                        fillOpacity={0.86}
+                      />
+                      <text
+                        x={pos.x}
+                        y={pos.y}
+                        textAnchor={pos.anchor}
+                        fontSize={8.2}
+                        fontWeight={700}
+                        fill={av.fill}
+                        opacity={0.94}
+                      >
+                        {av.text}
+                      </text>
+                    </g>
                   );
                 })()}
               {houseYogas > 0 && !aspectLabel && (

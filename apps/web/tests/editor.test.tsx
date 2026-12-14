@@ -93,4 +93,12 @@ describe('Chart editor', () => {
     expect(result.current.ianaTimezone).toBe(demo.ianaTimezone);
     expect(result.current.hasUnsavedEdits).toBe(false);
   });
+
+  it('clears the previous chart city name when creating a new chart', () => {
+    const { result } = setup();
+    expect(result.current.locationName).toBe(demo.locationName);
+    act(() => result.current.handleNewChart());
+    expect(result.current.locationName).toBe('');
+    expect(result.current.hasUnsavedEdits).toBe(false);
+  });
 });

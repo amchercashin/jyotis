@@ -28,6 +28,21 @@ interface SensitivityPopoverProps {
   tzUncertainty?: TzUncertaintyContext | undefined;
   locale: Locale;
   terminology: TerminologyStyle;
+  timeShiftSeconds?: number;
+  shiftedTimeLabel?: string;
+  onShiftTimeSeconds?: (deltaSeconds: number) => void;
+  onResetTimeShift?: () => void;
+  onApplyTimeShift?: () => void;
+}
+
+function formatShiftDelta(sec: number, locale: Locale): string {
+  const sign = sec > 0 ? '+' : '−';
+  const abs = Math.abs(sec);
+  if (abs < 60) return `${sign}${abs}${locale === 'ru' ? 'с' : 's'}`;
+  const mins = Math.floor(abs / 60);
+  const rem = abs % 60;
+  if (rem === 0) return `${sign}${mins}${locale === 'ru' ? 'м' : 'm'}`;
+  return `${sign}${mins}${locale === 'ru' ? 'м' : 'm'} ${rem}${locale === 'ru' ? 'с' : 's'}`;
 }
 
 function StatusGlyph({ status, locale }: { status: LayerStabilityStatus; locale: Locale }) {
@@ -67,6 +82,11 @@ export function SensitivityPopover({
   tzUncertainty,
   locale,
   terminology,
+  timeShiftSeconds = 0,
+  shiftedTimeLabel,
+  onShiftTimeSeconds,
+  onResetTimeShift,
+  onApplyTimeShift,
 }: SensitivityPopoverProps) {
   const ru = locale === 'ru';
   const assessment = useMemo(
@@ -136,12 +156,71 @@ export function SensitivityPopover({
         <>
           <span className={`sens-dot risk-${assessment.riskLevel}`} />
           <span>{badgeText}</span>
+          {timeShiftSeconds !== 0 && (
+            <span className="time-shift-pill">{formatShiftDelta(timeShiftSeconds, locale)}</span>
+          )}
           <Info size={12.5} className="info-circle-icon" />
         </>
       }
     >
       <div className="tabular">
         <p className="sens-summary">{ru ? assessment.summaryRu : assessment.summaryEn}</p>
+
+        {onShiftTimeSeconds && (
+          <div className="time-shift-box">
+            <div className="time-shift-head">
+              <strong>{ru ? 'Пробный сдвиг времени' : 'Quick time check'}</strong>
+              <span style={{ color: timeShiftSeconds ? 'var(--accent)' : 'var(--muted)' }}>
+                {timeShiftSeconds !== 0
+                  ? `${formatShiftDelta(timeShiftSeconds, locale)}${shiftedTimeLabel ? ` · ${shiftedTimeLabel}` : ''}`
+                  : ru
+                    ? 'без записи в карту'
+                    : 'preview only'}
+              </span>
+            </div>
+            <div className="time-shift-btns">
+              {(
+                [
+                  [-300, ru ? '−5м' : '−5m'],
+                  [-60, ru ? '−1м' : '−1m'],
+                  [-10, ru ? '−10с' : '−10s'],
+                  [10, ru ? '+10с' : '+10s'],
+                  [60, ru ? '+1м' : '+1m'],
+                  [300, ru ? '+5м' : '+5m'],
+                ] as const
+              ).map(([delta, label]) => (
+                <button
+                  key={delta}
+                  type="button"
+                  className="btn"
+                  onClick={() => onShiftTimeSeconds(delta)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {timeShiftSeconds !== 0 && onResetTimeShift && onApplyTimeShift && (
+              <div className="time-shift-apply">
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ padding: '3px 8px', fontSize: 11.2 }}
+                  onClick={onResetTimeShift}
+                >
+                  {ru ? 'Сбросить' : 'Reset'}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  style={{ padding: '3px 9px', fontSize: 11.2 }}
+                  onClick={onApplyTimeShift}
+                >
+                  {ru ? 'Применить к карте' : 'Apply to chart'}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="sens-corridor-bar">
           <div className="chip-group" style={{ width: '100%', justifyContent: 'space-between' }}>

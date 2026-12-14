@@ -276,6 +276,10 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     setBirthDate(nextDate);
     setBirthTime(nextTime);
     setCalendar('auto');
+    setLocationName('');
+    setCountryCode(undefined);
+    setRegionCode(undefined);
+    setElevationMeters(undefined);
     setTagsInput('');
     setNotes('');
     setIsManualOffset(false);
@@ -286,7 +290,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
         birthDate: nextDate,
         birthTime: nextTime,
         calendar: 'auto',
-        locationName,
+        locationName: '',
         latitude,
         longitude,
         ianaTimezone,
@@ -294,27 +298,15 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
         isManualOffset: false,
         presetId: calcConfig.presetId,
         calcConfig,
-        elevationMeters,
-        regionCode,
-        countryCode,
+        elevationMeters: undefined,
+        regionCode: undefined,
+        countryCode: undefined,
         tagsInput: '',
         notes: '',
       }),
     );
     onChartSwitchedRef.current();
-  }, [
-    locale,
-    locationName,
-    latitude,
-    longitude,
-    elevationMeters,
-    regionCode,
-    countryCode,
-    ianaTimezone,
-    utcOffsetMinutes,
-    calcConfig,
-    resetCitySearch,
-  ]);
+  }, [locale, latitude, longitude, ianaTimezone, utcOffsetMinutes, calcConfig, resetCitySearch]);
 
   const handleSelectCity = useCallback(
     (city: CityRecord) => {

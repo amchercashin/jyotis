@@ -33,6 +33,7 @@ interface DayProps {
   config: CalculationConfig;
   ephe: EpheUpgradeStatus;
   city: DayCity | null;
+  chartCity?: DayCity | null;
   onCity: (city: DayCity) => void;
   auto: boolean;
   onAuto: (enabled: boolean) => void;
@@ -57,6 +58,7 @@ export default function DayPanel({
   config,
   ephe,
   city,
+  chartCity = null,
   onCity,
   auto,
   onAuto,
@@ -221,7 +223,26 @@ export default function DayPanel({
           <div className="day-place">
             <strong>{label(place)}</strong> · {zone}{' '}
             {!city && (
-              <span>{ru ? ' · пример, выберите свой город' : ' · example, choose your city'}</span>
+              <>
+                <span>
+                  {ru ? ' · пример, выберите свой город' : ' · example, choose your city'}
+                </span>
+                {chartCity && (
+                  <>
+                    {' '}
+                    <button
+                      type="button"
+                      className="btn"
+                      style={{ padding: '1px 7px', fontSize: 11.2, marginLeft: 4 }}
+                      onClick={() => onCity(chartCity)}
+                    >
+                      {ru
+                        ? `Взять из карты: ${chartCity.nameRu}`
+                        : `Use chart city: ${chartCity.nameEn}`}
+                    </button>
+                  </>
+                )}
+              </>
             )}
           </div>
           {result === undefined ? (

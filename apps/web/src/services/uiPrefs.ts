@@ -38,6 +38,7 @@ export interface DismissedHints {
   periodLookup?: boolean;
   transits?: boolean;
   transitOverlay?: boolean;
+  demoWelcome?: boolean;
   /** Контекстная мини-легенда подсветки домов при первом клике по грахе */
   chartHighlight: boolean;
 }
@@ -255,6 +256,7 @@ export function loadUiPrefs(): UiPrefs {
       ...(rawHints?.privacy === true ? { privacy: true } : {}),
       ...(rawHints?.transits === true ? { transits: true } : {}),
       ...(rawHints?.transitOverlay === true ? { transitOverlay: true } : {}),
+      ...(rawHints?.demoWelcome === true ? { demoWelcome: true } : {}),
       ...(rawHints?.periodLookup === true ? { periodLookup: true } : {}),
       ...(rawHints?.houses === true ? { houses: true } : {}),
       ...(rawHints?.ashtakavarga === true ? { ashtakavarga: true } : {}),

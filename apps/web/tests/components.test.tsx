@@ -38,7 +38,9 @@ import { HousePanel } from '../src/components/HousePanel.tsx';
 import { JyotishpediaWorkspace } from '../src/components/JyotishpediaWorkspace.tsx';
 import { NakshatraPanel } from '../src/components/NakshatraPanel.tsx';
 import { Positions } from '../src/components/Positions.tsx';
+import { SensitivityPopover } from '../src/components/SensitivityPopover.tsx';
 import { SimpleReadingWorkspace } from '../src/components/SimpleReadingWorkspace.tsx';
+import { shiftIsoLocalDateTimeSeconds } from '../src/utils/chartHelpers.ts';
 import { Term } from '../src/components/Term.tsx';
 import { TransitPanel } from '../src/components/TransitPanel.tsx';
 import { sharedComputeService, type ComputeResponse } from '../src/services/computeService.ts';
@@ -1057,5 +1059,88 @@ describe('React UI component interactions (happy-dom)', () => {
     );
     expect(container.innerHTML).toContain('BAV Юпитер');
     expect(container.querySelectorAll('rect[stroke-dasharray="2.5 1.6"]')).toHaveLength(9);
+    // Every dashed transit pill stays strictly inside the SVG frame [11..389]
+    for (const rect of container.querySelectorAll('rect[stroke-dasharray="2.5 1.6"]')) {
+      const rx = Number(rect.getAttribute('x'));
+      const rw = Number(rect.getAttribute('width'));
+      expect(rx).toBeGreaterThanOrEqual(11);
+      expect(rx + rw).toBeLessThanOrEqual(389.1);
+    }
+  });
+
+  it('shifts birth time safely across midnight and exposes quick time check controls in SensitivityPopover', () => {
+    expect(shiftIsoLocalDateTimeSeconds('1986-07-14T23:58:00', 300)).toBe('1986-07-15T00:03:00');
+    expect(shiftIsoLocalDateTimeSeconds('1986-07-14T00:02:00', -300)).toBe('1986-07-13T23:57:00');
+    expect(shiftIsoLocalDateTimeSeconds('1986-07-14T09:30:00', -10)).toBe('1986-07-14T09:29:50');
+
+    const sensitivity = {
+      d1Lagna: {
+        current: 0 as const,
+        prev: null,
+        next: null,
+        nearestMinutes: 45,
+        maxSearchMin: 180,
+      },
+      d9Lagna: {
+        current: 0 as const,
+        prev: null,
+        next: null,
+        nearestMinutes: 12,
+        maxSearchMin: 90,
+      },
+      d10Lagna: {
+        current: 0 as const,
+        prev: null,
+        next: null,
+        nearestMinutes: 10,
+        maxSearchMin: 90,
+      },
+      moonSign: {
+        current: 2 as const,
+        prev: null,
+        next: null,
+        nearestMinutes: 300,
+        maxSearchMin: 720,
+      },
+      moonNakshatra: {
+        current: 5,
+        prev: null,
+        next: null,
+        nearestMinutes: 120,
+        maxSearchMin: 720,
+      },
+      chalitShifts: [],
+      chalitDegenerate: false,
+      nearestSunriseMin: 180,
+      nearestSunsetMin: null,
+      dashaShiftDaysPerMin: 0.4,
+    };
+    const onShift = vi.fn();
+    const onReset = vi.fn();
+    const onApply = vi.fn();
+    render(
+      <SensitivityPopover
+        sensitivity={sensitivity}
+        corridorMinutes={5}
+        onChangeCorridor={() => {}}
+        locale="ru"
+        terminology="localized"
+        timeShiftSeconds={60}
+        shiftedTimeLabel="09:31:00"
+        onShiftTimeSeconds={onShift}
+        onResetTimeShift={onReset}
+        onApplyTimeShift={onApply}
+      />,
+    );
+
+    const trigger = screen.getByRole('button', { name: /Устойчивость карты/i });
+    expect(trigger.textContent).toContain('+1м');
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole('button', { name: '+5м' }));
+    expect(onShift).toHaveBeenCalledWith(300);
+    fireEvent.click(screen.getByRole('button', { name: 'Сбросить' }));
+    expect(onReset).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole('button', { name: 'Применить к карте' }));
+    expect(onApply).toHaveBeenCalledOnce();
   });
 });

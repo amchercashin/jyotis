@@ -331,6 +331,15 @@ export function BirthDataDrawer({
           }}
           onBlur={onScheduleCloseCityDropdown}
         />
+        {!anonymize && !locationName && !cityDropdownOpen && (
+          <div className="field-micro-hint">
+            <span>
+              {locale === 'ru'
+                ? 'Укажите город рождения для точной Лагны и часового пояса'
+                : 'Select birth city for accurate Lagna and timezone'}
+            </span>
+          </div>
+        )}
         {!anonymize && cityDropdownOpen && (
           <div className="city-results">
             {citiesIndexing && cityResults.length === 0 && !citiesError && (

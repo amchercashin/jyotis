@@ -9,7 +9,7 @@ import {
   type FullChartResult,
   type RashiIndex,
 } from '@jyotish/core';
-import { ArrowRight, Database, PenLine, Sparkles } from 'lucide-react';
+import { ArrowRight, Database, PenLine, Plus, Sparkles } from 'lucide-react';
 import { HOUSE_TOPICS } from '../data/houseTopics.ts';
 import {
   formatDignity,
@@ -40,6 +40,8 @@ export interface SimpleReadingWorkspaceProps {
   retroStyle: RetrogradeStyle;
   selectedGraha: CelestialBody | null;
   onSelectGraha: (body: CelestialBody | null) => void;
+  isDemoChart?: boolean;
+  onCreateNewChart?: () => void;
   onOpenInput: () => void;
   onOpenDb: () => void;
   onOpenAi: () => void;
@@ -70,6 +72,8 @@ export function SimpleReadingWorkspace({
   retroStyle,
   selectedGraha,
   onSelectGraha,
+  isDemoChart = false,
+  onCreateNewChart,
   onOpenInput,
   onOpenDb,
   onOpenAi,
@@ -131,13 +135,28 @@ export function SimpleReadingWorkspace({
       <div className="simple-chart-col">
         <div className="panel simple-header-card">
           <div className="simple-who">
-            <strong>{displayChartTitle}</strong>
+            <strong>
+              {displayChartTitle}
+              {isDemoChart && (
+                <span
+                  className="badge"
+                  style={{ marginLeft: 6, fontSize: 10.5, verticalAlign: 'middle' }}
+                >
+                  {ru ? 'пример' : 'demo'}
+                </span>
+              )}
+            </strong>
             <span className="tabular">
               {birthDate} {birthTime} · {formatOffsetStr(utcOffsetMinutes)}
               {displayPlace ? ` · ${displayPlace}` : ''}
             </span>
           </div>
           <div className="simple-actions">
+            {onCreateNewChart && (
+              <button type="button" className="btn btn-primary" onClick={onCreateNewChart}>
+                <Plus size={14} /> {ru ? 'Построить свою карту' : 'Build your chart'}
+              </button>
+            )}
             <button type="button" className="btn" onClick={onOpenInput}>
               <PenLine size={14} /> {ru ? 'Данные' : 'Birth data'}
             </button>

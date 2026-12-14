@@ -41,6 +41,7 @@ import { Positions, type PositionsControls } from './Positions.tsx';
 
 interface AnalyticsWorkspaceProps {
   bookmarks: ReactNode;
+  demoWelcomeBanner?: ReactNode;
   positions: PositionsControls;
   showChakrasTable: boolean;
   ashtakavargaHint: boolean;
@@ -111,6 +112,7 @@ interface AnalyticsWorkspaceProps {
 
 export function AnalyticsWorkspace({
   bookmarks,
+  demoWelcomeBanner,
   positions,
   showChakrasTable,
   ashtakavargaHint,
@@ -194,9 +196,10 @@ export function AnalyticsWorkspace({
     ? ['positions', 'details', 'houses', 'vargas', 'centers']
     : ['positions', 'details', 'houses', 'vargas'];
 
+  const showYogaChipHere = centerTab === 'table' || centerTab === 'yogas';
   const highlighted = [
     selectedGraha && formatGrahaName(selectedGraha, locale, terminology),
-    pinnedYoga && (locale === 'ru' ? pinnedYoga.nameRu : pinnedYoga.nameEn),
+    showYogaChipHere && pinnedYoga && (locale === 'ru' ? pinnedYoga.nameRu : pinnedYoga.nameEn),
   ]
     .filter(Boolean)
     .join(' · ');
@@ -689,6 +692,7 @@ export function AnalyticsWorkspace({
     <div className="right-pane" ref={paneRef}>
       <div className="right-pane-header">
         {!isMobileViewport && bookmarks}
+        {demoWelcomeBanner}
         <div className="right-meta-strip desktop-only">
           {!(activeDrawer === 'input' && effectiveDrawerPinned) ? (
             <button

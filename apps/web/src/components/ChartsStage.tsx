@@ -134,7 +134,7 @@ export function ChartsStage({
   const t = UI_TEXT[locale];
   const ru = locale === 'ru';
   const hasActiveExtraOverlay = Boolean(
-    layers.transits || layers.charaKarakas || layers.ashtakavargaSav,
+    layers.transits || layers.charaKarakas || layers.ashtakavargaSav || layers.moonHouses,
   );
 
   const renderChartOptions = () => (
@@ -227,6 +227,7 @@ export function ChartsStage({
                 const viewId = chartSlots[slotIdx];
                 const meta = getChartViewMeta(viewId, locale);
                 const supportsMoonOverlay = viewId === 'D1' || viewId === 'CHALIT';
+                const showLayersBtn = isMobileViewport || slotIdx === 0;
                 const isYogaLens = viewId === 'D1' || viewId === 'CHANDRA' || viewId === 'D9';
                 const slotYogas = isYogaLens && yogaReport ? yogaReport.byLens[viewId] : [];
                 const slotMajorCount = slotYogas.filter((y) => y.category !== 'sambandha').length;
@@ -246,7 +247,7 @@ export function ChartsStage({
                         >
                           {renderChartOptions()}
                         </select>
-                        {supportsMoonOverlay && (
+                        {supportsMoonOverlay && !showLayersBtn && (
                           <HoverTooltip
                             title={t.layerMoonHouses}
                             content={TERM_EXPLANATIONS[locale].moonOverlay}
@@ -263,7 +264,7 @@ export function ChartsStage({
                             </button>
                           </HoverTooltip>
                         )}
-                        {(isMobileViewport || slotIdx === 0) && (
+                        {showLayersBtn && (
                           <>
                             <InfoPopover
                               trigger={
@@ -348,7 +349,7 @@ export function ChartsStage({
                         className="tabular chart-slot-ref"
                         title={formatSlotRefCaption(chart, viewId, locale, terminology)}
                       >
-                        {formatSlotRefCaption(chart, viewId, locale, terminology)}
+                        {formatSlotRefCaption(chart, viewId, locale, terminology, true)}
                       </span>
                     </div>
                     <div className="chart-svg-wrap">
@@ -458,16 +459,16 @@ export function ChartsStage({
                     <button type="button" className="btn" onClick={() => onShiftTransit('year', 1)}>
                       {ru ? '+1г' : '+1y'}
                     </button>
-                    <button
-                      type="button"
-                      className="btn"
-                      aria-label={ru ? 'Скрыть слой транзитов' : 'Hide transit layer'}
-                      title={ru ? 'Скрыть слой транзитов' : 'Hide transit layer'}
-                      onClick={() => onToggleLayer('transits')}
-                    >
-                      <X size={12} />
-                    </button>
                   </div>
+                  <button
+                    type="button"
+                    className="btn transit-scrubber-close"
+                    aria-label={ru ? 'Скрыть слой транзитов' : 'Hide transit layer'}
+                    title={ru ? 'Скрыть слой транзитов' : 'Hide transit layer'}
+                    onClick={() => onToggleLayer('transits')}
+                  >
+                    <X size={12} />
+                  </button>
                 </div>
               </div>
             )}

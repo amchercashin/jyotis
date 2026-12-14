@@ -3,6 +3,11 @@
     overflow-y: hidden;
   }
 }
+@media (min-width: 821px) {
+  .day-overlay {
+    left: var(--rail-w, 56px);
+  }
+}
 .day-card .modal-body {
   overscroll-behavior: contain;
 }

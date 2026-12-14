@@ -222,25 +222,56 @@ export function downloadTextFile(
   URL.revokeObjectURL(url);
 }
 
+function formatDmShort(deg: number): string {
+  const totalMin = Math.floor(Math.max(0, deg) * 60 + 1e-6);
+  const d = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  return `${String(d).padStart(2, '0')}°${String(m).padStart(2, '0')}′`;
+}
+
 export function formatSlotRefCaption(
   chartRes: FullChartResult,
   view: ChartViewId,
   locale: Locale,
   terminology: TerminologyStyle,
+  compact = false,
 ): string {
   const meta = getChartViewMeta(view, locale);
   const refSign = getChartViewLagnaSign(chartRes, view);
   const signStr = formatRashiName(refSign, locale, terminology);
   if (view === 'D1' || view === 'CHALIT') {
+    if (compact) {
+      return `${signStr} ${formatDmShort(chartRes.lagna.degreeInSign)}`;
+    }
     return `${meta.refLabel}: ${signStr} ${formatDms(chartRes.lagna.degreeInSign)}`;
   }
   if (view === 'CHANDRA') {
-    return `${signStr} ${formatDms(chartRes.grahas.Moon.degreeInSign)}`;
+    return `${signStr} ${compact ? formatDmShort(chartRes.grahas.Moon.degreeInSign) : formatDms(chartRes.grahas.Moon.degreeInSign)}`;
   }
   if (view === 'SURYA') {
-    return `${signStr} ${formatDms(chartRes.grahas.Sun.degreeInSign)}`;
+    return `${signStr} ${compact ? formatDmShort(chartRes.grahas.Sun.degreeInSign) : formatDms(chartRes.grahas.Sun.degreeInSign)}`;
   }
-  return `${meta.refLabel}: ${signStr}`;
+  return compact ? signStr : `${meta.refLabel}: ${signStr}`;
+}
+
+/**
+ * Shifts a local ISO date-time string (`YYYY-MM-DDTHH:MM:SS`) by `deltaSeconds`,
+ * preserving Gregorian civil date rollover cleanly without touching timezone offsets.
+ */
+export function shiftIsoLocalDateTimeSeconds(iso: string, deltaSeconds: number): string {
+  if (!deltaSeconds) return iso;
+  const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (!match) return iso;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  const second = Number(match[6] ?? '0');
+  const ms = Date.UTC(year, month - 1, day, hour, minute, second) + deltaSeconds * 1000;
+  const d = new Date(ms);
+  const pad = (n: number, len = 2) => String(n).padStart(len, '0');
+  return `${pad(d.getUTCFullYear(), 4)}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
 }
 
 /**
