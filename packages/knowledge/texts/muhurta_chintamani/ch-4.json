@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "muhurta_chintamani",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "4",
+  "title": {
+    "ru": "Гочара · транзиты",
+    "en": "Gochara · transits"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=84877",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Электронный источник указан на странице Викитеки. Выделены нумерованные строфы, объединены переносы в списках, нормализованы пробелы. IAST получена автоматически. Заголовки и пояснения подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Digital source credited on Wikisource. Numbered stanzas extracted, list fragments joined, spacing normalized. Automated IAST. Headings and notes prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "सूर्यो रसान्त्ये खयुगेऽग्निनन्दे शिवाक्षयोर्भौमशनी तमश्च\nरसाङ्कयोर्लाभशरे गुणान्त्ये चन्द्रोम्बराब्धौ गुणनन्दयोश्च",
+      "iast": "sūryo rasāntye khayuge'gninande śivākṣayorbhaumaśanī tamaśca\nrasāṅkayorlābhaśare guṇāntye candrombarābdhau guṇanandayośca",
+      "synopses": {
+        "ru": "Начало перечня пар позиций для гочары. Для чтения перечня нужны пояснения в строфах 4 и 5.",
+        "en": "The list of paired transit positions begins. Read it with the explanations in stanzas 4 and 5."
+      }
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "लाभाष्टमे चाद्यशरे रसान्त्ये नगद्वये ज्ञो द्विशरेऽब्धिरामे\nरसाङ्कयोर्नागविधौ खनागे लाभव्यये देवगुरुः शराब्धौ",
+      "iast": "lābhāṣṭame cādyaśare rasāntye nagadvaye jño dviśare'bdhirāme\nrasāṅkayornāgavidhau khanāge lābhavyaye devaguruḥ śarābdhau"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "द्व्यन्त्ये नवांशेऽद्रिगुणे शिवाहौ शुक्रः कुनागे द्विनगेऽग्निरूपे\nवेदाम्बरे पञ्चनिधौ गजेषौ नन्देशयोर्भानुरसे शिवाग्नौ",
+      "iast": "dvyantye navāṃśe'driguṇe śivāhau śukraḥ kunāge dvinage'gnirūpe\nvedāmbare pañcanidhau gajeṣau nandeśayorbhānurase śivāgnau"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "क्रमाच्छुभो विद्ध इति ग्रहः स्यात् पितुः सुतस्यात्र न वेधमाहुः\nदुष्टोऽपि खेटो विपरीतवेधाच्छुभो द्विकोणे शुभदः सितेऽब्जः",
+      "iast": "kramācchubho viddha iti grahaḥ syāt pituḥ sutasyātra na vedhamāhuḥ\nduṣṭo'pi kheṭo viparītavedhācchubho dvikoṇe śubhadaḥ site'bjaḥ",
+      "synopses": {
+        "ru": "Первая позиция в паре обозначает благоприятное место, вторая связана с препятствием, ведхой. Обсуждаются исключения.",
+        "en": "The first position in each pair indicates a favourable place, the second an obstruction, or vedha. Exceptions follow."
+      }
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "स्वजन्मराशेरिह वेधमाहुरन्ये ग्रहाधिष्ठितराशितः सः\nहिमाद्रिविन्ध्यान्तर एव वेधो न सर्वदेशेष्विति काश्यपोक्तिः",
+      "iast": "svajanmarāśeriha vedhamāhuranye grahādhiṣṭhitarāśitaḥ saḥ\nhimādrivindhyāntara eva vedho na sarvadeśeṣviti kāśyapoktiḥ",
+      "synopses": {
+        "ru": "Один подход отсчитывает ведху от знака рождения. Упомянуты и другие точки отсчёта и региональные различия.",
+        "en": "One approach counts vedha from the birth sign. The text mentions alternative reference points and regional differences."
+      }
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "जन्मर्क्षे निधनं ग्रहे जनिभतो घातः क्षतिः श्रीर्व्यथा\nचिन्ता सौख्यकलत्रदौस्थ्यमृतयः स्युर्माननाशः सुखम्\nलाभोपाय इति क्रमात्तदशुभध्वस्त्यै जपः स्वर्णगो\nदानं शान्तिरथो ग्रहं त्वशुभदं नो वीक्ष्यमाहुः परे",
+      "iast": "janmarkṣe nidhanaṃ grahe janibhato ghātaḥ kṣatiḥ śrīrvyathā\ncintā saukhyakalatradausthyamṛtayaḥ syurmānanāśaḥ sukham\nlābhopāya iti kramāttadaśubhadhvastyai japaḥ svarṇago\ndānaṃ śāntiratho grahaṃ tvaśubhadaṃ no vīkṣyamāhuḥ pare"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "पापान्तः पापयुग्द्यूने पापाच्चन्द्रः शुभोऽप्यसन्\nशुभांशे वाऽधिमित्रांशे गुरुदृष्टोऽशुभोऽपि सन्",
+      "iast": "pāpāntaḥ pāpayugdyūne pāpāccandraḥ śubho'pyasan\nśubhāṃśe vā'dhimitrāṃśe gurudṛṣṭo'śubho'pi san"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "सितासितादौ सद्दुष्टे चन्द्रे पक्षौ शुभावुभौ\nव्यत्यासे चाशुभौ प्रोक्तौ सङ्कटेऽब्जबलं त्विदम्",
+      "iast": "sitāsitādau sadduṣṭe candre pakṣau śubhāvubhau\nvyatyāse cāśubhau proktau saṅkaṭe'bjabalaṃ tvidam"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "वज्रं शुक्रेऽब्जे सुमुक्ता प्रबालं भौमेऽगौ गोमेदमार्कौ सुनीलम्\nकेतौ वैदूर्यं गुरौउ! पुष्पकं ज्ञे पाचिः प्राङ्माणिक्यमर्के तु मध्ये",
+      "iast": "vajraṃ śukre'bje sumuktā prabālaṃ bhaume'gau gomedamārkau sunīlam\nketau vaidūryaṃ gurauu! puṣpakaṃ jñe pāciḥ prāṅmāṇikyamarke tu madhye"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "माणिक्यमुक्ताफलविद्रुमाणि गारुत्मतं पुष्पकवज्रनीलम्\nगोमेदवैदूर्यकमर्कतः स्यू रत्नान्यथो ज्ञस्य मुदे सुवर्णम्",
+      "iast": "māṇikyamuktāphalavidrumāṇi gārutmataṃ puṣpakavajranīlam\ngomedavaidūryakamarkataḥ syū ratnānyatho jñasya mude suvarṇam"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "धार्यं लाजावर्तकं राहुकेत्वो रौप्यं शुक्रेन्द्वोश्च मुक्ता गुरोस्तु\nलोहं मन्दस्यारभान्वोः प्रवालं तारा जन्मर्क्षात् त्रिरावृत्तितः स्यात्",
+      "iast": "dhāryaṃ lājāvartakaṃ rāhuketvo raupyaṃ śukrendvośca muktā gurostu\nlohaṃ mandasyārabhānvoḥ pravālaṃ tārā janmarkṣāt trirāvṛttitaḥ syāt"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "जन्माख्यसम्पद्विपदः क्षेमप्रत्यरिसाधकाः\nवधमैत्राऽतिमैत्राः स्युस्तारा नामसदृक्फलाः",
+      "iast": "janmākhyasampadvipadaḥ kṣemapratyarisādhakāḥ\nvadhamaitrā'timaitrāḥ syustārā nāmasadṛkphalāḥ"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "मृत्यौ स्वर्णतिलान्विपद्यपि गुडं शाकं त्रिजन्मस्वथो\nदद्यात्प्रत्यरितारकासु लवणं सर्वो विपत्प्रत्यरिः\nमृत्युश्चादिमपर्यये न शुभदोऽथैषां द्वितीयेंऽशका\nनादिप्रान्त्यतृतीयका अथ शुभाः सर्वे तृतीये स्मृताः",
+      "iast": "mṛtyau svarṇatilānvipadyapi guḍaṃ śākaṃ trijanmasvatho\ndadyātpratyaritārakāsu lavaṇaṃ sarvo vipatpratyariḥ\nmṛtyuścādimaparyaye na śubhado'thaiṣāṃ dvitīyeṃ'śakā\nnādiprāntyatṛtīyakā atha śubhāḥ sarve tṛtīye smṛtāḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "षष्टिघ्नं गतभं भुक्तघटीयुक्तं युगाहतम्\nशराब्धिहृल्लब्धतोऽर्कशेषेऽवस्थाः क्रियाद्विधोः",
+      "iast": "ṣaṣṭighnaṃ gatabhaṃ bhuktaghaṭīyuktaṃ yugāhatam\nśarābdhihṛllabdhato'rkaśeṣe'vasthāḥ kriyādvidhoḥ"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "प्रवासनाशौ मरणं जयश्च हास्यारतिक्रीडितसुप्तभुक्ताः\nज्वराख्यकम्पस्थिरता अवस्था मेषात्क्रमान्नामसदृकफलाः स्युः",
+      "iast": "pravāsanāśau maraṇaṃ jayaśca hāsyāratikrīḍitasuptabhuktāḥ\njvarākhyakampasthiratā avasthā meṣātkramānnāmasadṛkaphalāḥ syuḥ"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "लाजाकुष्ठबलाप्रियङ्गुघनसिद्धार्थैर्निशादारुभिः\nपुंखालोध्रयुतैर्जलैर्निगदितं स्नानं ग्रहोत्थाघहृत्\nधेनुः कम्ब्वरुणो वृषश्च कनकं पीताम्बरं घोटकः\nश्वेतो गौरसिता महासिरज इत्येता रवेर्दक्षिणाः",
+      "iast": "lājākuṣṭhabalāpriyaṅgughanasiddhārthairniśādārubhiḥ\npuṃkhālodhrayutairjalairnigaditaṃ snānaṃ grahotthāghahṛt\ndhenuḥ kambvaruṇo vṛṣaśca kanakaṃ pītāmbaraṃ ghoṭakaḥ\nśveto gaurasitā mahāsiraja ityetā raverdakṣiṇāḥ"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "सूर्यारसौम्यास्फुजितोऽक्षनागसप्ताद्रिघस्रान् विधुरग्निनाडीः\nतमोयमेज्यास्त्रिरसाऽश्विमासान् गन्तव्यराशेः फलदाः पुरस्तात्",
+      "iast": "sūryārasaumyāsphujito'kṣanāgasaptādrighasrān vidhuragnināḍīḥ\ntamoyamejyāstrirasā'śvimāsān gantavyarāśeḥ phaladāḥ purastāt"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "दुष्टे योगे हेम चन्द्रे च शङ्खं धान्यं तिथ्यर्धे तिथौ तण्डुलांश्च\nवारे रत्नं भे च गां हेम नाड्यां दद्यात्सिन्धूत्थं च तारासु राजा",
+      "iast": "duṣṭe yoge hema candre ca śaṅkhaṃ dhānyaṃ tithyardhe tithau taṇḍulāṃśca\nvāre ratnaṃ bhe ca gāṃ hema nāḍyāṃ dadyātsindhūtthaṃ ca tārāsu rājā"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "राश्यादिगौ रविकुजौ फलदौ सितेज्यौ\nमध्ये सदा शशिसुतश्चरमेऽब्जमन्दौ\nअध्वाऽन्नवह्निभयसन्मतिवस्त्रसौख्य\nदुःखानि मासि जनिभे रविवासरादौ",
+      "iast": "rāśyādigau ravikujau phaladau sitejyau\nmadhye sadā śaśisutaścarame'bjamandau\nadhvā'nnavahnibhayasanmativastrasaukhya\nduḥkhāni māsi janibhe ravivāsarādau"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import {
   ALL_KNOWLEDGE_ENTRIES,
+  BUNDLED_CHAPTERS,
   TREATISES,
   doesPassageMatchVerseRef,
   formatSourceRef,
@@ -117,7 +118,10 @@ export function ChapterReader({
       verseRef &&
       !highlightTerm.sources.some(
         (s) =>
-          s.edition === 'sa-wikisource' && String(s.chapter) === chapter && s.verses === verseRef,
+          s.treatiseId === treatiseId &&
+          s.edition === 'sa-wikisource' &&
+          String(s.chapter) === chapter &&
+          s.verses === verseRef,
       ),
   );
   const chapterEntries = useMemo(
@@ -143,7 +147,7 @@ export function ChapterReader({
     // A locally imported edition can use different numbers. Respect its explicit links only.
     for (const p of doc.passages) {
       const matches =
-        docSource === 'local' && treatiseId === 'bphs'
+        docSource === 'local'
           ? ALL_KNOWLEDGE_ENTRIES.filter((entry) => p.termIds?.includes(entry.id))
           : getEntriesForPassage(
               p.termIds?.length ? ALL_KNOWLEDGE_ENTRIES : chapterEntries,
@@ -270,7 +274,7 @@ export function ChapterReader({
                   ? ru
                     ? 'Локальный файл'
                     : 'Local file'
-                  : treatiseId === 'bphs'
+                  : BUNDLED_CHAPTERS[treatiseId]
                     ? 'Saṃskṛta Wikisource'
                     : treatise.edition)}
             </span>
@@ -501,11 +505,11 @@ export function ChapterReader({
                   : 'No synopsis for this chapter yet.'}
             </p>
           )}
-          {docSource === 'local' && treatiseId === 'bphs' && (
+          {docSource === 'local' && (
             <p className="pedia-edition-note">
               {ru
-                ? 'Нумерация в вашем файле может отличаться от Викитеки. Ссылка на локальную главу работает только в этом браузере.'
-                : 'Your file may use different numbering from Wikisource. Local chapter links work only in this browser.'}
+                ? 'В вашем файле может быть другая нумерация. Ссылка на локальную главу работает только в этом браузере.'
+                : 'Your file may use different numbering. Local chapter links work only in this browser.'}
             </p>
           )}
           {doc.intro?.[locale] && <p className="pedia-chapter-intro">{doc.intro[locale]}</p>}

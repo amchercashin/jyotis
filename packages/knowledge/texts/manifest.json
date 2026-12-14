@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "treatises": {
     "bphs": {
       "treatiseId": "bphs",
@@ -1072,6 +1072,166 @@
           "hasSanskrit": true,
           "verseCount": 25,
           "synopsisCount": 0
+        }
+      ]
+    },
+    "muhurta_chintamani": {
+      "treatiseId": "muhurta_chintamani",
+      "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+      "chapters": [
+        {
+          "chapter": "1",
+          "title": {
+            "ru": "Благоприятные и неблагоприятные сочетания",
+            "en": "Auspicious and inauspicious combinations"
+          },
+          "assetPath": "muhurta_chintamani/ch-1.json",
+          "hasSanskrit": true,
+          "verseCount": 57,
+          "synopsisCount": 15
+        },
+        {
+          "chapter": "2",
+          "title": {
+            "ru": "Накшатры",
+            "en": "Nakshatras"
+          },
+          "assetPath": "muhurta_chintamani/ch-2.json",
+          "hasSanskrit": true,
+          "verseCount": 63,
+          "synopsisCount": 8
+        },
+        {
+          "chapter": "3",
+          "title": {
+            "ru": "Санкранти · переходы Солнца",
+            "en": "Sankranti · solar ingresses"
+          },
+          "assetPath": "muhurta_chintamani/ch-3.json",
+          "hasSanskrit": true,
+          "verseCount": 20,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "4",
+          "title": {
+            "ru": "Гочара · транзиты",
+            "en": "Gochara · transits"
+          },
+          "assetPath": "muhurta_chintamani/ch-4.json",
+          "hasSanskrit": true,
+          "verseCount": 19,
+          "synopsisCount": 3
+        },
+        {
+          "chapter": "5",
+          "title": {
+            "ru": "Самскары · обряды жизненного цикла",
+            "en": "Samskaras · rites of passage"
+          },
+          "assetPath": "muhurta_chintamani/ch-5.json",
+          "hasSanskrit": true,
+          "verseCount": 60,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "6",
+          "title": {
+            "ru": "Свадьба",
+            "en": "Marriage"
+          },
+          "assetPath": "muhurta_chintamani/ch-6.json",
+          "hasSanskrit": true,
+          "verseCount": 107,
+          "synopsisCount": 1
+        },
+        {
+          "chapter": "7",
+          "title": {
+            "ru": "Вхождение невесты в дом",
+            "en": "The bride’s arrival"
+          },
+          "assetPath": "muhurta_chintamani/ch-7.json",
+          "hasSanskrit": true,
+          "verseCount": 3,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "8",
+          "title": {
+            "ru": "Второй приход невесты",
+            "en": "The bride’s second arrival"
+          },
+          "assetPath": "muhurta_chintamani/ch-8.json",
+          "hasSanskrit": true,
+          "verseCount": 4,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "9",
+          "title": {
+            "ru": "Установление ритуального огня",
+            "en": "Establishing the ritual fire"
+          },
+          "assetPath": "muhurta_chintamani/ch-9.json",
+          "hasSanskrit": true,
+          "verseCount": 3,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "10",
+          "title": {
+            "ru": "Царское посвящение",
+            "en": "Royal consecration"
+          },
+          "assetPath": "muhurta_chintamani/ch-10.json",
+          "hasSanskrit": true,
+          "verseCount": 4,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "11",
+          "title": {
+            "ru": "Путешествие",
+            "en": "Journeys"
+          },
+          "assetPath": "muhurta_chintamani/ch-11.json",
+          "hasSanskrit": true,
+          "verseCount": 109,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "12",
+          "title": {
+            "ru": "Васту · строительство",
+            "en": "Vastu · building"
+          },
+          "assetPath": "muhurta_chintamani/ch-12.json",
+          "hasSanskrit": true,
+          "verseCount": 29,
+          "synopsisCount": 0
+        },
+        {
+          "chapter": "13",
+          "title": {
+            "ru": "Вхождение в дом",
+            "en": "Entering a home"
+          },
+          "assetPath": "muhurta_chintamani/ch-13.json",
+          "hasSanskrit": true,
+          "verseCount": 7,
+          "synopsisCount": 1
+        },
+        {
+          "chapter": "14",
+          "title": {
+            "ru": "Послесловие · семья автора",
+            "en": "Epilogue · the author’s lineage"
+          },
+          "assetPath": "muhurta_chintamani/ch-14.json",
+          "hasSanskrit": true,
+          "verseCount": 3,
+          "synopsisCount": 1
         }
       ]
     }

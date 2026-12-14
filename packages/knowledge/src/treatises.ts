@@ -143,7 +143,7 @@ export function formatSourceRef(ref: SourceRef, locale: KnowledgeLocale): string
   if (ref.verses) {
     parts.push(locale === 'ru' ? `шл. ${ref.verses}` : `v. ${ref.verses}`);
   }
-  if (ref.treatiseId === 'bphs' && !ref.edition) {
+  if (!ref.edition) {
     parts.push(locale === 'ru' ? 'не сверено' : 'unverified');
   } else if (ref.contextOnly) {
     parts.push(locale === 'ru' ? 'контекст' : 'context');

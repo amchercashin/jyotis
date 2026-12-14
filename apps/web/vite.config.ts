@@ -204,7 +204,8 @@ export default defineConfig(({ command }) => {
           // Keep the index and chapters directly referenced by the workbench available offline.
           globPatterns: [
             '**/*.{js,css,html,wasm}', 'apple-touch-icon.png', 'geo/tz-transitions.json.gz',
-            'texts/manifest.json', 'texts/bphs/ch-{3,6,7,8,11,26,32,34,36,37,46,51,66,72,74,75}.json',
+            'texts/manifest.json', 'texts/muhurta_chintamani/ch-{1,2,4}.json',
+            'texts/bphs/ch-{3,6,7,8,11,26,32,34,36,37,46,51,66,72,74,75}.json',
           ],
           globIgnores: ['**/version.json'],
           navigateFallbackDenylist: [...(preview ? [] : [/^\/jyotis\/newver(?:\/|$)/]), /\/version\.json$/],

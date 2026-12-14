@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "muhurta_chintamani",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "13",
+  "title": {
+    "ru": "Вхождение в дом",
+    "en": "Entering a home"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=84877",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Электронный источник указан на странице Викитеки. Выделены нумерованные строфы, объединены переносы в списках, нормализованы пробелы. IAST получена автоматически. Заголовки и пояснения подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Digital source credited on Wikisource. Numbered stanzas extracted, list fragments joined, spacing normalized. Automated IAST. Headings and notes prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "सौम्यायने ज्येष्ठतपोऽन्त्यमाधवे\nयत्रानिवृतौ नृपतेर्नवे गृहे\nस्याद्वेशनं द्वाःस्थमृदुध्रुवोऽडुभि\nर्जन्मर्क्षलग्नोपचयोदये स्थिरे",
+      "iast": "saumyāyane jyeṣṭhatapo'ntyamādhave\nyatrānivṛtau nṛpaternave gṛhe\nsyādveśanaṃ dvāḥsthamṛdudhruvo'ḍubhi\nrjanmarkṣalagnopacayodaye sthire"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "जीर्णे गृहेऽग्न्यादिभयान्नवेऽपि मार्गोर्जयोः श्रावणिकेऽपि सन् स्यात्\nवेशोऽम्बुपेज्यानिलवासवेषु नावश्यमस्तादिविचारणाऽत्र",
+      "iast": "jīrṇe gṛhe'gnyādibhayānnave'pi mārgorjayoḥ śrāvaṇike'pi san syāt\nveśo'mbupejyānilavāsaveṣu nāvaśyamastādivicāraṇā'tra"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "मृदु ध्रुवक्षिप्रचरेषु मूलभे वास्त्वर्चनं भूतबलिं च कारयेत्\nत्रिकोणकेन्द्रायधनत्रिगैः शुभैर्लग्ने त्रिषष्ठायगतैश्च पापकैः",
+      "iast": "mṛdu dhruvakṣipracareṣu mūlabhe vāstvarcanaṃ bhūtabaliṃ ca kārayet\ntrikoṇakendrāyadhanatrigaiḥ śubhairlagne triṣaṣṭhāyagataiśca pāpakaiḥ",
+      "synopses": {
+        "ru": "Для обряда в доме автор вновь обращается к группам накшатр из второй главы.",
+        "en": "For a domestic rite, the author again uses the nakshatra groups discussed in chapter two."
+      }
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "शुद्धाम्बुरन्ध्रे विजनुर्भमृत्यौ व्यर्काररिक्ताचरदर्शचैत्रे\nअग्रेऽम्बुपूर्णं कलशं द्विजांश्च कृत्वा विशेद्वेश्म भकूटशुद्धम्",
+      "iast": "śuddhāmburandhre vijanurbhamṛtyau vyarkārariktācaradarśacaitre\nagre'mbupūrṇaṃ kalaśaṃ dvijāṃśca kṛtvā viśedveśma bhakūṭaśuddham"
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "वामो रविमृत्युसुतार्थलाभतोऽ\nर्के पञ्चभे प्राग्वदनादिमन्दिरे\nपूर्णे तिथौ प्राग्वदने गृहे शुभो\nनन्दादिके याम्यजलोत्तरानने",
+      "iast": "vāmo ravimṛtyusutārthalābhato'\nrke pañcabhe prāgvadanādimandire\npūrṇe tithau prāgvadane gṛhe śubho\nnandādike yāmyajalottarānane"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "वक्त्रे भू रविभात्प्रवेशसमये कुम्भेऽग्निदाहः कृताः\nप्राच्यामुद्वसनं कृता यमगता लाभः कृताः पश्चिमे\nश्रीर्वेदाः कलिरुत्तरे युगमिता गर्भे विनाशो गुदे\nरामाः स्थैर्यमतः स्थिरत्वमनलाः कण्ठे भवेत्सर्वदा",
+      "iast": "vaktre bhū ravibhātpraveśasamaye kumbhe'gnidāhaḥ kṛtāḥ\nprācyāmudvasanaṃ kṛtā yamagatā lābhaḥ kṛtāḥ paścime\nśrīrvedāḥ kaliruttare yugamitā garbhe vināśo gude\nrāmāḥ sthairyamataḥ sthiratvamanalāḥ kaṇṭhe bhavetsarvadā"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "एवं सुलग्ने स्वगृहं प्रविश्य\nवितानपुष्पश्रुतिघोषयुक्तम्\nशिल्पज्ञदैवज्ञविधिज्ञपौरान्\nराजाऽर्चयेद्भूमिहिरण्यवस्त्रैः",
+      "iast": "evaṃ sulagne svagṛhaṃ praviśya\nvitānapuṣpaśrutighoṣayuktam\nśilpajñadaivajñavidhijñapaurān\nrājā'rcayedbhūmihiraṇyavastraiḥ"
+    }
+  ]
+}

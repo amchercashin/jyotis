@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "muhurta_chintamani",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "9",
+  "title": {
+    "ru": "Установление ритуального огня",
+    "en": "Establishing the ritual fire"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=84877",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Электронный источник указан на странице Викитеки. Выделены нумерованные строфы, объединены переносы в списках, нормализованы пробелы. IAST получена автоматически. Заголовки и пояснения подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Digital source credited on Wikisource. Numbered stanzas extracted, list fragments joined, spacing normalized. Automated IAST. Headings and notes prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "स्यादग्निहोत्रविधिरुत्तरगे दिनेशे\nमिश्रध्रुवान्त्यशशिशक्रसुरेज्यधिष्ण्ये\nरिक्तासु नो शशिकुजेज्मभृगौ न नीचे\nनास्तं गते न विजिते न च शत्रुगेहे",
+      "iast": "syādagnihotravidhiruttarage dineśe\nmiśradhruvāntyaśaśiśakrasurejyadhiṣṇye\nriktāsu no śaśikujejmabhṛgau na nīce\nnāstaṃ gate na vijite na ca śatrugehe"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "नो कर्कनक्रझषकुम्भनवांशलग्ने\nनोऽब्जे तनौ रविशशीज्यकुजे त्रिकोणे\nकेन्द्रर्क्षषट्त्रिभवगे च परैस्त्रिलाभ\nषट्खस्थितैर्निधनशुद्धियुते विलग्ने",
+      "iast": "no karkanakrajhaṣakumbhanavāṃśalagne\nno'bje tanau raviśaśījyakuje trikoṇe\nkendrarkṣaṣaṭtribhavage ca paraistrilābha\nṣaṭkhasthitairnidhanaśuddhiyute vilagne"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "चापे जीवे तनुस्थे वा मेषे भौमेऽम्बरे द्युने\nषट्त्र्यायेऽब्जे रवौ वा स्याज्जाताग्निर्यजति ध्रुवम्",
+      "iast": "cāpe jīve tanusthe vā meṣe bhaume'mbare dyune\nṣaṭtryāye'bje ravau vā syājjātāgniryajati dhruvam"
+    }
+  ]
+}

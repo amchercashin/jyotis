@@ -20,6 +20,17 @@ export const VALID_TREATISE_IDS: ReadonlySet<TreatiseId> = new Set<TreatiseId>([
   'muhurta_chintamani',
 ]);
 
+/** Numbered sections shipped with the app. Used before the asynchronous index arrives. */
+export const BUNDLED_CHAPTERS: Readonly<Partial<Record<TreatiseId, number>>> = {
+  bphs: 97,
+  muhurta_chintamani: 14,
+};
+
+/** The glossary can also cite editions that use a different verse numbering. */
+export function indexesSource(ref: SourceRef): boolean {
+  return !ref.contextOnly && (!BUNDLED_CHAPTERS[ref.treatiseId] || ref.edition === 'sa-wikisource');
+}
+
 const VALID_CATEGORIES = new Set<KnowledgeCategory>([
   'core',
   'dignity_relations',
@@ -106,7 +117,7 @@ export function sourceRefToPediaRoute(
   ref: SourceRef,
   highlightTermId?: string,
 ): PediaRoute {
-  if (ref.treatiseId === 'bphs' && !ref.edition) {
+  if (BUNDLED_CHAPTERS[ref.treatiseId] && !ref.edition) {
     return { view: 'treatise', treatiseId: ref.treatiseId };
   }
   if (ref.chapter !== undefined && String(ref.chapter).trim().length > 0) {

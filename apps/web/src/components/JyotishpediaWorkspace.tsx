@@ -2,6 +2,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALL_KNOWLEDGE_ENTRIES,
+  BUNDLED_CHAPTERS,
   CATEGORY_LABELS,
   KNOWLEDGE_CATEGORIES,
   TREATISES,
@@ -264,12 +265,12 @@ export function JyotishpediaWorkspace({
   const activeChapterTreatise = route.view === 'chapter' ? route.treatiseId : null;
   const activeChapterKey = route.view === 'chapter' ? route.chapter : null;
 
-  // A verse in a shared BPHS citation is numbered in the bundled edition.
+  // A verse in a shared citation is numbered in the bundled edition.
   // A local file can still be opened from the chapter list or immediately after import.
   const edition =
     route.view === 'chapter'
       ? (route.edition ??
-        (route.treatiseId === 'bphs' && (route.verseRef || route.highlightTermId)
+        (BUNDLED_CHAPTERS[route.treatiseId] && (route.verseRef || route.highlightTermId)
           ? 'corpus'
           : 'auto'))
       : 'auto';
@@ -281,9 +282,8 @@ export function JyotishpediaWorkspace({
     (manifest?.treatises[activeChapterTreatise]?.chapters.some(
       (c) => c.chapter === activeChapterKey,
     ) ??
-      (activeChapterTreatise === 'bphs' &&
-        Number(activeChapterKey) >= 1 &&
-        Number(activeChapterKey) <= 97));
+      (/^[1-9]\d*$/.test(activeChapterKey) &&
+        Number(activeChapterKey) <= (BUNDLED_CHAPTERS[activeChapterTreatise] ?? 0)));
   const hasLocalChapter = localChapters.some(
     (c) =>
       c.assetPath.startsWith(`local:${activeChapterTreatise}:`) && c.chapter === activeChapterKey,
@@ -970,7 +970,7 @@ export function JyotishpediaWorkspace({
                         <div className="pedia-item-sub">
                           {tr.author[locale]} ·{' '}
                           {manifest?.treatises[tr.id]?.edition ??
-                            (tr.id === 'bphs' ? 'Saṃskṛta Wikisource' : tr.edition)}
+                            (BUNDLED_CHAPTERS[tr.id] ? 'Saṃskṛta Wikisource' : tr.edition)}
                         </div>
                       </button>
 
@@ -1087,7 +1087,7 @@ export function JyotishpediaWorkspace({
               fontScale={fontScale}
               onChangeFontScale={onChangeFontScale}
               availableChapterKeys={
-                !manifest && route.treatiseId === 'bphs'
+                !manifest && BUNDLED_CHAPTERS[route.treatiseId]
                   ? []
                   : activeTreatiseChapters.map((c) => c.chapter)
               }
@@ -1126,13 +1126,13 @@ export function JyotishpediaWorkspace({
                 <span className="badge benefic">
                   {ru ? 'Издание: ' : 'Edition: '}
                   {manifest?.treatises[selectedTreatise.id]?.edition ??
-                    (selectedTreatise.id === 'bphs'
+                    (BUNDLED_CHAPTERS[selectedTreatise.id]
                       ? 'Saṃskṛta Wikisource'
                       : selectedTreatise.edition)}
                 </span>
               </div>
               <p className="pedia-lead">{selectedTreatise.description[locale]}</p>
-              {selectedTreatise.id === 'bphs' && manifest?.treatises.bphs && (
+              {BUNDLED_CHAPTERS[selectedTreatise.id] && manifest?.treatises[selectedTreatise.id] && (
                 <p className="pedia-edition-note">
                   {ru
                     ? 'Нумерованные строфы на санскрите, автоматическая транслитерация IAST и выборочные пересказы на русском и английском с помощью ИИ. Номера стихов зависят от редакции.'
@@ -1378,7 +1378,7 @@ export function JyotishpediaWorkspace({
                           <span className="pedia-source-card-meta">
                             {tr.fullName[locale]} ·{' '}
                             {src.edition ? 'Saṃskṛta Wikisource' : tr.edition}
-                            {src.treatiseId === 'bphs' &&
+                            {BUNDLED_CHAPTERS[src.treatiseId] &&
                               !src.edition &&
                               (ru
                                 ? ' · Нумерация этой ссылки с Викитекой не сверена'

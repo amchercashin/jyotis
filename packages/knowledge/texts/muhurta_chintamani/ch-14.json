@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "muhurta_chintamani",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "14",
+  "title": {
+    "ru": "Послесловие · семья автора",
+    "en": "Epilogue · the author’s lineage"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=84877",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Электронный источник указан на странице Викитеки. Выделены нумерованные строфы, объединены переносы в списках, нормализованы пробелы. IAST получена автоматически. Заголовки и пояснения подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Digital source credited on Wikisource. Numbered stanzas extracted, list fragments joined, spacing normalized. Automated IAST. Headings and notes prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "आसीद्धर्मपुरे षडङ्गनिगमाध्येतृद्विजैर्मण्डिते\nज्योतिर्वित्तिलकः फणीन्द्ररचिते भाष्ये कृतातिश्रमः\nतत्तज्जातकसंहितागणितकृन्मान्यो महाभूभुजां\nतर्कालंकृतिवेदवाक्यविलसद्बुद्धिः स चिन्तामाणः",
+      "iast": "āsīddharmapure ṣaḍaṅganigamādhyetṛdvijairmaṇḍite\njyotirvittilakaḥ phaṇīndraracite bhāṣye kṛtātiśramaḥ\ntattajjātakasaṃhitāgaṇitakṛnmānyo mahābhūbhujāṃ\ntarkālaṃkṛtivedavākyavilasadbuddhiḥ sa cintāmāṇaḥ"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "ज्योतिर्विद्गणवन्दितांघ्रिकमलस्तत्सूनुरासीत्कृती\nनाम्नाऽनन्त इति प्रथामधिगतो भूमण्डलाहस्करः\nयो रम्यां जनिपद्धतिं समकरोद्दुष्टाशयध्वंसिनीम्\nटीकां चोत्तमकामधेनुगणितेऽकार्षीत्सतां प्रीतये",
+      "iast": "jyotirvidgaṇavanditāṃghrikamalastatsūnurāsītkṛtī\nnāmnā'nanta iti prathāmadhigato bhūmaṇḍalāhaskaraḥ\nyo ramyāṃ janipaddhatiṃ samakarodduṣṭāśayadhvaṃsinīm\nṭīkāṃ cottamakāmadhenugaṇite'kārṣītsatāṃ prītaye"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "तदात्मज उदारधीर्विबुधनीलकण्ठानुजो\nगणेशपदपङ्कजं हृदि निधाय रामाभिधः\nगिरोशनगरे वरे भुजभुजेषुचन्द्रैर्मिते\nशके विनिरमादिमं खलु मुहूर्तचिन्तामणिम्",
+      "iast": "tadātmaja udāradhīrvibudhanīlakaṇṭhānujo\ngaṇeśapadapaṅkajaṃ hṛdi nidhāya rāmābhidhaḥ\ngirośanagare vare bhujabhujeṣucandrairmite\nśake viniramādimaṃ khalu muhūrtacintāmaṇim",
+      "synopses": {
+        "ru": "В заключении Рама называет себя и упоминает составление трактата.",
+        "en": "Rama names himself and the composition of the work in this closing stanza."
+      }
+    }
+  ],
+  "intro": {
+    "ru": "Ненумерованное послесловие в конце источника. Номер 14 служит для навигации.",
+    "en": "An unnumbered epilogue in the source. The number 14 is for navigation."
+  }
+}

@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["beautifulsoup4==4.15.0","requests==2.34.2","indic-transliteration==2.3.117"]
 # ///
-"""Reproduce the Sanskrit BPHS reading edition from pinned Wikisource revisions."""
+"""Reproduce the Sanskrit reading editions from pinned Wikisource revisions."""
 from pathlib import Path
 import argparse
 import json
@@ -12,6 +12,8 @@ import time
 from bs4 import BeautifulSoup
 from indic_transliteration import sanscript
 import requests
+
+import muhurta
 
 
 HERE = Path(__file__).parent.resolve()
@@ -25,8 +27,8 @@ def source(revision):
     return f"https://sa.wikisource.org/w/index.php?oldid={revision}"
 
 
-def load_html(cache, chapter):
-    revision = REVISIONS[str(chapter)]
+def load_html(cache, chapter, revision=None):
+    revision = revision or REVISIONS[str(chapter)]
     file = cache / f"{chapter}.html"
     if not file.exists():
         time.sleep(1)
@@ -71,9 +73,9 @@ def parse(html, chapter):
     return verses
 
 
-def get_notes():
+def get_notes(name="synopses.tsv"):
     notes = {}
-    for row in (HERE / "synopses.tsv").read_text().splitlines():
+    for row in (HERE / name).read_text().splitlines():
         if not row or row.startswith("#"):
             continue
         key, ru, en = row.split("\t")
@@ -81,6 +83,52 @@ def get_notes():
             raise ValueError(f"Invalid synopsis at {key}")
         notes[key] = localized(ru, en)
     return notes
+
+
+def build_muhurta(cache, documents):
+    titles = (HERE / "muhurta-titles.tsv").read_text().splitlines()
+    notes = get_notes("muhurta-notes.tsv")
+    html = load_html(cache, "mc", muhurta.REVISION)
+    chapters = []
+    for index, parts in muhurta.sections(html):
+        seen, damaged, passages = set(), [], []
+        for number, dev in parts:
+            if "Þ" in dev:
+                damaged.append(number)
+            dev = "\n".join(" ".join(line.split()) for line in dev.splitlines())
+            anchor = str(number) if number not in seen else f"{number}b"
+            seen.add(number)
+            passage = {
+                "id": f"v{anchor}", "number": str(number), "kind": "shloka",
+                "devanagari": dev,
+                "iast": sanscript.transliterate(dev, sanscript.DEVANAGARI, sanscript.IAST),
+            }
+            if note := notes.pop(f"{index}.{anchor}", None):
+                passage["synopses"] = note
+            passages.append(passage)
+        heading = {"chapter": str(index), "title": localized(*titles[index-1].split("\t"))}
+        asset = f"{muhurta.TREATISE}/ch-{index}.json"
+        chapters.append({
+            **heading, "assetPath": asset, "hasSanskrit": True, "verseCount": len(passages),
+            "synopsisCount": sum("synopses" in v for v in passages),
+        })
+        doc = {
+            "schemaVersion": 1, "treatiseId": muhurta.TREATISE, "edition": EDITION, **heading,
+            "attribution": {
+                "sanskritSource": source(muhurta.REVISION),
+                "translationNote": localized(
+                    "Участники Викитеки на санскрите. Электронный источник указан на странице Викитеки. Выделены нумерованные строфы, объединены переносы в списках, нормализованы пробелы. IAST получена автоматически. Заголовки и пояснения подготовлены для Jyotish Workbench.",
+                    "Sanskrit Wikisource contributors. Digital source credited on Wikisource. Numbered stanzas extracted, list fragments joined, spacing normalized. Automated IAST. Headings and notes prepared for Jyotish Workbench.",
+                ),
+            },
+            "passages": passages,
+        }
+        if intro := muhurta.introduction(index, damaged):
+            doc["intro"] = intro
+        documents[asset] = doc
+    if notes or len(titles) != len(chapters):
+        raise ValueError(f"Check Muhurta titles or notes: {list(notes.keys())}")
+    return {"treatiseId": muhurta.TREATISE, "edition": EDITION, "chapters": chapters}
 
 
 def build(cache):
@@ -144,15 +192,20 @@ def build(cache):
         documents[asset] = doc
     if notes:
         raise ValueError(f"Unknown verses: {list(notes.keys())}")
-    documents["manifest.json"] = {
-        "schemaVersion": 1, "updatedAt": "2026-12-13",
-        "treatises": {"bphs": {"treatiseId": "bphs", "edition": EDITION, "chapters": chapters}},
+    treatises = {
+        "bphs": {"treatiseId": "bphs", "edition": EDITION, "chapters": chapters},
+        muhurta.TREATISE: build_muhurta(cache, documents),
     }
-    (OUT / "bphs").mkdir(exist_ok=True)
+    documents["manifest.json"] = {
+        "schemaVersion": 1, "updatedAt": "2026-12-14", "treatises": treatises,
+    }
     for asset, content in documents.items():
+        (OUT / asset).parent.mkdir(exist_ok=True, parents=True)
         (OUT / asset).write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
-    print(len(chapters), "chapters,", sum(ch["verseCount"] for ch in chapters),
-          "passages,", sum(ch["synopsisCount"] for ch in chapters), "bilingual synopses")
+    for tid, text in treatises.items():
+        chs = text["chapters"]
+        print(tid, len(chs), "chapters,", sum(ch["verseCount"] for ch in chs),
+              "passages,", sum(ch["synopsisCount"] for ch in chs), "bilingual synopses")
 
 
 if __name__ == "__main__":

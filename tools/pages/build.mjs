@@ -70,10 +70,13 @@ function build(cwd, basePath, target) {
   if (stable) {
     assert.equal(sha, config.stableCommit.slice(0, 7));
     assert(!sw.includes('texts/bphs/'));
+    assert(!sw.includes('texts/muhurta_chintamani/'));
   } else {
     assert(sw.includes('texts/bphs/ch-6.json'));
     const manifest = JSON.parse(read(join(target, 'texts/manifest.json')));
     assert.equal(manifest.treatises.bphs.chapters.length, 97);
+    assert.equal(manifest.treatises.muhurta_chintamani.chapters.length, 14);
+    for (const chapter of [1, 2, 4]) assert(sw.includes(`texts/muhurta_chintamani/ch-${chapter}.json`));
   }
   console.log(`Verified ${basePath} ${sha}`);
 }

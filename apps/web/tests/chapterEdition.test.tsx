@@ -97,6 +97,20 @@ describe('chapter edition and load state', () => {
       edition: 'corpus',
     });
   });
+  it('isolates Muhurta citations from private files and stale verse numbers', async () => {
+    const doc = validateChapterDoc(readAsset('muhurta_chintamani/ch-1.json'));
+    vi.spyOn(texts, 'loadCorpusManifest').mockResolvedValue(manifest);
+    vi.spyOn(texts, 'listLocalChapters').mockResolvedValue([]);
+    const load = vi.spyOn(texts, 'loadTreatiseChapter').mockResolvedValue({ doc, source: 'corpus' });
+    const target = { view: 'chapter', treatiseId: 'muhurta_chintamani', chapter: '1' } as const;
+    const { container, rerender } = render(show({ ...target, verseRef: '3-4' }));
+    expect(await screen.findByText(/^Перечисляются божества/)).toBeTruthy();
+    expect(load).toHaveBeenCalledWith('muhurta_chintamani', '1', 'corpus');
+    expect(container.querySelectorAll('.pedia-passage.is-target')).toHaveLength(2);
+    rerender(show({ ...target, verseRef: '10-15', highlightTermId: 'panchanga.tithi' }));
+    expect(await screen.findByText(/^Ссылка относится к другой нумерации/)).toBeTruthy();
+    expect(container.querySelectorAll('.pedia-passage.is-target')).toHaveLength(0);
+  });
   it('does not substitute a numbered public verse for a missing local file and retries network failures', async () => {
     let successful = false;
     const network = vi.fn(async (url: string) => {

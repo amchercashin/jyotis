@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "muhurta_chintamani",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "1",
+  "title": {
+    "ru": "Благоприятные и неблагоприятные сочетания",
+    "en": "Auspicious and inauspicious combinations"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=84877",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Электронный источник указан на странице Викитеки. Выделены нумерованные строфы, объединены переносы в списках, нормализованы пробелы. IAST получена автоматически. Заголовки и пояснения подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Digital source credited on Wikisource. Numbered stanzas extracted, list fragments joined, spacing normalized. Automated IAST. Headings and notes prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "गौरीश्रवःकेतकपत्रभङ्गमाकृष्य हस्तेन ददन्मुखाग्रे\nविध्नं मुहूर्ताकलितद्वितीयदन्तप्ररोहो हरतु द्विपास्यः",
+      "iast": "gaurīśravaḥketakapatrabhaṅgamākṛṣya hastena dadanmukhāgre\nvidhnaṃ muhūrtākalitadvitīyadantapraroho haratu dvipāsyaḥ",
+      "synopses": {
+        "ru": "Вступительная строфа посвящена Ганеше.",
+        "en": "An invocation to Ganesha opens the text."
+      }
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "क्रियाकलापप्रतिपत्तिहेतुं संक्षिप्तसारार्थविलासगर्भम्\nअनन्तदैवज्ञसुतः स रामो मुहूर्तचिन्तामणिमातनोति",
+      "iast": "kriyākalāpapratipattihetuṃ saṃkṣiptasārārthavilāsagarbham\nanantadaivajñasutaḥ sa rāmo muhūrtacintāmaṇimātanoti",
+      "synopses": {
+        "ru": "Рама, сын Ананты, объясняет назначение краткого руководства по выбору времени для разных дел.",
+        "en": "Rama, the son of Ananta, explains the purpose of this short guide to choosing times for different activities."
+      }
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "तिथीशा वह्निकौ गौरी गणेशोऽहिर्गुहो रविः\nशिवो दुर्गाऽन्तको विश्वे हरिः कामः शिवः शशी",
+      "iast": "tithīśā vahnikau gaurī gaṇeśo'hirguho raviḥ\nśivo durgā'ntako viśve hariḥ kāmaḥ śivaḥ śaśī",
+      "synopses": {
+        "ru": "Перечисляются божества, связанные с лунными днями. Здесь обсуждаются соответствия титхи, а не формула их вычисления.",
+        "en": "The stanza lists deities associated with lunar days. It concerns tithi associations, without giving a calculation formula."
+      }
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "नन्दा च भद्रा च जया च रिक्ता पूर्णेति तिथ्योऽशुभमध्यशस्ताः\nसितेऽसिते शस्तसमाधमाः स्युः सितज्ञभौमार्किगुरौ च सिद्धाः",
+      "iast": "nandā ca bhadrā ca jayā ca riktā pūrṇeti tithyo'śubhamadhyaśastāḥ\nsite'site śastasamādhamāḥ syuḥ sitajñabhaumārkigurau ca siddhāḥ",
+      "synopses": {
+        "ru": "Названы пять повторяющихся групп титхи. Правила различают светлую и тёмную половины лунного месяца.",
+        "en": "Five recurring groups of tithis are named. The rules distinguish the waxing and waning halves of the lunar month."
+      }
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "नन्दा भद्रा नन्दिकाख्या जया च रिक्ता भद्रा पूर्णसञ्ज्ञा मृताऽर्कात्\nयाम्यं त्वाष्ट्रं वैश्वदेवं धनिष्ठाऽऽर्यम्णं ज्येष्ठाऽन्त्यं रवेर्दग्धभं स्यात्",
+      "iast": "nandā bhadrā nandikākhyā jayā ca riktā bhadrā pūrṇasañjñā mṛtā'rkāt\nyāmyaṃ tvāṣṭraṃ vaiśvadevaṃ dhaniṣṭhā''ryamṇaṃ jyeṣṭhā'ntyaṃ raverdagdhabhaṃ syāt"
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "षष्ठ्यादितिथयो मन्दाद्विलोमं प्रतिपद्बुधे\nसप्तम्यर्केऽधमाः षष्ठ्याद्यामाश्च रदधावने",
+      "iast": "ṣaṣṭhyāditithayo mandādvilomaṃ pratipadbudhe\nsaptamyarke'dhamāḥ ṣaṣṭhyādyāmāśca radadhāvane"
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "षष्ठ्यष्टमी भूतविधुक्षयेषु नो सेवेत ना तैलपले क्षुरं रतम्\nनाभ्यञ्जनं विश्वदशद्विके तिथौ धात्रीफलैः स्नानममाद्रिगोष्वसत्",
+      "iast": "ṣaṣṭhyaṣṭamī bhūtavidhukṣayeṣu no seveta nā tailapale kṣuraṃ ratam\nnābhyañjanaṃ viśvadaśadvike tithau dhātrīphalaiḥ snānamamādrigoṣvasat"
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "सूर्येशपञ्चाग्निरसाष्टनन्दा वेदाङ्गसप्ताश्विगजाङ्कशैलाः\nसूर्याङ्गसप्तोरगगोदिगीशा दग्धा विषाख्याश्च हुताशनाश्च",
+      "iast": "sūryeśapañcāgnirasāṣṭanandā vedāṅgasaptāśvigajāṅkaśailāḥ\nsūryāṅgasaptoragagodigīśā dagdhā viṣākhyāśca hutāśanāśca"
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "सूर्यादिवारे तिथयो भवन्ति मघाविशाखाशिवमूलवह्निः\nब्राह्मं करोऽर्काद्यमघण्टकाश्च शुभे विवर्ज्या गमने त्ववश्यम्",
+      "iast": "sūryādivāre tithayo bhavanti maghāviśākhāśivamūlavahniḥ\nbrāhmaṃ karo'rkādyamaghaṇṭakāśca śubhe vivarjyā gamane tvavaśyam"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "भाद्रे चन्द्रदृशौ नभस्यनलनेत्रे माधवे द्वादशी\nपौषे वेदशरा इषे दशशिवा मार्गेऽद्रिनागा मधौ\nगोष्टौ चोभयपक्षगाश्च तिथयः शून्या बुधैः कीर्तिता\nऊर्जाषाढतपस्यशुक्रतपसां कृष्णे शराङ्गाब्धयः",
+      "iast": "bhādre candradṛśau nabhasyanalanetre mādhave dvādaśī\npauṣe vedaśarā iṣe daśaśivā mārge'drināgā madhau\ngoṣṭau cobhayapakṣagāśca tithayaḥ śūnyā budhaiḥ kīrtitā\nūrjāṣāḍhatapasyaśukratapasāṃ kṛṣṇe śarāṅgābdhayaḥ"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "शक्राः पञ्च सिते शक्राद्र्यग्निविश्वरसाः क्रमात्\nतथा निन्द्यं शुभे सार्पं द्वादश्यां वैश्वमादिमे",
+      "iast": "śakrāḥ pañca site śakrādryagniviśvarasāḥ kramāt\ntathā nindyaṃ śubhe sārpaṃ dvādaśyāṃ vaiśvamādime"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "अनुराधा द्वितीयायां पञ्चम्यां पित्र्यभं तथा\nत्र्युत्तराश्च तृतीयायामेकादश्यां च रोहिणी",
+      "iast": "anurādhā dvitīyāyāṃ pañcamyāṃ pitryabhaṃ tathā\ntryuttarāśca tṛtīyāyāmekādaśyāṃ ca rohiṇī"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "स्वातीचित्रे त्रयोदश्यां सप्तम्यां हस्तराक्षसे\nनवम्यां कृत्तिकाऽष्टम्यां पूभा षष्ठ्यां च रोहिणी",
+      "iast": "svātīcitre trayodaśyāṃ saptamyāṃ hastarākṣase\nnavamyāṃ kṛttikā'ṣṭamyāṃ pūbhā ṣaṣṭhyāṃ ca rohiṇī"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "कदास्रभे त्वाष्ट्रवायू विश्वेज्यौ भगवासवौ\nवैश्वश्रुती पाशिपौष्णे अजपादग्निपित्र्यभे",
+      "iast": "kadāsrabhe tvāṣṭravāyū viśvejyau bhagavāsavau\nvaiśvaśrutī pāśipauṣṇe ajapādagnipitryabhe"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "चित्राद्वीशौ शिवाश्व्यर्काः श्रुतिमूले यमेन्द्रभे\nचैत्रादिमासे शून्याख्यास्तारा वित्तविनाशदाः",
+      "iast": "citrādvīśau śivāśvyarkāḥ śrutimūle yamendrabhe\ncaitrādimāse śūnyākhyāstārā vittavināśadāḥ"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "घटो झषो गौर्मिथुनं मेषकन्यालितौलिनः\nधनुः कर्को मृगः सिंहश्चैत्रादौ शून्यराशयः",
+      "iast": "ghaṭo jhaṣo gaurmithunaṃ meṣakanyālitaulinaḥ\ndhanuḥ karko mṛgaḥ siṃhaścaitrādau śūnyarāśayaḥ"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "पक्षादितस्त्वोजतिथौ घटैणौ मृगेन्द्रनक्रौ मिथुनाङ्गने च\nचापेन्दुभे कर्कहरी हयान्त्यौ गोन्त्यौ च नेष्टे तिथिशून्यलग्ने",
+      "iast": "pakṣāditastvojatithau ghaṭaiṇau mṛgendranakrau mithunāṅgane ca\ncāpendubhe karkaharī hayāntyau gontyau ca neṣṭe tithiśūnyalagne"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "तिथयो मासशून्याश्च शून्यलग्नानि यान्यपि\nमध्यदेशे विवर्ज्यानि न दूष्याणीतरेषु तु",
+      "iast": "tithayo māsaśūnyāśca śūnyalagnāni yānyapi\nmadhyadeśe vivarjyāni na dūṣyāṇītareṣu tu",
+      "synopses": {
+        "ru": "Для ряда ограничений автор оговаривает регион применения.",
+        "en": "The author limits the scope of some restrictions to a particular region."
+      }
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "पङ्ग्वन्धकाणलग्नानि मासशून्याश्च राशयः\nगौडमालवयोस्त्याज्या अन्यदेशे न गर्हिताः",
+      "iast": "paṅgvandhakāṇalagnāni māsaśūnyāśca rāśayaḥ\ngauḍamālavayostyājyā anyadeśe na garhitāḥ"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "वर्जयेत्सर्वकार्येषु हस्तार्कं पञ्चमीतिथौ\nभौमाश्विनीं च सप्तम्यां षष्ठ्यां चन्द्रैन्दवं तथा",
+      "iast": "varjayetsarvakāryeṣu hastārkaṃ pañcamītithau\nbhaumāśvinīṃ ca saptamyāṃ ṣaṣṭhyāṃ candraindavaṃ tathā",
+      "synopses": {
+        "ru": "Здесь и в следующей строфе рассматриваются сочетания дня недели, накшатры и титхи для выбора времени.",
+        "en": "This stanza and the next combine the weekday, nakshatra and tithi when selecting a time."
+      }
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "बुधानुराधाष्टम्यां दशम्यां भृगुरेवतीम्\nनवम्यां गुरुपुष्यं चैकादश्यां शनिरोहिणीम्",
+      "iast": "budhānurādhāṣṭamyāṃ daśamyāṃ bhṛgurevatīm\nnavamyāṃ gurupuṣyaṃ caikādaśyāṃ śanirohiṇīm",
+      "synopses": {
+        "ru": "Продолжение перечня сочетаний для дней недели. Упомянуты Анурадха, Ревати, Пушья и Рохини.",
+        "en": "The list of weekday combinations continues, mentioning Anuradha, Revati, Pushya and Rohini."
+      }
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "गृहप्रवेशे यात्रायां विवाहे च यथाक्रमम्\nभौमेऽश्विनीं शनौ ब्राह्मं गुरौ पुष्यं विवर्ज्जयेत्",
+      "iast": "gṛhapraveśe yātrāyāṃ vivāhe ca yathākramam\nbhaume'śvinīṃ śanau brāhmaṃ gurau puṣyaṃ vivarjjayet"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "आनन्दाख्यः कालदण्डश्च धूम्रो धाता सौम्यो ध्वांक्षकेतू क्रमेण\nश्रीवत्साख्यो वज्रकं मुद्गरश्च च्छत्रं मित्रं मानसं पद्मलुम्बौ",
+      "iast": "ānandākhyaḥ kāladaṇḍaśca dhūmro dhātā saumyo dhvāṃkṣaketū krameṇa\nśrīvatsākhyo vajrakaṃ mudgaraśca cchatraṃ mitraṃ mānasaṃ padmalumbau",
+      "synopses": {
+        "ru": "Начинается другой перечень йог, с Ананды. Его не следует смешивать с 27 нитья-йогами панчанги.",
+        "en": "A different series of yogas starts with Ananda. It is distinct from the 27 nitya yogas in the daily panchanga."
+      }
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "उत्पातमृत्यू किल काणसिद्धी शुभोऽमृताख्यो मुसलं गदश्च\nमातङ्गरक्षश्चरसुस्थिराख्यप्रवर्धमानाः फलदाः स्वनाम्ना",
+      "iast": "utpātamṛtyū kila kāṇasiddhī śubho'mṛtākhyo musalaṃ gadaśca\nmātaṅgarakṣaścarasusthirākhyapravardhamānāḥ phaladāḥ svanāmnā"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "दास्रादर्के मृगादिन्दौ सार्पाद्भौमे कराद्बुधे\nमैत्राद्गुरौ भृगौ वैश्वाद्गण्या मन्दे च वारुणात्",
+      "iast": "dāsrādarke mṛgādindau sārpādbhaume karādbudhe\nmaitrādgurau bhṛgau vaiśvādgaṇyā mande ca vāruṇāt"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "ध्वांक्षे वज्रे मुद्गरे चेषुनाड्यो वर्ज्या वेदाः पद्मलुम्बे गदेऽश्वाः\nधूम्रे काणे मौसले भूर्द्वयं द्वे रक्षोमृत्यूत्पातकालाश्च सर्वे",
+      "iast": "dhvāṃkṣe vajre mudgare ceṣunāḍyo varjyā vedāḥ padmalumbe gade'śvāḥ\ndhūmre kāṇe mausale bhūrdvayaṃ dve rakṣomṛtyūtpātakālāśca sarve"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "सूर्यभाद्वेदगोतर्कदिग्विश्वनखसम्मिते\nचन्द्रर्क्षे रवियोगाः स्युर्दोषसङ्घविनाशकाः",
+      "iast": "sūryabhādvedagotarkadigviśvanakhasammite\ncandrarkṣe raviyogāḥ syurdoṣasaṅghavināśakāḥ"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "सूर्येऽर्कमूलोत्तरपुष्यदास्रं चन्द्रे श्रुतिब्राह्मशशीज्यमैत्रम्\nभौमेऽश्व्यहिर्बुÞयकृशानुसार्पं ज्ञे ब्राह्ममैत्रार्ककृशानुचान्द्रम्",
+      "iast": "sūrye'rkamūlottarapuṣyadāsraṃ candre śrutibrāhmaśaśījyamaitram\nbhaume'śvyahirbuÞyakṛśānusārpaṃ jñe brāhmamaitrārkakṛśānucāndram"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "जीवेऽन्त्यमैत्राश्व्यदितीज्यधिष्ण्यं शुक्रेऽन्त्यमैत्राश्व्यदितिश्रवोभम्\nशनौ श्रुतिब्राह्मसमीरभानि सर्वार्थसिद्ध्यै कथितानि पूर्वैः",
+      "iast": "jīve'ntyamaitrāśvyaditījyadhiṣṇyaṃ śukre'ntyamaitrāśvyaditiśravobham\nśanau śrutibrāhmasamīrabhāni sarvārthasiddhyai kathitāni pūrvaiḥ"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "द्वीशात्तोयाद्वासवात्पौष्णभाच्च ब्राह्मात्पुष्यादर्यमर्क्षाच्चतुर्भैः\nस्यादुत्पातो मृत्युकाणौ च सिद्धिर्वा रेऽर्काद्ये तत्फलं नामतुल्यम्",
+      "iast": "dvīśāttoyādvāsavātpauṣṇabhācca brāhmātpuṣyādaryamarkṣāccaturbhaiḥ\nsyādutpāto mṛtyukāṇau ca siddhirvā re'rkādye tatphalaṃ nāmatulyam"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "कुयोगास्तिथिवारोत्थास्तिथिभोत्था भवारजाः\nहूणबङ्गखशेष्वेव वर्ज्यास्त्रितयजास्तथा",
+      "iast": "kuyogāstithivārotthāstithibhotthā bhavārajāḥ\nhūṇabaṅgakhaśeṣveva varjyāstritayajāstathā"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "सर्वस्मिन्विधुपापयुक्तनुलवावर्धे निशाह्नोर्घटी\nत्र्यंशं वै कुनवांशकं ग्रहणतः पूर्वं दिनानां त्रयम्\nउत्पातग्रहतोऽद्र्यहाँश्च शुभदोत्पातैश्च दुष्टं दिनं\nषण्मासं ग्रहभिन्नभं त्यज शुभे यौद्धं तथोत्पातभम्",
+      "iast": "sarvasminvidhupāpayuktanulavāvardhe niśāhnorghaṭī\ntryaṃśaṃ vai kunavāṃśakaṃ grahaṇataḥ pūrvaṃ dinānāṃ trayam\nutpātagrahato'dryahā~śca śubhadotpātaiśca duṣṭaṃ dinaṃ\nṣaṇmāsaṃ grahabhinnabhaṃ tyaja śubhe yauddhaṃ tathotpātabham"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "नेष्टं ग्रहर्क्षं सकलार्धपादग्रासे क्रमात्तर्कगुणेन्दुमासान्\nपूर्वं परस्तादुभयोस्त्रिघस्रा ग्रस्तेऽस्तगे वाभुदितेऽर्धखण्डे",
+      "iast": "neṣṭaṃ graharkṣaṃ sakalārdhapādagrāse kramāttarkaguṇendumāsān\npūrvaṃ parastādubhayostrighasrā graste'stage vābhudite'rdhakhaṇḍe"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "जन्मर्क्षमासतिथयो व्यतिपातभद्रावैधृत्यमापितृदिनानि तिथिक्षयर्द्धी\nन्यूनाधिमासकुलिकप्रहरार्द्धपाता विष्कम्भवज्रघटिकात्रयमेव वर्ज्यम्",
+      "iast": "janmarkṣamāsatithayo vyatipātabhadrāvaidhṛtyamāpitṛdināni tithikṣayarddhī\nnyūnādhimāsakulikapraharārddhapātā viṣkambhavajraghaṭikātrayameva varjyam",
+      "synopses": {
+        "ru": "Среди календарных факторов названы Вьятипата, Вайдхрити и Бхадра, а также удлинение и пропуск титхи.",
+        "en": "The list of calendar factors includes Vyatipata, Vaidhriti, Bhadra and the extension or omission of a tithi."
+      }
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "परिघार्धं पञ्च शूले षट् च गण्डातिगण्डयोः\nव्याघाते नव नाड्यश्च वर्ज्याः सर्वेषु कर्मसु",
+      "iast": "parighārdhaṃ pañca śūle ṣaṭ ca gaṇḍātigaṇḍayoḥ\nvyāghāte nava nāḍyaśca varjyāḥ sarveṣu karmasu",
+      "synopses": {
+        "ru": "Перечислены части йог Паригха, Шула, Ганда, Атиганда и Вьягхата, которые традиция предлагает учитывать при выборе времени.",
+        "en": "The verse treats portions of Parigha, Shula, Ganda, Atiganda and Vyaghata when choosing a time."
+      }
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "वेदाङ्गाष्टनवार्केन्द्रपक्षरन्ध्रतिथौ त्यजेत्\nवस्वङ्कमनुतत्त्वाशाः शरा नाडीः पराः शुभाः",
+      "iast": "vedāṅgāṣṭanavārkendrapakṣarandhratithau tyajet\nvasvaṅkamanutattvāśāḥ śarā nāḍīḥ parāḥ śubhāḥ"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "कुलिकः कालवेला च यमघण्टश्च कण्टकः\nवाराद्द्विघ्ने क्रमान्मन्दे बुधे जीवे कुजे क्षणः",
+      "iast": "kulikaḥ kālavelā ca yamaghaṇṭaśca kaṇṭakaḥ\nvārāddvighne kramānmande budhe jīve kuje kṣaṇaḥ"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "सूर्ये षट्स्वर नागदिङ्मनुमिताश्चन्द्रेऽब्धिषट् कुञ्जरा\nङ्कार्काविश्वपुरन्दराः क्षितिसुते द्व्यब्ध्यग्नितर्का दिशः\nसौम्ये द्व्यब्धिगजाङ्कदिङ्मनुमिता जीवे द्विषड्भास्कराः\nशक्राख्यास्तिथयः कलाश्च भृगुजे वेदेषुतर्क ग्रहाः",
+      "iast": "sūrye ṣaṭsvara nāgadiṅmanumitāścandre'bdhiṣaṭ kuñjarā\nṅkārkāviśvapurandarāḥ kṣitisute dvyabdhyagnitarkā diśaḥ\nsaumye dvyabdhigajāṅkadiṅmanumitā jīve dviṣaḍbhāskarāḥ\nśakrākhyāstithayaḥ kalāśca bhṛguje vedeṣutarka grahāḥ"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "दिग्भास्करा मनुमिताश्च शनौ शशिद्वि\nनागा दिशो भवदिवाकरसम्मिताश्च\nदुष्टक्षणः कुलिककण्टककालवेलाः\nस्युश्चार्द्धयामयमघण्टगताः कलांशः",
+      "iast": "digbhāskarā manumitāśca śanau śaśidvi\nnāgā diśo bhavadivākarasammitāśca\nduṣṭakṣaṇaḥ kulikakaṇṭakakālavelāḥ\nsyuścārddhayāmayamaghaṇṭagatāḥ kalāṃśaḥ"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "विपाशेरावतीतीरे शुतुद्रवाश्च त्रिपुष्करे\nविवाहादिशुभे नेष्टं होलिकाप्राग्दिनाष्टकम्",
+      "iast": "vipāśerāvatītīre śutudravāśca tripuṣkare\nvivāhādiśubhe neṣṭaṃ holikāprāgdināṣṭakam"
+    },
+    {
+      "id": "v41",
+      "number": "41",
+      "kind": "shloka",
+      "devanagari": "मृत्युक्रकचदग्धादीनिन्दौ शस्ते शुभाञ् जगुः\nकेचिद्यामोत्तरञ्चान्ये यात्रायामेव निन्दितान्",
+      "iast": "mṛtyukrakacadagdhādīnindau śaste śubhāñ jaguḥ\nkecidyāmottarañcānye yātrāyāmeva ninditān"
+    },
+    {
+      "id": "v42",
+      "number": "42",
+      "kind": "shloka",
+      "devanagari": "अयोगे सुयोगोऽपि चेत् स्यात्तदानीमयोगं निहत्यैष सिद्धिं तनोति\nपरे लग्नशुद्ध्या कुयोगादिनाशं दिनार्द्धोत्तरं विष्टिपूर्वं च शस्तम्",
+      "iast": "ayoge suyogo'pi cet syāttadānīmayogaṃ nihatyaiṣa siddhiṃ tanoti\npare lagnaśuddhyā kuyogādināśaṃ dinārddhottaraṃ viṣṭipūrvaṃ ca śastam",
+      "synopses": {
+        "ru": "При сочетании разных указаний автор приводит несколько подходов к тому, какое из них важнее.",
+        "en": "The author reports more than one view on how to weigh conflicting indications."
+      }
+    },
+    {
+      "id": "v43",
+      "number": "43",
+      "kind": "shloka",
+      "devanagari": "शुक्ले पूर्वार्धेऽष्टमीपञ्चदश्योर्भद्रैकादश्यां चतुर्थ्यां परार्धे\nकृष्णेऽन्त्यार्धे स्यात्तृतीयादशम्योः पूर्वे भागे सप्तमीशम्भुतिथ्योः",
+      "iast": "śukle pūrvārdhe'ṣṭamīpañcadaśyorbhadraikādaśyāṃ caturthyāṃ parārdhe\nkṛṣṇe'ntyārdhe syāttṛtīyādaśamyoḥ pūrve bhāge saptamīśambhutithyoḥ",
+      "synopses": {
+        "ru": "Перечень половин титхи, на которые приходится Бхадра, она же карана Вишти. Светлая и тёмная половины месяца рассмотрены отдельно.",
+        "en": "The text locates Bhadra, also called the Vishti karana, in halves of particular tithis, separately for waxing and waning fortnights."
+      }
+    },
+    {
+      "id": "v44",
+      "number": "44",
+      "kind": "shloka",
+      "devanagari": "पञ्चद्व्यद्रिकृताष्टरामरसभूयामादिघट्यः शरा\nविष्टेरास्यमसद्गजेन्दुरसरामाद्र्यश्वबाणाब्धिषु\nयामेष्वन्त्यघटीत्रयं शुभकरं पुच्छं तथा वासरे\nविष्टिस्तिथ्यपरार्धजा शुभकरी रात्रौ तु पूर्वार्धजा",
+      "iast": "pañcadvyadrikṛtāṣṭarāmarasabhūyāmādighaṭyaḥ śarā\nviṣṭerāsyamasadgajendurasarāmādryaśvabāṇābdhiṣu\nyāmeṣvantyaghaṭītrayaṃ śubhakaraṃ pucchaṃ tathā vāsare\nviṣṭistithyaparārdhajā śubhakarī rātrau tu pūrvārdhajā",
+      "synopses": {
+        "ru": "Обсуждаются части Вишти и различие между днём и ночью.",
+        "en": "The discussion continues with portions of Vishti and the distinction between day and night."
+      }
+    },
+    {
+      "id": "v45",
+      "number": "45",
+      "kind": "shloka",
+      "devanagari": "कुम्भकर्कद्वये मर्त्ये स्वर्गेऽब्जेऽजात्त्रयेऽलिगे\nस्त्रीधनुर्जूकनक्रेऽधो भद्रा तत्रैव तत्फलम्",
+      "iast": "kumbhakarkadvaye martye svarge'bje'jāttraye'lige\nstrīdhanurjūkanakre'dho bhadrā tatraiva tatphalam"
+    },
+    {
+      "id": "v46",
+      "number": "46",
+      "kind": "shloka",
+      "devanagari": "वाप्यारामतडागकूपभवनारम्भप्रतिष्ठे व्रता\nऽऽरम्भोत्सर्गवधूप्रवेशनमहादानानि सोमाष्टके\nगोदानाग्रयणप्रपाप्रथमकोपाकर्म वेदव्रतं\nनीलोद्वाहमथातिपन्नशिशुसंस्कारान् सुरस्थापनम्",
+      "iast": "vāpyārāmataḍāgakūpabhavanārambhapratiṣṭhe vratā\n''rambhotsargavadhūpraveśanamahādānāni somāṣṭake\ngodānāgrayaṇaprapāprathamakopākarma vedavrataṃ\nnīlodvāhamathātipannaśiśusaṃskārān surasthāpanam"
+    },
+    {
+      "id": "v47",
+      "number": "47",
+      "kind": "shloka",
+      "devanagari": "दीक्षामौञ्जिविवाहमुण्डनमपूर्वं देवतीर्थेक्षणं\nसंन्यासाग्निपरिग्रहौ नृपतिसन्दर्शाऽभिषेकौ गमम्\nचातुर्मास्यसमावृती श्रवणयोर्वेधं परीक्षां त्यजेद्\nवृद्धत्वास्तशिशुत्व इज्यसितयोर्न्यूनाधिमासे तथा",
+      "iast": "dīkṣāmauñjivivāhamuṇḍanamapūrvaṃ devatīrthekṣaṇaṃ\nsaṃnyāsāgniparigrahau nṛpatisandarśā'bhiṣekau gamam\ncāturmāsyasamāvṛtī śravaṇayorvedhaṃ parīkṣāṃ tyajed\nvṛddhatvāstaśiśutva ijyasitayornyūnādhimāse tathā"
+    },
+    {
+      "id": "v48",
+      "number": "48",
+      "kind": "shloka",
+      "devanagari": "अस्ते वर्ज्यं सिंहनक्रस्थजीवे वर्ज्यं केचिद्वक्रगे चातिचारे\nगुर्वादित्ये विश्वघस्रेऽपि पक्षे प्रोचुस्तद्वद्दन्तरत्नादिभूषाम्",
+      "iast": "aste varjyaṃ siṃhanakrasthajīve varjyaṃ kecidvakrage cāticāre\ngurvāditye viśvaghasre'pi pakṣe procustadvaddantaratnādibhūṣām"
+    },
+    {
+      "id": "v49",
+      "number": "49",
+      "kind": "shloka",
+      "devanagari": "सिंहे गुरौ सिंहलवे विवाहो नेष्टोऽथ गोदोत्तरतश्च यावत्\nभागीरथीयाम्यतटं हि दोषो नान्यत्र देशे तपनेऽपि मेषे",
+      "iast": "siṃhe gurau siṃhalave vivāho neṣṭo'tha godottarataśca yāvat\nbhāgīrathīyāmyataṭaṃ hi doṣo nānyatra deśe tapane'pi meṣe"
+    },
+    {
+      "id": "v50",
+      "number": "50",
+      "kind": "shloka",
+      "devanagari": "मघादिपञ्चपादेषु गुरुः सर्वत्र निन्दितः\nगङ्गागोदान्तरं हित्वा शेषाङ्घ्रिषु न दोषकृत्",
+      "iast": "maghādipañcapādeṣu guruḥ sarvatra ninditaḥ\ngaṅgāgodāntaraṃ hitvā śeṣāṅghriṣu na doṣakṛt"
+    },
+    {
+      "id": "v51",
+      "number": "51",
+      "kind": "shloka",
+      "devanagari": "मेषेऽर्के सन् व्रतोद्वाहो गङ्गागोदान्तरेऽपि च\nसर्वः सिंहगुरुर्वर्ज्यः कलिङ्गे गौडगुर्जरे",
+      "iast": "meṣe'rke san vratodvāho gaṅgāgodāntare'pi ca\nsarvaḥ siṃhagururvarjyaḥ kaliṅge gauḍagurjare"
+    },
+    {
+      "id": "v52",
+      "number": "52",
+      "kind": "shloka",
+      "devanagari": "रेवापूर्वे गण्डकीपश्चिमे च शोणस्योदग्दक्षिने नीच इज्यः\nवर्ज्यो नायं कौङ्कणे मागधे च गौडे सिन्धौ वर्जनीयः शुभेषु",
+      "iast": "revāpūrve gaṇḍakīpaścime ca śoṇasyodagdakṣine nīca ijyaḥ\nvarjyo nāyaṃ kauṅkaṇe māgadhe ca gauḍe sindhau varjanīyaḥ śubheṣu"
+    },
+    {
+      "id": "v53",
+      "number": "53",
+      "kind": "shloka",
+      "devanagari": "गोजान्त्यकुम्भेतरभेऽतिचारगो नो पूर्वराशिं गुरुरेति वक्रितः\nतदा विलुप्ताब्द इहातिनिन्दितः शुभेषु रेवासुरनिम्नगान्तरे",
+      "iast": "gojāntyakumbhetarabhe'ticārago no pūrvarāśiṃ gurureti vakritaḥ\ntadā viluptābda ihātininditaḥ śubheṣu revāsuranimnagāntare"
+    },
+    {
+      "id": "v54",
+      "number": "54",
+      "kind": "shloka",
+      "devanagari": "पादोनरेखापरपूर्वयोजनैः पलैर्युतोनास्तिथयो दिनार्धतः\nऊनाधिकास्तद्विवरोद्भवैः पलैरूर्ध्वं तथाऽधो दिनपप्रवेशनम्",
+      "iast": "pādonarekhāparapūrvayojanaiḥ palairyutonāstithayo dinārdhataḥ\nūnādhikāstadvivarodbhavaiḥ palairūrdhvaṃ tathā'dho dinapapraveśanam"
+    },
+    {
+      "id": "v55",
+      "number": "55",
+      "kind": "shloka",
+      "devanagari": "वारादेर्घटिका द्विघ्नाः स्वाक्षहृच्छेषवर्जिताः\nसैकास्तष्टा नगैः कालहोरेशा दिनपात् क्रमात्",
+      "iast": "vārāderghaṭikā dvighnāḥ svākṣahṛccheṣavarjitāḥ\nsaikāstaṣṭā nagaiḥ kālahoreśā dinapāt kramāt",
+      "synopses": {
+        "ru": "Для определения управителя хоры используют время от начала дня и последовательность управителей от хозяина дня. Здесь приводится правило в гхати.",
+        "en": "The rule for the lord of a hora uses elapsed time from the start of the day and a sequence beginning with the weekday lord. It is expressed in ghatis."
+      }
+    },
+    {
+      "id": "v56",
+      "number": "56",
+      "kind": "shloka",
+      "devanagari": "वारे प्रोक्तं कालहोरासु तस्य धिष्ण्ये प्रोक्तं स्वामितिथ्यंशकेऽस्य\nकुर्याद्दिक्छूलादि चिन्त्यं क्षणेषु नैवोल्लंध्यः पारिघश्चापि दण्डः",
+      "iast": "vāre proktaṃ kālahorāsu tasya dhiṣṇye proktaṃ svāmitithyaṃśake'sya\nkuryāddikchūlādi cintyaṃ kṣaṇeṣu naivollaṃdhyaḥ pārighaścāpi daṇḍaḥ",
+      "synopses": {
+        "ru": "Правила, приведённые для дня планеты, автор соотносит и с её хорами.",
+        "en": "The author connects rules for a planet’s weekday with the hours ruled by that planet."
+      }
+    },
+    {
+      "id": "v57",
+      "number": "57",
+      "kind": "shloka",
+      "devanagari": "मन्वाद्यास्त्रितिथी मधौ तिथिरवी ऊर्जे शुचौ दिक्तिथी\nज्येष्ठेऽन्त्ये च तिथिस्त्विषे नव तपस्यश्वाः सहस्ये शिवाः\nभाद्रेऽग्निश्च सिते त्वमाष्टनभसः कृष्णे युगाद्याः सिते\nगोऽग्नी बाहुलराधयोर्मदनदर्शौ भाद्रमाघासिते",
+      "iast": "manvādyāstritithī madhau tithiravī ūrje śucau diktithī\njyeṣṭhe'ntye ca tithistviṣe nava tapasyaśvāḥ sahasye śivāḥ\nbhādre'gniśca site tvamāṣṭanabhasaḥ kṛṣṇe yugādyāḥ site\ngo'gnī bāhularādhayormadanadarśau bhādramāghāsite"
+    }
+  ],
+  "intro": {
+    "ru": "В источнике повреждённый знак Þ в строфах 28. Мы сохранили его и в транслитерации.",
+    "en": "The source has a damaged character Þ in 28, retained in the transliteration."
+  }
+}

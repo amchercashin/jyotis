@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "muhurta_chintamani",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "2",
+  "title": {
+    "ru": "Накшатры",
+    "en": "Nakshatras"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=84877",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Электронный источник указан на странице Викитеки. Выделены нумерованные строфы, объединены переносы в списках, нормализованы пробелы. IAST получена автоматически. Заголовки и пояснения подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Digital source credited on Wikisource. Numbered stanzas extracted, list fragments joined, spacing normalized. Automated IAST. Headings and notes prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "नासत्याऽन्तकवह्निधातृशशभृद्रुद्रादितीज्योरगा\nऋक्षेशाः पितरो भगोऽर्यमरवी त्वष्टा समीरः क्रमात्\nशक्राग्नी खलु मित्र इन्द्रनिरृतिक्षीराणि विश्वे विधि\nर्गोविन्दो वसुतोयपाऽजचरणाऽहिर्बुÞयपूषाभिधाः",
+      "iast": "nāsatyā'ntakavahnidhātṛśaśabhṛdrudrāditījyoragā\nṛkṣeśāḥ pitaro bhago'ryamaravī tvaṣṭā samīraḥ kramāt\nśakrāgnī khalu mitra indranirṛtikṣīrāṇi viśve vidhi\nrgovindo vasutoyapā'jacaraṇā'hirbuÞyapūṣābhidhāḥ",
+      "synopses": {
+        "ru": "Последовательно перечисляются божества накшатр. Часть имён сокращена, в электронной записи есть повреждённый знак.",
+        "en": "An ordered list of nakshatra deities. Several names are abbreviated and the electronic text contains a damaged character."
+      }
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "उत्तरात्रयरोहिण्यो भास्करश्च ध्रुवं स्थिरम्\nतत्र स्थिरं बीजगेहशान्त्यारामादि सिद्धये",
+      "iast": "uttarātrayarohiṇyo bhāskaraśca dhruvaṃ sthiram\ntatra sthiraṃ bījagehaśāntyārāmādi siddhaye",
+      "synopses": {
+        "ru": "Три Уттары и Рохини составляют группу устойчивых накшатр. В числе примеров названы работы с семенами, домом и садом.",
+        "en": "The three Uttaras and Rohini belong to the fixed group. Examples include work on seeds, a house and a garden."
+      }
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "स्वात्यादित्ये श्रुतेस्त्रीणि चन्द्रश्चापि चरं चलम्\nतस्मिन् गजादिकारोहो वाटिकागमनादिकम्",
+      "iast": "svātyāditye śrutestrīṇi candraścāpi caraṃ calam\ntasmin gajādikāroho vāṭikāgamanādikam",
+      "synopses": {
+        "ru": "Подвижная группа связана в том числе с перемещением. В перечне используются имена божеств как сокращения для накшатр.",
+        "en": "The movable group is linked with activities involving movement. Divine names stand in for some nakshatras in this list."
+      }
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "पूर्वात्रयं याम्यमघे उग्रं क्रूरं कुजस्तथा\nतस्मिन् घाताग्निशाठ्यानि विषशस्त्रादि सिद्ध्यति",
+      "iast": "pūrvātrayaṃ yāmyamaghe ugraṃ krūraṃ kujastathā\ntasmin ghātāgniśāṭhyāni viṣaśastrādi siddhyati",
+      "synopses": {
+        "ru": "Три Пурвы, Бхарани и Магха отнесены к группе угра, или крура. Это категория выбора времени.",
+        "en": "The three Purvas, Bharani and Magha are assigned to the ugra or krura group in electional astrology."
+      }
+    },
+    {
+      "id": "v5",
+      "number": "5",
+      "kind": "shloka",
+      "devanagari": "विशाखाग्नेयभे सौम्यो मिश्रं साधारणं स्मृतम्\nतत्राग्निकार्यं मिश्रं च वृषोत्सर्गादि सिद्ध्यति",
+      "iast": "viśākhāgneyabhe saumyo miśraṃ sādhāraṇaṃ smṛtam\ntatrāgnikāryaṃ miśraṃ ca vṛṣotsargādi siddhyati",
+      "synopses": {
+        "ru": "Вишакха и Криттика входят в смешанную группу.",
+        "en": "Vishakha and Krittika belong to the mixed group."
+      }
+    },
+    {
+      "id": "v6",
+      "number": "6",
+      "kind": "shloka",
+      "devanagari": "हस्ताश्विपुष्याभिजितः क्षिप्रं लघु गुरुस्तथा\nतस्मिन् पण्यरतिज्ञानं भूषाशिल्पकलादिकम्",
+      "iast": "hastāśvipuṣyābhijitaḥ kṣipraṃ laghu gurustathā\ntasmin paṇyaratijñānaṃ bhūṣāśilpakalādikam",
+      "synopses": {
+        "ru": "Хаста, Ашвини, Пушья и Абхиджит отнесены к быстрой, или лёгкой, группе. Здесь упомянута и Абхиджит, хотя расчёт долгот в приложении делит круг на 27 частей.",
+        "en": "Hasta, Ashwini, Pushya and Abhijit form the quick or light group. This list includes Abhijit, while the app divides the zodiac into 27 equal nakshatras."
+      }
+    },
+    {
+      "id": "v7",
+      "number": "7",
+      "kind": "shloka",
+      "devanagari": "मृगान्त्यचित्रामित्रर्क्षं मृदु मैत्रं भृगुस्तथा\nतत्र गीताम्बरक्रीडा मित्रकार्यं विभूषणम्",
+      "iast": "mṛgāntyacitrāmitrarkṣaṃ mṛdu maitraṃ bhṛgustathā\ntatra gītāmbarakrīḍā mitrakāryaṃ vibhūṣaṇam",
+      "synopses": {
+        "ru": "К мягкой, или дружественной, группе отнесены Мригашира, Ревати, Читра и Анурадха.",
+        "en": "Mrigashira, Revati, Chitra and Anuradha are assigned to the gentle or friendly group."
+      }
+    },
+    {
+      "id": "v8",
+      "number": "8",
+      "kind": "shloka",
+      "devanagari": "मूलेन्द्रार्द्राहिभं सौरिस्तीक्ष्णं दारुणसंज्ञकम्\nतत्राभिचारघातोग्रभेदाः पशुदमादिकम्",
+      "iast": "mūlendrārdrāhibhaṃ sauristīkṣṇaṃ dāruṇasaṃjñakam\ntatrābhicāraghātograbhedāḥ paśudamādikam",
+      "synopses": {
+        "ru": "Далее приведена острая группа, включающая Мулу, Джйештху, Ардру и Ашлешу.",
+        "en": "The sharp group follows, including Mula, Jyeshtha, Ardra and Ashlesha."
+      }
+    },
+    {
+      "id": "v9",
+      "number": "9",
+      "kind": "shloka",
+      "devanagari": "मूलाहिमिश्रोग्रमघोमुखं भवेदूर्ध्वास्यमार्द्रेज्यहरित्रयं ध्रुवम्\nतिर्यङ्मुखं मैत्रकरानिलादितिज्येष्ठाश्विभानीदृशकृत्यमेषु सत्",
+      "iast": "mūlāhimiśrogramaghomukhaṃ bhavedūrdhvāsyamārdrejyaharitrayaṃ dhruvam\ntiryaṅmukhaṃ maitrakarānilāditijyeṣṭhāśvibhānīdṛśakṛtyameṣu sat"
+    },
+    {
+      "id": "v10",
+      "number": "10",
+      "kind": "shloka",
+      "devanagari": "पौष्णध्रुवाश्विकरपञ्चकवासवेज्या\nदित्ये प्रवालरदशङ्खसुवर्णवस्त्रम्\nधार्यं विरक्तशनिचन्द्रकुजेऽह्नि रक्तं\nभौमे ध्रुवादितियुगे सुभगा न दध्यात्",
+      "iast": "pauṣṇadhruvāśvikarapañcakavāsavejyā\nditye pravālaradaśaṅkhasuvarṇavastram\ndhāryaṃ viraktaśanicandrakuje'hni raktaṃ\nbhaume dhruvāditiyuge subhagā na dadhyāt"
+    },
+    {
+      "id": "v11",
+      "number": "11",
+      "kind": "shloka",
+      "devanagari": "वस्त्राणां नवभागकेषु च चतुष्कोणेऽमरा राक्षसा\nमध्यत्र्यंशगता नरास्तु सदशे पाशे च मध्यांशयाः\nदग्धे वा स्फुटितेऽम्बरे नवतरे पङ्कादिलिप्ते न स\nद्रक्षॐऽशे नृसुरांशयोः शुभमसत्सर्वांशके प्रान्ततः",
+      "iast": "vastrāṇāṃ navabhāgakeṣu ca catuṣkoṇe'marā rākṣasā\nmadhyatryaṃśagatā narāstu sadaśe pāśe ca madhyāṃśayāḥ\ndagdhe vā sphuṭite'mbare navatare paṅkādilipte na sa\ndrakṣaoṃ'śe nṛsurāṃśayoḥ śubhamasatsarvāṃśake prāntataḥ"
+    },
+    {
+      "id": "v12",
+      "number": "12",
+      "kind": "shloka",
+      "devanagari": "विप्राज्ञया तथोद्वाहे राज्ञा प्रीत्याऽर्पितञ्च यत्\nनिन्द्येऽपि धिष्ण्ये वारादौ वस्त्रं धार्यं जगुर्बुधाः",
+      "iast": "viprājñayā tathodvāhe rājñā prītyā'rpitañca yat\nnindye'pi dhiṣṇye vārādau vastraṃ dhāryaṃ jagurbudhāḥ"
+    },
+    {
+      "id": "v13",
+      "number": "13",
+      "kind": "shloka",
+      "devanagari": "राधामूलमृदुध्रुवर्क्षवरुणक्षिप्रैर्लतापादपा\nरोपोऽथो नृपदर्शनं ध्रुवमृदुक्षिप्रश्रवोवासवैः\nतीक्ष्णोप्राम्बुपभेषु मद्यमुदितं क्षिप्रान्त्यवह्नीन्द्रमा\nदित्येन्द्राम्बुपवासवेषु हि गवां शस्तः क्रयो विक्रयः",
+      "iast": "rādhāmūlamṛdudhruvarkṣavaruṇakṣiprairlatāpādapā\nropo'tho nṛpadarśanaṃ dhruvamṛdukṣipraśravovāsavaiḥ\ntīkṣṇoprāmbupabheṣu madyamuditaṃ kṣiprāntyavahnīndramā\ndityendrāmbupavāsaveṣu hi gavāṃ śastaḥ krayo vikrayaḥ"
+    },
+    {
+      "id": "v14",
+      "number": "14",
+      "kind": "shloka",
+      "devanagari": "लग्ने शुभे चाष्टमशुद्धिसंयुते रक्षा पशूनां निजयोनिभे चरे\nरिक्ताऽष्टमीदर्शकुजश्रवोध्रुवत्वाष्ट्रेषु यानं स्थितिवेशनं न सत्",
+      "iast": "lagne śubhe cāṣṭamaśuddhisaṃyute rakṣā paśūnāṃ nijayonibhe care\nriktā'ṣṭamīdarśakujaśravodhruvatvāṣṭreṣu yānaṃ sthitiveśanaṃ na sat"
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "भैषज्यं सल्लघुमृदुचरे मूलभे द्व्यङ्गलग्ने\nशुक्रेन्द्विज्ये विदि च दिवसे चापि तेषां रवेश्च\nशुद्धे रिष्फद्युनमृतिगृहे सत्तिथौ नो जनेर्भे\nसूचीकर्माऽप्यदितिवसुभत्वाष्ट्रमित्राश्विपुष्ये",
+      "iast": "bhaiṣajyaṃ sallaghumṛducare mūlabhe dvyaṅgalagne\nśukrendvijye vidi ca divase cāpi teṣāṃ raveśca\nśuddhe riṣphadyunamṛtigṛhe sattithau no janerbhe\nsūcīkarmā'pyaditivasubhatvāṣṭramitrāśvipuṣye"
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "क्रयर्क्षे विक्रयो नेष्टो विक्रयर्क्षे क्रयोऽपि न\nपौष्णाम्बुपाश्विनीवातश्रवश्चित्राः क्रये शुभाः",
+      "iast": "krayarkṣe vikrayo neṣṭo vikrayarkṣe krayo'pi na\npauṣṇāmbupāśvinīvātaśravaścitrāḥ kraye śubhāḥ"
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "पूर्वाद्वीशकृशानुसार्पयमभे केन्द्रद्विकोणे शुभैः\nषट्त्र्यायेष्वशुभैर्विना घटतनुं सन्विक्रयः सत्तिथौ\nरिक्ताभौमघटान्विना च विपणिर्मित्रध्रुवक्षिग्रभै\nर्लग्ने चन्द्रसिते व्ययाष्टरहितैः पापैः शुभैर्द्व्यायखे",
+      "iast": "pūrvādvīśakṛśānusārpayamabhe kendradvikoṇe śubhaiḥ\nṣaṭtryāyeṣvaśubhairvinā ghaṭatanuṃ sanvikrayaḥ sattithau\nriktābhaumaghaṭānvinā ca vipaṇirmitradhruvakṣigrabhai\nrlagne candrasite vyayāṣṭarahitaiḥ pāpaiḥ śubhairdvyāyakhe"
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "क्षिप्रान्त्यवस्विन्दुमरुञ्जलेशादित्येष्वरक्तारदिने प्रशस्तम्\nस्याद्वाजिकृत्त्यं त्वथ हस्तिकार्यं कुर्यान्मृदुक्षिप्रचरेषु विद्वान्",
+      "iast": "kṣiprāntyavasvindumaruñjaleśādityeṣvaraktāradine praśastam\nsyādvājikṛttyaṃ tvatha hastikāryaṃ kuryānmṛdukṣipracareṣu vidvān"
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "स्याद् भूषाघटनं त्रिपुष्करचरक्षिप्रध्रुवे रत्नयुक्\nतत्तीक्ष्णोग्रविहीनभे रविकुजे मेषालिसिंहे तनौ\nतन्मुक्तासहितं चरध्रुवमृदुक्षिप्रे शुभे सत्तनौ\nतीक्ष्णोग्राश्विमृगे द्विदैवदहने शस्त्रं शुभं घट्टितम्",
+      "iast": "syād bhūṣāghaṭanaṃ tripuṣkaracarakṣipradhruve ratnayuk\ntattīkṣṇogravihīnabhe ravikuje meṣālisiṃhe tanau\ntanmuktāsahitaṃ caradhruvamṛdukṣipre śubhe sattanau\ntīkṣṇogrāśvimṛge dvidaivadahane śastraṃ śubhaṃ ghaṭṭitam"
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "मुद्राणां पातनं सद्ध्रुवमृदुचरभक्षिप्रभैर्वीन्दुसौरे\nघस्रे पूर्णाजयाख्ये न च गुरुभृगुजास्ते विलग्ने शुभैः स्यात्\nवस्त्राणां क्षालनं सद्वसुहयदिनकृत्पञ्चकादित्यपुष्ये\nनो रिक्तापर्वषष्ठीपितृदिनरविजज्ञेषु कार्यं कदापि",
+      "iast": "mudrāṇāṃ pātanaṃ saddhruvamṛducarabhakṣiprabhairvīndusaure\nghasre pūrṇājayākhye na ca gurubhṛgujāste vilagne śubhaiḥ syāt\nvastrāṇāṃ kṣālanaṃ sadvasuhayadinakṛtpañcakādityapuṣye\nno riktāparvaṣaṣṭhīpitṛdinaravijajñeṣu kāryaṃ kadāpi"
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "सन्धार्याः कुन्तवर्मेष्वसनशरकृपाणासिपुत्र्यो विरिक्ते\nशुक्रेज्यार्केऽह्नि मैत्रध्रुवलघुसहितादित्यशाक्रद्विदैवे\nस्युर्लग्नेऽपि स्थिराख्ये शशिनि च शुभदृष्टे शुभैः केन्द्रगैः स्या\nद्भोगः शय्यासनादेर्ध्रुवमृदुलघुहर्यन्तकादित्य इष्टः",
+      "iast": "sandhāryāḥ kuntavarmeṣvasanaśarakṛpāṇāsiputryo virikte\nśukrejyārke'hni maitradhruvalaghusahitādityaśākradvidaive\nsyurlagne'pi sthirākhye śaśini ca śubhadṛṣṭe śubhaiḥ kendragaiḥ syā\ndbhogaḥ śayyāsanāderdhruvamṛdulaghuharyantakāditya iṣṭaḥ"
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "अन्धाक्षं वसुपुष्यधातृजलभद्वीशार्यमान्त्याभिधं\nमन्दाक्षं रविविश्वमित्रजलपाश्लेषाश्विचान्द्रं भवेत्\nमध्याक्षं शिवपित्रजैकचरणत्वाष्ट्रैन्द्रविध्यन्तकं\nस्वक्षं स्वात्यदितिश्रवोदहनभाहिर्बुÞयरक्षो भगम्",
+      "iast": "andhākṣaṃ vasupuṣyadhātṛjalabhadvīśāryamāntyābhidhaṃ\nmandākṣaṃ raviviśvamitrajalapāśleṣāśvicāndraṃ bhavet\nmadhyākṣaṃ śivapitrajaikacaraṇatvāṣṭraindravidhyantakaṃ\nsvakṣaṃ svātyaditiśravodahanabhāhirbuÞyarakṣo bhagam"
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "विनष्टार्थस्य लाभोऽन्धे शीघ्रं मन्दे प्रयत्नतः\nस्याद्दूरे श्रवणं मध्ये श्रुत्याप्ती न सुलोचने",
+      "iast": "vinaṣṭārthasya lābho'ndhe śīghraṃ mande prayatnataḥ\nsyāddūre śravaṇaṃ madhye śrutyāptī na sulocane"
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "तीक्ष्णमिश्रध्रुवोग्रैर्यद् द्रव्यं दत्तं निवेशितम्\nप्रयुक्तं च विनष्टं च विष्ट्यां पाते च नाप्यते",
+      "iast": "tīkṣṇamiśradhruvograiryad dravyaṃ dattaṃ niveśitam\nprayuktaṃ ca vinaṣṭaṃ ca viṣṭyāṃ pāte ca nāpyate"
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "मित्रार्कध्रुववासवाम्बुपमघातोयान्त्यपुष्येन्दुभिः\nपापैर्हीनबलैस्तनौ सुरगुरौ ज्ञे वा भृगौ खे विधौ\nआप्ये सर्वजलाशयस्य खननं व्यम्भोमघैः सेन्द्रभै\nस्तैर्नृत्यं हिबुके शुभैस्तनुगृहे ज्ञेऽब्जे ज्ञराशौ शुभम्",
+      "iast": "mitrārkadhruvavāsavāmbupamaghātoyāntyapuṣyendubhiḥ\npāpairhīnabalaistanau suragurau jñe vā bhṛgau khe vidhau\nāpye sarvajalāśayasya khananaṃ vyambhomaghaiḥ sendrabhai\nstairnṛtyaṃ hibuke śubhaistanugṛhe jñe'bje jñarāśau śubham"
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "क्षिप्रे मैत्रे वित्सितार्केज्यवारे सौम्ये लग्नेऽर्के कुजे वा खलाभे\nयोनेर्मैत्र्यां राशिपोश्चापि मैत्र्यां सेवा कार्या स्वामिनः सेवकेन",
+      "iast": "kṣipre maitre vitsitārkejyavāre saumye lagne'rke kuje vā khalābhe\nyonermaitryāṃ rāśipoścāpi maitryāṃ sevā kāryā svāminaḥ sevakena"
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "स्वात्यादित्यमृदुद्विदैवगुरुभे कर्णत्रयाश्वे चरे\nलग्ने धर्मसुताष्टशुद्धिसहिते द्रव्यप्रयोगः शुभः\nनारे ग्राह्यमृणं तु संक्रमदिने वृद्धौ करेऽर्केऽह्नि यत्\nतद्वंशेषु भवेदृणं न च बुधे देयं कदाचिद्धनम्",
+      "iast": "svātyādityamṛdudvidaivagurubhe karṇatrayāśve care\nlagne dharmasutāṣṭaśuddhisahite dravyaprayogaḥ śubhaḥ\nnāre grāhyamṛṇaṃ tu saṃkramadine vṛddhau kare'rke'hni yat\ntadvaṃśeṣu bhavedṛṇaṃ na ca budhe deyaṃ kadāciddhanam"
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "मूलद्वीशमघाचरध्रुवमृदुक्षिप्रैर्विनाऽर्क शनिं\nपापैर्हीनबलैर्विधौ जललवे शुक्रे विधौ मांसले\nलग्ने देवगुरौ हलप्रवहणं शस्तं न सिंहे घटे\nकर्काजैणधटे तनौ क्षयकरं रिक्तासु षष्ठ्यां तथा",
+      "iast": "mūladvīśamaghācaradhruvamṛdukṣiprairvinā'rka śaniṃ\npāpairhīnabalairvidhau jalalave śukre vidhau māṃsale\nlagne devagurau halapravahaṇaṃ śastaṃ na siṃhe ghaṭe\nkarkājaiṇadhaṭe tanau kṣayakaraṃ riktāsu ṣaṣṭhyāṃ tathā"
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "एतेषु श्रुतिवारुणादितिविशाखोडूनि भौमं विना\nबीजोप्तिर्गदिता शुभा त्वगुभतोऽष्टाग्नीन्दुरामेन्दवः\nरामेन्द्वग्नियुगान्यसच्छुभकराण्युप्तौ हलेऽर्कोज्झिताद्\nभाद्रामाष्टनवाष्टभानि मुनिभिः प्रोक्तान्यसत्सन्ति च",
+      "iast": "eteṣu śrutivāruṇāditiviśākhoḍūni bhaumaṃ vinā\nbījoptirgaditā śubhā tvagubhato'ṣṭāgnīndurāmendavaḥ\nrāmendvagniyugānyasacchubhakarāṇyuptau hale'rkojjhitād\nbhādrāmāṣṭanavāṣṭabhāni munibhiḥ proktānyasatsanti ca"
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "त्वाष्ट्रान्मित्रकभाद् द्वयेऽम्बुपलघुश्रोत्रे शिरामोक्षणं\nभौमार्केज्यदिने विरेकवमनाद्यं स्याद्बुधार्की विना\nमित्रक्षिप्रचरध्रुवे रविशुभाहे लग्नवर्गे विदो\nजीवस्यापि तनौ गुरौ निगदिता धर्मक्रिया तद्बले",
+      "iast": "tvāṣṭrānmitrakabhād dvaye'mbupalaghuśrotre śirāmokṣaṇaṃ\nbhaumārkejyadine virekavamanādyaṃ syādbudhārkī vinā\nmitrakṣipracaradhruve raviśubhāhe lagnavarge vido\njīvasyāpi tanau gurau nigaditā dharmakriyā tadbale"
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "तीक्ष्णाजपादकरवह्निवसुश्रुतीन्दु\nस्वातीमघोत्तरजलान्तकतक्षपुष्ये\nमन्दाररिक्तरहिते दिवसेऽतिशस्ता\nधान्यच्छिदा निगदिता स्थिरभे विलग्ने",
+      "iast": "tīkṣṇājapādakaravahnivasuśrutīndu\nsvātīmaghottarajalāntakatakṣapuṣye\nmandārariktarahite divase'tiśastā\ndhānyacchidā nigaditā sthirabhe vilagne"
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "भाग्यार्यमश्रुतिमघेन्द्रविधातृमूल\nमैत्रान्त्यभेषु कथितं कणमर्दनं सत्\nद्वीशाजपान्निरृतिधातृशतार्यमर्क्षे\nसस्यस्य रोपणमिहार्किकुजौ विना सत्",
+      "iast": "bhāgyāryamaśrutimaghendravidhātṛmūla\nmaitrāntyabheṣu kathitaṃ kaṇamardanaṃ sat\ndvīśājapānnirṛtidhātṛśatāryamarkṣe\nsasyasya ropaṇamihārkikujau vinā sat"
+    },
+    {
+      "id": "v33",
+      "number": "33",
+      "kind": "shloka",
+      "devanagari": "मिश्रोग्ररौद्रभुजगेन्द्रविभिन्नभेषु\nकर्काजतौलिरहिते च तनौ शुभाहे\nधान्यस्थितिः शुभकरी गदिता ध्रुवेज्य\nद्वीशेन्द्रदस्र चरभेषु च धान्यवृद्धिः",
+      "iast": "miśrograraudrabhujagendravibhinnabheṣu\nkarkājataulirahite ca tanau śubhāhe\ndhānyasthitiḥ śubhakarī gaditā dhruvejya\ndvīśendradasra carabheṣu ca dhānyavṛddhiḥ"
+    },
+    {
+      "id": "v34",
+      "number": "34",
+      "kind": "shloka",
+      "devanagari": "क्षिप्रध्रुवान्त्यचरमैत्रमघासु शस्तं\nस्याच्छान्तिकं च सह मङ्गलपौष्टिकाभ्याम्\nखेऽर्के विधौ सुखगते तनुगे गुरौ नो\nमौढ्यादिदुष्टसमये शुभदं निमित्ते",
+      "iast": "kṣipradhruvāntyacaramaitramaghāsu śastaṃ\nsyācchāntikaṃ ca saha maṅgalapauṣṭikābhyām\nkhe'rke vidhau sukhagate tanuge gurau no\nmauḍhyādiduṣṭasamaye śubhadaṃ nimitte"
+    },
+    {
+      "id": "v35",
+      "number": "35",
+      "kind": "shloka",
+      "devanagari": "सूर्यभात् त्रित्रिभे चान्द्रे सूर्यविच्छुक्रपङ्गवः\nचन्द्रारेज्यागुशिखिनो नेष्टा होमाहुतिः खले",
+      "iast": "sūryabhāt tritribhe cāndre sūryavicchukrapaṅgavaḥ\ncandrārejyāguśikhino neṣṭā homāhutiḥ khale"
+    },
+    {
+      "id": "v36",
+      "number": "36",
+      "kind": "shloka",
+      "devanagari": "सैका तिथिर्वारयुता कृताप्ता शेषे गुणेऽभ्रे भुवि वह्निवासः\nसौख्याय होमे शशियुग्मशेषे प्राणार्थनाशौ दिवि भूतले च",
+      "iast": "saikā tithirvārayutā kṛtāptā śeṣe guṇe'bhre bhuvi vahnivāsaḥ\nsaukhyāya home śaśiyugmaśeṣe prāṇārthanāśau divi bhūtale ca"
+    },
+    {
+      "id": "v37",
+      "number": "37",
+      "kind": "shloka",
+      "devanagari": "नवान्नं स्याच्चरक्षिप्रमृदुभे सत्तनौ शुभम्\nविना नन्दाविषघटीमधुपौषाऽर्किभूमिजान्",
+      "iast": "navānnaṃ syāccarakṣipramṛdubhe sattanau śubham\nvinā nandāviṣaghaṭīmadhupauṣā'rkibhūmijān"
+    },
+    {
+      "id": "v38",
+      "number": "38",
+      "kind": "shloka",
+      "devanagari": "याम्यत्रयविशाखेन्द्रसार्पपित्र्येशभिन्नभे\nभृग्वीज्यार्कदिने नौकाघटनं सत्तनौ शुभम्",
+      "iast": "yāmyatrayaviśākhendrasārpapitryeśabhinnabhe\nbhṛgvījyārkadine naukāghaṭanaṃ sattanau śubham"
+    },
+    {
+      "id": "v39",
+      "number": "39",
+      "kind": "shloka",
+      "devanagari": "मूलार्द्राभरणीपित्र्यमृगे सौम्ये घटे तनौ\nसुखे शुक्रेऽष्टमे शुद्धे सिद्धिर्वीराभिचारयोः",
+      "iast": "mūlārdrābharaṇīpitryamṛge saumye ghaṭe tanau\nsukhe śukre'ṣṭame śuddhe siddhirvīrābhicārayoḥ"
+    },
+    {
+      "id": "v40",
+      "number": "40",
+      "kind": "shloka",
+      "devanagari": "व्यन्त्यादितिध्रुवमघाऽनिलसार्पधिष्ण्ये\nरिक्ते तिथौ चरतनौ विकवीन्दुवारे\nस्नानं रुजा विरहितस्य जनस्य शस्तं\nहीने विधौ खलखगैर्भवकेन्द्रकोणे",
+      "iast": "vyantyāditidhruvamaghā'nilasārpadhiṣṇye\nrikte tithau caratanau vikavīnduvāre\nsnānaṃ rujā virahitasya janasya śastaṃ\nhīne vidhau khalakhagairbhavakendrakoṇe"
+    },
+    {
+      "id": "v41",
+      "number": "41",
+      "kind": "shloka",
+      "devanagari": "मृदुध्रुवक्षिप्रचरे ज्ञे गुरौ वा खलग्नगे\nविधौ ज्ञजीववर्गस्थे शिल्पविद्या प्रशस्यते",
+      "iast": "mṛdudhruvakṣipracare jñe gurau vā khalagnage\nvidhau jñajīvavargasthe śilpavidyā praśasyate"
+    },
+    {
+      "id": "v42",
+      "number": "42",
+      "kind": "shloka",
+      "devanagari": "सुरेज्यमित्रभाग्येषु चाष्टम्यां तैतिले हरौ\nशुक्रदृष्टतनौ सौम्यवारे सन्धानमिष्यते",
+      "iast": "surejyamitrabhāgyeṣu cāṣṭamyāṃ taitile harau\nśukradṛṣṭatanau saumyavāre sandhānamiṣyate"
+    },
+    {
+      "id": "v43",
+      "number": "43",
+      "kind": "shloka",
+      "devanagari": "त्यक्त्वाऽष्टभूतशनिविष्टिकुजान् जनुर्भ\nमासौ मृतौ रविविधू अपि भानि नाड्याः\nद्व्यङ्गे चरे तनुलवे शशिजीवतारा\nशुद्धौ करादितिहरीन्द्रकपे परीक्षा",
+      "iast": "tyaktvā'ṣṭabhūtaśaniviṣṭikujān janurbha\nmāsau mṛtau ravividhū api bhāni nāḍyāḥ\ndvyaṅge care tanulave śaśijīvatārā\nśuddhau karāditiharīndrakape parīkṣā"
+    },
+    {
+      "id": "v44",
+      "number": "44",
+      "kind": "shloka",
+      "devanagari": "व्ययाष्टशुद्धोपचये लग्नगे शुभदृग्युते\nचन्द्रे त्रिषड्दशायस्थे सर्वारम्भः प्रसिद्ध्यति",
+      "iast": "vyayāṣṭaśuddhopacaye lagnage śubhadṛgyute\ncandre triṣaḍdaśāyasthe sarvārambhaḥ prasiddhyati"
+    },
+    {
+      "id": "v45",
+      "number": "45",
+      "kind": "shloka",
+      "devanagari": "स्वातीन्द्रपूर्वाशिवसार्पभे मृतिर्ज्वरेऽन्त्यमैत्रे स्थिरता भवेद्रुजः\nयाम्यश्रवोवारुणतक्षभे शिवा घस्रा हि पक्षो द्व्यधिपार्कवासवे",
+      "iast": "svātīndrapūrvāśivasārpabhe mṛtirjvare'ntyamaitre sthiratā bhavedrujaḥ\nyāmyaśravovāruṇatakṣabhe śivā ghasrā hi pakṣo dvyadhipārkavāsave"
+    },
+    {
+      "id": "v46",
+      "number": "46",
+      "kind": "shloka",
+      "devanagari": "मूलाग्निदास्रे नव पित्र्यभे नखा बुÞयार्यमेज्यादितिधातृभे नगाः\nमासोऽब्जवैश्वेऽथ यमाहिमूलभे मिश्रेशपित्र्ये फणिदंशने मृतिः",
+      "iast": "mūlāgnidāsre nava pitryabhe nakhā buÞyāryamejyāditidhātṛbhe nagāḥ\nmāso'bjavaiśve'tha yamāhimūlabhe miśreśapitrye phaṇidaṃśane mṛtiḥ"
+    },
+    {
+      "id": "v47",
+      "number": "47",
+      "kind": "shloka",
+      "devanagari": "रौद्राहिशाक्राम्बुपयाम्यपूर्वाद्विदैववस्वग्निषु पापवारे\nरिक्ताहरिस्कन्ददिने च रोगे शीघ्रं भवेद्रोगिजनस्य मृत्युः",
+      "iast": "raudrāhiśākrāmbupayāmyapūrvādvidaivavasvagniṣu pāpavāre\nriktāhariskandadine ca roge śīghraṃ bhavedrogijanasya mṛtyuḥ"
+    },
+    {
+      "id": "v48",
+      "number": "48",
+      "kind": "shloka",
+      "devanagari": "क्षिप्राहिमूलेन्दुहरीशवायुभे प्रेतक्रिया स्याज्झषकुम्भगे विधौ\nप्रेतस्य दाहं यमदिग्गमं त्यजेच्छय्यावितानं गृहगोपनादि च",
+      "iast": "kṣiprāhimūlenduharīśavāyubhe pretakriyā syājjhaṣakumbhage vidhau\npretasya dāhaṃ yamadiggamaṃ tyajecchayyāvitānaṃ gṛhagopanādi ca"
+    },
+    {
+      "id": "v49",
+      "number": "49",
+      "kind": "shloka",
+      "devanagari": "सूर्यर्क्षाद्रसभैरधःस्थलगतैः पाको रसैः संयुतः\nशीर्षे युग्ममितैः शवस्य दहनं मध्ये युगैः सर्पभीः\nप्रागाशादिषु वेदभैः स्वसुहृदां स्यात्सङ्गमो रोगभीः\nक्वाथादेः करणं सुखं च गदितं काष्ठादिसंस्थापने",
+      "iast": "sūryarkṣādrasabhairadhaḥsthalagataiḥ pāko rasaiḥ saṃyutaḥ\nśīrṣe yugmamitaiḥ śavasya dahanaṃ madhye yugaiḥ sarpabhīḥ\nprāgāśādiṣu vedabhaiḥ svasuhṛdāṃ syātsaṅgamo rogabhīḥ\nkvāthādeḥ karaṇaṃ sukhaṃ ca gaditaṃ kāṣṭhādisaṃsthāpane"
+    },
+    {
+      "id": "v50",
+      "number": "50",
+      "kind": "shloka",
+      "devanagari": "भद्रातिथि रविजभूतनयार्कवारे द्वीशार्यमाजचरणादितिवह्निवैश्वे\nत्रैपुष्करो भवति मृत्युविनाशवृद्धौ त्रैगुण्यदो द्विगुणकृद्वसुतक्षचान्द्रे",
+      "iast": "bhadrātithi ravijabhūtanayārkavāre dvīśāryamājacaraṇāditivahnivaiśve\ntraipuṣkaro bhavati mṛtyuvināśavṛddhau traiguṇyado dviguṇakṛdvasutakṣacāndre"
+    },
+    {
+      "id": "v51",
+      "number": "51",
+      "kind": "shloka",
+      "devanagari": "शुक्रारार्किषु दर्शभूतमदने नन्दासु तीक्ष्णोग्रभे\nपौष्णे वारुणभे त्रिपुष्करदिने न्यूनाधिमासेऽयने\nयाम्येऽब्दात्परतश्च पातपरिघे देवेज्यशुक्रास्तके\nभद्रावैधृतयोः शवप्रतिकृतेर्दाहो न पक्षे सिते",
+      "iast": "śukrārārkiṣu darśabhūtamadane nandāsu tīkṣṇograbhe\npauṣṇe vāruṇabhe tripuṣkaradine nyūnādhimāse'yane\nyāmye'bdātparataśca pātaparighe devejyaśukrāstake\nbhadrāvaidhṛtayoḥ śavapratikṛterdāho na pakṣe site"
+    },
+    {
+      "id": "v52",
+      "number": "52",
+      "kind": "shloka",
+      "devanagari": "जन्मप्रत्यरितारयोर्मृतिसुखान्त्येऽब्जे च कर्तुर्न सन्\nमध्यो मैत्रभगादितिध्रुवविशाखाद्व्यङ्घ्रिभे ज्ञेऽपि च\nश्रेष्ठोऽर्केज्यविधोर्दिने श्रुतिकरस्वात्यश्विपुष्ये तथा\nत्वाशौचात्परतो विचार्यमखिलं मध्ये यथासम्भवम्",
+      "iast": "janmapratyaritārayormṛtisukhāntye'bje ca karturna san\nmadhyo maitrabhagāditidhruvaviśākhādvyaṅghribhe jñe'pi ca\nśreṣṭho'rkejyavidhordine śrutikarasvātyaśvipuṣye tathā\ntvāśaucātparato vicāryamakhilaṃ madhye yathāsambhavam"
+    },
+    {
+      "id": "v53",
+      "number": "53",
+      "kind": "shloka",
+      "devanagari": "अभुक्तमूलं घटिकाचतुष्टयं ज्येष्ठान्त्यमूलादिभवं हि नारदः\nवसिष्ठ एकद्विघटीमितं जगौ वृहस्पतिस्त्वेकघटीप्रमाणकम्",
+      "iast": "abhuktamūlaṃ ghaṭikācatuṣṭayaṃ jyeṣṭhāntyamūlādibhavaṃ hi nāradaḥ\nvasiṣṭha ekadvighaṭīmitaṃ jagau vṛhaspatistvekaghaṭīpramāṇakam"
+    },
+    {
+      "id": "v54",
+      "number": "54",
+      "kind": "shloka",
+      "devanagari": "अथोचुरन्ये प्रथमाष्टघट्यो मूलस्य शाक्रान्तिमपञ्च नाड्यः\nजातं शिशुं तत्र परित्यजेद्वा मुखं पितास्याष्टसमा न पश्येत्",
+      "iast": "athocuranye prathamāṣṭaghaṭyo mūlasya śākrāntimapañca nāḍyaḥ\njātaṃ śiśuṃ tatra parityajedvā mukhaṃ pitāsyāṣṭasamā na paśyet"
+    },
+    {
+      "id": "v55",
+      "number": "55",
+      "kind": "shloka",
+      "devanagari": "आद्ये पिता नाशमुपैति मूलपादे द्वितीये जननी वृतीये\nधनं चतुर्थोऽस्य शुभोऽथ शान्त्या सर्वत्र सत्स्यादहिभे विलोमम्",
+      "iast": "ādye pitā nāśamupaiti mūlapāde dvitīye jananī vṛtīye\ndhanaṃ caturtho'sya śubho'tha śāntyā sarvatra satsyādahibhe vilomam"
+    },
+    {
+      "id": "v56",
+      "number": "56",
+      "kind": "shloka",
+      "devanagari": "स्वर्गे शुचिप्रौष्ठपदेषमाघे भूमौ नभःकार्तिकचैत्रपौषे\nमूलं ह्यधस्तात्तु तपस्यमार्गवैशाखशुक्रेष्वशुभं च तत्र",
+      "iast": "svarge śuciprauṣṭhapadeṣamāghe bhūmau nabhaḥkārtikacaitrapauṣe\nmūlaṃ hyadhastāttu tapasyamārgavaiśākhaśukreṣvaśubhaṃ ca tatra"
+    },
+    {
+      "id": "v57",
+      "number": "57",
+      "kind": "shloka",
+      "devanagari": "गण्डान्तेन्द्रभशूलपातपरिघव्याघातगण्डावमे\nसंक्रान्तिव्यतिपातवैधृतिसिनीवालीकुहूदर्शके\nवज्रे कृष्णचतुर्दशीषु यमघण्टे दग्धयोगे मृतौ\nविष्टौ सोदरभे जनिर्न पितृभे शस्ता शुभा शान्तितः",
+      "iast": "gaṇḍāntendrabhaśūlapātaparighavyāghātagaṇḍāvame\nsaṃkrāntivyatipātavaidhṛtisinīvālīkuhūdarśake\nvajre kṛṣṇacaturdaśīṣu yamaghaṇṭe dagdhayoge mṛtau\nviṣṭau sodarabhe janirna pitṛbhe śastā śubhā śāntitaḥ"
+    },
+    {
+      "id": "v58",
+      "number": "58",
+      "kind": "shloka",
+      "devanagari": "त्रित्र्यङ्गपञ्चाग्निकुवेदवह्नयः शरेषुनेत्राश्विशरेन्दुभूकृताः\nवेदाग्निरुद्राश्वियमाग्निवह्नयोऽब्धयः शतं द्विद्विरदा भतारकाः",
+      "iast": "tritryaṅgapañcāgnikuvedavahnayaḥ śareṣunetrāśviśarendubhūkṛtāḥ\nvedāgnirudrāśviyamāgnivahnayo'bdhayaḥ śataṃ dvidviradā bhatārakāḥ"
+    },
+    {
+      "id": "v59",
+      "number": "59",
+      "kind": "shloka",
+      "devanagari": "अश्व्यादिरूपं तुरगास्ययोनिक्षुरोऽन एणास्यमणिर्गृहं च\nपृषत्कचक्रे भवनं च मञ्चः शय्या करो मौक्तिकविद्रुमं च",
+      "iast": "aśvyādirūpaṃ turagāsyayonikṣuro'na eṇāsyamaṇirgṛhaṃ ca\npṛṣatkacakre bhavanaṃ ca mañcaḥ śayyā karo mauktikavidrumaṃ ca"
+    },
+    {
+      "id": "v60",
+      "number": "60",
+      "kind": "shloka",
+      "devanagari": "तोरणं बलिनिभं च कुण्डलं सिंहपुच्छगजदन्तमञ्चकाः\nत्र्यस्रि च चित्ररणाभमर्दलौ वृत्तमञ्चयमलाभमर्दलाः",
+      "iast": "toraṇaṃ balinibhaṃ ca kuṇḍalaṃ siṃhapucchagajadantamañcakāḥ\ntryasri ca citraraṇābhamardalau vṛttamañcayamalābhamardalāḥ"
+    },
+    {
+      "id": "v61",
+      "number": "61",
+      "kind": "shloka",
+      "devanagari": "जलाशयारामसुरप्रतिष्ठा सौम्यायने जीवशशाङ्कशुक्रे\nदृश्ये मृदुक्षिप्रचरध्रुवे स्यात्पक्षे सिते स्वर्क्षतिथिक्षणे वा",
+      "iast": "jalāśayārāmasurapratiṣṭhā saumyāyane jīvaśaśāṅkaśukre\ndṛśye mṛdukṣipracaradhruve syātpakṣe site svarkṣatithikṣaṇe vā"
+    },
+    {
+      "id": "v62",
+      "number": "62",
+      "kind": "shloka",
+      "devanagari": "रिक्तारवर्ज्ये दिवसेऽतिशस्ता शशाङ्कपापैस्त्रिभवाङ्गसंस्थैः\nव्यन्त्याष्टगैः सत्खचरैर्मृगेन्द्रे सूर्यो घटे को युवतौ च विष्णुः",
+      "iast": "riktāravarjye divase'tiśastā śaśāṅkapāpaistribhavāṅgasaṃsthaiḥ\nvyantyāṣṭagaiḥ satkhacarairmṛgendre sūryo ghaṭe ko yuvatau ca viṣṇuḥ"
+    },
+    {
+      "id": "v63",
+      "number": "63",
+      "kind": "shloka",
+      "devanagari": "शिवो नृयुग्मे द्वितनौ च देव्यः क्षुद्राश्चरे सर्व इमे स्थिरर्क्षे\nपुष्ये ग्रहा विघ्नपयक्षसर्पभूतादयोऽन्त्ये श्रवणे जिनश्च",
+      "iast": "śivo nṛyugme dvitanau ca devyaḥ kṣudrāścare sarva ime sthirarkṣe\npuṣye grahā vighnapayakṣasarpabhūtādayo'ntye śravaṇe jinaśca"
+    }
+  ],
+  "intro": {
+    "ru": "В источнике повреждённый знак Þ в строфах 1, 22, 46. Мы сохранили его и в транслитерации.",
+    "en": "The source has a damaged character Þ in 1, 22, 46, retained in the transliteration."
+  }
+}

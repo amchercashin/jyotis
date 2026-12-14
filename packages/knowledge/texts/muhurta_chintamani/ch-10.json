@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "muhurta_chintamani",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "10",
+  "title": {
+    "ru": "Царское посвящение",
+    "en": "Royal consecration"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=84877",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Электронный источник указан на странице Викитеки. Выделены нумерованные строфы, объединены переносы в списках, нормализованы пробелы. IAST получена автоматически. Заголовки и пояснения подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Digital source credited on Wikisource. Numbered stanzas extracted, list fragments joined, spacing normalized. Automated IAST. Headings and notes prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "राजाभिषेकः शुभ उत्तरायणे गुर्विन्दुशुक्रैरुदितैर्बलान्वितैः\nभौमार्कलग्नेशदशेशजन्मपैर्नो चैत्ररिक्तारनिशामलिम्लुचे",
+      "iast": "rājābhiṣekaḥ śubha uttarāyaṇe gurvinduśukrairuditairbalānvitaiḥ\nbhaumārkalagneśadaśeśajanmapairno caitrariktāraniśāmalimluce"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "शाक्रश्रवः क्षिप्रमृदुध्रुवोडुभिः शीर्षोदये वोयचये शुभे तनौ\nपापैस्त्रिषष्ठायगतैः शुभग्रहैः केन्द्रत्रिकोणायधनत्रिसंस्थितैः",
+      "iast": "śākraśravaḥ kṣipramṛdudhruvoḍubhiḥ śīrṣodaye voyacaye śubhe tanau\npāpaistriṣaṣṭhāyagataiḥ śubhagrahaiḥ kendratrikoṇāyadhanatrisaṃsthitaiḥ"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "पापैस्तनौ रुङ्निधने मृतिः सुते पुत्रार्तिरर्थव्ययगैर्दरिद्रता\nस्यात्खेऽलसो भ्रष्टपदो द्युनाम्बुगैः सर्वं शुभं केन्द्रगतैः शुभग्रहैः",
+      "iast": "pāpaistanau ruṅnidhane mṛtiḥ sute putrārtirarthavyayagairdaridratā\nsyātkhe'laso bhraṣṭapado dyunāmbugaiḥ sarvaṃ śubhaṃ kendragataiḥ śubhagrahaiḥ"
+    },
+    {
+      "id": "v4",
+      "number": "4",
+      "kind": "shloka",
+      "devanagari": "गुरुर्लग्नकोणे कुजोऽरौ सितः खे\nस राजा सदा मोदते राजलक्ष्म्या\nतृतीयायगौ सौरिसूर्यौ खबन्ध्वो\nगुरुश्चेद्धरित्री स्थिरा स्यान्नृपस्य",
+      "iast": "gururlagnakoṇe kujo'rau sitaḥ khe\nsa rājā sadā modate rājalakṣmyā\ntṛtīyāyagau saurisūryau khabandhvo\nguruśceddharitrī sthirā syānnṛpasya"
+    }
+  ]
+}

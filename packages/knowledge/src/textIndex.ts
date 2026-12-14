@@ -1,5 +1,6 @@
 import {
   doVerseRangesOverlap,
+  indexesSource,
   isValidTreatiseId,
   normalizeChapterKey,
   parseVerseRanges,
@@ -97,7 +98,7 @@ export function getReferencedChaptersByTreatise(
   for (const entry of entries) {
     for (const src of entry.sources) {
       if (src.treatiseId !== treatiseId || src.chapter === undefined) continue;
-      if (src.treatiseId === 'bphs' && (!src.edition || src.contextOnly)) continue;
+      if (!indexesSource(src)) continue;
       const ch = normalizeChapterKey(src.chapter);
       if (!ch) continue;
       let bucket = map.get(ch);
@@ -134,7 +135,7 @@ export function getEntriesForChapter(
     entry.sources.some(
       (src) =>
         src.treatiseId === treatiseId &&
-        (src.treatiseId !== 'bphs' || (src.edition !== undefined && !src.contextOnly)) &&
+        indexesSource(src) &&
         src.chapter !== undefined &&
         normalizeChapterKey(src.chapter) === target,
     ),
@@ -167,7 +168,7 @@ export function getEntriesForPassage(
 
     const citedHere = entry.sources.some((src) => {
       if (src.treatiseId !== treatiseId || src.chapter === undefined) return false;
-      if (src.treatiseId === 'bphs' && (!src.edition || src.contextOnly)) return false;
+      if (!indexesSource(src)) return false;
       if (normalizeChapterKey(src.chapter) !== targetChapter) return false;
       if (src.shlokaId && src.shlokaId === passage.id) return true;
       if (src.verses && doesPassageMatchVerseRef(passage, src.verses)) return true;
@@ -449,7 +450,7 @@ export function createChapterTemplate(
   for (const entry of chapterEntries) {
     for (const src of entry.sources) {
       if (src.treatiseId !== treatiseId || src.chapter === undefined) continue;
-      if (normalizeChapterKey(src.chapter) !== normalizeChapterKey(chapter)) continue;
+      if (!indexesSource(src) || normalizeChapterKey(src.chapter) !== normalizeChapterKey(chapter)) continue;
       const key = src.verses?.trim() || '1';
       const list = refs.get(key) ?? [];
       if (!list.includes(entry.id)) list.push(entry.id);

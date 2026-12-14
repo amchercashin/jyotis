@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   ALL_KNOWLEDGE_ENTRIES,
+  BUNDLED_CHAPTERS,
   getEntriesForPassage,
   parseVerseRanges,
   sourceRefToPediaRoute,
@@ -15,17 +16,24 @@ function read(asset: string): unknown {
 }
 
 const manifest = validateCorpusManifest(read('manifest.json'));
-const chapters = manifest.treatises.bphs?.chapters ?? [];
-const documents = chapters.map((chapter) => validateChapterDoc(read(chapter.assetPath)));
+const docs = (id: 'bphs' | 'muhurta_chintamani') =>
+  manifest.treatises[id]!.chapters.map((chapter) => validateChapterDoc(read(chapter.assetPath)));
+const bphs = docs('bphs');
+const muhurta = docs('muhurta_chintamani');
 
-describe('Sanskrit reading edition', () => {
-  it('links each chapter to its pinned source and preserves unique, stable anchors', () => {
-    expect(chapters).toHaveLength(97);
+describe('Sanskrit reading editions', () => {
+  it.each([
+    ['bphs', bphs, 3904, 158],
+    ['muhurta_chintamani', muhurta, 488, 29],
+  ] as const)('checks the pinned sources, layers and anchors in %s', (id, documents, total, notes) => {
+    const chapters = manifest.treatises[id]!.chapters;
+    expect(chapters).toHaveLength(BUNDLED_CHAPTERS[id]!);
     for (const [i, doc] of documents.entries()) {
       const meta = chapters[i]!;
       expect(doc.chapter).toBe(String(i + 1));
       expect(doc.title).toEqual(meta.title);
-      expect(doc.edition).toBe(manifest.treatises.bphs?.edition);
+      expect(doc.treatiseId).toBe(id);
+      expect(doc.edition).toBe(manifest.treatises[id]?.edition);
       expect(doc.attribution?.sanskritSource).toMatch(
         /^https:\/\/sa\.wikisource\.org\/w\/index\.php\?oldid=\d+$/,
       );
@@ -37,13 +45,27 @@ describe('Sanskrit reading edition', () => {
         meta.synopsisCount ?? 0,
       );
     }
-    expect(documents.flatMap((doc) => doc.passages)).toHaveLength(3904);
+    const verses = documents.flatMap((doc) => doc.passages);
+    expect(verses).toHaveLength(total);
+    expect(verses.filter((v) => v.synopses)).toHaveLength(notes);
+  });
+
+  it('retains irregular numbering and labels the epilogue in Muhurta Chintamani', () => {
+    expect(muhurta.every((doc) => doc.attribution?.sanskritSource?.endsWith('oldid=84877'))).toBe(true);
+    expect(muhurta[1]!.intro?.ru).toContain('Þ');
+    expect(muhurta[5]!.passages[22]!.id).toBe('v24');
+    expect(muhurta[10]!.passages[14]!.id).toBe('v158');
+    for (const n of ['53', '62']) {
+      const vs = muhurta[10]!.passages.filter((v) => doesPassageMatchVerseRef(v, n));
+      expect(vs.map((v) => v.id)).toEqual([`v${n}`, `v${n}b`]);
+    }
+    expect(muhurta[13]!.intro?.en).toContain('epilogue');
   });
 
   it('documents the broken ending in 25 and distinguishes both verses numbered 60.12', () => {
-    expect(documents[24]?.passages.at(-1)?.number).toBe('87');
-    expect(documents[24]?.intro?.ru).toContain('87');
-    const verses = documents[59]!.passages;
+    expect(bphs[24]?.passages.at(-1)?.number).toBe('87');
+    expect(bphs[24]?.intro?.ru).toContain('87');
+    const verses = bphs[59]!.passages;
     expect(verses.filter((v) => doesPassageMatchVerseRef(v, '12'))).toHaveLength(2);
     for (const id of ['v12', 'v12b']) {
       expect(verses.filter((v) => doesPassageMatchVerseRef(v, id)).map((v) => v.id)).toEqual([id]);
@@ -55,7 +77,8 @@ describe('verified citations', () => {
   it('matches the edition, verse ranges and reverse links, without promoting background reading to evidence', () => {
     for (const entry of ALL_KNOWLEDGE_ENTRIES) {
       for (const source of entry.sources) {
-        if (source.treatiseId !== 'bphs') continue;
+        if (!BUNDLED_CHAPTERS[source.treatiseId]) continue;
+        const documents = source.treatiseId === 'bphs' ? bphs : muhurta;
         if (!source.edition) {
           expect(sourceRefToPediaRoute(source, entry.id).view).toBe('treatise');
           continue;
@@ -65,7 +88,7 @@ describe('verified citations', () => {
           for (let n = start; n <= end; n++) {
             const verse = doc.passages.find((v) => v.number === String(n));
             expect(verse?.synopses?.ru, `${entry.id} ${doc.chapter}.${n}`).toBeTruthy();
-            const links = getEntriesForPassage([entry], 'bphs', doc.chapter, verse!);
+            const links = getEntriesForPassage([entry], source.treatiseId, doc.chapter, verse!);
             expect(links).toHaveLength(source.contextOnly ? 0 : 1);
           }
         }

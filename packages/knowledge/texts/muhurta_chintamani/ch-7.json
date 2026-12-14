@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "muhurta_chintamani",
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "chapter": "7",
+  "title": {
+    "ru": "Вхождение невесты в дом",
+    "en": "The bride’s arrival"
+  },
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=84877",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Электронный источник указан на странице Викитеки. Выделены нумерованные строфы, объединены переносы в списках, нормализованы пробелы. IAST получена автоматически. Заголовки и пояснения подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Digital source credited on Wikisource. Numbered stanzas extracted, list fragments joined, spacing normalized. Automated IAST. Headings and notes prepared for Jyotish Workbench."
+    }
+  },
+  "passages": [
+    {
+      "id": "v1",
+      "number": "1",
+      "kind": "shloka",
+      "devanagari": "समाद्रिपञ्चाङ्कदिने विवाहाद्वधूप्रवेशोऽष्टिदिनान्तराले\nशुभः परस्ताद्विषमाद्बमासदिनेऽक्षवर्षात्परतो यथेष्टम्",
+      "iast": "samādripañcāṅkadine vivāhādvadhūpraveśo'ṣṭidināntarāle\nśubhaḥ parastādviṣamādbamāsadine'kṣavarṣātparato yatheṣṭam"
+    },
+    {
+      "id": "v2",
+      "number": "2",
+      "kind": "shloka",
+      "devanagari": "ध्रुवक्षिप्रमृदुश्रोत्रवसुमूलमघानिले\nवधप्रवेशः सन्नेष्टो रिक्तारार्के बुधे परैः",
+      "iast": "dhruvakṣipramṛduśrotravasumūlamaghānile\nvadhapraveśaḥ sanneṣṭo riktārārke budhe paraiḥ"
+    },
+    {
+      "id": "v3",
+      "number": "3",
+      "kind": "shloka",
+      "devanagari": "ज्येष्ठे पतिज्येष्ठमथाधिके पतिं हन्त्यादिमे भर्तृगृहे वधूः शुचौ\nश्वश्रूं सहस्ये श्वशुरं क्षये तनुं तातं मधौ तातगृहे विवाहतः",
+      "iast": "jyeṣṭhe patijyeṣṭhamathādhike patiṃ hantyādime bhartṛgṛhe vadhūḥ śucau\nśvaśrūṃ sahasye śvaśuraṃ kṣaye tanuṃ tātaṃ madhau tātagṛhe vivāhataḥ"
+    }
+  ]
+}
