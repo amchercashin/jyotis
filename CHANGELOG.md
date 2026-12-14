@@ -10,6 +10,13 @@ semver, даты — ISO 8601. До 2.3.0 история версий не ве�
 
 ### Added
 
+- **Пилотный AI-перевод БПХШ 3 (14.12.2026):** все 74 стиха главы получили
+  рабочий перевод RU/EN: 70 новых строк в `renderings.tsv` (4 прежних перевода
+  3.3–3.6 сохранены), 74/74 `workingTranslation` в гл. 3; для шести открытых
+  сомнений (22, 55, 71, 72, 73, 74) добавлены видимые примечания `commentary`
+  (`renderings-notes.tsv`), вступление к главе помечает перевод как пилотный.
+  Общее число рабочих переводов: 56 → 126. Метод, аудит и ограничения —
+  [docs/reviews/bphs-ch3-translation-pilot.md](docs/reviews/bphs-ch3-translation-pilot.md).
 - **Поддержка Playwright WebKit E2E (`pnpm test:e2e:webkit`, `PW_BROWSER=webkit`):**
   12/12 сценариев `e2e/state-safety.spec.ts` проверены в локальном macOS desktop
   WebKit 27.2 (с пассивным наблюдением копирования ссылки вместо запрещённого в

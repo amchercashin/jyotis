@@ -150,6 +150,7 @@ def build(cache):
     cache.mkdir(parents=True, exist_ok=True)
     notes = get_notes()
     renderings = get_renderings()
+    commentary_notes = get_notes("renderings-notes.tsv")
     titles = (HERE / "titles.tsv").read_text().splitlines()
     if len(titles) != len(REVISIONS):
         raise ValueError("Missing title")
@@ -174,6 +175,8 @@ def build(cache):
                 passage["synopses"] = note
             if rendering := renderings.pop(f"bphs.{chapter}.{anchor}", None):
                 passage["workingTranslation"] = rendering
+            if commentary := commentary_notes.pop(f"{chapter}.{anchor}", None):
+                passage["commentary"] = commentary
             passages.append(passage)
         asset = f"bphs/ch-{chapter}.json"
         heading = {"chapter": chapter, "title": localized(*title.split("\t"))}
@@ -194,6 +197,17 @@ def build(cache):
             },
             "passages": passages,
         }
+        if index == 3:
+            doc["intro"] = localized(
+                "Пилотный AI-перевод главы 3: 74 стиха, без внешней филологической "
+                "рецензии. 49 стихов согласованы двумя проходами, 19 расхождений "
+                "снято арбитражем, 6 остаются спорными: 22, 55, 71, 72, 73, 74 "
+                "(см. примечания). Отчёт: docs/reviews/bphs-ch3-translation-pilot.md.",
+                "AI translation pilot for chapter 3: 74 stanzas, no external scholarly "
+                "review. 49 passages were agreed by two passes, 19 disagreements were "
+                "resolved by arbitration, 6 remain uncertain: 22, 55, 71, 72, 73, 74 "
+                "(see notes). Report: docs/reviews/bphs-ch3-translation-pilot.md.",
+            )
         if index == 25:
             doc["intro"] = localized(
                 "После 87 в источнике идёт фрагмент 115 и повтор конца главы 24. Здесь глава заканчивается на 87.",
@@ -214,6 +228,8 @@ def build(cache):
         raise ValueError(f"Unknown verses: {list(notes.keys())}")
     if renderings:
         raise ValueError(f"Unknown renderings: {list(renderings.keys())}")
+    if commentary_notes:
+        raise ValueError(f"Unknown commentary notes: {list(commentary_notes.keys())}")
     treatises = {
         "bphs": {"treatiseId": "bphs", "edition": EDITION, "chapters": chapters},
         muhurta.TREATISE: build_muhurta(cache, documents),
