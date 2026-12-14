@@ -44,6 +44,14 @@ export interface YoginiPeriod {
   readonly yogini: YoginiInfo;
   readonly startJd: number;
   readonly endJd: number;
+  /**
+   * Untruncated boundaries of the period before clipping at birth. The first
+   * Mahadasha (and, in it, the Antardasha containing birth) can start before
+   * birth; its theoretical range lets us place the next level exactly as the
+   * classical balance scheme does.
+   */
+  readonly theoreticalStartJd: number;
+  readonly theoreticalEndJd: number;
   readonly startDate: string;
   readonly endDate: string;
   readonly durationYears: number;
@@ -73,11 +81,14 @@ export function calculateYoginiMahadashas(chart: FullChartResult, cycles = 3): Y
     const yogini = YOGINI_ORDER[(startIdx + i) % 8]!;
     const durationYears = i === 0 ? balanceYearsAtBirth : yogini.years;
     const endJd = cursorJd + durationYears * daysPerYear;
+    const fullDays = yogini.years * daysPerYear;
     mahadashas.push({
       level: 1,
       yogini,
       startJd: cursorJd,
       endJd,
+      theoreticalStartJd: endJd - fullDays,
+      theoreticalEndJd: endJd,
       startDate: jdUtToLocalDateTime(cursorJd, utc).date,
       endDate: jdUtToLocalDateTime(endJd, utc).date,
       durationYears,
@@ -101,10 +112,12 @@ export function expandYoginiSubPeriods(
   if (parent.level >= 3) return [];
   const nextLevel = (parent.level + 1) as 2 | 3;
   const startIdx = YOGINI_ORDER.findIndex((y) => y.id === parent.yogini.id);
-  const fullParentDays =
-    parent.level === 1 ? parent.yogini.years * daysPerYear : parent.endJd - parent.startJd;
-  // For clipped first Mahadasha, back-project full theoretical start so sub-periods match classical Yogini balance
-  const theoreticalStart = parent.endJd - fullParentDays;
+  // Always expand from the *untruncated* range of the parent. For a birth-clipped
+  // first Mahadasha this restores the part before birth; for a birth-clipped
+  // Antardasha it likewise restores its pre-birth part so the Pratyantar periods
+  // start where the classical scheme puts them, not at the birth instant.
+  const theoreticalStart = parent.theoreticalStartJd;
+  const fullParentDays = parent.theoreticalEndJd - theoreticalStart;
 
   const out: YoginiPeriod[] = [];
   let cursor = theoreticalStart;
@@ -120,6 +133,8 @@ export function expandYoginiSubPeriods(
         yogini,
         startJd: clippedStart,
         endJd: clippedEnd,
+        theoreticalStartJd: cursor,
+        theoreticalEndJd: end,
         startDate: jdUtToLocalDateTime(clippedStart, utcOffsetMinutes).date,
         endDate: jdUtToLocalDateTime(clippedEnd, utcOffsetMinutes).date,
         durationYears: (clippedEnd - clippedStart) / daysPerYear,
@@ -229,8 +244,21 @@ export function calculateCharaMahadashas(chart: FullChartResult, cycles = 2): Ch
 
 /**
  * Expand Chara Antardashas (12 equal sub-periods of MD/12):
- * Start from the next sign after the MD sign in the MD sign's own direction, ending with the MD sign itself.
+ * Start from the next sign after the MD sign and end with the MD sign itself.
+ * The direction is the K.N. Rao 9th-sign rule applied to the *Mahadasha sign*:
+ * if the 9th sign from it is savya (Aries, Taurus, Gemini, Libra, Scorpio,
+ * Sagittarius) the antardashas run forward, otherwise backward. (This is not
+ * the savya status of the MD sign itself; the two agree only for 4 of 12 signs.)
  */
+export function getCharaAntardashaSigns(mdSign: RashiIndex): readonly RashiIndex[] {
+  const ninthFromMd = ((mdSign + 8) % 12) as RashiIndex;
+  const step = isCharaSignDirect(ninthFromMd) ? 1 : -1;
+  return Array.from(
+    { length: 12 },
+    (_, i) => ((((mdSign + (i + 1) * step) % 12) + 12) % 12) as RashiIndex,
+  );
+}
+
 export function expandCharaAntardashas(
   chart: FullChartResult,
   parent: CharaPeriod,
@@ -238,13 +266,13 @@ export function expandCharaAntardashas(
   utcOffsetMinutes: number,
 ): readonly CharaPeriod[] {
   if (parent.level >= 2) return [];
-  const step = isCharaSignDirect(parent.signIndex) ? 1 : -1;
+  const signs = getCharaAntardashaSigns(parent.signIndex);
   const subDays = (parent.endJd - parent.startJd) / 12;
   const out: CharaPeriod[] = [];
   let cursor = parent.startJd;
 
-  for (let i = 1; i <= 12; i++) {
-    const signIndex = ((((parent.signIndex + i * step) % 12) + 12) % 12) as RashiIndex;
+  for (let i = 0; i < 12; i++) {
+    const signIndex = signs[i]!;
     const end = cursor + subDays;
     out.push({
       level: 2,

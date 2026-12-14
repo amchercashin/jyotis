@@ -2,9 +2,15 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SwissEphemerisWasmProvider } from '@jyotish/ephemeris-swisseph-wasm';
 import {
   PRESET_CLASSIC_RU,
+  calculateCharaMahadashas,
   calculateFullChart,
   calculateShadbala,
+  calculateYoginiMahadashas,
   drigBalaContribution,
+  expandCharaAntardashas,
+  expandYoginiSubPeriods,
+  getCharaAntardashaSigns,
+  isCharaSignDirect,
   localToUtDateTime,
   type FullChartResult,
 } from '../src/index.ts';
@@ -137,5 +143,117 @@ describe('v2.2 Shadbala reference values (BPHS 27.8–9, 27.19; ahargana before 
     expect(sb.grahas.Venus.kala.masa).toBe(0);
     // Abda stays Moon for this date; assert one abda lord is populated.
     expect(sb.grahas.Moon.kala.abda).toBe(15);
+  });
+});
+
+describe('v2.2 Chara and Yogini corrections (K.N. Rao 9th-sign antardasha rule; clipped Yogini AD)', () => {
+  const provider = new SwissEphemerisWasmProvider();
+  let putinChart: FullChartResult;
+
+  beforeAll(async () => {
+    await provider.init();
+    putinChart = calculateFullChart(
+      provider,
+      localToUtDateTime('1952-10-07T09:30:00', 180),
+      { latitude: 59.9311, longitude: 30.3609 },
+      PRESET_CLASSIC_RU,
+      180,
+    );
+  });
+
+  afterAll(() => provider.dispose());
+
+  it('Chara antardasha direction: 9th sign from the mahadasha sign for all 12 signs (AstroWord u8-l6 table)', () => {
+    // [MD sign, direction, first AD, last AD] as tabulated in AstroWord u8-l6.
+    const table = [
+      [0, 'forward', 1, 0],
+      [1, 'backward', 0, 1],
+      [2, 'backward', 1, 2],
+      [3, 'backward', 2, 3],
+      [4, 'forward', 5, 4],
+      [5, 'forward', 6, 5],
+      [6, 'forward', 7, 6],
+      [7, 'backward', 6, 7],
+      [8, 'backward', 7, 8],
+      [9, 'backward', 8, 9],
+      [10, 'forward', 11, 10],
+      [11, 'forward', 0, 11],
+    ] as const;
+    for (const [md, direction, first, last] of table) {
+      const signs = getCharaAntardashaSigns(md);
+      expect(signs).toHaveLength(12);
+      expect(signs[0]).toBe(first);
+      expect(signs[11]).toBe(last);
+      expect(new Set(signs).size).toBe(12);
+      const step = direction === 'forward' ? 1 : -1;
+      const expected = Array.from(
+        { length: 12 },
+        (_, i) => (((md + (i + 1) * step) % 12) + 12) % 12,
+      );
+      expect(signs).toEqual(expected);
+      // The old implementation used the MD sign's own savya status; record that
+      // the corrected rule differs on exactly 8 of the 12 signs.
+      expect(direction === 'forward').toBe(isCharaSignDirect(((md + 8) % 12) as typeof md));
+    }
+    let changed = 0;
+    for (let sign = 0; sign < 12; sign += 1) {
+      if (isCharaSignDirect(sign as 0) !== isCharaSignDirect(((sign + 8) % 12) as 0)) changed += 1;
+    }
+    expect(changed).toBe(8);
+
+    const chara = calculateCharaMahadashas(putinChart, 2);
+    const firstCycle = chara.mahadashas.slice(0, 12);
+    for (const md of firstCycle) {
+      const ads = expandCharaAntardashas(
+        putinChart,
+        md,
+        chara.daysPerYear,
+        putinChart.utcOffsetMinutes,
+      );
+      expect(ads).toHaveLength(12);
+      expect(ads[0]!.signIndex).toBe(getCharaAntardashaSigns(md.signIndex)[0]);
+      expect(ads[11]!.signIndex).toBe(md.signIndex);
+    }
+    // Scorpio MD (the 2nd period of the Libra-rising chart): pre-fix it began
+    // with Sagittarius (forward); K.N. Rao's 9th-from-Scorpio is Cancer (apasavya),
+    // so it begins with Libra and ends with Scorpio.
+    const scorpioMd = firstCycle.find((md) => md.signIndex === 7)!;
+    const scorpioAds = expandCharaAntardashas(
+      putinChart,
+      scorpioMd,
+      chara.daysPerYear,
+      putinChart.utcOffsetMinutes,
+    );
+    expect(scorpioAds[0]!.signIndex).toBe(6);
+    expect(scorpioAds[11]!.signIndex).toBe(7);
+  });
+
+  it('Yogini: pratyantar periods of the birth-clipped first antardasha start from its theoretical start', () => {
+    const yogini = calculateYoginiMahadashas(putinChart, 3);
+    const birth = putinChart.jdUt;
+    const firstAd = expandYoginiSubPeriods(
+      yogini.mahadashas[0]!,
+      yogini.daysPerYear,
+      putinChart.utcOffsetMinutes,
+    )[0]!;
+    expect(firstAd.startJd).toBe(birth);
+    expect(firstAd.theoreticalStartJd).toBeLessThan(birth);
+
+    const pds = expandYoginiSubPeriods(firstAd, yogini.daysPerYear, putinChart.utcOffsetMinutes);
+    // Independent figures for the Putin chart: the first AD is Bhadrika; the birth
+    // falls in the Dhanya pratyantar, so only Dhanya (clipped at birth) and Bhramari
+    // remain. Pre-fix the PD list began at birth with Bhadrika and was scaled to the
+    // clipped AD length instead of the theoretical one.
+    expect(pds.map((p) => p.yogini.id)).toEqual(['Dhanya', 'Bhramari']);
+    expect(pds[0]!.startJd).toBe(birth);
+    expect(pds[0]!.theoreticalStartJd).toBeLessThan(birth);
+    expect(pds.at(-1)!.endJd).toBeCloseTo(firstAd.endJd, 8);
+    // Clipped PDs tile the visible part of the AD without gaps or overlaps.
+    for (let i = 1; i < pds.length; i += 1) {
+      expect(pds[i]!.startJd).toBeCloseTo(pds[i - 1]!.endJd, 8);
+    }
+    // The theoretical range of the parent AD is preserved on children.
+    expect(pds[0]!.theoreticalStartJd).toBeLessThan(pds[0]!.startJd);
+    expect(pds.at(-1)!.theoreticalEndJd).toBeCloseTo(firstAd.theoreticalEndJd, 8);
   });
 });
