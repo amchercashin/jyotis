@@ -50,6 +50,9 @@ export default function ShadbalaPanel({
     () => Math.max(...shadbala.bhavas.map((b) => b.totalVirupas), 1),
     [shadbala.bhavas],
   );
+  const shadbalaConventions = ru
+    ? 'БПХШ 27 с зафиксированными допущениями: Натонната — видимое время от местной полуночи; Дриг — четверти ± плюс полный аспект Меркурия/Юпитера (у малефичного Меркурия −0.25d + 0.75d); Аяна — приближение через sin δ. Сверка с JHora не выполнялась.'
+    : 'BPHS 27 with documented conventions: Natonnata = apparent time since local midnight; Drig = quarter ± plus full Mercury/Jupiter aspect (malefic Mercury −0.25d + 0.75d); Ayana via sin δ. Not cross-checked against JHora.';
 
   return (
     <div className="shadbala-wrap">
@@ -108,6 +111,12 @@ export default function ShadbalaPanel({
           </Term>
         </span>
       </div>
+
+      {subView !== 'jaimini' && (
+        <p className="shadbala-method-note" title={shadbalaConventions}>
+          {shadbalaConventions}
+        </p>
+      )}
 
       {subView === 'shadbala' && (
         <div className="shadbala-list tabular">

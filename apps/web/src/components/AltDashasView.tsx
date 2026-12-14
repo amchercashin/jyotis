@@ -300,6 +300,16 @@ export function AltDashasView({
               ? `Чара-даша К.Н. Рао · ${chara.direction === 'direct' ? 'прямой' : 'обратный'} порядок`
               : `K.N. Rao Chara Dasha · ${chara.direction} order`}
           </Term>
+          <span
+            className="alt-dasha-rule"
+            title={
+              ru
+                ? 'Правило К.Н. Рао: 12 равных Антардаш; первая — следующий знак, последняя — сам знак МД; направление — по savya-статусу 9-го знака от знака Махадаши (не самого знака). Схема BPHS 51 иная.'
+                : 'K.N. Rao rule: 12 equal antardashas; first = next sign, last = the MD sign; direction from the savya status of the 9th sign from the MD sign (not the MD sign itself). BPHS 51 uses a different scheme.'
+            }
+          >
+            {ru ? 'АД: 9-й знак от МД' : 'AD: 9th from MD'}
+          </span>
           {activeChara.length > 0 && (
             <span className="alt-dasha-chain">
               {activeChara.map((p, idx) => (
