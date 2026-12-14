@@ -106,11 +106,12 @@ export function detectSambandha(
   signA: RashiIndex,
   bodyB: SevenGraha,
   signB: RashiIndex,
+  ketuAspects = true,
 ): SambandhaKind | null {
   if (bodyA === bodyB) return null;
   if (isParivartanaPair(bodyA, signA, bodyB, signB)) return 'parivartana';
   if (signA === signB) return 'conjunction';
-  if (isMutualAspect(bodyA, signA, bodyB, signB)) return 'mutual_aspect';
+  if (isMutualAspect(bodyA, signA, bodyB, signB, ketuAspects)) return 'mutual_aspect';
   return null;
 }
 

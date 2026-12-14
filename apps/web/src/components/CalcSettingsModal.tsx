@@ -752,7 +752,9 @@ export function CalcSettingsModal({
                 onChange={(e) => updateCustom({ ketuAspects: e.target.checked })}
               />
               <span>
-                {ru ? 'Показывать аспекты Кету (5 / 7 / 9)' : 'Show Ketu aspects (5 / 7 / 9)'}
+                {ru
+                  ? 'Аспекты Кету (5 / 7 / 9) в карте и йогах'
+                  : 'Ketu aspects (5 / 7 / 9) in chart and yogas'}
               </span>
             </label>
 
@@ -777,6 +779,37 @@ export function CalcSettingsModal({
               >
                 <option value="7">{ru ? '7 · без узлов' : '7 · no nodes'}</option>
                 <option value="8">{ru ? '8 · с Раху' : '8 · include Rahu'}</option>
+              </select>
+            </div>
+
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: 6,
+                fontSize: 12.5,
+                maxWidth: '100%',
+              }}
+            >
+              <span>{ru ? 'Исключение Арудхи' : 'Arudha exception'}</span>
+              <select
+                className="select"
+                aria-label={ru ? 'Исключение арудха-пад' : 'Arudha exception rule'}
+                value={config.arudhaException}
+                onChange={(e) =>
+                  updateCustom({
+                    arudhaException:
+                      e.target.value === 'no_exception' ? 'no_exception' : 'parashara_standard',
+                  })
+                }
+              >
+                <option value="parashara_standard">
+                  {ru ? 'Парашара: 1/7 → 10-й' : 'Parashara: 1/7 → 10th'}
+                </option>
+                <option value="no_exception">
+                  {ru ? 'Без исключения (строго)' : 'No exception (strict)'}
+                </option>
               </select>
             </div>
           </div>

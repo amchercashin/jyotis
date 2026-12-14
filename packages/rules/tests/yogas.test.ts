@@ -439,4 +439,37 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
       }
     }
   });
+
+  it('ketuAspects gates Ketu mutual-aspect sambandha in the yoga report (C8)', () => {
+    // Jupiter in Aries and Ketu in Leo: Jupiter's 5th full aspect (Aries -> Leo)
+    // meets Ketu's 5th full aspect (Leo -> Aries), so the pair is a mutual aspect
+    // under the school option that gives Ketu 5/7/9 aspects.
+    const chart = makeMockChart(10, {
+      Jupiter: 10,
+      Ketu: 130,
+      Rahu: 310,
+    });
+    const enabled = evaluateChartYogas(chart);
+    const ketuYoga = enabled.byLens.D1.find(
+      (y) =>
+        y.category === 'sambandha' && y.grahas.includes('Ketu') && y.grahas.includes('Jupiter'),
+    );
+    expect(ketuYoga).toBeDefined();
+    expect(ketuYoga!.nameEn).toContain('Ketu');
+    expect(ketuYoga!.explanationEn).toContain('Ketu');
+    expect(getKnowledgeEntry(ketuYoga!.knowledgeId)).toBeDefined();
+
+    const disabledChart = {
+      ...chart,
+      config: { ...chart.config, ketuAspects: false },
+    };
+    const disabled = evaluateChartYogas(disabledChart);
+    expect(disabled.all.some((y) => y.grahas.includes('Ketu') && y.category === 'sambandha')).toBe(
+      false,
+    );
+    // Only Ketu's aspect links disappear; the rest of the report stays intact.
+    const enabledNonKetu = enabled.all.filter((y) => !y.grahas.includes('Ketu'));
+    const disabledNonKetu = disabled.all.filter((y) => !y.grahas.includes('Ketu'));
+    expect(disabledNonKetu.map((y) => y.id)).toEqual(enabledNonKetu.map((y) => y.id));
+  });
 });

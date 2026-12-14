@@ -2,17 +2,21 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SwissEphemerisWasmProvider } from '@jyotish/ephemeris-swisseph-wasm';
 import {
   PRESET_CLASSIC_RU,
+  PRESET_JHORA_SJC,
   analyzeSadeSati,
   analyzeTransitInsights,
   calculateCharaMahadashas,
   calculateDay,
   calculateFullChart,
+  calculateJaiminiSummary,
   calculateShadbala,
   calculateTransits,
   calculateYoginiMahadashas,
   drigBalaContribution,
   expandCharaAntardashas,
   expandYoginiSubPeriods,
+  findActiveVimshottariChain,
+  findActiveVimshottariChainFromSummary,
   getCharaAntardashaSigns,
   isCharaSignDirect,
   jdUtToLocalDateTime,
@@ -385,5 +389,89 @@ describe('v2.2 Sade Sati real ingress windows and day Chandrabala time (C5–C6)
     // The Moon changes sign at 16:19 MSK; before that it is still Gemini.
     expect(moonSignAt(day.moonSignSpans, Date.parse('2026-07-14T16:00:00+03:00'))).toBe(2);
     expect(moonSignAt(day.moonSignSpans, Date.parse('2026-07-14T16:30:00+03:00'))).toBe(3);
+  });
+});
+
+describe('configuration plumbing: arudhaException and exact solar_360_deg active chain (C9–C10)', () => {
+  const provider = new SwissEphemerisWasmProvider();
+  const moscow = { latitude: 55.7558, longitude: 37.6173 };
+
+  beforeAll(async () => {
+    await provider.init();
+  });
+  afterAll(() => provider.dispose());
+
+  it('calculateJaiminiSummary honors chart.config.arudhaException (strict AL = lord sign)', () => {
+    const chart = calculateFullChart(
+      provider,
+      localToUtDateTime('1952-10-07T09:30:00', 180),
+      { latitude: 59.9311, longitude: 30.3609 },
+      PRESET_CLASSIC_RU,
+      180,
+    );
+    const standard = calculateJaiminiSummary(chart);
+    expect(standard.arudhaLagna.exceptionApplied).toBe(true);
+    expect(standard.arudhaLagna.signIndex).toBe(3); // Cancer, 10th from Libra
+
+    const strictChart = {
+      ...chart,
+      config: { ...chart.config, arudhaException: 'no_exception' as const },
+    };
+    const strict = calculateJaiminiSummary(strictChart);
+    expect(strict.arudhaLagna.exceptionApplied).toBe(false);
+    expect(strict.arudhaLagna.signIndex).toBe(6); // Venus in Libra -> AL stays Libra
+    expect(strict.arudhas.every((p) => !p.exceptionApplied)).toBe(true);
+    // An explicit per-call override still wins over the config.
+    expect(calculateJaiminiSummary(chart, 'strict').arudhaLagna.signIndex).toBe(6);
+  });
+
+  it('findActiveVimshottariChain accepts solar context and matches chart.vimshottari for solar_360_deg', () => {
+    const chart = calculateFullChart(
+      provider,
+      localToUtDateTime('1986-07-14T14:25:00', 240),
+      moscow,
+      PRESET_JHORA_SJC,
+      240,
+    );
+    expect(chart.config.dashaYearLength).toBe('solar_360_deg');
+    const target = chart.jdUt + 40 * 365.2425;
+    const fromSummary = findActiveVimshottariChainFromSummary(
+      chart.vimshottari,
+      chart.jdUt,
+      target,
+      3,
+    );
+    const withContext = findActiveVimshottariChain(
+      chart.jdUt,
+      chart.grahas.Moon.longitude,
+      target,
+      'solar_360_deg',
+      3,
+      240,
+      {
+        provider,
+        config: chart.config,
+        birthSunLon: chart.grahas.Sun.longitude,
+        observer: moscow,
+      },
+    );
+    expect(withContext.map((p) => p.lord)).toEqual(fromSummary.map((p) => p.lord));
+    expect(withContext).toHaveLength(3);
+    for (let i = 0; i < fromSummary.length; i += 1) {
+      expect(withContext[i]!.startJd).toBeCloseTo(fromSummary[i]!.startJd, 8);
+      expect(withContext[i]!.endJd).toBeCloseTo(fromSummary[i]!.endJd, 8);
+    }
+    // Without the context the helper still uses a constant 365.25636-day year and
+    // drifts from the chart's exact solar return (≈1 day at 40 years). Kept only
+    // for callers that computed the chart the same constant-year way.
+    const legacy = findActiveVimshottariChain(
+      chart.jdUt,
+      chart.grahas.Moon.longitude,
+      target,
+      'solar_360_deg',
+      3,
+      240,
+    );
+    expect(Math.abs(legacy[0]!.startJd - fromSummary[0]!.startJd)).toBeGreaterThan(0.1);
   });
 });

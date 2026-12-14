@@ -171,6 +171,20 @@ export interface VimshottariSummary {
   readonly mahadashas: readonly DashaPeriod[];
 }
 
+/**
+ * Extra context required by the exact `solar_360_deg` year: each dasha boundary
+ * is solved from the Sun returning to its birth longitude plus the elapsed
+ * multiple of 360°, rather than using a constant day count. Must be passed to
+ * both `calculateVimshottariMahadashas` and `findActiveVimshottariChain` so the
+ * public helper agrees with `chart.vimshottari`.
+ */
+export interface VimshottariSolarContext {
+  readonly provider: EphemerisProvider;
+  readonly config: CalculationConfig;
+  readonly birthSunLon: number;
+  readonly observer?: GeoCoordinates;
+}
+
 function buildPeriod(
   level: DashaLevel,
   lord: CelestialBody,
@@ -202,12 +216,7 @@ export function calculateVimshottariMahadashas(
   referenceLon: number,
   yearLength: DashaYearLength = 'tropical_365_2425',
   utcOffsetMinutes = 0,
-  solarContext?: {
-    provider: EphemerisProvider;
-    config: CalculationConfig;
-    birthSunLon: number;
-    observer?: GeoCoordinates;
-  },
+  solarContext?: VimshottariSolarContext,
 ): VimshottariSummary {
   const daysPerYear = getDashaDaysPerYear(yearLength);
   const nak = getNakshatraPosition(referenceLon);
@@ -311,6 +320,7 @@ export function findActiveVimshottariChain(
   yearLength: DashaYearLength = 'tropical_365_2425',
   depth: DashaLevel = 5,
   utcOffsetMinutes = 0,
+  solarContext?: VimshottariSolarContext,
 ): DashaPeriod[] {
   if (targetJdUt < birthJdUt - 1e-9) return [];
 
@@ -319,6 +329,7 @@ export function findActiveVimshottariChain(
     referenceLon,
     yearLength,
     utcOffsetMinutes,
+    solarContext,
   );
   return findActiveVimshottariChainFromSummary(summary, birthJdUt, targetJdUt, depth);
 }
