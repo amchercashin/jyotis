@@ -24,6 +24,7 @@ import {
   getRashiDrishtiTargets,
   hasRashiDrishti,
   localToUtDateTime,
+  serializeChartForAi,
   type FullChartResult,
   type RashiIndex,
 } from '../src/index.ts';
@@ -251,6 +252,115 @@ describe('v2.2 Core Modules — Jaimini, Shadbala/Bhavabala, Yogini & Chara Dash
         expect(g.bavPoints).toBeLessThanOrEqual(8);
       }
       expect(insights.sadeSati.nearestCycleWindows).toHaveLength(3);
+    });
+  });
+
+  describe('AI passport: v2.2 consultation output', () => {
+    const nowJd = 2461380.5; // 2026-12-06
+    const meta = {
+      name: 'Секретный Натив',
+      localDateTime: '1952-10-07T09:30:00',
+      locationName: 'Секретный Город',
+      utcOffsetMinutes: 180,
+      anonymize: true,
+      nowJdUt: nowJd,
+    } as const;
+
+    it('includes Shadbala/Bhavabala with units, ranks, norms and an honest status', () => {
+      const md = serializeChartForAi(putinChart, meta);
+
+      expect(md).toContain('## Шадбала и Бхавабала · БПХШ 27 с допущениями');
+      expect(md).toContain(
+        '**Статус:** реализация БПХШ 27 с зафиксированными допущениями; независимая сверка с JHora/экспертом не выполнялась — это не «паритет».',
+      );
+      expect(md).toContain('Натонната — видимое время от местной полуночи');
+      expect(md).toContain('полный аспект Меркурия/Юпитера');
+      expect(md).toContain('Аяна — приближение через sin δ');
+
+      // Ranked Shadbala table: components + total rupas/virupas + BPHS norm + % of norm.
+      expect(md).toContain('| Ранг | Граха | Стхана | Диг | Кала | Чешта | Найсаргика | Дриг |');
+      expect(md).toContain(
+        '| 1 | Венера | 215.3 | 26.8 | 157.7 | 17.6 | 42.9 | 48.3 | 508.5 | 8.48 | 5.5 / 330 | 154% |',
+      );
+      expect(md).toContain(
+        '| 7 | Солнце | 87.0 | 42.5 | 120.9 | 22.9 | 60.0 | 14.8 | 348.2 | 5.80 | 6.5 / 390 | 89% |',
+      );
+      expect(md).toContain(
+        '- **Сильнейшая граха:** #1 Венера — 8.48 рупы (508.5 вирупа), 154% от нормы БПХШ (5.5 рупы / 330 вирупа).',
+      );
+      expect(md).toContain(
+        '- **Слабейшая граха:** #7 Солнце — 5.80 рупы (348.2 вирупа), 89% от нормы БПХШ.',
+      );
+
+      // Bhavabala: top-3 + weakest and the full ranked 12-house table.
+      expect(md).toContain('### Бхавабала (12 домов; рупы / вирупа; норма домов в БПХШ не задана)');
+      expect(md).toContain(
+        '- **Сильнейшие дома:** #1 1-й дом — 9.93 рупы (595.6 вирупа); #2 12-й дом — 9.33 рупы (559.8 вирупа); #3 3-й дом — 9.00 рупы (539.8 вирупа).',
+      );
+      expect(md).toContain('- **Слабейший дом:** #12 5-й дом — 4.86 рупы (291.8 вирупа).');
+      expect(md).toContain('| 1 | 1 | Весы | Венера | 9.93 | 595.6 |');
+      expect(md).toContain('| 12 | 5 | Водолей | Сатурн | 4.86 | 291.8 |');
+    });
+
+    it('includes Jaimini (AK, Karakamsha, AL/UL, arudhas) and active Chara/Yogini chains', () => {
+      const md = serializeChartForAi(putinChart, meta);
+
+      expect(md).toContain('## Джаймини: караки, Каракамша, арудхи и Чара-даша');
+      expect(md).toContain(
+        '- **Караки:** AK (Атмакарака) — Меркурий · AmK (Аматьякарака) — Юпитер · DK (Даракарака) — Марс.',
+      );
+      expect(md).toContain('- **Каракамша (D-9):** Дева (12-й дом от D-1 Лагны).');
+      expect(md).toContain(
+        '- **Арудха-лагна (AL):** Рак (исключение 1/7→10/4) · **Упапада-лагна (UL):** Близнецы (исключение 1/7→10/4).',
+      );
+      expect(md).toContain(
+        '**Все 12 арудх (Парашара; * — исключение 1/7→10/4):** AL Рак* · A2 Козерог',
+      );
+      expect(md).toContain(
+        '- **Чара-даша (К.Н. Рао, на 2026-12-06):** Махадаша: Дева (2018-10-07 — 2030-10-07) → Антардаша: Близнецы (2026-10-07 — 2027-10-07).',
+      );
+      expect(md).toContain(
+        '- **Йогини-даша (на 2026-12-06):** Махадаша: Сиддха (2024-11-23 — 2031-11-24) → Антардаша: Санката (2026-04-04 — 2027-10-24) → Пратьянтардаша: Бхрамари (2026-11-11 — 2027-01-13).',
+      );
+      expect(md).toContain('Чара-даша — правило К.Н. Рао');
+      expect(md).toContain('BPHS 51 иная');
+      expect(md).toContain('Независимая сверка с JHora/экспертом не выполнялась.');
+    });
+
+    it('respects anonymization for the new sections and resolves alt dashas on the event date', () => {
+      const md = serializeChartForAi(putinChart, meta);
+      expect(md).not.toContain('Секретный Натив');
+      expect(md).not.toContain('Секретный Город');
+      expect(md).toContain('Натив (обезличено)');
+
+      const event = serializeChartForAi(putinChart, {
+        ...meta,
+        eventLocalTime: '2000-11-16T09:15',
+        eventOffsetMinutes: 240,
+      });
+      expect(event).toContain('- **Чара-даша (К.Н. Рао, на дату 2000-11-16 09:15 UTC+04:00):**');
+      expect(event).toContain('- **Йогини-даша (на дату 2000-11-16 09:15 UTC+04:00):**');
+      expect(event).not.toContain('Секретный Натив');
+      expect(event).not.toContain('Секретный Город');
+    });
+
+    it('keeps the English passport free of Cyrillic and localizes all new sections', () => {
+      const en = serializeChartForAi(putinChart, {
+        ...meta,
+        locale: 'en',
+        terminology: 'localized',
+      });
+      expect(en).toContain('## Shadbala & Bhavabala · BPHS 27 conventions');
+      expect(en).toContain('this is not a parity claim');
+      expect(en).toContain(
+        '| 1 | Venus | 215.3 | 26.8 | 157.7 | 17.6 | 42.9 | 48.3 | 508.5 | 8.48 | 5.5 / 330 | 154% |',
+      );
+      expect(en).toContain('## Jaimini: karakas, Karakamsha, arudhas and Chara Dasha');
+      expect(en).toContain(
+        '- **Chara Dasha (K.N. Rao, as of 2026-12-06):** Mahadasha: Virgo (2018-10-07 — 2030-10-07) → Antardasha: Gemini (2026-10-07 — 2027-10-07).',
+      );
+      expect(en).toContain('- **Yogini Dasha (as of 2026-12-06):** Mahadasha: Siddha');
+      expect(en).not.toMatch(/[А-Яа-яЁё]/);
     });
   });
 });
