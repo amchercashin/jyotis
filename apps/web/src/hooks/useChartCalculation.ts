@@ -1,17 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  isValidIsoLocalDateTime,
-  localToUtDateTime,
-  toGregorianLocalDateTime,
   type CalculationConfig,
   type CalendarSystem,
   type FullChartResult,
+  isValidIsoLocalDateTime,
+  localToUtDateTime,
+  toGregorianLocalDateTime,
 } from '@jyotish/core';
 import type { TimezoneResolution } from '@jyotish/geo';
 import type { ChartYogaReport } from '@jyotish/rules';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { TerminologyStyle } from '../i18n/terms.ts';
 import { finishBootScreen, reportBootProgress } from '../services/bootProgress.ts';
-import { sharedComputeService, type EpheStatusSnapshot } from '../services/computeService.ts';
+import { type EpheStatusSnapshot, sharedComputeService } from '../services/computeService.ts';
 import { resolveHistoricalTimezone } from '../services/geoService.ts';
 
 let rulesModulePromise: Promise<typeof import('@jyotish/rules')> | null = null;
@@ -132,7 +132,9 @@ export function useChartCalculation({
     if (offset !== utcOffsetMinutes) onSyncUtcOffset(offset);
   }, [offset, utcOffsetMinutes, onSyncUtcOffset]);
 
-  const ready = validDate && (isManualOffset || !zonePending);
+  // A failed timezone lookup must not fall through to a calculation with the
+  // previous offset: without a resolved zone the chart is not ready.
+  const ready = validDate && (isManualOffset || !zoneQuery || Boolean(tzResolution));
   const refined = epheStatus.status === 'ready';
   const request = useMemo(
     () =>
@@ -213,7 +215,9 @@ export function useChartCalculation({
   }, [request]);
 
   const previous =
-    completed?.request.subjectKey === subjectKey && validDate ? completed.state : null;
+    completed?.request.subjectKey === subjectKey && validDate && !zoneFailed
+      ? completed.state
+      : null;
   const calcState: CalcState =
     completed?.request === request && offset === utcOffsetMinutes
       ? completed.state

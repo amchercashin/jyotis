@@ -18,12 +18,15 @@
     "dev:web": "pnpm --filter @jyotish/web dev",
     "build:pages": "node tools/pages/build.mjs",
     "build:web": "pnpm --filter @jyotish/web build",
-    "check:bundle": "node tools/verify/check-bundle-budget.mjs"
+    "check:bundle": "node tools/verify/check-bundle-budget.mjs",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.66.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22.15.0",
+    "fake-indexeddb": "^6.2.9",
     "happy-dom": "^21.0.4",
     "typescript": "^5.8.2",
     "vitest": "^3.1.1"

@@ -1,18 +1,19 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  PRESET_CLASSIC_RU,
-  STORAGE_SCHEMA_VERSION,
-  resolveChartConfig,
-  type SharedChartPayload,
   type CalculationConfig,
   type CalendarSystem,
+  PRESET_CLASSIC_RU,
+  resolveChartConfig,
   type SavedChartRecord,
+  type SharedChartPayload,
+  STORAGE_SCHEMA_VERSION,
 } from '@jyotish/core';
-import type { CityRecord } from '@jyotish/geo/cities';
 import type { TimezoneResolution } from '@jyotish/geo';
-import { famousChartToSavedRecord, type FamousChartEntry } from '../data/roddenMeta.ts';
-import { UI_TEXT, type Locale } from '../i18n/terms.ts';
-import { DEMO_CHARTS, createChartId } from '../services/chartDb.ts';
+import type { CityRecord } from '@jyotish/geo/cities';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FamousChartEntry, famousChartToSavedRecord } from '../data/roddenMeta.ts';
+import { type Locale, UI_TEXT } from '../i18n/terms.ts';
+import { createChartId, DEMO_CHARTS } from '../services/chartDb.ts';
+import { type ChartDraft, clearChartDraft, writeChartDraft } from '../services/chartDraft.ts';
 import {
   lookupTimezoneByCoords,
   searchOfflineCities,
@@ -67,6 +68,12 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
   const [savedDraftSignature, setSavedDraftSignature] = useState<string>(() =>
     makeRecordDraftSignature(INITIAL_DEMO),
   );
+  /** `updatedAt` of the saved record this editor is based on; null for new/shared charts. */
+  const [savedUpdatedAt, setSavedUpdatedAt] = useState<string | null>(INITIAL_DEMO.updatedAt);
+  const [draftHydrated, setDraftHydrated] = useState(false);
+  const writeDraftRef = useRef<() => boolean>(() => false);
+  /** A new chart explicitly carries the previous location until the user changes it. */
+  const [locationCarriedOver, setLocationCarriedOver] = useState(false);
 
   // City search state
   const [cityQuery, setCityQuery] = useState('');
@@ -200,7 +207,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
   }, []);
 
   const loadChartIntoEditor = useCallback(
-    (rec: SavedChartRecord) => {
+    (rec: SavedChartRecord, opts?: { unsaved?: boolean }) => {
       resetCitySearch();
       const { date, time } = splitIsoLocal(rec.localDateTime);
       setActiveId(rec.id);
@@ -233,6 +240,8 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
       setTagsInput(rec.tags.join(', '));
       setNotes(rec.notes);
       setSavedDraftSignature(makeRecordDraftSignature({ ...rec, presetId: nextCfg.presetId }));
+      setSavedUpdatedAt(opts?.unsaved ? null : rec.updatedAt);
+      setLocationCarriedOver(false);
       onChartSwitchedRef.current();
     },
     [locale, resetCitySearch],
@@ -241,32 +250,50 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
   const loadSharedChart = useCallback(
     (shared: SharedChartPayload) => {
       const now = new Date().toISOString();
-      loadChartIntoEditor({
-        id: createChartId(),
-        schemaVersion: STORAGE_SCHEMA_VERSION,
-        name: shared.n,
-        localDateTime: shared.dt,
-        calendar: shared.c ?? 'auto',
-        locationName: shared.loc,
-        ...(shared.rc ? { regionCode: shared.rc } : {}),
-        coordinates: {
-          latitude: shared.lat,
-          longitude: shared.lon,
-          ...(shared.el !== undefined ? { elevationMeters: shared.el } : {}),
+      loadChartIntoEditor(
+        {
+          id: createChartId(),
+          schemaVersion: STORAGE_SCHEMA_VERSION,
+          name: shared.n,
+          localDateTime: shared.dt,
+          calendar: shared.c ?? 'auto',
+          locationName: shared.loc,
+          ...(shared.rc ? { regionCode: shared.rc } : {}),
+          coordinates: {
+            latitude: shared.lat,
+            longitude: shared.lon,
+            ...(shared.el !== undefined ? { elevationMeters: shared.el } : {}),
+          },
+          ianaTimezone: shared.ia,
+          utcOffsetMinutes: shared.tz,
+          isManualOffset: true,
+          presetId: shared.p,
+          ...(shared.cfg ? { calcConfig: shared.cfg } : {}),
+          tags: [],
+          notes: '',
+          createdAt: now,
+          updatedAt: now,
         },
-        ianaTimezone: shared.ia,
-        utcOffsetMinutes: shared.tz,
-        isManualOffset: true,
-        presetId: shared.p,
-        ...(shared.cfg ? { calcConfig: shared.cfg } : {}),
-        tags: [],
-        notes: '',
-        createdAt: now,
-        updatedAt: now,
-      });
+        { unsaved: true },
+      );
     },
     [loadChartIntoEditor],
   );
+
+  const loadDraftIntoEditor = useCallback(
+    (draft: ChartDraft) => {
+      // Load the full draft state first, then restore the base signatures so
+      // the restored draft is correctly marked unsaved relative to the record
+      // (or to an empty base for a never-saved chart).
+      loadChartIntoEditor(draft.record, { unsaved: true });
+      setSavedDraftSignature(draft.baseSignature ?? '');
+      setSavedUpdatedAt(draft.baseUpdatedAt);
+      setLocationCarriedOver(false);
+    },
+    [loadChartIntoEditor],
+  );
+
+  const markDraftHydrated = useCallback(() => setDraftHydrated(true), []);
 
   const handleNewChart = useCallback(() => {
     resetCitySearch();
@@ -274,20 +301,26 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     const nextId = createChartId();
     const nextDate = getLocalTodayDateStr();
     const nextTime = getLocalNowTimeStr();
+    // A new chart needs a valid location for calculation. Keeping the previous
+    // city is convenient, but it must never be silent: the city stays visible
+    // in the form and we flag it as carried over until the user changes it.
+    // A fixed UTC offset belongs to the previous record and must not leak into
+    // an automatic lookup when the IANA zone is simply 'UTC'.
+    const hasPriorLocation = Boolean(locationName.trim() || countryCode || regionCode);
+    const nextUtcOffsetMinutes = !ianaTimezone || ianaTimezone === 'UTC' ? 0 : utcOffsetMinutes;
     setActiveId(nextId);
     setFormResetSeq((s) => s + 1);
     setChartName(t.newChart);
     setBirthDate(nextDate);
     setBirthTime(nextTime);
     setCalendar('auto');
-    setLocationName('');
-    setCountryCode(undefined);
-    setRegionCode(undefined);
-    setElevationMeters(undefined);
     setFolder('');
     setTagsInput('');
     setNotes('');
     setIsManualOffset(false);
+    setSavedUpdatedAt(null);
+    if (nextUtcOffsetMinutes !== utcOffsetMinutes) setUtcOffsetMinutes(nextUtcOffsetMinutes);
+    setLocationCarriedOver(hasPriorLocation);
     setSavedDraftSignature(
       makeEditorDraftSignature({
         id: nextId,
@@ -295,24 +328,45 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
         birthDate: nextDate,
         birthTime: nextTime,
         calendar: 'auto',
-        locationName: '',
+        locationName,
         latitude,
         longitude,
         ianaTimezone,
-        utcOffsetMinutes,
+        utcOffsetMinutes: nextUtcOffsetMinutes,
         isManualOffset: false,
         presetId: calcConfig.presetId,
         calcConfig,
-        elevationMeters: undefined,
-        regionCode: undefined,
-        countryCode: undefined,
+        elevationMeters,
+        regionCode,
+        countryCode,
         folder: '',
         tagsInput: '',
         notes: '',
       }),
     );
+    if (hasPriorLocation) {
+      const label = locationName.trim() || `${latitude.toFixed(2)}°, ${longitude.toFixed(2)}°`;
+      showToastRef.current(
+        locale === 'ru'
+          ? `Локация «${label}» перенесена из предыдущей карты. Проверьте город для новой карты.`
+          : `Location “${label}” was carried over from the previous chart. Check the city for the new chart.`,
+        { ms: 6500 },
+      );
+    }
     onChartSwitchedRef.current();
-  }, [locale, latitude, longitude, ianaTimezone, utcOffsetMinutes, calcConfig, resetCitySearch]);
+  }, [
+    locale,
+    locationName,
+    countryCode,
+    regionCode,
+    elevationMeters,
+    latitude,
+    longitude,
+    ianaTimezone,
+    utcOffsetMinutes,
+    calcConfig,
+    resetCitySearch,
+  ]);
 
   const handleSelectCity = useCallback(
     (city: CityRecord) => {
@@ -327,6 +381,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
       setLongitude(city.longitude);
       setIanaTimezone(city.ianaTimezone);
       setIsManualOffset(false);
+      setLocationCarriedOver(false);
     },
     [locale, resetCitySearch],
   );
@@ -349,6 +404,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
         setLongitude(Number(first.longitude.toFixed(4)));
         setIanaTimezone(first.ianaTimezone);
         setIsManualOffset(false);
+        setLocationCarriedOver(false);
         setCityDropdownOpen(false);
         setCityQuery('');
         showToastRef.current(
@@ -380,6 +436,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     setLongitude(clampedLon);
     setRegionCode(undefined);
     setElevationMeters(undefined);
+    setLocationCarriedOver(false);
     if (Number.isFinite(clampedLat) && Number.isFinite(clampedLon)) {
       setLookingUpZone(true);
       void lookupTimezoneByCoords(clampedLat, clampedLon).then((tz) => {
@@ -486,6 +543,50 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     [hasUnsavedEdits, currentDraftSignature],
   );
 
+  writeDraftRef.current = () => {
+    if (!draftHydrated || !hasUnsavedEdits) return false;
+    return writeChartDraft({
+      savedAt: new Date().toISOString(),
+      record: buildCurrentRecord(null),
+      baseSignature: savedDraftSignature,
+      baseUpdatedAt: savedUpdatedAt,
+    });
+  };
+
+  // Debounced autosave of the active draft. Saving / discarding / switching a
+  // chart makes the editor clean and clears the stored draft immediately.
+  useEffect(() => {
+    if (!draftHydrated) return;
+    if (!hasUnsavedEdits) {
+      clearChartDraft();
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      writeDraftRef.current();
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [draftHydrated, hasUnsavedEdits, currentDraftSignature, savedDraftSignature, savedUpdatedAt]);
+
+  // A tab can close or be hidden before the debounce fires: flush synchronously
+  // on pagehide / beforeunload / visibilitychange. beforeunload itself is
+  // guarded in App, so the browser shows its unsaved-changes prompt.
+  useEffect(() => {
+    const flush = () => {
+      writeDraftRef.current();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flush();
+    };
+    window.addEventListener('pagehide', flush);
+    window.addEventListener('beforeunload', flush);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      window.removeEventListener('beforeunload', flush);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
   return {
     activeId,
     formResetSeq,
@@ -527,6 +628,9 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     setNotes,
     savedDraftSignature,
     setSavedDraftSignature,
+    savedUpdatedAt,
+    setSavedUpdatedAt,
+    locationCarriedOver,
     hasUnsavedEdits,
     currentDraftSignature,
     lookingUpZone,
@@ -546,6 +650,8 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     osmSearching,
     loadChartIntoEditor,
     loadSharedChart,
+    loadDraftIntoEditor,
+    markDraftHydrated,
     handleNewChart,
     handleSelectCity,
     handleSearchOsm,

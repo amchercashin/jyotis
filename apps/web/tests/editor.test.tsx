@@ -1,14 +1,18 @@
 // @vitest-environment happy-dom
-import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { decodeChartFromHash, encodeChartToHash, PRESET_JHORA_SJC } from '@jyotish/core';
 import { act, cleanup, renderHook } from '@testing-library/react';
-import { PRESET_JHORA_SJC, decodeChartFromHash, encodeChartToHash } from '@jyotish/core';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { STARTER_CHARTS_BY_ID } from '../src/data/starterCharts.ts';
 import { useChartEditor } from '../src/hooks/useChartEditor.ts';
 import { DEMO_CHARTS } from '../src/services/chartDb.ts';
-import { STARTER_CHARTS_BY_ID } from '../src/data/starterCharts.ts';
+import { clearChartDraft, readChartDraft } from '../src/services/chartDraft.ts';
 import * as geo from '../src/services/geoService.ts';
 
 afterEach(() => {
   cleanup();
+  clearChartDraft();
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -94,11 +98,144 @@ describe('Chart editor', () => {
     expect(result.current.hasUnsavedEdits).toBe(false);
   });
 
-  it('clears the previous chart city name when creating a new chart', () => {
-    const { result } = setup();
+  it('keeps the previous location name visible and warns when creating a new chart', () => {
+    const { result, showToast } = setup();
     expect(result.current.locationName).toBe(demo.locationName);
     act(() => result.current.handleNewChart());
-    expect(result.current.locationName).toBe('');
+    // The city is carried over explicitly, not hidden behind empty fields.
+    expect(result.current.locationName).toBe(demo.locationName);
+    expect(result.current.locationCarriedOver).toBe(true);
     expect(result.current.hasUnsavedEdits).toBe(false);
+    expect(showToast).toHaveBeenCalledWith(
+      expect.stringContaining(demo.locationName),
+      expect.objectContaining({ ms: 6500 }),
+    );
+
+    // Choosing another city acknowledges the carried-over location.
+    act(() =>
+      result.current.handleSelectCity({
+        id: 1,
+        nameRu: 'Новый город',
+        nameEn: 'New City',
+        aliases: [],
+        country: 'RU',
+        latitude: 55.1,
+        longitude: 37.2,
+        ianaTimezone: 'Europe/Moscow',
+        population: 1000,
+      }),
+    );
+    expect(result.current.locationName).toBe('Новый город, RU');
+    expect(result.current.locationCarriedOver).toBe(false);
+  });
+
+  it('does not carry a stale non-zero UTC offset when the IANA zone is UTC', () => {
+    const { result } = setup();
+    act(() =>
+      result.current.loadChartIntoEditor({
+        ...demo,
+        ianaTimezone: 'UTC',
+        utcOffsetMinutes: 240,
+        isManualOffset: true,
+      }),
+    );
+    act(() => result.current.handleNewChart());
+    expect(result.current.ianaTimezone).toBe('UTC');
+    expect(result.current.utcOffsetMinutes).toBe(0);
+  });
+
+  it('autosaves an edited chart, flushes on pagehide/beforeunload and restores it as dirty', async () => {
+    vi.useFakeTimers();
+    clearChartDraft();
+    const { result, unmount } = setup();
+    act(() => result.current.markDraftHydrated());
+    act(() => result.current.setNotes('Черновик после правки'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const firstDraft = readChartDraft();
+    expect(firstDraft?.record.notes).toBe('Черновик после правки');
+    expect(firstDraft?.baseSignature).toBe(
+      demo.updatedAt ? result.current.savedDraftSignature : '',
+    );
+    expect(firstDraft?.baseUpdatedAt).toBe(demo.updatedAt);
+
+    // A tab can be hidden/closed before the 350 ms debounce fires.
+    act(() => result.current.setNotes('Перед закрытием вкладки'));
+    act(() => {
+      window.dispatchEvent(new Event('pagehide'));
+    });
+    expect(readChartDraft()?.record.notes).toBe('Перед закрытием вкладки');
+    act(() => result.current.setNotes('Перед beforeunload'));
+    act(() => {
+      window.dispatchEvent(new Event('beforeunload'));
+    });
+    expect(readChartDraft()?.record.notes).toBe('Перед beforeunload');
+
+    unmount();
+    const { result: restored } = setup();
+    const savedDraft = readChartDraft();
+    expect(savedDraft).not.toBeNull();
+    act(() => restored.current.loadDraftIntoEditor(savedDraft!));
+    expect(restored.current.notes).toBe('Перед beforeunload');
+    expect(restored.current.hasUnsavedEdits).toBe(true);
+    expect(restored.current.savedUpdatedAt).toBe(demo.updatedAt);
+  });
+
+  it('keeps a never-saved new chart dirty when restoring its draft', async () => {
+    vi.useFakeTimers();
+    clearChartDraft();
+    const { result, unmount } = setup();
+    act(() => result.current.markDraftHydrated());
+    act(() => result.current.handleNewChart());
+    act(() => result.current.setNotes('Новая карта, ещё не в базе'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const draft = readChartDraft();
+    expect(draft?.record.notes).toBe('Новая карта, ещё не в базе');
+    expect(draft?.baseUpdatedAt).toBeNull();
+    unmount();
+
+    const { result: restored } = setup();
+    act(() => restored.current.loadDraftIntoEditor(draft!));
+    expect(restored.current.notes).toBe('Новая карта, ещё не в базе');
+    expect(restored.current.hasUnsavedEdits).toBe(true);
+    expect(restored.current.savedUpdatedAt).toBeNull();
+  });
+
+  it('clears the stored draft when the chart becomes saved or is discarded', async () => {
+    vi.useFakeTimers();
+    clearChartDraft();
+    const { result } = setup();
+    act(() => result.current.markDraftHydrated());
+    act(() => result.current.setNotes('Будет сохранено'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(readChartDraft()).not.toBeNull();
+
+    act(() => {
+      result.current.setSavedDraftSignature(result.current.currentDraftSignature);
+      result.current.setSavedUpdatedAt('2026-12-14T15:00:00.000Z');
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(10);
+    });
+    expect(result.current.hasUnsavedEdits).toBe(false);
+    expect(readChartDraft()).toBeNull();
+
+    // Switching to another chart after confirming "continue without saving"
+    // makes the editor clean and must not leave the old draft behind.
+    act(() => result.current.setNotes('Брошенный черновик'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(readChartDraft()?.record.notes).toBe('Брошенный черновик');
+    act(() => result.current.loadChartIntoEditor({ ...demo, id: 'other-chart', notes: 'Другая' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(10);
+    });
+    expect(readChartDraft()).toBeNull();
   });
 });

@@ -1,10 +1,11 @@
 import {
-  STORAGE_SCHEMA_VERSION,
   isValidIsoLocalDateTime,
   parseCustomConfig,
   type SavedChartRecord,
+  STORAGE_SCHEMA_VERSION,
 } from '@jyotish/core';
 import { buildStarterDemoCharts } from '../data/starterCharts.ts';
+import { channelKey } from './channel.ts';
 import { db, type IndexedCityRow, type MetaRow } from './dbSchema.ts';
 
 export { db, type IndexedCityRow, type MetaRow };
@@ -17,7 +18,7 @@ export { db, type IndexedCityRow, type MetaRow };
  * библиотеки её никогда не перезапишут.
  */
 function chartContentKey(record: SavedChartRecord): string {
-  return JSON.stringify([
+  const fields: unknown[] = [
     record.id,
     record.name,
     record.localDateTime,
@@ -36,7 +37,13 @@ function chartContentKey(record: SavedChartRecord): string {
     record.notes,
     record.presetId,
     ...(record.calcConfig ? [parseCustomConfig(record.calcConfig)] : []),
-  ]);
+  ];
+  // Folder is user data too (v2.2): a backup that only moves a chart between
+  // folders must still be restored. Appending conditionally keeps legacy
+  // fingerprints (where folder was absent) stable for untouched starter charts.
+  const folder = record.folder?.trim();
+  if (folder) fields.push(folder);
+  return JSON.stringify(fields);
 }
 
 export function computeChartSeedFingerprint(record: SavedChartRecord): string {
@@ -236,6 +243,121 @@ export function createChartId(): string {
   return `chart-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
+export const CHART_SYNC_KEY = channelKey('jyotish_charts_changed_v1');
+
+/** Monotonic ISO timestamp: two writes in the same millisecond still get distinct `updatedAt` values. */
+function nextUpdatedAtIso(previous?: string): string {
+  const now = Date.now();
+  const prevMs = previous ? Date.parse(previous) : Number.NaN;
+  const nextMs = Number.isFinite(prevMs) && prevMs >= now ? prevMs + 1 : now;
+  return new Date(nextMs).toISOString();
+}
+
+const TAB_SYNC_ID = (() => {
+  try {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+  } catch {
+    // fall through
+  }
+  return `tab-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+})();
+
+type ChartSyncPayload = { readonly at: number; readonly tabId: string };
+
+function chartSyncPayload(): ChartSyncPayload {
+  return { at: Date.now(), tabId: TAB_SYNC_ID };
+}
+
+function isForeignChartSyncPayload(raw: unknown): boolean {
+  if (typeof raw !== 'string') return false;
+  try {
+    const parsed = JSON.parse(raw) as Partial<ChartSyncPayload> | null;
+    return Boolean(
+      parsed &&
+        typeof parsed.tabId === 'string' &&
+        parsed.tabId.length > 0 &&
+        parsed.tabId !== TAB_SYNC_ID,
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Tell other tabs (same app scope) that the chart list changed. Uses
+ * BroadcastChannel where available and a localStorage storage-event fallback
+ * for browsers/modes where BroadcastChannel is absent. Never throws.
+ * BroadcastChannel also reaches other channel objects in this same tab, so the
+ * payload carries a tab id and subscribers ignore their own echo.
+ */
+export function notifyChartChange(): void {
+  const raw = JSON.stringify(chartSyncPayload());
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      const channel = new BroadcastChannel(CHART_SYNC_KEY);
+      channel.postMessage(raw);
+      channel.close();
+    }
+  } catch {
+    // ignore: storage fallback still runs
+  }
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(CHART_SYNC_KEY, raw);
+    }
+  } catch {
+    // private mode / quota: BroadcastChannel may already have delivered the signal
+  }
+}
+
+/** Subscribe to chart-list changes made by other tabs. Returns an unsubscribe. */
+export function subscribeChartChanges(listener: () => void): () => void {
+  const cleanups: (() => void)[] = [];
+  const dispatch = (raw: unknown) => {
+    if (!isForeignChartSyncPayload(raw)) return;
+    listener();
+  };
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      const channel = new BroadcastChannel(CHART_SYNC_KEY);
+      channel.onmessage = (event) => dispatch(event.data);
+      cleanups.push(() => {
+        channel.onmessage = null;
+        channel.close();
+      });
+    }
+  } catch {
+    // ignore
+  }
+  try {
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      const onStorage = (event: StorageEvent) => {
+        if (event.key === CHART_SYNC_KEY) dispatch(event.newValue);
+      };
+      window.addEventListener('storage', onStorage);
+      cleanups.push(() => window.removeEventListener('storage', onStorage));
+    }
+  } catch {
+    // ignore
+  }
+  return () => {
+    for (const cleanup of cleanups) cleanup();
+  };
+}
+
+/** Thrown by `ChartRepository.save` when optimistic concurrency detects another tab's write. */
+export class ChartSaveConflictError extends Error {
+  readonly existing: SavedChartRecord | null;
+
+  constructor(existing: SavedChartRecord | null) {
+    super('Chart was changed or deleted in another tab');
+    this.name = 'ChartSaveConflictError';
+    this.existing = existing;
+  }
+}
+
 export interface ImportJsonResult {
   imported: number;
   added: number;
@@ -323,8 +445,11 @@ export interface ParsedChartsBackup {
 export interface ChartRepository {
   list(): Promise<SavedChartRecord[]>;
   getById(id: string): Promise<SavedChartRecord | undefined>;
-  save(record: SavedChartRecord): Promise<SavedChartRecord>;
-  softDelete(id: string): Promise<void>;
+  save(
+    record: SavedChartRecord,
+    options?: { expectedUpdatedAt?: string | null },
+  ): Promise<SavedChartRecord>;
+  softDelete(id: string, options?: { expectedUpdatedAt?: string }): Promise<void>;
   restore(record: SavedChartRecord): Promise<void>;
   exportJson(): Promise<string>;
   importJson(
@@ -562,14 +687,28 @@ export class IndexedDbChartRepository implements ChartRepository {
     return db.charts.get(id);
   }
 
-  async save(record: SavedChartRecord): Promise<SavedChartRecord> {
+  async save(
+    record: SavedChartRecord,
+    options?: { expectedUpdatedAt?: string | null },
+  ): Promise<SavedChartRecord> {
     if (!isValidSavedChartRecord(record)) throw new Error('Invalid chart data');
     const calcConfig = record.presetId === 'custom' ? parseCustomConfig(record.calcConfig) : null;
     if (record.presetId === 'custom' && !calcConfig)
       throw new Error('Missing calculation settings');
-    return db.transaction('rw', [db.charts, db.meta], async () => {
+    const saved = await db.transaction('rw', [db.charts, db.meta], async () => {
       const existing = await db.charts.get(record.id);
-      const nowIso = new Date().toISOString();
+      if (options && 'expectedUpdatedAt' in options) {
+        const expected = options.expectedUpdatedAt;
+        const active = existing && !existing.deletedAt ? existing : null;
+        if (expected === null) {
+          // Creating a new chart: an existing row (even soft-deleted) means the
+          // local state is stale and must not silently overwrite/resurrect it.
+          if (existing) throw new ChartSaveConflictError(existing);
+        } else if (!active || active.updatedAt !== expected) {
+          throw new ChartSaveConflictError(existing ?? null);
+        }
+      }
+      const nowIso = nextUpdatedAtIso(existing?.updatedAt);
       // Preserve ONLY existing.createdAt; all chart & geo fields come strictly from `record`
       // so clearing regionCode / countryCode / elevationMeters / historicalNote never leaks stale values.
       const clean: SavedChartRecord = {
@@ -608,15 +747,26 @@ export class IndexedDbChartRepository implements ChartRepository {
       await db.meta.put({ key: 'seeded_v2', value: 'true' });
       return clean;
     });
+    notifyChartChange();
+    return saved;
   }
 
-  async softDelete(id: string): Promise<void> {
+  async softDelete(id: string, options?: { expectedUpdatedAt?: string }): Promise<void> {
+    let changed = false;
     await db.transaction('rw', db.charts, async () => {
       const existing = await db.charts.get(id);
       if (!existing || existing.deletedAt) return;
-      const now = new Date().toISOString();
+      if (
+        options?.expectedUpdatedAt !== undefined &&
+        existing.updatedAt !== options.expectedUpdatedAt
+      ) {
+        throw new ChartSaveConflictError(existing);
+      }
+      const now = nextUpdatedAtIso(existing.updatedAt);
       await db.charts.put({ ...existing, deletedAt: now, updatedAt: now });
+      changed = true;
     });
+    if (changed) notifyChartChange();
   }
 
   async restore(record: SavedChartRecord): Promise<void> {
@@ -624,8 +774,9 @@ export class IndexedDbChartRepository implements ChartRepository {
       const latest = await db.charts.get(record.id);
       if (latest && !latest.deletedAt) return;
       const { deletedAt: _drop, ...clean } = latest ?? record;
-      await db.charts.put({ ...clean, updatedAt: new Date().toISOString() });
+      await db.charts.put({ ...clean, updatedAt: nextUpdatedAtIso(clean.updatedAt) });
     });
+    notifyChartChange();
   }
 
   async exportJson(): Promise<string> {
@@ -648,13 +799,15 @@ export class IndexedDbChartRepository implements ChartRepository {
     protectedId?: string,
   ): Promise<ImportJsonResult> {
     const backup = parseChartsBackupJson(rawJson, locale);
-    return db.transaction('rw', [db.charts, db.meta], async () => {
+    const result = await db.transaction('rw', [db.charts, db.meta], async () => {
       const plan = planBackupMerge(await db.charts.toArray(), backup, protectedId);
       if (plan.records.length) await db.charts.bulkPut(plan.records);
       await db.meta.put({ key: 'seeded_v1', value: 'true' });
       await db.meta.put({ key: 'seeded_v2', value: 'true' });
       return plan;
     });
+    if (result.records.length > 0) notifyChartChange();
+    return result;
   }
 }
 

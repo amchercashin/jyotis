@@ -575,8 +575,8 @@ export function AnalyticsWorkspace({
         disabled={anonymize}
         placeholder={
           locale === 'ru'
-            ? 'Рабочие заметки по карте (хранятся только на вашем устройстве в IndexedDB)...'
-            : 'Consultation notes (stored locally in IndexedDB)...'
+            ? 'Рабочие заметки по карте. Черновик сохраняется на устройстве; нажмите «Сохранить карту», чтобы записать в базу...'
+            : 'Consultation notes. Draft is autosaved on this device; click “Save chart” to store it in the database...'
         }
         value={anonymize ? '••••••' : notes}
         onChange={(e) => onChangeNotes(e.target.value)}
