@@ -24,6 +24,10 @@
       "synopses": {
         "ru": "Длительность подпериода пропорциональна доле его управителя в полном цикле. То же правило применяется на следующих уровнях.",
         "en": "A subperiod lasts in proportion to its lord’s share of the full cycle. The rule extends to lower levels."
+      },
+      "workingTranslation": {
+        "ru": "Годы даши умножают на соответствующую меру каждого [управителя] и делят на сумму лет всего цикла. Так получают отдельные антардаши, и так же — пратьянтардаши и следующие деления.",
+        "en": "Multiply the years of the period by the respective measure of each [lord] and divide by the sum of years in the full cycle. This gives the individual subperiods, and likewise the sub-subperiods and further divisions."
       }
     },
     {
@@ -35,6 +39,10 @@
       "synopses": {
         "ru": "Первый подпериод принадлежит управителю основного периода. Далее сохраняется порядок цикла.",
         "en": "The first subperiod belongs to the lord of the parent period. Subsequent lords follow in cycle order."
+      },
+      "workingTranslation": {
+        "ru": "Первой идёт антардаша управителя самого периода, затем в порядке следования — остальные. Тот же порядок знающие применяют к пратьянтардаше и дальнейшим делениям.",
+        "en": "The first subperiod belongs to the lord of the period itself. The others follow in sequence. The discerning should use the same order for sub-subperiods and the divisions that follow."
       }
     },
     {

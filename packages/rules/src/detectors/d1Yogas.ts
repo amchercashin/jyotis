@@ -304,7 +304,10 @@ export function detectD1Yogas(
         explanationEn: `${GRAHA_LABELS[yk].en} owns Houses ${chart.functionalNature.ruledHouses[yk].join(' & ')} (kendra + trikona) and sits in House ${g.wholeSignHouse}.`,
         summaryRu: rajaKe?.shortDef.ru ?? '',
         summaryEn: rajaKe?.shortDef.en ?? '',
-        sources: rajaKe?.sources ?? [{ treatiseId: 'bphs', chapter: 41, verses: '1-5' }],
+        sources: rajaKe?.sources ?? [
+          { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '11-12' },
+          { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 41, verses: '28' },
+        ],
       });
     }
   }
@@ -351,7 +354,10 @@ export function detectD1Yogas(
         explanationEn: `Lords of ${housesLabelEn} — ${GRAHA_LABELS[first.lord].en} (H${gFirst.wholeSignHouse}) & ${GRAHA_LABELS[second.lord].en} (H${gSecond.wholeSignHouse}) — form a ${sambandhaWord(linkKind, 'en')}.`,
         summaryRu: rajaKe?.shortDef.ru ?? '',
         summaryEn: rajaKe?.shortDef.en ?? '',
-        sources: rajaKe?.sources ?? [{ treatiseId: 'bphs', chapter: 39, verses: '1-5' }],
+        sources: rajaKe?.sources ?? [
+          { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '11-12' },
+          { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 41, verses: '28' },
+        ],
       });
     }
   }
@@ -403,7 +409,9 @@ export function detectD1Yogas(
         explanationEn: `Lords of Houses ${first.house} & ${second.house} — ${GRAHA_LABELS[first.lord].en} (H${gFirst.wholeSignHouse}) & ${GRAHA_LABELS[second.lord].en} (H${gSecond.wholeSignHouse}) — linked via ${sambandhaWord(linkKind, 'en')}.`,
         summaryRu: dhanaKe?.shortDef.ru ?? '',
         summaryEn: dhanaKe?.shortDef.en ?? '',
-        sources: dhanaKe?.sources ?? [{ treatiseId: 'bphs', chapter: 41, verses: '1-12' }],
+        sources: dhanaKe?.sources ?? [
+          { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 41, verses: '1,16' },
+        ],
       });
     }
   }
@@ -436,7 +444,9 @@ export function detectD1Yogas(
         explanationEn: `Lord of the 2nd house of reserves (${GRAHA_LABELS[lord2].en}) sits in the 11th house of gains (${rashiLabel(g2.signIndex, 'en')}).`,
         summaryRu: dhanaKe?.shortDef.ru ?? '',
         summaryEn: dhanaKe?.shortDef.en ?? '',
-        sources: dhanaKe?.sources ?? [{ treatiseId: 'bphs', chapter: 41, verses: '1-12' }],
+        sources: dhanaKe?.sources ?? [
+          { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 41, verses: '1,16' },
+        ],
       });
     } else if (g11.wholeSignHouse === 2) {
       const mods = collectMods([lord11]);
@@ -460,7 +470,9 @@ export function detectD1Yogas(
         explanationEn: `Lord of the 11th house of gains (${GRAHA_LABELS[lord11].en}) sits in the 2nd house of accumulated wealth (${rashiLabel(g11.signIndex, 'en')}).`,
         summaryRu: dhanaKe?.shortDef.ru ?? '',
         summaryEn: dhanaKe?.shortDef.en ?? '',
-        sources: dhanaKe?.sources ?? [{ treatiseId: 'bphs', chapter: 41, verses: '1-12' }],
+        sources: dhanaKe?.sources ?? [
+          { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 41, verses: '1,16' },
+        ],
       });
     }
   }
@@ -846,7 +858,9 @@ export function detectD1Yogas(
           explanationEn: `${GRAHA_LABELS[a].en} (H${gA.wholeSignHouse}) and ${GRAHA_LABELS[b].en} (H${gB.wholeSignHouse}) cast mutual full aspects on each other.`,
           summaryRu: mutKe?.shortDef.ru ?? '',
           summaryEn: mutKe?.shortDef.en ?? '',
-          sources: mutKe?.sources ?? [{ treatiseId: 'bphs', chapter: 26, verses: '1-5' }],
+          sources: mutKe?.sources ?? [
+            { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 26, verses: '2-5' },
+          ],
         });
       }
     }

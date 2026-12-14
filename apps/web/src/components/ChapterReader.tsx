@@ -57,15 +57,31 @@ export interface ChapterReaderProps {
   onDeleteLocalChapter?: () => void;
 }
 
+type TranslationLayerKind = 'translation' | 'working' | 'synopsis';
+
 function getPassageDisplayTranslation(
   passage: TextPassage,
   locale: Locale,
-): { text: string; fallbackLocale?: 'ru' | 'en' } | null {
-  const primary = passage.translations?.[locale] ?? passage.synopses?.[locale];
-  if (primary) return { text: primary };
+): { text: string; kind: TranslationLayerKind; fallbackLocale?: 'ru' | 'en' } | null {
+  if (passage.translations?.[locale]) {
+    return { text: passage.translations[locale], kind: 'translation' };
+  }
+  if (passage.workingTranslation?.[locale]) {
+    return { text: passage.workingTranslation[locale], kind: 'working' };
+  }
+  if (passage.synopses?.[locale]) {
+    return { text: passage.synopses[locale], kind: 'synopsis' };
+  }
   const alt: 'ru' | 'en' = locale === 'ru' ? 'en' : 'ru';
-  const secondary = passage.translations?.[alt] ?? passage.synopses?.[alt];
-  if (secondary) return { text: secondary, fallbackLocale: alt };
+  if (passage.translations?.[alt]) {
+    return { text: passage.translations[alt], kind: 'translation', fallbackLocale: alt };
+  }
+  if (passage.workingTranslation?.[alt]) {
+    return { text: passage.workingTranslation[alt], kind: 'working', fallbackLocale: alt };
+  }
+  if (passage.synopses?.[alt]) {
+    return { text: passage.synopses[alt], kind: 'synopsis', fallbackLocale: alt };
+  }
   return null;
 }
 
@@ -109,7 +125,10 @@ export function ChapterReader({
     )
       ? doc?.attribution?.sanskritSource
       : undefined;
-  const synopsisCount = doc?.passages.filter((p) => p.synopses?.[locale]).length ?? 0;
+  const workingCount = doc?.passages.filter((p) => p.workingTranslation?.[locale]).length ?? 0;
+  const synopsisOnlyCount =
+    doc?.passages.filter((p) => !p.workingTranslation?.[locale] && p.synopses?.[locale]).length ??
+    0;
   const highlightTerm = highlightTermId ? getKnowledgeEntry(highlightTermId) : undefined;
   // Old shared links can contain the same chapter/verse numbers in a different edition.
   const citedSource = highlightTerm?.sources.find(
@@ -164,7 +183,14 @@ export function ChapterReader({
     () =>
       Boolean(
         doc?.passages.some((p) =>
-          Boolean(p.translations?.ru || p.translations?.en || p.synopses?.ru || p.synopses?.en),
+          Boolean(
+            p.translations?.ru ||
+              p.translations?.en ||
+              p.workingTranslation?.ru ||
+              p.workingTranslation?.en ||
+              p.synopses?.ru ||
+              p.synopses?.en,
+          ),
         ),
       ),
     [doc],
@@ -398,7 +424,17 @@ export function ChapterReader({
                   disabled={!hasTranslationLayer}
                   onClick={() => onChangeReadingMode('translation')}
                 >
-                  {synopsisCount ? (ru ? 'Пересказ' : 'Synopsis') : ru ? 'Перевод' : 'Translation'}
+                  {workingCount > 0 || docSource === 'local'
+                    ? ru
+                      ? 'Перевод'
+                      : 'Translation'
+                    : synopsisOnlyCount > 0
+                      ? ru
+                        ? 'Пересказ'
+                        : 'Synopsis'
+                      : ru
+                        ? 'Перевод'
+                        : 'Translation'}
                 </button>
                 <button
                   type="button"
@@ -492,13 +528,21 @@ export function ChapterReader({
           {wikilink && (
             <p className="pedia-edition-note">
               {ru ? 'Санскрит · IAST автоматически.' : 'Sanskrit · automated IAST.'}{' '}
-              {synopsisCount > 0
+              {workingCount > 0 && synopsisOnlyCount > 0
                 ? ru
-                  ? `Краткий пересказ для ${synopsisCount} из ${doc.passages.length} строф подготовлен с помощью ИИ. Это ориентир для чтения, без филологической рецензии.`
-                  : `AI-assisted summaries for ${synopsisCount} of ${doc.passages.length} stanzas. Reading aids without scholarly review.`
-                : ru
-                  ? 'Для этой главы пока нет пересказа.'
-                  : 'No synopsis for this chapter yet.'}
+                  ? `Рабочий перевод с санскрита для ${workingCount} строф и краткий пересказ ещё для ${synopsisOnlyCount} строф (из ${doc.passages.length}), без академической рецензии.`
+                  : `Working Sanskrit translation for ${workingCount} stanzas and AI-assisted synopses for ${synopsisOnlyCount} more (of ${doc.passages.length}), without scholarly review.`
+                : workingCount > 0
+                  ? ru
+                    ? `Рабочий перевод с санскрита для ${workingCount} из ${doc.passages.length} строф, без академической рецензии.`
+                    : `Working Sanskrit translation for ${workingCount} of ${doc.passages.length} stanzas, without scholarly review.`
+                  : synopsisOnlyCount > 0
+                    ? ru
+                      ? `Краткий пересказ для ${synopsisOnlyCount} из ${doc.passages.length} строф подготовлен с помощью ИИ. Это ориентир для чтения, без филологической рецензии.`
+                      : `AI-assisted summaries for ${synopsisOnlyCount} of ${doc.passages.length} stanzas. Reading aids without scholarly review.`
+                    : ru
+                      ? 'Для этой главы пока нет пересказа.'
+                      : 'No synopsis for this chapter yet.'}
             </p>
           )}
           {docSource === 'local' && (
@@ -617,7 +661,14 @@ export function ChapterReader({
 
                     {showTranslation && translation && (
                       <div className="pedia-translation-col">
-                        {passage.synopses?.[locale] && !passage.translations?.[locale] && (
+                        {translation.kind === 'working' && (
+                          <span className="pedia-reading-kind">
+                            {ru
+                              ? 'Рабочий перевод с санскрита · без рецензии'
+                              : 'Working translation from Sanskrit · unreviewed'}
+                          </span>
+                        )}
+                        {translation.kind === 'synopsis' && (
                           <span className="pedia-reading-kind">
                             {ru ? 'Краткий пересказ · ИИ' : 'AI-assisted synopsis'}
                           </span>

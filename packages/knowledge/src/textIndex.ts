@@ -220,7 +220,17 @@ function parsePassage(raw: unknown, idx: number): TextPassage {
     }
   }
 
-  if (!devanagari && !iast && !translations) {
+  let workingTranslation: Partial<{ ru: string; en: string }> | undefined;
+  if (obj.workingTranslation && typeof obj.workingTranslation === 'object') {
+    const wt = obj.workingTranslation as Record<string, unknown>;
+    const ru = asOptionalNonEmptyString(wt.ru);
+    const en = asOptionalNonEmptyString(wt.en);
+    if (ru || en) {
+      workingTranslation = { ...(ru ? { ru } : {}), ...(en ? { en } : {}) };
+    }
+  }
+
+  if (!devanagari && !iast && !translations && !workingTranslation) {
     throw new Error(
       `Passage "${id}" must contain at least one text layer (devanagari, iast, ru, or en)`,
     );
@@ -264,6 +274,7 @@ function parsePassage(raw: unknown, idx: number): TextPassage {
     ...(devanagari ? { devanagari } : {}),
     ...(iast ? { iast } : {}),
     ...(translations ? { translations } : {}),
+    ...(workingTranslation ? { workingTranslation } : {}),
     ...(synopsisRu || synopsisEn
       ? {
           synopses: {
@@ -406,6 +417,9 @@ export function validateCorpusManifest(raw: unknown): CorpusManifest {
           verseCount:
             typeof c.verseCount === 'number' && Number.isFinite(c.verseCount) ? c.verseCount : 0,
           ...(typeof c.synopsisCount === 'number' ? { synopsisCount: c.synopsisCount } : {}),
+          ...(typeof c.workingTranslationCount === 'number'
+            ? { workingTranslationCount: c.workingTranslationCount }
+            : {}),
           ...(typeof c.hasSanskrit === 'boolean' ? { hasSanskrit: c.hasSanskrit } : {}),
           ...(Array.isArray(c.languages)
             ? {

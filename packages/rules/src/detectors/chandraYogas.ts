@@ -145,7 +145,9 @@ export function detectChandraYogas(
       explanationEn: `Jupiter sits in kendra House ${jupFromMoon} from Moon (${rashiLabel(moonSign, 'en')} → ${rashiLabel(gJup.signIndex, 'en')}).`,
       summaryRu: gkKe?.shortDef.ru ?? '',
       summaryEn: gkKe?.shortDef.en ?? '',
-      sources: gkKe?.sources ?? [{ treatiseId: 'bphs', chapter: 41, verses: '28-29' }],
+      sources: gkKe?.sources ?? [
+        { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 36, verses: '3-4' },
+      ],
     });
   }
 

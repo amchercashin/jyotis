@@ -20,28 +20,44 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "तिथिनक्षत्रलग्नानां गण्डान्तं त्रिविधं स्मृतम् ।\nजन्मयात्राविवाहादौ भवेत्तन्निधनप्रदम्",
-      "iast": "tithinakṣatralagnānāṃ gaṇḍāntaṃ trividhaṃ smṛtam |\njanmayātrāvivāhādau bhavettannidhanapradam"
+      "iast": "tithinakṣatralagnānāṃ gaṇḍāntaṃ trividhaṃ smṛtam |\njanmayātrāvivāhādau bhavettannidhanapradam",
+      "synopses": {
+        "ru": "Различают три вида ганданты — по титхи, накшатре и лагне; их учитывают при рождении, отправлении в путь и браке.",
+        "en": "Three kinds of gandanta are distinguished — of tithi, nakshatra and lagna — considered critical for birth, travel and marriage."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "पूर्णानन्दाख्ययोस्तिथ्योः सन्धौ नाडीचतुष्टयम् ।\nअध ऊर्ध्वं च मैत्रेय तिथिगण्डान्तमुच्यते",
-      "iast": "pūrṇānandākhyayostithyoḥ sandhau nāḍīcatuṣṭayam |\nadha ūrdhvaṃ ca maitreya tithigaṇḍāntamucyate"
+      "iast": "pūrṇānandākhyayostithyoḥ sandhau nāḍīcatuṣṭayam |\nadha ūrdhvaṃ ca maitreya tithigaṇḍāntamucyate",
+      "synopses": {
+        "ru": "Титхи-ганданта охватывает четыре нади вокруг стыка титхи Пурна и Нанда.",
+        "en": "Tithi gandanta spans four nadis around the junction of Purna and Nanda tithis."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "रेवतीदास्रयोः साप्रमघयोः शाक्रमूलयोः ।\nसन्धौ नक्षत्रगण्डान्तमेवं नाडीचतुष्टयम्",
-      "iast": "revatīdāsrayoḥ sāpramaghayoḥ śākramūlayoḥ |\nsandhau nakṣatragaṇḍāntamevaṃ nāḍīcatuṣṭayam"
+      "iast": "revatīdāsrayoḥ sāpramaghayoḥ śākramūlayoḥ |\nsandhau nakṣatragaṇḍāntamevaṃ nāḍīcatuṣṭayam",
+      "synopses": {
+        "ru": "Накшатра-ганданта приходится на стыки Ревати и Ашвини, Ашлеши и Магхи, Джйештхи и Мулы.",
+        "en": "Nakshatra gandanta falls at the junctions of Revati–Ashwini, Ashlesha–Magha and Jyeshtha–Mula."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "मीनाजयोः कर्किहर्योर्लग्नयोरलिचापयोः ।\nसन्धौ च लग्नगण्डान्तमधऊर्ध्व घटीमितम्",
-      "iast": "mīnājayoḥ karkiharyorlagnayoralicāpayoḥ |\nsandhau ca lagnagaṇḍāntamadhaūrdhva ghaṭīmitam"
+      "iast": "mīnājayoḥ karkiharyorlagnayoralicāpayoḥ |\nsandhau ca lagnagaṇḍāntamadhaūrdhva ghaṭīmitam",
+      "synopses": {
+        "ru": "Лагна-ганданта (раши-ганданта) приходится на стыки Рыб и Овна, Рака и Льва, Скорпиона и Стрельца.",
+        "en": "Lagna (rashi) gandanta falls at the junctions of Pisces–Aries, Cancer–Leo and Scorpio–Sagittarius."
+      }
     },
     {
       "id": "v5",

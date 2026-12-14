@@ -27,21 +27,33 @@
       "number": "2",
       "kind": "shloka",
       "devanagari": "तृतीयमष्टमस्थानमायुःस्थानां द्वयं द्विज ।\nमारकं तद्व्ययस्थानं द्वितीयं सप्तमं तथा",
-      "iast": "tṛtīyamaṣṭamasthānamāyuḥsthānāṃ dvayaṃ dvija |\nmārakaṃ tadvyayasthānaṃ dvitīyaṃ saptamaṃ tathā"
+      "iast": "tṛtīyamaṣṭamasthānamāyuḥsthānāṃ dvayaṃ dvija |\nmārakaṃ tadvyayasthānaṃ dvitīyaṃ saptamaṃ tathā",
+      "synopses": {
+        "ru": "Третий и восьмой дома названы домами долголетия, а двенадцатые от них — второй и седьмой — домами мараки.",
+        "en": "The third and eighth houses are longevity houses; the twelfth from each — the second and seventh — are maraka houses."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "तत्रापि सप्तमस्थानाद् द्वितीयं बलवत्तरम् ।\nतयोरीशौ तत्र गताः पापिनस्तेन संयुताः",
-      "iast": "tatrāpi saptamasthānād dvitīyaṃ balavattaram |\ntayorīśau tatra gatāḥ pāpinastena saṃyutāḥ"
+      "iast": "tatrāpi saptamasthānād dvitīyaṃ balavattaram |\ntayorīśau tatra gatāḥ pāpinastena saṃyutāḥ",
+      "synopses": {
+        "ru": "Из двух домов мараки второй сильнее седьмого; к маракам относят их управителей и неблагоприятные грахи, стоящие в них или соединяющиеся с ними.",
+        "en": "Between the two maraka houses, the second is stronger than the seventh; their lords and malefics placed in or conjoined with them act as marakas."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "ये खेटाः पापिनस्ते च सर्वे मारकसंज्ञकाः ।\nतेषां दशाविपाकेषु सम्भवे निधनं नृणाम्",
-      "iast": "ye kheṭāḥ pāpinaste ca sarve mārakasaṃjñakāḥ |\nteṣāṃ daśāvipākeṣu sambhave nidhanaṃ nṛṇām"
+      "iast": "ye kheṭāḥ pāpinaste ca sarve mārakasaṃjñakāḥ |\nteṣāṃ daśāvipākeṣu sambhave nidhanaṃ nṛṇām",
+      "synopses": {
+        "ru": "Указанные неблагоприятные грахи именуются мараками и могут приносить завершение жизни в свои периоды.",
+        "en": "Those malefic grahas are termed marakas and may bring the end of life during their dasha periods."
+      }
     },
     {
       "id": "v5",

@@ -153,28 +153,44 @@
       "number": "20",
       "kind": "shloka",
       "devanagari": "अथ तारग्रहाणां तु युद्ध्यतोश्च द्वयोर्मिथः।\nबलान्तरं विजेतुः स्वं निर्जितस्य बले त्वृणम्",
-      "iast": "atha tāragrahāṇāṃ tu yuddhyatośca dvayormithaḥ|\nbalāntaraṃ vijetuḥ svaṃ nirjitasya bale tvṛṇam"
+      "iast": "atha tāragrahāṇāṃ tu yuddhyatośca dvayormithaḥ|\nbalāntaraṃ vijetuḥ svaṃ nirjitasya bale tvṛṇam",
+      "synopses": {
+        "ru": "В планетной войне между двумя звёздными грахами разницу их сил прибавляют к силе победителя и вычитают из силы проигравшей.",
+        "en": "In planetary war between two star-planets, the difference in their strengths is added to the victor and subtracted from the defeated planet."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "चक्रानुवक्रा विकला मन्दा मन्दतरा समा।\nचरा चाऽतिचरा चेति ग्रहाणामष्टधा गतिः",
-      "iast": "cakrānuvakrā vikalā mandā mandatarā samā|\ncarā cā'ticarā ceti grahāṇāmaṣṭadhā gatiḥ"
+      "iast": "cakrānuvakrā vikalā mandā mandatarā samā|\ncarā cā'ticarā ceti grahāṇāmaṣṭadhā gatiḥ",
+      "synopses": {
+        "ru": "Названы восемь видов движения грах: попятное (вакра; в тексте Викитеки опечатка чакра), возвратно-попятное, стационарное (викала), медленное, очень медленное, среднее, быстрое и очень быстрое.",
+        "en": "Eight planetary motions are listed: retrograde (vakra; printed cakra in Wikisource), re-entering retrograde, stationary (vikala), slow, very slow, mean, fast and very fast."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "षष्टिर्वक्रगते वीर्यमनुवक्रगतेर्दलम्।\nपादो विकलभुक्तेः स्यात् तथा मध्यगतेर्दलम्",
-      "iast": "ṣaṣṭirvakragate vīryamanuvakragaterdalam|\npādo vikalabhukteḥ syāt tathā madhyagaterdalam"
+      "iast": "ṣaṣṭirvakragate vīryamanuvakragaterdalam|\npādo vikalabhukteḥ syāt tathā madhyagaterdalam",
+      "synopses": {
+        "ru": "Приведены очки силы движения (чешта-балы): 60 для попятного хода (вакра), половина для возвратно-попятного, четверть для стационарного (викала) и половина для среднего.",
+        "en": "Motion strength (cheshta bala) values are given: 60 for retrograde (vakra), half for re-entering retrograde, a quarter for stationary (vikala) and half for mean motion."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "पादो मन्दगतेस्तस्य दलं मन्दतरस्य हि।\nचरभुक्तेस्तु पादोनां दलं स्यादतिचारिणः",
-      "iast": "pādo mandagatestasya dalaṃ mandatarasya hi|\ncarabhuktestu pādonāṃ dalaṃ syādaticāriṇaḥ"
+      "iast": "pādo mandagatestasya dalaṃ mandatarasya hi|\ncarabhuktestu pādonāṃ dalaṃ syādaticāriṇaḥ",
+      "synopses": {
+        "ru": "Продолжение шкалы силы движения: четверть для медленного хода, половина от неё для очень медленного, три четверти для быстрого и половина для очень быстрого.",
+        "en": "The motion strength scale continues: a quarter for slow motion, half of that for very slow, three-quarters for fast and half for very fast motion."
+      }
     },
     {
       "id": "v24",

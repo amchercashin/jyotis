@@ -131,9 +131,25 @@ def build_muhurta(cache, documents):
     return {"treatiseId": muhurta.TREATISE, "edition": EDITION, "chapters": chapters}
 
 
+def get_renderings(name="renderings.tsv"):
+    renderings = {}
+    path = HERE / name
+    if not path.exists():
+        return renderings
+    for row in path.read_text().splitlines():
+        if not row or row.startswith("#"):
+            continue
+        key, ru, en = row.split("\t")
+        if key in renderings or not ru or not en:
+            raise ValueError(f"Invalid rendering at {key}")
+        renderings[key] = localized(ru, en)
+    return renderings
+
+
 def build(cache):
     cache.mkdir(parents=True, exist_ok=True)
     notes = get_notes()
+    renderings = get_renderings()
     titles = (HERE / "titles.tsv").read_text().splitlines()
     if len(titles) != len(REVISIONS):
         raise ValueError("Missing title")
@@ -156,12 +172,16 @@ def build(cache):
             }
             if note := notes.pop(f"{chapter}.{anchor}", None):
                 passage["synopses"] = note
+            if rendering := renderings.pop(f"bphs.{chapter}.{anchor}", None):
+                passage["workingTranslation"] = rendering
             passages.append(passage)
         asset = f"bphs/ch-{chapter}.json"
         heading = {"chapter": chapter, "title": localized(*title.split("\t"))}
+        working_count = sum("workingTranslation" in v for v in passages)
         chapters.append({
             **heading, "assetPath": asset, "hasSanskrit": True, "verseCount": len(passages),
             "synopsisCount": sum("synopses" in v for v in passages),
+            **({"workingTranslationCount": working_count} if working_count else {}),
         })
         doc = {
             "schemaVersion": 1, "treatiseId": "bphs", "edition": EDITION, **heading,
@@ -192,6 +212,8 @@ def build(cache):
         documents[asset] = doc
     if notes:
         raise ValueError(f"Unknown verses: {list(notes.keys())}")
+    if renderings:
+        raise ValueError(f"Unknown renderings: {list(renderings.keys())}")
     treatises = {
         "bphs": {"treatiseId": "bphs", "edition": EDITION, "chapters": chapters},
         muhurta.TREATISE: build_muhurta(cache, documents),

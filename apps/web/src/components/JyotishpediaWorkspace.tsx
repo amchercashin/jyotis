@@ -94,6 +94,7 @@ interface UnifiedChapterItem {
   readonly textSource?: 'corpus' | 'local';
   readonly verseCount?: number;
   readonly synopsisCount?: number;
+  readonly workingTranslationCount?: number;
   readonly refEntriesCount: number;
   readonly verseRefs: readonly string[];
   readonly hasActiveChartMatch: boolean;
@@ -416,6 +417,7 @@ export function JyotishpediaWorkspace({
           textSource: 'corpus',
           verseCount: ch.verseCount,
           synopsisCount: ch.synopsisCount ?? 0,
+          workingTranslationCount: ch.workingTranslationCount ?? 0,
           refEntriesCount: existing?.refEntriesCount ?? 0,
           verseRefs: existing?.verseRefs ?? [],
           hasActiveChartMatch: existing?.hasActiveChartMatch ?? false,
@@ -1147,8 +1149,8 @@ export function JyotishpediaWorkspace({
                 manifest?.treatises[selectedTreatise.id] && (
                   <p className="pedia-edition-note">
                     {ru
-                      ? 'Нумерованные строфы на санскрите, автоматическая транслитерация IAST и выборочные пересказы на русском и английском с помощью ИИ. Номера стихов зависят от редакции.'
-                      : 'Numbered Sanskrit stanzas with automatic IAST and selected AI-assisted synopses in English and Russian. Verse numbers vary by edition.'}
+                      ? 'Нумерованные строфы на санскрите, автоматическая транслитерация IAST, рабочие переводы ключевых строф и выборочные пересказы на русском и английском без академической рецензии. Номера стихов зависят от редакции.'
+                      : 'Numbered Sanskrit stanzas with automatic IAST, working translations of key verses, and selected AI-assisted synopses in English and Russian without scholarly review. Verse numbers vary by edition.'}
                   </p>
                 )}
               {selectedTreatise.id === 'brihat_jataka' && (
@@ -1227,13 +1229,22 @@ export function JyotishpediaWorkspace({
                             : ru
                               ? `Связанных терминов: ${ch.refEntriesCount}`
                               : `${ch.refEntriesCount} linked terms`}
-                          {Boolean(ch.synopsisCount) && (
+                          {Boolean(ch.workingTranslationCount) && (
                             <span className="pedia-summary-count">
                               {ru
-                                ? ` · С пересказом · ${ch.synopsisCount}`
-                                : ` · ${ch.synopsisCount} with synopses`}
+                                ? ` · Рабочий перевод · ${ch.workingTranslationCount}`
+                                : ` · ${ch.workingTranslationCount} translated`}
                             </span>
                           )}
+                          {Boolean(ch.synopsisCount) &&
+                            (!ch.workingTranslationCount ||
+                              ch.synopsisCount! > ch.workingTranslationCount) && (
+                              <span className="pedia-summary-count">
+                                {ru
+                                  ? ` · С пересказом · ${ch.synopsisCount}`
+                                  : ` · ${ch.synopsisCount} with synopses`}
+                              </span>
+                            )}
                           {!ch.hasFullText && ch.verseRefs.length > 0 && (
                             <>
                               {' · '}

@@ -105,6 +105,10 @@
       "synopses": {
         "ru": "От Криттики трижды повторяется ряд управителей — Солнце, Луна, Марс, Раху, Юпитер, Сатурн, Меркурий, Кету и Венера.",
         "en": "Starting with Krittika, the sequence Sun, Moon, Mars, Rahu, Jupiter, Saturn, Mercury, Ketu and Venus repeats three times."
+      },
+      "workingTranslation": {
+        "ru": "Начав с Криттики, трижды повторяют управителей даш. Планеты идут по порядку [в стихе даны сокращения] — Солнце, Луна, Марс, Раху, Юпитер, Сатурн, Меркурий, Кету и Венера.",
+        "en": "Beginning with Krittika, repeat the lords of the periods three times. The planets in order [abbreviated in the verse] are the Sun, Moon, Mars, Rahu, Jupiter, Saturn, Mercury, Ketu and Venus."
       }
     },
     {
@@ -116,6 +120,10 @@
       "synopses": {
         "ru": "Положение накшатры рождения в девятеричном цикле определяет управителя начального периода.",
         "en": "The birth nakshatra’s position in the cycle of nine determines the first period lord."
+      },
+      "workingTranslation": {
+        "ru": "Число [накшатр], считая от звезды Огня [Криттики] до звезды рождения, делят на девять. По остатку узнают управителя даши и с него начинают отсчёт периодов.",
+        "en": "Divide by nine the number [of nakshatras] counted from the star of Fire [Krittika] to the birth star. Determine the period lord from the remainder and begin the sequence with that lord."
       }
     },
     {
@@ -127,6 +135,10 @@
       "synopses": {
         "ru": "Полный цикл Вимшоттари охватывает 120 лет.",
         "en": "The full Vimshottari cycle spans 120 years."
+      },
+      "workingTranslation": {
+        "ru": "Прежде полным сроком жизни были названы сто двадцать лет. Потому в Кали [югу], о лучший из дваждырождённых, главная даша — Вимшоттари.",
+        "en": "One hundred and twenty years were earlier spoken of as the full span of life. Hence in the Kali [age], O best of the twice-born, Vimshottari is the principal dasha."
       }
     },
     {
@@ -149,6 +161,10 @@
       "synopses": {
         "ru": "Из общей длительности первого периода вычитают часть, соответствующую уже пройденной Луной доле накшатры.",
         "en": "Subtract the fraction of the first period corresponding to the Moon’s elapsed portion of the nakshatra."
+      },
+      "workingTranslation": {
+        "ru": "Число лет даши умножают на уже прошедшую часть [времени] накшатры и делят на её полную продолжительность. Результат даёт истекшие годы и прочие доли даши. Вычтя их из полного срока, получают остаток.",
+        "en": "Multiply the years of the period by the elapsed [time] of the nakshatra and divide by its full duration. The result gives the years and lesser units of the period already elapsed. Subtract these from the full measure to obtain what remains."
       }
     },
     {

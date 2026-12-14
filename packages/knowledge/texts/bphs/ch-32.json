@@ -24,6 +24,10 @@
       "synopses": {
         "ru": "Названы два набора подвижных карак — семь грах от Солнца до Сатурна или восемь с Раху.",
         "en": "Two sets of movable significators are introduced, seven from the Sun to Saturn or eight including Rahu."
+      },
+      "workingTranslation": {
+        "ru": "Теперь я расскажу о планетах, служащих показателями начиная с атмы. Их семь, от Солнца до Сатурна, либо восемь, если последним взять Раху.",
+        "en": "Now I shall explain the planets that act as significators, beginning with the self. There are seven from the Sun through Saturn, or eight with Rahu last."
       }
     },
     {
@@ -35,6 +39,10 @@
       "synopses": {
         "ru": "Рассмотрена ситуация равных градусов и различие между системами семи и восьми карак.",
         "en": "The text discusses equal degrees and the distinction between seven and eight significators."
+      },
+      "workingTranslation": {
+        "ru": "Если две планеты равны по градусам, тогда следует учесть и Раху. Так [считают] семь показателей, иные же называют восемь.",
+        "en": "If two planets are equal in degrees, Rahu is then to be taken into account. Thus seven significators [are reckoned], while some speak of eight."
       }
     },
     {
@@ -46,6 +54,10 @@
       "synopses": {
         "ru": "Атмакарака дальше других прошла по своему знаку. При равенстве градусов сравнивают минуты, затем секунды.",
         "en": "The atmakaraka has advanced furthest in its sign. Ties in degrees are compared by minutes, then seconds."
+      },
+      "workingTranslation": {
+        "ru": "Среди планет, начиная с Солнца, показатель атмы — та, у которой больше градусов. При равенстве градусов берут ту, у которой больше минут, при равенстве минут — ту, у которой больше секунд.",
+        "en": "Among the planets beginning with the Sun, the one highest in degrees is the significator of the self. If degrees are equal, take the one with more minutes, and if these too are equal, the one with more seconds."
       }
     },
     {
@@ -68,6 +80,10 @@
       "synopses": {
         "ru": "Когда учитывают Раху, его градус из-за обратного движения вычитают из 30°.",
         "en": "When Rahu is included, its degree is subtracted from 30° because of its retrograde motion."
+      },
+      "workingTranslation": {
+        "ru": "Планета со средним числом градусов занимает среднее положение. Она же называется упакхетой. Поскольку Раху движется в обратном направлении, его градусы следует вычесть из тридцати.",
+        "en": "A planet with an intermediate number of degrees takes an intermediate place. It is also called an upakheta. Because Rahu moves in reverse, its degrees are to be subtracted from thirty."
       }
     },
     {
@@ -79,6 +95,10 @@
       "synopses": {
         "ru": "Такие показатели названы чара-караками. Первенство отдано атмакараке.",
         "en": "These significators are called chara karakas. The atmakaraka takes precedence."
+      },
+      "workingTranslation": {
+        "ru": "Те, что расположены по убыванию градусов, именуются подвижными показателями. Среди них, о дваждырождённый, главным называют показатель атмы.",
+        "en": "Those arranged in descending order of degrees are called the movable significators. Among them, O twice-born one, the significator of the self is said to be foremost."
       }
     },
     {
@@ -132,6 +152,10 @@
       "synopses": {
         "ru": "За атмакаракой по убыванию градуса следуют аматья-, бхратри- и матрикарака.",
         "en": "After atmakaraka come amatya, bhratri and matri karakas in descending degree order."
+      },
+      "workingTranslation": {
+        "ru": "Тот, у кого градусов меньше, чем у атмакараки, есть аматьякарака. Следующий по убыванию — показатель брата, за ним — показатель матери.",
+        "en": "The one lower in degrees than the atmakaraka is the amatyakaraka. Next in descending order comes the significator of the brother, followed by that of the mother."
       }
     },
     {
@@ -143,6 +167,10 @@
       "synopses": {
         "ru": "Здесь дан вариант с отдельной ролью отца, затем названы показатели ребёнка и родни.",
         "en": "This version gives the father a separate role, followed by significators for children and kin."
+      },
+      "workingTranslation": {
+        "ru": "Следующий ниже — показатель отца, за ним — показатель сына. Ниже показателя сына — показатель родича. Тот же, у кого градусов ещё меньше…",
+        "en": "Next below comes the father, then the significator of the son. Below the son comes the kinsman. The one with fewer degrees than the kinsman…"
       }
     },
     {
@@ -154,6 +182,10 @@
       "synopses": {
         "ru": "Последняя роль в этом ряду — даракарака, показатель супруга.",
         "en": "The final role in this sequence is darakaraka, the significator of a spouse."
+      },
+      "workingTranslation": {
+        "ru": "…тот, без сомнения, должен быть признан показателем супруга, о лучший из дваждырождённых. Так в древности были изложены подвижные показатели.",
+        "en": "…is surely to be known as the significator of the spouse, O best of the twice-born. These movable significators were taught in ancient times."
       }
     },
     {
@@ -165,6 +197,10 @@
       "synopses": {
         "ru": "Приведено иное мнение о совмещении ролей матери и ребёнка. Далее разбирается равенство градусов двух грах.",
         "en": "An alternative combines the roles of mother and child. The text then considers two grahas at equal degrees."
+      },
+      "workingTranslation": {
+        "ru": "Иные говорят, что сам показатель матери служит и показателем ребёнка. Если при чьём-либо рождении две планеты равны по градусам…",
+        "en": "Others say that the significator of the mother itself serves as the significator of the child. If at a person’s birth two planets are equal in degrees…"
       }
     },
     {
@@ -176,6 +212,10 @@
       "synopses": {
         "ru": "При равенстве один показатель в ряду пропускается. Для его толкования предложено обратиться к постоянному показателю.",
         "en": "In a tie, one role in the sequence is omitted. The reader is directed to the corresponding fixed significator for interpretation."
+      },
+      "workingTranslation": {
+        "ru": "…тогда, о лучший из дваждырождённых, следует считать следующий показатель пропущенным. О его благоприятном либо неблагоприятном результате следует судить по постоянному показателю.",
+        "en": "…then, O best of the twice-born, the next significator is understood to be omitted. Its favourable or unfavourable result should be judged by the fixed significator."
       }
     },
     {

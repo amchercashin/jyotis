@@ -23,11 +23,11 @@ const muhurta = docs('muhurta_chintamani');
 
 describe('Sanskrit reading editions', () => {
   it.each([
-    ['bphs', bphs, 3904, 158],
-    ['muhurta_chintamani', muhurta, 488, 29],
+    ['bphs', bphs, 3904, 174, 56],
+    ['muhurta_chintamani', muhurta, 488, 29, 0],
   ] as const)(
     'checks the pinned sources, layers and anchors in %s',
-    (id, documents, total, notes) => {
+    (id, documents, total, notes, workings) => {
       const chapters = manifest.treatises[id]!.chapters;
       expect(chapters).toHaveLength(BUNDLED_CHAPTERS[id]!);
       for (const [i, doc] of documents.entries()) {
@@ -46,10 +46,14 @@ describe('Sanskrit reading editions', () => {
         expect(doc.passages.filter((v) => v.synopses?.en && v.synopses.ru)).toHaveLength(
           meta.synopsisCount ?? 0,
         );
+        expect(
+          doc.passages.filter((v) => v.workingTranslation?.en && v.workingTranslation.ru),
+        ).toHaveLength(meta.workingTranslationCount ?? 0);
       }
       const verses = documents.flatMap((doc) => doc.passages);
       expect(verses).toHaveLength(total);
       expect(verses.filter((v) => v.synopses)).toHaveLength(notes);
+      expect(verses.filter((v) => v.workingTranslation)).toHaveLength(workings);
     },
   );
 
@@ -79,16 +83,17 @@ describe('Sanskrit reading editions', () => {
 });
 
 describe('verified citations', () => {
-  it('matches the edition, verse ranges and reverse links, without promoting background reading to evidence', () => {
+  it('verifies 100% of bundled treatise citations against pinned edition, verses, synopses and reverse links', () => {
     for (const entry of ALL_KNOWLEDGE_ENTRIES) {
       for (const source of entry.sources) {
         if (!BUNDLED_CHAPTERS[source.treatiseId]) continue;
         const documents = source.treatiseId === 'bphs' ? bphs : muhurta;
-        if (!source.edition) {
-          expect(sourceRefToPediaRoute(source, entry.id).view).toBe('treatise');
-          continue;
-        }
+        expect(
+          source.edition,
+          `Unverified bundled citation on ${entry.id}: ${source.treatiseId} ch.${source.chapter}`,
+        ).toBe('sa-wikisource');
         const doc = documents.find((item) => item.chapter === String(source.chapter))!;
+        expect(doc, `Missing chapter ${source.chapter} for ${entry.id}`).toBeDefined();
         for (const { start, end } of parseVerseRanges(source.verses)) {
           for (let n = start; n <= end; n++) {
             const verse = doc.passages.find((v) => v.number === String(n));
@@ -100,5 +105,8 @@ describe('verified citations', () => {
       }
     }
     expect(ALL_KNOWLEDGE_ENTRIES.find((e) => e.id === 'chart.D9')?.sources[0]?.verses).toBe('12');
+    expect(
+      sourceRefToPediaRoute({ treatiseId: 'bphs', chapter: 5, verses: '1-6' }, 'test').view,
+    ).toBe('treatise');
   });
 });

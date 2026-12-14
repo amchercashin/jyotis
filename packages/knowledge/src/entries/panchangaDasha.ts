@@ -381,7 +381,19 @@ export const PANCHANGA_AND_DASHA_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Календарный стандарт одного «года» даши: григорианский 365.2425 дн. (стандарт Astro.Expert / Vedic-Horo / К.Н. Рао), 360° возврат Солнца (JHora / SJC) или 360 дн. Савана.',
       en: 'Calendar convention for one dasha year: Gregorian 365.2425 days (Astro.Expert / K.N. Rao), 360° solar return (JHora / SJC), or 360-day Savana.',
     },
-    sources: [{ treatiseId: 'bphs', chapter: 46, verses: '12-14' }],
+    sources: [
+      {
+        treatiseId: 'bphs',
+        edition: 'sa-wikisource',
+        chapter: 46,
+        verses: '14',
+        contextOnly: true,
+        note: {
+          ru: 'В стихе указан 120-летний цикл Вимшоттари; выбор календарной длины года (365.2425 дн., 360° солнечный или 360 дн. Савана) относится к школьным конвенциям.',
+          en: 'The verse states the 120-year Vimshottari span; calendar year length (365.2425 days, 360° solar, or 360-day Savana) follows school conventions.',
+        },
+      },
+    ],
     relatedIds: ['dasha.vimshottari', 'concept.preset_classic', 'concept.preset_jhora'],
     aliases: ['савана', 'солнечный год', '365.2425', 'year length'],
   },

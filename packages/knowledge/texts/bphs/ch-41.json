@@ -20,7 +20,11 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथाऽतः संप्रवक्ष्यामि धनयोगं विशेषतः ।\nयस्मिन् योगे समुत्पन्नो निश्चितो धनवान् भवेत्",
-      "iast": "athā'taḥ saṃpravakṣyāmi dhanayogaṃ viśeṣataḥ |\nyasmin yoge samutpanno niścito dhanavān bhavet"
+      "iast": "athā'taḥ saṃpravakṣyāmi dhanayogaṃ viśeṣataḥ |\nyasmin yoge samutpanno niścito dhanavān bhavet",
+      "synopses": {
+        "ru": "Наставник переходит к особым сочетаниям богатства (дхана-йогам), дающим достаток.",
+        "en": "The teacher introduces special wealth combinations (dhana yogas) that bestow prosperity."
+      }
     },
     {
       "id": "v2",
@@ -125,7 +129,11 @@
       "number": "16",
       "kind": "shloka",
       "devanagari": "धनदौ धर्मधीनाथौ ये वा ताभ्यां युता ग्रहाः ।\nतेऽपि स्वस्वदशाकाले धनदा नाऽत्र संशयः",
-      "iast": "dhanadau dharmadhīnāthau ye vā tābhyāṃ yutā grahāḥ |\nte'pi svasvadaśākāle dhanadā nā'tra saṃśayaḥ"
+      "iast": "dhanadau dharmadhīnāthau ye vā tābhyāṃ yutā grahāḥ |\nte'pi svasvadaśākāle dhanadā nā'tra saṃśayaḥ",
+      "synopses": {
+        "ru": "Общий принцип дхана-йоги: управители девятого и пятого домов, а также соединяющиеся с ними грахи приносят богатство в свои периоды.",
+        "en": "A general dhana yoga rule: lords of the ninth and fifth houses, and planets conjoined with them, grant wealth in their dasha periods."
+      }
     },
     {
       "id": "v17",
@@ -209,7 +217,11 @@
       "number": "28",
       "kind": "shloka",
       "devanagari": "विष्णुस्थानं च केन्द्रं स्याल्लक्ष्मीस्थानं त्रिकोणकम् ।\nतदीशयोश्च सम्बन्धाद्राजयोगः पुरोदितः",
-      "iast": "viṣṇusthānaṃ ca kendraṃ syāllakṣmīsthānaṃ trikoṇakam |\ntadīśayośca sambandhādrājayogaḥ puroditaḥ"
+      "iast": "viṣṇusthānaṃ ca kendraṃ syāllakṣmīsthānaṃ trikoṇakam |\ntadīśayośca sambandhādrājayogaḥ puroditaḥ",
+      "synopses": {
+        "ru": "Кендры названы обителями Вишну, триконы — обителями Лакшми; связь их управителей образует раджа-йогу.",
+        "en": "Kendras are called abodes of Vishnu and trikonas abodes of Lakshmi; a connection between their lords forms raja yoga."
+      }
     },
     {
       "id": "v29",

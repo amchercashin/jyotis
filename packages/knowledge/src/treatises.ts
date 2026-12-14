@@ -1,3 +1,4 @@
+import { BUNDLED_CHAPTERS } from './routing.ts';
 import type { KnowledgeLocale, SourceRef, TreatiseId, TreatiseMeta } from './types.ts';
 
 export const TREATISES: Record<TreatiseId, TreatiseMeta> = {
@@ -144,7 +145,9 @@ export function formatSourceRef(ref: SourceRef, locale: KnowledgeLocale): string
     parts.push(locale === 'ru' ? `шл. ${ref.verses}` : `v. ${ref.verses}`);
   }
   if (!ref.edition) {
-    parts.push(locale === 'ru' ? 'не сверено' : 'unverified');
+    if (BUNDLED_CHAPTERS[ref.treatiseId]) {
+      parts.push(locale === 'ru' ? 'не сверено' : 'unverified');
+    }
   } else if (ref.contextOnly) {
     parts.push(locale === 'ru' ? 'контекст' : 'context');
   }

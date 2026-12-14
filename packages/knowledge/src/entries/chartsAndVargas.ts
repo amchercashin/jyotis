@@ -82,7 +82,11 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Отображение домов по неравным куспидам Шрипати. Позволяет сразу увидеть планеты, сместившиеся в соседний дом по сравнению со знаковой картой D-1.',
       en: 'Visualizes unequal Sripati house placement, making it immediately obvious which planets shift into an adjacent house relative to Whole Sign D-1.',
     },
-    sources: [{ treatiseId: 'bphs', chapter: 5, verses: '1-6' }],
+    sources: [],
+    standardRef: {
+      ru: '«Шрипати-паддхати» (XI в.), гл. 1 (Бхавадхьяя) — карта неравных астрономических домов Шрипати',
+      en: 'Sripati Paddhati (11th c. CE), Ch. 1 (Bhavadhyaya) — unequal astronomical Sripati house chart',
+    },
     relatedIds: ['concept.bhava_chalit', 'status.chalit_shift', 'chart.D1'],
     aliases: ['чалит', 'бхава чалит', 'chalit'],
   },

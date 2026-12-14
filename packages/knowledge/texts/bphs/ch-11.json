@@ -24,6 +24,10 @@
       "synopses": {
         "ru": "Ученик спрашивает, какие темы рассматриваются по каждому дому.",
         "en": "The student asks what subjects belong to each house."
+      },
+      "workingTranslation": {
+        "ru": "О мудрец, я услышал от тебя о неблагоприятных признаках и об их отмене. Скажи мне, о каких результатах следует судить по каждому дому.",
+        "en": "Sage, I have heard from you about signs of adversity and their cancellation. Tell me which results are to be considered from each house."
       }
     },
     {
@@ -35,6 +39,10 @@
       "synopses": {
         "ru": "Первый дом — тело, облик, способности, сила и слабость, самочувствие и характер.",
         "en": "The first house concerns the body, appearance, knowledge, strengths and weaknesses, well-being and temperament."
+      },
+      "workingTranslation": {
+        "ru": "По дому лагны следует рассматривать тело, облик, знание, цвет лица, силу и слабость, радость, горе и собственный нрав.",
+        "en": "From the house of the ascendant one should examine the body, appearance, knowledge, complexion, strength and weakness, happiness, sorrow and one’s own disposition."
       }
     },
     {
@@ -46,6 +54,10 @@
       "synopses": {
         "ru": "Второй дом — накопления и запасы, семья, металлы и драгоценные камни.",
         "en": "The second house concerns wealth, stores of grain, family, metals and gems."
+      },
+      "workingTranslation": {
+        "ru": "По месту богатства [второму дому] следует рассматривать имущество, зерно и семью, сети смерти и недругов, а также металлы, драгоценности и всё подобное.",
+        "en": "From the place of wealth [the second house] one should examine possessions, grain and family, the snare of death and enemies, metals, jewels and all such things."
       }
     },
     {
@@ -57,6 +69,10 @@
       "synopses": {
         "ru": "Третий дом — смелость, братья и сёстры, помощники, наставления и поездки.",
         "en": "The third house concerns courage, siblings, attendants, instruction and journeys."
+      },
+      "workingTranslation": {
+        "ru": "По третьему дому сведущему следует рассматривать отвагу, слуг, братьев и прочих, наставления, отправление в путь, а также смерть родителей.",
+        "en": "From the third house the knowledgeable should examine courage, servants, brothers and others, instruction, setting out on a journey and the death of the parents."
       }
     },
     {
@@ -68,6 +84,10 @@
       "synopses": {
         "ru": "Четвёртый дом — транспорт, родственники, отношения с матерью, земля и жилище.",
         "en": "The fourth house concerns vehicles, relatives, comfort from the mother, land and home."
+      },
+      "workingTranslation": {
+        "ru": "По четвёртому следует судить о средствах передвижения, родичах, радости, связанной с матерью, а также о сокровищах, земле и доме.",
+        "en": "From the fourth one should consider conveyances, relatives, happiness connected with the mother, and also treasure, land and a home."
       }
     },
     {
@@ -79,6 +99,10 @@
       "synopses": {
         "ru": "Пятый дом — знания, рассудительность, мантры, дети и потеря власти.",
         "en": "The fifth house concerns learning, discernment, mantras, children and loss of authority."
+      },
+      "workingTranslation": {
+        "ru": "По дому детей [пятому] знаток рассматривает янтры и мантры, учёность, творения разума, сыновей, утрату царства и тому подобное.",
+        "en": "From the house of children [the fifth] the wise examine yantras and mantras, learning, works of the intellect, sons, loss of a kingdom and the like."
       }
     },
     {
@@ -90,6 +114,10 @@
       "synopses": {
         "ru": "Шестой дом — родственники по материнской линии, противники и ранения.",
         "en": "The sixth house concerns maternal relatives, adversaries and wounds."
+      },
+      "workingTranslation": {
+        "ru": "По шестому дому следует рассматривать дядю со стороны матери, страх смерти, врагов, раны и тому подобное, а также другую жену отца.",
+        "en": "From the sixth house one should examine the maternal uncle, fear of death, enemies, wounds and the like, as well as a co-wife of one’s mother."
       }
     },
     {
@@ -101,6 +129,10 @@
       "synopses": {
         "ru": "Седьмой дом — супруг, дальняя дорога, торговля и поиск утраченного.",
         "en": "The seventh house concerns a spouse, travel, trade and the search for lost things."
+      },
+      "workingTranslation": {
+        "ru": "По дому супруги [седьмому] следует рассматривать жену, дальнюю дорогу, торговлю, поиск утраченного и смерть собственного тела.",
+        "en": "From the house of the spouse [the seventh] one should examine the wife, travel along the road, trade, the search for what is lost and the death of one’s own body."
       }
     },
     {
@@ -112,6 +144,10 @@
       "synopses": {
         "ru": "Восьмой дом — долголетие, конфликты, укрепления и наследство.",
         "en": "The eighth house concerns longevity, conflict, fortifications and inheritance."
+      },
+      "workingTranslation": {
+        "ru": "По восьмому дому знаток рассматривает срок жизни, битву, врага, крепость, достояние умершего и всё, что связано с дальнейшей участью [конец строки неясен].",
+        "en": "From the eighth house the discerning examine the span of life, battle, the enemy, a fortress, the property of the dead and matters of one’s further course [the end of the line is uncertain]."
       }
     },
     {
@@ -123,6 +159,10 @@
       "synopses": {
         "ru": "Девятый дом — удача, дхарма, родство по браку и паломничество.",
         "en": "The ninth house concerns fortune, dharma, relatives by marriage and pilgrimage."
+      },
+      "workingTranslation": {
+        "ru": "По месту дхармы [девятому дому] следует рассматривать удачу, брата жены, дхарму, жену брата и прочих родичей, паломничество и всё подобное.",
+        "en": "From the place of dharma [the ninth house] one should examine good fortune, the wife’s brother, dharma, the brother’s wife and other relatives, pilgrimages and the like."
       }
     },
     {
@@ -134,6 +174,10 @@
       "synopses": {
         "ru": "Десятый дом — власть, занятие, почёт, отец, пребывание вдали от дома и долги.",
         "en": "The tenth house concerns authority, occupation, honor, the father, residence away from home and debt."
+      },
+      "workingTranslation": {
+        "ru": "По месту неба [десятому дому] рассматривают царскую власть, небо, средства к жизни, почёт и отца, а также пребывание на чужбине и долги.",
+        "en": "From the place of the sky [the tenth house] one examines sovereignty, the sky, livelihood, honour and the father, as well as residence abroad and debt."
       }
     },
     {
@@ -145,6 +189,10 @@
       "synopses": {
         "ru": "Одиннадцатый дом — приобретения, доход, прирост, скот и семья сына.",
         "en": "The eleventh house concerns acquisitions, income, increase, livestock and the son’s family."
+      },
+      "workingTranslation": {
+        "ru": "По одиннадцатому дому следует рассматривать приобретение разных вещей, обретение сына, жены и тому подобное, а также доходы и прирост скота.",
+        "en": "From the eleventh house one should examine the acquisition of various things, gaining a son, a wife and the like, as well as income and the increase of livestock."
       }
     },
     {
@@ -156,6 +204,10 @@
       "synopses": {
         "ru": "Двенадцатый дом — расходы, потери и дела противников.",
         "en": "The twelfth house concerns expenditure, loss and the affairs of adversaries."
+      },
+      "workingTranslation": {
+        "ru": "Расходы, дела врагов, потери и то, что относится к завершению, разумному следует во всех случаях узнавать по дому расходов [двенадцатому. Чтение строки не вполне ясно].",
+        "en": "Expenditure, the affairs of enemies, loss and matters of ending are to be understood by the discerning from the house of expenditure [the twelfth. The reading is uncertain]."
       }
     },
     {

@@ -24,6 +24,10 @@
       "synopses": {
         "ru": "По лагне рассматривают тело, по хоре — достаток.",
         "en": "The ascendant is linked to the body and hora to wealth."
+      },
+      "workingTranslation": {
+        "ru": "Теперь я расскажу о различиях между шестнадцатью варгами. О теле судят по лагне, о достатке и подобном — по хоре.",
+        "en": "Now I shall explain how to distinguish the uses of the sixteen divisions. The body is understood from the lagna, and wealth and similar matters from the hora."
       }
     },
     {
@@ -35,6 +39,10 @@
       "synopses": {
         "ru": "Дреккана связана с братьями и сёстрами, четверти знака — с удачей, саптамша — с детьми и внуками.",
         "en": "Drekkana concerns siblings, the fourth division fortune and saptamsha children and grandchildren."
+      },
+      "workingTranslation": {
+        "ru": "По дреккане судят о радости, которую приносят братья, по четверти знака — об удаче. В саптамше следует рассматривать сыновей, внуков и прочее потомство.",
+        "en": "Consider the happiness arising from brothers in the drekkana, good fortune in the quarter of a sign, and sons, grandsons and other descendants in the saptamsha."
       }
     },
     {
@@ -46,6 +54,10 @@
       "synopses": {
         "ru": "Навамшу связывают с супругом, дашамшу — со значительными результатами, двадашамшу — с родителями.",
         "en": "Navamsha relates to a spouse, dashamsha to major results and dvadashamsha to parents."
+      },
+      "workingTranslation": {
+        "ru": "В навамше рассматривают супругов, в дашамше — важные свершения, в двадашамше — обоих родителей. В шестнадцатой части…",
+        "en": "Consider spouses in the navamsha, great accomplishments in the dashamsha, and both parents in the dvadashamsha. In the sixteenth part…"
       }
     },
     {
@@ -57,6 +69,10 @@
       "synopses": {
         "ru": "Для D-16 названы удобства, неудобства и транспорт. D-20 связана с духовной практикой.",
         "en": "D-16 concerns comforts, discomforts and vehicles. D-20 is associated with worship."
+      },
+      "workingTranslation": {
+        "ru": "…узнают об удобствах и тяготах, а также о средствах передвижения. О почитании божества следует судить по двадцатой части.",
+        "en": "…one learns of comfort and discomfort, and also of conveyances. Devotional practice is to be understood from the twentieth part."
       }
     },
     {
@@ -68,6 +84,10 @@
       "synopses": {
         "ru": "D-24 относится к знаниям, D-27 — к силе и слабости, D-30 — к трудностям, D-40 — к благоприятным и неблагоприятным обстоятельствам.",
         "en": "D-24 relates to learning, D-27 to strength and weakness, D-30 to adversity and D-40 to favorable and unfavorable conditions."
+      },
+      "workingTranslation": {
+        "ru": "В двадцать четвёртой части [рассматривают] учёность, в двадцать седьмой — силу и слабость, в тридцатой — последствия несчастий, в сороковой — благоприятное и неблагоприятное…",
+        "en": "[Consider] learning in the twenty-fourth part, strength and weakness in the twenty-seventh, the outcome of misfortune in the thirtieth, and the favourable and unfavourable in the fortieth…"
       }
     },
     {
@@ -79,6 +99,10 @@
       "synopses": {
         "ru": "В конце перечня D-45 и D-60 предлагается применять для широкого круга вопросов.",
         "en": "D-45 and D-60 conclude the list with a broad scope of inquiry."
+      },
+      "workingTranslation": {
+        "ru": "…а также в сорок пятой. В шестидесятой части следует рассматривать всё. Где бы ни оказался управитель неблагоприятной шестидесятой части…",
+        "en": "…and also in the forty-fifth. In the sixtieth part one should examine everything. Wherever the ruler of a harsh sixtieth part is placed…"
       }
     },
     {
@@ -86,14 +110,22 @@
       "number": "7",
       "kind": "shloka",
       "devanagari": "तत्र नाशो न सन्दे हो गर्गादीनां वचो यथा।\nयत्र कुत्रापि सम्प्राप्तः कलांशाधिपतिः शुभः",
-      "iast": "tatra nāśo na sande ho gargādīnāṃ vaco yathā|\nyatra kutrāpi samprāptaḥ kalāṃśādhipatiḥ śubhaḥ"
+      "iast": "tatra nāśo na sande ho gargādīnāṃ vaco yathā|\nyatra kutrāpi samprāptaḥ kalāṃśādhipatiḥ śubhaḥ",
+      "workingTranslation": {
+        "ru": "…там, по словам Гарги и других, несомненно наступает утрата. А где бы ни оказался благоприятный управитель каламши [шаштиамши]…",
+        "en": "…there, according to Garga and others, loss is certain. And wherever an auspicious lord of the kalamsha [sixtieth part] is placed…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "तत्र वृद्धिश्च पुष्टिश्च गर्गादिनां वचो यथा।\nइति षोडशवर्गाणां भेदास्ते प्रतिपादिताः",
-      "iast": "tatra vṛddhiśca puṣṭiśca gargādināṃ vaco yathā|\niti ṣoḍaśavargāṇāṃ bhedāste pratipāditāḥ"
+      "iast": "tatra vṛddhiśca puṣṭiśca gargādināṃ vaco yathā|\niti ṣoḍaśavargāṇāṃ bhedāste pratipāditāḥ",
+      "workingTranslation": {
+        "ru": "…там, по словам Гарги и других, бывают рост и процветание. Так объяснены тебе различия между шестнадцатью варгами.",
+        "en": "…there, according to Garga and others, growth and thriving arise. Thus the distinctions between the sixteen divisions have been explained to you."
+      }
     },
     {
       "id": "v9",
@@ -268,7 +300,11 @@
       "number": "33",
       "kind": "shloka",
       "devanagari": "अथाऽन्यदपि वक्ष्यामि मैत्रेय स्रृणु सुव्रत्।\nलग्नतुर्यास्तवियतां केन्द्रसंज्ञा विशेषतः",
-      "iast": "athā'nyadapi vakṣyāmi maitreya srṛṇu suvrat|\nlagnaturyāstaviyatāṃ kendrasaṃjñā viśeṣataḥ"
+      "iast": "athā'nyadapi vakṣyāmi maitreya srṛṇu suvrat|\nlagnaturyāstaviyatāṃ kendrasaṃjñā viśeṣataḥ",
+      "synopses": {
+        "ru": "Первый, четвёртый, седьмой и десятый дома особо именуются кендрами.",
+        "en": "The first, fourth, seventh and tenth houses are specifically termed kendras."
+      }
     },
     {
       "id": "v34",
@@ -282,7 +318,11 @@
       "number": "35",
       "kind": "shloka",
       "devanagari": "लग्नात् पंचमभाग्यस्य कोणसंज्ञा विधीयते।\nषष्ठाष्टव्ययभाबानां दुःसंज्ञास्त्रिकसंज्ञकाः",
-      "iast": "lagnāt paṃcamabhāgyasya koṇasaṃjñā vidhīyate|\nṣaṣṭhāṣṭavyayabhābānāṃ duḥsaṃjñāstrikasaṃjñakāḥ"
+      "iast": "lagnāt paṃcamabhāgyasya koṇasaṃjñā vidhīyate|\nṣaṣṭhāṣṭavyayabhābānāṃ duḥsaṃjñāstrikasaṃjñakāḥ",
+      "synopses": {
+        "ru": "Пятый и девятый дома от лагны названы триконами, а шестой, восьмой и двенадцатый — дустханами (трикой).",
+        "en": "The fifth and ninth houses from the ascendant are called trikonas; the sixth, eighth and twelfth are called dusthanas (trika)."
+      }
     },
     {
       "id": "v36",

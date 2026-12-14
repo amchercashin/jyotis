@@ -37,7 +37,8 @@
           "assetPath": "bphs/ch-3.json",
           "hasSanskrit": true,
           "verseCount": 74,
-          "synopsisCount": 26
+          "synopsisCount": 26,
+          "workingTranslationCount": 4
         },
         {
           "chapter": "4",
@@ -70,7 +71,8 @@
           "assetPath": "bphs/ch-6.json",
           "hasSanskrit": true,
           "verseCount": 53,
-          "synopsisCount": 53
+          "synopsisCount": 53,
+          "workingTranslationCount": 15
         },
         {
           "chapter": "7",
@@ -81,7 +83,8 @@
           "assetPath": "bphs/ch-7.json",
           "hasSanskrit": true,
           "verseCount": 43,
-          "synopsisCount": 6
+          "synopsisCount": 8,
+          "workingTranslationCount": 8
         },
         {
           "chapter": "8",
@@ -125,7 +128,8 @@
           "assetPath": "bphs/ch-11.json",
           "hasSanskrit": true,
           "verseCount": 16,
-          "synopsisCount": 16
+          "synopsisCount": 16,
+          "workingTranslationCount": 13
         },
         {
           "chapter": "12",
@@ -301,7 +305,7 @@
           "assetPath": "bphs/ch-27.json",
           "hasSanskrit": true,
           "verseCount": 40,
-          "synopsisCount": 0
+          "synopsisCount": 4
         },
         {
           "chapter": "28",
@@ -356,7 +360,8 @@
           "assetPath": "bphs/ch-32.json",
           "hasSanskrit": true,
           "verseCount": 37,
-          "synopsisCount": 11
+          "synopsisCount": 11,
+          "workingTranslationCount": 10
         },
         {
           "chapter": "33",
@@ -455,7 +460,7 @@
           "assetPath": "bphs/ch-41.json",
           "hasSanskrit": true,
           "verseCount": 34,
-          "synopsisCount": 0
+          "synopsisCount": 3
         },
         {
           "chapter": "42",
@@ -488,7 +493,7 @@
           "assetPath": "bphs/ch-44.json",
           "hasSanskrit": true,
           "verseCount": 46,
-          "synopsisCount": 0
+          "synopsisCount": 3
         },
         {
           "chapter": "45",
@@ -510,7 +515,8 @@
           "assetPath": "bphs/ch-46.json",
           "hasSanskrit": true,
           "verseCount": 210,
-          "synopsisCount": 6
+          "synopsisCount": 6,
+          "workingTranslationCount": 4
         },
         {
           "chapter": "47",
@@ -565,7 +571,8 @@
           "assetPath": "bphs/ch-51.json",
           "hasSanskrit": true,
           "verseCount": 16,
-          "synopsisCount": 2
+          "synopsisCount": 2,
+          "workingTranslationCount": 2
         },
         {
           "chapter": "52",
@@ -1016,7 +1023,7 @@
           "assetPath": "bphs/ch-92.json",
           "hasSanskrit": true,
           "verseCount": 11,
-          "synopsisCount": 0
+          "synopsisCount": 4
         },
         {
           "chapter": "93",

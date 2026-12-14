@@ -1,4 +1,5 @@
 import {
+  BUNDLED_CHAPTERS,
   TREATISES,
   formatSourceRef,
   sourceRefToPediaRoute,
@@ -80,9 +81,13 @@ export function EntrySources({ entry, locale, navigate, localAssets }: Props) {
               <span className="pedia-source-card-meta">
                 {tr.fullName[locale]} · {src.edition ? 'Saṃskṛta Wikisource' : tr.edition}
                 {!src.edition &&
-                  (ru
-                    ? ' · Нумерацию нужно сверить с изданием'
-                    : ' · Check numbering against the edition')}
+                  (BUNDLED_CHAPTERS[src.treatiseId]
+                    ? ru
+                      ? ' · Нумерацию нужно сверить с изданием'
+                      : ' · Check numbering against the edition'
+                    : ru
+                      ? ' · Библиографическая ссылка (текст не встроен)'
+                      : ' · Bibliographic reference (text not bundled)')}
               </span>
             </button>
           );

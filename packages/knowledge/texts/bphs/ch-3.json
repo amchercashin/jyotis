@@ -46,6 +46,10 @@
       "synopses": {
         "ru": "Вводится различие между относительно неподвижными накшатрами и движущимися грахами.",
         "en": "The text distinguishes relatively fixed nakshatras from moving grahas."
+      },
+      "workingTranslation": {
+        "ru": "Среди них одни носят имя «накшатра», другие — «граха». Накшатрами зовутся те, чьё место остаётся неизменным.",
+        "en": "Among them some are called nakshatras and some grahas. Those whose places remain fixed bear the name nakshatra."
       }
     },
     {
@@ -57,6 +61,10 @@
       "synopses": {
         "ru": "Грахи перемещаются по зодиаку. Счёт 27 накшатр начинается с Ашвини.",
         "en": "The grahas move along the zodiac. The sequence of 27 nakshatras starts with Ashwini."
+      },
+      "workingTranslation": {
+        "ru": "Те же, которые в непрестанном движении проходят светила, суть грахи. Двадцать семь частей звёздного круга именуют Ашвини и далее по порядку.",
+        "en": "Those that move continually and take in the stars as they pass are the grahas. The twenty-seven divisions of the circle of stars bear names beginning with Ashvini."
       }
     },
     {
@@ -68,6 +76,10 @@
       "synopses": {
         "ru": "Тот же круг делят на 12 равных знаков, начиная с Овна.",
         "en": "The same circle is divided into 12 equal signs, beginning with Aries."
+      },
+      "workingTranslation": {
+        "ru": "Двенадцать равных делений этого круга, носящих имена начиная с Овна, известны как раши. Грахи же именуются Солнце и далее по порядку.",
+        "en": "The twelve equal divisions of that circle, named beginning with Aries, are known as rashis. The names of the grahas begin with the Sun."
       }
     },
     {
@@ -79,6 +91,10 @@
       "synopses": {
         "ru": "Восходящий знак называется лагной. Грахи рассматривают в их взаимном расположении.",
         "en": "The rising sign is called lagna. The positions of the grahas are considered in relation to one another."
+      },
+      "workingTranslation": {
+        "ru": "Восхождение знаков есть лагна. Опираясь на неё и на соединения и разъединения грах, следует судить о благоприятных и неблагоприятных результатах для родившихся.",
+        "en": "The rising of the signs is the lagna. With reference to it, and from the coming together and separation of the grahas, one should consider favourable and unfavourable results for those born."
       }
     },
     {

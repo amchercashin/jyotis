@@ -248,46 +248,55 @@ export function SimpleReadingWorkspace({
               : 'Select any card or planet on the chart to highlight it. Underlined terms open an explanation.'}
           </p>
           <div className="simple-triad">
-            <button
-              type="button"
-              className={`simple-card ${selectedGraha === lagnesh ? 'is-selected' : ''}`}
-              onClick={() => onSelectGraha(selectedGraha === lagnesh ? null : lagnesh)}
-            >
+            <div className={`simple-card ${selectedGraha === lagnesh ? 'is-selected' : ''}`}>
               <small>
                 <Term id="concept.lagna">{ru ? 'Восходящий знак' : 'Rising sign'}</Term>
               </small>
-              <strong>{sign(chart.lagna.signIndex)}</strong>
-              <p>
-                {ru ? 'Управитель' : 'Ruler'}: {name(lagnesh)} ({ru ? 'дом' : 'house'}{' '}
-                {lagneshHouse} — {HOUSE_TOPICS[lagneshHouse - 1]![locale]}).
-              </p>
-            </button>
+              <button
+                type="button"
+                className="simple-card-trigger"
+                aria-pressed={selectedGraha === lagnesh}
+                onClick={() => onSelectGraha(selectedGraha === lagnesh ? null : lagnesh)}
+              >
+                <strong>{sign(chart.lagna.signIndex)}</strong>
+                <p>
+                  {ru ? 'Управитель' : 'Ruler'}: {name(lagnesh)} ({ru ? 'дом' : 'house'}{' '}
+                  {lagneshHouse} — {HOUSE_TOPICS[lagneshHouse - 1]![locale]}).
+                </p>
+              </button>
+            </div>
 
-            <button
-              type="button"
-              className={`simple-card ${selectedGraha === 'Moon' ? 'is-selected' : ''}`}
-              onClick={() => onSelectGraha(selectedGraha === 'Moon' ? null : 'Moon')}
-            >
+            <div className={`simple-card ${selectedGraha === 'Moon' ? 'is-selected' : ''}`}>
               <small>{ru ? 'Луна и накшатра' : 'Moon & nakshatra'}</small>
-              <strong>{sign(moon.signIndex)}</strong>
+              <button
+                type="button"
+                className="simple-card-trigger"
+                aria-pressed={selectedGraha === 'Moon'}
+                onClick={() => onSelectGraha(selectedGraha === 'Moon' ? null : 'Moon')}
+              >
+                <strong>{sign(moon.signIndex)}</strong>
+              </button>
               <p>
                 <Term id={`nakshatra.${moon.nakshatra.index}`}>{moon.nakshatra[locale]}</Term> (
                 {ru ? 'пада' : 'pada'} {moon.pada}), {ru ? 'дом' : 'house'} {moon.wholeSignHouse}.
               </p>
-            </button>
+            </div>
 
-            <button
-              type="button"
-              className={`simple-card ${selectedGraha === 'Sun' ? 'is-selected' : ''}`}
-              onClick={() => onSelectGraha(selectedGraha === 'Sun' ? null : 'Sun')}
-            >
+            <div className={`simple-card ${selectedGraha === 'Sun' ? 'is-selected' : ''}`}>
               <small>{ru ? 'Солнце' : 'Sun'}</small>
-              <strong>{sign(sun.signIndex)}</strong>
-              <p>
-                {ru ? 'Дом' : 'House'} {sun.wholeSignHouse} —{' '}
-                {HOUSE_TOPICS[sun.wholeSignHouse - 1]![locale]}.
-              </p>
-            </button>
+              <button
+                type="button"
+                className="simple-card-trigger"
+                aria-pressed={selectedGraha === 'Sun'}
+                onClick={() => onSelectGraha(selectedGraha === 'Sun' ? null : 'Sun')}
+              >
+                <strong>{sign(sun.signIndex)}</strong>
+                <p>
+                  {ru ? 'Дом' : 'House'} {sun.wholeSignHouse} —{' '}
+                  {HOUSE_TOPICS[sun.wholeSignHouse - 1]![locale]}.
+                </p>
+              </button>
+            </div>
           </div>
         </section>
 

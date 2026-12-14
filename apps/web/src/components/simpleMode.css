@@ -82,10 +82,22 @@
   text-align: left;
   font: inherit;
   color: var(--ink);
-  cursor: pointer;
   transition:
     border-color 0.14s ease,
     background-color 0.14s ease;
+}
+.simple-card-trigger {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 .simple-card:hover {
   border-color: var(--accent);

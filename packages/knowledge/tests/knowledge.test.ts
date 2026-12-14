@@ -55,6 +55,14 @@ describe('@jyotish/knowledge integrity', () => {
         ).toBeDefined();
       }
     }
+    // Non-bundled classical treatises render cleanly without alarming "unverified" suffixes,
+    // while an unverified citation to a bundled treatise still explicitly flags itself.
+    expect(formatSourceRef({ treatiseId: 'phaladeepika', chapter: 6, verses: '1-2' }, 'ru')).toBe(
+      'Пхаладипика, гл. 6, шл. 1-2',
+    );
+    expect(formatSourceRef({ treatiseId: 'bphs', chapter: 5, verses: '1-6' }, 'ru')).toContain(
+      'не сверено',
+    );
   });
 
   it('has complete scales for dignity (5), panchadha (5), and rodden (7) pointing to real entries', () => {

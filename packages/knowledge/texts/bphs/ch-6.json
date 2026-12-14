@@ -24,6 +24,10 @@
       "synopses": {
         "ru": "После свойств грах и знаков ученик спрашивает о делениях.",
         "en": "Having heard about planets and signs, the student asks about divisions."
+      },
+      "workingTranslation": {
+        "ru": "О мудрец, я услышал от тебя о качествах грах и о качествах знаков. Теперь я хочу услышать о различиях бхав. Прошу, расскажи о них.",
+        "en": "Sage, I have heard from you about the qualities of the grahas and of the signs. Now I wish to hear about the distinctions between the bhavas. Please explain them."
       }
     },
     {
@@ -35,6 +39,10 @@
       "synopses": {
         "ru": "Наставник вводит систему из шестнадцати варг.",
         "en": "The teacher introduces a set of sixteen vargas."
+      },
+      "workingTranslation": {
+        "ru": "О Майтрея, слушай. Я расскажу о шестнадцати делениях, о которых говорил Брахма, прародитель мира.",
+        "en": "Listen, Maitreya. I shall explain the sixteen divisions taught by Brahma, the grandsire of the world."
       }
     },
     {
@@ -46,6 +54,10 @@
       "synopses": {
         "ru": "Начало перечня соответствует D-1, D-2, D-3, D-4, D-7, D-9, D-10, D-12 и D-16.",
         "en": "The first part of the list corresponds to D-1, D-2, D-3, D-4, D-7, D-9, D-10, D-12 and D-16."
+      },
+      "workingTranslation": {
+        "ru": "Знак, хора, дреккана, четвёртая часть, седьмая, девятая, десятая, двенадцатая и шестнадцатая части…",
+        "en": "The sign, the hora, the drekkana, the fourth, seventh, ninth, tenth, twelfth and sixteenth parts…"
       }
     },
     {
@@ -57,6 +69,10 @@
       "synopses": {
         "ru": "Завершают перечень D-20, D-24, D-27, D-30, D-40, D-45 и D-60.",
         "en": "The list concludes with D-20, D-24, D-27, D-30, D-40, D-45 and D-60."
+      },
+      "workingTranslation": {
+        "ru": "…затем двадцатая, двадцать четвёртая, двадцать седьмая, тридцатая, сороковая, сорок пятая и, наконец, шестидесятая часть.",
+        "en": "…then the twentieth, twenty-fourth, twenty-seventh, thirtieth, fortieth, forty-fifth and finally the sixtieth part."
       }
     },
     {
@@ -68,6 +84,10 @@
       "synopses": {
         "ru": "Знак принадлежит своему управителю. В D-2 первая половина нечётного знака отдана Солнцу, вторая Луне. В чётном порядок обратный.",
         "en": "A sign belongs to its lord. In D-2 the Sun rules the first half of an odd sign and the Moon the second. Even signs reverse this order."
+      },
+      "workingTranslation": {
+        "ru": "Знак служит полем той планеты, которая им правит. В нечётном знаке [хоры] принадлежат Солнцу и Луне, в чётном порядок обратный.",
+        "en": "A sign is the field of the planet that rules it. In an odd sign [the horas] belong to the Sun and the Moon, in an even sign the order is reversed."
       }
     },
     {
@@ -79,6 +99,10 @@
       "synopses": {
         "ru": "Хора равна половине знака. Всего таких частей 24. Упомянуты лунная и солнечная хоры и два оборота от Овна.",
         "en": "A hora is half a sign. There are 24 in all. Lunar and solar horas and two cycles from Aries are mentioned."
+      },
+      "workingTranslation": {
+        "ru": "Владыками лунной хоры называют предков, солнечной — богов. Половина знака составляет хору. Их насчитывают двадцать четыре. Счёт этих хор от Овна совершает два круга.",
+        "en": "The ancestors are said to preside over the Moon’s hora and the gods over the Sun’s. Half a sign makes a hora. They are reckoned as twenty-four. Counted from Aries, these horas make two circuits."
       }
     },
     {
@@ -90,6 +114,10 @@
       "synopses": {
         "ru": "В D-3 каждый знак делят на три части. Во всём зодиаке их 36.",
         "en": "D-3 divides each sign into thirds, giving 36 parts across the zodiac."
+      },
+      "workingTranslation": {
+        "ru": "Из деления знака натрое получаются дрекканы. Их называют тридцать шесть. Считая по порядку от Овна, они совершают три круга.",
+        "en": "Dividing a sign into three gives the drekkanas. They are said to number thirty-six. Taken in order from Aries, they make three circuits."
       }
     },
     {
@@ -101,6 +129,10 @@
       "synopses": {
         "ru": "Три части D-3 соответствуют самому знаку, пятому и девятому от него.",
         "en": "The three parts of D-3 correspond to the original sign and the fifth and ninth from it."
+      },
+      "workingTranslation": {
+        "ru": "Они принадлежат по порядку самому знаку, пятому и девятому от него. В подвижных и следующих за ними [знаках] владыки дреккан — Нарада, Агастья и Дурвасас.",
+        "en": "They belong in order to the sign itself, the fifth and the ninth from it. In movable [signs] and the classes that follow, the lords of the drekkanas are Narada, Agastya and Durvasas."
       }
     },
     {
@@ -112,6 +144,10 @@
       "synopses": {
         "ru": "Для четвертей D-4 берут угловые знаки от исходного — первый, четвёртый, седьмой и десятый.",
         "en": "The four quarters of D-4 take the angular signs, the first, fourth, seventh and tenth from the original."
+      },
+      "workingTranslation": {
+        "ru": "В Овне и остальных знаках четвертями правят управители угловых знаков, начиная с самого знака. [Им соответствуют] Санака, Сананда, Кумара и Санатана.",
+        "en": "In Aries and the other signs, the quarters are ruled by the lords of the angular signs starting from the sign itself. [Associated with them are] Sanaka, Sananda, Kumara and Sanatana."
       }
     },
     {
@@ -123,6 +159,10 @@
       "synopses": {
         "ru": "В D-7 отсчёт начинают с исходного знака, если он нечётный, и с седьмого от него, если чётный.",
         "en": "D-7 starts from the original sign if it is odd, or the seventh from it if even."
+      },
+      "workingTranslation": {
+        "ru": "В нечётном знаке владык седьмых частей следует отсчитывать от управителя самого знака. В чётном знаке следует начать с управителя седьмого знака от него.",
+        "en": "In an odd sign count the lords of the seventh parts beginning with the lord of that sign. In an even sign begin with the lord of the seventh sign from it."
       }
     },
     {
@@ -145,6 +185,10 @@
       "synopses": {
         "ru": "Для D-9 считают девять частей подряд. В подвижном знаке начинают с него самого, в неподвижном — с девятого, в двойственном — с пятого от него.",
         "en": "Count nine consecutive divisions for D-9. Start from the sign itself for movable signs, the ninth from fixed signs and the fifth from dual signs."
+      },
+      "workingTranslation": {
+        "ru": "Знатокам следует определять управителей навамш так. Для подвижного знака счёт идёт от него самого, для неподвижного — от девятого от него, для двойственного — от пятого. Подвижным и следующим за ними знакам соответствуют боги, люди и ракшасы.",
+        "en": "The discerning should reckon the lords of the navamshas as follows. In a movable sign begin with that sign itself, in a fixed sign with the ninth from it, in a dual sign with the fifth from it. The gods, humans and rakshasas correspond to the classes of signs beginning with the movable."
       }
     },
     {
@@ -156,6 +200,10 @@
       "synopses": {
         "ru": "В D-10 для нечётных знаков начинают с исходного знака, для чётных — с девятого от него. Далее перечислены хранители направлений.",
         "en": "D-10 starts from the original sign for odd signs and the ninth from it for even signs. A list of guardians of the directions follows."
+      },
+      "workingTranslation": {
+        "ru": "Десятые части в нечётном знаке отсчитывают от него самого, в чётном — от девятого от него. Десять хранителей направлений, начиная с востока, — Индра, Агни, Яма, Ракшаса [Наиррити]…",
+        "en": "The tenth parts are reckoned from the sign itself in an odd sign and from the ninth from it in an even sign. The ten guardians of the directions, beginning in the east, are Indra, Agni, Yama, Rakshasa [Nairriti]…"
       }
     },
     {
@@ -167,6 +215,10 @@
       "synopses": {
         "ru": "В чётных знаках порядок хранителей десяти направлений обращён.",
         "en": "For even signs the order of the ten directional guardians is reversed."
+      },
+      "workingTranslation": {
+        "ru": "…Варуна, Марута, Кубера, Ишана, Рождённый из лотоса [Брахма] и Ананта. Для нечётного знака порядок прямой, для чётного — обратный.",
+        "en": "…Varuna, Maruta, Kubera, Ishana, the Lotus-born [Brahma] and Ananta. Take them in this order in an odd sign and in reverse order in an even sign."
       }
     },
     {
@@ -178,6 +230,10 @@
       "synopses": {
         "ru": "Двенадцать частей D-12 всегда отсчитывают от самого знака. Приведены имена четырёх покровителей.",
         "en": "The twelve parts of D-12 always start from the sign itself. Four presiding deities are named."
+      },
+      "workingTranslation": {
+        "ru": "Отсчёт двенадцатых частей следует начинать каждый раз с данного знака. Их владыки по порядку — Ганеша, Ашвины, Яма и Змей.",
+        "en": "The count of the twelfth parts should begin in each case with the sign itself. Their presiding deities in sequence are Ganesha, the Ashvins, Yama and the Serpent."
       }
     },
     {
@@ -310,6 +366,10 @@
       "synopses": {
         "ru": "В нечётном знаке участки D-30 длиной 5°, 5°, 8°, 7° и 5° принадлежат Марсу, Сатурну, Юпитеру, Меркурию и Венере. В чётном они идут в обратном порядке.",
         "en": "In odd signs the D-30 spans of 5°, 5°, 8°, 7° and 5° belong to Mars, Saturn, Jupiter, Mercury and Venus. Even signs reverse the sequence."
+      },
+      "workingTranslation": {
+        "ru": "В нечётном знаке владыки тримшамш — Марс, Сатурн, Юпитер, Меркурий и Венера. Им принадлежат соответственно пять, пять, восемь, семь и пять градусов. В чётном знаке порядок обратный.",
+        "en": "In an odd sign the lords of the trimshamshas are Mars, Saturn, Jupiter, Mercury and Venus. Their shares are five, five, eight, seven and five degrees respectively. In an even sign the order is reversed."
       }
     },
     {
