@@ -12,6 +12,8 @@ import type { DesktopLayoutPreference } from './layoutMode.ts';
 
 export type Theme = 'paper' | 'graphite';
 
+export type ExperienceMode = 'astrologer' | 'simple';
+
 export type ClockFormatOverrides = Partial<Record<Locale, ClockFormat>>;
 
 export const TABLE_VIEWS = [
@@ -72,6 +74,8 @@ function sanitizeCity(city: DayCity | null | undefined): DayCity | null {
 }
 
 export interface UiPrefs {
+  experienceMode: ExperienceMode;
+  showChakrasTable: boolean;
   hideIdentity: boolean;
   dayCity: DayCity | null;
   startWithDay: boolean;
@@ -102,6 +106,8 @@ const LEGACY_CLOCK_FORMAT_KEY = channelKey('jyotish_clock_format');
 const VALID_EN_DATE_FORMATS = new Set<DateFormatId>(['dmy-slash', 'mdy-slash', 'ymd-dash']);
 
 export const DEFAULT_UI_PREFS: UiPrefs = {
+  experienceMode: 'astrologer',
+  showChakrasTable: false,
   hideIdentity: false,
   startWithDay: false,
   dayCity: null,
@@ -267,14 +273,30 @@ export function loadUiPrefs(): UiPrefs {
     const pediaFontScale: PediaFontScale =
       obj?.pediaFontScale === 'sm' || obj?.pediaFontScale === 'lg' ? obj.pediaFontScale : 'md';
 
+    const rawTableView = TABLE_VIEWS.find((v) => v === obj?.tableView);
+    const showChakrasTable = obj?.showChakrasTable === true;
+    const experienceMode: ExperienceMode =
+      obj?.experienceMode === 'simple' ? 'simple' : 'astrologer';
+    // Keep only structural table sub-views in tableView; ashtakavarga/nakshatras are top-level tabs.
+    const tableView: TableView =
+      rawTableView === 'positions' ||
+      rawTableView === 'details' ||
+      rawTableView === 'houses' ||
+      rawTableView === 'vargas' ||
+      (rawTableView === 'centers' && showChakrasTable)
+        ? rawTableView
+        : 'positions';
+
     return {
+      experienceMode,
+      showChakrasTable,
       hideIdentity: obj?.hideIdentity === true,
       dayCity: sanitizeCity(obj?.dayCity),
       startWithDay: obj?.startWithDay === true,
       pinnedCharts: Array.isArray(obj?.pinnedCharts)
         ? [...new Set(obj.pinnedCharts.filter((id) => typeof id === 'string' && id.length > 0))]
         : [],
-      tableView: TABLE_VIEWS.find((v) => v === obj?.tableView) ?? 'positions',
+      tableView,
       theme,
       locale,
       terminology,

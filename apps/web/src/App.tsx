@@ -102,6 +102,7 @@ function loadFamousChartsModule(): Promise<typeof import('./data/famousCharts.ts
 }
 
 const DayPanel = lazy(() => import('./components/DayPanel.tsx'));
+const SimpleReadingWorkspace = lazy(() => import('./components/SimpleReadingWorkspace.tsx'));
 const AskAiModal = lazy(loadAskAiModal);
 const CalcSettingsModal = lazy(loadCalcSettingsModal);
 const PrintSheet = lazy(loadPrintSheet);
@@ -1091,9 +1092,11 @@ export function App() {
         )}
         <MobileTopbar
           onDay={showDay}
-          onPlain={() => {
-            prefs.setTableView('plain');
-            switchMobileSection('table', 'table');
+          experienceMode={prefs.experienceMode}
+          onToggleExperienceMode={() => {
+            const next = prefs.experienceMode === 'simple' ? 'astrologer' : 'simple';
+            prefs.setExperienceMode(next);
+            switchMobileSection('charts');
           }}
           mobileSection={mobileSection}
           displayChartTitle={chartHeading}
@@ -1373,172 +1376,232 @@ export function App() {
 
           {/* CENTERED ADAPTIVE WORKSPACE CANVAS */}
           <div className="workspace-canvas" hidden={isPediaFullscreen}>
-            <ChartsStage
-              bookmarks={bookmarks}
-              mobileSection={mobileSection}
-              isMobileViewport={isMobileViewport}
-              utcOffsetMinutes={editor.utcOffsetMinutes}
-              displayPlace={displayPlace}
-              sensitivityBadge={layout.isMobileLandscape ? null : sensitivityBadge}
-              storageError={storageError}
-              showStorageReminder={storageHealth.showReminder}
-              reminderReason={storageHealth.reminderReason}
-              ownCount={storageHealth.ownCount}
-              unbackedCount={storageHealth.unbackedCount}
-              canShowInstallGuide={pwaInstall.canShowInstallGuide}
-              onDownloadBackup={() => void handleExportJson()}
-              onOpenInstall={handleOpenInstall}
-              onSnoozeReminder={storageHealth.snoozeReminder}
-              chart={res}
-              chartSlots={prefs.chartSlots}
-              onChangeChartSlot={prefs.setChartSlot}
-              mobileSlotIdx={mobileSlotIdx}
-              onChangeMobileSlotIdx={setMobileSlotIdx}
-              chartStyle={prefs.chartStyle}
-              retroStyle={prefs.retroStyle}
-              layers={prefs.layers}
-              onToggleLayer={prefs.toggleLayer}
-              locale={locale}
-              terminology={terminology}
-              selectedGraha={selectedGraha}
-              onSelectGraha={(body) => {
-                setInspectorFirst(true);
-                setSelectedGraha(body);
-              }}
-              compactCharts={layout.isNarrowScreen}
-              yogaReport={yogaReport}
-              activeYoga={activeYoga}
-              pinnedYoga={pinnedYoga}
-              yogaCountByLensSign={yogaCountByLensSign}
-              onHoverYoga={setHoveredYoga}
-              onPinYoga={setPinnedYoga}
-              onOpenAllYogas={(lens) => {
-                setYogaLensFilter(lens);
-                setCenterTab('yogas');
-                setExtraTab('yogas');
-                if (isMobileViewport) switchMobileSection('table', 'yogas');
-              }}
-            />
-
-            <AnalyticsWorkspace
-              mobileSheetOpen={mobileSheetOpen}
-              bookmarks={bookmarks}
-              periodLookup={{
-                selection: event,
-                clock: eventClock,
-                anonymize,
-                format: formatPeriod,
-                onChange: setEvent,
-                hint: !prefs.dismissedHints.periodLookup,
-                dismiss: prefs.dismissPeriodLookup,
-                transitHint: !prefs.dismissedHints.transits,
-                dismissTransits: prefs.dismissTransits,
-                dateFormatId: prefs.effectiveDateFormatId,
-                clockFormat: prefs.effectiveClockFormat,
-                inspect: (body) => {
-                  setInspectorFirst(true);
-                  setSelectedGraha(body);
-                },
-              }}
-              positions={{
-                view: prefs.tableView,
-                houseLookup: { value: inspectedHouse, onChange: setInspectedHouse },
-                onView: prefs.setTableView,
-                hint: !prefs.dismissedHints[tableHintKey],
-                dismiss: () => prefs.dismissTableHint(tableHintKey),
-                corridorMinutes: timeCorridorMin,
-                changeCorridor: setTimeCorridorMin,
-                followPlanet: (body) => {
-                  setInspectorFirst(false);
-                  setInlineOnPhone(isMobileViewport);
-                  setGraha(body);
-                },
-                onVarga: (id, body) => {
-                  setInspectorFirst(false);
-                  setGraha(body);
-                  const existing = prefs.chartSlots.indexOf(id);
-                  if (existing < 0) prefs.setChartSlot(3, id);
-                  if (isMobileViewport) {
-                    setMobileSlotIdx((existing < 0 ? 3 : existing) as 0 | 1 | 2 | 3);
-                    returnToMobileChart();
-                  } else {
-                    showToast(
-                      existing < 0
-                        ? locale === 'ru'
-                          ? 'Карта открыта в четвёртом окне'
-                          : 'Opened in slot 4'
-                        : (locale === 'ru' ? 'Уже открыта в окне ' : 'Already in slot ') +
-                            (existing + 1),
-                    );
+            {prefs.experienceMode === 'simple' &&
+            res &&
+            (!isMobileViewport || mobileSection !== 'db') ? (
+              <ChunkErrorBoundary
+                locale={locale}
+                onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+              >
+                <Suspense
+                  fallback={
+                    <div className="panel" style={{ margin: 16, padding: 16 }} role="status">
+                      {locale === 'ru' ? 'Загрузка простого режима…' : 'Loading Simple mode…'}
+                    </div>
                   }
-                },
-              }}
-              layout={layout}
-              activeDrawer={activeDrawer}
-              effectiveDrawerPinned={effectiveDrawerPinned}
-              onOpenInputDrawer={() => setActiveDrawer('input')}
-              displayChartTitle={chartHeading}
-              birthDate={chartDate}
-              birthTime={chartTime}
-              utcOffsetMinutes={editor.utcOffsetMinutes}
-              dirty={dirty}
-              birthYear={editor.birthYear}
-              displayPlace={displayPlace}
-              sensitivityBadge={sensitivityBadge}
-              storageError={storageError}
-              showStorageReminder={storageHealth.showReminder}
-              reminderReason={storageHealth.reminderReason}
-              ownCount={storageHealth.ownCount}
-              unbackedCount={storageHealth.unbackedCount}
-              canShowInstallGuide={pwaInstall.canShowInstallGuide}
-              onDownloadBackup={() => void handleExportJson()}
-              onOpenInstall={handleOpenInstall}
-              onSnoozeReminder={storageHealth.snoozeReminder}
-              {...(calcState.error !== undefined ? { calcError: calcState.error } : {})}
-              epheStatus={epheStatus}
-              chart={res}
-              locale={locale}
-              terminology={terminology}
-              retroStyle={prefs.retroStyle}
-              anonymize={anonymize}
-              sunriseStr={sunriseStr}
-              sunsetStr={sunsetStr}
-              mobileSection={mobileSection}
-              onChangeMobileSection={setMobileSection}
-              centerTab={centerTab}
-              onChangeCenterTab={setCenterTab}
-              extraTab={extraTab}
-              onChangeExtraTab={setExtraTab}
-              selectedGraha={selectedGraha}
-              onSelectGraha={(body) => {
-                setInspectorFirst(false);
-                setSelectedGraha(body);
-              }}
-              views={prefs.chartSlots}
-              inspectorFirst={inspectorFirst}
-              selectedGrahaYogaChips={selectedGrahaYogaChips}
-              showChartHighlightHint={!prefs.dismissedHints.chartHighlight}
-              onDismissChartHighlightHint={prefs.dismissChartHighlightHint}
-              showChalitCusps={showChalitCusps}
-              onToggleChalitCusps={() => setShowChalitCusps((v) => !v)}
-              yogaReport={yogaReport}
-              pinnedYoga={pinnedYoga}
-              yogaLensFilter={yogaLensFilter}
-              onChangeYogaLensFilter={setYogaLensFilter}
-              onHoverYoga={setHoveredYoga}
-              onPinYoga={(y) => {
-                setPinnedYoga(y);
-                if (y && !prefs.chartSlots.includes(y.lens)) {
-                  prefs.setChartSlot(3, y.lens);
-                }
-              }}
-              onShowYogaOnChart={handleShowYogaOnChart}
-              onOpenPedia={openPedia}
-              notes={editor.notes}
-              onChangeNotes={editor.setNotes}
-              onSaveChart={() => void handleSaveChart()}
-              onReloadApp={() => void sharedAppUpdater.applyUpdate()}
-            />
+                >
+                  <SimpleReadingWorkspace
+                    chart={res}
+                    displayChartTitle={chartHeading}
+                    birthDate={chartDate}
+                    birthTime={chartTime}
+                    utcOffsetMinutes={editor.utcOffsetMinutes}
+                    displayPlace={displayPlace}
+                    corridorMinutes={timeCorridorMin}
+                    nowJdUt={nowJd}
+                    locale={locale}
+                    terminology={terminology}
+                    chartStyle={prefs.chartStyle}
+                    retroStyle={prefs.retroStyle}
+                    selectedGraha={selectedGraha}
+                    onSelectGraha={setSelectedGraha}
+                    onOpenInput={() => {
+                      if (isMobileViewport) switchMobileSection('db');
+                      else setActiveDrawer('input');
+                    }}
+                    onOpenDb={() => {
+                      if (isMobileViewport) switchMobileSection('db');
+                      else setActiveDrawer('db');
+                    }}
+                    onOpenAi={() => setAiModalOpen(true)}
+                    onSwitchToAstrologer={(opts) => {
+                      prefs.setExperienceMode('astrologer');
+                      if (opts?.openHouse) {
+                        setInspectedHouse(opts.openHouse);
+                        prefs.setTableView('houses');
+                        setCenterTab('table');
+                        if (isMobileViewport) switchMobileSection('table', 'table');
+                      }
+                    }}
+                  />
+                </Suspense>
+              </ChunkErrorBoundary>
+            ) : (
+              <>
+                <ChartsStage
+                  bookmarks={bookmarks}
+                  mobileSection={mobileSection}
+                  isMobileViewport={isMobileViewport}
+                  utcOffsetMinutes={editor.utcOffsetMinutes}
+                  displayPlace={displayPlace}
+                  sensitivityBadge={layout.isMobileLandscape ? null : sensitivityBadge}
+                  storageError={storageError}
+                  showStorageReminder={storageHealth.showReminder}
+                  reminderReason={storageHealth.reminderReason}
+                  ownCount={storageHealth.ownCount}
+                  unbackedCount={storageHealth.unbackedCount}
+                  canShowInstallGuide={pwaInstall.canShowInstallGuide}
+                  onDownloadBackup={() => void handleExportJson()}
+                  onOpenInstall={handleOpenInstall}
+                  onSnoozeReminder={storageHealth.snoozeReminder}
+                  chart={res}
+                  chartSlots={prefs.chartSlots}
+                  onChangeChartSlot={prefs.setChartSlot}
+                  mobileSlotIdx={mobileSlotIdx}
+                  onChangeMobileSlotIdx={setMobileSlotIdx}
+                  chartStyle={prefs.chartStyle}
+                  retroStyle={prefs.retroStyle}
+                  layers={prefs.layers}
+                  onToggleLayer={prefs.toggleLayer}
+                  locale={locale}
+                  terminology={terminology}
+                  selectedGraha={selectedGraha}
+                  onSelectGraha={(body) => {
+                    setInspectorFirst(true);
+                    setSelectedGraha(body);
+                  }}
+                  compactCharts={layout.isNarrowScreen}
+                  yogaReport={yogaReport}
+                  activeYoga={activeYoga}
+                  pinnedYoga={pinnedYoga}
+                  yogaCountByLensSign={yogaCountByLensSign}
+                  onHoverYoga={setHoveredYoga}
+                  onPinYoga={setPinnedYoga}
+                  onOpenAllYogas={(lens) => {
+                    setYogaLensFilter(lens);
+                    setCenterTab('yogas');
+                    setExtraTab('yogas');
+                    if (isMobileViewport) switchMobileSection('table', 'yogas');
+                  }}
+                />
+
+                <AnalyticsWorkspace
+                  mobileSheetOpen={mobileSheetOpen}
+                  bookmarks={bookmarks}
+                  showChakrasTable={prefs.showChakrasTable}
+                  ashtakavargaHint={!prefs.dismissedHints.ashtakavarga}
+                  onDismissAshtakavargaHint={() => prefs.dismissTableHint('ashtakavarga')}
+                  nakshatrasHint={!prefs.dismissedHints.nakshatras}
+                  onDismissNakshatrasHint={() => prefs.dismissTableHint('nakshatras')}
+                  onSwitchToSimpleMode={() => prefs.setExperienceMode('simple')}
+                  periodLookup={{
+                    selection: event,
+                    clock: eventClock,
+                    anonymize,
+                    format: formatPeriod,
+                    onChange: setEvent,
+                    hint: !prefs.dismissedHints.periodLookup,
+                    dismiss: prefs.dismissPeriodLookup,
+                    transitHint: !prefs.dismissedHints.transits,
+                    dismissTransits: prefs.dismissTransits,
+                    dateFormatId: prefs.effectiveDateFormatId,
+                    clockFormat: prefs.effectiveClockFormat,
+                    inspect: (body) => {
+                      setInspectorFirst(true);
+                      setSelectedGraha(body);
+                    },
+                  }}
+                  positions={{
+                    view: prefs.tableView,
+                    houseLookup: { value: inspectedHouse, onChange: setInspectedHouse },
+                    onView: prefs.setTableView,
+                    hint: !prefs.dismissedHints[tableHintKey],
+                    dismiss: () => prefs.dismissTableHint(tableHintKey),
+                    corridorMinutes: timeCorridorMin,
+                    changeCorridor: setTimeCorridorMin,
+                    followPlanet: (body) => {
+                      setInspectorFirst(false);
+                      setInlineOnPhone(isMobileViewport);
+                      setGraha(body);
+                    },
+                    onVarga: (id, body) => {
+                      setInspectorFirst(false);
+                      setGraha(body);
+                      const existing = prefs.chartSlots.indexOf(id);
+                      if (existing < 0) prefs.setChartSlot(3, id);
+                      if (isMobileViewport) {
+                        setMobileSlotIdx((existing < 0 ? 3 : existing) as 0 | 1 | 2 | 3);
+                        returnToMobileChart();
+                      } else {
+                        showToast(
+                          existing < 0
+                            ? locale === 'ru'
+                              ? 'Карта открыта в четвёртом окне'
+                              : 'Opened in slot 4'
+                            : (locale === 'ru' ? 'Уже открыта в окне ' : 'Already in slot ') +
+                                (existing + 1),
+                        );
+                      }
+                    },
+                  }}
+                  layout={layout}
+                  activeDrawer={activeDrawer}
+                  effectiveDrawerPinned={effectiveDrawerPinned}
+                  onOpenInputDrawer={() => setActiveDrawer('input')}
+                  displayChartTitle={chartHeading}
+                  birthDate={chartDate}
+                  birthTime={chartTime}
+                  utcOffsetMinutes={editor.utcOffsetMinutes}
+                  dirty={dirty}
+                  birthYear={editor.birthYear}
+                  displayPlace={displayPlace}
+                  sensitivityBadge={sensitivityBadge}
+                  storageError={storageError}
+                  showStorageReminder={storageHealth.showReminder}
+                  reminderReason={storageHealth.reminderReason}
+                  ownCount={storageHealth.ownCount}
+                  unbackedCount={storageHealth.unbackedCount}
+                  canShowInstallGuide={pwaInstall.canShowInstallGuide}
+                  onDownloadBackup={() => void handleExportJson()}
+                  onOpenInstall={handleOpenInstall}
+                  onSnoozeReminder={storageHealth.snoozeReminder}
+                  {...(calcState.error !== undefined ? { calcError: calcState.error } : {})}
+                  epheStatus={epheStatus}
+                  chart={res}
+                  locale={locale}
+                  terminology={terminology}
+                  retroStyle={prefs.retroStyle}
+                  anonymize={anonymize}
+                  sunriseStr={sunriseStr}
+                  sunsetStr={sunsetStr}
+                  mobileSection={mobileSection}
+                  onChangeMobileSection={setMobileSection}
+                  centerTab={centerTab}
+                  onChangeCenterTab={setCenterTab}
+                  extraTab={extraTab}
+                  onChangeExtraTab={setExtraTab}
+                  selectedGraha={selectedGraha}
+                  onSelectGraha={(body) => {
+                    setInspectorFirst(false);
+                    setSelectedGraha(body);
+                  }}
+                  views={prefs.chartSlots}
+                  inspectorFirst={inspectorFirst}
+                  selectedGrahaYogaChips={selectedGrahaYogaChips}
+                  showChartHighlightHint={!prefs.dismissedHints.chartHighlight}
+                  onDismissChartHighlightHint={prefs.dismissChartHighlightHint}
+                  showChalitCusps={showChalitCusps}
+                  onToggleChalitCusps={() => setShowChalitCusps((v) => !v)}
+                  yogaReport={yogaReport}
+                  pinnedYoga={pinnedYoga}
+                  yogaLensFilter={yogaLensFilter}
+                  onChangeYogaLensFilter={setYogaLensFilter}
+                  onHoverYoga={setHoveredYoga}
+                  onPinYoga={(y) => {
+                    setPinnedYoga(y);
+                    if (y && !prefs.chartSlots.includes(y.lens)) {
+                      prefs.setChartSlot(3, y.lens);
+                    }
+                  }}
+                  onShowYogaOnChart={handleShowYogaOnChart}
+                  onOpenPedia={openPedia}
+                  notes={editor.notes}
+                  onChangeNotes={editor.setNotes}
+                  onSaveChart={() => void handleSaveChart()}
+                  onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+                />
+              </>
+            )}
           </div>
 
           {(isPediaFullscreen || isPediaDocked) &&
@@ -1627,6 +1690,10 @@ export function App() {
                 onChangeConfig={editor.setCalcConfig}
                 calendar={editor.calendar}
                 onChangeCalendar={editor.setCalendar}
+                experienceMode={prefs.experienceMode}
+                onChangeExperienceMode={prefs.setExperienceMode}
+                showChakrasTable={prefs.showChakrasTable}
+                onChangeShowChakrasTable={prefs.setShowChakrasTable}
                 chartStyle={prefs.chartStyle}
                 onChangeChartStyle={prefs.setChartStyle}
                 retroStyle={prefs.retroStyle}
@@ -1735,7 +1802,10 @@ export function App() {
             type="button"
             aria-current={mobileSection === 'table' ? 'page' : undefined}
             className={`mobile-nav-btn ${mobileSection === 'table' ? 'active' : ''}`}
-            onClick={() => switchMobileSection('table', 'table')}
+            onClick={() => {
+              if (prefs.experienceMode === 'simple') prefs.setExperienceMode('astrologer');
+              switchMobileSection('table', 'table');
+            }}
           >
             <Table2 size={18} />
             <span>{t.tableTab}</span>
@@ -1744,7 +1814,10 @@ export function App() {
             type="button"
             aria-current={mobileSection === 'dasha' ? 'page' : undefined}
             className={`mobile-nav-btn ${mobileSection === 'dasha' ? 'active' : ''}`}
-            onClick={() => switchMobileSection('dasha', 'dasha')}
+            onClick={() => {
+              if (prefs.experienceMode === 'simple') prefs.setExperienceMode('astrologer');
+              switchMobileSection('dasha', 'dasha');
+            }}
           >
             <Timer size={18} />
             <span>{t.dashaTab}</span>

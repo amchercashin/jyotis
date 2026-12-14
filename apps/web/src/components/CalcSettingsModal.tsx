@@ -26,6 +26,7 @@ import { Term } from './Term.tsx';
 import type { ChartLayers, ChartStyle } from './VedicChartSvg.tsx';
 import { isPreview } from '../services/channel.ts';
 import type { DesktopLayoutPreference } from '../services/layoutMode.ts';
+import type { ExperienceMode } from '../services/uiPrefs.ts';
 
 interface CalcSettingsModalProps {
   open: boolean;
@@ -34,6 +35,10 @@ interface CalcSettingsModalProps {
   onChangeConfig: (next: CalculationConfig) => void;
   calendar: CalendarSystem;
   onChangeCalendar: (cal: CalendarSystem) => void;
+  experienceMode: ExperienceMode;
+  onChangeExperienceMode: (mode: ExperienceMode) => void;
+  showChakrasTable: boolean;
+  onChangeShowChakrasTable: (enabled: boolean) => void;
   chartStyle: ChartStyle;
   onChangeChartStyle: (s: ChartStyle) => void;
   retroStyle: RetrogradeStyle;
@@ -62,6 +67,10 @@ export function CalcSettingsModal({
   onChangeConfig,
   calendar,
   onChangeCalendar,
+  experienceMode,
+  onChangeExperienceMode,
+  showChakrasTable,
+  onChangeShowChakrasTable,
   chartStyle,
   onChangeChartStyle,
   retroStyle,
@@ -141,6 +150,26 @@ export function CalcSettingsModal({
         <div className="modal-body">
           {/* Display & Interface preferences */}
           <div className="settings-section-bar">
+            <div className="settings-inline-item">
+              <span className="settings-inline-label">{ru ? 'Режим' : 'Mode'}</span>
+              <div className="chip-group compact-chips">
+                <button
+                  type="button"
+                  className={`chip ${experienceMode === 'astrologer' ? 'active' : ''}`}
+                  onClick={() => onChangeExperienceMode('astrologer')}
+                >
+                  {ru ? 'Астролог' : 'Astrologer'}
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${experienceMode === 'simple' ? 'active' : ''}`}
+                  onClick={() => onChangeExperienceMode('simple')}
+                >
+                  {ru ? 'Простой' : 'Simple'}
+                </button>
+              </div>
+            </div>
+
             <div className="settings-inline-item">
               <span className="settings-inline-label">{ru ? 'Стиль карты' : 'Chart Style'}</span>
               <div className="chip-group compact-chips">
@@ -340,6 +369,27 @@ export function CalcSettingsModal({
                   onChange={(e) => onChangeTermHints(e.target.checked)}
                 />
                 <span>{ru ? 'Подсказки терминов (пунктир)' : 'Term hints (dotted underline)'}</span>
+              </label>
+              <label
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  fontSize: 12,
+                  cursor: 'pointer',
+                }}
+                title={
+                  ru
+                    ? 'Дополнительная современная таблица распределения грах по 6 чакрам (не входит в классическую БПХШ)'
+                    : 'Optional modern table grouping grahas across 6 chakras (not part of classical BPHS)'
+                }
+              >
+                <input
+                  type="checkbox"
+                  checked={showChakrasTable}
+                  onChange={(e) => onChangeShowChakrasTable(e.target.checked)}
+                />
+                <span>{ru ? 'Таблица чакр (совр. схема)' : 'Chakra table (modern scheme)'}</span>
               </label>
             </div>
           </div>

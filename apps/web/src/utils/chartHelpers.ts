@@ -16,7 +16,14 @@ import {
 } from '../components/VedicChartSvg.tsx';
 import { UI_TEXT, formatRashiName, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
 
-export type CenterTab = 'table' | 'yogas' | 'dasha' | 'panchanga' | 'notes';
+export type CenterTab =
+  | 'table'
+  | 'ashtakavarga'
+  | 'nakshatras'
+  | 'yogas'
+  | 'dasha'
+  | 'panchanga'
+  | 'notes';
 export type MobileSection = 'charts' | 'table' | 'dasha' | 'db';
 export type DrawerTab = 'input' | 'db' | null;
 export type DbPanelTab = 'saved' | 'library';

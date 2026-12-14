@@ -1,0 +1,422 @@
+import { useState } from 'react';
+import {
+  ALL_GRAHAS,
+  RASHIS,
+  assessChartSensitivity,
+  findActiveVimshottariChainFromSummary,
+  formatDms,
+  type CelestialBody,
+  type FullChartResult,
+  type RashiIndex,
+} from '@jyotish/core';
+import { ArrowRight, Database, PenLine, Sparkles } from 'lucide-react';
+import { HOUSE_TOPICS } from '../data/houseTopics.ts';
+import {
+  formatDignity,
+  formatGrahaName,
+  formatRashiName,
+  type Locale,
+  type RetrogradeStyle,
+  type TerminologyStyle,
+} from '../i18n/terms.ts';
+import { formatOffsetStr } from '../utils/chartHelpers.ts';
+import { ChartLegendPopover } from './ChartLegendPopover.tsx';
+import { Term } from './Term.tsx';
+import { VedicChartSvg, type ChartLayers, type ChartStyle } from './VedicChartSvg.tsx';
+import './simpleMode.css';
+
+export interface SimpleReadingWorkspaceProps {
+  chart: FullChartResult;
+  displayChartTitle: string;
+  birthDate: string;
+  birthTime: string;
+  utcOffsetMinutes: number;
+  displayPlace: string;
+  corridorMinutes: number;
+  nowJdUt: number;
+  locale: Locale;
+  terminology: TerminologyStyle;
+  chartStyle: ChartStyle;
+  retroStyle: RetrogradeStyle;
+  selectedGraha: CelestialBody | null;
+  onSelectGraha: (body: CelestialBody | null) => void;
+  onOpenInput: () => void;
+  onOpenDb: () => void;
+  onOpenAi: () => void;
+  onSwitchToAstrologer: (opts?: { openHouse?: number }) => void;
+}
+
+const SIMPLE_LAYERS: ChartLayers = {
+  degrees: false,
+  statuses: true,
+  upagrahas: false,
+  chalitShift: false,
+  moonHouses: false,
+  yogaMarkers: false,
+};
+
+export function SimpleReadingWorkspace({
+  chart,
+  displayChartTitle,
+  birthDate,
+  birthTime,
+  utcOffsetMinutes,
+  displayPlace,
+  corridorMinutes,
+  nowJdUt,
+  locale,
+  terminology,
+  chartStyle,
+  retroStyle,
+  selectedGraha,
+  onSelectGraha,
+  onOpenInput,
+  onOpenDb,
+  onOpenAi,
+  onSwitchToAstrologer,
+}: SimpleReadingWorkspaceProps) {
+  const ru = locale === 'ru';
+  const [selectedHouse, setSelectedHouse] = useState<number>(1);
+  const name = (b: CelestialBody) => formatGrahaName(b, locale, terminology);
+  const sign = (idx: RashiIndex) => formatRashiName(idx, locale, terminology);
+  const lagnesh = RASHIS[chart.lagna.signIndex]!.lord;
+  const lagneshHouse = chart.grahas[lagnesh].wholeSignHouse;
+  const moon = chart.grahas.Moon;
+  const sun = chart.grahas.Sun;
+
+  const assessment = chart.sensitivity?.d1Lagna
+    ? assessChartSensitivity(chart.sensitivity, corridorMinutes)
+    : null;
+  const activeChain = chart.vimshottari?.mahadashas
+    ? findActiveVimshottariChainFromSummary(chart.vimshottari, chart.jdUt, nowJdUt, 2)
+    : [];
+  const mahadasha = activeChain[0];
+  const antardasha = activeChain[1];
+
+  const highlights = ALL_GRAHAS.flatMap((body) => {
+    const g = chart.grahas[body];
+    const tags: { label: string; tone: 'good' | 'warn' | 'neutral' }[] = [];
+    if (g.dignity === 'exalted') {
+      tags.push({ label: ru ? 'сильное положение' : 'exalted', tone: 'good' });
+    } else if (g.dignity === 'moolatrikona' || g.dignity === 'own') {
+      tags.push({ label: ru ? 'в своём знаке' : 'own sign', tone: 'good' });
+    } else if (g.dignity === 'debilitated') {
+      tags.push({ label: ru ? 'ослаблена' : 'debilitated', tone: 'warn' });
+    }
+    if (g.isVargottama) {
+      tags.push({ label: ru ? 'варготтама (устойчива)' : 'vargottama', tone: 'good' });
+    }
+    if (g.isCombust) {
+      tags.push({ label: ru ? 'рядом с Солнцем' : 'combust', tone: 'warn' });
+    }
+    if (g.isRetrograde && body !== 'Rahu' && body !== 'Ketu') {
+      tags.push({ label: ru ? 'ретроградная' : 'retrograde', tone: 'neutral' });
+    }
+    return tags.length > 0 ? [{ body, tags }] : [];
+  });
+
+  const houseSign = ((chart.lagna.signIndex + selectedHouse - 1) % 12) as RashiIndex;
+  const houseRuler = RASHIS[houseSign]!.lord;
+  const houseOccupants = ALL_GRAHAS.filter((b) => chart.grahas[b].signIndex === houseSign);
+  const houseRulerPlace = chart.grahas[houseRuler].wholeSignHouse;
+
+  const selectedInfo = selectedGraha ? chart.grahas[selectedGraha] : null;
+  const selectedRuled =
+    selectedGraha && selectedGraha !== 'Rahu' && selectedGraha !== 'Ketu'
+      ? chart.functionalNature.ruledHouses[selectedGraha]
+      : [];
+
+  return (
+    <div className="simple-workspace" data-testid="simple-reading-workspace">
+      <div className="simple-chart-col">
+        <div className="panel simple-header-card">
+          <div className="simple-who">
+            <strong>{displayChartTitle}</strong>
+            <span className="tabular">
+              {birthDate} {birthTime} · {formatOffsetStr(utcOffsetMinutes)}
+              {displayPlace ? ` · ${displayPlace}` : ''}
+            </span>
+          </div>
+          <div className="simple-actions">
+            <button type="button" className="btn" onClick={onOpenInput}>
+              <PenLine size={14} /> {ru ? 'Данные' : 'Birth data'}
+            </button>
+            <button type="button" className="btn" onClick={onOpenDb}>
+              <Database size={14} /> {ru ? 'База' : 'Charts'}
+            </button>
+          </div>
+        </div>
+
+        <div className="panel charts-panel">
+          <div className="chart-card-head" style={{ marginBottom: 6 }}>
+            <div className="chart-card-head-left">
+              <strong style={{ fontSize: 13.5 }}>
+                <Term id="chart.D1">{ru ? 'Основная карта · D-1' : 'Birth chart · D-1'}</Term>
+              </strong>
+              <ChartLegendPopover
+                locale={locale}
+                ketuAspects={chart.config.ketuAspects !== false}
+                retroStyle={retroStyle}
+                align="left"
+                triggerClassName="chart-legend-btn"
+              />
+            </div>
+            <span className="tabular chart-slot-ref">
+              {sign(chart.lagna.signIndex)} {formatDms(chart.lagna.degreeInSign)}
+            </span>
+          </div>
+          <div className="chart-svg-wrap">
+            <VedicChartSvg
+              chart={chart}
+              varga="D1"
+              style={chartStyle}
+              retroStyle={retroStyle}
+              layers={SIMPLE_LAYERS}
+              locale={locale}
+              terminology={terminology}
+              selectedGraha={selectedGraha}
+              onSelectGraha={onSelectGraha}
+            />
+          </div>
+        </div>
+
+        {selectedGraha && selectedInfo && (
+          <div className="simple-selected-planet">
+            <div className="simple-selected-planet-head">
+              <strong>
+                {name(selectedGraha)} · {sign(selectedInfo.signIndex)}{' '}
+                {formatDms(selectedInfo.degreeInSign)}
+              </strong>
+              <button
+                type="button"
+                className="btn"
+                style={{ padding: '2px 7px', fontSize: 11.5 }}
+                onClick={() => onSelectGraha(null)}
+              >
+                {ru ? 'Сбросить' : 'Clear'}
+              </button>
+            </div>
+            <div>
+              {ru ? 'Стоит в' : 'Placed in'}{' '}
+              <strong>
+                {selectedInfo.wholeSignHouse}
+                {ru ? '-м доме' : 'th house'}
+              </strong>{' '}
+              ({HOUSE_TOPICS[selectedInfo.wholeSignHouse - 1]![locale]}),{' '}
+              <Term id={`nakshatra.${selectedInfo.nakshatra.index}`}>
+                {selectedInfo.nakshatra[locale]}
+              </Term>{' '}
+              ({ru ? 'пада' : 'pada'} {selectedInfo.pada}).{' '}
+              {formatDignity(selectedInfo.dignity, locale, 'localized')}.
+            </div>
+            {selectedRuled.length > 0 && (
+              <div style={{ marginTop: 4, color: 'var(--ink-secondary)' }}>
+                {ru ? 'Отвечает за сферы:' : 'Governs:'}{' '}
+                {selectedRuled.map((h) => `${h} (${HOUSE_TOPICS[h - 1]![locale]})`).join('; ')}.
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className="simple-guide-col">
+        <section className="panel simple-section">
+          <h2>
+            <span>{ru ? 'Точность времени рождения' : 'Birth time reliability'}</span>
+            <button
+              type="button"
+              className="btn"
+              style={{ fontSize: 12 }}
+              onClick={() => onSwitchToAstrologer()}
+            >
+              {ru ? 'Режим астролога' : 'Astrologer mode'} <ArrowRight size={13} />
+            </button>
+          </h2>
+          {assessment && (
+            <div className={`simple-sensitivity risk-${assessment.riskLevel}`}>
+              <strong>{ru ? assessment.badgeRu : assessment.badgeEn}</strong>
+              <span>{ru ? assessment.summaryRu : assessment.summaryEn}</span>
+            </div>
+          )}
+        </section>
+
+        <section className="panel simple-section">
+          <h2>{ru ? 'Три главных ориентира карты' : 'Three core reference points'}</h2>
+          <p className="simple-lead">
+            {ru
+              ? 'Нажмите на любую карточку или планету на чертеже, чтобы увидеть её место и связи. Подчёркнутые слова открывают объяснение термина.'
+              : 'Select any card or planet on the chart to highlight it. Underlined terms open an explanation.'}
+          </p>
+          <div className="simple-triad">
+            <button
+              type="button"
+              className={`simple-card ${selectedGraha === lagnesh ? 'is-selected' : ''}`}
+              onClick={() => onSelectGraha(selectedGraha === lagnesh ? null : lagnesh)}
+            >
+              <small>
+                <Term id="concept.lagna">{ru ? 'Восходящий знак' : 'Rising sign'}</Term>
+              </small>
+              <strong>{sign(chart.lagna.signIndex)}</strong>
+              <p>
+                {ru ? 'Управитель' : 'Ruler'}: {name(lagnesh)} ({ru ? 'дом' : 'house'}{' '}
+                {lagneshHouse} — {HOUSE_TOPICS[lagneshHouse - 1]![locale]}).
+              </p>
+            </button>
+
+            <button
+              type="button"
+              className={`simple-card ${selectedGraha === 'Moon' ? 'is-selected' : ''}`}
+              onClick={() => onSelectGraha(selectedGraha === 'Moon' ? null : 'Moon')}
+            >
+              <small>{ru ? 'Луна и накшатра' : 'Moon & nakshatra'}</small>
+              <strong>{sign(moon.signIndex)}</strong>
+              <p>
+                <Term id={`nakshatra.${moon.nakshatra.index}`}>{moon.nakshatra[locale]}</Term> (
+                {ru ? 'пада' : 'pada'} {moon.pada}), {ru ? 'дом' : 'house'} {moon.wholeSignHouse}.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              className={`simple-card ${selectedGraha === 'Sun' ? 'is-selected' : ''}`}
+              onClick={() => onSelectGraha(selectedGraha === 'Sun' ? null : 'Sun')}
+            >
+              <small>{ru ? 'Солнце' : 'Sun'}</small>
+              <strong>{sign(sun.signIndex)}</strong>
+              <p>
+                {ru ? 'Дом' : 'House'} {sun.wholeSignHouse} —{' '}
+                {HOUSE_TOPICS[sun.wholeSignHouse - 1]![locale]}.
+              </p>
+            </button>
+          </div>
+        </section>
+
+        {mahadasha && (
+          <section className="panel simple-section">
+            <h2>
+              <span>
+                <Term id="dasha.vimshottari">
+                  {ru ? 'Текущий период (Вимшоттари)' : 'Current period (Vimshottari)'}
+                </Term>
+              </span>
+            </h2>
+            <div className="simple-period-row tabular">
+              <div className="simple-period-box">
+                <small>{ru ? 'Большой период (Махадаша)' : 'Main period (Mahadasha)'}</small>
+                <strong>{name(mahadasha.lord)}</strong>
+                <span>
+                  {mahadasha.startDate} — {mahadasha.endDate} · {ru ? 'дом' : 'house'}{' '}
+                  {chart.grahas[mahadasha.lord].wholeSignHouse} (
+                  {HOUSE_TOPICS[chart.grahas[mahadasha.lord].wholeSignHouse - 1]![locale]})
+                </span>
+              </div>
+              {antardasha && (
+                <div className="simple-period-box">
+                  <small>{ru ? 'Подпериод (Антардаша)' : 'Sub-period (Antardasha)'}</small>
+                  <strong>{name(antardasha.lord)}</strong>
+                  <span>
+                    {antardasha.startDate} — {antardasha.endDate} · {ru ? 'дом' : 'house'}{' '}
+                    {chart.grahas[antardasha.lord].wholeSignHouse} (
+                    {HOUSE_TOPICS[chart.grahas[antardasha.lord].wholeSignHouse - 1]![locale]})
+                  </span>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {highlights.length > 0 && (
+          <section className="panel simple-section">
+            <h2>{ru ? 'На что обратить внимание в карте' : 'Notable planetary placements'}</h2>
+            <div className="simple-highlights">
+              {highlights.map(({ body, tags }) => (
+                <button
+                  key={body}
+                  type="button"
+                  className={`simple-highlight-chip ${selectedGraha === body ? 'is-selected' : ''}`}
+                  onClick={() => onSelectGraha(selectedGraha === body ? null : body)}
+                >
+                  <strong>{name(body)}</strong>
+                  {tags.map((tag) => (
+                    <span
+                      key={tag.label}
+                      className={
+                        tag.tone === 'good'
+                          ? 'dot-good'
+                          : tag.tone === 'warn'
+                            ? 'dot-warn'
+                            : undefined
+                      }
+                    >
+                      · {tag.label}
+                    </span>
+                  ))}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="panel simple-section">
+          <h2>{ru ? '12 сфер жизни (дома карты)' : '12 areas of life (houses)'}</h2>
+          <div className="simple-topics-grid">
+            {HOUSE_TOPICS.map((topic, idx) => {
+              const num = idx + 1;
+              return (
+                <button
+                  key={num}
+                  type="button"
+                  className="simple-topic-btn"
+                  aria-pressed={selectedHouse === num}
+                  onClick={() => {
+                    setSelectedHouse(num);
+                    const s = ((chart.lagna.signIndex + idx) % 12) as RashiIndex;
+                    onSelectGraha(RASHIS[s]!.lord);
+                  }}
+                >
+                  <strong>{num}.</strong> {topic[locale]}
+                </button>
+              );
+            })}
+          </div>
+          <div className="simple-topic-detail">
+            <div>
+              <strong>
+                {ru ? `${selectedHouse}-й дом` : `House ${selectedHouse}`} ·{' '}
+                {HOUSE_TOPICS[selectedHouse - 1]![locale]}
+              </strong>{' '}
+              — {ru ? 'знак' : 'sign'} <strong>{sign(houseSign)}</strong>.
+            </div>
+            <div style={{ marginTop: 4 }}>
+              {ru ? 'Управитель:' : 'Ruler:'} <strong>{name(houseRuler)}</strong> (
+              {ru ? 'стоит в' : 'placed in'} {houseRulerPlace}
+              {ru ? '-м доме' : 'th house'} — {HOUSE_TOPICS[houseRulerPlace - 1]![locale]}).{' '}
+              {houseOccupants.length > 0
+                ? `${ru ? 'Планеты в доме:' : 'Planets here:'} ${houseOccupants.map(name).join(', ')}.`
+                : ru
+                  ? 'В этом доме нет планет — тему в первую очередь оценивают по управителю и аспектам.'
+                  : 'No planets occupy this house — read it primarily through its ruler and aspects.'}
+            </div>
+          </div>
+        </section>
+
+        <div className="simple-footer-cta">
+          <button type="button" className="btn btn-primary" onClick={onOpenAi}>
+            <Sparkles size={14} />{' '}
+            {ru ? 'Задать вопрос ИИ по этой карте' : 'Ask AI about this chart'}
+          </button>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => onSwitchToAstrologer({ openHouse: selectedHouse })}
+          >
+            {ru ? 'Открыть полный рабочий стол астролога' : 'Open full astrologer workbench'}{' '}
+            <ArrowRight size={14} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default SimpleReadingWorkspace;

@@ -51,7 +51,8 @@ interface MobileTopbarProps {
   canShowInstallGuide: boolean;
   platform: Platform;
   onDay: () => void;
-  onPlain: () => void;
+  experienceMode: 'astrologer' | 'simple';
+  onToggleExperienceMode: () => void;
   onOpenAi: () => void;
   onOpenPedia: () => void;
   onOpenSettings: () => void;
@@ -86,7 +87,8 @@ export function MobileTopbar({
   canShowInstallGuide,
   platform,
   onDay,
-  onPlain,
+  experienceMode,
+  onToggleExperienceMode,
   onOpenAi,
   onOpenPedia,
   onOpenSettings,
@@ -150,8 +152,22 @@ export function MobileTopbar({
 
           {mobileMenuOpen && (
             <div className="overflow-menu">
-              <button type="button" className="btn" disabled={!hasChart} onClick={onPlain}>
-                {locale === 'ru' ? 'Я не астролог' : 'Plain language'}
+              <button
+                type="button"
+                className="btn"
+                disabled={!hasChart}
+                onClick={() => {
+                  onCloseMobileMenu();
+                  onToggleExperienceMode();
+                }}
+              >
+                {experienceMode === 'simple'
+                  ? locale === 'ru'
+                    ? 'Режим астролога'
+                    : 'Astrologer mode'
+                  : locale === 'ru'
+                    ? 'Простой режим'
+                    : 'Simple mode'}
               </button>
               <button
                 type="button"

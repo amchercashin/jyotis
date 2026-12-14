@@ -38,6 +38,7 @@ import { HousePanel } from '../src/components/HousePanel.tsx';
 import { JyotishpediaWorkspace } from '../src/components/JyotishpediaWorkspace.tsx';
 import { NakshatraPanel } from '../src/components/NakshatraPanel.tsx';
 import { Positions } from '../src/components/Positions.tsx';
+import { SimpleReadingWorkspace } from '../src/components/SimpleReadingWorkspace.tsx';
 import { Term } from '../src/components/Term.tsx';
 import { TransitPanel } from '../src/components/TransitPanel.tsx';
 import { sharedComputeService, type ComputeResponse } from '../src/services/computeService.ts';
@@ -930,5 +931,67 @@ describe('React UI component interactions (happy-dom)', () => {
     // Switching reading mode fires callback
     fireEvent.click(screen.getByRole('button', { name: 'Санскрит' }));
     expect(onChangeMode).toHaveBeenCalledWith('sanskrit');
+  });
+
+  it('renders SimpleReadingWorkspace with D-1 chart, core triad, 12 life areas and 1-click return to astrologer mode', () => {
+    const baseChart = makeTestChart();
+    const chart: FullChartResult = {
+      ...baseChart,
+      sensitivity: {
+        d1Lagna: { current: 0, prev: null, next: null, nearestMinutes: 35, maxSearchMin: 90 },
+        d9Lagna: { current: 0, prev: null, next: null, nearestMinutes: 12, maxSearchMin: 90 },
+        d10Lagna: { current: 0, prev: null, next: null, nearestMinutes: 10, maxSearchMin: 90 },
+        moonSign: { current: 2, prev: null, next: null, nearestMinutes: 300, maxSearchMin: 720 },
+        moonNakshatra: {
+          current: 5,
+          prev: null,
+          next: null,
+          nearestMinutes: 120,
+          maxSearchMin: 720,
+        },
+        chalitShifts: [],
+        chalitDegenerate: false,
+        nearestSunriseMin: 180,
+        nearestSunsetMin: null,
+        dashaShiftDaysPerMin: 0.4,
+      },
+    };
+    const onSelectGraha = vi.fn();
+    const onSwitchToAstrologer = vi.fn();
+    render(
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <SimpleReadingWorkspace
+          chart={chart}
+          displayChartTitle="Тестовая карта"
+          birthDate="14.07.1986"
+          birthTime="14:25:00"
+          utcOffsetMinutes={240}
+          displayPlace="Москва"
+          corridorMinutes={5}
+          nowJdUt={chart.jdUt + 1000}
+          locale="ru"
+          terminology="localized"
+          chartStyle="north"
+          retroStyle="parentheses"
+          selectedGraha={null}
+          onSelectGraha={onSelectGraha}
+          onOpenInput={vi.fn()}
+          onOpenDb={vi.fn()}
+          onOpenAi={vi.fn()}
+          onSwitchToAstrologer={onSwitchToAstrologer}
+        />
+      </TermContextProvider>,
+    );
+
+    expect(screen.getByTestId('simple-reading-workspace')).toBeTruthy();
+    expect(screen.getByText(/D-1\/9\/10 устойчивы/)).toBeTruthy();
+    expect(screen.getByText('Три главных ориентира карты')).toBeTruthy();
+    expect(screen.getByText('12 сфер жизни (дома карты)')).toBeTruthy();
+    // Clicking the 10th house life area selects its ruler (Saturn for Aries lagna)
+    fireEvent.click(screen.getByRole('button', { name: /10\.\s*профессия и статус/i }));
+    expect(onSelectGraha).toHaveBeenCalledWith('Saturn');
+    // Switching back carries the inspected house into astrologer mode
+    fireEvent.click(screen.getByRole('button', { name: /Открыть полный рабочий стол астролога/i }));
+    expect(onSwitchToAstrologer).toHaveBeenCalledWith({ openHouse: 10 });
   });
 });

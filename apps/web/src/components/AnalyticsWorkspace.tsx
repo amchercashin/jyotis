@@ -35,12 +35,19 @@ import { YogasPanel } from './YogasPanel.tsx';
 
 const DashaTree = lazy(() => import('./DashaTree.tsx').then((m) => ({ default: m.DashaTree })));
 
+import type { TableView } from '../services/uiPrefs.ts';
 import type { PeriodLookup } from './DashaTree.tsx';
 import { Positions, type PositionsControls } from './Positions.tsx';
 
 interface AnalyticsWorkspaceProps {
   bookmarks: ReactNode;
   positions: PositionsControls;
+  showChakrasTable: boolean;
+  ashtakavargaHint: boolean;
+  onDismissAshtakavargaHint: () => void;
+  nakshatrasHint: boolean;
+  onDismissNakshatrasHint: () => void;
+  onSwitchToSimpleMode: () => void;
   periodLookup: PeriodLookup;
   layout: WorkspaceLayoutInfo;
   activeDrawer: DrawerTab;
@@ -105,6 +112,12 @@ interface AnalyticsWorkspaceProps {
 export function AnalyticsWorkspace({
   bookmarks,
   positions,
+  showChakrasTable,
+  ashtakavargaHint,
+  onDismissAshtakavargaHint,
+  nakshatrasHint,
+  onDismissNakshatrasHint,
+  onSwitchToSimpleMode,
   periodLookup,
   layout,
   activeDrawer,
@@ -175,6 +188,11 @@ export function AnalyticsWorkspace({
   const isMobileViewport = layout.isMobileViewport;
   const effectivePrimaryTab: Exclude<CenterTab, 'dasha'> =
     centerTab === 'dasha' ? 'table' : centerTab;
+  const splitPrimaryTab: 'table' | 'ashtakavarga' | 'nakshatras' =
+    centerTab === 'ashtakavarga' || centerTab === 'nakshatras' ? centerTab : 'table';
+  const structuralTableViews: readonly TableView[] = showChakrasTable
+    ? ['positions', 'details', 'houses', 'vargas', 'centers']
+    : ['positions', 'details', 'houses', 'vargas'];
 
   const highlighted = [
     selectedGraha && formatGrahaName(selectedGraha, locale, terminology),
@@ -201,10 +219,15 @@ export function AnalyticsWorkspace({
   );
   const renderGrahasTableContent = () => {
     if (!chart) return null;
+    const safeView: TableView = structuralTableViews.includes(positions.view)
+      ? positions.view
+      : 'positions';
     return (
       <>
         <Positions
           {...positions}
+          view={safeView}
+          visibleViews={structuralTableViews}
           onReloadApp={onReloadApp}
           chart={chart}
           locale={locale}
@@ -287,6 +310,46 @@ export function AnalyticsWorkspace({
           </div>
         )}
       </>
+    );
+  };
+
+  const renderAshtakavargaContent = () => {
+    if (!chart) return null;
+    return (
+      <Positions
+        {...positions}
+        view="ashtakavarga"
+        hideNav
+        hint={ashtakavargaHint}
+        dismiss={onDismissAshtakavargaHint}
+        onReloadApp={onReloadApp}
+        chart={chart}
+        locale={locale}
+        terminology={terminology}
+        retroStyle={retroStyle}
+        selected={selectedGraha}
+        select={onSelectGraha}
+      />
+    );
+  };
+
+  const renderNakshatrasContent = () => {
+    if (!chart) return null;
+    return (
+      <Positions
+        {...positions}
+        view="chakra"
+        hideNav
+        hint={nakshatrasHint}
+        dismiss={onDismissNakshatrasHint}
+        onReloadApp={onReloadApp}
+        chart={chart}
+        locale={locale}
+        terminology={terminology}
+        retroStyle={retroStyle}
+        selected={selectedGraha}
+        select={onSelectGraha}
+      />
     );
   };
 
@@ -650,7 +713,22 @@ export function AnalyticsWorkspace({
           ) : (
             <span className="right-meta-spacer" />
           )}
-          <div style={{ flexShrink: 0 }}>{sensitivityBadge}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+            <button
+              type="button"
+              className="btn"
+              style={{ padding: '3px 8px', fontSize: 11.5 }}
+              onClick={onSwitchToSimpleMode}
+              title={
+                locale === 'ru'
+                  ? 'Переключиться в простой режим (одна карта D-1 и понятные пояснения)'
+                  : 'Switch to Simple mode (single D-1 chart with plain explanations)'
+              }
+            >
+              {locale === 'ru' ? 'Простой режим' : 'Simple mode'}
+            </button>
+            {sensitivityBadge}
+          </div>
         </div>
 
         {!isMobileViewport && storageError && (
@@ -725,6 +803,26 @@ export function AnalyticsWorkspace({
                       </button>
                       <button
                         type="button"
+                        className={`chip ${centerTab === 'ashtakavarga' ? 'active' : ''}`}
+                        onClick={() => {
+                          onChangeCenterTab('ashtakavarga');
+                          onChangeMobileSection('table');
+                        }}
+                      >
+                        {locale === 'ru' ? 'Аштакаварга' : 'Ashtakavarga'}
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip ${centerTab === 'nakshatras' ? 'active' : ''}`}
+                        onClick={() => {
+                          onChangeCenterTab('nakshatras');
+                          onChangeMobileSection('table');
+                        }}
+                      >
+                        {locale === 'ru' ? 'Накшатры' : 'Nakshatras'}
+                      </button>
+                      <button
+                        type="button"
                         className={`chip ${centerTab === 'yogas' ? 'active' : ''}`}
                         onClick={() => {
                           onChangeCenterTab('yogas');
@@ -743,7 +841,7 @@ export function AnalyticsWorkspace({
                             onChangeMobileSection('dasha');
                           }}
                         >
-                          {locale === 'ru' ? 'Вимшоттари и транзиты' : 'Vimshottari & transits'}
+                          {locale === 'ru' ? 'Даши и транзиты' : 'Dashas & transits'}
                         </button>
                       )}
                       <button
@@ -775,6 +873,8 @@ export function AnalyticsWorkspace({
                 )}
 
                 {centerTab === 'table' && renderGrahasTableContent()}
+                {centerTab === 'ashtakavarga' && renderAshtakavargaContent()}
+                {centerTab === 'nakshatras' && renderNakshatrasContent()}
                 {centerTab === 'yogas' && renderYogasContent()}
                 {centerTab === 'dasha' && renderDashaContent()}
                 {centerTab === 'panchanga' && renderPanchangaContent()}
@@ -809,6 +909,20 @@ export function AnalyticsWorkspace({
                       </button>
                       <button
                         type="button"
+                        className={`chip ${effectivePrimaryTab === 'ashtakavarga' ? 'active' : ''}`}
+                        onClick={() => onChangeCenterTab('ashtakavarga')}
+                      >
+                        {locale === 'ru' ? 'Аштакаварга' : 'Ashtakavarga'}
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip ${effectivePrimaryTab === 'nakshatras' ? 'active' : ''}`}
+                        onClick={() => onChangeCenterTab('nakshatras')}
+                      >
+                        {locale === 'ru' ? 'Накшатры' : 'Nakshatras'}
+                      </button>
+                      <button
+                        type="button"
                         className={`chip ${effectivePrimaryTab === 'yogas' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('yogas')}
                       >
@@ -836,6 +950,8 @@ export function AnalyticsWorkspace({
                     {clearHighlight}
                   </div>
                   {effectivePrimaryTab === 'table' && renderGrahasTableContent()}
+                  {effectivePrimaryTab === 'ashtakavarga' && renderAshtakavargaContent()}
+                  {effectivePrimaryTab === 'nakshatras' && renderNakshatrasContent()}
                   {effectivePrimaryTab === 'yogas' && renderYogasContent()}
                   {effectivePrimaryTab === 'panchanga' && renderPanchangaContent()}
                   {effectivePrimaryTab === 'notes' && renderNotesContent()}
@@ -857,11 +973,35 @@ export function AnalyticsWorkspace({
             {chart && (
               <div className="analytics-col analytics-col-primary">
                 <section className="panel tabs-panel">
-                  <div className="panel-title">
-                    <span>{t.tableTab}</span>
+                  <div className="chart-toolbar" style={{ marginBottom: 8 }}>
+                    <div className="chip-group compact-chips">
+                      <button
+                        type="button"
+                        className={`chip ${splitPrimaryTab === 'table' ? 'active' : ''}`}
+                        onClick={() => onChangeCenterTab('table')}
+                      >
+                        {t.tableTab}
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip ${splitPrimaryTab === 'ashtakavarga' ? 'active' : ''}`}
+                        onClick={() => onChangeCenterTab('ashtakavarga')}
+                      >
+                        {locale === 'ru' ? 'Аштакаварга' : 'Ashtakavarga'}
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip ${splitPrimaryTab === 'nakshatras' ? 'active' : ''}`}
+                        onClick={() => onChangeCenterTab('nakshatras')}
+                      >
+                        {locale === 'ru' ? 'Накшатры' : 'Nakshatras'}
+                      </button>
+                    </div>
                     {clearHighlight}
                   </div>
-                  {renderGrahasTableContent()}
+                  {splitPrimaryTab === 'table' && renderGrahasTableContent()}
+                  {splitPrimaryTab === 'ashtakavarga' && renderAshtakavargaContent()}
+                  {splitPrimaryTab === 'nakshatras' && renderNakshatrasContent()}
                 </section>
               </div>
             )}
@@ -884,11 +1024,35 @@ export function AnalyticsWorkspace({
             {chart && (
               <div className="analytics-col analytics-col-primary">
                 <section className="panel tabs-panel">
-                  <div className="panel-title">
-                    <span>{t.tableTab}</span>
+                  <div className="chart-toolbar" style={{ marginBottom: 8 }}>
+                    <div className="chip-group compact-chips">
+                      <button
+                        type="button"
+                        className={`chip ${splitPrimaryTab === 'table' ? 'active' : ''}`}
+                        onClick={() => onChangeCenterTab('table')}
+                      >
+                        {t.tableTab}
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip ${splitPrimaryTab === 'ashtakavarga' ? 'active' : ''}`}
+                        onClick={() => onChangeCenterTab('ashtakavarga')}
+                      >
+                        {locale === 'ru' ? 'Аштакаварга' : 'Ashtakavarga'}
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip ${splitPrimaryTab === 'nakshatras' ? 'active' : ''}`}
+                        onClick={() => onChangeCenterTab('nakshatras')}
+                      >
+                        {locale === 'ru' ? 'Накшатры' : 'Nakshatras'}
+                      </button>
+                    </div>
                     {clearHighlight}
                   </div>
-                  {renderGrahasTableContent()}
+                  {splitPrimaryTab === 'table' && renderGrahasTableContent()}
+                  {splitPrimaryTab === 'ashtakavarga' && renderAshtakavargaContent()}
+                  {splitPrimaryTab === 'nakshatras' && renderNakshatrasContent()}
                 </section>
                 {renderPanchangaNotesPanel()}
               </div>

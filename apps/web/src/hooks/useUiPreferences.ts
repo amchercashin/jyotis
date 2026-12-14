@@ -18,6 +18,7 @@ import {
   saveUiPrefs,
   type ClockFormatOverrides,
   type DismissedHints,
+  type ExperienceMode,
   type Theme,
 } from '../services/uiPrefs.ts';
 import {
@@ -35,6 +36,8 @@ import {
 
 export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   const [initialPrefs] = useState(loadUiPrefs);
+  const [experienceMode, setExperienceMode] = useState<ExperienceMode>(initialPrefs.experienceMode);
+  const [showChakrasTable, setShowChakrasTable] = useState(initialPrefs.showChakrasTable);
   const [hideIdentity, setHideIdentity] = useState(initialPrefs.hideIdentity);
   const [dayCity, setDayCity] = useState(initialPrefs.dayCity);
   const [startWithDay, setStartWithDay] = useState(initialPrefs.startWithDay);
@@ -137,6 +140,8 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   // Persist UI preferences
   useEffect(() => {
     saveUiPrefs({
+      experienceMode,
+      showChakrasTable,
       hideIdentity,
       dayCity,
       startWithDay,
@@ -160,6 +165,8 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
       pediaFontScale,
     });
   }, [
+    experienceMode,
+    showChakrasTable,
     hideIdentity,
     dayCity,
     startWithDay,
@@ -206,6 +213,10 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   }, []);
 
   return {
+    experienceMode,
+    setExperienceMode,
+    showChakrasTable,
+    setShowChakrasTable,
     hideIdentity,
     setHideIdentity,
     dismissPrivacy: () => setDismissedHints((prev) => ({ ...prev, privacy: true })),
