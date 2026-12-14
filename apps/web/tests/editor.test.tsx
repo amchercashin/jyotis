@@ -94,11 +94,49 @@ describe('Chart editor', () => {
     expect(result.current.hasUnsavedEdits).toBe(false);
   });
 
-  it('clears the previous chart city name when creating a new chart', () => {
-    const { result } = setup();
+  it('keeps the previous location name visible and warns when creating a new chart', () => {
+    const { result, showToast } = setup();
     expect(result.current.locationName).toBe(demo.locationName);
     act(() => result.current.handleNewChart());
-    expect(result.current.locationName).toBe('');
+    // The city is carried over explicitly, not hidden behind empty fields.
+    expect(result.current.locationName).toBe(demo.locationName);
+    expect(result.current.locationCarriedOver).toBe(true);
     expect(result.current.hasUnsavedEdits).toBe(false);
+    expect(showToast).toHaveBeenCalledWith(
+      expect.stringContaining(demo.locationName),
+      expect.objectContaining({ ms: 6500 }),
+    );
+
+    // Choosing another city acknowledges the carried-over location.
+    act(() =>
+      result.current.handleSelectCity({
+        id: 1,
+        nameRu: 'Новый город',
+        nameEn: 'New City',
+        aliases: [],
+        country: 'RU',
+        latitude: 55.1,
+        longitude: 37.2,
+        ianaTimezone: 'Europe/Moscow',
+        population: 1000,
+      }),
+    );
+    expect(result.current.locationName).toBe('Новый город, RU');
+    expect(result.current.locationCarriedOver).toBe(false);
+  });
+
+  it('does not carry a stale non-zero UTC offset when the IANA zone is UTC', () => {
+    const { result } = setup();
+    act(() =>
+      result.current.loadChartIntoEditor({
+        ...demo,
+        ianaTimezone: 'UTC',
+        utcOffsetMinutes: 240,
+        isManualOffset: true,
+      }),
+    );
+    act(() => result.current.handleNewChart());
+    expect(result.current.ianaTimezone).toBe('UTC');
+    expect(result.current.utcOffsetMinutes).toBe(0);
   });
 });

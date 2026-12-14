@@ -67,6 +67,8 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
   const [savedDraftSignature, setSavedDraftSignature] = useState<string>(() =>
     makeRecordDraftSignature(INITIAL_DEMO),
   );
+  /** A new chart explicitly carries the previous location until the user changes it. */
+  const [locationCarriedOver, setLocationCarriedOver] = useState(false);
 
   // City search state
   const [cityQuery, setCityQuery] = useState('');
@@ -233,6 +235,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
       setTagsInput(rec.tags.join(', '));
       setNotes(rec.notes);
       setSavedDraftSignature(makeRecordDraftSignature({ ...rec, presetId: nextCfg.presetId }));
+      setLocationCarriedOver(false);
       onChartSwitchedRef.current();
     },
     [locale, resetCitySearch],
@@ -274,20 +277,25 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     const nextId = createChartId();
     const nextDate = getLocalTodayDateStr();
     const nextTime = getLocalNowTimeStr();
+    // A new chart needs a valid location for calculation. Keeping the previous
+    // city is convenient, but it must never be silent: the city stays visible
+    // in the form and we flag it as carried over until the user changes it.
+    // A fixed UTC offset belongs to the previous record and must not leak into
+    // an automatic lookup when the IANA zone is simply 'UTC'.
+    const hasPriorLocation = Boolean(locationName.trim() || countryCode || regionCode);
+    const nextUtcOffsetMinutes = !ianaTimezone || ianaTimezone === 'UTC' ? 0 : utcOffsetMinutes;
     setActiveId(nextId);
     setFormResetSeq((s) => s + 1);
     setChartName(t.newChart);
     setBirthDate(nextDate);
     setBirthTime(nextTime);
     setCalendar('auto');
-    setLocationName('');
-    setCountryCode(undefined);
-    setRegionCode(undefined);
-    setElevationMeters(undefined);
     setFolder('');
     setTagsInput('');
     setNotes('');
     setIsManualOffset(false);
+    if (nextUtcOffsetMinutes !== utcOffsetMinutes) setUtcOffsetMinutes(nextUtcOffsetMinutes);
+    setLocationCarriedOver(hasPriorLocation);
     setSavedDraftSignature(
       makeEditorDraftSignature({
         id: nextId,
@@ -295,24 +303,45 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
         birthDate: nextDate,
         birthTime: nextTime,
         calendar: 'auto',
-        locationName: '',
+        locationName,
         latitude,
         longitude,
         ianaTimezone,
-        utcOffsetMinutes,
+        utcOffsetMinutes: nextUtcOffsetMinutes,
         isManualOffset: false,
         presetId: calcConfig.presetId,
         calcConfig,
-        elevationMeters: undefined,
-        regionCode: undefined,
-        countryCode: undefined,
+        elevationMeters,
+        regionCode,
+        countryCode,
         folder: '',
         tagsInput: '',
         notes: '',
       }),
     );
+    if (hasPriorLocation) {
+      const label = locationName.trim() || `${latitude.toFixed(2)}°, ${longitude.toFixed(2)}°`;
+      showToastRef.current(
+        locale === 'ru'
+          ? `Локация «${label}» перенесена из предыдущей карты. Проверьте город для новой карты.`
+          : `Location “${label}” was carried over from the previous chart. Check the city for the new chart.`,
+        { ms: 6500 },
+      );
+    }
     onChartSwitchedRef.current();
-  }, [locale, latitude, longitude, ianaTimezone, utcOffsetMinutes, calcConfig, resetCitySearch]);
+  }, [
+    locale,
+    locationName,
+    countryCode,
+    regionCode,
+    elevationMeters,
+    latitude,
+    longitude,
+    ianaTimezone,
+    utcOffsetMinutes,
+    calcConfig,
+    resetCitySearch,
+  ]);
 
   const handleSelectCity = useCallback(
     (city: CityRecord) => {
@@ -327,6 +356,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
       setLongitude(city.longitude);
       setIanaTimezone(city.ianaTimezone);
       setIsManualOffset(false);
+      setLocationCarriedOver(false);
     },
     [locale, resetCitySearch],
   );
@@ -349,6 +379,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
         setLongitude(Number(first.longitude.toFixed(4)));
         setIanaTimezone(first.ianaTimezone);
         setIsManualOffset(false);
+        setLocationCarriedOver(false);
         setCityDropdownOpen(false);
         setCityQuery('');
         showToastRef.current(
@@ -380,6 +411,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     setLongitude(clampedLon);
     setRegionCode(undefined);
     setElevationMeters(undefined);
+    setLocationCarriedOver(false);
     if (Number.isFinite(clampedLat) && Number.isFinite(clampedLon)) {
       setLookingUpZone(true);
       void lookupTimezoneByCoords(clampedLat, clampedLon).then((tz) => {
@@ -527,6 +559,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     setNotes,
     savedDraftSignature,
     setSavedDraftSignature,
+    locationCarriedOver,
     hasUnsavedEdits,
     currentDraftSignature,
     lookingUpZone,
