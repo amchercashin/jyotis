@@ -51,8 +51,8 @@ export default function ShadbalaPanel({
     [shadbala.bhavas],
   );
   const shadbalaConventions = ru
-    ? 'БПХШ 27 с зафиксированными допущениями: Натонната — видимое время от местной полуночи; Дриг — четверти ± плюс полный аспект Меркурия/Юпитера (у малефичного Меркурия −0.25d + 0.75d); Аяна — приближение через sin δ. Сверка с JHora не выполнялась.'
-    : 'BPHS 27 with documented conventions: Natonnata = apparent time since local midnight; Drig = quarter ± plus full Mercury/Jupiter aspect (malefic Mercury −0.25d + 0.75d); Ayana via sin δ. Not cross-checked against JHora.';
+    ? 'БПХШ 27 с зафиксированными допущениями: Натонната — видимое время от местной полуночи; Дриг и Бхава-дришти — единое правило: четверти ± плюс полный аспект Меркурия/Юпитера (у малефичного Меркурия −0.25d + 0.75d); Аяна — приближение через sin δ. Сверка с JHora не выполнялась.'
+    : 'BPHS 27 with documented conventions: Natonnata = apparent time since local midnight; Drig & Bhava-drishti use one rule: quarter ± plus full Mercury/Jupiter aspect (malefic Mercury −0.25d + 0.75d); Ayana via sin δ. Not cross-checked against JHora.';
 
   return (
     <div className="shadbala-wrap">

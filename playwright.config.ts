@@ -9,6 +9,8 @@ import { defineConfig } from '@playwright/test';
  * `PW_CHANNEL=chromium` to test that path locally. WebKit is not covered.
  */
 const useSystemChrome = !process.env.CI && process.env.PW_CHANNEL !== 'chromium';
+const e2ePort = Number(process.env.E2E_PORT ?? 5179);
+const baseURL = `http://127.0.0.1:${e2ePort}`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -18,16 +20,18 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   reporter: [['list']],
   use: {
-    baseURL: 'http://127.0.0.1:5173',
+    baseURL,
     ...(useSystemChrome ? { channel: 'chrome' as const } : {}),
     headless: true,
     viewport: { width: 1440, height: 900 },
     permissions: ['clipboard-read', 'clipboard-write'],
   },
   webServer: {
-    command: 'pnpm --filter @jyotish/web exec vite --host 127.0.0.1 --port 5173 --strictPort',
-    url: 'http://127.0.0.1:5173',
-    reuseExistingServer: !process.env.CI,
+    // Use a dedicated strict port and never reuse an arbitrary dev server:
+    // otherwise E2E can silently test another worktree's code on 5173.
+    command: `pnpm --filter @jyotish/web exec vite --host 127.0.0.1 --port ${e2ePort} --strictPort`,
+    url: baseURL,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

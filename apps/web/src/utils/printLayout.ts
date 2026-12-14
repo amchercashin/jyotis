@@ -17,10 +17,12 @@ export const A4_GEOMETRY = {
   continuationFooterMm: 5.5,
   /**
    * Safety room left between the planned block budget and the 279 mm printable
-   * height (279 - 7 header - 5.5 footer - 244 budget). Calibrated against the
-   * real 190 mm print column, where wrapping is ~10% taller than at screen width.
+   * height (279 - 7 header - 5.5 footer - 244 budget = 22.5 mm), before the
+   * inter-block gaps. Informational only: `continuationBudgetMm` is the value
+   * used by the pagination planner; it was calibrated against the real 190 mm
+   * print column, where wrapping is ~10% taller than at screen width.
    */
-  safetyBufferMm: 18.5,
+  safetyBufferMm: 22.5,
   /** Rendered `.print-page-body { gap: 2.8mm }` between adjacent blocks */
   bodyGapMm: 2.8,
   /**

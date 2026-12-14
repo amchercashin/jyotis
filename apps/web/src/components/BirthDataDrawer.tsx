@@ -41,6 +41,7 @@ interface BirthDataDrawerProps {
   onCycleEnDateFormat: () => void;
   onToggleClockFormat: () => void;
   locationName: string;
+  locationCarriedOver?: boolean;
   regionCode: string | undefined;
   latitude: number;
   longitude: number;
@@ -118,6 +119,7 @@ export function BirthDataDrawer({
   onCycleEnDateFormat,
   onToggleClockFormat,
   locationName,
+  locationCarriedOver = false,
   regionCode,
   latitude,
   longitude,
@@ -355,6 +357,15 @@ export function BirthDataDrawer({
             </span>
           </div>
         )}
+        {!anonymize && locationCarriedOver && (
+          <div className="field-micro-hint" role="status">
+            <span>
+              {locale === 'ru'
+                ? 'Локация перенесена из предыдущей карты — проверьте город для новой.'
+                : 'Location carried over from the previous chart — check the city.'}
+            </span>
+          </div>
+        )}
         {!anonymize && cityDropdownOpen && (
           <div className="city-results">
             {citiesIndexing && cityResults.length === 0 && !citiesError && (
@@ -379,6 +390,7 @@ export function BirthDataDrawer({
                 key={c.id}
                 type="button"
                 className={`city-option ${idx === cityActiveIdx ? 'focused' : ''}`}
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => onSelectCity(c)}
               >
                 <span>{c.nameRu ? `${c.nameRu} (${c.nameEn})` : c.nameEn}</span>
@@ -392,6 +404,7 @@ export function BirthDataDrawer({
                 type="button"
                 className="city-option"
                 style={{ color: 'var(--accent)', fontWeight: 600 }}
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={onSearchOsm}
               >
                 <span>{osmSearching ? '...' : `🌐 ${t.searchOsm}: «${cityQuery}»`}</span>

@@ -218,6 +218,11 @@ export function calculateVimshottariMahadashas(
   utcOffsetMinutes = 0,
   solarContext?: VimshottariSolarContext,
 ): VimshottariSummary {
+  if (yearLength === 'solar_360_deg' && !solarContext) {
+    throw new Error(
+      'solar_360_deg requires solarContext with the ephemeris provider, config and birth Sun longitude',
+    );
+  }
   const daysPerYear = getDashaDaysPerYear(yearLength);
   const nak = getNakshatraPosition(referenceLon);
   const birthLord = nak.nakshatra.lord;

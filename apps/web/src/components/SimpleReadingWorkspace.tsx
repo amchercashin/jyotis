@@ -506,6 +506,11 @@ export function SimpleReadingWorkspace({
                 </Term>
               </span>
             </h2>
+            <p className="simple-now-note">
+              {ru
+                ? 'Шадбала и Бхавабала — реализация БПХШ 27 с допущениями; независимой сверки с JHora/экспертом нет.'
+                : 'Shadbala and Bhavabala follow BPHS 27 with documented conventions; no independent JHora/expert cross-check.'}
+            </p>
             <div className="simple-period-row tabular">
               {strongestGraha && (
                 <button

@@ -135,6 +135,20 @@ export function useChartCalculation({
   // A failed timezone lookup must not fall through to a calculation with the
   // previous offset: without a resolved zone the chart is not ready.
   const ready = validDate && (isManualOffset || !zoneQuery || Boolean(tzResolution));
+  // A blocked calculation still has to release the fixed boot overlay: otherwise
+  // a failed timezone fetch (or invalid date) leaves the user on “92%” forever
+  // with no access to the corrective input/UTC warning. The normal pending zone
+  // lookup is excluded; only a settled failure (or invalid date) dismisses boot.
+  useEffect(() => {
+    if (bootDismissedRef.current || ready) return;
+    if (validDate && !zoneFailed) return;
+    const timer = window.setTimeout(() => {
+      if (bootDismissedRef.current) return;
+      bootDismissedRef.current = true;
+      finishBootScreen();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [ready, validDate, zoneFailed]);
   const refined = epheStatus.status === 'ready';
   const request = useMemo(
     () =>

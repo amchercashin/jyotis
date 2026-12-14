@@ -302,8 +302,8 @@ export function serializeChartForAi(
       ? '**Статус:** реализация БПХШ 27 с зафиксированными допущениями; независимая сверка с JHora/экспертом не выполнялась — это не «паритет».'
       : '**Status:** BPHS 27 implementation with documented conventions; no independent JHora/expert cross-check was performed — this is not a parity claim.',
     ru
-      ? '**Допущения:** Натонната — видимое время от местной полуночи; Дриг — четверти ± плюс полный аспект Меркурия/Юпитера (у малефичного Меркурия −0.25d + 0.75d); Аяна — приближение через sin δ.'
-      : '**Conventions:** Natonnata = apparent time since local midnight; Drig = quarter ± plus full Mercury/Jupiter aspect (malefic Mercury −0.25d + 0.75d); Ayana approximated via sin δ.',
+      ? '**Допущения:** Натонната — видимое время от местной полуночи; Дриг и Бхава-дришти — единое правило: четверти ± плюс полный аспект Меркурия/Юпитера (у малефичного Меркурия −0.25d + 0.75d); Аяна — приближение через sin δ.'
+      : '**Conventions:** Natonnata = apparent time since local midnight; Drig & Bhava-drishti use one rule: quarter ± plus full Mercury/Jupiter aspect (malefic Mercury −0.25d + 0.75d); Ayana approximated via sin δ.',
     '',
     ru
       ? '### Шадбала (ранг · рупы / вирупы · норма БПХШ · % от нормы)'

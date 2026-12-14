@@ -21,8 +21,11 @@ export interface ChartDraft {
 }
 
 const DRAFT_KEY_PREFIX = channelKey('jyotish_chart_draft_v1');
+const DRAFT_RECOVERY_KEY = channelKey('jyotish_chart_draft_recovery_v1');
 const TAB_ID_SESSION_KEY = channelKey('jyotish_draft_tab_id');
 const DRAFT_VERSION = 1;
+/** Recovery copies older than this are discarded instead of lingering with PII. */
+const DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 function newTabId(): string {
   try {
@@ -64,6 +67,8 @@ interface DraftStorage {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
   removeItem(key: string): void;
+  key?(index: number): string | null;
+  readonly length?: number;
 }
 
 function getStorage(kind: 'localStorage' | 'sessionStorage'): DraftStorage | null {
@@ -89,8 +94,9 @@ function getStorage(kind: 'localStorage' | 'sessionStorage'): DraftStorage | nul
 /**
  * localStorage is the primary store (survives tab closing). sessionStorage is
  * a bounded fallback for contexts where permanent storage is unavailable: the
- * draft still survives reloads, just not closing the tab. If both fail, the app
- * continues normally without persistence instead of crashing.
+ * draft still survives reloads, just not closing the tab. On tab hide/close the
+ * editor also writes a small recovery copy so a freshly opened tab can continue
+ * the last unsaved work; the per-tab key remains the live draft.
  */
 function getStorages(): DraftStorage[] {
   const storages: DraftStorage[] = [];
@@ -99,6 +105,28 @@ function getStorages(): DraftStorage[] {
     if (storage) storages.push(storage);
   }
   return storages;
+}
+
+function pruneExpiredDrafts(storage: DraftStorage): void {
+  try {
+    if (typeof storage.key !== 'function' || typeof storage.length !== 'number') return;
+    for (let i = 0; i < storage.length; i += 1) {
+      const key = storage.key(i);
+      if (!key) continue;
+      const isDraftKey =
+        key === DRAFT_KEY_PREFIX ||
+        key === DRAFT_RECOVERY_KEY ||
+        key.startsWith(`${DRAFT_KEY_PREFIX}:`);
+      if (!isDraftKey) continue;
+      const draft = parseChartDraft(storage.getItem(key));
+      if (!draft) continue;
+      if (Date.now() - Date.parse(draft.savedAt) > DRAFT_TTL_MS) {
+        storage.removeItem(key);
+      }
+    }
+  } catch {
+    // Expired-draft cleanup is best-effort; never block boot on storage errors.
+  }
 }
 
 export function parseChartDraft(raw: string | null | undefined): ChartDraft | null {
@@ -139,6 +167,7 @@ export function parseChartDraft(raw: string | null | undefined): ChartDraft | nu
 export function readChartDraft(): ChartDraft | null {
   const key = getChartDraftKey();
   for (const storage of getStorages()) {
+    pruneExpiredDrafts(storage);
     try {
       const raw = storage.getItem(key);
       if (!raw) continue;
@@ -152,6 +181,25 @@ export function readChartDraft(): ChartDraft | null {
       }
     } catch {
       // ignore unavailable/broken storage and try the next one
+    }
+  }
+  // A tab closed/PWA-killed after its last autosave left the per-tab key behind
+  // under a tab id this new tab does not know. The pagehide flush also wrote a
+  // recovery copy; claim it once, move it into this tab's key and drop it so a
+  // second new tab does not resurrect stale work.
+  for (const storage of getStorages()) {
+    try {
+      const raw = storage.getItem(DRAFT_RECOVERY_KEY);
+      if (!raw) continue;
+      const draft = parseChartDraft(raw);
+      if (draft && Date.now() - Date.parse(draft.savedAt) <= DRAFT_TTL_MS) {
+        const persisted = writeChartDraft(draft);
+        if (persisted) storage.removeItem(DRAFT_RECOVERY_KEY);
+        return draft;
+      }
+      storage.removeItem(DRAFT_RECOVERY_KEY);
+    } catch {
+      // ignore storage failures; a missing draft must not block boot
     }
   }
   return null;
@@ -176,6 +224,25 @@ export function writeChartDraft(draft: Omit<ChartDraft, 'v'>): boolean {
   return false;
 }
 
+/** Persist the short-lived "last unsaved work" copy used when the tab closes. */
+export function writeChartRecoveryDraft(draft: Omit<ChartDraft, 'v'>): boolean {
+  let raw: string;
+  try {
+    raw = JSON.stringify({ ...draft, v: DRAFT_VERSION });
+  } catch {
+    return false;
+  }
+  for (const storage of getStorages()) {
+    try {
+      storage.setItem(DRAFT_RECOVERY_KEY, raw);
+      return true;
+    } catch {
+      // quota exceeded / private mode: try the next storage
+    }
+  }
+  return false;
+}
+
 export function clearChartDraft(): void {
   const key = getChartDraftKey();
   for (const storage of getStorages()) {
@@ -189,6 +256,7 @@ export function clearChartDraft(): void {
   for (const storage of getStorages()) {
     try {
       storage.removeItem(DRAFT_KEY_PREFIX);
+      storage.removeItem(DRAFT_RECOVERY_KEY);
     } catch {
       // ignore
     }

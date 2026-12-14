@@ -513,6 +513,15 @@
             dismissNow();
           },
         };
+        // Last-resort failsafe: never keep the fixed overlay above the app forever
+        // if boot cannot reach the calculation effect (offline asset failure,
+        // unexpected exception, etc.). The normal path dismisses much earlier.
+        window.setTimeout(function () {
+          if (!realDone && !previewLoop) {
+            realDone = true;
+            dismissNow();
+          }
+        }, 15000);
       })();
     </script>
 

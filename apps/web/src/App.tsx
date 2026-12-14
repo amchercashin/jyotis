@@ -1966,6 +1966,7 @@ export function App() {
                 onCycleEnDateFormat={prefs.handleCycleEnDateFormat}
                 onToggleClockFormat={prefs.handleToggleClockFormat}
                 locationName={editor.locationName}
+                locationCarriedOver={editor.locationCarriedOver}
                 regionCode={editor.regionCode}
                 latitude={editor.latitude}
                 longitude={editor.longitude}

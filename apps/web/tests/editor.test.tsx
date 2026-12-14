@@ -65,7 +65,9 @@ describe('Chart editor', () => {
     expect(restored.tags).toEqual([]);
     expect(restored.notes).toBe('');
     expect(restored.id).not.toBe(demo.id);
-    expect(result.current.hasUnsavedEdits).toBe(false);
+    // A shared-link snapshot has no saved record yet; it stays dirty so the
+    // autosaved draft and beforeunload guard protect a reload before Save.
+    expect(result.current.hasUnsavedEdits).toBe(true);
   });
 
   it('keeps user notes when changing language after saving a library chart', () => {

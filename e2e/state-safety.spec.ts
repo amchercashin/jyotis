@@ -264,6 +264,100 @@ test('S5: a preview time shift blocks Save, Share, Print and AI', async ({ page 
   await expect(page.getByRole('button', { name: 'Подготовить вопрос для ИИ' })).toBeEnabled();
 });
 
+test('S3c: an unsaved shared-link snapshot survives a reload without Save', async ({
+  page,
+  browser,
+}) => {
+  await waitForApp(page);
+  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await page.getByLabel('Имя / название').fill('E2E Shared Reload');
+  await page.getByRole('button', { name: 'Сохранить карту' }).first().click();
+  await expect(page.locator('.toast')).toContainText('сохранена локально');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Ссылка' }).click();
+  await expect(page.locator('.toast')).toContainText('скопирована');
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toContain('#chart=');
+
+  const recipient = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page2 = await recipient.newPage();
+  try {
+    await page2.goto(link, { waitUntil: 'domcontentloaded' });
+    await expect(page2.locator('.right-meta-who strong')).toContainText('E2E Shared Reload');
+    // The consumed hash snapshot is an unsaved draft until the user presses Save.
+    await expect(page2.locator('.right-meta-dirty')).toBeVisible();
+    await expect.poll(() => draftKeys(page2)).toHaveLength(1);
+    expect(await page2.evaluate(() => location.hash)).toBe('');
+
+    page2.once('dialog', (dialog) => dialog.accept());
+    await page2.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page2.locator('.right-meta-who strong')).toContainText('E2E Shared Reload');
+    await expect(page2.locator('.toast')).toContainText('Восстановлен несохранённый черновик');
+    expect(await page2.evaluate(() => location.hash)).toBe('');
+    expect((await savedCharts(page2)).filter((c) => c.name === 'E2E Shared Reload')).toHaveLength(
+      0,
+    );
+  } finally {
+    await recipient.close();
+  }
+});
+
+test('S1b: holding a city option for 500 ms still selects it', async ({ page }) => {
+  await waitForApp(page);
+  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await expect(page.locator('.toast')).toContainText('Локация «');
+  await expect(page.getByText(/Локация перенесена из предыдущей карты/)).toBeVisible();
+  const cityInput = page.getByRole('textbox', { name: 'Город рождения (офлайн 42k)' });
+  await cityInput.fill('Москва');
+  const option = page.getByRole('button', { name: /Москва \(Moscow\) RU-MOW/ });
+  await expect(option).toBeVisible();
+  const box = await option.boundingBox();
+  if (!box) throw new Error('City option has no bounding box');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(500);
+  await page.mouse.up();
+  await expect(cityInput).toHaveValue(/Москва/);
+  await expect(cityInput).not.toHaveValue(/Ленинград/);
+  await expect(page.getByText(/Локация перенесена из предыдущей карты/)).toHaveCount(0);
+});
+
+test('boot: missing timezone data dismisses the splash and exposes recovery', async ({
+  page,
+  context,
+}) => {
+  await context.route('**/geo/tz-transitions.json.gz*', (route) => route.abort());
+  await page.goto(APP, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#jyotish-boot')).toHaveCount(0, { timeout: 25_000 });
+  await expect(page.getByRole('button', { name: 'Проверить UTC' })).toBeVisible({
+    timeout: 20_000,
+  });
+});
+
+test('S2c: closing a tab leaves a recoverable draft for the next tab', async ({
+  page,
+  context,
+}) => {
+  await waitForApp(page);
+  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await page.getByLabel('Имя / название').fill('E2E Closed Tab Draft');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /^Заметки/ }).click();
+  await page.locator('textarea[aria-label="Заметки"]').fill('Черновик из закрытой вкладки');
+  await page.waitForTimeout(700);
+
+  await page.close();
+  const nextTab = await context.newPage();
+  await nextTab.goto(APP, { waitUntil: 'domcontentloaded' });
+  await expect(nextTab.locator('.toast')).toContainText('Восстановлен несохранённый черновик');
+  await expect(nextTab.locator('.right-meta-who strong')).toContainText('E2E Closed Tab Draft');
+  await nextTab.getByRole('button', { name: /^Заметки/ }).click();
+  await expect(nextTab.locator('textarea[aria-label="Заметки"]')).toHaveValue(
+    'Черновик из закрытой вкладки',
+  );
+  await nextTab.close();
+});
+
 test.describe('mobile dirty badge', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
   test('appears after an edit and opens the data section', async ({ page }) => {

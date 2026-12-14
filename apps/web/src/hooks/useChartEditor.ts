@@ -13,7 +13,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type FamousChartEntry, famousChartToSavedRecord } from '../data/roddenMeta.ts';
 import { type Locale, UI_TEXT } from '../i18n/terms.ts';
 import { createChartId, DEMO_CHARTS } from '../services/chartDb.ts';
-import { type ChartDraft, clearChartDraft, writeChartDraft } from '../services/chartDraft.ts';
+import {
+  type ChartDraft,
+  clearChartDraft,
+  writeChartDraft,
+  writeChartRecoveryDraft,
+} from '../services/chartDraft.ts';
 import {
   lookupTimezoneByCoords,
   searchOfflineCities,
@@ -71,7 +76,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
   /** `updatedAt` of the saved record this editor is based on; null for new/shared charts. */
   const [savedUpdatedAt, setSavedUpdatedAt] = useState<string | null>(INITIAL_DEMO.updatedAt);
   const [draftHydrated, setDraftHydrated] = useState(false);
-  const writeDraftRef = useRef<() => boolean>(() => false);
+  const writeDraftRef = useRef<(opts?: { recovery?: boolean }) => boolean>(() => false);
   /** A new chart explicitly carries the previous location until the user changes it. */
   const [locationCarriedOver, setLocationCarriedOver] = useState(false);
 
@@ -239,7 +244,12 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
       setFolder(rec.folder ?? '');
       setTagsInput(rec.tags.join(', '));
       setNotes(rec.notes);
-      setSavedDraftSignature(makeRecordDraftSignature({ ...rec, presetId: nextCfg.presetId }));
+      // A shared-link snapshot / restored draft is not a saved record: keep it
+      // dirty so autosave arms the draft and beforeunload protects a reload
+      // even before the user explicitly presses Save.
+      setSavedDraftSignature(
+        opts?.unsaved ? '' : makeRecordDraftSignature({ ...rec, presetId: nextCfg.presetId }),
+      );
       setSavedUpdatedAt(opts?.unsaved ? null : rec.updatedAt);
       setLocationCarriedOver(false);
       onChartSwitchedRef.current();
@@ -543,14 +553,17 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     [hasUnsavedEdits, currentDraftSignature],
   );
 
-  writeDraftRef.current = () => {
+  writeDraftRef.current = (opts) => {
     if (!draftHydrated || !hasUnsavedEdits) return false;
-    return writeChartDraft({
+    const draft = {
       savedAt: new Date().toISOString(),
       record: buildCurrentRecord(null),
       baseSignature: savedDraftSignature,
       baseUpdatedAt: savedUpdatedAt,
-    });
+    };
+    const written = writeChartDraft(draft);
+    if (written && opts?.recovery) writeChartRecoveryDraft(draft);
+    return written;
   };
 
   // Debounced autosave of the active draft. Saving / discarding / switching a
@@ -572,7 +585,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
   // guarded in App, so the browser shows its unsaved-changes prompt.
   useEffect(() => {
     const flush = () => {
-      writeDraftRef.current();
+      writeDraftRef.current({ recovery: true });
     };
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') flush();

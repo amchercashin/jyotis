@@ -7,6 +7,7 @@ import {
   parseChartDraft,
   readChartDraft,
   writeChartDraft,
+  writeChartRecoveryDraft,
 } from '../src/services/chartDraft.ts';
 
 function memoryStorage(): Storage {
@@ -169,5 +170,48 @@ describe('chart draft store', () => {
     expect(local.getItem(secondKey)).not.toBeNull();
     window.sessionStorage.setItem('jyotish_draft_tab_id', 'another-tab-id');
     clearChartDraft();
+  });
+
+  it('recovers the last draft in a new tab after its tab closed, once, within the TTL', () => {
+    const local = memoryStorage();
+    vi.stubGlobal('localStorage', local);
+    getChartDraftKey();
+    const firstTabId = window.sessionStorage.getItem('jyotish_draft_tab_id');
+    expect(firstTabId).toBeTruthy();
+    const draft = {
+      savedAt: new Date().toISOString(),
+      record: makeDraftRecord(),
+      baseSignature: null,
+      baseUpdatedAt: null,
+    };
+    expect(writeChartDraft(draft)).toBe(true);
+    // pagehide/beforeunload in the closing tab also leaves a recovery copy.
+    expect(writeChartRecoveryDraft(draft)).toBe(true);
+
+    window.sessionStorage.setItem('jyotish_draft_tab_id', 'fresh-tab-after-close');
+    const recovered = readChartDraft();
+    expect(recovered?.record.id).toBe(draft.record.id);
+    expect(recovered?.record.notes).toBe('Заметка из черновика');
+    // The recovery copy was claimed into the new tab's own key and removed.
+    const keys = Array.from({ length: local.length ?? 0 }, (_, i) => local.key?.(i));
+    expect(keys.some((k) => k?.includes('recovery'))).toBe(false);
+    expect(local.getItem(getChartDraftKey())).not.toBeNull();
+    expect(readChartDraft()?.record.notes).toBe('Заметка из черновика');
+  });
+
+  it('ignores and removes an expired recovery copy instead of resurrecting old PII', () => {
+    const local = memoryStorage();
+    vi.stubGlobal('localStorage', local);
+    const old = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString();
+    writeChartRecoveryDraft({
+      savedAt: old,
+      record: makeDraftRecord(),
+      baseSignature: null,
+      baseUpdatedAt: null,
+    });
+    window.sessionStorage.setItem('jyotish_draft_tab_id', 'fresh-tab-after-expiry');
+    expect(readChartDraft()).toBeNull();
+    const keys = Array.from({ length: local.length ?? 0 }, (_, i) => local.key?.(i));
+    expect(keys.some((k) => k?.includes('recovery'))).toBe(false);
   });
 });

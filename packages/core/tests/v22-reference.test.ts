@@ -489,17 +489,18 @@ describe('configuration plumbing: arudhaException and exact solar_360_deg active
       expect(withContext[i]!.startJd).toBeCloseTo(fromSummary[i]!.startJd, 8);
       expect(withContext[i]!.endJd).toBeCloseTo(fromSummary[i]!.endJd, 8);
     }
-    // Without the context the helper still uses a constant 365.25636-day year and
-    // drifts from the chart's exact solar return (≈1 day at 40 years). Kept only
-    // for callers that computed the chart the same constant-year way.
-    const legacy = findActiveVimshottariChain(
-      chart.jdUt,
-      chart.grahas.Moon.longitude,
-      target,
-      'solar_360_deg',
-      3,
-      240,
-    );
-    expect(Math.abs(legacy[0]!.startJd - fromSummary[0]!.startJd)).toBeGreaterThan(0.1);
+    // Without the context the public helper must not silently fall back to a
+    // constant 365.25636-day year (which drifted ≈1 day at 40 years from the
+    // exact solar return). It fails loudly instead.
+    expect(() =>
+      findActiveVimshottariChain(
+        chart.jdUt,
+        chart.grahas.Moon.longitude,
+        target,
+        'solar_360_deg',
+        3,
+        240,
+      ),
+    ).toThrow(/solarContext/);
   });
 });
