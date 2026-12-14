@@ -1,5 +1,5 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { RefreshCw } from 'lucide-react';
+import { Component, type ErrorInfo, type ReactNode } from 'react';
 import type { Locale } from '../i18n/terms.ts';
 
 interface ChunkErrorBoundaryProps {
@@ -69,11 +69,11 @@ export class ChunkErrorBoundary extends Component<
           <span>
             {isChunk
               ? ru
-                ? 'Обновите приложение, чтобы подгрузить актуальную версию. Ваши сохранённые карты не пострадают.'
-                : 'Refresh the app to load the latest version. Your saved charts are safe.'
+                ? 'Обновите приложение, чтобы подгрузить актуальную версию. Сохранённые карты не пострадают; несохранённые правки будут потеряны.'
+                : 'Refresh the app to load the latest version. Saved charts are safe; unsaved edits will be lost.'
               : ru
-                ? 'Закройте окно или обновите страницу — ваши сохранённые карты в безопасности.'
-                : 'Close this dialog or refresh the page — your saved charts are safe.'}
+                ? 'Закройте окно или обновите страницу — сохранённые карты в безопасности, несохранённые правки будут потеряны.'
+                : 'Close this dialog or refresh the page — saved charts are safe; unsaved edits will be lost.'}
           </span>
         </div>
         <div className="chunk-error-actions">

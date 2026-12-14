@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, renderHook } from '@testing-library/react';
-import { PRESET_CLASSIC_RU, type FullChartResult } from '@jyotish/core';
+
+import { type FullChartResult, PRESET_CLASSIC_RU } from '@jyotish/core';
 import type { TimezoneResolution } from '@jyotish/geo';
+import { act, cleanup, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useChartCalculation } from '../src/hooks/useChartCalculation.ts';
-import { sharedComputeService, type ComputeResponse } from '../src/services/computeService.ts';
+import { type ComputeResponse, sharedComputeService } from '../src/services/computeService.ts';
 import * as geo from '../src/services/geoService.ts';
 
 vi.mock('../src/services/bootProgress.ts', () => ({
@@ -122,10 +123,14 @@ describe('Birth chart request identity', () => {
         }),
       )
       .mockRejectedValueOnce(new Error('offline'));
-    vi.spyOn(sharedComputeService, 'calcFullChart').mockResolvedValue(computed(4));
+    const calculate = vi
+      .spyOn(sharedComputeService, 'calcFullChart')
+      .mockResolvedValue(computed(4));
     const { result, rerender } = renderHook(useChartCalculation, { initialProps: params });
     await advance();
+    await advance();
     expect(result.current.tzResolution?.utcOffsetMinutes).toBe(180);
+    expect(calculate).toHaveBeenCalledTimes(1);
     rerender({ ...params, ianaTimezone: 'Europe/Paris' });
     expect(result.current.tzResolution).toBeNull();
     expect(result.current.calcState.loading).toBe(true);
@@ -137,5 +142,11 @@ describe('Birth chart request identity', () => {
     expect(params.onSyncUtcOffset).not.toHaveBeenCalled();
     expect(result.current.tzResolution).toBeNull();
     expect(result.current.zoneFailed).toBe(true);
+    // A failed lookup must leave the chart not-ready: no request with the old
+    // UTC+3 offset, and the previously computed result must not be shown.
+    await advance();
+    expect(calculate).toHaveBeenCalledTimes(1);
+    expect(result.current.calcState.loading).toBe(true);
+    expect(result.current.calcState.result).toBeUndefined();
   });
 });

@@ -8,3 +8,5 @@ coverage/
 .env
 .env.local
 tools/verify/swe_ref
+test-results/
+playwright-report/

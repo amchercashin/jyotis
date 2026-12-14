@@ -1,16 +1,6 @@
 import {
-  Suspense,
-  lazy,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-} from 'react';
-import {
-  decodeChartFromHash,
   type CelestialBody,
+  decodeChartFromHash,
   type RashiIndex,
   type SavedChartRecord,
   type TransitResult,
@@ -26,6 +16,16 @@ import {
 } from '@jyotish/knowledge/routing';
 import type { DetectedYoga, YogaLens } from '@jyotish/rules';
 import { Database, Layers, Plus, Table2, Timer, X } from 'lucide-react';
+import {
+  type CSSProperties,
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { ActivityRail } from './components/ActivityRail.tsx';
 import { AnalyticsWorkspace } from './components/AnalyticsWorkspace.tsx';
 import { AppVersionCard } from './components/AppVersionCard.tsx';
@@ -42,51 +42,52 @@ import { StorageStatusCard } from './components/StorageStatusCard.tsx';
 import { TermContextProvider } from './components/TermContext.tsx';
 import {
   FAMOUS_CHARTS_COUNT,
-  matchesFamousQuery,
   type FamousChartCategory,
   type FamousChartEntry,
+  matchesFamousQuery,
 } from './data/roddenMeta.ts';
 import { STARTER_CHARTS_BY_ID } from './data/starterCharts.ts';
 import { useChartCalculation } from './hooks/useChartCalculation.ts';
-import { useChartPersistence } from './hooks/useChartPersistence.ts';
-import { useEventTime, NOW_AT_BIRTHPLACE } from './hooks/useEventTime.ts';
-import { periodDisplay, shiftEventTime } from './utils/periodDates.ts';
 import { useChartEditor } from './hooks/useChartEditor.ts';
+import { useChartPersistence } from './hooks/useChartPersistence.ts';
+import { NOW_AT_BIRTHPLACE, useEventTime } from './hooks/useEventTime.ts';
 import { useFocusTrap } from './hooks/useFocusTrap.ts';
 import { usePwaInstall } from './hooks/usePwaInstall.ts';
 import { useStorageHealth } from './hooks/useStorageHealth.ts';
+import { useUiPreferences } from './hooks/useUiPreferences.ts';
+import { UI_TEXT } from './i18n/terms.ts';
+import { type AppUpdateSnapshot, sharedAppUpdater } from './services/appUpdater.ts';
+import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
+import { channelTitle } from './services/channel.ts';
+import { chartRepository, DEMO_CHARTS, subscribeChartChanges } from './services/chartDb.ts';
+import { clearChartDraft, readChartDraft } from './services/chartDraft.ts';
+import { safeCopyText } from './services/clipboard.ts';
+import { sharedComputeService } from './services/computeService.ts';
+import { ensureOfflineCitiesIndexed } from './services/geoService.ts';
+import type {
+  DashaSystemId,
+  WorkflowPreset,
+  WorkflowPresetId,
+} from './services/workflowPresets.ts';
+import {
+  buildPrintDocumentTitle,
+  type CenterTab,
+  type DbPanelTab,
+  type DrawerTab,
+  formatOffsetStr,
+  jdToLocalTimeStr,
+  type MobileSection,
+  nowAsJdUt,
+  shiftIsoLocalDateTimeSeconds,
+  splitIsoLocal,
+  type ToastState,
+} from './utils/chartHelpers.ts';
 import {
   formatIsoDateForDisplay,
   formatIsoTimeForDisplay,
   getDateFormatSpec,
 } from './utils/dateTimeInput.ts';
-import { useUiPreferences } from './hooks/useUiPreferences.ts';
-import { UI_TEXT } from './i18n/terms.ts';
-import { channelTitle } from './services/channel.ts';
-import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.ts';
-import {
-  type DashaSystemId,
-  type WorkflowPreset,
-  type WorkflowPresetId,
-} from './services/workflowPresets.ts';
-import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
-import { DEMO_CHARTS, chartRepository } from './services/chartDb.ts';
-import { safeCopyText } from './services/clipboard.ts';
-import { sharedComputeService } from './services/computeService.ts';
-import { ensureOfflineCitiesIndexed } from './services/geoService.ts';
-import {
-  buildPrintDocumentTitle,
-  formatOffsetStr,
-  jdToLocalTimeStr,
-  nowAsJdUt,
-  shiftIsoLocalDateTimeSeconds,
-  splitIsoLocal,
-  type CenterTab,
-  type DbPanelTab,
-  type DrawerTab,
-  type MobileSection,
-  type ToastState,
-} from './utils/chartHelpers.ts';
+import { periodDisplay, shiftEventTime } from './utils/periodDates.ts';
 
 const loadAskAiModal = () =>
   import('./components/AskAiModal.tsx').then((m) => ({ default: m.AskAiModal }));
@@ -142,6 +143,12 @@ export function App() {
   const [installModalOpen, setInstallModalOpen] = useState(false);
   const [initialHashPedia] = useState<PediaRoute | null>(() =>
     typeof window !== 'undefined' ? decodePediaHash(window.location.hash) : null,
+  );
+  // Capture the one-shot chart hash during the first render. StrictMode runs
+  // mount effects twice; the first run consumes the hash via replaceState, so
+  // re-decoding window.location.hash in the second run would lose the chart.
+  const [initialSharedChart] = useState(() =>
+    typeof window !== 'undefined' ? decodeChartFromHash(window.location.hash) : null,
   );
   const [pediaOpen, setPediaOpen] = useState(() => Boolean(initialHashPedia));
   const [pediaRoute, setPediaRoute] = useState<PediaRoute>(
@@ -262,6 +269,18 @@ export function App() {
     }
   };
 
+  const openAiModal = useCallback(() => {
+    if (birthTimeShiftSec !== 0) {
+      showToast(
+        locale === 'ru'
+          ? 'Пробный сдвиг времени не применён. Нажмите «Применить к карте» или «Сбросить».'
+          : 'The time-shift preview is not applied. Click “Apply to chart” or “Reset”.',
+      );
+      return;
+    }
+    setAiModalOpen(true);
+  }, [birthTimeShiftSec, locale, showToast]);
+
   // WASM Swiss Ephemeris calculation + historical TZ + lazy yogas
   const { calcState, tzResolution, zoneFailed, validDate, epheStatus, epheSyncBanner, yogaReport } =
     useChartCalculation({
@@ -282,6 +301,7 @@ export function App() {
   const res = calcState.result;
   const incomplete = !dateValid || !timeValid || !validDate;
   const dirty = editor.hasUnsavedEdits || incomplete;
+  const timeShiftActive = birthTimeShiftSec !== 0;
   const zoneProblem = editor.isManualOffset
     ? null
     : zoneFailed
@@ -294,13 +314,20 @@ export function App() {
           : 'This time was skipped when clocks moved forward. Check the time or set a fixed UTC offset.'
         : null;
   const saveBlocked = Boolean(
-    incomplete || zoneProblem || calcState.loading || editor.lookingUpZone || editor.osmSearching,
+    incomplete ||
+      zoneProblem ||
+      timeShiftActive ||
+      calcState.loading ||
+      editor.lookingUpZone ||
+      editor.osmSearching,
   );
   const canExport = Boolean(res && !saveBlocked);
   const draftRef = useRef(editor.currentDraftSignature);
   draftRef.current = editor.currentDraftSignature;
   const dirtyRef = useRef(dirty);
   dirtyRef.current = dirty;
+  const savedUpdatedAtRef = useRef<string | null>(editor.savedUpdatedAt);
+  savedUpdatedAtRef.current = editor.savedUpdatedAt;
 
   // PWA install & storage protection
   const onPwaInstalledRef = useRef<() => void>(() => {});
@@ -401,11 +428,25 @@ export function App() {
   newChartRef.current = editor.handleNewChart;
   const loadSharedRef = useRef(editor.loadSharedChart);
   loadSharedRef.current = editor.loadSharedChart;
+  const loadDraftRef = useRef(editor.loadDraftIntoEditor);
+  loadDraftRef.current = editor.loadDraftIntoEditor;
+  const markDraftHydratedRef = useRef(editor.markDraftHydrated);
+  markDraftHydratedRef.current = editor.markDraftHydrated;
 
   useEffect(() => {
     let cancelled = false;
-    const shared = decodeChartFromHash(window.location.hash);
-    if (shared) loadSharedRef.current(shared);
+    const shared = initialSharedChart;
+    const draft = shared ? null : readChartDraft();
+    if (shared) {
+      // Consume the one-shot link hash before loading, otherwise the stale
+      // snapshot would win over IndexedDB on every subsequent reload.
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      clearChartDraft();
+      loadSharedRef.current(shared);
+    } else if (draft) {
+      loadDraftRef.current(draft);
+    }
+    markDraftHydratedRef.current();
     const initialId = activeIdRef.current;
     chartRepository
       .list()
@@ -413,17 +454,63 @@ export function App() {
         if (cancelled) return;
         setStorageError(null);
         setSavedCharts(list);
-        if (!shared && !dirtyRef.current && activeIdRef.current === initialId) {
+        if (shared) return;
+        if (draft) {
+          const undoLabel = locale === 'ru' ? 'Сбросить черновик' : 'Discard draft';
+          showToast(
+            locale === 'ru' ? 'Восстановлен несохранённый черновик' : 'Restored an unsaved draft',
+            {
+              undoLabel,
+              ms: 12000,
+              onUndo: () => {
+                clearChartDraft();
+                const saved = list.find((c) => c.id === draft.record.id) ?? list[0];
+                if (saved) loadChartRef.current(saved);
+                else newChartRef.current();
+              },
+            },
+          );
+          return;
+        }
+        if (!dirtyRef.current && activeIdRef.current === initialId) {
           if (list[0]) loadChartRef.current(list[0]);
           else newChartRef.current();
         }
       })
       .catch((err) => {
-        if (!cancelled) setStorageError(err instanceof Error ? err.message : String(err));
+        if (cancelled) return;
+        setStorageError(err instanceof Error ? err.message : String(err));
+        if (draft) {
+          showToast(
+            locale === 'ru'
+              ? 'Восстановлен несохранённый черновик, но список карт недоступен'
+              : 'An unsaved draft was restored, but the chart list is unavailable',
+            {
+              undoLabel: locale === 'ru' ? 'Сбросить черновик' : 'Discard draft',
+              ms: 12000,
+              onUndo: () => {
+                clearChartDraft();
+                newChartRef.current();
+              },
+            },
+          );
+        }
       });
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  // Browser-level guard for unsaved edits. Draft autosave already protects the
+  // data, but the native prompt prevents an accidental silent reload/close.
+  useEffect(() => {
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (!dirtyRef.current) return;
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
   }, []);
 
   // Low-priority background tasks AFTER first chart paints & DE441 settles
@@ -674,6 +761,7 @@ export function App() {
     canExport,
     zoneProblem,
     incomplete,
+    timeShiftActive,
     savedCharts,
     setSavedCharts,
     setStorageError,
@@ -691,6 +779,105 @@ export function App() {
     loadPrintSheet,
     showToast,
   });
+
+  // Reload paths (lazy-chunk errors, DayPanel fallback) must never discard an
+  // unsaved draft silently: ask the same canLeaveChart confirmation first.
+  const handleSafeReloadApp = () => {
+    if (!canLeaveChart()) return;
+    void sharedAppUpdater.applyUpdate();
+  };
+
+  // Support pasting/opening a new #chart=... link in an already open tab.
+  // The hash is consumed immediately so reload no longer reopens the snapshot.
+  useEffect(() => {
+    const onHashChange = () => {
+      const shared = decodeChartFromHash(window.location.hash);
+      if (!shared) return;
+      const consume = () =>
+        window.history.replaceState(
+          null,
+          '',
+          `${window.location.pathname}${window.location.search}`,
+        );
+      if (!canLeaveChart()) {
+        consume();
+        return;
+      }
+      consume();
+      clearChartDraft();
+      setDayOpen(false);
+      setPediaOpen(false);
+      loadSharedRef.current(shared);
+      switchMobileSection('charts');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [canLeaveChart, switchMobileSection]);
+
+  // Cross-tab synchronization: refresh the saved list when another tab writes.
+  // If the active chart changed/deleted elsewhere, converge when clean or keep
+  // the draft and warn when dirty (Save will then offer a separate copy).
+  useEffect(() => {
+    let disposed = false;
+    let timer: number | null = null;
+    const refresh = async () => {
+      let list: SavedChartRecord[];
+      try {
+        list = await chartRepository.list();
+      } catch (err) {
+        if (!disposed) setStorageError(err instanceof Error ? err.message : String(err));
+        return;
+      }
+      if (disposed) return;
+      setStorageError(null);
+      setSavedCharts(list);
+      const activeId = activeIdRef.current;
+      const previousUpdatedAt = savedUpdatedAtRef.current;
+      const rec = list.find((c) => c.id === activeId);
+      const ru = locale === 'ru';
+      if (rec) {
+        if (previousUpdatedAt !== null && rec.updatedAt !== previousUpdatedAt) {
+          if (!dirtyRef.current) {
+            loadChartRef.current(rec);
+            showToast(ru ? 'Карта обновлена в другой вкладке' : 'Chart updated in another tab');
+          } else {
+            showToast(
+              ru
+                ? 'Карта изменена в другой вкладке. Правки не потеряны — при сохранении будет предложена отдельная копия.'
+                : 'This chart changed in another tab. Your edits are safe — Save will offer a separate copy.',
+              { ms: 7000 },
+            );
+          }
+        }
+      } else if (previousUpdatedAt !== null) {
+        if (!dirtyRef.current) {
+          if (list[0]) loadChartRef.current(list[0]);
+          else newChartRef.current();
+          showToast(ru ? 'Карта удалена в другой вкладке' : 'Chart deleted in another tab');
+        } else {
+          showToast(
+            ru
+              ? 'Карта удалена в другой вкладке. Правки не потеряны — при сохранении будет предложена отдельная копия.'
+              : 'This chart was deleted in another tab. Your edits are safe — Save will offer a separate copy.',
+            { ms: 7000 },
+          );
+        }
+      }
+    };
+    const schedule = () => {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        timer = null;
+        void refresh();
+      }, 80);
+    };
+    const unsubscribe = subscribeChartChanges(schedule);
+    return () => {
+      disposed = true;
+      unsubscribe();
+      if (timer !== null) window.clearTimeout(timer);
+    };
+  }, [locale, setSavedCharts, setStorageError, showToast]);
 
   // Derived values for charts, yogas, TZ summary, and DB filters
   const activeYoga = hoveredYoga ?? pinnedYoga;
@@ -1112,7 +1299,7 @@ export function App() {
     <ChunkErrorBoundary
       modal={presentation === 'mobile-screen'}
       locale={locale}
-      onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+      onReloadApp={handleSafeReloadApp}
       onDismiss={closePedia}
     >
       <Suspense
@@ -1308,7 +1495,7 @@ export function App() {
             modal
             locale={locale}
             onDismiss={() => setDayOpen(false)}
-            onReloadApp={() => window.location.reload()}
+            onReloadApp={handleSafeReloadApp}
           >
             <Suspense fallback={null}>
               <DayPanel
@@ -1357,6 +1544,7 @@ export function App() {
           displayPlace={displayPlace}
           landscapeBadge={layout.isMobileLandscape ? sensitivityBadge : null}
           hasChart={canExport}
+          dirty={dirty}
           mobileMenuOpen={mobileMenuOpen}
           onToggleMobileMenu={() => setMobileMenuOpen((o) => !o)}
           onCloseMobileMenu={() => setMobileMenuOpen(false)}
@@ -1373,7 +1561,7 @@ export function App() {
           updateSnapshot={updateSnapshot}
           canShowInstallGuide={pwaInstall.canShowInstallGuide}
           platform={pwaInstall.platform}
-          onOpenAi={() => setAiModalOpen(true)}
+          onOpenAi={openAiModal}
           onOpenPedia={() => openPedia()}
           onOpenSettings={() => setSettingsModalOpen(true)}
           onShareLink={() => void handleShareLink()}
@@ -1383,10 +1571,7 @@ export function App() {
 
         {/* DEDICATED PRINT-ONLY A4 SUMMARY */}
         {res && canExport && printReady && (
-          <ChunkErrorBoundary
-            locale={locale}
-            onReloadApp={() => void sharedAppUpdater.applyUpdate()}
-          >
+          <ChunkErrorBoundary locale={locale} onReloadApp={handleSafeReloadApp}>
             <Suspense fallback={null}>
               <PrintSheet
                 chart={res}
@@ -1454,7 +1639,7 @@ export function App() {
               setActiveDrawer('input');
             }}
             hasChart={canExport}
-            onOpenAi={() => setAiModalOpen(true)}
+            onOpenAi={openAiModal}
             anonymize={anonymize}
             onToggleAnonymize={toggleIdentity}
             onShareLink={() => void handleShareLink()}
@@ -1633,10 +1818,7 @@ export function App() {
             {prefs.experienceMode === 'simple' &&
             res &&
             (!isMobileViewport || mobileSection !== 'db') ? (
-              <ChunkErrorBoundary
-                locale={locale}
-                onReloadApp={() => void sharedAppUpdater.applyUpdate()}
-              >
+              <ChunkErrorBoundary locale={locale} onReloadApp={handleSafeReloadApp}>
                 <Suspense
                   fallback={
                     <div className="panel" style={{ margin: 16, padding: 16 }} role="status">
@@ -1670,7 +1852,7 @@ export function App() {
                       if (isMobileViewport) switchMobileSection('db');
                       else setActiveDrawer('db');
                     }}
-                    onOpenAi={() => setAiModalOpen(true)}
+                    onOpenAi={openAiModal}
                     onSwitchToAstrologer={(opts) => {
                       prefs.setExperienceMode('astrologer');
                       setActivePresetId((prev) => (prev === 'simple' ? 'reading' : prev));
@@ -1875,7 +2057,7 @@ export function App() {
                   notes={editor.notes}
                   onChangeNotes={editor.setNotes}
                   onSaveChart={() => void handleSaveChart()}
-                  onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+                  onReloadApp={handleSafeReloadApp}
                 />
               </>
             )}
@@ -1921,7 +2103,7 @@ export function App() {
           <ChunkErrorBoundary
             modal
             locale={locale}
-            onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+            onReloadApp={handleSafeReloadApp}
             onDismiss={() => setAiModalOpen(false)}
           >
             <Suspense fallback={null}>
@@ -1956,7 +2138,7 @@ export function App() {
           <ChunkErrorBoundary
             modal
             locale={locale}
-            onReloadApp={() => void sharedAppUpdater.applyUpdate()}
+            onReloadApp={handleSafeReloadApp}
             onDismiss={() => setSettingsModalOpen(false)}
           >
             <Suspense fallback={null}>

@@ -1,21 +1,15 @@
-import { Suspense, lazy, useRef, useLayoutEffect, useState, type ReactNode } from 'react';
 import {
-  formatDms,
-  findActiveVimshottariChainFromSummary,
   type CelestialBody,
   type FullChartResult,
+  findActiveVimshottariChainFromSummary,
+  formatDms,
   type RashiIndex,
 } from '@jyotish/core';
 import type { PediaRoute } from '@jyotish/knowledge/routing';
 import type { ChartYogaReport, DetectedYoga, YogaLens } from '@jyotish/rules';
 import { ChevronDown, Compass, Save } from 'lucide-react';
+import { lazy, type ReactNode, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import {
-  WORKFLOW_PRESETS,
-  type WorkflowPreset,
-  type WorkflowPresetId,
-} from '../services/workflowPresets.ts';
-import {
-  UI_TEXT,
   formatAyanamshaName,
   formatGrahaName,
   formatRashiName,
@@ -24,12 +18,18 @@ import {
   type Locale,
   type RetrogradeStyle,
   type TerminologyStyle,
+  UI_TEXT,
 } from '../i18n/terms.ts';
 import type { BackupReminderReason } from '../services/backupReminder.ts';
 import type { EpheStatusSnapshot } from '../services/computeService.ts';
 import type { WorkspaceLayoutInfo } from '../services/layoutMode.ts';
-import { formatOffsetStr } from '../utils/chartHelpers.ts';
+import {
+  WORKFLOW_PRESETS,
+  type WorkflowPreset,
+  type WorkflowPresetId,
+} from '../services/workflowPresets.ts';
 import type { CenterTab, DrawerTab, MobileSection } from '../utils/chartHelpers.ts';
+import { formatOffsetStr } from '../utils/chartHelpers.ts';
 import { ChunkErrorBoundary } from './ChunkErrorBoundary.tsx';
 import { GrahaInspector, type InspectorYogaChip } from './GrahaInspector.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
@@ -575,8 +575,8 @@ export function AnalyticsWorkspace({
         disabled={anonymize}
         placeholder={
           locale === 'ru'
-            ? 'Рабочие заметки по карте (хранятся только на вашем устройстве в IndexedDB)...'
-            : 'Consultation notes (stored locally in IndexedDB)...'
+            ? 'Рабочие заметки по карте. Черновик сохраняется на устройстве; нажмите «Сохранить карту», чтобы записать в базу...'
+            : 'Consultation notes. Draft is autosaved on this device; click “Save chart” to store it in the database...'
         }
         value={anonymize ? '••••••' : notes}
         onChange={(e) => onChangeNotes(e.target.value)}

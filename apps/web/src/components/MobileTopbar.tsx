@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import {
   BookOpen,
   Eye,
@@ -10,14 +9,15 @@ import {
   SlidersHorizontal,
   Smartphone,
   Sparkles,
-  Sunrise,
   Sun,
+  Sunrise,
 } from 'lucide-react';
+import type { ReactNode } from 'react';
 import {
-  UI_TEXT,
   type Locale,
   type RetrogradeStyle,
   type TerminologyStyle,
+  UI_TEXT,
 } from '../i18n/terms.ts';
 import type { AppUpdateSnapshot } from '../services/appUpdater.ts';
 import type { Platform } from '../services/storageProtection.ts';
@@ -34,6 +34,7 @@ interface MobileTopbarProps {
   displayPlace: string;
   landscapeBadge?: ReactNode;
   hasChart: boolean;
+  dirty?: boolean;
   mobileMenuOpen: boolean;
   onToggleMobileMenu: () => void;
   onCloseMobileMenu: () => void;
@@ -70,6 +71,7 @@ export function MobileTopbar({
   displayPlace,
   landscapeBadge,
   hasChart,
+  dirty = false,
   mobileMenuOpen,
   onToggleMobileMenu,
   onCloseMobileMenu,
@@ -121,6 +123,28 @@ export function MobileTopbar({
             </div>
           )}
         </div>
+        {dirty && (
+          <span
+            className="mobile-dirty-badge no-print"
+            role="status"
+            aria-label={locale === 'ru' ? 'Есть несохранённые изменения' : 'Unsaved changes'}
+            style={{
+              marginLeft: 2,
+              padding: '2px 6px',
+              borderRadius: 999,
+              border: '1px solid var(--warn-border)',
+              background: 'var(--warn-bg)',
+              color: 'var(--warn-ink)',
+              fontSize: 10,
+              fontWeight: 600,
+              lineHeight: 1.3,
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+            }}
+          >
+            ● {locale === 'ru' ? 'Не сохранено' : 'Unsaved'}
+          </span>
+        )}
         {showActiveChartTitle && (
           <InfoPopover title={contextLabel} ariaLabel={contextLabel}>
             <strong>{displayChartTitle}</strong>

@@ -1,28 +1,34 @@
-import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
 import {
-  STORAGE_SCHEMA_VERSION,
   encodeChartToHash,
   isValidIsoLocalDateTime,
   parseJhdFile,
+  type SavedChartRecord,
+  STORAGE_SCHEMA_VERSION,
   serializeToJhd,
   toAutoLocalDateTime,
-  type SavedChartRecord,
 } from '@jyotish/core';
 import type { TimezoneResolution } from '@jyotish/geo';
-import { famousChartToSavedRecord, type FamousChartEntry } from '../data/roddenMeta.ts';
-import { UI_TEXT, type Locale } from '../i18n/terms.ts';
+import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
+import { type FamousChartEntry, famousChartToSavedRecord } from '../data/roddenMeta.ts';
+import { type Locale, UI_TEXT } from '../i18n/terms.ts';
 import { sharedAppUpdater } from '../services/appUpdater.ts';
 import { channelTitle } from '../services/channel.ts';
-import { chartRepository, createChartId, isUntouchedDemoChart } from '../services/chartDb.ts';
+import {
+  ChartSaveConflictError,
+  chartRepository,
+  createChartId,
+  isUntouchedDemoChart,
+} from '../services/chartDb.ts';
+import { clearChartDraft } from '../services/chartDraft.ts';
 import { safeCopyText } from '../services/clipboard.ts';
 import { lookupTimezoneByCoords } from '../services/geoService.ts';
 import {
   buildPrintDocumentTitle,
+  type DrawerTab,
   downloadTextFile,
   getLocalTodayDateStr,
-  makeRecordDraftSignature,
-  type DrawerTab,
   type MobileSection,
+  makeRecordDraftSignature,
 } from '../utils/chartHelpers.ts';
 import type { useChartEditor } from './useChartEditor.ts';
 import type { usePwaInstall } from './usePwaInstall.ts';
@@ -47,6 +53,7 @@ export interface UseChartPersistenceParams {
   canExport: boolean;
   zoneProblem: string | null;
   incomplete: boolean;
+  timeShiftActive: boolean;
   savedCharts: SavedChartRecord[];
   setSavedCharts: Dispatch<SetStateAction<SavedChartRecord[]>>;
   setStorageError: Dispatch<SetStateAction<string | null>>;
@@ -75,6 +82,7 @@ export function useChartPersistence({
   canExport,
   zoneProblem,
   incomplete,
+  timeShiftActive,
   savedCharts,
   setSavedCharts,
   setStorageError,
@@ -106,18 +114,91 @@ export function useChartPersistence({
     if (saveBlocked) {
       showToast(
         zoneProblem ??
-          (incomplete
+          (timeShiftActive
             ? locale === 'ru'
-              ? 'Проверьте дату и время рождения'
-              : 'Check the birth date and time'
-            : locale === 'ru'
-              ? 'Расчёт ещё не завершён'
-              : 'Calculation is still in progress'),
+              ? 'Пробный сдвиг времени не применён. Нажмите «Применить к карте» или «Сбросить».'
+              : 'The time-shift preview is not applied. Click “Apply to chart” or “Reset”.'
+            : incomplete
+              ? locale === 'ru'
+                ? 'Проверьте дату и время рождения'
+                : 'Check the birth date and time'
+              : locale === 'ru'
+                ? 'Расчёт ещё не завершён'
+                : 'Calculation is still in progress'),
       );
       return false;
     }
+    const ru = locale === 'ru';
     try {
-      const saved = await chartRepository.save(editor.buildCurrentRecord(tzResolution));
+      const currentRecord = editor.buildCurrentRecord(tzResolution);
+      let saved: SavedChartRecord;
+      try {
+        saved = await chartRepository.save(currentRecord, {
+          expectedUpdatedAt: editor.savedUpdatedAt,
+        });
+      } catch (err) {
+        if (!(err instanceof ChartSaveConflictError)) throw err;
+        const existing = err.existing;
+        // Another tab saved exactly this content: converge instead of making a copy.
+        if (
+          existing &&
+          !existing.deletedAt &&
+          makeRecordDraftSignature(existing) === editor.currentDraftSignature
+        ) {
+          const list = await chartRepository.list();
+          setStorageError(null);
+          setSavedCharts(list);
+          editor.setSavedDraftSignature(makeRecordDraftSignature(existing));
+          editor.setSavedUpdatedAt(existing.updatedAt);
+          clearChartDraft();
+          showToast(
+            ru
+              ? 'Карта уже сохранена в другой вкладке'
+              : 'This chart was already saved in another tab',
+          );
+          return true;
+        }
+        const makeCopy = window.confirm(
+          ru
+            ? 'Карта изменена или удалена в другой вкладке.\n\nНажмите «ОК», чтобы сохранить ваши правки отдельной копией. «Отмена» — оставить черновик без сохранения.'
+            : 'This chart was changed or deleted in another tab.\n\nPress OK to save your edits as a separate copy. Cancel leaves the draft unsaved.',
+        );
+        if (!makeCopy) {
+          showToast(
+            ru
+              ? 'Сохранение отменено. Черновик остался на устройстве.'
+              : 'Save cancelled. Your draft is kept on this device.',
+            { ms: 6000 },
+          );
+          return false;
+        }
+        const suffix = ru ? ' (копия)' : ' (copy)';
+        const baseName = (currentRecord.name || t.unnamed).slice(0, 200 - suffix.length);
+        const copy: SavedChartRecord = {
+          ...currentRecord,
+          id: createChartId(),
+          name: baseName + suffix,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        };
+        const copied = await chartRepository.save(copy, { expectedUpdatedAt: null });
+        const list = await chartRepository.list();
+        setStorageError(null);
+        setSavedCharts(list);
+        editor.loadChartIntoEditor(copied);
+        clearChartDraft();
+        showToast(
+          anonymize
+            ? ru
+              ? 'Правки сохранены отдельной копией'
+              : 'Your edits were saved as a separate copy'
+            : ru
+              ? `Сохранено отдельной копией: «${copied.name}»`
+              : `Saved as a separate copy: “${copied.name}”`,
+          { ms: 6000 },
+        );
+        return true;
+      }
       const list = await chartRepository.list();
       setStorageError(null);
       setSavedCharts(list);
@@ -126,13 +207,15 @@ export function useChartPersistence({
           editor.setChartName(saved.name);
         }
         editor.setSavedDraftSignature(makeRecordDraftSignature(saved));
+        editor.setSavedUpdatedAt(saved.updatedAt);
       }
+      clearChartDraft();
       showToast(
         anonymize
-          ? locale === 'ru'
+          ? ru
             ? 'Карта сохранена локально'
             : 'Chart saved locally'
-          : locale === 'ru'
+          : ru
             ? `Карта «${saved.name}» сохранена локально`
             : `Saved "${saved.name}" locally`,
       );
@@ -140,10 +223,9 @@ export function useChartPersistence({
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       setStorageError(msg);
-      showToast(
-        locale === 'ru' ? `Не удалось сохранить карту: ${msg}` : `Failed to save chart: ${msg}`,
-        { ms: 5000 },
-      );
+      showToast(ru ? `Не удалось сохранить карту: ${msg}` : `Failed to save chart: ${msg}`, {
+        ms: 5000,
+      });
       return false;
     }
   };
@@ -213,7 +295,7 @@ export function useChartPersistence({
   const handleDeleteChart = async (rec: SavedChartRecord) => {
     if (rec.id === editor.activeId && !canLeaveChart()) return;
     try {
-      await chartRepository.softDelete(rec.id);
+      await chartRepository.softDelete(rec.id, { expectedUpdatedAt: rec.updatedAt });
       const list = await chartRepository.list();
       setStorageError(null);
       setSavedCharts(list);
@@ -238,6 +320,20 @@ export function useChartPersistence({
         },
       });
     } catch (err) {
+      if (err instanceof ChartSaveConflictError) {
+        const refreshed = await chartRepository.list().catch(() => null);
+        if (refreshed) {
+          setSavedCharts(refreshed);
+          setStorageError(null);
+        }
+        showToast(
+          locale === 'ru'
+            ? 'Карта изменена в другой вкладке — список обновлён. Повторите удаление.'
+            : 'The chart changed in another tab — the list was refreshed. Try deleting again.',
+          { ms: 6000 },
+        );
+        return;
+      }
       const msg = err instanceof Error ? err.message : String(err);
       setStorageError(msg);
       showToast(msg, { ms: 5000 });

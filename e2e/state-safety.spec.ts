@@ -1,0 +1,218 @@
+import { expect, test, type Dialog, type Page } from '@playwright/test';
+
+const APP = '/';
+
+async function waitForApp(page: Page) {
+  const mobile = (page.viewportSize()?.width ?? 1440) <= 820;
+  await page.goto(APP, { waitUntil: 'domcontentloaded' });
+  await expect(
+    page.getByRole('button', { name: mobile ? 'Ввод / База' : 'Новая карта' }),
+  ).toBeVisible();
+  if (!mobile) {
+    await expect(page.locator('.right-meta-who strong')).not.toBeEmpty();
+  }
+  // Let the first ephemeris calculation settle so Save/AI/share are enabled.
+  await page.waitForTimeout(2200);
+}
+
+async function savedCharts(page: Page) {
+  return page.evaluate(async () => {
+    const req = indexedDB.open('jyotish-workbench-db');
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const all = await new Promise<Array<Record<string, unknown>>>((resolve, reject) => {
+      const tx = db.transaction('charts', 'readonly');
+      const get = tx.objectStore('charts').getAll();
+      get.onsuccess = () => resolve(get.result as Array<Record<string, unknown>>);
+      get.onerror = () => reject(get.error);
+    });
+    db.close();
+    return all.filter((chart) => !chart.deletedAt);
+  });
+}
+
+async function draftKeys(page: Page) {
+  return page.evaluate(() =>
+    Object.keys(localStorage).filter((key) => key.includes('jyotish_chart_draft_v1')),
+  );
+}
+
+test('S1: a new chart keeps the previous city visible and warns instead of inheriting silently', async ({
+  page,
+}) => {
+  await waitForApp(page);
+  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await expect(page.locator('.toast')).toContainText('Локация «');
+  await expect(page.locator('input[placeholder*="Город"]')).toHaveValue(/Ленинград/);
+  // Coordinates/zone belong to that visibly carried city, not to an empty label.
+  await expect(page.locator('input[placeholder="55.7558"]')).toHaveValue('59.9343');
+  await expect(page.locator('input[placeholder="37.6173"]')).toHaveValue('30.3351');
+});
+
+test('S2: edits autosave as a draft, survive reload with a toast, and are cleared after Save', async ({
+  page,
+}) => {
+  await waitForApp(page);
+  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await page.getByLabel('Имя / название').fill('E2E Draft Chart');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /^Заметки/ }).click();
+  const notes = page.locator('textarea[aria-label="Заметки"]');
+  await expect(notes).toHaveAttribute('placeholder', /Черновик сохраняется/);
+  await notes.fill('Черновик E2E не должен потеряться');
+  await page.waitForTimeout(600);
+  expect(await draftKeys(page)).toHaveLength(1);
+
+  // The beforeunload prompt must allow the reload, then the draft is restored.
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('button', { name: 'Новая карта' })).toBeVisible();
+  await expect(page.locator('.toast')).toContainText('Восстановлен несохранённый черновик');
+  await page.getByRole('button', { name: /^Заметки/ }).click();
+  await expect(page.locator('textarea[aria-label="Заметки"]')).toHaveValue(
+    'Черновик E2E не должен потеряться',
+  );
+  await expect(page.locator('.right-meta-dirty')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Сохранить карту' }).click();
+  await expect(page.locator('.toast')).toContainText('сохранена локально');
+  expect(await draftKeys(page)).toHaveLength(0);
+
+  // Clean reload: no beforeunload dialog, saved chart is loaded, no draft returns.
+  let unexpectedDialog = false;
+  const onDialog = (dialog: Dialog) => {
+    unexpectedDialog = true;
+    void dialog.accept();
+  };
+  page.on('dialog', onDialog);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.right-meta-who strong')).toContainText('E2E Draft Chart');
+  expect(unexpectedDialog).toBe(false);
+  page.off('dialog', onDialog);
+  expect(await draftKeys(page)).toHaveLength(0);
+});
+
+test('S3: #chart is consumed, loads the snapshot, and Save+reload does not fork it', async ({
+  page,
+  browser,
+}) => {
+  await waitForApp(page);
+  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await page.getByLabel('Имя / название').fill('E2E Shared Link');
+  await page.getByRole('button', { name: 'Сохранить карту' }).first().click();
+  await expect(page.locator('.toast')).toContainText('сохранена локально');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Ссылка' }).click();
+  await expect(page.locator('.toast')).toContainText('скопирована');
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toContain('#chart=');
+
+  const recipient = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+  });
+  const page2 = await recipient.newPage();
+  try {
+    await page2.goto(link, { waitUntil: 'domcontentloaded' });
+    await expect(page2.locator('.right-meta-who strong')).toContainText('E2E Shared Link');
+    expect(await page2.evaluate(() => location.hash)).toBe('');
+
+    await page2.getByRole('button', { name: 'Данные карты' }).click();
+    await page2.getByRole('button', { name: 'Сохранить карту' }).first().click();
+    await expect(page2.locator('.toast')).toContainText('сохранена локально');
+    await page2.keyboard.press('Escape');
+    const savedId = (await savedCharts(page2)).find((c) => c.name === 'E2E Shared Link')?.id;
+    expect(savedId).toBeTruthy();
+
+    await page2.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page2.locator('.right-meta-who strong')).toContainText('E2E Shared Link');
+    expect(await page2.evaluate(() => location.hash)).toBe('');
+    await page2.getByRole('button', { name: 'Данные карты' }).click();
+    await page2.getByRole('button', { name: 'Сохранить карту' }).first().click();
+    await expect(page2.locator('.toast')).toContainText('сохранена локально');
+    const rows = await savedCharts(page2);
+    expect(rows.filter((c) => c.name === 'E2E Shared Link')).toHaveLength(1);
+    expect(rows.find((c) => c.name === 'E2E Shared Link')?.id).toBe(savedId);
+  } finally {
+    await recipient.close();
+  }
+});
+
+test('S4: a second tab receives updates and resolves a concurrent save with a separate copy', async ({
+  page,
+  context,
+}) => {
+  await waitForApp(page);
+  const page2 = await context.newPage();
+  await waitForApp(page2);
+
+  for (const p of [page, page2]) {
+    await p.getByRole('button', { name: /^Заметки/ }).click();
+  }
+  const notes1 = page.locator('textarea[aria-label="Заметки"]');
+  const notes2 = page2.locator('textarea[aria-label="Заметки"]');
+
+  // Clean tab receives the other tab's saved edit.
+  await notes1.fill('E2E sync from tab 1');
+  await page.getByRole('button', { name: 'Сохранить карту' }).click();
+  await expect(page2.locator('.toast')).toContainText('обновлена в другой вкладке');
+  await expect(notes2).toHaveValue('E2E sync from tab 1');
+
+  // Both tabs go dirty; tab 1 saves first; tab 2 is offered a separate copy.
+  await notes1.fill('E2E main version');
+  await notes2.fill('E2E concurrent version');
+  await page.getByRole('button', { name: 'Сохранить карту' }).click();
+  await expect(page2.locator('.toast')).toContainText('изменена в другой вкладке');
+  page2.once('dialog', (dialog) => dialog.accept());
+  await page2.getByRole('button', { name: 'Сохранить карту' }).click();
+  await expect(page2.locator('.toast')).toContainText('отдельной копией');
+  await expect(page2.locator('.right-meta-who strong')).toContainText('копия');
+
+  const rows = await savedCharts(page2);
+  const main = rows.find((c) => c.notes === 'E2E main version');
+  const copy = rows.find((c) => c.notes === 'E2E concurrent version');
+  expect(main).toBeTruthy();
+  expect(copy).toBeTruthy();
+  expect(copy?.id).not.toBe(main?.id);
+  expect(copy?.name).toContain('копия');
+  await page2.close();
+});
+
+test('S5: a preview time shift blocks Save, Share, Print and AI', async ({ page }) => {
+  await waitForApp(page);
+  await page.locator('button.sens-pill').click();
+  await page.getByRole('button', { name: '+5м', exact: true }).click();
+  await expect(page.locator('.time-shift-pill')).toHaveText('+5м');
+
+  await expect(page.getByRole('button', { name: 'Ссылка' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Печать / PDF' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Подготовить вопрос для ИИ' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Данные карты' }).click();
+  await expect(page.getByRole('button', { name: 'Сохранить карту' }).first()).toBeDisabled();
+  await page.keyboard.press('Escape');
+
+  await page.locator('button.sens-pill').click();
+  await page.getByRole('button', { name: 'Сбросить', exact: true }).click();
+  await expect(page.locator('.time-shift-pill')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Ссылка' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Подготовить вопрос для ИИ' })).toBeEnabled();
+});
+
+test.describe('mobile dirty badge', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  test('appears after an edit and opens the data section', async ({ page }) => {
+    await waitForApp(page);
+    const bottomNav = page.getByRole('button', { name: 'Ввод / База' });
+    await bottomNav.click();
+    await page.getByLabel('Имя / название').first().fill('E2E Mobile Draft');
+    await page.waitForTimeout(450);
+    const badge = page.locator('.mobile-dirty-badge');
+    await expect(badge).toBeVisible();
+    await expect(badge).toContainText('Не сохранено');
+    // The badge lives in the topbar, so it is visible in every mobile section
+    // and never covers the data drawer's action buttons.
+    await page.getByRole('button', { name: 'Карты', exact: true }).click();
+    await expect(badge).toBeVisible();
+  });
+});
