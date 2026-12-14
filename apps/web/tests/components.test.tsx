@@ -1392,10 +1392,61 @@ describe('React UI component interactions (happy-dom)', () => {
     expect(md).toContain('## Джаймини: караки, Каракамша, арудхи и Чара-даша');
     expect(md).toContain('не «паритет»');
     expect(md).toContain('рупы');
-    expect(md).toContain('вирупа');
+    expect(md).toContain('вирупы');
     expect(md).toContain('Чара-даша (К.Н. Рао, на ');
     expect(md).not.toContain('Иван Секретный');
     expect(md).not.toContain('Секретный Город');
     expect(md).toContain('Натив (обезличено)');
+  });
+
+  it('SimpleReadingWorkspace formats English ordinals cleanly and distinguishes Moolatrikona from own sign', () => {
+    const base = makeTestChart();
+    const chart: FullChartResult = {
+      ...base,
+      grahas: {
+        ...base.grahas,
+        Moon: { ...base.grahas.Moon, dignity: 'moolatrikona' },
+      },
+    };
+    const transitSky = {
+      jdUt: chart.jdUt + 365,
+      ephemerisSource: 'swieph' as const,
+      grahas: Object.fromEntries(
+        Object.entries(chart.grahas).map(([body, g]) => [
+          body,
+          { ...g, signIndex: ((g.signIndex + 1) % 12) as RashiIndex, degreeInSign: 12.5 },
+        ]),
+      ),
+    } as unknown as TransitResult;
+    const { container } = render(
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <SimpleReadingWorkspace
+          chart={chart}
+          displayChartTitle="Test Native"
+          birthDate="1986-07-14"
+          birthTime="14:25:00"
+          utcOffsetMinutes={240}
+          displayPlace="Moscow"
+          corridorMinutes={5}
+          nowJdUt={chart.jdUt + 40 * 365.2425}
+          locale="en"
+          terminology="localized"
+          chartStyle="north"
+          retroStyle="parentheses"
+          selectedGraha="Sun"
+          onSelectGraha={() => {}}
+          transitSky={transitSky}
+          todayDateLabel="14 December 2026"
+          onOpenInput={() => {}}
+          onOpenDb={() => {}}
+          onOpenAi={() => {}}
+          onSwitchToAstrologer={() => {}}
+        />
+      </TermContextProvider>,
+    );
+    const text = container.textContent ?? '';
+    expect(text).toContain('moolatrikona');
+    expect(text).toContain('2nd from Moon');
+    expect(text).not.toMatch(/\b\d+-th\b|\b1th\b|\b2th\b|\b3th\b/);
   });
 });

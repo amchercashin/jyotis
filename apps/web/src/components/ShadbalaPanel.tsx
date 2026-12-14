@@ -166,7 +166,7 @@ export default function ShadbalaPanel({
                   </div>
                   <span
                     className="shadbala-rupas"
-                    title={`${g.totalVirupas.toFixed(1)} / ${g.requiredVirupas} ${ru ? 'вирупа' : 'virupas'}`}
+                    title={`${g.totalVirupas.toFixed(1)} / ${g.requiredVirupas} ${ru ? 'вируп' : 'virupas'}`}
                   >
                     {g.totalRupas.toFixed(2)}
                     <small>/{g.requiredRupas.toFixed(1)}</small>
@@ -204,7 +204,7 @@ export default function ShadbalaPanel({
                       <div>
                         <span>{ru ? 'Диг (направление)' : 'Dig (direction)'}</span>
                         <strong>{g.dig.toFixed(1)}</strong>
-                        <small>{ru ? 'Макс. 60 вирупа' : 'Max 60 virupas'}</small>
+                        <small>{ru ? 'Макс. 60 вируп' : 'Max 60 virupas'}</small>
                       </div>
                       <div>
                         <span>{ru ? 'Кала (время)' : 'Kala (time)'}</span>
@@ -243,7 +243,7 @@ export default function ShadbalaPanel({
                     <div className="shadbala-detail-foot">
                       <span>
                         {ru ? 'Всего:' : 'Total:'} <strong>{g.totalVirupas.toFixed(1)}</strong>{' '}
-                        {ru ? 'вирупа' : 'virupas'} ({ru ? 'норма' : 'norm'} {g.requiredVirupas})
+                        {ru ? 'вирупы' : 'virupas'} ({ru ? 'норма' : 'norm'} {g.requiredVirupas})
                       </span>
                       <button
                         type="button"
@@ -362,7 +362,13 @@ export default function ShadbalaPanel({
 
           <div className="jaimini-section-title">
             <Term id="concept.arudha">
-              {ru ? 'Все 12 Арудха-пад (Парашара)' : 'All 12 Arudha Padas (Parashara)'}
+              {chart.config.arudhaException === 'no_exception'
+                ? ru
+                  ? 'Все 12 Арудха-пад (строго, без искл. 1/7)'
+                  : 'All 12 Arudha Padas (strict, no 1/7 exception)'
+                : ru
+                  ? 'Все 12 Арудха-пад (Парашара)'
+                  : 'All 12 Arudha Padas (Parashara)'}
             </Term>
             <small>
               {ru

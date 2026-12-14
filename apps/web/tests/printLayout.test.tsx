@@ -528,9 +528,9 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
     expect(restText).toContain('без независимого JHora-эталона');
     expect(restText).toContain('не «паритет»');
     expect(restText).toContain('рупы');
-    expect(restText).toContain('вирупа');
+    expect(restText).toContain('вирупы');
     expect(restText).toContain(
-      `#1 ${formatGrahaName(topGraha.body, 'ru', 'localized')} — ${topGraha.totalRupas.toFixed(2)} рупы (${topGraha.totalVirupas.toFixed(1)} вирупа)`,
+      `#1 ${formatGrahaName(topGraha.body, 'ru', 'localized')} — ${topGraha.totalRupas.toFixed(2)} рупы (${topGraha.totalVirupas.toFixed(1)} вирупы)`,
     );
     expect(restText).toContain(
       `норма ${topGraha.requiredRupas.toFixed(1)} / ${topGraha.requiredVirupas}`,
@@ -556,6 +556,7 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
     );
     expect(restText).toContain('Чара-даша (К.Н. Рао, на ');
     expect(restText).toContain('Йогини-даша (на ');
+    expect(restText).toMatch(/Пратьянтардаша .+ \(\d{4}-\d{2}-\d{2} — \d{4}-\d{2}-\d{2}\)/);
   });
 
   it('handles anonymized historical charts cleanly (no active dasha, hides place & notes, South EN style)', () => {

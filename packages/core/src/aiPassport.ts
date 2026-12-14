@@ -306,10 +306,10 @@ export function serializeChartForAi(
       : '**Conventions:** Natonnata = apparent time since local midnight; Drig = quarter ± plus full Mercury/Jupiter aspect (malefic Mercury −0.25d + 0.75d); Ayana approximated via sin δ.',
     '',
     ru
-      ? '### Шадбала (ранг · рупы / вирупа · норма БПХШ · % от нормы)'
+      ? '### Шадбала (ранг · рупы / вирупы · норма БПХШ · % от нормы)'
       : '### Shadbala (rank · rupas / virupas · BPHS norm · % of norm)',
     ru
-      ? '| Ранг | Граха | Стхана | Диг | Кала | Чешта | Найсаргика | Дриг | Итого, вирупа | Итого, рупы | Норма, рупы / вирупа | % нормы |'
+      ? '| Ранг | Граха | Стхана | Диг | Кала | Чешта | Найсаргика | Дриг | Итого, вирупы | Итого, рупы | Норма, рупы / вирупы | % нормы |'
       : '| Rank | Graha | Sthana | Dig | Kala | Cheshta | Naisargika | Drig | Total, virupas | Total, rupas | Norm, rupas / virupas | % of norm |',
     '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   );
@@ -322,10 +322,10 @@ export function serializeChartForAi(
   const weakestGraha = shadbala.orderedGrahas[shadbala.orderedGrahas.length - 1]!;
   lines.push(
     ru
-      ? `- **Сильнейшая граха:** #${strongestGraha.rank} ${gName(strongestGraha.body)} — ${strongestGraha.totalRupas.toFixed(2)} рупы (${strongestGraha.totalVirupas.toFixed(1)} вирупа), ${pctOf(strongestGraha.strengthRatio)}% от нормы БПХШ (${strongestGraha.requiredRupas.toFixed(1)} рупы / ${strongestGraha.requiredVirupas} вирупа).`
+      ? `- **Сильнейшая граха:** #${strongestGraha.rank} ${gName(strongestGraha.body)} — ${strongestGraha.totalRupas.toFixed(2)} рупы (${strongestGraha.totalVirupas.toFixed(1)} вирупы), ${pctOf(strongestGraha.strengthRatio)}% от нормы БПХШ (${strongestGraha.requiredRupas.toFixed(1)} рупы / ${strongestGraha.requiredVirupas} вируп).`
       : `- **Strongest graha:** #${strongestGraha.rank} ${gName(strongestGraha.body)} — ${strongestGraha.totalRupas.toFixed(2)} rupas (${strongestGraha.totalVirupas.toFixed(1)} virupas), ${pctOf(strongestGraha.strengthRatio)}% of the BPHS norm (${strongestGraha.requiredRupas.toFixed(1)} rupas / ${strongestGraha.requiredVirupas} virupas).`,
     ru
-      ? `- **Слабейшая граха:** #${weakestGraha.rank} ${gName(weakestGraha.body)} — ${weakestGraha.totalRupas.toFixed(2)} рупы (${weakestGraha.totalVirupas.toFixed(1)} вирупа), ${pctOf(weakestGraha.strengthRatio)}% от нормы БПХШ.`
+      ? `- **Слабейшая граха:** #${weakestGraha.rank} ${gName(weakestGraha.body)} — ${weakestGraha.totalRupas.toFixed(2)} рупы (${weakestGraha.totalVirupas.toFixed(1)} вирупы), ${pctOf(weakestGraha.strengthRatio)}% от нормы БПХШ.`
       : `- **Weakest graha:** #${weakestGraha.rank} ${gName(weakestGraha.body)} — ${weakestGraha.totalRupas.toFixed(2)} rupas (${weakestGraha.totalVirupas.toFixed(1)} virupas), ${pctOf(weakestGraha.strengthRatio)}% of the BPHS norm.`,
   );
 
@@ -333,11 +333,11 @@ export function serializeChartForAi(
   const topBhavas = bhavasByRank.slice(0, 3);
   const weakestBhava = bhavasByRank[bhavasByRank.length - 1]!;
   const bhavaLine = (b: (typeof bhavasByRank)[number]) =>
-    `#${b.rank} ${ru ? houseRu(b.house) : houseEn(b.house)} — ${b.totalRupas.toFixed(2)} ${ru ? 'рупы' : 'rupas'} (${b.totalVirupas.toFixed(1)} ${ru ? 'вирупа' : 'virupas'})`;
+    `#${b.rank} ${ru ? houseRu(b.house) : houseEn(b.house)} — ${b.totalRupas.toFixed(2)} ${ru ? 'рупы' : 'rupas'} (${b.totalVirupas.toFixed(1)} ${ru ? 'вирупы' : 'virupas'})`;
   lines.push(
     '',
     ru
-      ? '### Бхавабала (12 домов; рупы / вирупа; норма домов в БПХШ не задана)'
+      ? '### Бхавабала (12 домов; рупы / вирупы; норма домов в БПХШ не задана)'
       : '### Bhavabala (12 houses; rupas / virupas; no BPHS norm is defined for houses)',
     ru
       ? `- **Сильнейшие дома:** ${topBhavas.map(bhavaLine).join('; ')}.`
@@ -347,7 +347,7 @@ export function serializeChartForAi(
       : `- **Weakest house:** ${bhavaLine(weakestBhava)}.`,
     '',
     ru
-      ? '| Ранг | Дом | Знак | Управитель | Рупы | Вирупа |'
+      ? '| Ранг | Дом | Знак | Управитель | Рупы | Вирупы |'
       : '| Rank | House | Sign | Lord | Rupas | Virupas |',
     '| --- | --- | --- | --- | --- | --- |',
   );
@@ -370,6 +370,7 @@ export function serializeChartForAi(
         : ru
           ? `на ${periodDate(target).slice(0, 10)}`
           : `as of ${periodDate(target).slice(0, 10)}`;
+  const strictArudha = chart.config.arudhaException === 'no_exception';
   const arudhaLine = (p: (typeof jaimini.arudhas)[number]) =>
     `${p.code} ${rName(p.signIndex)}${p.exceptionApplied ? '*' : ''}`;
   lines.push(
@@ -387,8 +388,12 @@ export function serializeChartForAi(
       ? `- **Арудха-лагна (AL):** ${rName(jaimini.arudhaLagna.signIndex)}${jaimini.arudhaLagna.exceptionApplied ? ' (исключение 1/7→10/4)' : ''} · **Упапада-лагна (UL):** ${rName(jaimini.upapadaLagna.signIndex)}${jaimini.upapadaLagna.exceptionApplied ? ' (исключение 1/7→10/4)' : ''}.`
       : `- **Arudha Lagna (AL):** ${rName(jaimini.arudhaLagna.signIndex)}${jaimini.arudhaLagna.exceptionApplied ? ' (1/7→10/4 exception)' : ''} · **Upapada Lagna (UL):** ${rName(jaimini.upapadaLagna.signIndex)}${jaimini.upapadaLagna.exceptionApplied ? ' (1/7→10/4 exception)' : ''}.`,
     ru
-      ? `- **Все 12 арудх (Парашара; * — исключение 1/7→10/4):** ${jaimini.arudhas.map(arudhaLine).join(' · ')}.`
-      : `- **All 12 arudhas (Parashara; * — 1/7→10/4 exception applied):** ${jaimini.arudhas.map(arudhaLine).join(' · ')}.`,
+      ? strictArudha
+        ? `- **Все 12 арудх (строго, без исключения 1/7):** ${jaimini.arudhas.map(arudhaLine).join(' · ')}.`
+        : `- **Все 12 арудх (Парашара; * — исключение 1/7→10/4):** ${jaimini.arudhas.map(arudhaLine).join(' · ')}.`
+      : strictArudha
+        ? `- **All 12 arudhas (strict, no 1/7 exception):** ${jaimini.arudhas.map(arudhaLine).join(' · ')}.`
+        : `- **All 12 arudhas (Parashara; * — 1/7→10/4 exception applied):** ${jaimini.arudhas.map(arudhaLine).join(' · ')}.`,
   );
   if (target != null && atAltDashaDate !== null) {
     const charaSummary = calculateCharaMahadashas(chart, 2);
@@ -429,8 +434,8 @@ export function serializeChartForAi(
   }
   lines.push(
     ru
-      ? '- **Методика и статус:** караки — схема из настроек карты; арудхи — Парашара с исключением 1/7→10/4 по настройке; Чара-даша — правило К.Н. Рао (12 равных АД; первая — следующий знак, последняя — знак МД; направление — по 9-му знаку от МД; BPHS 51 иная). Независимая сверка с JHora/экспертом не выполнялась.'
-      : '- **Method & status:** karakas use the chart setting scheme; arudhas use Parashara with the 1/7→10/4 exception per chart setting; Chara Dasha uses the K.N. Rao rule (12 equal ADs; first = next sign, last = MD sign; direction from the 9th sign from the MD; BPHS 51 differs). No independent JHora/expert cross-check was performed.',
+      ? `- **Методика и статус:** караки — схема из настроек карты; арудхи — ${strictArudha ? 'строго без исключения 1/7 (по настройке карты)' : 'Парашара с исключением 1/7→10/4 (по настройке карты)'}; Чара-даша — правило К.Н. Рао (12 равных АД; первая — следующий знак, последняя — знак МД; направление — по 9-му знаку от МД; БПХШ 51 иная). Независимая сверка с JHora/экспертом не выполнялась.`
+      : `- **Method & status:** karakas use the chart setting scheme; arudhas use ${strictArudha ? 'strict Parashara without the 1/7 exception (per chart setting)' : 'Parashara with the 1/7→10/4 exception (per chart setting)'}; Chara Dasha uses the K.N. Rao rule (12 equal ADs; first = next sign, last = MD sign; direction from the 9th sign from the MD; BPHS 51 differs). No independent JHora/expert cross-check was performed.`,
   );
 
   const active =

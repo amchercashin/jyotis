@@ -13,6 +13,7 @@ import {
 import { houseOffset } from '@jyotish/rules/aspects';
 import {
   formatGrahaName,
+  formatOrdinalEn,
   formatRashiName,
   formatRetroTableBadge,
   type Locale,
@@ -120,7 +121,9 @@ function TransitTable({
               <Term id="concept.tarabala">{ru ? 'Чандрабала' : 'Chandrabala'}</Term>
             </span>
             <strong>
-              {chandra.houseFromNatalMoon}-{ru ? 'й от Луны' : 'th from Moon'}
+              {ru
+                ? `${chandra.houseFromNatalMoon}-й от Луны`
+                : `${formatOrdinalEn(chandra.houseFromNatalMoon)} from Moon`}
               {chandra.isChandrashtama ? (ru ? ' · Чандраштама' : ' · Chandrashtama') : ''}
             </strong>
             <small>{ru ? chandra.summaryRu : chandra.summaryEn}</small>

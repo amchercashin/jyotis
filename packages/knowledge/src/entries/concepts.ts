@@ -992,7 +992,7 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     title: { ru: 'Шадбала и Бхавабала (Шесть сил)', en: 'Shadbala & Bhavabala (Sixfold Strength)' },
     sanskrit: { ru: 'Шадбала', en: 'Shadbala', iast: 'Ṣaḍbala', devanagari: 'षड्बल' },
     shortDef: {
-      ru: 'Классическая количественная оценка силы семи планет в вирупах (1 рупа = 60 вирупа) по шести факторам: положение, направление, время, движение, естественная природа и аспекты.',
+      ru: 'Классическая количественная оценка силы семи планет в вирупах (1 рупа = 60 вируп) по шести факторам: положение, направление, время, движение, естественная природа и аспекты.',
       en: 'Classical quantitative strength of the seven planets in virupas (1 rupa = 60 virupas) across six factors: position, direction, time, motion, natural strength, and aspects.',
     },
     details: {

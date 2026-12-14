@@ -630,13 +630,9 @@ export function calculateShadbala(chart: FullChartResult): ShadbalaResult {
     let bhavaDrishti = 0;
     for (const body of SEVEN_GRAHAS) {
       const angle = normalizeLongitude(cuspLon - chart.grahas[body].longitude);
-      const d = calculateDrishtiVirupas(body, angle);
-      if (body === 'Jupiter' || body === 'Mercury') {
-        // BPHS 27.29 / B.V. Raman: Jupiter & Mercury give full positive aspect to houses
-        bhavaDrishti += isNaturalBenefic(body) ? d : -d * 0.25;
-      } else {
-        bhavaDrishti += isNaturalBenefic(body) ? d * 0.25 : -d * 0.25;
-      }
+      // Use the same documented BPHS 27.19 / 27.29 Drig rule as Graha Drig Bala
+      // so benefic/malefic Mercury and Jupiter are treated consistently everywhere.
+      bhavaDrishti += drigBalaContribution(body, angle, isNaturalBenefic(body));
     }
 
     const totalVirupas = round2(bhavadhipati + bhavaDig + bhavaDrishti);

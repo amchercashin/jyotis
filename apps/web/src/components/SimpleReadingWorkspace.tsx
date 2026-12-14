@@ -17,6 +17,7 @@ import { HOUSE_TOPICS } from '../data/houseTopics.ts';
 import {
   formatDignity,
   formatGrahaName,
+  formatOrdinalEn,
   formatRashiName,
   type Locale,
   type RetrogradeStyle,
@@ -133,7 +134,9 @@ export function SimpleReadingWorkspace({
     const tags: { label: string; tone: 'good' | 'warn' | 'neutral' }[] = [];
     if (g.dignity === 'exalted') {
       tags.push({ label: ru ? 'сильное положение' : 'exalted', tone: 'good' });
-    } else if (g.dignity === 'moolatrikona' || g.dignity === 'own') {
+    } else if (g.dignity === 'moolatrikona') {
+      tags.push({ label: ru ? 'мулатрикона (сильна)' : 'moolatrikona', tone: 'good' });
+    } else if (g.dignity === 'own') {
       tags.push({ label: ru ? 'в своём знаке' : 'own sign', tone: 'good' });
     } else if (g.dignity === 'debilitated') {
       tags.push({ label: ru ? 'ослаблена' : 'debilitated', tone: 'warn' });
@@ -309,8 +312,9 @@ export function SimpleReadingWorkspace({
             <div>
               {ru ? 'Стоит в' : 'Placed in'}{' '}
               <strong>
-                {selectedInfo.wholeSignHouse}
-                {ru ? '-м доме' : 'th house'}
+                {ru
+                  ? `${selectedInfo.wholeSignHouse}-м доме`
+                  : `${formatOrdinalEn(selectedInfo.wholeSignHouse)} house`}
               </strong>{' '}
               ({HOUSE_TOPICS[selectedInfo.wholeSignHouse - 1]![locale]}),{' '}
               <Term id={`nakshatra.${selectedInfo.nakshatra.index}`}>
@@ -479,8 +483,9 @@ export function SimpleReadingWorkspace({
                     <strong>
                       {todayInsights.tarabala.number}.{' '}
                       {ru ? todayInsights.tarabala.nameRu : todayInsights.tarabala.nameEn} ·{' '}
-                      {todayInsights.chandrabala.houseFromNatalMoon}-
-                      {ru ? 'й от Луны' : 'th from Moon'}
+                      {ru
+                        ? `${todayInsights.chandrabala.houseFromNatalMoon}-й от Луны`
+                        : `${formatOrdinalEn(todayInsights.chandrabala.houseFromNatalMoon)} from Moon`}
                     </strong>
                     <span>
                       {ru ? todayInsights.tarabala.meaningRu : todayInsights.tarabala.meaningEn}
@@ -535,8 +540,10 @@ export function SimpleReadingWorkspace({
                     {ru ? 'Сильнейшая сфера (Бхавабала)' : 'Strongest house (Bhavabala)'}
                   </small>
                   <strong>
-                    {strongestHouse.house}-{ru ? 'й дом' : 'th house'} ·{' '}
-                    {sign(strongestHouse.signIndex)}
+                    {ru
+                      ? `${strongestHouse.house}-й дом`
+                      : `${formatOrdinalEn(strongestHouse.house)} house`}{' '}
+                    · {sign(strongestHouse.signIndex)}
                   </strong>
                   <span>{HOUSE_TOPICS[strongestHouse.house - 1]![locale]}</span>
                 </button>
@@ -606,8 +613,10 @@ export function SimpleReadingWorkspace({
             </div>
             <div style={{ marginTop: 4 }}>
               {ru ? 'Управитель:' : 'Ruler:'} <strong>{name(houseRuler)}</strong> (
-              {ru ? 'стоит в' : 'placed in'} {houseRulerPlace}
-              {ru ? '-м доме' : 'th house'} — {HOUSE_TOPICS[houseRulerPlace - 1]![locale]}).{' '}
+              {ru
+                ? `стоит в ${houseRulerPlace}-м доме`
+                : `placed in ${formatOrdinalEn(houseRulerPlace)} house`}{' '}
+              — {HOUSE_TOPICS[houseRulerPlace - 1]![locale]}).{' '}
               {houseOccupants.length > 0
                 ? `${ru ? 'Планеты в доме:' : 'Planets here:'} ${houseOccupants.map(name).join(', ')}.`
                 : ru

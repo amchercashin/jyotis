@@ -27,6 +27,7 @@ import {
   formatAyanamshaName,
   formatDignity,
   formatGrahaName,
+  formatOrdinalEn,
   formatRashiName,
   formatRetroTableBadge,
   formatVaraCounterpart,
@@ -108,21 +109,6 @@ function formatCompactDeg(degInSign: number): string {
   const d = Math.floor(degInSign);
   const m = Math.floor((degInSign - d) * 60);
   return `${String(d).padStart(2, '0')}°${String(m).padStart(2, '0')}'`;
-}
-
-function englishOrdinal(n: number): string {
-  const mod100 = n % 100;
-  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
-  switch (n % 10) {
-    case 1:
-      return `${n}st`;
-    case 2:
-      return `${n}nd`;
-    case 3:
-      return `${n}rd`;
-    default:
-      return `${n}th`;
-  }
 }
 
 /**
@@ -599,11 +585,15 @@ export const PrintSheet = memo(function PrintSheet({
         const yoginiLevel = ru
           ? ['Махадаша', 'Антардаша', 'Пратьянтардаша']
           : ['Mahadasha', 'Antardasha', 'Pratyantardasha'];
+        const strictArudha = chart.config.arudhaException === 'no_exception';
+        const yoginiLeaf = yoginiChain[yoginiChain.length - 1];
         const yoginiText =
           yoginiChain.length > 0
-            ? yoginiChain
+            ? `${yoginiChain
                 .map((p) => `${yoginiLevel[p.level - 1]} ${ru ? p.yogini.ru : p.yogini.en}`)
-                .join(' → ')
+                .join(
+                  ' → ',
+                )}${yoginiLeaf ? ` (${yoginiLeaf.startDate} — ${yoginiLeaf.endDate})` : ''}`
             : ru
               ? 'активная цепочка не определена (вне трёх 36-летних циклов)'
               : 'no active chain (outside three 36-year cycles)';
@@ -627,7 +617,7 @@ export const PrintSheet = memo(function PrintSheet({
                     <span className="print-strength-rank">#{g.rank}</span>{' '}
                     <strong>{formatGrahaName(g.body, locale, terminology)}</strong> —{' '}
                     {g.totalRupas.toFixed(2)} {ru ? 'рупы' : 'rupas'} ({g.totalVirupas.toFixed(1)}{' '}
-                    {ru ? 'вирупа' : 'virupas'}) · {ru ? 'норма' : 'norm'}{' '}
+                    {ru ? 'вирупы' : 'virupas'}) · {ru ? 'норма' : 'norm'}{' '}
                     {g.requiredRupas.toFixed(1)} / {g.requiredVirupas} ·{' '}
                     <strong>{Math.round(g.strengthRatio * 100)}%</strong>
                   </div>
@@ -635,16 +625,16 @@ export const PrintSheet = memo(function PrintSheet({
               </div>
               <div className="print-strength-line tabular">
                 <span className="print-k">
-                  {ru ? 'Бхавабала (рупы / вирупа):' : 'Bhavabala (rupas / virupas):'}
+                  {ru ? 'Бхавабала (рупы / вирупы):' : 'Bhavabala (rupas / virupas):'}
                 </span>{' '}
                 {topBhavas
                   .map(
                     (b) =>
-                      `#${b.rank} ${ru ? `${b.house}-й` : englishOrdinal(b.house)} — ${b.totalRupas.toFixed(2)} / ${b.totalVirupas.toFixed(1)}`,
+                      `#${b.rank} ${ru ? `${b.house}-й` : formatOrdinalEn(b.house)} — ${b.totalRupas.toFixed(2)} / ${b.totalVirupas.toFixed(1)}`,
                   )
                   .join(' · ')}
                 {' · '}#{weakestBhava.rank}{' '}
-                {ru ? `${weakestBhava.house}-й` : englishOrdinal(weakestBhava.house)} —{' '}
+                {ru ? `${weakestBhava.house}-й` : formatOrdinalEn(weakestBhava.house)} —{' '}
                 {weakestBhava.totalRupas.toFixed(2)} / {weakestBhava.totalVirupas.toFixed(1)}{' '}
                 {ru ? '(слабейший)' : '(weakest)'}
               </div>
@@ -658,7 +648,7 @@ export const PrintSheet = memo(function PrintSheet({
                   ? `${formatRashiName(jaimini.karakamshaSign, locale, terminology)} (D-9, ${
                       ru
                         ? `${jaimini.karakamshaHouseInD1}-й дом D-1`
-                        : `${englishOrdinal(jaimini.karakamshaHouseInD1)} house D-1`
+                        : `${formatOrdinalEn(jaimini.karakamshaHouseInD1)} house D-1`
                     })`
                   : '—'}{' '}
                 · AL {formatRashiName(jaimini.arudhaLagna.signIndex, locale, terminology)}
@@ -683,8 +673,8 @@ export const PrintSheet = memo(function PrintSheet({
             </div>
             <div className="print-strength-note">
               {ru
-                ? 'Допущения: Натонната — от местной полуночи; Дриг — ±0.25 + полный аспект Меркурия/Юпитера; Аяна — sin δ; Чара-АД — 9-й знак от МД (К.Н. Рао; BPHS 51); * — искл. 1/7→10/4.'
-                : 'Conventions: Natonnata from local midnight; Drig = ±0.25 + full Mercury/Jupiter aspect; Ayana via sin δ; Chara AD = 9th sign from MD (K.N. Rao; BPHS 51); * = 1/7→10/4 exception.'}
+                ? `Допущения: Натонната — от местн. полуночи; Дриг — ±0.25 + полный Мерк./Юп.; Аяна — sin δ; Чара-АД — 9-й от МД (К.Н. Рао, не БПХШ 51); ${strictArudha ? 'арудхи без искл. 1/7.' : '* — искл. 1/7→10/4.'}`
+                : `Conventions: Natonnata from local midnight; Drig = ±0.25 + full Merc./Jup.; Ayana via sin δ; Chara AD = 9th from MD (K.N. Rao, not BPHS 51); ${strictArudha ? 'arudhas without 1/7 exception.' : '* = 1/7→10/4 exception.'}`}
             </div>
           </section>
         );

@@ -8,18 +8,22 @@ import seplAssetUrl from '@jyotish/ephemeris-swisseph-wasm/ephe/sepl_18.se1?url'
 import semoAssetUrl from '@jyotish/ephemeris-swisseph-wasm/ephe/semo_18.se1?url';
 import leapAssetUrl from '@jyotish/ephemeris-swisseph-wasm/ephe/seleapsec.txt?url';
 import {
+  SATURN_TRANSITION_LOOKAHEAD_DAYS,
+  SATURN_TRANSITION_LOOKBACK_DAYS,
   calculateBasicChart,
   calculateDay,
-  calculateTransits,
-  type TransitRequest,
-  type TransitResult,
-  type DayRequest,
-  type DayResult,
   calculateFullChart,
+  calculateSaturnSignTransitions,
+  calculateTransits,
   type BasicChartResult,
   type CalculationConfig,
+  type DayRequest,
+  type DayResult,
   type FullChartResult,
   type GeoCoordinates,
+  type SaturnSignTransition,
+  type TransitRequest,
+  type TransitResult,
   type UtDateTime,
 } from '@jyotish/core';
 
@@ -339,6 +343,46 @@ function getProvider(): Promise<SwissEphemerisWasmProvider> {
   return providerPromise;
 }
 
+const SATURN_CACHE_PAD_DAYS = 5 * 365.25;
+let saturnTransitionCache: {
+  key: string;
+  startJd: number;
+  endJd: number;
+  transitions: readonly SaturnSignTransition[];
+} | null = null;
+
+function getCachedSaturnTransitions(
+  provider: SwissEphemerisWasmProvider,
+  req: TransitRequest,
+): readonly SaturnSignTransition[] {
+  const obsTag =
+    req.config.coordinateFrame === 'topocentric'
+      ? `${req.observer.latitude.toFixed(4)},${req.observer.longitude.toFixed(4)},${req.observer.elevationMeters ?? 0}`
+      : 'geo';
+  const key = `${req.config.ayanamsha}|${req.config.coordinateFrame}|${obsTag}|${provider.hasSwissEphemerisFiles ? 'swe' : 'mosh'}`;
+  if (
+    saturnTransitionCache &&
+    saturnTransitionCache.key === key &&
+    req.jdUt >= saturnTransitionCache.startJd + SATURN_TRANSITION_LOOKBACK_DAYS &&
+    req.jdUt <= saturnTransitionCache.endJd - SATURN_TRANSITION_LOOKAHEAD_DAYS
+  ) {
+    return saturnTransitionCache.transitions;
+  }
+  const lookbackDays = SATURN_TRANSITION_LOOKBACK_DAYS + SATURN_CACHE_PAD_DAYS;
+  const lookaheadDays = SATURN_TRANSITION_LOOKAHEAD_DAYS + SATURN_CACHE_PAD_DAYS;
+  const transitions = calculateSaturnSignTransitions(provider, req.jdUt, req.observer, req.config, {
+    lookbackDays,
+    lookaheadDays,
+  });
+  saturnTransitionCache = {
+    key,
+    startJd: req.jdUt - lookbackDays,
+    endJd: req.jdUt + lookaheadDays,
+    transitions,
+  };
+  return transitions;
+}
+
 self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   const req = event.data;
   try {
@@ -359,9 +403,11 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
 
     const t0 = performance.now();
     if (req.type === 'transits') {
-      const result = calculateTransits(provider, req.request, {
-        includeSaturnSignTransitions: true,
-      });
+      const base = calculateTransits(provider, req.request);
+      const result: TransitResult = {
+        ...base,
+        saturnSignTransitions: getCachedSaturnTransitions(provider, req.request),
+      };
       self.postMessage({
         id: req.id,
         type: 'transits',

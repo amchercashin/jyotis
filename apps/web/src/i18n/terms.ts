@@ -11,6 +11,21 @@ export type Locale = 'ru' | 'en';
 export type TerminologyStyle = 'localized' | 'sanskrit';
 export type RetrogradeStyle = 'parentheses' | 'index_r' | 'rx';
 
+export function formatOrdinalEn(n: number): string {
+  const mod100 = Math.abs(n) % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (Math.abs(n) % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
+}
+
 export function formatRetroTableBadge(style: RetrogradeStyle): string {
   if (style === 'rx') return '℞';
   if (style === 'index_r') return 'R';

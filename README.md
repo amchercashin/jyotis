@@ -10,17 +10,16 @@
 [Сообщить об ошибке](https://github.com/amchercashin/jyotis/issues/new?template=bug_report.yml) ·
 [Errata](https://github.com/amchercashin/jyotis/issues/new?template=errata.yml)
 
-> **Статус.** Кандидат **2.3.0** — интеграционная ветка `integration/v2.3-review`
-> (база `3c3fc51`; интеграционный HEAD `8133c51` + docs-синхронизация W4b).
-> W1–W5b влиты: формулы исправлены по W1, состояние/UX/печать доработаны,
-> добавлены 50-кейсовая астрономическая сверка и state-safety E2E. Инженерные
-> врата и ручной smoke пройдены ([подробности](docs/verification.md)).
-> Публичный `/jyotis/` пока обслуживает `3c3fc51`; кандидат **не задеплоен и не
-> помечен тегом**. Пилот с практикующими астрологами не проводился; независимого
-> эталона JHora нет — school-допущения W1 раскрыты в UI и docs, но не подтверждены
-> экспертом. Это кандидат к ревью и решению владельца, а не «проверенный релиз».
+> **Статус.** Выпуск **2.3.0** на `main` (база v2.2 `3c3fc51`, сведены W1–W5b +
+> доработки независимого ревью). Формулы v2.2 исправлены по W1 (включая
+> согласование `bhavaDrishti` с `drigBalaContribution`), сохранность состояния,
+> UX, печать и ИИ-паспорт доработаны, добавлены 50-кейсовая астрономическая сверка
+> и state-safety E2E. Инженерные врата, реальный PDF-аудит 36 карт и ручной smoke
+> пройдены ([подробности](docs/verification.md)). Пилот с практикующими астрологами
+> не проводился; независимого эталона JHora нет — school-допущения W1 раскрыты в UI
+> и docs, но не подтверждены экспертом.
 
-## Что умеет (as-built кандидата 2.3.0)
+## Что умеет (as-built 2.3.0)
 
 - **Карта и база.** Расчёт в браузере (Swiss Ephemeris WASM в Web Worker), 16
   Шодашаварг, Вимшоттари до 5 уровней, Бхава-чалит, Панчанга, чувствительность
@@ -90,8 +89,8 @@
   со скринридером не проводился; унификация порядка вкладок частичная, плотность
   слоёв остаётся ограничением. E2E и native-verify workflows добавлены, но на
   GitHub ещё не запускались.
-- Публичный `/jyotis/` — `3c3fc51` из `main`; `/newver/` — только redirect.
-  Устаревшие ветки/worktrees не удалялись (решение владельца).
+- Публичный `/jyotis/` публикует `main` (`2.3.0`); `/newver/` — только redirect.
+  Устаревшие рабочие ветки/worktrees не удалялись автоматически.
 
 ## Проверка и обратная связь
 
@@ -160,7 +159,7 @@ pnpm dev:web          # локальный dev-сервер
 pnpm lint             # Biome lint
 pnpm format:check     # Biome format
 pnpm typecheck        # TypeScript (включая worker и тесты)
-pnpm test             # Vitest (43 файла / 358 тестов)
+pnpm test             # Vitest (43 файла / 359 тестов)
 pnpm test:e2e         # Playwright state-safety (Chrome; в CI — Chromium)
 pnpm build:web        # production PWA-сборка + LICENSE/NOTICE/LICENSES в dist/
 pnpm build:pages      # артефакт GitHub Pages по channels.json (проверяет лицензии)
@@ -197,10 +196,9 @@ node tools/verify/verify-ephemeris.mjs --no-write  # Contour 1: native C vs WASM
 
 ## Публикация и откат
 
-Основной адрес `/jyotis/` публикует `main` (сейчас `3c3fc51`) по
+Основной адрес `/jyotis/` публикует `main` (`2.3.0`) по
 `publish: "newver"` в [tools/pages/channels.json](tools/pages/channels.json);
 `/newver/` — redirect на основной адрес с сохранением хэша и очисткой прежнего
-preview-кэша. v1 закреплён тегом `v1-legacy-backup` (`d96242b`); возврат — через
-изменение `channels.json` и деплой. Подробности — [tools/pages/README.md](tools/pages/README.md).
-Кандидат 2.3.0 (`integration/v2.3-review`) не задеплоен; теги не ставились,
-`main` не изменялся и не пушился.
+preview-кэша. Предыдущая v2.2 (`3c3fc51`) закреплена тегом `v2.2.0-pre-2.3`;
+v1 закреплён тегом `v1-legacy-backup` (`d96242b`). Подробности —
+[tools/pages/README.md](tools/pages/README.md).

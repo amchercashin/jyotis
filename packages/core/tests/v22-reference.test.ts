@@ -142,6 +142,18 @@ describe('v2.2 Shadbala reference values (BPHS 27.8–9, 27.19; ahargana before 
       'Saturn',
       'Sun',
     ]);
+
+    // Bhava Drishti uses the exact same drigBalaContribution rule as Graha Drig
+    // Bala (no contradiction for malefic Mercury on houses vs planets): House 3
+    // (Sagittarius, lord Jupiter, Dig 10) gets +27.84 virupas from malefic
+    // Mercury's 0.75d BPHS 27.29 clause (68.08 instead of 40.24).
+    const house3 = sb.bhavas.find((b) => b.house === 3)!;
+    expect(house3.bhavaDrishti).toBeCloseTo(68.08, 2);
+    expect(house3.totalVirupas).toBeCloseTo(567.59, 2);
+    expect(house3.totalVirupas).toBeCloseTo(
+      house3.bhavadhipati + house3.bhavaDig + house3.bhavaDrishti,
+      1,
+    );
   });
 
   it('Ahargana before sunrise uses the previous sunrise: 2026-07-24 03:00 MSK -> Masa lord Mercury, Vara Jupiter', () => {

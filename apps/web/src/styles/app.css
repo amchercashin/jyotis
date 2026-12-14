@@ -6181,7 +6181,8 @@ input[type="time"] {
   width: 100%;
   min-height: 22px;
   padding: 1px;
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: -0.02em;
   line-height: 1.12;
 }
 

@@ -291,20 +291,20 @@ describe('v2.2 Core Modules — Jaimini, Shadbala/Bhavabala, Yogini & Chara Dash
         '| 7 | Солнце | 87.0 | 42.5 | 120.9 | 22.9 | 60.0 | 14.8 | 348.2 | 5.80 | 6.5 / 390 | 89% |',
       );
       expect(md).toContain(
-        '- **Сильнейшая граха:** #1 Венера — 8.48 рупы (508.5 вирупа), 154% от нормы БПХШ (5.5 рупы / 330 вирупа).',
+        '- **Сильнейшая граха:** #1 Венера — 8.48 рупы (508.5 вирупы), 154% от нормы БПХШ (5.5 рупы / 330 вируп).',
       );
       expect(md).toContain(
-        '- **Слабейшая граха:** #7 Солнце — 5.80 рупы (348.2 вирупа), 89% от нормы БПХШ.',
+        '- **Слабейшая граха:** #7 Солнце — 5.80 рупы (348.2 вирупы), 89% от нормы БПХШ.',
       );
 
       // Bhavabala: top-3 + weakest and the full ranked 12-house table.
-      expect(md).toContain('### Бхавабала (12 домов; рупы / вирупа; норма домов в БПХШ не задана)');
+      expect(md).toContain('### Бхавабала (12 домов; рупы / вирупы; норма домов в БПХШ не задана)');
       expect(md).toContain(
-        '- **Сильнейшие дома:** #1 1-й дом — 9.93 рупы (595.6 вирупа); #2 12-й дом — 9.33 рупы (559.8 вирупа); #3 3-й дом — 9.00 рупы (539.8 вирупа).',
+        '- **Сильнейшие дома:** #1 1-й дом — 9.93 рупы (595.6 вирупы); #2 3-й дом — 9.46 рупы (567.6 вирупы); #3 12-й дом — 9.33 рупы (559.8 вирупы).',
       );
-      expect(md).toContain('- **Слабейший дом:** #12 5-й дом — 4.86 рупы (291.8 вирупа).');
+      expect(md).toContain('- **Слабейший дом:** #12 5-й дом — 4.96 рупы (297.7 вирупы).');
       expect(md).toContain('| 1 | 1 | Весы | Венера | 9.93 | 595.6 |');
-      expect(md).toContain('| 12 | 5 | Водолей | Сатурн | 4.86 | 291.8 |');
+      expect(md).toContain('| 12 | 5 | Водолей | Сатурн | 4.96 | 297.7 |');
     });
 
     it('includes Jaimini (AK, Karakamsha, AL/UL, arudhas) and active Chara/Yogini chains', () => {
@@ -328,8 +328,21 @@ describe('v2.2 Core Modules — Jaimini, Shadbala/Bhavabala, Yogini & Chara Dash
         '- **Йогини-даша (на 2026-12-06):** Махадаша: Сиддха (2024-11-23 — 2031-11-24) → Антардаша: Санката (2026-04-04 — 2027-10-24) → Пратьянтардаша: Бхрамари (2026-11-11 — 2027-01-13).',
       );
       expect(md).toContain('Чара-даша — правило К.Н. Рао');
-      expect(md).toContain('BPHS 51 иная');
+      expect(md).toContain('БПХШ 51 иная');
       expect(md).toContain('Независимая сверка с JHora/экспертом не выполнялась.');
+
+      // Strict arudhaException config is reflected honestly in the passport.
+      const strictChart = {
+        ...putinChart,
+        config: { ...putinChart.config, arudhaException: 'no_exception' as const },
+      };
+      const strictRu = serializeChartForAi(strictChart, meta);
+      expect(strictRu).toContain('Все 12 арудх (строго, без исключения 1/7):');
+      expect(strictRu).toContain('AL Весы ·');
+      expect(strictRu).not.toContain('исключение 1/7→10/4');
+      const strictEn = serializeChartForAi(strictChart, { ...meta, locale: 'en' });
+      expect(strictEn).toContain('All 12 arudhas (strict, no 1/7 exception):');
+      expect(strictEn).not.toMatch(/[А-Яа-яЁё]/);
     });
 
     it('respects anonymization for the new sections and resolves alt dashas on the event date', () => {
