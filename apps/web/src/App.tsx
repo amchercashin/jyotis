@@ -9,13 +9,7 @@ import {
   type CSSProperties,
 } from 'react';
 import {
-  STORAGE_SCHEMA_VERSION,
   decodeChartFromHash,
-  encodeChartToHash,
-  parseJhdFile,
-  toAutoLocalDateTime,
-  isValidIsoLocalDateTime,
-  serializeToJhd,
   type CelestialBody,
   type RashiIndex,
   type SavedChartRecord,
@@ -47,13 +41,13 @@ import { StorageStatusCard } from './components/StorageStatusCard.tsx';
 import { TermContextProvider } from './components/TermContext.tsx';
 import {
   FAMOUS_CHARTS_COUNT,
-  famousChartToSavedRecord,
   matchesFamousQuery,
   type FamousChartCategory,
   type FamousChartEntry,
 } from './data/roddenMeta.ts';
 import { STARTER_CHARTS_BY_ID } from './data/starterCharts.ts';
 import { useChartCalculation } from './hooks/useChartCalculation.ts';
+import { useChartPersistence } from './hooks/useChartPersistence.ts';
 import { useEventTime, NOW_AT_BIRTHPLACE } from './hooks/useEventTime.ts';
 import { periodDisplay } from './utils/periodDates.ts';
 import { useChartEditor } from './hooks/useChartEditor.ts';
@@ -70,16 +64,13 @@ import { UI_TEXT } from './i18n/terms.ts';
 import { channelTitle } from './services/channel.ts';
 import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.ts';
 import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
-import { chartRepository, createChartId, isUntouchedDemoChart } from './services/chartDb.ts';
+import { chartRepository } from './services/chartDb.ts';
 import { safeCopyText } from './services/clipboard.ts';
-import { ensureOfflineCitiesIndexed, lookupTimezoneByCoords } from './services/geoService.ts';
+import { ensureOfflineCitiesIndexed } from './services/geoService.ts';
 import {
   buildPrintDocumentTitle,
-  downloadTextFile,
   formatOffsetStr,
-  getLocalTodayDateStr,
   jdToLocalTimeStr,
-  makeRecordDraftSignature,
   nowAsJdUt,
   type CenterTab,
   type DbPanelTab,
@@ -563,402 +554,53 @@ export function App() {
     window.requestAnimationFrame(() => mobileChartButton.current?.focus({ preventScroll: true }));
   }, [switchMobileSection]);
 
-  // CRUD, import/export & share handlers
-  const handleSaveChart = async (): Promise<boolean> => {
-    if (saveBlocked) {
-      showToast(
-        zoneProblem ??
-          (incomplete
-            ? locale === 'ru'
-              ? 'Проверьте дату и время рождения'
-              : 'Check the birth date and time'
-            : locale === 'ru'
-              ? 'Расчёт ещё не завершён'
-              : 'Calculation is still in progress'),
-      );
-      return false;
-    }
-    try {
-      const saved = await chartRepository.save(editor.buildCurrentRecord(tzResolution));
-      const list = await chartRepository.list();
-      setStorageError(null);
-      setSavedCharts(list);
-      if (activeIdRef.current === saved.id) {
-        if (!editor.chartName.trim() && draftRef.current === editor.currentDraftSignature)
-          editor.setChartName(saved.name);
-        editor.setSavedDraftSignature(makeRecordDraftSignature(saved));
-      }
-      showToast(
-        anonymize
-          ? locale === 'ru'
-            ? 'Карта сохранена локально'
-            : 'Chart saved locally'
-          : locale === 'ru'
-            ? `Карта «${saved.name}» сохранена локально`
-            : `Saved "${saved.name}" locally`,
-      );
-      return draftRef.current === editor.currentDraftSignature;
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      setStorageError(msg);
-      showToast(
-        locale === 'ru' ? `Не удалось сохранить карту: ${msg}` : `Failed to save chart: ${msg}`,
-        { ms: 5000 },
-      );
-      return false;
-    }
-  };
+  const displayChartTitle = anonymize ? t.nativeAnon : editor.chartName;
 
-  const handleSaveAndApplyUpdate = async () => {
-    const ok = await handleSaveChart();
-    if (ok) {
-      void sharedAppUpdater.applyUpdate();
-    }
-  };
-
-  const handleCheckForUpdates = async () => {
-    const snap = await sharedAppUpdater.checkForUpdates({ manual: true });
-    if (snap.status === 'up_to_date') {
-      showToast(locale === 'ru' ? 'Установлена последняя версия Jyotish' : 'Jyotish is up to date');
-    } else if (snap.status === 'offline') {
-      showToast(
-        locale === 'ru'
-          ? 'Нет сети — проверка обновлений недоступна'
-          : 'Offline — cannot check for updates',
-      );
-    } else if (snap.updateAvailable || snap.updatedInOtherTab) {
-      showToast(
-        locale === 'ru'
-          ? 'Найдена новая версия Jyotish — нажмите «Обновить»'
-          : 'New version of Jyotish found — click Update',
-      );
-    }
-  };
-
-  const handleSaveFamousToMyCharts = async (entry: FamousChartEntry) => {
-    try {
-      const rec = famousChartToSavedRecord(entry, locale);
-      const saved = await chartRepository.save(rec);
-      const list = await chartRepository.list();
-      setStorageError(null);
-      setSavedCharts(list);
-      showToast(anonymize ? t.addedToMyChartsToast : `${t.addedToMyChartsToast}: «${saved.name}»`);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      setStorageError(msg);
-      showToast(msg, { ms: 5000 });
-    }
-  };
-
-  const canLeaveChart = () =>
-    !dirtyRef.current ||
-    window.confirm(
-      locale === 'ru'
-        ? 'В текущей карте есть несохранённые изменения. Продолжить без сохранения?'
-        : 'The current chart has unsaved changes. Continue without saving?',
-    );
-
-  const openSavedChart = (record: SavedChartRecord) => {
-    if (record.id !== editor.activeId) {
-      if (!canLeaveChart()) return;
-      editor.loadChartIntoEditor(record);
-    }
-    switchMobileSection('charts');
-    if (!effectiveDrawerPinned) setActiveDrawer(null);
-  };
-
-  const handleOpenFamousChart = (entry: FamousChartEntry) => {
-    if (!canLeaveChart()) return;
-    const existingSaved = savedCharts.find((c) => c.id === entry.id);
-    if (existingSaved && !isUntouchedDemoChart(existingSaved)) {
-      editor.loadChartIntoEditor(existingSaved);
-    } else {
-      editor.loadChartIntoEditor(famousChartToSavedRecord(entry, locale));
-    }
-    switchMobileSection('charts');
-    if (!effectiveDrawerPinned) setActiveDrawer(null);
-  };
-
-  const handleDeleteChart = async (rec: SavedChartRecord) => {
-    if (rec.id === editor.activeId && !canLeaveChart()) return;
-    try {
-      await chartRepository.softDelete(rec.id);
-      const list = await chartRepository.list();
-      setStorageError(null);
-      setSavedCharts(list);
-      if (rec.id === activeIdRef.current && draftRef.current === editor.currentDraftSignature) {
-        if (list[0]) editor.loadChartIntoEditor(list[0]);
-        else editor.handleNewChart();
-      }
-      showToast(anonymize ? t.deletedToast : `${t.deletedToast}: «${rec.name}»`, {
-        undoLabel: t.undo,
-        ms: 5200,
-        onUndo: () => {
-          void (async () => {
-            try {
-              await chartRepository.restore(rec);
-              const refreshed = await chartRepository.list();
-              setSavedCharts(refreshed);
-              showToast(t.restoredToast);
-            } catch (undoErr) {
-              showToast(undoErr instanceof Error ? undoErr.message : String(undoErr));
-            }
-          })();
-        },
-      });
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      setStorageError(msg);
-      showToast(msg, { ms: 5000 });
-    }
-  };
-
-  const handleImportJhd = async (file: File) => {
-    try {
-      if (file.size > 1024 * 1024) {
-        throw new Error(
-          locale === 'ru'
-            ? 'Файл .jhd слишком большой (максимум 1 МБ)'
-            : '.jhd file is too large (max 1 MB)',
-        );
-      }
-      const text = await file.text();
-      const parsed = parseJhdFile(text, file.name);
-      const detectedTz = await lookupTimezoneByCoords(
-        parsed.coordinates.latitude,
-        parsed.coordinates.longitude,
-      );
-      const rec: SavedChartRecord = {
-        id: createChartId(),
-        schemaVersion: STORAGE_SCHEMA_VERSION,
-        name: parsed.name,
-        localDateTime: parsed.localDateTime,
-        calendar: 'auto',
-        locationName:
-          [parsed.locationName, parsed.countryName].filter(Boolean).join(', ') || 'JHora Import',
-        coordinates: parsed.coordinates,
-        ianaTimezone: detectedTz,
-        utcOffsetMinutes: parsed.utcOffsetMinutes,
-        isManualOffset: true,
-        tags: ['jhd'],
-        notes: `${locale === 'ru' ? 'Импортировано из' : 'Imported from'} ${file.name}`,
-        presetId: editor.calcConfig.presetId,
-        ...(editor.calcConfig.presetId === 'custom' ? { calcConfig: editor.calcConfig } : {}),
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-      const saved = await chartRepository.save(rec);
-      const list = await chartRepository.list();
-      setSavedCharts(list);
-      const keptDraft = dirtyRef.current || draftRef.current !== editor.currentDraftSignature;
-      if (!keptDraft) editor.loadChartIntoEditor(saved);
-      showToast(
-        keptDraft
-          ? locale === 'ru'
-            ? 'Карта добавлена в базу. Черновик остался открыт.'
-            : 'Chart imported. Your draft is still open.'
-          : locale === 'ru'
-            ? 'Карта из .jhd открыта'
-            : 'Opened .jhd chart',
-      );
-    } catch (err) {
-      showToast(err instanceof Error ? err.message : 'JHD parse error');
-    }
-  };
-
-  const handleExportJhd = () => {
-    if (saveBlocked) return;
-    const portable = toAutoLocalDateTime(editor.localDateTimeIso, editor.calendar);
-    if (!isValidIsoLocalDateTime(portable)) {
-      showToast(locale === 'ru' ? 'Дата вне диапазона .jhd' : 'Date is outside the .jhd range');
-      return;
-    }
-    const jhd = serializeToJhd({
-      calendar: editor.calendar,
-      localDateTime: editor.localDateTimeIso,
-      utcOffsetMinutes: editor.utcOffsetMinutes,
-      coordinates: {
-        latitude: editor.latitude,
-        longitude: editor.longitude,
-        ...(editor.elevationMeters !== undefined
-          ? { elevationMeters: editor.elevationMeters }
-          : {}),
-      },
-      hideIdentity: anonymize,
-      locationName: editor.locationName,
-      ...(editor.countryCode && !anonymize ? { countryName: editor.countryCode } : {}),
-    });
-    const safeName = (anonymize ? 'native' : editor.chartName).replace(
-      /[^a-zA-Zа-яА-ЯёЁ0-9_-]+/g,
-      '_',
-    );
-    downloadTextFile(`${safeName}.jhd`, jhd);
-    if (portable !== editor.localDateTimeIso) {
-      showToast(
-        (locale === 'ru' ? 'Дата для календаря .jhd · ' : 'Date in the .jhd calendar · ') +
-          portable.slice(0, 10),
-      );
-    }
-  };
-
-  const handleExportJson = async () => {
-    if (
-      anonymize &&
-      !window.confirm(
-        locale === 'ru'
-          ? 'Полная резервная копия включает имена, места и заметки всех сохранённых карт. Скачать её на это устройство?'
-          : 'A full backup includes names, places and notes for all saved charts. Download it to this device?',
-      )
-    )
-      return;
-    try {
-      const json = await chartRepository.exportJson();
-      downloadTextFile(
-        `jyotish-backup-${getLocalTodayDateStr()}.json`,
-        json,
-        'application/json;charset=utf-8',
-      );
-      storageHealth.recordBackupExport();
-      showToast(locale === 'ru' ? 'JSON-бэкап карт сохранён' : 'JSON chart backup downloaded');
-    } catch (err) {
-      showToast(err instanceof Error ? err.message : 'JSON export error', { ms: 5000 });
-    }
-  };
-
-  const handleImportJson = async (file: File) => {
-    try {
-      if (file.size > 10 * 1024 * 1024) {
-        throw new Error(
-          locale === 'ru'
-            ? 'Файл бэкапа слишком большой (максимум 10 МБ)'
-            : 'Backup file is too large (max 10 MB)',
-        );
-      }
-      const hadOwnBefore = storageHealth.ownCount > 0;
-      const text = await file.text();
-      const result = await chartRepository.importJson(
-        text,
-        locale,
-        dirtyRef.current ? activeIdRef.current : undefined,
-      );
-      const list = await chartRepository.list();
-      setStorageError(null);
-      setSavedCharts(list);
-      storageHealth.recordBackupImport(hadOwnBefore);
-
-      const updatedActive = result.records.find((r) => r.id === editor.activeId);
-      if (!dirtyRef.current && draftRef.current === editor.currentDraftSignature) {
-        const next = updatedActive ?? (!hadOwnBefore ? result.records[0] : undefined);
-        if (next) editor.loadChartIntoEditor(next);
-      }
-
-      const details =
-        locale === 'ru'
-          ? [
-              result.added > 0 ? `новых: ${result.added}` : '',
-              result.copies > 0 ? `из них отдельных копий: ${result.copies}` : '',
-              result.updated > 0 ? `обновлено: ${result.updated}` : '',
-              result.skipped > 0 ? `пропущено: ${result.skipped}` : '',
-            ]
-              .filter(Boolean)
-              .join(', ')
-          : [
-              result.added > 0 ? `${result.added} added` : '',
-              result.copies > 0 ? `including ${result.copies} separate copies` : '',
-              result.updated > 0 ? `${result.updated} updated` : '',
-              result.skipped > 0 ? `${result.skipped} skipped` : '',
-            ]
-              .filter(Boolean)
-              .join(', ');
-
-      showToast(
-        locale === 'ru'
-          ? `Импортировано карт: ${result.imported}${details ? ` (${details})` : ''}`
-          : `Imported ${result.imported} chart(s)${details ? ` (${details})` : ''}`,
-        { ms: 4500 },
-      );
-    } catch (err) {
-      showToast(err instanceof Error ? err.message : 'JSON import error', { ms: 5000 });
-    }
-  };
-
-  const handleRequestStorageProtection = async () => {
-    const next = await storageHealth.requestStorageProtection();
-    if (next === 'protected') {
-      showToast(locale === 'ru' ? 'Защита от автоочистки включена' : 'Persistent storage enabled');
-    } else if (!pwaInstall.standalone) {
-      showToast(
-        locale === 'ru'
-          ? 'Браузер не включил защиту. Установка как приложения (PWA) или закладка помогает — держите JSON-бэкап.'
-          : 'Browser did not grant persistence. Installing as a PWA or bookmarking helps — keep a JSON backup.',
-        { ms: 5200 },
-      );
-    } else {
-      showToast(
-        locale === 'ru'
-          ? 'Браузер не подтвердил защиту — держите свежий JSON-бэкап.'
-          : 'Browser did not confirm persistence — keep a fresh JSON backup.',
-        { ms: 4800 },
-      );
-    }
-  };
-
-  const handleOpenInstall = () => {
-    if (pwaInstall.canNativeInstall && pwaInstall.platform !== 'ios') {
-      void pwaInstall.promptNativeInstall().then((outcome) => {
-        if (outcome === null) setInstallModalOpen(true);
-      });
-      return;
-    }
-    setInstallModalOpen(true);
-  };
-
-  const handleShareLink = async () => {
-    if (!canExport) return;
-    const hash = encodeChartToHash(editor.buildCurrentRecord(tzResolution), anonymize, locale);
-    const url = `${window.location.origin}${window.location.pathname}#${hash}`;
-    const ok = await safeCopyText(url);
-    showToast(ok ? t.copiedLinkToast : t.clipboardErrorToast);
-  };
-
-  const handlePrint = () => {
-    if (!canExport) return;
-    const triggerPrint = () => {
-      const prevTitle = document.title;
-      document.title = buildPrintDocumentTitle(
-        displayChartTitle,
-        editor.birthDate,
-        anonymize,
-        locale,
-      );
-      window.print();
-      window.setTimeout(() => {
-        if (document.title !== prevTitle) {
-          document.title = channelTitle(UI_TEXT[locale].pageTitle, locale);
-        }
-      }, 300);
-    };
-
-    if (printReady) {
-      triggerPrint();
-      return;
-    }
-    void loadPrintSheet()
-      .then(() => {
-        setPrintReady(true);
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => triggerPrint());
-        });
-      })
-      .catch(() => {
-        showToast(
-          locale === 'ru'
-            ? 'Не удалось загрузить модуль печати — возможно, вышло обновление приложения'
-            : 'Failed to load print module — try refreshing the app',
-          { ms: 5000 },
-        );
-      });
-  };
+  // CRUD, import/export, print & share handlers (extracted to useChartPersistence)
+  const {
+    canLeaveChart,
+    handleSaveChart,
+    handleSaveAndApplyUpdate,
+    handleCheckForUpdates,
+    handleSaveFamousToMyCharts,
+    openSavedChart,
+    handleOpenFamousChart,
+    handleDeleteChart,
+    handleImportJhd,
+    handleExportJhd,
+    handleExportJson,
+    handleImportJson,
+    handleRequestStorageProtection,
+    handleOpenInstall,
+    handleShareLink,
+    handlePrint,
+  } = useChartPersistence({
+    locale,
+    anonymize,
+    displayChartTitle,
+    editor,
+    tzResolution,
+    saveBlocked,
+    canExport,
+    zoneProblem,
+    incomplete,
+    savedCharts,
+    setSavedCharts,
+    setStorageError,
+    storageHealth,
+    pwaInstall,
+    setInstallModalOpen,
+    activeIdRef,
+    draftRef,
+    dirtyRef,
+    effectiveDrawerPinned,
+    setActiveDrawer,
+    switchMobileSection,
+    printReady,
+    setPrintReady,
+    loadPrintSheet,
+    showToast,
+  });
 
   // Derived values for charts, yogas, TZ summary, and DB filters
   const activeYoga = hoveredYoga ?? pinnedYoga;
@@ -1110,7 +752,6 @@ export function App() {
       }));
   }, [selectedGraha, yogaReport, locale, pinnedYoga, handleShowYogaOnChart]);
 
-  const displayChartTitle = anonymize ? t.nativeAnon : editor.chartName;
   const displayPlace = anonymize ? '' : editor.locationName;
   const chartDate = formatIsoDateForDisplay(
     editor.birthDate,

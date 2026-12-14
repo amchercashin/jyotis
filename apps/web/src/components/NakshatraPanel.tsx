@@ -236,3 +236,5 @@ export function NakshatraPanel({ chart, current, locale, terminology, follow, in
     </>
   );
 }
+
+export default NakshatraPanel;

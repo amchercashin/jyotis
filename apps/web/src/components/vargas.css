@@ -1,0 +1,74 @@
+.varga-controls {
+  justify-content: space-between;
+}
+.varga-controls label {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  gap: 6px;
+}
+.varga-table button {
+  display: flex;
+  align-items: baseline;
+  text-align: left;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.varga-table button b {
+  color: var(--accent);
+  min-width: 3.1em;
+}
+.varga-table :is(th, td):last-child {
+  text-align: right;
+}
+.varga-table :is(th, td):nth-last-child(2) {
+  text-align: center;
+}
+.varga-table td.varga-topic {
+  white-space: normal;
+}
+.varga-table .varga-change {
+  font-weight: 650;
+}
+.varga-table .varga-holds,
+.varga-table .varga-topic {
+  color: var(--muted);
+}
+@container positions (max-width: 760px) {
+  .varga-table .varga-topic {
+    display: none;
+  }
+}
+@container positions (min-width: 425px) and (max-width: 590px) {
+  .varga-table.data-table td {
+    padding: 5px 3px;
+    font-size: 11.5px;
+  }
+  .varga-table.data-table th {
+    font-size: 9.6px;
+  }
+}
+@container positions (max-width: 424px) {
+  .varga-table button span {
+    display: none;
+  }
+  .varga-table button b {
+    min-width: 0;
+  }
+  .varga-table.data-table td {
+    padding-block: 9px;
+    font-size: 11.8px;
+  }
+  .varga-table.data-table th {
+    max-width: 67px;
+    white-space: normal;
+  }
+  .varga-controls label {
+    font-size: 11px;
+  }
+}

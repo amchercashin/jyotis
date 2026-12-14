@@ -5,36 +5,37 @@ import {
   CHARA_KARAKAS_8,
   type CharaKaraka,
   RASHIS,
-  SHODASHAVARGAS,
   charaKarakas,
   formatDms,
-  formatSignedNearest,
   type CelestialBody,
   type FullChartResult,
   type RashiIndex,
   type SevenGraha,
   type VargaId,
 } from '@jyotish/core';
+import { HOUSE_TOPICS, type HouseLookup } from '../data/houseTopics.ts';
 import {
   formatDignity,
   formatDignityShortTag,
   formatGrahaName,
+  formatPanchadha,
   formatRashiName,
   formatRetroTableBadge,
-  formatPanchadha,
   type Locale,
-  type TerminologyStyle,
   type RetrogradeStyle,
+  type TerminologyStyle,
 } from '../i18n/terms.ts';
 import { TABLE_VIEWS, type TableView } from '../services/uiPrefs.ts';
-import { HousePanel, HOUSE_TOPICS, type HouseLookup } from './HousePanel.tsx';
-import { NakshatraPanel } from './NakshatraPanel.tsx';
-import { Term } from './Term.tsx';
 import { ChunkErrorBoundary } from './ChunkErrorBoundary.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
+import { Term } from './Term.tsx';
 import './positions.css';
 
 const AshtakavargaPanel = lazy(() => import('./AshtakavargaPanel.tsx'));
+const HousePanel = lazy(() => import('./HousePanel.tsx'));
+const NakshatraPanel = lazy(() => import('./NakshatraPanel.tsx'));
+const VargaMatrixPanel = lazy(() => import('./VargaMatrixPanel.tsx'));
+const ChakraCentersPanel = lazy(() => import('./ChakraCentersPanel.tsx'));
 
 export interface PositionsControls {
   view: TableView;
@@ -46,7 +47,12 @@ export interface PositionsControls {
   corridorMinutes: number;
   changeCorridor: (minutes: number) => void;
   followPlanet: (body: CelestialBody) => void;
+  /** Optional filter of sub-tabs to display in pos-nav (used when top-level navigation exposes panels directly). */
+  visibleViews?: readonly TableView[];
+  /** Hide the internal sub-nav when rendered as a standalone tool panel. */
+  hideNav?: boolean;
 }
+
 interface Props extends PositionsControls {
   onReloadApp?: () => void;
   chart: FullChartResult;
@@ -56,6 +62,7 @@ interface Props extends PositionsControls {
   selected: CelestialBody | null;
   select: (body: CelestialBody | null) => void;
 }
+
 const names: Record<Locale, Record<CharaKaraka, string>> = {
   ru: {
     AK: 'Атма · личность',
@@ -78,6 +85,7 @@ const names: Record<Locale, Record<CharaKaraka, string>> = {
     DK: 'Dara · partner',
   },
 };
+
 const labels = {
   ru: {
     positions: 'Положения',
@@ -100,6 +108,7 @@ const labels = {
     plain: 'Basics',
   },
 };
+
 export function Positions({
   view,
   onView,
@@ -111,6 +120,8 @@ export function Positions({
   corridorMinutes,
   changeCorridor,
   followPlanet,
+  visibleViews,
+  hideNav = false,
   chart,
   locale,
   terminology,
@@ -137,130 +148,100 @@ export function Positions({
     setFocus(b);
     select(selected === b ? null : b);
   };
-  const chooser = (
-    <select
-      className="pos-select"
-      aria-label={ru ? 'Планета для разбора' : 'Planet to inspect'}
-      value={current}
-      onChange={(e) => {
-        const b = e.target.value as CelestialBody;
-        setFocus(b);
-        followPlanet(b);
-      }}
-    >
-      {ALL_GRAHAS.map((b) => (
-        <option key={b} value={b}>
-          {name(b)}
-        </option>
-      ))}
-    </select>
-  );
+  const reloadFallback = onReloadApp ?? (() => window.location.reload());
   const nakshatraGuide = ru
     ? 'Нажмите номер или используйте стрелки. В закрашенных секторах есть грахи или лагна, контур отмечает выбранную накшатру.'
     : 'Select a number or use arrow keys. Filled sectors contain a graha or the ascendant. The outline marks your selection.';
-  const vargaGuide = ru
-    ? 'Строка открывает карту. В последнем столбце ближайшая смена лагны раньше (−) или позже (+). Прочерк означает, что в выбранном интервале смены нет.'
-    : 'Select a row to open a chart. The last column shows the closest ascendant change earlier (−) or later (+). A dash means no change within the interval.';
   const legend = ru ? 'Как читать таблицу' : 'Reading the table';
+  const navViews = visibleViews ?? TABLE_VIEWS;
+
+  const renderTableHelpPopover = () => (
+    <InfoPopover title={legend} ariaLabel={legend} align="right" width={365}>
+      <p>
+        {ru
+          ? 'Выберите строку, чтобы увидеть планету на картах и открыть её разбор. Дом отсчитывается от лагны D-1. В скобках после накшатры указана пада (четверть).'
+          : 'Select a row to locate a planet on the charts and inspect it. Houses count from the D-1 ascendant. The number after each nakshatra is its quarter (pada).'}
+      </p>
+      <p>
+        {ru
+          ? 'Зелёный — сильное положение, красный — ослабление или особое условие. ▫ — один знак в D-1 и D-9, ^ — сожжение, S — стоянка, * — смена дома в Чалите, Ганд. — ганданта.'
+          : 'Green marks strength, red marks debility or a special condition. ▫ same sign in D-1 and D-9, ^ combustion, S stationary, * shifted house in Chalit, Gand. gandanta.'}{' '}
+        {formatRetroTableBadge(retroStyle)} — {ru ? 'ретроградность' : 'retrograde'}.
+      </p>
+      <p>
+        {(['exalted', 'moolatrikona', 'own', 'debilitated'] as const)
+          .map((value) =>
+            [
+              formatDignityShortTag(value, locale, terminology)?.text,
+              formatDignity(value, locale, 'localized').replace(/ [↑↓]$/, ''),
+            ].join(' — '),
+          )
+          .join(' · ')}
+      </p>
+      <p>
+        {ru
+          ? 'В таблице «Связи» столбец «Связь» показывает отношение грахи к управителю её знака (диспозитору). Для узлов и собственного знака оно не вычисляется. Скорость в градусах за сутки доступна и в разборе грахи.'
+          : 'In Links, relation is the graha’s attitude to its sign lord (dispositor). It is omitted for nodes and a planet in its own sign. Daily speed is also shown in the planet panel.'}
+      </p>
+      <strong>
+        {ru ? 'Чара-караки' : 'Chara karakas'} · {scheme}
+      </strong>
+      <p>
+        {scheme === 8
+          ? ru
+            ? 'По убыванию градуса в знаке. Для Раху берём 30° минус его градус. Кету исключён.'
+            : 'Descending degrees in the sign. Rahu counts back from 30°. Ketu is excluded.'
+          : ru
+            ? 'По убыванию градуса в знаке, без Раху и Кету.'
+            : 'Descending degrees in the sign, excluding both nodes.'}{' '}
+        {ru ? 'При точном равенстве роль оставляем пустой.' : 'Exact ties remain unassigned.'}
+      </p>
+      {order.map((k) => (
+        <div key={k}>
+          {k} — {names[locale][k]}
+        </div>
+      ))}
+    </InfoPopover>
+  );
+
+  const renderNakshatraHelpPopover = () => (
+    <InfoPopover
+      align="right"
+      title={ru ? 'Накшатра-чакра' : 'Nakshatra chakra'}
+      ariaLabel={ru ? 'Как читать круг накшатр' : 'Reading the nakshatra wheel'}
+    >
+      <p>{nakshatraGuide}</p>
+      <p>
+        {ru
+          ? 'В центре даны долготы от 0° Овна. В таблице каждая четверть (пада) занимает 3°20′ в знаке D-1 и соответствует одному знаку D-9. Правая граница относится к следующей паде. Выбор планеты в строке открывает её разбор.'
+          : 'The centre counts from 0° Aries. Each quarter (pada) spans 3°20′ within a D-1 sign and maps to one D-9 sign. The right endpoint belongs to the next quarter. Select a planet in the table to inspect it.'}
+      </p>
+    </InfoPopover>
+  );
+
   return (
     <div className="positions">
-      <div className="pos-nav" role="group" aria-label={ru ? 'Вид таблицы' : 'Table view'}>
-        {TABLE_VIEWS.map((v) => (
-          <button type="button" key={v} aria-pressed={view === v} onClick={() => onView(v)}>
-            {labels[locale][v]}
-          </button>
-        ))}
-        {(view === 'positions' || detailed) && (
-          <InfoPopover title={legend} ariaLabel={legend} align="right" width={365}>
-            <p>
-              {ru
-                ? 'Выберите строку, чтобы увидеть планету на картах и открыть её разбор. Дом отсчитывается от лагны D-1. В скобках после накшатры указана пада (четверть).'
-                : 'Select a row to locate a planet on the charts and inspect it. Houses count from the D-1 ascendant. The number after each nakshatra is its quarter (pada).'}
-            </p>
-            <p>
-              {ru
-                ? 'Зелёный — сильное положение, красный — ослабление или особое условие. ▫ — один знак в D-1 и D-9, ^ — сожжение, S — стоянка, * — смена дома в Чалите, Ганд. — ганданта.'
-                : 'Green marks strength, red marks debility or a special condition. ▫ same sign in D-1 and D-9, ^ combustion, S stationary, * shifted house in Chalit, Gand. gandanta.'}{' '}
-              {formatRetroTableBadge(retroStyle)} — {ru ? 'ретроградность' : 'retrograde'}.
-            </p>
-            <p>
-              {(['exalted', 'moolatrikona', 'own', 'debilitated'] as const)
-                .map((value) =>
-                  [
-                    formatDignityShortTag(value, locale, terminology)?.text,
-                    formatDignity(value, locale, 'localized').replace(/ [↑↓]$/, ''),
-                  ].join(' — '),
-                )
-                .join(' · ')}
-            </p>
-            <p>
-              {ru
-                ? 'В таблице «Связи» столбец «Связь» показывает отношение грахи к управителю её знака (диспозитору). Для узлов и собственного знака оно не вычисляется. Скорость в градусах за сутки доступна и в разборе грахи.'
-                : 'In Links, relation is the graha’s attitude to its sign lord (dispositor). It is omitted for nodes and a planet in its own sign. Daily speed is also shown in the planet panel.'}
-            </p>
-            <strong>
-              {ru ? 'Чара-караки' : 'Chara karakas'} · {scheme}
-            </strong>
-            <p>
-              {scheme === 8
-                ? ru
-                  ? 'По убыванию градуса в знаке. Для Раху берём 30° минус его градус. Кету исключён.'
-                  : 'Descending degrees in the sign. Rahu counts back from 30°. Ketu is excluded.'
-                : ru
-                  ? 'По убыванию градуса в знаке, без Раху и Кету.'
-                  : 'Descending degrees in the sign, excluding both nodes.'}{' '}
-              {ru ? 'При точном равенстве роль оставляем пустой.' : 'Exact ties remain unassigned.'}
-            </p>
-            {order.map((k) => (
-              <div key={k}>
-                {k} — {names[locale][k]}
-              </div>
-            ))}
-          </InfoPopover>
-        )}
-        {view === 'vargas' && (
-          <InfoPopover
-            align="right"
-            width={355}
-            title={ru ? 'Лагна в варгах' : 'Varga ascendants'}
-            ariaLabel={ru ? 'Как читать варги' : 'Reading vargas'}
-          >
-            <p>{vargaGuide}</p>
-            <p>
-              {ru
-                ? 'Открытые карты остаются на месте. Для новой используется четвёртое окно. Погрешность связана с проверкой устойчивости вверху и не меняет время рождения. Знак планеты рассчитан на исходное время.'
-                : 'Open charts keep their slots. A new chart uses slot 4. This interval is shared with the stability indicator. Planet signs use the original birth time, which stays unchanged.'}
-            </p>
-            {SHODASHAVARGAS.map((v) => (
-              <div key={v.id}>
-                <b>
-                  D-{v.division} · {v[locale]}
-                </b>{' '}
-                — {ru ? v.domainRu : v.domainEn}
-              </div>
-            ))}
-          </InfoPopover>
-        )}
-        {view === 'chakra' && (
-          <InfoPopover
-            align="right"
-            title={ru ? 'Накшатра-чакра' : 'Nakshatra chakra'}
-            ariaLabel={ru ? 'Как читать круг накшатр' : 'Reading the nakshatra wheel'}
-          >
-            <p>{nakshatraGuide}</p>
-            <p>
-              {ru
-                ? 'В центре даны долготы от 0° Овна. В таблице каждая четверть (пада) занимает 3°20′ в знаке D-1 и соответствует одному знаку D-9. Правая граница относится к следующей паде. Выбор планеты в строке открывает её разбор.'
-                : 'The centre counts from 0° Aries. Each quarter (pada) spans 3°20′ within a D-1 sign and maps to one D-9 sign. The right endpoint belongs to the next quarter. Select a planet in the table to inspect it.'}
-            </p>
-          </InfoPopover>
-        )}
-      </div>
-      {hint && (view === 'vargas' || view === 'chakra') && (
+      {!hideNav && (
+        <div className="pos-nav" role="group" aria-label={ru ? 'Вид таблицы' : 'Table view'}>
+          {navViews.map((v) => (
+            <button type="button" key={v} aria-pressed={view === v} onClick={() => onView(v)}>
+              {labels[locale][v]}
+            </button>
+          ))}
+          {(view === 'positions' || detailed) && renderTableHelpPopover()}
+          {view === 'chakra' && renderNakshatraHelpPopover()}
+        </div>
+      )}
+      {hideNav && view === 'chakra' && (
+        <div className="pos-line" style={{ justifyContent: 'space-between' }}>
+          <strong>{ru ? 'Круг 27 накшатр и пады' : '27 Nakshatras & padas'}</strong>
+          {renderNakshatraHelpPopover()}
+        </div>
+      )}
+      {hint && view === 'chakra' && (
         <div className="pos-hint">
           <span>
-            {view === 'vargas' ? vargaGuide : nakshatraGuide}{' '}
-            {ru ? 'Справка в ⓘ.' : 'See ⓘ for details.'}
+            {nakshatraGuide} {ru ? 'Справка в ⓘ.' : 'See ⓘ for details.'}
           </span>
           <button type="button" onClick={dismiss}>
             {ru ? 'Понятно' : 'Got it'}
@@ -388,10 +369,10 @@ export function Positions({
                   )}
                 </tr>
                 {ALL_GRAHAS.map((body) => {
-                  const item = chart.grahas[body],
-                    d = lord(item.signIndex),
-                    role = roles[body],
-                    ch = chart.chalit.grahaChalitHouse[body];
+                  const item = chart.grahas[body];
+                  const d = lord(item.signIndex);
+                  const role = roles[body];
+                  const ch = chart.chalit.grahaChalitHouse[body];
                   const node = body === 'Rahu' || body === 'Ketu';
                   const status = formatDignityShortTag(item.dignity, locale, terminology);
                   const dignity = formatDignity(item.dignity, locale, terminology);
@@ -517,98 +498,46 @@ export function Positions({
         </>
       )}
       {view === 'vargas' && (
-        <>
-          <div className="pos-line varga-controls">
-            {chooser}
-            <label>
-              {ru ? 'Допуск' : 'Tolerance'}
-              <select
-                aria-label={ru ? 'Время рождения' : 'Birth time'}
-                title={ru ? 'Допуск для времени рождения' : 'Birth time tolerance'}
-                className="pos-select"
-                value={corridorMinutes}
-                onChange={(e) => changeCorridor(Number(e.target.value))}
-              >
-                {[2, 5, 15].map((m) => (
-                  <option key={m} value={m}>
-                    ±{m} {ru ? 'мин' : 'min'}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="table-wrap tabular">
-            <table className="data-table varga-table">
-              <thead>
-                <tr>
-                  <th>{ru ? 'Карта' : 'Chart'}</th>
-                  <th className="varga-topic">{ru ? 'Тема' : 'Topic'}</th>
-                  <th>
-                    <Term id="concept.lagna">{ru ? 'Лагна' : 'Asc'}</Term>
-                  </th>
-                  <th>{name(current)}</th>
-                  <th>{ru ? 'Дом' : 'House'}</th>
-                  <th>{ru ? 'Смена лагны' : 'Asc shift'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {SHODASHAVARGAS.map((v) => {
-                  const data = chart.vargas[v.id];
-                  const planet = data.grahas[current];
-                  const w = chart.sensitivity.vargaLagna?.[v.id];
-                  const measured = w && w.maxSearchMin >= corridorMinutes;
-                  const shift =
-                    measured && w.nearestMinutes !== null && w.nearestMinutes <= corridorMinutes
-                      ? formatSignedNearest(w, locale)
-                      : null;
-                  const domain = ru ? v.domainRu : v.domainEn;
-                  const label = `D-${v.division} · ${v[locale]}`;
-                  return (
-                    <tr
-                      key={v.id}
-                      onClick={() => onVarga(v.id, current)}
-                      title={`${label} · ${domain}`}
-                    >
-                      <td>
-                        <button type="button" aria-label={(ru ? 'Открыть ' : 'Open ') + label}>
-                          <b>D-{v.division}</b>
-                          <span>{v.id === 'D1' && ru ? 'Раши' : v[locale]}</span>
-                        </button>
-                      </td>
-                      <td className="varga-topic">{domain}</td>
-                      <td>{sign(data.lagnaSign)}</td>
-                      <td>{sign(planet.signIndex)}</td>
-                      <td>{planet.house}</td>
-                      <td className={shift ? 'varga-change' : 'varga-holds'}>
-                        {measured ? (shift ?? '—') : ru ? 'нет данных' : 'n/a'}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </>
+        <ChunkErrorBoundary locale={locale} onReloadApp={reloadFallback}>
+          <Suspense fallback={<p role="status">{ru ? 'Загрузка варг…' : 'Loading vargas…'}</p>}>
+            <VargaMatrixPanel
+              chart={chart}
+              current={current}
+              locale={locale}
+              terminology={terminology}
+              corridorMinutes={corridorMinutes}
+              changeCorridor={changeCorridor}
+              onSelectPlanet={(b) => {
+                setFocus(b);
+                followPlanet(b);
+              }}
+              onVarga={onVarga}
+              hint={hint}
+              dismiss={dismiss}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       )}
       {view === 'houses' && (
-        <HousePanel
-          chart={chart}
-          locale={locale}
-          terminology={terminology}
-          hint={hint}
-          dismiss={dismiss}
-          lookup={houseLookup}
-          selected={selected}
-          inspect={select}
-          follow={followPlanet}
-          onVarga={onVarga}
-        />
+        <ChunkErrorBoundary locale={locale} onReloadApp={reloadFallback}>
+          <Suspense fallback={<p role="status">{ru ? 'Загрузка домов…' : 'Loading houses…'}</p>}>
+            <HousePanel
+              chart={chart}
+              locale={locale}
+              terminology={terminology}
+              hint={hint}
+              dismiss={dismiss}
+              lookup={houseLookup}
+              selected={selected}
+              inspect={select}
+              follow={followPlanet}
+              onVarga={onVarga}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       )}
       {view === 'ashtakavarga' && (
-        <ChunkErrorBoundary
-          locale={locale}
-          onReloadApp={onReloadApp ?? (() => window.location.reload())}
-        >
+        <ChunkErrorBoundary locale={locale} onReloadApp={reloadFallback}>
           <Suspense
             fallback={<p role="status">{ru ? 'Загрузка аштакаварги…' : 'Loading ashtakavarga…'}</p>}
           >
@@ -623,83 +552,37 @@ export function Positions({
         </ChunkErrorBoundary>
       )}
       {view === 'centers' && (
-        <div className="centers">
-          <div className="pos-line">
-            <strong>{ru ? 'Планеты на чакрах · D-1' : 'Planets by chakra · D-1'}</strong>
-            <InfoPopover
-              title={ru ? 'Как сгруппированы знаки' : 'Sign groups'}
-              ariaLabel={ru ? 'Метод расчёта чакр' : 'Chakra method'}
-            >
-              <p>
-                {ru
-                  ? 'Два знака одного управителя образуют пару. Рак и Лев относятся к светилам. В строках показаны грахи в этих знаках по D-1, включая узлы. Это символическая классификация.'
-                  : 'Signs with a common lord form a pair. Cancer and Leo pair the luminaries. Each row lists the D-1 grahas in those signs, including nodes. This is a symbolic classification.'}
-              </p>
-            </InfoPopover>
-          </div>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>{ru ? 'Чакра' : 'Chakra'}</th>
-                <th>{ru ? 'Знаки' : 'Signs'}</th>
-                <th>{ru ? 'Грахи' : 'Grahas'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(
-                [
-                  [4, 3],
-                  [5, 2],
-                  [6, 1],
-                  [7, 0],
-                  [8, 11],
-                  [9, 10],
-                ] as const
-              ).map(([a, b], idx) => {
-                const bodies = ALL_GRAHAS.filter((body) =>
-                  [a, b].some((i) => chart.grahas[body].signIndex === i),
-                );
-                return (
-                  <tr key={a}>
-                    <td>{6 - idx}</td>
-                    <td>
-                      {sign(a)}, {sign(b)}
-                    </td>
-                    <td>
-                      {bodies.length
-                        ? bodies.map((body) => (
-                            <button
-                              type="button"
-                              key={body}
-                              className="btn"
-                              aria-pressed={selected === body}
-                              onClick={() => toggle(body)}
-                            >
-                              {name(body)}
-                            </button>
-                          ))
-                        : '—'}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <ChunkErrorBoundary locale={locale} onReloadApp={reloadFallback}>
+          <Suspense fallback={<p role="status">{ru ? 'Загрузка…' : 'Loading…'}</p>}>
+            <ChakraCentersPanel
+              chart={chart}
+              locale={locale}
+              terminology={terminology}
+              selected={selected}
+              onToggle={toggle}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       )}
       {view === 'chakra' && (
-        <NakshatraPanel
-          key={`${chart.jdUt}/${chart.lagna.longitude}`}
-          chart={chart}
-          current={current}
-          locale={locale}
-          terminology={terminology}
-          follow={(body) => {
-            setFocus(body);
-            followPlanet(body);
-          }}
-          inspect={toggle}
-        />
+        <ChunkErrorBoundary locale={locale} onReloadApp={reloadFallback}>
+          <Suspense
+            fallback={<p role="status">{ru ? 'Загрузка накшатр…' : 'Loading nakshatras…'}</p>}
+          >
+            <NakshatraPanel
+              key={`${chart.jdUt}/${chart.lagna.longitude}`}
+              chart={chart}
+              current={current}
+              locale={locale}
+              terminology={terminology}
+              follow={(body) => {
+                setFocus(body);
+                followPlanet(body);
+              }}
+              inspect={toggle}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
       )}
       {view === 'plain' && (
         <div className="plain-reading">

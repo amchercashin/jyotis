@@ -723,7 +723,7 @@ describe('React UI component interactions (happy-dom)', () => {
     expect(inspect).toHaveBeenCalledWith('Ketu');
   });
 
-  it('compares 16 vargas without changing birth time and opens a row by chart ID', () => {
+  it('compares 16 vargas without changing birth time and opens a row by chart ID', async () => {
     const chart = makeTestChart();
     const changeCorridor = vi.fn();
     const onVarga = vi.fn();
@@ -763,7 +763,7 @@ describe('React UI component interactions (happy-dom)', () => {
       </TermContextProvider>
     );
     const { rerender } = render(renderVargas(5));
-    expect(screen.getAllByRole('button', { name: /^Открыть D-/ })).toHaveLength(16);
+    expect(await screen.findAllByRole('button', { name: /^Открыть D-/ })).toHaveLength(16);
     fireEvent.click(screen.getByRole('button', { name: 'Понятно' }));
     expect(dismiss).toHaveBeenCalledOnce();
     fireEvent.change(screen.getByLabelText('Планета для разбора'), {
