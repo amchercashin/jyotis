@@ -81,7 +81,9 @@ export function AskAiModal({
   terminology,
   onToast,
 }: AskAiModalProps) {
-  const [templateId, setTemplateId] = useState<PromptTemplateId>(meta.eventLocalTime ? 'dasha' : 'general');
+  const [templateId, setTemplateId] = useState<PromptTemplateId>(
+    meta.eventLocalTime ? 'dasha' : 'general',
+  );
   const [includeName, setIncludeName] = useState(false);
   const anonymize = hideIdentity || !includeName;
   const [customQuestion, setCustomQuestion] = useState('');
@@ -159,7 +161,9 @@ export function AskAiModal({
     [chart, meta, locale, terminology, nowJdUt, anonymize, yogasSummary, questionTemplate],
   );
 
-  useEffect(() => { setCopied(false); }, [passport]);
+  useEffect(() => {
+    setCopied(false);
+  }, [passport]);
 
   if (!open) return null;
 
@@ -222,12 +226,7 @@ export function AskAiModal({
             <Sparkles size={16} color="var(--accent)" />
             <strong>{t.askAi}</strong>
           </div>
-          <button
-            type="button"
-            className="btn btn-icon"
-            onClick={onClose}
-            aria-label={t.close}
-          >
+          <button type="button" className="btn btn-icon" onClick={onClose} aria-label={t.close}>
             <X size={15} />
           </button>
         </div>
@@ -239,7 +238,16 @@ export function AskAiModal({
               : 'Review the text first. Service buttons copy it and open a chat. Paste it yourself and check the model’s references and conclusions against the sources.'}
           </p>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 8,
+              marginBottom: 10,
+            }}
+          >
             <div className="layers-bar">
               {(Object.keys(TEMPLATES) as Exclude<PromptTemplateId, 'custom'>[]).map((id) => (
                 <button
@@ -250,8 +258,12 @@ export function AskAiModal({
                   onClick={() => setTemplateId(id)}
                 >
                   {id === 'dasha' && meta.eventLocalTime
-                    ? (locale === 'ru' ? 'Даша на дату' : 'Dasha at event')
-                    : (locale === 'ru' ? TEMPLATES[id].labelRu : TEMPLATES[id].labelEn)}
+                    ? locale === 'ru'
+                      ? 'Даша на дату'
+                      : 'Dasha at event'
+                    : locale === 'ru'
+                      ? TEMPLATES[id].labelRu
+                      : TEMPLATES[id].labelEn}
                 </button>
               ))}
               <button
@@ -265,9 +277,13 @@ export function AskAiModal({
             </div>
 
             {!hideIdentity && (
-              <button type="button" className={`btn ${includeName ? 'btn-active' : ''}`}
-                style={{ padding: '4px 9px', fontSize: 12 }} aria-pressed={includeName}
-                onClick={() => setIncludeName(!includeName)}>
+              <button
+                type="button"
+                className={`btn ${includeName ? 'btn-active' : ''}`}
+                style={{ padding: '4px 9px', fontSize: 12 }}
+                aria-pressed={includeName}
+                onClick={() => setIncludeName(!includeName)}
+              >
                 {anonymize ? <EyeOff size={13} /> : <Eye size={13} />}
                 {locale === 'ru' ? 'Включить имя и место' : 'Include name and place'}
               </button>
@@ -278,7 +294,9 @@ export function AskAiModal({
               ? locale === 'ru'
                 ? 'Имя и место скрыты. В тексте остаются дата, время и UTC.'
                 : 'Name and place are hidden. The text includes the date, time and UTC offset.'
-              : locale === 'ru' ? 'Имя и место включены в текст.' : 'Name and place are included.'}
+              : locale === 'ru'
+                ? 'Имя и место включены в текст.'
+                : 'Name and place are included.'}
           </p>
 
           {templateId === 'custom' && (

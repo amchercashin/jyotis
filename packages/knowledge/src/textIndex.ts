@@ -5,12 +5,7 @@ import {
   normalizeChapterKey,
   parseVerseRanges,
 } from './routing.ts';
-import type {
-  CorpusManifest,
-  PassageKind,
-  TextPassage,
-  TreatiseChapterDoc,
-} from './textTypes.ts';
+import type { CorpusManifest, PassageKind, TextPassage, TreatiseChapterDoc } from './textTypes.ts';
 import { TREATISES } from './treatises.ts';
 import type { KnowledgeEntry, KnowledgeLocale, TreatiseId } from './types.ts';
 
@@ -33,10 +28,7 @@ export interface ReferencedChapterInfo {
  * Checks whether a single text passage matches a target verse citation or passage ID
  * (e.g. target "1-2" highlights passage with number "1", "2", "1-2", or id "v1-2").
  */
-export function doesPassageMatchVerseRef(
-  passage: TextPassage,
-  verseRef?: string | null,
-): boolean {
+export function doesPassageMatchVerseRef(passage: TextPassage, verseRef?: string | null): boolean {
   if (!verseRef?.trim()) return false;
   const targetClean = verseRef.trim().toLowerCase();
   if (passage.id.toLowerCase() === targetClean) return true;
@@ -90,10 +82,7 @@ export function getReferencedChaptersByTreatise(
   entries: readonly KnowledgeEntry[],
   treatiseId: TreatiseId,
 ): readonly ReferencedChapterInfo[] {
-  const map = new Map<
-    string,
-    { entries: Map<string, KnowledgeEntry>; verseRefs: Set<string> }
-  >();
+  const map = new Map<string, { entries: Map<string, KnowledgeEntry>; verseRefs: Set<string> }>();
 
   for (const entry of entries) {
     for (const src of entry.sources) {
@@ -119,9 +108,7 @@ export function getReferencedChaptersByTreatise(
       treatiseId,
       chapter,
       entries: [...bucket.entries.values()],
-      verseRefs: [...bucket.verseRefs].sort((a, b) =>
-        a.localeCompare(b, 'en', { numeric: true }),
-      ),
+      verseRefs: [...bucket.verseRefs].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })),
     }));
 }
 
@@ -212,9 +199,7 @@ function parsePassage(raw: unknown, idx: number): TextPassage {
     throw new Error(`Invalid passage kind "${kindRaw}" on passage "${id}"`);
   }
   const number =
-    typeof obj.number === 'number'
-      ? String(obj.number)
-      : asOptionalNonEmptyString(obj.number);
+    typeof obj.number === 'number' ? String(obj.number) : asOptionalNonEmptyString(obj.number);
   const devanagari = asOptionalNonEmptyString(obj.devanagari);
   const iast = asOptionalNonEmptyString(obj.iast);
 
@@ -280,7 +265,12 @@ function parsePassage(raw: unknown, idx: number): TextPassage {
     ...(iast ? { iast } : {}),
     ...(translations ? { translations } : {}),
     ...(synopsisRu || synopsisEn
-      ? { synopses: { ...(synopsisRu ? { ru: synopsisRu } : {}), ...(synopsisEn ? { en: synopsisEn } : {}) } }
+      ? {
+          synopses: {
+            ...(synopsisRu ? { ru: synopsisRu } : {}),
+            ...(synopsisEn ? { en: synopsisEn } : {}),
+          },
+        }
       : {}),
     ...(commentary ? { commentary } : {}),
     ...(termIds && termIds.length > 0 ? { termIds } : {}),
@@ -314,11 +304,10 @@ export function validateChapterDoc(raw: unknown): TreatiseChapterDoc {
   const treatiseMeta = TREATISES[treatiseRaw];
   const edition = asOptionalNonEmptyString(obj.edition) ?? treatiseMeta.edition;
 
-  const titleObj = obj.title && typeof obj.title === 'object' ? (obj.title as Record<string, unknown>) : null;
-  const titleRu =
-    asOptionalNonEmptyString(titleObj?.ru) ?? `Глава ${chapter}`;
-  const titleEn =
-    asOptionalNonEmptyString(titleObj?.en) ?? `Chapter ${chapter}`;
+  const titleObj =
+    obj.title && typeof obj.title === 'object' ? (obj.title as Record<string, unknown>) : null;
+  const titleRu = asOptionalNonEmptyString(titleObj?.ru) ?? `Глава ${chapter}`;
+  const titleEn = asOptionalNonEmptyString(titleObj?.en) ?? `Chapter ${chapter}`;
 
   let sanskritTitle: { iast: string; devanagari: string } | undefined;
   if (obj.sanskritTitle && typeof obj.sanskritTitle === 'object') {
@@ -354,7 +343,12 @@ export function validateChapterDoc(raw: unknown): TreatiseChapterDoc {
       attribution = {
         ...(sanskritSource ? { sanskritSource } : {}),
         ...(noteRu || noteEn
-          ? { translationNote: { ...(noteRu ? { ru: noteRu } : {}), ...(noteEn ? { en: noteEn } : {}) } }
+          ? {
+              translationNote: {
+                ...(noteRu ? { ru: noteRu } : {}),
+                ...(noteEn ? { en: noteEn } : {}),
+              },
+            }
           : {}),
       };
     }
@@ -400,7 +394,8 @@ export function validateCorpusManifest(raw: unknown): CorpusManifest {
             ? normalizeChapterKey(c.chapter)
             : '';
         const assetPath = asOptionalNonEmptyString(c.assetPath) ?? '';
-        const titleObj = c.title && typeof c.title === 'object' ? (c.title as Record<string, unknown>) : null;
+        const titleObj =
+          c.title && typeof c.title === 'object' ? (c.title as Record<string, unknown>) : null;
         return {
           chapter,
           assetPath,
@@ -408,14 +403,13 @@ export function validateCorpusManifest(raw: unknown): CorpusManifest {
             ru: asOptionalNonEmptyString(titleObj?.ru) ?? `Глава ${chapter}`,
             en: asOptionalNonEmptyString(titleObj?.en) ?? `Chapter ${chapter}`,
           },
-          verseCount: typeof c.verseCount === 'number' && Number.isFinite(c.verseCount) ? c.verseCount : 0,
+          verseCount:
+            typeof c.verseCount === 'number' && Number.isFinite(c.verseCount) ? c.verseCount : 0,
           ...(typeof c.synopsisCount === 'number' ? { synopsisCount: c.synopsisCount } : {}),
           ...(typeof c.hasSanskrit === 'boolean' ? { hasSanskrit: c.hasSanskrit } : {}),
           ...(Array.isArray(c.languages)
             ? {
-                languages: c.languages.filter(
-                  (l): l is 'ru' | 'en' => l === 'ru' || l === 'en',
-                ),
+                languages: c.languages.filter((l): l is 'ru' | 'en' => l === 'ru' || l === 'en'),
               }
             : {}),
         };
@@ -450,7 +444,8 @@ export function createChapterTemplate(
   for (const entry of chapterEntries) {
     for (const src of entry.sources) {
       if (src.treatiseId !== treatiseId || src.chapter === undefined) continue;
-      if (!indexesSource(src) || normalizeChapterKey(src.chapter) !== normalizeChapterKey(chapter)) continue;
+      if (!indexesSource(src) || normalizeChapterKey(src.chapter) !== normalizeChapterKey(chapter))
+        continue;
       const key = src.verses?.trim() || '1';
       const list = refs.get(key) ?? [];
       if (!list.includes(entry.id)) list.push(entry.id);

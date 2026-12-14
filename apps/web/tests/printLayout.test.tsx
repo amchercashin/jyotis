@@ -101,7 +101,7 @@ function makeFullTestChart(opts?: {
   for (const body of ALL_GRAHAS) {
     grahaChalitHouse[body] =
       opts?.withShiftedChalit && body === 'Mars'
-        ? ((grahas[body].wholeSignHouse % 12) + 1)
+        ? (grahas[body].wholeSignHouse % 12) + 1
         : grahas[body].wholeSignHouse;
   }
   const chalit: BhavaChalitResult = {
@@ -233,11 +233,41 @@ function makeFullTestChart(opts?: {
     chalit,
     vimshottari,
     sensitivity: {
-      d1Lagna: { current: lagnaSign, prev: { minutes: 42, toValue: 11 }, next: { minutes: 78, toValue: 1 }, nearestMinutes: 42, maxSearchMin: 120 },
-      d9Lagna: { current: vargas.D9.lagnaSign, prev: { minutes: 4, toValue: 2 }, next: { minutes: 9, toValue: 4 }, nearestMinutes: 4, maxSearchMin: 60 },
-      d10Lagna: { current: vargas.D10.lagnaSign, prev: { minutes: 3, toValue: 2 }, next: { minutes: 8, toValue: 4 }, nearestMinutes: 3, maxSearchMin: 60 },
-      moonSign: { current: grahas.Moon.signIndex, prev: null, next: null, nearestMinutes: null, maxSearchMin: 120 },
-      moonNakshatra: { current: moonNak.nakshatra.index, prev: null, next: null, nearestMinutes: null, maxSearchMin: 120 },
+      d1Lagna: {
+        current: lagnaSign,
+        prev: { minutes: 42, toValue: 11 },
+        next: { minutes: 78, toValue: 1 },
+        nearestMinutes: 42,
+        maxSearchMin: 120,
+      },
+      d9Lagna: {
+        current: vargas.D9.lagnaSign,
+        prev: { minutes: 4, toValue: 2 },
+        next: { minutes: 9, toValue: 4 },
+        nearestMinutes: 4,
+        maxSearchMin: 60,
+      },
+      d10Lagna: {
+        current: vargas.D10.lagnaSign,
+        prev: { minutes: 3, toValue: 2 },
+        next: { minutes: 8, toValue: 4 },
+        nearestMinutes: 3,
+        maxSearchMin: 60,
+      },
+      moonSign: {
+        current: grahas.Moon.signIndex,
+        prev: null,
+        next: null,
+        nearestMinutes: null,
+        maxSearchMin: 120,
+      },
+      moonNakshatra: {
+        current: moonNak.nakshatra.index,
+        prev: null,
+        next: null,
+        nearestMinutes: null,
+        maxSearchMin: 120,
+      },
       dashaShiftDaysPerMin: 0.45,
       nearestSunriseMin: null,
       nearestSunsetMin: null,
@@ -247,7 +277,10 @@ function makeFullTestChart(opts?: {
   };
 }
 
-function makeSyntheticYoga(index: number, category: DetectedYoga['category'] = 'raja'): DetectedYoga {
+function makeSyntheticYoga(
+  index: number,
+  category: DetectedYoga['category'] = 'raja',
+): DetectedYoga {
   return {
     id: `y_${category}_${index}`,
     knowledgeId: 'yoga.raja',
@@ -262,7 +295,14 @@ function makeSyntheticYoga(index: number, category: DetectedYoga['category'] = '
     signs: [3, 6],
     houses: [4, 7],
     links: [],
-    modifiers: [{ code: 'exalt', impact: 'boost', labelRu: 'Юпитер в экзальтации', labelEn: 'Jupiter exalted' }],
+    modifiers: [
+      {
+        code: 'exalt',
+        impact: 'boost',
+        labelRu: 'Юпитер в экзальтации',
+        labelEn: 'Jupiter exalted',
+      },
+    ],
     explanationRu: `Управитель 9-го и управитель 10-го домов формируют устойчивую связь в кендре (№${index + 1}).`,
     explanationEn: `9th and 10th lords form a strong angular connection in kendra (#${index + 1}).`,
     summaryRu: '',
@@ -364,7 +404,8 @@ describe('A4 Print Layout Planner (printLayout.ts)', () => {
 
     const longNotes = Array.from(
       { length: 45 },
-      (_, i) => `Пункт консультации ${i + 1}: проверка ректификации по событиям карьеры и переезда.`,
+      (_, i) =>
+        `Пункт консультации ${i + 1}: проверка ректификации по событиям карьеры и переезда.`,
     ).join('\n');
 
     const pages = planPrintContinuationPages({
@@ -517,7 +558,7 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
   it('enforces strict A4 portrait pagination and dark-theme light-ink overrides in app.css', () => {
     expect(APP_CSS).toMatch(/@media print\s*\{[\s\S]*@page\s*\{[\s\S]*size:\s*A4 portrait;/);
     expect(APP_CSS).toMatch(
-      /@media print\s*\{[\s\S]*\[data-theme='graphite'\][\s\S]*--bg:\s*#ffffff !important;/,
+      /@media print\s*\{[\s\S]*\[data-theme=['"]graphite['"]\][\s\S]*--bg:\s*#ffffff !important;/,
     );
     expect(APP_CSS).toMatch(/\.print-page\s*\+\s*\.print-page\s*\{[\s\S]*break-before:\s*page;/);
     expect(APP_CSS).toMatch(

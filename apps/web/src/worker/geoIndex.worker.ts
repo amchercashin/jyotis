@@ -37,10 +37,7 @@ self.onmessage = async (event: MessageEvent<GeoWorkerRequest>) => {
         self.postMessage({ ok: true, count, skipped: true } satisfies GeoWorkerResponse);
         return;
       }
-    } else if (
-      marker?.value === CITIES_DATASET_VERSION &&
-      expectedVersion === baselineV4Tag
-    ) {
+    } else if (marker?.value === CITIES_DATASET_VERSION && expectedVersion === baselineV4Tag) {
       // Seamless upgrade from pre-hash v4 marker when cities.json.gz bytes are unchanged
       const count = await db.cities.count();
       if (count > 20000) {

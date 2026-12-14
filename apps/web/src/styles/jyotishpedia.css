@@ -36,7 +36,7 @@
   box-shadow: -8px 0 28px rgba(0, 0, 0, 0.07);
 }
 
-[data-theme='graphite'] .pedia-shell.presentation-docked {
+[data-theme="graphite"] .pedia-shell.presentation-docked {
   box-shadow: -8px 0 28px rgba(0, 0, 0, 0.32);
 }
 
@@ -229,7 +229,10 @@
   font-size: 12.2px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
 }
 
 .pedia-mode-tab:hover {
@@ -316,7 +319,9 @@
   border-radius: 7px;
   padding: 7px 9px;
   cursor: pointer;
-  transition: background 0.1s, border-color 0.1s;
+  transition:
+    background 0.1s,
+    border-color 0.1s;
 }
 
 .pedia-list-item:hover {
@@ -560,7 +565,9 @@
   flex-direction: column;
   gap: 3px;
   cursor: pointer;
-  transition: border-color 0.12s, background 0.12s;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
 }
 
 .pedia-source-card:hover:not(.is-static) {
@@ -645,7 +652,9 @@ a.pedia-source-card .pedia-source-card-top {
   flex-direction: column;
   gap: 5px;
   cursor: pointer;
-  transition: border-color 0.12s, background 0.12s;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
 }
 
 .pedia-chapter-card:hover {
@@ -868,7 +877,10 @@ a.pedia-source-card .pedia-source-card-top {
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--bg);
-  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+  transition:
+    border-color 0.18s,
+    background 0.18s,
+    box-shadow 0.18s;
 }
 
 .pedia-passage.is-target {
@@ -946,7 +958,7 @@ a.pedia-source-card .pedia-source-card-top {
   line-height: 1.82;
   color: var(--ink);
   white-space: pre-line;
-  font-family: 'Kohinoor Devanagari', 'Noto Sans Devanagari', 'Devanagari Sangam MN', serif;
+  font-family: "Kohinoor Devanagari", "Noto Sans Devanagari", "Devanagari Sangam MN", serif;
 }
 
 .pedia-iast {
@@ -1053,7 +1065,9 @@ a.pedia-source-card .pedia-source-card-top {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  transition: border-color 0.12s, background 0.12s;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
 }
 
 .pedia-ref-card:hover {
@@ -1254,7 +1268,7 @@ a.pedia-source-card .pedia-source-card-top {
 }
 
 /* Compact phone landscape (e.g. 844x390, 932x430) */
-@media (max-width: 960px) and (max-height: 500px) and (min-aspect-ratio: 6/5) {
+@media (max-width: 960px) and (max-height: 500px) and (min-aspect-ratio: 6 / 5) {
   .pedia-header {
     min-height: 38px;
     padding: 4px 10px;
@@ -1327,12 +1341,24 @@ a.pedia-source-card .pedia-source-card-top {
   overflow-wrap: anywhere;
 }
 @media (max-width: 680px) {
-  .pedia-chapter-search { font-size: 16px; }
-  .pedia-chapter-nav { flex-wrap: wrap; gap: 4px; }
-  .pedia-chapter-nav .btn { font-size: 12px; padding: 6px; }
-  .pedia-chapter-tree-item { min-height: 38px; }
+  .pedia-chapter-search {
+    font-size: 16px;
+  }
+  .pedia-chapter-nav {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .pedia-chapter-nav .btn {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .pedia-chapter-tree-item {
+    min-height: 38px;
+  }
 }
 
 @media (max-width: 420px) {
-  .pedia-brand-crumbs { display: none; }
+  .pedia-brand-crumbs {
+    display: none;
+  }
 }

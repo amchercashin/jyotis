@@ -68,9 +68,7 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'В отличие от тропического зодиака, знаки Раши в джйотиш привязаны к неподвижным звёздам через аянамшу (смещение около 24°). Каждый знак обладает стихией (огонь, земля, воздух, вода), качеством (подвижный, фиксированный, двойственный) и планетой-хозяином.',
       en: 'Unlike the tropical zodiac, sidereal Rashis are anchored to fixed stars via the ayanamsha (~24° offset). Each sign carries an element, modality (movable, fixed, dual), and ruling graha.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 3, verses: '5' },
-    ],
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 3, verses: '5' }],
     relatedIds: ['concept.ayanamsha', 'concept.dispositor', 'concept.dignity', 'chart.D1'],
     aliases: ['знак', 'знак d-1', 'sign', 'сидерический зодиак'],
   },
@@ -90,10 +88,14 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'В системе Whole Sign («знак = дом») дома совпадают со знаками; для уточнения бытовых дел границ дома дополнительно сверяются с Бхава-чалит.',
       en: 'In Whole Sign houses, each sign equals one house; Bhava Chalit (Sripati) refines cusp boundaries for mundane house affairs.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 11, verses: '1-16' },
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 11, verses: '1-16' }],
+    relatedIds: [
+      'concept.lagna',
+      'concept.bhava_chalit',
+      'concept.house_lordship',
+      'concept.kendra',
+      'concept.trikona',
     ],
-    relatedIds: ['concept.lagna', 'concept.bhava_chalit', 'concept.house_lordship', 'concept.kendra', 'concept.trikona'],
     aliases: ['дом', 'дома', 'house', 'whole sign'],
   },
   {
@@ -116,10 +118,13 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Проверьте, в каком доме и достоинстве стоит диспозитор, а также каково отношение планеты к диспозитору по Панчадха-майтри.',
       en: 'Check the dispositor’s own house and dignity, plus the planet’s Panchadha Maitri relationship toward its dispositor.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 6, verses: '5' },
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 6, verses: '5' }],
+    relatedIds: [
+      'concept.panchadha_maitri',
+      'concept.dignity',
+      'yoga.parivartana',
+      'yoga.neecha_bhanga',
     ],
-    relatedIds: ['concept.panchadha_maitri', 'concept.dignity', 'yoga.parivartana', 'yoga.neecha_bhanga'],
     aliases: ['хозяин знака', 'управитель знака', 'sign lord', 'рашипати'],
   },
   {
@@ -129,7 +134,12 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'classical_shloka',
     title: { ru: 'Достоинство (Знаковая сила)', en: 'Dignity (Sign Strength)' },
-    sanskrit: { ru: 'Бала / Стхана', en: 'Sign Dignity', iast: 'Sthāna Bala', devanagari: 'स्थान बल' },
+    sanskrit: {
+      ru: 'Бала / Стхана',
+      en: 'Sign Dignity',
+      iast: 'Sthāna Bala',
+      devanagari: 'स्थान बल',
+    },
     shortDef: {
       ru: 'Базовая оценка того, насколько комфортно и полно планета может проявлять свою природу в текущем знаке: от экзальтации (Учча) до падения (Нича).',
       en: 'Baseline assessment of how naturally and strongly a planet expresses its qualities in a given sign, ranging from Exalted (Uccha) to Debilitated (Neecha).',
@@ -142,10 +152,15 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Если достоинство «Обычное», смотрите следующую строку — Панчадха к диспозитору (Большой друг, Друг, Нейтрал, Враг, Большой враг).',
       en: 'When dignity is "Neutral," read the next row—Panchadha to Dispositor (Great Friend through Great Enemy)—to gauge comfort.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 3, verses: '49-54' },
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 3, verses: '49-54' }],
+    relatedIds: [
+      'dignity.exalted',
+      'dignity.moolatrikona',
+      'dignity.own',
+      'dignity.neutral',
+      'dignity.debilitated',
+      'concept.panchadha_maitri',
     ],
-    relatedIds: ['dignity.exalted', 'dignity.moolatrikona', 'dignity.own', 'dignity.neutral', 'dignity.debilitated', 'concept.panchadha_maitri'],
     aliases: ['сила планеты', 'учча', 'нича', 'свакшетра', 'dignity'],
   },
   {
@@ -154,8 +169,16 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'dignity_relations',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'Панчадха-майтри (5-кратные отношения)', en: 'Panchadha Maitri (5-Fold Friendship)' },
-    sanskrit: { ru: 'Панчадха-майтри', en: 'Panchadha Maitri', iast: 'Pañcadhā Maitrī', devanagari: 'पञ्चधा मैत्री' },
+    title: {
+      ru: 'Панчадха-майтри (5-кратные отношения)',
+      en: 'Panchadha Maitri (5-Fold Friendship)',
+    },
+    sanskrit: {
+      ru: 'Панчадха-майтри',
+      en: 'Panchadha Maitri',
+      iast: 'Pañcadhā Maitrī',
+      devanagari: 'पञ्चधा मैत्री',
+    },
     shortDef: {
       ru: 'Итоговое отношение планеты к своему диспозитору (или другой грахе), складывающееся из врождённой симпатии (Найсаргика) и временного положения в этой карте (Таткалика).',
       en: 'The compound relationship between a planet and its dispositor (or another graha), combining innate affinity (Naisargika) with chart-specific placement (Tatkalika).',
@@ -168,11 +191,24 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Особенно важно, когда у планеты «Обычное» базовое достоинство: стоя в знаке Большого друга, она работает почти как в своём знаке, а у Большого врага испытывает напряжение.',
       en: 'Crucial when base dignity is Neutral: placement in a Great Friend’s sign performs very smoothly, whereas a Great Enemy’s sign brings friction.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 3, verses: '55-58' },
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 3, verses: '55-58' }],
+    relatedIds: [
+      'concept.dispositor',
+      'panchadha.great_friend',
+      'panchadha.friend',
+      'panchadha.neutral',
+      'panchadha.enemy',
+      'panchadha.great_enemy',
     ],
-    relatedIds: ['concept.dispositor', 'panchadha.great_friend', 'panchadha.friend', 'panchadha.neutral', 'panchadha.enemy', 'panchadha.great_enemy'],
-    aliases: ['панчадха', 'майтри', 'найсаргика', 'таткалика', 'таткхалика', 'дружба планет', 'compound friendship'],
+    aliases: [
+      'панчадха',
+      'майтри',
+      'найсаргика',
+      'таткалика',
+      'таткхалика',
+      'дружба планет',
+      'compound friendship',
+    ],
   },
   {
     id: 'concept.gochara',
@@ -190,15 +226,35 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Считайте исходный знак первым. Если при рождении Луна была в Тельце, транзит через Рак идёт по третьему дому от Луны. Для сравнения с периодами посмотрите строки их управителей.',
       en: 'Count the starting sign as one. For a natal Moon in Taurus, a planet in Cancer transits the third house from the Moon. Check the rows of the period lords alongside the dasha dates.',
     },
-    sources: [{
-      treatiseId: 'muhurta_chintamani', edition: 'sa-wikisource', chapter: 4, verses: '4-5', contextOnly: true,
-      note: { ru: 'Счёт ведхи и варианты точки отсчёта. В таблице Workbench ведха не рассчитывается.', en: 'Vedha and different reference points. The transit table does not calculate vedha.' },
-    }],
-    readings: [{
-      url: 'https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc229368.html',
-      title: { ru: 'Брихат-самхита 104.4 · отсчёт от Луны рождения', en: 'Brihat Samhita 104.4 · counting from the natal Moon' },
-    }],
-    relatedIds: ['chart.CHANDRA', 'concept.lagna', 'dasha.vimshottari', 'concept.bav', 'concept.sav'],
+    sources: [
+      {
+        treatiseId: 'muhurta_chintamani',
+        edition: 'sa-wikisource',
+        chapter: 4,
+        verses: '4-5',
+        contextOnly: true,
+        note: {
+          ru: 'Счёт ведхи и варианты точки отсчёта. В таблице Workbench ведха не рассчитывается.',
+          en: 'Vedha and different reference points. The transit table does not calculate vedha.',
+        },
+      },
+    ],
+    readings: [
+      {
+        url: 'https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc229368.html',
+        title: {
+          ru: 'Брихат-самхита 104.4 · отсчёт от Луны рождения',
+          en: 'Brihat Samhita 104.4 · counting from the natal Moon',
+        },
+      },
+    ],
+    relatedIds: [
+      'chart.CHANDRA',
+      'concept.lagna',
+      'dasha.vimshottari',
+      'concept.bav',
+      'concept.sav',
+    ],
     aliases: ['транзит', 'гочар', 'transit', 'gochara'],
   },
   {
@@ -250,7 +306,12 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'classical_shloka',
     title: { ru: 'Управитель накшатры', en: 'Nakshatra Lord' },
-    sanskrit: { ru: 'Накшатра-пати', en: 'Nakshatra-pati', iast: 'Nakṣatra-pati', devanagari: 'नक्षत्रपति' },
+    sanskrit: {
+      ru: 'Накшатра-пати',
+      en: 'Nakshatra-pati',
+      iast: 'Nakṣatra-pati',
+      devanagari: 'नक्षत्रपति',
+    },
     shortDef: {
       ru: 'Планета из 9-планетного цикла Вимшоттари, управляющая данной накшатрой. Показывает скрытый мотив, «настройку» планеты и её связь со временем (дашами).',
       en: 'The planet in the 9-graha Vimshottari cycle ruling a given nakshatra. Shows the subtle underlying motivation of a planet and links it directly to dasha timing.',
@@ -259,9 +320,7 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Управитель накшатры Луны задаёт самую первую Махадашу в жизни. У любой грахи её накшатра-пати показывает, через какую энергию и сферу она чаще реализует свои плоды.',
       en: 'The Moon’s nakshatra lord determines the birth Mahadasha. For any graha, its nakshatra lord colors the channel through which its results unfold.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 46, verses: '12-13' },
-    ],
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 46, verses: '12-13' }],
     relatedIds: ['concept.nakshatra', 'concept.dispositor', 'dasha.vimshottari'],
     aliases: ['хозяин накшатры', 'накшатрапати', 'nakshatra ruler'],
   },
@@ -272,7 +331,12 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'intermediate',
     reliability: 'classical_shloka',
     title: { ru: 'Бхава-чалит (Дома Шрипати)', en: 'Bhava Chalit (Sripati Houses)' },
-    sanskrit: { ru: 'Бхава-чалит', en: 'Bhava Chalit', iast: 'Bhāva Calita', devanagari: 'भाव चलित' },
+    sanskrit: {
+      ru: 'Бхава-чалит',
+      en: 'Bhava Chalit',
+      iast: 'Bhāva Calita',
+      devanagari: 'भाव चलित',
+    },
     shortDef: {
       ru: 'Распределение планет по реальным астрономическим границам домов (куспидам Шрипати), где градус Лагны служит серединой (Мадхья) 1-го дома.',
       en: 'House placement using unequal astronomical Sripati house cusps, where the Ascendant degree acts as the midpoint (Madhya) of the 1st house.',
@@ -296,7 +360,12 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'advanced',
     reliability: 'classical_shloka',
     title: { ru: 'Мадхья (Середина дома)', en: 'Bhava Madhya (House Midpoint)' },
-    sanskrit: { ru: 'Бхава-мадхья', en: 'Bhava Madhya', iast: 'Bhāva Madhya', devanagari: 'भाव मध्य' },
+    sanskrit: {
+      ru: 'Бхава-мадхья',
+      en: 'Bhava Madhya',
+      iast: 'Bhāva Madhya',
+      devanagari: 'भाव मध्य',
+    },
     shortDef: {
       ru: 'Смысловой и энергетический центр дома в системе Шрипати (в отличие от западной астрологии, где куспид — это начало дома). Чем ближе планета к Мадхье, тем ярче её сила в доме.',
       en: 'The peak focal center of a house in Sripati (unlike Western cusps that mark house starts). Planets closer to the Bhava Madhya express that house’s matters most strongly.',
@@ -312,7 +381,12 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'advanced',
     reliability: 'classical_shloka',
     title: { ru: 'Сандхи (Граница дома)', en: 'Bhava Sandhi (House Boundary)' },
-    sanskrit: { ru: 'Бхава-сандхи', en: 'Bhava Sandhi', iast: 'Bhāva Sandhi', devanagari: 'भाव सन्धि' },
+    sanskrit: {
+      ru: 'Бхава-сандхи',
+      en: 'Bhava Sandhi',
+      iast: 'Bhāva Sandhi',
+      devanagari: 'भाव सन्धि',
+    },
     shortDef: {
       ru: 'Стык между двумя соседними домами в Бхава-чалит (середина между двумя Мадхьями). Планета точно на Сандхи ослабляет отдачу плодов дома.',
       en: 'The boundary junction between two adjacent houses in Bhava Chalit (midway between two Madhyas). A planet right on a Sandhi delivers reduced house results.',
@@ -337,10 +411,14 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Управители трикон (1, 5, 9) всегда функционально благоприятны; сочетание кендры (4, 7, 10) и триконы (5, 9) у одной планеты делает её Йогакаракой.',
       en: 'Trikona lords (1, 5, 9) are always functionally auspicious; ruling both a kendra (4, 7, 10) and a trikona (5, 9) makes a planet a Yogakaraka.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '1-4' },
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '1-4' }],
+    relatedIds: [
+      'concept.functional_nature',
+      'concept.yogakaraka',
+      'concept.kendra',
+      'concept.trikona',
+      'concept.dusthana',
     ],
-    relatedIds: ['concept.functional_nature', 'concept.yogakaraka', 'concept.kendra', 'concept.trikona', 'concept.dusthana'],
     aliases: ['управляет домами', 'управитель дома', 'бхавеша', 'rules houses'],
   },
   {
@@ -370,15 +448,23 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'intermediate',
     reliability: 'classical_shloka',
     title: { ru: 'Функциональная природа для Лагны', en: 'Functional Nature for Lagna' },
-    sanskrit: { ru: 'Йогакарака / Марака', en: 'Functional Nature', iast: 'Lagna-phala', devanagari: 'लग्न फल' },
+    sanskrit: {
+      ru: 'Йогакарака / Марака',
+      en: 'Functional Nature',
+      iast: 'Lagna-phala',
+      devanagari: 'लग्न फल',
+    },
     shortDef: {
       ru: 'Индивидуальная роль планет для вашего восходящего знака: кто несёт рост (Йогакарака), кто отвечает за кризисы/финиши (Марака), а кто создаёт скрытые преграды (Бадхакеша).',
       en: 'Chart-specific planetary roles derived from your Lagna: which planet drives auspicious elevation (Yogakaraka), pressure/transitions (Maraka), or subtle obstacles (Badhakesha).',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '1-4,11-14' },
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '1-4,11-14' }],
+    relatedIds: [
+      'concept.yogakaraka',
+      'concept.maraka',
+      'concept.badhakesha',
+      'concept.house_lordship',
     ],
-    relatedIds: ['concept.yogakaraka', 'concept.maraka', 'concept.badhakesha', 'concept.house_lordship'],
     aliases: ['функционально', 'природа планет', 'functional benefic'],
   },
   {
@@ -397,9 +483,7 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Йогакарака существует для 6 из 12 Лагн: Тельца и Весов (Сатурн), Рака и Льва (Марс), Козерога и Водолея (Венера). Её периоды (даши) и сильное положение в карте часто приносят заметный прорыв.',
       en: 'Six Lagnas have a single Yogakaraka: Taurus & Libra (Saturn), Cancer & Leo (Mars), and Capricorn & Aquarius (Venus). Its periods and strong placements often deliver major advancement.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '11-14' },
-    ],
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '11-14' }],
     relatedIds: ['concept.kendra', 'concept.trikona', 'yoga.raja', 'concept.functional_nature'],
     aliases: ['лучшая планета', 'yogakaraka'],
   },
@@ -429,7 +513,10 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'core',
     level: 'advanced',
     reliability: 'classical_shloka',
-    title: { ru: 'Бадхакеша (Управитель дома препятствий)', en: 'Badhakesha (Lord of Obstruction)' },
+    title: {
+      ru: 'Бадхакеша (Управитель дома препятствий)',
+      en: 'Badhakesha (Lord of Obstruction)',
+    },
     sanskrit: { ru: 'Бадхакеша', en: 'Badhakesha', iast: 'Bādhakeśa', devanagari: 'बाधकेश' },
     shortDef: {
       ru: 'Хозяин дома «бадхи» (неочевидных задержек и трения): 11-го для подвижных Лагн, 9-го для фиксированных и 7-го для двойственных.',
@@ -455,9 +542,7 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Расчётная теневая точка («сын Сатурна»), вычисляемая как восходящий градус в долю Сатурна дня или ночи. Помечает чувствительный узел карты.',
       en: 'A calculated mathematical sub-planet ("son of Saturn") computed as the Ascendant at Saturn’s portion of the day or night. Marks a sensitive karmic point.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 3, verses: '66-70' },
-    ],
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 3, verses: '66-70' }],
     relatedIds: ['concept.mandi', 'panchanga.vara'],
     aliases: ['gk', 'упаграха', 'сын сатурна', 'upagraha'],
   },
@@ -504,7 +589,12 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'intermediate',
     reliability: 'school_commentary',
     title: { ru: 'Лунные узлы (Раху и Кету)', en: 'Lunar Nodes (Rahu & Ketu)' },
-    sanskrit: { ru: 'Чхая-грахи', en: 'Chhaya Grahas', iast: 'Chāyā Graha', devanagari: 'छाया ग्रह' },
+    sanskrit: {
+      ru: 'Чхая-грахи',
+      en: 'Chhaya Grahas',
+      iast: 'Chāyā Graha',
+      devanagari: 'छाया ग्रह',
+    },
     shortDef: {
       ru: 'Точки пересечения орбиты Луны с плоскостью эклиптики (теневые грахи). Истинные узлы (True) учитывают колебания орбиты, средние (Mean) — сглажены.',
       en: 'The north and south intersection points of the Moon’s orbit with the ecliptic (shadow grahas). True Nodes include orbital oscillation; Mean Nodes use the smoothed average.',
@@ -514,7 +604,13 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       en: 'True and Mean Nodes can differ by up to ~1.7°, occasionally shifting a boundary sign or nakshatra. True Nodes are default (Astro.Expert / Vedic-Horo); JHora defaults to Mean.',
     },
     sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 3, verses: '10-11', contextOnly: true },
+      {
+        treatiseId: 'bphs',
+        edition: 'sa-wikisource',
+        chapter: 3,
+        verses: '10-11',
+        contextOnly: true,
+      },
     ],
     relatedIds: ['concept.graha', 'concept.ayanamsha'],
     aliases: ['раху', 'кету', 'истинные узлы', 'средние узлы', 'true nodes', 'mean nodes'],
@@ -525,7 +621,10 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'core',
     level: 'advanced',
     reliability: 'classical_shloka',
-    title: { ru: 'Чара-караки (Временные показатели)', en: 'Chara Karakas (Variable Significators)' },
+    title: {
+      ru: 'Чара-караки (Временные показатели)',
+      en: 'Chara Karakas (Variable Significators)',
+    },
     sanskrit: { ru: 'Чара-карака', en: 'Chara Karaka', iast: 'Cara Kāraka', devanagari: 'चर कारक' },
     shortDef: {
       ru: 'Система Джаймини, в которой планеты ранжируются по градусу внутри знака: самая «старшая» становится Атмакаракой (показатель души), вторая — Аматьякаракой (карьера) и т.д.',
@@ -549,7 +648,12 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'classical_shloka',
     title: { ru: 'Дришти (Аспекты планет)', en: 'Drishti (Planetary Aspects)' },
-    sanskrit: { ru: 'Граха-дришти', en: 'Graha Drishti', iast: 'Graha Dṛṣṭi', devanagari: 'ग्रह दृष्टि' },
+    sanskrit: {
+      ru: 'Граха-дришти',
+      en: 'Graha Drishti',
+      iast: 'Graha Dṛṣṭi',
+      devanagari: 'ग्रह दृष्टि',
+    },
     shortDef: {
       ru: '«Взгляд» планеты на другие дома и грахи. В джйотиш все планеты дают полный аспект на 7-й дом от себя, а Марс (4, 8), Юпитер/Раху (5, 9) и Сатурн (3, 10) имеют особые полные аспекты.',
       en: 'A planet’s "glance" cast onto other houses and planets. Every graha casts a full 7th aspect, while Mars (4, 8), Jupiter/Rahu (5, 9), and Saturn (3, 10) cast special full aspects.',
@@ -571,7 +675,10 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'core',
     level: 'basic',
     reliability: 'classical_shloka',
-    title: { ru: 'Кендры (Угловые дома: 1, 4, 7, 10)', en: 'Kendras (Angular Houses: 1, 4, 7, 10)' },
+    title: {
+      ru: 'Кендры (Угловые дома: 1, 4, 7, 10)',
+      en: 'Kendras (Angular Houses: 1, 4, 7, 10)',
+    },
     sanskrit: { ru: 'Кендра', en: 'Kendra', iast: 'Kendra', devanagari: 'केन्द्र' },
     shortDef: {
       ru: 'Четыре столпа карты («опоры Вишну»): 1-й (личность), 4-й (дом и опора), 7-й (партнёры и мир), 10-й (действие и статус). Планеты в кендрах действуют открыто и мощно.',
@@ -587,15 +694,16 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'core',
     level: 'basic',
     reliability: 'classical_shloka',
-    title: { ru: 'Триконы (Дома удачи и дхармы: 1, 5, 9)', en: 'Trikonas (Trinal Houses: 1, 5, 9)' },
+    title: {
+      ru: 'Триконы (Дома удачи и дхармы: 1, 5, 9)',
+      en: 'Trikonas (Trinal Houses: 1, 5, 9)',
+    },
     sanskrit: { ru: 'Трикона', en: 'Trikona', iast: 'Trikoṇa', devanagari: 'त्रिकोण' },
     shortDef: {
       ru: 'Самые благоприятные дома карты («обители Лакшми»): 1-й (путь), 5-й (талант, интеллект, дети), 9-й (удача, наставники, смысл). Связь кендры и триконы рождает Раджа-йогу.',
       en: 'The most auspicious houses (Lakshmi Sthanas): 1st (path), 5th (creativity, intelligence, children), and 9th (fortune, mentors, dharma). Linking a kendra with a trikona forms Raja Yoga.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '2-3' },
-    ],
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '2-3' }],
     relatedIds: ['concept.kendra', 'concept.yogakaraka', 'yoga.raja', 'yoga.dhana'],
     aliases: ['трины', '1 5 9', 'дхарма', 'trines'],
   },
@@ -605,8 +713,16 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'core',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'Дустханы (Сложные дома: 6, 8, 12)', en: 'Dusthanas (Challenging Houses: 6, 8, 12)' },
-    sanskrit: { ru: 'Дустхана / Трик', en: 'Dusthana / Trika', iast: 'Dusthāna', devanagari: 'दुस्थान' },
+    title: {
+      ru: 'Дустханы (Сложные дома: 6, 8, 12)',
+      en: 'Dusthanas (Challenging Houses: 6, 8, 12)',
+    },
+    sanskrit: {
+      ru: 'Дустхана / Трик',
+      en: 'Dusthana / Trika',
+      iast: 'Dusthāna',
+      devanagari: 'दुस्थान',
+    },
     shortDef: {
       ru: 'Дома испытаний и трансформации: 6-й (долги, болезни, борьба), 8-й (кризисы, тайны, перемены), 12-й (потери, уединение, заграница, духовное отпускание).',
       en: 'Houses of challenge and transformation: 6th (effort, obstacles, health), 8th (upheaval, research, longevity), and 12th (expenditure, solitude, foreign lands, liberation).',
@@ -631,10 +747,13 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Устойчивое взаимодействие двух планет, необходимое для образования йог: обмен знаками (Паривартана), соединение в одном знаке (Юти) или взаимный аспект (Дришти).',
       en: 'A structural link between two planets that powers yogas: sign exchange (Parivartana), conjunction in one sign (Yuti), or mutual aspect (Drishti).',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '11-12' },
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '11-12' }],
+    relatedIds: [
+      'yoga.parivartana',
+      'yoga.sambandha_mutual_aspect',
+      'yoga.sambandha_tight_conjunction',
+      'concept.drishti',
     ],
-    relatedIds: ['yoga.parivartana', 'yoga.sambandha_mutual_aspect', 'yoga.sambandha_tight_conjunction', 'concept.drishti'],
     aliases: ['связь', 'соединение', 'юти', 'взаимный аспект', 'connection'],
   },
   {
@@ -660,14 +779,17 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'school_commentary',
     title: { ru: 'Слой «От Луны ☾» поверх D-1', en: 'From Moon (☾) Overlay on D-1' },
-    sanskrit: { ru: 'Чандра-бхавы', en: 'Chandra Houses', iast: 'Candra Bhāva', devanagari: 'चन्द्र भाव' },
+    sanskrit: {
+      ru: 'Чандра-бхавы',
+      en: 'Chandra Houses',
+      iast: 'Candra Bhāva',
+      devanagari: 'चन्द्र भाव',
+    },
     shortDef: {
       ru: 'В углу каждого дома D-1 показывается его номер от знака Луны (Чандра-лагны), а сам знак Луны мягко подсвечен. Удобно считывать Лунную карту и транзиты прямо на D-1.',
       en: 'Displays each house’s number counted from the Moon sign (Chandra Lagna) in the corner of every D-1 house while softly highlighting the Moon sign itself.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 74, verses: '4-7' },
-    ],
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 74, verses: '4-7' }],
     relatedIds: ['chart.CHANDRA', 'chart.D1'],
     aliases: ['от луны', 'лунный слой', 'moon overlay'],
   },
@@ -677,7 +799,10 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'core',
     level: 'basic',
     reliability: 'school_commentary',
-    title: { ru: 'Пресет «Классика (Astro.Expert / Vedic-Horo)»', en: 'Classic Preset (Astro.Expert / Vedic-Horo)' },
+    title: {
+      ru: 'Пресет «Классика (Astro.Expert / Vedic-Horo)»',
+      en: 'Classic Preset (Astro.Expert / Vedic-Horo)',
+    },
     shortDef: {
       ru: 'Золотой дефолт: Standard Lahiri + True Nodes + видимый восход Солнца + 365.2425 дн. в году Вимшоттари + 7 Чара-карак. Совпадает 1-в-1 с Astro.Expert и Vedic-Horo.ru.',
       en: 'Default profile: Standard Lahiri + True Nodes + apparent sunrise + 365.2425-day Vimshottari year + 7 Chara Karakas. Matches Astro.Expert and Vedic-Horo.ru.',
@@ -722,74 +847,92 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'dignity_relations',
     level: 'intermediate',
     reliability: 'school_commentary',
-    title: {ru:'Аштакаварга',en:'Ashtakavarga'},
-    sanskrit: {ru:'Аштакаварга',en:'Ashtakavarga',iast:'Aṣṭakavarga',devanagari:'अष्टकवर्ग'},
+    title: { ru: 'Аштакаварга', en: 'Ashtakavarga' },
+    sanskrit: { ru: 'Аштакаварга', en: 'Ashtakavarga', iast: 'Aṣṭakavarga', devanagari: 'अष्टकवर्ग' },
     shortDef: {
-      ru:'Таблица вкладов семи грах и лагны в каждый из двенадцати знаков. Сначала составляют отдельную таблицу для каждой грахи (BAV), затем складывают их по знакам (SAV).',
-      en:'A table of contributions from seven grahas and the ascendant to each of the twelve signs. Individual planetary scores (BAV) are added sign by sign to form SAV.',
+      ru: 'Таблица вкладов семи грах и лагны в каждый из двенадцати знаков. Сначала составляют отдельную таблицу для каждой грахи (BAV), затем складывают их по знакам (SAV).',
+      en: 'A table of contributions from seven grahas and the ascendant to each of the twelve signs. Individual planetary scores (BAV) are added sign by sign to form SAV.',
     },
     details: {
-      ru:'Здесь один балл означает благоприятное место по правилам «Брихат-джатаки» IX.1–7 в издании Н. Чидамбарама Айяра. В примере Айяра это точка, а в приведённой редакции БПХШ 66.69 — черта. В расчёте используются знаки D-1 до сокращений (шодхана).',
-      en:'One point denotes a favorable place under Brihat Jataka IX.1–7 in N. Chidambaram Aiyar’s edition. His example uses a dot, whereas BPHS 66.69 in the linked edition uses a stroke. Calculations use the unreduced D-1 signs before shodhana.',
+      ru: 'Здесь один балл означает благоприятное место по правилам «Брихат-джатаки» IX.1–7 в издании Н. Чидамбарама Айяра. В примере Айяра это точка, а в приведённой редакции БПХШ 66.69 — черта. В расчёте используются знаки D-1 до сокращений (шодхана).',
+      en: 'One point denotes a favorable place under Brihat Jataka IX.1–7 in N. Chidambaram Aiyar’s edition. His example uses a dot, whereas BPHS 66.69 in the linked edition uses a stroke. Calculations use the unreduced D-1 signs before shodhana.',
     },
     howToRead: {
-      ru:'Сначала найдите знак. Выберите балл нужной планеты, чтобы проверить все восемь вкладов. Показатель относится к знаку и сам по себе не определяет исход события.',
-      en:'Locate the sign and select the planet’s score to verify all eight contributions. A score is tied to a sign and does not determine an event outcome.',
+      ru: 'Сначала найдите знак. Выберите балл нужной планеты, чтобы проверить все восемь вкладов. Показатель относится к знаку и сам по себе не определяет исход события.',
+      en: 'Locate the sign and select the planet’s score to verify all eight contributions. A score is tied to a sign and does not determine an event outcome.',
     },
-    sources:[
-      {treatiseId:'bphs',edition:'sa-wikisource',chapter:66,verses:'13-15'},
-      {treatiseId:'bphs',edition:'sa-wikisource',chapter:66,verses:'69-72'},
-      {treatiseId:'bphs',edition:'sa-wikisource',chapter:72,verses:'1-2'},
+    sources: [
+      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 66, verses: '13-15' },
+      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 66, verses: '69-72' },
+      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 72, verses: '1-2' },
     ],
-    relatedIds:['concept.bav','concept.sav','concept.lagna','chart.D1'],
-    aliases:['бинду','рекха','bindu','rekha','аштакварга','ashtakvarga'],
+    relatedIds: ['concept.bav', 'concept.sav', 'concept.lagna', 'chart.D1'],
+    aliases: ['бинду', 'рекха', 'bindu', 'rekha', 'аштакварга', 'ashtakvarga'],
   },
   {
-    id:'concept.bav',
-    kind:'concept',
-    category:'dignity_relations',
-    level:'advanced',
-    reliability:'school_commentary',
-    title:{ru:'Бхинна-аштакаварга (BAV)',en:'Bhinnashtakavarga (BAV)'},
-    sanskrit:{ru:'Бхиннаштакаварга',en:'Bhinnashtakavarga',iast:'Bhinnāṣṭakavarga',devanagari:'भिन्नाष्टकवर्ग'},
-    shortDef:{
-      ru:'Для одной планеты в одном знаке подсчитывают, сколько из восьми исходных положений дают балл. Возможные значения от 0 до 8.',
-      en:'For a given planet and sign, count how many of the eight reference positions give a point. Values range from 0 to 8.',
+    id: 'concept.bav',
+    kind: 'concept',
+    category: 'dignity_relations',
+    level: 'advanced',
+    reliability: 'school_commentary',
+    title: { ru: 'Бхинна-аштакаварга (BAV)', en: 'Bhinnashtakavarga (BAV)' },
+    sanskrit: {
+      ru: 'Бхиннаштакаварга',
+      en: 'Bhinnashtakavarga',
+      iast: 'Bhinnāṣṭakavarga',
+      devanagari: 'भिन्नाष्टकवर्ग',
     },
-    details:{
-      ru:'Раскладка по отдельным вкладам называется прастарой. Для каждой грахи и лагны отсчитывают расстояние до выбранного знака по зодиаку, начиная с единицы. Совпадение с числом из списка для данной пары даёт один балл. Раху и Кету в эту схему не входят.',
-      en:'The breakdown is called prastara. Count forward from each reference sign, including the starting sign as one. A distance specified for this pair contributes one point. Rahu and Ketu are excluded.',
+    shortDef: {
+      ru: 'Для одной планеты в одном знаке подсчитывают, сколько из восьми исходных положений дают балл. Возможные значения от 0 до 8.',
+      en: 'For a given planet and sign, count how many of the eight reference positions give a point. Values range from 0 to 8.',
     },
-    howToRead:{
-      ru:'Например, при подсчёте BAV Солнца расстояния 3, 6, 10 и 11 от Луны дают балл. Для другой планеты действует свой список.',
-      en:'For the Sun’s BAV, for instance, distances 3, 6, 10 and 11 from the Moon contribute a point. Each pair uses its own list.',
+    details: {
+      ru: 'Раскладка по отдельным вкладам называется прастарой. Для каждой грахи и лагны отсчитывают расстояние до выбранного знака по зодиаку, начиная с единицы. Совпадение с числом из списка для данной пары даёт один балл. Раху и Кету в эту схему не входят.',
+      en: 'The breakdown is called prastara. Count forward from each reference sign, including the starting sign as one. A distance specified for this pair contributes one point. Rahu and Ketu are excluded.',
     },
-    sources:[{treatiseId:'bphs',edition:'sa-wikisource',chapter:66,verses:'70-72',contextOnly:true}],
-    relatedIds:['concept.ashtakavarga','concept.sav'],
-    aliases:['BAV','прастара','prastara','бхиннаштакаварга'],
+    howToRead: {
+      ru: 'Например, при подсчёте BAV Солнца расстояния 3, 6, 10 и 11 от Луны дают балл. Для другой планеты действует свой список.',
+      en: 'For the Sun’s BAV, for instance, distances 3, 6, 10 and 11 from the Moon contribute a point. Each pair uses its own list.',
+    },
+    sources: [
+      {
+        treatiseId: 'bphs',
+        edition: 'sa-wikisource',
+        chapter: 66,
+        verses: '70-72',
+        contextOnly: true,
+      },
+    ],
+    relatedIds: ['concept.ashtakavarga', 'concept.sav'],
+    aliases: ['BAV', 'прастара', 'prastara', 'бхиннаштакаварга'],
   },
   {
-    id:'concept.sav',
-    kind:'concept',
-    category:'dignity_relations',
-    level:'advanced',
-    reliability:'school_commentary',
-    title:{ru:'Сарваштакаварга (SAV)',en:'Sarvashtakavarga (SAV)'},
-    sanskrit:{ru:'Сарваштакаварга',en:'Sarvashtakavarga',iast:'Sarvāṣṭakavarga',devanagari:'सर्वाष्टकवर्ग'},
-    shortDef:{
-      ru:'Сумма семи планетных BAV для каждого знака D-1. При таком способе подсчёта сумма по всему зодиаку всегда равна 337.',
-      en:'The sum of the seven planetary BAV scores for each D-1 sign. In this convention the sum across the zodiac is always 337.',
+    id: 'concept.sav',
+    kind: 'concept',
+    category: 'dignity_relations',
+    level: 'advanced',
+    reliability: 'school_commentary',
+    title: { ru: 'Сарваштакаварга (SAV)', en: 'Sarvashtakavarga (SAV)' },
+    sanskrit: {
+      ru: 'Сарваштакаварга',
+      en: 'Sarvashtakavarga',
+      iast: 'Sarvāṣṭakavarga',
+      devanagari: 'सर्वाष्टकवर्ग',
     },
-    details:{
-      ru:'Лагна участвует во всех семи таблицах как исходное положение. Отдельную восьмую таблицу лагны здесь не прибавляют. В БПХШ сводная таблица называется самудая-аштакаваргой.',
-      en:'The ascendant contributes to all seven tables. No eighth ascendant table is added here. The BPHS passage calls the combined chart samudaya ashtakavarga.',
+    shortDef: {
+      ru: 'Сумма семи планетных BAV для каждого знака D-1. При таком способе подсчёта сумма по всему зодиаку всегда равна 337.',
+      en: 'The sum of the seven planetary BAV scores for each D-1 sign. In this convention the sum across the zodiac is always 337.',
     },
-    howToRead:{
-      ru:'Сравнивайте распределение по знакам внутри карты. Число 337 служит проверкой расчёта и у всех карт одинаково.',
-      en:'Compare the distribution across signs within the chart. The total of 337 is a calculation check and is the same for every chart.',
+    details: {
+      ru: 'Лагна участвует во всех семи таблицах как исходное положение. Отдельную восьмую таблицу лагны здесь не прибавляют. В БПХШ сводная таблица называется самудая-аштакаваргой.',
+      en: 'The ascendant contributes to all seven tables. No eighth ascendant table is added here. The BPHS passage calls the combined chart samudaya ashtakavarga.',
     },
-    sources:[{treatiseId:'bphs',edition:'sa-wikisource',chapter:72,verses:'1-2'}],
-    relatedIds:['concept.ashtakavarga','concept.bav'],
-    aliases:['SAV','самудая','самудаяштакаварга','samudaya'],
+    howToRead: {
+      ru: 'Сравнивайте распределение по знакам внутри карты. Число 337 служит проверкой расчёта и у всех карт одинаково.',
+      en: 'Compare the distribution across signs within the chart. The total of 337 is a calculation check and is the same for every chart.',
+    },
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 72, verses: '1-2' }],
+    relatedIds: ['concept.ashtakavarga', 'concept.bav'],
+    aliases: ['SAV', 'самудая', 'самудаяштакаварга', 'samudaya'],
   },
 ];

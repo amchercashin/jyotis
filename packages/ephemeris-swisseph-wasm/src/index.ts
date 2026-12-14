@@ -45,8 +45,7 @@ const SE_CALC_SET = 2;
 const SE_BIT_GEOCTR_NO_ECL_LAT = 128;
 const SE_BIT_DISC_CENTER = 256;
 const SE_BIT_NO_REFRACTION = 512;
-const SE_BIT_HINDU_RISING =
-  SE_BIT_DISC_CENTER | SE_BIT_NO_REFRACTION | SE_BIT_GEOCTR_NO_ECL_LAT;
+const SE_BIT_HINDU_RISING = SE_BIT_DISC_CENTER | SE_BIT_NO_REFRACTION | SE_BIT_GEOCTR_NO_ECL_LAT;
 
 const SE_ECL2HOR = 0;
 
@@ -212,10 +211,7 @@ function normalizeDeg(deg: number): number {
 function resolveCalendarFlag(dt: UtDateTime): number {
   if (dt.calendar === 'julian') return SE_JUL_CAL;
   if (dt.calendar === 'gregorian') return SE_GREG_CAL;
-  if (
-    dt.year < 1582 ||
-    (dt.year === 1582 && (dt.month < 10 || (dt.month === 10 && dt.day < 15)))
-  ) {
+  if (dt.year < 1582 || (dt.year === 1582 && (dt.month < 10 || (dt.month === 10 && dt.day < 15)))) {
     return SE_JUL_CAL;
   }
   return SE_GREG_CAL;
@@ -423,10 +419,9 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
 
     if (this.options.loadEphemerisFile) {
       const entries = await Promise.all(
-        DEFAULT_EPHE_FILES.map(async (filename) => [
-          filename,
-          await this.options.loadEphemerisFile!(filename),
-        ] as const),
+        DEFAULT_EPHE_FILES.map(
+          async (filename) => [filename, await this.options.loadEphemerisFile!(filename)] as const,
+        ),
       );
       for (const [filename, bytes] of entries) {
         mod.FS.writeFile(`/ephe/${filename}`, bytes);
@@ -485,13 +480,7 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
   dateToJdUt(dt: UtDateTime): number {
     const mod = this.ensureInit();
     const gregFlag = resolveCalendarFlag(dt);
-    return mod._jyotish_swe_julday(
-      dt.year,
-      dt.month,
-      dt.day,
-      dt.hourDecimal,
-      gregFlag,
-    );
+    return mod._jyotish_swe_julday(dt.year, dt.month, dt.day, dt.hourDecimal, gregFlag);
   }
 
   calcAyanamsha(jdUt: number, type: AyanamshaId): number {
@@ -565,13 +554,7 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
       iflag |= SEFLG_TOPOCTR;
     }
 
-    const retFlag = mod._jyotish_swe_calc_ut(
-      jdUt,
-      ipl,
-      iflag,
-      this.xxPtr,
-      this.serrPtr,
-    );
+    const retFlag = mod._jyotish_swe_calc_ut(jdUt, ipl, iflag, this.xxPtr, this.serrPtr);
 
     if (retFlag < 0) {
       const err = mod.UTF8ToString(this.serrPtr);
@@ -587,10 +570,8 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
 
     const stationaryThreshold = STATIONARY_SPEED_THRESHOLD[body];
     const isStationary =
-      stationaryThreshold !== undefined &&
-      Math.abs(speedLon) <= stationaryThreshold;
-    const ephemerisSource: EphemerisSource =
-      (retFlag & SEFLG_SWIEPH) !== 0 ? 'swieph' : 'moshier';
+      stationaryThreshold !== undefined && Math.abs(speedLon) <= stationaryThreshold;
+    const ephemerisSource: EphemerisSource = (retFlag & SEFLG_SWIEPH) !== 0 ? 'swieph' : 'moshier';
 
     return {
       body,
@@ -605,20 +586,12 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
     };
   }
 
-  calcHouses(
-    jdUt: number,
-    observer: GeoCoordinates,
-    config: CalculationConfig,
-  ): HousesResult {
+  calcHouses(jdUt: number, observer: GeoCoordinates, config: CalculationConfig): HousesResult {
     const mod = this.ensureInit();
     this.applySiderealMode(config.ayanamsha);
 
     const hsysChar =
-      config.houseSystem === 'sripati'
-        ? 'O'
-        : config.houseSystem === 'equal_mid'
-          ? 'V'
-          : 'W';
+      config.houseSystem === 'sripati' ? 'O' : config.houseSystem === 'equal_mid' ? 'V' : 'W';
 
     const iflag = SEFLG_SIDEREAL;
     const ret = mod._jyotish_swe_houses_ex(
@@ -773,7 +746,11 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
 
     if (config.polarFallback === 'nearest_latitude') {
       const sign = observer.latitude >= 0 ? 1 : -1;
-      for (let absLat = Math.floor(Math.abs(observer.latitude) * 2) / 2 - 0.5; absLat >= 60; absLat -= 0.5) {
+      for (
+        let absLat = Math.floor(Math.abs(observer.latitude) * 2) / 2 - 0.5;
+        absLat >= 60;
+        absLat -= 0.5
+      ) {
         const res = this.rawRiseSet(
           mod,
           jdUtSearchStart,
@@ -795,9 +772,7 @@ export class SwissEphemerisWasmProvider implements EphemerisProvider {
 
     if (config.polarFallback === 'lmt_6am') {
       // First LMT 06:00 strictly >= jdUtSearchStart (fixes Eastern Hemisphere -1 day shift!)
-      const solarDay = Math.floor(
-        jdUtSearchStart + observer.longitude / 360 + 0.5 + 1e-7,
-      );
+      const solarDay = Math.floor(jdUtSearchStart + observer.longitude / 360 + 0.5 + 1e-7);
       let sunriseJdUt = solarDay - 0.5 - observer.longitude / 360 + 0.25;
       if (sunriseJdUt < jdUtSearchStart - 1e-7) {
         sunriseJdUt += 1.0;

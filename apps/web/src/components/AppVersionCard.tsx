@@ -124,12 +124,8 @@ export function AppVersionCard({
         </span>
         <div style={{ minWidth: 0, flex: 1 }}>
           <div className="storage-card-title-row">
-            <strong>
-              {ru ? 'Версия приложения' : 'App Version'}
-            </strong>
-            <span className="storage-mode-pill tabular">
-              {APP_BUILD_INFO.gitSha}
-            </span>
+            <strong>{ru ? 'Версия приложения' : 'App Version'}</strong>
+            <span className="storage-mode-pill tabular">{APP_BUILD_INFO.gitSha}</span>
             <span className="app-version-date tabular">
               {formatBuildDate(APP_BUILD_INFO.builtAt, locale)}
             </span>
@@ -147,15 +143,13 @@ export function AppVersionCard({
             : `Jyotishpedia: ${knowledgeTermsCount} terms / ${treatisesCount} treatises`}
         </span>
         <span>
-          {ru
-            ? `Библиотека: ${famousChartsCount} карт`
-            : `Library: ${famousChartsCount} charts`}
+          {ru ? `Библиотека: ${famousChartsCount} карт` : `Library: ${famousChartsCount} charts`}
         </span>
       </div>
 
       <div className="storage-card-actions">
-        {hasUpdate && (
-          hasUnsavedEdits ? (
+        {hasUpdate &&
+          (hasUnsavedEdits ? (
             <>
               <button
                 type="button"
@@ -166,12 +160,7 @@ export function AppVersionCard({
                 <Save size={13} />
                 <span>{ru ? 'Сохранить карту и обновить' : 'Save chart & Update'}</span>
               </button>
-              <button
-                type="button"
-                className="btn"
-                disabled={busy}
-                onClick={onApplyUpdate}
-              >
+              <button type="button" className="btn" disabled={busy} onClick={onApplyUpdate}>
                 <RefreshCw size={13} />
                 <span>{ru ? 'Обновить без сохранения' : 'Update without saving'}</span>
               </button>
@@ -186,8 +175,7 @@ export function AppVersionCard({
               <RefreshCw size={13} />
               <span>{ru ? 'Обновить сейчас' : 'Update now'}</span>
             </button>
-          )
-        )}
+          ))}
 
         <button
           type="button"

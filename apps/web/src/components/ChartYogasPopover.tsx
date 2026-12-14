@@ -38,16 +38,8 @@ export function ChartYogasPopover({
         setOpen(next);
         if (!next) onHoverYoga(null);
       }}
-      title={
-        ru
-          ? `Йоги и особенности (${chartLabel})`
-          : `Yogas & Features (${chartLabel})`
-      }
-      ariaLabel={
-        ru
-          ? `Показать йоги карты ${chartLabel}`
-          : `Show yogas for ${chartLabel}`
-      }
+      title={ru ? `Йоги и особенности (${chartLabel})` : `Yogas & Features (${chartLabel})`}
+      ariaLabel={ru ? `Показать йоги карты ${chartLabel}` : `Show yogas for ${chartLabel}`}
       align="left"
       width={316}
       triggerClassName={`chart-yoga-pill ${hasActiveYoga ? 'active' : ''}`}

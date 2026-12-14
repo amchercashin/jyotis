@@ -138,8 +138,7 @@ function detectNavigationKind(): NavigationKind {
       }
     }
     // Legacy fallback for older WebViews / Safari / Firefox environments
-    const legacyNav = (performance as Performance & { navigation?: { type?: number } })
-      ?.navigation;
+    const legacyNav = (performance as Performance & { navigation?: { type?: number } })?.navigation;
     if (legacyNav?.type === 1) return 'reload';
     if (legacyNav?.type === 0) return 'navigate';
     if (legacyNav?.type === 2) return 'back_forward';
@@ -158,7 +157,9 @@ function signalCrossTabUpdate(): void {
   }
 }
 
-async function getScopedRegistration(scopeUrl: string): Promise<ServiceWorkerRegistration | undefined> {
+async function getScopedRegistration(
+  scopeUrl: string,
+): Promise<ServiceWorkerRegistration | undefined> {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return undefined;
   const direct = await navigator.serviceWorker.getRegistration(scopeUrl).catch(() => undefined);
   if (direct && direct.scope === scopeUrl) return direct;
@@ -569,10 +570,7 @@ export class AppUpdaterController {
           hasWaitingWorker: false,
           error: undefined,
         });
-      } else if (
-        worker.state === 'redundant' &&
-        this.snapshot.status === 'downloading'
-      ) {
+      } else if (worker.state === 'redundant' && this.snapshot.status === 'downloading') {
         this.clearDownloadingWatchdog();
         if (isRemoteBuildNewer(APP_BUILD_INFO.buildId, this.snapshot.remoteVersion)) {
           this.emit({

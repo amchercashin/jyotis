@@ -264,11 +264,11 @@
 @container positions (max-width: 469.99px) {
   .pos-nav {
     display: grid;
-    grid-template-columns: 1.22fr .78fr 1.37fr 1fr;
+    grid-template-columns: 1.22fr 0.78fr 1.37fr 1fr;
     gap: 1px;
   }
   .pos-nav:has(.info-popover-anchor) {
-    grid-template-columns: 1.22fr .78fr 1.37fr 1fr 22px;
+    grid-template-columns: 1.22fr 0.78fr 1.37fr 1fr 22px;
   }
   .pos-nav .info-popover-anchor {
     grid-column: 5;

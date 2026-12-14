@@ -57,9 +57,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   const [clockFormatOverrides, setClockFormatOverrides] = useState<ClockFormatOverrides>(
     initialPrefs.clockFormatOverrides,
   );
-  const [dismissedHints, setDismissedHints] = useState<DismissedHints>(
-    initialPrefs.dismissedHints,
-  );
+  const [dismissedHints, setDismissedHints] = useState<DismissedHints>(initialPrefs.dismissedHints);
   const [pediaDockMode, setPediaDockMode] = useState<PediaDockMode>(initialPrefs.pediaDockMode);
   const [pediaReadingMode, setPediaReadingMode] = useState<PediaReadingMode>(
     initialPrefs.pediaReadingMode,
@@ -67,9 +65,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   const [pediaSanskritScript, setPediaSanskritScript] = useState<SanskritScriptMode>(
     initialPrefs.pediaSanskritScript,
   );
-  const [pediaFontScale, setPediaFontScale] = useState<PediaFontScale>(
-    initialPrefs.pediaFontScale,
-  );
+  const [pediaFontScale, setPediaFontScale] = useState<PediaFontScale>(initialPrefs.pediaFontScale);
   const [layers, setLayers] = useState<ChartLayers>(initialPrefs.layers);
   const [viewport, setViewport] = useState<{ width: number; height: number }>(() =>
     typeof window !== 'undefined'
@@ -212,7 +208,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   return {
     hideIdentity,
     setHideIdentity,
-    dismissPrivacy: () => setDismissedHints(prev => ({ ...prev, privacy: true })),
+    dismissPrivacy: () => setDismissedHints((prev) => ({ ...prev, privacy: true })),
     theme,
     setTheme,
     tableView,
@@ -222,11 +218,13 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
     setDayCity,
     startWithDay,
     setStartWithDay,
-    toggleChartPin: (id: string) => setPinnedCharts(prev =>
-      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]),
+    toggleChartPin: (id: string) =>
+      setPinnedCharts((prev) =>
+        prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+      ),
 
-    dismissTransits: () => setDismissedHints(prev => ({ ...prev, transits: true })),
-    dismissPeriodLookup: () => setDismissedHints(prev => ({ ...prev, periodLookup: true })),
+    dismissTransits: () => setDismissedHints((prev) => ({ ...prev, transits: true })),
+    dismissPeriodLookup: () => setDismissedHints((prev) => ({ ...prev, periodLookup: true })),
     dismissTableHint: (key: 'positions' | 'houses' | 'vargas' | 'nakshatras' | 'ashtakavarga') =>
       setDismissedHints((prev) => ({ ...prev, [key]: true })),
     locale,

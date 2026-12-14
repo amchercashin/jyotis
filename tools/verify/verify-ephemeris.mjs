@@ -59,7 +59,7 @@ for (let i = 0; i < 48; i++) {
   const year = 1805 + Math.floor((i * 290) / 47);
   const month = (i % 12) + 1;
   const day = ((i * 7) % 27) + 1;
-  const hour = ((i * 3.73) % 24);
+  const hour = (i * 3.73) % 24;
   const loc = locations[i % locations.length];
   const useJhora = i % 2 === 1;
   testCases.push({
@@ -72,29 +72,44 @@ for (let i = 0; i < 48; i++) {
     lon: loc.lon,
     sidMode: useJhora ? 27 : 1, // SE_SIDM_TRUE_CITRA vs SE_SIDM_LAHIRI
     ayanamsha: useJhora ? 'lahiri_true_chitrapaksha' : 'lahiri_standard',
-    rsmiMod: useJhora ? (128 | 256 | 512) : 0, // SE_BIT_HINDU_RISING vs apparent upper limb
+    rsmiMod: useJhora ? 128 | 256 | 512 : 0, // SE_BIT_HINDU_RISING vs apparent upper limb
     sunriseMode: useJhora ? 'center_no_refraction' : 'upper_limb_refraction',
   });
 }
 // Explicit Murmansk polar solstice edge cases
 testCases.push({
   label: '#49 Murmansk Polar Day (2024-06-21)',
-  year: 2024, month: 6, day: 21, hour: 12.0,
-  lat: 68.9585, lon: 33.0827,
-  sidMode: 1, ayanamsha: 'lahiri_standard',
-  rsmiMod: 0, sunriseMode: 'upper_limb_refraction',
+  year: 2024,
+  month: 6,
+  day: 21,
+  hour: 12.0,
+  lat: 68.9585,
+  lon: 33.0827,
+  sidMode: 1,
+  ayanamsha: 'lahiri_standard',
+  rsmiMod: 0,
+  sunriseMode: 'upper_limb_refraction',
 });
 testCases.push({
   label: '#50 Murmansk Polar Night (2024-12-21)',
-  year: 2024, month: 12, day: 21, hour: 12.0,
-  lat: 68.9585, lon: 33.0827,
-  sidMode: 1, ayanamsha: 'lahiri_standard',
-  rsmiMod: 0, sunriseMode: 'upper_limb_refraction',
+  year: 2024,
+  month: 12,
+  day: 21,
+  hour: 12.0,
+  lat: 68.9585,
+  lon: 33.0827,
+  sidMode: 1,
+  ayanamsha: 'lahiri_standard',
+  rsmiMod: 0,
+  sunriseMode: 'upper_limb_refraction',
 });
 
-const stdinPayload = testCases
-  .map((c) => `${c.year} ${c.month} ${c.day} ${c.hour} ${c.lat} ${c.lon} ${c.sidMode} ${c.rsmiMod}`)
-  .join('\n') + '\n';
+const stdinPayload =
+  testCases
+    .map(
+      (c) => `${c.year} ${c.month} ${c.day} ${c.hour} ${c.lat} ${c.lon} ${c.sidMode} ${c.rsmiMod}`,
+    )
+    .join('\n') + '\n';
 
 const refRun = spawnSync(REF_BIN, [EPHE_DIR], {
   input: stdinPayload,
@@ -105,7 +120,10 @@ if (refRun.status !== 0) {
   console.error('Native C oracle failed:', refRun.stderr);
   process.exit(1);
 }
-const refResults = refRun.stdout.trim().split('\n').map((l) => JSON.parse(l));
+const refResults = refRun.stdout
+  .trim()
+  .split('\n')
+  .map((l) => JSON.parse(l));
 
 // 3. Run the exact same 50 cases through our compiled swisseph.wasm module
 const { default: createModule } = await import(
@@ -132,7 +150,7 @@ const SE_BODIES = [0, 1, 4, 2, 5, 3, 6, 11]; // Sun..Saturn + True Node
 const SEFLG = 2 | 256 | (64 * 1024);
 
 function angDiffArcsec(a, b) {
-  let d = Math.abs(((a % 360) + 360) % 360 - (((b % 360) + 360) % 360));
+  let d = Math.abs((((a % 360) + 360) % 360) - (((b % 360) + 360) % 360));
   if (d > 180) d = 360 - d;
   return d * 3600;
 }
@@ -165,7 +183,17 @@ for (let i = 0; i < testCases.length; i++) {
 
   const localMid = Math.floor(jdUt + c.lon / 360 + 0.5) - 0.5 - c.lon / 360;
   const rCode = mod._jyotish_swe_rise_trans(
-    localMid, 0, 2, 1 | c.rsmiMod, c.lon, c.lat, 0, 1013.25, 15.0, tretPtr, serrPtr,
+    localMid,
+    0,
+    2,
+    1 | c.rsmiMod,
+    c.lon,
+    c.lat,
+    0,
+    1013.25,
+    15.0,
+    tretPtr,
+    serrPtr,
   );
   const sunrise = mod.HEAPF64[tretPtr >> 3];
   if (rCode !== ref.riseCode) {
@@ -193,12 +221,7 @@ console.log(`  Max Ascendant diff : ${maxAscArcsec.toExponential(3)} arcsec (lim
 console.log(`  Max Sunrise diff   : ${maxSunriseSec.toExponential(3)} sec    (limit: 1.0s)`);
 console.log(`  Polar cases matched: ${polarCasesVerified}`);
 
-if (
-  maxAyanArcsec > 0.1 ||
-  maxPlanetArcsec > 0.1 ||
-  maxAscArcsec > 0.1 ||
-  maxSunriseSec > 1.0
-) {
+if (maxAyanArcsec > 0.1 || maxPlanetArcsec > 0.1 || maxAscArcsec > 0.1 || maxSunriseSec > 1.0) {
   console.error('❌ Verification FAILED: exceeded tolerance threshold.');
   process.exit(1);
 }

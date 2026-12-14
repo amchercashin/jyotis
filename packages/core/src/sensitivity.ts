@@ -201,8 +201,10 @@ export function calculateChartSensitivity(
     return asc;
   };
 
-  const getVargaLagna = (varga: VargaId) => (dtMin: number): RashiIndex =>
-    calcVargaSign(getAsc(dtMin), varga, config.vargaVariants);
+  const getVargaLagna =
+    (varga: VargaId) =>
+    (dtMin: number): RashiIndex =>
+      calcVargaSign(getAsc(dtMin), varga, config.vargaVariants);
 
   const d1Lagna = buildWindow(
     (dt) => getRashiIndex(getAsc(dt)),
@@ -233,7 +235,12 @@ export function calculateChartSensitivity(
     else if (id === 'D10') vargaLagna[id] = d10Lagna;
     else {
       const at = getVargaLagna(id);
-      vargaLagna[id] = buildWindow(at, at(0), Math.abs(observer.latitude) >= 65 ? 1 / 16 : 0.25, 15);
+      vargaLagna[id] = buildWindow(
+        at,
+        at(0),
+        Math.abs(observer.latitude) >= 65 ? 1 / 16 : 0.25,
+        15,
+      );
     }
   }
 
@@ -267,8 +274,7 @@ export function calculateChartSensitivity(
   const birthLordYears = VIMSHOTTARI_YEARS[baseMoonNak.nakshatra.lord];
   const daysPerYear = getDashaDaysPerYear(config.dashaYearLength);
   const safeMoonSpeed = Math.abs(moonSpeedLon) > 5 ? Math.abs(moonSpeedLon) : 13.176;
-  const dashaShiftDaysPerMin =
-    (birthLordYears * daysPerYear * (safeMoonSpeed / 1440)) / (40 / 3);
+  const dashaShiftDaysPerMin = (birthLordYears * daysPerYear * (safeMoonSpeed / 1440)) / (40 / 3);
 
   // Nearest real Sunrise & Sunset (strictly omit if polar fallback was used)
   let nearestSunriseMin: number | null = null;
@@ -301,9 +307,7 @@ export function calculateChartSensitivity(
       const shiftedLons = {} as Record<CelestialBody, number>;
       const dtDays = dtMin / 1440;
       for (const body of ALL_GRAHAS) {
-        shiftedLons[body] = normalizeLongitude(
-          grahaLongitudes[body] + grahaSpeeds[body] * dtDays,
-        );
+        shiftedLons[body] = normalizeLongitude(grahaLongitudes[body] + grahaSpeeds[body] * dtDays);
       }
       const res = calculateBhavaChalit(
         provider,
@@ -446,10 +450,7 @@ function evaluateTzAlternativeImpact(
   };
 }
 
-function classifyDistance(
-  nearestMin: number | null,
-  corridorMin: number,
-): LayerStabilityStatus {
+function classifyDistance(nearestMin: number | null, corridorMin: number): LayerStabilityStatus {
   if (nearestMin === null) return 'stable';
   if (nearestMin <= corridorMin) return 'changes';
   if (nearestMin <= Math.min(corridorMin * 1.5, corridorMin + 10)) return 'edge';
@@ -516,8 +517,12 @@ export function assessChartSensitivity(
       : 'low';
 
   const fmtWin = (w: LayerWindow<unknown>, locale: 'ru' | 'en') => {
-    const prevStr = w.prev ? `−${formatMinutesCompact(w.prev.minutes, locale)}` : `>−${formatMinutesCompact(w.maxSearchMin, locale)}`;
-    const nextStr = w.next ? `+${formatMinutesCompact(w.next.minutes, locale)}` : `>+${formatMinutesCompact(w.maxSearchMin, locale)}`;
+    const prevStr = w.prev
+      ? `−${formatMinutesCompact(w.prev.minutes, locale)}`
+      : `>−${formatMinutesCompact(w.maxSearchMin, locale)}`;
+    const nextStr = w.next
+      ? `+${formatMinutesCompact(w.next.minutes, locale)}`
+      : `>+${formatMinutesCompact(w.maxSearchMin, locale)}`;
     return `${prevStr} / ${nextStr}`;
   };
 
@@ -620,8 +625,10 @@ export function assessChartSensitivity(
     } else {
       badgeRu = 'Неоднозначный час DST';
       badgeEn = 'Ambiguous DST hour';
-      summaryRu = 'Время попадает в час осеннего перевода стрелок назад (наступало дважды). Выберите летний или зимний вариант под полем UTC.';
-      summaryEn = 'Birth time falls in an ambiguous fall-back DST hour (occurred twice). Select DST or Standard under UTC offset.';
+      summaryRu =
+        'Время попадает в час осеннего перевода стрелок назад (наступало дважды). Выберите летний или зимний вариант под полем UTC.';
+      summaryEn =
+        'Birth time falls in an ambiguous fall-back DST hour (occurred twice). Select DST or Standard under UTC offset.';
     }
   } else if (riskLevel === 'medium') {
     if (d9Status === 'changes' && s.d9Lagna.nearestMinutes !== null) {

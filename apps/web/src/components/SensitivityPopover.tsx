@@ -33,7 +33,11 @@ interface SensitivityPopoverProps {
 function StatusGlyph({ status, locale }: { status: LayerStabilityStatus; locale: Locale }) {
   const ru = locale === 'ru';
   if (status === 'unavailable') {
-    return <span role="img" className="sens-glyph" aria-label={ru ? 'нет оценки' : 'not assessed'}>—</span>;
+    return (
+      <span role="img" className="sens-glyph" aria-label={ru ? 'нет оценки' : 'not assessed'}>
+        —
+      </span>
+    );
   }
   if (status === 'stable') {
     return (
@@ -86,9 +90,7 @@ export function SensitivityPopover({
     );
   };
 
-  const chalitInCorridor = sensitivity.chalitShifts.filter(
-    (c) => c.minutes <= corridorMinutes,
-  );
+  const chalitInCorridor = sensitivity.chalitShifts.filter((c) => c.minutes <= corridorMinutes);
 
   const layerNames: Record<string, { ru: string; en: string }> = {
     d1: { ru: 'D-1 Лагна', en: 'D-1 Lagna' },
@@ -111,9 +113,7 @@ export function SensitivityPopover({
             `${formatGrahaName(c.body, locale, terminology)} (${c.direction === 'prev' ? '−' : '+'}${formatMinutesCompact(c.minutes, locale)})`,
         )
         .join(', ');
-      return chalitInCorridor.length > 3
-        ? `${names} +${chalitInCorridor.length - 3}`
-        : names;
+      return chalitInCorridor.length > 3 ? `${names} +${chalitInCorridor.length - 3}` : names;
     }
     return ru ? fallbackRu : fallbackEn;
   };
@@ -181,9 +181,7 @@ export function SensitivityPopover({
 
         {assessment.tzImpact && (
           <div className="explain-card" style={{ marginTop: 9, fontSize: 11.4 }}>
-            <strong>
-              {ru ? 'Спорный часовой пояс:' : 'Timezone alternative:'}
-            </strong>{' '}
+            <strong>{ru ? 'Спорный часовой пояс:' : 'Timezone alternative:'}</strong>{' '}
             {ru
               ? assessment.tzImpact.changesD1
                 ? `вариант «${assessment.tzImpact.labelRu}» меняет знак Лагны D-1 — перепроверьте пояс под полем UTC.`
@@ -195,7 +193,11 @@ export function SensitivityPopover({
         )}
 
         <div className="sens-footnote">
-          {d60 && <div><strong>D-60</strong> · {fmtSignWin(d60)}</div>}
+          {d60 && (
+            <div>
+              <strong>D-60</strong> · {fmtSignWin(d60)}
+            </div>
+          )}
           {ru
             ? 'Проверьте лагну каждой из 16 карт во вкладке «Варги». Погрешность времени там та же.'
             : 'Check all 16 ascendants under Vargas using the same birth time uncertainty.'}

@@ -81,8 +81,12 @@ describe('@jyotish/geo — v0.1.4 transparent & historically accurate time', () 
       expect(r.historicalNote ?? '').not.toContain('РФ (2011–2014)');
     }
 
-    expect(resolveTimezone(tzDb, 'Europe/Kyiv', '2024-06-01T12:00:00').canonicalId).toBe('Europe/Kyiv');
-    expect(resolveTimezone(tzDb, 'Europe/Berlin', '2024-06-01T12:00:00').canonicalId).toBe('Europe/Berlin');
+    expect(resolveTimezone(tzDb, 'Europe/Kyiv', '2024-06-01T12:00:00').canonicalId).toBe(
+      'Europe/Kyiv',
+    );
+    expect(resolveTimezone(tzDb, 'Europe/Berlin', '2024-06-01T12:00:00').canonicalId).toBe(
+      'Europe/Berlin',
+    );
   });
 
   it('Layer 2: computes exact city longitude LMT pre-zone (Kazan 1870/1910) while preserving India 1890 Madras Rail MMT with 1-click LMT option', () => {
@@ -91,13 +95,25 @@ describe('@jyotish/geo — v0.1.4 transparent & historically accurate time', () 
     expect(msk1890.utcOffsetSeconds).toBe(2 * 3600 + 30 * 60 + 17);
 
     // Kazan (49.1221°E) in 1870 (strict LMT) -> +03:16:29 instead of Moscow +02:30:17!
-    const kazan1870 = resolveTimezone(tzDb, 'Europe/Moscow', '1870-06-15T12:00:00', 49.1221, 'RU-TA');
+    const kazan1870 = resolveTimezone(
+      tzDb,
+      'Europe/Moscow',
+      '1870-06-15T12:00:00',
+      49.1221,
+      'RU-TA',
+    );
     expect(kazan1870.sourceType).toBe('city_lmt');
     expect(kazan1870.utcOffsetSeconds).toBe(Math.round(49.1221 * 240));
     expect(kazan1870.alternatives?.length).toBeGreaterThanOrEqual(2);
 
     // Kazan (49.1221°E) in 1910 (Russian Empire MMT) -> city solar time + 3 options (Local / Moscow MMT / Pulkovo Rail)
-    const kazan1910 = resolveTimezone(tzDb, 'Europe/Moscow', '1910-06-15T12:00:00', 49.1221, 'RU-TA');
+    const kazan1910 = resolveTimezone(
+      tzDb,
+      'Europe/Moscow',
+      '1910-06-15T12:00:00',
+      49.1221,
+      'RU-TA',
+    );
     expect(kazan1910.sourceType).toBe('city_lmt');
     expect(kazan1910.utcOffsetSeconds).toBe(Math.round(49.1221 * 240));
     expect(kazan1910.alternatives?.length).toBe(3);
@@ -127,7 +143,13 @@ describe('@jyotish/geo — v0.1.4 transparent & historically accurate time', () 
     expect(komi1989.utcOffsetMinutes).toBe(180);
 
     // Class A: Tyumen (RU-TYU) in Jan 1982 -> UTC+06:00
-    const tyu1982 = resolveTimezone(tzDb, 'Asia/Yekaterinburg', '1982-01-15T12:00:00', 65.53, 'RU-TYU');
+    const tyu1982 = resolveTimezone(
+      tzDb,
+      'Asia/Yekaterinburg',
+      '1982-01-15T12:00:00',
+      65.53,
+      'RU-TYU',
+    );
     expect(tyu1982.sourceType).toBe('regional_override');
     expect(tyu1982.utcOffsetMinutes).toBe(360);
 
@@ -184,7 +206,14 @@ describe('@jyotish/geo — v0.1.4 transparent & historically accurate time', () 
     expect(searchCitiesList(cities, 'Kolkata', 3)[0]?.regionCode).toBe('IN-WB');
     expect(searchCitiesList(cities, 'Ürümqi', 3)[0]?.regionCode).toBe('CN-XJ');
 
-    for (const ruCity of ['Тюмень', 'Тверь', 'Астрахань', 'Ставрополь', 'Норильск', 'Новокузнецк']) {
+    for (const ruCity of [
+      'Тюмень',
+      'Тверь',
+      'Астрахань',
+      'Ставрополь',
+      'Норильск',
+      'Новокузнецк',
+    ]) {
       const hits = searchCitiesList(cities, ruCity, 5);
       expect(hits[0]?.nameRu).toBe(ruCity);
     }
@@ -192,7 +221,13 @@ describe('@jyotish/geo — v0.1.4 transparent & historically accurate time', () 
 
   it('Layer 3 (Global Class B): surfaces transparent 1-click advisories for US pre-1967, Canada pre-1970, Bombay/Calcutta, China/Xinjiang, and WWII Europe', () => {
     // US (Miami, FL) summer 1955 -> IANA gives EDT (-4h), Class B offers Standard (-5h) because Uniform Time Act was 1966
-    const miami1955 = resolveTimezone(tzDb, 'America/New_York', '1955-07-15T12:00:00', -80.19, 'US-FL');
+    const miami1955 = resolveTimezone(
+      tzDb,
+      'America/New_York',
+      '1955-07-15T12:00:00',
+      -80.19,
+      'US-FL',
+    );
     expect(miami1955.utcOffsetMinutes).toBe(-240);
     expect(miami1955.alternatives?.map((a) => a.utcOffsetMinutes)).toEqual([-240, -300]);
     expect(miami1955.explanationRu).toContain('1967');
@@ -208,18 +243,28 @@ describe('@jyotish/geo — v0.1.4 transparent & historically accurate time', () 
     // India: Bombay (IN-MH) 1935 -> IST (+05:30) + Bombay Time (+04:51) button!
     const bombay1935 = resolveTimezone(tzDb, 'Asia/Kolkata', '1935-06-15T12:00:00', 72.88, 'IN-MH');
     expect(bombay1935.utcOffsetMinutes).toBe(330);
-    expect(bombay1935.alternatives?.some((a) => a.utcOffsetSeconds === 4 * 3600 + 51 * 60)).toBe(true);
+    expect(bombay1935.alternatives?.some((a) => a.utcOffsetSeconds === 4 * 3600 + 51 * 60)).toBe(
+      true,
+    );
 
     // India: Calcutta (IN-WB) 1935 -> IST (+05:30) + Calcutta Time (+05:53:20) button!
     const calc1935 = resolveTimezone(tzDb, 'Asia/Kolkata', '1935-06-15T12:00:00', 88.36, 'IN-WB');
-    expect(calc1935.alternatives?.some((a) => a.utcOffsetSeconds === 5 * 3600 + 53 * 60 + 20)).toBe(true);
+    expect(calc1935.alternatives?.some((a) => a.utcOffsetSeconds === 5 * 3600 + 53 * 60 + 20)).toBe(
+      true,
+    );
 
     // China: Xinjiang (CN-XJ) in 2000 -> Beijing (+08:00) + Xinjiang (+06:00) button!
     const urumqi2000 = resolveTimezone(tzDb, 'Asia/Urumqi', '2000-06-15T12:00:00', 87.6, 'CN-XJ');
     expect(urumqi2000.alternatives?.some((a) => a.utcOffsetMinutes === 480)).toBe(true);
 
     // China: Chongqing (CN-CQ) in 1935 -> 5-zone era Gansu-Sichuan (+07:00) button!
-    const chongqing1935 = resolveTimezone(tzDb, 'Asia/Shanghai', '1935-06-15T12:00:00', 106.55, 'CN-CQ');
+    const chongqing1935 = resolveTimezone(
+      tzDb,
+      'Asia/Shanghai',
+      '1935-06-15T12:00:00',
+      106.55,
+      'CN-CQ',
+    );
     expect(chongqing1935.alternatives?.some((a) => a.utcOffsetMinutes === 420)).toBe(true);
 
     // WWII Europe: France 1941, Italy 1944, Germany 1946

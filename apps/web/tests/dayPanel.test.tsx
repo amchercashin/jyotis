@@ -37,13 +37,11 @@ const example = (req: DayRequest): DayResult => {
 
 it('hides expired hours today, offers tomorrow and restores this selection from the reference reader', async () => {
   vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-14T19:00:00+03:00'));
-  const compute = vi
-    .spyOn(sharedComputeService, 'calcDay')
-    .mockImplementation(async (request) => ({
-      result: example(request),
-      version: 'example',
-      computeMs: 1,
-    }));
+  const compute = vi.spyOn(sharedComputeService, 'calcDay').mockImplementation(async (request) => ({
+    result: example(request),
+    version: 'example',
+    computeMs: 1,
+  }));
   const renderPanel = (suspended: boolean) => (
     <DayPanel
       locale="ru"

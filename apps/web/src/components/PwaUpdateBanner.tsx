@@ -26,7 +26,8 @@ export function PwaUpdateBanner({
   const [savingBeforeUpdate, setSavingBeforeUpdate] = useState(false);
 
   const visible = snapshot.updateAvailable || snapshot.updatedInOtherTab;
-  const updateKey = snapshot.remoteVersion?.buildId ?? (snapshot.updatedInOtherTab ? 'other-tab' : 'sw-waiting');
+  const updateKey =
+    snapshot.remoteVersion?.buildId ?? (snapshot.updatedInOtherTab ? 'other-tab' : 'sw-waiting');
 
   // If a newer build arrives after user dismissed an earlier prompt, show again
   useEffect(() => {
@@ -71,10 +72,7 @@ export function PwaUpdateBanner({
 
   return (
     <div className="pwa-update-banner no-print" role="status" aria-live="polite">
-      <RefreshCw
-        size={14}
-        className={`pwa-update-icon ${busy ? 'is-spinning' : ''}`}
-      />
+      <RefreshCw size={14} className={`pwa-update-icon ${busy ? 'is-spinning' : ''}`} />
       <div className="pwa-update-copy">
         <span className="pwa-update-text">{headline}</span>
         {subtext && <span className="pwa-update-sub">{subtext}</span>}

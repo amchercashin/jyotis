@@ -22,6 +22,5 @@ export const APP_BUILD_INFO: AppBuildInfo = {
     typeof __JYOTISH_CITIES_HASH__ !== 'undefined'
       ? __JYOTISH_CITIES_HASH__
       : CITIES_V4_BASELINE_HASH,
-  tzHash:
-    typeof __JYOTISH_TZ_HASH__ !== 'undefined' ? __JYOTISH_TZ_HASH__ : TZ_BASELINE_HASH,
+  tzHash: typeof __JYOTISH_TZ_HASH__ !== 'undefined' ? __JYOTISH_TZ_HASH__ : TZ_BASELINE_HASH,
 };

@@ -59,17 +59,32 @@ describe('@jyotish/core v0.1 — Vargas, Vimshottari, Panchanga, Chalit, Formats
 
     // D-24 Siddhamsha variants on even sign Taurus 2° (part 1 -> 1.25°..2.5°):
     expect(
-      calcVargaSign(32, 'D24', { D2: 'parashara', D3: 'parashara', D24: 'parashara_direct', D30: 'parashara' }),
+      calcVargaSign(32, 'D24', {
+        D2: 'parashara',
+        D3: 'parashara',
+        D24: 'parashara_direct',
+        D30: 'parashara',
+      }),
     ).toBe(4); // Cancer(3) + 1 = Leo(4)
     expect(
-      calcVargaSign(32, 'D24', { D2: 'parashara', D3: 'parashara', D24: 'even_reverse', D30: 'parashara' }),
+      calcVargaSign(32, 'D24', {
+        D2: 'parashara',
+        D3: 'parashara',
+        D24: 'even_reverse',
+        D30: 'parashara',
+      }),
     ).toBe(2); // Cancer(3) - 1 = Gemini(2)
 
     // D-30 Trimshamsha Parashara unequal vs Parivritti equal 1°:
     expect(calcVargaSign(12, 'D30')).toBe(8); // Odd 10..18° -> Sagittarius (8)
     expect(calcVargaSign(40, 'D30')).toBe(5); // Even (Taurus) 10° -> 5..12° -> Virgo (5)
     expect(
-      calcVargaSign(40, 'D30', { D2: 'parashara', D3: 'parashara', D24: 'parashara_direct', D30: 'parivritti' }),
+      calcVargaSign(40, 'D30', {
+        D2: 'parashara',
+        D3: 'parashara',
+        D24: 'parashara_direct',
+        D30: 'parivritti',
+      }),
     ).toBe((30 + 10) % 12);
 
     // D-60 Shashtiamsha: Aries 0.2° -> Aries (0); Aries 0.7° -> Taurus (1)
@@ -144,9 +159,14 @@ describe('@jyotish/core v0.1 — Vargas, Vimshottari, Panchanga, Chalit, Formats
     expect(md).toContain('Натив (обезличено)');
     expect(md).toContain('Вимшоттари-даша');
     const event = serializeChartForAi(full, {
-      name: 'Secrets', locationName: 'Hidden city', localDateTime: '1986-07-14T14:25:00',
-      anonymize: true, utcOffsetMinutes: 240, corridorMinutes: 5,
-      eventLocalTime: '2000-11-16T09:15', nowJdUt: full.jdUt,
+      name: 'Secrets',
+      locationName: 'Hidden city',
+      localDateTime: '1986-07-14T14:25:00',
+      anonymize: true,
+      utcOffsetMinutes: 240,
+      corridorMinutes: 5,
+      eventLocalTime: '2000-11-16T09:15',
+      nowJdUt: full.jdUt,
     });
     expect(event).toContain('Вимшоттари на дату 2000-11-16 09:15 UTC+04:00');
     expect(event).toContain('1986-07-14T14:25:00');
@@ -154,12 +174,20 @@ describe('@jyotish/core v0.1 — Vargas, Vimshottari, Panchanga, Chalit, Formats
     expect(event).toContain('Устойчивость при ±5 мин');
     expect(event).toMatch(/Антардаша .*?\d{2}:\d{2} — \d{4}-/);
     const otherZone = serializeChartForAi(full, {
-      name:'Secrets', locationName:'Hidden city', localDateTime:'1986-07-14T14:25:00',
-      anonymize:true, utcOffsetMinutes:240, eventLocalTime:'2000-11-16T00:15', eventOffsetMinutes:-300,
+      name: 'Secrets',
+      locationName: 'Hidden city',
+      localDateTime: '1986-07-14T14:25:00',
+      anonymize: true,
+      utcOffsetMinutes: 240,
+      eventLocalTime: '2000-11-16T00:15',
+      eventOffsetMinutes: -300,
     });
     expect(otherZone).toContain('Вимшоттари на дату 2000-11-16 00:15 UTC-05:00');
     expect(otherZone).toContain('UTC+04:00');
-    const periodLords = (s:string) => [...s.matchAll(/^- \*\*(?:Махадаша|Антардаша|Пратьянтар).*? — (.*?):\*\*/gm)].map(m=>m[1]);
+    const periodLords = (s: string) =>
+      [...s.matchAll(/^- \*\*(?:Махадаша|Антардаша|Пратьянтар).*? — (.*?):\*\*/gm)].map(
+        (m) => m[1],
+      );
     expect(periodLords(otherZone).length).toBeGreaterThanOrEqual(2);
     expect(periodLords(otherZone)).toEqual(periodLords(event));
     expect(event).not.toMatch(/Текущие активные|Secrets|Hidden city/);

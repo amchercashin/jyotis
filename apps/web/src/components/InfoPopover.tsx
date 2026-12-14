@@ -272,9 +272,7 @@ export function InfoPopover({
                 </div>
               )}
               <div className="info-popover-body">{children}</div>
-              {footerContent && (
-                <div className="info-popover-foot">{footerContent}</div>
-              )}
+              {footerContent && <div className="info-popover-foot">{footerContent}</div>}
             </div>
           </>,
           document.body,

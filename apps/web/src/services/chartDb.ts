@@ -60,9 +60,8 @@ export function stampStarterChartRecord(record: SavedChartRecord): SavedChartRec
   };
 }
 
-export const DEMO_CHARTS: readonly SavedChartRecord[] = buildStarterDemoCharts('ru').map(
-  stampStarterChartRecord,
-);
+export const DEMO_CHARTS: readonly SavedChartRecord[] =
+  buildStarterDemoCharts('ru').map(stampStarterChartRecord);
 
 /**
  * Прежние (v1) технические демо-карты — храним для аккуратного распознавания
@@ -85,7 +84,8 @@ const LEGACY_V1_DEMO_CHARTS: readonly SavedChartRecord[] = [
     isManualOffset: false,
     historicalNote: 'СССР (1981–1991): летнее время UTC+4 (проверьте по бирке).',
     tags: ['пример', 'СССР'],
-    notes: 'Демо-карта: пограничная Лагна Весы 00°08\', стационарный ретро-Юпитер и Раху в Ганданте.',
+    notes:
+      "Демо-карта: пограничная Лагна Весы 00°08', стационарный ретро-Юпитер и Раху в Ганданте.",
     presetId: 'classic_ru',
     createdAt: '2026-12-03T12:00:00Z',
     updatedAt: '2026-12-03T12:00:00Z',
@@ -103,23 +103,24 @@ const LEGACY_V1_DEMO_CHARTS: readonly SavedChartRecord[] = [
     utcOffsetMinutes: 330,
     isManualOffset: false,
     tags: ['пример', 'стеллиум'],
-    notes: 'Знаменитый парад 8 грах (Солнце, Луна, Марс, Меркурий, Юпитер, Венера, Сатурн, Кету) в Козероге — тест читаемости SVG-карты при максимальном стеллиуме.',
+    notes:
+      'Знаменитый парад 8 грах (Солнце, Луна, Марс, Меркурий, Юпитер, Венера, Сатурн, Кету) в Козероге — тест читаемости SVG-карты при максимальном стеллиуме.',
     presetId: 'classic_ru',
     createdAt: '2026-12-03T12:00:00Z',
     updatedAt: '2026-12-03T12:00:00Z',
   },
 ];
 
-const DEMO_CHARTS_BY_ID = new Map<string, SavedChartRecord>(
-  DEMO_CHARTS.map((c) => [c.id, c]),
-);
+const DEMO_CHARTS_BY_ID = new Map<string, SavedChartRecord>(DEMO_CHARTS.map((c) => [c.id, c]));
 
 const LEGACY_V1_DEMO_BY_ID = new Map<string, SavedChartRecord>(
   LEGACY_V1_DEMO_CHARTS.map((c) => [c.id, c]),
 );
 
 function matchesTemplateRecord(record: SavedChartRecord, template: SavedChartRecord): boolean {
-  return record.updatedAt === template.updatedAt && chartContentKey(record) === chartContentKey(template);
+  return (
+    record.updatedAt === template.updatedAt && chartContentKey(record) === chartContentKey(template)
+  );
 }
 
 export function isUntouchedLegacyV1DemoChart(record: SavedChartRecord): boolean {
@@ -215,9 +216,7 @@ export function planStarterChartsSync(
       currentContentFingerprint !== latestFingerprint
     ) {
       toPut.push(
-        latestStarter.seedFingerprint
-          ? latestStarter
-          : stampStarterChartRecord(latestStarter),
+        latestStarter.seedFingerprint ? latestStarter : stampStarterChartRecord(latestStarter),
       );
     }
   }
@@ -265,8 +264,10 @@ export function planBackupMerge(
     const local = byId.get(incoming.id);
     let record = incoming;
     if ((local && !local.deletedAt) || protectedId === incoming.id) {
-      if (isUntouchedDemoChart(incoming) ||
-          (local && chartContentKey(local) === chartContentKey(incoming))) {
+      if (
+        isUntouchedDemoChart(incoming) ||
+        (local && chartContentKey(local) === chartContentKey(incoming))
+      ) {
         skipped++;
         continue;
       }
@@ -277,12 +278,15 @@ export function planBackupMerge(
         let duplicate = false;
         while (byId.has(id) || id === protectedId) {
           const found = byId.get(id);
-          if (found && !found.deletedAt &&
-              chartContentKey(found) === chartContentKey({ ...incoming, id })) {
+          if (
+            found &&
+            !found.deletedAt &&
+            chartContentKey(found) === chartContentKey({ ...incoming, id })
+          ) {
             duplicate = true;
             break;
           }
-          id = base + '-' + (++suffix);
+          id = base + '-' + ++suffix;
         }
         if (duplicate) {
           skipped++;
@@ -298,7 +302,14 @@ export function planBackupMerge(
   }
   const records = [...changes.values()];
   const updated = existing.filter((r) => !r.deletedAt && changes.has(r.id)).length;
-  return { imported: records.length, added: records.length - updated, updated, copies, skipped, records };
+  return {
+    imported: records.length,
+    added: records.length - updated,
+    updated,
+    copies,
+    skipped,
+    records,
+  };
 }
 
 export interface ParsedChartsBackup {
@@ -316,7 +327,11 @@ export interface ChartRepository {
   softDelete(id: string): Promise<void>;
   restore(record: SavedChartRecord): Promise<void>;
   exportJson(): Promise<string>;
-  importJson(rawJson: string, locale?: 'ru' | 'en', protectedId?: string): Promise<ImportJsonResult>;
+  importJson(
+    rawJson: string,
+    locale?: 'ru' | 'en',
+    protectedId?: string,
+  ): Promise<ImportJsonResult>;
 }
 
 const MAX_BACKUP_JSON_BYTES = 10 * 1024 * 1024;
@@ -332,18 +347,27 @@ function isValidSavedChartRecord(c: unknown): c is SavedChartRecord {
   if (!c || typeof c !== 'object' || Array.isArray(c)) return false;
   const r = c as Partial<SavedChartRecord>;
   return (
-    typeof r.id === 'string' && r.id.trim().length > 0 && r.id.length <= 160 &&
+    typeof r.id === 'string' &&
+    r.id.trim().length > 0 &&
+    r.id.length <= 160 &&
     typeof r.name === 'string' &&
-    typeof r.localDateTime === 'string' && isValidIsoLocalDateTime(r.localDateTime, r.calendar) &&
-    typeof r.utcOffsetMinutes === 'number' && Number.isFinite(r.utcOffsetMinutes) &&
-    r.utcOffsetMinutes >= -840 && r.utcOffsetMinutes <= 840 &&
+    typeof r.localDateTime === 'string' &&
+    isValidIsoLocalDateTime(r.localDateTime, r.calendar) &&
+    typeof r.utcOffsetMinutes === 'number' &&
+    Number.isFinite(r.utcOffsetMinutes) &&
+    r.utcOffsetMinutes >= -840 &&
+    r.utcOffsetMinutes <= 840 &&
     r.coordinates !== undefined &&
     r.coordinates !== null &&
     typeof r.coordinates === 'object' &&
-    typeof r.coordinates.latitude === 'number' && Number.isFinite(r.coordinates.latitude) &&
-    r.coordinates.latitude >= -90 && r.coordinates.latitude <= 90 &&
-    typeof r.coordinates.longitude === 'number' && Number.isFinite(r.coordinates.longitude) &&
-    r.coordinates.longitude >= -180 && r.coordinates.longitude <= 180
+    typeof r.coordinates.latitude === 'number' &&
+    Number.isFinite(r.coordinates.latitude) &&
+    r.coordinates.latitude >= -90 &&
+    r.coordinates.latitude <= 90 &&
+    typeof r.coordinates.longitude === 'number' &&
+    Number.isFinite(r.coordinates.longitude) &&
+    r.coordinates.longitude >= -180 &&
+    r.coordinates.longitude <= 180
   );
 }
 
@@ -366,9 +390,7 @@ export function parseChartsBackupJson(
   try {
     raw = JSON.parse(rawJson);
   } catch {
-    throw new Error(
-      locale === 'ru' ? 'Некорректный JSON-файл бэкапа' : 'Invalid JSON backup file',
-    );
+    throw new Error(locale === 'ru' ? 'Некорректный JSON-файл бэкапа' : 'Invalid JSON backup file');
   }
 
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -537,7 +559,8 @@ export class IndexedDbChartRepository implements ChartRepository {
   async save(record: SavedChartRecord): Promise<SavedChartRecord> {
     if (!isValidSavedChartRecord(record)) throw new Error('Invalid chart data');
     const calcConfig = record.presetId === 'custom' ? parseCustomConfig(record.calcConfig) : null;
-    if (record.presetId === 'custom' && !calcConfig) throw new Error('Missing calculation settings');
+    if (record.presetId === 'custom' && !calcConfig)
+      throw new Error('Missing calculation settings');
     return db.transaction('rw', [db.charts, db.meta], async () => {
       const existing = await db.charts.get(record.id);
       const nowIso = new Date().toISOString();
@@ -610,7 +633,11 @@ export class IndexedDbChartRepository implements ChartRepository {
     );
   }
 
-  async importJson(rawJson: string, locale: 'ru' | 'en' = 'ru', protectedId?: string): Promise<ImportJsonResult> {
+  async importJson(
+    rawJson: string,
+    locale: 'ru' | 'en' = 'ru',
+    protectedId?: string,
+  ): Promise<ImportJsonResult> {
     const backup = parseChartsBackupJson(rawJson, locale);
     return db.transaction('rw', [db.charts, db.meta], async () => {
       const plan = planBackupMerge(await db.charts.toArray(), backup, protectedId);

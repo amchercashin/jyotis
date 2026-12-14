@@ -635,19 +635,31 @@ export function JyotishpediaWorkspace({
               onClick={onClose}
               title={
                 returnToDay
-                  ? ru ? 'Вернуться к панчанге на день' : 'Return to the daily panchanga'
-                  : isDocked
                   ? ru
-                    ? 'Скрыть панель Джйотишпедии'
-                    : 'Close Jyotishpedia panel'
-                  : ru
-                    ? 'Вернуться к карте (Esc)'
-                    : 'Return to chart (Esc)'
+                    ? 'Вернуться к панчанге на день'
+                    : 'Return to the daily panchanga'
+                  : isDocked
+                    ? ru
+                      ? 'Скрыть панель Джйотишпедии'
+                      : 'Close Jyotishpedia panel'
+                    : ru
+                      ? 'Вернуться к карте (Esc)'
+                      : 'Return to chart (Esc)'
               }
             >
               {isDocked && !returnToDay ? <X size={14} /> : <ArrowLeft size={14} />}
               <span className="pedia-btn-label">
-                {returnToDay ? (ru ? 'Ко дню' : 'Back to day') : isDocked ? (ru ? 'Скрыть' : 'Close') : ru ? 'К карте' : 'Back to chart'}
+                {returnToDay
+                  ? ru
+                    ? 'Ко дню'
+                    : 'Back to day'
+                  : isDocked
+                    ? ru
+                      ? 'Скрыть'
+                      : 'Close'
+                    : ru
+                      ? 'К карте'
+                      : 'Back to chart'}
               </span>
             </button>
           )}
@@ -1131,13 +1143,14 @@ export function JyotishpediaWorkspace({
                 </span>
               </div>
               <p className="pedia-lead">{selectedTreatise.description[locale]}</p>
-              {BUNDLED_CHAPTERS[selectedTreatise.id] && manifest?.treatises[selectedTreatise.id] && (
-                <p className="pedia-edition-note">
-                  {ru
-                    ? 'Нумерованные строфы на санскрите, автоматическая транслитерация IAST и выборочные пересказы на русском и английском с помощью ИИ. Номера стихов зависят от редакции.'
-                    : 'Numbered Sanskrit stanzas with automatic IAST and selected AI-assisted synopses in English and Russian. Verse numbers vary by edition.'}
-                </p>
-              )}
+              {BUNDLED_CHAPTERS[selectedTreatise.id] &&
+                manifest?.treatises[selectedTreatise.id] && (
+                  <p className="pedia-edition-note">
+                    {ru
+                      ? 'Нумерованные строфы на санскрите, автоматическая транслитерация IAST и выборочные пересказы на русском и английском с помощью ИИ. Номера стихов зависят от редакции.'
+                      : 'Numbered Sanskrit stanzas with automatic IAST and selected AI-assisted synopses in English and Russian. Verse numbers vary by edition.'}
+                  </p>
+                )}
               {selectedTreatise.id === 'brihat_jataka' && (
                 <a
                   className="pedia-external"
@@ -1270,11 +1283,15 @@ export function JyotishpediaWorkspace({
                   <h2 className="pedia-article-title">{selectedEntry.title[locale]}</h2>
                   {selectedEntry.sanskrit && (
                     <div className="pedia-article-sk">
-                      {[...new Set([
-                        selectedEntry.sanskrit[locale],
-                        selectedEntry.sanskrit.iast,
-                        selectedEntry.sanskrit.devanagari,
-                      ])].filter((term) => term && term !== selectedEntry.title[locale]).join(' · ')}
+                      {[
+                        ...new Set([
+                          selectedEntry.sanskrit[locale],
+                          selectedEntry.sanskrit.iast,
+                          selectedEntry.sanskrit.devanagari,
+                        ]),
+                      ]
+                        .filter((term) => term && term !== selectedEntry.title[locale])
+                        .join(' · ')}
                     </div>
                   )}
                 </div>
@@ -1291,10 +1308,16 @@ export function JyotishpediaWorkspace({
                 <span className="badge">{LEVEL_LABELS[locale][selectedEntry.level]}</span>
                 <span className="badge">
                   {selectedEntry.reliability === 'heuristic'
-                    ? ru ? 'Методика' : 'Method'
+                    ? ru
+                      ? 'Методика'
+                      : 'Method'
                     : selectedEntry.sources.some((src) => src.edition && !src.contextOnly)
-                      ? ru ? 'Есть фрагмент' : 'Passage available'
-                      : ru ? 'Толкование' : 'Interpretation'}
+                      ? ru
+                        ? 'Есть фрагмент'
+                        : 'Passage available'
+                      : ru
+                        ? 'Толкование'
+                        : 'Interpretation'}
                 </span>
               </div>
 

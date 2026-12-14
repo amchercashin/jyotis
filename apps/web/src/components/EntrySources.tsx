@@ -39,22 +39,38 @@ export function EntrySources({ entry, locale, navigate, localAssets }: Props) {
         {sources.map((src, idx) => {
           const tr = TREATISES[src.treatiseId];
           const target = sourceRefToPediaRoute(src, entry.id);
-          const local = !src.edition && target.view === 'chapter' &&
+          const local =
+            !src.edition &&
+            target.view === 'chapter' &&
             localAssets.includes(`local:${src.treatiseId}:${target.chapter}`);
           const action = src.edition
-            ? ru ? 'Читать фрагмент →' : 'Read passage →'
+            ? ru
+              ? 'Читать фрагмент →'
+              : 'Read passage →'
             : local
-              ? ru ? 'Открыть мой файл →' : 'Read my file →'
-              : ru ? 'О трактате →' : 'About this work →';
-          const note = src.note?.[locale] ?? (src.contextOnly
-            ? ru ? 'Связанный фрагмент. Часть пояснений дана по традиции толкования.' : 'Background reading. Some details come from interpretive tradition.'
-            : null);
+              ? ru
+                ? 'Открыть мой файл →'
+                : 'Read my file →'
+              : ru
+                ? 'О трактате →'
+                : 'About this work →';
+          const note =
+            src.note?.[locale] ??
+            (src.contextOnly
+              ? ru
+                ? 'Связанный фрагмент. Часть пояснений дана по традиции толкования.'
+                : 'Background reading. Some details come from interpretive tradition.'
+              : null);
           return (
             <button
               key={`${src.treatiseId}-${idx}`}
               type="button"
               className="pedia-source-card"
-              onClick={() => navigate(src.edition || local ? target : { view: 'treatise', treatiseId: src.treatiseId })}
+              onClick={() =>
+                navigate(
+                  src.edition || local ? target : { view: 'treatise', treatiseId: src.treatiseId },
+                )
+              }
             >
               <span className="pedia-source-card-top">
                 <strong>{formatSourceRef(src, locale)}</strong>
@@ -63,7 +79,10 @@ export function EntrySources({ entry, locale, navigate, localAssets }: Props) {
               {note && <span className="pedia-source-note">{note}</span>}
               <span className="pedia-source-card-meta">
                 {tr.fullName[locale]} · {src.edition ? 'Saṃskṛta Wikisource' : tr.edition}
-                {!src.edition && (ru ? ' · Нумерацию нужно сверить с изданием' : ' · Check numbering against the edition')}
+                {!src.edition &&
+                  (ru
+                    ? ' · Нумерацию нужно сверить с изданием'
+                    : ' · Check numbering against the edition')}
               </span>
             </button>
           );

@@ -17,10 +17,7 @@ export function formatRetroTableBadge(style: RetrogradeStyle): string {
   return '(R)';
 }
 
-export function formatRetroInspectorBadge(
-  locale: Locale,
-  style: RetrogradeStyle,
-): string {
+export function formatRetroInspectorBadge(locale: Locale, style: RetrogradeStyle): string {
   const base = locale === 'ru' ? 'Ретро' : 'Retro';
   if (style === 'rx') return `${base} ℞`;
   return `${base} (R)`;
@@ -38,15 +35,87 @@ export interface GrahaTerms {
 }
 
 const GRAHA_TERMS: Record<CelestialBody, GrahaTerms> = {
-  Sun: { code: 'Su', ru: 'Солнце', en: 'Sun', sanskritRu: 'Сурья', sanskritEn: 'Surya', iast: 'Sūrya', devanagari: 'सूर्य' },
-  Moon: { code: 'Mo', ru: 'Луна', en: 'Moon', sanskritRu: 'Чандра', sanskritEn: 'Chandra', iast: 'Candra', devanagari: 'चन्द्र' },
-  Mars: { code: 'Ma', ru: 'Марс', en: 'Mars', sanskritRu: 'Мангала', sanskritEn: 'Mangala', iast: 'Maṅgala', devanagari: 'मङ्गल' },
-  Mercury: { code: 'Me', ru: 'Меркурий', en: 'Mercury', sanskritRu: 'Будха', sanskritEn: 'Budha', iast: 'Budha', devanagari: 'बुध' },
-  Jupiter: { code: 'Ju', ru: 'Юпитер', en: 'Jupiter', sanskritRu: 'Гуру', sanskritEn: 'Guru', iast: 'Guru', devanagari: 'गुरु' },
-  Venus: { code: 'Ve', ru: 'Венера', en: 'Venus', sanskritRu: 'Шукра', sanskritEn: 'Shukra', iast: 'Śukra', devanagari: 'शुक्र' },
-  Saturn: { code: 'Sa', ru: 'Сатурн', en: 'Saturn', sanskritRu: 'Шани', sanskritEn: 'Shani', iast: 'Śani', devanagari: 'शनि' },
-  Rahu: { code: 'Ra', ru: 'Раху', en: 'Rahu', sanskritRu: 'Раху', sanskritEn: 'Rahu', iast: 'Rāhu', devanagari: 'राहु' },
-  Ketu: { code: 'Ke', ru: 'Кету', en: 'Ketu', sanskritRu: 'Кету', sanskritEn: 'Ketu', iast: 'Ketu', devanagari: 'केतु' },
+  Sun: {
+    code: 'Su',
+    ru: 'Солнце',
+    en: 'Sun',
+    sanskritRu: 'Сурья',
+    sanskritEn: 'Surya',
+    iast: 'Sūrya',
+    devanagari: 'सूर्य',
+  },
+  Moon: {
+    code: 'Mo',
+    ru: 'Луна',
+    en: 'Moon',
+    sanskritRu: 'Чандра',
+    sanskritEn: 'Chandra',
+    iast: 'Candra',
+    devanagari: 'चन्द्र',
+  },
+  Mars: {
+    code: 'Ma',
+    ru: 'Марс',
+    en: 'Mars',
+    sanskritRu: 'Мангала',
+    sanskritEn: 'Mangala',
+    iast: 'Maṅgala',
+    devanagari: 'मङ्गल',
+  },
+  Mercury: {
+    code: 'Me',
+    ru: 'Меркурий',
+    en: 'Mercury',
+    sanskritRu: 'Будха',
+    sanskritEn: 'Budha',
+    iast: 'Budha',
+    devanagari: 'बुध',
+  },
+  Jupiter: {
+    code: 'Ju',
+    ru: 'Юпитер',
+    en: 'Jupiter',
+    sanskritRu: 'Гуру',
+    sanskritEn: 'Guru',
+    iast: 'Guru',
+    devanagari: 'गुरु',
+  },
+  Venus: {
+    code: 'Ve',
+    ru: 'Венера',
+    en: 'Venus',
+    sanskritRu: 'Шукра',
+    sanskritEn: 'Shukra',
+    iast: 'Śukra',
+    devanagari: 'शुक्र',
+  },
+  Saturn: {
+    code: 'Sa',
+    ru: 'Сатурн',
+    en: 'Saturn',
+    sanskritRu: 'Шани',
+    sanskritEn: 'Shani',
+    iast: 'Śani',
+    devanagari: 'शनि',
+  },
+  Rahu: {
+    code: 'Ra',
+    ru: 'Раху',
+    en: 'Rahu',
+    sanskritRu: 'Раху',
+    sanskritEn: 'Rahu',
+    iast: 'Rāhu',
+    devanagari: 'राहु',
+  },
+  Ketu: {
+    code: 'Ke',
+    ru: 'Кету',
+    en: 'Ketu',
+    sanskritRu: 'Кету',
+    sanskritEn: 'Ketu',
+    iast: 'Ketu',
+    devanagari: 'केतु',
+  },
 };
 
 export function formatGrahaName(
@@ -147,11 +216,46 @@ interface TermEntry {
 }
 
 const DIGNITY_TERMS: Record<BaseDignity, TermEntry & { readonly arrow: string }> = {
-  exalted: { ru: 'Экзальтация', en: 'Exalted', sanskritRu: 'Учча', sanskritEn: 'Uccha', devanagari: 'उच्च', arrow: ' ↑' },
-  moolatrikona: { ru: 'Мулатрикона', en: 'Moolatrikona', sanskritRu: 'Мулатрикона', sanskritEn: 'Moolatrikona', devanagari: 'मूलत्रिकोण', arrow: '' },
-  own: { ru: 'Свой знак', en: 'Own Sign', sanskritRu: 'Свакшетра', sanskritEn: 'Svakshetra', devanagari: 'स्वक्षेत्र', arrow: '' },
-  debilitated: { ru: 'Падение', en: 'Debilitated', sanskritRu: 'Нича', sanskritEn: 'Neecha', devanagari: 'नीच', arrow: ' ↓' },
-  neutral: { ru: 'Обычное', en: 'Neutral', sanskritRu: 'Сама', sanskritEn: 'Sama', devanagari: 'सम', arrow: '' },
+  exalted: {
+    ru: 'Экзальтация',
+    en: 'Exalted',
+    sanskritRu: 'Учча',
+    sanskritEn: 'Uccha',
+    devanagari: 'उच्च',
+    arrow: ' ↑',
+  },
+  moolatrikona: {
+    ru: 'Мулатрикона',
+    en: 'Moolatrikona',
+    sanskritRu: 'Мулатрикона',
+    sanskritEn: 'Moolatrikona',
+    devanagari: 'मूलत्रिकोण',
+    arrow: '',
+  },
+  own: {
+    ru: 'Свой знак',
+    en: 'Own Sign',
+    sanskritRu: 'Свакшетра',
+    sanskritEn: 'Svakshetra',
+    devanagari: 'स्वक्षेत्र',
+    arrow: '',
+  },
+  debilitated: {
+    ru: 'Падение',
+    en: 'Debilitated',
+    sanskritRu: 'Нича',
+    sanskritEn: 'Neecha',
+    devanagari: 'नीच',
+    arrow: ' ↓',
+  },
+  neutral: {
+    ru: 'Обычное',
+    en: 'Neutral',
+    sanskritRu: 'Сама',
+    sanskritEn: 'Sama',
+    devanagari: 'सम',
+    arrow: '',
+  },
 };
 
 export function formatDignity(
@@ -241,11 +345,35 @@ export function formatDignityShortTag(
 }
 
 const PANCHADHA_TERMS: Record<PanchadhaRelation, TermEntry> = {
-  great_friend: { ru: 'Большой друг', en: 'Great Friend', sanskritRu: 'Адхимитра', sanskritEn: 'Adhimitra', devanagari: 'अधिमित्र' },
-  friend: { ru: 'Друг', en: 'Friend', sanskritRu: 'Митра', sanskritEn: 'Mitra', devanagari: 'मित्र' },
-  neutral: { ru: 'Нейтрал', en: 'Neutral', sanskritRu: 'Сама', sanskritEn: 'Sama', devanagari: 'सम' },
+  great_friend: {
+    ru: 'Большой друг',
+    en: 'Great Friend',
+    sanskritRu: 'Адхимитра',
+    sanskritEn: 'Adhimitra',
+    devanagari: 'अधिमित्र',
+  },
+  friend: {
+    ru: 'Друг',
+    en: 'Friend',
+    sanskritRu: 'Митра',
+    sanskritEn: 'Mitra',
+    devanagari: 'मित्र',
+  },
+  neutral: {
+    ru: 'Нейтрал',
+    en: 'Neutral',
+    sanskritRu: 'Сама',
+    sanskritEn: 'Sama',
+    devanagari: 'सम',
+  },
   enemy: { ru: 'Враг', en: 'Enemy', sanskritRu: 'Шатру', sanskritEn: 'Shatru', devanagari: 'शत्रु' },
-  great_enemy: { ru: 'Большой враг', en: 'Great Enemy', sanskritRu: 'Адхишатру', sanskritEn: 'Adhishatru', devanagari: 'अधिशत्रु' },
+  great_enemy: {
+    ru: 'Большой враг',
+    en: 'Great Enemy',
+    sanskritRu: 'Адхишатру',
+    sanskritEn: 'Adhishatru',
+    devanagari: 'अधिशत्रु',
+  },
 };
 
 export function formatPanchadha(
@@ -351,7 +479,8 @@ export const UI_TEXT = {
     suryaRef: 'Сурья',
     anonymize: 'Скрыть имя и место',
     showIdentity: 'Показать имя и место',
-    privacyTip: 'Имя, место и заметки скрыты. Дата и время видны. В ссылке и .jhd координаты округлены до 0,1°, поэтому пограничные положения могут измениться.',
+    privacyTip:
+      'Имя, место и заметки скрыты. Дата и время видны. В ссылке и .jhd координаты округлены до 0,1°, поэтому пограничные положения могут измениться.',
     askAi: 'Подготовить вопрос для ИИ',
     shareLink: 'Ссылка',
     printA4: 'Печать / PDF',
@@ -382,10 +511,14 @@ export const UI_TEXT = {
     chalitChartLabel: 'Чалит · Бхава-чалит',
     chalitDomain: 'Дома по куспидам Шрипати',
     polarWarning: 'Полярные сутки: применён резервный расчёт восхода/заката',
-    preSunriseNote: 'Рождение до восхода: астрологический день (Вара) относится к предыдущим суткам.',
-    moshierWarning: 'Эфемериды Moshier (даты вне 1800–2100 гг., точность ~1″; вне ядра Swiss Ephemeris).',
-    degenerateChalitWarning: 'Высокая широта: дома Шрипати вырождены (< 5°). Для анализа используйте знаковую карту Раши (D-1).',
-    inspectorEmpty: 'Нажмите на любую граху на карте или в таблице — подсветится её дом и аспекты (дришти), а здесь откроется досье.',
+    preSunriseNote:
+      'Рождение до восхода: астрологический день (Вара) относится к предыдущим суткам.',
+    moshierWarning:
+      'Эфемериды Moshier (даты вне 1800–2100 гг., точность ~1″; вне ядра Swiss Ephemeris).',
+    degenerateChalitWarning:
+      'Высокая широта: дома Шрипати вырождены (< 5°). Для анализа используйте знаковую карту Раши (D-1).',
+    inspectorEmpty:
+      'Нажмите на любую граху на карте или в таблице — подсветится её дом и аспекты (дришти), а здесь откроется досье.',
     copiedAiToast: 'Паспорт карты скопирован — вставьте (Cmd+V / Ctrl+V) в чат ИИ.',
     copiedLinkToast: 'Ссылка на карту скопирована в буфер обмена.',
     clipboardErrorToast: 'Буфер обмена недоступен — скопируйте текст вручную.',
@@ -421,12 +554,14 @@ export const UI_TEXT = {
     libraryTab: 'Библиотека',
     librarySearchPlaceholder: 'Имя, йога, Лагна, город...',
     onlyVerifiedFilter: 'Только AA/A',
-    onlyVerifiedTooltip: 'Показать только карты с официальной биркой (AA) или прямыми данными натива/семьи (A)',
+    onlyVerifiedTooltip:
+      'Показать только карты с официальной биркой (AA) или прямыми данными натива/семьи (A)',
     addToMyCharts: 'Сохранить копию в «Мои карты»',
     inMyCharts: 'Уже в «Моих картах»',
     addedToMyChartsToast: 'Добавлено в «Мои карты»',
     libraryEmpty: 'По фильтру ничего не найдено',
-    libraryFooterHint: 'Клик по карте открывает разбор без добавления в вашу базу. Нажмите на метку AA/DD для расшифровки шкалы.',
+    libraryFooterHint:
+      'Клик по карте открывает разбор без добавления в вашу базу. Нажмите на метку AA/DD для расшифровки шкалы.',
   },
   en: {
     appTitle: 'Jyotish Workbench',
@@ -457,7 +592,8 @@ export const UI_TEXT = {
     layoutStudioLabel: '2×2 Cockpit',
     layoutPanoramaLabel: '1×4 Panorama',
     switchToPanoramaHint: 'Switch to 1×4 Panorama (4 charts across top + analytics dock below)',
-    switchToStudioHint: 'Switch to 2×2 Studio Cockpit (charts on left + analytics columns on right)',
+    switchToStudioHint:
+      'Switch to 2×2 Studio Cockpit (charts on left + analytics columns on right)',
     pinPanel: 'Pin panel beside charts',
     unpinPanel: 'Unpin panel (overlay drawer)',
     northStyle: 'North',
@@ -479,7 +615,8 @@ export const UI_TEXT = {
     suryaRef: 'Surya',
     anonymize: 'Hide name and place',
     showIdentity: 'Show name and place',
-    privacyTip: 'Name, place and notes are hidden. Date and time stay visible. Links and .jhd files round coordinates to 0.1°, which can change borderline positions.',
+    privacyTip:
+      'Name, place and notes are hidden. Date and time stay visible. Links and .jhd files round coordinates to 0.1°, which can change borderline positions.',
     askAi: 'Prepare a question for AI',
     shareLink: 'Share Link',
     printA4: 'Print / PDF',
@@ -512,8 +649,10 @@ export const UI_TEXT = {
     polarWarning: 'Polar day/night: sunrise/sunset fallback applied',
     preSunriseNote: 'Pre-sunrise birth: astrological day (Vara) belongs to the previous weekday.',
     moshierWarning: 'Moshier ephemeris fallback (dates outside 1800–2100, ~1″ precision).',
-    degenerateChalitWarning: 'High latitude: degenerate Sripati houses (< 5°). Prefer Whole Sign Rashi (D-1).',
-    inspectorEmpty: 'Click any graha on the chart or in the table to highlight its house and aspects (drishti) and open its dossier here.',
+    degenerateChalitWarning:
+      'High latitude: degenerate Sripati houses (< 5°). Prefer Whole Sign Rashi (D-1).',
+    inspectorEmpty:
+      'Click any graha on the chart or in the table to highlight its house and aspects (drishti) and open its dossier here.',
     copiedAiToast: 'Chart passport copied — paste (Cmd+V / Ctrl+V) into your AI chat.',
     copiedLinkToast: 'Shareable chart link copied to clipboard.',
     clipboardErrorToast: 'Clipboard unavailable — copy the text manually.',
@@ -549,20 +688,24 @@ export const UI_TEXT = {
     libraryTab: 'Library',
     librarySearchPlaceholder: 'Name, yoga, Lagna, city...',
     onlyVerifiedFilter: 'AA/A only',
-    onlyVerifiedTooltip: 'Show only charts sourced from birth certificates (AA) or direct native/family records (A)',
+    onlyVerifiedTooltip:
+      'Show only charts sourced from birth certificates (AA) or direct native/family records (A)',
     addToMyCharts: 'Save a copy to My Charts',
     inMyCharts: 'Already in My Charts',
     addedToMyChartsToast: 'Added to My Charts',
     libraryEmpty: 'No matching charts found',
-    libraryFooterHint: 'Click any chart to inspect without cluttering your saved list. Tap any AA/DD badge for the full reliability scale.',
+    libraryFooterHint:
+      'Click any chart to inspect without cluttering your saved list. Tap any AA/DD badge for the full reliability scale.',
   },
 } as const;
 
 export const TERM_EXPLANATIONS = {
   ru: {
-    moonOverlay: 'Слой «От Луны ☾» поверх D-1: в углу каждого дома показан его номер от знака Луны (Чандра-лагны), а сам знак Луны мягко подсвечен. Позволяет считывать Лунную карту и транзиты прямо поверх D-1.',
+    moonOverlay:
+      'Слой «От Луны ☾» поверх D-1: в углу каждого дома показан его номер от знака Луны (Чандра-лагны), а сам знак Луны мягко подсвечен. Позволяет считывать Лунную карту и транзиты прямо поверх D-1.',
   },
   en: {
-    moonOverlay: 'From Moon (☾) overlay on D-1: displays each house number counted from the Moon sign (Chandra Lagna) in the corner of every house, subtly highlighting the Moon sign itself.',
+    moonOverlay:
+      'From Moon (☾) overlay on D-1: displays each house number counted from the Moon sign (Chandra Lagna) in the corner of every house, subtly highlighting the Moon sign itself.',
   },
 } as const;

@@ -1,5 +1,8 @@
 import { channelKey } from '../services/channel.ts';
-import { SwissEphemerisWasmProvider, type WasmLoadProgress } from '@jyotish/ephemeris-swisseph-wasm';
+import {
+  SwissEphemerisWasmProvider,
+  type WasmLoadProgress,
+} from '@jyotish/ephemeris-swisseph-wasm';
 import wasmAssetUrl from '@jyotish/ephemeris-swisseph-wasm/wasm/swisseph.wasm?url';
 import seplAssetUrl from '@jyotish/ephemeris-swisseph-wasm/ephe/sepl_18.se1?url';
 import semoAssetUrl from '@jyotish/ephemeris-swisseph-wasm/ephe/semo_18.se1?url';
@@ -24,7 +27,7 @@ export type EpheUpgradeStatus = 'idle' | 'loading' | 'ready' | 'error';
 
 export type WorkerRequest =
   | { id: number; type: 'transits'; request: TransitRequest }
-  | {id: number; type: 'day'; request: DayRequest}
+  | { id: number; type: 'day'; request: DayRequest }
   | {
       id: number;
       type: 'warmup';
@@ -62,8 +65,15 @@ export type WorkerEvent =
     };
 
 export type WorkerResponse =
-  | { id: number; type: 'transits'; ok: true; result: TransitResult; version: string; computeMs: number }
-  | {id: number; type: 'day'; ok:true; result: DayResult; version:string; computeMs:number}
+  | {
+      id: number;
+      type: 'transits';
+      ok: true;
+      result: TransitResult;
+      version: string;
+      computeMs: number;
+    }
+  | { id: number; type: 'day'; ok: true; result: DayResult; version: string; computeMs: number }
   | {
       id: number;
       type: 'warmup';
@@ -265,9 +275,7 @@ function scheduleBackgroundEphemerisUpgrade(provider: SwissEphemerisWasmProvider
             .keys()
             .then((keys) =>
               Promise.all(
-                keys
-                  .filter((req) => !activeUrls.has(req.url))
-                  .map((req) => cache.delete(req)),
+                keys.filter((req) => !activeUrls.has(req.url)).map((req) => cache.delete(req)),
               ),
             )
             .catch(() => {});
@@ -353,13 +361,23 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
     if (req.type === 'transits') {
       const result = calculateTransits(provider, req.request);
       self.postMessage({
-        id: req.id, type: 'transits', ok: true, version: provider.version,
-        computeMs: performance.now() - t0, result,
+        id: req.id,
+        type: 'transits',
+        ok: true,
+        version: provider.version,
+        computeMs: performance.now() - t0,
+        result,
       } satisfies WorkerResponse);
     } else if (req.type === 'day') {
-      const result = calculateDay(provider,req.request);
-      self.postMessage({id:req.id,type:'day',ok:true,version:provider.version,
-        computeMs:performance.now()-t0,result} satisfies WorkerResponse);
+      const result = calculateDay(provider, req.request);
+      self.postMessage({
+        id: req.id,
+        type: 'day',
+        ok: true,
+        version: provider.version,
+        computeMs: performance.now() - t0,
+        result,
+      } satisfies WorkerResponse);
     } else if (req.type === 'calc_basic') {
       const result = calculateBasicChart(
         provider,

@@ -41,9 +41,7 @@ export function searchKnowledge(
   locale: KnowledgeLocale = 'ru',
 ): readonly KnowledgeEntry[] {
   const pool =
-    category && category !== 'all'
-      ? entries.filter((e) => e.category === category)
-      : entries;
+    category && category !== 'all' ? entries.filter((e) => e.category === category) : entries;
 
   const q = normalize(query);
   if (!q) return pool;
@@ -85,6 +83,8 @@ export function searchKnowledge(
     }
   }
 
-  scored.sort((a, b) => b.score - a.score || a.entry.title[locale].localeCompare(b.entry.title[locale]));
+  scored.sort(
+    (a, b) => b.score - a.score || a.entry.title[locale].localeCompare(b.entry.title[locale]),
+  );
   return scored.map((s) => s.entry);
 }

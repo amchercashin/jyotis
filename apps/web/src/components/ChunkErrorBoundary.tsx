@@ -55,11 +55,7 @@ export class ChunkErrorBoundary extends Component<
     const ru = this.props.locale === 'ru';
     const isChunk = this.state.isChunkError;
     const card = (
-      <div
-        className="chunk-error-card"
-        role="alert"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="chunk-error-card" role="alert" onClick={(e) => e.stopPropagation()}>
         <div className="chunk-error-text">
           <strong>
             {isChunk

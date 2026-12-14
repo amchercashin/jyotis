@@ -87,7 +87,11 @@ const LENS_SHORT: Record<YogaLens, { readonly ru: string; readonly en: string }>
   D9: { ru: 'D-9', en: 'D-9' },
 };
 
-function formatDashaDurationYears(period: DashaPeriod, daysPerYear: number, locale: Locale): string {
+function formatDashaDurationYears(
+  period: DashaPeriod,
+  daysPerYear: number,
+  locale: Locale,
+): string {
   const years = Math.max(0, period.durationDays / (daysPerYear || 365.2425));
   const rounded = years >= 10 ? years.toFixed(0) : years.toFixed(1).replace(/\.0$/, '');
   return `${rounded}${locale === 'ru' ? 'г' : 'y'}`;
@@ -158,10 +162,8 @@ export const PrintSheet = memo(function PrintSheet({
     [activeMahadasha, chart.jdUt, chart.vimshottari?.utcOffsetMinutes],
   );
 
-  const hasChalitData =
-    !chart.chalit.hasDegenerateHouses && chart.chalit.houses.length === 12;
-  const includeChalitCusps =
-    hasChalitData && (showChalitCusps || chartSlots.includes('CHALIT'));
+  const hasChalitData = !chart.chalit.hasDegenerateHouses && chart.chalit.houses.length === 12;
+  const includeChalitCusps = hasChalitData && (showChalitCusps || chartSlots.includes('CHALIT'));
 
   const extraVarga = useMemo(() => resolvePrintExtraVarga(chartSlots), [chartSlots]);
   const extraVargaLabel = extraVarga.replace(/^D/, 'D-');
@@ -198,11 +200,9 @@ export const PrintSheet = memo(function PrintSheet({
   const lagnaLord = RASHIS[chart.lagna.signIndex]!.lord;
   const fn = chart.functionalNature;
 
-  const calendarBadge =
-    calendar === 'julian' ? (ru ? ' · юлиан.' : ' · Julian') : '';
+  const calendarBadge = calendar === 'julian' ? (ru ? ' · юлиан.' : ' · Julian') : '';
 
-  const retroLegendToken =
-    retroStyle === 'rx' ? '℞' : retroStyle === 'index_r' ? 'ᴿ' : '(R)';
+  const retroLegendToken = retroStyle === 'rx' ? '℞' : retroStyle === 'index_r' ? 'ᴿ' : '(R)';
 
   const legendItems = [
     ru ? '↑ экз.' : '↑ exalt',
@@ -223,8 +223,7 @@ export const PrintSheet = memo(function PrintSheet({
     legendItems.push(ru ? '✦ йога' : '✦ yoga');
   }
 
-  const pageLabel = (n: number) =>
-    `${ru ? 'Стр.' : 'Page'} ${n} / ${totalPages}`;
+  const pageLabel = (n: number) => `${ru ? 'Стр.' : 'Page'} ${n} / ${totalPages}`;
 
   const renderYogaCard = (yoga: DetectedYoga) => {
     const name = ru ? yoga.nameRu : yoga.nameEn;
@@ -307,11 +306,7 @@ export const PrintSheet = memo(function PrintSheet({
                         {md.startDate} — {md.endDate}
                       </td>
                       <td style={{ textAlign: 'right' }}>
-                        {formatDashaDurationYears(
-                          md,
-                          chart.vimshottari.daysPerYear,
-                          locale,
-                        )}
+                        {formatDashaDurationYears(md, chart.vimshottari.daysPerYear, locale)}
                       </td>
                     </tr>
                   );
@@ -335,8 +330,7 @@ export const PrintSheet = memo(function PrintSheet({
                 {chart.vimshottari?.birthLord && (
                   <span className="print-section-meta">
                     {ru ? 'Баланс:' : 'Balance:'}{' '}
-                    {formatGrahaName(chart.vimshottari.birthLord, locale, terminology)}{' '}
-                    {balYears}
+                    {formatGrahaName(chart.vimshottari.birthLord, locale, terminology)} {balYears}
                     {ru ? 'г ' : 'y '}
                     {balMonths}
                     {ru ? 'м' : 'm'} · {yearRule}
@@ -346,9 +340,7 @@ export const PrintSheet = memo(function PrintSheet({
               {activeChain.length > 0 && (
                 <span className="print-active-dasha">
                   <strong>{ru ? 'Сейчас:' : 'Now:'}</strong>{' '}
-                  {activeChain
-                    .map((p) => formatGrahaName(p.lord, locale, terminology))
-                    .join(' → ')}{' '}
+                  {activeChain.map((p) => formatGrahaName(p.lord, locale, terminology)).join(' → ')}{' '}
                   ({activeChain[activeChain.length - 1]!.startDate} —{' '}
                   {activeChain[activeChain.length - 1]!.endDate})
                 </span>
@@ -408,10 +400,7 @@ export const PrintSheet = memo(function PrintSheet({
                   mahadashas.slice(0, 5),
                   ru ? 'Махадаши (1–5)' : 'Mahadashas (1–5)',
                 )}
-                {renderMahaTable(
-                  mahadashas.slice(5),
-                  ru ? 'Махадаши (6–10)' : 'Mahadashas (6–10)',
-                )}
+                {renderMahaTable(mahadashas.slice(5), ru ? 'Махадаши (6–10)' : 'Mahadashas (6–10)')}
               </div>
             )}
           </section>
@@ -581,7 +570,9 @@ export const PrintSheet = memo(function PrintSheet({
             </div>
             <div className="print-dasha-split">
               <div className="print-subbox">{renderCuspsHalf(chart.chalit.houses.slice(0, 6))}</div>
-              <div className="print-subbox">{renderCuspsHalf(chart.chalit.houses.slice(6, 12))}</div>
+              <div className="print-subbox">
+                {renderCuspsHalf(chart.chalit.houses.slice(6, 12))}
+              </div>
             </div>
           </section>
         );
@@ -717,15 +708,12 @@ export const PrintSheet = memo(function PrintSheet({
                 {formatDms(chart.lagna.degreeInSign)}
               </strong>{' '}
               ({chart.lagna.nakshatra[locale]}, {chart.lagna.pada})
-              {chart.ephemerisSource === 'moshier' && (
-                <span> · {ru ? 'Moshier' : 'Moshier'}</span>
-              )}
+              {chart.ephemerisSource === 'moshier' && <span> · {ru ? 'Moshier' : 'Moshier'}</span>}
             </div>
           </div>
           <div className="print-header-right">
             <div className="print-birth-line">
-              {birthDate} {birthTime} ({offsetStr})
-              {calendarBadge}
+              {birthDate} {birthTime} ({offsetStr}){calendarBadge}
             </div>
             {!anonymize && placeStr && <div className="print-place-line">{placeStr}</div>}
           </div>
@@ -824,9 +812,7 @@ export const PrintSheet = memo(function PrintSheet({
 
           {chart.planetaryWars.length > 0 && (
             <div className="print-war-line">
-              <span className="print-k">
-                {ru ? 'Граха-юддха:' : 'Graha Yuddha:'}
-              </span>{' '}
+              <span className="print-k">{ru ? 'Граха-юддха:' : 'Graha Yuddha:'}</span>{' '}
               {chart.planetaryWars
                 .map(
                   (w) =>
@@ -922,8 +908,7 @@ export const PrintSheet = memo(function PrintSheet({
               <strong>{title}</strong>
               <span>
                 {' '}
-                · {birthDate} {birthTime.slice(0, 5)} ({offsetStr})
-                {calendarBadge}
+                · {birthDate} {birthTime.slice(0, 5)} ({offsetStr}){calendarBadge}
                 {!anonymize && placeStr ? ` · ${placeStr}` : ''}
               </span>
             </div>

@@ -67,21 +67,56 @@ export interface TimezoneResolution {
 }
 
 const RUSSIA_ZONES = new Set([
-  'Europe/Moscow', 'Europe/Samara', 'Europe/Kaliningrad', 'Europe/Volgograd',
-  'Europe/Saratov', 'Europe/Astrakhan', 'Europe/Ulyanovsk', 'Europe/Kirov',
-  'Asia/Yekaterinburg', 'Asia/Omsk', 'Asia/Novosibirsk', 'Asia/Barnaul',
-  'Asia/Tomsk', 'Asia/Novokuznetsk', 'Asia/Krasnoyarsk', 'Asia/Irkutsk',
-  'Asia/Chita', 'Asia/Yakutsk', 'Asia/Vladivostok', 'Asia/Magadan',
-  'Asia/Sakhalin', 'Asia/Kamchatka', 'Asia/Anadyr', 'Asia/Srednekolymsk',
-  'Asia/Ust-Nera', 'Asia/Khandyga',
+  'Europe/Moscow',
+  'Europe/Samara',
+  'Europe/Kaliningrad',
+  'Europe/Volgograd',
+  'Europe/Saratov',
+  'Europe/Astrakhan',
+  'Europe/Ulyanovsk',
+  'Europe/Kirov',
+  'Asia/Yekaterinburg',
+  'Asia/Omsk',
+  'Asia/Novosibirsk',
+  'Asia/Barnaul',
+  'Asia/Tomsk',
+  'Asia/Novokuznetsk',
+  'Asia/Krasnoyarsk',
+  'Asia/Irkutsk',
+  'Asia/Chita',
+  'Asia/Yakutsk',
+  'Asia/Vladivostok',
+  'Asia/Magadan',
+  'Asia/Sakhalin',
+  'Asia/Kamchatka',
+  'Asia/Anadyr',
+  'Asia/Srednekolymsk',
+  'Asia/Ust-Nera',
+  'Asia/Khandyga',
 ]);
 
 const USSR_NON_RUSSIA_ZONES = new Set([
-  'Europe/Minsk', 'Europe/Kyiv', 'Europe/Kiev', 'Europe/Chisinau',
-  'Europe/Riga', 'Europe/Tallinn', 'Europe/Vilnius', 'Asia/Almaty',
-  'Asia/Qyzylorda', 'Asia/Aqtobe', 'Asia/Aqtau', 'Asia/Atyrau', 'Asia/Oral',
-  'Asia/Tashkent', 'Asia/Samarkand', 'Asia/Tbilisi', 'Asia/Yerevan',
-  'Asia/Baku', 'Asia/Bishkek', 'Asia/Dushanbe', 'Asia/Ashgabat',
+  'Europe/Minsk',
+  'Europe/Kyiv',
+  'Europe/Kiev',
+  'Europe/Chisinau',
+  'Europe/Riga',
+  'Europe/Tallinn',
+  'Europe/Vilnius',
+  'Asia/Almaty',
+  'Asia/Qyzylorda',
+  'Asia/Aqtobe',
+  'Asia/Aqtau',
+  'Asia/Atyrau',
+  'Asia/Oral',
+  'Asia/Tashkent',
+  'Asia/Samarkand',
+  'Asia/Tbilisi',
+  'Asia/Yerevan',
+  'Asia/Baku',
+  'Asia/Bishkek',
+  'Asia/Dushanbe',
+  'Asia/Ashgabat',
 ]);
 
 export function computeLmtOffsetMinutes(longitudeDeg: number): number {
@@ -191,7 +226,8 @@ function getEpochContext(
       dstLabelEn,
       confidence: 'review_recommended',
       noteRu: 'СССР (1991): весной отменили декретное время, в январе 1992 в РФ его вернули.',
-      noteEn: 'USSR (1991): decree time was repealed in spring 1991 and restored in Russia in Jan 1992.',
+      noteEn:
+        'USSR (1991): decree time was repealed in spring 1991 and restored in Russia in Jan 1992.',
     };
   }
 
@@ -200,8 +236,10 @@ function getEpochContext(
       dstLabelRu,
       dstLabelEn,
       confidence: 'review_recommended',
-      noteRu: 'РСФСР/СССР (1917–1929): частые декреты о переводе времени и введение поясного времени (01.07.1919).',
-      noteEn: 'Early USSR (1917–1929): frequent time decrees and introduction of zone time (1919-07-01).',
+      noteRu:
+        'РСФСР/СССР (1917–1929): частые декреты о переводе времени и введение поясного времени (01.07.1919).',
+      noteEn:
+        'Early USSR (1917–1929): frequent time decrees and introduction of zone time (1919-07-01).',
     };
   }
 
@@ -210,7 +248,8 @@ function getEpochContext(
       dstLabelRu,
       dstLabelEn,
       confidence: 'review_recommended',
-      noteRu: 'Историческая дата до 1970 года: проверьте региональные особенности при ректификации.',
+      noteRu:
+        'Историческая дата до 1970 года: проверьте региональные особенности при ректификации.',
       noteEn: 'Pre-1970 historical date: verify regional rules during rectification.',
     };
   }
@@ -288,8 +327,7 @@ export function resolveTimezone(
   const isV2 = db.format === 'v2-stdoff-abbr';
 
   if (!zone) {
-    const lmtMin =
-      fallbackLongitude !== undefined ? computeLmtOffsetMinutes(fallbackLongitude) : 0;
+    const lmtMin = fallbackLongitude !== undefined ? computeLmtOffsetMinutes(fallbackLongitude) : 0;
     const lmtSec = Math.round(lmtMin * 60);
     const lonTxt =
       fallbackLongitude !== undefined
@@ -337,7 +375,16 @@ export function resolveTimezone(
     const validFrom = idx >= 0 ? unixSecToLocalIsoDate(transitions[idx]!, offSec) : undefined;
     const validUntil =
       idx + 1 < n ? unixSecToLocalIsoDate(transitions[idx + 1]!, offSec) : undefined;
-    return { idx, offSec, stdSec, dstSaveSec, isDst: dstSaveSec !== 0, abbr, validFrom, validUntil };
+    return {
+      idx,
+      offSec,
+      stdSec,
+      dstSaveSec,
+      isDst: dstSaveSec !== 0,
+      abbr,
+      validFrom,
+      validUntil,
+    };
   };
 
   type MatchEntry = ReturnType<typeof decodeEntry>;
@@ -520,8 +567,7 @@ export function resolveTimezone(
     const after = decodeEntry(afterIdx);
     const explanationRu =
       'Попадание в пропущенный час весеннего перевода стрелок вперёд (летнее время) — уточните точное время рождения.';
-    const explanationEn =
-      'Time falls in a spring-forward DST gap — verify the exact birth time.';
+    const explanationEn = 'Time falls in a spring-forward DST gap — verify the exact birth time.';
     return {
       ianaId,
       canonicalId,
@@ -846,7 +892,10 @@ export function resolveTimezone(
     ...(regional
       ? { historicalNote: regional.noteRu, historicalNoteEn: regional.noteEn }
       : epoch.noteRu
-        ? { historicalNote: epoch.noteRu, ...(epoch.noteEn ? { historicalNoteEn: epoch.noteEn } : {}) }
+        ? {
+            historicalNote: epoch.noteRu,
+            ...(epoch.noteEn ? { historicalNoteEn: epoch.noteEn } : {}),
+          }
         : {}),
   };
 }

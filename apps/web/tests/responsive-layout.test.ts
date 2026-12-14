@@ -2,10 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import {
-  resolvePediaPresentation,
-  resolveWorkspaceLayout,
-} from '../src/services/layoutMode.ts';
+import { resolvePediaPresentation, resolveWorkspaceLayout } from '../src/services/layoutMode.ts';
 import { DEFAULT_UI_PREFS, loadUiPrefs, saveUiPrefs } from '../src/services/uiPrefs.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -202,7 +199,11 @@ describe('Responsive multi-screen layout classifier (all popular screens & aspec
       expect(loaded.pediaFontScale).toBe('lg');
       store.set(
         'jyotish_ui_prefs_v1',
-        JSON.stringify({ desktopLayout: 'invalid_value', pediaDockMode: 'bogus', pediaFontScale: 'xl' }),
+        JSON.stringify({
+          desktopLayout: 'invalid_value',
+          pediaDockMode: 'bogus',
+          pediaFontScale: 'xl',
+        }),
       );
       const fallback = loadUiPrefs();
       expect(fallback.desktopLayout).toBe('studio');
@@ -218,8 +219,15 @@ describe('Responsive multi-screen layout classifier (all popular screens & aspec
   });
 
   it('defines CSS rules for all layout modes and prevents rail clipping / inspector containment traps on mobile', () => {
-    for (const mode of ['studio-2col', 'studio-3col', 'panorama-3col', 'panorama-4col', 'stacked', 'mobile-landscape']) {
-      expect(APP_CSS).toContain(`data-layout-mode='${mode}'`);
+    for (const mode of [
+      'studio-2col',
+      'studio-3col',
+      'panorama-3col',
+      'panorama-4col',
+      'stacked',
+      'mobile-landscape',
+    ]) {
+      expect(APP_CSS).toMatch(new RegExp(`data-layout-mode=['"]${mode}['"]`));
     }
     // Activity rail safely scrolls instead of clipping on short viewports
     expect(APP_CSS).toMatch(/\.activity-rail\s*\{[^}]*overflow-y:\s*auto;/s);
@@ -228,8 +236,13 @@ describe('Responsive multi-screen layout classifier (all popular screens & aspec
       /@media\s*\(min-width:\s*821px\)\s*and\s*\(min-height:\s*501px\)\s*\{[^}]*\.inspector-panel\s*\{[^}]*container-type:\s*inline-size;/s,
     );
     // Fullscreen Jyotishpedia override MUST appear after all [data-layout-mode=...] rules so display:grid cannot beat display:none
-    const lastModeIdx = APP_CSS.lastIndexOf(".workspace[data-layout-mode='stacked']");
-    const pediaFullscreenIdx = APP_CSS.indexOf('.workspace.pedia-fullscreen[data-layout-mode] > .workspace-canvas');
+    const lastModeMatch = [
+      ...APP_CSS.matchAll(/\.workspace\[data-layout-mode=['"]stacked['"]\]/g),
+    ].at(-1);
+    const lastModeIdx = lastModeMatch?.index ?? -1;
+    const pediaFullscreenIdx = APP_CSS.indexOf(
+      '.workspace.pedia-fullscreen[data-layout-mode] > .workspace-canvas',
+    );
     expect(pediaFullscreenIdx).toBeGreaterThan(lastModeIdx);
   });
 });

@@ -37,7 +37,10 @@ export interface WorkspaceLayoutInfo {
 
 const PINNED_DRAWER_WIDTH = 286;
 
-export function computePediaDockCapabilities(width: number, height: number): {
+export function computePediaDockCapabilities(
+  width: number,
+  height: number,
+): {
   canDockPedia: boolean;
   defaultPediaDocked: boolean;
   pediaDockWidth: number;

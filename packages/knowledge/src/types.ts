@@ -71,10 +71,7 @@ export type KnowledgeCategory =
 
 export type DifficultyLevel = 'basic' | 'intermediate' | 'advanced';
 
-export type ReliabilityTier =
-  | 'classical_shloka'
-  | 'school_commentary'
-  | 'heuristic';
+export type ReliabilityTier = 'classical_shloka' | 'school_commentary' | 'heuristic';
 
 export type ScaleGroupId = 'dignity' | 'panchadha' | 'rodden';
 

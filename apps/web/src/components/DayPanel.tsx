@@ -17,7 +17,9 @@ import {
 } from '../i18n/terms.ts';
 import { sharedComputeService, type EpheUpgradeStatus } from '../services/computeService.ts';
 import { CitySearch } from './CitySearch.tsx';
+import { DateInput } from './DateTimeInputs.tsx';
 import type { DayCity } from '../services/uiPrefs.ts';
+import type { DateFormatId } from '../utils/dateTimeInput.ts';
 import { dayClock } from '../utils/daySchedule.ts';
 import { DayGuidance } from './DayGuidance.tsx';
 import { Term } from './Term.tsx';
@@ -26,6 +28,7 @@ import './day.css';
 interface DayProps {
   locale: Locale;
   terminology: TerminologyStyle;
+  dateFormatId?: DateFormatId;
   suspended: boolean;
   config: CalculationConfig;
   ephe: EpheUpgradeStatus;
@@ -49,6 +52,7 @@ const shift = (date: string, days: number) =>
 export default function DayPanel({
   locale,
   terminology,
+  dateFormatId,
   suspended,
   config,
   ephe,
@@ -188,15 +192,17 @@ export default function DayPanel({
               >
                 <ChevronLeft size={15} />
               </button>
-              <input
-                type="date"
-                aria-label={ru ? 'Дата дня' : 'Day date'}
-                min="1800-01-01"
-                max="2100-12-31"
+              <DateInput
+                compact
                 value={date}
-                onChange={(e) => {
-                  if (e.target.validity.valid) pick(e.target.value || null);
-                }}
+                calendar="gregorian"
+                minIsoDate="1800-01-01"
+                maxIsoDate="2100-12-31"
+                locale={locale}
+                dateFormatId={dateFormatId ?? (ru ? 'dmy-dot' : 'mdy-slash')}
+                resetKey={picked === null ? 'today' : 'picked'}
+                ariaLabel={ru ? 'Дата дня' : 'Day date'}
+                onChange={(isoDate) => pick(isoDate)}
               />
               <button
                 type="button"
@@ -293,7 +299,9 @@ export default function DayPanel({
                   <summary>{ru ? 'Дневные и ночные хоры' : 'Day and night horas'}</summary>
                   <p>
                     <Term id="panchanga.hora">{ru ? 'Хора' : 'Hora'}</Term>{' '}
-                    {ru ? '· время и управитель по местным часам' : '· local interval and ruling planet'}
+                    {ru
+                      ? '· время и управитель по местным часам'
+                      : '· local interval and ruling planet'}
                   </p>
                   {result.civilHoras.map((h) => {
                     const active = h.start <= clock && clock < h.end;
@@ -330,8 +338,12 @@ export default function DayPanel({
                                 <span className="tabular">{range(span.start, span.end)}</span>
                                 <span>
                                   {key === 'nakshatra' ? (
-                                    <Term id={`nakshatra.${span.number - 1}`} align="right">{span[locale]}</Term>
-                                  ) : span[locale]}{' '}
+                                    <Term id={`nakshatra.${span.number - 1}`} align="right">
+                                      {span[locale]}
+                                    </Term>
+                                  ) : (
+                                    span[locale]
+                                  )}{' '}
                                   {active && <small>{ru ? 'сейчас' : 'now'}</small>}
                                 </span>
                               </div>

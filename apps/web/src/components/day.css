@@ -147,9 +147,17 @@
 .day-controls {
   flex-wrap: nowrap;
 }
-.day-controls input[type="date"] {
-  width: 145px;
+.day-controls .field-compact {
+  margin-bottom: 0;
+  width: 152px;
   max-width: 100%;
+}
+.day-controls .field-compact .masked-input-wrap {
+  min-height: 32px;
+}
+.day-controls .field-compact .masked-input {
+  padding: 4px 6px;
+  font-size: 13px;
 }
 .day-prompt .btn {
   font-size: 12px;
@@ -162,8 +170,9 @@
   margin-top: 7px;
 }
 @media (max-width: 580px) {
-  .day-controls input[type="date"] {
-    width: 110px;
+  .day-controls .field-compact {
+    width: 132px;
+    flex: 1;
   }
   .day-prompt {
     padding: 8px;

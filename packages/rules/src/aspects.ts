@@ -1,9 +1,4 @@
-import {
-  RASHIS,
-  type CelestialBody,
-  type RashiIndex,
-  type SevenGraha,
-} from '@jyotish/core';
+import { RASHIS, type CelestialBody, type RashiIndex, type SevenGraha } from '@jyotish/core';
 
 export type RulesTerminology = 'localized' | 'sanskrit';
 
@@ -19,7 +14,10 @@ export const GRAHA_LABELS: Record<CelestialBody, { readonly ru: string; readonly
   Ketu: { ru: 'Кету', en: 'Ketu' },
 };
 
-export const SANSKRIT_GRAHA_LABELS: Record<CelestialBody, { readonly ru: string; readonly en: string }> = {
+export const SANSKRIT_GRAHA_LABELS: Record<
+  CelestialBody,
+  { readonly ru: string; readonly en: string }
+> = {
   Sun: { ru: 'Сурья', en: 'Surya' },
   Moon: { ru: 'Чандра', en: 'Chandra' },
   Mars: { ru: 'Мангала', en: 'Mangala' },
@@ -38,13 +36,13 @@ export function getGrahaLabels(
 }
 
 export const EXALTATION_SIGN: Record<SevenGraha, RashiIndex> = {
-  Sun: 0,     // Aries
-  Moon: 1,    // Taurus
-  Mars: 9,    // Capricorn
+  Sun: 0, // Aries
+  Moon: 1, // Taurus
+  Mars: 9, // Capricorn
   Mercury: 5, // Virgo
   Jupiter: 3, // Cancer
-  Venus: 11,  // Pisces
-  Saturn: 6,  // Libra
+  Venus: 11, // Pisces
+  Saturn: 6, // Libra
 };
 
 export function houseOffset(fromSign: RashiIndex, toSign: RashiIndex): number {

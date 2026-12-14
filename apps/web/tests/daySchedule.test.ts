@@ -50,4 +50,11 @@ describe('daily activities and local time labels', () => {
       '01:40 UTC+11–01:40 UTC+10:30',
     );
   });
+  it('marks post-midnight white-night sunset times with (+1)', () => {
+    const zone = 'Atlantic/Reykjavik';
+    const { start, end } = cityDayBounds('2025-06-21', zone);
+    const { time } = dayClock(zone, start, end);
+    expect(time(end)).toBe('24:00');
+    expect(time(Date.parse('2025-06-22T00:03:00Z'))).toBe('00:03 (+1)');
+  });
 });

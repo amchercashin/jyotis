@@ -1,10 +1,5 @@
 import { memo, useId } from 'react';
-import type {
-  CelestialBody,
-  FullChartResult,
-  RashiIndex,
-  VargaId,
-} from '@jyotish/core';
+import type { CelestialBody, FullChartResult, RashiIndex, VargaId } from '@jyotish/core';
 import type { DetectedYoga } from '@jyotish/rules';
 import { getFullAspectOffsets } from '@jyotish/rules/aspects';
 import { ALL_GRAHAS, SHODASHAVARGAS, getVargaSignDignity } from '@jyotish/core';
@@ -44,7 +39,10 @@ export function getChartViewShortTab(view: ChartViewId, locale: Locale): string 
   return view.replace(/^D/, 'D-');
 }
 
-export function getChartViewMeta(view: ChartViewId, locale: Locale): {
+export function getChartViewMeta(
+  view: ChartViewId,
+  locale: Locale,
+): {
   id: string;
   ru: string;
   en: string;
@@ -127,7 +125,8 @@ export function getAspectOffsets(
   ketuAspects: boolean,
 ): readonly { offset: number; label: string }[] {
   return getFullAspectOffsets(body, ketuAspects).map((offset) => ({
-    offset, label: String(offset + 1),
+    offset,
+    label: String(offset + 1),
   }));
 }
 
@@ -148,18 +147,186 @@ interface NorthHouseGeom {
 }
 
 const NORTH_HOUSES: readonly NorthHouseGeom[] = [
-  { house: 1, points: '200,8 104,104 200,200 296,104', shape: 'diamond', cx: 200, cy: 96, boxW: 122, signX: 200, signY: 184, badgeX: 200, badgeY: 26, moonX: 282, moonY: 107, moonAnchor: 'end' },
-  { house: 2, points: '8,8 200,8 104,104', shape: 'wide_tri_top', cx: 104, cy: 38, boxW: 150, signX: 104, signY: 92, badgeX: 104, badgeY: 79, moonX: 23, moonY: 19, moonAnchor: 'start' },
-  { house: 3, points: '8,8 8,200 104,104', shape: 'tall_tri_left', cx: 36, cy: 104, boxW: 66, signX: 88, signY: 108, badgeX: 22, badgeY: 44, moonX: 12, moonY: 173, moonAnchor: 'start' },
-  { house: 4, points: '8,200 104,104 200,200 104,296', shape: 'diamond', cx: 98, cy: 200, boxW: 118, signX: 180, signY: 204, badgeX: 28, badgeY: 204, moonX: 104, moonY: 125, moonAnchor: 'middle' },
-  { house: 5, points: '8,200 8,392 104,296', shape: 'tall_tri_left', cx: 36, cy: 296, boxW: 66, signX: 88, signY: 300, badgeX: 22, badgeY: 366, moonX: 12, moonY: 233, moonAnchor: 'start' },
-  { house: 6, points: '8,392 200,392 104,296', shape: 'wide_tri_bottom', cx: 104, cy: 362, boxW: 150, signX: 104, signY: 315, badgeX: 104, badgeY: 329, moonX: 23, moonY: 387, moonAnchor: 'start' },
-  { house: 7, points: '200,200 104,296 200,392 296,296', shape: 'diamond', cx: 200, cy: 304, boxW: 122, signX: 200, signY: 224, badgeX: 200, badgeY: 380, moonX: 282, moonY: 299, moonAnchor: 'end' },
-  { house: 8, points: '200,392 392,392 296,296', shape: 'wide_tri_bottom', cx: 296, cy: 362, boxW: 150, signX: 296, signY: 315, badgeX: 296, badgeY: 329, moonX: 377, moonY: 387, moonAnchor: 'end' },
-  { house: 9, points: '392,392 392,200 296,296', shape: 'tall_tri_right', cx: 364, cy: 296, boxW: 66, signX: 312, signY: 300, badgeX: 378, badgeY: 366, moonX: 388, moonY: 233, moonAnchor: 'end' },
-  { house: 10, points: '200,200 296,104 392,200 296,296', shape: 'diamond', cx: 302, cy: 200, boxW: 118, signX: 220, signY: 204, badgeX: 372, badgeY: 204, moonX: 296, moonY: 125, moonAnchor: 'middle' },
-  { house: 11, points: '392,8 392,200 296,104', shape: 'tall_tri_right', cx: 364, cy: 104, boxW: 66, signX: 312, signY: 108, badgeX: 378, badgeY: 44, moonX: 388, moonY: 173, moonAnchor: 'end' },
-  { house: 12, points: '200,8 392,8 296,104', shape: 'wide_tri_top', cx: 296, cy: 38, boxW: 150, signX: 296, signY: 92, badgeX: 296, badgeY: 79, moonX: 377, moonY: 19, moonAnchor: 'end' },
+  {
+    house: 1,
+    points: '200,8 104,104 200,200 296,104',
+    shape: 'diamond',
+    cx: 200,
+    cy: 96,
+    boxW: 122,
+    signX: 200,
+    signY: 184,
+    badgeX: 200,
+    badgeY: 26,
+    moonX: 282,
+    moonY: 107,
+    moonAnchor: 'end',
+  },
+  {
+    house: 2,
+    points: '8,8 200,8 104,104',
+    shape: 'wide_tri_top',
+    cx: 104,
+    cy: 38,
+    boxW: 150,
+    signX: 104,
+    signY: 92,
+    badgeX: 104,
+    badgeY: 79,
+    moonX: 23,
+    moonY: 19,
+    moonAnchor: 'start',
+  },
+  {
+    house: 3,
+    points: '8,8 8,200 104,104',
+    shape: 'tall_tri_left',
+    cx: 36,
+    cy: 104,
+    boxW: 66,
+    signX: 88,
+    signY: 108,
+    badgeX: 22,
+    badgeY: 44,
+    moonX: 12,
+    moonY: 173,
+    moonAnchor: 'start',
+  },
+  {
+    house: 4,
+    points: '8,200 104,104 200,200 104,296',
+    shape: 'diamond',
+    cx: 98,
+    cy: 200,
+    boxW: 118,
+    signX: 180,
+    signY: 204,
+    badgeX: 28,
+    badgeY: 204,
+    moonX: 104,
+    moonY: 125,
+    moonAnchor: 'middle',
+  },
+  {
+    house: 5,
+    points: '8,200 8,392 104,296',
+    shape: 'tall_tri_left',
+    cx: 36,
+    cy: 296,
+    boxW: 66,
+    signX: 88,
+    signY: 300,
+    badgeX: 22,
+    badgeY: 366,
+    moonX: 12,
+    moonY: 233,
+    moonAnchor: 'start',
+  },
+  {
+    house: 6,
+    points: '8,392 200,392 104,296',
+    shape: 'wide_tri_bottom',
+    cx: 104,
+    cy: 362,
+    boxW: 150,
+    signX: 104,
+    signY: 315,
+    badgeX: 104,
+    badgeY: 329,
+    moonX: 23,
+    moonY: 387,
+    moonAnchor: 'start',
+  },
+  {
+    house: 7,
+    points: '200,200 104,296 200,392 296,296',
+    shape: 'diamond',
+    cx: 200,
+    cy: 304,
+    boxW: 122,
+    signX: 200,
+    signY: 224,
+    badgeX: 200,
+    badgeY: 380,
+    moonX: 282,
+    moonY: 299,
+    moonAnchor: 'end',
+  },
+  {
+    house: 8,
+    points: '200,392 392,392 296,296',
+    shape: 'wide_tri_bottom',
+    cx: 296,
+    cy: 362,
+    boxW: 150,
+    signX: 296,
+    signY: 315,
+    badgeX: 296,
+    badgeY: 329,
+    moonX: 377,
+    moonY: 387,
+    moonAnchor: 'end',
+  },
+  {
+    house: 9,
+    points: '392,392 392,200 296,296',
+    shape: 'tall_tri_right',
+    cx: 364,
+    cy: 296,
+    boxW: 66,
+    signX: 312,
+    signY: 300,
+    badgeX: 378,
+    badgeY: 366,
+    moonX: 388,
+    moonY: 233,
+    moonAnchor: 'end',
+  },
+  {
+    house: 10,
+    points: '200,200 296,104 392,200 296,296',
+    shape: 'diamond',
+    cx: 302,
+    cy: 200,
+    boxW: 118,
+    signX: 220,
+    signY: 204,
+    badgeX: 372,
+    badgeY: 204,
+    moonX: 296,
+    moonY: 125,
+    moonAnchor: 'middle',
+  },
+  {
+    house: 11,
+    points: '392,8 392,200 296,104',
+    shape: 'tall_tri_right',
+    cx: 364,
+    cy: 104,
+    boxW: 66,
+    signX: 312,
+    signY: 108,
+    badgeX: 378,
+    badgeY: 44,
+    moonX: 388,
+    moonY: 173,
+    moonAnchor: 'end',
+  },
+  {
+    house: 12,
+    points: '200,8 392,8 296,104',
+    shape: 'wide_tri_top',
+    cx: 296,
+    cy: 38,
+    boxW: 150,
+    signX: 296,
+    signY: 92,
+    badgeX: 296,
+    badgeY: 79,
+    moonX: 377,
+    moonY: 19,
+    moonAnchor: 'end',
+  },
 ];
 
 // South Indian fixed sign grid: [signIndex, col (0..3), row (0..3)]
@@ -526,8 +693,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   const showMoonOverlay = layers.moonHouses && (varga === 'D1' || isChalit);
   const moonSignIndex = chart.grahas.Moon.signIndex;
 
-  const activeYoga =
-    highlightedYoga && highlightedYoga.lens === varga ? highlightedYoga : null;
+  const activeYoga = highlightedYoga && highlightedYoga.lens === varga ? highlightedYoga : null;
   const yogaSignSet = new Set<RashiIndex>(activeYoga ? activeYoga.signs : []);
   const yogaGrahaSet = new Set<CelestialBody>(activeYoga ? activeYoga.grahas : []);
   const yogaToneFill = activeYoga
@@ -548,7 +714,8 @@ export const VedicChartSvg = memo(function VedicChartSvg({
           ? 'var(--drishti-stroke)'
           : 'var(--accent)'
     : 'var(--accent)';
-  const showYogaMarkers = Boolean(layers.yogaMarkers) && Boolean(yogaCountBySign && yogaCountBySign.size > 0);
+  const showYogaMarkers =
+    Boolean(layers.yogaMarkers) && Boolean(yogaCountBySign && yogaCountBySign.size > 0);
 
   const { itemsBySign, lagnaSign } = buildItemsBySign(chart, varga, layers);
 
@@ -604,9 +771,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
         : `Aspect (${selectedGrahaName}): ${formatAspectOrdinalEn(aspectLabel)} from it · Graha Drishti`;
     }
     if (isMoonSign) {
-      return locale === 'ru'
-        ? 'Знак Луны (Чандра-лагна)'
-        : 'Moon sign (Chandra Lagna)';
+      return locale === 'ru' ? 'Знак Луны (Чандра-лагна)' : 'Moon sign (Chandra Lagna)';
     }
     return null;
   };
@@ -627,9 +792,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
       return;
     }
     e.stopPropagation();
-    const currIdx = selectedGraha
-      ? grahas.findIndex((g) => g.body === selectedGraha)
-      : -1;
+    const currIdx = selectedGraha ? grahas.findIndex((g) => g.body === selectedGraha) : -1;
     const next = grahas[(currIdx + 1) % grahas.length]!;
     onSelectGraha(next.body);
   };
@@ -643,15 +806,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
     boxW: number,
     shape: NorthHouseGeom['shape'] | 'square',
   ) => {
-    const positioned = layoutItemsForShape(
-      items,
-      cx,
-      cy,
-      boxW,
-      shape,
-      wantDeg,
-      compact,
-    );
+    const positioned = layoutItemsForShape(items, cx, cy, boxW, shape, wantDeg, compact);
 
     return positioned.map(({ item, x, y, fontSize, textAnchor, showDeg, hitW, hitH }) => {
       const isSelected = item.body !== undefined && item.body === selectedGraha;
@@ -661,22 +816,15 @@ export const VedicChartSvg = memo(function VedicChartSvg({
       if (showDeg && item.degText) tailParts.push(item.degText);
       const tail = tailParts.length > 0 ? ` ${tailParts.join(' ')}` : '';
       const approxLen =
-        (item.isRetro ? item.label.length + (retroStyle === 'parentheses' ? 2 : 1) : item.label.length) +
-        tail.length;
+        (item.isRetro
+          ? item.label.length + (retroStyle === 'parentheses' ? 2 : 1)
+          : item.label.length) + tail.length;
 
       const hitX =
-        textAnchor === 'start'
-          ? x - 2
-          : textAnchor === 'end'
-            ? x - hitW + 2
-            : x - hitW / 2;
+        textAnchor === 'start' ? x - 2 : textAnchor === 'end' ? x - hitW + 2 : x - hitW / 2;
       const pillW = Math.min(hitW + 4, Math.max(22, approxLen * fontSize * 0.62 + 8));
       const pillX =
-        textAnchor === 'start'
-          ? x - 3
-          : textAnchor === 'end'
-            ? x - pillW + 3
-            : x - pillW / 2;
+        textAnchor === 'start' ? x - 3 : textAnchor === 'end' ? x - pillW + 3 : x - pillW / 2;
 
       const grahaTooltip = item.body
         ? (() => {
@@ -710,13 +858,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
             />
           )}
           {body && (
-            <rect
-              x={hitX}
-              y={y - hitH * 0.72}
-              width={hitW}
-              height={hitH}
-              fill="transparent"
-            />
+            <rect x={hitX} y={y - hitH * 0.72} width={hitW} height={hitH} fill="transparent" />
           )}
           <text
             x={x}
@@ -874,7 +1016,12 @@ export const VedicChartSvg = memo(function VedicChartSvg({
           >
             <defs>
               <clipPath id={clipId}>
-                <rect x={pad + cell + 6} y={pad + cell + 6} width={cell * 2 - 12} height={cell * 2 - 12} />
+                <rect
+                  x={pad + cell + 6}
+                  y={pad + cell + 6}
+                  width={cell * 2 - 12}
+                  height={cell * 2 - 12}
+                />
               </clipPath>
             </defs>
 
@@ -1039,13 +1186,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
               >
                 {titleText}
               </text>
-              <text
-                x={200}
-                y={180}
-                textAnchor="middle"
-                fontSize={10.5}
-                fill="var(--ink-secondary)"
-              >
+              <text x={200} y={180} textAnchor="middle" fontSize={10.5} fill="var(--ink-secondary)">
                 {lagnaLines.map((ln, idx) => (
                   <tspan key={idx} x={200} dy={idx === 0 ? 0 : 13}>
                     {ln}

@@ -27,15 +27,15 @@ function makeMockChart(
   lons: Partial<Record<CelestialBody, number>>,
 ): FullChartResult {
   const defaultLons: Record<CelestialBody, number> = {
-    Sun: 15,      // Aries
-    Moon: 75,     // Gemini
-    Mars: 135,    // Leo
+    Sun: 15, // Aries
+    Moon: 75, // Gemini
+    Mars: 135, // Leo
     Mercury: 195, // Libra
     Jupiter: 255, // Sagittarius
-    Venus: 315,   // Aquarius
-    Saturn: 45,   // Taurus
-    Rahu: 105,    // Cancer
-    Ketu: 285,    // Capricorn
+    Venus: 315, // Aquarius
+    Saturn: 45, // Taurus
+    Rahu: 105, // Cancer
+    Ketu: 285, // Capricorn
     ...lons,
   };
 
@@ -124,7 +124,12 @@ function makeMockChart(
       polarCondition: 'normal',
       usedFallback: false,
     },
-    astrologicalDay: { calendarWeekday: 6, varaWeekday: 6, isBeforeSunrise: false, varaLord: 'Saturn' },
+    astrologicalDay: {
+      calendarWeekday: 6,
+      varaWeekday: 6,
+      isBeforeSunrise: false,
+      varaLord: 'Saturn',
+    },
     sunInterval: { isDayBirth: true, intervalStartJd: 2451544.75, intervalEndJd: 2451545.25 },
     vargas,
     panchanga: {} as FullChartResult['panchanga'],
@@ -146,21 +151,30 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     // 2nd lord Venus in Aquarius (11th house, Saturn's sign) & 11th lord Saturn in Taurus (2nd house, Venus's sign)
     // -> Parivartana (Maha) + Dhana (2-11) + Raja (9-10? wait Saturn is 10th & 11th lord, Jupiter is 9th lord!)
     const chart = makeMockChart(10, {
-      Jupiter: 95,   // Cancer 5° (exalted, H4) -> Hamsa!
-      Venus: 315,    // Aquarius 15° (H11, Saturn sign) -> Parivartana with Saturn + Dhana (2-11)!
-      Saturn: 45,    // Taurus 15° (H2, Venus sign) -> Parivartana with Venus!
-      Sun: 135,      // Leo 15° (H5, own sign)
-      Mercury: 145,  // Leo 25° (H5, Budhaditya not deeply combust since Δ10°)
-      Moon: 15,      // Aries 15° (H1 -> Jupiter in H4 from Moon => Gajakesari on CHANDRA!)
-      Mars: 15,      // Aries 15° (H1, Ruchaka + Chandra-Mangala!)
+      Jupiter: 95, // Cancer 5° (exalted, H4) -> Hamsa!
+      Venus: 315, // Aquarius 15° (H11, Saturn sign) -> Parivartana with Saturn + Dhana (2-11)!
+      Saturn: 45, // Taurus 15° (H2, Venus sign) -> Parivartana with Venus!
+      Sun: 135, // Leo 15° (H5, own sign)
+      Mercury: 145, // Leo 25° (H5, Budhaditya not deeply combust since Δ10°)
+      Moon: 15, // Aries 15° (H1 -> Jupiter in H4 from Moon => Gajakesari on CHANDRA!)
+      Mars: 15, // Aries 15° (H1, Ruchaka + Chandra-Mangala!)
     });
 
     const report = evaluateChartYogas(chart);
 
     expect(report.byLens.D1.some((y) => y.id === 'd1_mahapurusha_jupiter')).toBe(true);
     expect(report.byLens.D1.some((y) => y.id === 'd1_mahapurusha_mars')).toBe(true);
-    expect(report.byLens.D1.some((y) => y.category === 'parivartana' && y.grahas.includes('Venus') && y.grahas.includes('Saturn'))).toBe(true);
-    expect(report.byLens.D1.some((y) => y.category === 'dhana' && y.grahas.includes('Venus') && y.grahas.includes('Saturn'))).toBe(true);
+    expect(
+      report.byLens.D1.some(
+        (y) =>
+          y.category === 'parivartana' && y.grahas.includes('Venus') && y.grahas.includes('Saturn'),
+      ),
+    ).toBe(true);
+    expect(
+      report.byLens.D1.some(
+        (y) => y.category === 'dhana' && y.grahas.includes('Venus') && y.grahas.includes('Saturn'),
+      ),
+    ).toBe(true);
     expect(report.byLens.D1.some((y) => y.id === 'd1_budhaditya')).toBe(true);
     expect(report.byLens.D1.some((y) => y.id === 'd1_chandra_mangala')).toBe(true);
 
@@ -172,13 +186,13 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
   it('detects Kemadruma cancellation (Kemadruma Bhanga) when planets occupy kendras from Moon/Lagna', () => {
     // Moon in Aries (15°); 2nd (Taurus) & 12th (Pisces) empty of Mars–Saturn; Jupiter in Cancer (4th from Moon) -> Cancelled!
     const chart = makeMockChart(10, {
-      Moon: 15,      // Aries
-      Sun: 45,       // Taurus (Sun doesn't break raw Kemadruma)
-      Jupiter: 100,  // Cancer (4th from Moon -> cancels Kemadruma!)
-      Mars: 190,     // Libra (7th from Moon)
-      Mercury: 195,  // Libra
-      Venus: 225,    // Scorpio
-      Saturn: 255,   // Sagittarius
+      Moon: 15, // Aries
+      Sun: 45, // Taurus (Sun doesn't break raw Kemadruma)
+      Jupiter: 100, // Cancer (4th from Moon -> cancels Kemadruma!)
+      Mars: 190, // Libra (7th from Moon)
+      Mercury: 195, // Libra
+      Venus: 225, // Scorpio
+      Saturn: 255, // Sagittarius
     });
 
     const report = evaluateChartYogas(chart);
@@ -191,8 +205,8 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
   it('detects Neecha Bhanga when dispositor of debilitated planet occupies a kendra', () => {
     // Aries Lagna: Saturn debilitated in Aries (1st house), dispositor Mars in Capricorn (10th house = kendra & exalted!)
     const chart = makeMockChart(10, {
-      Saturn: 20,    // Aries (debilitated)
-      Mars: 285,     // Capricorn (H10 kendra + exalted -> strong Neecha Bhanga!)
+      Saturn: 20, // Aries (debilitated)
+      Mars: 285, // Capricorn (H10 kendra + exalted -> strong Neecha Bhanga!)
       Sun: 135,
       Moon: 75,
       Mercury: 165,
@@ -212,8 +226,8 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     // Wait: Saturn exalted in Libra (6) is H7 from Aries. Instead use Taurus Lagna (sign 1) + Moon in Aries (sign 0):
     // Jupiter exalted in Cancer (sign 3): H3 from Taurus Lagna (NOT D-1 kendra!), H4 from Moon (CHANDRA kendra!)
     const chart = makeMockChart(40, {
-      Moon: 15,      // Aries (sign 0)
-      Jupiter: 95,   // Cancer (sign 3 -> H3 from Taurus Lagna, H4 from Moon!)
+      Moon: 15, // Aries (sign 0)
+      Jupiter: 95, // Cancer (sign 3 -> H3 from Taurus Lagna, H4 from Moon!)
       Sun: 195,
       Mars: 225,
       Mercury: 255,
@@ -240,8 +254,8 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
   it('Phase 1.2 regressions: Dhana Yoga aligns house numbers & lords, Kemadruma avoids duplicate conjunct/kendra Bhanga & excludes Sun', () => {
     // Aries Lagna: 1st lord Mars + 2nd lord Venus conjunct in Aries -> house order 1–2 must list Mars first, Venus second!
     const dhanaChart = makeMockChart(10, {
-      Mars: 15,   // 1st lord
-      Venus: 18,  // 2nd lord
+      Mars: 15, // 1st lord
+      Venus: 18, // 2nd lord
       Moon: 100,
     });
     const dhanaReport = evaluateChartYogas(dhanaChart);
@@ -254,9 +268,9 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
 
     // Kemadruma with ONLY Sun conjunct Moon (no Mars..Saturn flanking or in kendras) -> NOT cancelled by Sun!
     const uncancelledKemadruma = makeMockChart(10, {
-      Moon: 45,    // Taurus (H2)
-      Sun: 50,     // Taurus (conjunct Moon, excluded from lunar Bhanga)
-      Mars: 135,   // Leo (H5 from Lagna, H4 from Moon -> wait, H4 from Moon is kendra! Put Mars in H6 from Lagna / H5 from Moon = Virgo 165)
+      Moon: 45, // Taurus (H2)
+      Sun: 50, // Taurus (conjunct Moon, excluded from lunar Bhanga)
+      Mars: 135, // Leo (H5 from Lagna, H4 from Moon -> wait, H4 from Moon is kendra! Put Mars in H6 from Lagna / H5 from Moon = Virgo 165)
       Mercury: 165,
       Jupiter: 225, // Scorpio (H8 from Lagna, H7 from Moon -> avoid H7! Put in Sagittarius 255 = H9 from Lagna, H8 from Moon)
       Venus: 255,
@@ -267,9 +281,9 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     // Lagna kendras = signs 0, 3, 6, 9. Moon kendras = signs 1, 4, 7, 10. Moon 2nd/12th = signs 2, 0.
     // Remaining safe signs: 5 (Virgo), 8 (Sagittarius), 11 (Pisces)!
     const pureKemadruma = makeMockChart(10, {
-      Moon: 45,    // Taurus (sign 1)
-      Sun: 48,     // Taurus (conjunct Moon — excluded!)
-      Mars: 165,   // Virgo (sign 5)
+      Moon: 45, // Taurus (sign 1)
+      Sun: 48, // Taurus (conjunct Moon — excluded!)
+      Mars: 165, // Virgo (sign 5)
       Mercury: 170,
       Jupiter: 255, // Sagittarius (sign 8)
       Venus: 260,
@@ -307,14 +321,14 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     // Mars & Venus within 0.4° in Aquarius (H11) -> Graha Yuddha + Mutual Aspect with Leo (H5)!
     const chart1 = makeMockChart(10, {
       Jupiter: 135.0, // Leo H5 (9th lord)
-      Saturn: 137.0,  // Leo H5 (10th lord) -> Raja (9-10)
-      Rahu: 140.0,    // Leo H5 -> Guru-Chandala!
-      Ketu: 320.0,    // Aquarius H11
+      Saturn: 137.0, // Leo H5 (10th lord) -> Raja (9-10)
+      Rahu: 140.0, // Leo H5 -> Guru-Chandala!
+      Ketu: 320.0, // Aquarius H11
       Mercury: 225.0, // Scorpio H8 (6th lord in 8th -> Viparita Raja!)
-      Moon: 227.5,    // Scorpio H8 (Δ2.5° from Mercury -> Tight Conjunction, not shadowed by named 2-planet yogas!)
-      Mars: 315.0,    // Aquarius H11
-      Venus: 315.4,   // Aquarius H11 -> Graha Yuddha (Δ0.4° < 1°)
-      Sun: 45.0,      // Taurus H2 -> Mutual 7th Aspect with Mercury in Scorpio H8!
+      Moon: 227.5, // Scorpio H8 (Δ2.5° from Mercury -> Tight Conjunction, not shadowed by named 2-planet yogas!)
+      Mars: 315.0, // Aquarius H11
+      Venus: 315.4, // Aquarius H11 -> Graha Yuddha (Δ0.4° < 1°)
+      Sun: 45.0, // Taurus H2 -> Mutual 7th Aspect with Mercury in Scorpio H8!
     });
 
     const report1 = evaluateChartYogas(chart1);
@@ -325,9 +339,9 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     expect(
       report1.byLens.D1.some((y) => y.knowledgeId === 'yoga.sambandha_tight_conjunction'),
     ).toBe(true);
-    expect(
-      report1.byLens.D1.some((y) => y.knowledgeId === 'yoga.sambandha_mutual_aspect'),
-    ).toBe(true);
+    expect(report1.byLens.D1.some((y) => y.knowledgeId === 'yoga.sambandha_mutual_aspect')).toBe(
+      true,
+    );
 
     // Verify Sanskrit terminology mode flows into yoga explanations
     const sanskritReport = evaluateChartYogas(chart1, 'sanskrit');
@@ -338,13 +352,13 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
 
     // 2. Lunar flanking yogas: Sunapha (2nd only), Anapha (12th only), Durudhara (both 2nd & 12th), Chandra Adhi (benefics in 6/7/8 from Moon)
     const sunaphaChart = makeMockChart(10, {
-      Moon: 15,      // Aries
-      Mars: 45,      // Taurus (2nd from Moon)
-      Mercury: 165,  // Virgo (6th from Moon)
-      Jupiter: 195,  // Libra (7th from Moon)
-      Venus: 225,    // Scorpio (8th from Moon -> Chandra Adhi with 3 benefics!)
-      Saturn: 135,   // Leo
-      Sun: 345,      // Pisces (12th from Moon — excluded from Anapha/Durudhara!)
+      Moon: 15, // Aries
+      Mars: 45, // Taurus (2nd from Moon)
+      Mercury: 165, // Virgo (6th from Moon)
+      Jupiter: 195, // Libra (7th from Moon)
+      Venus: 225, // Scorpio (8th from Moon -> Chandra Adhi with 3 benefics!)
+      Saturn: 135, // Leo
+      Sun: 345, // Pisces (12th from Moon — excluded from Anapha/Durudhara!)
     });
     const sunaphaRep = evaluateChartYogas(sunaphaChart);
     expect(sunaphaRep.byLens.CHANDRA.some((y) => y.id === 'chandra_sunapha')).toBe(true);
@@ -353,9 +367,9 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     expect(sunaphaRep.byLens.CHANDRA.some((y) => y.id === 'chandra_adhi')).toBe(true);
 
     const anaphaChart = makeMockChart(10, {
-      Moon: 15,      // Aries
-      Mars: 345,     // Pisces (12th from Moon)
-      Sun: 45,       // Taurus (excluded)
+      Moon: 15, // Aries
+      Mars: 345, // Pisces (12th from Moon)
+      Sun: 45, // Taurus (excluded)
       Mercury: 135,
       Jupiter: 165,
       Venus: 195,
@@ -366,9 +380,9 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     expect(anaphaRep.byLens.CHANDRA.some((y) => y.id === 'chandra_durudhara')).toBe(false);
 
     const durudharaChart = makeMockChart(10, {
-      Moon: 15,      // Aries
-      Mars: 45,      // Taurus (2nd from Moon)
-      Venus: 345,    // Pisces (12th from Moon) -> Durudhara!
+      Moon: 15, // Aries
+      Mars: 45, // Taurus (2nd from Moon)
+      Venus: 345, // Pisces (12th from Moon) -> Durudhara!
       Mercury: 135,
       Jupiter: 165,
       Saturn: 225,
@@ -381,10 +395,10 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     // Dispositor Venus conjunct Sun in Libra (sign 6, 198°) -> dispositor_conjunct!
     // Exaltation sign of Sun is Aries (sign 0), whose lord is Mars -> Mars in Cancer (H4 kendra from Aries Lagna) -> exalt_lord_kendra!
     const nbChart = makeMockChart(10, {
-      Sun: 195,     // Libra (debilitated)
-      Venus: 198,   // Libra (dispositor conjunct Sun!)
-      Mars: 105,    // Cancer (H4 kendra; lord of Sun's exaltation sign Aries!)
-      Saturn: 135,  // Leo (not kendra, isolates Mars rule)
+      Sun: 195, // Libra (debilitated)
+      Venus: 198, // Libra (dispositor conjunct Sun!)
+      Mars: 105, // Cancer (H4 kendra; lord of Sun's exaltation sign Aries!)
+      Saturn: 135, // Leo (not kendra, isolates Mars rule)
       Moon: 165,
       Mercury: 255,
       Jupiter: 315,
@@ -400,17 +414,18 @@ describe('@jyotish/rules yoga & sambandha detection', () => {
     // Mars in Cancer (debilitated in D1) -> Cancer 20°-23°20' is D9 Capricorn (exalted in D9 -> D-9 boost!)
     // Jupiter in Aries 11° (D9 Cancer = sign 3, Moon's sign) & Moon in Aries 28° (D9 Sagittarius = sign 8, Jupiter's sign) -> D-9 Parivartana!
     const d9Chart = makeMockChart(10, {
-      Sun: 21.5,     // Aries (exalted D1) -> Libra (debilitated D9 -> d9_drop_Sun)
-      Mars: 111.5,   // Cancer (debilitated D1) -> Capricorn (exalted D9 -> d9_boost_Mars)
+      Sun: 21.5, // Aries (exalted D1) -> Libra (debilitated D9 -> d9_drop_Sun)
+      Mars: 111.5, // Cancer (debilitated D1) -> Capricorn (exalted D9 -> d9_boost_Mars)
       Jupiter: 11.5, // Aries -> Cancer in D9 (Moon's sign)
-      Moon: 28.5,    // Aries -> Sagittarius in D9 (Jupiter's sign) -> D-9 Parivartana!
+      Moon: 28.5, // Aries -> Sagittarius in D9 (Jupiter's sign) -> D-9 Parivartana!
     });
     const d9Rep = evaluateChartYogas(d9Chart);
     expect(d9Rep.byLens.D9.some((y) => y.id === 'd9_drop_Sun')).toBe(true);
     expect(d9Rep.byLens.D9.some((y) => y.id === 'd9_boost_Mars')).toBe(true);
     expect(
       d9Rep.byLens.D9.some(
-        (y) => y.category === 'parivartana' && y.grahas.includes('Moon') && y.grahas.includes('Jupiter'),
+        (y) =>
+          y.category === 'parivartana' && y.grahas.includes('Moon') && y.grahas.includes('Jupiter'),
       ),
     ).toBe(true);
 

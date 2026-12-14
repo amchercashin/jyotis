@@ -1,10 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SwissEphemerisWasmProvider } from '@jyotish/ephemeris-swisseph-wasm';
-import {
-  PRESET_CLASSIC_RU,
-  calculateFullChart,
-  localToUtDateTime,
-} from '@jyotish/core';
+import { PRESET_CLASSIC_RU, calculateFullChart, localToUtDateTime } from '@jyotish/core';
 import { getKnowledgeEntry } from '@jyotish/knowledge';
 import {
   FAMOUS_CHARTS,
@@ -114,7 +110,8 @@ describe('FAMOUS_CHARTS dataset integrity & astronomical verification', () => {
       utcOffsetMinutes: 240,
       isManualOffset: false,
       tags: ['пример', 'СССР'],
-      notes: "Демо-карта: пограничная Лагна Весы 00°08', стационарный ретро-Юпитер и Раху в Ганданте.",
+      notes:
+        "Демо-карта: пограничная Лагна Весы 00°08', стационарный ретро-Юпитер и Раху в Ганданте.",
       presetId: 'classic_ru',
       createdAt: '2026-12-03T12:00:00Z',
       updatedAt: '2026-12-03T12:00:00Z',
@@ -148,7 +145,9 @@ describe('FAMOUS_CHARTS dataset integrity & astronomical verification', () => {
       for (const notes of [entry.notesRu, entry.notesEn]) {
         const s = extractSourceSentence(notes);
         expect(s.length, `${entry.id}: "${s}"`).toBeGreaterThan(15);
-        expect(s, `${entry.id}: "${s}"`).not.toMatch(/(?:^|\s)(?:[A-ZА-ЯЁ]|г|д-ра|Dr|Mr|Ms|St|Prof)\.$/u);
+        expect(s, `${entry.id}: "${s}"`).not.toMatch(
+          /(?:^|\s)(?:[A-ZА-ЯЁ]|г|д-ра|Dr|Mr|Ms|St|Prof)\.$/u,
+        );
       }
     }
   });

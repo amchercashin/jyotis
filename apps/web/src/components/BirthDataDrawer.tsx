@@ -167,7 +167,10 @@ export function BirthDataDrawer({
   const tagsId = `${uid}-tags`;
 
   return (
-    <div className="panel drawer-panel" style={{ marginBottom: isMobileViewport ? 14 : 0, display: hidden ? 'none' : undefined }}>
+    <div
+      className="panel drawer-panel"
+      style={{ marginBottom: isMobileViewport ? 14 : 0, display: hidden ? 'none' : undefined }}
+    >
       <div className="panel-title">
         <span>{locale === 'ru' ? 'Данные карты' : 'Birth Data'}</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -207,13 +210,25 @@ export function BirthDataDrawer({
       <div className="field">
         {anonymize ? (
           <div className="tz-compact-line" style={{ marginBottom: 4 }}>
-            <button type="button" className="field-micro-action" onClick={onShowIdentity}>{t.showIdentity}</button>
-            <InfoPopover title={t.anonymize} ariaLabel={locale === 'ru' ? 'Что скрыто' : 'What is hidden'} align="right">
+            <button type="button" className="field-micro-action" onClick={onShowIdentity}>
+              {t.showIdentity}
+            </button>
+            <InfoPopover
+              title={t.anonymize}
+              ariaLabel={locale === 'ru' ? 'Что скрыто' : 'What is hidden'}
+              align="right"
+            >
               <p>{t.privacyTip}</p>
-              <p>{locale === 'ru' ? 'В полной резервной копии сохраняются все данные.' : 'Full backups keep all chart data.'}</p>
+              <p>
+                {locale === 'ru'
+                  ? 'В полной резервной копии сохраняются все данные.'
+                  : 'Full backups keep all chart data.'}
+              </p>
             </InfoPopover>
           </div>
-        ) : <label htmlFor={nameId}>{locale === 'ru' ? 'Имя / название' : 'Name'}</label>}
+        ) : (
+          <label htmlFor={nameId}>{locale === 'ru' ? 'Имя / название' : 'Name'}</label>
+        )}
         <input
           id={nameId}
           aria-label={locale === 'ru' ? 'Имя / название' : 'Name'}
@@ -440,9 +455,7 @@ export function BirthDataDrawer({
         <label htmlFor={offsetId}>
           {locale === 'ru' ? 'Часовой пояс (UTC)' : 'UTC Offset'} ·{' '}
           <strong className="tabular">{formatOffsetStr(utcOffsetMinutes)}</strong>{' '}
-          {!anonymize && ianaTimezone && (
-            <span style={{ fontWeight: 400 }}>({ianaTimezone})</span>
-          )}
+          {!anonymize && ianaTimezone && <span style={{ fontWeight: 400 }}>({ianaTimezone})</span>}
         </label>
         <div className="utc-input-row">
           <input
@@ -512,12 +525,15 @@ export function BirthDataDrawer({
       {(zoneProblem || tzCompactSummary || isManualOffset) && (
         <div
           className={`tz-compact-bar tabular ${
-            zoneProblem || (tzResolution &&
-            (tzResolution.isAmbiguousDst ||
-              tzResolution.isNonExistentGap ||
-              tzResolution.sourceType === 'regional_override' ||
-              tzResolution.sourceType === 'city_lmt' ||
-              Boolean(tzResolution.alternatives?.length)))
+            zoneProblem ||
+            (
+              tzResolution &&
+                (tzResolution.isAmbiguousDst ||
+                  tzResolution.isNonExistentGap ||
+                  tzResolution.sourceType === 'regional_override' ||
+                  tzResolution.sourceType === 'city_lmt' ||
+                  Boolean(tzResolution.alternatives?.length))
+            )
               ? 'is-warn'
               : ''
           }`}
@@ -526,11 +542,18 @@ export function BirthDataDrawer({
             {zoneProblem ? (
               <span role="alert">
                 {zoneProblem}{' '}
-                <button type="button" className="field-micro-action" onClick={() => onChangeIsManualOffset(true)}>
-                  {locale === 'ru' ? 'Задать вручную' : 'Use fixed offset'} {formatOffsetStr(utcOffsetMinutes)}
+                <button
+                  type="button"
+                  className="field-micro-action"
+                  onClick={() => onChangeIsManualOffset(true)}
+                >
+                  {locale === 'ru' ? 'Задать вручную' : 'Use fixed offset'}{' '}
+                  {formatOffsetStr(utcOffsetMinutes)}
                 </button>
               </span>
-            ) : <span>{tzCompactSummary}</span>}
+            ) : (
+              <span>{tzCompactSummary}</span>
+            )}
             {!anonymize && tzExplanation && (
               <InfoPopover
                 title={

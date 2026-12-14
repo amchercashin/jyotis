@@ -27,9 +27,7 @@ export function StandalonePediaApp({ onOpenFullApp }: StandalonePediaAppProps) {
   const [theme, setTheme] = useState<Theme>(initialPrefs.theme);
   const [locale, setLocale] = useState<Locale>(initialPrefs.locale);
   const [terminology] = useState(initialPrefs.terminology);
-  const [readingMode, setReadingMode] = useState<PediaReadingMode>(
-    initialPrefs.pediaReadingMode,
-  );
+  const [readingMode, setReadingMode] = useState<PediaReadingMode>(initialPrefs.pediaReadingMode);
   const [sanskritScript, setSanskritScript] = useState<SanskritScriptMode>(
     initialPrefs.pediaSanskritScript,
   );
@@ -110,7 +108,11 @@ export function StandalonePediaApp({ onOpenFullApp }: StandalonePediaAppProps) {
     setRoute(next);
     const nextHash = encodePediaHash(next);
     if (window.location.hash !== nextHash) {
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}${nextHash}`,
+      );
     }
   }, []);
 

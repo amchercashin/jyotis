@@ -235,8 +235,12 @@ describe('shouldRemindBackup', () => {
       standalone: false,
       now,
     };
-    expect(shouldRemindBackup({ ...desktopBase, snoozedAt: daysAgo(SNOOZE_DAYS - 1) }).remind).toBe(false);
-    expect(shouldRemindBackup({ ...desktopBase, snoozedAt: daysAgo(SNOOZE_DAYS) }).remind).toBe(true);
+    expect(shouldRemindBackup({ ...desktopBase, snoozedAt: daysAgo(SNOOZE_DAYS - 1) }).remind).toBe(
+      false,
+    );
+    expect(shouldRemindBackup({ ...desktopBase, snoozedAt: daysAgo(SNOOZE_DAYS) }).remind).toBe(
+      true,
+    );
 
     const iosBase = {
       ...desktopBase,

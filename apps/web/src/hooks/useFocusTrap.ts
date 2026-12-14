@@ -21,10 +21,7 @@ function getFocusable(container: HTMLElement): HTMLElement[] {
  * Traps keyboard Tab navigation inside an active modal/sheet container
  * and restores focus to the previously focused trigger when closed.
  */
-export function useFocusTrap(
-  containerRef: RefObject<HTMLElement | null>,
-  active: boolean,
-): void {
+export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active: boolean): void {
   useEffect(() => {
     if (!active) return;
     const container = containerRef.current;

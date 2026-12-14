@@ -81,7 +81,12 @@ export const STATUS_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'intermediate',
     reliability: 'school_commentary',
     title: { ru: 'Стационарность (S)', en: 'Stationary (S)' },
-    sanskrit: { ru: 'Стамбхи / Викала', en: 'Stambhi / Vikala', iast: 'Stambhin', devanagari: 'स्तम्भिन्' },
+    sanskrit: {
+      ru: 'Стамбхи / Викала',
+      en: 'Stambhi / Vikala',
+      iast: 'Stambhin',
+      devanagari: 'स्तम्भिन्',
+    },
     shortDef: {
       ru: 'Планета почти остановилась на небе в момент разворота (директ ↔ ретро). В практике джйотиш считается маркером высокой концентрации и акцентированности её энергий.',
       en: 'The planet has nearly halted at its retrograde/direct turning point. Practiced as a marker of intense focus, prominence, and concentrated energy.',
@@ -117,7 +122,12 @@ export const STATUS_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'intermediate',
     reliability: 'classical_shloka',
     title: { ru: 'Сдвиг в Бхава-чалит (*)', en: 'Bhava Chalit Shift (*)' },
-    sanskrit: { ru: 'Бхава-чалит', en: 'Bhava Chalit Shift', iast: 'Bhāva Calita', devanagari: 'भाव चलित' },
+    sanskrit: {
+      ru: 'Бхава-чалит',
+      en: 'Bhava Chalit Shift',
+      iast: 'Bhāva Calita',
+      devanagari: 'भाव चलित',
+    },
     shortDef: {
       ru: 'По астрономическим куспидам Шрипати планета попадает в соседний дом относительно знаковой карты D-1 (Раши).',
       en: 'Under Sripati astronomical house cusps, this planet falls into an adjacent house compared to the Whole Sign Rashi (D-1) chart.',
@@ -137,7 +147,12 @@ export const STATUS_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'intermediate',
     reliability: 'classical_shloka',
     title: { ru: 'Граха-юддха (Планетная война)', en: 'Graha Yuddha (Planetary War)' },
-    sanskrit: { ru: 'Граха-юддха', en: 'Graha Yuddha', iast: 'Graha Yuddha', devanagari: 'ग्रह युद्ध' },
+    sanskrit: {
+      ru: 'Граха-юддха',
+      en: 'Graha Yuddha',
+      iast: 'Graha Yuddha',
+      devanagari: 'ग्रह युद्ध',
+    },
     shortDef: {
       ru: 'Тесное сближение (< 1° по долготе) двух из пяти звёздных планет (Марс, Меркурий, Юпитер, Венера, Сатурн). Победителем по классике считается граха с более северной эклиптической широтой.',
       en: 'Conjunction within 1° of longitude between two of the five star-planets (Mars, Mercury, Jupiter, Venus, Saturn). By classical convention the planet with higher northern ecliptic latitude wins.',

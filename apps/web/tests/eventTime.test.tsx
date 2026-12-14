@@ -4,9 +4,10 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { renderHook, cleanup, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { periodLocalTimeToJd } from '@jyotish/core';
 import { resolveTimezone, type TzDatabase } from '@jyotish/geo';
+import { EventControls } from '../src/components/EventControls.tsx';
 import { NOW_AT_BIRTHPLACE, useEventTime, type EventSelection } from '../src/hooks/useEventTime.ts';
 import * as geo from '../src/services/geoService.ts';
 import { adjacentEventTime, periodDisplay } from '../src/utils/periodDates.ts';
@@ -105,5 +106,32 @@ describe('time of an event stays independent of the birth editor', () => {
     expect(periodDisplay('ru', 'dmy-dot', '24h', 330)(2451545)).toBe('01.01.2000 17:30');
     expect(periodDisplay('en', 'mdy-slash', '12h', -180)(2451545)).toBe('01/01/2000 09:00 AM');
     expect(periodDisplay('en', 'ymd-dash', '24h', 780)(2451545, false)).toBe('2000-01-02');
+  });
+
+  it('uses masked DateInput/TimeInput in EventControls and accepts pre-1582 Julian leap dates', () => {
+    const onChange = vi.fn();
+    const { result } = renderHook(() =>
+      useEventTime({ ...NOW_AT_BIRTHPLACE, time: '1500-02-28T14:30', fixed: 0 }, birth, jd),
+    );
+    render(
+      <EventControls
+        locale="ru"
+        selection={{ ...NOW_AT_BIRTHPLACE, time: '1500-02-28T14:30', fixed: 0 }}
+        clock={result.current}
+        anonymize={false}
+        onChange={onChange}
+        hint={false}
+        dismiss={vi.fn()}
+        dateFormatId="dmy-dot"
+        clockFormat="24h"
+      />,
+    );
+    const dateInput = screen.getByLabelText('Дата события') as HTMLInputElement;
+    expect(dateInput.type).toBe('text');
+    expect(dateInput.value).toBe('28.02.1500');
+    fireEvent.change(dateInput, { target: { value: '29.02.1500' } });
+    expect(onChange).toHaveBeenCalledWith(
+      expect.objectContaining({ time: '1500-02-29T14:30', fold: null }),
+    );
   });
 });

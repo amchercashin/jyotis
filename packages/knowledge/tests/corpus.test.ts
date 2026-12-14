@@ -25,33 +25,38 @@ describe('Sanskrit reading editions', () => {
   it.each([
     ['bphs', bphs, 3904, 158],
     ['muhurta_chintamani', muhurta, 488, 29],
-  ] as const)('checks the pinned sources, layers and anchors in %s', (id, documents, total, notes) => {
-    const chapters = manifest.treatises[id]!.chapters;
-    expect(chapters).toHaveLength(BUNDLED_CHAPTERS[id]!);
-    for (const [i, doc] of documents.entries()) {
-      const meta = chapters[i]!;
-      expect(doc.chapter).toBe(String(i + 1));
-      expect(doc.title).toEqual(meta.title);
-      expect(doc.treatiseId).toBe(id);
-      expect(doc.edition).toBe(manifest.treatises[id]?.edition);
-      expect(doc.attribution?.sanskritSource).toMatch(
-        /^https:\/\/sa\.wikisource\.org\/w\/index\.php\?oldid=\d+$/,
-      );
-      expect(doc.passages).toHaveLength(meta.verseCount);
-      expect(new Set(doc.passages.map((v) => v.id)).size).toBe(meta.verseCount);
-      expect(doc.passages.every((v) => v.iast && v.devanagari && v.verseStart)).toBe(true);
-      expect(doc.passages.every((v) => !v.translations)).toBe(true);
-      expect(doc.passages.filter((v) => v.synopses?.en && v.synopses.ru)).toHaveLength(
-        meta.synopsisCount ?? 0,
-      );
-    }
-    const verses = documents.flatMap((doc) => doc.passages);
-    expect(verses).toHaveLength(total);
-    expect(verses.filter((v) => v.synopses)).toHaveLength(notes);
-  });
+  ] as const)(
+    'checks the pinned sources, layers and anchors in %s',
+    (id, documents, total, notes) => {
+      const chapters = manifest.treatises[id]!.chapters;
+      expect(chapters).toHaveLength(BUNDLED_CHAPTERS[id]!);
+      for (const [i, doc] of documents.entries()) {
+        const meta = chapters[i]!;
+        expect(doc.chapter).toBe(String(i + 1));
+        expect(doc.title).toEqual(meta.title);
+        expect(doc.treatiseId).toBe(id);
+        expect(doc.edition).toBe(manifest.treatises[id]?.edition);
+        expect(doc.attribution?.sanskritSource).toMatch(
+          /^https:\/\/sa\.wikisource\.org\/w\/index\.php\?oldid=\d+$/,
+        );
+        expect(doc.passages).toHaveLength(meta.verseCount);
+        expect(new Set(doc.passages.map((v) => v.id)).size).toBe(meta.verseCount);
+        expect(doc.passages.every((v) => v.iast && v.devanagari && v.verseStart)).toBe(true);
+        expect(doc.passages.every((v) => !v.translations)).toBe(true);
+        expect(doc.passages.filter((v) => v.synopses?.en && v.synopses.ru)).toHaveLength(
+          meta.synopsisCount ?? 0,
+        );
+      }
+      const verses = documents.flatMap((doc) => doc.passages);
+      expect(verses).toHaveLength(total);
+      expect(verses.filter((v) => v.synopses)).toHaveLength(notes);
+    },
+  );
 
   it('retains irregular numbering and labels the epilogue in Muhurta Chintamani', () => {
-    expect(muhurta.every((doc) => doc.attribution?.sanskritSource?.endsWith('oldid=84877'))).toBe(true);
+    expect(muhurta.every((doc) => doc.attribution?.sanskritSource?.endsWith('oldid=84877'))).toBe(
+      true,
+    );
     expect(muhurta[1]!.intro?.ru).toContain('Þ');
     expect(muhurta[5]!.passages[22]!.id).toBe('v24');
     expect(muhurta[10]!.passages[14]!.id).toBe('v158');

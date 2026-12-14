@@ -72,27 +72,27 @@ describe('DateInput masking and cursor editing', () => {
   const isoSpec = getDateFormatSpec('ymd-dash', 'en');
 
   it('auto-inserts locale separators on sequential digit typing', () => {
-    expect(
-      typeSequence('14071986', (p, n, c) => applyDateInputEdit(p, n, c, ruSpec)),
-    ).toBe('14.07.1986');
+    expect(typeSequence('14071986', (p, n, c) => applyDateInputEdit(p, n, c, ruSpec))).toBe(
+      '14.07.1986',
+    );
 
-    expect(
-      typeSequence('07141986', (p, n, c) => applyDateInputEdit(p, n, c, usSpec)),
-    ).toBe('07/14/1986');
+    expect(typeSequence('07141986', (p, n, c) => applyDateInputEdit(p, n, c, usSpec))).toBe(
+      '07/14/1986',
+    );
 
-    expect(
-      typeSequence('19860714', (p, n, c) => applyDateInputEdit(p, n, c, isoSpec)),
-    ).toBe('1986-07-14');
+    expect(typeSequence('19860714', (p, n, c) => applyDateInputEdit(p, n, c, isoSpec))).toBe(
+      '1986-07-14',
+    );
   });
 
   it('zero-pads single-digit segments when user types separator manually', () => {
-    expect(
-      typeSequence('5.7.1986', (p, n, c) => applyDateInputEdit(p, n, c, ruSpec)),
-    ).toBe('05.07.1986');
+    expect(typeSequence('5.7.1986', (p, n, c) => applyDateInputEdit(p, n, c, ruSpec))).toBe(
+      '05.07.1986',
+    );
 
-    expect(
-      typeSequence('7/4/1986', (p, n, c) => applyDateInputEdit(p, n, c, usSpec)),
-    ).toBe('07/04/1986');
+    expect(typeSequence('7/4/1986', (p, n, c) => applyDateInputEdit(p, n, c, usSpec))).toBe(
+      '07/04/1986',
+    );
   });
 
   it('allows continuous Backspace from end to empty without sticking on dots', () => {
@@ -105,16 +105,7 @@ describe('DateInput masking and cursor editing', () => {
       steps.push(text);
     }
     expect(text).toBe('');
-    expect(steps).toEqual([
-      '14.07.198',
-      '14.07.19',
-      '14.07.1',
-      '14.07',
-      '14.0',
-      '14',
-      '1',
-      '',
-    ]);
+    expect(steps).toEqual(['14.07.198', '14.07.19', '14.07.1', '14.07', '14.0', '14', '1', '']);
   });
 
   it('edits day in middle without scrambling month and year', () => {
@@ -203,13 +194,11 @@ describe('DateInput calendar validation & previews', () => {
 
 describe('TimeInput 24h & 12h AM/PM masking, conversion, and validation', () => {
   it('supports fast HH:MM entry and optional HH:MM:SS seconds', () => {
-    expect(
-      typeSequence('1425', (p, n, c) => applyTimeInputEdit(p, n, c, '24h')),
-    ).toBe('14:25');
+    expect(typeSequence('1425', (p, n, c) => applyTimeInputEdit(p, n, c, '24h'))).toBe('14:25');
 
-    expect(
-      typeSequence('142537', (p, n, c) => applyTimeInputEdit(p, n, c, '24h')),
-    ).toBe('14:25:37');
+    expect(typeSequence('142537', (p, n, c) => applyTimeInputEdit(p, n, c, '24h'))).toBe(
+      '14:25:37',
+    );
 
     expect(validateTimeInput('14:25', '24h', 'PM', 'ru', true)).toMatchObject({
       status: 'valid',

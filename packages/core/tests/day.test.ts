@@ -130,3 +130,29 @@ it.each(['2025-03-09', '2025-11-02'])(
     }
   },
 );
+
+it('handles high-latitude white nights when sunset falls after civil midnight', () => {
+  // Reykjavik near summer solstice: sunrise ~02:55 UTC, sunset ~00:03 next day UTC (not polar day).
+  const day = calculateDay(provider, {
+    date: '2025-06-21',
+    timeZone: 'Atlantic/Reykjavik',
+    observer: { latitude: 64.1466, longitude: -21.9426 },
+    config: PRESET_CLASSIC_RU,
+  });
+  expect(day.rise).not.toBeNull();
+  expect(day.set).not.toBeNull();
+  expect(day.set!).toBeGreaterThan(day.end);
+  expect(day.rahu).not.toBeNull();
+  expect(day.horas).toHaveLength(12);
+  expect(day.civilHoras[0]!.start).toBe(day.start);
+  expect(day.civilHoras.at(-1)!.end).toBe(day.end);
+  // Every instant in the 24h civil day is covered contiguously without gaps or overlaps
+  for (let i = 1; i < day.civilHoras.length; i++) {
+    expect(day.civilHoras[i]!.start).toBe(day.civilHoras[i - 1]!.end);
+    expect(day.civilHoras[i]!.start).toBeLessThan(day.civilHoras[i]!.end);
+  }
+  // Yesterday's twilight day hora before 00:03, then short night horas until ~02:55, then today's day horas
+  expect(day.civilHoras[0]!.night).toBe(false);
+  expect(day.civilHoras.some((h) => h.night)).toBe(true);
+  expect(day.civilHoras.at(-1)!.night).toBe(false);
+});

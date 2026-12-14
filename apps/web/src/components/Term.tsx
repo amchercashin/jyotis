@@ -196,9 +196,11 @@ export function Term({
 
   // Expose the visible word to assistive technology even before the
   // knowledge chunk is loaded. Some labels mix text with a numeric value.
-  const caption = Children.toArray(children)
-    .filter((part) => typeof part === 'string' || typeof part === 'number')
-    .join('').trim() || rootEntry?.title[locale];
+  const caption =
+    Children.toArray(children)
+      .filter((part) => typeof part === 'string' || typeof part === 'number')
+      .join('')
+      .trim() || rootEntry?.title[locale];
   const explanation = ru ? 'Пояснение термина' : 'Term explanation';
   const popoverNode = (
     <InfoPopover
@@ -235,9 +237,7 @@ export function Term({
               {scaleSteps.map((step) => {
                 const active = step.entryId === entry.id;
                 const label =
-                  terminology === 'sanskrit'
-                    ? step.sanskritLabel[locale]
-                    : step.shortLabel[locale];
+                  terminology === 'sanskrit' ? step.sanskritLabel[locale] : step.shortLabel[locale];
                 return (
                   <span key={step.entryId} role="listitem" style={{ display: 'contents' }}>
                     <button
@@ -256,21 +256,24 @@ export function Term({
 
           {isRoot && contextNote && (
             <div className="term-context-box">
-              <span className="term-context-k">
-                {ru ? 'В этой карте:' : 'In this chart:'}
-              </span>{' '}
+              <span className="term-context-k">{ru ? 'В этой карте:' : 'In this chart:'}</span>{' '}
               <span>{contextNote}</span>
             </div>
           )}
 
-          {entry.howToRead && (
-            <p className="term-pop-tip">{entry.howToRead[locale]}</p>
-          )}
+          {entry.howToRead && <p className="term-pop-tip">{entry.howToRead[locale]}</p>}
 
           {Boolean(entry.sources.length || entry.readings?.length || entry.standardRef) && (
             <div className="term-sources-line">
               {entry.readings?.map(({ url, title }) => (
-                <a key={url} className="term-source-btn" href={url} target="_blank" rel="noreferrer" title={title[locale]}>
+                <a
+                  key={url}
+                  className="term-source-btn"
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={title[locale]}
+                >
                   {title[locale]} ↗
                 </a>
               ))}
@@ -282,7 +285,11 @@ export function Term({
                   title={src.note?.[locale] ?? knowledge.TREATISES[src.treatiseId].fullName[locale]}
                   onClick={() => {
                     setOpen(false);
-                    openPedia(src.edition ? knowledge.sourceRefToPediaRoute(src, entry.id) : { view: 'treatise', treatiseId: src.treatiseId });
+                    openPedia(
+                      src.edition
+                        ? knowledge.sourceRefToPediaRoute(src, entry.id)
+                        : { view: 'treatise', treatiseId: src.treatiseId },
+                    );
                   }}
                 >
                   {knowledge.formatSourceRef(src, locale)}

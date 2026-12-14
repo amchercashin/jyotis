@@ -10,21 +10,51 @@
 
 export const SINGLE_ZONE_RU_ISO_TO_IANA: Readonly<Record<string, string>> = {
   'RU-KGD': 'Europe/Kaliningrad',
-  'RU-AD': 'Europe/Moscow', 'RU-ARK': 'Europe/Moscow', 'RU-BEL': 'Europe/Moscow',
-  'RU-BRY': 'Europe/Moscow', 'RU-CE': 'Europe/Moscow', 'RU-CU': 'Europe/Moscow',
-  'RU-DA': 'Europe/Moscow', 'RU-IN': 'Europe/Moscow', 'RU-IVA': 'Europe/Moscow',
-  'RU-KB': 'Europe/Moscow', 'RU-KC': 'Europe/Moscow', 'RU-KDA': 'Europe/Moscow',
-  'RU-KL': 'Europe/Moscow', 'RU-KLU': 'Europe/Moscow', 'RU-KO': 'Europe/Moscow',
-  'RU-KOS': 'Europe/Moscow', 'RU-KR': 'Europe/Moscow', 'RU-KRS': 'Europe/Moscow',
-  'RU-LEN': 'Europe/Moscow', 'RU-LIP': 'Europe/Moscow', 'RU-ME': 'Europe/Moscow',
-  'RU-MO': 'Europe/Moscow', 'RU-MOS': 'Europe/Moscow', 'RU-MOW': 'Europe/Moscow',
-  'RU-MUR': 'Europe/Moscow', 'RU-NEN': 'Europe/Moscow', 'RU-NGR': 'Europe/Moscow',
-  'RU-NIZ': 'Europe/Moscow', 'RU-ORL': 'Europe/Moscow', 'RU-PNZ': 'Europe/Moscow',
-  'RU-PSK': 'Europe/Moscow', 'RU-ROS': 'Europe/Moscow', 'RU-RYA': 'Europe/Moscow',
-  'RU-SE': 'Europe/Moscow', 'RU-SMO': 'Europe/Moscow', 'RU-SPE': 'Europe/Moscow',
-  'RU-STA': 'Europe/Moscow', 'RU-TA': 'Europe/Moscow', 'RU-TAM': 'Europe/Moscow',
-  'RU-TUL': 'Europe/Moscow', 'RU-TVE': 'Europe/Moscow', 'RU-VLA': 'Europe/Moscow',
-  'RU-VLG': 'Europe/Moscow', 'RU-VOR': 'Europe/Moscow', 'RU-YAR': 'Europe/Moscow',
+  'RU-AD': 'Europe/Moscow',
+  'RU-ARK': 'Europe/Moscow',
+  'RU-BEL': 'Europe/Moscow',
+  'RU-BRY': 'Europe/Moscow',
+  'RU-CE': 'Europe/Moscow',
+  'RU-CU': 'Europe/Moscow',
+  'RU-DA': 'Europe/Moscow',
+  'RU-IN': 'Europe/Moscow',
+  'RU-IVA': 'Europe/Moscow',
+  'RU-KB': 'Europe/Moscow',
+  'RU-KC': 'Europe/Moscow',
+  'RU-KDA': 'Europe/Moscow',
+  'RU-KL': 'Europe/Moscow',
+  'RU-KLU': 'Europe/Moscow',
+  'RU-KO': 'Europe/Moscow',
+  'RU-KOS': 'Europe/Moscow',
+  'RU-KR': 'Europe/Moscow',
+  'RU-KRS': 'Europe/Moscow',
+  'RU-LEN': 'Europe/Moscow',
+  'RU-LIP': 'Europe/Moscow',
+  'RU-ME': 'Europe/Moscow',
+  'RU-MO': 'Europe/Moscow',
+  'RU-MOS': 'Europe/Moscow',
+  'RU-MOW': 'Europe/Moscow',
+  'RU-MUR': 'Europe/Moscow',
+  'RU-NEN': 'Europe/Moscow',
+  'RU-NGR': 'Europe/Moscow',
+  'RU-NIZ': 'Europe/Moscow',
+  'RU-ORL': 'Europe/Moscow',
+  'RU-PNZ': 'Europe/Moscow',
+  'RU-PSK': 'Europe/Moscow',
+  'RU-ROS': 'Europe/Moscow',
+  'RU-RYA': 'Europe/Moscow',
+  'RU-SE': 'Europe/Moscow',
+  'RU-SMO': 'Europe/Moscow',
+  'RU-SPE': 'Europe/Moscow',
+  'RU-STA': 'Europe/Moscow',
+  'RU-TA': 'Europe/Moscow',
+  'RU-TAM': 'Europe/Moscow',
+  'RU-TUL': 'Europe/Moscow',
+  'RU-TVE': 'Europe/Moscow',
+  'RU-VLA': 'Europe/Moscow',
+  'RU-VLG': 'Europe/Moscow',
+  'RU-VOR': 'Europe/Moscow',
+  'RU-YAR': 'Europe/Moscow',
   'RU-KIR': 'Europe/Kirov',
   'RU-VGG': 'Europe/Volgograd',
   'RU-AST': 'Europe/Astrakhan',
@@ -32,21 +62,31 @@ export const SINGLE_ZONE_RU_ISO_TO_IANA: Readonly<Record<string, string>> = {
   'RU-UD': 'Europe/Samara',
   'RU-SAR': 'Europe/Saratov',
   'RU-ULY': 'Europe/Ulyanovsk',
-  'RU-BA': 'Asia/Yekaterinburg', 'RU-CHE': 'Asia/Yekaterinburg',
-  'RU-KGN': 'Asia/Yekaterinburg', 'RU-KHM': 'Asia/Yekaterinburg',
-  'RU-ORE': 'Asia/Yekaterinburg', 'RU-PER': 'Asia/Yekaterinburg',
-  'RU-SVE': 'Asia/Yekaterinburg', 'RU-TYU': 'Asia/Yekaterinburg',
+  'RU-BA': 'Asia/Yekaterinburg',
+  'RU-CHE': 'Asia/Yekaterinburg',
+  'RU-KGN': 'Asia/Yekaterinburg',
+  'RU-KHM': 'Asia/Yekaterinburg',
+  'RU-ORE': 'Asia/Yekaterinburg',
+  'RU-PER': 'Asia/Yekaterinburg',
+  'RU-SVE': 'Asia/Yekaterinburg',
+  'RU-TYU': 'Asia/Yekaterinburg',
   'RU-YAN': 'Asia/Yekaterinburg',
   'RU-OMS': 'Asia/Omsk',
   'RU-NVS': 'Asia/Novosibirsk',
-  'RU-AL': 'Asia/Barnaul', 'RU-ALT': 'Asia/Barnaul',
+  'RU-AL': 'Asia/Barnaul',
+  'RU-ALT': 'Asia/Barnaul',
   'RU-TOM': 'Asia/Tomsk',
   'RU-KEM': 'Asia/Novokuznetsk',
-  'RU-KK': 'Asia/Krasnoyarsk', 'RU-KYA': 'Asia/Krasnoyarsk', 'RU-TY': 'Asia/Krasnoyarsk',
-  'RU-BU': 'Asia/Irkutsk', 'RU-IRK': 'Asia/Irkutsk',
+  'RU-KK': 'Asia/Krasnoyarsk',
+  'RU-KYA': 'Asia/Krasnoyarsk',
+  'RU-TY': 'Asia/Krasnoyarsk',
+  'RU-BU': 'Asia/Irkutsk',
+  'RU-IRK': 'Asia/Irkutsk',
   'RU-ZAB': 'Asia/Chita',
   'RU-AMU': 'Asia/Yakutsk',
-  'RU-KHA': 'Asia/Vladivostok', 'RU-PRI': 'Asia/Vladivostok', 'RU-YEV': 'Asia/Vladivostok',
+  'RU-KHA': 'Asia/Vladivostok',
+  'RU-PRI': 'Asia/Vladivostok',
+  'RU-YEV': 'Asia/Vladivostok',
   'RU-MAG': 'Asia/Magadan',
   'RU-KAM': 'Asia/Kamchatka',
   'RU-CHU': 'Asia/Anadyr',
@@ -96,10 +136,34 @@ export const RU_REGION_NAMES: Readonly<Record<string, { ru: string; en: string }
 // 28 субъектов европейской части РСФСР, не переводивших стрелки назад с 01.10.1981 до 01.04.1982
 // (Постановление Совмина СССР № 925 от 24.10.1980 и № 126 от 18.02.1982)
 const RU_1981_1982_NO_FALLBACK_MSK = new Set([
-  'RU-AD', 'RU-ARK', 'RU-CE', 'RU-CU', 'RU-DA', 'RU-IN', 'RU-IVA', 'RU-KB',
-  'RU-KC', 'RU-KDA', 'RU-KL', 'RU-KOS', 'RU-LIP', 'RU-ME', 'RU-MO', 'RU-NEN',
-  'RU-NIZ', 'RU-PNZ', 'RU-ROS', 'RU-RYA', 'RU-SE', 'RU-STA', 'RU-TA', 'RU-TAM',
-  'RU-VLA', 'RU-VLG', 'RU-VOR', 'RU-YAR',
+  'RU-AD',
+  'RU-ARK',
+  'RU-CE',
+  'RU-CU',
+  'RU-DA',
+  'RU-IN',
+  'RU-IVA',
+  'RU-KB',
+  'RU-KC',
+  'RU-KDA',
+  'RU-KL',
+  'RU-KOS',
+  'RU-LIP',
+  'RU-ME',
+  'RU-MO',
+  'RU-NEN',
+  'RU-NIZ',
+  'RU-PNZ',
+  'RU-ROS',
+  'RU-RYA',
+  'RU-SE',
+  'RU-STA',
+  'RU-TA',
+  'RU-TAM',
+  'RU-VLA',
+  'RU-VLG',
+  'RU-VOR',
+  'RU-YAR',
 ]);
 
 // Тюменская область (+ ХМАО, ЯНАО): 01.10.1981 — 01.04.1982 на UTC+06:00 (МСК+3), возврат на МСК+2 с 01.04.1982
@@ -107,20 +171,40 @@ const RU_1981_1982_NO_FALLBACK_TYU = new Set(['RU-TYU', 'RU-KHM', 'RU-YAN']);
 
 // Поволжье и регионы с локальными исключениями при отмене/возврате декретного времени (1991–1992)
 const RU_1991_1992_DISPUTED = new Set([
-  'RU-SAM', 'RU-SAR', 'RU-AST', 'RU-VGG', 'RU-KIR', 'RU-TA', 'RU-UD', 'RU-CE',
+  'RU-SAM',
+  'RU-SAR',
+  'RU-AST',
+  'RU-VGG',
+  'RU-KIR',
+  'RU-TA',
+  'RU-UD',
+  'RU-CE',
 ]);
 
 // Крупные зоны США, где IANA применяет DST до федерального Uniform Time Act (1966)
 const US_PRE_1967_DST_ZONES = new Set([
-  'America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles',
-  'America/Detroit', 'America/Indiana/Indianapolis', 'America/Kentucky/Louisville',
-  'America/Menominee', 'America/Boise', 'America/Anchorage',
+  'America/New_York',
+  'America/Chicago',
+  'America/Denver',
+  'America/Los_Angeles',
+  'America/Detroit',
+  'America/Indiana/Indianapolis',
+  'America/Kentucky/Louisville',
+  'America/Menominee',
+  'America/Boise',
+  'America/Anchorage',
 ]);
 
 // Крупные зоны Канады, где DST до 1970 часто зависел от провинции/муниципалитета
 const CA_PRE_1970_DST_ZONES = new Set([
-  'America/Toronto', 'America/Montreal', 'America/Winnipeg', 'America/Edmonton',
-  'America/Vancouver', 'America/Halifax', 'America/St_Johns', 'America/Moncton',
+  'America/Toronto',
+  'America/Montreal',
+  'America/Winnipeg',
+  'America/Edmonton',
+  'America/Vancouver',
+  'America/Halifax',
+  'America/St_Johns',
+  'America/Moncton',
 ]);
 
 // Исторические пояса Китайской Республики (1918–1949) для регионов вне +08:00
@@ -129,11 +213,31 @@ const CN_1918_1949_BELTS: Readonly<
 > = {
   'CN-HL': { offsetSec: 8.5 * 3600, nameRu: 'Чанбайское (+08:30)', nameEn: 'Changbai (+08:30)' },
   'CN-JL': { offsetSec: 8.5 * 3600, nameRu: 'Чанбайское (+08:30)', nameEn: 'Changbai (+08:30)' },
-  'CN-SC': { offsetSec: 7 * 3600, nameRu: 'Ганьсу-Сычуань (+07:00)', nameEn: 'Gansu-Sichuan (+07:00)' },
-  'CN-CQ': { offsetSec: 7 * 3600, nameRu: 'Ганьсу-Сычуань (+07:00)', nameEn: 'Gansu-Sichuan (+07:00)' },
-  'CN-GS': { offsetSec: 7 * 3600, nameRu: 'Ганьсу-Сычуань (+07:00)', nameEn: 'Gansu-Sichuan (+07:00)' },
-  'CN-QH': { offsetSec: 7 * 3600, nameRu: 'Ганьсу-Сычуань (+07:00)', nameEn: 'Gansu-Sichuan (+07:00)' },
-  'CN-XZ': { offsetSec: 6 * 3600, nameRu: 'Тибет / Синьцзян (+06:00)', nameEn: 'Tibet / Xinjiang (+06:00)' },
+  'CN-SC': {
+    offsetSec: 7 * 3600,
+    nameRu: 'Ганьсу-Сычуань (+07:00)',
+    nameEn: 'Gansu-Sichuan (+07:00)',
+  },
+  'CN-CQ': {
+    offsetSec: 7 * 3600,
+    nameRu: 'Ганьсу-Сычуань (+07:00)',
+    nameEn: 'Gansu-Sichuan (+07:00)',
+  },
+  'CN-GS': {
+    offsetSec: 7 * 3600,
+    nameRu: 'Ганьсу-Сычуань (+07:00)',
+    nameEn: 'Gansu-Sichuan (+07:00)',
+  },
+  'CN-QH': {
+    offsetSec: 7 * 3600,
+    nameRu: 'Ганьсу-Сычуань (+07:00)',
+    nameEn: 'Gansu-Sichuan (+07:00)',
+  },
+  'CN-XZ': {
+    offsetSec: 6 * 3600,
+    nameRu: 'Тибет / Синьцзян (+06:00)',
+    nameEn: 'Tibet / Xinjiang (+06:00)',
+  },
   'CN-XJ': { offsetSec: 5.5 * 3600, nameRu: 'Куньлуньское (+05:30)', nameEn: 'Kunlun (+05:30)' },
 };
 
@@ -261,7 +365,8 @@ export function evaluateRegionalRule(
 
   // 4. Удмуртия (RU-UD) в 1982–1991: в IANA и ряде советских справочников расходятся данные (МСК vs МСК+1)
   if (rc === 'RU-UD' && localDateStr >= '1982-04-01' && localDateStr < '1991-03-31') {
-    const altOff = baseOffsetSec >= 4 * 3600 + baseDstSaveSec ? baseOffsetSec - 3600 : baseOffsetSec + 3600;
+    const altOff =
+      baseOffsetSec >= 4 * 3600 + baseDstSaveSec ? baseOffsetSec - 3600 : baseOffsetSec + 3600;
     return {
       kind: 'advisory',
       sourceLabelRu: `IANA ${canonicalIanaId} (спорный период · ${rName.ru})`,
@@ -386,10 +491,7 @@ export function evaluateRegionalRule(
   }
 
   // 10. Китай — Синьцзян (с 1949 по наст. время): двойной стандарт Пекин (+08:00) vs Синьцзян (+06:00)
-  if (
-    (rc === 'CN-XJ' || canonicalIanaId === 'Asia/Urumqi') &&
-    localDateStr >= '1949-10-01'
-  ) {
+  if ((rc === 'CN-XJ' || canonicalIanaId === 'Asia/Urumqi') && localDateStr >= '1949-10-01') {
     const isBeijing = baseOffsetSec >= 7 * 3600;
     const altOff = isBeijing ? 6 * 3600 : 8 * 3600;
     return {

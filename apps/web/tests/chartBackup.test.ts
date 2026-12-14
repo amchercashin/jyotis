@@ -117,9 +117,9 @@ describe('parseChartsBackupJson', () => {
     expect(parsed.skipped).toBe(1);
     expect(parsed.valid).toHaveLength(1);
     expect('injectedProp' in (parsed.valid[0] as unknown as Record<string, unknown>)).toBe(false);
-    expect('extraField' in (parsed.valid[0]!.coordinates as unknown as Record<string, unknown>)).toBe(
-      false,
-    );
+    expect(
+      'extraField' in (parsed.valid[0]!.coordinates as unknown as Record<string, unknown>),
+    ).toBe(false);
   });
 });
 
@@ -173,15 +173,30 @@ describe('uiPrefs', () => {
       enDateFormatOverride: 'ymd-dash' as const,
       clockFormatOverrides: { ru: '24h' as const, en: '12h' as const },
       tableView: 'vargas' as const,
-      pinnedCharts: ['chart-1','chart-2'],
-      dismissedHints: { privacy: true, transits: true, periodLookup: true, chartHighlight: true, positions: true, houses: true, ashtakavarga: true, vargas: true, nakshatras: true },
+      pinnedCharts: ['chart-1', 'chart-2'],
+      dismissedHints: {
+        privacy: true,
+        transits: true,
+        periodLookup: true,
+        chartHighlight: true,
+        positions: true,
+        houses: true,
+        ashtakavarga: true,
+        vargas: true,
+        nakshatras: true,
+      },
     };
     saveUiPrefs(custom);
     expect(loadUiPrefs()).toEqual(custom);
 
-    store.set('jyotish_ui_prefs_v1', JSON.stringify({
-      pinnedCharts: [null, '', 'abc', 'abc', {}], tableView: 'obsolete', dismissedHints: {positions: 'yes', transits: 'true'},
-    }));
+    store.set(
+      'jyotish_ui_prefs_v1',
+      JSON.stringify({
+        pinnedCharts: [null, '', 'abc', 'abc', {}],
+        tableView: 'obsolete',
+        dismissedHints: { positions: 'yes', transits: 'true' },
+      }),
+    );
     expect(loadUiPrefs().pinnedCharts).toEqual(['abc']);
     expect(loadUiPrefs().tableView).toBe('positions');
     expect(loadUiPrefs().dismissedHints.positions).toBeUndefined();

@@ -120,13 +120,9 @@ export function ChartsStage({
   const renderChartOptions = () => (
     <>
       <optgroup label={t.coreChartsGroup}>
-        <option value="D1">
-          D-1 · {locale === 'ru' ? 'Раши' : 'Rashi'}
-        </option>
+        <option value="D1">D-1 · {locale === 'ru' ? 'Раши' : 'Rashi'}</option>
         <option value="CHANDRA">{t.chandraChartLabel}</option>
-        <option value="D9">
-          D-9 · {locale === 'ru' ? D9_META.ru : D9_META.en}
-        </option>
+        <option value="D9">D-9 · {locale === 'ru' ? D9_META.ru : D9_META.en}</option>
         <option value="CHALIT">{t.chalitChartLabel}</option>
         <option value="SURYA">{t.suryaChartLabel}</option>
       </optgroup>
@@ -270,7 +266,10 @@ export function ChartsStage({
                           />
                         )}
                       </div>
-                      <span className="tabular chart-slot-ref" title={formatSlotRefCaption(chart, viewId, locale, terminology)}>
+                      <span
+                        className="tabular chart-slot-ref"
+                        title={formatSlotRefCaption(chart, viewId, locale, terminology)}
+                      >
                         {formatSlotRefCaption(chart, viewId, locale, terminology)}
                       </span>
                     </div>

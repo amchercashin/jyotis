@@ -20,8 +20,7 @@ const CATEGORY_ORDER: Record<YogaCategory, number> = {
 function sortYogas(list: readonly DetectedYoga[]): DetectedYoga[] {
   return [...list].sort(
     (a, b) =>
-      CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category] ||
-      a.nameRu.localeCompare(b.nameRu),
+      CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category] || a.nameRu.localeCompare(b.nameRu),
   );
 }
 

@@ -108,11 +108,19 @@ export function calculateDay(
   const actualSun = (ms: number) =>
     provider.calcSunRiseSet(toJd(ms), observer, { ...config, polarFallback: 'none' });
   const sun = actualSun(start);
-  const previousWeekday = new Date(cityDate(start - 1, timeZone) + 'T00:00:00Z').getUTCDay();
-  const inDay = (jd: number | null) =>
-    jd !== null && fromJd(jd) >= start && fromJd(jd) < end && !sun.usedFallback ? fromJd(jd) : null;
-  const rise = inDay(sun.sunriseJdUt),
-    set = inDay(sun.sunsetJdUt);
+  const previousWeekday = new Date(`${cityDate(start - 1, timeZone)}T00:00:00Z`).getUTCDay();
+  const rise =
+    sun.sunriseJdUt !== null &&
+    !sun.usedFallback &&
+    fromJd(sun.sunriseJdUt) >= start &&
+    fromJd(sun.sunriseJdUt) < end
+      ? fromJd(sun.sunriseJdUt)
+      : null;
+  // On high-latitude summer "white nights" (e.g. Reykjavik, Fairbanks, Oulu), the Sun rises
+  // inside this civil day and sets shortly after 00:00 of the next civil day (not polar day).
+  const rawSet =
+    rise !== null && !sun.usedFallback && sun.sunsetJdUt !== null ? fromJd(sun.sunsetJdUt) : null;
+  const set = rawSet !== null && rawSet > rise! && rawSet - rise! < DAY ? rawSet : null;
   const part = [8, 2, 7, 5, 6, 4, 3][weekday]!;
   const eighth = rise !== null && set !== null && set > rise ? (set - rise) / 8 : 0;
   const rahu =
@@ -167,14 +175,18 @@ export function calculateDay(
     for (const limb of LIMBS) {
       const previous = spans[limb].at(-1);
       if (!previous || previous.number === value(next, limb).number) continue;
-      let lo = left,
-        hi = right;
+      if (limb === 'vara' && rise !== null) {
+        append(limb, rise, next);
+        continue;
+      }
+      let lo = left;
+      let hi = right;
       while (hi - lo > 1000) {
         const mid = Math.floor((lo + hi) / 2);
         if (value(at(mid), limb).number === previous.number) lo = mid;
         else hi = mid;
       }
-      append(limb, limb === 'vara' && rise !== null ? rise : hi, next);
+      append(limb, hi, next);
     }
     left = right;
   }
@@ -186,11 +198,17 @@ export function calculateDay(
 
     // Only actual neighbouring events are usable. The calendar follows
     // midnight-to-midnight, but the planetary sequence restarts at sunrise.
-    const addNight = (sunset: number, dawn: number, dayLord: SevenGraha) => {
-      if (dawn <= sunset || dawn - sunset > DAY) return;
-      for (const h of divideHoras(sunset, dawn, dayLord, true)) {
-        const a = Math.max(start, h.start),
-          b = Math.min(end, h.end);
+    const addClipped = (
+      spanStart: number,
+      spanEnd: number,
+      dayLord: SevenGraha,
+      night: boolean,
+      maxSpan: number,
+    ) => {
+      if (spanEnd <= spanStart || spanEnd - spanStart > maxSpan) return;
+      for (const h of divideHoras(spanStart, spanEnd, dayLord, night)) {
+        const a = Math.max(start, h.start);
+        const b = Math.min(end, h.end);
         if (b > a) civilHoras.push({ ...h, start: a, end: b });
       }
     };
@@ -201,12 +219,25 @@ export function calculateDay(
       previous.sunriseJdUt !== null &&
       fromJd(previous.sunriseJdUt) < start
     ) {
-      addNight(fromJd(previous.sunsetJdUt), rise, initial.vara.lord);
+      const prevRise = fromJd(previous.sunriseJdUt);
+      const prevSet = fromJd(previous.sunsetJdUt);
+      // If yesterday's sunset fell past 00:00 (white nights), clip its tail day horas first.
+      if (prevSet > start && prevSet < rise) {
+        addClipped(prevRise, prevSet, initial.vara.lord, false, DAY);
+      }
+      // Allow up to 1.1 * DAY for a high-latitude winter night extended by a fall-back DST hour.
+      addClipped(prevSet, rise, initial.vara.lord, true, 1.1 * DAY);
     }
-    civilHoras.push(...horas);
-    const next = actualSun(set + 1000);
-    if (!next.usedFallback && next.sunriseJdUt !== null) {
-      addNight(set, fromJd(next.sunriseJdUt), lord);
+    for (const h of horas) {
+      const a = Math.max(start, h.start);
+      const b = Math.min(end, h.end);
+      if (b > a) civilHoras.push({ ...h, start: a, end: b });
+    }
+    if (set < end) {
+      const next = actualSun(set + 1000);
+      if (!next.usedFallback && next.sunriseJdUt !== null) {
+        addClipped(set, fromJd(next.sunriseJdUt), lord, true, 1.1 * DAY);
+      }
     }
   }
   return { date, start, end, rise, set, rahu, spans, weekday, horas, civilHoras, approximate };

@@ -18,8 +18,12 @@ describe('@jyotish/knowledge integrity', () => {
       seen.add(entry.id);
       expect(entry.title.ru.trim().length, `Empty RU title on ${entry.id}`).toBeGreaterThan(0);
       expect(entry.title.en.trim().length, `Empty EN title on ${entry.id}`).toBeGreaterThan(0);
-      expect(entry.shortDef.ru.trim().length, `Empty RU shortDef on ${entry.id}`).toBeGreaterThan(10);
-      expect(entry.shortDef.en.trim().length, `Empty EN shortDef on ${entry.id}`).toBeGreaterThan(10);
+      expect(entry.shortDef.ru.trim().length, `Empty RU shortDef on ${entry.id}`).toBeGreaterThan(
+        10,
+      );
+      expect(entry.shortDef.en.trim().length, `Empty EN shortDef on ${entry.id}`).toBeGreaterThan(
+        10,
+      );
       expect(
         entry.sources.length > 0 || Boolean(entry.standardRef),
         `Missing source or standardRef on ${entry.id}`,
@@ -33,7 +37,10 @@ describe('@jyotish/knowledge integrity', () => {
   it('references only valid treatiseIds and valid relatedIds across the entire graph', () => {
     for (const entry of ALL_KNOWLEDGE_ENTRIES) {
       for (const src of entry.sources) {
-        expect(TREATISES[src.treatiseId], `Unknown treatise ${src.treatiseId} on ${entry.id}`).toBeDefined();
+        expect(
+          TREATISES[src.treatiseId],
+          `Unknown treatise ${src.treatiseId} on ${entry.id}`,
+        ).toBeDefined();
         expect(formatSourceRef(src, 'ru').length).toBeGreaterThan(2);
         expect(formatSourceRef(src, 'en').length).toBeGreaterThan(2);
       }
@@ -67,21 +74,37 @@ describe('@jyotish/knowledge integrity', () => {
     for (let i = 0; i < 27; i++) {
       expect(getKnowledgeEntry(`nakshatra.${i}`)).toBeDefined();
     }
-    for (const id of ['chart.D1', 'chart.CHANDRA', 'chart.SURYA', 'chart.CHALIT', 'chart.D9', 'chart.D10', 'chart.D60']) {
+    for (const id of [
+      'chart.D1',
+      'chart.CHANDRA',
+      'chart.SURYA',
+      'chart.CHALIT',
+      'chart.D9',
+      'chart.D10',
+      'chart.D60',
+    ]) {
       expect(getKnowledgeEntry(id)).toBeDefined();
     }
   });
 
   it('links every nakshatra to one electional group and separately cites its dasha context', () => {
     const groups = [
-      ['2', [4, 12, 21, 26]], ['3', [7, 15, 22, 23, 24]],
-      ['4', [2, 10, 11, 20, 25]], ['5', [3, 16]], ['6', [1, 8, 13]],
-      ['7', [5, 14, 17, 27]], ['8', [6, 9, 18, 19]],
+      ['2', [4, 12, 21, 26]],
+      ['3', [7, 15, 22, 23, 24]],
+      ['4', [2, 10, 11, 20, 25]],
+      ['5', [3, 16]],
+      ['6', [1, 8, 13]],
+      ['7', [5, 14, 17, 27]],
+      ['8', [6, 9, 18, 19]],
     ] as const;
     for (const [verse, ids] of groups) {
       for (const n of ids) {
         const sources = getKnowledgeEntry(`nakshatra.${n - 1}`)?.sources;
-        expect(sources?.[0]).toMatchObject({ treatiseId: 'muhurta_chintamani', chapter: 2, verses: verse });
+        expect(sources?.[0]).toMatchObject({
+          treatiseId: 'muhurta_chintamani',
+          chapter: 2,
+          verses: verse,
+        });
         expect(sources?.[1]).toMatchObject({ treatiseId: 'bphs', chapter: 46, contextOnly: true });
       }
     }

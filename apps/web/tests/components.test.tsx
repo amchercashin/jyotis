@@ -52,15 +52,15 @@ afterEach(() => {
 function makeTestChart(): FullChartResult {
   const lagnaLon = 10; // Aries
   const lons: Record<CelestialBody, number> = {
-    Sun: 15,      // Aries H1
-    Moon: 75,     // Gemini H3
-    Mars: 285,    // Capricorn H10 (exalted -> Ruchaka)
-    Mercury: 18,  // Aries H1 (tight conj Sun -> Budha-Aditya + tight_conjunction)
-    Jupiter: 95,  // Cancer H4 (exalted -> Hamsa)
-    Venus: 315,   // Aquarius H11
-    Saturn: 195,  // Libra H7 (exalted -> Shasha)
-    Rahu: 105,    // Cancer H4
-    Ketu: 285,    // Capricorn H10
+    Sun: 15, // Aries H1
+    Moon: 75, // Gemini H3
+    Mars: 285, // Capricorn H10 (exalted -> Ruchaka)
+    Mercury: 18, // Aries H1 (tight conj Sun -> Budha-Aditya + tight_conjunction)
+    Jupiter: 95, // Cancer H4 (exalted -> Hamsa)
+    Venus: 315, // Aquarius H11
+    Saturn: 195, // Libra H7 (exalted -> Shasha)
+    Rahu: 105, // Cancer H4
+    Ketu: 285, // Capricorn H10
   };
   const lagnaSign = getRashiIndex(lagnaLon);
   const lagnaNak = getNakshatraPosition(lagnaLon);
@@ -132,7 +132,12 @@ function makeTestChart(): FullChartResult {
       polarCondition: 'normal',
       usedFallback: false,
     },
-    astrologicalDay: { calendarWeekday: 6, varaWeekday: 6, isBeforeSunrise: false, varaLord: 'Saturn' },
+    astrologicalDay: {
+      calendarWeekday: 6,
+      varaWeekday: 6,
+      isBeforeSunrise: false,
+      varaLord: 'Saturn',
+    },
     sunInterval: { isDayBirth: true, intervalStartJd: 2451544.75, intervalEndJd: 2451545.25 },
     vargas,
     panchanga: {
@@ -167,16 +172,32 @@ describe('React UI component interactions (happy-dom)', () => {
     const chart = makeTestChart();
     const observer = { latitude: 38, longitude: 25 };
     const pending: ((res: ComputeResponse<TransitResult>) => void)[] = [];
-    const compute = vi.spyOn(sharedComputeService, 'calcTransits').mockImplementation(
-      () => new Promise(resolve => pending.push(resolve)),
-    );
+    const compute = vi
+      .spyOn(sharedComputeService, 'calcTransits')
+      .mockImplementation(() => new Promise((resolve) => pending.push(resolve)));
     const view = (jd: number | null) => (
       <TermContextProvider value={DEFAULT_TERM_CTX}>
-        <TransitPanel chart={chart} chain={[]} ephe="ready" locale="ru" terminology="localized"
-          retroStyle="rx" hint={false} dismiss={vi.fn()} clock={{
-            date: '', targetJd: jd, offset: 0, observer, choices: [], problem: null,
-            resolution: null, fixed: true, retry: vi.fn(),
-          }} />
+        <TransitPanel
+          chart={chart}
+          chain={[]}
+          ephe="ready"
+          locale="ru"
+          terminology="localized"
+          retroStyle="rx"
+          hint={false}
+          dismiss={vi.fn()}
+          clock={{
+            date: '',
+            targetJd: jd,
+            offset: 0,
+            observer,
+            choices: [],
+            problem: null,
+            resolution: null,
+            fixed: true,
+            retry: vi.fn(),
+          }}
+        />
       </TermContextProvider>
     );
     try {
@@ -186,19 +207,23 @@ describe('React UI component interactions (happy-dom)', () => {
       expect(compute).toHaveBeenCalledWith({ jdUt: chart.jdUt, observer, config: chart.config });
       rerender(view(chart.jdUt + 1));
       const result = {
-        jdUt: chart.jdUt + 1, ephemerisSource: chart.ephemerisSource,
-        grahas: { ...chart.grahas, Moon: { ...chart.grahas.Moon, longitude: 310, signIndex: 10 as const, degreeInSign: 10 } },
+        jdUt: chart.jdUt + 1,
+        ephemerisSource: chart.ephemerisSource,
+        grahas: {
+          ...chart.grahas,
+          Moon: { ...chart.grahas.Moon, longitude: 310, signIndex: 10 as const, degreeInSign: 10 },
+        },
       };
       await act(async () => pending[1]!({ version: 'test', computeMs: 1, result }));
       await act(async () => pending[0]!({ version: 'test', computeMs: 1, result: chart }));
-      const row = screen.getByRole('row', {name: /^Луна Водолей/});
+      const row = screen.getByRole('row', { name: /^Луна Водолей/ });
       const cells = row.querySelectorAll('td');
       expect(cells[1]!.textContent).toBe('9');
       expect(cells[2]!.textContent).toBe('11');
-      expect(screen.queryByRole('button', {name:/^Раху · /})).toBeNull();
-      fireEvent.click(screen.getByRole('button', {name:/^Луна · Водолей · /}));
+      expect(screen.queryByRole('button', { name: /^Раху · / })).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: /^Луна · Водолей · / }));
       expect(screen.getByRole('dialog').querySelectorAll('tbody tr')).toHaveLength(8);
-      fireEvent.keyDown(window, {key:'Escape'});
+      fireEvent.keyDown(window, { key: 'Escape' });
       rerender(view(null));
       expect(screen.queryByRole('table')).toBeNull();
       expect(compute).toHaveBeenCalledTimes(2);
@@ -214,18 +239,36 @@ describe('React UI component interactions (happy-dom)', () => {
     const lookup = {
       selection: { ...NOW_AT_BIRTHPLACE, time: '2000-01-01T12:00', fixed: 0 },
       clock: {
-        date: '2000-01-01T12:00', targetJd: chart.jdUt, offset: 0, observer: { latitude: 0, longitude: 0 },
-        choices: [], problem: null, resolution: null, fixed: true, retry: vi.fn(),
+        date: '2000-01-01T12:00',
+        targetJd: chart.jdUt,
+        offset: 0,
+        observer: { latitude: 0, longitude: 0 },
+        choices: [],
+        problem: null,
+        resolution: null,
+        fixed: true,
+        retry: vi.fn(),
       },
-      anonymize: false, inspect, onChange, hint: false, dismiss: vi.fn(),
-      transitHint: false, dismissTransits: vi.fn(),
+      anonymize: false,
+      inspect,
+      onChange,
+      hint: false,
+      dismiss: vi.fn(),
+      transitHint: false,
+      dismissTransits: vi.fn(),
       format: periodDisplay('ru', 'dmy-dot', '24h', 0),
     };
     const { container } = render(
       <TermContextProvider value={DEFAULT_TERM_CTX}>
-        <DashaTree chart={chart} ephe="ready" retroStyle="rx"
-          lookup={lookup} locale="ru" terminology="localized" />
-      </TermContextProvider>
+        <DashaTree
+          chart={chart}
+          ephe="ready"
+          retroStyle="rx"
+          lookup={lookup}
+          locale="ru"
+          terminology="localized"
+        />
+      </TermContextProvider>,
     );
     const chain = screen.getAllByTitle('Разобрать в карте');
     expect(chain).toHaveLength(5);
@@ -238,7 +281,7 @@ describe('React UI component interactions (happy-dom)', () => {
     expect(expand.getAttribute('aria-expanded')).toBe('true');
     fireEvent.click(row.querySelector('.dasha-level button')!);
     expect(expand.getAttribute('aria-expanded')).toBe('true');
-    fireEvent.keyDown(window, {key:'Escape'});
+    fireEvent.keyDown(window, { key: 'Escape' });
     fireEvent.click(expand);
     expect(expand.getAttribute('aria-expanded')).toBe('false');
   });
@@ -273,7 +316,7 @@ describe('React UI component interactions (happy-dom)', () => {
       <TermContextProvider value={DEFAULT_TERM_CTX}>
         <Term id="concept.chara_karakas">Карака · {8}</Term>
         <Term id="concept.pada">Пада</Term>
-      </TermContextProvider>
+      </TermContextProvider>,
     );
     expect(screen.getByRole('button', { name: 'Карака · 8 · Пояснение термина' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Пада · Пояснение термина' })).toBeTruthy();
@@ -320,8 +363,15 @@ describe('React UI component interactions (happy-dom)', () => {
   it('never commits the previous date while resetting to a chart with another calendar', () => {
     const onChange = vi.fn();
     const valid = vi.fn();
-    const props = { onChange, locale: 'ru' as const, dateFormatId: 'dmy-dot' as const, onValidityChange: valid };
-    const { rerender } = render(<DateInput {...props} value="2020-10-01" calendar="auto" resetKey="1" />);
+    const props = {
+      onChange,
+      locale: 'ru' as const,
+      dateFormatId: 'dmy-dot' as const,
+      onValidityChange: valid,
+    };
+    const { rerender } = render(
+      <DateInput {...props} value="2020-10-01" calendar="auto" resetKey="1" />,
+    );
     const input = screen.getByDisplayValue('01.10.2020');
     rerender(<DateInput {...props} value="1900-02-29" calendar="julian" resetKey="2" />);
     expect(screen.getByDisplayValue('29.02.1900')).toBeTruthy();
@@ -338,8 +388,17 @@ describe('React UI component interactions (happy-dom)', () => {
   it('reports an incomplete wall clock without committing an old or partial time', () => {
     const onChange = vi.fn();
     const valid = vi.fn();
-    render(<TimeInput value="12:45:00" locale="ru" clockFormat="24h"
-      onChange={onChange} resetKey="1" onToggleClockFormat={() => {}} onValidityChange={valid} />);
+    render(
+      <TimeInput
+        value="12:45:00"
+        locale="ru"
+        clockFormat="24h"
+        onChange={onChange}
+        resetKey="1"
+        onToggleClockFormat={() => {}}
+        onValidityChange={valid}
+      />,
+    );
     const input = screen.getByDisplayValue('12:45');
     fireEvent.change(input, { target: { value: '2' } });
     expect(valid).toHaveBeenLastCalledWith(false);
@@ -350,9 +409,7 @@ describe('React UI component interactions (happy-dom)', () => {
   });
 
   it('ChartLegendPopover adapts retrograde glyph to retroStyle prop', () => {
-    render(
-      <ChartLegendPopover locale="ru" ketuAspects={true} retroStyle="rx" />,
-    );
+    render(<ChartLegendPopover locale="ru" ketuAspects={true} retroStyle="rx" />);
     const btn = screen.getByRole('button', { name: /Обозначения/i });
     fireEvent.click(btn);
     expect(screen.getByText(/Sa℞/)).toBeTruthy();
@@ -415,7 +472,7 @@ describe('React UI component interactions (happy-dom)', () => {
         <GrahaInspector
           chart={chart}
           selectedGraha="Mars"
-          views={['D7','SURYA','CHALIT','D7']}
+          views={['D7', 'SURYA', 'CHALIT', 'D7']}
           locale="en"
           terminology="localized"
           retroStyle="parentheses"
@@ -427,11 +484,18 @@ describe('React UI component interactions (happy-dom)', () => {
       </TermContextProvider>,
     );
 
-    expect(Array.from(document.querySelectorAll('.xray-label'), el=>el.textContent)).toEqual(['D-7','Sun','Chalit','D-7']);
+    expect(Array.from(document.querySelectorAll('.xray-label'), (el) => el.textContent)).toEqual([
+      'D-7',
+      'Sun',
+      'Chalit',
+      'D-7',
+    ]);
     // Mars in H10 aspects 4th (H1), 7th (H4), 8th (H5) — verify drishti chips & dismissible first-click hint!
     const drishtiChips = Array.from(document.querySelectorAll('.drishti-inline-chip'));
     expect(drishtiChips.length).toBe(3);
-    const chipText = drishtiChips.map((el) => el.textContent?.replace(/\s+/g, ' ').trim()).join(' | ');
+    const chipText = drishtiChips
+      .map((el) => el.textContent?.replace(/\s+/g, ' ').trim())
+      .join(' | ');
     expect(chipText).toBe('H1 4↗ | H4 7↗ | H5 8↗');
 
     const dismissBtn = screen.getByRole('button', { name: /Got it/i });
@@ -479,7 +543,7 @@ describe('React UI component interactions (happy-dom)', () => {
     const table = (charaKarakaScheme: 7 | 8) => (
       <TermContextProvider value={DEFAULT_TERM_CTX}>
         <Positions
-          houseLookup={{value: null, onChange: vi.fn()}}
+          houseLookup={{ value: null, onChange: vi.fn() }}
           chart={{
             ...chart,
             grahas: { ...chart.grahas, Rahu: { ...chart.grahas.Rahu, degreeInSign: 1 } },
@@ -517,28 +581,50 @@ describe('React UI component interactions (happy-dom)', () => {
 
   it('traces the D-1 tenth lord to D-10 and to its source without inventing a Ketu aspect', () => {
     const chart = makeTestChart();
-    const onChange = vi.fn(), inspect = vi.fn(), follow = vi.fn(), onVarga = vi.fn(), openPedia = vi.fn();
+    const onChange = vi.fn(),
+      inspect = vi.fn(),
+      follow = vi.fn(),
+      onVarga = vi.fn(),
+      openPedia = vi.fn();
     const panel = (ketuAspects: boolean) => (
       <TermContextProvider value={{ ...DEFAULT_TERM_CTX, openPedia }}>
-        <HousePanel chart={{ ...chart, config: { ...chart.config, ketuAspects } }}
-          locale="ru" terminology="localized" lookup={{ value: 10, onChange }}
-          inspect={inspect} follow={follow} onVarga={onVarga} hint={false} dismiss={vi.fn()} selected={null} />
+        <HousePanel
+          chart={{ ...chart, config: { ...chart.config, ketuAspects } }}
+          locale="ru"
+          terminology="localized"
+          lookup={{ value: 10, onChange }}
+          inspect={inspect}
+          follow={follow}
+          onVarga={onVarga}
+          hint={false}
+          dismiss={vi.fn()}
+          selected={null}
+        />
       </TermContextProvider>
     );
     const { rerender } = render(panel(true));
-    const cells = (house: number) => screen.getByRole('button', {
-      name: new RegExp('^Дом ' + house + ' ·'),
-    }).closest('tr')!.querySelectorAll('td');
+    const cells = (house: number) =>
+      screen
+        .getByRole('button', {
+          name: new RegExp('^Дом ' + house + ' ·'),
+        })
+        .closest('tr')!
+        .querySelectorAll('td');
     const names = (house: number, index: number) =>
-      Array.from(cells(house)[index]!.querySelectorAll('.house-name'), n => n.textContent);
+      Array.from(cells(house)[index]!.querySelectorAll('.house-name'), (n) => n.textContent);
     expect(cells(10)[1]?.textContent).toBe('Козерог');
     expect(cells(10)[2]?.textContent).toBe('Сатурн · 7');
     expect(names(10, 3)).toEqual(['Марс', 'Кету']);
     expect(names(10, 4)).toEqual(['Юпитер', 'Раху']);
     expect(names(4, 4)).toContain('Кету');
     fireEvent.click(screen.getByRole('button', { name: 'БПХШ 11.11' }));
-    expect(openPedia).toHaveBeenCalledWith({view: 'chapter', treatiseId: 'bphs', chapter: '11', verseRef: '11'});
-    fireEvent.click(screen.getByRole('button', {name: 'Управитель · Сатурн · D-1 · Дом 7'}));
+    expect(openPedia).toHaveBeenCalledWith({
+      view: 'chapter',
+      treatiseId: 'bphs',
+      chapter: '11',
+      verseRef: '11',
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Управитель · Сатурн · D-1 · Дом 7' }));
     expect(inspect).toHaveBeenCalledWith('Saturn');
     fireEvent.click(screen.getByRole('button', { name: /^Открыть D-10 · Сатурн/ }));
     expect(onVarga).toHaveBeenCalledWith('D10', 'Saturn');
@@ -548,7 +634,7 @@ describe('React UI component interactions (happy-dom)', () => {
     fireEvent.click(cells(4)[1]!);
     expect(onChange).toHaveBeenLastCalledWith(4);
     expect(follow).toHaveBeenLastCalledWith('Moon');
-    fireEvent.change(screen.getByLabelText('Тема дома D-1'), {target: {value: '1'}});
+    fireEvent.change(screen.getByLabelText('Тема дома D-1'), { target: { value: '1' } });
     expect(follow).toHaveBeenLastCalledWith('Mars');
   });
 
@@ -556,25 +642,32 @@ describe('React UI component interactions (happy-dom)', () => {
     const dismiss = vi.fn();
     render(
       <TermContextProvider value={DEFAULT_TERM_CTX}>
-        <AshtakavargaPanel chart={makeTestChart()} locale="ru" terminology="localized"
-          hint dismiss={dismiss} />
-      </TermContextProvider>
+        <AshtakavargaPanel
+          chart={makeTestChart()}
+          locale="ru"
+          terminology="localized"
+          hint
+          dismiss={dismiss}
+        />
+      </TermContextProvider>,
     );
-    fireEvent.click(screen.getByRole('button', {name: 'Понятно'}));
+    fireEvent.click(screen.getByRole('button', { name: 'Понятно' }));
     expect(dismiss).toHaveBeenCalledOnce();
-    const matrix = screen.getByRole('table', {name:'Аштакаварга по знакам'});
+    const matrix = screen.getByRole('table', { name: 'Аштакаварга по знакам' });
     const scores = Array.from(matrix.querySelectorAll<HTMLButtonElement>('tbody button'));
     expect(scores).toHaveLength(84);
-    expect(scores.filter(b=>b.tabIndex===0)).toHaveLength(1);
+    expect(scores.filter((b) => b.tabIndex === 0)).toHaveLength(1);
     expect(matrix.querySelector('tfoot td:last-child')?.textContent).toBe('337');
-    fireEvent.keyDown(scores[0]!, {key:'ArrowDown'});
+    fireEvent.keyDown(scores[0]!, { key: 'ArrowDown' });
     expect(document.activeElement).toBe(scores[7]);
     expect(scores[7]?.tabIndex).toBe(0);
     fireEvent.click(scores[7]!);
-    const popup=screen.getByRole('dialog');
-    const points=Array.from(popup.querySelectorAll('tbody td:last-child'));
+    const popup = screen.getByRole('dialog');
+    const points = Array.from(popup.querySelectorAll('tbody td:last-child'));
     expect(points).toHaveLength(8);
-    expect(points.reduce((n,td)=>n+Number(td.textContent),0)).toBe(Number(scores[7]?.textContent));
+    expect(points.reduce((n, td) => n + Number(td.textContent), 0)).toBe(
+      Number(scores[7]?.textContent),
+    );
     expect(popup.querySelector('a')?.href).toContain('Chapter-IX');
   });
 
@@ -584,8 +677,14 @@ describe('React UI component interactions (happy-dom)', () => {
     const inspect = vi.fn();
     const panel = (current: CelestialBody) => (
       <TermContextProvider value={DEFAULT_TERM_CTX}>
-        <NakshatraPanel chart={chart} current={current} locale="ru" terminology="localized"
-          follow={follow} inspect={inspect} />
+        <NakshatraPanel
+          chart={chart}
+          current={current}
+          locale="ru"
+          terminology="localized"
+          follow={follow}
+          inspect={inspect}
+        />
       </TermContextProvider>
     );
     const { rerender } = render(panel('Moon'));
@@ -611,7 +710,9 @@ describe('React UI component interactions (happy-dom)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Вернуться · Луна' }));
     expect(selector.value).toBe('Moon');
     fireEvent.change(selector, { target: { value: 'Lagna' } });
-    expect(screen.getByRole('table').querySelector('tr[aria-current]')?.textContent).toContain('Лагна');
+    expect(screen.getByRole('table').querySelector('tr[aria-current]')?.textContent).toContain(
+      'Лагна',
+    );
     expect(follow).not.toHaveBeenCalled();
     fireEvent.change(selector, { target: { value: 'Mars' } });
     expect(follow).toHaveBeenCalledWith('Mars');
@@ -628,21 +729,36 @@ describe('React UI component interactions (happy-dom)', () => {
     const onVarga = vi.fn();
     const dismiss = vi.fn();
     const followPlanet = vi.fn();
-    const windows = Object.fromEntries(SHODASHAVARGAS.map(({ id }) => [id, {
-      current: chart.vargas[id].lagnaSign,
-      prev: id === 'D60' ? { minutes: 3, toValue: 1 } : null,
-      next: null,
-      nearestMinutes: id === 'D60' ? 3 : null,
-      maxSearchMin: 15,
-    }])) as NonNullable<FullChartResult['sensitivity']['vargaLagna']>;
+    const windows = Object.fromEntries(
+      SHODASHAVARGAS.map(({ id }) => [
+        id,
+        {
+          current: chart.vargas[id].lagnaSign,
+          prev: id === 'D60' ? { minutes: 3, toValue: 1 } : null,
+          next: null,
+          nearestMinutes: id === 'D60' ? 3 : null,
+          maxSearchMin: 15,
+        },
+      ]),
+    ) as NonNullable<FullChartResult['sensitivity']['vargaLagna']>;
     const renderVargas = (minutes: number) => (
       <TermContextProvider value={DEFAULT_TERM_CTX}>
         <Positions
-          houseLookup={{value: null, onChange: vi.fn()}}
+          houseLookup={{ value: null, onChange: vi.fn() }}
           chart={{ ...chart, sensitivity: { ...chart.sensitivity, vargaLagna: windows } }}
-          select={vi.fn()} selected={null} view="vargas" locale="ru" terminology="localized"
-          retroStyle="parentheses" hint dismiss={dismiss} onView={vi.fn()} onVarga={onVarga}
-          corridorMinutes={minutes} changeCorridor={changeCorridor} followPlanet={followPlanet}
+          select={vi.fn()}
+          selected={null}
+          view="vargas"
+          locale="ru"
+          terminology="localized"
+          retroStyle="parentheses"
+          hint
+          dismiss={dismiss}
+          onView={vi.fn()}
+          onVarga={onVarga}
+          corridorMinutes={minutes}
+          changeCorridor={changeCorridor}
+          followPlanet={followPlanet}
         />
       </TermContextProvider>
     );
@@ -650,7 +766,9 @@ describe('React UI component interactions (happy-dom)', () => {
     expect(screen.getAllByRole('button', { name: /^Открыть D-/ })).toHaveLength(16);
     fireEvent.click(screen.getByRole('button', { name: 'Понятно' }));
     expect(dismiss).toHaveBeenCalledOnce();
-    fireEvent.change(screen.getByLabelText('Планета для разбора'), { target: { value: 'Jupiter' } });
+    fireEvent.change(screen.getByLabelText('Планета для разбора'), {
+      target: { value: 'Jupiter' },
+    });
     expect(followPlanet).toHaveBeenCalledWith('Jupiter');
     expect(screen.getByText('−3 мин')).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Время рождения'), { target: { value: '2' } });
@@ -672,7 +790,10 @@ describe('React UI component interactions (happy-dom)', () => {
       const onNavigate = vi.fn();
       const onCopyLink = vi.fn();
       const onClose = vi.fn();
-      const workspace = (termId: string, presentation: 'mobile-screen' | 'workspace' = 'workspace') => (
+      const workspace = (
+        termId: string,
+        presentation: 'mobile-screen' | 'workspace' = 'workspace',
+      ) => (
         <JyotishpediaWorkspace
           route={{ view: 'glossary', termId }}
           onCopyLink={onCopyLink}

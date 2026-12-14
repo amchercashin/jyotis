@@ -90,10 +90,7 @@ export function parseVerseRanges(ref?: string | null): readonly VerseRange[] {
   return ranges;
 }
 
-export function doVerseRangesOverlap(
-  a: readonly VerseRange[],
-  b: readonly VerseRange[],
-): boolean {
+export function doVerseRangesOverlap(a: readonly VerseRange[], b: readonly VerseRange[]): boolean {
   for (const ra of a) {
     for (const rb of b) {
       if (ra.start <= rb.end && rb.start <= ra.end) {
@@ -113,10 +110,7 @@ export function buildCanonicalPassageKey(
   return verseRef ? `${treatiseId}:${ch}:${verseRef.trim()}` : `${treatiseId}:${ch}`;
 }
 
-export function sourceRefToPediaRoute(
-  ref: SourceRef,
-  highlightTermId?: string,
-): PediaRoute {
+export function sourceRefToPediaRoute(ref: SourceRef, highlightTermId?: string): PediaRoute {
   if (BUNDLED_CHAPTERS[ref.treatiseId] && !ref.edition) {
     return { view: 'treatise', treatiseId: ref.treatiseId };
   }

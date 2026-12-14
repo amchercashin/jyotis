@@ -51,9 +51,7 @@ export function YogasPanel({
   const [showSambandha, setShowSambandha] = useState(true);
 
   const rawList = lensFilter === 'all' ? report.all : report.byLens[lensFilter];
-  const visible = showSambandha
-    ? rawList
-    : rawList.filter((y) => y.category !== 'sambandha');
+  const visible = showSambandha ? rawList : rawList.filter((y) => y.category !== 'sambandha');
 
   const countFor = (l: YogaLens | 'all') => {
     const list = l === 'all' ? report.all : report.byLens[l];
@@ -133,18 +131,16 @@ export function YogasPanel({
                     <span className="yoga-lens-tag">{LENS_LABELS[yoga.lens][locale]}</span>
                   </div>
                   <div className="yoga-card-badges">
-                    <span className={`badge ${yoga.tone === 'benefic' ? 'benefic' : yoga.tone === 'malefic' ? 'malefic' : yoga.tone === 'warn' ? 'warn' : ''}`}>
+                    <span
+                      className={`badge ${yoga.tone === 'benefic' ? 'benefic' : yoga.tone === 'malefic' ? 'malefic' : yoga.tone === 'warn' ? 'warn' : ''}`}
+                    >
                       {CATEGORY_TAG[yoga.category][locale]}
                     </span>
                     {yoga.strength === 'modified' && (
-                      <span className="badge warn">
-                        {ru ? 'с оговоркой' : 'modified'}
-                      </span>
+                      <span className="badge warn">{ru ? 'с оговоркой' : 'modified'}</span>
                     )}
                     {yoga.strength === 'cancelled' && (
-                      <span className="badge">
-                        {ru ? 'отменена' : 'cancelled'}
-                      </span>
+                      <span className="badge">{ru ? 'отменена' : 'cancelled'}</span>
                     )}
                   </div>
                 </div>
@@ -155,10 +151,7 @@ export function YogasPanel({
                 {yoga.modifiers.length > 0 && (
                   <div className="yoga-mods">
                     {yoga.modifiers.map((m) => (
-                      <span
-                        key={m.code}
-                        className={`yoga-mod-pill impact-${m.impact}`}
-                      >
+                      <span key={m.code} className={`yoga-mod-pill impact-${m.impact}`}>
                         {m.impact === 'boost' ? '↑ ' : m.impact === 'cancel' ? '✓ ' : '· '}
                         {ru ? m.labelRu : m.labelEn}
                       </span>

@@ -78,7 +78,7 @@ export function ActivityRail({
     <nav className="activity-rail desktop-only no-print" aria-label="Workspace navigation">
       <div
         className="rail-brand"
-        title={`${t.appTitle} · ${t.subtitle}${calcVersion ? ` · Swiss Ephemeris ${calcVersion}` : ''}${computeMs!==undefined ? ` · ${computeMs.toFixed(1)} ms` : ''}`}
+        title={`${t.appTitle} · ${t.subtitle}${calcVersion ? ` · Swiss Ephemeris ${calcVersion}` : ''}${computeMs !== undefined ? ` · ${computeMs.toFixed(1)} ms` : ''}`}
       >
         <img src={`${import.meta.env.BASE_URL}icon.svg`} alt={t.appTitle} className="brand-mark" />
       </div>
@@ -119,20 +119,19 @@ export function ActivityRail({
         <span className="rail-count tabular">{savedChartsCount}</span>
       </button>
 
-      <button
-        type="button"
-        className="rail-btn"
-        onClick={onNewChart}
-        aria-label={t.newChart}
-      >
+      <button type="button" className="rail-btn" onClick={onNewChart} aria-label={t.newChart}>
         <Plus size={16.5} />
         <span>{t.railNew}</span>
       </button>
 
-      <button type="button" className="rail-btn" onClick={onDay}
-        title={locale==='ru'?'Панчанга на день':'Daily panchanga'}>
+      <button
+        type="button"
+        className="rail-btn"
+        onClick={onDay}
+        title={locale === 'ru' ? 'Панчанга на день' : 'Daily panchanga'}
+      >
         <Sunrise size={16.5} />
-        <span>{locale==='ru'?'День':'Day'}</span>
+        <span>{locale === 'ru' ? 'День' : 'Day'}</span>
       </button>
       <div className="rail-divider" />
 
@@ -191,22 +190,12 @@ export function ActivityRail({
           type="button"
           className={`rail-btn rail-layout-btn ${desktopLayout === 'panorama' ? 'active' : ''}`}
           onClick={onToggleDesktopLayout}
-          title={
-            desktopLayout === 'panorama' ? t.switchToStudioHint : t.switchToPanoramaHint
-          }
-          aria-label={
-            desktopLayout === 'panorama' ? t.switchToStudioHint : t.switchToPanoramaHint
-          }
+          title={desktopLayout === 'panorama' ? t.switchToStudioHint : t.switchToPanoramaHint}
+          aria-label={desktopLayout === 'panorama' ? t.switchToStudioHint : t.switchToPanoramaHint}
           aria-pressed={desktopLayout === 'panorama'}
         >
-          {desktopLayout === 'panorama' ? (
-            <Columns4 size={16.5} />
-          ) : (
-            <LayoutGrid size={16.5} />
-          )}
-          <span>
-            {desktopLayout === 'panorama' ? t.railLayout1x4 : t.railLayout2x2}
-          </span>
+          {desktopLayout === 'panorama' ? <Columns4 size={16.5} /> : <LayoutGrid size={16.5} />}
+          <span>{desktopLayout === 'panorama' ? t.railLayout1x4 : t.railLayout2x2}</span>
         </button>
       )}
 
@@ -225,9 +214,7 @@ export function ActivityRail({
       <button
         type="button"
         className={`rail-btn ${
-          isCustomPreset ||
-          updateSnapshot.updateAvailable ||
-          updateSnapshot.updatedInOtherTab
+          isCustomPreset || updateSnapshot.updateAvailable || updateSnapshot.updatedInOtherTab
             ? 'has-dot'
             : ''
         }`}
@@ -238,7 +225,6 @@ export function ActivityRail({
         <SlidersHorizontal size={16.5} />
         <span>{t.railSettings}</span>
       </button>
-
     </nav>
   );
 }

@@ -30,26 +30,15 @@ import {
   type RashiIndex,
   type SevenGraha,
 } from './zodiac.ts';
-import {
-  buildAllShodashavargas,
-  calcVargaSign,
-  type VargaChart,
-  type VargaId,
-} from './vargas.ts';
+import { buildAllShodashavargas, calcVargaSign, type VargaChart, type VargaId } from './vargas.ts';
 import {
   calculatePanchanga,
   type AstrologicalSunInterval,
   type PanchangaResult,
 } from './panchanga.ts';
 import { calculateBhavaChalit, type BhavaChalitResult } from './chalit.ts';
-import {
-  calculateVimshottariMahadashas,
-  type VimshottariSummary,
-} from './dasha.ts';
-import {
-  calculateChartSensitivity,
-  type ChartSensitivity,
-} from './sensitivity.ts';
+import { calculateVimshottariMahadashas, type VimshottariSummary } from './dasha.ts';
+import { calculateChartSensitivity, type ChartSensitivity } from './sensitivity.ts';
 
 import { calculateTransits, type TransitPosition } from './transits.ts';
 
@@ -180,9 +169,7 @@ function resolveAstrologicalSunCycle(
 
   // Display sunrise/sunset of the birth's civil day (not yesterday's!)
   const displaySunRiseSet: SunRiseSet =
-    isBeforeSunrise && nextCycle.sunriseJdUt !== null
-      ? nextCycle
-      : prevCycle;
+    isBeforeSunrise && nextCycle.sunriseJdUt !== null ? nextCycle : prevCycle;
 
   return {
     displaySunRiseSet,
@@ -209,9 +196,7 @@ export function localToUtDateTime(
   const month = parseInt(mStr, 10);
   const day = parseInt(dStr, 10);
   const localHours =
-    (parseInt(hStr, 10) || 0) +
-    (parseInt(minStr, 10) || 0) / 60 +
-    (parseFloat(sStr) || 0) / 3600;
+    (parseInt(hStr, 10) || 0) + (parseInt(minStr, 10) || 0) / 60 + (parseFloat(sStr) || 0) / 3600;
 
   return {
     year,
@@ -229,8 +214,7 @@ export function calculateBasicChart(
   config: CalculationConfig = PRESET_CLASSIC_RU,
   utcOffsetMinutes?: number,
 ): BasicChartResult {
-  const effectiveOffset =
-    utcOffsetMinutes ?? Math.round(observer.longitude * 4);
+  const effectiveOffset = utcOffsetMinutes ?? Math.round(observer.longitude * 4);
   const jdUt = provider.dateToJdUt(utDateTime);
   const ayanamshaDeg = provider.calcAyanamsha(jdUt, config.ayanamsha);
   const houses = provider.calcHouses(jdUt, observer, config);
@@ -239,7 +223,9 @@ export function calculateBasicChart(
   const lagnaNak = getNakshatraPosition(houses.ascendant);
 
   const { grahas: rawPositions, ephemerisSource } = calculateTransits(provider, {
-    jdUt, observer, config,
+    jdUt,
+    observer,
+    config,
   });
   const sunLon = rawPositions.Sun.longitude;
   const grahas = {} as Record<CelestialBody, EnrichedGraha>;
@@ -271,8 +257,13 @@ export function calculateBasicChart(
   const panchadhaMaitri = computePanchadhaMaitri(sevenSigns);
   const functionalNature = computeFunctionalNature(lagnaSign);
 
-  const { displaySunRiseSet, astrologicalDay, sunInterval } =
-    resolveAstrologicalSunCycle(provider, jdUt, observer, config, effectiveOffset);
+  const { displaySunRiseSet, astrologicalDay, sunInterval } = resolveAstrologicalSunCycle(
+    provider,
+    jdUt,
+    observer,
+    config,
+    effectiveOffset,
+  );
 
   return {
     jdUt,
@@ -307,13 +298,7 @@ export function calculateFullChart(
   config: CalculationConfig = PRESET_CLASSIC_RU,
   utcOffsetMinutes?: number,
 ): FullChartResult {
-  const basic = calculateBasicChart(
-    provider,
-    utDateTime,
-    observer,
-    config,
-    utcOffsetMinutes,
-  );
+  const basic = calculateBasicChart(provider, utDateTime, observer, config, utcOffsetMinutes);
 
   const grahaLongitudes = {} as Record<CelestialBody, number>;
   const grahaSpeeds = {} as Record<CelestialBody, number>;

@@ -106,7 +106,12 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
   });
 
   it('1.2 D-2 (somanatha, kashinatha, parivritti) & D-3 (somanatha) formulas match classical rules', () => {
-    const vSom = { D2: 'somanatha' as const, D3: 'somanatha' as const, D24: 'parashara_direct' as const, D30: 'parashara' as const };
+    const vSom = {
+      D2: 'somanatha' as const,
+      D3: 'somanatha' as const,
+      D24: 'parashara_direct' as const,
+      D30: 'parashara' as const,
+    };
     // D-2 Somanatha: Aries(0) -> 0,1; Taurus(1) -> 11,10; Gemini(2) -> 2,3; Cancer(3) -> 9,8
     expect(calcVargaSign(5, 'D2', vSom)).toBe(0);
     expect(calcVargaSign(20, 'D2', vSom)).toBe(1);
@@ -122,7 +127,12 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     expect(calcVargaSign(95, 'D3', vSom)).toBe(8); // Cancer 5° -> Sagittarius(8)
 
     // D-2 Kashinatha: Mars day-strong=Scorpio(7), night=Aries(0); Jupiter day=Pisces(11), night=Sagittarius(8)
-    const vKash = { D2: 'kashinatha' as const, D3: 'parashara' as const, D24: 'parashara_direct' as const, D30: 'parashara' as const };
+    const vKash = {
+      D2: 'kashinatha' as const,
+      D3: 'parashara' as const,
+      D24: 'parashara_direct' as const,
+      D30: 'parashara' as const,
+    };
     expect(calcVargaSign(5, 'D2', vKash)).toBe(7); // Aries (odd) 1st half -> Scorpio (day-strong)
     expect(calcVargaSign(20, 'D2', vKash)).toBe(0); // Aries (odd) 2nd half -> Aries (night)
     expect(calcVargaSign(245, 'D2', vKash)).toBe(11); // Sagittarius (odd) 1st half -> Pisces (day-strong)
@@ -197,15 +207,21 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     expect(formatJhdSexagesimal(55.99999)).toBe('56.0000');
 
     // Midnight rollover in .jhd: 23.59599 rolls to next day 00:00:00
-    const midnightJhd = ['7', '14', '1986', '23.59599', '-4.0000', '-37.3700', '55.4500'].join('\n');
+    const midnightJhd = ['7', '14', '1986', '23.59599', '-4.0000', '-37.3700', '55.4500'].join(
+      '\n',
+    );
     expect(parseJhdFile(midnightJhd).localDateTime).toBe('1986-07-15T00:00:00');
 
     // Corrupted .jhd throws meaningful error
     expect(() => parseJhdFile(['13', '40', '1986', '12.00', '0', '0', '0'].join('\n'))).toThrow();
-    expect(() => parseJhdFile(['7', '14', '1986', '12.00', '0', '0', '95.00'].join('\n'))).toThrow();
+    expect(() =>
+      parseJhdFile(['7', '14', '1986', '12.00', '0', '0', '95.00'].join('\n')),
+    ).toThrow();
 
     // Corrupted URL hash returns null
-    expect(decodeChartFromHash('#chart=eyJ2IjoxLCJkdCI6ImJhZCIsImxhdCI6MTAsImxvbiI6Im9vcHMifQ')).toBeNull();
+    expect(
+      decodeChartFromHash('#chart=eyJ2IjoxLCJkdCI6ImJhZCIsImxhdCI6MTAsImxvbiI6Im9vcHMifQ'),
+    ).toBeNull();
   });
 
   it('1.8 Vimshottari: local HH:MM for L4–L5, true solar_360_deg, and [] before birth', () => {
@@ -320,7 +336,13 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     for (const config of [PRESET_CLASSIC_RU, PRESET_JHORA_SJC]) {
       for (const { latitude, longitude, dt, offset } of cases) {
         const place = { latitude, longitude };
-        const chart = calculateFullChart(provider, localToUtDateTime(dt, offset), place, config, offset);
+        const chart = calculateFullChart(
+          provider,
+          localToUtDateTime(dt, offset),
+          place,
+          config,
+          offset,
+        );
         const windows = chart.sensitivity.vargaLagna!;
         expect(Object.keys(windows)).toHaveLength(16);
         for (const { id } of SHODASHAVARGAS) {
@@ -328,10 +350,13 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
           expect(window.current).toBe(chart.vargas[id].lagnaSign);
           for (const direction of [-1, 1]) {
             const boundary = direction === 1 ? window.next : window.prev;
-            const at = (minutes: number) => calcVargaSign(
-              provider.calcHouses(chart.jdUt + direction * minutes / 1440, place, config).ascendant,
-              id, config.vargaVariants,
-            );
+            const at = (minutes: number) =>
+              calcVargaSign(
+                provider.calcHouses(chart.jdUt + (direction * minutes) / 1440, place, config)
+                  .ascendant,
+                id,
+                config.vargaVariants,
+              );
             if (boundary) {
               expect(at(Math.max(0, boundary.minutes - 1 / 60))).toBe(window.current);
               expect(at(boundary.minutes + 1 / 60)).toBe(boundary.toValue);
@@ -422,7 +447,10 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
     );
     expect(polar.sensitivity.nearestSunriseMin).toBeNull(); // fallback sunrise must NOT trigger false alert!
     expect(polar.sensitivity.chalitDegenerate).toBe(polar.chalit.hasDegenerateHouses);
-    expect(assessChartSensitivity(polar.sensitivity, 5).layers.find((layer) => layer.id === 'sun')?.status).toBe('unavailable');
+    expect(
+      assessChartSensitivity(polar.sensitivity, 5).layers.find((layer) => layer.id === 'sun')
+        ?.status,
+    ).toBe('unavailable');
   });
 
   it('Progressive boot: deferEphemerisMount starts with Moshier and hot-mounts DE441 to exact match', async () => {
@@ -465,7 +493,9 @@ describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
       expect(upgraded.grahas.Moon.longitude).toBeCloseTo(reference.grahas.Moon.longitude, 9);
       expect(upgraded.grahas.Rahu.longitude).toBeCloseTo(reference.grahas.Rahu.longitude, 9);
       // Fast Moshier preview matches Moon within 1 arcsec and Lagna identically
-      expect(Math.abs(fast.grahas.Moon.longitude - reference.grahas.Moon.longitude) * 3600).toBeLessThan(1);
+      expect(
+        Math.abs(fast.grahas.Moon.longitude - reference.grahas.Moon.longitude) * 3600,
+      ).toBeLessThan(1);
     } finally {
       progressive.dispose();
     }

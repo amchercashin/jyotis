@@ -585,12 +585,15 @@ export function ChapterReader({
                     )}
                   </div>
 
-                  {wikilink && passage.id === firstMatchId && citedSource?.contextOnly && citedSource.note && (
-                    <p className="pedia-citation-note">
-                      <strong>{ru ? 'Для контекста. ' : 'Background. '}</strong>
-                      {citedSource.note[locale]}
-                    </p>
-                  )}
+                  {wikilink &&
+                    passage.id === firstMatchId &&
+                    citedSource?.contextOnly &&
+                    citedSource.note && (
+                      <p className="pedia-citation-note">
+                        <strong>{ru ? 'Для контекста. ' : 'Background. '}</strong>
+                        {citedSource.note[locale]}
+                      </p>
+                    )}
                   <div
                     className={`pedia-passage-grid ${
                       showSanskrit && showTranslation && effectiveReadingMode === 'parallel'

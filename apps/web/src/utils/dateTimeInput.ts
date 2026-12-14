@@ -79,12 +79,7 @@ const EN_MONTHS_SHORT = [
   'Dec',
 ] as const;
 
-const EN_CYCLE_ORDER: readonly DateFormatId[] = [
-  'mdy-slash',
-  'dmy-slash',
-  'dmy-dot',
-  'ymd-dash',
-];
+const EN_CYCLE_ORDER: readonly DateFormatId[] = ['mdy-slash', 'dmy-slash', 'dmy-dot', 'ymd-dash'];
 
 export function isValidDateFormatId(v: unknown): v is DateFormatId {
   return v === 'dmy-dot' || v === 'dmy-slash' || v === 'mdy-slash' || v === 'ymd-dash';
@@ -676,9 +671,7 @@ export function formatIsoTimeForDisplay(
 
   if (clockFormat === '12h') {
     const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-    const text = showSec
-      ? `${pad2(h12)}:${pad2(min)}:${pad2(sec)}`
-      : `${pad2(h12)}:${pad2(min)}`;
+    const text = showSec ? `${pad2(h12)}:${pad2(min)}:${pad2(sec)}` : `${pad2(h12)}:${pad2(min)}`;
     return { text, meridiem };
   }
 
@@ -776,14 +769,7 @@ export function applyTimeInputEdit(
     }
   }
 
-  const res = applySegmentedEdit(
-    prevText,
-    rawNextText,
-    rawCursor,
-    ':',
-    /[:.\s,]/,
-    [2, 2, 2],
-  );
+  const res = applySegmentedEdit(prevText, rawNextText, rawCursor, ':', /[:.\s,]/, [2, 2, 2]);
   return {
     ...res,
     ...(detectedMeridiem !== undefined ? { detectedMeridiem } : {}),

@@ -24,8 +24,7 @@ export function ChartLegendPopover({
   const isRu = locale === 'ru';
   const title = isRu ? 'Обозначения на карте' : 'Chart Legend';
   const ariaLabel = isRu ? 'Обозначения и цвета на карте' : 'Chart colors and symbols legend';
-  const retroGlyph =
-    retroStyle === 'parentheses' ? '(Sa)' : retroStyle === 'rx' ? 'Sa℞' : 'Saᴿ';
+  const retroGlyph = retroStyle === 'parentheses' ? '(Sa)' : retroStyle === 'rx' ? 'Sa℞' : 'Saᴿ';
 
   return (
     <InfoPopover
@@ -38,7 +37,9 @@ export function ChartLegendPopover({
       <div className="legend-popover-content">
         <div className="legend-section">
           <div className="legend-section-title">
-            {isRu ? 'Подсветка домов (клик по грахе или йоге)' : 'House highlights (click graha or yoga)'}
+            {isRu
+              ? 'Подсветка домов (клик по грахе или йоге)'
+              : 'House highlights (click graha or yoga)'}
           </div>
           <div className="legend-rows">
             <div className="legend-row">
@@ -114,7 +115,9 @@ export function ChartLegendPopover({
             <div className="legend-tone-row">
               <span className="legend-tone malefic">Ma ↓</span>
               <span>
-                {isRu ? 'Ослабление (падение или сожжение ^)' : 'Weakened (debilitated or combust ^)'}
+                {isRu
+                  ? 'Ослабление (падение или сожжение ^)'
+                  : 'Weakened (debilitated or combust ^)'}
               </span>
             </div>
             <div className="legend-tone-row">
@@ -129,9 +132,7 @@ export function ChartLegendPopover({
         </div>
 
         <div className="legend-section">
-          <div className="legend-section-title">
-            {isRu ? 'Значки статусов' : 'Status symbols'}
-          </div>
+          <div className="legend-section-title">{isRu ? 'Значки статусов' : 'Status symbols'}</div>
           <div className="legend-glyphs">
             <span>
               <code>{retroGlyph}</code> {isRu ? 'ретроградная' : 'retrograde'}

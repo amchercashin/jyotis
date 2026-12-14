@@ -103,9 +103,7 @@ export function MobileTopbar({
       <div className={showActiveChartTitle ? 'brand current-chart' : 'brand'}>
         <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="brand-mark" />
         <div style={{ minWidth: 0 }}>
-          <div className="brand-title">
-            {showActiveChartTitle ? displayChartTitle : t.appTitle}
-          </div>
+          <div className="brand-title">{showActiveChartTitle ? displayChartTitle : t.appTitle}</div>
           {showActiveChartTitle && (
             <div
               style={{
@@ -124,7 +122,9 @@ export function MobileTopbar({
         {showActiveChartTitle && (
           <InfoPopover title={contextLabel} ariaLabel={contextLabel}>
             <strong>{displayChartTitle}</strong>
-            <div className="tabular">{birthDate} {birthTime} · {formatOffsetStr(utcOffsetMinutes)}</div>
+            <div className="tabular">
+              {birthDate} {birthTime} · {formatOffsetStr(utcOffsetMinutes)}
+            </div>
             {displayPlace && <div>{displayPlace}</div>}
           </InfoPopover>
         )}
@@ -133,7 +133,7 @@ export function MobileTopbar({
       {mobileSection === 'charts' && landscapeBadge}
       <div className="topbar-actions">
         <button type="button" className="btn" onClick={onDay}>
-          <Sunrise size={15} /> {locale==='ru'?'День':'Day'}
+          <Sunrise size={15} /> {locale === 'ru' ? 'День' : 'Day'}
         </button>
 
         <div className="overflow-anchor">
@@ -151,9 +151,17 @@ export function MobileTopbar({
           {mobileMenuOpen && (
             <div className="overflow-menu">
               <button type="button" className="btn" disabled={!hasChart} onClick={onPlain}>
-                {locale==='ru'?'Я не астролог':'Plain language'}
+                {locale === 'ru' ? 'Я не астролог' : 'Plain language'}
               </button>
-              <button type="button" className="btn" disabled={!hasChart} onClick={()=>{onCloseMobileMenu();onOpenAi();}}>
+              <button
+                type="button"
+                className="btn"
+                disabled={!hasChart}
+                onClick={() => {
+                  onCloseMobileMenu();
+                  onOpenAi();
+                }}
+              >
                 <Sparkles size={14} /> {t.askAi}
               </button>
               <div className="overflow-row">

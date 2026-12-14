@@ -14,8 +14,17 @@ export type Theme = 'paper' | 'graphite';
 
 export type ClockFormatOverrides = Partial<Record<Locale, ClockFormat>>;
 
-export const TABLE_VIEWS = ['positions', 'details', 'houses', 'vargas', 'chakra', 'centers', 'ashtakavarga', 'plain'] as const;
-export type TableView = typeof TABLE_VIEWS[number];
+export const TABLE_VIEWS = [
+  'positions',
+  'details',
+  'houses',
+  'vargas',
+  'chakra',
+  'centers',
+  'ashtakavarga',
+  'plain',
+] as const;
+export type TableView = (typeof TABLE_VIEWS)[number];
 
 export interface DismissedHints {
   privacy?: boolean;
@@ -42,10 +51,18 @@ export interface DayCity {
 function sanitizeCity(city: DayCity | null | undefined): DayCity | null {
   if (!city || typeof city !== 'object') return null;
   const { nameRu, nameEn, country, latitude, longitude, ianaTimezone } = city;
-  if (typeof nameRu !== 'string' || typeof nameEn !== 'string' || !nameEn ||
-      typeof country !== 'string' || typeof ianaTimezone !== 'string' ||
-      !Number.isFinite(latitude) || Math.abs(latitude)>90 ||
-      !Number.isFinite(longitude) || Math.abs(longitude)>180) return null;
+  if (
+    typeof nameRu !== 'string' ||
+    typeof nameEn !== 'string' ||
+    !nameEn ||
+    typeof country !== 'string' ||
+    typeof ianaTimezone !== 'string' ||
+    !Number.isFinite(latitude) ||
+    Math.abs(latitude) > 90 ||
+    !Number.isFinite(longitude) ||
+    Math.abs(longitude) > 180
+  )
+    return null;
   try {
     new Intl.DateTimeFormat('en', { timeZone: ianaTimezone });
     return { nameRu, nameEn, country, latitude, longitude, ianaTimezone };
@@ -170,16 +187,29 @@ export function loadUiPrefs(): UiPrefs {
       obj?.terminology === 'sanskrit' ? 'sanskrit' : 'localized';
     const chartStyle: ChartStyle = obj?.chartStyle === 'south' ? 'south' : 'north';
     const retroStyle: RetrogradeStyle =
-      obj?.retroStyle === 'index_r' || obj?.retroStyle === 'rx'
-        ? obj.retroStyle
-        : 'parentheses';
+      obj?.retroStyle === 'index_r' || obj?.retroStyle === 'rx' ? obj.retroStyle : 'parentheses';
     const rawLayers = obj?.layers;
     const layers: ChartLayers = {
-      degrees: typeof rawLayers?.degrees === 'boolean' ? rawLayers.degrees : DEFAULT_UI_PREFS.layers.degrees,
-      statuses: typeof rawLayers?.statuses === 'boolean' ? rawLayers.statuses : DEFAULT_UI_PREFS.layers.statuses,
-      upagrahas: typeof rawLayers?.upagrahas === 'boolean' ? rawLayers.upagrahas : DEFAULT_UI_PREFS.layers.upagrahas,
-      chalitShift: typeof rawLayers?.chalitShift === 'boolean' ? rawLayers.chalitShift : DEFAULT_UI_PREFS.layers.chalitShift,
-      moonHouses: typeof rawLayers?.moonHouses === 'boolean' ? rawLayers.moonHouses : DEFAULT_UI_PREFS.layers.moonHouses,
+      degrees:
+        typeof rawLayers?.degrees === 'boolean'
+          ? rawLayers.degrees
+          : DEFAULT_UI_PREFS.layers.degrees,
+      statuses:
+        typeof rawLayers?.statuses === 'boolean'
+          ? rawLayers.statuses
+          : DEFAULT_UI_PREFS.layers.statuses,
+      upagrahas:
+        typeof rawLayers?.upagrahas === 'boolean'
+          ? rawLayers.upagrahas
+          : DEFAULT_UI_PREFS.layers.upagrahas,
+      chalitShift:
+        typeof rawLayers?.chalitShift === 'boolean'
+          ? rawLayers.chalitShift
+          : DEFAULT_UI_PREFS.layers.chalitShift,
+      moonHouses:
+        typeof rawLayers?.moonHouses === 'boolean'
+          ? rawLayers.moonHouses
+          : DEFAULT_UI_PREFS.layers.moonHouses,
       yogaMarkers: typeof rawLayers?.yogaMarkers === 'boolean' ? rawLayers.yogaMarkers : false,
     };
     const drawerPinned = typeof obj?.drawerPinned === 'boolean' ? obj.drawerPinned : false;
@@ -235,18 +265,16 @@ export function loadUiPrefs(): UiPrefs {
         ? obj.pediaSanskritScript
         : 'both';
     const pediaFontScale: PediaFontScale =
-      obj?.pediaFontScale === 'sm' || obj?.pediaFontScale === 'lg'
-        ? obj.pediaFontScale
-        : 'md';
+      obj?.pediaFontScale === 'sm' || obj?.pediaFontScale === 'lg' ? obj.pediaFontScale : 'md';
 
     return {
       hideIdentity: obj?.hideIdentity === true,
       dayCity: sanitizeCity(obj?.dayCity),
       startWithDay: obj?.startWithDay === true,
       pinnedCharts: Array.isArray(obj?.pinnedCharts)
-        ? [...new Set(obj.pinnedCharts.filter(id => typeof id === 'string' && id.length > 0))]
+        ? [...new Set(obj.pinnedCharts.filter((id) => typeof id === 'string' && id.length > 0))]
         : [],
-      tableView: TABLE_VIEWS.find(v => v === obj?.tableView) ?? 'positions',
+      tableView: TABLE_VIEWS.find((v) => v === obj?.tableView) ?? 'positions',
       theme,
       locale,
       terminology,

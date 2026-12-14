@@ -30,8 +30,16 @@ function findSingle(pattern, label) {
 
 const checks = [
   { label: 'Main entry JS', ...findSingle(/^index-.*\.js$/, 'entry JS'), limitKb: MAX_ENTRY_JS_KB },
-  { label: 'Geo index worker JS', ...findSingle(/^geoIndex\.worker-.*\.js$/, 'geo worker JS'), limitKb: MAX_GEO_WORKER_KB },
-  { label: 'Ephemeris worker JS', ...findSingle(/^ephemeris\.worker-.*\.js$/, 'ephemeris worker JS'), limitKb: MAX_EPHE_WORKER_KB },
+  {
+    label: 'Geo index worker JS',
+    ...findSingle(/^geoIndex\.worker-.*\.js$/, 'geo worker JS'),
+    limitKb: MAX_GEO_WORKER_KB,
+  },
+  {
+    label: 'Ephemeris worker JS',
+    ...findSingle(/^ephemeris\.worker-.*\.js$/, 'ephemeris worker JS'),
+    limitKb: MAX_EPHE_WORKER_KB,
+  },
   { label: 'Main CSS', ...findSingle(/^index-.*\.css$/, 'CSS'), limitKb: MAX_CSS_KB },
 ];
 
@@ -48,7 +56,10 @@ for (const c of checks) {
 }
 
 if (nodeShims.length > 0) {
-  console.error(`[bundle-budget] FAILED: unexpected Node-builtin browser shim chunk(s):`, nodeShims);
+  console.error(
+    `[bundle-budget] FAILED: unexpected Node-builtin browser shim chunk(s):`,
+    nodeShims,
+  );
   failed = true;
 }
 

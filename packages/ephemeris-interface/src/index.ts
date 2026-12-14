@@ -31,10 +31,7 @@ export type AyanamshaId =
 
 export type NodeType = 'true' | 'mean';
 export type CoordinateFrame = 'geocentric' | 'topocentric';
-export type SunriseMode =
-  | 'upper_limb_refraction'
-  | 'center_refraction'
-  | 'center_no_refraction';
+export type SunriseMode = 'upper_limb_refraction' | 'center_refraction' | 'center_no_refraction';
 export type PolarFallback = 'lmt_6am' | 'nearest_latitude' | 'none';
 export type HouseSystem = 'whole_sign' | 'sripati' | 'equal_mid';
 export type DashaYearLength =
@@ -200,11 +197,7 @@ export interface EphemerisProvider {
     config: CalculationConfig,
     observer?: GeoCoordinates,
   ): PlanetPosition;
-  calcHouses(
-    jdUt: number,
-    observer: GeoCoordinates,
-    config: CalculationConfig,
-  ): HousesResult;
+  calcHouses(jdUt: number, observer: GeoCoordinates, config: CalculationConfig): HousesResult;
   calcSunRiseSet(
     jdUtSearchStart: number,
     observer: GeoCoordinates,

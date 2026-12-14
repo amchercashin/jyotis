@@ -55,11 +55,7 @@ export function StorageStatusCard({
   }, [status.tone]);
 
   const Icon =
-    status.tone === 'ok'
-      ? ShieldCheck
-      : status.tone === 'danger'
-        ? AlertTriangle
-        : HardDrive;
+    status.tone === 'ok' ? ShieldCheck : status.tone === 'danger' ? AlertTriangle : HardDrive;
 
   const backupAge = formatBackupAge(lastBackupAt, locale);
   const backupLine =
@@ -107,9 +103,7 @@ export function StorageStatusCard({
             <span className="storage-card-titles">
               <span className="storage-card-title-row">
                 <strong>{status.badgeLabel}</strong>
-                {standalone && (
-                  <span className="storage-mode-pill">PWA</span>
-                )}
+                {standalone && <span className="storage-mode-pill">PWA</span>}
               </span>
               <span className="storage-card-sub">{backupLine}</span>
             </span>
@@ -175,9 +169,7 @@ export function StorageStatusCard({
         <div style={{ minWidth: 0, flex: 1 }}>
           <div className="storage-card-title-row">
             <strong>{status.title}</strong>
-            <span className={`storage-status-badge tone-${status.tone}`}>
-              {status.badgeLabel}
-            </span>
+            <span className={`storage-status-badge tone-${status.tone}`}>{status.badgeLabel}</span>
             {standalone && <span className="storage-mode-pill">PWA</span>}
           </div>
           <p className="storage-card-detail" style={{ marginTop: 4 }}>

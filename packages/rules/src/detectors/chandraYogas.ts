@@ -18,18 +18,49 @@ import type { DetectedYoga, YogaModifier } from '../types.ts';
 
 const KENDRAS = new Set([1, 4, 7, 10]);
 const DUSTHANAS = new Set([6, 8, 12]);
-const CHANDRA_FLANK_GRAHAS: readonly SevenGraha[] = ['Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+const CHANDRA_FLANK_GRAHAS: readonly SevenGraha[] = [
+  'Mars',
+  'Mercury',
+  'Jupiter',
+  'Venus',
+  'Saturn',
+];
 const NATURAL_BENEFICS: readonly SevenGraha[] = ['Mercury', 'Jupiter', 'Venus'];
 
 const MAHAPURUSHA_NAMES: Record<
   'Mars' | 'Mercury' | 'Jupiter' | 'Venus' | 'Saturn',
   { readonly knowledgeId: string; readonly ru: string; readonly en: string; readonly iast: string }
 > = {
-  Mars: { knowledgeId: 'yoga.ruchaka', ru: 'Ручака от Луны ☾', en: 'Ruchaka from Moon ☾', iast: 'Candra Rucaka' },
-  Mercury: { knowledgeId: 'yoga.bhadra', ru: 'Бхадра от Луны ☾', en: 'Bhadra from Moon ☾', iast: 'Candra Bhadra' },
-  Jupiter: { knowledgeId: 'yoga.hamsa', ru: 'Хамса от Луны ☾', en: 'Hamsa from Moon ☾', iast: 'Candra Haṁsa' },
-  Venus: { knowledgeId: 'yoga.malavya', ru: 'Малавья от Луны ☾', en: 'Malavya from Moon ☾', iast: 'Candra Mālavya' },
-  Saturn: { knowledgeId: 'yoga.shasha', ru: 'Шаша от Луны ☾', en: 'Shasha from Moon ☾', iast: 'Candra Śaśa' },
+  Mars: {
+    knowledgeId: 'yoga.ruchaka',
+    ru: 'Ручака от Луны ☾',
+    en: 'Ruchaka from Moon ☾',
+    iast: 'Candra Rucaka',
+  },
+  Mercury: {
+    knowledgeId: 'yoga.bhadra',
+    ru: 'Бхадра от Луны ☾',
+    en: 'Bhadra from Moon ☾',
+    iast: 'Candra Bhadra',
+  },
+  Jupiter: {
+    knowledgeId: 'yoga.hamsa',
+    ru: 'Хамса от Луны ☾',
+    en: 'Hamsa from Moon ☾',
+    iast: 'Candra Haṁsa',
+  },
+  Venus: {
+    knowledgeId: 'yoga.malavya',
+    ru: 'Малавья от Луны ☾',
+    en: 'Malavya from Moon ☾',
+    iast: 'Candra Mālavya',
+  },
+  Saturn: {
+    knowledgeId: 'yoga.shasha',
+    ru: 'Шаша от Луны ☾',
+    en: 'Shasha from Moon ☾',
+    iast: 'Candra Śaśa',
+  },
 };
 
 export function detectChandraYogas(
@@ -202,7 +233,9 @@ export function detectChandraYogas(
     const ke = getKnowledgeEntry('yoga.kemadruma');
     const lunarBodies = SEVEN_GRAHAS.filter((b) => b !== 'Moon' && b !== 'Sun');
     const conjunctMoon = lunarBodies.filter((b) => chart.grahas[b].signIndex === moonSign);
-    const inKendraFromLagna = lunarBodies.filter((b) => KENDRAS.has(chart.grahas[b].wholeSignHouse));
+    const inKendraFromLagna = lunarBodies.filter((b) =>
+      KENDRAS.has(chart.grahas[b].wholeSignHouse),
+    );
     const inKendraFromMoon = lunarBodies.filter((b) => {
       const h = houseOffset(moonSign, chart.grahas[b].signIndex);
       return h !== 1 && KENDRAS.has(h);
@@ -271,7 +304,10 @@ export function detectChandraYogas(
     const ke = getKnowledgeEntry('yoga.chandra_adhi');
     const isComplete = adhiBenefics.length === 3;
     const signs = uniqueSigns([moonSign, ...adhiBenefics.map((b) => chart.grahas[b].signIndex)]);
-    const houses = uniqueHouses([1, ...adhiBenefics.map((b) => houseOffset(moonSign, chart.grahas[b].signIndex))]);
+    const houses = uniqueHouses([
+      1,
+      ...adhiBenefics.map((b) => houseOffset(moonSign, chart.grahas[b].signIndex)),
+    ]);
     out.push({
       id: 'chandra_adhi',
       knowledgeId: 'yoga.chandra_adhi',
@@ -308,8 +344,7 @@ export function detectChandraYogas(
   // 4. Pancha Mahapurusha from Chandra Lagna (especially those NOT in D-1 kendra!)
   for (const body of ['Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'] as const) {
     const g = chart.grahas[body];
-    const isStrong =
-      g.dignity === 'exalted' || g.dignity === 'moolatrikona' || g.dignity === 'own';
+    const isStrong = g.dignity === 'exalted' || g.dignity === 'moolatrikona' || g.dignity === 'own';
     const hFromMoon = houseOffset(moonSign, g.signIndex);
     if (!isStrong || !KENDRAS.has(hFromMoon)) continue;
 

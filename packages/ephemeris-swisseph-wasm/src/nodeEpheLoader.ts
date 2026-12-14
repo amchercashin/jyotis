@@ -11,9 +11,7 @@ export async function loadNodeEphemerisFiles(
   const fs = await import('node:fs/promises');
   const path = await import('node:path');
   const { fileURLToPath } = await import('node:url');
-  const dir =
-    nodeEpheDir ??
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../ephe');
+  const dir = nodeEpheDir ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../ephe');
 
   const files: Record<string, Uint8Array> = {};
   for (const filename of filenames) {

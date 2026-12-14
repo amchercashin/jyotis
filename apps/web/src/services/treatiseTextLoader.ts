@@ -181,10 +181,7 @@ export async function saveLocalChapter(raw: unknown): Promise<TreatiseChapterDoc
   return doc;
 }
 
-export async function deleteLocalChapter(
-  treatiseId: TreatiseId,
-  chapter: string,
-): Promise<void> {
+export async function deleteLocalChapter(treatiseId: TreatiseId, chapter: string): Promise<void> {
   const db = await openLocalTextsDb();
   if (!db) return;
   const key = chapterKey(treatiseId, chapter);
@@ -242,7 +239,12 @@ export async function loadTreatiseChapter(
     if (!res.ok) return null;
     const raw: unknown = await res.json();
     const doc = validateChapterDoc(raw);
-    if (doc.chapter !== normChapter || doc.treatiseId !== treatiseId || doc.edition !== trManifest?.edition) return null;
+    if (
+      doc.chapter !== normChapter ||
+      doc.treatiseId !== treatiseId ||
+      doc.edition !== trManifest?.edition
+    )
+      return null;
     corpusChapterCache.set(key, doc);
     return { doc, source: 'corpus' };
   } catch {

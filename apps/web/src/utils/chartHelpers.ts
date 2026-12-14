@@ -14,12 +14,7 @@ import {
   getChartViewMeta,
   type ChartViewId,
 } from '../components/VedicChartSvg.tsx';
-import {
-  UI_TEXT,
-  formatRashiName,
-  type Locale,
-  type TerminologyStyle,
-} from '../i18n/terms.ts';
+import { UI_TEXT, formatRashiName, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
 
 export type CenterTab = 'table' | 'yogas' | 'dasha' | 'panchanga' | 'notes';
 export type MobileSection = 'charts' | 'table' | 'dasha' | 'db';
@@ -48,7 +43,8 @@ export const PRIORITY_VARGA_ORDER = ['D10', 'D7', 'D12', 'D4', 'D2', 'D3', 'D60'
 export const REFINING_VARGAS = [
   ...PRIORITY_VARGA_ORDER.map((id) => SHODASHAVARGAS.find((v) => v.id === id)!),
   ...SHODASHAVARGAS.filter(
-    (v) => v.id !== 'D1' && v.id !== 'D9' && !(PRIORITY_VARGA_ORDER as readonly string[]).includes(v.id),
+    (v) =>
+      v.id !== 'D1' && v.id !== 'D9' && !(PRIORITY_VARGA_ORDER as readonly string[]).includes(v.id),
   ),
 ];
 

@@ -101,7 +101,9 @@ describe('chapter edition and load state', () => {
     const doc = validateChapterDoc(readAsset('muhurta_chintamani/ch-1.json'));
     vi.spyOn(texts, 'loadCorpusManifest').mockResolvedValue(manifest);
     vi.spyOn(texts, 'listLocalChapters').mockResolvedValue([]);
-    const load = vi.spyOn(texts, 'loadTreatiseChapter').mockResolvedValue({ doc, source: 'corpus' });
+    const load = vi
+      .spyOn(texts, 'loadTreatiseChapter')
+      .mockResolvedValue({ doc, source: 'corpus' });
     const target = { view: 'chapter', treatiseId: 'muhurta_chintamani', chapter: '1' } as const;
     const { container, rerender } = render(show({ ...target, verseRef: '3-4' }));
     expect(await screen.findByText(/^Перечисляются божества/)).toBeTruthy();

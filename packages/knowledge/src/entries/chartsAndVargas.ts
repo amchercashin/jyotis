@@ -31,7 +31,12 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'classical_shloka',
     title: { ru: 'Чандра-лагна (Лунная карта)', en: 'Chandra Lagna (Moon Chart)' },
-    sanskrit: { ru: 'Чандра-лагна', en: 'Chandra Lagna', iast: 'Candra Lagna', devanagari: 'चन्द्र लग्न' },
+    sanskrit: {
+      ru: 'Чандра-лагна',
+      en: 'Chandra Lagna',
+      iast: 'Candra Lagna',
+      devanagari: 'चन्द्र लग्न',
+    },
     shortDef: {
       ru: 'Карта D-1, в которой 1-м домом становится знак Луны. Показывает внутренний мир, эмоциональное восприятие, лунные йоги (Гаджакесари, Сунапха, Кемадрума) и отсчёт транзитов (Гочара).',
       en: 'The D-1 chart rotated so the Moon’s sign acts as the 1st house. Reveals inner mindset, emotional experience, lunar yogas (Gajakesari, Sunapha, Kemadruma), and transit houses (Gochara).',
@@ -40,9 +45,7 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Сильная йога, присутствующая и от Лагны, и от Луны, проявляется особенно надёжно. Если йога есть только в Лунной карте, она ощущается субъективно и в периоды Луны/участников.',
       en: 'A yoga present from both Lagna and Moon manifests with extra reliability; one formed solely from Chandra Lagna shapes inner experience and lunar periods.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 74, verses: '4-7' },
-    ],
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 74, verses: '4-7' }],
     relatedIds: ['chart.D1', 'concept.moon_overlay', 'yoga.gajakesari', 'yoga.sunapha'],
     aliases: ['лунная карта', 'от луны', 'чандра', 'moon chart', 'chandra lagna'],
   },
@@ -58,9 +61,7 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
       ru: 'Карта D-1 с отсчётом домов от знака Солнца. Входит в классическую «тройную опору» (Сударшана: Лагна + Луна + Солнце) и отражает волю, жизненную силу и социальный статус.',
       en: 'D-1 counted from the Sun’s sign. Part of the classical triple lens (Sudarshana: Lagna + Moon + Sun), illuminating vitality, willpower, and public standing.',
     },
-    sources: [
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 74, verses: '4-7' },
-    ],
+    sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 74, verses: '4-7' }],
     relatedIds: ['chart.D1', 'chart.CHANDRA'],
     aliases: ['сурья', 'солнечная карта', 'сударшана', 'sun chart'],
   },
@@ -71,7 +72,12 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'intermediate',
     reliability: 'classical_shloka',
     title: { ru: 'Чалит · Бхава-чалит', en: 'Chalit · Bhava Chalit' },
-    sanskrit: { ru: 'Бхава-чалит', en: 'Bhava Chalit', iast: 'Bhāva Calita', devanagari: 'भाव चलित' },
+    sanskrit: {
+      ru: 'Бхава-чалит',
+      en: 'Bhava Chalit',
+      iast: 'Bhāva Calita',
+      devanagari: 'भाव चलित',
+    },
     shortDef: {
       ru: 'Отображение домов по неравным куспидам Шрипати. Позволяет сразу увидеть планеты, сместившиеся в соседний дом по сравнению со знаковой картой D-1.',
       en: 'Visualizes unequal Sripati house placement, making it immediately obvious which planets shift into an adjacent house relative to Whole Sign D-1.',
@@ -147,7 +153,10 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'D-3 · Дреккана (Усилия и братья/сёстры)', en: 'D-3 · Drekkana (Courage & Siblings)' },
+    title: {
+      ru: 'D-3 · Дреккана (Усилия и братья/сёстры)',
+      en: 'D-3 · Drekkana (Courage & Siblings)',
+    },
     sanskrit: { ru: 'Дреккана', en: 'Drekkana', iast: 'Drekkāṇa', devanagari: 'द्रेक्काण' },
     shortDef: {
       ru: 'Деление знака на три деканата по 10°. Раскрывает инициативность, смелость, личные усилия, таланты рук и отношения с братьями и сёстрами.',
@@ -166,7 +175,10 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'D-4 · Чатуртхамша (Недвижимость и удача)', en: 'D-4 · Chaturthamsha (Property & Fortune)' },
+    title: {
+      ru: 'D-4 · Чатуртхамша (Недвижимость и удача)',
+      en: 'D-4 · Chaturthamsha (Property & Fortune)',
+    },
     sanskrit: { ru: 'Чатуртхамша', en: 'Chaturthamsha', iast: 'Caturthāṁśa', devanagari: 'चतुर्थांश' },
     shortDef: {
       ru: 'Деление знака на 4 части по 7°30′. Описывает дом, жильё, недвижимость, место жительства, переезды и общую материальную удачу.',
@@ -185,7 +197,10 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'D-7 · Саптамша (Дети и творчество)', en: 'D-7 · Saptamsha (Children & Creativity)' },
+    title: {
+      ru: 'D-7 · Саптамша (Дети и творчество)',
+      en: 'D-7 · Saptamsha (Children & Creativity)',
+    },
     sanskrit: { ru: 'Саптамша', en: 'Saptamsha', iast: 'Saptāṁśa', devanagari: 'सप्तांश' },
     shortDef: {
       ru: 'Деление знака на 7 частей. Применяется для анализа темы детей, продолжения рода и творческих плодов.',
@@ -204,7 +219,10 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'D-12 · Двадашамша (Родители и род)', en: 'D-12 · Dwadashamsha (Parents & Lineage)' },
+    title: {
+      ru: 'D-12 · Двадашамша (Родители и род)',
+      en: 'D-12 · Dwadashamsha (Parents & Lineage)',
+    },
     sanskrit: { ru: 'Двадашамша', en: 'Dwadashamsha', iast: 'Dvādaśāṁśa', devanagari: 'द्वादशांश' },
     shortDef: {
       ru: 'Деление знака на 12 частей по 2°30′. Отражает отношения с родителями, родовое наследие и семейные корни.',
@@ -223,7 +241,10 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'advanced',
     reliability: 'classical_shloka',
-    title: { ru: 'D-16 · Шодашамша (Комфорт и транспорт)', en: 'D-16 · Shodashamsha (Vehicles & Comforts)' },
+    title: {
+      ru: 'D-16 · Шодашамша (Комфорт и транспорт)',
+      en: 'D-16 · Shodashamsha (Vehicles & Comforts)',
+    },
     sanskrit: { ru: 'Шодашамша', en: 'Shodashamsha', iast: 'Ṣoḍaśāṁśa', devanagari: 'षोडशांश' },
     shortDef: {
       ru: 'Деление знака на 16 частей. Описывает транспорт, бытовой комфорт, чувство внутреннего удовлетворения и удовольствий жизни.',
@@ -242,7 +263,10 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'advanced',
     reliability: 'classical_shloka',
-    title: { ru: 'D-20 · Вимшамша (Духовная практика)', en: 'D-20 · Vimshamsha (Spiritual Practice)' },
+    title: {
+      ru: 'D-20 · Вимшамша (Духовная практика)',
+      en: 'D-20 · Vimshamsha (Spiritual Practice)',
+    },
     sanskrit: { ru: 'Вимшамша', en: 'Vimshamsha', iast: 'Viṁśāṁśa', devanagari: 'विंशांश' },
     shortDef: {
       ru: 'Деление знака на 20 частей по 1°30′. Показывает склонность к духовной практике, медитации, вере и внутреннему поиску.',
@@ -261,8 +285,16 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'D-24 · Сиддхамша (Образование и знания)', en: 'D-24 · Siddhamsha (Education & Learning)' },
-    sanskrit: { ru: 'Чатурвимшамша', en: 'Chaturvimshamsha', iast: 'Caturviṁśāṁśa', devanagari: 'चतुर्विंशांश' },
+    title: {
+      ru: 'D-24 · Сиддхамша (Образование и знания)',
+      en: 'D-24 · Siddhamsha (Education & Learning)',
+    },
+    sanskrit: {
+      ru: 'Чатурвимшамша',
+      en: 'Chaturvimshamsha',
+      iast: 'Caturviṁśāṁśa',
+      devanagari: 'चतुर्विंशांश',
+    },
     shortDef: {
       ru: 'Деление знака на 24 части по 1°15′. Раскрывает образование, стиль обучения, академические и эзотерические знания.',
       en: 'Divides each sign into 24 parts of 1°15′. Examines formal education, learning style, scholarship, and mastery of knowledge.',
@@ -280,8 +312,16 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'advanced',
     reliability: 'classical_shloka',
-    title: { ru: 'D-27 · Бхамша (Физическая выносливость)', en: 'D-27 · Bhamsha (Strength & Vitality)' },
-    sanskrit: { ru: 'Саптавимшамша', en: 'Saptavimshamsha', iast: 'Saptaviṁśāṁśa', devanagari: 'सप्तविंशांश' },
+    title: {
+      ru: 'D-27 · Бхамша (Физическая выносливость)',
+      en: 'D-27 · Bhamsha (Strength & Vitality)',
+    },
+    sanskrit: {
+      ru: 'Саптавимшамша',
+      en: 'Saptavimshamsha',
+      iast: 'Saptaviṁśāṁśa',
+      devanagari: 'सप्तविंशांश',
+    },
     shortDef: {
       ru: 'Деление знака на 27 частей (по числу накшатр). Отражает физическую силу, запас жизненных сил и уязвимые места организма.',
       en: 'Divides each sign into 27 parts (matching the 27 nakshatras). Indicates physical stamina, vitality, and bodily vulnerabilities.',
@@ -299,7 +339,10 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'advanced',
     reliability: 'classical_shloka',
-    title: { ru: 'D-30 · Тримшамша (Испытания и уязвимости)', en: 'D-30 · Trimshamsha (Adversities)' },
+    title: {
+      ru: 'D-30 · Тримшамша (Испытания и уязвимости)',
+      en: 'D-30 · Trimshamsha (Adversities)',
+    },
     sanskrit: { ru: 'Тримшамша', en: 'Trimshamsha', iast: 'Triṁśāṁśa', devanagari: 'त्रिंशांश' },
     shortDef: {
       ru: 'Классическое неравное деление знака на 5 секторов (управляемых Марсом, Сатурном, Юпитером, Меркурием и Венерой). Показывает скрытые вызовы, стрессы и уроки характера.',
@@ -318,7 +361,10 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'advanced',
     reliability: 'classical_shloka',
-    title: { ru: 'D-40 · Кхаведамша (Материнская линия)', en: 'D-40 · Khavedamsha (Maternal Lineage)' },
+    title: {
+      ru: 'D-40 · Кхаведамша (Материнская линия)',
+      en: 'D-40 · Khavedamsha (Maternal Lineage)',
+    },
     sanskrit: { ru: 'Кхаведамша', en: 'Khavedamsha', iast: 'Khavedāṁśa', devanagari: 'खवेदांश' },
     shortDef: {
       ru: 'Тонкая дробная карта (1/40 знака). Отражает тонкие благоприятные/неблагоприятные влияния и материнскую родовую линию; чувствительна к времени рождения.',
@@ -337,8 +383,16 @@ export const CHART_AND_VARGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'charts_vargas',
     level: 'advanced',
     reliability: 'classical_shloka',
-    title: { ru: 'D-45 · Акшаведамша (Отцовская линия)', en: 'D-45 · Akshavedamsha (Paternal Lineage)' },
-    sanskrit: { ru: 'Акшаведамша', en: 'Akshavedamsha', iast: 'Akṣavedāṁśa', devanagari: 'अक्षवेदांश' },
+    title: {
+      ru: 'D-45 · Акшаведамша (Отцовская линия)',
+      en: 'D-45 · Akshavedamsha (Paternal Lineage)',
+    },
+    sanskrit: {
+      ru: 'Акшаведамша',
+      en: 'Akshavedamsha',
+      iast: 'Akṣavedāṁśa',
+      devanagari: 'अक्षवेदांश',
+    },
     shortDef: {
       ru: 'Тонкая дробная карта (1/45 знака). Описывает характер, этическую основу и отцовскую родовую линию; требует точного времени рождения.',
       en: 'Fine 1/45th divisional chart reflecting character, ethical foundation, and paternal lineage; requires rectified birth time.',

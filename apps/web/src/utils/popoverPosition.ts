@@ -49,10 +49,7 @@ export function computePopoverLayout(input: PopoverLayoutInput): PopoverLayoutRe
   const { anchor } = input;
 
   const isAnchorOffscreen =
-    anchor.bottom < -4 ||
-    anchor.top > vh + 4 ||
-    anchor.right < -4 ||
-    anchor.left > vw + 4;
+    anchor.bottom < -4 || anchor.top > vh + 4 || anchor.right < -4 || anchor.left > vw + 4;
 
   const maxAllowedWidth = Math.max(200, vw - padding * 2);
   const width = Math.min(Math.max(180, input.preferredWidth), maxAllowedWidth);

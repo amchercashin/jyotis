@@ -19,18 +19,174 @@ export interface RashiInfo {
 }
 
 export const RASHIS: readonly RashiInfo[] = [
-  { index: 0, number: 1, en: 'Aries', ru: 'Овен', sanskrit: 'Меша', sanskritRu: 'Меша', sanskritEn: 'Mesha', iast: 'Meṣa', devanagari: 'मेष', lord: 'Mars', element: 'fire', modality: 'movable' },
-  { index: 1, number: 2, en: 'Taurus', ru: 'Телец', sanskrit: 'Вришабха', sanskritRu: 'Вришабха', sanskritEn: 'Vrishabha', iast: 'Vṛṣabha', devanagari: 'वृषभ', lord: 'Venus', element: 'earth', modality: 'fixed' },
-  { index: 2, number: 3, en: 'Gemini', ru: 'Близнецы', sanskrit: 'Митхуна', sanskritRu: 'Митхуна', sanskritEn: 'Mithuna', iast: 'Mithuna', devanagari: 'मिथुन', lord: 'Mercury', element: 'air', modality: 'dual' },
-  { index: 3, number: 4, en: 'Cancer', ru: 'Рак', sanskrit: 'Карка', sanskritRu: 'Карка', sanskritEn: 'Karka', iast: 'Karka', devanagari: 'कर्क', lord: 'Moon', element: 'water', modality: 'movable' },
-  { index: 4, number: 5, en: 'Leo', ru: 'Лев', sanskrit: 'Симха', sanskritRu: 'Симха', sanskritEn: 'Simha', iast: 'Siṁha', devanagari: 'सिंह', lord: 'Sun', element: 'fire', modality: 'fixed' },
-  { index: 5, number: 6, en: 'Virgo', ru: 'Дева', sanskrit: 'Канья', sanskritRu: 'Канья', sanskritEn: 'Kanya', iast: 'Kanyā', devanagari: 'कन्या', lord: 'Mercury', element: 'earth', modality: 'dual' },
-  { index: 6, number: 7, en: 'Libra', ru: 'Весы', sanskrit: 'Тула', sanskritRu: 'Тула', sanskritEn: 'Tula', iast: 'Tulā', devanagari: 'तुला', lord: 'Venus', element: 'air', modality: 'movable' },
-  { index: 7, number: 8, en: 'Scorpio', ru: 'Скорпион', sanskrit: 'Вришчика', sanskritRu: 'Вришчика', sanskritEn: 'Vrishchika', iast: 'Vṛścika', devanagari: 'वृश्चिक', lord: 'Mars', element: 'water', modality: 'fixed' },
-  { index: 8, number: 9, en: 'Sagittarius', ru: 'Стрелец', sanskrit: 'Дхану', sanskritRu: 'Дхану', sanskritEn: 'Dhanu', iast: 'Dhanu', devanagari: 'धनु', lord: 'Jupiter', element: 'fire', modality: 'dual' },
-  { index: 9, number: 10, en: 'Capricorn', ru: 'Козерог', sanskrit: 'Макара', sanskritRu: 'Макара', sanskritEn: 'Makara', iast: 'Makara', devanagari: 'मकर', lord: 'Saturn', element: 'earth', modality: 'movable' },
-  { index: 10, number: 11, en: 'Aquarius', ru: 'Водолей', sanskrit: 'Кумбха', sanskritRu: 'Кумбха', sanskritEn: 'Kumbha', iast: 'Kumbha', devanagari: 'कुम्भ', lord: 'Saturn', element: 'air', modality: 'fixed' },
-  { index: 11, number: 12, en: 'Pisces', ru: 'Рыбы', sanskrit: 'Мина', sanskritRu: 'Мина', sanskritEn: 'Meena', iast: 'Mīna', devanagari: 'मीन', lord: 'Jupiter', element: 'water', modality: 'dual' },
+  {
+    index: 0,
+    number: 1,
+    en: 'Aries',
+    ru: 'Овен',
+    sanskrit: 'Меша',
+    sanskritRu: 'Меша',
+    sanskritEn: 'Mesha',
+    iast: 'Meṣa',
+    devanagari: 'मेष',
+    lord: 'Mars',
+    element: 'fire',
+    modality: 'movable',
+  },
+  {
+    index: 1,
+    number: 2,
+    en: 'Taurus',
+    ru: 'Телец',
+    sanskrit: 'Вришабха',
+    sanskritRu: 'Вришабха',
+    sanskritEn: 'Vrishabha',
+    iast: 'Vṛṣabha',
+    devanagari: 'वृषभ',
+    lord: 'Venus',
+    element: 'earth',
+    modality: 'fixed',
+  },
+  {
+    index: 2,
+    number: 3,
+    en: 'Gemini',
+    ru: 'Близнецы',
+    sanskrit: 'Митхуна',
+    sanskritRu: 'Митхуна',
+    sanskritEn: 'Mithuna',
+    iast: 'Mithuna',
+    devanagari: 'मिथुन',
+    lord: 'Mercury',
+    element: 'air',
+    modality: 'dual',
+  },
+  {
+    index: 3,
+    number: 4,
+    en: 'Cancer',
+    ru: 'Рак',
+    sanskrit: 'Карка',
+    sanskritRu: 'Карка',
+    sanskritEn: 'Karka',
+    iast: 'Karka',
+    devanagari: 'कर्क',
+    lord: 'Moon',
+    element: 'water',
+    modality: 'movable',
+  },
+  {
+    index: 4,
+    number: 5,
+    en: 'Leo',
+    ru: 'Лев',
+    sanskrit: 'Симха',
+    sanskritRu: 'Симха',
+    sanskritEn: 'Simha',
+    iast: 'Siṁha',
+    devanagari: 'सिंह',
+    lord: 'Sun',
+    element: 'fire',
+    modality: 'fixed',
+  },
+  {
+    index: 5,
+    number: 6,
+    en: 'Virgo',
+    ru: 'Дева',
+    sanskrit: 'Канья',
+    sanskritRu: 'Канья',
+    sanskritEn: 'Kanya',
+    iast: 'Kanyā',
+    devanagari: 'कन्या',
+    lord: 'Mercury',
+    element: 'earth',
+    modality: 'dual',
+  },
+  {
+    index: 6,
+    number: 7,
+    en: 'Libra',
+    ru: 'Весы',
+    sanskrit: 'Тула',
+    sanskritRu: 'Тула',
+    sanskritEn: 'Tula',
+    iast: 'Tulā',
+    devanagari: 'तुला',
+    lord: 'Venus',
+    element: 'air',
+    modality: 'movable',
+  },
+  {
+    index: 7,
+    number: 8,
+    en: 'Scorpio',
+    ru: 'Скорпион',
+    sanskrit: 'Вришчика',
+    sanskritRu: 'Вришчика',
+    sanskritEn: 'Vrishchika',
+    iast: 'Vṛścika',
+    devanagari: 'वृश्चिक',
+    lord: 'Mars',
+    element: 'water',
+    modality: 'fixed',
+  },
+  {
+    index: 8,
+    number: 9,
+    en: 'Sagittarius',
+    ru: 'Стрелец',
+    sanskrit: 'Дхану',
+    sanskritRu: 'Дхану',
+    sanskritEn: 'Dhanu',
+    iast: 'Dhanu',
+    devanagari: 'धनु',
+    lord: 'Jupiter',
+    element: 'fire',
+    modality: 'dual',
+  },
+  {
+    index: 9,
+    number: 10,
+    en: 'Capricorn',
+    ru: 'Козерог',
+    sanskrit: 'Макара',
+    sanskritRu: 'Макара',
+    sanskritEn: 'Makara',
+    iast: 'Makara',
+    devanagari: 'मकर',
+    lord: 'Saturn',
+    element: 'earth',
+    modality: 'movable',
+  },
+  {
+    index: 10,
+    number: 11,
+    en: 'Aquarius',
+    ru: 'Водолей',
+    sanskrit: 'Кумбха',
+    sanskritRu: 'Кумбха',
+    sanskritEn: 'Kumbha',
+    iast: 'Kumbha',
+    devanagari: 'कुम्भ',
+    lord: 'Saturn',
+    element: 'air',
+    modality: 'fixed',
+  },
+  {
+    index: 11,
+    number: 12,
+    en: 'Pisces',
+    ru: 'Рыбы',
+    sanskrit: 'Мина',
+    sanskritRu: 'Мина',
+    sanskritEn: 'Meena',
+    iast: 'Mīna',
+    devanagari: 'मीन',
+    lord: 'Jupiter',
+    element: 'water',
+    modality: 'dual',
+  },
 ] as const;
 
 export interface NakshatraInfo {
@@ -123,7 +279,7 @@ export function getNakshatraPosition(longitude: number): {
   const quarters = nakshatraQuarters(longitude);
   const index = Math.floor(quarters / 4);
   const progress = quarters / 4 - index;
-  const pada = (Math.floor(quarters) % 4 + 1) as 1 | 2 | 3 | 4;
+  const pada = ((Math.floor(quarters) % 4) + 1) as 1 | 2 | 3 | 4;
   return {
     nakshatra: NAKSHATRAS[index]!,
     pada,
@@ -171,12 +327,7 @@ export function isCombust(
   }
 }
 
-export type BaseDignity =
-  | 'exalted'
-  | 'moolatrikona'
-  | 'own'
-  | 'debilitated'
-  | 'neutral';
+export type BaseDignity = 'exalted' | 'moolatrikona' | 'own' | 'debilitated' | 'neutral';
 
 export function getBaseDignity(body: CelestialBody, longitude: number): BaseDignity {
   const sign = getRashiIndex(longitude);
@@ -281,14 +432,7 @@ export function getVargaSignDignity(
   }
 }
 
-export type SevenGraha =
-  | 'Sun'
-  | 'Moon'
-  | 'Mars'
-  | 'Mercury'
-  | 'Jupiter'
-  | 'Venus'
-  | 'Saturn';
+export type SevenGraha = 'Sun' | 'Moon' | 'Mars' | 'Mercury' | 'Jupiter' | 'Venus' | 'Saturn';
 
 export const SEVEN_GRAHAS: readonly SevenGraha[] = [
   'Sun',
@@ -300,12 +444,7 @@ export const SEVEN_GRAHAS: readonly SevenGraha[] = [
   'Saturn',
 ] as const;
 
-export type PanchadhaRelation =
-  | 'great_friend'
-  | 'friend'
-  | 'neutral'
-  | 'enemy'
-  | 'great_enemy';
+export type PanchadhaRelation = 'great_friend' | 'friend' | 'neutral' | 'enemy' | 'great_enemy';
 
 const NATURAL_FRIENDS: Record<SevenGraha, readonly SevenGraha[]> = {
   Sun: ['Moon', 'Mars', 'Jupiter'],
@@ -327,10 +466,7 @@ const NATURAL_ENEMIES: Record<SevenGraha, readonly SevenGraha[]> = {
   Saturn: ['Sun', 'Moon', 'Mars'],
 };
 
-export function getNaturalRelation(
-  from: SevenGraha,
-  to: SevenGraha,
-): -1 | 0 | 1 {
+export function getNaturalRelation(from: SevenGraha, to: SevenGraha): -1 | 0 | 1 {
   if (from === to) return 0;
   if (NATURAL_FRIENDS[from].includes(to)) return 1;
   if (NATURAL_ENEMIES[from].includes(to)) return -1;
@@ -420,8 +556,7 @@ export function computeFunctionalNature(lagnaSign: RashiIndex): FunctionalNature
   ]);
 
   const modality = RASHIS[lagnaSign]!.modality;
-  const badhakaHouse: 7 | 9 | 11 =
-    modality === 'movable' ? 11 : modality === 'fixed' ? 9 : 7;
+  const badhakaHouse: 7 | 9 | 11 = modality === 'movable' ? 11 : modality === 'fixed' ? 9 : 7;
   const badhakesha = RASHIS[((lagnaSign + badhakaHouse - 1) % 12) as RashiIndex]!
     .lord as SevenGraha;
 
@@ -442,13 +577,7 @@ export interface GrahaYuddha {
   readonly latitudeDiffDeg: number;
 }
 
-const WAR_ELIGIBLE: readonly SevenGraha[] = [
-  'Mars',
-  'Mercury',
-  'Jupiter',
-  'Venus',
-  'Saturn',
-];
+const WAR_ELIGIBLE: readonly SevenGraha[] = ['Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
 
 /**
  * Планетная война (Граха-юддха): 5 тара-грах в пределах < 1° по долготе.
@@ -457,8 +586,9 @@ const WAR_ELIGIBLE: readonly SevenGraha[] = [
 export function detectGrahaYuddha(
   positions: readonly { body: CelestialBody; longitude: number; latitude: number }[],
 ): GrahaYuddha[] {
-  const candidates = positions.filter((p): p is { body: SevenGraha; longitude: number; latitude: number } =>
-    (WAR_ELIGIBLE as readonly string[]).includes(p.body),
+  const candidates = positions.filter(
+    (p): p is { body: SevenGraha; longitude: number; latitude: number } =>
+      (WAR_ELIGIBLE as readonly string[]).includes(p.body),
   );
   const wars: GrahaYuddha[] = [];
 
@@ -484,7 +614,7 @@ export function detectGrahaYuddha(
 // A pada and a navamsha span the same 3°20′. Snap floating-point noise
 // at exact boundaries, before partitioning the ecliptic in either system.
 export function nakshatraQuarters(longitude: number): number {
-  const q = normalizeLongitude(longitude) * 3 / 10;
+  const q = (normalizeLongitude(longitude) * 3) / 10;
   const nearest = Math.round(q);
   return nearest < 108 && Math.abs(nearest - q) < 1e-12 ? nearest : Math.min(q, 108 - 1e-13);
 }
@@ -510,7 +640,8 @@ export function charaKarakas(
   scheme: 7 | 8 = 7,
 ): CharaRoles {
   const ranked: { body: CelestialBody; score: number }[] = SEVEN_GRAHAS.map((body) => ({
-    body, score: grahas[body].degreeInSign,
+    body,
+    score: grahas[body].degreeInSign,
   }));
   if (scheme === 8) {
     if (!grahas.Rahu) throw new Error('Rahu is required for the eight-karaka scheme');

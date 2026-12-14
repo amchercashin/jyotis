@@ -1,8 +1,4 @@
-import {
-  normalizeCityQuery,
-  scoreCityMatch,
-  type CityRecord,
-} from '@jyotish/geo/cities';
+import { normalizeCityQuery, scoreCityMatch, type CityRecord } from '@jyotish/geo/cities';
 import type { TimezoneResolution, TzDatabase } from '@jyotish/geo';
 import { db, type IndexedCityRow } from './dbSchema.ts';
 import { APP_BUILD_INFO, buildCitiesDatasetVersionTag } from './buildInfo.ts';
@@ -92,10 +88,9 @@ let citiesIndexPromise: Promise<number> | null = null;
 export function ensureOfflineCitiesIndexed(): Promise<number> {
   if (!citiesIndexPromise) {
     citiesIndexPromise = new Promise<number>((resolve, reject) => {
-      const worker = new Worker(
-        new URL('../worker/geoIndex.worker.ts', import.meta.url),
-        { type: 'module' },
-      );
+      const worker = new Worker(new URL('../worker/geoIndex.worker.ts', import.meta.url), {
+        type: 'module',
+      });
       const citiesHash = APP_BUILD_INFO.citiesHash;
       const url = new URL(
         `${import.meta.env.BASE_URL}geo/cities.json.gz?h=${encodeURIComponent(citiesHash)}`,
@@ -126,10 +121,7 @@ export function ensureOfflineCitiesIndexed(): Promise<number> {
   return citiesIndexPromise;
 }
 
-export async function searchOfflineCities(
-  rawQuery: string,
-  limit = 12,
-): Promise<CityRecord[]> {
+export async function searchOfflineCities(rawQuery: string, limit = 12): Promise<CityRecord[]> {
   await ensureOfflineCitiesIndexed();
   const q = normalizeCityQuery(rawQuery);
   if (!q) {

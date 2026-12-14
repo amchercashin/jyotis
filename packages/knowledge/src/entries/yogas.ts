@@ -8,7 +8,12 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'classical_shloka',
     title: { ru: 'Панча-Махапуруша-йоги', en: 'Pancha Mahapurusha Yogas' },
-    sanskrit: { ru: 'Панча-Махапуруша', en: 'Pancha Mahapurusha', iast: 'Pañca Mahāpuruṣa', devanagari: 'पञ्च महापुरुष' },
+    sanskrit: {
+      ru: 'Панча-Махапуруша',
+      en: 'Pancha Mahapurusha',
+      iast: 'Pañca Mahāpuruṣa',
+      devanagari: 'पञ्च महापुरुष',
+    },
     shortDef: {
       ru: 'Пять «йог великой личности» (Ручака, Бхадра, Хамса, Малавья, Шаша): Марс, Меркурий, Юпитер, Венера или Сатурн стоят в кендре (1, 4, 7, 10) в своём знаке или экзальтации.',
       en: 'Five "great person" yogas (Ruchaka, Bhadra, Hamsa, Malavya, Shasha) formed when Mars, Mercury, Jupiter, Venus, or Saturn occupies a kendra (1, 4, 7, 10) in own or exaltation sign.',
@@ -84,7 +89,12 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'classical_shloka',
     title: { ru: 'Малавья-йога (Махапуруша Венеры)', en: 'Malavya Yoga (Venus Mahapurusha)' },
-    sanskrit: { ru: 'Малавья-йога', en: 'Malavya Yoga', iast: 'Mālavya Yoga', devanagari: 'मालव्य योग' },
+    sanskrit: {
+      ru: 'Малавья-йога',
+      en: 'Malavya Yoga',
+      iast: 'Mālavya Yoga',
+      devanagari: 'मालव्य योग',
+    },
     shortDef: {
       ru: 'Венера в кендре (1, 4, 7, 10) в Тельце, Весах или Рыбах. Отражает тонкий вкус, обаяние, творческую гармонию, комфорт и созидательную дипломатию.',
       en: 'Venus in a kendra (1, 4, 7, 10) in Taurus, Libra, or Pisces. Reflects refined aesthetics, charm, creative harmony, material comfort, and grace.',
@@ -161,8 +171,16 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'yogas',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'Випарита Раджа-йога (Харша / Сарала / Вимала)', en: 'Viparita Raja Yoga (Harsha / Sarala / Vimala)' },
-    sanskrit: { ru: 'Випарита Раджа-йога', en: 'Viparita Raja Yoga', iast: 'Viparīta Rāja Yoga', devanagari: 'विपरीत राज योग' },
+    title: {
+      ru: 'Випарита Раджа-йога (Харша / Сарала / Вимала)',
+      en: 'Viparita Raja Yoga (Harsha / Sarala / Vimala)',
+    },
+    sanskrit: {
+      ru: 'Випарита Раджа-йога',
+      en: 'Viparita Raja Yoga',
+      iast: 'Viparīta Rāja Yoga',
+      devanagari: 'विपरीत राज योग',
+    },
     shortDef: {
       ru: 'Управитель сложного дома-дустханы (6, 8 или 12) расположен в дустхане (6, 8 или 12). Классика трактует это как «победу через преодоление» — неожиданный подъём после кризиса или чужой ошибки.',
       en: 'A dusthana lord (6th, 8th, or 12th) placed in a dusthana (6th, 8th, or 12th). Classically denotes resilience and unexpected rise born out of overcoming adversity.',
@@ -178,7 +196,12 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'classical_shloka',
     title: { ru: 'Паривартана-йога (Обмен знаками ⇄)', en: 'Parivartana Yoga (Sign Exchange ⇄)' },
-    sanskrit: { ru: 'Паривартана', en: 'Parivartana', iast: 'Parivartana Yoga', devanagari: 'परिवर्तन योग' },
+    sanskrit: {
+      ru: 'Паривартана',
+      en: 'Parivartana',
+      iast: 'Parivartana Yoga',
+      devanagari: 'परिवर्तन योग',
+    },
     shortDef: {
       ru: 'Две планеты стоят в знаках друг друга — сильнейшая форма связи (Самбандхи). Планеты начинают действовать как единый тандем, взаимно укрепляя дела обоих домов.',
       en: 'Two planets occupy each other’s signs—the strongest form of Sambandha. Both planets act as a tightly linked tandem, mutually reinforcing their houses.',
@@ -197,7 +220,10 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'yogas',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'Ничабханга (Отмена падения)', en: 'Neecha Bhanga (Cancellation of Debilitation)' },
+    title: {
+      ru: 'Ничабханга (Отмена падения)',
+      en: 'Neecha Bhanga (Cancellation of Debilitation)',
+    },
     sanskrit: { ru: 'Ничабханга', en: 'Neecha Bhanga', iast: 'Nīcabhaṅga', devanagari: 'नीचभङ्ग' },
     shortDef: {
       ru: 'Классические условия, отменяющие слабость планеты в падении (Нича): сильный диспозитор или хозяин знака экзальтации в кендре от Лагны/Луны, взаимный обмен или аспект диспозитора.',
@@ -218,7 +244,12 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'classical_shloka',
     title: { ru: 'Будхадитья-йога (Солнце + Меркурий)', en: 'Budhaditya Yoga (Sun + Mercury)' },
-    sanskrit: { ru: 'Будхадитья', en: 'Budhaditya', iast: 'Budhāditya Yoga', devanagari: 'बुधादित्य योग' },
+    sanskrit: {
+      ru: 'Будхадитья',
+      en: 'Budhaditya',
+      iast: 'Budhāditya Yoga',
+      devanagari: 'बुधादित्य योग',
+    },
     shortDef: {
       ru: 'Соединение Солнца и Меркурия в одном знаке. Распространённая комбинация живого ума, обучаемости и ясности изложения; наиболее сильна без глубокого сожжения (< 3°) и в сильных домах.',
       en: 'Conjunction of Sun and Mercury in the same sign. Common indicator of bright intellect, communication, and skill; most potent when not deeply combust (< 3°) and well placed.',
@@ -234,7 +265,12 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'classical_shloka',
     title: { ru: 'Чандра-Мангала-йога (Луна + Марс)', en: 'Chandra-Mangala Yoga (Moon + Mars)' },
-    sanskrit: { ru: 'Чандра-Мангала', en: 'Chandra-Mangala', iast: 'Candra-Maṅgala Yoga', devanagari: 'चन्द्र-मङ्गल योग' },
+    sanskrit: {
+      ru: 'Чандра-Мангала',
+      en: 'Chandra-Mangala',
+      iast: 'Candra-Maṅgala Yoga',
+      devanagari: 'चन्द्र-मङ्गल योग',
+    },
     shortDef: {
       ru: 'Соединение или взаимный аспект Луны и Марса. Классически связывается с предприимчивостью, эмоциональной смелостью и умением зарабатывать собственными усилиями.',
       en: 'Conjunction or mutual aspect of Moon and Mars. Classically linked with enterprise, emotional drive, and self-made earning capacity.',
@@ -249,8 +285,16 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'yogas',
     level: 'basic',
     reliability: 'classical_shloka',
-    title: { ru: 'Гаджакесари-йога (Юпитер в кендре от Луны)', en: 'Gajakesari Yoga (Jupiter in Kendra from Moon)' },
-    sanskrit: { ru: 'Гаджакесари', en: 'Gajakesari', iast: 'Gajakesarī Yoga', devanagari: 'गजकेसरी योग' },
+    title: {
+      ru: 'Гаджакесари-йога (Юпитер в кендре от Луны)',
+      en: 'Gajakesari Yoga (Jupiter in Kendra from Moon)',
+    },
+    sanskrit: {
+      ru: 'Гаджакесари',
+      en: 'Gajakesari',
+      iast: 'Gajakesarī Yoga',
+      devanagari: 'गजकेसरी योग',
+    },
     shortDef: {
       ru: 'Юпитер расположен в 1-м, 4-м, 7-м или 10-м доме от Луны. Одна из самых известных лунных йог: мудрость, добрая репутация, масштаб мышления и устойчивость.',
       en: 'Jupiter placed in the 1st, 4th, 7th, or 10th house from the Moon. Celebrated lunar yoga associated with wisdom, lasting reputation, and steady influence.',
@@ -272,7 +316,10 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'yogas',
     level: 'basic',
     reliability: 'classical_shloka',
-    title: { ru: 'Сунапха-йога (Планеты во 2-м от Луны)', en: 'Sunapha Yoga (Planets in 2nd from Moon)' },
+    title: {
+      ru: 'Сунапха-йога (Планеты во 2-м от Луны)',
+      en: 'Sunapha Yoga (Planets in 2nd from Moon)',
+    },
     sanskrit: { ru: 'Сунапха', en: 'Sunapha', iast: 'Sunaphā Yoga', devanagari: 'सुनफा योग' },
     shortDef: {
       ru: 'Во 2-м знаке от Луны стоят планеты (кроме Солнца, Раху и Кету). Классически даёт самостоятельность, накопление ресурсов собственным трудом и ясный ум.',
@@ -291,7 +338,10 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'yogas',
     level: 'basic',
     reliability: 'classical_shloka',
-    title: { ru: 'Анапха-йога (Планеты в 12-м от Луны)', en: 'Anapha Yoga (Planets in 12th from Moon)' },
+    title: {
+      ru: 'Анапха-йога (Планеты в 12-м от Луны)',
+      en: 'Anapha Yoga (Planets in 12th from Moon)',
+    },
     sanskrit: { ru: 'Анапха', en: 'Anapha', iast: 'Anaphā Yoga', devanagari: 'अनफा योग' },
     shortDef: {
       ru: 'В 12-м знаке от Луны стоят планеты (кроме Солнца, Раху и Кету). Наделяет внутренним достоинством, харизмой, самообладанием и глубиной натуры.',
@@ -310,7 +360,10 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'yogas',
     level: 'basic',
     reliability: 'classical_shloka',
-    title: { ru: 'Дурудхара-йога (Планеты по обе стороны от Луны)', en: 'Durudhara Yoga (Planets Flanking Moon)' },
+    title: {
+      ru: 'Дурудхара-йога (Планеты по обе стороны от Луны)',
+      en: 'Durudhara Yoga (Planets Flanking Moon)',
+    },
     sanskrit: { ru: 'Дурудхара', en: 'Durudhara', iast: 'Durudharā Yoga', devanagari: 'दुरुधरा योग' },
     shortDef: {
       ru: 'Планеты (кроме Солнца, Раху и Кету) стоят одновременно и во 2-м, и в 12-м знаке от Луны. Обеспечивает эмоциональную опору, благополучие и разносторонние ресурсы.',
@@ -329,7 +382,10 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'yogas',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'Кемадрума-йога (и её отмена Бханга)', en: 'Kemadruma Yoga (& Bhanga Cancellation)' },
+    title: {
+      ru: 'Кемадрума-йога (и её отмена Бханга)',
+      en: 'Kemadruma Yoga (& Bhanga Cancellation)',
+    },
     sanskrit: { ru: 'Кемадрума', en: 'Kemadruma', iast: 'Kemadruma Yoga', devanagari: 'केमद्रुम योग' },
     shortDef: {
       ru: 'Ни во 2-м, ни в 12-м знаке от Луны нет классических планет (Марс–Сатурн). Может давать периоды чувства одиночества, но в большинстве карт отменяется (Кемадрума-бханга), если есть планеты в кендре от Лагны или Луны либо соединение с Луной.',
@@ -345,8 +401,16 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     category: 'yogas',
     level: 'intermediate',
     reliability: 'classical_shloka',
-    title: { ru: 'Чандра-Адхи-йога (Благодетели в 6/7/8 от Луны)', en: 'Chandra Adhi Yoga (Benefics in 6/7/8 from Moon)' },
-    sanskrit: { ru: 'Чандра-Адхи', en: 'Chandra Adhi', iast: 'Candra Adhi Yoga', devanagari: 'चन्द्र अधि योग' },
+    title: {
+      ru: 'Чандра-Адхи-йога (Благодетели в 6/7/8 от Луны)',
+      en: 'Chandra Adhi Yoga (Benefics in 6/7/8 from Moon)',
+    },
+    sanskrit: {
+      ru: 'Чандра-Адхи',
+      en: 'Chandra Adhi',
+      iast: 'Candra Adhi Yoga',
+      devanagari: 'चन्द्र अधि योग',
+    },
     shortDef: {
       ru: 'Естественные благодетели (Меркурий, Юпитер, Венера) расположены в 6-м, 7-м и/или 8-м домах от Луны. Классически даёт авторитет, устойчивость, благородство и защищённость.',
       en: 'Natural benefics (Mercury, Jupiter, Venus) placed in the 6th, 7th, and/or 8th houses from the Moon. Classically confers leadership, poise, and resilience.',
@@ -365,7 +429,12 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'intermediate',
     reliability: 'school_commentary',
     title: { ru: 'Гуру-Чандала (Юпитер + Раху/Кету)', en: 'Guru-Chandala (Jupiter + Rahu/Ketu)' },
-    sanskrit: { ru: 'Гуру-Чандала', en: 'Guru-Chandala', iast: 'Guru-Cāṇḍāla', devanagari: 'गुरु-चाण्डाल' },
+    sanskrit: {
+      ru: 'Гуру-Чандала',
+      en: 'Guru-Chandala',
+      iast: 'Guru-Cāṇḍāla',
+      devanagari: 'गुरु-चाण्डाल',
+    },
     shortDef: {
       ru: 'Соединение Юпитера с Раху (или Кету). В современной практике трактуется не фатально, а как нестандартный, неортодоксальный взгляд на авторитеты, веру и знания — требует различения.',
       en: 'Conjunction of Jupiter with Rahu (or Ketu). Read non-fatalistically in modern practice as an unconventional, questioning stance toward orthodoxy and mentors, calling for discernment.',
@@ -401,7 +470,12 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'intermediate',
     reliability: 'school_commentary',
     title: { ru: 'Усиление / ослабление грахи в D-9', en: 'D-9 Inner Dignity Shift' },
-    sanskrit: { ru: 'Навамша-бала', en: 'Navamsha Strength', iast: 'Navāṁśa Bala', devanagari: 'नवांश बल' },
+    sanskrit: {
+      ru: 'Навамша-бала',
+      en: 'Navamsha Strength',
+      iast: 'Navāṁśa Bala',
+      devanagari: 'नवांश बल',
+    },
     shortDef: {
       ru: 'Сопоставление достоинства планеты в D-1 и D-9: экзальтация или свой знак в Навамше укрепляют плоды планеты во второй половине цикла, а падение в D-9 требует большей осознанности.',
       en: 'Comparing D-1 vs D-9 dignity: exaltation or own sign in Navamsha strengthens results as life matures, whereas D-9 debilitation calls for extra care.',
@@ -417,14 +491,25 @@ export const YOGA_ENTRIES: readonly KnowledgeEntry[] = [
     level: 'basic',
     reliability: 'classical_shloka',
     title: { ru: 'Взаимный аспект (Самбандха ↔)', en: 'Mutual Aspect (Sambandha ↔)' },
-    sanskrit: { ru: 'Параспара-дришти', en: 'Paraspara Drishti', iast: 'Paraspara Dṛṣṭi', devanagari: 'परस्पर दृष्टि' },
+    sanskrit: {
+      ru: 'Параспара-дришти',
+      en: 'Paraspara Drishti',
+      iast: 'Paraspara Dṛṣṭi',
+      devanagari: 'परस्पर दृष्टि',
+    },
     shortDef: {
       ru: 'Две планеты одновременно видят друг друга полными аспектами (чаще всего по оси 1–7, либо с участием особых аспектов Марса, Юпитера и Сатурна). Их темы в карте тесно переплетаются.',
       en: 'Two planets simultaneously cast full graha drishti upon each other (most commonly across the 1–7 axis or via Mars/Jupiter/Saturn special aspects), weaving their house themes together.',
     },
     sources: [
       { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 26, verses: '4' },
-      { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 34, verses: '11-12', contextOnly: true },
+      {
+        treatiseId: 'bphs',
+        edition: 'sa-wikisource',
+        chapter: 34,
+        verses: '11-12',
+        contextOnly: true,
+      },
     ],
     relatedIds: ['concept.drishti', 'concept.sambandha'],
     aliases: ['взаимный аспект', 'оппозиция', 'mutual aspect'],

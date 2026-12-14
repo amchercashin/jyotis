@@ -70,16 +70,9 @@ import { UI_TEXT } from './i18n/terms.ts';
 import { channelTitle } from './services/channel.ts';
 import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.ts';
 import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
-import {
-  chartRepository,
-  createChartId,
-  isUntouchedDemoChart,
-} from './services/chartDb.ts';
+import { chartRepository, createChartId, isUntouchedDemoChart } from './services/chartDb.ts';
 import { safeCopyText } from './services/clipboard.ts';
-import {
-  ensureOfflineCitiesIndexed,
-  lookupTimezoneByCoords,
-} from './services/geoService.ts';
+import { ensureOfflineCitiesIndexed, lookupTimezoneByCoords } from './services/geoService.ts';
 import {
   buildPrintDocumentTitle,
   downloadTextFile,
@@ -186,9 +179,8 @@ export function App() {
   const [libraryCategory, setLibraryCategory] = useState<'all' | FamousChartCategory>('all');
   const [libraryOnlyVerified, setLibraryOnlyVerified] = useState(false);
   const [famousLibrary, setFamousLibrary] = useState<readonly FamousChartEntry[] | null>(null);
-  const [famousById, setFamousById] = useState<ReadonlyMap<string, FamousChartEntry>>(
-    STARTER_CHARTS_BY_ID,
-  );
+  const [famousById, setFamousById] =
+    useState<ReadonlyMap<string, FamousChartEntry>>(STARTER_CHARTS_BY_ID);
   const [updateSnapshot, setUpdateSnapshot] = useState<AppUpdateSnapshot>(() =>
     sharedAppUpdater.getSnapshot(),
   );
@@ -238,11 +230,14 @@ export function App() {
     editor.setCityDropdownOpen(false);
     editor.setCityQuery('');
     if (!prefs.dismissedHints.privacy) {
-      showToast(t.privacyTip + (locale === 'ru' ? ' Подробнее в ⓘ у имени.' : ' See ⓘ by the name.'), {
-        undoLabel: locale === 'ru' ? 'Понятно' : 'Got it',
-        onUndo: prefs.dismissPrivacy,
-        ms: 14000,
-      });
+      showToast(
+        t.privacyTip + (locale === 'ru' ? ' Подробнее в ⓘ у имени.' : ' See ⓘ by the name.'),
+        {
+          undoLabel: locale === 'ru' ? 'Понятно' : 'Got it',
+          onUndo: prefs.dismissPrivacy,
+          ms: 14000,
+        },
+      );
     }
   };
 
@@ -266,15 +261,20 @@ export function App() {
   const res = calcState.result;
   const incomplete = !dateValid || !timeValid || !validDate;
   const dirty = editor.hasUnsavedEdits || incomplete;
-  const zoneProblem = editor.isManualOffset ? null
-    : zoneFailed ? (locale === 'ru'
-      ? 'Не удалось проверить часовой пояс. Проверьте смещение UTC.'
-      : 'Could not verify the time zone. Check the UTC offset.')
-    : tzResolution?.isNonExistentGap ? (locale === 'ru'
-      ? 'При переводе часов такого местного времени не было. Проверьте время или укажите UTC вручную.'
-      : 'This time was skipped when clocks moved forward. Check the time or set a fixed UTC offset.')
-    : null;
-  const saveBlocked = Boolean(incomplete || zoneProblem || calcState.loading || editor.lookingUpZone || editor.osmSearching);
+  const zoneProblem = editor.isManualOffset
+    ? null
+    : zoneFailed
+      ? locale === 'ru'
+        ? 'Не удалось проверить часовой пояс. Проверьте смещение UTC.'
+        : 'Could not verify the time zone. Check the UTC offset.'
+      : tzResolution?.isNonExistentGap
+        ? locale === 'ru'
+          ? 'При переводе часов такого местного времени не было. Проверьте время или укажите UTC вручную.'
+          : 'This time was skipped when clocks moved forward. Check the time or set a fixed UTC offset.'
+        : null;
+  const saveBlocked = Boolean(
+    incomplete || zoneProblem || calcState.loading || editor.lookingUpZone || editor.osmSearching,
+  );
   const canExport = Boolean(res && !saveBlocked);
   const draftRef = useRef(editor.currentDraftSignature);
   draftRef.current = editor.currentDraftSignature;
@@ -386,7 +386,8 @@ export function App() {
     const shared = decodeChartFromHash(window.location.hash);
     if (shared) loadSharedRef.current(shared);
     const initialId = activeIdRef.current;
-    chartRepository.list()
+    chartRepository
+      .list()
       .then((list) => {
         if (cancelled) return;
         setStorageError(null);
@@ -399,7 +400,9 @@ export function App() {
       .catch((err) => {
         if (!cancelled) setStorageError(err instanceof Error ? err.message : String(err));
       });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Low-priority background tasks AFTER first chart paints & DE441 settles
@@ -487,7 +490,9 @@ export function App() {
   const mobileSheetOpen = Boolean(
     res &&
       selectedGraha &&
-      isMobileViewport && !pediaOpen && !inlineOnPhone &&
+      isMobileViewport &&
+      !pediaOpen &&
+      !inlineOnPhone &&
       !(layout.isMobileLandscape && mobileSection === 'charts'),
   );
   useFocusTrap(mobileSheetRef, mobileSheetOpen);
@@ -521,9 +526,22 @@ export function App() {
   }, []);
 
   const eventClock = useEventTime(event, editor, nowJd);
-  const formatPeriod = useMemo(() => periodDisplay(
-    locale, prefs.effectiveDateFormatId, prefs.effectiveClockFormat, eventClock.offset ?? editor.utcOffsetMinutes,
-  ), [locale, prefs.effectiveDateFormatId, prefs.effectiveClockFormat, eventClock.offset, editor.utcOffsetMinutes]);
+  const formatPeriod = useMemo(
+    () =>
+      periodDisplay(
+        locale,
+        prefs.effectiveDateFormatId,
+        prefs.effectiveClockFormat,
+        eventClock.offset ?? editor.utcOffsetMinutes,
+      ),
+    [
+      locale,
+      prefs.effectiveDateFormatId,
+      prefs.effectiveClockFormat,
+      eventClock.offset,
+      editor.utcOffsetMinutes,
+    ],
+  );
 
   const switchMobileSection = useCallback(
     (sec: MobileSection, tab?: CenterTab) => {
@@ -548,9 +566,16 @@ export function App() {
   // CRUD, import/export & share handlers
   const handleSaveChart = async (): Promise<boolean> => {
     if (saveBlocked) {
-      showToast(zoneProblem ?? (incomplete
-        ? (locale === 'ru' ? 'Проверьте дату и время рождения' : 'Check the birth date and time')
-        : (locale === 'ru' ? 'Расчёт ещё не завершён' : 'Calculation is still in progress')));
+      showToast(
+        zoneProblem ??
+          (incomplete
+            ? locale === 'ru'
+              ? 'Проверьте дату и время рождения'
+              : 'Check the birth date and time'
+            : locale === 'ru'
+              ? 'Расчёт ещё не завершён'
+              : 'Calculation is still in progress'),
+      );
       return false;
     }
     try {
@@ -559,22 +584,25 @@ export function App() {
       setStorageError(null);
       setSavedCharts(list);
       if (activeIdRef.current === saved.id) {
-        if (!editor.chartName.trim() && draftRef.current === editor.currentDraftSignature) editor.setChartName(saved.name);
+        if (!editor.chartName.trim() && draftRef.current === editor.currentDraftSignature)
+          editor.setChartName(saved.name);
         editor.setSavedDraftSignature(makeRecordDraftSignature(saved));
       }
       showToast(
         anonymize
-          ? (locale === 'ru' ? 'Карта сохранена локально' : 'Chart saved locally')
-          : locale === 'ru' ? `Карта «${saved.name}» сохранена локально` : `Saved "${saved.name}" locally`,
+          ? locale === 'ru'
+            ? 'Карта сохранена локально'
+            : 'Chart saved locally'
+          : locale === 'ru'
+            ? `Карта «${saved.name}» сохранена локально`
+            : `Saved "${saved.name}" locally`,
       );
       return draftRef.current === editor.currentDraftSignature;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       setStorageError(msg);
       showToast(
-        locale === 'ru'
-          ? `Не удалось сохранить карту: ${msg}`
-          : `Failed to save chart: ${msg}`,
+        locale === 'ru' ? `Не удалось сохранить карту: ${msg}` : `Failed to save chart: ${msg}`,
         { ms: 5000 },
       );
       return false;
@@ -591,9 +619,7 @@ export function App() {
   const handleCheckForUpdates = async () => {
     const snap = await sharedAppUpdater.checkForUpdates({ manual: true });
     if (snap.status === 'up_to_date') {
-      showToast(
-        locale === 'ru' ? 'Установлена последняя версия Jyotish' : 'Jyotish is up to date',
-      );
+      showToast(locale === 'ru' ? 'Установлена последняя версия Jyotish' : 'Jyotish is up to date');
     } else if (snap.status === 'offline') {
       showToast(
         locale === 'ru'
@@ -624,11 +650,13 @@ export function App() {
     }
   };
 
-  const canLeaveChart = () => !dirtyRef.current || window.confirm(
-    locale === 'ru'
-      ? 'В текущей карте есть несохранённые изменения. Продолжить без сохранения?'
-      : 'The current chart has unsaved changes. Continue without saving?',
-  );
+  const canLeaveChart = () =>
+    !dirtyRef.current ||
+    window.confirm(
+      locale === 'ru'
+        ? 'В текущей карте есть несохранённые изменения. Продолжить без сохранения?'
+        : 'The current chart has unsaved changes. Continue without saving?',
+    );
 
   const openSavedChart = (record: SavedChartRecord) => {
     if (record.id !== editor.activeId) {
@@ -724,9 +752,15 @@ export function App() {
       setSavedCharts(list);
       const keptDraft = dirtyRef.current || draftRef.current !== editor.currentDraftSignature;
       if (!keptDraft) editor.loadChartIntoEditor(saved);
-      showToast(keptDraft
-        ? (locale === 'ru' ? 'Карта добавлена в базу. Черновик остался открыт.' : 'Chart imported. Your draft is still open.')
-        : locale === 'ru' ? 'Карта из .jhd открыта' : 'Opened .jhd chart');
+      showToast(
+        keptDraft
+          ? locale === 'ru'
+            ? 'Карта добавлена в базу. Черновик остался открыт.'
+            : 'Chart imported. Your draft is still open.'
+          : locale === 'ru'
+            ? 'Карта из .jhd открыта'
+            : 'Opened .jhd chart',
+      );
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'JHD parse error');
     }
@@ -746,7 +780,9 @@ export function App() {
       coordinates: {
         latitude: editor.latitude,
         longitude: editor.longitude,
-        ...(editor.elevationMeters !== undefined ? { elevationMeters: editor.elevationMeters } : {}),
+        ...(editor.elevationMeters !== undefined
+          ? { elevationMeters: editor.elevationMeters }
+          : {}),
       },
       hideIdentity: anonymize,
       locationName: editor.locationName,
@@ -758,14 +794,23 @@ export function App() {
     );
     downloadTextFile(`${safeName}.jhd`, jhd);
     if (portable !== editor.localDateTimeIso) {
-      showToast((locale === 'ru' ? 'Дата для календаря .jhd · ' : 'Date in the .jhd calendar · ') + portable.slice(0, 10));
+      showToast(
+        (locale === 'ru' ? 'Дата для календаря .jhd · ' : 'Date in the .jhd calendar · ') +
+          portable.slice(0, 10),
+      );
     }
   };
 
   const handleExportJson = async () => {
-    if (anonymize && !window.confirm(locale === 'ru'
-      ? 'Полная резервная копия включает имена, места и заметки всех сохранённых карт. Скачать её на это устройство?'
-      : 'A full backup includes names, places and notes for all saved charts. Download it to this device?')) return;
+    if (
+      anonymize &&
+      !window.confirm(
+        locale === 'ru'
+          ? 'Полная резервная копия включает имена, места и заметки всех сохранённых карт. Скачать её на это устройство?'
+          : 'A full backup includes names, places and notes for all saved charts. Download it to this device?',
+      )
+    )
+      return;
     try {
       const json = await chartRepository.exportJson();
       downloadTextFile(
@@ -774,9 +819,7 @@ export function App() {
         'application/json;charset=utf-8',
       );
       storageHealth.recordBackupExport();
-      showToast(
-        locale === 'ru' ? 'JSON-бэкап карт сохранён' : 'JSON chart backup downloaded',
-      );
+      showToast(locale === 'ru' ? 'JSON-бэкап карт сохранён' : 'JSON chart backup downloaded');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'JSON export error', { ms: 5000 });
     }
@@ -794,7 +837,9 @@ export function App() {
       const hadOwnBefore = storageHealth.ownCount > 0;
       const text = await file.text();
       const result = await chartRepository.importJson(
-        text, locale, dirtyRef.current ? activeIdRef.current : undefined,
+        text,
+        locale,
+        dirtyRef.current ? activeIdRef.current : undefined,
       );
       const list = await chartRepository.list();
       setStorageError(null);
@@ -840,9 +885,7 @@ export function App() {
   const handleRequestStorageProtection = async () => {
     const next = await storageHealth.requestStorageProtection();
     if (next === 'protected') {
-      showToast(
-        locale === 'ru' ? 'Защита от автоочистки включена' : 'Persistent storage enabled',
-      );
+      showToast(locale === 'ru' ? 'Защита от автоочистки включена' : 'Persistent storage enabled');
     } else if (!pwaInstall.standalone) {
       showToast(
         locale === 'ru'
@@ -970,11 +1013,7 @@ export function App() {
   const closePedia = useCallback(() => {
     setPediaOpen(false);
     if (decodePediaHash(window.location.hash)) {
-      window.history.replaceState(
-        null,
-        '',
-        `${window.location.pathname}${window.location.search}`,
-      );
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
     }
   }, []);
 
@@ -1010,11 +1049,7 @@ export function App() {
 
   const handleOpenPediaPopout = useCallback(
     (target: PediaRoute) => {
-      const url = buildStandalonePediaUrl(
-        window.location.origin,
-        window.location.pathname,
-        target,
-      );
+      const url = buildStandalonePediaUrl(window.location.origin, window.location.pathname, target);
       const win = window.open(
         url,
         'jyotishpedia_reader',
@@ -1082,11 +1117,13 @@ export function App() {
     getDateFormatSpec(prefs.effectiveDateFormatId, locale),
   );
   const clock = formatIsoTimeForDisplay(editor.birthTime, prefs.effectiveClockFormat, true);
-  const chartTime = prefs.effectiveClockFormat === '12h' ? `${clock.text} ${clock.meridiem}` : clock.text;
+  const chartTime =
+    prefs.effectiveClockFormat === '12h' ? `${clock.text} ${clock.meridiem}` : clock.text;
   const timeSuffix = ` (${editor.birthTime.slice(0, 5)})`;
-  const chartHeading = editor.activeId.startsWith('famous-') && displayChartTitle.endsWith(timeSuffix)
-    ? displayChartTitle.slice(0, -timeSuffix.length)
-    : displayChartTitle || t.unnamed;
+  const chartHeading =
+    editor.activeId.startsWith('famous-') && displayChartTitle.endsWith(timeSuffix)
+      ? displayChartTitle.slice(0, -timeSuffix.length)
+      : displayChartTitle || t.unnamed;
 
   // Keep PDF filename clean and privacy-safe even when invoked directly via Cmd+P / Ctrl+P
   useEffect(() => {
@@ -1133,8 +1170,12 @@ export function App() {
     [famousLibrary, libraryCategory, libraryOnlyVerified, libraryFilter],
   );
 
-  const sunriseStr = res ? jdToLocalTimeStr(res.sunRiseSet.sunriseJdUt, editor.utcOffsetMinutes) : '—';
-  const sunsetStr = res ? jdToLocalTimeStr(res.sunRiseSet.sunsetJdUt, editor.utcOffsetMinutes) : '—';
+  const sunriseStr = res
+    ? jdToLocalTimeStr(res.sunRiseSet.sunriseJdUt, editor.utcOffsetMinutes)
+    : '—';
+  const sunsetStr = res
+    ? jdToLocalTimeStr(res.sunRiseSet.sunsetJdUt, editor.utcOffsetMinutes)
+    : '—';
 
   const tzExplanation = tzResolution
     ? locale === 'ru'
@@ -1162,7 +1203,9 @@ export function App() {
       return ru ? 'Пропущенный час перевода стрелок' : 'Spring-forward DST gap';
     }
     if (tzResolution.sourceType === 'regional_override') {
-      return ru ? `Уточнено: ${tzResolution.sourceLabelRu}` : `Regional: ${tzResolution.sourceLabelEn}`;
+      return ru
+        ? `Уточнено: ${tzResolution.sourceLabelRu}`
+        : `Regional: ${tzResolution.sourceLabelEn}`;
     }
     if (tzResolution.sourceType === 'city_lmt') {
       return ru ? 'LMT по долготе города' : 'City longitude LMT';
@@ -1171,7 +1214,9 @@ export function App() {
     if (tzResolution.dstSaveSeconds !== 0) {
       const stdStr = formatOffsetSeconds(tzResolution.stdOffsetSeconds, false);
       const dstStr = formatOffsetSeconds(tzResolution.dstSaveSeconds, false);
-      return ru ? `${abbrPart}${stdStr} + летнее ${dstStr}` : `${abbrPart}${stdStr} + DST ${dstStr}`;
+      return ru
+        ? `${abbrPart}${stdStr} + летнее ${dstStr}`
+        : `${abbrPart}${stdStr} + DST ${dstStr}`;
     }
     return ru ? `${abbrPart}стандартный пояс` : `${abbrPart}standard offset`;
   }, [editor.isManualOffset, editor.utcOffsetMinutes, tzResolution, locale]);
@@ -1196,19 +1241,33 @@ export function App() {
     };
   }, [tzResolution, editor.utcOffsetMinutes]);
 
-  const tableHintKey = prefs.tableView === 'vargas' ? 'vargas'
-    : prefs.tableView === 'houses' ? 'houses'
-    : prefs.tableView === 'chakra' ? 'nakshatras'
-    : prefs.tableView === 'ashtakavarga' ? 'ashtakavarga' : 'positions';
+  const tableHintKey =
+    prefs.tableView === 'vargas'
+      ? 'vargas'
+      : prefs.tableView === 'houses'
+        ? 'houses'
+        : prefs.tableView === 'chakra'
+          ? 'nakshatras'
+          : prefs.tableView === 'ashtakavarga'
+            ? 'ashtakavarga'
+            : 'positions';
   const sensitivityBadge = useMemo(() => {
     if (incomplete || zoneProblem) {
       const label = incomplete
-        ? (locale === 'ru' ? 'Проверить дату и время' : 'Check date and time')
-        : (locale === 'ru' ? 'Проверить UTC' : 'Check UTC');
+        ? locale === 'ru'
+          ? 'Проверить дату и время'
+          : 'Check date and time'
+        : locale === 'ru'
+          ? 'Проверить UTC'
+          : 'Check UTC';
       return (
-        <button type="button" className="btn" style={{ color: 'var(--malefic)' }}
+        <button
+          type="button"
+          className="btn"
+          style={{ color: 'var(--malefic)' }}
           title={zoneProblem ?? label}
-          onClick={() => isMobileViewport ? switchMobileSection('db') : setActiveDrawer('input')}>
+          onClick={() => (isMobileViewport ? switchMobileSection('db') : setActiveDrawer('input'))}
+        >
           {label}
         </button>
       );
@@ -1224,7 +1283,17 @@ export function App() {
         terminology={terminology}
       />
     );
-  }, [res, tzUncertainty, timeCorridorMin, locale, terminology, incomplete, zoneProblem, isMobileViewport, switchMobileSection]);
+  }, [
+    res,
+    tzUncertainty,
+    timeCorridorMin,
+    locale,
+    terminology,
+    incomplete,
+    zoneProblem,
+    isMobileViewport,
+    switchMobileSection,
+  ]);
 
   const termContextValue = useMemo(
     () => ({
@@ -1293,19 +1362,36 @@ export function App() {
     </ChunkErrorBoundary>
   );
 
-  const bookmarks = !anonymize && prefs.pinnedCharts.some(id=>savedChartIds.has(id)) && (
-    <nav className="chart-bookmarks no-print" aria-label={locale==='ru'?'Закладки':'Bookmarked charts'}>
-      {prefs.pinnedCharts.map(id=>{
-        const record = savedCharts.find(c=>c.id===id);
+  const bookmarks = !anonymize && prefs.pinnedCharts.some((id) => savedChartIds.has(id)) && (
+    <nav
+      className="chart-bookmarks no-print"
+      aria-label={locale === 'ru' ? 'Закладки' : 'Bookmarked charts'}
+    >
+      {prefs.pinnedCharts.map((id) => {
+        const record = savedCharts.find((c) => c.id === id);
         if (!record) return null;
-        return <div key={id} className={id===editor.activeId?'current':''}>
-          <button type="button" aria-current={id===editor.activeId?'page':undefined}
-            title={record.name+' · '+record.localDateTime.replace('T',' ')}
-            onClick={()=>openSavedChart(record)}>{record.name}</button>
-          <button type="button" title={locale==='ru'?'Убрать из закладок':'Remove bookmark'}
-            aria-label={(locale==='ru'?'Убрать из закладок · ':'Remove bookmark · ')+record.name}
-            onClick={()=>prefs.toggleChartPin(id)}>×</button>
-        </div>
+        return (
+          <div key={id} className={id === editor.activeId ? 'current' : ''}>
+            <button
+              type="button"
+              aria-current={id === editor.activeId ? 'page' : undefined}
+              title={record.name + ' · ' + record.localDateTime.replace('T', ' ')}
+              onClick={() => openSavedChart(record)}
+            >
+              {record.name}
+            </button>
+            <button
+              type="button"
+              title={locale === 'ru' ? 'Убрать из закладок' : 'Remove bookmark'}
+              aria-label={
+                (locale === 'ru' ? 'Убрать из закладок · ' : 'Remove bookmark · ') + record.name
+              }
+              onClick={() => prefs.toggleChartPin(id)}
+            >
+              ×
+            </button>
+          </div>
+        );
       })}
     </nav>
   );
@@ -1338,18 +1424,36 @@ export function App() {
         />
 
         {/* MOBILE-ONLY TOP BAR */}
-        {dayOpen && <ChunkErrorBoundary modal locale={locale} onDismiss={()=>setDayOpen(false)} onReloadApp={()=>window.location.reload()}>
-          <Suspense fallback={null}>
-            <DayPanel locale={locale} config={editor.calcConfig} ephe={epheStatus.status}
-              terminology={terminology} suspended={pediaOpen}
-              city={prefs.dayCity} onCity={prefs.setDayCity}
-              auto={prefs.startWithDay} onAuto={prefs.setStartWithDay}
-              onClose={()=>setDayOpen(false)} />
-          </Suspense>
-        </ChunkErrorBoundary>}
+        {dayOpen && (
+          <ChunkErrorBoundary
+            modal
+            locale={locale}
+            onDismiss={() => setDayOpen(false)}
+            onReloadApp={() => window.location.reload()}
+          >
+            <Suspense fallback={null}>
+              <DayPanel
+                locale={locale}
+                config={editor.calcConfig}
+                ephe={epheStatus.status}
+                terminology={terminology}
+                dateFormatId={prefs.effectiveDateFormatId}
+                suspended={pediaOpen}
+                city={prefs.dayCity}
+                onCity={prefs.setDayCity}
+                auto={prefs.startWithDay}
+                onAuto={prefs.setStartWithDay}
+                onClose={() => setDayOpen(false)}
+              />
+            </Suspense>
+          </ChunkErrorBoundary>
+        )}
         <MobileTopbar
           onDay={showDay}
-          onPlain={()=>{prefs.setTableView('plain');switchMobileSection('table','table');}}
+          onPlain={() => {
+            prefs.setTableView('plain');
+            switchMobileSection('table', 'table');
+          }}
           mobileSection={mobileSection}
           displayChartTitle={chartHeading}
           birthDate={chartDate}
@@ -1431,9 +1535,7 @@ export function App() {
             layout.effectivePanorama ? 'layout-panorama' : 'layout-2x2'
           } ${layout.splitAnalytics ? 'analytics-split' : ''} ${
             effectiveDrawerPinned ? 'drawer-pinned' : ''
-          } ${isPediaDocked ? 'pedia-docked' : ''} ${
-            isPediaFullscreen ? 'pedia-fullscreen' : ''
-          }`}
+          } ${isPediaDocked ? 'pedia-docked' : ''} ${isPediaFullscreen ? 'pedia-fullscreen' : ''}`}
           onClick={() => {
             if (mobileMenuOpen) setMobileMenuOpen(false);
           }}
@@ -1506,7 +1608,9 @@ export function App() {
                 drawerPinned={prefs.drawerPinned}
                 onTogglePinDrawer={() => prefs.setDrawerPinned((p) => !p)}
                 onCloseDrawer={() => setActiveDrawer(null)}
-                onNewChart={() => { if (canLeaveChart()) editor.handleNewChart(); }}
+                onNewChart={() => {
+                  if (canLeaveChart()) editor.handleNewChart();
+                }}
                 anonymize={anonymize}
                 onShowIdentity={toggleIdentity}
                 displayChartTitle={displayChartTitle}
@@ -1550,7 +1654,9 @@ export function App() {
                 isManualOffset={editor.isManualOffset}
                 onChangeIsManualOffset={editor.setIsManualOffset}
                 tzResolution={tzResolution}
-                tzCompactSummary={anonymize && !editor.isManualOffset ? undefined : tzCompactSummary}
+                tzCompactSummary={
+                  anonymize && !editor.isManualOffset ? undefined : tzCompactSummary
+                }
                 tzExplanation={tzExplanation}
                 tzSourceLabel={tzSourceLabel}
                 cityQuery={editor.cityQuery}
@@ -1654,7 +1760,10 @@ export function App() {
               locale={locale}
               terminology={terminology}
               selectedGraha={selectedGraha}
-              onSelectGraha={(body) => { setInspectorFirst(true); setSelectedGraha(body); }}
+              onSelectGraha={(body) => {
+                setInspectorFirst(true);
+                setSelectedGraha(body);
+              }}
               compactCharts={layout.isNarrowScreen}
               yogaReport={yogaReport}
               activeYoga={activeYoga}
@@ -1683,7 +1792,12 @@ export function App() {
                 dismiss: prefs.dismissPeriodLookup,
                 transitHint: !prefs.dismissedHints.transits,
                 dismissTransits: prefs.dismissTransits,
-                inspect: (body) => { setInspectorFirst(true); setSelectedGraha(body); },
+                dateFormatId: prefs.effectiveDateFormatId,
+                clockFormat: prefs.effectiveClockFormat,
+                inspect: (body) => {
+                  setInspectorFirst(true);
+                  setSelectedGraha(body);
+                },
               }}
               positions={{
                 view: prefs.tableView,
@@ -1707,9 +1821,14 @@ export function App() {
                     setMobileSlotIdx((existing < 0 ? 3 : existing) as 0 | 1 | 2 | 3);
                     returnToMobileChart();
                   } else {
-                    showToast(existing < 0
-                      ? (locale === 'ru' ? 'Карта открыта в четвёртом окне' : 'Opened in slot 4')
-                      : (locale === 'ru' ? 'Уже открыта в окне ' : 'Already in slot ') + (existing + 1));
+                    showToast(
+                      existing < 0
+                        ? locale === 'ru'
+                          ? 'Карта открыта в четвёртом окне'
+                          : 'Opened in slot 4'
+                        : (locale === 'ru' ? 'Уже открыта в окне ' : 'Already in slot ') +
+                            (existing + 1),
+                    );
                   }
                 },
               }}
@@ -1750,7 +1869,10 @@ export function App() {
               extraTab={extraTab}
               onChangeExtraTab={setExtraTab}
               selectedGraha={selectedGraha}
-              onSelectGraha={(body) => { setInspectorFirst(false); setSelectedGraha(body); }}
+              onSelectGraha={(body) => {
+                setInspectorFirst(false);
+                setSelectedGraha(body);
+              }}
               views={prefs.chartSlots}
               inspectorFirst={inspectorFirst}
               selectedGrahaYogaChips={selectedGrahaYogaChips}
@@ -1794,11 +1916,7 @@ export function App() {
             aria-label={locale === 'ru' ? 'Досье грахи' : 'Graha Dossier'}
             onClick={() => setSelectedGraha(null)}
           >
-            <div
-              ref={mobileSheetRef}
-              className="mobile-sheet"
-              onClick={(e) => e.stopPropagation()}
-            >
+            <div ref={mobileSheetRef} className="mobile-sheet" onClick={(e) => e.stopPropagation()}>
               <GrahaInspector
                 chart={res}
                 selectedGraha={selectedGraha}
@@ -1835,7 +1953,9 @@ export function App() {
                   name: editor.chartName,
                   calendar: editor.calendar,
                   corridorMinutes: timeCorridorMin,
-                  ...(event.time !== null ? { eventLocalTime: eventClock.targetJd === null ? '' : event.time } : {}),
+                  ...(event.time !== null
+                    ? { eventLocalTime: eventClock.targetJd === null ? '' : event.time }
+                    : {}),
                   ...(eventClock.offset !== null ? { eventOffsetMinutes: eventClock.offset } : {}),
                   localDateTime: editor.localDateTimeIso,
                   locationName: editor.locationName,
@@ -1955,7 +2075,11 @@ export function App() {
         />
 
         {/* MOBILE BOTTOM NAVIGATION */}
-        <nav className="mobile-nav no-print" inert={isPediaMobileScreen} aria-label={locale === 'ru' ? 'Разделы' : 'Mobile navigation'}>
+        <nav
+          className="mobile-nav no-print"
+          inert={isPediaMobileScreen}
+          aria-label={locale === 'ru' ? 'Разделы' : 'Mobile navigation'}
+        >
           <button
             type="button"
             ref={mobileChartButton}
@@ -2000,9 +2124,12 @@ export function App() {
         {/* QUIET BACKGROUND DE441 EPHEMERIS UPGRADE PILL */}
         {res && epheSyncBanner && !dayOpen && !pediaOpen && (
           <div className="ephe-sync-pill no-print tabular" role="status">
-            <span className="ephe-sync-glyph" aria-hidden="true">✦</span>
+            <span className="ephe-sync-glyph" aria-hidden="true">
+              ✦
+            </span>
             <span>
-              {locale === 'ru' ? 'Уточнение DE441' : 'Refining DE441'} · {Math.round((epheStatus.fraction ?? 0) * 100)}%
+              {locale === 'ru' ? 'Уточнение DE441' : 'Refining DE441'} ·{' '}
+              {Math.round((epheStatus.fraction ?? 0) * 100)}%
             </span>
           </div>
         )}

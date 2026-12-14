@@ -83,13 +83,76 @@ const VARA_NAMES: readonly {
   devanagari: string;
   lord: SevenGraha;
 }[] = [
-  { en: 'Sunday', ru: 'Воскресенье', sanskrit: 'Равивара', sanskritRu: 'Равивара', sanskritEn: 'Ravivara', iast: 'Ravivāra', devanagari: 'रविवार', lord: 'Sun' },
-  { en: 'Monday', ru: 'Понедельник', sanskrit: 'Сомавара', sanskritRu: 'Сомавара', sanskritEn: 'Somavara', iast: 'Somavāra', devanagari: 'सोमवार', lord: 'Moon' },
-  { en: 'Tuesday', ru: 'Вторник', sanskrit: 'Мангалавара', sanskritRu: 'Мангалавара', sanskritEn: 'Mangalavara', iast: 'Maṅgalavāra', devanagari: 'मङ्गलवार', lord: 'Mars' },
-  { en: 'Wednesday', ru: 'Среда', sanskrit: 'Будхавара', sanskritRu: 'Будхавара', sanskritEn: 'Budhavara', iast: 'Budhavāra', devanagari: 'बुधवार', lord: 'Mercury' },
-  { en: 'Thursday', ru: 'Четверг', sanskrit: 'Гурувара', sanskritRu: 'Гурувара', sanskritEn: 'Guruvara', iast: 'Guruvāra', devanagari: 'गुरुवार', lord: 'Jupiter' },
-  { en: 'Friday', ru: 'Пятница', sanskrit: 'Шукравара', sanskritRu: 'Шукравара', sanskritEn: 'Shukravara', iast: 'Śukravāra', devanagari: 'शुक्रवार', lord: 'Venus' },
-  { en: 'Saturday', ru: 'Суббота', sanskrit: 'Шанивара', sanskritRu: 'Шанивара', sanskritEn: 'Shanivara', iast: 'Śanivāra', devanagari: 'शनिवार', lord: 'Saturn' },
+  {
+    en: 'Sunday',
+    ru: 'Воскресенье',
+    sanskrit: 'Равивара',
+    sanskritRu: 'Равивара',
+    sanskritEn: 'Ravivara',
+    iast: 'Ravivāra',
+    devanagari: 'रविवार',
+    lord: 'Sun',
+  },
+  {
+    en: 'Monday',
+    ru: 'Понедельник',
+    sanskrit: 'Сомавара',
+    sanskritRu: 'Сомавара',
+    sanskritEn: 'Somavara',
+    iast: 'Somavāra',
+    devanagari: 'सोमवार',
+    lord: 'Moon',
+  },
+  {
+    en: 'Tuesday',
+    ru: 'Вторник',
+    sanskrit: 'Мангалавара',
+    sanskritRu: 'Мангалавара',
+    sanskritEn: 'Mangalavara',
+    iast: 'Maṅgalavāra',
+    devanagari: 'मङ्गलवार',
+    lord: 'Mars',
+  },
+  {
+    en: 'Wednesday',
+    ru: 'Среда',
+    sanskrit: 'Будхавара',
+    sanskritRu: 'Будхавара',
+    sanskritEn: 'Budhavara',
+    iast: 'Budhavāra',
+    devanagari: 'बुधवार',
+    lord: 'Mercury',
+  },
+  {
+    en: 'Thursday',
+    ru: 'Четверг',
+    sanskrit: 'Гурувара',
+    sanskritRu: 'Гурувара',
+    sanskritEn: 'Guruvara',
+    iast: 'Guruvāra',
+    devanagari: 'गुरुवार',
+    lord: 'Jupiter',
+  },
+  {
+    en: 'Friday',
+    ru: 'Пятница',
+    sanskrit: 'Шукравара',
+    sanskritRu: 'Шукравара',
+    sanskritEn: 'Shukravara',
+    iast: 'Śukravāra',
+    devanagari: 'शुक्रवार',
+    lord: 'Venus',
+  },
+  {
+    en: 'Saturday',
+    ru: 'Суббота',
+    sanskrit: 'Шанивара',
+    sanskritRu: 'Шанивара',
+    sanskritEn: 'Shanivara',
+    iast: 'Śanivāra',
+    devanagari: 'शनिवार',
+    lord: 'Saturn',
+  },
 ];
 
 // BPHS Ch. 3 Mandi rising ghatis (out of 30 ghatis = day/night span) by Vara (0=Sun..6=Sat)
@@ -160,7 +223,10 @@ function getKarana(halfTithiIndex: number): { en: string; ru: string; isFixed: b
   return { en, ru, isFixed: false };
 }
 
-function resolvePartFraction(saturnPart: number, rule: GulikaRule | Exclude<MandiRule, 'bphs_ghati'>): number {
+function resolvePartFraction(
+  saturnPart: number,
+  rule: GulikaRule | Exclude<MandiRule, 'bphs_ghati'>,
+): number {
   if (rule === 'start_of_part') return (saturnPart - 1) / 8;
   if (rule === 'middle_of_part') return (saturnPart - 0.5) / 8;
   return saturnPart / 8; // parashara_end
@@ -212,15 +278,9 @@ export function calculatePanchanga(
   let gulika: UpagrahaPosition | null = null;
   let mandi: UpagrahaPosition | null = null;
 
-  if (
-    intervalStartJd !== null &&
-    intervalEndJd !== null &&
-    intervalEndJd > intervalStartJd
-  ) {
+  if (intervalStartJd !== null && intervalEndJd !== null && intervalEndJd > intervalStartJd) {
     const duration = intervalEndJd - intervalStartJd;
-    const saturnPart = isDayBirth
-      ? 7 - varaWeekday
-      : ((3 - varaWeekday + 7) % 7) || 7;
+    const saturnPart = isDayBirth ? 7 - varaWeekday : (3 - varaWeekday + 7) % 7 || 7;
 
     const gulikaFrac = resolvePartFraction(saturnPart, config.gulikaRule);
     const mandiFrac =

@@ -46,20 +46,21 @@ export function dayClock(zone: string, start: number, end: number) {
   const time = (ms: number, seconds = false) => {
     if (ms === end) return '24:00';
     const value = (seconds ? hms : hm).format(ms);
+    if (ms > end) return `${value} (+1)`;
     // A wall time in a fall-back fold is not a unique identifier.
     if (change && delta > 0) {
       const wall = hm.format(ms);
       if (hm.format(ms + delta) === wall || hm.format(ms - delta) === wall) {
-        return value + ' ' + offset(ms);
+        return `${value} ${offset(ms)}`;
       }
     }
     return value;
   };
   const range = (from: number, to: number) => {
-    const a = time(from),
-      b = time(to);
-    if (a === b) return time(from, true) + '–' + time(to, true);
-    return a + '–' + b;
+    const a = time(from);
+    const b = time(to);
+    if (a === b) return `${time(from, true)}–${time(to, true)}`;
+    return `${a}–${b}`;
   };
   return { time, range, change };
 }

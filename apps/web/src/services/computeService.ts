@@ -76,10 +76,9 @@ export class LocalWorkerComputeService implements ComputeService {
 
   private ensureWorker(): Worker {
     if (!this.worker) {
-      this.worker = new Worker(
-        new URL('../worker/ephemeris.worker.ts', import.meta.url),
-        { type: 'module' },
-      );
+      this.worker = new Worker(new URL('../worker/ephemeris.worker.ts', import.meta.url), {
+        type: 'module',
+      });
       this.worker.onmessage = (e: MessageEvent<WorkerMessage>) => {
         const msg = e.data;
         if ('event' in msg) {
@@ -192,7 +191,7 @@ export class LocalWorkerComputeService implements ComputeService {
     };
   }
 
-  private dispatch<T>(build:(id:number)=>WorkerRequest): Promise<ComputeResponse<T>> {
+  private dispatch<T>(build: (id: number) => WorkerRequest): Promise<ComputeResponse<T>> {
     const worker = this.ensureWorker();
     this.warmedUp = true;
     const id = this.nextId++;
@@ -211,7 +210,7 @@ export class LocalWorkerComputeService implements ComputeService {
   }
 
   calcDay(request: DayRequest): Promise<ComputeResponse<DayResult>> {
-    return this.dispatch(id => ({id, type:'day',request}));
+    return this.dispatch((id) => ({ id, type: 'day', request }));
   }
 
   calcTransits(request: TransitRequest): Promise<ComputeResponse<TransitResult>> {
@@ -224,7 +223,14 @@ export class LocalWorkerComputeService implements ComputeService {
     config: CalculationConfig,
     utcOffsetMinutes: number,
   ): Promise<ComputeResponse<BasicChartResult>> {
-    return this.dispatch(id => ({id,type:'calc_basic', ut, observer, config, utcOffsetMinutes}));
+    return this.dispatch((id) => ({
+      id,
+      type: 'calc_basic',
+      ut,
+      observer,
+      config,
+      utcOffsetMinutes,
+    }));
   }
 
   calcFullChart(
@@ -233,7 +239,14 @@ export class LocalWorkerComputeService implements ComputeService {
     config: CalculationConfig,
     utcOffsetMinutes: number,
   ): Promise<ComputeResponse<FullChartResult>> {
-    return this.dispatch(id => ({id,type:'calc_full', ut, observer, config, utcOffsetMinutes}));
+    return this.dispatch((id) => ({
+      id,
+      type: 'calc_full',
+      ut,
+      observer,
+      config,
+      utcOffsetMinutes,
+    }));
   }
 
   dispose(): void {

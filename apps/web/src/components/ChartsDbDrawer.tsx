@@ -270,7 +270,9 @@ export function ChartsDbDrawer({
               const suffix = ' (' + c.localDateTime.slice(11, 16) + ')';
               const name = anonymize
                 ? t.native
-                : libEntry && c.name.endsWith(suffix) ? c.name.slice(0, -suffix.length) : c.name;
+                : libEntry && c.name.endsWith(suffix)
+                  ? c.name.slice(0, -suffix.length)
+                  : c.name;
               const when = timestamp(c.localDateTime);
               const place =
                 !anonymize && c.locationName ? c.locationName : formatOffsetStr(c.utcOffsetMinutes);

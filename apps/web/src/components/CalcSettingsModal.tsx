@@ -16,7 +16,12 @@ import {
 } from '@jyotish/core';
 import { Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
 import { useFocusTrap } from '../hooks/useFocusTrap.ts';
-import { UI_TEXT, type Locale, type RetrogradeStyle, type TerminologyStyle } from '../i18n/terms.ts';
+import {
+  UI_TEXT,
+  type Locale,
+  type RetrogradeStyle,
+  type TerminologyStyle,
+} from '../i18n/terms.ts';
 import { Term } from './Term.tsx';
 import type { ChartLayers, ChartStyle } from './VedicChartSvg.tsx';
 import { isPreview } from '../services/channel.ts';
@@ -128,12 +133,7 @@ export function CalcSettingsModal({
             <SlidersHorizontal size={16} color="var(--accent)" />
             <strong>{ru ? 'Настройки вида и расчёта' : 'Display & Calculation Settings'}</strong>
           </div>
-          <button
-            type="button"
-            className="btn btn-icon"
-            onClick={onClose}
-            aria-label={t.close}
-          >
+          <button type="button" className="btn btn-icon" onClick={onClose} aria-label={t.close}>
             <X size={15} />
           </button>
         </div>
@@ -256,9 +256,7 @@ export function CalcSettingsModal({
                   type="button"
                   className={`chip ${retroStyle === 'rx' ? 'active' : ''}`}
                   title={
-                    ru
-                      ? 'Классический астрологический символ ℞'
-                      : 'Classical retrograde glyph ℞'
+                    ru ? 'Классический астрологический символ ℞' : 'Classical retrograde glyph ℞'
                   }
                   onClick={() => onChangeRetroStyle('rx')}
                 >
@@ -297,7 +295,9 @@ export function CalcSettingsModal({
             </div>
 
             <div className="settings-layers-row">
-              <span className="settings-inline-label">{ru ? 'Подписи на карте:' : 'Chart markers:'}</span>
+              <span className="settings-inline-label">
+                {ru ? 'Подписи на карте:' : 'Chart markers:'}
+              </span>
               {(
                 [
                   ['degrees', t.layerDegrees],
@@ -309,7 +309,13 @@ export function CalcSettingsModal({
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, cursor: 'pointer' }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    fontSize: 12,
+                    cursor: 'pointer',
+                  }}
                 >
                   <input
                     type="checkbox"
@@ -320,7 +326,13 @@ export function CalcSettingsModal({
                 </label>
               ))}
               <label
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, cursor: 'pointer' }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  fontSize: 12,
+                  cursor: 'pointer',
+                }}
               >
                 <input
                   type="checkbox"
@@ -379,7 +391,9 @@ export function CalcSettingsModal({
                   {ru ? 'Standard Lahiri (по умолч., Astro.Expert)' : 'Standard Lahiri (Default)'}
                 </option>
                 <option value="lahiri_true_chitrapaksha">
-                  {ru ? 'True Chitrapaksha (180° от Спики, JHora)' : 'True Chitrapaksha (Spica 180°, JHora)'}
+                  {ru
+                    ? 'True Chitrapaksha (180° от Спики, JHora)'
+                    : 'True Chitrapaksha (Spica 180°, JHora)'}
                 </option>
                 <option value="raman">B.V. Raman</option>
                 <option value="krishnamurti">Krishnamurti (KP)</option>
@@ -405,7 +419,9 @@ export function CalcSettingsModal({
                 onChange={(e) => updateCustom({ nodeType: e.target.value as NodeType })}
               >
                 <option value="true">{ru ? 'Истинные (True Nodes)' : 'True Nodes'}</option>
-                <option value="mean">{ru ? 'Средние (Mean Nodes, JHora)' : 'Mean Nodes (JHora)'}</option>
+                <option value="mean">
+                  {ru ? 'Средние (Mean Nodes, JHora)' : 'Mean Nodes (JHora)'}
+                </option>
               </select>
             </div>
 
@@ -427,7 +443,9 @@ export function CalcSettingsModal({
                   {ru ? 'Центр диска + рефракция' : 'Disc center + refraction'}
                 </option>
                 <option value="center_no_refraction">
-                  {ru ? 'Центр диска без рефракции (JHora Hindu)' : 'Disc center, no refraction (JHora Hindu)'}
+                  {ru
+                    ? 'Центр диска без рефракции (JHora Hindu)'
+                    : 'Disc center, no refraction (JHora Hindu)'}
                 </option>
               </select>
             </div>
@@ -469,7 +487,9 @@ export function CalcSettingsModal({
                 id={`${uid}-dasha-year`}
                 className="select"
                 value={config.dashaYearLength}
-                onChange={(e) => updateCustom({ dashaYearLength: e.target.value as DashaYearLength })}
+                onChange={(e) =>
+                  updateCustom({ dashaYearLength: e.target.value as DashaYearLength })
+                }
               >
                 <option value="tropical_365_2425">
                   {ru ? 'Григорианский (365.2425 дн.)' : 'Gregorian (365.2425 days)'}
@@ -488,15 +508,23 @@ export function CalcSettingsModal({
 
             {/* Coordinate Frame & Calendar */}
             <div className="field">
-              <label htmlFor={`${uid}-frame`}>{ru ? 'Система координат' : 'Coordinate Frame'}</label>
+              <label htmlFor={`${uid}-frame`}>
+                {ru ? 'Система координат' : 'Coordinate Frame'}
+              </label>
               <select
                 id={`${uid}-frame`}
                 className="select"
                 value={config.coordinateFrame}
-                onChange={(e) => updateCustom({ coordinateFrame: e.target.value as CoordinateFrame })}
+                onChange={(e) =>
+                  updateCustom({ coordinateFrame: e.target.value as CoordinateFrame })
+                }
               >
-                <option value="geocentric">{ru ? 'Геоцентрическая (стандарт)' : 'Geocentric (standard)'}</option>
-                <option value="topocentric">{ru ? 'Топоцентрическая (поверхность)' : 'Topocentric (surface)'}</option>
+                <option value="geocentric">
+                  {ru ? 'Геоцентрическая (стандарт)' : 'Geocentric (standard)'}
+                </option>
+                <option value="topocentric">
+                  {ru ? 'Топоцентрическая (поверхность)' : 'Topocentric (surface)'}
+                </option>
               </select>
             </div>
 
@@ -574,10 +602,16 @@ export function CalcSettingsModal({
                 value={config.vargaVariants.D2}
                 onChange={(e) => updateVarga('D2', e.target.value as VargaVariants['D2'])}
               >
-                <option value="parashara">{ru ? 'Парашара (Рак / Лев)' : 'Parashara (Cancer / Leo)'}</option>
-                <option value="kashinatha">{ru ? 'Кашинатха (JHora)' : 'Kashinatha (JHora)'}</option>
+                <option value="parashara">
+                  {ru ? 'Парашара (Рак / Лев)' : 'Parashara (Cancer / Leo)'}
+                </option>
+                <option value="kashinatha">
+                  {ru ? 'Кашинатха (JHora)' : 'Kashinatha (JHora)'}
+                </option>
                 <option value="somanatha">{ru ? 'Соманатха' : 'Somanatha'}</option>
-                <option value="parivritti">{ru ? 'Паривритти (12 знаков)' : 'Parivritti (12 signs)'}</option>
+                <option value="parivritti">
+                  {ru ? 'Паривритти (12 знаков)' : 'Parivritti (12 signs)'}
+                </option>
               </select>
             </div>
 
@@ -596,7 +630,9 @@ export function CalcSettingsModal({
                 value={config.vargaVariants.D3}
                 onChange={(e) => updateVarga('D3', e.target.value as VargaVariants['D3'])}
               >
-                <option value="parashara">{ru ? 'Парашара (1 / 5 / 9)' : 'Parashara (1 / 5 / 9)'}</option>
+                <option value="parashara">
+                  {ru ? 'Парашара (1 / 5 / 9)' : 'Parashara (1 / 5 / 9)'}
+                </option>
                 <option value="jagannatha">{ru ? 'Джаганнатха' : 'Jagannatha'}</option>
                 <option value="somanatha">{ru ? 'Соманатха' : 'Somanatha'}</option>
               </select>
@@ -648,7 +684,15 @@ export function CalcSettingsModal({
           </div>
 
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 4 }}>
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, cursor: 'pointer' }}>
+            <label
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                fontSize: 12.5,
+                cursor: 'pointer',
+              }}
+            >
               <input
                 type="checkbox"
                 checked={config.ketuAspects !== false}
@@ -659,13 +703,24 @@ export function CalcSettingsModal({
               </span>
             </label>
 
-            <div style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: 6, fontSize: 12.5, maxWidth: '100%' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: 6,
+                fontSize: 12.5,
+                maxWidth: '100%',
+              }}
+            >
               <Term id="concept.chara_karakas">{ru ? 'Чара-караки' : 'Chara karakas'}</Term>
               <select
                 className="select"
                 aria-label={ru ? 'Схема чара-карак' : 'Chara karaka scheme'}
                 value={config.charaKarakaScheme}
-                onChange={(e) => updateCustom({ charaKarakaScheme: e.target.value === '8' ? 8 : 7 })}
+                onChange={(e) =>
+                  updateCustom({ charaKarakaScheme: e.target.value === '8' ? 8 : 7 })
+                }
               >
                 <option value="7">{ru ? '7 · без узлов' : '7 · no nodes'}</option>
                 <option value="8">{ru ? '8 · с Раху' : '8 · include Rahu'}</option>

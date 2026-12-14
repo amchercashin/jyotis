@@ -157,7 +157,9 @@ export function PwaInstallModal({
                 <span className="install-step-num">3</span>
                 <div>
                   <strong>
-                    {ru ? 'Нажмите «Добавить» и открывайте с новой иконки' : 'Tap “Add” and launch from the new icon'}
+                    {ru
+                      ? 'Нажмите «Добавить» и открывайте с новой иконки'
+                      : 'Tap “Add” and launch from the new icon'}
                   </strong>
                   <div className="install-step-sub">
                     <CheckCircle2 size={12.5} style={{ verticalAlign: '-2px', marginRight: 4 }} />
@@ -196,7 +198,9 @@ export function PwaInstallModal({
               <li>
                 <span className="install-step-num">1</span>
                 <div>
-                  <strong>{ru ? 'Откройте меню «Файл» в Safari' : 'Open the File menu in Safari'}</strong>
+                  <strong>
+                    {ru ? 'Откройте меню «Файл» в Safari' : 'Open the File menu in Safari'}
+                  </strong>
                   <div className="install-step-sub">
                     {ru
                       ? 'В верхней строке macOS выберите Файл → «Добавить в Dock…».'

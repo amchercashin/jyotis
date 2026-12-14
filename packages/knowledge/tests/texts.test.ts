@@ -64,7 +64,13 @@ describe('@jyotish/knowledge full-text engine & routing', () => {
       { view: 'treatise', treatiseId: 'bphs' },
       { view: 'chapter', treatiseId: 'bphs', chapter: '75' },
       { view: 'chapter', treatiseId: 'bphs', chapter: '11', verseRef: '2', edition: 'local' },
-      { view: 'chapter', treatiseId: 'bphs', chapter: '6', highlightTermId:'chart.D9', edition: 'corpus' },
+      {
+        view: 'chapter',
+        treatiseId: 'bphs',
+        chapter: '6',
+        highlightTermId: 'chart.D9',
+        edition: 'corpus',
+      },
       {
         view: 'chapter',
         treatiseId: 'bphs',
@@ -97,7 +103,10 @@ describe('@jyotish/knowledge full-text engine & routing', () => {
     ).toBe('https://example.com/jyotis/?window=pedia#pedia/text/bphs/39/1-5');
     expect(buildCanonicalPassageKey('bphs', 75, '1-2')).toBe('bphs:75:1-2');
     expect(
-      sourceRefToPediaRoute({ treatiseId: 'phaladeepika', chapter: 6, verses: '1-3' }, 'yoga.ruchaka'),
+      sourceRefToPediaRoute(
+        { treatiseId: 'phaladeepika', chapter: 6, verses: '1-3' },
+        'yoga.ruchaka',
+      ),
     ).toEqual({
       view: 'chapter',
       treatiseId: 'phaladeepika',

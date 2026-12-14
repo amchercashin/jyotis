@@ -179,9 +179,7 @@ function estimateSambandhaHeightMm(items: readonly DetectedYoga[], locale: Local
  * any chart — minimal, yoga-heavy, historical, or note-heavy — always prints cleanly
  * on an exact integer number of balanced A4 sheets without awkward orphan spillovers.
  */
-export function planPrintContinuationPages(
-  input: PlanContinuationInput,
-): PrintContinuationPage[] {
+export function planPrintContinuationPages(input: PlanContinuationInput): PrintContinuationPage[] {
   const budget = A4_GEOMETRY.continuationBudgetMm;
   const pages: { blocks: PrintBlock[]; usedMm: number }[] = [{ blocks: [], usedMm: 0 }];
 
@@ -296,9 +294,7 @@ export function planPrintContinuationPages(
   if (noteParagraphs.length > 0) {
     const headingMm = 7.5;
     const totalNotesMm =
-      headingMm +
-      noteParagraphs.reduce((sum, p) => sum + estimateNoteParagraphHeightMm(p), 0) +
-      4;
+      headingMm + noteParagraphs.reduce((sum, p) => sum + estimateNoteParagraphHeightMm(p), 0) + 4;
 
     const freeNow = budget - currentPage().usedMm;
     // Anti-stub: if full notes fit on 1 fresh page and current page has very little room left,

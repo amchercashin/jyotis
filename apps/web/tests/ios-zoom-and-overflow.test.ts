@@ -48,8 +48,7 @@ function runViewportScript(
     },
   };
   const mockDocument = {
-    querySelector: (selector: string) =>
-      selector === 'meta[name="viewport"]' ? mockMeta : null,
+    querySelector: (selector: string) => (selector === 'meta[name="viewport"]' ? mockMeta : null),
   };
   const mockNavigator = { userAgent, maxTouchPoints };
   const fn = new Function('navigator', 'document', getViewportScript());
@@ -146,7 +145,9 @@ describe('iOS zoom & horizontal overflow hardening', () => {
     const meta = /<meta name="viewport" content="([^"]+)"/.exec(INDEX_HTML);
     expect(meta?.[1]).toBe(BASE_VIEWPORT);
     expect(INDEX_HTML).not.toMatch(/user-scalable\s*=\s*(no|0)/i);
-    expect(INDEX_HTML.indexOf(getViewportScript())).toBeLessThan(INDEX_HTML.indexOf('/src/main.tsx'));
+    expect(INDEX_HTML.indexOf(getViewportScript())).toBeLessThan(
+      INDEX_HTML.indexOf('/src/main.tsx'),
+    );
   });
 
   it('adds maximum-scale=1 on iPhone, iPhone PWA, and iPad (including desktop-mode iPadOS)', () => {

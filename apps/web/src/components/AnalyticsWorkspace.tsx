@@ -33,9 +33,7 @@ import { Term } from './Term.tsx';
 import type { ChartViewId } from './VedicChartSvg.tsx';
 import { YogasPanel } from './YogasPanel.tsx';
 
-const DashaTree = lazy(() =>
-  import('./DashaTree.tsx').then((m) => ({ default: m.DashaTree })),
-);
+const DashaTree = lazy(() => import('./DashaTree.tsx').then((m) => ({ default: m.DashaTree })));
 
 import type { PeriodLookup } from './DashaTree.tsx';
 import { Positions, type PositionsControls } from './Positions.tsx';
@@ -181,84 +179,113 @@ export function AnalyticsWorkspace({
   const highlighted = [
     selectedGraha && formatGrahaName(selectedGraha, locale, terminology),
     pinnedYoga && (locale === 'ru' ? pinnedYoga.nameRu : pinnedYoga.nameEn),
-  ].filter(Boolean).join(' · ');
-  const clearLabel = (locale === 'ru' ? 'Снять выделение' : 'Clear highlight') + ' · ' + highlighted;
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const clearLabel =
+    (locale === 'ru' ? 'Снять выделение' : 'Clear highlight') + ' · ' + highlighted;
   const clearHighlight = highlighted && (
-    <button type="button" className="btn clear-highlight" aria-label={clearLabel} title={clearLabel}
+    <button
+      type="button"
+      className="btn clear-highlight"
+      aria-label={clearLabel}
+      title={clearLabel}
       onClick={() => {
         onSelectGraha(null);
         onPinYoga(null);
       }}
     >
-      <span>{highlighted}</span><span aria-hidden="true">×</span>
+      <span>{highlighted}</span>
+      <span aria-hidden="true">×</span>
     </button>
   );
   const renderGrahasTableContent = () => {
     if (!chart) return null;
     return (
       <>
-        <Positions {...positions} onReloadApp={onReloadApp} chart={chart} locale={locale} terminology={terminology}
-          retroStyle={retroStyle} selected={selectedGraha} select={onSelectGraha} />
+        <Positions
+          {...positions}
+          onReloadApp={onReloadApp}
+          chart={chart}
+          locale={locale}
+          terminology={terminology}
+          retroStyle={retroStyle}
+          selected={selectedGraha}
+          select={onSelectGraha}
+        />
 
         {positions.view === 'details' && (
-        <div style={{ marginTop: 10 }}>
-          <button
-            type="button"
-            className="btn btn-wrap"
-            style={{ padding: '4px 9px', fontSize: 11.5 }}
-            aria-expanded={showChalitCusps}
-            onClick={onToggleChalitCusps}
-          >
-            {showChalitCusps
-              ? locale === 'ru'
-                ? '▾ Скрыть куспиды Шрипати (Мадхья / Сандхи)'
-                : '▾ Hide Sripati Cusps (Madhya / Sandhi)'
-              : locale === 'ru'
-                ? '▸ Куспиды Бхава-чалит (Шрипати)'
-                : '▸ Sripati Bhava Chalit Cusps'}
-          </button>
-          {showChalitCusps && (
-            <div className="table-wrap tabular" style={{ marginTop: 8 }}>
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>{locale === 'ru' ? 'Дом' : 'House'}</th>
-                    <th><Term id="concept.sandhi">{locale === 'ru' ? 'Начало (Сандхи)' : 'Start (Sandhi)'}</Term></th>
-                    <th><Term id="concept.madhya">{locale === 'ru' ? 'Середина (Мадхья)' : 'Midpoint (Madhya)'}</Term></th>
-                    <th><Term id="concept.sandhi">{locale === 'ru' ? 'Конец (Сандхи)' : 'End (Sandhi)'}</Term></th>
-                    <th>{locale === 'ru' ? 'Ширина' : 'Span'}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {chart.chalit.houses.map((h) => {
-                    const sStart = (Math.floor(h.sandhiStart / 30) % 12) as RashiIndex;
-                    const sEnd = (Math.floor(h.sandhiEnd / 30) % 12) as RashiIndex;
-                    return (
-                      <tr key={h.house} style={{ cursor: 'default' }}>
-                        <td>
-                          <strong>{h.house}</strong>
-                        </td>
-                        <td>
-                          {formatRashiName(sStart, locale, terminology)}{' '}
-                          {formatDms(h.sandhiStart % 30)}
-                        </td>
-                        <td>
-                          {formatRashiName(h.madhyaSign, locale, terminology)}{' '}
-                          {formatDms(h.bhavaMadhya % 30)}
-                        </td>
-                        <td>
-                          {formatRashiName(sEnd, locale, terminology)}{' '}
-                          {formatDms(h.sandhiEnd % 30)}
-                        </td>
-                        <td>{h.spanDeg.toFixed(1)}°</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>)}
+          <div style={{ marginTop: 10 }}>
+            <button
+              type="button"
+              className="btn btn-wrap"
+              style={{ padding: '4px 9px', fontSize: 11.5 }}
+              aria-expanded={showChalitCusps}
+              onClick={onToggleChalitCusps}
+            >
+              {showChalitCusps
+                ? locale === 'ru'
+                  ? '▾ Скрыть куспиды Шрипати (Мадхья / Сандхи)'
+                  : '▾ Hide Sripati Cusps (Madhya / Sandhi)'
+                : locale === 'ru'
+                  ? '▸ Куспиды Бхава-чалит (Шрипати)'
+                  : '▸ Sripati Bhava Chalit Cusps'}
+            </button>
+            {showChalitCusps && (
+              <div className="table-wrap tabular" style={{ marginTop: 8 }}>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>{locale === 'ru' ? 'Дом' : 'House'}</th>
+                      <th>
+                        <Term id="concept.sandhi">
+                          {locale === 'ru' ? 'Начало (Сандхи)' : 'Start (Sandhi)'}
+                        </Term>
+                      </th>
+                      <th>
+                        <Term id="concept.madhya">
+                          {locale === 'ru' ? 'Середина (Мадхья)' : 'Midpoint (Madhya)'}
+                        </Term>
+                      </th>
+                      <th>
+                        <Term id="concept.sandhi">
+                          {locale === 'ru' ? 'Конец (Сандхи)' : 'End (Sandhi)'}
+                        </Term>
+                      </th>
+                      <th>{locale === 'ru' ? 'Ширина' : 'Span'}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {chart.chalit.houses.map((h) => {
+                      const sStart = (Math.floor(h.sandhiStart / 30) % 12) as RashiIndex;
+                      const sEnd = (Math.floor(h.sandhiEnd / 30) % 12) as RashiIndex;
+                      return (
+                        <tr key={h.house} style={{ cursor: 'default' }}>
+                          <td>
+                            <strong>{h.house}</strong>
+                          </td>
+                          <td>
+                            {formatRashiName(sStart, locale, terminology)}{' '}
+                            {formatDms(h.sandhiStart % 30)}
+                          </td>
+                          <td>
+                            {formatRashiName(h.madhyaSign, locale, terminology)}{' '}
+                            {formatDms(h.bhavaMadhya % 30)}
+                          </td>
+                          <td>
+                            {formatRashiName(sEnd, locale, terminology)}{' '}
+                            {formatDms(h.sandhiEnd % 30)}
+                          </td>
+                          <td>{h.spanDeg.toFixed(1)}°</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
       </>
     );
   };
@@ -311,8 +338,9 @@ export function AnalyticsWorkspace({
     return (
       <div>
         <div className="tabular" style={{ fontSize: 11.5, color: 'var(--muted)', marginBottom: 8 }}>
-          <strong>{locale === 'ru' ? 'Панчанга рождения' : 'Birth panchanga'}</strong> · {birthDate} {birthTime} · <Term id="concept.ayanamsha">{t.ayanamsha}</Term>: {formatDms(chart.ayanamshaDeg)} (
-          {formatAyanamshaName(chart.config.ayanamsha, locale)})
+          <strong>{locale === 'ru' ? 'Панчанга рождения' : 'Birth panchanga'}</strong> · {birthDate}{' '}
+          {birthTime} · <Term id="concept.ayanamsha">{t.ayanamsha}</Term>:{' '}
+          {formatDms(chart.ayanamshaDeg)} ({formatAyanamshaName(chart.config.ayanamsha, locale)})
         </div>
         <div className="panchanga-grid tabular">
           <div className="panchanga-cell">
@@ -328,7 +356,12 @@ export function AnalyticsWorkspace({
           <div className="panchanga-cell">
             <div
               className="panchanga-k"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 4,
+              }}
             >
               <Term id="panchanga.vara">{t.vara}</Term>
               {chart.panchanga.vara.isBeforeSunrise && (
@@ -378,7 +411,12 @@ export function AnalyticsWorkspace({
           <div className="panchanga-cell">
             <div
               className="panchanga-k"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 4,
+              }}
             >
               <span>{t.sunrise}</span>
               {chart.sunRiseSet.polarCondition !== 'normal' && (
@@ -436,9 +474,7 @@ export function AnalyticsWorkspace({
           <div className="notice-warn" style={{ marginTop: 8, marginBottom: 0 }}>
             <strong>
               <Term id="status.graha_yuddha">
-                {locale === 'ru'
-                  ? 'Граха-юддха (планетная война)'
-                  : 'Graha Yuddha (Planetary War)'}
+                {locale === 'ru' ? 'Граха-юддха (планетная война)' : 'Graha Yuddha (Planetary War)'}
               </Term>
               :
             </strong>{' '}
@@ -478,18 +514,34 @@ export function AnalyticsWorkspace({
   );
 
   const { targetJd, offset } = periodLookup.clock;
-  const period = chart && targetJd !== null ? findActiveVimshottariChainFromSummary(chart.vimshottari, chart.jdUt, targetJd, 2) : [];
+  const period =
+    chart && targetJd !== null
+      ? findActiveVimshottariChainFromSummary(chart.vimshottari, chart.jdUt, targetJd, 2)
+      : [];
   const renderInspectorPanel = () => (
     <div className="panel inspector-panel">
-      {!selectedGraha && centerTab!=='dasha' && period.length>0 && !layout.splitAnalytics && (
-        <button type="button" className="period-link" onClick={()=>{
-          onChangeCenterTab('dasha');
-          if (isMobileViewport) {onChangeMobileSection('dasha'); window.scrollTo(0,0);}
-        }}>
-          <span>{periodLookup.selection.time && targetJd !== null && offset !== null
-            ? `${t.dashaTab} · ${periodLookup.format(targetJd)} · ${formatOffsetStr(offset)}`
-            : (locale==='ru'?'Вимшоттари сейчас':'Vimshottari now')}</span>
-          <strong>{period.map(p=>formatGrahaName(p.lord,locale,terminology)).join(' / ')} →</strong>
+      {!selectedGraha && centerTab !== 'dasha' && period.length > 0 && !layout.splitAnalytics && (
+        <button
+          type="button"
+          className="period-link"
+          onClick={() => {
+            onChangeCenterTab('dasha');
+            if (isMobileViewport) {
+              onChangeMobileSection('dasha');
+              window.scrollTo(0, 0);
+            }
+          }}
+        >
+          <span>
+            {periodLookup.selection.time && targetJd !== null && offset !== null
+              ? `${t.dashaTab} · ${periodLookup.format(targetJd)} · ${formatOffsetStr(offset)}`
+              : locale === 'ru'
+                ? 'Вимшоттари сейчас'
+                : 'Vimshottari now'}
+          </span>
+          <strong>
+            {period.map((p) => formatGrahaName(p.lord, locale, terminology)).join(' / ')} →
+          </strong>
         </button>
       )}
       {chart ? (
@@ -564,9 +616,7 @@ export function AnalyticsWorkspace({
   const renderDedicatedDashaPanel = () => (
     <section className="panel dasha-panel">
       <div className="panel-title">
-        <span>
-          {locale === 'ru' ? 'Вимшоттари и транзиты' : 'Vimshottari & transits'}
-        </span>
+        <span>{locale === 'ru' ? 'Вимшоттари и транзиты' : 'Vimshottari & transits'}</span>
       </div>
       {renderDashaContent()}
     </section>
@@ -590,7 +640,11 @@ export function AnalyticsWorkspace({
               </span>
               <span className="tabular right-meta-date">
                 {birthDate} {birthTime} · {formatOffsetStr(utcOffsetMinutes)}
-                {dirty && <span className="right-meta-dirty">{locale === 'ru' ? 'Не сохранено' : 'Unsaved'}</span>}
+                {dirty && (
+                  <span className="right-meta-dirty">
+                    {locale === 'ru' ? 'Не сохранено' : 'Unsaved'}
+                  </span>
+                )}
               </span>
             </button>
           ) : (
@@ -656,65 +710,69 @@ export function AnalyticsWorkspace({
                   mobileSection !== 'table' && mobileSection !== 'dasha' ? 'mobile-hide' : ''
                 }`}
               >
-                {(!isMobileViewport || centerTab !== 'dasha') && <div className="chart-toolbar" style={{ marginBottom: 8 }}>
-                  <div className="chip-group compact-chips analysis-tabs">
-                    <button
-                      type="button"
-                      className={`chip ${centerTab === 'table' ? 'active' : ''}`}
-                      onClick={() => {
-                        onChangeCenterTab('table');
-                        onChangeMobileSection('table');
-                      }}
-                    >
-                      {t.tableTab}
-                    </button>
-                    <button
-                      type="button"
-                      className={`chip ${centerTab === 'yogas' ? 'active' : ''}`}
-                      onClick={() => {
-                        onChangeCenterTab('yogas');
-                        onChangeMobileSection('table');
-                      }}
-                    >
-                      {t.yogasTab}
-                      {yogaReport ? ` (${yogaReport.all.length})` : ''}
-                    </button>
-                    {!isMobileViewport && (<button
-                      type="button"
-                      className={`chip ${centerTab === 'dasha' ? 'active' : ''}`}
-                      onClick={() => {
-                        onChangeCenterTab('dasha');
-                        onChangeMobileSection('dasha');
-                      }}
-                    >
-                      {locale === 'ru' ? 'Вимшоттари и транзиты' : 'Vimshottari & transits'}
-                    </button>)}
-                    <button
-                      type="button"
-                      className={`chip ${centerTab === 'panchanga' ? 'active' : ''}`}
-                      onClick={() => {
-                        onChangeCenterTab('panchanga');
-                        if (isMobileViewport) onChangeMobileSection('table');
-                      }}
-                    >
-                      {t.panchangaTab}
-                    </button>
-                    <button
-                      type="button"
-                      className={`chip ${centerTab === 'notes' ? 'active' : ''}`}
-                      onClick={() => {
-                        onChangeCenterTab('notes');
-                        if (isMobileViewport) onChangeMobileSection('table');
-                      }}
-                    >
-                      {t.notesTab}
-                      {!anonymize && notes.trim().length > 0 && (
-                        <span className="chip-note-dot" aria-hidden="true" />
+                {(!isMobileViewport || centerTab !== 'dasha') && (
+                  <div className="chart-toolbar" style={{ marginBottom: 8 }}>
+                    <div className="chip-group compact-chips analysis-tabs">
+                      <button
+                        type="button"
+                        className={`chip ${centerTab === 'table' ? 'active' : ''}`}
+                        onClick={() => {
+                          onChangeCenterTab('table');
+                          onChangeMobileSection('table');
+                        }}
+                      >
+                        {t.tableTab}
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip ${centerTab === 'yogas' ? 'active' : ''}`}
+                        onClick={() => {
+                          onChangeCenterTab('yogas');
+                          onChangeMobileSection('table');
+                        }}
+                      >
+                        {t.yogasTab}
+                        {yogaReport ? ` (${yogaReport.all.length})` : ''}
+                      </button>
+                      {!isMobileViewport && (
+                        <button
+                          type="button"
+                          className={`chip ${centerTab === 'dasha' ? 'active' : ''}`}
+                          onClick={() => {
+                            onChangeCenterTab('dasha');
+                            onChangeMobileSection('dasha');
+                          }}
+                        >
+                          {locale === 'ru' ? 'Вимшоттари и транзиты' : 'Vimshottari & transits'}
+                        </button>
                       )}
-                    </button>
+                      <button
+                        type="button"
+                        className={`chip ${centerTab === 'panchanga' ? 'active' : ''}`}
+                        onClick={() => {
+                          onChangeCenterTab('panchanga');
+                          if (isMobileViewport) onChangeMobileSection('table');
+                        }}
+                      >
+                        {t.panchangaTab}
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip ${centerTab === 'notes' ? 'active' : ''}`}
+                        onClick={() => {
+                          onChangeCenterTab('notes');
+                          if (isMobileViewport) onChangeMobileSection('table');
+                        }}
+                      >
+                        {t.notesTab}
+                        {!anonymize && notes.trim().length > 0 && (
+                          <span className="chip-note-dot" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                    {clearHighlight}
                   </div>
-                  {clearHighlight}
-                </div>}
+                )}
 
                 {centerTab === 'table' && renderGrahasTableContent()}
                 {centerTab === 'yogas' && renderYogasContent()}
@@ -724,16 +782,15 @@ export function AnalyticsWorkspace({
               </section>
             )}
             <aside
-              style={inspectorFirst && selectedGraha && !isMobileViewport ? { order: -1 } : undefined}
+              style={
+                inspectorFirst && selectedGraha && !isMobileViewport ? { order: -1 } : undefined
+              }
               className={`inspector-col ${
-                mobileSection !== 'charts' || mobileSheetOpen
-                  ? 'mobile-hide'
-                  : ''
+                mobileSection !== 'charts' || mobileSheetOpen ? 'mobile-hide' : ''
               }`}
             >
               {renderInspectorPanel()}
             </aside>
-
           </>
         ) : layout.mode === 'panorama-3col' ? (
           <>
@@ -787,9 +844,7 @@ export function AnalyticsWorkspace({
             )}
 
             {chart && (
-              <div className="analytics-col analytics-col-dasha">
-                {renderDedicatedDashaPanel()}
-              </div>
+              <div className="analytics-col analytics-col-dasha">{renderDedicatedDashaPanel()}</div>
             )}
 
             <aside className="analytics-col analytics-col-inspector inspector-col">
@@ -812,9 +867,7 @@ export function AnalyticsWorkspace({
             )}
 
             {chart && (
-              <div className="analytics-col analytics-col-dasha">
-                {renderDedicatedDashaPanel()}
-              </div>
+              <div className="analytics-col analytics-col-dasha">{renderDedicatedDashaPanel()}</div>
             )}
 
             <aside className="analytics-col analytics-col-inspector inspector-col">
@@ -822,9 +875,7 @@ export function AnalyticsWorkspace({
             </aside>
 
             {chart && (
-              <div className="analytics-col analytics-col-extra">
-                {renderPanchangaNotesPanel()}
-              </div>
+              <div className="analytics-col analytics-col-extra">{renderPanchangaNotesPanel()}</div>
             )}
           </>
         ) : (

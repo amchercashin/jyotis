@@ -1,9 +1,11 @@
+import { ALL_GRAHAS, type CelestialBody, type VargaVariants } from '@jyotish/ephemeris-interface';
 import {
-  ALL_GRAHAS,
-  type CelestialBody,
-  type VargaVariants,
-} from '@jyotish/ephemeris-interface';
-import { nakshatraQuarters, getDegreeInSign, getRashiIndex, normalizeLongitude, type RashiIndex } from './zodiac.ts';
+  nakshatraQuarters,
+  getDegreeInSign,
+  getRashiIndex,
+  normalizeLongitude,
+  type RashiIndex,
+} from './zodiac.ts';
 
 export type VargaId =
   | 'D1'
@@ -35,22 +37,166 @@ export interface VargaMeta {
 }
 
 export const SHODASHAVARGAS: readonly VargaMeta[] = [
-  { id: 'D1', division: 1, en: 'Rashi', ru: 'Раши (Натал)', sanskrit: 'Rāśi', devanagari: 'राशि', domainRu: 'Общая судьба, тело, личность', domainEn: 'Overall life, body, self' },
-  { id: 'D2', division: 2, en: 'Hora', ru: 'Хора', sanskrit: 'Horā', devanagari: 'होरा', domainRu: 'Богатство и ресурсы', domainEn: 'Wealth & resources' },
-  { id: 'D3', division: 3, en: 'Drekkana', ru: 'Дреккана', sanskrit: 'Drekkāṇa', devanagari: 'द्रेक्काण', domainRu: 'Братья/сёстры, смелость, усилия', domainEn: 'Siblings, courage, initiative' },
-  { id: 'D4', division: 4, en: 'Chaturthamsha', ru: 'Чатуртхамша', sanskrit: 'Caturthāṁśa', devanagari: 'चतुर्थांश', domainRu: 'Недвижимость, дом, удача', domainEn: 'Property, home, fortune' },
-  { id: 'D7', division: 7, en: 'Saptamsha', ru: 'Саптамша', sanskrit: 'Saptāṁśa', devanagari: 'सप्तांश', domainRu: 'Дети и творческое продолжение', domainEn: 'Children & progeny' },
-  { id: 'D9', division: 9, en: 'Navamsha', ru: 'Навамша', sanskrit: 'Navāṁśa', devanagari: 'नवांश', domainRu: 'Брак, дхарма, внутренняя сила', domainEn: 'Marriage, dharma, inner strength' },
-  { id: 'D10', division: 10, en: 'Dashamsha', ru: 'Дашамша', sanskrit: 'Daśāṁśa', devanagari: 'दशांश', domainRu: 'Карьера, статус, профессия', domainEn: 'Career, status, achievement' },
-  { id: 'D12', division: 12, en: 'Dwadashamsha', ru: 'Двадашамша', sanskrit: 'Dvādaśāṁśa', devanagari: 'द्वादशांश', domainRu: 'Родители и родовая линия', domainEn: 'Parents & ancestry' },
-  { id: 'D16', division: 16, en: 'Shodashamsha', ru: 'Шодашамша', sanskrit: 'Ṣoḍaśāṁśa', devanagari: 'षोडशांश', domainRu: 'Транспорт, комфорт, счастье', domainEn: 'Vehicles, comforts, happiness' },
-  { id: 'D20', division: 20, en: 'Vimshamsha', ru: 'Вимшамша', sanskrit: 'Viṁśāṁśa', devanagari: 'विंशांश', domainRu: 'Духовная практика и упасана', domainEn: 'Spiritual practice & devotion' },
-  { id: 'D24', division: 24, en: 'Siddhamsha', ru: 'Сиддхамша', sanskrit: 'Caturviṁśāṁśa', devanagari: 'चतुर्विंशांश', domainRu: 'Образование, знания, учёность', domainEn: 'Education, learning, scholarship' },
-  { id: 'D27', division: 27, en: 'Bhamsha', ru: 'Бхамша', sanskrit: 'Saptaviṁśāṁśa', devanagari: 'सप्तविंशांश', domainRu: 'Физическая сила и уязвимости', domainEn: 'Physical strength & vulnerabilities' },
-  { id: 'D30', division: 30, en: 'Trimshamsha', ru: 'Тримшамша', sanskrit: 'Triṁśāṁśa', devanagari: 'त्रिंशांश', domainRu: 'Испытания и скрытые слабости', domainEn: 'Adversities & hidden challenges' },
-  { id: 'D40', division: 40, en: 'Khavedamsha', ru: 'Кхаведамша', sanskrit: 'Khavedāṁśa', devanagari: 'खवेदांश', domainRu: 'Материнская линия, тонкая удача', domainEn: 'Maternal lineage, auspiciousness' },
-  { id: 'D45', division: 45, en: 'Akshavedamsha', ru: 'Акшаведамша', sanskrit: 'Akṣavedāṁśa', devanagari: 'अक्षवेदांश', domainRu: 'Отцовская линия, характер', domainEn: 'Paternal lineage, character' },
-  { id: 'D60', division: 60, en: 'Shashtiamsha', ru: 'Шаштиамша', sanskrit: 'Ṣaṣṭyāṁśa', devanagari: 'षष्ट्यंश', domainRu: 'Прошлая карма, ректификация', domainEn: 'Past karma, fine rectification' },
+  {
+    id: 'D1',
+    division: 1,
+    en: 'Rashi',
+    ru: 'Раши (Натал)',
+    sanskrit: 'Rāśi',
+    devanagari: 'राशि',
+    domainRu: 'Общая судьба, тело, личность',
+    domainEn: 'Overall life, body, self',
+  },
+  {
+    id: 'D2',
+    division: 2,
+    en: 'Hora',
+    ru: 'Хора',
+    sanskrit: 'Horā',
+    devanagari: 'होरा',
+    domainRu: 'Богатство и ресурсы',
+    domainEn: 'Wealth & resources',
+  },
+  {
+    id: 'D3',
+    division: 3,
+    en: 'Drekkana',
+    ru: 'Дреккана',
+    sanskrit: 'Drekkāṇa',
+    devanagari: 'द्रेक्काण',
+    domainRu: 'Братья/сёстры, смелость, усилия',
+    domainEn: 'Siblings, courage, initiative',
+  },
+  {
+    id: 'D4',
+    division: 4,
+    en: 'Chaturthamsha',
+    ru: 'Чатуртхамша',
+    sanskrit: 'Caturthāṁśa',
+    devanagari: 'चतुर्थांश',
+    domainRu: 'Недвижимость, дом, удача',
+    domainEn: 'Property, home, fortune',
+  },
+  {
+    id: 'D7',
+    division: 7,
+    en: 'Saptamsha',
+    ru: 'Саптамша',
+    sanskrit: 'Saptāṁśa',
+    devanagari: 'सप्तांश',
+    domainRu: 'Дети и творческое продолжение',
+    domainEn: 'Children & progeny',
+  },
+  {
+    id: 'D9',
+    division: 9,
+    en: 'Navamsha',
+    ru: 'Навамша',
+    sanskrit: 'Navāṁśa',
+    devanagari: 'नवांश',
+    domainRu: 'Брак, дхарма, внутренняя сила',
+    domainEn: 'Marriage, dharma, inner strength',
+  },
+  {
+    id: 'D10',
+    division: 10,
+    en: 'Dashamsha',
+    ru: 'Дашамша',
+    sanskrit: 'Daśāṁśa',
+    devanagari: 'दशांश',
+    domainRu: 'Карьера, статус, профессия',
+    domainEn: 'Career, status, achievement',
+  },
+  {
+    id: 'D12',
+    division: 12,
+    en: 'Dwadashamsha',
+    ru: 'Двадашамша',
+    sanskrit: 'Dvādaśāṁśa',
+    devanagari: 'द्वादशांश',
+    domainRu: 'Родители и родовая линия',
+    domainEn: 'Parents & ancestry',
+  },
+  {
+    id: 'D16',
+    division: 16,
+    en: 'Shodashamsha',
+    ru: 'Шодашамша',
+    sanskrit: 'Ṣoḍaśāṁśa',
+    devanagari: 'षोडशांश',
+    domainRu: 'Транспорт, комфорт, счастье',
+    domainEn: 'Vehicles, comforts, happiness',
+  },
+  {
+    id: 'D20',
+    division: 20,
+    en: 'Vimshamsha',
+    ru: 'Вимшамша',
+    sanskrit: 'Viṁśāṁśa',
+    devanagari: 'विंशांश',
+    domainRu: 'Духовная практика и упасана',
+    domainEn: 'Spiritual practice & devotion',
+  },
+  {
+    id: 'D24',
+    division: 24,
+    en: 'Siddhamsha',
+    ru: 'Сиддхамша',
+    sanskrit: 'Caturviṁśāṁśa',
+    devanagari: 'चतुर्विंशांश',
+    domainRu: 'Образование, знания, учёность',
+    domainEn: 'Education, learning, scholarship',
+  },
+  {
+    id: 'D27',
+    division: 27,
+    en: 'Bhamsha',
+    ru: 'Бхамша',
+    sanskrit: 'Saptaviṁśāṁśa',
+    devanagari: 'सप्तविंशांश',
+    domainRu: 'Физическая сила и уязвимости',
+    domainEn: 'Physical strength & vulnerabilities',
+  },
+  {
+    id: 'D30',
+    division: 30,
+    en: 'Trimshamsha',
+    ru: 'Тримшамша',
+    sanskrit: 'Triṁśāṁśa',
+    devanagari: 'त्रिंशांश',
+    domainRu: 'Испытания и скрытые слабости',
+    domainEn: 'Adversities & hidden challenges',
+  },
+  {
+    id: 'D40',
+    division: 40,
+    en: 'Khavedamsha',
+    ru: 'Кхаведамша',
+    sanskrit: 'Khavedāṁśa',
+    devanagari: 'खवेदांश',
+    domainRu: 'Материнская линия, тонкая удача',
+    domainEn: 'Maternal lineage, auspiciousness',
+  },
+  {
+    id: 'D45',
+    division: 45,
+    en: 'Akshavedamsha',
+    ru: 'Акшаведамша',
+    sanskrit: 'Akṣavedāṁśa',
+    devanagari: 'अक्षवेदांश',
+    domainRu: 'Отцовская линия, характер',
+    domainEn: 'Paternal lineage, character',
+  },
+  {
+    id: 'D60',
+    division: 60,
+    en: 'Shashtiamsha',
+    ru: 'Шаштиамша',
+    sanskrit: 'Ṣaṣṭyāṁśa',
+    devanagari: 'षष्ट्यंश',
+    domainRu: 'Прошлая карма, ректификация',
+    domainEn: 'Past karma, fine rectification',
+  },
 ] as const;
 
 const DEFAULT_VARGA_VARIANTS: VargaVariants = {
@@ -121,8 +267,7 @@ export function calcVargaSign(
     case 'D3': {
       const part = Math.min(2, Math.floor(deg / 10));
       if (variants.D3 === 'jagannatha') {
-        const start =
-          sign % 3 === 0 ? sign : sign % 3 === 1 ? mod12(sign + 8) : mod12(sign + 4);
+        const start = sign % 3 === 0 ? sign : sign % 3 === 1 ? mod12(sign + 8) : mod12(sign + 4);
         return mod12(start + part * 4);
       }
       if (variants.D3 === 'somanatha') {
@@ -275,13 +420,7 @@ export function buildAllShodashavargas(
 ): Record<VargaId, VargaChart> {
   const result = {} as Record<VargaId, VargaChart>;
   for (const meta of SHODASHAVARGAS) {
-    result[meta.id] = buildVargaChart(
-      meta.id,
-      lagnaLon,
-      grahaLongitudes,
-      variants,
-      upagrahas,
-    );
+    result[meta.id] = buildVargaChart(meta.id, lagnaLon, grahaLongitudes, variants, upagrahas);
   }
   return result;
 }

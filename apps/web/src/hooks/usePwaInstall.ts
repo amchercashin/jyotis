@@ -87,8 +87,7 @@ export function usePwaInstall(onInstalled?: () => void): PwaInstallState {
     }
   }, []);
 
-  const canShowInstallGuide =
-    !standalone && (canNativeInstall || platform === 'ios' || macSafari);
+  const canShowInstallGuide = !standalone && (canNativeInstall || platform === 'ios' || macSafari);
 
   return {
     platform,

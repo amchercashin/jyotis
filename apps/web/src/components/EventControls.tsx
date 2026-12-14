@@ -3,8 +3,10 @@ import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
 import { type EventSelection, type EventTime, NOW_AT_BIRTHPLACE } from '../hooks/useEventTime.ts';
 import type { Locale } from '../i18n/terms.ts';
 import { formatOffsetHm, formatOffsetStr, parseOffsetHm } from '../utils/chartHelpers.ts';
+import type { ClockFormat, DateFormatId } from '../utils/dateTimeInput.ts';
 import { adjacentEventTime } from '../utils/periodDates.ts';
 import { CitySearch } from './CitySearch.tsx';
+import { DateInput, TimeInput } from './DateTimeInputs.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
 
 export interface EventControlsProps {
@@ -14,6 +16,8 @@ export interface EventControlsProps {
   onChange: (next: EventSelection) => void;
   hint: boolean;
   dismiss: () => void;
+  dateFormatId?: DateFormatId;
+  clockFormat?: ClockFormat;
 }
 
 export function EventControls({
@@ -23,6 +27,8 @@ export function EventControls({
   onChange,
   hint,
   dismiss,
+  dateFormatId,
+  clockFormat,
   locale,
 }: EventControlsProps & { locale: Locale }) {
   const ru = locale === 'ru';
@@ -76,23 +82,47 @@ export function EventControls({
       </button>
     );
   };
+  const effectiveDateFormat: DateFormatId = dateFormatId ?? (ru ? 'dmy-dot' : 'mdy-slash');
+  const effectiveClockFormat: ClockFormat = clockFormat ?? (ru ? '24h' : '12h');
+  const [datePart, timePart] = date.includes('T')
+    ? [date.slice(0, 10), date.slice(11, 16)]
+    : [date.slice(0, 10), '12:00'];
+  const resetKey = time === null ? 'now' : 'custom';
   return (
     <>
       <div className="period-time">
-        <label className="event-date" htmlFor={panelId + '-date'}>
+        <label className="event-date" htmlFor={`${panelId}-date`}>
           {ru ? 'Дата события' : 'Event date'}
         </label>
         <div className="event-date-picker">
           {stepButton(-1, ru ? 'На день раньше' : 'Previous day')}
-          <input
-            id={panelId + '-date'}
-            className="input tabular"
-            type="datetime-local"
-            min="0001-01-01T00:00"
-            max="9999-12-31T23:59"
-            value={date}
-            onChange={(e) => onChange({ ...selection, time: e.currentTarget.value, fold: null })}
-          />
+          <div className="event-datetime-fields">
+            <DateInput
+              id={`${panelId}-date`}
+              compact
+              value={datePart}
+              calendar="auto"
+              locale={locale}
+              dateFormatId={effectiveDateFormat}
+              resetKey={resetKey}
+              ariaLabel={ru ? 'Дата события' : 'Event date'}
+              onChange={(isoDate) =>
+                onChange({ ...selection, time: `${isoDate}T${timePart || '12:00'}`, fold: null })
+              }
+            />
+            <TimeInput
+              compact
+              value={timePart ? `${timePart}:00` : '12:00:00'}
+              locale={locale}
+              clockFormat={effectiveClockFormat}
+              resetKey={resetKey}
+              ariaLabel={ru ? 'Время события' : 'Event time'}
+              onChange={(isoTime) => {
+                if (!datePart) return;
+                onChange({ ...selection, time: `${datePart}T${isoTime.slice(0, 5)}`, fold: null });
+              }}
+            />
+          </div>
           {stepButton(1, ru ? 'На день позже' : 'Next day')}
         </div>
         <button
