@@ -37,7 +37,7 @@ tools/texts/pilots/codex-bphs/
 
 ```bash
 cd /Users/amchercashin/Developer/jyotis/tools/texts/pilots/codex-bphs/full-book
-codex exec -C . -s workspace-write -a never "$(cat PROMPT.md)"
+codex -a never exec -C . -s workspace-write "$(cat PROMPT.md)"
 ```
 
 Проверка и продолжение:
@@ -60,7 +60,7 @@ python3 validate.py --next      # какая глава следующая; ил
 
 ```bash
 cd /Users/amchercashin/Developer/jyotis/tools/texts/pilots/codex-bphs/chapter-3
-codex exec -C . -s workspace-write -a never "$(cat PROMPT.md)"
+codex -a never exec -C . -s workspace-write "$(cat PROMPT.md)"
 python3 validate.py out/ch-003.json
 ```
 
