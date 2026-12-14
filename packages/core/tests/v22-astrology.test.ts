@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SwissEphemerisWasmProvider } from '@jyotish/ephemeris-swisseph-wasm';
+import * as core from '../src/index.ts';
 import {
   PRESET_CLASSIC_RU,
   RASHIS,
@@ -24,10 +25,10 @@ import {
   getRashiDrishtiTargets,
   hasRashiDrishti,
   localToUtDateTime,
-  serializeChartForAi,
   type FullChartResult,
   type RashiIndex,
 } from '../src/index.ts';
+import { serializeChartForAi } from '../src/aiPassport.ts';
 
 describe('v2.2 Core Modules — Jaimini, Shadbala/Bhavabala, Yogini & Chara Dashas, Transit Insights', () => {
   const provider = new SwissEphemerisWasmProvider();
@@ -265,6 +266,10 @@ describe('v2.2 Core Modules — Jaimini, Shadbala/Bhavabala, Yogini & Chara Dash
       anonymize: true,
       nowJdUt: nowJd,
     } as const;
+
+    it('is exported only from the ai-passport subpath, not from the main core barrel', () => {
+      expect('serializeChartForAi' in core).toBe(false);
+    });
 
     it('includes Shadbala/Bhavabala with units, ranks, norms and an honest status', () => {
       const md = serializeChartForAi(putinChart, meta);

@@ -12,9 +12,9 @@ import {
   findActiveVimshottariChain,
   localToUtDateTime,
   parseJhdFile,
-  serializeChartForAi,
   serializeToJhd,
 } from '../src/index.ts';
+import { serializeChartForAi } from '../src/aiPassport.ts';
 
 describe('@jyotish/core v0.1 — Vargas, Vimshottari, Panchanga, Chalit, Formats', () => {
   const provider = new SwissEphemerisWasmProvider();

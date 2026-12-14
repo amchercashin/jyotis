@@ -1,8 +1,9 @@
-import { type CalendarSystem, type FullChartResult, serializeChartForAi } from '@jyotish/core';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import type { CalendarSystem, FullChartResult } from '@jyotish/core';
+import { serializeChartForAi } from '@jyotish/core/ai-passport';
 import { formatSourceRef } from '@jyotish/knowledge/sources';
 import type { ChartYogaReport } from '@jyotish/rules';
 import { Check, Copy, ExternalLink, Eye, EyeOff, Share2, Sparkles, X } from 'lucide-react';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import { type Locale, type TerminologyStyle, UI_TEXT } from '../i18n/terms.ts';
 import { safeCopyText } from '../services/clipboard.ts';
