@@ -21,8 +21,6 @@ const DRAFT_KEY_PREFIX = channelKey('jyotish_chart_draft_v1');
 const TAB_ID_SESSION_KEY = channelKey('jyotish_draft_tab_id');
 const DRAFT_VERSION = 1;
 
-let memoryTabId: string | null = null;
-
 function newTabId(): string {
   try {
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -52,10 +50,11 @@ export function getChartDraftKey(): string {
       return `${DRAFT_KEY_PREFIX}:${id}`;
     }
   } catch {
-    // ignore and use memory tab id
+    // fall through to the shared key
   }
-  if (!memoryTabId) memoryTabId = newTabId();
-  return `${DRAFT_KEY_PREFIX}:${memoryTabId}`;
+  // Without sessionStorage there is no stable per-tab id across reloads, so a
+  // single shared key is better than losing the draft on reload altogether.
+  return DRAFT_KEY_PREFIX;
 }
 
 interface DraftStorage {

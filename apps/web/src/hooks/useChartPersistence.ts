@@ -150,7 +150,7 @@ export function useChartPersistence({
           setSavedCharts(list);
           editor.setSavedDraftSignature(makeRecordDraftSignature(existing));
           editor.setSavedUpdatedAt(existing.updatedAt);
-          clearChartDraft();
+          if (activeIdRef.current === existing.id) clearChartDraft();
           showToast(
             ru
               ? 'Карта уже сохранена в другой вкладке'
@@ -185,8 +185,12 @@ export function useChartPersistence({
         const list = await chartRepository.list();
         setStorageError(null);
         setSavedCharts(list);
-        editor.loadChartIntoEditor(copied);
-        clearChartDraft();
+        // A user could have switched charts while the copy was being saved;
+        // never yank them away from the newer active chart.
+        if (activeIdRef.current === currentRecord.id) {
+          editor.loadChartIntoEditor(copied);
+          clearChartDraft();
+        }
         showToast(
           anonymize
             ? ru
@@ -208,8 +212,10 @@ export function useChartPersistence({
         }
         editor.setSavedDraftSignature(makeRecordDraftSignature(saved));
         editor.setSavedUpdatedAt(saved.updatedAt);
+        // Only clear the draft when it still represents exactly what was saved;
+        // edits made while the save was in flight stay as a draft.
+        if (draftRef.current === editor.currentDraftSignature) clearChartDraft();
       }
-      clearChartDraft();
       showToast(
         anonymize
           ? ru

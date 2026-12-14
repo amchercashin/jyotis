@@ -94,6 +94,28 @@ test('S2: edits autosave as a draft, survive reload with a toast, and are cleare
   expect(await draftKeys(page)).toHaveLength(0);
 });
 
+test('S2b: discarding the restored draft via toast clears it and returns to the saved chart', async ({
+  page,
+}) => {
+  await waitForApp(page);
+  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await page.getByLabel('Имя / название').fill('E2E Draft To Discard');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /^Заметки/ }).click();
+  await page.locator('textarea[aria-label="Заметки"]').fill('Черновик для отказа');
+  await page.waitForTimeout(600);
+  expect(await draftKeys(page)).toHaveLength(1);
+
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.toast')).toContainText('Восстановлен несохранённый черновик');
+  await expect(page.locator('.toast .toast-action')).toHaveText('Сбросить черновик');
+  await page.locator('.toast .toast-action').click();
+  await expect(page.locator('.toast')).toHaveCount(0);
+  await expect(page.locator('.right-meta-who strong')).toContainText('Владимир Путин');
+  expect(await draftKeys(page)).toHaveLength(0);
+});
+
 test('S3: #chart is consumed, loads the snapshot, and Save+reload does not fork it', async ({
   page,
   browser,

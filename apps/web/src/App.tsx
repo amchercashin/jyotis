@@ -1,6 +1,16 @@
 import {
-  type CelestialBody,
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
+import {
   decodeChartFromHash,
+  type CelestialBody,
   type RashiIndex,
   type SavedChartRecord,
   type TransitResult,
@@ -16,16 +26,6 @@ import {
 } from '@jyotish/knowledge/routing';
 import type { DetectedYoga, YogaLens } from '@jyotish/rules';
 import { Database, Layers, Plus, Table2, Timer, X } from 'lucide-react';
-import {
-  type CSSProperties,
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
 import { ActivityRail } from './components/ActivityRail.tsx';
 import { AnalyticsWorkspace } from './components/AnalyticsWorkspace.tsx';
 import { AppVersionCard } from './components/AppVersionCard.tsx';
@@ -42,52 +42,52 @@ import { StorageStatusCard } from './components/StorageStatusCard.tsx';
 import { TermContextProvider } from './components/TermContext.tsx';
 import {
   FAMOUS_CHARTS_COUNT,
+  matchesFamousQuery,
   type FamousChartCategory,
   type FamousChartEntry,
-  matchesFamousQuery,
 } from './data/roddenMeta.ts';
 import { STARTER_CHARTS_BY_ID } from './data/starterCharts.ts';
 import { useChartCalculation } from './hooks/useChartCalculation.ts';
-import { useChartEditor } from './hooks/useChartEditor.ts';
 import { useChartPersistence } from './hooks/useChartPersistence.ts';
-import { NOW_AT_BIRTHPLACE, useEventTime } from './hooks/useEventTime.ts';
+import { useEventTime, NOW_AT_BIRTHPLACE } from './hooks/useEventTime.ts';
+import { periodDisplay, shiftEventTime } from './utils/periodDates.ts';
+import { useChartEditor } from './hooks/useChartEditor.ts';
 import { useFocusTrap } from './hooks/useFocusTrap.ts';
 import { usePwaInstall } from './hooks/usePwaInstall.ts';
 import { useStorageHealth } from './hooks/useStorageHealth.ts';
-import { useUiPreferences } from './hooks/useUiPreferences.ts';
-import { UI_TEXT } from './i18n/terms.ts';
-import { type AppUpdateSnapshot, sharedAppUpdater } from './services/appUpdater.ts';
-import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
-import { channelTitle } from './services/channel.ts';
-import { chartRepository, DEMO_CHARTS, subscribeChartChanges } from './services/chartDb.ts';
-import { clearChartDraft, readChartDraft } from './services/chartDraft.ts';
-import { safeCopyText } from './services/clipboard.ts';
-import { sharedComputeService } from './services/computeService.ts';
-import { ensureOfflineCitiesIndexed } from './services/geoService.ts';
-import type {
-  DashaSystemId,
-  WorkflowPreset,
-  WorkflowPresetId,
-} from './services/workflowPresets.ts';
-import {
-  buildPrintDocumentTitle,
-  type CenterTab,
-  type DbPanelTab,
-  type DrawerTab,
-  formatOffsetStr,
-  jdToLocalTimeStr,
-  type MobileSection,
-  nowAsJdUt,
-  shiftIsoLocalDateTimeSeconds,
-  splitIsoLocal,
-  type ToastState,
-} from './utils/chartHelpers.ts';
 import {
   formatIsoDateForDisplay,
   formatIsoTimeForDisplay,
   getDateFormatSpec,
 } from './utils/dateTimeInput.ts';
-import { periodDisplay, shiftEventTime } from './utils/periodDates.ts';
+import { useUiPreferences } from './hooks/useUiPreferences.ts';
+import { UI_TEXT } from './i18n/terms.ts';
+import { channelTitle } from './services/channel.ts';
+import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.ts';
+import {
+  type DashaSystemId,
+  type WorkflowPreset,
+  type WorkflowPresetId,
+} from './services/workflowPresets.ts';
+import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
+import { DEMO_CHARTS, chartRepository, subscribeChartChanges } from './services/chartDb.ts';
+import { clearChartDraft, readChartDraft } from './services/chartDraft.ts';
+import { safeCopyText } from './services/clipboard.ts';
+import { sharedComputeService } from './services/computeService.ts';
+import { ensureOfflineCitiesIndexed } from './services/geoService.ts';
+import {
+  buildPrintDocumentTitle,
+  formatOffsetStr,
+  jdToLocalTimeStr,
+  nowAsJdUt,
+  shiftIsoLocalDateTimeSeconds,
+  splitIsoLocal,
+  type CenterTab,
+  type DbPanelTab,
+  type DrawerTab,
+  type MobileSection,
+  type ToastState,
+} from './utils/chartHelpers.ts';
 
 const loadAskAiModal = () =>
   import('./components/AskAiModal.tsx').then((m) => ({ default: m.AskAiModal }));

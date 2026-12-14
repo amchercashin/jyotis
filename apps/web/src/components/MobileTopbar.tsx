@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   BookOpen,
   Eye,
@@ -9,15 +10,14 @@ import {
   SlidersHorizontal,
   Smartphone,
   Sparkles,
-  Sun,
   Sunrise,
+  Sun,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
 import {
+  UI_TEXT,
   type Locale,
   type RetrogradeStyle,
   type TerminologyStyle,
-  UI_TEXT,
 } from '../i18n/terms.ts';
 import type { AppUpdateSnapshot } from '../services/appUpdater.ts';
 import type { Platform } from '../services/storageProtection.ts';
