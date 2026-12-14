@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ALL_GRAHAS,
   RASHIS,
+  analyzeTransitInsights,
   assessChartSensitivity,
+  calculateShadbala,
   findActiveVimshottariChainFromSummary,
   formatDms,
   type CelestialBody,
   type FullChartResult,
   type RashiIndex,
+  type TransitResult,
 } from '@jyotish/core';
 import { ArrowRight, Database, PenLine, Plus, Sparkles } from 'lucide-react';
 import { HOUSE_TOPICS } from '../data/houseTopics.ts';
@@ -41,6 +44,7 @@ export interface SimpleReadingWorkspaceProps {
   selectedGraha: CelestialBody | null;
   onSelectGraha: (body: CelestialBody | null) => void;
   isDemoChart?: boolean;
+  transitSky?: TransitResult | null;
   onCreateNewChart?: () => void;
   onOpenInput: () => void;
   onOpenDb: () => void;
@@ -73,6 +77,7 @@ export function SimpleReadingWorkspace({
   selectedGraha,
   onSelectGraha,
   isDemoChart = false,
+  transitSky = null,
   onCreateNewChart,
   onOpenInput,
   onOpenDb,
@@ -96,6 +101,23 @@ export function SimpleReadingWorkspace({
     : [];
   const mahadasha = activeChain[0];
   const antardasha = activeChain[1];
+
+  const shadbala = useMemo(() => {
+    try {
+      return chart.vargas?.D1 ? calculateShadbala(chart) : null;
+    } catch {
+      return null;
+    }
+  }, [chart]);
+  const strongestGraha = shadbala?.orderedGrahas[0] ?? null;
+  const strongestHouse = useMemo(
+    () => (shadbala ? (shadbala.bhavas.find((b) => b.rank === 1) ?? null) : null),
+    [shadbala],
+  );
+  const todayInsights = useMemo(
+    () => (transitSky ? analyzeTransitInsights(chart, transitSky) : null),
+    [chart, transitSky],
+  );
 
   const highlights = ALL_GRAHAS.flatMap((body) => {
     const g = chart.grahas[body];
@@ -348,6 +370,90 @@ export function SimpleReadingWorkspace({
                     {HOUSE_TOPICS[chart.grahas[antardasha.lord].wholeSignHouse - 1]![locale]})
                   </span>
                 </div>
+              )}
+            </div>
+            {todayInsights && (
+              <div className="simple-now-strip">
+                <div className="simple-now-item">
+                  <small>
+                    <Term id="concept.sade_sati">{ru ? 'Цикл Сатурна' : 'Saturn cycle'}</Term>
+                  </small>
+                  <strong>
+                    {ru ? todayInsights.sadeSati.labelRu : todayInsights.sadeSati.labelEn}
+                  </strong>
+                  <span>
+                    {ru ? todayInsights.sadeSati.summaryRu : todayInsights.sadeSati.summaryEn}
+                  </span>
+                </div>
+                <div className="simple-now-item">
+                  <small>
+                    <Term id="concept.tarabala">
+                      {ru ? 'Фон сегодняшнего дня' : 'Personal tone today'}
+                    </Term>
+                  </small>
+                  <strong>
+                    {todayInsights.tarabala.number}.{' '}
+                    {ru ? todayInsights.tarabala.nameRu : todayInsights.tarabala.nameEn} ·{' '}
+                    {todayInsights.chandrabala.houseFromNatalMoon}-
+                    {ru ? 'й от Луны' : 'th from Moon'}
+                  </strong>
+                  <span>
+                    {ru ? todayInsights.tarabala.meaningRu : todayInsights.tarabala.meaningEn}
+                  </span>
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {(strongestGraha || strongestHouse) && (
+          <section className="panel simple-section">
+            <h2>
+              <span>
+                <Term id="concept.shadbala">
+                  {ru ? 'Главная опора карты (по силе)' : 'Strongest pillars of the chart'}
+                </Term>
+              </span>
+            </h2>
+            <div className="simple-period-row tabular">
+              {strongestGraha && (
+                <button
+                  type="button"
+                  className="simple-period-box simple-pillar-btn"
+                  onClick={() =>
+                    onSelectGraha(
+                      selectedGraha === strongestGraha.body ? null : strongestGraha.body,
+                    )
+                  }
+                >
+                  <small>
+                    {ru ? 'Сильнейшая планета (Шадбала)' : 'Strongest planet (Shadbala)'}
+                  </small>
+                  <strong>
+                    {name(strongestGraha.body)} · {Math.round(strongestGraha.strengthRatio * 100)}%{' '}
+                    {ru ? 'нормы' : 'of norm'}
+                  </strong>
+                  <span>
+                    {ru ? 'Дом' : 'House'} {chart.grahas[strongestGraha.body].wholeSignHouse} —{' '}
+                    {HOUSE_TOPICS[chart.grahas[strongestGraha.body].wholeSignHouse - 1]![locale]}
+                  </span>
+                </button>
+              )}
+              {strongestHouse && (
+                <button
+                  type="button"
+                  className="simple-period-box simple-pillar-btn"
+                  onClick={() => setSelectedHouse(strongestHouse.house)}
+                >
+                  <small>
+                    {ru ? 'Сильнейшая сфера (Бхавабала)' : 'Strongest house (Bhavabala)'}
+                  </small>
+                  <strong>
+                    {strongestHouse.house}-{ru ? 'й дом' : 'th house'} ·{' '}
+                    {sign(strongestHouse.signIndex)}
+                  </strong>
+                  <span>{HOUSE_TOPICS[strongestHouse.house - 1]![locale]}</span>
+                </button>
               )}
             </div>
           </section>

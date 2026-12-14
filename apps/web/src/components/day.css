@@ -5,7 +5,7 @@
 }
 @media (min-width: 821px) {
   .day-overlay {
-    left: var(--rail-w, 56px);
+    left: var(--rail-w, 60px);
   }
 }
 .day-card .modal-body {
@@ -255,5 +255,69 @@
   }
   .day-method .day-hour {
     grid-template-columns: minmax(91px, 1fr) 1fr 0.9fr;
+  }
+}
+
+.day-personal-card {
+  margin: 10px 0;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 35%, var(--surface));
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.day-personal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.day-personal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.day-personal-pill {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.day-personal-pill > span {
+  font-size: 10.6px;
+  color: var(--muted);
+}
+
+.day-personal-pill > small {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+.day-personal-pill.tone-good {
+  border-color: color-mix(in srgb, var(--benefic) 42%, var(--border));
+  background: color-mix(in srgb, var(--benefic-soft) 30%, var(--surface));
+}
+
+.day-personal-pill.tone-caution {
+  border-color: color-mix(in srgb, var(--malefic) 38%, var(--border));
+  background: color-mix(in srgb, var(--malefic-soft) 24%, var(--surface));
+}
+
+@media (max-width: 560px) {
+  .day-personal-grid {
+    grid-template-columns: 1fr;
   }
 }

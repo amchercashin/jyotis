@@ -1,5 +1,6 @@
+import { useMemo, useState } from 'react';
 import type { SavedChartRecord } from '@jyotish/core';
-import { BookmarkPlus, Check, FileUp, Pin, PinOff, Trash2, X } from 'lucide-react';
+import { BookmarkPlus, Check, FileUp, Folder, Pin, PinOff, Trash2, X } from 'lucide-react';
 import {
   FAMOUS_CHARTS_COUNT,
   FAMOUS_CHART_CATEGORIES,
@@ -115,6 +116,20 @@ export function ChartsDbDrawer({
   onSaveFamousToMyCharts,
 }: ChartsDbDrawerProps) {
   const t = UI_TEXT[locale];
+  const [folderFilter, setFolderFilter] = useState<string>('__all__');
+  const folders = useMemo(() => {
+    const set = new Set<string>();
+    for (const c of savedCharts) {
+      if (c.folder?.trim()) set.add(c.folder.trim());
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b, locale));
+  }, [savedCharts, locale]);
+  const hasUnfoldered = useMemo(() => savedCharts.some((c) => !c.folder?.trim()), [savedCharts]);
+  const visibleSaved = useMemo(() => {
+    if (anonymize || folderFilter === '__all__') return filteredSaved;
+    if (folderFilter === '__none__') return filteredSaved.filter((c) => !c.folder?.trim());
+    return filteredSaved.filter((c) => (c.folder?.trim() ?? '') === folderFilter);
+  }, [anonymize, folderFilter, filteredSaved]);
   const spec = getDateFormatSpec(dateFormat, locale);
   const dateOf = (iso: string) => formatIsoDateForDisplay(iso.slice(0, 10), spec);
   const timestamp = (iso: string) => {
@@ -230,15 +245,52 @@ export function ChartsDbDrawer({
             className="input db-filter-input"
             aria-label={locale === 'ru' ? 'Поиск по сохранённым картам' : 'Search saved charts'}
             placeholder={
-              locale === 'ru' ? 'Поиск по имени, городу, тегам...' : 'Search name, city, tags...'
+              locale === 'ru'
+                ? 'Поиск по имени, папке, городу, тегам...'
+                : 'Search name, folder, city, tags...'
             }
             value={anonymize ? '' : dbFilter}
             disabled={anonymize}
             onChange={(e) => onChangeDbFilter(e.target.value)}
           />
 
+          {!anonymize && folders.length > 0 && (
+            <div
+              className="db-folder-chips"
+              role="group"
+              aria-label={locale === 'ru' ? 'Фильтр по папкам' : 'Filter by folder'}
+            >
+              <button
+                type="button"
+                className={`chip ${folderFilter === '__all__' ? 'active' : ''}`}
+                onClick={() => setFolderFilter('__all__')}
+              >
+                {locale === 'ru' ? 'Все' : 'All'} ({savedCharts.length})
+              </button>
+              {folders.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  className={`chip ${folderFilter === f ? 'active' : ''}`}
+                  onClick={() => setFolderFilter(f)}
+                >
+                  <Folder size={10.5} /> {f}
+                </button>
+              ))}
+              {hasUnfoldered && (
+                <button
+                  type="button"
+                  className={`chip ${folderFilter === '__none__' ? 'active' : ''}`}
+                  onClick={() => setFolderFilter('__none__')}
+                >
+                  {locale === 'ru' ? 'Без папки' : 'No folder'}
+                </button>
+              )}
+            </div>
+          )}
+
           <div className="saved-list">
-            {!filteredSaved.length && (
+            {!visibleSaved.length && (
               <div className="lib-empty">
                 {savedCharts.length
                   ? locale === 'ru'
@@ -249,7 +301,7 @@ export function ChartsDbDrawer({
                     : 'Saved charts will appear here'}
               </div>
             )}
-            {filteredSaved.map((c) => {
+            {visibleSaved.map((c) => {
               const pinned = pinnedCharts.includes(c.id);
               const pinLabel =
                 locale === 'ru'
@@ -304,6 +356,11 @@ export function ChartsDbDrawer({
                     </div>
                     {!anonymize && (
                       <div className="saved-tags">
+                        {c.folder?.trim() && (
+                          <span className="saved-folder-badge">
+                            <Folder size={10} /> {c.folder.trim()}
+                          </span>
+                        )}
                         <button
                           type="button"
                           className={`btn chart-pin ${pinned ? 'btn-active' : ''}`}

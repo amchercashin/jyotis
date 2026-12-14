@@ -77,6 +77,7 @@ export function makeEditorDraftSignature(fields: {
   isManualOffset: boolean;
   presetId: string;
   calcConfig?: CalculationConfig | undefined;
+  folder?: string | undefined;
   tagsInput: string;
   notes: string;
 }): string {
@@ -102,6 +103,7 @@ export function makeEditorDraftSignature(fields: {
     fields.isManualOffset,
     fields.presetId,
     fields.presetId === 'custom' ? parseCustomConfig(fields.calcConfig) : null,
+    (fields.folder ?? '').trim(),
     normalizedTags,
     fields.notes,
   ]);
@@ -126,6 +128,7 @@ export function makeRecordDraftSignature(rec: SavedChartRecord): string {
     elevationMeters: rec.coordinates.elevationMeters,
     regionCode: rec.regionCode,
     countryCode: rec.countryCode,
+    folder: rec.folder ?? '',
     tagsInput: rec.tags.join(', '),
     notes: rec.notes,
   });

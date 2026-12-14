@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import {
   expandVimshottariSubPeriods,
   type CelestialBody,
@@ -13,6 +13,8 @@ import {
   type RetrogradeStyle,
   type TerminologyStyle,
 } from '../i18n/terms.ts';
+import type { DashaSystemId } from '../services/workflowPresets.ts';
+import { AltDashasView } from './AltDashasView.tsx';
 import { EventControls, type EventControlsProps } from './EventControls.tsx';
 import type { EpheUpgradeStatus } from '../services/computeService.ts';
 import { TransitPanel } from './TransitPanel.tsx';
@@ -33,6 +35,9 @@ export interface PeriodLookup extends EventControlsProps {
   dismissTransits: () => void;
   inspect: (body: CelestialBody) => void;
   format: (jd: number, full?: boolean) => string;
+  dashaSystem?: DashaSystemId;
+  onChangeDashaSystem?: (sys: DashaSystemId) => void;
+  autoOpenTransits?: boolean;
 }
 
 interface DashaTreeProps {
@@ -144,6 +149,17 @@ export const DashaTree = memo(function DashaTree({
 }: DashaTreeProps) {
   const { vimshottari, jdUt: birthJdUt } = chart;
   const ru = locale === 'ru';
+  const [localSystem, setLocalSystem] = useState<DashaSystemId>(
+    lookup.dashaSystem ?? 'vimshottari',
+  );
+  useEffect(() => {
+    if (lookup.dashaSystem) setLocalSystem(lookup.dashaSystem);
+  }, [lookup.dashaSystem]);
+  const dashaSystem = lookup.dashaSystem ?? localSystem;
+  const setDashaSystem = (next: DashaSystemId) => {
+    setLocalSystem(next);
+    lookup.onChangeDashaSystem?.(next);
+  };
   const { offset, targetJd: target } = lookup.clock;
   const balYears = Math.floor(vimshottari.balanceYears);
   const balMonths = Math.floor((vimshottari.balanceYears - balYears) * 12);
@@ -155,40 +171,78 @@ export const DashaTree = memo(function DashaTree({
   return (
     <div className="dasha-lookup">
       <EventControls {...lookup} locale={locale} />
-      {activeChain.length ? (
-        <div className="period-chain tabular" aria-live="polite">
-          {activeChain.map((period) => (
-            <div key={period.level}>
-              <span className="dasha-level">
-                <Term id={LEVEL_TERM_IDS[period.level]!}>{LEVEL_NAMES[locale][period.level]}</Term>
-              </span>
-              <button
-                type="button"
-                onClick={() => lookup.inspect(period.lord)}
-                title={ru ? 'Разобрать в карте' : 'Inspect on chart'}
-              >
-                {formatGrahaName(period.lord, locale, terminology)}
-              </button>
-              <span className="period-boundaries">
-                <span>{lookup.format(period.startJd)}</span> —{' '}
-                <span>{lookup.format(period.endJd)}</span>
-              </span>
-            </div>
-          ))}
+      <div className="dasha-system-bar">
+        <div
+          className="chip-group compact-chips"
+          role="tablist"
+          aria-label={ru ? 'Система даш' : 'Dasha system'}
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={dashaSystem === 'vimshottari'}
+            className={`chip ${dashaSystem === 'vimshottari' ? 'active' : ''}`}
+            onClick={() => setDashaSystem('vimshottari')}
+          >
+            {ru ? 'Вимшоттари' : 'Vimshottari'}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={dashaSystem === 'yogini'}
+            className={`chip ${dashaSystem === 'yogini' ? 'active' : ''}`}
+            onClick={() => setDashaSystem('yogini')}
+          >
+            {ru ? 'Йогини (36л)' : 'Yogini (36y)'}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={dashaSystem === 'chara'}
+            className={`chip ${dashaSystem === 'chara' ? 'active' : ''}`}
+            onClick={() => setDashaSystem('chara')}
+          >
+            {ru ? 'Чара (К.Н. Рао)' : 'Chara (K.N. Rao)'}
+          </button>
         </div>
-      ) : (
-        target !== null && (
-          <p className="notice-warn" role="status">
-            {target < birthJdUt
-              ? ru
-                ? 'Событие раньше рождения.'
-                : 'The event precedes birth.'
-              : ru
-                ? 'Дата за пределами рассчитанных периодов.'
-                : 'The date falls outside the computed periods.'}
-          </p>
-        )
-      )}
+      </div>
+      {dashaSystem === 'vimshottari' &&
+        (activeChain.length ? (
+          <div className="period-chain tabular" aria-live="polite">
+            {activeChain.map((period) => (
+              <div key={period.level}>
+                <span className="dasha-level">
+                  <Term id={LEVEL_TERM_IDS[period.level]!}>
+                    {LEVEL_NAMES[locale][period.level]}
+                  </Term>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => lookup.inspect(period.lord)}
+                  title={ru ? 'Разобрать в карте' : 'Inspect on chart'}
+                >
+                  {formatGrahaName(period.lord, locale, terminology)}
+                </button>
+                <span className="period-boundaries">
+                  <span>{lookup.format(period.startJd)}</span> —{' '}
+                  <span>{lookup.format(period.endJd)}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          target !== null && (
+            <p className="notice-warn" role="status">
+              {target < birthJdUt
+                ? ru
+                  ? 'Событие раньше рождения.'
+                  : 'The event precedes birth.'
+                : ru
+                  ? 'Дата за пределами рассчитанных периодов.'
+                  : 'The date falls outside the computed periods.'}
+            </p>
+          )
+        ))}
       <TransitPanel
         chart={chart}
         clock={lookup.clock}
@@ -199,44 +253,59 @@ export const DashaTree = memo(function DashaTree({
         retroStyle={retroStyle}
         hint={lookup.transitHint}
         dismiss={lookup.dismissTransits}
+        defaultOpen={Boolean(lookup.autoOpenTransits)}
       />
-      <div className="period-meta tabular">
-        <span>
-          <Term id="dasha.balance">{ru ? 'Баланс при рождении' : 'Balance at birth'}</Term>
-          {' · '}
-          <strong>
-            {formatGrahaName(vimshottari.birthLord, locale, terminology)} {balYears}
-            {ru ? ' г. ' : 'y '}
-            {balMonths}
-            {ru ? ' мес.' : 'm'}
-          </strong>
-        </span>
-        <Term id="dasha.year_length">
-          {vimshottari.yearLength === 'solar_360_deg'
-            ? ru
-              ? 'Солнечный год 360°'
-              : '360° solar year'
-            : ru
-              ? `Год · ${vimshottari.daysPerYear} дн.`
-              : `Year · ${vimshottari.daysPerYear}d`}
-        </Term>
-      </div>
-      {target !== null && offset !== null && (
-        <div key={`${activeChain[0]?.startJd}-${activeChain[1]?.startJd}`}>
-          {vimshottari.mahadashas.map((md) => (
-            <DashaNode
-              key={`${md.lord}-${md.rawStartJd}`}
-              period={md}
-              format={lookup.format}
-              birthJdUt={birthJdUt}
-              utcOffsetMinutes={offset}
-              nowJdUt={target}
-              locale={locale}
-              terminology={terminology}
-              defaultExpanded={target >= md.startJd && target < md.endJd}
-            />
-          ))}
-        </div>
+      {dashaSystem !== 'vimshottari' ? (
+        <AltDashasView
+          system={dashaSystem}
+          chart={chart}
+          targetJd={target}
+          locale={locale}
+          terminology={terminology}
+          format={lookup.format}
+          onInspectGraha={lookup.inspect}
+        />
+      ) : (
+        <>
+          <div className="period-meta tabular">
+            <span>
+              <Term id="dasha.balance">{ru ? 'Баланс при рождении' : 'Balance at birth'}</Term>
+              {' · '}
+              <strong>
+                {formatGrahaName(vimshottari.birthLord, locale, terminology)} {balYears}
+                {ru ? ' г. ' : 'y '}
+                {balMonths}
+                {ru ? ' мес.' : 'm'}
+              </strong>
+            </span>
+            <Term id="dasha.year_length">
+              {vimshottari.yearLength === 'solar_360_deg'
+                ? ru
+                  ? 'Солнечный год 360°'
+                  : '360° solar year'
+                : ru
+                  ? `Год · ${vimshottari.daysPerYear} дн.`
+                  : `Year · ${vimshottari.daysPerYear}d`}
+            </Term>
+          </div>
+          {target !== null && offset !== null && (
+            <div key={`${activeChain[0]?.startJd}-${activeChain[1]?.startJd}`}>
+              {vimshottari.mahadashas.map((md) => (
+                <DashaNode
+                  key={`${md.lord}-${md.rawStartJd}`}
+                  period={md}
+                  format={lookup.format}
+                  birthJdUt={birthJdUt}
+                  utcOffsetMinutes={offset}
+                  nowJdUt={target}
+                  locale={locale}
+                  terminology={terminology}
+                  defaultExpanded={target >= md.startJd && target < md.endJd}
+                />
+              ))}
+            </div>
+          )}
+        </>
       )}
     </div>
   );

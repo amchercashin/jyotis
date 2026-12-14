@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  calculateChandrabala,
+  calculateTarabala,
   cityDate,
   LIMBS,
   type DayResult,
   type CalculationConfig,
+  type RashiIndex,
   type SevenGraha,
 } from '@jyotish/core';
 import { ChevronLeft, ChevronRight, Sunrise, Sunset, X } from 'lucide-react';
@@ -34,6 +37,11 @@ interface DayProps {
   ephe: EpheUpgradeStatus;
   city: DayCity | null;
   chartCity?: DayCity | null;
+  natalMoon?: {
+    signIndex: RashiIndex;
+    nakshatraIndex: number;
+    chartTitle: string;
+  } | null;
   onCity: (city: DayCity) => void;
   auto: boolean;
   onAuto: (enabled: boolean) => void;
@@ -59,6 +67,7 @@ export default function DayPanel({
   ephe,
   city,
   chartCity = null,
+  natalMoon = null,
   onCity,
   auto,
   onAuto,
@@ -315,6 +324,53 @@ export default function DayPanel({
                   nextDay={() => pick(shift(date, 1))}
                 />
               )}
+              {natalMoon &&
+                (() => {
+                  const activeNakSpan =
+                    result.spans.nakshatra.find((s) => s.start <= clock && clock < s.end) ??
+                    result.spans.nakshatra[0];
+                  if (!activeNakSpan) return null;
+                  const tara = calculateTarabala(
+                    natalMoon.nakshatraIndex,
+                    Math.max(0, Math.min(26, activeNakSpan.number - 1)),
+                  );
+                  const chandra = calculateChandrabala(natalMoon.signIndex, result.moonSignIndex);
+                  return (
+                    <div className="day-personal-card">
+                      <div className="day-personal-head">
+                        <strong>
+                          {ru
+                            ? `Лично для карты: ${natalMoon.chartTitle}`
+                            : `Personal for chart: ${natalMoon.chartTitle}`}
+                        </strong>
+                        <Term id="concept.tarabala">
+                          {ru ? 'Тарабала и Чандрабала' : 'Tarabala & Chandrabala'}
+                        </Term>
+                      </div>
+                      <div className="day-personal-grid">
+                        <div className={`day-personal-pill tone-${tara.quality}`}>
+                          <span>{ru ? 'Тарабала' : 'Tarabala'}</span>
+                          <strong>
+                            {tara.number}. {ru ? tara.nameRu : tara.nameEn}
+                          </strong>
+                          <small>{ru ? tara.meaningRu : tara.meaningEn}</small>
+                        </div>
+                        <div className={`day-personal-pill tone-${chandra.quality}`}>
+                          <span>{ru ? 'Чандрабала' : 'Chandrabala'}</span>
+                          <strong>
+                            {chandra.houseFromNatalMoon}-{ru ? 'й от Луны' : 'th from Moon'}
+                            {chandra.isChandrashtama
+                              ? ru
+                                ? ' · Чандраштама'
+                                : ' · Chandrashtama'
+                              : ''}
+                          </strong>
+                          <small>{ru ? chandra.summaryRu : chandra.summaryEn}</small>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
               {!!result.civilHoras.length && (
                 <details className="day-method">
                   <summary>{ru ? 'Дневные и ночные хоры' : 'Day and night horas'}</summary>

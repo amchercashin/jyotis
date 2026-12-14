@@ -1143,4 +1143,37 @@ describe('React UI component interactions (happy-dom)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Применить к карте' }));
     expect(onApply).toHaveBeenCalledOnce();
   });
+
+  it('VedicChartSvg renders Jaimini Arudhas (AL/UL), Rashi Drishti (RD↗), and rotates D-1 from any sign', () => {
+    const chart = makeTestChart();
+    const onRotate = vi.fn();
+    const { container } = render(
+      <VedicChartSvg
+        chart={chart}
+        varga="D1"
+        style="north"
+        layers={{
+          degrees: true,
+          statuses: true,
+          upagrahas: false,
+          chalitShift: false,
+          moonHouses: false,
+          arudhas: true,
+          rashiDrishti: true,
+        }}
+        locale="ru"
+        terminology="localized"
+        selectedGraha="Sun"
+        onSelectGraha={() => {}}
+        rotatedLagnaSign={6}
+        onRotateToSign={onRotate}
+      />,
+    );
+    const svgText = container.textContent ?? '';
+    expect(svgText).toContain('AL');
+    expect(svgText).toContain('RD↗');
+    // First house (top diamond) now carries sign 7 (Libra, index 6) due to rotation
+    const texts = Array.from(container.querySelectorAll('text')).map((el) => el.textContent);
+    expect(texts).toContain('7');
+  });
 });

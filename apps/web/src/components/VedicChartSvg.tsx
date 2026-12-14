@@ -13,8 +13,10 @@ import {
   ALL_GRAHAS,
   SHODASHAVARGAS,
   calculateAshtakavarga,
+  calculateJaiminiSummary,
   charaKarakas,
   formatDms,
+  getRashiDrishtiTargets,
   getVargaSignDignity,
 } from '@jyotish/core';
 import {
@@ -40,6 +42,8 @@ export interface ChartLayers {
   charaKarakas?: boolean;
   ashtakavargaSav?: boolean;
   transits?: boolean;
+  arudhas?: boolean;
+  rashiDrishti?: boolean;
 }
 
 export function getChartViewLagnaSign(chart: FullChartResult, view: ChartViewId): RashiIndex {
@@ -140,6 +144,10 @@ interface VedicChartSvgProps {
   yogaCountBySign?: ReadonlyMap<RashiIndex, number>;
   /** Опциональные транзитные положения планет для слоя Гочары поверх D-1 / Чандры */
   transitSky?: TransitResult | null;
+  /** Временная Лагна для поворота карты от любого дома (Бхават-бхавам, применяется к D-1) */
+  rotatedLagnaSign?: RashiIndex | null;
+  /** Клик по номеру знака для поворота карты от выбранного дома */
+  onRotateToSign?: (sign: RashiIndex | null) => void;
 }
 
 export function getAspectOffsets(
@@ -412,8 +420,10 @@ function layoutItemsForShape(
             : 10.6
           : count === 3
             ? hasKaraka
-              ? 8.9
-              : 9.6
+              ? 8.7
+              : hasDenseStatus
+                ? 9.0
+                : 9.6
             : count <= 4
               ? 9.0
               : count <= 6
@@ -439,13 +449,13 @@ function layoutItemsForShape(
       cursor += cap;
     }
 
-    const startDist = rows.length === 1 ? 26 : 19;
+    const startDist = rows.length === 1 ? 26 : 16.5;
     const positioned: PositionedItem[] = [];
     rows.forEach((rowItems, rIdx) => {
       const distFromBase = startDist + rIdx * lineHeight;
       const y = baseY + dir * distFromBase + (isTop ? fontSize * 0.3 : fontSize * 0.2);
       // Exact safe horizontal width inside 45° triangle at distance distFromBase from outer wall
-      const safeSpan = Math.max(44, 192 - 2 * distFromBase - 24);
+      const safeSpan = Math.max(44, 192 - 2 * distFromBase - 36);
       const colW = safeSpan / rowItems.length;
       rowItems.forEach((item, cIdx) => {
         const x = cx - safeSpan / 2 + colW * (cIdx + 0.5);
@@ -471,7 +481,8 @@ function layoutItemsForShape(
     const outerX = isLeft ? 16 : 384;
     const innerX = isLeft ? 45 : 355;
 
-    const showDeg = wantDegrees && !compact && (hasKaraka ? count <= 1 : count <= 3);
+    const showDeg =
+      wantDegrees && !compact && (hasKaraka ? count <= 1 : count <= (hasDenseStatus ? 2 : 3));
 
     if (count <= 5) {
       const fontSize =
@@ -570,8 +581,8 @@ function layoutItemsForShape(
     // Diamond
     if (count <= 2) {
       cols = 1;
-      fontSize = hasKaraka ? 11 : 12;
-      lineHeight = 16.2;
+      fontSize = hasKaraka ? 10.8 : 11.8;
+      lineHeight = items.some((it) => it.isTransit) ? 19.2 : 16.2;
       showDeg = wantDegrees && !compact && (!hasKaraka || count === 1);
     } else if (count === 3 && hasKaraka) {
       cols = 1;
@@ -766,6 +777,8 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   highlightedYoga = null,
   yogaCountBySign,
   transitSky = null,
+  rotatedLagnaSign = null,
+  onRotateToSign,
 }: VedicChartSvgProps) {
   const clipId = useId();
   const isChalit = varga === 'CHALIT';
@@ -775,11 +788,17 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   const showMoonOverlay = layers.moonHouses && (varga === 'D1' || isChalit);
   const showAvOverlay =
     Boolean(layers.ashtakavargaSav) && (varga === 'D1' || varga === 'CHANDRA' || varga === 'SURYA');
+  const showArudhaOverlay =
+    Boolean(layers.arudhas) && (varga === 'D1' || varga === 'CHANDRA' || varga === 'SURYA');
   const moonSignIndex = chart.grahas.Moon.signIndex;
 
   const avData = useMemo(
     () => (showAvOverlay ? calculateAshtakavarga(chart) : null),
     [showAvOverlay, chart],
+  );
+  const jaiminiData = useMemo(
+    () => (showArudhaOverlay ? calculateJaiminiSummary(chart) : null),
+    [showArudhaOverlay, chart],
   );
   const selectedSevenGraha: SevenGraha | null =
     selectedGraha && selectedGraha !== 'Rahu' && selectedGraha !== 'Ketu' ? selectedGraha : null;
@@ -808,9 +827,18 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   const showYogaMarkers =
     Boolean(layers.yogaMarkers) && Boolean(yogaCountBySign && yogaCountBySign.size > 0);
 
-  const { itemsBySign, lagnaSign } = buildItemsBySign(chart, varga, layers, transitSky);
+  const { itemsBySign, lagnaSign: baseLagnaSign } = buildItemsBySign(
+    chart,
+    varga,
+    layers,
+    transitSky,
+  );
+  const isRotatedView =
+    varga === 'D1' && rotatedLagnaSign !== null && rotatedLagnaSign !== baseLagnaSign;
+  const lagnaSign: RashiIndex = isRotatedView ? rotatedLagnaSign : baseLagnaSign;
+  const canRotateByClick = varga === 'D1' && Boolean(onRotateToSign);
 
-  // Compute aspected signs when a graha is selected
+  // Compute aspected signs when a graha is selected (Graha Drishti or Jaimini Rashi Drishti)
   const selectedSign: RashiIndex | null = selectedGraha
     ? isChalit
       ? (((lagnaSign + chart.chalit.grahaChalitHouse[selectedGraha] - 1) % 12) as RashiIndex)
@@ -821,9 +849,15 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   const aspectMap = new Map<RashiIndex, string>();
   const ketuAspects = chart.config.ketuAspects !== false;
   if (selectedGraha && selectedSign !== null) {
-    for (const asp of getAspectOffsets(selectedGraha, ketuAspects)) {
-      const targetSign = ((selectedSign + asp.offset) % 12) as RashiIndex;
-      aspectMap.set(targetSign, asp.label);
+    if (layers.rashiDrishti) {
+      for (const targetSign of getRashiDrishtiTargets(selectedSign)) {
+        aspectMap.set(targetSign, 'RD');
+      }
+    } else {
+      for (const asp of getAspectOffsets(selectedGraha, ketuAspects)) {
+        const targetSign = ((selectedSign + asp.offset) % 12) as RashiIndex;
+        aspectMap.set(targetSign, asp.label);
+      }
     }
   }
 
@@ -857,6 +891,11 @@ export const VedicChartSvg = memo(function VedicChartSvg({
         : `${selectedGrahaName}: selected graha's house`;
     }
     if (aspectLabel && selectedGrahaName) {
+      if (aspectLabel === 'RD') {
+        return locale === 'ru'
+          ? `Раши-дришти (${selectedGrahaName}): знаковый аспект Джаймини`
+          : `Rashi Drishti (${selectedGrahaName}): Jaimini sign aspect`;
+      }
       return locale === 'ru'
         ? `Аспект (${selectedGrahaName}): ${aspectLabel}-й дом от неё · граха-дришти`
         : `Aspect (${selectedGrahaName}): ${formatAspectOrdinalEn(aspectLabel)} from it · Graha Drishti`;
@@ -901,14 +940,48 @@ export const VedicChartSvg = memo(function VedicChartSvg({
     };
   };
 
+  const getArudhaDisplay = (signIndex: RashiIndex) => {
+    const codes = jaiminiData?.arudhasBySign.get(signIndex);
+    if (!codes || codes.length === 0) return null;
+    const priority = [...codes].sort((a, b) => {
+      const score = (c: string) => (c === 'AL' ? 0 : c === 'UL' ? 1 : 2);
+      return score(a) - score(b);
+    });
+    const isMajor = priority.includes('AL') || priority.includes('UL');
+    const text = priority.length <= 2 ? priority.join(' ') : `${priority.slice(0, 2).join(' ')}+`;
+    return {
+      text,
+      isMajor,
+      tip:
+        locale === 'ru'
+          ? `Арудха-пады (Джаймини): ${priority.join(', ')}`
+          : `Arudha Padas (Jaimini): ${priority.join(', ')}`,
+    };
+  };
+
+  const getNorthArudhaPos = (h: NorthHouseGeom) => {
+    if (h.house === 1) return { x: 248, y: 66, anchor: 'end' as const };
+    if (h.house === 2) return { x: 38, y: 21, anchor: 'start' as const };
+    if (h.house === 3) return { x: 14, y: 82, anchor: 'start' as const };
+    if (h.house === 4) return { x: 104, y: 134, anchor: 'middle' as const };
+    if (h.house === 5) return { x: 14, y: 318, anchor: 'start' as const };
+    if (h.house === 6) return { x: 38, y: 384, anchor: 'start' as const };
+    if (h.house === 7) return { x: 248, y: 338, anchor: 'end' as const };
+    if (h.house === 8) return { x: 362, y: 384, anchor: 'end' as const };
+    if (h.house === 9) return { x: 386, y: 318, anchor: 'end' as const };
+    if (h.house === 10) return { x: 296, y: 134, anchor: 'middle' as const };
+    if (h.house === 11) return { x: 386, y: 82, anchor: 'end' as const };
+    return { x: 362, y: 21, anchor: 'end' as const };
+  };
+
   const getNorthAvPos = (h: NorthHouseGeom) => {
-    if (h.house === 1) return { x: 126, y: 107, anchor: 'start' as const };
+    if (h.house === 1) return { x: 152, y: 66, anchor: 'start' as const };
     if (h.house === 2) return { x: 162, y: 21, anchor: 'end' as const };
     if (h.house === 3) return { x: 14, y: showMoonOverlay ? 152 : 162, anchor: 'start' as const };
     if (h.house === 4) return { x: 104, y: 274, anchor: 'middle' as const };
     if (h.house === 5) return { x: 14, y: showMoonOverlay ? 255 : 245, anchor: 'start' as const };
     if (h.house === 6) return { x: 162, y: 384, anchor: 'end' as const };
-    if (h.house === 7) return { x: 126, y: 299, anchor: 'start' as const };
+    if (h.house === 7) return { x: 152, y: 338, anchor: 'start' as const };
     if (h.house === 8) return { x: 238, y: 384, anchor: 'start' as const };
     if (h.house === 9) return { x: 386, y: showMoonOverlay ? 255 : 245, anchor: 'end' as const };
     if (h.house === 10) return { x: 296, y: 274, anchor: 'middle' as const };
@@ -1263,17 +1336,76 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                       </text>
                     </>
                   )}
-                  <text
-                    x={x + cell - 6}
-                    y={y + 13}
-                    textAnchor="end"
-                    fontSize={9}
-                    fill="var(--muted)"
-                    opacity={0.75}
-                    style={{ userSelect: 'none' }}
+                  {showArudhaOverlay &&
+                    (() => {
+                      const ar = getArudhaDisplay(signIndex);
+                      if (!ar) return null;
+                      return (
+                        <g style={{ userSelect: 'none' }}>
+                          <title>{ar.tip}</title>
+                          <text
+                            x={x + cell - 20}
+                            y={y + 12.5}
+                            textAnchor="end"
+                            fontSize={7.6}
+                            fontWeight={ar.isMajor ? 700 : 600}
+                            fill={ar.isMajor ? 'var(--accent)' : 'var(--muted)'}
+                          >
+                            {ar.text}
+                          </text>
+                        </g>
+                      );
+                    })()}
+                  <g
+                    style={{ cursor: canRotateByClick ? 'pointer' : 'default' }}
+                    onClick={
+                      canRotateByClick
+                        ? (e) => {
+                            e.stopPropagation();
+                            onRotateToSign?.(
+                              signIndex === baseLagnaSign || signIndex === rotatedLagnaSign
+                                ? null
+                                : signIndex,
+                            );
+                          }
+                        : undefined
+                    }
                   >
-                    {signIndex + 1}
-                  </text>
+                    {canRotateByClick && (
+                      <>
+                        <title>
+                          {locale === 'ru'
+                            ? signIndex === lagnaSign && isRotatedView
+                              ? 'Вернуть натальную Лагну'
+                              : `Повернуть карту от ${formatRashiName(signIndex, locale, terminology)} (Бхават-бхавам)`
+                            : signIndex === lagnaSign && isRotatedView
+                              ? 'Restore natal Lagna'
+                              : `Rotate chart to ${formatRashiName(signIndex, locale, terminology)} (Bhavat Bhavam)`}
+                        </title>
+                        <rect
+                          x={x + cell - 18}
+                          y={y + 2}
+                          width={16}
+                          height={15}
+                          fill="transparent"
+                        />
+                      </>
+                    )}
+                    <text
+                      x={x + cell - 6}
+                      y={y + 13}
+                      textAnchor="end"
+                      fontSize={9}
+                      fontWeight={isRotatedView && signIndex === lagnaSign ? 700 : 500}
+                      fill={
+                        isRotatedView && signIndex === lagnaSign ? 'var(--accent)' : 'var(--muted)'
+                      }
+                      opacity={isRotatedView && signIndex === lagnaSign ? 1 : 0.75}
+                      style={{ userSelect: 'none' }}
+                    >
+                      {signIndex + 1}
+                    </text>
+                  </g>
                   {aspectLabel && (
                     <text
                       x={x + 6}
@@ -1463,19 +1595,87 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                 strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
               />
-              {/* Muted sign number (1..12) tucked in inner corner */}
-              <text
-                x={h.signX}
-                y={h.signY}
-                textAnchor="middle"
-                fontSize={9.5}
-                fontWeight={500}
-                fill="var(--muted)"
-                opacity={0.78}
-                style={{ userSelect: 'none' }}
+              {/* Muted sign number (1..12) tucked in inner corner — clickable on D-1 to rotate */}
+              <g
+                style={{ cursor: canRotateByClick ? 'pointer' : 'default' }}
+                onClick={
+                  canRotateByClick
+                    ? (e) => {
+                        e.stopPropagation();
+                        onRotateToSign?.(
+                          signIndex === baseLagnaSign || signIndex === rotatedLagnaSign
+                            ? null
+                            : signIndex,
+                        );
+                      }
+                    : undefined
+                }
               >
-                {signIndex + 1}
-              </text>
+                {canRotateByClick && (
+                  <>
+                    <title>
+                      {locale === 'ru'
+                        ? h.house === 1 && isRotatedView
+                          ? 'Вернуть натальную Лагну'
+                          : `Повернуть карту от ${h.house}-го дома (${formatRashiName(signIndex, locale, terminology)}) · Бхават-бхавам`
+                        : h.house === 1 && isRotatedView
+                          ? 'Restore natal Lagna'
+                          : `Rotate chart from house ${h.house} (${formatRashiName(signIndex, locale, terminology)}) · Bhavat Bhavam`}
+                    </title>
+                    <circle cx={h.signX} cy={h.signY - 3} r={10} fill="transparent" />
+                  </>
+                )}
+                <text
+                  x={h.signX}
+                  y={h.signY}
+                  textAnchor="middle"
+                  fontSize={9.5}
+                  fontWeight={isRotatedView && h.house === 1 ? 700 : 500}
+                  fill={isRotatedView && h.house === 1 ? 'var(--accent)' : 'var(--muted)'}
+                  opacity={isRotatedView && h.house === 1 ? 1 : 0.78}
+                  style={{ userSelect: 'none' }}
+                >
+                  {signIndex + 1}
+                </text>
+              </g>
+              {showArudhaOverlay &&
+                (() => {
+                  const ar = getArudhaDisplay(signIndex);
+                  if (!ar) return null;
+                  const pos = getNorthArudhaPos(h);
+                  const arW = ar.text.length * 4.9 + 6;
+                  const arBgX =
+                    pos.anchor === 'start'
+                      ? pos.x - 3
+                      : pos.anchor === 'end'
+                        ? pos.x - arW + 3
+                        : pos.x - arW / 2;
+                  return (
+                    <g style={{ userSelect: 'none' }}>
+                      <title>{ar.tip}</title>
+                      <rect
+                        x={arBgX}
+                        y={pos.y - 8}
+                        width={arW}
+                        height={10.2}
+                        rx={3}
+                        fill="var(--surface)"
+                        fillOpacity={0.86}
+                      />
+                      <text
+                        x={pos.x}
+                        y={pos.y}
+                        textAnchor={pos.anchor}
+                        fontSize={7.8}
+                        fontWeight={ar.isMajor ? 700 : 600}
+                        fill={ar.isMajor ? 'var(--accent)' : 'var(--muted)'}
+                        opacity={0.94}
+                      >
+                        {ar.text}
+                      </text>
+                    </g>
+                  );
+                })()}
               {aspectLabel && (
                 <text
                   x={h.badgeX}

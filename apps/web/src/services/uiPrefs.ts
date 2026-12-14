@@ -18,6 +18,7 @@ export type ClockFormatOverrides = Partial<Record<Locale, ClockFormat>>;
 
 export const TABLE_VIEWS = [
   'positions',
+  'shadbala',
   'details',
   'houses',
   'vargas',
@@ -31,6 +32,7 @@ export type TableView = (typeof TABLE_VIEWS)[number];
 export interface DismissedHints {
   privacy?: boolean;
   positions?: boolean;
+  shadbala?: boolean;
   houses?: boolean;
   vargas?: boolean;
   nakshatras?: boolean;
@@ -39,6 +41,8 @@ export interface DismissedHints {
   transits?: boolean;
   transitOverlay?: boolean;
   demoWelcome?: boolean;
+  chartRotation?: boolean;
+  rashiDrishti?: boolean;
   /** Контекстная мини-легенда подсветки домов при первом клике по грахе */
   chartHighlight: boolean;
 }
@@ -130,6 +134,8 @@ export const DEFAULT_UI_PREFS: UiPrefs = {
     charaKarakas: false,
     ashtakavargaSav: false,
     transits: false,
+    arudhas: false,
+    rashiDrishti: false,
   },
   drawerPinned: false,
   termHints: true,
@@ -226,6 +232,8 @@ export function loadUiPrefs(): UiPrefs {
       ashtakavargaSav:
         typeof rawLayers?.ashtakavargaSav === 'boolean' ? rawLayers.ashtakavargaSav : false,
       transits: typeof rawLayers?.transits === 'boolean' ? rawLayers.transits : false,
+      arudhas: typeof rawLayers?.arudhas === 'boolean' ? rawLayers.arudhas : false,
+      rashiDrishti: typeof rawLayers?.rashiDrishti === 'boolean' ? rawLayers.rashiDrishti : false,
     };
     const drawerPinned = typeof obj?.drawerPinned === 'boolean' ? obj.drawerPinned : false;
     const termHints = typeof obj?.termHints === 'boolean' ? obj.termHints : true;
@@ -257,6 +265,9 @@ export function loadUiPrefs(): UiPrefs {
       ...(rawHints?.transits === true ? { transits: true } : {}),
       ...(rawHints?.transitOverlay === true ? { transitOverlay: true } : {}),
       ...(rawHints?.demoWelcome === true ? { demoWelcome: true } : {}),
+      ...(rawHints?.chartRotation === true ? { chartRotation: true } : {}),
+      ...(rawHints?.rashiDrishti === true ? { rashiDrishti: true } : {}),
+      ...(rawHints?.shadbala === true ? { shadbala: true } : {}),
       ...(rawHints?.periodLookup === true ? { periodLookup: true } : {}),
       ...(rawHints?.houses === true ? { houses: true } : {}),
       ...(rawHints?.ashtakavarga === true ? { ashtakavarga: true } : {}),
@@ -291,6 +302,7 @@ export function loadUiPrefs(): UiPrefs {
     // Keep only structural table sub-views in tableView; ashtakavarga/nakshatras are top-level tabs.
     const tableView: TableView =
       rawTableView === 'positions' ||
+      rawTableView === 'shadbala' ||
       rawTableView === 'details' ||
       rawTableView === 'houses' ||
       rawTableView === 'vargas' ||

@@ -2,10 +2,12 @@ import { useEffect, useId, useMemo, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import {
   ALL_GRAHAS,
+  analyzeTransitInsights,
   calculateAshtakavarga,
   formatDms,
   type DashaPeriod,
   type FullChartResult,
+  type SevenGraha,
   type TransitResult,
 } from '@jyotish/core';
 import { houseOffset } from '@jyotish/rules/aspects';
@@ -35,6 +37,7 @@ interface Props {
   ephe: EpheUpgradeStatus;
   hint: boolean;
   dismiss: () => void;
+  defaultOpen?: boolean;
 }
 
 function TransitTable({
@@ -49,96 +52,209 @@ function TransitTable({
 }) {
   const ru = locale === 'ru';
   const { bav, sav } = useMemo(() => calculateAshtakavarga(chart), [chart]);
+  const insights = useMemo(() => analyzeTransitInsights(chart, sky), [chart, sky]);
+  const insightByBody = useMemo(
+    () => new Map(insights.grahas.map((g) => [g.body, g])),
+    [insights.grahas],
+  );
   const moon = chart.grahas.Moon.signIndex;
   const lagna = chart.lagna.signIndex;
   const retro = formatRetroTableBadge(retroStyle);
+  const sade = insights.sadeSati;
+  const tara = insights.tarabala;
+  const chandra = insights.chandrabala;
+
   return (
-    <table
-      className="transit-table tabular"
-      aria-label={ru ? 'Транзиты по карте рождения' : 'Transits over the birth chart'}
-    >
-      <thead>
-        <tr>
-          <th scope="col">
-            <Term id="concept.graha">{ru ? 'Граха' : 'Graha'}</Term>
-          </th>
-          <th scope="col">
-            <Term id="concept.rashi">{ru ? 'Знак' : 'Sign'}</Term>
-          </th>
-          <th scope="col">
-            <Term id="chart.CHANDRA" contextNote={formatRashiName(moon, locale, terminology)}>
-              {ru ? 'От Луны' : 'From Moon'}
-            </Term>
-          </th>
-          <th scope="col">
-            <Term id="concept.lagna" contextNote={formatRashiName(lagna, locale, terminology)}>
-              {ru ? 'От лагны' : 'From Lagna'}
-            </Term>
-          </th>
-          <th scope="col">
-            <Term id="concept.bav" align="right">
-              BAV
-            </Term>
-          </th>
-          <th scope="col">
-            <Term id="concept.sav" align="right">
-              SAV
-            </Term>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {ALL_GRAHAS.map((body) => {
-          const { signIndex: sign, degreeInSign, isRetrograde } = sky.grahas[body];
-          const isLord = chain[0]?.lord === body || chain[1]?.lord === body;
-          const name = formatGrahaName(body, locale, terminology);
-          return (
-            <tr key={body}>
-              <th scope="row">
-                {isLord ? (
-                  <strong
-                    title={
-                      ru ? 'Управитель махадаши или антардаши' : 'Mahadasha or antardasha lord'
-                    }
-                  >
-                    {name}
-                  </strong>
-                ) : (
-                  name
-                )}
-                {isRetrograde && (
-                  <>
-                    {' '}
-                    <span title={ru ? 'Ретроградное движение' : 'Retrograde motion'}>{retro}</span>
-                  </>
-                )}
-              </th>
-              <td>
-                {formatRashiName(sign, locale, terminology)}
-                <small>{formatDms(Math.min(30 - 1 / 3600, degreeInSign))}</small>
-              </td>
-              <td>{houseOffset(moon, sign)}</td>
-              <td>{houseOffset(lagna, sign)}</td>
-              <td>
-                {body === 'Rahu' || body === 'Ketu' ? (
-                  '—'
-                ) : (
-                  <AshtakavargaScore
-                    chart={chart}
-                    locale={locale}
-                    terminology={terminology}
-                    sign={sign}
-                    planet={body}
-                    score={bav[body][sign]!}
-                  />
-                )}
-              </td>
-              <td>{sav[sign]}</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="transit-body-stack">
+      <div className="transit-insights-strip">
+        <div
+          className={`transit-insight-card ${
+            sade.isActiveSadeSati ? 'is-warn' : sade.isActiveDhaiya ? 'is-mixed' : 'is-calm'
+          }`}
+        >
+          <div className="ti-head">
+            <Term id="concept.sade_sati">{ru ? 'Саде-Сати' : 'Sade Sati'}</Term>
+            <strong>{ru ? sade.labelRu : sade.labelEn}</strong>
+          </div>
+          <p className="ti-desc">{ru ? sade.summaryRu : sade.summaryEn}</p>
+          <div className="ti-sade-phases tabular">
+            {sade.nearestCycleWindows.map((w, idx) => (
+              <span key={w.phase} className={`ti-phase-pill ${w.isCurrent ? 'is-current' : ''}`}>
+                {idx + 1}: {formatRashiName(w.signIndex, locale, terminology)} (
+                {w.approxStartDate.slice(0, 4)}–{w.approxEndDate.slice(0, 4)})
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="transit-insight-row">
+          <div className={`transit-mini-badge tone-${tara.quality}`}>
+            <span className="ti-mini-k">
+              <Term id="concept.tarabala">{ru ? 'Тарабала' : 'Tarabala'}</Term>
+            </span>
+            <strong>
+              {tara.number}. {ru ? tara.nameRu : tara.nameEn}
+            </strong>
+            <small>{ru ? tara.meaningRu : tara.meaningEn}</small>
+          </div>
+          <div className={`transit-mini-badge tone-${chandra.quality}`}>
+            <span className="ti-mini-k">
+              <Term id="concept.tarabala">{ru ? 'Чандрабала' : 'Chandrabala'}</Term>
+            </span>
+            <strong>
+              {chandra.houseFromNatalMoon}-{ru ? 'й от Луны' : 'th from Moon'}
+              {chandra.isChandrashtama ? (ru ? ' · Чандраштама' : ' · Chandrashtama') : ''}
+            </strong>
+            <small>{ru ? chandra.summaryRu : chandra.summaryEn}</small>
+          </div>
+        </div>
+
+        {insights.doubleTransitSigns.length > 0 && (
+          <div className="ti-double-transit">
+            <span>
+              {ru ? 'Двойной транзит Юпитер + Сатурн:' : 'Jupiter + Saturn double transit:'}
+            </span>{' '}
+            <strong>
+              {insights.doubleTransitSigns
+                .map(
+                  (s) =>
+                    `${formatRashiName(s, locale, terminology)} (${houseOffset(lagna, s)} ${ru ? 'дом' : 'h.'})`,
+                )
+                .join(' · ')}
+            </strong>
+          </div>
+        )}
+      </div>
+
+      <table
+        className="transit-table tabular"
+        aria-label={ru ? 'Транзиты по карте рождения' : 'Transits over the birth chart'}
+      >
+        <thead>
+          <tr>
+            <th scope="col">
+              <Term id="concept.graha">{ru ? 'Граха' : 'Graha'}</Term>
+            </th>
+            <th scope="col">
+              <Term id="concept.rashi">{ru ? 'Знак' : 'Sign'}</Term>
+            </th>
+            <th scope="col">
+              <Term id="chart.CHANDRA" contextNote={formatRashiName(moon, locale, terminology)}>
+                {ru ? 'От Луны' : 'From Moon'}
+              </Term>
+            </th>
+            <th scope="col">
+              <Term id="concept.lagna" contextNote={formatRashiName(lagna, locale, terminology)}>
+                {ru ? 'От лагны' : 'From Lagna'}
+              </Term>
+            </th>
+            <th scope="col">
+              <Term id="concept.bav" align="right">
+                BAV
+              </Term>
+            </th>
+            <th scope="col">
+              <Term id="concept.sav" align="right">
+                SAV
+              </Term>
+            </th>
+            <th scope="col">
+              <Term id="concept.kakshya" align="right">
+                {ru ? 'Какшья' : 'Kakshya'}
+              </Term>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {ALL_GRAHAS.map((body) => {
+            const { signIndex: sign, degreeInSign, isRetrograde } = sky.grahas[body];
+            const isLord = chain[0]?.lord === body || chain[1]?.lord === body;
+            const name = formatGrahaName(body, locale, terminology);
+            const gi =
+              body !== 'Rahu' && body !== 'Ketu'
+                ? insightByBody.get(body as SevenGraha)
+                : undefined;
+            const kakshyaLordLabel = gi
+              ? gi.kakshyaLord === 'Lagna'
+                ? ru
+                  ? 'Лагна'
+                  : 'Lagna'
+                : formatGrahaName(gi.kakshyaLord, locale, terminology)
+              : '';
+            return (
+              <tr key={body}>
+                <th scope="row">
+                  {isLord ? (
+                    <strong
+                      title={
+                        ru ? 'Управитель махадаши или антардаши' : 'Mahadasha or antardasha lord'
+                      }
+                    >
+                      {name}
+                    </strong>
+                  ) : (
+                    name
+                  )}
+                  {isRetrograde && (
+                    <>
+                      {' '}
+                      <span title={ru ? 'Ретроградное движение' : 'Retrograde motion'}>
+                        {retro}
+                      </span>
+                    </>
+                  )}
+                </th>
+                <td>
+                  {formatRashiName(sign, locale, terminology)}
+                  <small>{formatDms(Math.min(30 - 1 / 3600, degreeInSign))}</small>
+                </td>
+                <td>{houseOffset(moon, sign)}</td>
+                <td>{houseOffset(lagna, sign)}</td>
+                <td>
+                  {body === 'Rahu' || body === 'Ketu' ? (
+                    '—'
+                  ) : (
+                    <AshtakavargaScore
+                      chart={chart}
+                      locale={locale}
+                      terminology={terminology}
+                      sign={sign}
+                      planet={body}
+                      score={bav[body][sign]!}
+                    />
+                  )}
+                </td>
+                <td>{sav[sign]}</td>
+                <td className="transit-kakshya-cell">
+                  {gi ? (
+                    <span
+                      className={`kakshya-pill ${gi.kakshyaBindu ? 'has-bindu' : 'no-bindu'}`}
+                      title={
+                        ru
+                          ? `Какшья ${gi.kakshyaNumber}/8 (${kakshyaLordLabel}): ${gi.kakshyaBindu ? 'есть бинду (1)' : 'нет бинду (0)'}${gi.vedhaBlockers.length ? ` · Ведха от: ${gi.vedhaBlockers.map((b) => formatGrahaName(b, locale, terminology)).join(', ')}` : ''}`
+                          : `Kakshya ${gi.kakshyaNumber}/8 (${kakshyaLordLabel}): ${gi.kakshyaBindu ? 'bindu present (1)' : 'no bindu (0)'}${gi.vedhaBlockers.length ? ` · Vedha by: ${gi.vedhaBlockers.map((b) => formatGrahaName(b, locale, terminology)).join(', ')}` : ''}`
+                      }
+                    >
+                      {gi.kakshyaBindu ? '●' : '○'} {kakshyaLordLabel.slice(0, 3)}
+                      {gi.vedhaBlockers.length > 0 && (
+                        <span
+                          className="vedha-tag"
+                          title={ru ? 'Преграда Ведха' : 'Vedha obstruction'}
+                        >
+                          !V
+                        </span>
+                      )}
+                    </span>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -152,10 +268,14 @@ export function TransitPanel({
   ephe,
   hint,
   dismiss,
+  defaultOpen = false,
 }: Props) {
   const ru = locale === 'ru';
   const id = useId();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
+  useEffect(() => {
+    if (defaultOpen) setOpen(true);
+  }, [defaultOpen]);
   const [showHelp, setShowHelp] = useState(false);
   const { openPedia } = useTermContext();
   const [retry, setRetry] = useState(0);

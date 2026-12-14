@@ -4,7 +4,7 @@ import type {
   GeoCoordinates,
 } from '@jyotish/ephemeris-interface';
 import { calculatePanchanga, type PanchangaResult } from './panchanga.ts';
-import type { SevenGraha } from './zodiac.ts';
+import { getRashiIndex, type RashiIndex, type SevenGraha } from './zodiac.ts';
 
 const JD_EPOCH = 2440587.5;
 const DAY = 86400000;
@@ -240,6 +240,23 @@ export function calculateDay(
       }
     }
   }
-  return { date, start, end, rise, set, rahu, spans, weekday, horas, civilHoras, approximate };
+  const refMs = rise ?? Math.floor((start + end) / 2);
+  const moonSignIndex: RashiIndex = getRashiIndex(
+    provider.calcPlanet(toJd(refMs), 'Moon', config, observer).longitude,
+  );
+  return {
+    date,
+    start,
+    end,
+    rise,
+    set,
+    rahu,
+    spans,
+    weekday,
+    horas,
+    civilHoras,
+    approximate,
+    moonSignIndex,
+  };
 }
 export type DayResult = ReturnType<typeof calculateDay>;

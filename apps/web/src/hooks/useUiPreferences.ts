@@ -237,9 +237,12 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
     dismissTransits: () => setDismissedHints((prev) => ({ ...prev, transits: true })),
     dismissTransitOverlay: () => setDismissedHints((prev) => ({ ...prev, transitOverlay: true })),
     dismissDemoWelcome: () => setDismissedHints((prev) => ({ ...prev, demoWelcome: true })),
+    dismissChartRotation: () => setDismissedHints((prev) => ({ ...prev, chartRotation: true })),
+    dismissRashiDrishti: () => setDismissedHints((prev) => ({ ...prev, rashiDrishti: true })),
     dismissPeriodLookup: () => setDismissedHints((prev) => ({ ...prev, periodLookup: true })),
-    dismissTableHint: (key: 'positions' | 'houses' | 'vargas' | 'nakshatras' | 'ashtakavarga') =>
-      setDismissedHints((prev) => ({ ...prev, [key]: true })),
+    dismissTableHint: (
+      key: 'positions' | 'shadbala' | 'houses' | 'vargas' | 'nakshatras' | 'ashtakavarga',
+    ) => setDismissedHints((prev) => ({ ...prev, [key]: true })),
     locale,
     setLocale,
     terminology,
@@ -250,6 +253,10 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
     setRetroStyle,
     chartSlots,
     setChartSlot,
+    setChartSlots,
+    layers,
+    setLayers,
+    toggleLayer,
     drawerPinned,
     setDrawerPinned,
     effectiveDrawerPinned,
@@ -272,8 +279,6 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
     pediaFontScale,
     setPediaFontScale,
     pediaPresentation,
-    layers,
-    toggleLayer,
     layout,
   };
 }

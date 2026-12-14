@@ -77,6 +77,9 @@ interface BirthDataDrawerProps {
   onSelectCity: (city: CityRecord) => void;
   onSearchOsm: () => void;
   onScheduleCloseCityDropdown: () => void;
+  folder?: string;
+  onChangeFolder?: (v: string) => void;
+  existingFolders?: readonly string[];
   tagsInput: string;
   onChangeTagsInput: (v: string) => void;
   onSaveChart: () => void;
@@ -151,6 +154,9 @@ export function BirthDataDrawer({
   onSelectCity,
   onSearchOsm,
   onScheduleCloseCityDropdown,
+  folder = '',
+  onChangeFolder,
+  existingFolders = [],
   tagsInput,
   onChangeTagsInput,
   onSaveChart,
@@ -164,7 +170,15 @@ export function BirthDataDrawer({
   const latId = `${uid}-lat`;
   const lonId = `${uid}-lon`;
   const offsetId = `${uid}-offset`;
+  const folderId = `${uid}-folder`;
+  const folderListId = `${uid}-folder-list`;
   const tagsId = `${uid}-tags`;
+  const suggestedFolders = Array.from(
+    new Set([
+      ...existingFolders,
+      ...(locale === 'ru' ? ['Клиенты', 'Семья', 'Разборы'] : ['Clients', 'Family', 'Studies']),
+    ]),
+  );
 
   return (
     <div
@@ -621,6 +635,27 @@ export function BirthDataDrawer({
               })}
             </div>
           )}
+        </div>
+      )}
+
+      {!anonymize && onChangeFolder && (
+        <div className="field">
+          <label htmlFor={folderId}>{locale === 'ru' ? 'Папка / группа' : 'Folder / group'}</label>
+          <input
+            id={folderId}
+            list={folderListId}
+            className="input"
+            value={folder}
+            placeholder={
+              locale === 'ru' ? 'Например: Клиенты, Семья...' : 'e.g. Clients, Family...'
+            }
+            onChange={(e) => onChangeFolder(e.target.value)}
+          />
+          <datalist id={folderListId}>
+            {suggestedFolders.map((f) => (
+              <option key={f} value={f} />
+            ))}
+          </datalist>
         </div>
       )}
 

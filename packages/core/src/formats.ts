@@ -40,6 +40,7 @@ export interface SavedChartRecord {
   readonly utcOffsetMinutes: number;
   readonly isManualOffset: boolean;
   readonly historicalNote?: string;
+  readonly folder?: string;
   readonly tags: readonly string[];
   readonly notes: string;
   readonly presetId: string;

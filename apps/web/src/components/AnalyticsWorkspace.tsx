@@ -1,4 +1,4 @@
-import { Suspense, lazy, useRef, useLayoutEffect, type ReactNode } from 'react';
+import { Suspense, lazy, useRef, useLayoutEffect, useState, type ReactNode } from 'react';
 import {
   formatDms,
   findActiveVimshottariChainFromSummary,
@@ -8,7 +8,12 @@ import {
 } from '@jyotish/core';
 import type { PediaRoute } from '@jyotish/knowledge/routing';
 import type { ChartYogaReport, DetectedYoga, YogaLens } from '@jyotish/rules';
-import { Save } from 'lucide-react';
+import { ChevronDown, Compass, Save } from 'lucide-react';
+import {
+  WORKFLOW_PRESETS,
+  type WorkflowPreset,
+  type WorkflowPresetId,
+} from '../services/workflowPresets.ts';
 import {
   UI_TEXT,
   formatAyanamshaName,
@@ -49,6 +54,8 @@ interface AnalyticsWorkspaceProps {
   nakshatrasHint: boolean;
   onDismissNakshatrasHint: () => void;
   onSwitchToSimpleMode: () => void;
+  activePresetId?: WorkflowPresetId;
+  onApplyWorkflowPreset?: (preset: WorkflowPreset) => void;
   periodLookup: PeriodLookup;
   layout: WorkspaceLayoutInfo;
   activeDrawer: DrawerTab;
@@ -120,6 +127,8 @@ export function AnalyticsWorkspace({
   nakshatrasHint,
   onDismissNakshatrasHint,
   onSwitchToSimpleMode,
+  activePresetId = 'reading',
+  onApplyWorkflowPreset,
   periodLookup,
   layout,
   activeDrawer,
@@ -181,6 +190,7 @@ export function AnalyticsWorkspace({
   onReloadApp,
 }: AnalyticsWorkspaceProps) {
   const t = UI_TEXT[locale];
+  const [presetMenuOpen, setPresetMenuOpen] = useState(false);
   const paneRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (inspectorFirst && selectedGraha && layout.mode === 'studio-2col' && paneRef.current) {
@@ -193,8 +203,8 @@ export function AnalyticsWorkspace({
   const splitPrimaryTab: 'table' | 'ashtakavarga' | 'nakshatras' =
     centerTab === 'ashtakavarga' || centerTab === 'nakshatras' ? centerTab : 'table';
   const structuralTableViews: readonly TableView[] = showChakrasTable
-    ? ['positions', 'details', 'houses', 'vargas', 'centers']
-    : ['positions', 'details', 'houses', 'vargas'];
+    ? ['positions', 'shadbala', 'details', 'houses', 'vargas', 'centers']
+    : ['positions', 'shadbala', 'details', 'houses', 'vargas'];
 
   const showYogaChipHere = centerTab === 'table' || centerTab === 'yogas';
   const highlighted = [
@@ -718,19 +728,64 @@ export function AnalyticsWorkspace({
             <span className="right-meta-spacer" />
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
-            <button
-              type="button"
-              className="btn"
-              style={{ padding: '3px 8px', fontSize: 11.5 }}
-              onClick={onSwitchToSimpleMode}
-              title={
-                locale === 'ru'
-                  ? 'Переключиться в простой режим (одна карта D-1 и понятные пояснения)'
-                  : 'Switch to Simple mode (single D-1 chart with plain explanations)'
-              }
-            >
-              {locale === 'ru' ? 'Простой режим' : 'Simple mode'}
-            </button>
+            {onApplyWorkflowPreset ? (
+              <InfoPopover
+                trigger={
+                  <span className="workflow-preset-trigger">
+                    <Compass size={12.5} />
+                    <span>
+                      {(() => {
+                        const p =
+                          WORKFLOW_PRESETS.find((x) => x.id === activePresetId) ??
+                          WORKFLOW_PRESETS[1]!;
+                        return locale === 'ru' ? `Задача: ${p.shortRu}` : `Focus: ${p.shortEn}`;
+                      })()}
+                    </span>
+                    <ChevronDown size={11.5} />
+                  </span>
+                }
+                title={
+                  locale === 'ru' ? 'Рабочий сценарий (под задачу)' : 'Workspace focus (by task)'
+                }
+                ariaLabel={locale === 'ru' ? 'Выбрать рабочий сценарий' : 'Choose workspace preset'}
+                align="right"
+                width={308}
+                open={presetMenuOpen}
+                onOpenChange={setPresetMenuOpen}
+                triggerClassName="btn workflow-preset-btn"
+              >
+                <div className="workflow-preset-list">
+                  {WORKFLOW_PRESETS.map((preset) => (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      className={`workflow-preset-item ${activePresetId === preset.id ? 'active' : ''}`}
+                      onClick={() => {
+                        onApplyWorkflowPreset(preset);
+                        setPresetMenuOpen(false);
+                      }}
+                    >
+                      <strong>{locale === 'ru' ? preset.labelRu : preset.labelEn}</strong>
+                      <small>{locale === 'ru' ? preset.descRu : preset.descEn}</small>
+                    </button>
+                  ))}
+                </div>
+              </InfoPopover>
+            ) : (
+              <button
+                type="button"
+                className="btn"
+                style={{ padding: '3px 8px', fontSize: 11.5 }}
+                onClick={onSwitchToSimpleMode}
+                title={
+                  locale === 'ru'
+                    ? 'Переключиться в простой режим (одна карта D-1 и понятные пояснения)'
+                    : 'Switch to Simple mode (single D-1 chart with plain explanations)'
+                }
+              >
+                {locale === 'ru' ? 'Простой режим' : 'Simple mode'}
+              </button>
+            )}
             {sensitivityBadge}
           </div>
         </div>

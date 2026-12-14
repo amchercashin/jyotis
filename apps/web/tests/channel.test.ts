@@ -94,6 +94,8 @@ describe('Published URLs', () => {
       charaKarakas: false,
       ashtakavargaSav: false,
       transits: false,
+      arudhas: false,
+      rashiDrishti: false,
     });
     expect(prefs.desktopLayout).toBe('panorama');
     expect(prefs.dismissedHints.chartHighlight).toBe(true);

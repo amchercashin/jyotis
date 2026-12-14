@@ -1,0 +1,385 @@
+.shadbala-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shadbala-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shadbala-term-link {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.shadbala-cols-head {
+  display: grid;
+  grid-template-columns: minmax(108px, 1.15fr) minmax(110px, 1.35fr) 74px 74px;
+  gap: 6px;
+  padding: 2px 6px 4px;
+  font-size: 11px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.shadbala-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shadbala-item {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.shadbala-item.is-selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 40%, var(--surface));
+}
+
+.shadbala-row {
+  display: grid;
+  grid-template-columns: minmax(108px, 1.15fr) minmax(110px, 1.35fr) 74px 74px;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  font-size: 12.2px;
+}
+
+.shadbala-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: left;
+  min-width: 0;
+}
+
+.shadbala-expand:hover {
+  color: var(--accent);
+}
+
+.shadbala-rank {
+  font-size: 10.5px;
+  color: var(--muted);
+  min-width: 18px;
+}
+
+.shadbala-bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.shadbala-track {
+  position: relative;
+  flex: 1;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.shadbala-track.small {
+  height: 6px;
+  min-width: 48px;
+}
+
+.shadbala-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.2s ease;
+}
+
+.shadbala-fill.is-strong {
+  background: var(--benefic);
+}
+
+.shadbala-fill.is-weak {
+  background: var(--drishti-stroke);
+}
+
+.shadbala-fill.is-neutral {
+  background: var(--accent);
+}
+
+.shadbala-norm-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--ink);
+  opacity: 0.35;
+}
+
+.shadbala-pct {
+  font-size: 11.4px;
+  font-weight: 700;
+  min-width: 34px;
+  text-align: right;
+}
+
+.shadbala-pct.is-strong {
+  color: var(--benefic);
+}
+
+.shadbala-pct.is-weak {
+  color: var(--warn-ink);
+}
+
+.shadbala-rupas {
+  font-size: 11.8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.shadbala-rupas small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.shadbala-ik {
+  font-size: 11.4px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ik-ishta {
+  color: var(--benefic);
+  font-weight: 600;
+}
+
+.ik-kashta {
+  color: var(--malefic);
+  font-weight: 600;
+}
+
+.shadbala-detail {
+  border-top: 1px dashed var(--border);
+  background: var(--bg);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shadbala-six-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.shadbala-six-grid > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.shadbala-six-grid span {
+  font-size: 10.8px;
+  color: var(--muted);
+}
+
+.shadbala-six-grid strong {
+  font-size: 12.6px;
+}
+
+.shadbala-six-grid small {
+  font-size: 10.4px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.shadbala-detail-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+/* Bhavabala */
+.bhavabala-table-wrap {
+  overflow-x: auto;
+}
+
+.bhavabala-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.bhavabala-table th,
+.bhavabala-table td {
+  padding: 5px 5px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.bhavabala-table th {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.bhavabala-table small {
+  color: var(--muted);
+}
+
+.bhava-rank {
+  font-size: 10.5px;
+}
+
+.bhava-score-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Jaimini */
+.jaimini-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jaimini-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.jaimini-stat {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jaimini-stat > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.jaimini-stat > strong {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.jaimini-stat > small {
+  font-size: 10.6px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.jaimini-section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.jaimini-section-title small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.jaimini-arudha-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.jaimini-arudha-cell {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 11.8px;
+}
+
+.jaimini-arudha-cell.is-major {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 50%, var(--surface));
+}
+
+.arudha-code {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.jaimini-rd-summary {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  padding: 7px 9px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jaimini-rd-tip {
+  font-size: 11.2px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 560px) {
+  .shadbala-cols-head,
+  .shadbala-row {
+    grid-template-columns: minmax(80px, 1fr) minmax(72px, 1.05fr) 52px 48px;
+    gap: 4px;
+    padding: 5px 4px;
+    font-size: 11px;
+  }
+  .shadbala-pct {
+    min-width: 28px;
+    font-size: 10.6px;
+  }
+  .shadbala-rupas,
+  .shadbala-ik {
+    font-size: 10.8px;
+  }
+  .shadbala-head .chip {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+  .shadbala-six-grid,
+  .jaimini-highlights {
+    grid-template-columns: 1fr;
+  }
+  .jaimini-arudha-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

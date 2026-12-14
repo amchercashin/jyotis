@@ -64,6 +64,11 @@ import { useUiPreferences } from './hooks/useUiPreferences.ts';
 import { UI_TEXT } from './i18n/terms.ts';
 import { channelTitle } from './services/channel.ts';
 import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.ts';
+import {
+  type DashaSystemId,
+  type WorkflowPreset,
+  type WorkflowPresetId,
+} from './services/workflowPresets.ts';
 import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
 import { DEMO_CHARTS, chartRepository } from './services/chartDb.ts';
 import { safeCopyText } from './services/clipboard.ts';
@@ -205,9 +210,14 @@ export function App() {
   const [inspectedHouse, setInspectedHouse] = useState<number | null>(null);
   const [event, setEvent] = useState(NOW_AT_BIRTHPLACE);
   const [birthTimeShiftSec, setBirthTimeShiftSec] = useState(0);
+  const [rotatedD1Sign, setRotatedD1Sign] = useState<RashiIndex | null>(null);
+  const [dashaSystem, setDashaSystem] = useState<DashaSystemId>('vimshottari');
+  const [activePresetId, setActivePresetId] = useState<WorkflowPresetId>('reading');
+  const [autoOpenTransits, setAutoOpenTransits] = useState(false);
   const clearSelection = useCallback(() => {
     setEvent(NOW_AT_BIRTHPLACE);
     setBirthTimeShiftSec(0);
+    setRotatedD1Sign(null);
     setInspectedHouse(null);
     setSelectedGraha(null);
     setPinnedYoga(null);
@@ -554,10 +564,12 @@ export function App() {
     ],
   );
 
-  // On-demand transit sky synced with EventControls when the SVG transit overlay is enabled
+  // On-demand transit sky synced with EventControls when SVG transit overlay or Simple mode is active
   const transitOverlayQuery = useMemo(
     () =>
-      prefs.layers.transits && res && eventClock.targetJd !== null
+      (prefs.layers.transits || prefs.experienceMode === 'simple') &&
+      res &&
+      eventClock.targetJd !== null
         ? {
             request: {
               jdUt: eventClock.targetJd,
@@ -567,7 +579,14 @@ export function App() {
             ephe: epheStatus.status,
           }
         : null,
-    [prefs.layers.transits, res, eventClock.targetJd, eventClock.observer, epheStatus.status],
+    [
+      prefs.layers.transits,
+      prefs.experienceMode,
+      res,
+      eventClock.targetJd,
+      eventClock.observer,
+      epheStatus.status,
+    ],
   );
   const [transitOverlayState, setTransitOverlayState] = useState<{
     query: NonNullable<typeof transitOverlayQuery>;
@@ -864,11 +883,20 @@ export function App() {
     return savedCharts.filter(
       (c) =>
         c.name.toLowerCase().includes(q) ||
+        (c.folder ?? '').toLowerCase().includes(q) ||
         c.locationName.toLowerCase().includes(q) ||
         c.notes.toLowerCase().includes(q) ||
         c.tags.some((tag) => tag.toLowerCase().includes(q)),
     );
   }, [savedCharts, dbFilter]);
+
+  const existingFolders = useMemo(() => {
+    const set = new Set<string>();
+    for (const c of savedCharts) {
+      if (c.folder?.trim()) set.add(c.folder.trim());
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b, locale));
+  }, [savedCharts, locale]);
 
   const savedChartIds = useMemo(() => new Set(savedCharts.map((c) => c.id)), [savedCharts]);
 
@@ -954,15 +982,45 @@ export function App() {
   }, [tzResolution, editor.utcOffsetMinutes]);
 
   const tableHintKey =
-    prefs.tableView === 'vargas'
-      ? 'vargas'
-      : prefs.tableView === 'houses'
-        ? 'houses'
-        : prefs.tableView === 'chakra'
-          ? 'nakshatras'
-          : prefs.tableView === 'ashtakavarga'
-            ? 'ashtakavarga'
-            : 'positions';
+    prefs.tableView === 'shadbala'
+      ? 'shadbala'
+      : prefs.tableView === 'vargas'
+        ? 'vargas'
+        : prefs.tableView === 'houses'
+          ? 'houses'
+          : prefs.tableView === 'chakra'
+            ? 'nakshatras'
+            : prefs.tableView === 'ashtakavarga'
+              ? 'ashtakavarga'
+              : 'positions';
+
+  const applyWorkflowPreset = useCallback(
+    (preset: WorkflowPreset) => {
+      setActivePresetId(preset.id);
+      if (preset.experienceMode === 'simple') {
+        prefs.setExperienceMode('simple');
+        return;
+      }
+      prefs.setExperienceMode('astrologer');
+      setRotatedD1Sign(null);
+      if (preset.slots) prefs.setChartSlots(preset.slots);
+      if (preset.layersPatch) {
+        prefs.setLayers((prev) => ({ ...prev, ...preset.layersPatch }));
+      }
+      if (preset.centerTab) {
+        setCenterTab(preset.centerTab);
+        if (isMobileViewport) {
+          switchMobileSection(preset.centerTab === 'dasha' ? 'dasha' : 'table', preset.centerTab);
+        }
+      }
+      if (preset.tableView) prefs.setTableView(preset.tableView);
+      if (preset.dashaSystem) setDashaSystem(preset.dashaSystem);
+      setAutoOpenTransits(preset.id === 'forecast');
+      if (preset.focusHouse) setInspectedHouse(preset.focusHouse);
+      showToast(locale === 'ru' ? `Сценарий: ${preset.labelRu}` : `Focus: ${preset.labelEn}`);
+    },
+    [prefs, isMobileViewport, switchMobileSection, showToast, locale],
+  );
   const shiftedDisplayTime = useMemo(() => {
     if (birthTimeShiftSec === 0) return undefined;
     const { time } = splitIsoLocal(effectiveLocalDateTimeIso);
@@ -1262,6 +1320,19 @@ export function App() {
                 suspended={pediaOpen}
                 city={prefs.dayCity}
                 chartCity={dayChartCity}
+                natalMoon={
+                  res
+                    ? {
+                        signIndex: res.grahas.Moon.signIndex,
+                        nakshatraIndex: res.grahas.Moon.nakshatra.index,
+                        chartTitle: anonymize
+                          ? locale === 'ru'
+                            ? 'текущая карта'
+                            : 'current chart'
+                          : chartHeading,
+                      }
+                    : null
+                }
                 onCity={prefs.setDayCity}
                 auto={prefs.startWithDay}
                 onAuto={prefs.setStartWithDay}
@@ -1497,6 +1568,9 @@ export function App() {
                 onSelectCity={editor.handleSelectCity}
                 onSearchOsm={() => void editor.handleSearchOsm()}
                 onScheduleCloseCityDropdown={editor.scheduleCloseCityDropdown}
+                folder={editor.folder}
+                onChangeFolder={editor.setFolder}
+                existingFolders={existingFolders}
                 tagsInput={editor.tagsInput}
                 onChangeTagsInput={editor.setTagsInput}
                 onSaveChart={() => void handleSaveChart()}
@@ -1586,6 +1660,7 @@ export function App() {
                     selectedGraha={selectedGraha}
                     onSelectGraha={setSelectedGraha}
                     isDemoChart={isDemoChart}
+                    transitSky={chartTransitSky}
                     onCreateNewChart={openNewChartFlow}
                     onOpenInput={() => {
                       if (isMobileViewport) switchMobileSection('db');
@@ -1598,6 +1673,7 @@ export function App() {
                     onOpenAi={() => setAiModalOpen(true)}
                     onSwitchToAstrologer={(opts) => {
                       prefs.setExperienceMode('astrologer');
+                      setActivePresetId((prev) => (prev === 'simple' ? 'reading' : prev));
                       if (opts?.openHouse) {
                         setInspectedHouse(opts.openHouse);
                         prefs.setTableView('houses');
@@ -1656,6 +1732,12 @@ export function App() {
                   onResetTransitNow={handleResetTransitNow}
                   showTransitOverlayHint={!prefs.dismissedHints.transitOverlay}
                   onDismissTransitOverlayHint={prefs.dismissTransitOverlay}
+                  rotatedD1Sign={rotatedD1Sign}
+                  onRotateD1Sign={setRotatedD1Sign}
+                  showChartRotationHint={!prefs.dismissedHints.chartRotation}
+                  onDismissChartRotationHint={prefs.dismissChartRotation}
+                  showRashiDrishtiHint={!prefs.dismissedHints.rashiDrishti}
+                  onDismissRashiDrishtiHint={prefs.dismissRashiDrishti}
                   onOpenAllYogas={(lens) => {
                     setYogaLensFilter(lens);
                     setCenterTab('yogas');
@@ -1674,6 +1756,8 @@ export function App() {
                   nakshatrasHint={!prefs.dismissedHints.nakshatras}
                   onDismissNakshatrasHint={() => prefs.dismissTableHint('nakshatras')}
                   onSwitchToSimpleMode={() => prefs.setExperienceMode('simple')}
+                  activePresetId={activePresetId}
+                  onApplyWorkflowPreset={applyWorkflowPreset}
                   periodLookup={{
                     selection: event,
                     clock: eventClock,
@@ -1686,6 +1770,9 @@ export function App() {
                     dismissTransits: prefs.dismissTransits,
                     dateFormatId: prefs.effectiveDateFormatId,
                     clockFormat: prefs.effectiveClockFormat,
+                    dashaSystem,
+                    onChangeDashaSystem: setDashaSystem,
+                    autoOpenTransits,
                     inspect: (body) => {
                       setInspectorFirst(true);
                       setSelectedGraha(body);

@@ -61,6 +61,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
   const [offsetText, setOffsetText] = useState(formatOffsetHm(INITIAL_DEMO.utcOffsetMinutes));
   const [isManualOffset, setIsManualOffset] = useState(INITIAL_DEMO.isManualOffset);
   const [calcConfig, setCalcConfig] = useState<CalculationConfig>(() => ({ ...PRESET_CLASSIC_RU }));
+  const [folder, setFolder] = useState(INITIAL_DEMO.folder ?? '');
   const [tagsInput, setTagsInput] = useState(INITIAL_DEMO.tags.join(', '));
   const [notes, setNotes] = useState(INITIAL_DEMO.notes);
   const [savedDraftSignature, setSavedDraftSignature] = useState<string>(() =>
@@ -161,6 +162,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
         elevationMeters,
         regionCode,
         countryCode,
+        folder,
         tagsInput,
         notes,
       }),
@@ -180,6 +182,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
       elevationMeters,
       regionCode,
       countryCode,
+      folder,
       tagsInput,
       notes,
     ],
@@ -226,6 +229,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
         );
       }
       setCalcConfig((prev) => (JSON.stringify(prev) === JSON.stringify(nextCfg) ? prev : nextCfg));
+      setFolder(rec.folder ?? '');
       setTagsInput(rec.tags.join(', '));
       setNotes(rec.notes);
       setSavedDraftSignature(makeRecordDraftSignature({ ...rec, presetId: nextCfg.presetId }));
@@ -280,6 +284,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     setCountryCode(undefined);
     setRegionCode(undefined);
     setElevationMeters(undefined);
+    setFolder('');
     setTagsInput('');
     setNotes('');
     setIsManualOffset(false);
@@ -301,6 +306,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
         elevationMeters: undefined,
         regionCode: undefined,
         countryCode: undefined,
+        folder: '',
         tagsInput: '',
         notes: '',
       }),
@@ -427,6 +433,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
         utcOffsetMinutes,
         isManualOffset,
         ...(tzResolution?.historicalNote ? { historicalNote: tzResolution.historicalNote } : {}),
+        ...(folder.trim() ? { folder: folder.trim().slice(0, 64) } : {}),
         tags,
         notes,
         presetId: calcConfig.presetId,
@@ -451,6 +458,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
       ianaTimezone,
       utcOffsetMinutes,
       isManualOffset,
+      folder,
       notes,
       calcConfig,
     ],
@@ -511,6 +519,8 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     setIsManualOffset,
     calcConfig,
     setCalcConfig,
+    folder,
+    setFolder,
     tagsInput,
     setTagsInput,
     notes,

@@ -36,6 +36,7 @@ const HousePanel = lazy(() => import('./HousePanel.tsx'));
 const NakshatraPanel = lazy(() => import('./NakshatraPanel.tsx'));
 const VargaMatrixPanel = lazy(() => import('./VargaMatrixPanel.tsx'));
 const ChakraCentersPanel = lazy(() => import('./ChakraCentersPanel.tsx'));
+const ShadbalaPanel = lazy(() => import('./ShadbalaPanel.tsx'));
 
 export interface PositionsControls {
   view: TableView;
@@ -89,6 +90,7 @@ const names: Record<Locale, Record<CharaKaraka, string>> = {
 const labels = {
   ru: {
     positions: 'Положения',
+    shadbala: 'Шадбала',
     details: 'Связи',
     houses: 'Дома',
     vargas: 'Варги',
@@ -99,6 +101,7 @@ const labels = {
   },
   en: {
     positions: 'Positions',
+    shadbala: 'Shadbala',
     details: 'Links',
     houses: 'Houses',
     vargas: 'Vargas',
@@ -545,6 +548,23 @@ export function Positions({
               chart={chart}
               locale={locale}
               terminology={terminology}
+              hint={hint}
+              dismiss={dismiss}
+            />
+          </Suspense>
+        </ChunkErrorBoundary>
+      )}
+      {view === 'shadbala' && (
+        <ChunkErrorBoundary locale={locale} onReloadApp={reloadFallback}>
+          <Suspense
+            fallback={<p role="status">{ru ? 'Расчёт Шадбалы…' : 'Calculating Shadbala…'}</p>}
+          >
+            <ShadbalaPanel
+              chart={chart}
+              locale={locale}
+              terminology={terminology}
+              selected={selected}
+              select={select}
               hint={hint}
               dismiss={dismiss}
             />

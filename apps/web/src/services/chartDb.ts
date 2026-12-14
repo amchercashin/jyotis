@@ -449,6 +449,11 @@ export function parseChartsBackupJson(
       typeof item.historicalNote === 'string' && item.historicalNote.length > 0
         ? item.historicalNote.slice(0, MAX_NOTE_HIST_LEN)
         : undefined;
+    const rawFolder = (item as { folder?: unknown }).folder;
+    const folder =
+      typeof rawFolder === 'string' && rawFolder.trim().length > 0
+        ? rawFolder.trim().slice(0, 64)
+        : undefined;
     const tags = Array.isArray(item.tags)
       ? item.tags
           .map((t) => String(t).trim().slice(0, MAX_TAG_LEN))
@@ -480,6 +485,7 @@ export function parseChartsBackupJson(
       utcOffsetMinutes: item.utcOffsetMinutes,
       isManualOffset: Boolean(item.isManualOffset),
       ...(historicalNote !== undefined ? { historicalNote } : {}),
+      ...(folder !== undefined ? { folder } : {}),
       tags,
       notes: typeof item.notes === 'string' ? item.notes.slice(0, MAX_NOTES_LEN) : '',
       presetId:
@@ -586,6 +592,9 @@ export class IndexedDbChartRepository implements ChartRepository {
         utcOffsetMinutes: record.utcOffsetMinutes,
         isManualOffset: record.isManualOffset,
         ...(record.historicalNote !== undefined ? { historicalNote: record.historicalNote } : {}),
+        ...(record.folder && record.folder.trim()
+          ? { folder: record.folder.trim().slice(0, 64) }
+          : {}),
         tags: [...(record.tags ?? [])],
         notes: record.notes,
         presetId: record.presetId,

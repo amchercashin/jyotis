@@ -40,3 +40,7 @@ export {
 export * from './day.ts';
 export * from './ashtakavarga.ts';
 export * from './transits.ts';
+export * from './jaimini.ts';
+export * from './shadbala.ts';
+export * from './altDashas.ts';
+export * from './transitInsights.ts';

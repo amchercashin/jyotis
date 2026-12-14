@@ -7,10 +7,11 @@ import {
   type TransitResult,
 } from '@jyotish/core';
 import type { ChartYogaReport, DetectedYoga, YogaLens } from '@jyotish/rules';
-import { Layers, X } from 'lucide-react';
+import { Layers, RotateCcw, X } from 'lucide-react';
 import {
   TERM_EXPLANATIONS,
   UI_TEXT,
+  formatRashiName,
   type Locale,
   type RetrogradeStyle,
   type TerminologyStyle,
@@ -84,6 +85,12 @@ interface ChartsStageProps {
   onResetTransitNow?: () => void;
   showTransitOverlayHint?: boolean;
   onDismissTransitOverlayHint?: () => void;
+  rotatedD1Sign?: RashiIndex | null;
+  onRotateD1Sign?: (sign: RashiIndex | null) => void;
+  showChartRotationHint?: boolean;
+  onDismissChartRotationHint?: () => void;
+  showRashiDrishtiHint?: boolean;
+  onDismissRashiDrishtiHint?: () => void;
 }
 
 export function ChartsStage({
@@ -130,12 +137,28 @@ export function ChartsStage({
   onResetTransitNow,
   showTransitOverlayHint = false,
   onDismissTransitOverlayHint,
+  rotatedD1Sign = null,
+  onRotateD1Sign,
+  showChartRotationHint = false,
+  onDismissChartRotationHint,
+  showRashiDrishtiHint = false,
+  onDismissRashiDrishtiHint,
 }: ChartsStageProps) {
   const t = UI_TEXT[locale];
   const ru = locale === 'ru';
   const hasActiveExtraOverlay = Boolean(
-    layers.transits || layers.charaKarakas || layers.ashtakavargaSav || layers.moonHouses,
+    layers.transits ||
+      layers.charaKarakas ||
+      layers.ashtakavargaSav ||
+      layers.moonHouses ||
+      layers.arudhas ||
+      layers.rashiDrishti ||
+      (rotatedD1Sign !== null && chart && rotatedD1Sign !== chart.lagna.signIndex),
   );
+  const rotatedHouseNumber =
+    chart && rotatedD1Sign !== null && rotatedD1Sign !== chart.lagna.signIndex
+      ? ((rotatedD1Sign - chart.lagna.signIndex + 12) % 12) + 1
+      : null;
 
   const renderChartOptions = () => (
     <>
@@ -294,6 +317,16 @@ export function ChartsStage({
                                       ru ? 'Чара-караки (AK…DK)' : 'Chara karakas (AK…DK)',
                                     ],
                                     [
+                                      'arudhas',
+                                      ru ? 'Арудхи (AL / UL / A2–A11)' : 'Arudha padas (AL / UL)',
+                                    ],
+                                    [
+                                      'rashiDrishti',
+                                      ru
+                                        ? 'Раши-дришти (аспекты знаков)'
+                                        : 'Rashi Drishti (sign aspects)',
+                                    ],
+                                    [
                                       'ashtakavargaSav',
                                       ru ? 'Аштакаварга (SAV / BAV)' : 'Ashtakavarga (SAV / BAV)',
                                     ],
@@ -321,6 +354,50 @@ export function ChartsStage({
                                   </label>
                                 ))}
                               </div>
+                              {onRotateD1Sign && chart && (
+                                <div className="chart-rotate-picker">
+                                  <div className="chart-rotate-picker-head">
+                                    <span>
+                                      {ru
+                                        ? 'Повернуть D-1 от дома (Бхават-бхавам)'
+                                        : 'Rotate D-1 from house (Bhavat Bhavam)'}
+                                    </span>
+                                    {rotatedHouseNumber && (
+                                      <button
+                                        type="button"
+                                        className="field-micro-action"
+                                        onClick={() => onRotateD1Sign(null)}
+                                      >
+                                        {ru ? 'Сбросить' : 'Reset'}
+                                      </button>
+                                    )}
+                                  </div>
+                                  <div className="chart-rotate-grid">
+                                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const).map(
+                                      (houseNum) => {
+                                        const sign = ((chart.lagna.signIndex + houseNum - 1) %
+                                          12) as RashiIndex;
+                                        const isCurrent =
+                                          (houseNum === 1 && rotatedHouseNumber === null) ||
+                                          rotatedHouseNumber === houseNum;
+                                        return (
+                                          <button
+                                            key={houseNum}
+                                            type="button"
+                                            className={`chart-rotate-btn ${isCurrent ? 'active' : ''}`}
+                                            title={`${houseNum} · ${formatRashiName(sign, locale, terminology)}`}
+                                            onClick={() =>
+                                              onRotateD1Sign(houseNum === 1 ? null : sign)
+                                            }
+                                          >
+                                            {houseNum}
+                                          </button>
+                                        );
+                                      },
+                                    )}
+                                  </div>
+                                </div>
+                              )}
                             </InfoPopover>
                             <ChartLegendPopover
                               locale={locale}
@@ -370,6 +447,9 @@ export function ChartsStage({
                             ? transitSky
                             : null
                         }
+                        {...(viewId === 'D1' && onRotateD1Sign
+                          ? { rotatedLagnaSign: rotatedD1Sign, onRotateToSign: onRotateD1Sign }
+                          : {})}
                         {...(isYogaLens ? { yogaCountBySign: yogaCountByLensSign[viewId] } : {})}
                       />
                       {slotActiveYoga && (
@@ -397,6 +477,49 @@ export function ChartsStage({
                 );
               })}
             </div>
+
+            {rotatedHouseNumber !== null && rotatedD1Sign !== null && onRotateD1Sign && (
+              <div className="chart-rotation-bar-wrap">
+                {showChartRotationHint && onDismissChartRotationHint && (
+                  <div className="pos-hint" style={{ marginBottom: 6 }}>
+                    <span>
+                      {ru
+                        ? 'Поворот карты (Бхават-бхавам): выбранный дом стал 1-м в D-1. Нажимайте на любой номер знака на карте, чтобы переключить точку отсчёта.'
+                        : 'Chart rotation (Bhavat Bhavam): selected house is now the 1st in D-1. Click any sign number on the chart to rotate.'}
+                    </span>
+                    <button type="button" onClick={onDismissChartRotationHint}>
+                      {ru ? 'Понятно' : 'Got it'}
+                    </button>
+                  </div>
+                )}
+                <div className="chart-rotation-bar">
+                  <span>
+                    <RotateCcw size={12} />{' '}
+                    <strong>
+                      {ru
+                        ? `D-1 повёрнута от ${rotatedHouseNumber}-го дома (${formatRashiName(rotatedD1Sign, locale, terminology)})`
+                        : `D-1 rotated from house ${rotatedHouseNumber} (${formatRashiName(rotatedD1Sign, locale, terminology)})`}
+                    </strong>
+                  </span>
+                  <button type="button" className="btn" onClick={() => onRotateD1Sign(null)}>
+                    {ru ? 'Вернуть Лагну' : 'Restore Lagna'} <X size={11} />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {layers.rashiDrishti && showRashiDrishtiHint && onDismissRashiDrishtiHint && (
+              <div className="pos-hint" style={{ marginTop: 6 }}>
+                <span>
+                  {ru
+                    ? 'Включены Раши-дришти (аспекты знаков Джаймини): при клике на планету подсвечиваются знаковые аспекты (RD↗) вместо Граха-дришти.'
+                    : 'Rashi Drishti (Jaimini sign aspects) enabled: clicking a planet highlights sign aspects (RD↗) instead of Graha Drishti.'}
+                </span>
+                <button type="button" onClick={onDismissRashiDrishtiHint}>
+                  {ru ? 'Понятно' : 'Got it'}
+                </button>
+              </div>
+            )}
 
             {layers.transits && onShiftTransit && onResetTransitNow && (
               <div className="transit-scrubber-wrap">
