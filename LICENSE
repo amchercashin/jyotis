@@ -21,14 +21,23 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-Note on package-level licensing (Open Core):
-- packages/ephemeris-interface, packages/core, packages/knowledge, packages/rules,
-  packages/geo, and apps/web are licensed under the MIT License above.
+Note on package-level licensing (Open Core). This file is an index; full license
+texts are in LICENSES/, and attribution is in NOTICE.md. This notice is not a
+legal opinion.
+- packages/ephemeris-interface, packages/core, packages/rules, packages/geo,
+  packages/knowledge (source code only), and apps/web are licensed under the
+  MIT License above.
 - packages/ephemeris-swisseph-wasm wraps the free Swiss Ephemeris C library
-  and is separately licensed under GNU AGPLv3 (see its own LICENSE file).
+  and is separately licensed under GNU AGPLv3. Full text:
+  LICENSES/AGPL-3.0-only.txt (and packages/ephemeris-swisseph-wasm/LICENSE).
 - The Sanskrit corpus under packages/knowledge/texts and the editorial
   TSV files under tools/texts are separately licensed CC BY-SA 4.0.
   Sanskrit Wikisource contributors, adapted with normalized punctuation,
   machine transliteration, headings and original synopses for Jyotish Workbench.
   See tools/texts/README.md, the source URLs in the chapters and
   https://creativecommons.org/licenses/by-sa/4.0/.
+- GeoNames data is CC BY 4.0; OpenStreetMap / Nominatim data is ODbL 1.0.
+  See NOTICE.md for attribution and LICENSES/CC-BY-4.0.txt.
+- The built static distribution contains the AGPL-3.0-only Swiss Ephemeris
+  adapter and is distributed with AGPLv3 obligations. Whether a future paid
+  layer is compatible with AGPLv3 has not been reviewed by a lawyer.

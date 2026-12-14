@@ -1,8 +1,21 @@
 import { useState } from 'react';
-import { CheckCircle2, CloudOff, Download, RefreshCw, RotateCcw, Save } from 'lucide-react';
+import {
+  Bug,
+  CheckCircle2,
+  CloudOff,
+  Download,
+  FileText,
+  RefreshCw,
+  RotateCcw,
+  Save,
+  Scale,
+} from 'lucide-react';
 import type { Locale } from '../i18n/terms.ts';
 import { APP_BUILD_INFO } from '../services/buildInfo.ts';
 import type { AppUpdateSnapshot } from '../services/appUpdater.ts';
+
+const APP_VERSION = typeof __JYOTISH_APP_VERSION__ === 'string' ? __JYOTISH_APP_VERSION__ : 'dev';
+const ISSUE_BASE = 'https://github.com/amchercashin/jyotis/issues/new';
 
 interface AppVersionCardProps {
   locale: Locale;
@@ -125,6 +138,7 @@ export function AppVersionCard({
         <div style={{ minWidth: 0, flex: 1 }}>
           <div className="storage-card-title-row">
             <strong>{ru ? 'Версия приложения' : 'App Version'}</strong>
+            <span className="storage-mode-pill tabular">v{APP_VERSION}</span>
             <span className="storage-mode-pill tabular">{APP_BUILD_INFO.gitSha}</span>
             <span className="app-version-date tabular">
               {formatBuildDate(APP_BUILD_INFO.builtAt, locale)}
@@ -243,6 +257,48 @@ export function AppVersionCard({
             </div>
           </div>
         )}
+      </div>
+
+      <div
+        className="storage-card-detail app-version-links"
+        style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 12px', marginTop: 8, fontSize: 11.5 }}
+      >
+        <a
+          href={`${ISSUE_BASE}?template=bug_report.yml`}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+        >
+          <Bug size={11} aria-hidden="true" />
+          {ru ? 'Сообщить об ошибке' : 'Report a bug'}
+        </a>
+        <a
+          href={`${ISSUE_BASE}?template=errata.yml`}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+        >
+          <FileText size={11} aria-hidden="true" />
+          {ru ? 'Errata в текстах' : 'Text errata'}
+        </a>
+        <a
+          href={`${import.meta.env.BASE_URL}LICENSE`}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+        >
+          <Scale size={11} aria-hidden="true" />
+          {ru ? 'Лицензии' : 'Licenses'}
+        </a>
+        <a
+          href={`${import.meta.env.BASE_URL}NOTICE.md`}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+        >
+          <Scale size={11} aria-hidden="true" />
+          {ru ? 'Атрибуция (NOTICE)' : 'Attribution (NOTICE)'}
+        </a>
       </div>
     </div>
   );

@@ -1,0 +1,92 @@
+name: Баг в приложении
+description: Сообщить об ошибке в расчёте, интерфейсе, PWA или сохранении данных.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо! **Не вставляйте персональные данные и данные рождения реальных клиентов.**
+        Для примеров используйте синтетические данные или публичные карты.
+        Перед отправкой проверьте, не описано ли это уже в issue.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Что произошло
+      description: Кратко опишите проблему.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Открыть «...»
+        2. Ввести ...
+        3. Нажать ...
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидалось
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактически
+      description: Что увидели; можно приложить скриншот без личных данных.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия приложения
+      description: SHA/дата из карточки «Версия приложения» (Настройки → О приложении), либо адрес.
+      placeholder: "например, 3c3fc51 · 14.12.2026"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Браузер, ОС, устройство
+      placeholder: "Chrome 131 / macOS 15 / iPhone Safari / 375×812"
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Данные карты (обезличенно)
+      description: Если важны дата/место/время — только не для реального клиента; иначе опишите словами.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область
+      multiple: true
+      options:
+        - Карта / варги
+        - Даши / периоды
+        - Транзиты / Саде-Сати / Какшья
+        - Шадбала / Джаймини
+        - Ввод времени / часовой пояс
+        - «День» / Панчанга / хоры
+        - Печать / PDF
+        - Сохранение / импорт / резервная копия
+        - PWA / обновление / офлайн
+        - Доступность / мобильный
+        - Другое
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я не приложил персональные данные реальных клиентов.
+          required: true
+        - label: Я проверил(а), что это не вопрос по методике конкретной школы (для этого есть отдельное обсуждение / docs).

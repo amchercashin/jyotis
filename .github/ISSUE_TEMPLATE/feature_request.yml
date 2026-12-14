@@ -1,0 +1,60 @@
+name: Идея или запрос
+description: Предложить улучшение продукта, документации или процесса.
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Хорошая идея начинается с задачи пользователя. Опишите не только «что добавить»,
+        но и какую работу это упрощает и как мы поймём, что стало лучше.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решает
+      description: Кто пользователь, в каком сценарии консультации или подготовки дня возникает боль?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предложение
+      description: Что изменить или добавить? Можно описать минимальный вариант.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Что пробовали вместо этого
+      description: Другие программы, ручной обход, существующая функция приложения.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область
+      multiple: true
+      options:
+        - Карта / варги / интерфейс
+        - Даши / транзиты / Шадбала / Джаймини
+        - «День» / Панчанга
+        - Печать / отчёты
+        - Сохранение / импорт / приватность
+        - Доступность / мобильный
+        - Первоисточники / справочник / переводы
+        - Документация / процесс / лицензии
+        - Другое
+    validations:
+      required: true
+  - type: checkboxes
+    id: audience
+    attributes:
+      label: Для кого
+      options:
+        - label: Практикующий астролог
+        - label: Новичок / простой режим
+        - label: Ученик / преподаватель
+        - label: Разработчик / контрибьютор
+  - type: textarea
+    id: success
+    attributes:
+      label: Как проверить, что идея сработала
+      description: Метрика, сценарий или конкретный тест; без обещаний «100 %».
