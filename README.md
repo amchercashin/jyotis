@@ -2,7 +2,7 @@
 
 Локальное веб-приложение для работы с картами джйотиш. Можно сверить положения в нескольких варгах, исследовать периоды и транзиты, проверить календарь для города и открыть связанный текст на санскрите.
 
-[План и статус работ](docs/07-release-plan.md) · [Прежняя версия](https://amchercashin.github.io/jyotis/) · [Новая версия](https://amchercashin.github.io/jyotis/newver/) · [Как оставить одну версию](tools/pages/README.md)
+[Приложение на GitHub Pages](https://amchercashin.github.io/jyotis/) · [План и статус работ](docs/07-release-plan.md) · [Управление публикацией и откат на v1](tools/pages/README.md)
 
 ## Как устроена работа
 

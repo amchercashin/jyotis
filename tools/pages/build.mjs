@@ -49,8 +49,10 @@ function stableSource() {
 
 function build(cwd, basePath, target) {
   const stable = cwd !== root;
+  const isSharedParent = publish === 'both' && basePath === base;
   run('pnpm', ['build:web'], cwd, {
     VITE_BASE_PATH: basePath,
+    ...(isSharedParent ? { VITE_SHARED_PARENT_PWA: '1' } : {}),
     ...(stable ? { GITHUB_SHA: config.stableCommit } : {}),
   });
   run('pnpm', ['check:bundle'], cwd);
@@ -65,6 +67,9 @@ function build(cwd, basePath, target) {
     assert(!sw.includes('newver/assets/'), 'Nested build must not enter the parent precache');
     assert(sw.includes('newver'), 'Parent worker must ignore the nested route');
     assert.equal(read(join(target, 'index.html')).includes("url.searchParams.has('newver')"), publish === 'both');
+    if (publish === 'newver') {
+      assert(sw.includes('cleanupOutdatedCaches'), 'Single-channel root SW must clean outdated precaches');
+    }
   }
   const sha = JSON.parse(read(join(target, 'version.json'))).gitSha;
   if (stable) {

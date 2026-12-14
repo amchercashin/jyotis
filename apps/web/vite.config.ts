@@ -14,6 +14,7 @@ const TEXTS_SRC = path.resolve(__dirname, '../../packages/knowledge/texts');
 const BASE_PATH = process.env.VITE_BASE_PATH ?? '/';
 const preview = BASE_PATH.endsWith('/newver/');
 const channel = preview ? 'newver-' : '';
+const sharedParentPwa = !preview && process.env.VITE_SHARED_PARENT_PWA === '1';
 
 function hashFileShort(filePath: string): string {
   try {
@@ -191,8 +192,9 @@ export default defineConfig(({ command }) => {
           ],
         },
         workbox: {
-          // Workbox 7 matches scopes by substring, so the parent could delete the nested precache.
-          cleanupOutdatedCaches: preview,
+          // Workbox 7 matches scopes by substring, so only disable outdated cache cleanup on a
+          // root PWA while a nested /newver/ PWA coexists on the same origin (publish === 'both').
+          cleanupOutdatedCaches: !sharedParentPwa,
           // Activate explicitly via SKIP_WAITING (prompt / reload auto-activate),
           // then claim all open clients cleanly so controllerchange fires reliably across tabs.
           clientsClaim: true,
