@@ -1731,6 +1731,10 @@ input[type='time'] {
 }
 
 .term-source-btn {
+  text-align: left;
+  line-height: 1.4;
+  min-height: 24px;
+  text-decoration: none;
   border: 1px solid transparent;
   background: var(--surface-2);
   color: var(--ink-secondary);

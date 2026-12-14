@@ -150,3 +150,11 @@ export function formatSourceRef(ref: SourceRef, locale: KnowledgeLocale): string
   }
   return parts.join(', ');
 }
+
+export const RASHTRIYA_PANCHANG = {
+  url: 'https://packolkata.imd.gov.in/panchang/en/explanation',
+  title: {
+    ru: 'Национальный календарь Индии · расчёт пяти элементов панчанги',
+    en: 'Rashtriya Panchang · how the five elements are calculated',
+  },
+} as const;

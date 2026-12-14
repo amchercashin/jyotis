@@ -85,6 +85,12 @@ export interface KnowledgeScaleStep {
   readonly tone: 'benefic' | 'neutral' | 'warn' | 'malefic';
 }
 
+/** Curated references for checking calculations separately from classical passages. */
+export interface ReadingLink {
+  readonly url: `https://${string}`;
+  readonly title: LocalizedText;
+}
+
 export interface KnowledgeEntry {
   readonly id: string;
   readonly kind: KnowledgeKind;
@@ -104,6 +110,7 @@ export interface KnowledgeEntry {
   readonly sources: readonly SourceRef[];
   /** Методологический стандарт или не-санскритский источник (например, шкала Лоис Родден / Astro-Databank) */
   readonly standardRef?: LocalizedText;
+  readonly readings?: readonly ReadingLink[];
   readonly relatedIds?: readonly string[];
   readonly aliases?: readonly string[];
 }

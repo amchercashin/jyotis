@@ -263,7 +263,9 @@ export default function DayPanel({
                     {ru ? 'Закат' : 'Sunset'} <b>{time(result.set)}</b>
                   </div>
                   <div>
-                    {ru ? 'Раху-кала' : 'Rahu Kalam'}{' '}
+                    <Term id="panchanga.rahu_kalam" align="right">
+                      {ru ? 'Раху-кала' : 'Rahu Kalam'}
+                    </Term>{' '}
                     <b>{range(result.rahu.start, result.rahu.end)}</b>
                   </div>
                 </div>
@@ -289,6 +291,10 @@ export default function DayPanel({
               {!!result.civilHoras.length && (
                 <details className="day-method">
                   <summary>{ru ? 'Дневные и ночные хоры' : 'Day and night horas'}</summary>
+                  <p>
+                    <Term id="panchanga.hora">{ru ? 'Хора' : 'Hora'}</Term>{' '}
+                    {ru ? '· время и управитель по местным часам' : '· local interval and ruling planet'}
+                  </p>
                   {result.civilHoras.map((h) => {
                     const active = h.start <= clock && clock < h.end;
                     return (
@@ -323,7 +329,10 @@ export default function DayPanel({
                               <div key={span.start} className={active ? 'day-active' : ''}>
                                 <span className="tabular">{range(span.start, span.end)}</span>
                                 <span>
-                                  {span[locale]} {active && <small>{ru ? 'сейчас' : 'now'}</small>}
+                                  {key === 'nakshatra' ? (
+                                    <Term id={`nakshatra.${span.number - 1}`} align="right">{span[locale]}</Term>
+                                  ) : span[locale]}{' '}
+                                  {active && <small>{ru ? 'сейчас' : 'now'}</small>}
                                 </span>
                               </div>
                             );

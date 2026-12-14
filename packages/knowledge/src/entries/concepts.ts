@@ -1,4 +1,5 @@
 import type { KnowledgeEntry } from '../types.ts';
+import { RASHTRIYA_PANCHANG } from '../treatises.ts';
 
 export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
   {
@@ -174,6 +175,33 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     aliases: ['панчадха', 'майтри', 'найсаргика', 'таткалика', 'таткхалика', 'дружба планет', 'compound friendship'],
   },
   {
+    id: 'concept.gochara',
+    kind: 'concept',
+    category: 'dashas',
+    level: 'intermediate',
+    reliability: 'school_commentary',
+    title: { ru: 'Гочара (транзиты)', en: 'Gochara (transits)' },
+    sanskrit: { ru: 'Гочара', en: 'Gochara', iast: 'Gocara', devanagari: 'गोचर' },
+    shortDef: {
+      ru: 'Положения планет в выбранный момент в сопоставлении с картой рождения. В таблице транзитов дома отсчитываются отдельно от знака Луны рождения и от лагны рождения.',
+      en: 'The positions of the planets at a chosen moment in relation to a birth chart. The transit table counts houses separately from the natal Moon sign and the natal ascendant.',
+    },
+    howToRead: {
+      ru: 'Считайте исходный знак первым. Если при рождении Луна была в Тельце, транзит через Рак идёт по третьему дому от Луны. Для сравнения с периодами посмотрите строки их управителей.',
+      en: 'Count the starting sign as one. For a natal Moon in Taurus, a planet in Cancer transits the third house from the Moon. Check the rows of the period lords alongside the dasha dates.',
+    },
+    sources: [{
+      treatiseId: 'muhurta_chintamani', edition: 'sa-wikisource', chapter: 4, verses: '4-5', contextOnly: true,
+      note: { ru: 'Счёт ведхи и варианты точки отсчёта. В таблице Workbench ведха не рассчитывается.', en: 'Vedha and different reference points. The transit table does not calculate vedha.' },
+    }],
+    readings: [{
+      url: 'https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc229368.html',
+      title: { ru: 'Брихат-самхита 104.4 · отсчёт от Луны рождения', en: 'Brihat Samhita 104.4 · counting from the natal Moon' },
+    }],
+    relatedIds: ['chart.CHANDRA', 'concept.lagna', 'dasha.vimshottari', 'concept.bav', 'concept.sav'],
+    aliases: ['транзит', 'гочар', 'transit', 'gochara'],
+  },
+  {
     id: 'concept.nakshatra',
     kind: 'concept',
     category: 'nakshatras',
@@ -182,13 +210,14 @@ export const CONCEPT_ENTRIES: readonly KnowledgeEntry[] = [
     title: { ru: 'Накшатра (Лунная стоянка)', en: 'Nakshatra (Lunar Mansion)' },
     sanskrit: { ru: 'Накшатра', en: 'Nakshatra', iast: 'Nakṣatra', devanagari: 'नक्षत्र' },
     shortDef: {
-      ru: 'Один из 27 звёздных секторов эклиптики шириной 13°20′. Раскрывает тонкий психологический оттенок планеты и задаёт стартовый период Вимшоттари-даши по Луне.',
-      en: 'One of 27 fixed-star lunar mansions spanning 13°20′ each. Reveals the subtle psychological texture of a planet and sets the starting Vimshottari Dasha via the Moon.',
+      ru: 'Один из 27 участков зодиака по 13°20′. В панчанге смотрят, в каком из них сейчас находится Луна. В карте рождения накшатра Луны задаёт первый период Вимшоттари.',
+      en: 'One of 27 divisions of the zodiac, each spanning 13°20′. The calendar follows the Moon through them. The Moon’s nakshatra at birth sets the first Vimshottari period.',
     },
     details: {
-      ru: 'Накшатры — более тонкий слой, чем 12 знаков Раши: две планеты в одном знаке, но в разных накшатрах проявляются по-разному. Каждая накшатра делится на 4 пады по 3°20′, что напрямую соответствует одному знаку в карте Навамша (D-9).',
-      en: 'Nakshatras add finer resolution beneath the 12 Rashis: planets in the same sign but different nakshatras behave distinctly. Each nakshatra divides into 4 padas of 3°20′, mapping directly to Navamsha (D-9) signs.',
+      ru: 'Каждая накшатра делится на четыре пады по 3°20′. Каждой паде соответствует знак Навамши (D-9). В разделе «День» нажмите название накшатры, чтобы узнать её управителя и группу для выбора времени.',
+      en: 'A nakshatra contains four padas of 3°20′. Each pada corresponds to a Navamsha (D-9) sign. In Day, select a nakshatra name for its ruler and its traditional group for choosing a time.',
     },
+    readings: [RASHTRIYA_PANCHANG],
     sources: [
       { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 3, verses: '3-4' },
       { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 46, verses: '12-13' },

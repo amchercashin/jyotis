@@ -4,6 +4,6 @@
  * Verified against ALL_KNOWLEDGE_ENTRIES.length and TREATISE_LIST.length in unit tests.
  */
 export const KNOWLEDGE_COUNTS = {
-  entries: 145,
+  entries: 148,
   treatises: 7,
 } as const;

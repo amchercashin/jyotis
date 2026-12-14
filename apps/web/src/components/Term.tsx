@@ -267,31 +267,32 @@ export function Term({
             <p className="term-pop-tip">{entry.howToRead[locale]}</p>
           )}
 
-          {entry.sources.length > 0 ? (
+          {Boolean(entry.sources.length || entry.readings?.length || entry.standardRef) && (
             <div className="term-sources-line">
-              <span aria-hidden="true">
-                {entry.reliability === 'classical_shloka' ? '🏛' : '🧭'}
-              </span>
+              {entry.readings?.map(({ url, title }) => (
+                <a key={url} className="term-source-btn" href={url} target="_blank" rel="noreferrer" title={title[locale]}>
+                  {title[locale]} ↗
+                </a>
+              ))}
               {entry.sources.map((src, idx) => (
                 <button
                   key={`${src.treatiseId}-${idx}`}
                   type="button"
                   className="term-source-btn"
-                  title={`${knowledge.TREATISES[src.treatiseId].fullName[locale]} · ${src.edition ? 'Saṃskṛta Wikisource' : knowledge.TREATISES[src.treatiseId].edition}`}
+                  title={src.note?.[locale] ?? knowledge.TREATISES[src.treatiseId].fullName[locale]}
                   onClick={() => {
                     setOpen(false);
-                    openPedia(knowledge.sourceRefToPediaRoute(src, entry.id));
+                    openPedia(src.edition ? knowledge.sourceRefToPediaRoute(src, entry.id) : { view: 'treatise', treatiseId: src.treatiseId });
                   }}
                 >
                   {knowledge.formatSourceRef(src, locale)}
                 </button>
               ))}
+              {!entry.readings?.length && entry.standardRef && (
+                <span className="term-source-badge">{entry.standardRef[locale]}</span>
+              )}
             </div>
-          ) : entry.standardRef ? (
-            <div className="term-sources-line">
-              <span className="term-source-badge">📐 {entry.standardRef[locale]}</span>
-            </div>
-          ) : null}
+          )}
 
           {relatedEntries.length > 0 && (
             <div className="term-related-row">

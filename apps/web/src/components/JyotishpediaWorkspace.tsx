@@ -1,3 +1,4 @@
+import { EntrySources } from './EntrySources.tsx';
 import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -10,13 +11,11 @@ import {
   arePediaRoutesEqual,
   compareChapterKeys,
   createChapterTemplate,
-  formatSourceRef,
   getEntriesByTreatise,
   getKnowledgeEntry,
   getKnowledgeScale,
   getReferencedChaptersByTreatise,
   searchKnowledge,
-  sourceRefToPediaRoute,
   type ChapterSummary,
   type CorpusManifest,
   type KnowledgeCategory,
@@ -1271,8 +1270,11 @@ export function JyotishpediaWorkspace({
                   <h2 className="pedia-article-title">{selectedEntry.title[locale]}</h2>
                   {selectedEntry.sanskrit && (
                     <div className="pedia-article-sk">
-                      {selectedEntry.sanskrit[locale]} · {selectedEntry.sanskrit.iast} ·{' '}
-                      {selectedEntry.sanskrit.devanagari}
+                      {[...new Set([
+                        selectedEntry.sanskrit[locale],
+                        selectedEntry.sanskrit.iast,
+                        selectedEntry.sanskrit.devanagari,
+                      ])].filter((term) => term && term !== selectedEntry.title[locale]).join(' · ')}
                     </div>
                   )}
                 </div>
@@ -1287,18 +1289,12 @@ export function JyotishpediaWorkspace({
               <div className="pedia-meta-pills">
                 <span className="badge">{CATEGORY_LABELS[selectedEntry.category][locale]}</span>
                 <span className="badge">{LEVEL_LABELS[locale][selectedEntry.level]}</span>
-                <span className="badge benefic">
-                  {selectedEntry.reliability === 'classical_shloka'
-                    ? ru
-                      ? '🏛 Классическая шлока'
-                      : '🏛 Classical Shloka'
-                    : selectedEntry.reliability === 'heuristic'
-                      ? ru
-                        ? '📐 Стандарт / методология'
-                        : '📐 Standard / Methodology'
-                      : ru
-                        ? '🧭 Традиция / школа'
-                        : '🧭 School Commentary'}
+                <span className="badge">
+                  {selectedEntry.reliability === 'heuristic'
+                    ? ru ? 'Методика' : 'Method'
+                    : selectedEntry.sources.some((src) => src.edition && !src.contextOnly)
+                      ? ru ? 'Есть фрагмент' : 'Passage available'
+                      : ru ? 'Толкование' : 'Interpretation'}
                 </span>
               </div>
 
@@ -1337,68 +1333,12 @@ export function JyotishpediaWorkspace({
                 </div>
               )}
 
-              {selectedEntry.sources.length > 0 ? (
-                <section className="pedia-section-block">
-                  <div className="pedia-section-h">
-                    {ru ? 'Переход к первоисточнику' : 'Jump to Primary Source'}
-                  </div>
-                  <div className="pedia-sources-list">
-                    {selectedEntry.sources.map((src, idx) => {
-                      const tr = TREATISES[src.treatiseId];
-                      const targetRoute = sourceRefToPediaRoute(src, selectedEntry.id);
-                      const hasLoadedChapter =
-                        targetRoute.view === 'chapter' &&
-                        src.chapter !== undefined &&
-                        buildUnifiedChapters(src.treatiseId).some(
-                          (c) => c.chapter === String(src.chapter) && c.hasFullText,
-                        );
-                      return (
-                        <button
-                          key={`${src.treatiseId}-${idx}`}
-                          type="button"
-                          className="pedia-source-card"
-                          onClick={() => navigate(targetRoute)}
-                        >
-                          <div className="pedia-source-card-top">
-                            <strong>{formatSourceRef(src, locale)}</strong>
-                            <span className="pedia-source-jump-cta">
-                              {hasLoadedChapter
-                                ? ru
-                                  ? 'Открыть текст →'
-                                  : 'Read passage →'
-                                : targetRoute.view === 'chapter'
-                                  ? ru
-                                    ? 'К главе →'
-                                    : 'Open chapter →'
-                                  : ru
-                                    ? 'К трактату →'
-                                    : 'Open treatise →'}
-                            </span>
-                          </div>
-                          <span className="pedia-source-card-meta">
-                            {tr.fullName[locale]} ·{' '}
-                            {src.edition ? 'Saṃskṛta Wikisource' : tr.edition}
-                            {BUNDLED_CHAPTERS[src.treatiseId] &&
-                              !src.edition &&
-                              (ru
-                                ? ' · Нумерация этой ссылки с Викитекой не сверена'
-                                : ' · Numbering has not been checked against Wikisource')}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </section>
-              ) : selectedEntry.standardRef ? (
-                <section className="pedia-section-block">
-                  <div className="pedia-section-h">
-                    {ru ? 'Стандарт и методология' : 'Standard & Methodology'}
-                  </div>
-                  <div className="pedia-source-card is-static">
-                    <strong>📐 {selectedEntry.standardRef[locale]}</strong>
-                  </div>
-                </section>
-              ) : null}
+              <EntrySources
+                entry={selectedEntry}
+                locale={locale}
+                navigate={navigate}
+                localAssets={localChapters.map((c) => c.assetPath)}
+              />
 
               {(selectedEntry.relatedIds?.length ?? 0) > 0 && (
                 <section className="pedia-section-block">

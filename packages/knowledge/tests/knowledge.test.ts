@@ -37,6 +37,10 @@ describe('@jyotish/knowledge integrity', () => {
         expect(formatSourceRef(src, 'ru').length).toBeGreaterThan(2);
         expect(formatSourceRef(src, 'en').length).toBeGreaterThan(2);
       }
+      for (const link of entry.readings ?? []) {
+        expect(new URL(link.url).protocol).toBe('https:');
+        expect(link.title.ru && link.title.en).toBeTruthy();
+      }
       for (const relId of entry.relatedIds ?? []) {
         expect(
           getKnowledgeEntry(relId),
@@ -65,6 +69,21 @@ describe('@jyotish/knowledge integrity', () => {
     }
     for (const id of ['chart.D1', 'chart.CHANDRA', 'chart.SURYA', 'chart.CHALIT', 'chart.D9', 'chart.D10', 'chart.D60']) {
       expect(getKnowledgeEntry(id)).toBeDefined();
+    }
+  });
+
+  it('links every nakshatra to one electional group and separately cites its dasha context', () => {
+    const groups = [
+      ['2', [4, 12, 21, 26]], ['3', [7, 15, 22, 23, 24]],
+      ['4', [2, 10, 11, 20, 25]], ['5', [3, 16]], ['6', [1, 8, 13]],
+      ['7', [5, 14, 17, 27]], ['8', [6, 9, 18, 19]],
+    ] as const;
+    for (const [verse, ids] of groups) {
+      for (const n of ids) {
+        const sources = getKnowledgeEntry(`nakshatra.${n - 1}`)?.sources;
+        expect(sources?.[0]).toMatchObject({ treatiseId: 'muhurta_chintamani', chapter: 2, verses: verse });
+        expect(sources?.[1]).toMatchObject({ treatiseId: 'bphs', chapter: 46, contextOnly: true });
+      }
     }
   });
 

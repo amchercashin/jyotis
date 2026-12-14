@@ -732,6 +732,7 @@ describe('React UI component interactions (happy-dom)', () => {
       passages: [
         {
           id: 'v1-2',
+          termIds: ['yoga.ruchaka'],
           number: '1-2',
           verseStart: 1,
           verseEnd: 2,
@@ -786,12 +787,13 @@ describe('React UI component interactions (happy-dom)', () => {
       />,
     );
 
-    // Target passage v1-2 is highlighted; passage v10 is not
+    // A personal edition must opt into backlinks. Same numbers alone are unreliable.
     const p1 = document.querySelector('[data-passage-id="v1-2"]');
     const p10 = document.querySelector('[data-passage-id="v10"]');
     expect(p1?.classList.contains('is-target')).toBe(true);
     expect(p1?.classList.contains('has-chart-match')).toBe(true);
     expect(p10?.classList.contains('is-target')).toBe(false);
+    expect(screen.queryByText(/Термины и йоги, ссылающиеся/)).toBeNull();
 
     // Parallel Sanskrit (Devanagari + IAST) and Russian translation both render
     expect(screen.getByText('संस्कृत श्लोक उदाहरण')).toBeTruthy();

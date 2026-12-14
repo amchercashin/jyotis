@@ -46,29 +46,50 @@ const NAKSHATRA_SEEDS: readonly NakshatraSeed[] = [
   { index: 26, ru: 'Ревати', en: 'Revati', iast: 'Revatī', devanagari: 'रेवती', lordRu: 'Меркурий', lordEn: 'Mercury', deityRu: 'Пушан', deityEn: 'Pushan', symbolRu: 'рыба / барабан', symbolEn: 'fish / drum', themeRu: 'бережное завершение циклов, сопровождение в пути, воображение и сочувствие', themeEn: 'gentle completion, safe passage, empathy, imagination, nurturing guidance' },
 ];
 
-export const NAKSHATRA_ENTRIES: readonly KnowledgeEntry[] = NAKSHATRA_SEEDS.map((n) => ({
-  id: `nakshatra.${n.index}`,
-  kind: 'nakshatra',
-  category: 'nakshatras',
-  level: 'intermediate',
-  reliability: 'classical_shloka',
-  title: { ru: `${n.ru} (#${n.index + 1})`, en: `${n.en} (#${n.index + 1})` },
-  sanskrit: { ru: n.ru, en: n.en, iast: n.iast, devanagari: n.devanagari },
-  shortDef: {
-    ru: `Накшатра №${n.index + 1} · управитель: ${n.lordRu} · божество: ${n.deityRu} · символ: ${n.symbolRu}. Ключевые темы: ${n.themeRu}.`,
-    en: `Nakshatra #${n.index + 1} · ruler: ${n.lordEn} · deity: ${n.deityEn} · symbol: ${n.symbolEn}. Core themes: ${n.themeEn}.`,
-  },
-  sources: [{ treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 46, verses: '12-13', contextOnly: true }],
-  details: {
-    ru: 'В БПХШ приведён порядок управителей для Вимшоттари. Символ и темы здесь даны по традиции толкования, в этих стихах их нет.',
-    en: 'The BPHS passage gives the Vimshottari ruler sequence. The symbol and themes here are traditional interpretations beyond this passage.',
-  },
-  relatedIds: ['concept.nakshatra', 'concept.nakshatra_lord', 'concept.pada'],
-  aliases: [
-    n.ru.toLowerCase(),
-    n.en.toLowerCase(),
-    n.iast.toLowerCase(),
-    n.lordRu.toLowerCase(),
-    n.lordEn.toLowerCase(),
-  ],
-}));
+// Muhurta Chintamani 2.2–8 groups by name (sometimes by deity).
+// The source includes Abhijit in 2.6. Longitude calculations use 27 equal divisions.
+const GROUPS = [
+  { verse: '2', ids: [3, 11, 20, 25], ru: 'устойчивые (дхрува)', en: 'fixed (dhruva)' },
+  { verse: '3', ids: [6, 14, 21, 22, 23], ru: 'подвижные (чара)', en: 'movable (chara)' },
+  { verse: '4', ids: [1, 9, 10, 19, 24], ru: 'грозные (угра)', en: 'fierce (ugra)' },
+  { verse: '5', ids: [2, 15], ru: 'смешанные (мишра)', en: 'mixed (mishra)' },
+  { verse: '6', ids: [0, 7, 12], ru: 'быстрые (кшипра)', en: 'swift (kshipra)' },
+  { verse: '7', ids: [4, 13, 16, 26], ru: 'мягкие (мриду)', en: 'gentle (mridu)' },
+  { verse: '8', ids: [5, 8, 17, 18], ru: 'острые (тикшна)', en: 'sharp (tikshna)' },
+];
+
+export const NAKSHATRA_ENTRIES: readonly KnowledgeEntry[] = NAKSHATRA_SEEDS.map((n) => {
+  const group = GROUPS.find((g) => g.ids.includes(n.index))!;
+  return {
+    id: `nakshatra.${n.index}`,
+    kind: 'nakshatra',
+    category: 'nakshatras',
+    level: 'intermediate',
+    reliability: 'school_commentary',
+    title: { ru: `${n.ru} (№${n.index + 1})`, en: `${n.en} (#${n.index + 1})` },
+    sanskrit: { ru: n.ru, en: n.en, iast: n.iast, devanagari: n.devanagari },
+    shortDef: {
+      ru: `Управитель Вимшоттари — ${n.lordRu}. Божество — ${n.deityRu}. Для выбора времени «Мухурта Чинтамани» относит эту накшатру к группе «${group.ru}».`,
+      en: `Vimshottari ruler — ${n.lordEn}. Deity — ${n.deityEn}. For choosing a time, Muhurta Chintamani places this nakshatra in the ${group.en} group.`,
+    },
+    details: {
+      ru: `В традиции толкования символ накшатры — ${n.symbolRu}. С ней связывают такие темы, как ${n.themeRu}. Это отдельный слой толкования. Календарная группа описывает характер занятий и не оценивает человека.`,
+      en: `The traditional symbol is ${n.symbolEn}. Interpretive themes include ${n.themeEn}. The calendar group refers to activities and makes no judgment about a person.`,
+    },
+    sources: [
+      {
+        treatiseId: 'muhurta_chintamani', edition: 'sa-wikisource', chapter: 2, verses: group.verse,
+        note: {
+          ru: `Группа для выбора времени — ${group.ru}. В перечне встречаются имена божеств вместо названий накшатр.`,
+          en: `Electional group — ${group.en}. The list sometimes uses deity names for nakshatras.`,
+        },
+      },
+      {
+        treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 46, verses: '12-13', contextOnly: true,
+        note: { ru: 'Порядок управителей Вимшоттари.', en: 'Sequence of Vimshottari lords.' },
+      },
+    ],
+    relatedIds: ['concept.nakshatra', 'concept.nakshatra_lord', 'concept.pada', 'panchanga.overview'],
+    aliases: [n.ru, n.en, n.iast, n.lordRu, n.lordEn, n.symbolRu, n.symbolEn, n.themeRu, n.themeEn, group.ru, group.en],
+  };
+});

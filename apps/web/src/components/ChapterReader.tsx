@@ -78,7 +78,7 @@ export function ChapterReader({
   docSource,
   loading,
   onRetry,
-  localEdition,
+  localEdition = docSource === 'local',
   onSwitchEdition,
   locale,
   readingMode,
@@ -112,18 +112,14 @@ export function ChapterReader({
   const synopsisCount = doc?.passages.filter((p) => p.synopses?.[locale]).length ?? 0;
   const highlightTerm = highlightTermId ? getKnowledgeEntry(highlightTermId) : undefined;
   // Old shared links can contain the same chapter/verse numbers in a different edition.
-  const staleCitation = Boolean(
-    wikilink &&
-      highlightTerm &&
-      verseRef &&
-      !highlightTerm.sources.some(
-        (s) =>
-          s.treatiseId === treatiseId &&
-          s.edition === 'sa-wikisource' &&
-          String(s.chapter) === chapter &&
-          s.verses === verseRef,
-      ),
+  const citedSource = highlightTerm?.sources.find(
+    (s) =>
+      s.treatiseId === treatiseId &&
+      s.edition === 'sa-wikisource' &&
+      String(s.chapter) === chapter &&
+      s.verses === verseRef,
   );
+  const staleCitation = Boolean(wikilink && highlightTerm && verseRef && !citedSource);
   const chapterEntries = useMemo(
     () => getEntriesForChapter(ALL_KNOWLEDGE_ENTRIES, treatiseId, chapter),
     [treatiseId, chapter],
@@ -589,6 +585,12 @@ export function ChapterReader({
                     )}
                   </div>
 
+                  {wikilink && passage.id === firstMatchId && citedSource?.contextOnly && citedSource.note && (
+                    <p className="pedia-citation-note">
+                      <strong>{ru ? 'Для контекста. ' : 'Background. '}</strong>
+                      {citedSource.note[locale]}
+                    </p>
+                  )}
                   <div
                     className={`pedia-passage-grid ${
                       showSanskrit && showTranslation && effectiveReadingMode === 'parallel'

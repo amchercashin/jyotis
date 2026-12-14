@@ -22,6 +22,7 @@ import type { EventTime } from '../hooks/useEventTime.ts';
 import { AshtakavargaScore } from './AshtakavargaScore.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
 import { Term } from './Term.tsx';
+import { useTermContext } from './TermContext.tsx';
 import './transits.css';
 
 interface Props {
@@ -155,6 +156,8 @@ export function TransitPanel({
   const ru = locale === 'ru';
   const id = useId();
   const [open, setOpen] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+  const { openPedia } = useTermContext();
   const [retry, setRetry] = useState(0);
   const { targetJd, observer } = clock;
   const valid = targetJd !== null && targetJd >= chart.jdUt;
@@ -209,7 +212,7 @@ export function TransitPanel({
           {open ? <ChevronDown size={15} /> : <ChevronRight size={15} />}
           {ru ? 'Транзиты на дату события' : 'Transits at the event time'}
         </button>
-        <InfoPopover title={help} ariaLabel={help} align="right" width={385}>
+        <InfoPopover title={help} ariaLabel={help} align="right" width={385} open={showHelp} onOpenChange={setShowHelp}>
           <p>{guide}</p>
           <p>
             {ru
@@ -221,6 +224,12 @@ export function TransitPanel({
               ? 'BAV — балл планеты в знаке транзита, SAV — сумма по семи планетам в этом знаке. Обе величины взяты из аштакаварги рождения до сокращений. Для Раху и Кету отдельных баллов нет.'
               : 'BAV is the planet’s score in its transit sign. SAV is the sum for seven planets in that sign. Both come from the natal ashtakavarga before reductions. Rahu and Ketu have no individual scores.'}
           </p>
+          <button type="button" className="btn" onClick={() => {
+            setShowHelp(false);
+            openPedia('concept.gochara');
+          }}>
+            {ru ? 'Гочара в Джйотишпедии' : 'Gochara in Jyotishpedia'}
+          </button>
           <a
             className="av-source"
             target="_blank"

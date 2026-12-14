@@ -40,11 +40,16 @@
   box-shadow: -8px 0 28px rgba(0, 0, 0, 0.32);
 }
 
+@media screen {
+  html:has(.pedia-shell.presentation-mobile-screen) {
+    overflow-y: hidden;
+  }
+}
 .pedia-shell.presentation-mobile-screen {
   position: fixed;
   inset: 0;
   z-index: 60;
-  width: 100vw;
+  width: 100%;
   height: 100dvh;
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
@@ -567,11 +572,22 @@
   cursor: default;
 }
 
+a.pedia-source-card {
+  color: var(--accent);
+  text-decoration: none;
+}
 .pedia-source-card-top {
+  width: 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 3px 10px;
+}
+
+a.pedia-source-card .pedia-source-card-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .pedia-source-card strong {
@@ -586,6 +602,15 @@
   white-space: nowrap;
 }
 
+.pedia-source-note,
+.pedia-citation-note {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+.pedia-citation-note {
+  margin: 0 0 10px;
+}
 .pedia-source-card-meta {
   font-size: 11.8px;
   color: var(--muted);
