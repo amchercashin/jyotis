@@ -4,11 +4,7 @@
     "swissephVersion": "2.10.04",
     "swissephCommit": "255717a309b3f14d1c7610baa1810b1d74510437",
     "pinnedCommit": "255717a309b3f14d1c7610baa1810b1d74510437",
-    "ephemerisFiles": [
-      "sepl_18.se1",
-      "semo_18.se1",
-      "seleapsec.txt"
-    ],
+    "ephemerisFiles": ["sepl_18.se1", "semo_18.se1", "seleapsec.txt"],
     "caseCount": 50,
     "tolerances": {
       "ayanamshaArcsec": 0.1,

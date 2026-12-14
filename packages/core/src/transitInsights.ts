@@ -149,7 +149,7 @@ function sadeSatiWindowsFromTransitions(
   }
 
   // Pick the cycle containing the target, else the next one, else the last one.
-  let cycle =
+  const cycle =
     clusters.find((c) => c[0]!.startJd <= targetJd && targetJd <= c.at(-1)!.endJd) ??
     clusters.find((c) => c[0]!.startJd > targetJd) ??
     clusters.at(-1);

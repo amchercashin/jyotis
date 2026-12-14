@@ -6,14 +6,14 @@ JHora golden corpus in the repository.
 
 ## Pinned reference
 
-| Item | Value |
-| --- | --- |
-| Upstream source | <https://github.com/aloistr/swisseph> |
-| Pinned commit | `255717a309b3f14d1c7610baa1810b1d74510437` |
-| `SE_VERSION` (`sweph.h`) | `2.10.04` |
-| Ephemeris files | `sepl_18.se1`, `semo_18.se1`, `seleapsec.txt` (committed in `packages/ephemeris-swisseph-wasm/ephe`) |
-| WASM binary | `packages/ephemeris-swisseph-wasm/wasm/swisseph.wasm` |
-| Reference fixture | `tools/verify/ephemeris-reference.json` (50 cases, inputs + native C outputs) |
+| Item                     | Value                                                                                                |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Upstream source          | <https://github.com/aloistr/swisseph>                                                                |
+| Pinned commit            | `255717a309b3f14d1c7610baa1810b1d74510437`                                                           |
+| `SE_VERSION` (`sweph.h`) | `2.10.04`                                                                                            |
+| Ephemeris files          | `sepl_18.se1`, `semo_18.se1`, `seleapsec.txt` (committed in `packages/ephemeris-swisseph-wasm/ephe`) |
+| WASM binary              | `packages/ephemeris-swisseph-wasm/wasm/swisseph.wasm`                                                |
+| Reference fixture        | `tools/verify/ephemeris-reference.json` (50 cases, inputs + native C outputs)                        |
 
 The fixture was produced by compiling `swe_ref.c` against the pinned native C
 sources with `clang -O3` and running the same 50 inputs as the WASM check. It
@@ -46,6 +46,7 @@ mkdir -p .tools/swisseph-src
 curl -fsSL https://github.com/aloistr/swisseph/archive/255717a309b3f14d1c7610baa1810b1d74510437.tar.gz \
   | tar -xz --strip-components=1 -C .tools/swisseph-src
 pnpm verify:ephemeris
+pnpm exec biome format --write tools/verify/ephemeris-reference.json
 ```
 
 ## Scope and limits
