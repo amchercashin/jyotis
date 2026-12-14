@@ -6,7 +6,7 @@ import {
 } from './ashtakavarga.ts';
 import type { FullChartResult } from './chart.ts';
 import { jdUtToLocalDateTime } from './dasha.ts';
-import type { TransitResult } from './transits.ts';
+import type { SaturnSignTransition, TransitResult } from './transits.ts';
 import { getNakshatraPosition, SEVEN_GRAHAS, type RashiIndex, type SevenGraha } from './zodiac.ts';
 
 // =============================================================================
@@ -21,12 +21,18 @@ export type SadeSatiPhaseId =
   | 'dhaiya_4th'
   | 'dhaiya_8th';
 
+export type SadeSatiWindowSource = 'ephemeris' | 'mean_speed';
+
 export interface SadeSatiWindowEstimate {
   readonly phase: 'rising_12th' | 'peak_1st' | 'setting_2nd';
   readonly signIndex: RashiIndex;
-  readonly approxStartDate: string;
-  readonly approxEndDate: string;
+  readonly startDate: string;
+  readonly endDate: string;
+  readonly startJd: number;
+  readonly endJd: number;
   readonly isCurrent: boolean;
+  /** 'ephemeris' = real Saturn ingress/extent; 'mean_speed' = legacy extrapolation. */
+  readonly source: SadeSatiWindowSource;
 }
 
 export interface SadeSatiStatus {
@@ -40,12 +46,139 @@ export interface SadeSatiStatus {
   readonly labelEn: string;
   readonly summaryRu: string;
   readonly summaryEn: string;
-  /** Approximate 3-phase windows for the nearest Sade Sati cycle around the target date. */
+  /**
+   * 3-phase windows for the nearest Sade Sati cycle around the target date.
+   * With ephemeris transitions these are the first ingress / last exit of each
+   * sign (retrograde returns widen/overlap the phases rather than being ignored).
+   */
   readonly nearestCycleWindows: readonly SadeSatiWindowEstimate[];
+  /** 'ephemeris' when real Saturn transitions were supplied, else 'mean_speed'. */
+  readonly windowSource: SadeSatiWindowSource;
 }
 
 const SATURN_SYNODIC_YEAR_DAYS = 10759.22; // ~29.457 years per full 360° sidereal orbit
 const SATURN_DEG_PER_DAY = 360 / SATURN_SYNODIC_YEAR_DAYS;
+
+interface SadeSatiOccupancyInterval {
+  readonly sign: RashiIndex;
+  readonly startJd: number;
+  readonly endJd: number;
+  readonly startIndex: number;
+  readonly endIndex: number;
+}
+
+/**
+ * Build the nearest Sade Sati cycle from real Saturn sign transitions.
+ *
+ * Occupancy intervals of the 12th, 1st and 2nd signs from the natal Moon are
+ * merged into one cycle whenever a gap between them is only a retrograde dip
+ * back into the preceding sign (11th) or a retrograde return from the 3rd sign.
+ * A cycle's phase window is the first ingress into that phase sign through its
+ * last exit; retrograde returns are therefore reflected in the dates and the
+ * phase ranges can legitimately overlap (e.g. Aries 2027 → 2030 while Taurus
+ * begins in 2029).
+ *
+ * Returns null when the supplied transitions do not contain a complete cycle,
+ * in which case the caller falls back to the clearly-labelled mean-speed estimate.
+ */
+function sadeSatiWindowsFromTransitions(
+  transitions: readonly SaturnSignTransition[],
+  natalMoonSign: RashiIndex,
+  targetJd: number,
+  utcOffsetMinutes: number,
+  currentPhase: SadeSatiPhaseId,
+): readonly SadeSatiWindowEstimate[] | null {
+  if (transitions.length < 2) return null;
+  const sign12 = ((natalMoonSign + 11) % 12) as RashiIndex;
+  const sign1 = natalMoonSign;
+  const sign2 = ((natalMoonSign + 1) % 12) as RashiIndex;
+  const sign3 = ((natalMoonSign + 2) % 12) as RashiIndex;
+  const sign11 = ((natalMoonSign + 10) % 12) as RashiIndex;
+  const cycleSigns = new Set<RashiIndex>([sign12, sign1, sign2]);
+
+  // Every continuous occupation of one of the three cycle signs.
+  const intervals: SadeSatiOccupancyInterval[] = [];
+  let open: { sign: RashiIndex; startJd: number; startIndex: number } | null = null;
+  for (let i = 0; i < transitions.length; i++) {
+    const t = transitions[i]!;
+    if (open && t.fromSign === open.sign) {
+      intervals.push({
+        sign: open.sign,
+        startJd: open.startJd,
+        endJd: t.jdUt,
+        startIndex: open.startIndex,
+        endIndex: i,
+      });
+      open = null;
+    } else if (open) {
+      // Inconsistent input (should not happen for sorted transitions) — drop it.
+      open = null;
+    }
+    if (cycleSigns.has(t.toSign)) {
+      open = { sign: t.toSign, startJd: t.jdUt, startIndex: i };
+    }
+  }
+
+  if (intervals.length === 0) return null;
+
+  // Merge consecutive occupancies into one Sade Sati cycle. A gap is part of the
+  // same cycle only when it is a single adjacent retrograde step into sign 11
+  // (from 12) or sign 3 (from 2), and Saturn returns immediately to the cycle sign.
+  const clusters: SadeSatiOccupancyInterval[][] = [];
+  for (const interval of intervals) {
+    const cluster = clusters.at(-1);
+    if (!cluster) {
+      clusters.push([interval]);
+      continue;
+    }
+    const last = cluster.at(-1)!;
+    let sameCycle = interval.startJd <= last.endJd + 1e-9;
+    if (!sameCycle) {
+      const leave = transitions[last.endIndex];
+      const enter = transitions[interval.startIndex];
+      const adjacentGap = Boolean(leave && enter) && interval.startIndex === last.endIndex + 1;
+      const gapSign = leave?.toSign;
+      sameCycle =
+        adjacentGap &&
+        (gapSign === sign11 || gapSign === sign3) &&
+        enter?.fromSign === gapSign &&
+        cycleSigns.has(enter.toSign);
+    }
+    if (sameCycle) cluster.push(interval);
+    else clusters.push([interval]);
+  }
+
+  // Pick the cycle containing the target, else the next one, else the last one.
+  let cycle =
+    clusters.find((c) => c[0]!.startJd <= targetJd && targetJd <= c.at(-1)!.endJd) ??
+    clusters.find((c) => c[0]!.startJd > targetJd) ??
+    clusters.at(-1);
+  if (!cycle) return null;
+
+  const phaseSigns: readonly [SadeSatiWindowEstimate['phase'], RashiIndex][] = [
+    ['rising_12th', sign12],
+    ['peak_1st', sign1],
+    ['setting_2nd', sign2],
+  ];
+  const windows: SadeSatiWindowEstimate[] = [];
+  for (const [phase, sign] of phaseSigns) {
+    const signIntervals = cycle.filter((i) => i.sign === sign);
+    if (signIntervals.length === 0) return null;
+    const first = signIntervals[0]!;
+    const last = signIntervals.at(-1)!;
+    windows.push({
+      phase,
+      signIndex: sign,
+      startDate: jdUtToLocalDateTime(first.startJd, utcOffsetMinutes).date,
+      endDate: jdUtToLocalDateTime(last.endJd, utcOffsetMinutes).date,
+      startJd: first.startJd,
+      endJd: last.endJd,
+      isCurrent: phase === currentPhase,
+      source: 'ephemeris',
+    });
+  }
+  return windows;
+}
 
 export function analyzeSadeSati(
   natalMoonSign: RashiIndex,
@@ -53,6 +186,7 @@ export function analyzeSadeSati(
   transitSaturnSign: RashiIndex,
   targetJd: number,
   utcOffsetMinutes = 0,
+  saturnSignTransitions?: readonly SaturnSignTransition[],
 ): SadeSatiStatus {
   const houseFromMoon = ((transitSaturnSign - natalMoonSign + 12) % 12) + 1;
   let phase: SadeSatiPhaseId = 'none';
@@ -102,45 +236,70 @@ export function analyzeSadeSati(
       'Ashtama Shani (~2.5 years): period of deep transformation, measured risks, and steadiness.';
   }
 
-  // Estimate nearest Sade Sati start longitude (start of 12th sign from natal Moon)
-  const sign12 = ((natalMoonSign + 11) % 12) as RashiIndex;
-  const sign1 = natalMoonSign;
-  const sign2 = ((natalMoonSign + 1) % 12) as RashiIndex;
-  const startLon12 = sign12 * 30;
-  // Signed angular delta from current Saturn longitude to startLon12, picking the active or next cycle
-  let deltaDeg = (((startLon12 - transitSaturnLon) % 360) + 360) % 360;
-  if (houseFromMoon === 12 || houseFromMoon === 1 || houseFromMoon === 2) {
-    // Already inside Sade Sati -> back-project to start of 12th sign
-    deltaDeg -= 360;
-  } else if (deltaDeg > 330) {
-    // Just exited within ~30° -> still show next cycle ahead
-  }
-  const startJd12 = targetJd + deltaDeg / SATURN_DEG_PER_DAY;
-  const daysPerSign = 30 / SATURN_DEG_PER_DAY;
+  const ephemerisWindows = saturnSignTransitions
+    ? sadeSatiWindowsFromTransitions(
+        saturnSignTransitions,
+        natalMoonSign,
+        targetJd,
+        utcOffsetMinutes,
+        phase,
+      )
+    : null;
 
-  const nearestCycleWindows: SadeSatiWindowEstimate[] = [
-    {
-      phase: 'rising_12th',
-      signIndex: sign12,
-      approxStartDate: jdUtToLocalDateTime(startJd12, utcOffsetMinutes).date,
-      approxEndDate: jdUtToLocalDateTime(startJd12 + daysPerSign, utcOffsetMinutes).date,
-      isCurrent: phase === 'rising_12th',
-    },
-    {
-      phase: 'peak_1st',
-      signIndex: sign1,
-      approxStartDate: jdUtToLocalDateTime(startJd12 + daysPerSign, utcOffsetMinutes).date,
-      approxEndDate: jdUtToLocalDateTime(startJd12 + daysPerSign * 2, utcOffsetMinutes).date,
-      isCurrent: phase === 'peak_1st',
-    },
-    {
-      phase: 'setting_2nd',
-      signIndex: sign2,
-      approxStartDate: jdUtToLocalDateTime(startJd12 + daysPerSign * 2, utcOffsetMinutes).date,
-      approxEndDate: jdUtToLocalDateTime(startJd12 + daysPerSign * 3, utcOffsetMinutes).date,
-      isCurrent: phase === 'setting_2nd',
-    },
-  ];
+  let nearestCycleWindows: readonly SadeSatiWindowEstimate[];
+  let windowSource: SadeSatiWindowSource;
+
+  if (ephemerisWindows) {
+    nearestCycleWindows = ephemerisWindows;
+    windowSource = 'ephemeris';
+  } else {
+    // Legacy fallback for callers without ephemeris transitions. Clearly marked
+    // as a mean-speed estimate: real Saturn ingresses (with retrograde returns)
+    // can differ by many months, up to about a year.
+    const sign12 = ((natalMoonSign + 11) % 12) as RashiIndex;
+    const sign1 = natalMoonSign;
+    const sign2 = ((natalMoonSign + 1) % 12) as RashiIndex;
+    const startLon12 = sign12 * 30;
+    let deltaDeg = (((startLon12 - transitSaturnLon) % 360) + 360) % 360;
+    if (houseFromMoon === 12 || houseFromMoon === 1 || houseFromMoon === 2) {
+      deltaDeg -= 360;
+    }
+    const startJd12 = targetJd + deltaDeg / SATURN_DEG_PER_DAY;
+    const daysPerSign = 30 / SATURN_DEG_PER_DAY;
+    nearestCycleWindows = [
+      {
+        phase: 'rising_12th',
+        signIndex: sign12,
+        startDate: jdUtToLocalDateTime(startJd12, utcOffsetMinutes).date,
+        endDate: jdUtToLocalDateTime(startJd12 + daysPerSign, utcOffsetMinutes).date,
+        startJd: startJd12,
+        endJd: startJd12 + daysPerSign,
+        isCurrent: phase === 'rising_12th',
+        source: 'mean_speed',
+      },
+      {
+        phase: 'peak_1st',
+        signIndex: sign1,
+        startDate: jdUtToLocalDateTime(startJd12 + daysPerSign, utcOffsetMinutes).date,
+        endDate: jdUtToLocalDateTime(startJd12 + daysPerSign * 2, utcOffsetMinutes).date,
+        startJd: startJd12 + daysPerSign,
+        endJd: startJd12 + daysPerSign * 2,
+        isCurrent: phase === 'peak_1st',
+        source: 'mean_speed',
+      },
+      {
+        phase: 'setting_2nd',
+        signIndex: sign2,
+        startDate: jdUtToLocalDateTime(startJd12 + daysPerSign * 2, utcOffsetMinutes).date,
+        endDate: jdUtToLocalDateTime(startJd12 + daysPerSign * 3, utcOffsetMinutes).date,
+        startJd: startJd12 + daysPerSign * 2,
+        endJd: startJd12 + daysPerSign * 3,
+        isCurrent: phase === 'setting_2nd',
+        source: 'mean_speed',
+      },
+    ];
+    windowSource = 'mean_speed';
+  }
 
   return {
     phase,
@@ -154,6 +313,7 @@ export function analyzeSadeSati(
     summaryRu,
     summaryEn,
     nearestCycleWindows,
+    windowSource,
   };
 }
 
@@ -388,6 +548,7 @@ export function analyzeTransitInsights(
     transit.grahas.Saturn.signIndex,
     transit.jdUt,
     chart.utcOffsetMinutes,
+    transit.saturnSignTransitions,
   );
   const tarabala = calculateTarabala(natalMoonNak, transitMoonNak);
   const chandrabala = calculateChandrabala(natalMoonSign, transit.grahas.Moon.signIndex);

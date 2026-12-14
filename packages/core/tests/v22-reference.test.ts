@@ -2,16 +2,22 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SwissEphemerisWasmProvider } from '@jyotish/ephemeris-swisseph-wasm';
 import {
   PRESET_CLASSIC_RU,
+  analyzeSadeSati,
+  analyzeTransitInsights,
   calculateCharaMahadashas,
+  calculateDay,
   calculateFullChart,
   calculateShadbala,
+  calculateTransits,
   calculateYoginiMahadashas,
   drigBalaContribution,
   expandCharaAntardashas,
   expandYoginiSubPeriods,
   getCharaAntardashaSigns,
   isCharaSignDirect,
+  jdUtToLocalDateTime,
   localToUtDateTime,
+  moonSignAt,
   type FullChartResult,
 } from '../src/index.ts';
 
@@ -255,5 +261,129 @@ describe('v2.2 Chara and Yogini corrections (K.N. Rao 9th-sign antardasha rule; 
     // The theoretical range of the parent AD is preserved on children.
     expect(pds[0]!.theoreticalStartJd).toBeLessThan(pds[0]!.startJd);
     expect(pds.at(-1)!.theoreticalEndJd).toBeCloseTo(firstAd.theoreticalEndJd, 8);
+  });
+});
+
+describe('v2.2 Sade Sati real ingress windows and day Chandrabala time (C5–C6)', () => {
+  const provider = new SwissEphemerisWasmProvider();
+  const spb = { latitude: 59.9311, longitude: 30.3609 };
+  const moscow = { latitude: 55.7558, longitude: 37.6173 };
+  let putinChart: FullChartResult;
+  let targetJd: number;
+
+  beforeAll(async () => {
+    await provider.init();
+    putinChart = calculateFullChart(
+      provider,
+      localToUtDateTime('1952-10-07T09:30:00', 180),
+      spb,
+      PRESET_CLASSIC_RU,
+      180,
+    );
+    targetJd = provider.dateToJdUt(localToUtDateTime('2026-12-14T12:00:00', 180));
+  });
+
+  afterAll(() => provider.dispose());
+
+  it('finds real Saturn ingresses and real Sade Sati phase windows around 2026-12-14 (Putin chart)', () => {
+    const transit = calculateTransits(
+      provider,
+      { jdUt: targetJd, observer: spb, config: PRESET_CLASSIC_RU },
+      { includeSaturnSignTransitions: true },
+    );
+    const transitions = transit.saturnSignTransitions!;
+    expect(transitions.length).toBeGreaterThan(10);
+    const ut = (jd: number) => jdUtToLocalDateTime(jd, 0).date;
+    const pairs = transitions.map((t) => `${ut(t.jdUt)}:${t.fromSign}->${t.toSign}`);
+    // Reference ingress dates (UT) from an independent Saturn scan.
+    expect(pairs).toContain('2027-06-02:11->0');
+    expect(pairs).toContain('2027-10-20:0->11');
+    expect(pairs).toContain('2028-02-23:11->0');
+    expect(pairs).toContain('2029-08-08:0->1');
+    expect(pairs).toContain('2029-10-05:1->0');
+    expect(pairs).toContain('2030-04-17:0->1');
+    expect(pairs).toContain('2032-05-30:1->2');
+    expect(pairs).toContain('2034-07-12:2->3');
+    // Transitions are ordered and each boundary changes sign.
+    for (let i = 0; i < transitions.length; i += 1) {
+      expect(transitions[i]!.fromSign).not.toBe(transitions[i]!.toSign);
+      if (i > 0) expect(transitions[i]!.jdUt).toBeGreaterThan(transitions[i - 1]!.jdUt);
+    }
+
+    const insights = analyzeTransitInsights(putinChart, transit);
+    expect(insights.sadeSati.phase).toBe('none');
+    expect(insights.sadeSati.windowSource).toBe('ephemeris');
+    expect(insights.sadeSati.nearestCycleWindows).toHaveLength(3);
+    const [rising, peak, setting] = insights.sadeSati.nearestCycleWindows;
+    // Window dates are rendered in the chart's UTC+03:00 local zone. UT ingresses
+    // 2027-06-02 23:58, 2032-05-30 21:30 and 2034-07-12 22:53 fall on the next local date.
+    expect(rising!.startDate).toBe('2027-06-03');
+    expect(rising!.endDate).toBe('2030-04-17');
+    expect(peak!.startDate).toBe('2029-08-08');
+    expect(peak!.endDate).toBe('2032-05-31');
+    expect(setting!.startDate).toBe('2032-05-31');
+    expect(setting!.endDate).toBe('2034-07-13');
+    for (const w of insights.sadeSati.nearestCycleWindows) {
+      expect(w.source).toBe('ephemeris');
+      expect(w.isCurrent).toBe(false);
+    }
+
+    // A date inside the peak (2031-01-01) uses the same cycle and marks peak current.
+    const peakTransit = calculateTransits(
+      provider,
+      {
+        jdUt: provider.dateToJdUt(localToUtDateTime('2031-01-01T12:00:00', 180)),
+        observer: spb,
+        config: PRESET_CLASSIC_RU,
+      },
+      { includeSaturnSignTransitions: true },
+    );
+    const peakInsights = analyzeTransitInsights(putinChart, peakTransit);
+    expect(peakInsights.sadeSati.phase).toBe('peak_1st');
+    expect(peakInsights.sadeSati.windowSource).toBe('ephemeris');
+    expect(peakInsights.sadeSati.nearestCycleWindows.map((w) => w.isCurrent)).toEqual([
+      false,
+      true,
+      false,
+    ]);
+    expect(peakInsights.sadeSati.nearestCycleWindows[0]!.startDate).toBe('2027-06-03');
+  });
+
+  it('keeps a clearly labelled mean-speed fallback when no ephemeris transitions were supplied', () => {
+    const transit = calculateTransits(provider, {
+      jdUt: targetJd,
+      observer: spb,
+      config: PRESET_CLASSIC_RU,
+    });
+    expect(transit.saturnSignTransitions).toBeUndefined();
+    const insights = analyzeTransitInsights(putinChart, transit);
+    expect(insights.sadeSati.windowSource).toBe('mean_speed');
+    for (const w of insights.sadeSati.nearestCycleWindows) {
+      expect(w.source).toBe('mean_speed');
+    }
+    expect(insights.sadeSati.nearestCycleWindows[0]!.startDate).toBe('2028-04-14');
+    // Pure phase classification stays unchanged.
+    expect(analyzeSadeSati(1, 10, 0, 2460000).phase).toBe('rising_12th');
+  });
+
+  it('DayResult exposes Moon sign spans; Chandrabala at 18:00 MSK is Cancer, not the sunrise Gemini', () => {
+    const day = calculateDay(provider, {
+      date: '2026-07-14',
+      timeZone: 'Europe/Moscow',
+      observer: moscow,
+      config: PRESET_CLASSIC_RU,
+    });
+    expect(day.moonSignSpans.map((s) => s.signIndex)).toEqual([2, 3]);
+    expect(day.moonSignSpans[0]!.start).toBe(day.start);
+    expect(day.moonSignSpans.at(-1)!.end).toBe(day.end);
+    expect(day.moonSignSpans[0]!.end).toBe(day.moonSignSpans[1]!.start);
+    for (const span of day.moonSignSpans) {
+      expect(span.start).toBeLessThan(span.end);
+    }
+    expect(moonSignAt(day.moonSignSpans, Date.parse('2026-07-14T04:04:28+03:00'))).toBe(2);
+    expect(moonSignAt(day.moonSignSpans, Date.parse('2026-07-14T18:00:00+03:00'))).toBe(3);
+    // The Moon changes sign at 16:19 MSK; before that it is still Gemini.
+    expect(moonSignAt(day.moonSignSpans, Date.parse('2026-07-14T16:00:00+03:00'))).toBe(2);
+    expect(moonSignAt(day.moonSignSpans, Date.parse('2026-07-14T16:30:00+03:00'))).toBe(3);
   });
 });

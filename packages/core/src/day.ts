@@ -64,6 +64,13 @@ export interface DaySpan {
   number: number;
 }
 
+/** A time span during which the Moon stays in one sign. */
+export interface MoonSignSpan {
+  start: number;
+  end: number;
+  signIndex: RashiIndex;
+}
+
 const cycle = ['Sun', 'Venus', 'Mercury', 'Moon', 'Saturn', 'Jupiter', 'Mars'] as const;
 
 export interface Hora {
@@ -136,16 +143,19 @@ export function calculateDay(
     if (sunPos.ephemerisSource === 'moshier' || moonPos.ephemerisSource === 'moshier')
       approximate = true;
     // Only the five limbs are needed, skip upagraha house calculations.
-    return calculatePanchanga(
-      provider,
-      sunPos.longitude,
-      moonPos.longitude,
-      observer,
-      config,
-      { isDayBirth: false, intervalStartJd: null, intervalEndJd: null },
-      before ? previousWeekday : weekday,
-      before,
-    );
+    return {
+      ...calculatePanchanga(
+        provider,
+        sunPos.longitude,
+        moonPos.longitude,
+        observer,
+        config,
+        { isDayBirth: false, intervalStartJd: null, intervalEndJd: null },
+        before ? previousWeekday : weekday,
+        before,
+      ),
+      moonSign: getRashiIndex(moonPos.longitude),
+    };
   }
   const spans: Record<Limb, DaySpan[]> = {
     vara: [],
@@ -165,13 +175,29 @@ export function calculateDay(
     if (last) last.end = ms;
     spans[limb].push({ start: ms, end, ru, en, number });
   }
+  const moonSignSpans: MoonSignSpan[] = [];
   const initial = at(start);
   for (const limb of LIMBS) if (limb !== 'vara' || rise !== null) append(limb, start, initial);
+  moonSignSpans.push({ start, end, signIndex: initial.moonSign });
   // One hour is shorter than a karana, the shortest of the five limbs.
   // Bracket each change separately, then bisect to within one second.
   for (let left = start; left < end - 1; ) {
     const right = Math.min(left + 3600000, end - 1);
     const next = at(right);
+    // The Moon changes sign once every ~2.3 days; one-hour brackets cannot skip
+    // a crossing. Bisect the crossing so the selected clock time has the exact sign.
+    const previousMoon = moonSignSpans.at(-1)!;
+    if (previousMoon.signIndex !== next.moonSign) {
+      let lo = left;
+      let hi = right;
+      while (hi - lo > 1000) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (at(mid).moonSign === previousMoon.signIndex) lo = mid;
+        else hi = mid;
+      }
+      previousMoon.end = hi;
+      moonSignSpans.push({ start: hi, end, signIndex: next.moonSign });
+    }
     for (const limb of LIMBS) {
       const previous = spans[limb].at(-1);
       if (!previous || previous.number === value(next, limb).number) continue;
@@ -240,10 +266,6 @@ export function calculateDay(
       }
     }
   }
-  const refMs = rise ?? Math.floor((start + end) / 2);
-  const moonSignIndex: RashiIndex = getRashiIndex(
-    provider.calcPlanet(toJd(refMs), 'Moon', config, observer).longitude,
-  );
   return {
     date,
     start,
@@ -256,7 +278,18 @@ export function calculateDay(
     horas,
     civilHoras,
     approximate,
-    moonSignIndex,
+    moonSignSpans,
   };
 }
 export type DayResult = ReturnType<typeof calculateDay>;
+
+/**
+ * Sign of the Moon at a selected instant of the day. Falls back to the first
+ * span when the instant is outside the civil day (e.g. while looking at another
+ * date with the live clock), mirroring how the day panel picks the active
+ * nakshatra span.
+ */
+export function moonSignAt(spans: readonly MoonSignSpan[], ms: number): RashiIndex | null {
+  const active = spans.find((s) => s.start <= ms && ms < s.end) ?? spans[0];
+  return active?.signIndex ?? null;
+}

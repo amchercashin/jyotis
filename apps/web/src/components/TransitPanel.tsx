@@ -77,11 +77,29 @@ function TransitTable({
             <strong>{ru ? sade.labelRu : sade.labelEn}</strong>
           </div>
           <p className="ti-desc">{ru ? sade.summaryRu : sade.summaryEn}</p>
-          <div className="ti-sade-phases tabular">
+          <div
+            className="ti-sade-phases tabular"
+            title={
+              ru
+                ? 'Окна — фактические входы Сатурна в знаки по эфемериде; ретроградные возвраты учтены, поэтому фазы могут перекрываться.'
+                : 'Windows use real Saturn sign ingresses from the ephemeris; retrograde returns are included, so phases may overlap.'
+            }
+          >
             {sade.nearestCycleWindows.map((w, idx) => (
-              <span key={w.phase} className={`ti-phase-pill ${w.isCurrent ? 'is-current' : ''}`}>
+              <span
+                key={w.phase}
+                className={`ti-phase-pill ${w.isCurrent ? 'is-current' : ''}`}
+                title={`${w.startDate} → ${w.endDate}${
+                  w.source === 'mean_speed'
+                    ? ru
+                      ? ' · оценка по средней скорости (≈)'
+                      : ' · mean-speed estimate (≈)'
+                    : ''
+                }`}
+              >
                 {idx + 1}: {formatRashiName(w.signIndex, locale, terminology)} (
-                {w.approxStartDate.slice(0, 4)}–{w.approxEndDate.slice(0, 4)})
+                {w.source === 'mean_speed' ? '≈' : ''}
+                {w.startDate.slice(0, 4)}–{w.endDate.slice(0, 4)})
               </span>
             ))}
           </div>
