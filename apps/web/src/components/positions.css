@@ -308,7 +308,7 @@
     font-size: 12px;
   }
   .pos-table.compact tr {
-    grid-template-columns: 60px 61px 33px 1fr;
+    grid-template-columns: 68px 58px 30px 1fr;
   }
   .pos-table.compact tr td:nth-child(3) {
     font-size: 12px;
