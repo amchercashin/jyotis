@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "17",
+  "title": {
+    "ru": "Шестой дом",
+    "en": "Sixth house"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74394",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथ विप्र फलं वक्ष्ये षष्ठभावसमुद्भवम्।\nदेहे रोगव्रणाद्यं तत् श्रूयतामेकचेतसा",
+      "iast": "atha vipra phalaṃ vakṣye ṣaṣṭhabhāvasamudbhavam|\ndehe rogavraṇādyaṃ tat śrūyatāmekacetasā"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "षष्ठाधिपः स्वगेहे वा देहे वाऽप्यष्टमे स्थितः।\nतदा व्रणा भवेद्देहे षष्ठराशिसमाश्रते",
+      "iast": "ṣaṣṭhādhipaḥ svagehe vā dehe vā'pyaṣṭame sthitaḥ|\ntadā vraṇā bhaveddehe ṣaṣṭharāśisamāśrate"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "एवं पित्रादिभावेशास्तत्तत्कारकसंयुताः।\nव्रणाधिपयुताश्चापि षष्ठाष्टमयुता यदि",
+      "iast": "evaṃ pitrādibhāveśāstattatkārakasaṃyutāḥ|\nvraṇādhipayutāścāpi ṣaṣṭhāṣṭamayutā yadi"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "तेषामपि व्रणं वाच्यमादित्ये न शिरोव्रणम्।\nइन्दुना च मुखे कण्ठे भौमेन ज्ञेन नाभिषु",
+      "iast": "teṣāmapi vraṇaṃ vācyamāditye na śirovraṇam|\nindunā ca mukhe kaṇṭhe bhaumena jñena nābhiṣu"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "गुरुणा नासिकायां च भृगुणा नयने पदे।\nशनिना राहुणा कुक्षौ केतुना च तथा भवेत्",
+      "iast": "guruṇā nāsikāyāṃ ca bhṛguṇā nayane pade|\nśaninā rāhuṇā kukṣau ketunā ca tathā bhavet"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "लग्नाधिपः कुजक्षेत्रे बुधभे यदि संस्थितः।\nयत्र कुत्र स्थितो ज्ञेन वीक्षितो मुखरुक्प्रदः",
+      "iast": "lagnādhipaḥ kujakṣetre budhabhe yadi saṃsthitaḥ|\nyatra kutra sthito jñena vīkṣito mukharukpradaḥ"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "लग्नाधिपौ कुजबुधौ चन्द्रेण यदि संयुतौ।\nराहुणा शनिना सार्द्धं कुष्ठं तत्र विनिर्दिशेत्",
+      "iast": "lagnādhipau kujabudhau candreṇa yadi saṃyutau|\nrāhuṇā śaninā sārddhaṃ kuṣṭhaṃ tatra vinirdiśet"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "लग्नाधिपं विना लग्ने स्थितश्चेत्तमसा शशी।\nस्वेतकुष्ठं तदा कृष्णकुष्ठं च शनिना सह",
+      "iast": "lagnādhipaṃ vinā lagne sthitaścettamasā śaśī|\nsvetakuṣṭhaṃ tadā kṛṣṇakuṣṭhaṃ ca śaninā saha"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "कुजेन रक्तकुष्ठं स्यात्तत्तदेवं विचारयेत्।\nलग्ने षष्ठाष्टमाधोशौ रविणा यदि संयुतौ",
+      "iast": "kujena raktakuṣṭhaṃ syāttattadevaṃ vicārayet|\nlagne ṣaṣṭhāṣṭamādhośau raviṇā yadi saṃyutau"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "ज्वरगण्डः कुजे ग्रन्थिः शस्त्रव्रणमथापि वा।\nबुधेन पित्तं गुरुणा रोगाभावं विनिर्दिशेत्",
+      "iast": "jvaragaṇḍaḥ kuje granthiḥ śastravraṇamathāpi vā|\nbudhena pittaṃ guruṇā rogābhāvaṃ vinirdiśet"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "स्त्रीभिः शुक्रेण शशिना वायुना संयुतो यदि।\nगण्डश्चाण्डालतो नाभौ तमःकेतुयुते भयम्",
+      "iast": "strībhiḥ śukreṇa śaśinā vāyunā saṃyuto yadi|\ngaṇḍaścāṇḍālato nābhau tamaḥketuyute bhayam"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "चन्द्रेण गण्डः सलिलैः कफश्लेष्मादिना भवेत्।\nएवं पित्रादिभानां तत्तत्कारकयोगतः",
+      "iast": "candreṇa gaṇḍaḥ salilaiḥ kaphaśleṣmādinā bhavet|\nevaṃ pitrādibhānāṃ tattatkārakayogataḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "गण्डं तेषां वदेदेवमुह्यमत्र मनीषिभिः।\nरोगस्थानगते पापे तदीशे पापसंयुते",
+      "iast": "gaṇḍaṃ teṣāṃ vadedevamuhyamatra manīṣibhiḥ|\nrogasthānagate pāpe tadīśe pāpasaṃyute"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "राहुणा संयुते मन्दे सर्वदा रोगसंयुतः।\nरोगस्थानगते भौमे तदीशे रंध्रसंयुते",
+      "iast": "rāhuṇā saṃyute mande sarvadā rogasaṃyutaḥ|\nrogasthānagate bhaume tadīśe raṃdhrasaṃyute"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "षड्वर्षे द्वादशे वर्षे ज्वररोगी भवेन्नरः।\nषष्ठस्थानगते जीवे तद्गृहे चन्द्रसंयुते",
+      "iast": "ṣaḍvarṣe dvādaśe varṣe jvararogī bhavennaraḥ|\nṣaṣṭhasthānagate jīve tadgṛhe candrasaṃyute"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "द्वाविंशौकोनविंशेऽब्दे कुष्ठरोगं विनिर्दिशेत्।\nरोगस्थानं गतो राहुः केन्द्रे मान्दिसमन्विते",
+      "iast": "dvāviṃśaukonaviṃśe'bde kuṣṭharogaṃ vinirdiśet|\nrogasthānaṃ gato rāhuḥ kendre māndisamanvite"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "लग्नेशे नाशराशिस्थे षड्विंशे क्षयरोगता।\nव्ययेशे रोगराशिस्थे तदीशे व्ययराशिगे",
+      "iast": "lagneśe nāśarāśisthe ṣaḍviṃśe kṣayarogatā|\nvyayeśe rogarāśisthe tadīśe vyayarāśige"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "त्रिंशद्वर्षैकोनवर्षे गुल्मरोगं विनिर्दिशेत्।\nरिपुस्थेनगते चन्द्रे शशिना संयुते सति",
+      "iast": "triṃśadvarṣaikonavarṣe gulmarogaṃ vinirdiśet|\nripusthenagate candre śaśinā saṃyute sati"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "पञ्चपञ्चाशदब्देषु रक्तकुष्ठं विनिर्दिशेत्।\nलग्नेशे लग्नराशिस्थे मन्दे शत्रुसमन्विते",
+      "iast": "pañcapañcāśadabdeṣu raktakuṣṭhaṃ vinirdiśet|\nlagneśe lagnarāśisthe mande śatrusamanvite"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "एकोनषष्टिवर्षे तु वातरोगार्दितो भवेत्।\nरंध्रेशे रिपुराशिस्थे व्ययेशे लग्नसंस्थिते",
+      "iast": "ekonaṣaṣṭivarṣe tu vātarogārdito bhavet|\nraṃdhreśe ripurāśisthe vyayeśe lagnasaṃsthite"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "चन्द्रे षष्ठेश्संयुक्ते वसुवर्षे मृगाद्भयम्।\nषष्ठाष्टमगतो रहुस्तस्मादष्टगते शनौ",
+      "iast": "candre ṣaṣṭheśsaṃyukte vasuvarṣe mṛgādbhayam|\nṣaṣṭhāṣṭamagato rahustasmādaṣṭagate śanau"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "जातस्य जन्मतो विप्र प्रथमे च द्वितीयके।\nवस्तरेऽग्निभयं तस्य त्रिवर्षे पक्षिदोषभाक्",
+      "iast": "jātasya janmato vipra prathame ca dvitīyake|\nvastare'gnibhayaṃ tasya trivarṣe pakṣidoṣabhāk"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "षष्ठाष्टमगते सूर्ये तद्व्यये चन्द्रसंयुतः।\nपंचमे नवमेऽब्दे तु जलभीतिं विनिर्दिशेत्",
+      "iast": "ṣaṣṭhāṣṭamagate sūrye tadvyaye candrasaṃyutaḥ|\npaṃcame navame'bde tu jalabhītiṃ vinirdiśet"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "अष्टमे मन्दसंयुक्ते तस्माद्वा द्वादशे कुजः।\nत्रिंशाब्दे दशमेऽब्दे तु स्फोटकादि विनिर्दिशेत्",
+      "iast": "aṣṭame mandasaṃyukte tasmādvā dvādaśe kujaḥ|\ntriṃśābde daśame'bde tu sphoṭakādi vinirdiśet"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "रंध्रेशे राहुसंयुक्ते तदंशे रंध्रकोणगे।\nद्वाविंशेऽष्टादशे वर्षे ग्रन्थिमेहादिपीडनम्",
+      "iast": "raṃdhreśe rāhusaṃyukte tadaṃśe raṃdhrakoṇage|\ndvāviṃśe'ṣṭādaśe varṣe granthimehādipīḍanam"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "लाभेशे रिपुभावस्थे रोगेशे लाभराशिगे।\nएकत्रिंशत्समे वर्षे शत्रुमूलाद्धनव्ययः",
+      "iast": "lābheśe ripubhāvasthe rogeśe lābharāśige|\nekatriṃśatsame varṣe śatrumūlāddhanavyayaḥ"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "सुतेशे रिपुभावस्थे षष्ठेशे गुरुसंयुते।\nव्ययेशे लग्नभावस्थे तस्य पुत्रो रिपुर्भवेत्",
+      "iast": "suteśe ripubhāvasthe ṣaṣṭheśe gurusaṃyute|\nvyayeśe lagnabhāvasthe tasya putro ripurbhavet"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "लग्नेशे षष्ठराशिस्थे तदीशे षष्ठराशिगे।\nदशमैकोनविंशेऽब्दे शुनकाद्भीतिरुच्यते",
+      "iast": "lagneśe ṣaṣṭharāśisthe tadīśe ṣaṣṭharāśige|\ndaśamaikonaviṃśe'bde śunakādbhītirucyate"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "32",
+  "title": {
+    "ru": "Караки",
+    "en": "Significators"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74909",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथाऽहं सम्प्रवक्ष्यामि ग्रहानात्मादिकारकान्।\nसप्तरव्यादिशन्यन्तान् राह्वन्तान् वाऽष्टसंख्यकान्",
+      "iast": "athā'haṃ sampravakṣyāmi grahānātmādikārakān|\nsaptaravyādiśanyantān rāhvantān vā'ṣṭasaṃkhyakān"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "अंशैः समौग्नहौ द्वौ चेद्राह्वन्तन् चिन्तयेत् तदा।\nसप्तैव कारकानेवं केचिदष्टौ प्रचक्षते",
+      "iast": "aṃśaiḥ samaugnahau dvau cedrāhvantan cintayet tadā|\nsaptaiva kārakānevaṃ kecidaṣṭau pracakṣate"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "अत्मा सूर्यादिखेटानां मध्ये ह्यंशाधिको ग्रहः।\nअंशसाम्ये कलाधिक्यात् तत्साम्ये विकलाधिकः",
+      "iast": "atmā sūryādikheṭānāṃ madhye hyaṃśādhiko grahaḥ|\naṃśasāmye kalādhikyāt tatsāmye vikalādhikaḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "बुधौ राशिकलाधिक्यत् ग्राह्वो नैवात्मकारकः।\nअंशाधिकः कारकः स्यादल्पभागोऽन्त्यकारकः",
+      "iast": "budhau rāśikalādhikyat grāhvo naivātmakārakaḥ|\naṃśādhikaḥ kārakaḥ syādalpabhāgo'ntyakārakaḥ"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "मध्यांशो मध्यखेटः स्यादुपखेटः स एव हि।\nविलोमगमनाद्राहोरंशाः शोध्याः खवह्नितः",
+      "iast": "madhyāṃśo madhyakheṭaḥ syādupakheṭaḥ sa eva hi|\nvilomagamanādrāhoraṃśāḥ śodhyāḥ khavahnitaḥ"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "अंशक्रमादधोऽधःस्थाश्चराख्याः कारका इति।\nआत्माख्यकारकस्तेषु प्रधानं कथ्यते द्विज",
+      "iast": "aṃśakramādadho'dhaḥsthāścarākhyāḥ kārakā iti|\nātmākhyakārakasteṣu pradhānaṃ kathyate dvija"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "स एव जातकाधीशो विज्ञेयो द्विजसत्तम।\nयथा भूमौ प्रसिद्धोऽस्ति नराणां क्षितिपालकः",
+      "iast": "sa eva jātakādhīśo vijñeyo dvijasattama|\nyathā bhūmau prasiddho'sti narāṇāṃ kṣitipālakaḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "सर्ववार्ताधिकारी च बन्धकृन्मोक्षक्रत् तथा",
+      "iast": "sarvavārtādhikārī ca bandhakṛnmokṣakrat tathā"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "यथा राजाज्ञया विप्रा पुत्रामात्यादयो जनाः।\nसमर्था लोककार्येषु तथैवान्येपि कारकाः",
+      "iast": "yathā rājājñayā viprā putrāmātyādayo janāḥ|\nsamarthā lokakāryeṣu tathaivānyepi kārakāḥ"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "आत्मानुकूलमेवात्र भवन्ति फलदायकः।\nप्रतिकूले यथा भूपे सर्वेऽमात्यादयो द्विज",
+      "iast": "ātmānukūlamevātra bhavanti phaladāyakaḥ|\npratikūle yathā bhūpe sarve'mātyādayo dvija"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "कर्य कर्तुं मनुष्यानां न समर्था भवन्ति हि।\nतथाऽत्मकारके क्रूरे नाऽन्ये स्वशुभदायकः",
+      "iast": "karya kartuṃ manuṣyānāṃ na samarthā bhavanti hi|\ntathā'tmakārake krūre nā'nye svaśubhadāyakaḥ"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "अनुकूले नृपे यद्वत् सर्वेऽमात्यादयो द्विज।\nनाशुभं कुर्वते तद्वनान्ये स्वाशुभदायकाः",
+      "iast": "anukūle nṛpe yadvat sarve'mātyādayo dvija|\nnāśubhaṃ kurvate tadvanānye svāśubhadāyakāḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "आत्माकारकभागेभ्यो न्यूनांशोऽमात्यकारकः।\nतस्मान्न्यूनांशको भ्राता तन्न्यूनोमातृसंज्ञकः",
+      "iast": "ātmākārakabhāgebhyo nyūnāṃśo'mātyakārakaḥ|\ntasmānnyūnāṃśako bhrātā tannyūnomātṛsaṃjñakaḥ"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "तन्न्यूनांशः पितातस्मादल्पांशः पुत्रकारकः।\nपुत्रान्न्यूनांशको ज्ञतिर्ज्ञातेर्न्यूनांशको हि यः",
+      "iast": "tannyūnāṃśaḥ pitātasmādalpāṃśaḥ putrakārakaḥ|\nputrānnyūnāṃśako jñatirjñāternyūnāṃśako hi yaḥ"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "स दारकारको ज्ञेयो निर्विशंके द्विजोत्तम।\nचराख्यकारला एते ब्राह्मणा कथिताः पुरा",
+      "iast": "sa dārakārako jñeyo nirviśaṃke dvijottama|\ncarākhyakāralā ete brāhmaṇā kathitāḥ purā"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "मातृकारकमेवाऽन्ये वदन्ति सुतकारकम्।\nद्वौ ग्रहौ भागतुल्यौ चेज्जायेतां यस्य जन्मनि",
+      "iast": "mātṛkārakamevā'nye vadanti sutakārakam|\ndvau grahau bhāgatulyau cejjāyetāṃ yasya janmani"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "तदग्रकारकस्यैवं लोपो ज्ञेयो द्विजोत्तम।\nस्थिरकारकवशात्तस्य फलं ज्ञेयं शुभाऽशुभम्",
+      "iast": "tadagrakārakasyaivaṃ lopo jñeyo dvijottama|\nsthirakārakavaśāttasya phalaṃ jñeyaṃ śubhā'śubham"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "अधुना सम्प्रवक्ष्यामि स्थिराख्यान् करकग्रहान्।\nस पितृकारको ज्ञेयो यो बली रविशुक्रयोः",
+      "iast": "adhunā sampravakṣyāmi sthirākhyān karakagrahān|\nsa pitṛkārako jñeyo yo balī raviśukrayoḥ"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "चन्द्रारयोर्बली खेटो मातृकारक उच्यते।\nभौमतो भगिनी श्यालः कनीयान् जननीत्यपि",
+      "iast": "candrārayorbalī kheṭo mātṛkāraka ucyate|\nbhaumato bhaginī śyālaḥ kanīyān jananītyapi"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "बुधान्मातृसजातीया मातुलाद्याश्च बान्धवाः।\nगुरोः पितामहः शुक्रात् पितः पुत्रः शनैश्चरात्",
+      "iast": "budhānmātṛsajātīyā mātulādyāśca bāndhavāḥ|\nguroḥ pitāmahaḥ śukrāt pitaḥ putraḥ śanaiścarāt"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "विप्रान्तेवासिनः पत्नी पितरौ श्वशुरौ तथा।\nमातामहादयश्चिन्त्या एते च स्थिरकारका",
+      "iast": "viprāntevāsinaḥ patnī pitarau śvaśurau tathā|\nmātāmahādayaścintyā ete ca sthirakārakā"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "अथाऽहं कारकान् वक्ष्ये खेटभाववशाद्द्विज।\nरवितः पुन्यभे तातश्चन्द्रान्माता चतुर्थके",
+      "iast": "athā'haṃ kārakān vakṣye kheṭabhāvavaśāddvija|\nravitaḥ punyabhe tātaścandrānmātā caturthake"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "कुजात् तृतीयतो भ्राता बुधात् षष्थे च मातुलः।\nदेवेज्यात् पञ्चमात् पुत्रो दाराः शुक्राच्च सप्तमे",
+      "iast": "kujāt tṛtīyato bhrātā budhāt ṣaṣthe ca mātulaḥ|\ndevejyāt pañcamāt putro dārāḥ śukrācca saptame"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "मन्दादष्टमतो मृत्युः पित्रादीनां विचिन्तयेत्।\nइति सर्व विचार्यैव बुधस्तत्तत् फलं वदेत्",
+      "iast": "mandādaṣṭamato mṛtyuḥ pitrādīnāṃ vicintayet|\niti sarva vicāryaiva budhastattat phalaṃ vadet"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "अथाऽहं सम्प्रवक्ष्यामि प्रसङ्गाद्योगकारकान्।\nखेटान् जन्मनि जातस्य मिश्रः स्थितिवशाद् द्विज",
+      "iast": "athā'haṃ sampravakṣyāmi prasaṅgādyogakārakān|\nkheṭān janmani jātasya miśraḥ sthitivaśād dvija"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "स्वर्क्षे स्वोच्चे च मित्रर्क्षे मिथः केन्द्रगता ग्रहाः।\nते सर्वे कारकास्तेषु कर्मगस्तु विशेषतः",
+      "iast": "svarkṣe svocce ca mitrarkṣe mithaḥ kendragatā grahāḥ|\nte sarve kārakāsteṣu karmagastu viśeṣataḥ"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "यथा लग्ने सुखे कामे स्वोर्क्षोच्चस्था ग्रहा द्विज।\nभवन्ति कारकाख्यास्ते विशेषेण च खे स्थिताः",
+      "iast": "yathā lagne sukhe kāme svorkṣoccasthā grahā dvija|\nbhavanti kārakākhyāste viśeṣeṇa ca khe sthitāḥ"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "स्वमित्रोच्चर्क्षगो हेतुरन्योऽन्यं यदि केन्द्रगः।\nसुहृत् तद्गुणसम्पन्नः सोऽपि कारक उच्यते",
+      "iast": "svamitroccarkṣago heturanyo'nyaṃ yadi kendragaḥ|\nsuhṛt tadguṇasampannaḥ so'pi kāraka ucyate"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "नीचान्वयेऽपि यो जातः विद्यमाने च कारके।\nसोऽपि राजमनो विप्र धनवान् सुखसंयुतः",
+      "iast": "nīcānvaye'pi yo jātaḥ vidyamāne ca kārake|\nso'pi rājamano vipra dhanavān sukhasaṃyutaḥ"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "राजवंशसमुत्पन्नो राजा भवति निश्चयात्।\nएवं कुलानुसारेण कारकेभ्यः फलं वदेत्",
+      "iast": "rājavaṃśasamutpanno rājā bhavati niścayāt|\nevaṃ kulānusāreṇa kārakebhyaḥ phalaṃ vadet"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "अथाऽहं सम्प्रवक्ष्यामि विशेषं भावकारकान्।\nजनस्य जन्मलग्नं यत् विन्द्यादात्मकारकम्",
+      "iast": "athā'haṃ sampravakṣyāmi viśeṣaṃ bhāvakārakān|\njanasya janmalagnaṃ yat vindyādātmakārakam"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "धनभावं विजानीयाद् दारकारकमेव हि।\nएकादशेऽग्रजातस्य तृतीये तु कनीयसः",
+      "iast": "dhanabhāvaṃ vijānīyād dārakārakameva hi|\nekādaśe'grajātasya tṛtīye tu kanīyasaḥ"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "सुते सुतं विजानीयात् पत्नीं सप्तमभावतः।\nसुतभवे ग्रहो यः स्यात् सोऽपि कारक उच्यते",
+      "iast": "sute sutaṃ vijānīyāt patnīṃ saptamabhāvataḥ|\nsutabhave graho yaḥ syāt so'pi kāraka ucyate"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "सूर्यो गुरुः कुजः सोमो गुरुर्भौभः सितः शनिः।\nगुरुश्चन्द्रसुतो जीवो मन्दश्च भवकारकाः",
+      "iast": "sūryo guruḥ kujaḥ somo gururbhaubhaḥ sitaḥ śaniḥ|\nguruścandrasuto jīvo mandaśca bhavakārakāḥ"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "पुनस्तन्वादयो भावः स्थाप्यास्तेषां शुभाऽशुभम्।\nलाभस्तृतीयो रन्ध्रश्च शत्रुसंज्ञधनव्ययाः",
+      "iast": "punastanvādayo bhāvaḥ sthāpyāsteṣāṃ śubhā'śubham|\nlābhastṛtīyo randhraśca śatrusaṃjñadhanavyayāḥ"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "एते भावाः समाख्याताः क्रूराख्या द्विजसत्तम।\nएषां योगेन यो भावस्तस्य हानिः प्रजायते",
+      "iast": "ete bhāvāḥ samākhyātāḥ krūrākhyā dvijasattama|\neṣāṃ yogena yo bhāvastasya hāniḥ prajāyate"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "भावा भद्राश्च केन्द्रारव्याः कोणाख्यौ द्विजसत्तम।\nएषां संयोगमात्रेण ह्वशुभोऽपि शुभो भवेत्",
+      "iast": "bhāvā bhadrāśca kendrāravyāḥ koṇākhyau dvijasattama|\neṣāṃ saṃyogamātreṇa hvaśubho'pi śubho bhavet"
+    }
+  ]
+}

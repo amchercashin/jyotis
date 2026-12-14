@@ -1,0 +1,1080 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "description": "Clean source-only inputs for a blind Codex pass; no working translations or synopses.",
+  "totalChapters": 97,
+  "totalVerses": 3904,
+  "chapters": [
+    {
+      "chapter": "1",
+      "file": "input/ch-001.json",
+      "verseCount": 24,
+      "title": {
+        "ru": "Сотворение мира",
+        "en": "Creation"
+      },
+      "sha256": "a23a4de4efa52862cd7a8aebd0b3d21d0a1178d9ae8e0fb7ac7b7020859b9d6a",
+      "numberingNote": null
+    },
+    {
+      "chapter": "2",
+      "file": "input/ch-002.json",
+      "verseCount": 13,
+      "title": {
+        "ru": "Воплощения",
+        "en": "Incarnations"
+      },
+      "sha256": "d20c7d35b180140104f2a90386d7c18c1e8b44829f6c7d89adee730956770ec4",
+      "numberingNote": null
+    },
+    {
+      "chapter": "3",
+      "file": "input/ch-003.json",
+      "verseCount": 74,
+      "title": {
+        "ru": "Природа и свойства грах",
+        "en": "Nature and qualities of the grahas"
+      },
+      "sha256": "2592e70f48844a342360b7908c650282c89f1fffcfd7baf968797e5bcbb69856",
+      "numberingNote": null
+    },
+    {
+      "chapter": "4",
+      "file": "input/ch-004.json",
+      "verseCount": 30,
+      "title": {
+        "ru": "Свойства знаков",
+        "en": "Characteristics of signs"
+      },
+      "sha256": "940f03e3c7b2223b026266582f5cc3ea42edce8bf8703b5b647850739a4280ab",
+      "numberingNote": null
+    },
+    {
+      "chapter": "5",
+      "file": "input/ch-005.json",
+      "verseCount": 24,
+      "title": {
+        "ru": "Особые лагны",
+        "en": "Special ascendants"
+      },
+      "sha256": "d0491a17bb660b93c0af364c1588eb035c60c66bf6815221b981e55671929b52",
+      "numberingNote": null
+    },
+    {
+      "chapter": "6",
+      "file": "input/ch-006.json",
+      "verseCount": 53,
+      "title": {
+        "ru": "Шестнадцать варг",
+        "en": "The sixteen divisions"
+      },
+      "sha256": "d20bbbb8e38e12321650d6bfdaeed383c1b34917df9615b7262fa05b5e7283b8",
+      "numberingNote": null
+    },
+    {
+      "chapter": "7",
+      "file": "input/ch-007.json",
+      "verseCount": 43,
+      "title": {
+        "ru": "Назначение варг",
+        "en": "Interpreting divisions"
+      },
+      "sha256": "915cc5fd556311f247b230e2fd5c52360fa3fcc3d8f5d0eecbf086ec8204e020",
+      "numberingNote": null
+    },
+    {
+      "chapter": "8",
+      "file": "input/ch-008.json",
+      "verseCount": 9,
+      "title": {
+        "ru": "Аспекты знаков",
+        "en": "Sign aspects"
+      },
+      "sha256": "447e26cab3606aa3eaf39281f88269f3131f29c25228233d9d1f0ecf28512c9d",
+      "numberingNote": null
+    },
+    {
+      "chapter": "9",
+      "file": "input/ch-009.json",
+      "verseCount": 45,
+      "title": {
+        "ru": "Аришта",
+        "en": "Arishta"
+      },
+      "sha256": "dcf91d22826a5fce83efe25517cbcf2c7269d756d9757e226f249e8bf5d1eaf3",
+      "numberingNote": null
+    },
+    {
+      "chapter": "10",
+      "file": "input/ch-010.json",
+      "verseCount": 9,
+      "title": {
+        "ru": "Отмена аришты",
+        "en": "Cancellation of arishta"
+      },
+      "sha256": "e2a92de620bc3f74ad280661170a10c4ed2d5b30d7b5882f0e44d6bdb08377c1",
+      "numberingNote": null
+    },
+    {
+      "chapter": "11",
+      "file": "input/ch-011.json",
+      "verseCount": 16,
+      "title": {
+        "ru": "Значения двенадцати домов",
+        "en": "Subjects of the twelve houses"
+      },
+      "sha256": "24aa0516fe6391079c7f1ad14d2a886baf777c836c2a01800d93f19dc0644344",
+      "numberingNote": null
+    },
+    {
+      "chapter": "12",
+      "file": "input/ch-012.json",
+      "verseCount": 15,
+      "title": {
+        "ru": "Первый дом",
+        "en": "First house"
+      },
+      "sha256": "0ca55faf63cf3c80eb7c095359c851c2844905b356413cd94d8d5b5a10dc7507",
+      "numberingNote": null
+    },
+    {
+      "chapter": "13",
+      "file": "input/ch-013.json",
+      "verseCount": 13,
+      "title": {
+        "ru": "Второй дом",
+        "en": "Second house"
+      },
+      "sha256": "df8288150307224ef30180490e340f74ec56ca1ed1ea768a43729f9cf2a60002",
+      "numberingNote": null
+    },
+    {
+      "chapter": "14",
+      "file": "input/ch-014.json",
+      "verseCount": 15,
+      "title": {
+        "ru": "Третий дом",
+        "en": "Third house"
+      },
+      "sha256": "74797b568cd65fff4b78ae6083d3011df841796935e4b5a31c4fc6a0be7c32ad",
+      "numberingNote": null
+    },
+    {
+      "chapter": "15",
+      "file": "input/ch-015.json",
+      "verseCount": 14,
+      "title": {
+        "ru": "Четвёртый дом",
+        "en": "Fourth house"
+      },
+      "sha256": "4bc51908aceadeab6efdb120c86f7732a62bf5f19d1b557bb1c29c2e91413fa3",
+      "numberingNote": null
+    },
+    {
+      "chapter": "16",
+      "file": "input/ch-016.json",
+      "verseCount": 14,
+      "title": {
+        "ru": "Пятый дом",
+        "en": "Fifth house"
+      },
+      "sha256": "dddd0e8af284d743b7b3a8f260a04dc07fc102e119151ec9dd8fccff5b030951",
+      "numberingNote": null
+    },
+    {
+      "chapter": "17",
+      "file": "input/ch-017.json",
+      "verseCount": 28,
+      "title": {
+        "ru": "Шестой дом",
+        "en": "Sixth house"
+      },
+      "sha256": "b79eb685009cbe37b6920d3b33c96944a1d6e52ea9bb08ad4d8bd43893357ebe",
+      "numberingNote": null
+    },
+    {
+      "chapter": "18",
+      "file": "input/ch-018.json",
+      "verseCount": 28,
+      "title": {
+        "ru": "Седьмой дом",
+        "en": "Seventh house"
+      },
+      "sha256": "9503b560d809a54a978bd7f9683fe64e87fb0f7d4c750a2543fd03c7a34234e2",
+      "numberingNote": null
+    },
+    {
+      "chapter": "19",
+      "file": "input/ch-019.json",
+      "verseCount": 15,
+      "title": {
+        "ru": "Восьмой дом",
+        "en": "Eighth house"
+      },
+      "sha256": "08da4aec081d4227a214d1f55eba08de4b0ada6fd147a2b742d0c110e584fda6",
+      "numberingNote": null
+    },
+    {
+      "chapter": "20",
+      "file": "input/ch-020.json",
+      "verseCount": 15,
+      "title": {
+        "ru": "Девятый дом",
+        "en": "Ninth house"
+      },
+      "sha256": "f2a849de5a393a63d8c5c3c64d0a25dacbb1cd8400692ad5c7a3541dd58e8226",
+      "numberingNote": null
+    },
+    {
+      "chapter": "21",
+      "file": "input/ch-021.json",
+      "verseCount": 22,
+      "title": {
+        "ru": "Десятый дом",
+        "en": "Tenth house"
+      },
+      "sha256": "2e168a82bd48e3c0320377105e011d6e3c9ede1fbdf6e8014ef649437d5609a5",
+      "numberingNote": null
+    },
+    {
+      "chapter": "22",
+      "file": "input/ch-022.json",
+      "verseCount": 22,
+      "title": {
+        "ru": "Одиннадцатый дом",
+        "en": "Eleventh house"
+      },
+      "sha256": "3ecaf46315cf82af7e8b96a63f3b0608ba1aa10f5a0efb58ebd0ed00d7fe45fd",
+      "numberingNote": null
+    },
+    {
+      "chapter": "23",
+      "file": "input/ch-023.json",
+      "verseCount": 22,
+      "title": {
+        "ru": "Двенадцатый дом",
+        "en": "Twelfth house"
+      },
+      "sha256": "834ee5f9d97af51a423e12eb6aba3b264fcca075fb4bd6cc0053669fdbec0264",
+      "numberingNote": null
+    },
+    {
+      "chapter": "24",
+      "file": "input/ch-024.json",
+      "verseCount": 148,
+      "title": {
+        "ru": "Управители домов",
+        "en": "House lords"
+      },
+      "sha256": "84465160731c8dc7e7d50b6893b663847cb15aa0f8f578e33ac2e0175fe235eb",
+      "numberingNote": null
+    },
+    {
+      "chapter": "25",
+      "file": "input/ch-025.json",
+      "verseCount": 87,
+      "title": {
+        "ru": "Несветящиеся грахи",
+        "en": "Non-luminous grahas"
+      },
+      "sha256": "9bf08db42bd76c85aa8aea000e726353be1c186ad78d285106a68b9783b419be",
+      "numberingNote": null
+    },
+    {
+      "chapter": "26",
+      "file": "input/ch-026.json",
+      "verseCount": 13,
+      "title": {
+        "ru": "Расчёт аспектов грах",
+        "en": "Calculating planetary aspects"
+      },
+      "sha256": "8a03a02156683825cf47e22c5ec5d3e6fbb7c3d2f214b502a060c78855182c25",
+      "numberingNote": null
+    },
+    {
+      "chapter": "27",
+      "file": "input/ch-027.json",
+      "verseCount": 40,
+      "title": {
+        "ru": "Расчёт силы",
+        "en": "Calculating strength"
+      },
+      "sha256": "a29f4cb4d5c7ce2ec76974281ea7c217a93ae1f9e26989debe0adef696d56c93",
+      "numberingNote": null
+    },
+    {
+      "chapter": "28",
+      "file": "input/ch-028.json",
+      "verseCount": 20,
+      "title": {
+        "ru": "Ишта и кашта",
+        "en": "Ishta and kashta"
+      },
+      "sha256": "0078fd25abec58b9616f97c54f3655f20281d43f627284666ebebbebec44e1f6",
+      "numberingNote": null
+    },
+    {
+      "chapter": "29",
+      "file": "input/ch-029.json",
+      "verseCount": 37,
+      "title": {
+        "ru": "Пады домов",
+        "en": "House padas"
+      },
+      "sha256": "c9e1d46e3b02ccdbe861b9752a0b6a5d2507b9c6496bb36ecff10b278fced759",
+      "numberingNote": null
+    },
+    {
+      "chapter": "30",
+      "file": "input/ch-030.json",
+      "verseCount": 43,
+      "title": {
+        "ru": "Упапада",
+        "en": "Upapada"
+      },
+      "sha256": "26076515a878a104fcf8ce617009e430a4ac6a47989f0b74f2fc24749ec5832a",
+      "numberingNote": null
+    },
+    {
+      "chapter": "31",
+      "file": "input/ch-031.json",
+      "verseCount": 18,
+      "title": {
+        "ru": "Аргала",
+        "en": "Argala"
+      },
+      "sha256": "7bbd98577bfe318ab19ac8ee0177467b82ebdc4a5a761459e6626697d3977f19",
+      "numberingNote": null
+    },
+    {
+      "chapter": "32",
+      "file": "input/ch-032.json",
+      "verseCount": 37,
+      "title": {
+        "ru": "Караки",
+        "en": "Significators"
+      },
+      "sha256": "659533042f5dddc8a329009c613812f5b98d2ebb859bbee35ba44f37c4656a18",
+      "numberingNote": null
+    },
+    {
+      "chapter": "33",
+      "file": "input/ch-033.json",
+      "verseCount": 99,
+      "title": {
+        "ru": "Каракамша",
+        "en": "Karak amsha"
+      },
+      "sha256": "7754c6a536134a7b91d3736b09742f238f6b8fb2ae03126fbd682e41e5568fbd",
+      "numberingNote": null
+    },
+    {
+      "chapter": "34",
+      "file": "input/ch-034.json",
+      "verseCount": 46,
+      "title": {
+        "ru": "Йогакараки",
+        "en": "Yogakarakas"
+      },
+      "sha256": "186dfe10132f671b909681c61cf049aaa458613a6fc978c706c95c5b937a725c",
+      "numberingNote": null
+    },
+    {
+      "chapter": "35",
+      "file": "input/ch-035.json",
+      "verseCount": 46,
+      "title": {
+        "ru": "Набхаса-йоги",
+        "en": "Nabhasa yogas"
+      },
+      "sha256": "4abbb7a0bff0c3599fb7ffaf3e1c64c0f950e9185cdd0fd4c20bad5547d0f042",
+      "numberingNote": null
+    },
+    {
+      "chapter": "36",
+      "file": "input/ch-036.json",
+      "verseCount": 39,
+      "title": {
+        "ru": "Разные йоги",
+        "en": "Various yogas"
+      },
+      "sha256": "d77d9c308a7a6f36df764c4fd25216fef20b555b8b078bee0b3afadfe8518367",
+      "numberingNote": null
+    },
+    {
+      "chapter": "37",
+      "file": "input/ch-037.json",
+      "verseCount": 13,
+      "title": {
+        "ru": "Лунные йоги",
+        "en": "Lunar yogas"
+      },
+      "sha256": "15d5e66e036227bce7ad60f09abb414a15b81ce61dbff8dc97a709958a3a6e8e",
+      "numberingNote": null
+    },
+    {
+      "chapter": "38",
+      "file": "input/ch-038.json",
+      "verseCount": 4,
+      "title": {
+        "ru": "Солнечные йоги",
+        "en": "Solar yogas"
+      },
+      "sha256": "e5e4a983ea128562a5eed33b00f561cdf6e43c381915d02e41445f1842e093bb",
+      "numberingNote": null
+    },
+    {
+      "chapter": "39",
+      "file": "input/ch-039.json",
+      "verseCount": 48,
+      "title": {
+        "ru": "Раджа-йоги",
+        "en": "Raja yogas"
+      },
+      "sha256": "34bc8dc20841ba420b56ba2cc84e191cd603f08a267a93f81801ad1bacb29a35",
+      "numberingNote": null
+    },
+    {
+      "chapter": "40",
+      "file": "input/ch-040.json",
+      "verseCount": 15,
+      "title": {
+        "ru": "Раджа-самбандха",
+        "en": "Raja sambandha"
+      },
+      "sha256": "6e2b3380e4f3be5cdb373be46567a278a1aa599c6c029c8dad645ddafe63f81e",
+      "numberingNote": null
+    },
+    {
+      "chapter": "41",
+      "file": "input/ch-041.json",
+      "verseCount": 34,
+      "title": {
+        "ru": "Особые дхана-йоги",
+        "en": "Special wealth yogas"
+      },
+      "sha256": "f4bffa20251f1fc2316e0cf94ee162c293c86e52de659685635d87de39723a4f",
+      "numberingNote": null
+    },
+    {
+      "chapter": "42",
+      "file": "input/ch-042.json",
+      "verseCount": 18,
+      "title": {
+        "ru": "Даридра-йоги",
+        "en": "Daridra yogas"
+      },
+      "sha256": "b327e80c4cbf160865869f756de052065f3fe5be627cd9342992b44c93beec8e",
+      "numberingNote": null
+    },
+    {
+      "chapter": "43",
+      "file": "input/ch-043.json",
+      "verseCount": 78,
+      "title": {
+        "ru": "Расчёты долголетия",
+        "en": "Longevity calculations"
+      },
+      "sha256": "48ddb6bf18f9a065548d811baf5f4f7fbef3af30b1e1014013750c19e6463162",
+      "numberingNote": null
+    },
+    {
+      "chapter": "44",
+      "file": "input/ch-044.json",
+      "verseCount": 46,
+      "title": {
+        "ru": "Виды марак",
+        "en": "Types of marakas"
+      },
+      "sha256": "1ad4abb1a1ad97266fad49474c52db38f778e8fc703ffd1c68f62aa119714884",
+      "numberingNote": null
+    },
+    {
+      "chapter": "45",
+      "file": "input/ch-045.json",
+      "verseCount": 155,
+      "title": {
+        "ru": "Состояния грах",
+        "en": "States of the grahas"
+      },
+      "sha256": "8043dac088c80a2aaf256ba3d15030ac50a4dddf85288f24d41ef4604c6a2f73",
+      "numberingNote": null
+    },
+    {
+      "chapter": "46",
+      "file": "input/ch-046.json",
+      "verseCount": 210,
+      "title": {
+        "ru": "Системы даш",
+        "en": "Dasha systems"
+      },
+      "sha256": "85bfc7e67b382fba1fb149e7fc90d55c11024feac847b1331819f783b6ee0d5c",
+      "numberingNote": null
+    },
+    {
+      "chapter": "47",
+      "file": "input/ch-047.json",
+      "verseCount": 89,
+      "title": {
+        "ru": "Результаты даш",
+        "en": "Dasha results"
+      },
+      "sha256": "a9c8542041db19a55f7d9a3f9498694be4f58e18b11b2324dd66507d55c451cf",
+      "numberingNote": null
+    },
+    {
+      "chapter": "48",
+      "file": "input/ch-048.json",
+      "verseCount": 20,
+      "title": {
+        "ru": "Особые даши накшатр",
+        "en": "Special nakshatra dashas"
+      },
+      "sha256": "450fd3571ca3637a90191c3d3a6890fa808e68164d4c9535b754e4843bafa5c2",
+      "numberingNote": null
+    },
+    {
+      "chapter": "49",
+      "file": "input/ch-049.json",
+      "verseCount": 37,
+      "title": {
+        "ru": "Калачакра-даша",
+        "en": "Kalachakra dasha"
+      },
+      "sha256": "2e4282aed2b5c61a9df88f34e4c9036f0070acc00776eabae407a6df96475b9b",
+      "numberingNote": null
+    },
+    {
+      "chapter": "50",
+      "file": "input/ch-050.json",
+      "verseCount": 97,
+      "title": {
+        "ru": "Чара-даша и другие системы",
+        "en": "Chara and other dashas"
+      },
+      "sha256": "3e10fb86fba88621b11bc2b1a0268d76054771ffc340a7fd57e0f0b181645f66",
+      "numberingNote": null
+    },
+    {
+      "chapter": "51",
+      "file": "input/ch-051.json",
+      "verseCount": 16,
+      "title": {
+        "ru": "Антардаши",
+        "en": "Subperiods"
+      },
+      "sha256": "d6281800cd0b8a95c500c1b7f8eec640672b146d294dd3b7018aa1b05969365f",
+      "numberingNote": null
+    },
+    {
+      "chapter": "52",
+      "file": "input/ch-052.json",
+      "verseCount": 73,
+      "title": {
+        "ru": "Антардаши Солнца",
+        "en": "Sun subperiods"
+      },
+      "sha256": "6e4b1b97a1c2054ea6d6dd879bf6b5fc94bc6389cea54f3d9d31c45e8475c8ba",
+      "numberingNote": null
+    },
+    {
+      "chapter": "53",
+      "file": "input/ch-053.json",
+      "verseCount": 70,
+      "title": {
+        "ru": "Антардаши Луны",
+        "en": "Moon subperiods"
+      },
+      "sha256": "1ef5dc341a01b5858fc87db5abb2a459e915601b0a31f3c1feeb4940e38cf849",
+      "numberingNote": null
+    },
+    {
+      "chapter": "54",
+      "file": "input/ch-054.json",
+      "verseCount": 76,
+      "title": {
+        "ru": "Антардаши Марса",
+        "en": "Mars subperiods"
+      },
+      "sha256": "1a5243527b713e589b9294a4f639ad46a14e8c1f55f73ac1ea34210f2b35a999",
+      "numberingNote": null
+    },
+    {
+      "chapter": "55",
+      "file": "input/ch-055.json",
+      "verseCount": 83,
+      "title": {
+        "ru": "Антардаши Раху",
+        "en": "Rahu subperiods"
+      },
+      "sha256": "481a2851bc800eab96b8d72faeef8a20f270f9adbd597a5d49940dfd46012365",
+      "numberingNote": null
+    },
+    {
+      "chapter": "56",
+      "file": "input/ch-056.json",
+      "verseCount": 80,
+      "title": {
+        "ru": "Антардаши Юпитера",
+        "en": "Jupiter subperiods"
+      },
+      "sha256": "5018d14381615fe398282cdd4c8706c1e9838e3de863cc6f0c8981aa6acb923c",
+      "numberingNote": null
+    },
+    {
+      "chapter": "57",
+      "file": "input/ch-057.json",
+      "verseCount": 82,
+      "title": {
+        "ru": "Антардаши Сатурна",
+        "en": "Saturn subperiods"
+      },
+      "sha256": "21269ffda75b9d14dbed8136d5cfc9ac4c95302121bec5ae3b2c343aba58dfec",
+      "numberingNote": null
+    },
+    {
+      "chapter": "58",
+      "file": "input/ch-058.json",
+      "verseCount": 72,
+      "title": {
+        "ru": "Антардаши Меркурия",
+        "en": "Mercury subperiods"
+      },
+      "sha256": "e8643e0c49b710cebb185dc4282135dc0ef613df871785c13d0558d2bf9ca877",
+      "numberingNote": null
+    },
+    {
+      "chapter": "59",
+      "file": "input/ch-059.json",
+      "verseCount": 79,
+      "title": {
+        "ru": "Антардаши Кету",
+        "en": "Ketu subperiods"
+      },
+      "sha256": "a94a39220228ee0d49743b8b9f051db87537df42999ca6f3a9f03ea55ca1925c",
+      "numberingNote": null
+    },
+    {
+      "chapter": "60",
+      "file": "input/ch-060.json",
+      "verseCount": 75,
+      "title": {
+        "ru": "Антардаши Венеры",
+        "en": "Venus subperiods"
+      },
+      "sha256": "a5db1e3fffd41fc66087cf30c5276eabd87be614cf3ff2ea1aae7a1caf09a58e",
+      "numberingNote": "Number 12 appears twice; preserve the source order and duplicates."
+    },
+    {
+      "chapter": "61",
+      "file": "input/ch-061.json",
+      "verseCount": 82,
+      "title": {
+        "ru": "Пратьянтардаши",
+        "en": "Pratyantardashas"
+      },
+      "sha256": "6d39b791359be8135bb51d043df86de5e11c325272baa95ec9ad93c5fd426381",
+      "numberingNote": null
+    },
+    {
+      "chapter": "62",
+      "file": "input/ch-062.json",
+      "verseCount": 82,
+      "title": {
+        "ru": "Сукшма-даши",
+        "en": "Sookshma dashas"
+      },
+      "sha256": "08c87a7aa08cb5df481b9c71bac3cfaba7ca852f327610924701c44870cf31a1",
+      "numberingNote": null
+    },
+    {
+      "chapter": "63",
+      "file": "input/ch-063.json",
+      "verseCount": 83,
+      "title": {
+        "ru": "Прана-даши",
+        "en": "Prana dashas"
+      },
+      "sha256": "90dc1f2efebe7807979dbb4900363c593584a46a7f978ba05da3e621ef92f88e",
+      "numberingNote": null
+    },
+    {
+      "chapter": "64",
+      "file": "input/ch-064.json",
+      "verseCount": 58,
+      "title": {
+        "ru": "Антардаши Калачакры",
+        "en": "Kalachakra subperiods"
+      },
+      "sha256": "71c316fca98f754f7b0f639874e32e761ebca0d86b7d4556124fc0c737f07070",
+      "numberingNote": null
+    },
+    {
+      "chapter": "65",
+      "file": "input/ch-065.json",
+      "verseCount": 32,
+      "title": {
+        "ru": "Калачакра и навамши",
+        "en": "Kalachakra and navamshas"
+      },
+      "sha256": "67dfab2fee8f9cd9cf28aecd4ff36230574953e5552dedfdbbdfb91fa7fd7ed9",
+      "numberingNote": null
+    },
+    {
+      "chapter": "66",
+      "file": "input/ch-066.json",
+      "verseCount": 72,
+      "title": {
+        "ru": "Аштакаварга",
+        "en": "Ashtakavarga"
+      },
+      "sha256": "c5125fbc6828bff320a1e0410af20d5437bf7cd0e92836662fac87cbd2522f40",
+      "numberingNote": null
+    },
+    {
+      "chapter": "67",
+      "file": "input/ch-067.json",
+      "verseCount": 5,
+      "title": {
+        "ru": "Трикона-шодхана",
+        "en": "Trikona reduction"
+      },
+      "sha256": "e3ad7c740bb57b420e3d60b01c1749488ca300ec72a0c6223b5dd1d187b6bccd",
+      "numberingNote": null
+    },
+    {
+      "chapter": "68",
+      "file": "input/ch-068.json",
+      "verseCount": 6,
+      "title": {
+        "ru": "Экадхипатья-шодхана",
+        "en": "Ekadhipatya reduction"
+      },
+      "sha256": "7031370bba674614fa9d3c309ba5b1cc50c925f2338c6ef66689eaaadd007f15",
+      "numberingNote": null
+    },
+    {
+      "chapter": "69",
+      "file": "input/ch-069.json",
+      "verseCount": 4,
+      "title": {
+        "ru": "Расчёт пинды",
+        "en": "Computing pinda"
+      },
+      "sha256": "9f8792240d7dd70e0808b2247f490ef0c56789ba01d03afd4040f944c7c96c45",
+      "numberingNote": null
+    },
+    {
+      "chapter": "70",
+      "file": "input/ch-070.json",
+      "verseCount": 44,
+      "title": {
+        "ru": "Толкование аштакаварги",
+        "en": "Interpreting ashtakavarga"
+      },
+      "sha256": "e99c9963198049789f6f8ecb1db3c6855a4a4d13c7220d071a0b99335a60e25e",
+      "numberingNote": null
+    },
+    {
+      "chapter": "71",
+      "file": "input/ch-071.json",
+      "verseCount": 4,
+      "title": {
+        "ru": "Долголетие в аштакаварге",
+        "en": "Ashtakavarga and longevity"
+      },
+      "sha256": "1b444de19ed110960e4ceb4d3ed0f74c39b1adf1cea16f7ec740988c7e0f48cc",
+      "numberingNote": null
+    },
+    {
+      "chapter": "72",
+      "file": "input/ch-072.json",
+      "verseCount": 31,
+      "title": {
+        "ru": "Самудая-аштакаварга",
+        "en": "Combined ashtakavarga"
+      },
+      "sha256": "08cd9240296e41adbfc6255937a0268f85cde7b84d5dea3db7c130cdfdccc9b4",
+      "numberingNote": null
+    },
+    {
+      "chapter": "73",
+      "file": "input/ch-073.json",
+      "verseCount": 23,
+      "title": {
+        "ru": "Лучи грах",
+        "en": "Planetary rays"
+      },
+      "sha256": "ccf7efd0978a2aa20c3cb961d20ab27b18104d2872918171cec50af510eb0a0b",
+      "numberingNote": null
+    },
+    {
+      "chapter": "74",
+      "file": "input/ch-074.json",
+      "verseCount": 28,
+      "title": {
+        "ru": "Сударшана-чакра",
+        "en": "Sudarshana chakra"
+      },
+      "sha256": "5135b6350906e41831e39cab4b5118b3b98ab66f75ee3ee71d189b850c553544",
+      "numberingNote": null
+    },
+    {
+      "chapter": "75",
+      "file": "input/ch-075.json",
+      "verseCount": 22,
+      "title": {
+        "ru": "Пять махапуруш",
+        "en": "The five mahapurushas"
+      },
+      "sha256": "63f239659223ecd677746558a9a78efd21262cf285ff6157e0bd9d6bad3214fd",
+      "numberingNote": null
+    },
+    {
+      "chapter": "76",
+      "file": "input/ch-076.json",
+      "verseCount": 18,
+      "title": {
+        "ru": "Пять элементов",
+        "en": "The five elements"
+      },
+      "sha256": "5d8c29538e6549b953a83f987bc994c41c70937470366ab6f7e393f62dce730a",
+      "numberingNote": null
+    },
+    {
+      "chapter": "77",
+      "file": "input/ch-077.json",
+      "verseCount": 22,
+      "title": {
+        "ru": "Три гуны",
+        "en": "The three gunas"
+      },
+      "sha256": "c5b17c0332bfcb05050c9e854ae59bfac91143ac968ddbe974bc15ec4c9516f8",
+      "numberingNote": null
+    },
+    {
+      "chapter": "78",
+      "file": "input/ch-078.json",
+      "verseCount": 16,
+      "title": {
+        "ru": "Нашта-джатака",
+        "en": "Lost birth data"
+      },
+      "sha256": "9cf4e34de31127506d34d6787ee0d4e98a51756962c255c930e312e7e2fc5b13",
+      "numberingNote": null
+    },
+    {
+      "chapter": "79",
+      "file": "input/ch-079.json",
+      "verseCount": 15,
+      "title": {
+        "ru": "Правраджья-йога",
+        "en": "Pravrajya yoga"
+      },
+      "sha256": "47756748715a787bc697a202dfddcc02ba6bb706ab4ba6d6545511b6f17fcf76",
+      "numberingNote": null
+    },
+    {
+      "chapter": "80",
+      "file": "input/ch-080.json",
+      "verseCount": 55,
+      "title": {
+        "ru": "Стри-джатака",
+        "en": "Stri jataka"
+      },
+      "sha256": "d0aa646225a1f8590ca3a4571afe0afaa50aa851332f18646bf5a189632706a6",
+      "numberingNote": null
+    },
+    {
+      "chapter": "81",
+      "file": "input/ch-081.json",
+      "verseCount": 85,
+      "title": {
+        "ru": "Признаки тела",
+        "en": "Bodily marks"
+      },
+      "sha256": "9f95c0f15f20d8b024e2151e09df905c49ffb7cbc9705202122ed4ffe9f9bd1b",
+      "numberingNote": null
+    },
+    {
+      "chapter": "82",
+      "file": "input/ch-082.json",
+      "verseCount": 15,
+      "title": {
+        "ru": "Родинки и другие знаки",
+        "en": "Moles and other marks"
+      },
+      "sha256": "095090019e6f9d89bbf36efca93ec6503444b4c04530517b9318fd1eef013ba6",
+      "numberingNote": null
+    },
+    {
+      "chapter": "83",
+      "file": "input/ch-083.json",
+      "verseCount": 111,
+      "title": {
+        "ru": "Проклятия прошлой жизни",
+        "en": "Past-life curses"
+      },
+      "sha256": "4dab75aa47348b58eed92fceca7547805d4b34ea1b21efa1fcc21d5e0a4cc2de",
+      "numberingNote": null
+    },
+    {
+      "chapter": "84",
+      "file": "input/ch-084.json",
+      "verseCount": 27,
+      "title": {
+        "ru": "Граха-шанти",
+        "en": "Graha shanti"
+      },
+      "sha256": "52313cc527838e7d0a5a2b44d2a61be949a12932e45dda363e31e20719e06442",
+      "numberingNote": null
+    },
+    {
+      "chapter": "85",
+      "file": "input/ch-085.json",
+      "verseCount": 4,
+      "title": {
+        "ru": "Условия рождения",
+        "en": "Birth conditions"
+      },
+      "sha256": "bd022279945d90f019c49e8044297cfa6940685c54867e5d17473cc05b2fa964",
+      "numberingNote": null
+    },
+    {
+      "chapter": "86",
+      "file": "input/ch-086.json",
+      "verseCount": 9,
+      "title": {
+        "ru": "Шанти при рождении в новолуние",
+        "en": "Shanti for the new moon"
+      },
+      "sha256": "ec87db330647f219fb0788b36f5d83b69c8d389dbf1126a08285d63b89cfc222",
+      "numberingNote": null
+    },
+    {
+      "chapter": "87",
+      "file": "input/ch-087.json",
+      "verseCount": 13,
+      "title": {
+        "ru": "Шанти при рождении в Кришна-чатурдаши",
+        "en": "Shanti for Krishna Chaturdashi"
+      },
+      "sha256": "4945f03d7bccede3944292611dee3d60abf372e9ef0ff4e0f0a0fea660d381d0",
+      "numberingNote": null
+    },
+    {
+      "chapter": "88",
+      "file": "input/ch-088.json",
+      "verseCount": 5,
+      "title": {
+        "ru": "Шанти для отдельных сочетаний",
+        "en": "Shanti for particular combinations"
+      },
+      "sha256": "fdfaf62667d5eda0762e4939832db4ccfa1d2491ac1fe2a82d7bb6611c4c7672",
+      "numberingNote": null
+    },
+    {
+      "chapter": "89",
+      "file": "input/ch-089.json",
+      "verseCount": 7,
+      "title": {
+        "ru": "Шанти при совпадении накшатр",
+        "en": "Shanti for shared nakshatras"
+      },
+      "sha256": "cf29f3b6613adc814d8e7fff6c379096bb4fc463f68a0c0e1a34f4e327cd1388",
+      "numberingNote": null
+    },
+    {
+      "chapter": "90",
+      "file": "input/ch-090.json",
+      "verseCount": 18,
+      "title": {
+        "ru": "Рождение в санкранти",
+        "en": "Birth at sankranti"
+      },
+      "sha256": "e93afb1640b09b51b1cd2f93d4d406286e03632978064bc6ea916426eb42daad",
+      "numberingNote": null
+    },
+    {
+      "chapter": "91",
+      "file": "input/ch-091.json",
+      "verseCount": 14,
+      "title": {
+        "ru": "Рождение при затмении",
+        "en": "Birth during an eclipse"
+      },
+      "sha256": "a85e53e820ac774e1ef4bdd5cfec98188c45c0c54a75ced28b7596fbd25be441",
+      "numberingNote": null
+    },
+    {
+      "chapter": "92",
+      "file": "input/ch-092.json",
+      "verseCount": 11,
+      "title": {
+        "ru": "Рождение в ганданте",
+        "en": "Birth in gandanta"
+      },
+      "sha256": "733e58453e4ed0c64fec8e4b4ae75c3fc22bb539e9449f795636e6fda1b9d89e",
+      "numberingNote": null
+    },
+    {
+      "chapter": "93",
+      "file": "input/ch-093.json",
+      "verseCount": 20,
+      "title": {
+        "ru": "Абхукта-мула",
+        "en": "Abhukta Mula"
+      },
+      "sha256": "948ffea8711a897be9f693045c9da23bbfaddcaa7aeef3200b85d01ed72f2967",
+      "numberingNote": null
+    },
+    {
+      "chapter": "94",
+      "file": "input/ch-094.json",
+      "verseCount": 13,
+      "title": {
+        "ru": "Джйештха и ганданта",
+        "en": "Jyeshtha and gandanta"
+      },
+      "sha256": "c0a752cdf2ffcde816a8fc633406a3ab57edc53e7782e04f16b0e9a7bb4fcafd",
+      "numberingNote": null
+    },
+    {
+      "chapter": "95",
+      "file": "input/ch-095.json",
+      "verseCount": 9,
+      "title": {
+        "ru": "Тритара-джанма",
+        "en": "Tritara janma"
+      },
+      "sha256": "d339c6a2fef66133967e935404f0ba1503dbfd66182ea011d7eb88e2d00e53e2",
+      "numberingNote": null
+    },
+    {
+      "chapter": "96",
+      "file": "input/ch-096.json",
+      "verseCount": 10,
+      "title": {
+        "ru": "Особые обстоятельства рождения",
+        "en": "Unusual birth circumstances"
+      },
+      "sha256": "4b81ba615e9d3a60078addeadc8fe385450b25cf121ea56fe36f509e4f96e524",
+      "numberingNote": null
+    },
+    {
+      "chapter": "97",
+      "file": "input/ch-097.json",
+      "verseCount": 25,
+      "title": {
+        "ru": "Заключение",
+        "en": "Conclusion"
+      },
+      "sha256": "5df539d42f5592537efe91b87df617581e5285a09f58386b7021015700fa721d",
+      "numberingNote": null
+    }
+  ],
+  "notes": [
+    "Chapter 60 has the number 12 twice; treat the input number sequence as authoritative and do not renumber.",
+    "Chapter 3 was translated in the pilot and is excluded from job-order.txt. input/ch-003.json stays in place only for an optional independent cross-check; the default book pass covers the other 96 chapters."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "71",
+  "title": {
+    "ru": "Долголетие в аштакаварге",
+    "en": "Ashtakavarga and longevity"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85869",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथात्रायुः प्रवक्ष्येऽहमष्टवर्गसमुद्भवम् ।\nदिनद्वयं विरेखायां रेखायां सार्धवासरम्",
+      "iast": "athātrāyuḥ pravakṣye'hamaṣṭavargasamudbhavam |\ndinadvayaṃ virekhāyāṃ rekhāyāṃ sārdhavāsaram"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "दिनमेकं द्विरेखायां त्रिरखायां दिनार्धकम् ।\nवेदतुल्यासु रेखासु सार्धसप्तदिनं स्मृतम्",
+      "iast": "dinamekaṃ dvirekhāyāṃ trirakhāyāṃ dinārdhakam |\nvedatulyāsu rekhāsu sārdhasaptadinaṃ smṛtam"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "द्विवर्षं पञ्चरेखासु षड्रेखासु चतुःसमा ।\nषड्वर्षं सप्तरेखासु वसवोऽष्टासु वत्सराः",
+      "iast": "dvivarṣaṃ pañcarekhāsu ṣaḍrekhāsu catuḥsamā |\nṣaḍvarṣaṃ saptarekhāsu vasavo'ṣṭāsu vatsarāḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "एवं यदागतायुः स्यात् सर्वखेटसमुद्भवम् ।\nतदर्धं स्फुटमायुः स्यादष्टवर्गभवं नृणाम्",
+      "iast": "evaṃ yadāgatāyuḥ syāt sarvakheṭasamudbhavam |\ntadardhaṃ sphuṭamāyuḥ syādaṣṭavargabhavaṃ nṛṇām"
+    }
+  ]
+}

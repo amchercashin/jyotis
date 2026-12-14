@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jyotish.local/schemas/codex-bphs-pass.schema.json",
+  "title": "Codex BPHS independent translation pass (one chapter)",
+  "type": "object",
+  "required": ["range", "translator", "verses"],
+  "additionalProperties": true,
+  "properties": {
+    "range": {
+      "type": "string",
+      "pattern": "^1-[0-9]+$",
+      "description": "1-N, where N is the number of verses in the source input (not necessarily the last printed number)."
+    },
+    "translator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Use 'codex-whole' for this pass."
+    },
+    "chapter": {
+      "type": "string",
+      "description": "Optional chapter number, e.g. '3'."
+    },
+    "verses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["number", "ru", "en", "notes", "uncertainties"],
+        "additionalProperties": false,
+        "properties": {
+          "number": {
+            "type": "string",
+            "description": "Exact number string from the source input, in source order; duplicates preserved."
+          },
+          "ru": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Finished Russian working translation."
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Finished English working translation."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Short Russian note on a grammatical/lexical choice; may be empty."
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Short Russian notes on genuine uncertainties; may be empty."
+          }
+        }
+      }
+    }
+  }
+}

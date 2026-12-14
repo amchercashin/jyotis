@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "80",
+  "title": {
+    "ru": "Стри-джатака",
+    "en": "Stri jataka"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85888",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "बहुधा भवता प्रोक्तं यज्जातकफलं मुने ।\nतन्नारीणां कथं ज्ञेयमिति मे कथयाऽधुना",
+      "iast": "bahudhā bhavatā proktaṃ yajjātakaphalaṃ mune |\ntannārīṇāṃ kathaṃ jñeyamiti me kathayā'dhunā"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "साधु पृष्टं त्वया विप्र तदपि प्रवदाम्यहम् ।\nस्त्रीणां पुंभिः समं ज्ञेयं फलमुक्तं विपश्चिता",
+      "iast": "sādhu pṛṣṭaṃ tvayā vipra tadapi pravadāmyaham |\nstrīṇāṃ puṃbhiḥ samaṃ jñeyaṃ phalamuktaṃ vipaścitā"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "विशेषस्तत्र यो दृष्टः संक्षेपात् कथयामि तत् ।\nलग्ने देहफलं तस्याः पञ्चमे प्रसवस्तथा",
+      "iast": "viśeṣastatra yo dṛṣṭaḥ saṃkṣepāt kathayāmi tat |\nlagne dehaphalaṃ tasyāḥ pañcame prasavastathā"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "सप्तमे पतिसौभाग्यं वैधव्यं निधने द्विज ।\nस्त्रीणामसम्भवं यद्यत् तत्फलं तत्पतौ वदेत्",
+      "iast": "saptame patisaubhāgyaṃ vaidhavyaṃ nidhane dvija |\nstrīṇāmasambhavaṃ yadyat tatphalaṃ tatpatau vadet"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "लग्नेन्दू समभे यस्याः सा नारी प्रकृतिस्थिता ।\nकन्योचितगुणोपेता सुशीला शुभलक्षणा",
+      "iast": "lagnendū samabhe yasyāḥ sā nārī prakṛtisthitā |\nkanyocitaguṇopetā suśīlā śubhalakṣaṇā"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "शुभेक्षितौ सुरूपा च सदा देहसुखान्विता ।\nविषमे पुरुषाकारा दुःशीला पापवीक्षितौ",
+      "iast": "śubhekṣitau surūpā ca sadā dehasukhānvitā |\nviṣame puruṣākārā duḥśīlā pāpavīkṣitau"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "पापाढ्यौ च गुणैर्हीना मिश्रे मिश्रफलं वदेत् ।\nलग्नेन्द्वोर्यो बली तस्य फलं तस्य विशेषतः",
+      "iast": "pāpāḍhyau ca guṇairhīnā miśre miśraphalaṃ vadet |\nlagnendvoryo balī tasya phalaṃ tasya viśeṣataḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "लग्नेन्द्वोर्यो बली विप्र त्रिंशांशैस्तदधिष्ठितैः ।\nग्रहराशिवशाद् वाच्यं फलं स्त्रीणां विशेषतः",
+      "iast": "lagnendvoryo balī vipra triṃśāṃśaistadadhiṣṭhitaiḥ |\ngraharāśivaśād vācyaṃ phalaṃ strīṇāṃ viśeṣataḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "कन्यैवारगृहे दुष्टा भौमत्रिंशांशके भवेत् ।\nकुचरित्रा तथा शौक्रे समाया बोधने स्मृता",
+      "iast": "kanyaivāragṛhe duṣṭā bhaumatriṃśāṃśake bhavet |\nkucaritrā tathā śaukre samāyā bodhane smṛtā"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "जैवे साध्वी शनौ दासी ज्ञर्क्षे कौजे छलान्विता ।\nशौक्रे प्रकीर्णकामा सा बौधेंऽशे च गुणान्विता",
+      "iast": "jaive sādhvī śanau dāsī jñarkṣe kauje chalānvitā |\nśaukre prakīrṇakāmā sā baudheṃ'śe ca guṇānvitā"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "क्लीबाऽर्क्यंशे सती जैवे कौजै दुष्टा सितर्क्षके ।\nशौक्रे ख्यातगुणा बौधे कलासु निपुणा भवेत्",
+      "iast": "klībā'rkyaṃśe satī jaive kaujai duṣṭā sitarkṣake |\nśaukre khyātaguṇā baudhe kalāsu nipuṇā bhavet"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "जैवे गुणवती मान्दे पुनर्भूश्चन्द्रभे ततः ।\nस्वतन्त्रा कुजात्रिंशांशे शौक्रे च कुलपांसना",
+      "iast": "jaive guṇavatī mānde punarbhūścandrabhe tataḥ |\nsvatantrā kujātriṃśāṃśe śaukre ca kulapāṃsanā"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "बौधे शिल्पकलाऽभिज्ञा जैवे बहुगुणा शनौ ।\nपतिघ्नी चार्कभे कौजे वाचाला भार्गवे सती",
+      "iast": "baudhe śilpakalā'bhijñā jaive bahuguṇā śanau |\npatighnī cārkabhe kauje vācālā bhārgave satī"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "बौधे पुंश्चेष्टिता जैवे राज्ञी मान्दे कुलच्युता ।\nकौजे बहुगुणाऽर्यर्क्षे शौक्रे चाप्यसती मता",
+      "iast": "baudhe puṃśceṣṭitā jaive rājñī mānde kulacyutā |\nkauje bahuguṇā'ryarkṣe śaukre cāpyasatī matā"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "बौधे विज्ञानसंयुता जैवेऽनेकगुणान्विता ।\nमान्दे चाल्परतिः प्रोक्ता दासी कौजे तथाऽर्किभे",
+      "iast": "baudhe vijñānasaṃyutā jaive'nekaguṇānvitā |\nmānde cālparatiḥ proktā dāsī kauje tathā'rkibhe"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "सुप्रज्ञा च भवेच्छौक्रे बौधे दुःस्था तथा खला ।\nजैवे पतिव्रता प्रोक्ता मान्दे नीचजनानुगा",
+      "iast": "suprajñā ca bhavecchaukre baudhe duḥsthā tathā khalā |\njaive pativratā proktā mānde nīcajanānugā"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "मन्दे शून्ये शुभादृष्टे पतिः कापुरुषो भवेत् ।\nचरभे च प्रवासी स्यात् क्लीवस्तत्र ज्ञमन्दयोः",
+      "iast": "mande śūnye śubhādṛṣṭe patiḥ kāpuruṣo bhavet |\ncarabhe ca pravāsī syāt klīvastatra jñamandayoḥ"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "सूर्येऽस्तभे पतित्यक्ता बाल्ये च विधवा कुजे ।\nशनावशुभसन्दृष्टे याति कन्यैव वृद्धताम्",
+      "iast": "sūrye'stabhe patityaktā bālye ca vidhavā kuje |\nśanāvaśubhasandṛṣṭe yāti kanyaiva vṛddhatām"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "विधवास्तगतैः पापैः सौम्यैस्तु सधवा सती ।\nमिश्रखेटैः पूनर्भूः सा ज्ञेया मिश्रफलान्विता",
+      "iast": "vidhavāstagataiḥ pāpaiḥ saumyaistu sadhavā satī |\nmiśrakheṭaiḥ pūnarbhūḥ sā jñeyā miśraphalānvitā"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "मिथोंऽशस्थौ सितारौ चेदन्यासक्ता तदाऽङ्गना ।\nसप्तमे च स्थिते चन्द्रे तदा भर्तुरनुज्ञ्या",
+      "iast": "mithoṃ'śasthau sitārau cedanyāsaktā tadā'ṅganā |\nsaptame ca sthite candre tadā bharturanujñyā"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "शुक्रभे शनिभे वापि सेन्दुशुक्रे च लग्नगे ।\nमात्रा सह तदा नारी वन्धकी भवति ध्रुवम्",
+      "iast": "śukrabhe śanibhe vāpi senduśukre ca lagnage |\nmātrā saha tadā nārī vandhakī bhavati dhruvam"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "कुजर्क्षे वा तदंशेऽस्ते स्त्रीलोलः क्रोधनः पतिः ।\nबौधर्क्षांशे तथा विद्वान् कलासु निपुणः सुधीः",
+      "iast": "kujarkṣe vā tadaṃśe'ste strīlolaḥ krodhanaḥ patiḥ |\nbaudharkṣāṃśe tathā vidvān kalāsu nipuṇaḥ sudhīḥ"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "जैवे सर्वगुणोपेतः पतिरस्ते जितेन्द्रियः ।\nशौक्रे सौभाग्यसंयुक्तः कान्तः स्त्रीजनवल्लभः",
+      "iast": "jaive sarvaguṇopetaḥ patiraste jitendriyaḥ |\nśaukre saubhāgyasaṃyuktaḥ kāntaḥ strījanavallabhaḥ"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "सौरेर्क्ष वाथ सौरांशे वृद्धो मूर्खश्च सप्तमे ।\nअतीवामृदुरर्कांशे तदृक्षेवाऽतिकर्मकृत्",
+      "iast": "saurerkṣa vātha saurāṃśe vṛddho mūrkhaśca saptame |\natīvāmṛdurarkāṃśe tadṛkṣevā'tikarmakṛt"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "अस्ते कर्के तदंशे वा कान्तः कामी मृदुः पतिः ।\nमिश्रे मिश्रफलं वाच्यं भांशयोश्च बलक्रमात्",
+      "iast": "aste karke tadaṃśe vā kāntaḥ kāmī mṛduḥ patiḥ |\nmiśre miśraphalaṃ vācyaṃ bhāṃśayośca balakramāt"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "सूर्येऽष्टमगते जाता दुःखदारिद्र्यसंयुता ।\nक्षताङ्गी खेदयुक्ता च भवेद्धर्मपराङ्मुखी",
+      "iast": "sūrye'ṣṭamagate jātā duḥkhadāridryasaṃyutā |\nkṣatāṅgī khedayuktā ca bhaveddharmaparāṅmukhī"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "चन्द्रेऽष्टमगते नारी कुभगा कुस्तनो कुदृग् ।\nवस्त्राभरणहीना च रोगिणी चातिगर्हिता",
+      "iast": "candre'ṣṭamagate nārī kubhagā kustano kudṛg |\nvastrābharaṇahīnā ca rogiṇī cātigarhitā"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "कुजेऽष्टमगते बाला कृशाङ्गी रोगसंयुता ।\nविधवा कान्तिहीना च शोकसन्तापदुःखिता",
+      "iast": "kuje'ṣṭamagate bālā kṛśāṅgī rogasaṃyutā |\nvidhavā kāntihīnā ca śokasantāpaduḥkhitā"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "बुधेष्टमगते जाता धर्महीना भयातुरा ।\nअभिमानधनैर्हीना निर्गुणा कलहप्रिया",
+      "iast": "budheṣṭamagate jātā dharmahīnā bhayāturā |\nabhimānadhanairhīnā nirguṇā kalahapriyā"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "गुरावष्टमगे बाला विशीला स्वल्पसन्ततिः ।\nपृथुवादकरा पत्या त्यक्ता बह्वशना भवेत्",
+      "iast": "gurāvaṣṭamage bālā viśīlā svalpasantatiḥ |\npṛthuvādakarā patyā tyaktā bahvaśanā bhavet"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "शुक्रेऽष्टमगते जाता प्रमत्ता धनवर्जिता ।\nनिर्दया धर्महीना च मलिना कपटान्विता",
+      "iast": "śukre'ṣṭamagate jātā pramattā dhanavarjitā |\nnirdayā dharmahīnā ca malinā kapaṭānvitā"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "शनावष्टमगे जाता दुःस्वभावा मलिम्लुचा ।\nप्रवंचनपरा नारी भवेत् पतिसुखोज्ज्ञिता",
+      "iast": "śanāvaṣṭamage jātā duḥsvabhāvā malimlucā |\npravaṃcanaparā nārī bhavet patisukhojjñitā"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "राहावष्टमभावस्थे कुरूपा पतिवर्जिता ।\nकठोरहृदया रोगैर्युक्ता च व्यभिचारिणी",
+      "iast": "rāhāvaṣṭamabhāvasthe kurūpā pativarjitā |\nkaṭhorahṛdayā rogairyuktā ca vyabhicāriṇī"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "शशिशुक्रौ यदा लग्ने मन्दराभ्यां युतौ तदा ।\nबन्ध्या भवति सा नारी सुतभे पापदृग्युते",
+      "iast": "śaśiśukrau yadā lagne mandarābhyāṃ yutau tadā |\nbandhyā bhavati sā nārī sutabhe pāpadṛgyute"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "कुजांशेस्तगते सौरिदृष्टे नारी सरुग्भगा ।\nशुभांशे सप्तमे ज्ञेया सुभगा पतिवल्लभा",
+      "iast": "kujāṃśestagate sauridṛṣṭe nārī sarugbhagā |\nśubhāṃśe saptame jñeyā subhagā pativallabhā"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "बुधभे लग्नगे सूतौ चन्द्रशुक्रयुते द्विज ।\nज्ञेया पितृगृहे नारी सा सर्वसुखसंयुता",
+      "iast": "budhabhe lagnage sūtau candraśukrayute dvija |\njñeyā pitṛgṛhe nārī sā sarvasukhasaṃyutā"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "लग्ने चन्द्रज्ञशुक्रेषु बहुसौख्यगुणान्विता ।\nजीव तत्रातिसम्पन्ना पुत्रवित्तसुखान्विता",
+      "iast": "lagne candrajñaśukreṣu bahusaukhyaguṇānvitā |\njīva tatrātisampannā putravittasukhānvitā"
+    },
+    {
+      "number": "38",
+      "id": "v38",
+      "devanagari": "लग्नादष्टमगौ स्यातां चन्द्रार्कौ स्वर्क्षगौ तदा ।\nबन्ध्याऽथ काकबन्ध्या चेदेवं चन्द्रबुधौ यदा",
+      "iast": "lagnādaṣṭamagau syātāṃ candrārkau svarkṣagau tadā |\nbandhyā'tha kākabandhyā cedevaṃ candrabudhau yadā"
+    },
+    {
+      "number": "39",
+      "id": "v39",
+      "devanagari": "शनिमङ्गलभे लग्ने चन्द्रभार्गवसंयुते ।\nपापदृष्टे च सा नारी बन्ध्या भवति निश्चयात्",
+      "iast": "śanimaṅgalabhe lagne candrabhārgavasaṃyute |\npāpadṛṣṭe ca sā nārī bandhyā bhavati niścayāt"
+    },
+    {
+      "number": "40",
+      "id": "v40",
+      "devanagari": "सराहौ सप्तमे सूर्ये पञ्चमे पापसंयुते ।\nशुक्रेज्यराहवो मृत्यौ मृतापत्या च सा भवेत्",
+      "iast": "sarāhau saptame sūrye pañcame pāpasaṃyute |\nśukrejyarāhavo mṛtyau mṛtāpatyā ca sā bhavet"
+    },
+    {
+      "number": "41",
+      "id": "v41",
+      "devanagari": "शुक्रेज्यावष्टमे सारौ सप्तमे वा कुजो भवेत् ।\nशनिना दृग्युतो नारी गलद्गर्भा प्रकीर्तिता",
+      "iast": "śukrejyāvaṣṭame sārau saptame vā kujo bhavet |\nśaninā dṛgyuto nārī galadgarbhā prakīrtitā"
+    },
+    {
+      "number": "42",
+      "id": "v42",
+      "devanagari": "पापकर्तरिके लग्ने चन्द्रे जाता च कन्यका ।\nसमस्तं पितृवंशं च पतिवंशं हिहन्ति सा",
+      "iast": "pāpakartarike lagne candre jātā ca kanyakā |\nsamastaṃ pitṛvaṃśaṃ ca pativaṃśaṃ hihanti sā"
+    },
+    {
+      "number": "43",
+      "id": "v43",
+      "devanagari": "ससर्पाग्निजलेशर्क्षे भानुमन्दारवासरे ।\nभद्रातिथौ जनुर्यस्याः सा विषाख्या कुमारिका",
+      "iast": "sasarpāgnijaleśarkṣe bhānumandāravāsare |\nbhadrātithau januryasyāḥ sā viṣākhyā kumārikā"
+    },
+    {
+      "number": "44",
+      "id": "v44",
+      "devanagari": "सपापश्च शुभौ लग्ने द्वौ पापौ शत्रुभस्थितौ ।\nयस्या जनुषि सा कन्या विषाख्या परिकीर्तिता",
+      "iast": "sapāpaśca śubhau lagne dvau pāpau śatrubhasthitau |\nyasyā januṣi sā kanyā viṣākhyā parikīrtitā"
+    },
+    {
+      "number": "45",
+      "id": "v45",
+      "devanagari": "विषयोगे समुत्पन्ना मृतवत्सा च दुर्भगा ।\nवस्त्राभरणहीना च शोकसन्तप्तमानसा",
+      "iast": "viṣayoge samutpannā mṛtavatsā ca durbhagā |\nvastrābharaṇahīnā ca śokasantaptamānasā"
+    },
+    {
+      "number": "46",
+      "id": "v46",
+      "devanagari": "सप्तमेशः शुभो वापि सप्तमे लग्नतोऽथवा ।\nचन्द्रतो वा विषं योगं विनिहन्ति न संशयः",
+      "iast": "saptameśaḥ śubho vāpi saptame lagnato'thavā |\ncandrato vā viṣaṃ yogaṃ vinihanti na saṃśayaḥ"
+    },
+    {
+      "number": "47",
+      "id": "v47",
+      "devanagari": "लग्ने व्यये सुखे वापि सप्तमे चाऽष्टमे कुजे ।\nशुभदृग्योगहीने च पतिं हन्ति न संशयः",
+      "iast": "lagne vyaye sukhe vāpi saptame cā'ṣṭame kuje |\nśubhadṛgyogahīne ca patiṃ hanti na saṃśayaḥ"
+    },
+    {
+      "number": "48",
+      "id": "v48",
+      "devanagari": "यस्मिन् योगे समुत्पन्ना पतिं हन्ति कुमारिका ।\nतस्मिन् योगे समुत्पन्नो पत्नीं हन्ति नरोऽपि च",
+      "iast": "yasmin yoge samutpannā patiṃ hanti kumārikā |\ntasmin yoge samutpanno patnīṃ hanti naro'pi ca"
+    },
+    {
+      "number": "49",
+      "id": "v49",
+      "devanagari": "स्त्रीहन्त्रा परिणीता चेत् पतिहन्त्री कुमारिका ।\nतदा वैधव्ययोगस्य भङ्गो भवति निश्चयात्",
+      "iast": "strīhantrā pariṇītā cet patihantrī kumārikā |\ntadā vaidhavyayogasya bhaṅgo bhavati niścayāt"
+    },
+    {
+      "number": "50",
+      "id": "v50",
+      "devanagari": "मिथोंऽशस्थौ मिथोदृष्टौ सितार्की वा सितर्क्षके ।\nघटांशे लग्नगे नारी प्रदीप्तं मदनानलम्",
+      "iast": "mithoṃ'śasthau mithodṛṣṭau sitārkī vā sitarkṣake |\nghaṭāṃśe lagnage nārī pradīptaṃ madanānalam"
+    },
+    {
+      "number": "51",
+      "id": "v51",
+      "devanagari": "संशान्तिं नयति स्त्रीभिः सुखीभिर्मदनातुरा ।\nपराभिः पुरुषाकारस्थितभिर्द्विजसत्तम",
+      "iast": "saṃśāntiṃ nayati strībhiḥ sukhībhirmadanāturā |\nparābhiḥ puruṣākārasthitabhirdvijasattama"
+    },
+    {
+      "number": "52",
+      "id": "v52",
+      "devanagari": "कुजज्ञगुरुशुक्रैश्च बलिभिः समभे तनौ ।\nकुशलाऽनेकशास्त्रेषु सा नारी ब्रह्मवादिनी",
+      "iast": "kujajñaguruśukraiśca balibhiḥ samabhe tanau |\nkuśalā'nekaśāstreṣu sā nārī brahmavādinī"
+    },
+    {
+      "number": "53",
+      "id": "v53",
+      "devanagari": "क्रूरे सप्तमगे कश्चित् खेचरो नवमे यदि ।\nसा प्रव्रज्यां तदाप्नोति पापखेचरसंभवाम्",
+      "iast": "krūre saptamage kaścit khecaro navame yadi |\nsā pravrajyāṃ tadāpnoti pāpakhecarasaṃbhavām"
+    },
+    {
+      "number": "54",
+      "id": "v54",
+      "devanagari": "विलग्नादष्टमे सौम्ये पापदृग्योगवर्जिते ।\nमृत्युः प्रागेव विज्ञेयस्तस्य मृत्युर्न संशयः",
+      "iast": "vilagnādaṣṭame saumye pāpadṛgyogavarjite |\nmṛtyuḥ prāgeva vijñeyastasya mṛtyurna saṃśayaḥ"
+    },
+    {
+      "number": "55",
+      "id": "v55",
+      "devanagari": "अष्टमे शुभपापौ चेत् स्यातां तुल्यबलौ यदा ।\nसह भर्त्रा तदा मृत्युं प्राप्त्वा स्वर्याति निश्चयात्",
+      "iast": "aṣṭame śubhapāpau cet syātāṃ tulyabalau yadā |\nsaha bhartrā tadā mṛtyuṃ prāptvā svaryāti niścayāt"
+    }
+  ]
+}

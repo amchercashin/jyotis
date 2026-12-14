@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "48",
+  "title": {
+    "ru": "Особые даши накшатр",
+    "en": "Special nakshatra dashas"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85831",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "स्थानस्थितिवशेनैवं फलं प्रोक्तं पुरातनैः ।\nमिथो भावेशसम्बन्धात्फलानि कथयाम्यहम्",
+      "iast": "sthānasthitivaśenaivaṃ phalaṃ proktaṃ purātanaiḥ |\nmitho bhāveśasambandhātphalāni kathayāmyaham"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "लग्नेशस्य गशाकाले सत्कीतिर्देहजं सुखम् ।\nधनेशस्य दशायां तु क्लेशो वा मृत्युतो भयम्",
+      "iast": "lagneśasya gaśākāle satkītirdehajaṃ sukham |\ndhaneśasya daśāyāṃ tu kleśo vā mṛtyuto bhayam"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "सहजेशदशाकाले ज्ञेयं पापफलं नृणाम् ।\nसुखाधीशदशायां तु गृहभूमिसुखं भवेत्",
+      "iast": "sahajeśadaśākāle jñeyaṃ pāpaphalaṃ nṛṇām |\nsukhādhīśadaśāyāṃ tu gṛhabhūmisukhaṃ bhavet"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम् ।\nरोगेशस्य दशाकाले देहपीडा रिपोर्भयम्",
+      "iast": "pañcameśasya pāke ca vidyāptiḥ putrajaṃ sukham |\nrogeśasya daśākāle dehapīḍā riporbhayam"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "सप्तमेशस्य पाके तु स्त्रीपीडा मृत्युतो भयम् ।\nअष्टमेशदशाकाले मृत्युभीतिर्धनक्षतिः",
+      "iast": "saptameśasya pāke tu strīpīḍā mṛtyuto bhayam |\naṣṭameśadaśākāle mṛtyubhītirdhanakṣatiḥ"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "धर्मशस्य दशायां च भूरिल्लाभो यशःसुखम् ।\nदशमेशदशाकाले सम्मानं नृपसंसदि",
+      "iast": "dharmaśasya daśāyāṃ ca bhūrillābho yaśaḥsukham |\ndaśameśadaśākāle sammānaṃ nṛpasaṃsadi"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "लाभेशस्य दशाकाले लाभे बाधा रुजोभयम् ।\nव्ययेशस्य दशा नृणां बहुकष्टप्रदा द्विज",
+      "iast": "lābheśasya daśākāle lābhe bādhā rujobhayam |\nvyayeśasya daśā nṛṇāṃ bahukaṣṭapradā dvija"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "दशारम्भे शुभस्थाने स्थितस्यापि शुभं फलम् ।\nअशुभस्थानगस्यैवं शुभस्यापि न शोभनम्",
+      "iast": "daśārambhe śubhasthāne sthitasyāpi śubhaṃ phalam |\naśubhasthānagasyaivaṃ śubhasyāpi na śobhanam"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "पञ्चमेशेन युक्तस्य कर्मेशस्य दशा शुभा ।\nनवमेशेन युक्तस्य कर्मेशस्यातिशभना",
+      "iast": "pañcameśena yuktasya karmeśasya daśā śubhā |\nnavameśena yuktasya karmeśasyātiśabhanā"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "पञ्चमेशेन युक्तस्य ग्रहस्यापि दशा शुभा ।\nतथा धर्मपयुक्तस्य दशा परमशोभना",
+      "iast": "pañcameśena yuktasya grahasyāpi daśā śubhā |\ntathā dharmapayuktasya daśā paramaśobhanā"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "सुखेशसहितस्यापि धर्मेशस्य दशा शुभा ।\nपञ्चमस्थानगस्यापि मानेशस्य दशाशुभा",
+      "iast": "sukheśasahitasyāpi dharmeśasya daśā śubhā |\npañcamasthānagasyāpi māneśasya daśāśubhā"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः ।\nतथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः",
+      "iast": "evaṃ trikoṇanāthānāṃ kendrasthānāṃ daśāḥ śubhāḥ |\ntathā koṇasthitānāṃ ca kendreśānāṃ daśāḥ śubhāḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "केन्द्रेशः कोणभावस्थः कोणेशः केन्द्रगो यदि ।\nतयोर्दशां शुभां प्राहुर्ज्योतिःशास्त्रविदो जनाः",
+      "iast": "kendreśaḥ koṇabhāvasthaḥ koṇeśaḥ kendrago yadi |\ntayordaśāṃ śubhāṃ prāhurjyotiḥśāstravido janāḥ"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "षष्ठाष्टमव्ययाधीशा अपि कोणेशसंयुता ।\nतेषां दशाऽपि शुभदा कथिता कालकोविदैः",
+      "iast": "ṣaṣṭhāṣṭamavyayādhīśā api koṇeśasaṃyutā |\nteṣāṃ daśā'pi śubhadā kathitā kālakovidaiḥ"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "कोणेशो यदि केम्द्रस्थः केन्द्रेशो यदि कोणगः ।\nताभ्यां युक्तस्य खेटस्य दृष्टियुक्तस्य चैतयोः",
+      "iast": "koṇeśo yadi kemdrasthaḥ kendreśo yadi koṇagaḥ |\ntābhyāṃ yuktasya kheṭasya dṛṣṭiyuktasya caitayoḥ"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "दशां शुभप्रदां प्राहुर्विद्वांसो दैवचिन्तकाः ।\nलग्नेशो धर्मभावस्थो धर्मेशो लग्नगो यदि",
+      "iast": "daśāṃ śubhapradāṃ prāhurvidvāṃso daivacintakāḥ |\nlagneśo dharmabhāvastho dharmeśo lagnago yadi"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "एतयोस्तु दशाकाले सुखधर्मसमुद्भवः ।\nकर्मेशो लग्नराशिस्थो लग्नेशः कर्मभावगः",
+      "iast": "etayostu daśākāle sukhadharmasamudbhavaḥ |\nkarmeśo lagnarāśistho lagneśaḥ karmabhāvagaḥ"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "तयोर्दशाविपाके तु राज्यलाभो भवेद्ध्रुवम् ।\nत्रिषडायगतानां च त्रिषडायाधिपैर्युजम्",
+      "iast": "tayordaśāvipāke tu rājyalābho bhaveddhruvam |\ntriṣaḍāyagatānāṃ ca triṣaḍāyādhipairyujam"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "शुभानामपि खेटानां दशा पापफलप्रदा ।\nमारकस्थानगानां च मारकेशयुजामपि",
+      "iast": "śubhānāmapi kheṭānāṃ daśā pāpaphalapradā |\nmārakasthānagānāṃ ca mārakeśayujāmapi"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा ।\nएवं भावेशसम्बन्धादूरनीयं दशाफलम्",
+      "iast": "randhrasthānagatānāṃ ca daśā'niṣṭaphalapradā |\nevaṃ bhāveśasambandhādūranīyaṃ daśāphalam"
+    }
+  ]
+}

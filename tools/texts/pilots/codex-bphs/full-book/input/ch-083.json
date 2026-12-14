@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "83",
+  "title": {
+    "ru": "Проклятия прошлой жизни",
+    "en": "Past-life curses"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85894",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "महर्षे भवता प्रोक्तं फलं स्त्रीणां नृणां पृथक् ।\nअधुना श्रोतुमिच्छामि त्वत्तो वेदविदांवर",
+      "iast": "maharṣe bhavatā proktaṃ phalaṃ strīṇāṃ nṛṇāṃ pṛthak |\nadhunā śrotumicchāmi tvatto vedavidāṃvara"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "अपुत्रस्य गतिर्नास्ति शास्त्रेषु श्रूयते मुने ।\nअपुत्रः केन पापेन भवतीति वद प्रभो",
+      "iast": "aputrasya gatirnāsti śāstreṣu śrūyate mune |\naputraḥ kena pāpena bhavatīti vada prabho"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "जन्मलग्नाच्च तज्ज्ञानं कथं दैवविदां भवेत् ।\nअपुत्रस्य सुतप्राप्तेरुपायं कृपयोच्यताम्",
+      "iast": "janmalagnācca tajjñānaṃ kathaṃ daivavidāṃ bhavet |\naputrasya sutaprāpterupāyaṃ kṛpayocyatām"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "साधु पृष्टं त्वया विप्र कथ्यते हि तथा मया ।\nयथोमया हि पृष्टेन शिवेन कथितं पुरा",
+      "iast": "sādhu pṛṣṭaṃ tvayā vipra kathyate hi tathā mayā |\nyathomayā hi pṛṣṭena śivena kathitaṃ purā"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "केन योगेन पापेन ज्ञायतेऽपत्यनाशनम् ।\nतेषां च रक्षणोपायं कृपया नाथ मे वद",
+      "iast": "kena yogena pāpena jñāyate'patyanāśanam |\nteṣāṃ ca rakṣaṇopāyaṃ kṛpayā nātha me vada"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "साधु पृष्टं त्वया देवि कथयामि तवाऽधुना ।\nसन्तानहानियोगांश्च तद्रक्षोपायसंयुतान्",
+      "iast": "sādhu pṛṣṭaṃ tvayā devi kathayāmi tavā'dhunā |\nsantānahāniyogāṃśca tadrakṣopāyasaṃyutān"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "गुरुलग्नेश दारेशपुत्रस्थानाधिपेषु च ।\nसर्वेषु बलहीनेषु वक्तव्या त्वनपत्यता",
+      "iast": "gurulagneśa dāreśaputrasthānādhipeṣu ca |\nsarveṣu balahīneṣu vaktavyā tvanapatyatā"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "रव्यारराहुशनयः सबलाः पुत्रभावगाः ।\nतदाऽनपत्यता चेत् स्युरबलाः पुत्रकारकाः",
+      "iast": "ravyārarāhuśanayaḥ sabalāḥ putrabhāvagāḥ |\ntadā'napatyatā cet syurabalāḥ putrakārakāḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "पुत्रस्थानगते राहौ कुजेन च निरीक्षिते ।\nकुजक्षेत्रगते वाऽपि सर्पशापात् सुतक्षयः",
+      "iast": "putrasthānagate rāhau kujena ca nirīkṣite |\nkujakṣetragate vā'pi sarpaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "पुत्रशे राहुसंयुक्ते पुत्रस्थे भानुनन्दने ।\nचन्द्रेण संयुते दृष्टे सर्पशापात् सुतक्षयः",
+      "iast": "putraśe rāhusaṃyukte putrasthe bhānunandane |\ncandreṇa saṃyute dṛṣṭe sarpaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "कारके राहुसंयुक्ते पुत्रेशे बलवर्जिते ।\nलग्नेशे कुजसंयुक्ते सर्पशापात् सुतक्षयः",
+      "iast": "kārake rāhusaṃyukte putreśe balavarjite |\nlagneśe kujasaṃyukte sarpaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "कारके भौमसंयुक्ते लग्ने च राहुसंयुते ।\nपुत्रस्थानाधिपे दुःस्थे सर्पशापात् सुतक्षयः",
+      "iast": "kārake bhaumasaṃyukte lagne ca rāhusaṃyute |\nputrasthānādhipe duḥsthe sarpaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "भौमांशे भौमसंयुक्ते पुत्रेशे सोमनन्दने ।\nराहुमान्दियुते लग्ने सर्पशापात् सुतक्षयः",
+      "iast": "bhaumāṃśe bhaumasaṃyukte putreśe somanandane |\nrāhumāndiyute lagne sarpaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "पुत्रभावे कुजक्षेत्रे पुत्रेशे राहुसंयुते ।\nसौम्यदृष्टे युते वाऽपि सर्पशापात् सुतक्षयः",
+      "iast": "putrabhāve kujakṣetre putreśe rāhusaṃyute |\nsaumyadṛṣṭe yute vā'pi sarpaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "पुत्रस्था भानुमन्दाराः स्वभानुः शशिजोऽङ्गिराः ।\nनिर्बलौ पुत्रलग्नेशौ सर्पशापात् सुतक्षयः",
+      "iast": "putrasthā bhānumandārāḥ svabhānuḥ śaśijo'ṅgirāḥ |\nnirbalau putralagneśau sarpaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "लग्नेशे राहुसंयुक्ते पुत्रेशे भोमसंयुते ।\nकारके राहुयुक्ते वा सर्पशापात् सुतक्षयः",
+      "iast": "lagneśe rāhusaṃyukte putreśe bhomasaṃyute |\nkārake rāhuyukte vā sarpaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "ग्रहयोगवशेनैवं नृणां ज्ञात्वाऽनपत्यता ।\nतद्दोषपरिहारार्थं नागपूजां समारभेत्",
+      "iast": "grahayogavaśenaivaṃ nṛṇāṃ jñātvā'napatyatā |\ntaddoṣaparihārārthaṃ nāgapūjāṃ samārabhet"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "स्वगृह्योक्तविधानेन प्रतिष्ठां कारयेत् सुधीः ।\nनागमूर्ति सुवर्णेन कृत्वा पूजां समाचरेत्",
+      "iast": "svagṛhyoktavidhānena pratiṣṭhāṃ kārayet sudhīḥ |\nnāgamūrti suvarṇena kṛtvā pūjāṃ samācaret"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "गोभूतिलहिरण्यादि दद्याद् वित्तानुसारतः ।\nएवं कृते तु नागेन्द्रप्रसादात् वर्धते कुलम्",
+      "iast": "gobhūtilahiraṇyādi dadyād vittānusārataḥ |\nevaṃ kṛte tu nāgendraprasādāt vardhate kulam"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "पुत्रस्थानं गते भानौ नीचे मन्दांशकस्थिते ।\nपार्श्वयोः क्रूरसम्बन्धे पितृशापात् सुतक्षयः",
+      "iast": "putrasthānaṃ gate bhānau nīce mandāṃśakasthite |\npārśvayoḥ krūrasambandhe pitṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "पुत्रस्थानाधिपे भानौ त्रिकोणे पापसंयुते ।\nक्रूरान्तरे पापदृष्टे पितृशापात् सुतक्षयः",
+      "iast": "putrasthānādhipe bhānau trikoṇe pāpasaṃyute |\nkrūrāntare pāpadṛṣṭe pitṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "भानुराशिस्थिते जीवे पुत्रेशे भानुसंयुते ।\nपुत्रे लग्ने च पापाढ्ये पितृशापात् सुतक्षयः",
+      "iast": "bhānurāśisthite jīve putreśe bhānusaṃyute |\nputre lagne ca pāpāḍhye pitṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "लग्नेशे दुर्बले पुत्रे पुत्रेशे भानुसंयुते ।\nपुत्रे लग्ने पापयुते पितृशापात् सुतक्षयः",
+      "iast": "lagneśe durbale putre putreśe bhānusaṃyute |\nputre lagne pāpayute pitṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "पितृस्थानाधिपे पुत्रे पुत्रेशे वापि कर्मगे ।\nपुत्रे लग्ने च पापाढ्ये पितृशापात् सुतक्षयः",
+      "iast": "pitṛsthānādhipe putre putreśe vāpi karmage |\nputre lagne ca pāpāḍhye pitṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "पितृस्थानाधिपे भौमः पुत्रेशेन समन्वितः ।\nलग्ने पुत्रे पितृस्थाने पापे सन्ततिनाशनम्",
+      "iast": "pitṛsthānādhipe bhaumaḥ putreśena samanvitaḥ |\nlagne putre pitṛsthāne pāpe santatināśanam"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "पितृस्थानाधिपे दुःस्थे कारके पापराशिगे ।\nसपापौ पुत्रलग्नेशौ पितृशापात् सुतक्षयः",
+      "iast": "pitṛsthānādhipe duḥsthe kārake pāparāśige |\nsapāpau putralagneśau pitṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "लग्नपञ्चमभावस्था भानुभौमशनैश्चराः ।\nरन्ध्रे रिष्फे राहुजीवौ पितृशापात् सुतक्षयः",
+      "iast": "lagnapañcamabhāvasthā bhānubhaumaśanaiścarāḥ |\nrandhre riṣphe rāhujīvau pitṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "लग्नादष्टमगे भानौ पुत्रस्थे भानुनन्दने ।\nपुत्रेशे राहुसंयुक्ते लग्ने पापे सुतक्षयः",
+      "iast": "lagnādaṣṭamage bhānau putrasthe bhānunandane |\nputreśe rāhusaṃyukte lagne pāpe sutakṣayaḥ"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "व्ययेशे लग्नभावस्थे रन्ध्रेशे पुत्रराशिगे ।\nपितृस्थानाधिपे रन्ध्रे पितृशापात् सुतक्षयः",
+      "iast": "vyayeśe lagnabhāvasthe randhreśe putrarāśige |\npitṛsthānādhipe randhre pitṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "रोगेशे पुत्रभावस्थे पितृस्थानाधिपे रिपौ ।\nकारके राहुसंयुक्ते पितृशापात् सुतक्षयः",
+      "iast": "rogeśe putrabhāvasthe pitṛsthānādhipe ripau |\nkārake rāhusaṃyukte pitṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "तद्दोषपरिहारार्थं गयाश्राद्धं च कारयेत् ।\nब्राह्मणान् भोजयेदत्र अयुतं वा सहस्रकम्",
+      "iast": "taddoṣaparihārārthaṃ gayāśrāddhaṃ ca kārayet |\nbrāhmaṇān bhojayedatra ayutaṃ vā sahasrakam"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "अथवा कन्यकादानं गोदानं च समाचरेत् ।\nएवं कृते पितुः शापान्मुच्यते नाऽत्र संशयः",
+      "iast": "athavā kanyakādānaṃ godānaṃ ca samācaret |\nevaṃ kṛte pituḥ śāpānmucyate nā'tra saṃśayaḥ"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "वर्धते च कुलं तस्य पुत्रपौत्रदिभिः सदा ।\nग्रहयोगवशादेवं फलं ब्रूयात् विचक्षणः",
+      "iast": "vardhate ca kulaṃ tasya putrapautradibhiḥ sadā |\ngrahayogavaśādevaṃ phalaṃ brūyāt vicakṣaṇaḥ"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "पुत्रस्थानाधिपे चन्द्रे नीचे वा पापमध्यगे ।\nहिबुके पञ्चमे पापे मातृशापात् सुतक्षयः",
+      "iast": "putrasthānādhipe candre nīce vā pāpamadhyage |\nhibuke pañcame pāpe mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "लाभे मन्दसमायुक्ते मातृस्थाने शुभेतरे ।\nनीचे पञ्चमगे चन्द्रे मातृशापात् सुतक्षयः",
+      "iast": "lābhe mandasamāyukte mātṛsthāne śubhetare |\nnīce pañcamage candre mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "पुत्रस्थानाधिपे दुःस्थे लग्नेशे नीचराशिगे ।\nचन्द्रे च पापसंयुक्ते मातृशापात् सुतक्षयः",
+      "iast": "putrasthānādhipe duḥsthe lagneśe nīcarāśige |\ncandre ca pāpasaṃyukte mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "पुत्रेशेऽष्टारिरिष्फेस्थे चन्द्रे पापांशसंगते ।\nलग्ने पुत्रे च पापाढ्ये मातृशापात् सुतक्षयः",
+      "iast": "putreśe'ṣṭāririṣphesthe candre pāpāṃśasaṃgate |\nlagne putre ca pāpāḍhye mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "38",
+      "id": "v38",
+      "devanagari": "पुत्रस्थानाधिपे चन्द्रे मन्दराह्वारसंयुते ।\nभाग्ये वा पुत्रभावे वा मातृशापात् सुतक्षयः",
+      "iast": "putrasthānādhipe candre mandarāhvārasaṃyute |\nbhāgye vā putrabhāve vā mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "39",
+      "id": "v39",
+      "devanagari": "मातृस्थानाधिपे भौमे शनिराहुसमन्विते ।\nचन्द्रभानुयुते पुत्रे लग्ने वा सन्ततिक्षयः",
+      "iast": "mātṛsthānādhipe bhaume śanirāhusamanvite |\ncandrabhānuyute putre lagne vā santatikṣayaḥ"
+    },
+    {
+      "number": "40",
+      "id": "v40",
+      "devanagari": "लग्नात्मजेशौ शत्रुस्थौ रन्ध्रे मात्रधिपः स्थितः ।\nपितृनाशाधिपौ लग्ने मातृशापात् सुतक्षयः",
+      "iast": "lagnātmajeśau śatrusthau randhre mātradhipaḥ sthitaḥ |\npitṛnāśādhipau lagne mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "41",
+      "id": "v41",
+      "devanagari": "षष्ठाष्टमेशौ लग्नस्थौ व्यये मात्रधिपः सुते ।\nचन्द्रजीवौ पापयुक्तौ मातृशापात् सुतक्षयः",
+      "iast": "ṣaṣṭhāṣṭameśau lagnasthau vyaye mātradhipaḥ sute |\ncandrajīvau pāpayuktau mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "42",
+      "id": "v42",
+      "devanagari": "पापमध्यगते लग्ने क्षीणे चन्द्रे च सप्तम ।\nमातृपुत्रे राहुमन्दौ मातृशापात् सुतक्षयः",
+      "iast": "pāpamadhyagate lagne kṣīṇe candre ca saptama |\nmātṛputre rāhumandau mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "43",
+      "id": "v43",
+      "devanagari": "नाशस्थानाधिपे पुत्रे पुत्रेशे नाशराशिगे ।\nचन्द्रमातृपतौ दुःस्थे मातृशापात् सुतक्षयः",
+      "iast": "nāśasthānādhipe putre putreśe nāśarāśige |\ncandramātṛpatau duḥsthe mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "44",
+      "id": "v44",
+      "devanagari": "चन्द्रक्षेत्रे यदा लग्ने कुजराहुसमन्विते ।\nचन्द्रमन्दौ पुत्रसंस्थौ मातृशापात् सुतक्षयः",
+      "iast": "candrakṣetre yadā lagne kujarāhusamanvite |\ncandramandau putrasaṃsthau mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "45",
+      "id": "v45",
+      "devanagari": "लग्ने पुत्रे मृतौ रिष्फे कुजो राहू रविः शनिः ।\nमातृलग्नाधिपौ दुःस्थौ मातृशापात् सुतक्षयः",
+      "iast": "lagne putre mṛtau riṣphe kujo rāhū raviḥ śaniḥ |\nmātṛlagnādhipau duḥsthau mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "46",
+      "id": "v46",
+      "devanagari": "नाशस्थानं गते जीवे कुजराहुसमन्विते ।\nपुत्रस्थानौ मन्दचन्द्रौ मातृशापात् सुतक्षयः",
+      "iast": "nāśasthānaṃ gate jīve kujarāhusamanvite |\nputrasthānau mandacandrau mātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "47",
+      "id": "v47",
+      "devanagari": "एवं योगं बुधैदृष्ट्वा विज्ञेया त्वनपत्यता ।\nततः सन्तानरक्षार्थं कर्त्तव्या शान्तिरुत्तमा",
+      "iast": "evaṃ yogaṃ budhaidṛṣṭvā vijñeyā tvanapatyatā |\ntataḥ santānarakṣārthaṃ karttavyā śāntiruttamā"
+    },
+    {
+      "number": "48",
+      "id": "v48",
+      "devanagari": "सेतुस्नानं प्रकर्तव्यं गायत्रीलक्षसंख्यका ।\nरौप्यमात्रं पयः पीत्वा ग्रहदानं प्रयत्नतः",
+      "iast": "setusnānaṃ prakartavyaṃ gāyatrīlakṣasaṃkhyakā |\nraupyamātraṃ payaḥ pītvā grahadānaṃ prayatnataḥ"
+    },
+    {
+      "number": "49",
+      "id": "v49",
+      "devanagari": "ब्राह्मणान् भोजयेत्तद्वदश्वत्थस्य प्रदक्षिणम् ।\nकर्तव्यं भक्तियुक्तेन चाष्टोत्तरसहस्रकम्",
+      "iast": "brāhmaṇān bhojayettadvadaśvatthasya pradakṣiṇam |\nkartavyaṃ bhaktiyuktena cāṣṭottarasahasrakam"
+    },
+    {
+      "number": "50",
+      "id": "v50",
+      "devanagari": "एवं कृते महादेवि शापान्मोक्षो भविष्यति ।\nसुपुत्रं लभते पश्चात् कुलवृद्धिश्च जायते",
+      "iast": "evaṃ kṛte mahādevi śāpānmokṣo bhaviṣyati |\nsuputraṃ labhate paścāt kulavṛddhiśca jāyate"
+    },
+    {
+      "number": "51",
+      "id": "v51",
+      "devanagari": "अथो योगान् प्रवक्ष्यामि भ्रातृशापसमुद्भवान् ।\nयज्ज्ञात्वाऽपत्यरक्षार्थं यत्नं कुर्याद् विचक्षणः",
+      "iast": "atho yogān pravakṣyāmi bhrātṛśāpasamudbhavān |\nyajjñātvā'patyarakṣārthaṃ yatnaṃ kuryād vicakṣaṇaḥ"
+    },
+    {
+      "number": "52",
+      "id": "v52",
+      "devanagari": "भ्रातृस्थानाधिपे पुत्रे कुजराहुसमन्विते ।\nपुत्रलग्नेश्वरौ रन्ध्रे भ्रातृशापात् सुतक्षयः",
+      "iast": "bhrātṛsthānādhipe putre kujarāhusamanvite |\nputralagneśvarau randhre bhrātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "53",
+      "id": "v53",
+      "devanagari": "लग्ने सुते कुजे मन्दे भ्रातृपे भाग्यराशिगे ।\nकारके नाशभावस्थे भ्रातृशापात् सुतक्षयः",
+      "iast": "lagne sute kuje mande bhrātṛpe bhāgyarāśige |\nkārake nāśabhāvasthe bhrātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "54",
+      "id": "v54",
+      "devanagari": "भ्रातृस्थाने गुरुर्नीचे मन्दः पञ्चमगते यदि ।\nनाशस्थाने तु चन्द्रारौ भ्रातृशापात् सुतक्षयः",
+      "iast": "bhrātṛsthāne gururnīce mandaḥ pañcamagate yadi |\nnāśasthāne tu candrārau bhrātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "55",
+      "id": "v55",
+      "devanagari": "तनुस्थानाधिपे रिष्फे भौमः पञ्चमगो यदि ।\nरन्ध्रे सपापपुत्रेशे भ्रातृशापात् सुतक्षयः",
+      "iast": "tanusthānādhipe riṣphe bhaumaḥ pañcamago yadi |\nrandhre sapāpaputreśe bhrātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "56",
+      "id": "v56",
+      "devanagari": "पापमध्यगते लग्ने पापमध्ये सुतेऽपि च ।\nलग्नेशपुत्रपौ दुःस्थौ भ्रातृशापात् सुतक्षयः",
+      "iast": "pāpamadhyagate lagne pāpamadhye sute'pi ca |\nlagneśaputrapau duḥsthau bhrātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "57",
+      "id": "v57",
+      "devanagari": "कर्मेशे भ्रातृभावस्थे पापयुक्ते तथा शुभे ।\nपुत्रगे कुजसंयुक्ते भ्रातृशापात् सुतक्षयः",
+      "iast": "karmeśe bhrātṛbhāvasthe pāpayukte tathā śubhe |\nputrage kujasaṃyukte bhrātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "58",
+      "id": "v58",
+      "devanagari": "पुत्रस्थाने बुधक्षेत्रे शमिराहुसमन्विते ।\nरिष्फे विदारौ विज्ञेयो भ्रातृशापात् सुतक्षयः",
+      "iast": "putrasthāne budhakṣetre śamirāhusamanvite |\nriṣphe vidārau vijñeyo bhrātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "59",
+      "id": "v59",
+      "devanagari": "लग्नेशे भ्रातृभावस्थे भ्रातृस्थानाधिपे सुते ।\nलग्नभ्रातृसुते पापे भ्रातृशापात् सुतक्षयः",
+      "iast": "lagneśe bhrātṛbhāvasthe bhrātṛsthānādhipe sute |\nlagnabhrātṛsute pāpe bhrātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "60",
+      "id": "v60",
+      "devanagari": "भ्रात्रीशे मृत्युभावस्थे पुत्रस्थे कारके तथा ।\nराहुमन्देयुते दृष्टे भ्रातृशापात् सुतक्षयः",
+      "iast": "bhrātrīśe mṛtyubhāvasthe putrasthe kārake tathā |\nrāhumandeyute dṛṣṭe bhrātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "61",
+      "id": "v61",
+      "devanagari": "नाशस्थानाधिपे पुत्रे भ्रातृनाथेन संयुते ।\nरन्ध्रे आरार्किसंयुक्ते भ्रातृशापात् सुतक्षयः",
+      "iast": "nāśasthānādhipe putre bhrātṛnāthena saṃyute |\nrandhre ārārkisaṃyukte bhrātṛśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "62",
+      "id": "v62",
+      "devanagari": "भ्रातृशापविमोक्षार्थं वंशस्य श्रवणं हरेः ।\nचान्द्रायण्सं चरेत् पश्चात् कावेर्य्या विष्णुसन्निधौ",
+      "iast": "bhrātṛśāpavimokṣārthaṃ vaṃśasya śravaṇaṃ hareḥ |\ncāndrāyaṇsaṃ caret paścāt kāveryyā viṣṇusannidhau"
+    },
+    {
+      "number": "63",
+      "id": "v63",
+      "devanagari": "अश्वत्थस्थापनं कुर्याद् दशधेनूश्च दापयेत् ।\nपत्नीहस्तेन पुत्रेच्छुर्भूमिं दद्यात् फलान्विताम्",
+      "iast": "aśvatthasthāpanaṃ kuryād daśadhenūśca dāpayet |\npatnīhastena putrecchurbhūmiṃ dadyāt phalānvitām"
+    },
+    {
+      "number": "64",
+      "id": "v64",
+      "devanagari": "एवं यः कुरुते भक्त्या धर्मपत्न्या समन्वितः ।\nध्रुवं तस्य भवेत् पुत्रः कुलवृद्धिश्च जायते",
+      "iast": "evaṃ yaḥ kurute bhaktyā dharmapatnyā samanvitaḥ |\ndhruvaṃ tasya bhavet putraḥ kulavṛddhiśca jāyate"
+    },
+    {
+      "number": "65",
+      "id": "v65",
+      "devanagari": "पुत्रस्थाने बुधे जीवे कुजराहुसमन्विते ।\nलग्ने मन्दे सुतभावो ज्ञेयो मातुलशापतः",
+      "iast": "putrasthāne budhe jīve kujarāhusamanvite |\nlagne mande sutabhāvo jñeyo mātulaśāpataḥ"
+    },
+    {
+      "number": "66",
+      "id": "v66",
+      "devanagari": "लग्नेपुत्रेश्वरौ पुत्रे बुधभौमार्किसंयुतौ ।\nज्ञेयं मातुलशापत्वाज्जनस्य सन्ततिक्षयः",
+      "iast": "lagneputreśvarau putre budhabhaumārkisaṃyutau |\njñeyaṃ mātulaśāpatvājjanasya santatikṣayaḥ"
+    },
+    {
+      "number": "67",
+      "id": "v67",
+      "devanagari": "लुप्ते पुत्राधिपे लग्ने सप्तमे भानुनन्दने ।\nलग्नेशे बुधसंयुक्ते तस्यापि सन्ततिक्षयः",
+      "iast": "lupte putrādhipe lagne saptame bhānunandane |\nlagneśe budhasaṃyukte tasyāpi santatikṣayaḥ"
+    },
+    {
+      "number": "68",
+      "id": "v68",
+      "devanagari": "ज्ञातिस्थानाधिपे लग्ने व्ययेशेन समन्विते ।\nशशिसौम्यकुजे पुत्रे विज्ञेयः सन्ततिक्षयः",
+      "iast": "jñātisthānādhipe lagne vyayeśena samanvite |\nśaśisaumyakuje putre vijñeyaḥ santatikṣayaḥ"
+    },
+    {
+      "number": "69",
+      "id": "v69",
+      "devanagari": "तद्दोषपरिहारार्थं विष्णुस्थापरमाचरेत् ।\nवापीकूपतडागादिखननं सुतबन्धुनम्",
+      "iast": "taddoṣaparihārārthaṃ viṣṇusthāparamācaret |\nvāpīkūpataḍāgādikhananaṃ sutabandhunam"
+    },
+    {
+      "number": "70",
+      "id": "v70",
+      "devanagari": "पुत्रवृद्धिर्भवेत्तस्य संपद्वृद्धिः प्रजायते ।\nइति योगवशादेवं शान्तिं कुर्याद् विचक्षणः",
+      "iast": "putravṛddhirbhavettasya saṃpadvṛddhiḥ prajāyate |\niti yogavaśādevaṃ śāntiṃ kuryād vicakṣaṇaḥ"
+    },
+    {
+      "number": "71",
+      "id": "v71",
+      "devanagari": "बलगर्व्व यो मर्त्यो ब्राह्मणानवमन्यते ।\nतद्दोषाद् ब्रह्मशापाच्च तस्य स्यात् सन्ततिक्षयः",
+      "iast": "balagarvva yo martyo brāhmaṇānavamanyate |\ntaddoṣād brahmaśāpācca tasya syāt santatikṣayaḥ"
+    },
+    {
+      "number": "72",
+      "id": "v72",
+      "devanagari": "गुरुक्षेत्रे यदा राहुः पुत्रे जीवारभानुजाः ।\nधर्मस्थानाधिपे नाशे ब्रह्मशापात् सुतक्षयः",
+      "iast": "gurukṣetre yadā rāhuḥ putre jīvārabhānujāḥ |\ndharmasthānādhipe nāśe brahmaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "73",
+      "id": "v73",
+      "devanagari": "धर्मेशे पुत्रभावस्थे पुत्रेशे नाशराशिगे ।\nजीवारराहुभिर्युक्ते ब्रह्मशापात् सुतक्षयः",
+      "iast": "dharmeśe putrabhāvasthe putreśe nāśarāśige |\njīvārarāhubhiryukte brahmaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "74",
+      "id": "v74",
+      "devanagari": "धर्मभावाधिपे नीचे व्ययेशे पुत्रभावगे ।\nराहुयुतेक्षिते वापि ब्रह्मशापात् सुतक्षयः",
+      "iast": "dharmabhāvādhipe nīce vyayeśe putrabhāvage |\nrāhuyutekṣite vāpi brahmaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "75",
+      "id": "v75",
+      "devanagari": "जीवे नीचगते राहौ लग्ने वा पुत्रराशिगे ।\nपुत्रस्थानाधिपे दुःस्थे ब्रह्मशापात् सुतक्षयः",
+      "iast": "jīve nīcagate rāhau lagne vā putrarāśige |\nputrasthānādhipe duḥsthe brahmaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "76",
+      "id": "v76",
+      "devanagari": "पुत्रभावाधिपे जीवे रन्ध्रे पापसमन्विते ।\nपुत्रेशे सार्कचन्द्रे वा ब्रह्मशापात् सुतक्षयः",
+      "iast": "putrabhāvādhipe jīve randhre pāpasamanvite |\nputreśe sārkacandre vā brahmaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "77",
+      "id": "v77",
+      "devanagari": "मन्दांशे मन्दसंयुक्ते जीवे भौमसमन्विते ।\nपुत्रेशे व्ययराशिस्थे ब्रह्मशापात् सुतक्षयः",
+      "iast": "mandāṃśe mandasaṃyukte jīve bhaumasamanvite |\nputreśe vyayarāśisthe brahmaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "78",
+      "id": "v78",
+      "devanagari": "लग्ने गुरुयुते मन्दे भाग्ये राहुसमन्विते ।\nव्यय वा गुरुसंयुक्ते ब्रह्मशापात् सुतक्षयः",
+      "iast": "lagne guruyute mande bhāgye rāhusamanvite |\nvyaya vā gurusaṃyukte brahmaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "79",
+      "id": "v79",
+      "devanagari": "तस्य दोषस्य शान्त्यर्थं कुर्याच्चान्द्रायणं नरः ।\nब्रह्मकृच्छ्रत्र्यं कृत्वा धनुं दद्यात् सदक्षिणाम्",
+      "iast": "tasya doṣasya śāntyarthaṃ kuryāccāndrāyaṇaṃ naraḥ |\nbrahmakṛcchratryaṃ kṛtvā dhanuṃ dadyāt sadakṣiṇām"
+    },
+    {
+      "number": "80",
+      "id": "v80",
+      "devanagari": "पञ्चरत्नानि देयानि सुवर्णसहितानि च ।\nब्राह्मणान् भोजयेत् पश्चाद्यथाशक्ति द्विजोत्तम",
+      "iast": "pañcaratnāni deyāni suvarṇasahitāni ca |\nbrāhmaṇān bhojayet paścādyathāśakti dvijottama"
+    },
+    {
+      "number": "81",
+      "id": "v81",
+      "devanagari": "एवं कृते तु सत्पुत्रं लभते नाऽत्र संशयः ।\nमुक्तशापो विशुद्धात्मा स नरः सुखमेधते",
+      "iast": "evaṃ kṛte tu satputraṃ labhate nā'tra saṃśayaḥ |\nmuktaśāpo viśuddhātmā sa naraḥ sukhamedhate"
+    },
+    {
+      "number": "82",
+      "id": "v82",
+      "devanagari": "दारेशे पुत्रभावस्थे दारेशस्यांशपे शनौ ।\nपुत्रेशे नाशराशिस्थे पत्नीशापात् सुतक्षयः",
+      "iast": "dāreśe putrabhāvasthe dāreśasyāṃśape śanau |\nputreśe nāśarāśisthe patnīśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "83",
+      "id": "v83",
+      "devanagari": "नाशसंस्थे कलत्रेशे पुत्रेशे नाशराशिगे ।\nकारके पापसंयुक्ते पत्नीशापात् सुतक्षयः",
+      "iast": "nāśasaṃsthe kalatreśe putreśe nāśarāśige |\nkārake pāpasaṃyukte patnīśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "84",
+      "id": "v84",
+      "devanagari": "पुत्रस्थानगते शुक्रे कामपे रन्ध्रमाश्रिते ।\nकारके पापसंयुक्ते पत्नीशापात् सुतक्षयः",
+      "iast": "putrasthānagate śukre kāmape randhramāśrite |\nkārake pāpasaṃyukte patnīśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "85",
+      "id": "v85",
+      "devanagari": "कुटुम्बे पापसंयुक्ते कामपे नाशराशिगे ।\nपुत्रे पापग्रहैर्युक्ते पत्नीशापात् सुतक्षयः",
+      "iast": "kuṭumbe pāpasaṃyukte kāmape nāśarāśige |\nputre pāpagrahairyukte patnīśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "86",
+      "id": "v86",
+      "devanagari": "भाग्यस्थानगते शुक्रे दारेशे नाशराशिगे ।\nलग्ने सुते च पापढ्ये पत्नीशापात् सुतक्षयः",
+      "iast": "bhāgyasthānagate śukre dāreśe nāśarāśige |\nlagne sute ca pāpaḍhye patnīśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "87",
+      "id": "v87",
+      "devanagari": "भाग्यस्थानाधिपे शुक्रे पुत्रेशे शत्रुराशिगे ।\nगुरुलग्नेशदारेशा दुःस्थाश्चेत् सन्ततिक्षयः",
+      "iast": "bhāgyasthānādhipe śukre putreśe śatrurāśige |\ngurulagneśadāreśā duḥsthāścet santatikṣayaḥ"
+    },
+    {
+      "number": "88",
+      "id": "v88",
+      "devanagari": "पुत्रस्थाने भृगुक्षेत्रे राहुचन्द्रसमन्विते ।\nव्यये लग्ने धने पापे पत्नीशापात् सुतक्षयः",
+      "iast": "putrasthāne bhṛgukṣetre rāhucandrasamanvite |\nvyaye lagne dhane pāpe patnīśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "89",
+      "id": "v89",
+      "devanagari": "सप्तमे मन्दशुक्रौ च रन्ध्रेशे पुत्रभे रवौ ।\nलग्ने राहुसमायुक्ते पत्नीशापात् सुतक्षयः",
+      "iast": "saptame mandaśukrau ca randhreśe putrabhe ravau |\nlagne rāhusamāyukte patnīśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "90",
+      "id": "v90",
+      "devanagari": "धने कुजे व्यये जीवे पुत्रस्थे भृगुनन्दने ।\nशनिराहुयुते दृष्टे पत्नीशापात् सुतक्षयः",
+      "iast": "dhane kuje vyaye jīve putrasthe bhṛgunandane |\nśanirāhuyute dṛṣṭe patnīśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "91",
+      "id": "v91",
+      "devanagari": "नाशस्थौ वित्तदारेशौ पुत्रे लग्ने कुजे शनौ ।\nकारके पापसंयुक्ते पत्नीशापात् सुतक्षयः",
+      "iast": "nāśasthau vittadāreśau putre lagne kuje śanau |\nkārake pāpasaṃyukte patnīśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "92",
+      "id": "v92",
+      "devanagari": "लग्नपञ्चमभाग्यस्था राहुमन्दकुजाः क्रमात् ।\nरन्ध्रस्थौ पुत्रदारेशौ पत्नीशापात् सुतक्षयः",
+      "iast": "lagnapañcamabhāgyasthā rāhumandakujāḥ kramāt |\nrandhrasthau putradāreśau patnīśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "93",
+      "id": "v93",
+      "devanagari": "शापमुक्त्यै च कन्यायां सत्यां तद्दानमाचरेत् ।\nकन्याभावे च श्रीविष्णोर्मूर्ति लक्ष्मीसमन्विताम्",
+      "iast": "śāpamuktyai ca kanyāyāṃ satyāṃ taddānamācaret |\nkanyābhāve ca śrīviṣṇormūrti lakṣmīsamanvitām"
+    },
+    {
+      "number": "94",
+      "id": "v94",
+      "devanagari": "दद्यात् स्वर्णमयीं विप्र दशदेनुसमन्विताम् ।\nशय्यां च भूषणं वस्त्रं दम्पतिभ्यां द्विजन्मनाम्",
+      "iast": "dadyāt svarṇamayīṃ vipra daśadenusamanvitām |\nśayyāṃ ca bhūṣaṇaṃ vastraṃ dampatibhyāṃ dvijanmanām"
+    },
+    {
+      "number": "95",
+      "id": "v95",
+      "devanagari": "ध्रुवं तस्य भवेत् पुत्रो भाग्यवृद्धिश्च जायते ।\nकर्मलोपे पितृणां च प्रेतत्वं तस्य जायते",
+      "iast": "dhruvaṃ tasya bhavet putro bhāgyavṛddhiśca jāyate |\nkarmalope pitṛṇāṃ ca pretatvaṃ tasya jāyate"
+    },
+    {
+      "number": "96",
+      "id": "v96",
+      "devanagari": "तस्य प्रेतस्य शापाच्च पुत्राभावः प्रजायते ।\nअतोऽत्र तादृशान् योगात् जन्मलग्नात् प्रवच्म्यहम्",
+      "iast": "tasya pretasya śāpācca putrābhāvaḥ prajāyate |\nato'tra tādṛśān yogāt janmalagnāt pravacmyaham"
+    },
+    {
+      "number": "97",
+      "id": "v97",
+      "devanagari": "पुत्रस्थानौ मन्दसूर्यौ क्षीणचन्द्रश्च सप्तमे ।\nलग्ने व्यये राहुजीवौ प्रेतशापात् सुतक्षयः",
+      "iast": "putrasthānau mandasūryau kṣīṇacandraśca saptame |\nlagne vyaye rāhujīvau pretaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "98",
+      "id": "v98",
+      "devanagari": "पुत्रस्थानाधिपे मन्दे नाशस्थे लग्नगे कुजे ।\nकारके नाशभावे च प्रेतशापात् सुतक्षयः",
+      "iast": "putrasthānādhipe mande nāśasthe lagnage kuje |\nkārake nāśabhāve ca pretaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "99",
+      "id": "v99",
+      "devanagari": "लग्ने पापे व्यये भानौ सुते चारार्किसोमजाः ।\nपुत्रेशे रन्ध्रभावस्थे प्रेतशापात् सुतक्षयः",
+      "iast": "lagne pāpe vyaye bhānau sute cārārkisomajāḥ |\nputreśe randhrabhāvasthe pretaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "100",
+      "id": "v100",
+      "devanagari": "लग्ने स्वर्भानुना युक्ते पुत्रस्थे भानुनन्दने ।\nगुरौ च नाशराशिस्थे प्रेतशापात् सुतक्षयः",
+      "iast": "lagne svarbhānunā yukte putrasthe bhānunandane |\ngurau ca nāśarāśisthe pretaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "101",
+      "id": "v101",
+      "devanagari": "लग्ने राहौ सशुक्रेज्ये चन्द्रे मन्दयुते तथा ।\nलग्नेशे मृत्युराशिस्थे प्रेतशापात् सुतक्षयः",
+      "iast": "lagne rāhau saśukrejye candre mandayute tathā |\nlagneśe mṛtyurāśisthe pretaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "102",
+      "id": "v102",
+      "devanagari": "पुत्रस्थानाधिपे नीचे कारके नीचराशिगे ।\nनीचस्थग्रहदृष्टे च प्रेतशापात् सुतक्षयः",
+      "iast": "putrasthānādhipe nīce kārake nīcarāśige |\nnīcasthagrahadṛṣṭe ca pretaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "103",
+      "id": "v103",
+      "devanagari": "लग्ने मन्दे सुते राहौ रन्ध्रे भानुसमन्विते ।\nव्यये भौमेन संयुक्ते प्रेतशापात् सुतक्षयः",
+      "iast": "lagne mande sute rāhau randhre bhānusamanvite |\nvyaye bhaumena saṃyukte pretaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "104",
+      "id": "v104",
+      "devanagari": "कामस्थानाधिपे दुःस्थे पुत्रे चन्द्रसमन्विते ।\nमन्दमान्दियुते लग्ने प्रेतशापात् सुतक्षयः",
+      "iast": "kāmasthānādhipe duḥsthe putre candrasamanvite |\nmandamāndiyute lagne pretaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "105",
+      "id": "v105",
+      "devanagari": "वधस्थानाधिपे पुत्रे शनिशुक्रसमन्विते ।\nकारके नाशराशिस्थे प्रेतशापात् सुतक्षयः",
+      "iast": "vadhasthānādhipe putre śaniśukrasamanvite |\nkārake nāśarāśisthe pretaśāpāt sutakṣayaḥ"
+    },
+    {
+      "number": "106",
+      "id": "v106",
+      "devanagari": "अस्य दोषस्य शान्त्यर्थं गयाश्राद्धं समाचरेत् ।\nकुर्यांद्रुद्राभिषेकञ्च ब्रह्ममूर्ति प्रदापयेत्",
+      "iast": "asya doṣasya śāntyarthaṃ gayāśrāddhaṃ samācaret |\nkuryāṃdrudrābhiṣekañca brahmamūrti pradāpayet"
+    },
+    {
+      "number": "107",
+      "id": "v107",
+      "devanagari": "धेनुं रजतपात्रं च तथा नीलमणिं द्विज ।\nब्राह्मणान् भोजयेत् पश्चात् तेभ्यश्च दक्षिणां दिशेत्",
+      "iast": "dhenuṃ rajatapātraṃ ca tathā nīlamaṇiṃ dvija |\nbrāhmaṇān bhojayet paścāt tebhyaśca dakṣiṇāṃ diśet"
+    },
+    {
+      "number": "108",
+      "id": "v108",
+      "devanagari": "एवं कृते मनुष्यस्य शापमोक्षा प्रजायते ।\nपुत्रोत्पत्तिर्भवेत्तस्य कुलवृद्धिश्च जायते",
+      "iast": "evaṃ kṛte manuṣyasya śāpamokṣā prajāyate |\nputrotpattirbhavettasya kulavṛddhiśca jāyate"
+    },
+    {
+      "number": "109",
+      "id": "v109",
+      "devanagari": "तथा ज्ञशुक्रजे दोषे पुत्राप्तिः शम्भुपूजनात् ।\nजीवचन्द्रकृते विप्र मन्त्रयन्त्रौषधादितः",
+      "iast": "tathā jñaśukraje doṣe putrāptiḥ śambhupūjanāt |\njīvacandrakṛte vipra mantrayantrauṣadhāditaḥ"
+    },
+    {
+      "number": "110",
+      "id": "v110",
+      "devanagari": "राहुजे कन्यकादानात् सूर्यजे हरिकीर्तनात् ।\nगोदानात् केतुजे दोषे रुद्रजापात् कुजाऽर्किजे",
+      "iast": "rāhuje kanyakādānāt sūryaje harikīrtanāt |\ngodānāt ketuje doṣe rudrajāpāt kujā'rkije"
+    },
+    {
+      "number": "111",
+      "id": "v111",
+      "devanagari": "सर्वदोषविनाशाय शुभसन्तानलब्धये ।\nहरिवंशकथा भक्त्या श्रोतव्या विधिना द्विज",
+      "iast": "sarvadoṣavināśāya śubhasantānalabdhaye |\nharivaṃśakathā bhaktyā śrotavyā vidhinā dvija"
+    }
+  ]
+}

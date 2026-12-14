@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "28",
+  "title": {
+    "ru": "Ишта и кашта",
+    "en": "Ishta and kashta"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74898",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथ चेष्टमनिष्टं च ग्रहानां कथयाम्यहम्।\nयद्वशाच्च प्रयच्छन्ति शुभाऽशुभदशाफलम्",
+      "iast": "atha ceṣṭamaniṣṭaṃ ca grahānāṃ kathayāmyaham|\nyadvaśācca prayacchanti śubhā'śubhadaśāphalam"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "स्वनीचोनो ग्रह शोध्यः षड्भाधिक्ये भमण्डलात्।\nसैको राशिर्भवेदुच्चरश्मिर्द्विघ्नांशसंयुतः",
+      "iast": "svanīcono graha śodhyaḥ ṣaḍbhādhikye bhamaṇḍalāt|\nsaiko rāśirbhaveduccaraśmirdvighnāṃśasaṃyutaḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "चेष्टाकेन्द्राच्च तद्रश्मिं साधयेदुच्चरश्मिवत्।\nचेष्टाकेन्द्रं कुजादीनां पूर्वमुक्तं मया द्विज",
+      "iast": "ceṣṭākendrācca tadraśmiṃ sādhayeduccaraśmivat|\nceṣṭākendraṃ kujādīnāṃ pūrvamuktaṃ mayā dvija"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "सायनार्कस्त्रिभोऽर्कस्य व्यर्केन्दुश्च विधोस्तथा।\nचेष्टाकेन्द्रं रसाल्पं तच्चक्राच्छोध्यं रसाधिके",
+      "iast": "sāyanārkastribho'rkasya vyarkenduśca vidhostathā|\nceṣṭākendraṃ rasālpaṃ taccakrācchodhyaṃ rasādhike"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "चेष्टोच्चरश्मियोगार्धं शुभरश्मिः प्रकीर्त्यते।\nअष्टभ्यश्च विशुद्धोऽसाबशुभाख्यश्च कथ्यते",
+      "iast": "ceṣṭoccaraśmiyogārdhaṃ śubharaśmiḥ prakīrtyate|\naṣṭabhyaśca viśuddho'sābaśubhākhyaśca kathyate"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "उच्चचेष्टाकरान् व्येकान् दिग्भिर्हत्वा तु योजयेत्।\nतदर्धमिष्टसंज्ञं स्यात् कष्टं तत्षष्टितश्च्युतम्",
+      "iast": "uccaceṣṭākarān vyekān digbhirhatvā tu yojayet|\ntadardhamiṣṭasaṃjñaṃ syāt kaṣṭaṃ tatṣaṣṭitaścyutam"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "स्वोच्चे मूलत्रिकोणे च स्वभेऽधिसुहृदीष्टभे।\nसमभे शत्रुभे चाधिशत्रुभे नीचभे क्रमात्",
+      "iast": "svocce mūlatrikoṇe ca svabhe'dhisuhṛdīṣṭabhe|\nsamabhe śatrubhe cādhiśatrubhe nīcabhe kramāt"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "षष्टिरिष्वब्धयस्त्रिंशदाकृतिस्तिथयो गजाः।\nचत्वारो द्वौ च शून्यं च शुभमेतत्फलं गृहे",
+      "iast": "ṣaṣṭiriṣvabdhayastriṃśadākṛtistithayo gajāḥ|\ncatvāro dvau ca śūnyaṃ ca śubhametatphalaṃ gṛhe"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "षष्टितः पतितं चैतच्छेषं स्यादशुभं गृहे।\nतदर्धमन्यवर्गेषु ज्ञेयं विप्र शुभाऽशुभम्",
+      "iast": "ṣaṣṭitaḥ patitaṃ caitaccheṣaṃ syādaśubhaṃ gṛhe|\ntadardhamanyavargeṣu jñeyaṃ vipra śubhā'śubham"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "पञ्चस्विष्टफलं चाद्यात् समं षष्ठे ततः परम्।\nअशुभं त्रिषु विज्ञेयमिति शास्त्रेषु निश्चितम्",
+      "iast": "pañcasviṣṭaphalaṃ cādyāt samaṃ ṣaṣṭhe tataḥ param|\naśubhaṃ triṣu vijñeyamiti śāstreṣu niścitam"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "दिग्बलं दिक्फलं तस्य तथा दिनफलं भवेत्।\nतयोः फलं शुभं प्रोक्तमशुभं षष्टितश्च्युतम्",
+      "iast": "digbalaṃ dikphalaṃ tasya tathā dinaphalaṃ bhavet|\ntayoḥ phalaṃ śubhaṃ proktamaśubhaṃ ṣaṣṭitaścyutam"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "शुभेऽधिके शुभं ज्ञेयमशुभं त्वशुभेऽधिके।\nदशाफलं नभोगस्य तथा भावफलं द्विज",
+      "iast": "śubhe'dhike śubhaṃ jñeyamaśubhaṃ tvaśubhe'dhike|\ndaśāphalaṃ nabhogasya tathā bhāvaphalaṃ dvija"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "बलैः षड्भिः समोधित्वा बलैक्येन भजेत् पृथक्।\nतत्तद्बलफलानि स्युरशुभानि शुभानि च",
+      "iast": "balaiḥ ṣaḍbhiḥ samodhitvā balaikyena bhajet pṛthak|\ntattadbalaphalāni syuraśubhāni śubhāni ca"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "शुभपापफलाभ्यां च हन्याद् दृष्टिं बलं तथा।\nदृष्टी ते शुभपापाख्ये बले स्यातां तदाह्वये",
+      "iast": "śubhapāpaphalābhyāṃ ca hanyād dṛṣṭiṃ balaṃ tathā|\ndṛṣṭī te śubhapāpākhye bale syātāṃ tadāhvaye"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "भावानां च फले प्रोक्ते पतीनां च फले उभे।\nराशौ शुभनभोगश्चेद् भावसाधनसंभवम्",
+      "iast": "bhāvānāṃ ca phale prokte patīnāṃ ca phale ubhe|\nrāśau śubhanabhogaśced bhāvasādhanasaṃbhavam"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "फलं तस्य शुभे युञ्ज्यादशुभे वर्जयेत् तथा।\nपापश्चेदन्यथा चैवं बले दृष्ट्यां तथैव च",
+      "iast": "phalaṃ tasya śubhe yuñjyādaśubhe varjayet tathā|\npāpaścedanyathā caivaṃ bale dṛṣṭyāṃ tathaiva ca"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "युञ्ज्यादुच्चादिगे खेटे फलं नीचादिगे त्यजेत्।\nएवं शुभाऽशुभं ज्ञात्वा जातकस्य फलं वदेत्",
+      "iast": "yuñjyāduccādige kheṭe phalaṃ nīcādige tyajet|\nevaṃ śubhā'śubhaṃ jñātvā jātakasya phalaṃ vadet"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "अष्टवर्गफलं चैवं स्थाने च करणेऽन्यथा।\nराशिद्वयगते भावे तद्राश्यधिपतेः क्रिया",
+      "iast": "aṣṭavargaphalaṃ caivaṃ sthāne ca karaṇe'nyathā|\nrāśidvayagate bhāve tadrāśyadhipateḥ kriyā"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "स्थानाधिकेन भावेन भावलाभः प्रकीर्तितः।\nतत्समाने च तद्भावे तदानीं स्थानदान् ग्रहान्",
+      "iast": "sthānādhikena bhāvena bhāvalābhaḥ prakīrtitaḥ|\ntatsamāne ca tadbhāve tadānīṃ sthānadān grahān"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "संयोज्ये स्थानसंख्याया दलमेतत्समं फलं।\nएवं सखेटभावानां फलं ज्ञेयं शुभाऽशुभम्",
+      "iast": "saṃyojye sthānasaṃkhyāyā dalametatsamaṃ phalaṃ|\nevaṃ sakheṭabhāvānāṃ phalaṃ jñeyaṃ śubhā'śubham"
+    }
+  ]
+}

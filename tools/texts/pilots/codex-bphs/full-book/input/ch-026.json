@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "26",
+  "title": {
+    "ru": "Расчёт аспектов грах",
+    "en": "Calculating planetary aspects"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74900",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "भगवान् कतिधा दृष्टिर्बलं कतिविधं तथा।\nइति मे संशयो जातस्तं भवान् छेत्तुमर्हिति",
+      "iast": "bhagavān katidhā dṛṣṭirbalaṃ katividhaṃ tathā|\niti me saṃśayo jātastaṃ bhavān chettumarhiti"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "एका राशिवशाद् दृष्टिः पूर्वमुक्ता च या द्विज।\nअन्या खेटस्वभावोत्था स्फुटा तां कथयाम्यहम्",
+      "iast": "ekā rāśivaśād dṛṣṭiḥ pūrvamuktā ca yā dvija|\nanyā kheṭasvabhāvotthā sphuṭā tāṃ kathayāmyaham"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "त्रिदशे च त्रिकोणे च चतुरस्रे च सप्तमे।\nपादवृद्धया प्रपश्यन्ति प्रयच्छन्ति फलं तथा",
+      "iast": "tridaśe ca trikoṇe ca caturasre ca saptame|\npādavṛddhayā prapaśyanti prayacchanti phalaṃ tathā"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "पूर्णं च सप्तमं सर्वे शानिजीवकुजाः पुनः।\nविशेषतश्च त्रिदशत्रिकोणचतुरष्टमान्",
+      "iast": "pūrṇaṃ ca saptamaṃ sarve śānijīvakujāḥ punaḥ|\nviśeṣataśca tridaśatrikoṇacaturaṣṭamān"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "इति सामान्यतः पूर्वैराचार्यैः प्रतिपादिता।\nस्फुटान्तरवशाद्या च दृष्टिः साऽतिस्फुटा यथा",
+      "iast": "iti sāmānyataḥ pūrvairācāryaiḥ pratipāditā|\nsphuṭāntaravaśādyā ca dṛṣṭiḥ sā'tisphuṭā yathā"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "दृश्याद् विशोध्य द्रष्टारं षड्राशिभ्योऽधिकान्तरम्।\nदिगभ्यः संशोध्य तद्भागा द्विभक्ता दृक् स्फुटा भवेत्",
+      "iast": "dṛśyād viśodhya draṣṭāraṃ ṣaḍrāśibhyo'dhikāntaram|\ndigabhyaḥ saṃśodhya tadbhāgā dvibhaktā dṛk sphuṭā bhavet"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "पञ्चाधिके विना राशिं भागाद्विघ्नाश्च दृक् स्फुटा।\nवेदाधिके त्यजेद् भूताद् भागा दृष्टिः त्रिभाधिके",
+      "iast": "pañcādhike vinā rāśiṃ bhāgādvighnāśca dṛk sphuṭā|\nvedādhike tyajed bhūtād bhāgā dṛṣṭiḥ tribhādhike"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "विशोध्यार्णवतो द्वाभ्यां लब्धं त्रिंशद्युतं च दृक्।\nद्व्यधिके तु विना राशिं भागास्तिथियुतास्तथा",
+      "iast": "viśodhyārṇavato dvābhyāṃ labdhaṃ triṃśadyutaṃ ca dṛk|\ndvyadhike tu vinā rāśiṃ bhāgāstithiyutāstathā"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "रूपाधिके विना राशिं भागा द्वयाप्ताश्च दृग् भवेत्।\nएवं राश्यादिके शेषे शनौ द्रष्टरि भो द्विज",
+      "iast": "rūpādhike vinā rāśiṃ bhāgā dvayāptāśca dṛg bhavet|\nevaṃ rāśyādike śeṣe śanau draṣṭari bho dvija"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "एकभे नवभे भागा भुक्ता भोग्या द्विसंगुणाः।\nद्विभेंऽशार्धोनिताः षष्टिरष्टभे खाग्नियुग् लवाः",
+      "iast": "ekabhe navabhe bhāgā bhuktā bhogyā dvisaṃguṇāḥ|\ndvibheṃ'śārdhonitāḥ ṣaṣṭiraṣṭabhe khāgniyug lavāḥ"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "त्रिसप्तभे तु भौमस्य षष्टिरत्र लवोनिता।\nसार्धांशास्तिथिसंयुक्ता द्विभे रूपं सदाऽङ्गभे",
+      "iast": "trisaptabhe tu bhaumasya ṣaṣṭiratra lavonitā|\nsārdhāṃśāstithisaṃyuktā dvibhe rūpaṃ sadā'ṅgabhe"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "त्रिसप्तभे तु जीवस्य भागार्धं शरवेदयुक्।\nद्विगुणैस्तु लवैश्चोनाः खरसाश्चतुरष्टभे",
+      "iast": "trisaptabhe tu jīvasya bhāgārdhaṃ śaravedayuk|\ndviguṇaistu lavaiśconāḥ kharasāścaturaṣṭabhe"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "एवं रव्यादिखेटानां स्फुटा दृष्टिः प्रजायते।\nतद्वशादेव भावानां जातकस्य फलं वदेत्",
+      "iast": "evaṃ ravyādikheṭānāṃ sphuṭā dṛṣṭiḥ prajāyate|\ntadvaśādeva bhāvānāṃ jātakasya phalaṃ vadet"
+    }
+  ]
+}

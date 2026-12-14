@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "30",
+  "title": {
+    "ru": "Упапада",
+    "en": "Upapada"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74907",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथोपपदमाश्रित्य कथयामि फलं द्विज।\nयुच्छुभत्वे भवेन्नृणां पुत्रदारादिजं सुखम्",
+      "iast": "athopapadamāśritya kathayāmi phalaṃ dvija|\nyucchubhatve bhavennṛṇāṃ putradārādijaṃ sukham"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "तनुभावपदं विप्र प्रधानं पदमुच्यते।\nतनोरनुचराद्यत् स्यादुपारूढं तदुच्यते",
+      "iast": "tanubhāvapadaṃ vipra pradhānaṃ padamucyate|\ntanoranucarādyat syādupārūḍhaṃ taducyate"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "तदेवोपपदं नाम तथा गौणपदं स्मृतम्।\nशुभखेटगृहे तस्मिन् शुभग्रहयुतेक्षिते",
+      "iast": "tadevopapadaṃ nāma tathā gauṇapadaṃ smṛtam|\nśubhakheṭagṛhe tasmin śubhagrahayutekṣite"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "पुत्रदारसुखं पूर्णं जायते द्विजसत्तम।\nपापग्रहयुते तत्र पापभे पापवीक्षिते",
+      "iast": "putradārasukhaṃ pūrṇaṃ jāyate dvijasattama|\npāpagrahayute tatra pāpabhe pāpavīkṣite"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "प्रव्राजको भवेज्जतो दारहीनोऽथ वा नरः।\nशुभदृग्योगतो नैव योगोऽयं दारनाशकः",
+      "iast": "pravrājako bhavejjato dārahīno'tha vā naraḥ|\nśubhadṛgyogato naiva yogo'yaṃ dāranāśakaḥ"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "रविर्नैवात्र पापः स्यात् स्वोच्चमित्रस्वभस्थितः।\nनीचशत्रुगृहस्थश्चेत्तदाऽसौ पाप एव हि",
+      "iast": "ravirnaivātra pāpaḥ syāt svoccamitrasvabhasthitaḥ|\nnīcaśatrugṛhasthaścettadā'sau pāpa eva hi"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "शुभग्रहाणां दृष्टिश्चेदुपारूढाद् द्वितीयके।\nशुभर्क्षे शुभयुक्ते च पूर्वोक्तं हि फलं स्मृतम्",
+      "iast": "śubhagrahāṇāṃ dṛṣṭiścedupārūḍhād dvitīyake|\nśubharkṣe śubhayukte ca pūrvoktaṃ hi phalaṃ smṛtam"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "उपारूढाद् द्वितीयं च नीचांशे नीचखेटयुक्।\nक्रूरग्रहसमायुक्तं जातको दारहा भवेत्",
+      "iast": "upārūḍhād dvitīyaṃ ca nīcāṃśe nīcakheṭayuk|\nkrūragrahasamāyuktaṃ jātako dārahā bhavet"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "स्वोच्चांशे स्वोच्चसंस्थे वा तुङ्गदृष्टिवशात् तथा।\nभवन्ति बहवो दारा रूपलक्षणसंयुताः",
+      "iast": "svoccāṃśe svoccasaṃsthe vā tuṅgadṛṣṭivaśāt tathā|\nbhavanti bahavo dārā rūpalakṣaṇasaṃyutāḥ"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "उपारूढे द्वितीये वा मिथुने संस्थिते सति।\nतत्र जातनरो विप्र बहुदारयुतो भवेत्",
+      "iast": "upārūḍhe dvitīye vā mithune saṃsthite sati|\ntatra jātanaro vipra bahudārayuto bhavet"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "उपारूढे द्वितीयेऽपि स्वस्वामिग्रहसंयुते।\nस्वर्क्षगे तत्पतौ वापि यत्र कुत्रापि भूसुर",
+      "iast": "upārūḍhe dvitīye'pi svasvāmigrahasaṃyute|\nsvarkṣage tatpatau vāpi yatra kutrāpi bhūsura"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "यस्य जन्मनि योगोऽयं स नरो द्विजसत्तम।\nउत्तरायुषि निर्दारो भवत्येव न संशयः",
+      "iast": "yasya janmani yogo'yaṃ sa naro dvijasattama|\nuttarāyuṣi nirdāro bhavatyeva na saṃśayaḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "स्वराशौ संस्थितेऽप्येवं नित्याख्ये दारकारके।\nउत्तरायुषि निर्दारो भवत्येव न संशयः",
+      "iast": "svarāśau saṃsthite'pyevaṃ nityākhye dārakārake|\nuttarāyuṣi nirdāro bhavatyeva na saṃśayaḥ"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "उपारूढपतिः स्वोच्चे स्थिरस्त्रीकारकोऽथ वा।\nसुकुलाद् दारलाभः स्यान्नीचस्थे तु विपर्ययात्",
+      "iast": "upārūḍhapatiḥ svocce sthirastrīkārako'tha vā|\nsukulād dāralābhaḥ syānnīcasthe tu viparyayāt"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "उपारूढे द्वितीये वा शुभसम्बधतो द्विज।\nजातस्य सुन्दरी भार्या भव्या रूपगुणान्विता",
+      "iast": "upārūḍhe dvitīye vā śubhasambadhato dvija|\njātasya sundarī bhāryā bhavyā rūpaguṇānvitā"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "उपारूढाद् द्वितीये च शनिराहू स्थितौ यदि।\nउपवादात् स्त्रियस्त्यागो नाशो वा जायते द्विज",
+      "iast": "upārūḍhād dvitīye ca śanirāhū sthitau yadi|\nupavādāt striyastyāgo nāśo vā jāyate dvija"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "उपारूढे द्वितीये वा शिखिशुक्रौ यदा स्थितौ।\nरक्तप्रदररोगार्ता जायते तस्य भामिनी",
+      "iast": "upārūḍhe dvitīye vā śikhiśukrau yadā sthitau|\nraktapradararogārtā jāyate tasya bhāminī"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "बुधकेतू स्थितौ तत्र तदाऽस्थिस्रावसंयुता।\nतत्रस्थाः शनिराह्वर्कास्तदाऽस्थिज्वरसंयुता",
+      "iast": "budhaketū sthitau tatra tadā'sthisrāvasaṃyutā|\ntatrasthāḥ śanirāhvarkāstadā'sthijvarasaṃyutā"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "स्थूलाङ्गी बुधराहूभ्यां तत्रस्थाभ्यां द्विजोत्तम।\nबुधक्षेत्रे कुजार्की चेन्नसिकारोगसंयुता",
+      "iast": "sthūlāṅgī budharāhūbhyāṃ tatrasthābhyāṃ dvijottama|\nbudhakṣetre kujārkī cennasikārogasaṃyutā"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "कुजक्षेत्रेऽप्येवमेव फलं ज्ञेयं द्विजोत्तम।\nबृहस्पतिशनी तत्र कर्णनेत्ररुजान्विता",
+      "iast": "kujakṣetre'pyevameva phalaṃ jñeyaṃ dvijottama|\nbṛhaspatiśanī tatra karṇanetrarujānvitā"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "तत्रान्यगेहगौ विप्र बुद्धभौमौ स्थितौ यदा।\nयदा स्वर्भानुदेवेज्यौ भार्या दन्तरुजान्विता",
+      "iast": "tatrānyagehagau vipra buddhabhaumau sthitau yadā|\nyadā svarbhānudevejyau bhāryā dantarujānvitā"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "शनिराहू शनिक्षेत्रे पङ्गुर्वातरुजान्विता।\nशुभदृग्योगतो नेति फलं ज्ञेयं विपश्चिता",
+      "iast": "śanirāhū śanikṣetre paṅgurvātarujānvitā|\nśubhadṛgyogato neti phalaṃ jñeyaṃ vipaścitā"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "लग्नात् पदादुपारूढाद् यो राशिः सप्तमो द्विज।\nतस्मात् तत्स्वामिनः खेटात् तदंशाच्च द्विजोत्तम",
+      "iast": "lagnāt padādupārūḍhād yo rāśiḥ saptamo dvija|\ntasmāt tatsvāminaḥ kheṭāt tadaṃśācca dvijottama"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "एवमेव फलं ज्ञेयमित्याहुर्नारदादयः।\nउक्तेभ्यो नवमे विप्र शनिचन्द्रबुधा यदि",
+      "iast": "evameva phalaṃ jñeyamityāhurnāradādayaḥ|\nuktebhyo navame vipra śanicandrabudhā yadi"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "अपुत्रता तथाऽर्केज्यराहुभिर्बहुपुत्रता।\nचन्द्रेणैकसुतस्तत्र मिश्रैः पुत्रो विलम्बतः",
+      "iast": "aputratā tathā'rkejyarāhubhirbahuputratā|\ncandreṇaikasutastatra miśraiḥ putro vilambataḥ"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "रवीय्जराहुयोगेन पुत्रो वीर्यप्रतापवान्।\nप्रचण्डविजयी विप्र रिपुनिग्रहकारकः",
+      "iast": "ravīyjarāhuyogena putro vīryapratāpavān|\npracaṇḍavijayī vipra ripunigrahakārakaḥ"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "उक्तस्थाने कुजार्किभ्यां पुत्रहीनः प्रजायते।\nदत्त पुत्रयुतो वापि सहोत्थसुतवान् भवेत्",
+      "iast": "uktasthāne kujārkibhyāṃ putrahīnaḥ prajāyate|\ndatta putrayuto vāpi sahotthasutavān bhavet"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "तत्रस्थे विषमे राशौ बहुपुत्र्युतो नरः।\nस्वल्पापत्यः समे राशौ जायते द्विजसत्तम १",
+      "iast": "tatrasthe viṣame rāśau bahuputryuto naraḥ|\nsvalpāpatyaḥ same rāśau jāyate dvijasattama 1"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "सिंहे चोपपदे विप्र निशानाथयुतेक्षिते।\nअल्पप्रजोऽथ कन्यायां जातः कन्याप्रजो भवेत्",
+      "iast": "siṃhe copapade vipra niśānāthayutekṣite|\nalpaprajo'tha kanyāyāṃ jātaḥ kanyāprajo bhavet"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "सुतभावनवांशाच्च स्थिरसन्ततिकारकात्।\nएवं त्रिशांशकुण्डल्यामपि योगं विचिन्तयेत्",
+      "iast": "sutabhāvanavāṃśācca sthirasantatikārakāt|\nevaṃ triśāṃśakuṇḍalyāmapi yogaṃ vicintayet"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "शनिराहू त्रिलाभस्थौ पदाद् भ्रातुर्विनाशकौ।\nज्येष्ठस्यैकादशे तत्र कनिष्ठस्य तृतीयके",
+      "iast": "śanirāhū trilābhasthau padād bhrāturvināśakau|\njyeṣṭhasyaikādaśe tatra kaniṣṭhasya tṛtīyake"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "दैतेज्ये तत्र गर्भस्य नाशो व्यवहितस्य च।\nलग्ने वापि पदे रन्ध्रे दैत्याचार्ययुतेक्षिते",
+      "iast": "daitejye tatra garbhasya nāśo vyavahitasya ca|\nlagne vāpi pade randhre daityācāryayutekṣite"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "तथैव फलमित्याहुर्निर्विशंकं मुनीश्चराः।\nतृतीयलाभयोर्विप्र चन्द्रेज्यबुधमङ्गलाः",
+      "iast": "tathaiva phalamityāhurnirviśaṃkaṃ munīścarāḥ|\ntṛtīyalābhayorvipra candrejyabudhamaṅgalāḥ"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "बहवो भ्रातरस्तस्य बलवन्तः प्रतापिनः।\nशन्यारसंयुते दृष्टे तृतीयैकादशे द्विज",
+      "iast": "bahavo bhrātarastasya balavantaḥ pratāpinaḥ|\nśanyārasaṃyute dṛṣṭe tṛtīyaikādaśe dvija"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "कनिष्ठज्येष्ठयोर्नाशो दिवज्ञेयो द्विजसत्तम।\nशनिरेको यदा विप्र लाभगो वा तृतीयगः",
+      "iast": "kaniṣṭhajyeṣṭhayornāśo divajñeyo dvijasattama|\nśanireko yadā vipra lābhago vā tṛtīyagaḥ"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "तदा स्वमात्रशेषः स्यादन्ये नश्यन्ति सोदराः।\nतृतीये लाभगे केतौ बहुलं भगिनीसुखम्",
+      "iast": "tadā svamātraśeṣaḥ syādanye naśyanti sodarāḥ|\ntṛtīye lābhage ketau bahulaṃ bhaginīsukham"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "आरूढात् षष्ठभावस्थे पापाख्ये शुभवर्जिते।\nशुभसम्बन्धरहिते चौरो भवति जातकः",
+      "iast": "ārūḍhāt ṣaṣṭhabhāvasthe pāpākhye śubhavarjite|\nśubhasambandharahite cauro bhavati jātakaḥ"
+    },
+    {
+      "number": "38",
+      "id": "v38",
+      "devanagari": "सप्तमे द्वादशे स्थाने सैहिकेययुतेक्षिते।\nज्ञानवांश्च भवेद् बालो बहुभाग्ययुतो द्विज",
+      "iast": "saptame dvādaśe sthāne saihikeyayutekṣite|\njñānavāṃśca bhaved bālo bahubhāgyayuto dvija"
+    },
+    {
+      "number": "39",
+      "id": "v39",
+      "devanagari": "आरूढे संस्थिते सौम्ये सर्वदेशाधिपो भवेत्।\nसर्वज्ञस्तत्र देवेज्ये कविर्वादी च भार्गवे",
+      "iast": "ārūḍhe saṃsthite saumye sarvadeśādhipo bhavet|\nsarvajñastatra devejye kavirvādī ca bhārgave"
+    },
+    {
+      "number": "40",
+      "id": "v40",
+      "devanagari": "उपारूढात् पदाद् वापि धनस्थे शुभखेचरे।\nसर्वद्रव्याधिपो धीमाञ्जायते द्विजसत्तम",
+      "iast": "upārūḍhāt padād vāpi dhanasthe śubhakhecare|\nsarvadravyādhipo dhīmāñjāyate dvijasattama"
+    },
+    {
+      "number": "41",
+      "id": "v41",
+      "devanagari": "उपारूढाद्धनाधीशे द्वितियभवनस्थिते।\nपापखेचरसंयुक्ते चौरो भवति निश्चितम्",
+      "iast": "upārūḍhāddhanādhīśe dvitiyabhavanasthite|\npāpakhecarasaṃyukte cauro bhavati niścitam"
+    },
+    {
+      "number": "42",
+      "id": "v42",
+      "devanagari": "तत्सप्तमगृहाधीशाद् राहौ धनगते द्विज।\nदंष्ट्रावान् जायते बालः स्तब्धवाक् केतुखेचरे",
+      "iast": "tatsaptamagṛhādhīśād rāhau dhanagate dvija|\ndaṃṣṭrāvān jāyate bālaḥ stabdhavāk ketukhecare"
+    },
+    {
+      "number": "43",
+      "id": "v43",
+      "devanagari": "शनैश्चरे कुरूपः स्यात्सप्तमेशाद् द्वितीयगे।\nमिश्रग्रहसमायुक्ते फलं मिश्रं समादिशेत्",
+      "iast": "śanaiścare kurūpaḥ syātsaptameśād dvitīyage|\nmiśragrahasamāyukte phalaṃ miśraṃ samādiśet"
+    }
+  ]
+}

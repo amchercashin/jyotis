@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "78",
+  "title": {
+    "ru": "Нашта-джатака",
+    "en": "Lost birth data"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85884",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "जन्मकालवशादेवं फलं प्रोक्तं त्वया मुने ।\nयज्जन्मसमयोऽज्ञातो ज्ञेयं तस्य फलं कथम्",
+      "iast": "janmakālavaśādevaṃ phalaṃ proktaṃ tvayā mune |\nyajjanmasamayo'jñāto jñeyaṃ tasya phalaṃ katham"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "शुभं वाऽप्यशुभं वापि मनुजस्य पुराकृतम् ।\nअस्ति कश्चिदुपायश्चेत् तं भवान् वक्तुमर्हति",
+      "iast": "śubhaṃ vā'pyaśubhaṃ vāpi manujasya purākṛtam |\nasti kaścidupāyaścet taṃ bhavān vaktumarhati"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "साधु पृष्टं त्वया विप्र लोकानुग्रहमानसा ।\nकथयामि तव स्नेहात् फलमज्ञातजन्मनाम्",
+      "iast": "sādhu pṛṣṭaṃ tvayā vipra lokānugrahamānasā |\nkathayāmi tava snehāt phalamajñātajanmanām"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "वर्षायनर्तुमासार्धतिथिनक्षत्रभादिषु ।\nयदज्ञातं च तन्मानं ज्ञायते प्रश्नलग्नतः",
+      "iast": "varṣāyanartumāsārdhatithinakṣatrabhādiṣu |\nyadajñātaṃ ca tanmānaṃ jñāyate praśnalagnataḥ"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "प्रश्नाङ्गद्वादशांशर्क्षस्थिते जन्म वदेत् गुरौ ।\nअयनं लग्नपूर्वार्धे सौम्यं याम्यं परार्धके",
+      "iast": "praśnāṅgadvādaśāṃśarkṣasthite janma vadet gurau |\nayanaṃ lagnapūrvārdhe saumyaṃ yāmyaṃ parārdhake"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "ऋतुर्लग्नदृकाणर्क्षस्वामिभिः शशिरादयः ।\nशनिशुक्रकुजेन्दुज्ञजीवैर्ग्रीष्मस्तु भानुना",
+      "iast": "ṛturlagnadṛkāṇarkṣasvāmibhiḥ śaśirādayaḥ |\nśaniśukrakujendujñajīvairgrīṣmastu bhānunā"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "अयनर्तुविरोधे तु परिवर्त्याः परस्परम् ।\nबुधचन्द्र सुराचार्याः कुजशुक्रशनैश्चरैः",
+      "iast": "ayanartuvirodhe tu parivartyāḥ parasparam |\nbudhacandra surācāryāḥ kujaśukraśanaiścaraiḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "मासो दृकाणपूर्वार्धेर्पूर्वोऽन्यस्तु परार्धके ।\nअनुपातात् तिथिर्ज्ञेया भास्करांशसमा द्विज",
+      "iast": "māso dṛkāṇapūrvārdherpūrvo'nyastu parārdhake |\nanupātāt tithirjñeyā bhāskarāṃśasamā dvija"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "तद्वशादिष्टकालो यो जन्मकालसमो हि सः ।\nतत्र ग्रहांश्च भावांश्च ज्ञात्वा तस्य फलं वदेत्",
+      "iast": "tadvaśādiṣṭakālo yo janmakālasamo hi saḥ |\ntatra grahāṃśca bhāvāṃśca jñātvā tasya phalaṃ vadet"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "गुरुर्द्वादशभ्र्वर्षैः पुनस्तद्राशिगो भवेत् ।\nतत् कस्मिन् पर्ययो तस्य ज्ञेयः संवत्सरो मुने",
+      "iast": "gururdvādaśabhrvarṣaiḥ punastadrāśigo bhavet |\ntat kasmin paryayo tasya jñeyaḥ saṃvatsaro mune"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "संवस्तरस्य सन्देहे प्रश्नकर्तुर्द्विजोत्तम ।\nवयोऽनुमानतस्तत्र द्वादश द्वादश क्षिपेत्",
+      "iast": "saṃvastarasya sandehe praśnakarturdvijottama |\nvayo'numānatastatra dvādaśa dvādaśa kṣipet"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "तत्रापि संशये जाते गुरुर्लग्नत्रिकोणगः ।\nकल्प्यो वयोऽनुमानेन वत्सरः पूर्ववत् ततः",
+      "iast": "tatrāpi saṃśaye jāte gururlagnatrikoṇagaḥ |\nkalpyo vayo'numānena vatsaraḥ pūrvavat tataḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "ज्ञात्वा मासं ससूर्यांशं कालज्ञानं कथं भवेत् ।\nभगवन्निति मे ब्रूहि लोकानुग्रहचेतसा",
+      "iast": "jñātvā māsaṃ sasūryāṃśaṃ kālajñānaṃ kathaṃ bhavet |\nbhagavanniti me brūhi lokānugrahacetasā"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "सक्रान्तेरिष्टसूर्यांशतुल्येऽह्नि द्विजसत्तम ।\nरविरौदयिकः साध्यस्तस्येष्टार्कस्य चान्तरम्",
+      "iast": "sakrānteriṣṭasūryāṃśatulye'hni dvijasattama |\nraviraudayikaḥ sādhyastasyeṣṭārkasya cāntaram"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "कलीकृत्य स्वषण्निघ्नं स्फुटार्कगतिभाजितम् ।\nलब्धंघट्यादिमानं यत् तावान् सूर्योदयात् परम्",
+      "iast": "kalīkṛtya svaṣaṇnighnaṃ sphuṭārkagatibhājitam |\nlabdhaṃghaṭyādimānaṃ yat tāvān sūryodayāt param"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "पूर्वं जन्मेष्टकालो हि क्रमाज् ज्ञेयो विपश्चिता ।\nसाधितौदयिकादर्कादिष्टेऽर्केऽनिकहीनके",
+      "iast": "pūrvaṃ janmeṣṭakālo hi kramāj jñeyo vipaścitā |\nsādhitaudayikādarkādiṣṭe'rke'nikahīnake"
+    }
+  ]
+}

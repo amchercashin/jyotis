@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "2",
+  "title": {
+    "ru": "Воплощения",
+    "en": "Incarnations"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=370133",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "रामकृष्णादयो ये ह्यवतारा रमापतेः।\nतेऽपि जीवांशसंयुक्ताः किंवा ब्रूहि मुनिश्वर",
+      "iast": "rāmakṛṣṇādayo ye hyavatārā ramāpateḥ|\nte'pi jīvāṃśasaṃyuktāḥ kiṃvā brūhi muniśvara"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "रामः कृष्णश्च भो विप्र नृसिंहः सूकरस्तथा।\nएते पूर्णावताराश्च ह्यन्ये जीवांशकान्विताः",
+      "iast": "rāmaḥ kṛṣṇaśca bho vipra nṛsiṃhaḥ sūkarastathā|\nete pūrṇāvatārāśca hyanye jīvāṃśakānvitāḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "अवताराण्यनेकानि ह्यजस्य परमात्मनः।\nजीवानां कर्मफलदो ग्रहरूपी जनार्दनः",
+      "iast": "avatārāṇyanekāni hyajasya paramātmanaḥ|\njīvānāṃ karmaphalado graharūpī janārdanaḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "दैत्यानां बलनाशाय देवानां बलबृद्धये।\nधर्मसंस्तापनार्थाय ग्रहाज्जाताः शुभाः क्रमात्",
+      "iast": "daityānāṃ balanāśāya devānāṃ balabṛddhaye|\ndharmasaṃstāpanārthāya grahājjātāḥ śubhāḥ kramāt"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "रामोऽवतारः सूर्यस्य चन्द्रस्य यदुनायकः।\nनृसिंहो भूमिपुत्रस्य बुद्धः सोमसुतस्य च",
+      "iast": "rāmo'vatāraḥ sūryasya candrasya yadunāyakaḥ|\nnṛsiṃho bhūmiputrasya buddhaḥ somasutasya ca"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "वामनो विबुधेज्यस्य भार्गवो भार्गवस्य च।\nकूर्मो भास्करपुत्रस्य सैंहिकेयस्य सूकरः",
+      "iast": "vāmano vibudhejyasya bhārgavo bhārgavasya ca|\nkūrmo bhāskaraputrasya saiṃhikeyasya sūkaraḥ"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "केतोर्मीनावतारश्च ये चान्ये तेऽपि खेटजाः।\nपरात्मांशोऽधिको येषु ते सर्वे खेचराभिधः",
+      "iast": "ketormīnāvatāraśca ye cānye te'pi kheṭajāḥ|\nparātmāṃśo'dhiko yeṣu te sarve khecarābhidhaḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "जीवांशोह्यधिको येषु जीवास्ते चै प्रकीर्तितः।\nसूर्यादिभो ग्रहेभ्यश्च परमात्मांशनिःसृताः",
+      "iast": "jīvāṃśohyadhiko yeṣu jīvāste cai prakīrtitaḥ|\nsūryādibho grahebhyaśca paramātmāṃśaniḥsṛtāḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "रामकृष्णादयः सर्व ह्यवतारा भवन्ति चै।\nतत्रैव ते विलीयन्ते पुनः कार्योत्तर सदा",
+      "iast": "rāmakṛṣṇādayaḥ sarva hyavatārā bhavanti cai|\ntatraiva te vilīyante punaḥ kāryottara sadā"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "जीवांशनिःसृतास्तेषां तेभ्यो जाता नरादयः।\nतेऽपि तत्रैव लीयन्ते तेऽव्यक्ते समयन्ति हि",
+      "iast": "jīvāṃśaniḥsṛtāsteṣāṃ tebhyo jātā narādayaḥ|\nte'pi tatraiva līyante te'vyakte samayanti hi"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "इदं ते कथितं विप्र सर्वं यस्मिन् भवेदिति।\nभूतान्यपि भविष्यन्ति तत्तज्जातन्ति तद्विदः",
+      "iast": "idaṃ te kathitaṃ vipra sarvaṃ yasmin bhavediti|\nbhūtānyapi bhaviṣyanti tattajjātanti tadvidaḥ"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "विना तज्ज्यैतिषं नान्यो ज्ञातुं शक्नोति कर्हिचित्।\nतत्मादवश्यमध्येयं ब्राह्मणेश्च विशेषतः",
+      "iast": "vinā tajjyaitiṣaṃ nānyo jñātuṃ śaknoti karhicit|\ntatmādavaśyamadhyeyaṃ brāhmaṇeśca viśeṣataḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "यो नरः शास्त्रमज्ञात्वा ज्यौतिषं खलु निन्दति।\nरौरवं नरकं भुक्त्वा चान्धत्वं चान्यजन्मनि",
+      "iast": "yo naraḥ śāstramajñātvā jyautiṣaṃ khalu nindati|\nrauravaṃ narakaṃ bhuktvā cāndhatvaṃ cānyajanmani"
+    }
+  ]
+}

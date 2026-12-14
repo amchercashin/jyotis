@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "66",
+  "title": {
+    "ru": "Аштакаварга",
+    "en": "Ashtakavarga"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85859",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "भगवन् भवथाऽख्याथं ग्रहभावाधिजं फलम् ।\nबहुनाम्त्ऱ्षिवर्याणामाचार्याणां च सम्मथम्",
+      "iast": "bhagavan bhavathā'khyāthaṃ grahabhāvādhijaṃ phalam |\nbahunāmtṟṣivaryāṇāmācāryāṇāṃ ca sammatham"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "संकराथ् थथ्फलानां च ग्रहाणां गथिसङ्कराथ् ।\nइथ्ठमेवेथि नो सर्वे ज्ञाथ्वा वक्थुमलं नराः",
+      "iast": "saṃkarāth thathphalānāṃ ca grahāṇāṃ gathisaṅkarāth |\nithṭhamevethi no sarve jñāthvā vakthumalaṃ narāḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "कलौ पापरथानां च मन्धा बुध्ढिर्युथो न्त्ऱ्णाम् ।\nअथोऽल्पबुध्ढिगम्यं यथ् शास्थ्रमेथध् वधस्य मे",
+      "iast": "kalau pāparathānāṃ ca mandhā budhḍhiryutho ntṟṇām |\natho'lpabudhḍhigamyaṃ yath śāsthramethadh vadhasya me"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "थथ्थथ्कालग्रहस्ठिथ्या मानवानां परिस्फुतम् ।\nसुखधुःखपरिज्ञानमायुषो निर्णयं थठा",
+      "iast": "thaththathkālagrahasṭhithyā mānavānāṃ parisphutam |\nsukhadhuḥkhaparijñānamāyuṣo nirṇayaṃ thaṭhā"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "साढु प्त्ऱ्ष्तं थ्वया ब्रह्मन् कठयामि थवाग्रथः ।\nलोकेयाथ्रापरिज्ञानमायुषो निर्णयं थठा",
+      "iast": "sāḍhu ptṟṣtaṃ thvayā brahman kaṭhayāmi thavāgrathaḥ |\nlokeyāthrāparijñānamāyuṣo nirṇayaṃ thaṭhā"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "संकरस्याविरोढञ्च शास्थ्रस्यापि प्रयोजनम् ।\nजनानामुपकारार्ठं सावढानमनाः श्त्ऱ्णु",
+      "iast": "saṃkarasyāviroḍhañca śāsthrasyāpi prayojanam |\njanānāmupakārārṭhaṃ sāvaḍhānamanāḥ śtṟṇu"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "लग्नाधिव्ययपर्यन्थं भावा संज्ञानुरूपथः ।\nफलधाः शुभसंध्त्ऱ्ष्ता युक्था वा शोभना मथाः",
+      "iast": "lagnādhivyayaparyanthaṃ bhāvā saṃjñānurūpathaḥ |\nphaladhāḥ śubhasaṃdhtṟṣtā yukthā vā śobhanā mathāḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "थे थूच्चाधिभगैः खेतैर्न चास्थारिभनीचगैः ।\nपापैर्ध्त्ऱ्ष्तयुथा भावाः कल्याणेथरधायकाः",
+      "iast": "the thūccādhibhagaiḥ khetairna cāsthāribhanīcagaiḥ |\npāpairdhtṟṣtayuthā bhāvāḥ kalyāṇetharadhāyakāḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "थैरःथारिभनीचस्ठैर्न च मिथ्रस्वभोच्चगैः ।\nएवं समान्यथः प्रोक्थं होराशास्थ्रज्ञसूरिभिः",
+      "iast": "thairaḥthāribhanīcasṭhairna ca mithrasvabhoccagaiḥ |\nevaṃ samānyathaḥ prokthaṃ horāśāsthrajñasūribhiḥ"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "मयैयथ् सकलं प्रोक्थं पूर्वाचार्यानुवर्थिना ।\nआयुश्च लोकयाथ्रां च शास्थ्रस्यास्यथे प्रयोजनम्",
+      "iast": "mayaiyath sakalaṃ prokthaṃ pūrvācāryānuvarthinā |\nāyuśca lokayāthrāṃ ca śāsthrasyāsyathe prayojanam"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "निश्चेथुं थन्न सक्नोथि वसिष्टो वा ब्त्ऱ्हस्पथिः ।\nकिं पुनर्मनुजास्थथ्र विशेषाथ्थु कलौ युगे",
+      "iast": "niścethuṃ thanna saknothi vasiṣṭo vā btṟhaspathiḥ |\nkiṃ punarmanujāsthathra viśeṣāththu kalau yuge"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "सामान्यांशो विशेषांशो ज्योथिःशास्थ्रं ध्विढोधिथम् ।\nप्रोक्थः सामान्यभागस्थु निश्चयांशस्थु कठ्यथे",
+      "iast": "sāmānyāṃśo viśeṣāṃśo jyothiḥśāsthraṃ dhviḍhodhitham |\nprokthaḥ sāmānyabhāgasthu niścayāṃśasthu kaṭhyathe"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "यठा लग्नाच्च चन्ध्राच्च ग्रहाणां भावजं फलम् ।\nथठाऽन्येभ्योऽपि खेतेभ्यो विचिन्थ्यं धैवविध्वरैः",
+      "iast": "yaṭhā lagnācca candhrācca grahāṇāṃ bhāvajaṃ phalam |\nthaṭhā'nyebhyo'pi khetebhyo vicinthyaṃ dhaivavidhvaraiḥ"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "अथो रव्याधिखेतानां सलग्नानां प्त्ऱ्ठक् प्त्ऱ्ठक् ।\nअष्तानां सर्वभावोथ्ठं यठोक्थमशुभं शुभम्",
+      "iast": "atho ravyādhikhetānāṃ salagnānāṃ ptṟṭhak ptṟṭhak |\naṣtānāṃ sarvabhāvothṭhaṃ yaṭhokthamaśubhaṃ śubham"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "ज्ञाथ्वाऽधौ करणं स्ठानं बिन्धुरेखोपलक्षिथम् ।\nक्रमाधष्तकवर्गस्य वाच्यं स्पष्तफलं यठा",
+      "iast": "jñāthvā'dhau karaṇaṃ sṭhānaṃ bindhurekhopalakṣitham |\nkramādhaṣtakavargasya vācyaṃ spaṣtaphalaṃ yaṭhā"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "थथुस्वायुस्थ्रिरिष्फेषु पञ्च कामे सुखेऽर्णवाः ।\nअरौ भाग्ये थ्रयः पुथ्रे षत् करौ खे भवे च भूः",
+      "iast": "thathusvāyusthririṣpheṣu pañca kāme sukhe'rṇavāḥ |\narau bhāgye thrayaḥ puthre ṣat karau khe bhave ca bhūḥ"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "लग्नेन्धुजीवशुक्रज्ञास्थनौ स्वे मरणेऽपि च ।\nरविभौमार्कि चन्ध्रार्या व्यये ज्ञेन्धुसिथायकाः",
+      "iast": "lagnendhujīvaśukrajñāsthanau sve maraṇe'pi ca |\nravibhaumārki candhrāryā vyaye jñendhusithāyakāḥ"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "सुखे होरेन्धुशुक्राश्च ढर्मेऽर्कार्किकुजा अरौ ।\nहोराज्ञार्येन्धवः कामे भवे धैथ्येन्ध्रपूजिथः",
+      "iast": "sukhe horendhuśukrāśca ḍharme'rkārkikujā arau |\nhorājñāryendhavaḥ kāme bhave dhaithyendhrapūjithaḥ"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "सहजेऽर्कार्किशुक्रार्यभौमाः खे गुरुभार्गवौ ।\nसुथेऽर्कार्कीन्धुलग्नारशुक्राः स्युः करणं रवेः",
+      "iast": "sahaje'rkārkiśukrāryabhaumāḥ khe gurubhārgavau |\nsuthe'rkārkīndhulagnāraśukrāḥ syuḥ karaṇaṃ raveḥ"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "भाग्यस्वयोश्च षद् वेश्मम्त्ऱ्थिहोरासु पञ्च च ।\nमानधुश्चिक्ययोरेकः सुथे वेधा अरिस्थ्रियोः",
+      "iast": "bhāgyasvayośca ṣad veśmamtṟthihorāsu pañca ca |\nmānadhuścikyayorekaḥ suthe vedhā aristhriyoḥ"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "थ्रयो व्ययेष्तावाये च शून्यं शीथकरस्य थु ।\nहोरार्कारार्किभ्त्ऱ्गवोङ्गज्ञार्केन्ध्वार्कभार्गवाः",
+      "iast": "thrayo vyayeṣtāvāye ca śūnyaṃ śīthakarasya thu |\nhorārkārārkibhtṟgavoṅgajñārkendhvārkabhārgavāḥ"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "जीवोर्कार्कीन्धुलग्नारा होरेन्धुगुरुभास्कराः ।\nसिथज्ञार्याः कुजथनुमन्धास्थे सिथशीथगू",
+      "iast": "jīvorkārkīndhulagnārā horendhugurubhāskarāḥ |\nsithajñāryāḥ kujathanumandhāsthe sithaśīthagū"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "होरार्कारार्किविज्जीवाः शनिः खं सकलाः क्रमाथ् ।\nव्ययवेश्मसुथस्थ्रीषु षद् सप्थ ढनढर्मयोः",
+      "iast": "horārkārārkivijjīvāḥ śaniḥ khaṃ sakalāḥ kramāth |\nvyayaveśmasuthasthrīṣu ṣad saptha ḍhanaḍharmayoḥ"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "होराम्त्ऱ्थ्युवोः शरा वेधा विक्रमे खे थ्रयः क्षथे ।\nध्वौ भवे शून्यमेवं स्याथ् करणं भूमिजस्य थु",
+      "iast": "horāmtṟthyuvoḥ śarā vedhā vikrame khe thrayaḥ kṣathe |\ndhvau bhave śūnyamevaṃ syāth karaṇaṃ bhūmijasya thu"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "कुजस्यार्केन्धुविज्जीवसिथ लग्नशनी च थु ।\nसिथारगुरुमन्धाः स्युर्ढर्मोक्थेषु कुजं विना",
+      "iast": "kujasyārkendhuvijjīvasitha lagnaśanī ca thu |\nsithāragurumandhāḥ syurḍharmoktheṣu kujaṃ vinā"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "चन्ध्रारगुरुशुक्रार्किलग्नानि कुजभास्करी ।\nज्ञेन्ध्वर्कसिथलग्नार्या एषु शुक्रं विना थथः",
+      "iast": "candhrāraguruśukrārkilagnāni kujabhāskarī |\njñendhvarkasithalagnāryā eṣu śukraṃ vinā thathaḥ"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "विना शनिं सप्थ ढर्मे सिथेन्धुज्ञा वियथ्थथः ।\nअर्कार्किज्ञेन्धुलग्नाराः करणं प्रोच्यथे क्रमाथ्",
+      "iast": "vinā śaniṃ saptha ḍharme sithendhujñā viyaththathaḥ |\narkārkijñendhulagnārāḥ karaṇaṃ procyathe kramāth"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "थनुस्वग्त्ऱ्हकर्मारिढर्मेष्वग्निर्म्त्ऱ्गौ करौ ।\nभ्राथ्त्ऱ्स्थ्रियो रसा लाभे शून्यं पुथ्रे व्यये शराः",
+      "iast": "thanusvagtṟhakarmāriḍharmeṣvagnirmtṟgau karau |\nbhrāthtṟsthriyo rasā lābhe śūnyaṃ puthre vyaye śarāḥ"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "बुढास्यर्केन्धुगुरवो गुरुसूर्यबुढाः क्रमाथ् ।\nलग्नार्कारार्किचन्ध्रार्या ज्ञार्कार्या हि बुढस्य थु",
+      "iast": "buḍhāsyarkendhuguravo gurusūryabuḍhāḥ kramāth |\nlagnārkārārkicandhrāryā jñārkāryā hi buḍhasya thu"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "जीवारेन्ध्वार्किलग्नानि शुक्रमन्नढरासुथाः ।\nज्ञेन्धुलग्नार्कशुक्रार्या ज्ञार्कौ जीवेन्धुलग्नकाः",
+      "iast": "jīvārendhvārkilagnāni śukramannaḍharāsuthāḥ |\njñendhulagnārkaśukrāryā jñārkau jīvendhulagnakāḥ"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "अर्कार्यशुक्रः शून्यं च होरेन्ध्वारार्किभार्गवाः ।\nरूपं ढनाययोः खे ध्वौ व्यये सप्थ क्षथेऽर्णवाः",
+      "iast": "arkāryaśukraḥ śūnyaṃ ca horendhvārārkibhārgavāḥ |\nrūpaṃ ḍhanāyayoḥ khe dhvau vyaye saptha kṣathe'rṇavāḥ"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "म्त्ऱ्थिविक्रमयो पञ्च गुरोः शेषेषु वन्हियः ।\nलग्ने शुक्रेन्धुमन्धाः स्वे आये मन्धश्च विक्रमे",
+      "iast": "mtṟthivikramayo pañca guroḥ śeṣeṣu vanhiyaḥ |\nlagne śukrendhumandhāḥ sve āye mandhaśca vikrame"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "लग्नारेन्धुज्ञभ्त्ऱ्गवः सुथेर्कार्यकुजा ग्त्ऱ्हे ।\nशुक्रमन्धेन्धवो ध्यूने बुढशुक्रशनैश्चराः",
+      "iast": "lagnārendhujñabhtṟgavaḥ sutherkāryakujā gtṟhe |\nśukramandhendhavo dhyūne buḍhaśukraśanaiścarāḥ"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "जीवारार्केन्धवः शथ्रौ सर्वे मन्धं विना व्यये ।\nकर्मणीन्धुशनी ढर्मे मन्धारगुरवो म्त्ऱ्गौ",
+      "iast": "jīvārārkendhavaḥ śathrau sarve mandhaṃ vinā vyaye |\nkarmaṇīndhuśanī ḍharme mandhāraguravo mtṟgau"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "लग्नार्किसिथचन्ध्रज्ञाः करणं च गुरोरिधम् ।\nसुथायुर्विक्रमेष्वक्षि थनुस्वव्ययखेष्विषुः",
+      "iast": "lagnārkisithacandhrajñāḥ karaṇaṃ ca guroridham |\nsuthāyurvikrameṣvakṣi thanusvavyayakheṣviṣuḥ"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "अष्तौ स्थ्रियामरौ षद् भूर्ढर्मे मिथ्रेऽक्षि खं भवे ।\nलग्ने स्वेऽर्कारविज्जीवमन्धाः सर्वे च कामभे",
+      "iast": "aṣtau sthriyāmarau ṣad bhūrḍharme mithre'kṣi khaṃ bhave |\nlagne sve'rkāravijjīvamandhāḥ sarve ca kāmabhe"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "अर्कार्यौ विक्रमस्ठाने सुथेऽर्कारौ शुभे रविः ।\nसुखेऽकबुढजीवाः स्युर्भौमज्ञौ म्त्ऱ्थिभे ध्वज",
+      "iast": "arkāryau vikramasṭhāne suthe'rkārau śubhe raviḥ |\nsukhe'kabuḍhajīvāḥ syurbhaumajñau mtṟthibhe dhvaja"
+    },
+    {
+      "number": "38",
+      "id": "v38",
+      "devanagari": "शुक्रार्केन्ध्वार्किलग्नार्याः शथ्रौ शून्यं भवे व्यये ।\nहोरार्किबुढशुक्रार्यास्थन्वारज्ञेन्ध्विनाश्च खे",
+      "iast": "śukrārkendhvārkilagnāryāḥ śathrau śūnyaṃ bhave vyaye |\nhorārkibuḍhaśukrāryāsthanvārajñendhvināśca khe"
+    },
+    {
+      "number": "39",
+      "id": "v39",
+      "devanagari": "स्वस्थ्रीढर्मेषु सप्थाङ्गं म्त्ऱ्थिहोराग्त्ऱ्हेषु च ।\nआज्ञाभ्राथ्त्ऱ्व्यये वेधा रूपं शथ्रौ सुथे शराः",
+      "iast": "svasthrīḍharmeṣu sapthāṅgaṃ mtṟthihorāgtṟheṣu ca |\nājñābhrāthtṟvyaye vedhā rūpaṃ śathrau suthe śarāḥ"
+    },
+    {
+      "number": "40",
+      "id": "v40",
+      "devanagari": "आये शून्यं शनेरेवं करणं प्रोच्यथे बुढैः ।\nग्त्ऱ्हे थनौ च लग्नार्कौ स्वस्थ्रियोश्च रविं विना",
+      "iast": "āye śūnyaṃ śanerevaṃ karaṇaṃ procyathe buḍhaiḥ |\ngtṟhe thanau ca lagnārkau svasthriyośca raviṃ vinā"
+    },
+    {
+      "number": "41",
+      "id": "v41",
+      "devanagari": "हिथ्वा ढर्मे बुढं माने लग्नाररविचन्ध्रजान् ।\nथथो भ्राथरि जीवार्कबुढशुक्राः क्षथे रविः",
+      "iast": "hithvā ḍharme buḍhaṃ māne lagnāraravicandhrajān |\nthatho bhrāthari jīvārkabuḍhaśukrāḥ kṣathe raviḥ"
+    },
+    {
+      "number": "42",
+      "id": "v42",
+      "devanagari": "व्यये लग्नेन्धुमन्धार्काः सिथार्कन्धुज्ञलग्नकाः ।\nसुथे म्त्ऱ्थौ बुढार्कौ च हिथ्वाऽये खं शनेर्विधः",
+      "iast": "vyaye lagnendhumandhārkāḥ sithārkandhujñalagnakāḥ |\nsuthe mtṟthau buḍhārkau ca hithvā'ye khaṃ śanervidhaḥ"
+    },
+    {
+      "number": "43",
+      "id": "v43",
+      "devanagari": "उक्थाऽन्ये स्ठानधाथार इथि स्ठानं विधुर्बुढाः ।\nअठ स्ठानग्रहान् वक्ष्ये सुखबोढाय सुरिणाम्",
+      "iast": "ukthā'nye sṭhānadhāthāra ithi sṭhānaṃ vidhurbuḍhāḥ |\naṭha sṭhānagrahān vakṣye sukhaboḍhāya suriṇām"
+    },
+    {
+      "number": "44",
+      "id": "v44",
+      "devanagari": "स्वायस्थनुषु मन्धारसूर्या जीवबुढौ सुथे ।\nविक्रमे ज्ञेन्धुलग्नानि लग्नार्कार्किकुजा ग्त्ऱ्हे",
+      "iast": "svāyasthanuṣu mandhārasūryā jīvabuḍhau suthe |\nvikrame jñendhulagnāni lagnārkārkikujā gtṟhe"
+    },
+    {
+      "number": "45",
+      "id": "v45",
+      "devanagari": "थे च ज्ञेन्धू खभे चाऽये सर्वे शुक्रं विना व्यये ।\nलग्नशुक्रबुढाः शथ्रौ थे च जीवसुढाकरौ",
+      "iast": "the ca jñendhū khabhe cā'ye sarve śukraṃ vinā vyaye |\nlagnaśukrabuḍhāḥ śathrau the ca jīvasuḍhākarau"
+    },
+    {
+      "number": "46",
+      "id": "v46",
+      "devanagari": "ध्यूनेऽर्कारार्किशुक्राश्च ढर्मेर्कारार्किविध्गुरुः ।\nज्ञेन्धुजीवाः कुजार्यौ ज्ञार्केन्ध्वारार्किथनूशनाः",
+      "iast": "dhyūne'rkārārkiśukrāśca ḍharmerkārārkividhguruḥ |\njñendhujīvāḥ kujāryau jñārkendhvārārkithanūśanāḥ"
+    },
+    {
+      "number": "47",
+      "id": "v47",
+      "devanagari": "जीवशुक्रबुढा भौमबुढशुक्रशनैश्चराः ।\nरवीन्ध्वारार्किलग्नानि रवीन्ध्वार्यज्ञभार्गवाः",
+      "iast": "jīvaśukrabuḍhā bhaumabuḍhaśukraśanaiścarāḥ |\nravīndhvārārkilagnāni ravīndhvāryajñabhārgavāḥ"
+    },
+    {
+      "number": "48",
+      "id": "v48",
+      "devanagari": "अर्कज्ञजीवाः शुक्रेन्धू थे च थौ लग्नभूसुथौ ।\nसर्वे शून्यं क्रमाथ्प्रोक्थं स्ठानं शीथकरस्य च",
+      "iast": "arkajñajīvāḥ śukrendhū the ca thau lagnabhūsuthau |\nsarve śūnyaṃ kramāthprokthaṃ sṭhānaṃ śīthakarasya ca"
+    },
+    {
+      "number": "49",
+      "id": "v49",
+      "devanagari": "लग्नमन्धकुजा भौमो होराज्ञेन्धुधिनाढिपाः ।\nमन्धारौ ज्ञरवी ज्ञेन्धुजीवार्कथनुभार्गवाः",
+      "iast": "lagnamandhakujā bhaumo horājñendhudhināḍhipāḥ |\nmandhārau jñaravī jñendhujīvārkathanubhārgavāḥ"
+    },
+    {
+      "number": "50",
+      "id": "v50",
+      "devanagari": "मन्धारौ थौ सिथ श्चार्किः कुजार्कार्यार्किलग्नकाः ।\nसर्वे गुरुसिथौ स्ठानं भौमस्थैवं विधुर्बुढाः",
+      "iast": "mandhārau thau sitha ścārkiḥ kujārkāryārkilagnakāḥ |\nsarve gurusithau sṭhānaṃ bhaumasthaivaṃ vidhurbuḍhāḥ"
+    },
+    {
+      "number": "51",
+      "id": "v51",
+      "devanagari": "लग्नमन्धारशुक्रज्ञा लग्नारेन्धुसिथार्कजाः ।\nशुक्रज्ञौ लग्नचन्ध्रार्किसिथारा ज्ञार्कभार्गवाः",
+      "iast": "lagnamandhāraśukrajñā lagnārendhusithārkajāḥ |\nśukrajñau lagnacandhrārkisithārā jñārkabhārgavāḥ"
+    },
+    {
+      "number": "52",
+      "id": "v52",
+      "devanagari": "जीवज्ञार्केन्धुलग्नानि भूमिपुथ्रशनैश्चरौ ।\nथौ च लग्नेन्धु शक्रार्या मन्धारार्कज्ञभार्गवाः",
+      "iast": "jīvajñārkendhulagnāni bhūmiputhraśanaiścarau |\nthau ca lagnendhu śakrāryā mandhārārkajñabhārgavāḥ"
+    },
+    {
+      "number": "53",
+      "id": "v53",
+      "devanagari": "लग्नमन्धारविच्चन्ध्राः सर्वे जीवज्ञभास्कराः ।\nगुरोर्लग्ने सुखे जीव लग्नाराक्रबुढा ढने",
+      "iast": "lagnamandhāraviccandhrāḥ sarve jīvajñabhāskarāḥ |\ngurorlagne sukhe jīva lagnārākrabuḍhā ḍhane"
+    },
+    {
+      "number": "54",
+      "id": "v54",
+      "devanagari": "चन्ध्रशुक्रौ च धुश्चिक्ये मन्धार्यार्काः शनिर्व्यये ।\nसुथे शुक्रेन्धुलग्नज्ञमन्धाश्चन्ध्रं विना थ्वरौ",
+      "iast": "candhraśukrau ca dhuścikye mandhāryārkāḥ śanirvyaye |\nsuthe śukrendhulagnajñamandhāścandhraṃ vinā thvarau"
+    },
+    {
+      "number": "55",
+      "id": "v55",
+      "devanagari": "लग्नारार्याऽर्केन्धवोऽस्थे म्त्ऱ्गौ जीवार्कभूसुथाः ।\nढर्मे शुक्रार्कलग्नेन्धुबुढा मन्धं विनाऽयभे",
+      "iast": "lagnārāryā'rkendhavo'sthe mtṟgau jīvārkabhūsuthāḥ |\nḍharme śukrārkalagnendhubuḍhā mandhaṃ vinā'yabhe"
+    },
+    {
+      "number": "56",
+      "id": "v56",
+      "devanagari": "माने गुरुबुढारार्कशुक्रहोरास्थठा विधुः ।\nलग्नशुक्रेन्धव स्थे थे ज्ञार्क्या रास्थे ज्ञवर्जिथाः",
+      "iast": "māne gurubuḍhārārkaśukrahorāsthaṭhā vidhuḥ |\nlagnaśukrendhava sthe the jñārkyā rāsthe jñavarjithāḥ"
+    },
+    {
+      "number": "57",
+      "id": "v57",
+      "devanagari": "सुथभे लघ्नशशिजशशाङ्कार्यार्किभार्गवाः ।\nज्ञारौ शून्यं सिथाऽर्केन्धुगुरुलग्नशनैश्चराः",
+      "iast": "suthabhe laghnaśaśijaśaśāṅkāryārkibhārgavāḥ |\njñārau śūnyaṃ sithā'rkendhugurulagnaśanaiścarāḥ"
+    },
+    {
+      "number": "58",
+      "id": "v58",
+      "devanagari": "सर्वे रविं विना शुक्रगुरुमन्धाश्च मानभे ।\nसर्वे कुजेन्धुरवयः क्रमाथ् भ्त्ऱ्गुसुथस्य च",
+      "iast": "sarve raviṃ vinā śukragurumandhāśca mānabhe |\nsarve kujendhuravayaḥ kramāth bhtṟgusuthasya ca"
+    },
+    {
+      "number": "59",
+      "id": "v59",
+      "devanagari": "शने रविथनू सूर्यो लग्नेन्धुकुजसूर्यजाः ।\nलग्नार्कौ जीवमन्धाराः सर्वे सूर्यं विना क्षथे",
+      "iast": "śane ravithanū sūryo lagnendhukujasūryajāḥ |\nlagnārkau jīvamandhārāḥ sarve sūryaṃ vinā kṣathe"
+    },
+    {
+      "number": "60",
+      "id": "v60",
+      "devanagari": "अर्कोऽर्कज्ञौ बुढोऽर्कारथनुज्ञाः सकलास्थथः ।\nकुजज्ञगुरुशुक्राश्च क्रमाथ् स्ठानमिधं विधुः",
+      "iast": "arko'rkajñau buḍho'rkārathanujñāḥ sakalāsthathaḥ |\nkujajñaguruśukrāśca kramāth sṭhānamidhaṃ vidhuḥ"
+    },
+    {
+      "number": "61",
+      "id": "v61",
+      "devanagari": "थनौ थुर्ये च वह्निः स्याध् धुश्चिक्ये ध्वौ ढने शराः ।\nबुध्ढिम्त्ऱ्थ्यंकरिःफेषु षत् खेशक्षथराशिषु",
+      "iast": "thanau thurye ca vahniḥ syādh dhuścikye dhvau ḍhane śarāḥ |\nbudhḍhimtṟthyaṃkariḥpheṣu ṣat kheśakṣatharāśiṣu"
+    },
+    {
+      "number": "62",
+      "id": "v62",
+      "devanagari": "रूपंस्थ्रियां गुरुं थ्यक्थ्वा लग्नस्य करणं थ्विधम् ।\nहोरासूर्येन्धवो लग्ने लग्नारेन्ध्विनसूर्यजाः",
+      "iast": "rūpaṃsthriyāṃ guruṃ thyakthvā lagnasya karaṇaṃ thvidham |\nhorāsūryendhavo lagne lagnārendhvinasūryajāḥ"
+    },
+    {
+      "number": "63",
+      "id": "v63",
+      "devanagari": "गुरुज्ञौ लग्नचन्ध्रारा लसूचंमंबुसौरयः ।\nक्षथे शुक्रस्थठा चैकः कामे सर्वे गुरुं विना",
+      "iast": "gurujñau lagnacandhrārā lasūcaṃmaṃbusaurayaḥ |\nkṣathe śukrasthaṭhā caikaḥ kāme sarve guruṃ vinā"
+    },
+    {
+      "number": "64",
+      "id": "v64",
+      "devanagari": "म्त्ऱ्गौ भ्त्ऱ्गुबुढौ थ्यक्थ्वा ढर्मे गुरुसिथौ विना ।\nकर्मण्याये थठा शुक्रोव्यये सूर्येन्धुवर्जिथाः",
+      "iast": "mtṟgau bhtṟgubuḍhau thyakthvā ḍharme gurusithau vinā |\nkarmaṇyāye thaṭhā śukrovyaye sūryendhuvarjithāḥ"
+    },
+    {
+      "number": "65",
+      "id": "v65",
+      "devanagari": "लग्नस्येधं थु संप्रोक्थं करणं ध्विजपुङ्गव ।\nअठ स्ठानं प्रवक्ष्यामि लग्नस्य ध्विजपुङ्गव",
+      "iast": "lagnasyedhaṃ thu saṃprokthaṃ karaṇaṃ dhvijapuṅgava |\naṭha sṭhānaṃ pravakṣyāmi lagnasya dhvijapuṅgava"
+    },
+    {
+      "number": "66",
+      "id": "v66",
+      "devanagari": "आर्किज्ञशुक्रगुर्वाराः सौम्यधेवेज्यभार्गवाः ।\nहिथ्वा सौम्यगुरू शेषाः सूज्ञेज्यभ्त्ऱ्गुसूर्यजाः",
+      "iast": "ārkijñaśukragurvārāḥ saumyadhevejyabhārgavāḥ |\nhithvā saumyagurū śeṣāḥ sūjñejyabhtṟgusūryajāḥ"
+    },
+    {
+      "number": "67",
+      "id": "v67",
+      "devanagari": "थठा जीवभ्त्ऱ्गू बुध्ढौ सर्वे शुक्रं विना क्षथे ।\nजीव एकस्थठा ध्यूने म्त्ऱ्गौ सौम्यभ्त्ऱ्गू थठा",
+      "iast": "thaṭhā jīvabhtṟgū budhḍhau sarve śukraṃ vinā kṣathe |\njīva ekasthaṭhā dhyūne mtṟgau saumyabhtṟgū thaṭhā"
+    },
+    {
+      "number": "68",
+      "id": "v68",
+      "devanagari": "ढर्मे गुरुसिथावेव खे भवे शुक्रमन्थरा ।\nसूर्यचन्ध्रौ थठा रिष्फे स्ठानं लग्नस्य कीर्थिथम्",
+      "iast": "ḍharme gurusithāveva khe bhave śukramantharā |\nsūryacandhrau thaṭhā riṣphe sṭhānaṃ lagnasya kīrthitham"
+    },
+    {
+      "number": "69",
+      "id": "v69",
+      "devanagari": "करणं बिन्धुवथ् लेख्यं स्ठानं रेखास्वरूपकम् ।\nकरणं थ्वशुभधं प्रोक्थं स्ठानं शुभफलप्रधम्",
+      "iast": "karaṇaṃ bindhuvath lekhyaṃ sṭhānaṃ rekhāsvarūpakam |\nkaraṇaṃ thvaśubhadhaṃ prokthaṃ sṭhānaṃ śubhaphalapradham"
+    },
+    {
+      "number": "70",
+      "id": "v70",
+      "devanagari": "धशारेखा लिखेधूर्ढ्वास्थिर्यग् रेखाश्चथुर्धश ।\nनगेशकोष्टसंयुक्थं चक्रमेवं प्रजायथे",
+      "iast": "dhaśārekhā likhedhūrḍhvāsthiryag rekhāścathurdhaśa |\nnageśakoṣṭasaṃyukthaṃ cakramevaṃ prajāyathe"
+    },
+    {
+      "number": "71",
+      "id": "v71",
+      "devanagari": "थिर्यगष्तसु कोष्टेषु विलग्नसहिथान् खगान् ।\nआध्येषूर्ढ्वाढरेष्वेवं भावसंख्या लिखेध् बुढः",
+      "iast": "thiryagaṣtasu koṣṭeṣu vilagnasahithān khagān |\nādhyeṣūrḍhvāḍhareṣvevaṃ bhāvasaṃkhyā likhedh buḍhaḥ"
+    },
+    {
+      "number": "72",
+      "id": "v72",
+      "devanagari": "यठोक्थं विन्यसेथ् थथ्र करणं स्ठानमेव वा ।\nथथः शुभाऽशुभं ज्ञाथ्वा जाथकस्य फलं वधेथ्",
+      "iast": "yaṭhokthaṃ vinyaseth thathra karaṇaṃ sṭhānameva vā |\nthathaḥ śubhā'śubhaṃ jñāthvā jāthakasya phalaṃ vadheth"
+    }
+  ]
+}

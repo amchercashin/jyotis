@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "59",
+  "title": {
+    "ru": "Антардаши Кету",
+    "en": "Ketu subperiods"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74937",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "केन्द्रे त्रिकोणलाभे वा केतौ लग्नेशसंयुते ।\nभाग्यकर्मसुसम्बन्धे वाहनेशसमन्विते",
+      "iast": "kendre trikoṇalābhe vā ketau lagneśasaṃyute |\nbhāgyakarmasusambandhe vāhaneśasamanvite"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "तद्भुक्तौ धनधान्यादि चतुष्पाज्जीवलाभकृत् ।\nपुत्रदारादिसौख्यं च राजप्रीतिमनोरुजः",
+      "iast": "tadbhuktau dhanadhānyādi catuṣpājjīvalābhakṛt |\nputradārādisaukhyaṃ ca rājaprītimanorujaḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "ग्रामभूम्यादिलाभश्च गृहं गोधनसंकुलम् ।\nनीचास्तखेटसंयुक्ते ह्यष्टमे व्ययगेऽपि वा",
+      "iast": "grāmabhūmyādilābhaśca gṛhaṃ godhanasaṃkulam |\nnīcāstakheṭasaṃyukte hyaṣṭame vyayage'pi vā"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "हृद्रोगो मानहानिश्च धनधान्यपशुक्षयः ।\nदारपुत्रादिपीडा च मनश्चांचल्यमेव च",
+      "iast": "hṛdrogo mānahāniśca dhanadhānyapaśukṣayaḥ |\ndāraputrādipīḍā ca manaścāṃcalyameva ca"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "द्वितीयद्यूननाथेन सम्बन्धे तत्र संस्थिते ।\nअनारोग्यं महत्कष्टमात्मबन्धुवियोगकृत्",
+      "iast": "dvitīyadyūnanāthena sambandhe tatra saṃsthite |\nanārogyaṃ mahatkaṣṭamātmabandhuviyogakṛt"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "दुर्गादेवीजपं कुर्यान्मृत्युञ्जयजपं चरेत् ।\nएवं स्वान्तर्गते केतौ ततः सुखमवाप्नुयात्",
+      "iast": "durgādevījapaṃ kuryānmṛtyuñjayajapaṃ caret |\nevaṃ svāntargate ketau tataḥ sukhamavāpnuyāt"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "केतोरन्तर्गते शुक्रे स्वोच्चे स्वक्षेत्रसंयुते ।\nकेन्द्रत्रिकोणलाभे वा राज्यनाथेन संयुते",
+      "iast": "ketorantargate śukre svocce svakṣetrasaṃyute |\nkendratrikoṇalābhe vā rājyanāthena saṃyute"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "राजप्रीतिं च सौभाग्यं दिशात्स्वाम्बरसंकुलम् ।\nतत्काले श्रियमाप्नोति भाग्यकर्मेशसंयुते",
+      "iast": "rājaprītiṃ ca saubhāgyaṃ diśātsvāmbarasaṃkulam |\ntatkāle śriyamāpnoti bhāgyakarmeśasaṃyute"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "नष्टराज्यधनप्राप्तिं सुखवाहनसुत्तमम् ।\nसेतुस्नानादिकं चैव देवतादर्शनं महत्",
+      "iast": "naṣṭarājyadhanaprāptiṃ sukhavāhanasuttamam |\nsetusnānādikaṃ caiva devatādarśanaṃ mahat"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "महाराजप्रसादेन ग्रामभूम्यादिलाभकृत् ।\nदायेशात्केन्द्रकोणे वा दुश्चिक्ये लाभगेऽपि वा",
+      "iast": "mahārājaprasādena grāmabhūmyādilābhakṛt |\ndāyeśātkendrakoṇe vā duścikye lābhage'pi vā"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "देहारोग्यं शुभं चैव गृहे कल्याणशोभनम् ।\nभोजनाम्बरभूषाप्तिरथदोलादिलाभकृत्",
+      "iast": "dehārogyaṃ śubhaṃ caiva gṛhe kalyāṇaśobhanam |\nbhojanāmbarabhūṣāptirathadolādilābhakṛt"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "दायेशाद्रिपुरन्ध्रस्थे व्यये वा पापसंयुते ।\nअकस्मात्कलहं चैव पशुधान्यादिपीडनम्",
+      "iast": "dāyeśādripurandhrasthe vyaye vā pāpasaṃyute |\nakasmātkalahaṃ caiva paśudhānyādipīḍanam"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "नीचस्थे खेटसंयुक्ते लग्नात्षष्ठाष्टराशिगे ।\nस्वबन्धुजनवैषम्यं शिरोक्षिव्रणपीडनम्",
+      "iast": "nīcasthe kheṭasaṃyukte lagnātṣaṣṭhāṣṭarāśige |\nsvabandhujanavaiṣamyaṃ śirokṣivraṇapīḍanam"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "हृद्रोगं मानहानिं च धनधान्यपशुक्षयम् ।\nकलत्रपुत्रपीडायाः सञ्चारं च समादिशेत्",
+      "iast": "hṛdrogaṃ mānahāniṃ ca dhanadhānyapaśukṣayam |\nkalatraputrapīḍāyāḥ sañcāraṃ ca samādiśet"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "द्वितीयद्यूननाथे तु देहजाड्यं मनोरुजम् ।\nतद्दोषपरिहारार्थं दुर्गादेवीजपं चरेत् ।\nश्वेतां गां महिषीं दद्यादायुआरोग्यवृद्धये",
+      "iast": "dvitīyadyūnanāthe tu dehajāḍyaṃ manorujam |\ntaddoṣaparihārārthaṃ durgādevījapaṃ caret |\nśvetāṃ gāṃ mahiṣīṃ dadyādāyuārogyavṛddhaye"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "केतोरन्तर्गते सूर्ये स्वोच्चे स्वक्षेत्रगेऽपि वा ।\nकेन्द्रत्रिकोणलाभे वा शुभयुक्तनिरीक्षिते",
+      "iast": "ketorantargate sūrye svocce svakṣetrage'pi vā |\nkendratrikoṇalābhe vā śubhayuktanirīkṣite"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "धनधान्यादिलाभश्च राजानुग्रहवैभवम् ।\nअनेकशुभकार्याणि चेष्टसिद्धिः सुखावहा",
+      "iast": "dhanadhānyādilābhaśca rājānugrahavaibhavam |\nanekaśubhakāryāṇi ceṣṭasiddhiḥ sukhāvahā"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "अष्टमव्ययराशिस्थे पापग्रहसमन्विते ।\nतद्भुक्तौ राजभीतिश्च पितृमातृवियोगकृत्",
+      "iast": "aṣṭamavyayarāśisthe pāpagrahasamanvite |\ntadbhuktau rājabhītiśca pitṛmātṛviyogakṛt"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "विदेशगमनं चैव चौराहिविषपीडनम् ।\nराजमित्रविरोधश्च राजदण्डाद्धनक्षयः",
+      "iast": "videśagamanaṃ caiva caurāhiviṣapīḍanam |\nrājamitravirodhaśca rājadaṇḍāddhanakṣayaḥ"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "शोकरोगभयं चैव उष्णाधिक्यं ज्वरो भवेत् ।\nदायेशात्लेन्द्रकोणे वा लाभे वा धनसंस्थिते",
+      "iast": "śokarogabhayaṃ caiva uṣṇādhikyaṃ jvaro bhavet |\ndāyeśātlendrakoṇe vā lābhe vā dhanasaṃsthite"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "देहसौख्यं चार्थलाभ० पुत्रलाभो मनोदृढम् ।\nसर्वकार्यार्थसिद्धिः स्यात्स्वल्पग्रामाधिपत्ययुक्",
+      "iast": "dehasaukhyaṃ cārthalābha0 putralābho manodṛḍham |\nsarvakāryārthasiddhiḥ syātsvalpagrāmādhipatyayuk"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "दायेशाद्रन्ध्ररिःफे वा स्थिते वा पापसंयुते ।\nअन्नविघ्नो मनोबीतिर्धनधान्यपशुक्षयः",
+      "iast": "dāyeśādrandhrariḥphe vā sthite vā pāpasaṃyute |\nannavighno manobītirdhanadhānyapaśukṣayaḥ"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "आदौ मध्ये महाक्लेशानन्ते सौख्यं विनिर्दिशेत् ।\nद्वितीयसप्तमाधीशे ह्यपमृत्युर्भविष्यति",
+      "iast": "ādau madhye mahākleśānante saukhyaṃ vinirdiśet |\ndvitīyasaptamādhīśe hyapamṛtyurbhaviṣyati"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "तस्य शान्तिं प्रकुर्वीत स्वर्णं धेनुं प्रदापयेत् ।\nभास्करस्य प्रसादेन ततः सुखमवाप्नुयात्",
+      "iast": "tasya śāntiṃ prakurvīta svarṇaṃ dhenuṃ pradāpayet |\nbhāskarasya prasādena tataḥ sukhamavāpnuyāt"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "केतोरन्तर्गते चन्द्रे स्वोच्चे स्वक्षेत्रगेऽपि वा ।\nकेन्द्रत्रिकोणलाभे वा धने शुभसमन्विते",
+      "iast": "ketorantargate candre svocce svakṣetrage'pi vā |\nkendratrikoṇalābhe vā dhane śubhasamanvite"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "राजप्रीतिर्महोत्साहः कल्याणं च महत्सुखम् ।\nमहाराजप्रसादेन गृहभूम्यादिलाभकृत्",
+      "iast": "rājaprītirmahotsāhaḥ kalyāṇaṃ ca mahatsukham |\nmahārājaprasādena gṛhabhūmyādilābhakṛt"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "भोजनाम्बरपश्वादिव्यवसायेऽधिकं फलम् ।\nअश्ववाहनलाभश्च वस्त्रभरणभूषणम्",
+      "iast": "bhojanāmbarapaśvādivyavasāye'dhikaṃ phalam |\naśvavāhanalābhaśca vastrabharaṇabhūṣaṇam"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "देवालयतडागादिपुण्यधर्मादिसङ्ग्रहम् ।\nपुत्रदारादिसौख्यं च पूर्णचन्द्रः प्रयच्छति",
+      "iast": "devālayataḍāgādipuṇyadharmādisaṅgraham |\nputradārādisaukhyaṃ ca pūrṇacandraḥ prayacchati"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "क्षीणे वा नीचगे चन्द्रे षष्ठाष्टमव्ययराशिगे ।\nआत्मसौख्यं मनस्तापं कार्यविघ्नं महद्भयम्",
+      "iast": "kṣīṇe vā nīcage candre ṣaṣṭhāṣṭamavyayarāśige |\nātmasaukhyaṃ manastāpaṃ kāryavighnaṃ mahadbhayam"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "पितृमातृवियोगं च देहजाड्यं मनोव्यथाम् ।\nव्यवसायात्फलं कष्टं पशुनाशं भयं वदेत्",
+      "iast": "pitṛmātṛviyogaṃ ca dehajāḍyaṃ manovyathām |\nvyavasāyātphalaṃ kaṣṭaṃ paśunāśaṃ bhayaṃ vadet"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "दायेशात्केन्द्रकोणे वा लाभे वा बलसंयुते ।\nकृषिगोभूमिलाभं च इष्टबन्धुसमागमम्",
+      "iast": "dāyeśātkendrakoṇe vā lābhe vā balasaṃyute |\nkṛṣigobhūmilābhaṃ ca iṣṭabandhusamāgamam"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "तस्मात्स्वकार्यसिद्धिं च गृहे गोक्षीरमेव च ।\nभुक्त्यादौ शुभमारोग्यं मध्ये राजप्रियं शुभम्",
+      "iast": "tasmātsvakāryasiddhiṃ ca gṛhe gokṣīrameva ca |\nbhuktyādau śubhamārogyaṃ madhye rājapriyaṃ śubham"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "अन्ते तु राजभीतिं च विदेशगमनं तथा ।\nदूरयात्रादिसञ्चारं सम्बन्धिजनपूजनम्",
+      "iast": "ante tu rājabhītiṃ ca videśagamanaṃ tathā |\ndūrayātrādisañcāraṃ sambandhijanapūjanam"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "दायेशात्षष्ठरिःफे वा रन्ध्रे वा बलवर्जिते ।\nधनधान्यादिहानिश्च मनोव्यात्कुलमेव च",
+      "iast": "dāyeśātṣaṣṭhariḥphe vā randhre vā balavarjite |\ndhanadhānyādihāniśca manovyātkulameva ca"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "स्वबन्धुजनवैरं च भ्रातृपीडा तथैव च ।\nनिधनाधिपदोषेण द्विसप्तपतिसंयुते",
+      "iast": "svabandhujanavairaṃ ca bhrātṛpīḍā tathaiva ca |\nnidhanādhipadoṣeṇa dvisaptapatisaṃyute"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "अपमृत्युभयं तस्य शान्तिं कुर्याद्यथाविधि ।\nचन्द्रप्रीतिकरीं चैव ह्यायुरारोग्यसिद्धये",
+      "iast": "apamṛtyubhayaṃ tasya śāntiṃ kuryādyathāvidhi |\ncandraprītikarīṃ caiva hyāyurārogyasiddhaye"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "केतोरन्तर्गते भौमे लग्नात्केन्द्रत्रिकोणगे ।\nस्वोच्चे स्वक्षेत्रगे वाऽपि शुभग्रहयुतेक्षिते",
+      "iast": "ketorantargate bhaume lagnātkendratrikoṇage |\nsvocce svakṣetrage vā'pi śubhagrahayutekṣite"
+    },
+    {
+      "number": "38",
+      "id": "v38",
+      "devanagari": "आदौ शुभफलं चैव ग्रामभूम्यादिलाभकृत् ।\nधनधान्यादिलाभश्च चतुष्पाज्जीवलाभकृत्",
+      "iast": "ādau śubhaphalaṃ caiva grāmabhūmyādilābhakṛt |\ndhanadhānyādilābhaśca catuṣpājjīvalābhakṛt"
+    },
+    {
+      "number": "39",
+      "id": "v39",
+      "devanagari": "गृगारामक्षेत्रलाभो राजानुग्रहवैभवम् ।\nभाग्ये कर्मेशसम्बन्धे भूलाभः सौख्यमेव च",
+      "iast": "gṛgārāmakṣetralābho rājānugrahavaibhavam |\nbhāgye karmeśasambandhe bhūlābhaḥ saukhyameva ca"
+    },
+    {
+      "number": "40",
+      "id": "v40",
+      "devanagari": "दायेशात्केन्द्रकोणे वा दुश्चिक्ये लाभगेऽपि वा ।\nराजप्रीतियशोलाभः पुत्रमित्रादिसौख्यकृत्",
+      "iast": "dāyeśātkendrakoṇe vā duścikye lābhage'pi vā |\nrājaprītiyaśolābhaḥ putramitrādisaukhyakṛt"
+    },
+    {
+      "number": "41",
+      "id": "v41",
+      "devanagari": "तथाऽष्टमव्यये भौमे दायेशाद्धनगेऽपि वा ।\nद्रुतं करोति मरणं विदेशे चापदं भ्रमम्",
+      "iast": "tathā'ṣṭamavyaye bhaume dāyeśāddhanage'pi vā |\ndrutaṃ karoti maraṇaṃ videśe cāpadaṃ bhramam"
+    },
+    {
+      "number": "42",
+      "id": "v42",
+      "devanagari": "प्रमेहमूत्रकृच्छ्रादिचौरादिनृपपीडनम् ।\nकलहादि व्यथायुक्तं किञ्चित्सुखविवर्द्धनम्",
+      "iast": "pramehamūtrakṛcchrādicaurādinṛpapīḍanam |\nkalahādi vyathāyuktaṃ kiñcitsukhavivarddhanam"
+    },
+    {
+      "number": "43",
+      "id": "v43",
+      "devanagari": "द्वितीयद्यूननाथे तु तापज्वरविषाद्भयम् ।\nदारपीडा मनःक्लेशमपमृत्युभयं भवेत्",
+      "iast": "dvitīyadyūnanāthe tu tāpajvaraviṣādbhayam |\ndārapīḍā manaḥkleśamapamṛtyubhayaṃ bhavet"
+    },
+    {
+      "number": "44",
+      "id": "v44",
+      "devanagari": "अन्ड्वाहं प्रदद्यात्तु सर्वसम्पत्सुखावहम् ।\nततः शान्तिमवाप्नोति भौमग्रहप्रसादतः",
+      "iast": "anḍvāhaṃ pradadyāttu sarvasampatsukhāvaham |\ntataḥ śāntimavāpnoti bhaumagrahaprasādataḥ"
+    },
+    {
+      "number": "45",
+      "id": "v45",
+      "devanagari": "केतोरन्तर्गते राहौ स्वोच्चे मित्रस्वराशिगे ।\nकेन्द्रत्रिकोणे लाभे वा दुश्चिक्ये धनसंज्ञके",
+      "iast": "ketorantargate rāhau svocce mitrasvarāśige |\nkendratrikoṇe lābhe vā duścikye dhanasaṃjñake"
+    },
+    {
+      "number": "46",
+      "id": "v46",
+      "devanagari": "तत्काले धनलाभः स्यात्सञ्चारो भवति ध्रुवम् ।\nम्लेच्छप्रभुवशात्सौख्यं धन्धान्यफलादिकम्",
+      "iast": "tatkāle dhanalābhaḥ syātsañcāro bhavati dhruvam |\nmlecchaprabhuvaśātsaukhyaṃ dhandhānyaphalādikam"
+    },
+    {
+      "number": "47",
+      "id": "v47",
+      "devanagari": "चतुष्पाज्जीवलाभः स्याद्ग्रामभूम्यादिलाभकृत् ।\nभुक्त्यादौ क्लेशमाप्नोति मध्यान्ते सौख्यमाप्नुयात्",
+      "iast": "catuṣpājjīvalābhaḥ syādgrāmabhūmyādilābhakṛt |\nbhuktyādau kleśamāpnoti madhyānte saukhyamāpnuyāt"
+    },
+    {
+      "number": "48",
+      "id": "v48",
+      "devanagari": "रन्ध्रे वा व्ययगे राहौ पापसंदृष्टसंयुते ।\nबहुमूत्रं कृशं दीहं शीतज्वरविषाद्भयम्",
+      "iast": "randhre vā vyayage rāhau pāpasaṃdṛṣṭasaṃyute |\nbahumūtraṃ kṛśaṃ dīhaṃ śītajvaraviṣādbhayam"
+    },
+    {
+      "number": "49",
+      "id": "v49",
+      "devanagari": "चातुर्थिकज्वरं चैव क्षुद्रोपद्रवपीडनम् ।\nअकस्मात्कलहं चैव प्रमेहं शूलमादिशेत्",
+      "iast": "cāturthikajvaraṃ caiva kṣudropadravapīḍanam |\nakasmātkalahaṃ caiva pramehaṃ śūlamādiśet"
+    },
+    {
+      "number": "50",
+      "id": "v50",
+      "devanagari": "द्वितीयसप्तमस्थे वा तदा क्लेशं महद्भयम् ।\nतद्दोषपरिहारार्थं दुर्गादेवीजपं चरेत्",
+      "iast": "dvitīyasaptamasthe vā tadā kleśaṃ mahadbhayam |\ntaddoṣaparihārārthaṃ durgādevījapaṃ caret"
+    },
+    {
+      "number": "51",
+      "id": "v51",
+      "devanagari": "केतोरन्तर्गते जीवे कन्द्रे लाभे त्रिकोणगे ।\nस्वोच्चे स्वक्षेत्रगे वापि लग्नाधिपसमन्विते",
+      "iast": "ketorantargate jīve kandre lābhe trikoṇage |\nsvocce svakṣetrage vāpi lagnādhipasamanvite"
+    },
+    {
+      "number": "52",
+      "id": "v52",
+      "devanagari": "कर्मभाग्याधिपैर्युक्ते धनधान्यार्थसंपदम् ।\nराजप्रीतिं तदोत्साहमश्वांदोल्यादिकं दिशेत्",
+      "iast": "karmabhāgyādhipairyukte dhanadhānyārthasaṃpadam |\nrājaprītiṃ tadotsāhamaśvāṃdolyādikaṃ diśet"
+    },
+    {
+      "number": "53",
+      "id": "v53",
+      "devanagari": "गृहे कल्याणसम्पत्तिं पुत्रलाभं महोत्सवहम् ।\nपुण्यतीर्थं महोत्साहं सत्कर्म च सुखावहम्",
+      "iast": "gṛhe kalyāṇasampattiṃ putralābhaṃ mahotsavaham |\npuṇyatīrthaṃ mahotsāhaṃ satkarma ca sukhāvaham"
+    },
+    {
+      "number": "54",
+      "id": "v54",
+      "devanagari": "इष्टदेवप्रसादेन विजयं कार्यलाभकृत् ।\nराजसंल्लापकार्याणि नूतनप्रभुदर्शनम्",
+      "iast": "iṣṭadevaprasādena vijayaṃ kāryalābhakṛt |\nrājasaṃllāpakāryāṇi nūtanaprabhudarśanam"
+    },
+    {
+      "number": "55",
+      "id": "v55",
+      "devanagari": "षष्ठाष्टमव्यये जीवे दायेशान्नीचगेऽपि वा ।\nचौराहिव्रणभीतिं च धनधान्यादिनाशनम्",
+      "iast": "ṣaṣṭhāṣṭamavyaye jīve dāyeśānnīcage'pi vā |\ncaurāhivraṇabhītiṃ ca dhanadhānyādināśanam"
+    },
+    {
+      "number": "56",
+      "id": "v56",
+      "devanagari": "पुत्रदारावियोगं च त्वतीवक्लेशसम्भवम् ।\nआदौ सुभफलं चैव अन्ते क्लेशकरं वदेत्",
+      "iast": "putradārāviyogaṃ ca tvatīvakleśasambhavam |\nādau subhaphalaṃ caiva ante kleśakaraṃ vadet"
+    },
+    {
+      "number": "57",
+      "id": "v57",
+      "devanagari": "दायेशात्केन्द्रकोणे वा दुश्चिक्ये लाभगेऽपि वा ।\nशुभयुक्ते नृपप्रीतिर्विचित्राम्बरभूषणम्",
+      "iast": "dāyeśātkendrakoṇe vā duścikye lābhage'pi vā |\nśubhayukte nṛpaprītirvicitrāmbarabhūṣaṇam"
+    },
+    {
+      "number": "58",
+      "id": "v58",
+      "devanagari": "दूरदेशप्रयाणं च स्वबन्धुजनपोषणम् ।\nभोजनाम्बरपश्वादि भुक्त्यादौ देहपीडनम्",
+      "iast": "dūradeśaprayāṇaṃ ca svabandhujanapoṣaṇam |\nbhojanāmbarapaśvādi bhuktyādau dehapīḍanam"
+    },
+    {
+      "number": "59",
+      "id": "v59",
+      "devanagari": "अन्ते तु स्थानचलनमकस्मात्कलहो भवेत् ।\nद्वितीयद्यूननाथे तु ह्यपमृत्युर्भविष्यति",
+      "iast": "ante tu sthānacalanamakasmātkalaho bhavet |\ndvitīyadyūnanāthe tu hyapamṛtyurbhaviṣyati"
+    },
+    {
+      "number": "60",
+      "id": "v60",
+      "devanagari": "तद्दोषपरिहारार्थं शिवसाहस्रकं जपेत् ।\nमहामृत्युञ्जयं जाप्यं सर्वोपद्रवनाशनम्",
+      "iast": "taddoṣaparihārārthaṃ śivasāhasrakaṃ japet |\nmahāmṛtyuñjayaṃ jāpyaṃ sarvopadravanāśanam"
+    },
+    {
+      "number": "61",
+      "id": "v61",
+      "devanagari": "केतोरन्तर्गते मन्दे स्वदशायां तु पीडनम् ।\nबन्धोः क्लेशो मनस्तापश्चतुष्पाज्जीवलाभकृत्",
+      "iast": "ketorantargate mande svadaśāyāṃ tu pīḍanam |\nbandhoḥ kleśo manastāpaścatuṣpājjīvalābhakṛt"
+    },
+    {
+      "number": "62",
+      "id": "v62",
+      "devanagari": "राजकार्यकलापेन धननाशो महद्भयम् ।\nस्थानाच्च्युतिः प्रवासश्च मार्गे चौरभयं भवेत्",
+      "iast": "rājakāryakalāpena dhananāśo mahadbhayam |\nsthānāccyutiḥ pravāsaśca mārge caurabhayaṃ bhavet"
+    },
+    {
+      "number": "63",
+      "id": "v63",
+      "devanagari": "आलस्यं मनसो हानिश्चाष्टमे व्ययराशिगे ।\nमीनत्रिकोणगे मन्दे तुलायां स्वर्क्षगेऽपि वा",
+      "iast": "ālasyaṃ manaso hāniścāṣṭame vyayarāśige |\nmīnatrikoṇage mande tulāyāṃ svarkṣage'pi vā"
+    },
+    {
+      "number": "64",
+      "id": "v64",
+      "devanagari": "केन्द्रत्रिकोणलाभे वा दुश्चिक्ये वा शुभांशके ।\nशुभदृष्टयुते चैव सर्वकार्यार्थसाधनम्",
+      "iast": "kendratrikoṇalābhe vā duścikye vā śubhāṃśake |\nśubhadṛṣṭayute caiva sarvakāryārthasādhanam"
+    },
+    {
+      "number": "65",
+      "id": "v65",
+      "devanagari": "स्वप्रभोश्च महत्सौख्यं भ्रमणं च सुखावहम् ।\nस्वग्रामे सुखसम्पत्तिः स्ववर्गे राजदर्शनम्",
+      "iast": "svaprabhośca mahatsaukhyaṃ bhramaṇaṃ ca sukhāvaham |\nsvagrāme sukhasampattiḥ svavarge rājadarśanam"
+    },
+    {
+      "number": "66",
+      "id": "v66",
+      "devanagari": "दायेशात्षष्ठरिःफे वा अष्टमे पापसंयुते ।\nदेहतापो मनस्तापः कार्ये विघ्नो महद्भयम्",
+      "iast": "dāyeśātṣaṣṭhariḥphe vā aṣṭame pāpasaṃyute |\ndehatāpo manastāpaḥ kārye vighno mahadbhayam"
+    },
+    {
+      "number": "67",
+      "id": "v67",
+      "devanagari": "आलस्यं मानहानिश्च पितृमात्रोर्विनाशनम् ।\nद्वितीयद्यूननाथे तु ह्यपमृत्युभयं भवेत्",
+      "iast": "ālasyaṃ mānahāniśca pitṛmātrorvināśanam |\ndvitīyadyūnanāthe tu hyapamṛtyubhayaṃ bhavet"
+    },
+    {
+      "number": "68",
+      "id": "v68",
+      "devanagari": "तद्दोषपैर्हारार्थं तिलहोमं च कारयेत् ।\nकृष्णां गां महिषीं दद्यादायुरारोग्यवृद्धये",
+      "iast": "taddoṣapairhārārthaṃ tilahomaṃ ca kārayet |\nkṛṣṇāṃ gāṃ mahiṣīṃ dadyādāyurārogyavṛddhaye"
+    },
+    {
+      "number": "69",
+      "id": "v69",
+      "devanagari": "केतोरन्तर्गते सौम्ये केन्द्रलाभत्रिकोणगे ।\nस्वोच्चे स्वक्षेत्रसंयुक्ते राज्यलाभो महत्सुखम्",
+      "iast": "ketorantargate saumye kendralābhatrikoṇage |\nsvocce svakṣetrasaṃyukte rājyalābho mahatsukham"
+    },
+    {
+      "number": "70",
+      "id": "v70",
+      "devanagari": "सत्कथाश्रवणं दानं धर्मसिद्धिः सुखावहा ।\nभूलाभः पुत्रलाभश्च शुभगोष्ठीधनागमः",
+      "iast": "satkathāśravaṇaṃ dānaṃ dharmasiddhiḥ sukhāvahā |\nbhūlābhaḥ putralābhaśca śubhagoṣṭhīdhanāgamaḥ"
+    },
+    {
+      "number": "71",
+      "id": "v71",
+      "devanagari": "अयत्नाद्धर्मलब्धिश्च विवाहश्च भविष्यति ।\nगृहे शुभकरं कर्म वस्त्राभरणभूषणम्",
+      "iast": "ayatnāddharmalabdhiśca vivāhaśca bhaviṣyati |\ngṛhe śubhakaraṃ karma vastrābharaṇabhūṣaṇam"
+    },
+    {
+      "number": "72",
+      "id": "v72",
+      "devanagari": "भाग्यकर्माधिपैर्युक्ते भाग्यवृद्धिः सुखावहा ।\nविद्वद्गोष्ठीकथाभिश्च कालक्षेपो भविष्यति",
+      "iast": "bhāgyakarmādhipairyukte bhāgyavṛddhiḥ sukhāvahā |\nvidvadgoṣṭhīkathābhiśca kālakṣepo bhaviṣyati"
+    },
+    {
+      "number": "73",
+      "id": "v73",
+      "devanagari": "षष्ठाष्टमव्यये सौम्ये मन्दाराहियुतेक्षिते ।\nविरोधो राजवर्गैश्च परगेहनिवासनम्",
+      "iast": "ṣaṣṭhāṣṭamavyaye saumye mandārāhiyutekṣite |\nvirodho rājavargaiśca paragehanivāsanam"
+    },
+    {
+      "number": "74",
+      "id": "v74",
+      "devanagari": "वाहनाम्बरपश्वादिधनधान्यादिनाशकृत् ।\nभुक्त्यादौ शोभनं प्रोक्तं मध्ये सौख्यं धनागमः",
+      "iast": "vāhanāmbarapaśvādidhanadhānyādināśakṛt |\nbhuktyādau śobhanaṃ proktaṃ madhye saukhyaṃ dhanāgamaḥ"
+    },
+    {
+      "number": "75",
+      "id": "v75",
+      "devanagari": "अन्ते क्लेशकरं चैव दारपुत्रादिपीडनम् ।\nदायेशात्केन्द्रगे सौम्ये त्रिकोणे लाभगेऽपि वा",
+      "iast": "ante kleśakaraṃ caiva dāraputrādipīḍanam |\ndāyeśātkendrage saumye trikoṇe lābhage'pi vā"
+    },
+    {
+      "number": "76",
+      "id": "v76",
+      "devanagari": "देहारोग्यं महांल्लाभः पुत्रकल्याणवैभवम् ।\nभोजनाम्बरपश्वादिव्यवसायेऽधिकं फलम्",
+      "iast": "dehārogyaṃ mahāṃllābhaḥ putrakalyāṇavaibhavam |\nbhojanāmbarapaśvādivyavasāye'dhikaṃ phalam"
+    },
+    {
+      "number": "77",
+      "id": "v77",
+      "devanagari": "दायेशात्षष्ठरन्ध्रे वा व्यये वा बलवर्जिते ।\nतद्भुक्त्यादौ महाक्लेशो दारपुत्रादिपीडनम्",
+      "iast": "dāyeśātṣaṣṭharandhre vā vyaye vā balavarjite |\ntadbhuktyādau mahākleśo dāraputrādipīḍanam"
+    },
+    {
+      "number": "78",
+      "id": "v78",
+      "devanagari": "राजभीतिकरश्चैव मध्ये तीर्थकरो भवेत् ।\nद्वितीयद्यूननाथे तु ह्यपमृत्युर्भविष्यति",
+      "iast": "rājabhītikaraścaiva madhye tīrthakaro bhavet |\ndvitīyadyūnanāthe tu hyapamṛtyurbhaviṣyati"
+    },
+    {
+      "number": "79",
+      "id": "v79",
+      "devanagari": "तद्दोषपरिहारार्थं विष्णुसाहस्रकं जपेत् ।\nततः सुखमवाप्नोति श्रीहरेश्च प्रसादतः",
+      "iast": "taddoṣaparihārārthaṃ viṣṇusāhasrakaṃ japet |\ntataḥ sukhamavāpnoti śrīhareśca prasādataḥ"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "74",
+  "title": {
+    "ru": "Сударшана-чакра",
+    "en": "Sudarshana chakra"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85876",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथोच्यते मया विप्र रहस्यं ज्ञानमुत्तमम् ।\nजगतामुपकाराय यत् प्रोक्तं ब्रह्मण स्वयम्",
+      "iast": "athocyate mayā vipra rahasyaṃ jñānamuttamam |\njagatāmupakārāya yat proktaṃ brahmaṇa svayam"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "चक्रं सुदर्शनं नाम यद्वशात् प्रस्फुटं फलम् ।\nनृणां तन्वादिभावानां ज्ञातुं शक्नोति दैववित्",
+      "iast": "cakraṃ sudarśanaṃ nāma yadvaśāt prasphuṭaṃ phalam |\nnṛṇāṃ tanvādibhāvānāṃ jñātuṃ śaknoti daivavit"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "जन्मतो मृत्युपर्यन्तं वर्षमासदिनोद्भवम् ।\nशुभं वाऽप्यशुभं सर्वं तच्छृणुष्वैकमानसः",
+      "iast": "janmato mṛtyuparyantaṃ varṣamāsadinodbhavam |\nśubhaṃ vā'pyaśubhaṃ sarvaṃ tacchṛṇuṣvaikamānasaḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "एककेन्द्रोद्भवं रम्यं लिखेद् वृत्तत्रयं द्विज ।\nद्वादशारं च तत् कुर्याद् भवेदेवं सुदर्शनम्",
+      "iast": "ekakendrodbhavaṃ ramyaṃ likhed vṛttatrayaṃ dvija |\ndvādaśāraṃ ca tat kuryād bhavedevaṃ sudarśanam"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "तत्राद्यवृत्ते लग्नाद्या भावा लेख्याः सखेचराः ।\nतदूर्ध्ववृत्ते चन्द्राच्च भवाः खेटसमन्विताः",
+      "iast": "tatrādyavṛtte lagnādyā bhāvā lekhyāḥ sakhecarāḥ |\ntadūrdhvavṛtte candrācca bhavāḥ kheṭasamanvitāḥ"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "तदूर्ध्ववृत्ते सूर्याच्च क्रमात् भवा ग्रहान्विताः ।\nएवमेकैकभावेऽत्र भवेद्भानां त्रयं त्रयम्",
+      "iast": "tadūrdhvavṛtte sūryācca kramāt bhavā grahānvitāḥ |\nevamekaikabhāve'tra bhavedbhānāṃ trayaṃ trayam"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "अत्र तु प्रथमो भावो लग्नेन्दुरविभिर्युतः ।\nतं प्रकल्प्य तनुं त्वग्रे ज्ञेया भावा धनादयः",
+      "iast": "atra tu prathamo bhāvo lagnenduravibhiryutaḥ |\ntaṃ prakalpya tanuṃ tvagre jñeyā bhāvā dhanādayaḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "तत्र तत्र ग्रहस्थित्या ज्ञेयं तत्तत्फलं बुधैः ।\nतनुभावे शुभः सूर्यो ज्ञेयोऽन्यत्राशुभप्रदः",
+      "iast": "tatra tatra grahasthityā jñeyaṃ tattatphalaṃ budhaiḥ |\ntanubhāve śubhaḥ sūryo jñeyo'nyatrāśubhapradaḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "पापोऽपि स्वोच्चराशिस्थो न भवत्यशुभप्रदः ।\nएवं शुभाऽशुभं दृष्ट्वा तत्तद्भावफलं वदेत्",
+      "iast": "pāpo'pi svoccarāśistho na bhavatyaśubhapradaḥ |\nevaṃ śubhā'śubhaṃ dṛṣṭvā tattadbhāvaphalaṃ vadet"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "यो भावः स्वामिसौम्याभ्यां युक्तो दृष्टोऽयमेधते ।\nपापैर्दृष्टो युतो यो वा तस्य हानिः प्रजायते",
+      "iast": "yo bhāvaḥ svāmisaumyābhyāṃ yukto dṛṣṭo'yamedhate |\npāpairdṛṣṭo yuto yo vā tasya hāniḥ prajāyate"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "ज्ञेयं सग्रहभावस्य ग्रहयोगसमं फलम् ।\nअग्रहस्य तु भावस्य ग्रहदृष्टिसमं फलम्",
+      "iast": "jñeyaṃ sagrahabhāvasya grahayogasamaṃ phalam |\nagrahasya tu bhāvasya grahadṛṣṭisamaṃ phalam"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "शुभैरेव शुभं पापैर्शुभं मिश्रखेचरैः ।\nशुभाधिके शुभं ज्ञेयमशुभं त्वशुभाधिके",
+      "iast": "śubhaireva śubhaṃ pāpairśubhaṃ miśrakhecaraiḥ |\nśubhādhike śubhaṃ jñeyamaśubhaṃ tvaśubhādhike"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "एवं भावेषु खेटानां योगं दृष्टिं विलोक्य च ।\nतारतम्येन वाच्यानि फलानि द्विजसत्तम",
+      "iast": "evaṃ bhāveṣu kheṭānāṃ yogaṃ dṛṣṭiṃ vilokya ca |\ntāratamyena vācyāni phalāni dvijasattama"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "यत्र नैव ग्रहः कश्चिन्न दृष्टि कस्यचिद् भवेत् ।\nतदा तद्भावजं ज्ञेयं तत्स्वामिवशतः फलम्",
+      "iast": "yatra naiva grahaḥ kaścinna dṛṣṭi kasyacid bhavet |\ntadā tadbhāvajaṃ jñeyaṃ tatsvāmivaśataḥ phalam"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "शुभोऽपि शुभवर्गेषु ह्यधिकेष्वशुभप्रदः ।\nपापोऽपि शुभवर्गेषु ह्यधिकेषु शुभप्रदः",
+      "iast": "śubho'pi śubhavargeṣu hyadhikeṣvaśubhapradaḥ |\npāpo'pi śubhavargeṣu hyadhikeṣu śubhapradaḥ"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "स्वभोच्चस्य शुभस्यात्र वर्गा ज्ञेयाः शुभवाहाः ।\nशत्रोः क्रूरस्य नीचस्य षड्वर्गा अशुभप्रदाः",
+      "iast": "svabhoccasya śubhasyātra vargā jñeyāḥ śubhavāhāḥ |\nśatroḥ krūrasya nīcasya ṣaḍvargā aśubhapradāḥ"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "एवं सर्वेषु खेटेषु भवेष्वपि द्विजोत्तम ।\nशुभाशुभत्वं सञ्चिन्य्त ततस्तत्फलमादिशेत्",
+      "iast": "evaṃ sarveṣu kheṭeṣu bhaveṣvapi dvijottama |\nśubhāśubhatvaṃ sañcinyta tatastatphalamādiśet"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "यदा सुदर्शनादेव फलं सिद्ध्यति देहनाम् ।\nतदा किं मुनिभिः सर्वैर्लग्नादेव फलं स्मृतम्",
+      "iast": "yadā sudarśanādeva phalaṃ siddhyati dehanām |\ntadā kiṃ munibhiḥ sarvairlagnādeva phalaṃ smṛtam"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "इति म संशयो जातस्तं छेत्तुमर्हति ।\nपृथग्भगौ यदाऽर्केन्दू लग्नादन्यत्र संस्थितौ",
+      "iast": "iti ma saṃśayo jātastaṃ chettumarhati |\npṛthagbhagau yadā'rkendū lagnādanyatra saṃsthitau"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "तदा सुदर्शनाच्चक्रात् फलं वाच्यं विचक्षणैः ।\nएकभे द्वौ त्रयो वा चेत् तदा लग्नात् फलं वदेत्",
+      "iast": "tadā sudarśanāccakrāt phalaṃ vācyaṃ vicakṣaṇaiḥ |\nekabhe dvau trayo vā cet tadā lagnāt phalaṃ vadet"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "अथ विप्र प्रवक्ष्येऽहं प्रतिवर्षादिजं फलम् ।\nअस्मात् सुदर्शनादेव दशान्तरदशावशात्",
+      "iast": "atha vipra pravakṣye'haṃ prativarṣādijaṃ phalam |\nasmāt sudarśanādeva daśāntaradaśāvaśāt"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "तन्वाद्यैर्वर्षमास्सार्धद्विकधस्रान् प्रवर्तयेत् ।\nभवेशादिद्वादशानां दशा वर्षेषु कल्पयेत्",
+      "iast": "tanvādyairvarṣamāssārdhadvikadhasrān pravartayet |\nbhaveśādidvādaśānāṃ daśā varṣeṣu kalpayet"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "तदाद्यन्तर्दशास्तद्वन्मासादौ तद्बलैः फलम् ।\nतं तं भावं प्रकल्प्याङ्कं तत्तत्तन्वादिजं द्विज",
+      "iast": "tadādyantardaśāstadvanmāsādau tadbalaiḥ phalam |\ntaṃ taṃ bhāvaṃ prakalpyāṅkaṃ tattattanvādijaṃ dvija"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "तत् तल्लग्नात् केन्द्रकोणाष्टमे सौम्याः शुभप्रदाः ।\nयत्र भावे सैंहिकेयो भवेत् तद्भावहानिकृत्",
+      "iast": "tat tallagnāt kendrakoṇāṣṭame saumyāḥ śubhapradāḥ |\nyatra bhāve saiṃhikeyo bhavet tadbhāvahānikṛt"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "पापा वा यत्र बहवस्तत्तद्भावविनाशनम् ।\nविरिष्फारिशुभैः पापैस्त्रिषडायस्थितैः शुभम्",
+      "iast": "pāpā vā yatra bahavastattadbhāvavināśanam |\nviriṣphāriśubhaiḥ pāpaistriṣaḍāyasthitaiḥ śubham"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "एवं प्रत्यब्दमासादौ भावानां फलचिन्तनम् ।\nद्वादशानां दशाऽवृत्त्या दशाश्चायुषि चिन्तयेत्",
+      "iast": "evaṃ pratyabdamāsādau bhāvānāṃ phalacintanam |\ndvādaśānāṃ daśā'vṛttyā daśāścāyuṣi cintayet"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "एवं सुदर्शनाच्चक्राद् वर्षमासादिजं फलम् ।\nज्ञात्वा तथाष्टवर्गोत्थमुभाभ्यां फलनिर्णयः",
+      "iast": "evaṃ sudarśanāccakrād varṣamāsādijaṃ phalam |\njñātvā tathāṣṭavargotthamubhābhyāṃ phalanirṇayaḥ"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "उभयत्र समत्वे हि सम्पूर्णं तत् फलं वदेत् ।\nविषमत्वे यदाधिक्यं तत्फलं च बलक्रमात्",
+      "iast": "ubhayatra samatve hi sampūrṇaṃ tat phalaṃ vadet |\nviṣamatve yadādhikyaṃ tatphalaṃ ca balakramāt"
+    }
+  ]
+}

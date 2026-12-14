@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "67",
+  "title": {
+    "ru": "Трикона-шодхана",
+    "en": "Trikona reduction"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85861",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "एवं सलग्नखेतानां विढायाष्तकवर्गकम् ।\nथ्रिकोणशोढनं कुर्याधाधौ सर्वंषु राशिषु",
+      "iast": "evaṃ salagnakhetānāṃ viḍhāyāṣtakavargakam |\nthrikoṇaśoḍhanaṃ kuryādhādhau sarvaṃṣu rāśiṣu"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "थ्रिकोणं कठ्यथे विप्र मेषसिंहढनूंष्यठ ।\nव्त्ऱ्षकन्याम्त्ऱ्गस्याश्च युग्मथौलिघतास्थठा",
+      "iast": "thrikoṇaṃ kaṭhyathe vipra meṣasiṃhaḍhanūṃṣyaṭha |\nvtṟṣakanyāmtṟgasyāśca yugmathaulighatāsthaṭhā"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "कर्कव्त्ऱ्श्चिकमीनाश्च थ्रिकोणाः स्युः परस्परम् ।\nअढोऽढः सर्वराशीनामष्तवर्गफलं न्यसेथ्",
+      "iast": "karkavtṟścikamīnāśca thrikoṇāḥ syuḥ parasparam |\naḍho'ḍhaḥ sarvarāśīnāmaṣtavargaphalaṃ nyaseth"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "थ्रिकोणेषु च यन्न्यूनं थथ्थुल्यं थ्रिषु शोढयेथ् ।\nएकस्मिन् भवने शून्यं थथ् थ्रिकोणं न शोढयेथ्",
+      "iast": "thrikoṇeṣu ca yannyūnaṃ thaththulyaṃ thriṣu śoḍhayeth |\nekasmin bhavane śūnyaṃ thath thrikoṇaṃ na śoḍhayeth"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "समथ्वे सर्वगेहेषु सर्वं संशोढयेध् बुढः ।\nपश्चाथ् विपश्चिथा कार्यमेकाढिपथिशोढनम्",
+      "iast": "samathve sarvageheṣu sarvaṃ saṃśoḍhayedh buḍhaḥ |\npaścāth vipaścithā kāryamekāḍhipathiśoḍhanam"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "77",
+  "title": {
+    "ru": "Три гуны",
+    "en": "The three gunas"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85882",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथो गुणवशेनाहं कथयामि फलं द्विज ।\nसत्त्वग्रहोदये जातो भवेत्सत्त्वाधिकः सुधीः",
+      "iast": "atho guṇavaśenāhaṃ kathayāmi phalaṃ dvija |\nsattvagrahodaye jāto bhavetsattvādhikaḥ sudhīḥ"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "रजःखेटोदये विज्ञो रजोगुणसमन्वितः ।\nतमःखेटोदये मूर्खो भवेज्जातस्तमोऽधिकः",
+      "iast": "rajaḥkheṭodaye vijño rajoguṇasamanvitaḥ |\ntamaḥkheṭodaye mūrkho bhavejjātastamo'dhikaḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "गुणसाम्ययुतो जातो गुणसाम्यखगोदये ।\nएवं चतुर्विधा विप्र जायन्तो जन्तवो भुवि",
+      "iast": "guṇasāmyayuto jāto guṇasāmyakhagodaye |\nevaṃ caturvidhā vipra jāyanto jantavo bhuvi"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "उत्तमो मध्यमो नीच उदासीन इति क्रमात् ।\nतेषां गुणानहं वक्ष्ये नारदारिप्रभाषितान्",
+      "iast": "uttamo madhyamo nīca udāsīna iti kramāt |\nteṣāṃ guṇānahaṃ vakṣye nāradāriprabhāṣitān"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "शमो दमस्तपः शौचं क्षान्तिरार्जवमेव च ।\nअलोभः सत्यवादित्वं जने सत्त्वाधिके गुणाः",
+      "iast": "śamo damastapaḥ śaucaṃ kṣāntirārjavameva ca |\nalobhaḥ satyavāditvaṃ jane sattvādhike guṇāḥ"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "शौर्यं तेजो धृतिर्दाक्ष्यं युद्धे चाऽप्यपलायनम् ।\nसाधूनां रक्षणं चेति गुणा ज्ञेया रजोऽधिके",
+      "iast": "śauryaṃ tejo dhṛtirdākṣyaṃ yuddhe cā'pyapalāyanam |\nsādhūnāṃ rakṣaṇaṃ ceti guṇā jñeyā rajo'dhike"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "लोभश्चासत्यवादित्वं जाड्यमालस्यमेव च ।\nसेवाकर्मपटुत्वंच गुणा एते तमोऽधिके",
+      "iast": "lobhaścāsatyavāditvaṃ jāḍyamālasyameva ca |\nsevākarmapaṭutvaṃca guṇā ete tamo'dhike"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "कृषिकर्मणि वाणिज्ये पटुत्वं पशुपालने ।\nसत्यासत्यप्रभाषित्वं गुणसाम्ये गुणा इमे",
+      "iast": "kṛṣikarmaṇi vāṇijye paṭutvaṃ paśupālane |\nsatyāsatyaprabhāṣitvaṃ guṇasāmye guṇā ime"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "गतैश्च लक्षणैर्लक्ष्य उत्तमो मध्यमोऽधमः ।\nउदासीनश्च विप्रेन्द तं तत्कर्मणि योजयेत्",
+      "iast": "gataiśca lakṣaṇairlakṣya uttamo madhyamo'dhamaḥ |\nudāsīnaśca viprenda taṃ tatkarmaṇi yojayet"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "द्वाभ्यामेकोऽधिको यश्च तस्याधिक्यं निगद्यते ।\nअन्यथा गुणसाम्यं च विज्ञेयं द्विजसत्तम",
+      "iast": "dvābhyāmeko'dhiko yaśca tasyādhikyaṃ nigadyate |\nanyathā guṇasāmyaṃ ca vijñeyaṃ dvijasattama"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "सेव्यसेवकयोरेवं कन्यकावरयोरपि ।\nगुणैः सदृशयोरेव प्रीतिर्भवति निश्चला",
+      "iast": "sevyasevakayorevaṃ kanyakāvarayorapi |\nguṇaiḥ sadṛśayoreva prītirbhavati niścalā"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "उदासीनोऽधमस्यैवमुदासीनस्य मध्यमः ।\nमध्यमस्योत्तमो विप्र प्रभवत्याश्रयो मुदे",
+      "iast": "udāsīno'dhamasyaivamudāsīnasya madhyamaḥ |\nmadhyamasyottamo vipra prabhavatyāśrayo mude"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "अतोऽवरा वरात् कन्य सेव्यतः सेवकोऽवरः ।\nगुणैस्ततः सुखोत्पत्तिरन्यथा हानिरेव हि",
+      "iast": "ato'varā varāt kanya sevyataḥ sevako'varaḥ |\nguṇaistataḥ sukhotpattiranyathā hānireva hi"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "वीर्यं क्षेत्रं प्रसूतेश्च समयः सङ्गतिस्तथा ।\nउत्तमादिगुणे हेतुर्बलवानुत्तरोत्तरम्",
+      "iast": "vīryaṃ kṣetraṃ prasūteśca samayaḥ saṅgatistathā |\nuttamādiguṇe heturbalavānuttarottaram"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "अतः प्रसूतिकालस्य सदृशो जातके गुणः ।\nजायते तं परीक्ष्यैव फलं वाच्यं विचक्षणैः",
+      "iast": "ataḥ prasūtikālasya sadṛśo jātake guṇaḥ |\njāyate taṃ parīkṣyaiva phalaṃ vācyaṃ vicakṣaṇaiḥ"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "कालः सृजति भूतनि पात्यथो संहरत्यपि ।\nइश्वरः सर्वलोकानामव्ययो भगवान् विभु",
+      "iast": "kālaḥ sṛjati bhūtani pātyatho saṃharatyapi |\niśvaraḥ sarvalokānāmavyayo bhagavān vibhu"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "तच्छक्तिः प्रकृतिः प्रोक्ता मुनिभिस्त्रिगुणात्मिका ।\nतथा विभक्तोऽव्यक्तोऽपि व्यक्तो भवति देहिनाम्",
+      "iast": "tacchaktiḥ prakṛtiḥ proktā munibhistriguṇātmikā |\ntathā vibhakto'vyakto'pi vyakto bhavati dehinām"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "चतुर्धाऽवयवास्तस्य स्वगुणैश्च चतुर्विधः ।\nजायन्ते ह्युत्तमो मध्ये उदासीनोऽधमः क्रमात्",
+      "iast": "caturdhā'vayavāstasya svaguṇaiśca caturvidhaḥ |\njāyante hyuttamo madhye udāsīno'dhamaḥ kramāt"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "उत्तमे तूत्तमो जन्तुर्मध्येऽङ्गे च मध्यमः ।\nउदासीने ह्यदासीनो जायते चाऽधमेऽधमः",
+      "iast": "uttame tūttamo janturmadhye'ṅge ca madhyamaḥ |\nudāsīne hyadāsīno jāyate cā'dhame'dhamaḥ"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "उत्तमाङ्गं शरिस्तस्य मध्यमाङ्गमुरःस्थलम् ।\nजंघाद्वयौदासीनमधमं पदमुच्यते",
+      "iast": "uttamāṅgaṃ śaristasya madhyamāṅgamuraḥsthalam |\njaṃghādvayaudāsīnamadhamaṃ padamucyate"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "एवं गुणवशादेव कालभेदः प्रजायते ।\nजातिभेदस्तु तद्भेदाज्जायतेऽत्र चराचरे",
+      "iast": "evaṃ guṇavaśādeva kālabhedaḥ prajāyate |\njātibhedastu tadbhedājjāyate'tra carācare"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "एवं भगवता सृष्टं विभुना स्वगुणैः समम् ।\nचतुर्विधेन कालेन जगदेतच्चतुर्विधम्",
+      "iast": "evaṃ bhagavatā sṛṣṭaṃ vibhunā svaguṇaiḥ samam |\ncaturvidhena kālena jagadetaccaturvidham"
+    }
+  ]
+}

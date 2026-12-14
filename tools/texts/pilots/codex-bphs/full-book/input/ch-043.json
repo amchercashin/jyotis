@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "43",
+  "title": {
+    "ru": "Расчёты долголетия",
+    "en": "Longevity calculations"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85821",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "धनाध्नाख्ययोगौ च कथितौ भवता मुने ।\nनराणामायुषो ज्ञानं कथयस्व महामते",
+      "iast": "dhanādhnākhyayogau ca kathitau bhavatā mune |\nnarāṇāmāyuṣo jñānaṃ kathayasva mahāmate"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "साधु पृष्टं त्वया विप्र जनानां च हितेच्छया ।\nकथयाम्यायुषो ज्ञानं दुर्ज्ञेयं यत् सुरैरपि",
+      "iast": "sādhu pṛṣṭaṃ tvayā vipra janānāṃ ca hitecchayā |\nkathayāmyāyuṣo jñānaṃ durjñeyaṃ yat surairapi"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "आयुर्ज्ञानविभेदास्तु बहुभिर्बहुधोदिताः ।\nतेषां सारांशमादाय प्र्वदामि तवाऽग्रतः",
+      "iast": "āyurjñānavibhedāstu bahubhirbahudhoditāḥ |\nteṣāṃ sārāṃśamādāya prvadāmi tavā'grataḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "स्वोच्चनीचादिसंस्थित्या ग्रहा आयुःप्रदायकाः ।\nस्वस्ववीर्यवशैर्नैवं नक्षत्राण् च राशयः",
+      "iast": "svoccanīcādisaṃsthityā grahā āyuḥpradāyakāḥ |\nsvasvavīryavaśairnaivaṃ nakṣatrāṇ ca rāśayaḥ"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "पिण्डायुः प्रथमं तत्र ग्रहस्थितिवशादहम् ।\nकथयामि द्विजश्रेष्ठ श्रणुष्वेकाग्रमानसः",
+      "iast": "piṇḍāyuḥ prathamaṃ tatra grahasthitivaśādaham |\nkathayāmi dvijaśreṣṭha śraṇuṣvekāgramānasaḥ"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "क्रमात् सूर्यादिखेटेषु स्वस्वोच्चस्थानगेष्विह ।\nनन्देन्दवस्तच्वमितास्तिथयोऽर्काः शरेन्दवः",
+      "iast": "kramāt sūryādikheṭeṣu svasvoccasthānageṣviha |\nnandendavastacvamitāstithayo'rkāḥ śarendavaḥ"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "प्रकृयतो विंशतिश्चाब्दा आयुःपिण्डाः प्रकीर्तिताः ।\nनीचगेष्वेतदर्धञ्च ज्ञेयं मध्येऽनुपाततः",
+      "iast": "prakṛyato viṃśatiścābdā āyuḥpiṇḍāḥ prakīrtitāḥ |\nnīcageṣvetadardhañca jñeyaṃ madhye'nupātataḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "स्वच्चशुद्धौ ग्रहः शोध्यः षड्भादूनो भमण्ड्लात् ।\nस्वपिण्डगुणितो भक्तो भादिमानेन वत्सराः",
+      "iast": "svaccaśuddhau grahaḥ śodhyaḥ ṣaḍbhādūno bhamaṇḍlāt |\nsvapiṇḍaguṇito bhakto bhādimānena vatsarāḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "अस्तगस्तु हरेत्स्वार्ध विना शुक्रशनैश्चरौ ।\nवक्रचारं विना त्र्यांशां शज्ञुराशौ हरेद् ग्रहः",
+      "iast": "astagastu haretsvārdha vinā śukraśanaiścarau |\nvakracāraṃ vinā tryāṃśāṃ śajñurāśau hared grahaḥ"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "सर्वार्धत्रिचतुःपञ्चषष्ठभागं क्रमाद् ग्रहः ।\nव्ययाद्वामं स्थितः पापो हरेत् सौम्यश्च तद्दलम्",
+      "iast": "sarvārdhatricatuḥpañcaṣaṣṭhabhāgaṃ kramād grahaḥ |\nvyayādvāmaṃ sthitaḥ pāpo haret saumyaśca taddalam"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "एकभे तु बहुष्वेको हरेत्स्वांशां बली ग्रहः ।\nनाऽत्र क्षीणस्य चन्द्रस्य पापत्वं मुनिभिः स्मृतम्",
+      "iast": "ekabhe tu bahuṣveko haretsvāṃśāṃ balī grahaḥ |\nnā'tra kṣīṇasya candrasya pāpatvaṃ munibhiḥ smṛtam"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "लग्नांशलिप्तिका हत्वा प्रत्येकं विहगायुषा ।\nभाज्या मण्डललिप्ताभिर्लब्धं वर्षादि शोधयेत्",
+      "iast": "lagnāṃśaliptikā hatvā pratyekaṃ vihagāyuṣā |\nbhājyā maṇḍalaliptābhirlabdhaṃ varṣādi śodhayet"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "स्वायुषो लग्नगे सूर्ये मङ्गले च शनैश्चरे ।\nतदर्धं शुभसंदृष्टे पातयेद् द्विजसत्तम",
+      "iast": "svāyuṣo lagnage sūrye maṅgale ca śanaiścare |\ntadardhaṃ śubhasaṃdṛṣṭe pātayed dvijasattama"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "लग्नराशिसमाश्चाब्दा भागाद्यैरनुपाततः ।\nमासादिका इतीच्छन्ति लग्नायुः केऽपि कोविदाः",
+      "iast": "lagnarāśisamāścābdā bhāgādyairanupātataḥ |\nmāsādikā itīcchanti lagnāyuḥ ke'pi kovidāḥ"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "लग्नादायोंऽशतुल्यः स्यादन्तरे चाऽनुपाततः ।\nतत्पतौ बलसंयुक्ते राशितुल्यं च भाघिपे",
+      "iast": "lagnādāyoṃ'śatulyaḥ syādantare cā'nupātataḥ |\ntatpatau balasaṃyukte rāśitulyaṃ ca bhāghipe"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "अथ विप्र निसर्गायुः खेटानां कथयाम्यहम् ।\nचन्द्रारज्ञसितेज्यार्कशनीनां क्रमशोब्दका",
+      "iast": "atha vipra nisargāyuḥ kheṭānāṃ kathayāmyaham |\ncandrārajñasitejyārkaśanīnāṃ kramaśobdakā"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "एकद्वयंकनखा धृत्यः कृतिः पंचाशदेव हि ।\nजन्मकालात् क्रमाज् ज्ञेया दशाश्चैता निसर्गजाः",
+      "iast": "ekadvayaṃkanakhā dhṛtyaḥ kṛtiḥ paṃcāśadeva hi |\njanmakālāt kramāj jñeyā daśāścaitā nisargajāḥ"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "अथां्शायु सलग्नानां खेटानां कथयाम्यहम् ।\nनवांश्राशितुल्यानि खेटो वर्षाणि यच्छति",
+      "iast": "athāṃśāyu salagnānāṃ kheṭānāṃ kathayāmyaham |\nnavāṃśrāśitulyāni kheṭo varṣāṇi yacchati"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "भादिं खगं खगैः सूर्यैर्हत्वा तद्भगणादिकम् ।\nकृत्वाऽर्क्रशेषितं ज्ञेयमब्दाद्यंशायुषः स्फुटम्",
+      "iast": "bhādiṃ khagaṃ khagaiḥ sūryairhatvā tadbhagaṇādikam |\nkṛtvā'rkraśeṣitaṃ jñeyamabdādyaṃśāyuṣaḥ sphuṭam"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "पिण्डायुरिव तत्रापि हानिं कुर्याद् विचक्षणः ।\nअत्राऽपरो विशेषोऽपि कैम्चिद् विज्ञैरुदाहृतः",
+      "iast": "piṇḍāyuriva tatrāpi hāniṃ kuryād vicakṣaṇaḥ |\natrā'paro viśeṣo'pi kaimcid vijñairudāhṛtaḥ"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "साधितायुः खगे स्वोच्चे स्वर्क्षे वा त्रिगुणं स्मृतम् ।\nद्विगुणं स्वनवांशस्थे स्वद्रेष्काणे तथोत्तमे",
+      "iast": "sādhitāyuḥ khage svocce svarkṣe vā triguṇaṃ smṛtam |\ndviguṇaṃ svanavāṃśasthe svadreṣkāṇe tathottame"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "उभयत्र गते खेटे कार्यं त्रिगुणमेव हि ।\nहानिद्वयेऽर्धहानिः स्यादित्यायुः प्रस्फुटं नृणाम्",
+      "iast": "ubhayatra gate kheṭe kāryaṃ triguṇameva hi |\nhānidvaye'rdhahāniḥ syādityāyuḥ prasphuṭaṃ nṛṇām"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "एवं संसाध्य चान्येषां हन्यात् स्वस्वपरायुषा ।\nनृणां परायुषा भक्त्वा तेषामायुः स्फुटं भवेत्",
+      "iast": "evaṃ saṃsādhya cānyeṣāṃ hanyāt svasvaparāyuṣā |\nnṛṇāṃ parāyuṣā bhaktvā teṣāmāyuḥ sphuṭaṃ bhavet"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "अथायुः परमं वक्ष्ये नानाजातिसमुद्भवम् ।\nअनन्तसंख्यं देवानामृषीणां च द्विजोत्तम",
+      "iast": "athāyuḥ paramaṃ vakṣye nānājātisamudbhavam |\nanantasaṃkhyaṃ devānāmṛṣīṇāṃ ca dvijottama"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "गृध्रोलूक्शुकध्वांक्षसर्पाणां च सहस्रकम् ।\nश्येनवानरभल्लुकमण्डूकानां शतत्रयम्",
+      "iast": "gṛdhrolūkśukadhvāṃkṣasarpāṇāṃ ca sahasrakam |\nśyenavānarabhallukamaṇḍūkānāṃ śatatrayam"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "पंचशदुत्तरशतं राक्षसानां प्रकीर्तितम् ।\nनगणां कुञ्जराणां च विंशोत्तरशतं तथा",
+      "iast": "paṃcaśaduttaraśataṃ rākṣasānāṃ prakīrtitam |\nnagaṇāṃ kuñjarāṇāṃ ca viṃśottaraśataṃ tathā"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "द्वात्रिंशद् घोटकानाञ्च पंचविंशत् खरोष्ट्रयोः ।\nवृषाणां महिषाणां च चतुर्विंशतिवत्सरम्",
+      "iast": "dvātriṃśad ghoṭakānāñca paṃcaviṃśat kharoṣṭrayoḥ |\nvṛṣāṇāṃ mahiṣāṇāṃ ca caturviṃśativatsaram"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "विंशत्यायुर्मयूराणां छागादीनां च षोडश ।\nहंसानां पंचनव च पिकानां द्वादशाब्दकाः",
+      "iast": "viṃśatyāyurmayūrāṇāṃ chāgādīnāṃ ca ṣoḍaśa |\nhaṃsānāṃ paṃcanava ca pikānāṃ dvādaśābdakāḥ"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "शुनां पारावतानां च कुक्कुटानां द्वादशाब्दकाः ।\nबुद्बुदाद्यण्डजानां च परायुः सप्तवत्सराः",
+      "iast": "śunāṃ pārāvatānāṃ ca kukkuṭānāṃ dvādaśābdakāḥ |\nbudbudādyaṇḍajānāṃ ca parāyuḥ saptavatsarāḥ"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "यदेतदधुना प्रोक्तं त्रिधायुद्विजसत्तम ।\nतेषु किञ्च कदा ग्राह्यमिति ते कथयाम्यहम्",
+      "iast": "yadetadadhunā proktaṃ tridhāyudvijasattama |\nteṣu kiñca kadā grāhyamiti te kathayāmyaham"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "विलग्नपे बलोपेते शुभदृष्टेंश्शसम्भवभ् ।\nरवौ पिंडोद्भवं ग्राह्यं चन्द्रे नैसर्गिकं तथा",
+      "iast": "vilagnape balopete śubhadṛṣṭeṃśśasambhavabh |\nravau piṃḍodbhavaṃ grāhyaṃ candre naisargikaṃ tathā"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "बलसाम्ये द्वयोर्योगदलमायुः प्रकीर्तितम् ।\nत्रयाणां त्रियुतेस्त्र्यंशसमं ज्ञेयं द्विजोत्तम",
+      "iast": "balasāmye dvayoryogadalamāyuḥ prakīrtitam |\ntrayāṇāṃ triyutestryaṃśasamaṃ jñeyaṃ dvijottama"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "अथाऽन्यदपि वक्ष्यामि श्र्रिणु त्वं द्विजसत्तम ।\nकैश्चिल्लग्नाष्टमेशाभ्यां मन्देन्दुभ्यां तथैव च",
+      "iast": "athā'nyadapi vakṣyāmi śrriṇu tvaṃ dvijasattama |\nkaiścillagnāṣṭameśābhyāṃ mandendubhyāṃ tathaiva ca"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "लग्नहोराविलग्नाभ्यां स्फुटमायुः प्रकीर्तितम् ।\nआदौ लग्नाष्टमेशाभ्यां योगमेकं विचिन्तयेत्",
+      "iast": "lagnahorāvilagnābhyāṃ sphuṭamāyuḥ prakīrtitam |\nādau lagnāṣṭameśābhyāṃ yogamekaṃ vicintayet"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "द्वितीयं मन्दचन्द्राभ्यां योगं पश्येद् द्विजोत्तम ।\nलग्नहोराविलग्नाभ्यां तृतीयं परिचिन्तयेत्",
+      "iast": "dvitīyaṃ mandacandrābhyāṃ yogaṃ paśyed dvijottama |\nlagnahorāvilagnābhyāṃ tṛtīyaṃ paricintayet"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "चरराशौ स्थितौ द्वौ चित् तदा दीर्घमुदाहृतम् ।\nएकः स्थिरेऽपरो द्वन्द्वे दीर्घमायुस्तथापि हि",
+      "iast": "cararāśau sthitau dvau cit tadā dīrghamudāhṛtam |\nekaḥ sthire'paro dvandve dīrghamāyustathāpi hi"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "एकश्चरे स्थिरेऽन्यश्चेत् तदामध्यमुदाहृतम् ।\nद्वौ वा द्वन्द्वे स्थितौ विप्र मध्यमायुस्तथापि च",
+      "iast": "ekaścare sthire'nyaścet tadāmadhyamudāhṛtam |\ndvau vā dvandve sthitau vipra madhyamāyustathāpi ca"
+    },
+    {
+      "number": "38",
+      "id": "v38",
+      "devanagari": "एकश्चरेऽपरो द्वन्द्वे द्वौ वा स्थिरगतौ तदा ।\nजातकस्य तदाऽल्पायुर्ज्ञेयमेवं द्विजोत्तम",
+      "iast": "ekaścare'paro dvandve dvau vā sthiragatau tadā |\njātakasya tadā'lpāyurjñeyamevaṃ dvijottama"
+    },
+    {
+      "number": "39",
+      "id": "v39",
+      "devanagari": "योगत्रयेण योगाभ्यां सिद्धं यद् ग्राह्यमेव तत् ।\nयोगत्रयविसंवादे लग्नहोराविलग्नतः",
+      "iast": "yogatrayeṇa yogābhyāṃ siddhaṃ yad grāhyameva tat |\nyogatrayavisaṃvāde lagnahorāvilagnataḥ"
+    },
+    {
+      "number": "40",
+      "id": "v40",
+      "devanagari": "लग्ने वा सप्तमे चन्द्रे ग्राह्यं मन्देन्दुतस्तदा ।\nह्रासो वृद्धिश्च कक्ष्याया विचिन्त्या सर्वदा बुधैः",
+      "iast": "lagne vā saptame candre grāhyaṃ mandendutastadā |\nhrāso vṛddhiśca kakṣyāyā vicintyā sarvadā budhaiḥ"
+    },
+    {
+      "number": "41",
+      "id": "v41",
+      "devanagari": "दीर्घे योगत्रयेणैवं नखचन्द्रसमाब्दकाः ।\nयोगद्वयेन वस्वाशा योगैकेन रसांककाः",
+      "iast": "dīrghe yogatrayeṇaivaṃ nakhacandrasamābdakāḥ |\nyogadvayena vasvāśā yogaikena rasāṃkakāḥ"
+    },
+    {
+      "number": "42",
+      "id": "v42",
+      "devanagari": "मध्ये योगत्रयेणैवं खाष्टतुल्याब्दकाः स्मृताः ।\nद्व्यगा योगद्वयेनाऽत्रयोगैकेनाब्धिषण्मिताः",
+      "iast": "madhye yogatrayeṇaivaṃ khāṣṭatulyābdakāḥ smṛtāḥ |\ndvyagā yogadvayenā'trayogaikenābdhiṣaṇmitāḥ"
+    },
+    {
+      "number": "43",
+      "id": "v43",
+      "devanagari": "अल्पे योगत्रयेणाऽत्रद्वात्रिंशन्मितवत्सराः ।\nयोगद्वयेन षट्त्रिंशात् योगैकेन च खाब्धयः",
+      "iast": "alpe yogatrayeṇā'tradvātriṃśanmitavatsarāḥ |\nyogadvayena ṣaṭtriṃśāt yogaikena ca khābdhayaḥ"
+    },
+    {
+      "number": "44",
+      "id": "v44",
+      "devanagari": "एवं दीर्घसमाल्पेषु खाब्धयो रसवह्नयः ।\nखण्डा दन्तमितास्तेभ्यः स्फुटमायुः प्रसाधयेत्",
+      "iast": "evaṃ dīrghasamālpeṣu khābdhayo rasavahnayaḥ |\nkhaṇḍā dantamitāstebhyaḥ sphuṭamāyuḥ prasādhayet"
+    },
+    {
+      "number": "45",
+      "id": "v45",
+      "devanagari": "पूर्ण राश्यादिगे चान्ते हानिर्मध्येऽनुपाततः ।\nयोगकारकखेटांशयोगस्तत्संख्यया हृतः",
+      "iast": "pūrṇa rāśyādige cānte hānirmadhye'nupātataḥ |\nyogakārakakheṭāṃśayogastatsaṃkhyayā hṛtaḥ"
+    },
+    {
+      "number": "46",
+      "id": "v46",
+      "devanagari": "लब्धांशास्तु यथाप्राप्तखण्डघ्नास्त्रिंशतोद्धृताः ।\nलब्धवर्षादिभिर्हीनं प्राप्तायुः प्रस्फुटं भवेत्",
+      "iast": "labdhāṃśāstu yathāprāptakhaṇḍaghnāstriṃśatoddhṛtāḥ |\nlabdhavarṣādibhirhīnaṃ prāptāyuḥ prasphuṭaṃ bhavet"
+    },
+    {
+      "number": "47",
+      "id": "v47",
+      "devanagari": "योगहेतौ शनौ कक्ष्याह्रासोऽन्यैर्वृद्धिरुच्यते ।\nन स्वर्क्षतुङ्गगे नो वा पापमात्रयुतेक्षिते",
+      "iast": "yogahetau śanau kakṣyāhrāso'nyairvṛddhirucyate |\nna svarkṣatuṅgage no vā pāpamātrayutekṣite"
+    },
+    {
+      "number": "48",
+      "id": "v48",
+      "devanagari": "लग्नसप्तमगे जीवे शुभमात्रयुतेक्षिते ।\nकथितस्यायुषो विप्र कक्ष्यावृद्धिः प्रजायते",
+      "iast": "lagnasaptamage jīve śubhamātrayutekṣite |\nkathitasyāyuṣo vipra kakṣyāvṛddhiḥ prajāyate"
+    },
+    {
+      "number": "49",
+      "id": "v49",
+      "devanagari": "अनायुश्चेद् भवेदल्पमल्पान्मध्यं प्रजायते ।\nमध्यमाज्जायते दीर्घं दीर्घायुश्चेत्ततोऽधिकम्",
+      "iast": "anāyuśced bhavedalpamalpānmadhyaṃ prajāyate |\nmadhyamājjāyate dīrghaṃ dīrghāyuścettato'dhikam"
+    },
+    {
+      "number": "50",
+      "id": "v50",
+      "devanagari": "योगहेतौ गुरवेवं कक्ष्यावृद्धेश्च लक्षणम् ।\nएतस्माद् वैपरीत्येन कक्ष्याह्रासः शनौ भवेत्",
+      "iast": "yogahetau guravevaṃ kakṣyāvṛddheśca lakṣaṇam |\netasmād vaiparītyena kakṣyāhrāsaḥ śanau bhavet"
+    },
+    {
+      "number": "51",
+      "id": "v51",
+      "devanagari": "आयुषो बहुधा भेदाः कथिता भवताऽधुना ।\nकतिधा सा कदाऽनायुरमितायुः कदा भवेत्",
+      "iast": "āyuṣo bahudhā bhedāḥ kathitā bhavatā'dhunā |\nkatidhā sā kadā'nāyuramitāyuḥ kadā bhavet"
+    },
+    {
+      "number": "52",
+      "id": "v52",
+      "devanagari": "बालारिष्टं योगारिष्टमल्पं मध्यञ्च दीर्घकम् ।\nदिव्यं चैवाऽमितं चैवं सप्तधायुः प्रकीर्तितम्",
+      "iast": "bālāriṣṭaṃ yogāriṣṭamalpaṃ madhyañca dīrghakam |\ndivyaṃ caivā'mitaṃ caivaṃ saptadhāyuḥ prakīrtitam"
+    },
+    {
+      "number": "53",
+      "id": "v53",
+      "devanagari": "बालारिष्टे समा अष्टौ योगारिष्टे च विंशतिः ।\nद्वात्रिंशद् वत्ररा अल्पे चतुष्षष्टिस्तु मध्यमे",
+      "iast": "bālāriṣṭe samā aṣṭau yogāriṣṭe ca viṃśatiḥ |\ndvātriṃśad vatrarā alpe catuṣṣaṣṭistu madhyame"
+    },
+    {
+      "number": "54",
+      "id": "v54",
+      "devanagari": "विंशाधिकश्तं दीर्घे दिव्ये वर्षसहस्रकम् ।\nतदूर्ध्वममितं पुण्यैरमितैराप्यते जनैः",
+      "iast": "viṃśādhikaśtaṃ dīrghe divye varṣasahasrakam |\ntadūrdhvamamitaṃ puṇyairamitairāpyate janaiḥ"
+    },
+    {
+      "number": "55",
+      "id": "v55",
+      "devanagari": "चन्द्रेज्यौ च कुलीरांगे ज्न्! असिअतु केन्द्रसंस्थितौ ।\nअन्ये त्र्यायारिगाः खेटा अमितायुस्तदा भवेत्",
+      "iast": "candrejyau ca kulīrāṃge jn! asiatu kendrasaṃsthitau |\nanye tryāyārigāḥ kheṭā amitāyustadā bhavet"
+    },
+    {
+      "number": "56",
+      "id": "v56",
+      "devanagari": "सौम्याः केन्द्रत्रिकोणस्थाः पापास्त्र्यायारिगास्तथा ।\nशुभराशौ स्थिते रन्ध्रे दिव्यमायुस्तदा भवेत्",
+      "iast": "saumyāḥ kendratrikoṇasthāḥ pāpāstryāyārigāstathā |\nśubharāśau sthite randhre divyamāyustadā bhavet"
+    },
+    {
+      "number": "57",
+      "id": "v57",
+      "devanagari": "गोपुरांशे गुरौ केन्द्रे शुक्रे पारावतांशके ।\nत्रिकोणे कर्कटे लग्ने युगान्तायुस्तदा द्विज",
+      "iast": "gopurāṃśe gurau kendre śukre pārāvatāṃśake |\ntrikoṇe karkaṭe lagne yugāntāyustadā dvija"
+    },
+    {
+      "number": "58",
+      "id": "v58",
+      "devanagari": "देवलोकांशके मन्दे कुजे पारावतांशके ।\nगुरौ सिंहासनांशेऽङ्गे जातो मुनिसमो भवेत्",
+      "iast": "devalokāṃśake mande kuje pārāvatāṃśake |\ngurau siṃhāsanāṃśe'ṅge jāto munisamo bhavet"
+    },
+    {
+      "number": "59",
+      "id": "v59",
+      "devanagari": "सुयोगैर्वर्ध्यते ह्यायुः कुयोगैर्हीयते तथा ।\nअतो योगानहं वक्ष्ये पूर्णमध्याल्पकारकान्",
+      "iast": "suyogairvardhyate hyāyuḥ kuyogairhīyate tathā |\nato yogānahaṃ vakṣye pūrṇamadhyālpakārakān"
+    },
+    {
+      "number": "60",
+      "id": "v60",
+      "devanagari": "केन्द्रे शुभग्रहैर्युक्ते लग्नेशे च शुभान्विते ।\nसन्दृष्टे गुरुणा वाऽपि पूर्णमायुयुस्तदा भवेत्",
+      "iast": "kendre śubhagrahairyukte lagneśe ca śubhānvite |\nsandṛṣṭe guruṇā vā'pi pūrṇamāyuyustadā bhavet"
+    },
+    {
+      "number": "61",
+      "id": "v61",
+      "devanagari": "केन्द्रस्थिते विलग्नेशे गुरुशुक्रसमन्विते ।\nताभ्यां निरीक्षिते वाऽपि पूर्णमायुर्विनिर्दिशेत्",
+      "iast": "kendrasthite vilagneśe guruśukrasamanvite |\ntābhyāṃ nirīkṣite vā'pi pūrṇamāyurvinirdiśet"
+    },
+    {
+      "number": "62",
+      "id": "v62",
+      "devanagari": "उच्चस्थितैस्त्रिभिः खेटैर्लग्नरन्ध्रशसंयुतैः ।\nअष्टमे पापहीने च पूर्णमायुर्विनिर्दिशेत्",
+      "iast": "uccasthitaistribhiḥ kheṭairlagnarandhraśasaṃyutaiḥ |\naṣṭame pāpahīne ca pūrṇamāyurvinirdiśet"
+    },
+    {
+      "number": "63",
+      "id": "v63",
+      "devanagari": "अष्टमस्थैस्त्रिभि खेटैः स्वोच्चमित्रस्ववर्गगैः ।\nलग्नेशे बलसंयुक्ते दीर्घमायुस्तदा भवेत्",
+      "iast": "aṣṭamasthaistribhi kheṭaiḥ svoccamitrasvavargagaiḥ |\nlagneśe balasaṃyukte dīrghamāyustadā bhavet"
+    },
+    {
+      "number": "64",
+      "id": "v64",
+      "devanagari": "स्वभोच्चस्थेन केनापि नभौगेन समन्वितः ।\nअष्टमेशः शनिर्वापि दीर्घमायुर्विनिर्दिशेत्",
+      "iast": "svabhoccasthena kenāpi nabhaugena samanvitaḥ |\naṣṭameśaḥ śanirvāpi dīrghamāyurvinirdiśet"
+    },
+    {
+      "number": "65",
+      "id": "v65",
+      "devanagari": "त्रिषडायगतैः पापैः शुभैः केन्द्रत्रिकोणगैः ।\nलग्नेशे बलसंयुक्ते दीर्घमायुर्विनिर्दिशेत्",
+      "iast": "triṣaḍāyagataiḥ pāpaiḥ śubhaiḥ kendratrikoṇagaiḥ |\nlagneśe balasaṃyukte dīrghamāyurvinirdiśet"
+    },
+    {
+      "number": "66",
+      "id": "v66",
+      "devanagari": "षट्सप्तरन्ध्रभवेषु शुभखेटयुतेषु च ।\nत्रिभवेषु च पापेषु पूर्णमायुर्विनिर्दिशेत्",
+      "iast": "ṣaṭsaptarandhrabhaveṣu śubhakheṭayuteṣu ca |\ntribhaveṣu ca pāpeṣu pūrṇamāyurvinirdiśet"
+    },
+    {
+      "number": "67",
+      "id": "v67",
+      "devanagari": "शत्रुव्ययगताः पापा लग्नेशो यदि केन्द्रगः ।\nरविमित्रं च रन्ध्रेशः पूर्णमायुस्तथापि हि",
+      "iast": "śatruvyayagatāḥ pāpā lagneśo yadi kendragaḥ |\nravimitraṃ ca randhreśaḥ pūrṇamāyustathāpi hi"
+    },
+    {
+      "number": "68",
+      "id": "v68",
+      "devanagari": "आयुः स्थानस्थिताः पापाः कर्मेशः स्वोच्चगो यदा ।\nतथापि दीर्घमायु स्यात् विज्ञेयं द्विजसत्तम",
+      "iast": "āyuḥ sthānasthitāḥ pāpāḥ karmeśaḥ svoccago yadā |\ntathāpi dīrghamāyu syāt vijñeyaṃ dvijasattama"
+    },
+    {
+      "number": "69",
+      "id": "v69",
+      "devanagari": "द्विस्वभावगृहे लग्ने लग्नेशे केन्द्रसंस्थिते ।\nस्वोच्चराशित्रिकोणे वा दीर्घमायुर्विनिर्दिशेत्",
+      "iast": "dvisvabhāvagṛhe lagne lagneśe kendrasaṃsthite |\nsvoccarāśitrikoṇe vā dīrghamāyurvinirdiśet"
+    },
+    {
+      "number": "70",
+      "id": "v70",
+      "devanagari": "द्विस्वभावगृहे लग्ने लग्नेशाद् बलसंयुतात् ।\nद्वौ पापौ यदि केन्द्रस्थौ दीर्घमायुस्तदा भवेत्",
+      "iast": "dvisvabhāvagṛhe lagne lagneśād balasaṃyutāt |\ndvau pāpau yadi kendrasthau dīrghamāyustadā bhavet"
+    },
+    {
+      "number": "71",
+      "id": "v71",
+      "devanagari": "लग्नाष्टमेशयोर्मध्ये यः खेटः प्रबलो भवेत् ।\nतस्मिन् केन्द्रगते दीर्घ मध्यं पणफरस्थिते",
+      "iast": "lagnāṣṭameśayormadhye yaḥ kheṭaḥ prabalo bhavet |\ntasmin kendragate dīrgha madhyaṃ paṇapharasthite"
+    },
+    {
+      "number": "72",
+      "id": "v72",
+      "devanagari": "आपोक्लिमे स्थिते स्वल्पमायुर्भवति निश्चितम् ।\nलग्नेशे च रवेर्मित्रे दीर्घंमायुः समे समम्",
+      "iast": "āpoklime sthite svalpamāyurbhavati niścitam |\nlagneśe ca ravermitre dīrghaṃmāyuḥ same samam"
+    },
+    {
+      "number": "73",
+      "id": "v73",
+      "devanagari": "शत्रौ स्वल्पं वदेदित्थमष्टमेशादपि स्मृतम् ।\nमित्रमध्याऽरिभावस्थे तस्मिन्नेवं फलं वदेत्",
+      "iast": "śatrau svalpaṃ vadeditthamaṣṭameśādapi smṛtam |\nmitramadhyā'ribhāvasthe tasminnevaṃ phalaṃ vadet"
+    },
+    {
+      "number": "74",
+      "id": "v74",
+      "devanagari": "सहजाधीशभूपुत्रौ द्वौ रन्ध्रेशशनैश्चरौ ।\nअस्तौ वा पापदृग्युक्तौ स्वल्पमायुः प्रयच्छतः",
+      "iast": "sahajādhīśabhūputrau dvau randhreśaśanaiścarau |\nastau vā pāpadṛgyuktau svalpamāyuḥ prayacchataḥ"
+    },
+    {
+      "number": "75",
+      "id": "v75",
+      "devanagari": "षष्ठेऽष्टमे व्यये वाऽपि लग्नेशे पापसंयुते ।\nस्व पायुरनपत्यो वा शुभदृग्योगवर्जिते",
+      "iast": "ṣaṣṭhe'ṣṭame vyaye vā'pi lagneśe pāpasaṃyute |\nsva pāyuranapatyo vā śubhadṛgyogavarjite"
+    },
+    {
+      "number": "76",
+      "id": "v76",
+      "devanagari": "चतुष्ट्यगते पापे शुभदृष्टिविवर्जिते ।\nबलहीने विग्लनेशे स्वल्पमायुर्विनिर्दिशेत्",
+      "iast": "catuṣṭyagate pāpe śubhadṛṣṭivivarjite |\nbalahīne viglaneśe svalpamāyurvinirdiśet"
+    },
+    {
+      "number": "77",
+      "id": "v77",
+      "devanagari": "व्ययार्थौ पापसंयुक्तौ शुभदृग्योगवर्जितौ ।\nस्वल्पमायुस्तदा ज्ञेयं निर्विशंकं द्विजोत्तम",
+      "iast": "vyayārthau pāpasaṃyuktau śubhadṛgyogavarjitau |\nsvalpamāyustadā jñeyaṃ nirviśaṃkaṃ dvijottama"
+    },
+    {
+      "number": "78",
+      "id": "v78",
+      "devanagari": "लग्नरन्ध्रेशयोरेवं दुःस्थयोर्बलहीनयोः ।\nस्वल्पमायुर्बुधैर्ज्ञेयं मिश्रयोगाच्च मध्यमम्",
+      "iast": "lagnarandhreśayorevaṃ duḥsthayorbalahīnayoḥ |\nsvalpamāyurbudhairjñeyaṃ miśrayogācca madhyamam"
+    }
+  ]
+}

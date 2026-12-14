@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "9",
+  "title": {
+    "ru": "Аришта",
+    "en": "Arishta"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74385",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "आदौ जन्माङ्गतो विप्र रिष्टाऽरिष्टं विचारयेत्।\nततस्तन्वादिभावानां जातकस्य फलं वदेत्",
+      "iast": "ādau janmāṅgato vipra riṣṭā'riṣṭaṃ vicārayet|\ntatastanvādibhāvānāṃ jātakasya phalaṃ vadet"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "चतुर्विंशतिवर्षाणि यावद् गच्छन्ति जन्मतः।\nजन्मारिष्टं तु तावत् स्यादायुर्दायुं न चिन्तयेत्",
+      "iast": "caturviṃśativarṣāṇi yāvad gacchanti janmataḥ|\njanmāriṣṭaṃ tu tāvat syādāyurdāyuṃ na cintayet"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "षष्ठाष्टरिष्फगश्चन्द्रः क्रूरौः खेटैश्च वीक्षितः।\nजातस्य मृत्युदः सद्यस्त्वष्टर्षैः शुभक्षितः",
+      "iast": "ṣaṣṭhāṣṭariṣphagaścandraḥ krūrauḥ kheṭaiśca vīkṣitaḥ|\njātasya mṛtyudaḥ sadyastvaṣṭarṣaiḥ śubhakṣitaḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "शशिवन्मृत्युदाः सौम्याश्चेद्वक्राः क्रूरवीक्षिताः।\nशिशोर्जातस्य मासेन लग्ने सौम्यविवर्जिते",
+      "iast": "śaśivanmṛtyudāḥ saumyāścedvakrāḥ krūravīkṣitāḥ|\nśiśorjātasya māsena lagne saumyavivarjite"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "यस्य जन्मनि धीस्थाः स्युः सूर्यार्कीन्दुकुजाभधाः।\nतस्य त्वाशु जनित्री च भ्राता च निधनं व्रजेत्",
+      "iast": "yasya janmani dhīsthāḥ syuḥ sūryārkīndukujābhadhāḥ|\ntasya tvāśu janitrī ca bhrātā ca nidhanaṃ vrajet"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "पापेक्षितो युतो भौमो लग्नगो न शुभेक्षितः।\nमृत्युदस्त्वष्टमस्थोऽपि सौरेणार्केण वा युतः",
+      "iast": "pāpekṣito yuto bhaumo lagnago na śubhekṣitaḥ|\nmṛtyudastvaṣṭamastho'pi saureṇārkeṇa vā yutaḥ"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "चन्द्रसूर्यग्रहे राहुश्चन्द्रसूर्ययुतो यदि।\nसौरिभौमेक्षितं लग्नं पक्षमेकं स जीवति",
+      "iast": "candrasūryagrahe rāhuścandrasūryayuto yadi|\nsauribhaumekṣitaṃ lagnaṃ pakṣamekaṃ sa jīvati"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "कर्मस्थाने स्थितः सौरिः शत्रुस्थाने कलानिधिः।\nक्षितिजः सप्तमस्थाने सह मात्रा विपद्यते",
+      "iast": "karmasthāne sthitaḥ sauriḥ śatrusthāne kalānidhiḥ|\nkṣitijaḥ saptamasthāne saha mātrā vipadyate"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "लग्ने भास्करपुत्रश्च निधने चन्द्रमा यदि।\nतृतीयस्थो यदा जीवः स याति यममन्दिरम्",
+      "iast": "lagne bhāskaraputraśca nidhane candramā yadi|\ntṛtīyastho yadā jīvaḥ sa yāti yamamandiram"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "होरायां नवमे सूर्यः सप्तमस्थः शनैश्चरः।\nएकादशे गुरुः सुक्रो मासमेकं स जीवति",
+      "iast": "horāyāṃ navame sūryaḥ saptamasthaḥ śanaiścaraḥ|\nekādaśe guruḥ sukro māsamekaṃ sa jīvati"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "व्यये सर्वे ग्रहा नेष्टाः सूर्येशुक्रेन्दुराहवः।\nविशेषान्नाशकर्तारो दृष्ट्या वा भङ्गकारिणः",
+      "iast": "vyaye sarve grahā neṣṭāḥ sūryeśukrendurāhavaḥ|\nviśeṣānnāśakartāro dṛṣṭyā vā bhaṅgakāriṇaḥ"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "पापान्वितः शशी धर्मे द्यूनलग्नगतो यदि।\nशुभैरवेक्षितयुतस्तदा मृत्युप्रदः शिशोः",
+      "iast": "pāpānvitaḥ śaśī dharme dyūnalagnagato yadi|\nśubhairavekṣitayutastadā mṛtyupradaḥ śiśoḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "सन्ध्यायां चन्द्रहोरायां गण्डान्ते निधनाय वै।\nप्रत्येकं चन्द्रपापैश्च केन्द्रगैः स्याद्विनाशनम्",
+      "iast": "sandhyāyāṃ candrahorāyāṃ gaṇḍānte nidhanāya vai|\npratyekaṃ candrapāpaiśca kendragaiḥ syādvināśanam"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "रवेस्तु मण्डलार्द्धास्तात् सायं संध्या त्रिनाडिका।\nतथैवार्द्धोदयात् पूर्वं प्रातः संध्या त्रिनाडिका",
+      "iast": "ravestu maṇḍalārddhāstāt sāyaṃ saṃdhyā trināḍikā|\ntathaivārddhodayāt pūrvaṃ prātaḥ saṃdhyā trināḍikā"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "चक्रपूर्वापरार्द्धेषु क्रूरसौम्येषु कीटभे।\nलग्नगे निधनं याति नाऽत्र कार्या विचारणा",
+      "iast": "cakrapūrvāparārddheṣu krūrasaumyeṣu kīṭabhe|\nlagnage nidhanaṃ yāti nā'tra kāryā vicāraṇā"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "व्ययशत्रुगतैः क्रूरैर्मृत्युद्रव्यगतैरपि।\nपापमध्यगते लग्ने सत्यमेव मृतिं वदेत्",
+      "iast": "vyayaśatrugataiḥ krūrairmṛtyudravyagatairapi|\npāpamadhyagate lagne satyameva mṛtiṃ vadet"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "लग्नसप्तमगौ पापौ चन्द्रोऽपि क्रूरसंयुतः।\nयदा नावेक्षितः सौम्यैः शीघ्रान्मृत्युर्भवेत्तदा",
+      "iast": "lagnasaptamagau pāpau candro'pi krūrasaṃyutaḥ|\nyadā nāvekṣitaḥ saumyaiḥ śīghrānmṛtyurbhavettadā"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "क्षीणे शशिनि लग्नस्थे पापैः केन्द्राष्टसंस्थितैः।\nयो जातो मृत्युमाप्नोति स विप्रेश न संशयः",
+      "iast": "kṣīṇe śaśini lagnasthe pāpaiḥ kendrāṣṭasaṃsthitaiḥ|\nyo jāto mṛtyumāpnoti sa vipreśa na saṃśayaḥ"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "पापयोर्मध्यगश्चन्द्रो लग्नाष्टान्तिमसप्तमः।\nअचिरान्मृत्युमाप्नोति यो जातः स शिशुस्तदा",
+      "iast": "pāpayormadhyagaścandro lagnāṣṭāntimasaptamaḥ|\nacirānmṛtyumāpnoti yo jātaḥ sa śiśustadā"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "पापद्वयमध्यगते चन्द्रे लग्नसमाश्रिते।\nसप्ताष्टमेन पापेन मात्रा सह मृतः शिशुः",
+      "iast": "pāpadvayamadhyagate candre lagnasamāśrite|\nsaptāṣṭamena pāpena mātrā saha mṛtaḥ śiśuḥ"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "शनैश्चरार्कभौमेषु रिष्फधर्माष्टमेषु च।\nशभैरवीक्ष्यमाणेषु यो जातो निधनंगतः",
+      "iast": "śanaiścarārkabhaumeṣu riṣphadharmāṣṭameṣu ca|\nśabhairavīkṣyamāṇeṣu yo jāto nidhanaṃgataḥ"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "यद्द्रेष्काणे च यामित्रे यस्य स्याद्दारुणो ग्रहः।\nक्षीणचन्द्रो विलग्नस्थः सद्यो हरति जीवतम्",
+      "iast": "yaddreṣkāṇe ca yāmitre yasya syāddāruṇo grahaḥ|\nkṣīṇacandro vilagnasthaḥ sadyo harati jīvatam"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "आपोक्लिमस्थिताः सर्वे ग्रहा बलविवर्जिताः।\nषण्मासं व द्विमासं व तस्यायुः समुदाहृतम्",
+      "iast": "āpoklimasthitāḥ sarve grahā balavivarjitāḥ|\nṣaṇmāsaṃ va dvimāsaṃ va tasyāyuḥ samudāhṛtam"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "त्रिभिः पापग्रहैः सूतौ चन्द्रमा यदि दृश्यते।\nमातृनाशो भवेत्तस्य शुभर्दृष्टे शुभं वदेत्",
+      "iast": "tribhiḥ pāpagrahaiḥ sūtau candramā yadi dṛśyate|\nmātṛnāśo bhavettasya śubhardṛṣṭe śubhaṃ vadet"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "धने राहुर्बुधः शुक्रः सौरिः सूर्यो यदा स्थितः।\nतस्य मातुर्भवेन्मृत्युर्मृते पितरि जायते",
+      "iast": "dhane rāhurbudhaḥ śukraḥ sauriḥ sūryo yadā sthitaḥ|\ntasya māturbhavenmṛtyurmṛte pitari jāyate"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "पापात्सप्तमरन्ध्रस्थे चन्द्रे पापसमन्विते।\nबलिभिः पापकैर्दृष्टे जातो भवति मातृहा",
+      "iast": "pāpātsaptamarandhrasthe candre pāpasamanvite|\nbalibhiḥ pāpakairdṛṣṭe jāto bhavati mātṛhā"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "उच्चस्थो वाऽथ नीचस्थः सप्तमस्थो यदारविः।\nपानहीनो भवेद्बाल अजाक्षीरेण जीवति",
+      "iast": "uccastho vā'tha nīcasthaḥ saptamastho yadāraviḥ|\npānahīno bhavedbāla ajākṣīreṇa jīvati"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "चन्द्राच्चतुर्थगः पापो रिपुक्षेत्रे यदा भवेत्।\nतदा मातृवधं कुर्यात् केन्द्रे यदि शुभो न चेत्",
+      "iast": "candrāccaturthagaḥ pāpo ripukṣetre yadā bhavet|\ntadā mātṛvadhaṃ kuryāt kendre yadi śubho na cet"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "द्वादशे रिपुभावे च यदा पापग्रहो भवेत्।\nतदा मातुर्भयं विद्याच्चतुर्थे दशमे पितुः",
+      "iast": "dvādaśe ripubhāve ca yadā pāpagraho bhavet|\ntadā māturbhayaṃ vidyāccaturthe daśame pituḥ"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "लग्ने क्रूरो व्यये क्रूरो धने सौम्यस्तथैव च।\nसप्तमे भवने क्रूरः परिवारक्षयंकरः",
+      "iast": "lagne krūro vyaye krūro dhane saumyastathaiva ca|\nsaptame bhavane krūraḥ parivārakṣayaṃkaraḥ"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "लग्नस्थे च गुरौ सौरौ धने राहौ तृतीयगे।\nइति चेञ्जन्मकाले स्यान्माता तस्य न जीवति",
+      "iast": "lagnasthe ca gurau saurau dhane rāhau tṛtīyage|\niti ceñjanmakāle syānmātā tasya na jīvati"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "क्षीणचन्द्रात्त्रिकोणस्थैः पापैः सौम्यविवर्जितैः।\nमाता परित्यजेद्बलं षण्मासाच्च न संशयः",
+      "iast": "kṣīṇacandrāttrikoṇasthaiḥ pāpaiḥ saumyavivarjitaiḥ|\nmātā parityajedbalaṃ ṣaṇmāsācca na saṃśayaḥ"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "एकांशकस्थौ मन्दारौ यत्र कुत्रस्थितौ यदा।\nशशिकेन्द्रगतौ तौ वा द्विमातृभ्यां न जीवति",
+      "iast": "ekāṃśakasthau mandārau yatra kutrasthitau yadā|\nśaśikendragatau tau vā dvimātṛbhyāṃ na jīvati"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "लग्ने सन्दो मदे भौमः षष्ठस्थाने च चन्द्रमाः।\nइति चेज्जन्मकाले स्यात् पिता तस्य न जीवति",
+      "iast": "lagne sando made bhaumaḥ ṣaṣṭhasthāne ca candramāḥ|\niti cejjanmakāle syāt pitā tasya na jīvati"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "लग्ने जीवो धने मन्दरविभौमबुधास्तथा।\nविवाहसमये तस्य बालस्य म्रियते पिता",
+      "iast": "lagne jīvo dhane mandaravibhaumabudhāstathā|\nvivāhasamaye tasya bālasya mriyate pitā"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "सूर्यः पापेन संयुक्तो ह्यथवा पापमध्यगः।\nसूर्यात् सप्तमगः पापस्तदा पितृवधो भवेत्",
+      "iast": "sūryaḥ pāpena saṃyukto hyathavā pāpamadhyagaḥ|\nsūryāt saptamagaḥ pāpastadā pitṛvadho bhavet"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "सप्तमे भवने सूर्यः कर्मस्थो भूमनन्दनः।\nराहुर्व्यये च युस्यैव पिता कष्टेन जीवति",
+      "iast": "saptame bhavane sūryaḥ karmastho bhūmanandanaḥ|\nrāhurvyaye ca yusyaiva pitā kaṣṭena jīvati"
+    },
+    {
+      "number": "38",
+      "id": "v38",
+      "devanagari": "दशमस्थो यदा भौमः शत्रुक्षेत्रसमास्रितः।\nम्रियते तस्य जातस्य पिता शीघ्रं न संशयः",
+      "iast": "daśamastho yadā bhaumaḥ śatrukṣetrasamāsritaḥ|\nmriyate tasya jātasya pitā śīghraṃ na saṃśayaḥ"
+    },
+    {
+      "number": "39",
+      "id": "v39",
+      "devanagari": "रिपुस्थाने यदा चन्द्रो लग्नस्थाने शनैश्चरः।\nकुजश्च सप्तमे स्थाने पिता तस्य न जीवति",
+      "iast": "ripusthāne yadā candro lagnasthāne śanaiścaraḥ|\nkujaśca saptame sthāne pitā tasya na jīvati"
+    },
+    {
+      "number": "40",
+      "id": "v40",
+      "devanagari": "भौमांशकस्थिते भानौ शनिना च निरीक्षिते।\nप्राग्जन्मनो निवृत्तिः स्यान्मृत्युर्वाऽपि शिशोः पितुः",
+      "iast": "bhaumāṃśakasthite bhānau śaninā ca nirīkṣite|\nprāgjanmano nivṛttiḥ syānmṛtyurvā'pi śiśoḥ pituḥ"
+    },
+    {
+      "number": "41",
+      "id": "v41",
+      "devanagari": "चतुर्थे दशमे पापौ द्वादशे च यदा स्थितौ।\nपितरं मातरं हत्वा देशाद्देशान्तरं व्रजेत्",
+      "iast": "caturthe daśame pāpau dvādaśe ca yadā sthitau|\npitaraṃ mātaraṃ hatvā deśāddeśāntaraṃ vrajet"
+    },
+    {
+      "number": "42",
+      "id": "v42",
+      "devanagari": "राहुजीवौ रिपुक्षेत्रे लग्ने वाऽथ चतुर्थके।\nत्रयोविंशतिमे वर्षे पुत्रस्तातं न पश्यति",
+      "iast": "rāhujīvau ripukṣetre lagne vā'tha caturthake|\ntrayoviṃśatime varṣe putrastātaṃ na paśyati"
+    },
+    {
+      "number": "43",
+      "id": "v43",
+      "devanagari": "भानुः पिता च जन्तूनां चन्द्रो माता तथैव च।\nपापदृष्टियुतो भानुः पापमध्यगतोऽपि वा",
+      "iast": "bhānuḥ pitā ca jantūnāṃ candro mātā tathaiva ca|\npāpadṛṣṭiyuto bhānuḥ pāpamadhyagato'pi vā"
+    },
+    {
+      "number": "44",
+      "id": "v44",
+      "devanagari": "पित्ररिष्टं विजानीयाच्छिशोर्जातस्य निश्चितम्।\nभानोः षष्ठष्टमर्क्षस्थैः पापैः सौम्यविवर्जितैः।\nसुखभावगतैर्वाऽपि पित्ररिष्टं विनिर्दिशेत्",
+      "iast": "pitrariṣṭaṃ vijānīyācchiśorjātasya niścitam|\nbhānoḥ ṣaṣṭhaṣṭamarkṣasthaiḥ pāpaiḥ saumyavivarjitaiḥ|\nsukhabhāvagatairvā'pi pitrariṣṭaṃ vinirdiśet"
+    },
+    {
+      "number": "45",
+      "id": "v45",
+      "devanagari": "एवं चन्द्रात् स्थितैः पापैर्मातु कष्टं विचारयेत्।\nबलाऽबलविवेकेन कष्टं वा मृत्युमादिशेत्",
+      "iast": "evaṃ candrāt sthitaiḥ pāpairmātu kaṣṭaṃ vicārayet|\nbalā'balavivekena kaṣṭaṃ vā mṛtyumādiśet"
+    }
+  ]
+}

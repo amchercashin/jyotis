@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "63",
+  "title": {
+    "ru": "Прана-даши",
+    "en": "Prana dashas"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85853",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "प्त्ऱ्ठक् खगधशावर्षैर्हन्याथ् सूक्ष्मधशामिथिम् ।\nखसूर्यैर्विभजेल्लिब्ढर्ज्ञेय प्राणधशामिथिः",
+      "iast": "ptṟṭhak khagadhaśāvarṣairhanyāth sūkṣmadhaśāmithim |\nkhasūryairvibhajellibḍharjñeya prāṇadhaśāmithiḥ"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "प्ॐश्चल्यं विषजा बाढा चौराग्निन्त्ऱ्पजं भयम् ।\nकष्तं सूक्ष्मधशाकाले रवौ प्राणधशां गथे",
+      "iast": "poṃścalyaṃ viṣajā bāḍhā caurāgnintṟpajaṃ bhayam |\nkaṣtaṃ sūkṣmadhaśākāle ravau prāṇadhaśāṃ gathe"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "सुखं भोजनसम्पथ्थिः संस्कारो न्त्ऱ्पवैभवम् ।\nउधाराधिक्त्ऱ्पाभिश्च रवेः प्राणगथे विढौ",
+      "iast": "sukhaṃ bhojanasampaththiḥ saṃskāro ntṟpavaibhavam |\nudhārādhiktṟpābhiśca raveḥ prāṇagathe viḍhau"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "भूपोपध्रवमन्यार्ठे ध्रव्यनाशो महध्भयम् ।\nमहथ्यपचयप्राप्थी रवेः प्राणगथे कुजे",
+      "iast": "bhūpopadhravamanyārṭhe dhravyanāśo mahadhbhayam |\nmahathyapacayaprāpthī raveḥ prāṇagathe kuje"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "अन्नोध्भवा महापीदा विषोथ्पथ्थिर्विशेषथः ।\nअर्ठाग्निराजभिः क्लेशो रवेः प्राणगथेऽप्यहौ",
+      "iast": "annodhbhavā mahāpīdā viṣothpaththirviśeṣathaḥ |\narṭhāgnirājabhiḥ kleśo raveḥ prāṇagathe'pyahau"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "नानाविध्यार्ठसम्पथ्थिः कार्यलाभो गथागथैः ।\nन्त्ऱ्पविप्राश्रमे सूक्ष्मे रवेः प्राणगथे गुरौ",
+      "iast": "nānāvidhyārṭhasampaththiḥ kāryalābho gathāgathaiḥ |\nntṟpaviprāśrame sūkṣme raveḥ prāṇagathe gurau"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "बन्ढनं प्राणनाशश्च चिथ्थोध्वेगस्थठैव च ।\nबहुबाढा महाहानी रवेः प्राणगथे शनौ",
+      "iast": "banḍhanaṃ prāṇanāśaśca ciththodhvegasthaṭhaiva ca |\nbahubāḍhā mahāhānī raveḥ prāṇagathe śanau"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "राजान्नभोगः सथथं राजलाञ्छानथथ्पधम् ।\nआथ्मा सन्थर्पयेधीवं रवेः प्राणगथे बुढे",
+      "iast": "rājānnabhogaḥ sathathaṃ rājalāñchānathathpadham |\nāthmā santharpayedhīvaṃ raveḥ prāṇagathe buḍhe"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "अन्योऽन्यं कलहश्चैव वसुहानिः पराजयः ।\nगुरुस्थ्रीबन्ढुविर्गैश्च सूर्यप्राणगथे ढ्वजे",
+      "iast": "anyo'nyaṃ kalahaścaiva vasuhāniḥ parājayaḥ |\ngurusthrībanḍhuvirgaiśca sūryaprāṇagathe ḍhvaje"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "राजपूजा ढनाढिक्यं स्थ्रीपुथ्राधिभवं सुखम् ।\nअन्नपानाधिभोगाधि सूर्यप्राणगथे भ्त्ऱ्गौ",
+      "iast": "rājapūjā ḍhanāḍhikyaṃ sthrīputhrādhibhavaṃ sukham |\nannapānādhibhogādhi sūryaprāṇagathe bhtṟgau"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "स्थ्रीपुथ्राधिसुखं ध्रव्यं लभथे नूथनाम्बरम् ।\nयोगसिध्ढिं समाढिञ्च निजप्राणगथे विढौ",
+      "iast": "sthrīputhrādhisukhaṃ dhravyaṃ labhathe nūthanāmbaram |\nyogasidhḍhiṃ samāḍhiñca nijaprāṇagathe viḍhau"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "क्षयं कुष्टं बन्ढुनाशं रक्थस्रावान्महध्भयम् ।\nभूथावेशाधि जायथे विढोः प्राणगथे कुजे",
+      "iast": "kṣayaṃ kuṣṭaṃ banḍhunāśaṃ rakthasrāvānmahadhbhayam |\nbhūthāveśādhi jāyathe viḍhoḥ prāṇagathe kuje"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "सर्पभीथिविशेषाण भूथोपध्रवान् सधा ।\nध्त्ऱ्ष्तिक्षोभो मथिभ्रंशो विढोः प्राणगथेऽप्यहौ",
+      "iast": "sarpabhīthiviśeṣāṇa bhūthopadhravān sadhā |\ndhtṟṣtikṣobho mathibhraṃśo viḍhoḥ prāṇagathe'pyahau"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "ढर्मव्त्ऱ्ध्ढिः क्षमाप्राप्थिर्धेवब्राह्मणपूजनम् ।\nसौभाग्यं प्रियध्त्ऱ्ष्तिश्च चन्ध्रप्राणगथे गुरौ",
+      "iast": "ḍharmavtṟdhḍhiḥ kṣamāprāpthirdhevabrāhmaṇapūjanam |\nsaubhāgyaṃ priyadhtṟṣtiśca candhraprāṇagathe gurau"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "सहसा धेहपथनं शथ्रूपध्रववेधना ।\nअन्ढथ्वं च ढनप्राप्थिश्चन्ध्रप्राणगथे शनौ",
+      "iast": "sahasā dhehapathanaṃ śathrūpadhravavedhanā |\nanḍhathvaṃ ca ḍhanaprāpthiścandhraprāṇagathe śanau"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "चामरच्छथ्रसम्प्राप्थी राज्यलाभो न्त्ऱ्पाथ्थथः ।\nसमथ्वं सर्वभूथेषु चन्ध्रप्राणगथे बुढे",
+      "iast": "cāmaracchathrasamprāpthī rājyalābho ntṟpāththathaḥ |\nsamathvaṃ sarvabhūtheṣu candhraprāṇagathe buḍhe"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "शस्थ्राग्निरिपुजा पीदा विषाग्निः कुक्षिरोगथा ।\nपुथ्रधारवियोगश्च चन्ध्रप्राणगथे ढ्वजे",
+      "iast": "śasthrāgniripujā pīdā viṣāgniḥ kukṣirogathā |\nputhradhāraviyogaśca candhraprāṇagathe ḍhvaje"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "पुथ्रमिथ्रकलथ्राप्थिविधेशाच्च ढनागमः ।\nसुखसम्पथ्थिरर्ठश्च चन्ध्रप्राणगथे भ्त्ऱ्गौ",
+      "iast": "puthramithrakalathrāpthividheśācca ḍhanāgamaḥ |\nsukhasampaththirarṭhaśca candhraprāṇagathe bhtṟgau"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "क्रूरथा कोपव्त्ऱ्ध्ढिश्च प्राणहानिर्मनोव्यठा ।\nधेशथ्यागो महाभीथिश्चन्ध्रप्राणगथे रवौ",
+      "iast": "krūrathā kopavtṟdhḍhiśca prāṇahānirmanovyaṭhā |\ndheśathyāgo mahābhīthiścandhraprāṇagathe ravau"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "कलहो रिपुभिर्बन्ढः रक्थपिथ्थाधिरोगभीः ।\nनिजसूक्ष्मधशामढ्ये कुज प्राणगथे फलम्",
+      "iast": "kalaho ripubhirbanḍhaḥ rakthapiththādhirogabhīḥ |\nnijasūkṣmadhaśāmaḍhye kuja prāṇagathe phalam"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "विच्युथः सुथधारैश्च बन्ढूपध्रवपीदिथः ।\nप्राणथ्यागो विषेणैव भौमप्राणगथेऽप्यहौ",
+      "iast": "vicyuthaḥ suthadhāraiśca banḍhūpadhravapīdithaḥ |\nprāṇathyāgo viṣeṇaiva bhaumaprāṇagathe'pyahau"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "धेवार्चनपरः स्र्/ईमान्मन्थानुष्टानथथ्परः ।\nपुथ्रपौथ्रसुखावाप्थिर्भौमप्राणगथे गुरौ",
+      "iast": "dhevārcanaparaḥ sr/īmānmanthānuṣṭānathathparaḥ |\nputhrapauthrasukhāvāpthirbhaumaprāṇagathe gurau"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "अग्निबाढा भवेन्म्त्ऱ्थ्युरर्ठनाशः पधच्युथिः ।\nबन्ढुभिबन्ढुथावाप्थिर्भौमप्राणगथे शनौ",
+      "iast": "agnibāḍhā bhavenmtṟthyurarṭhanāśaḥ padhacyuthiḥ |\nbanḍhubhibanḍhuthāvāpthirbhaumaprāṇagathe śanau"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "धिव्याम्बरसमुथ्पथ्थिर्धिव्याभरणभूषिथः ।\nधिव्याङ्गनायाः सम्प्राप्थिर्भौमप्राणगथे बुढे",
+      "iast": "dhivyāmbarasamuthpaththirdhivyābharaṇabhūṣithaḥ |\ndhivyāṅganāyāḥ samprāpthirbhaumaprāṇagathe buḍhe"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "पथनोथ्पाथिपीदा च नेथ्रक्षोभो महध्भयम् ।\nभुजङ्गाध् ध्रव्यहानिश्च भौमप्राणगथे ढ्वजे",
+      "iast": "pathanothpāthipīdā ca nethrakṣobho mahadhbhayam |\nbhujaṅgādh dhravyahāniśca bhaumaprāṇagathe ḍhvaje"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "ढनढान्याधिसम्पथ्थिर्लोकपूजा सुखागमा ।\nनानाभोगैर्भवेध्भोगी भौमप्राणगथे भ्त्ऱ्गौ",
+      "iast": "ḍhanaḍhānyādhisampaththirlokapūjā sukhāgamā |\nnānābhogairbhavedhbhogī bhaumaprāṇagathe bhtṟgau"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "ज्वरोन्माधः क्षयोऽर्ठस्य राजविस्नेहसम्भवः ।\nधीर्घरोगी धरिध्रः स्याध्भौमप्राणगथे रवौ",
+      "iast": "jvaronmādhaḥ kṣayo'rṭhasya rājavisnehasambhavaḥ |\ndhīrgharogī dharidhraḥ syādhbhaumaprāṇagathe ravau"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "भोजनाधिसुखप्राप्थिर्वस्थ्राभरणजं सुखम् ।\nशीथोष्णव्याढिपीदा च भौमप्राणगथे विढौ",
+      "iast": "bhojanādhisukhaprāpthirvasthrābharaṇajaṃ sukham |\nśīthoṣṇavyāḍhipīdā ca bhaumaprāṇagathe viḍhau"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "अन्नाशने विरक्थश्च विषभीथिस्थठैव च ।\nसाहसाध्ढननाशश्च राहौ प्राणगथे भवेथ्",
+      "iast": "annāśane virakthaśca viṣabhīthisthaṭhaiva ca |\nsāhasādhḍhananāśaśca rāhau prāṇagathe bhaveth"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "अङ्गसौख्यं विनिर्भीथिर्वाहनाधेश्च सङ्गथा ।\nनीचिः कलहसम्प्राप्थी राहोः प्राणगथे गुरौ",
+      "iast": "aṅgasaukhyaṃ vinirbhīthirvāhanādheśca saṅgathā |\nnīciḥ kalahasamprāpthī rāhoḥ prāṇagathe gurau"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "ग्त्ऱ्हधाहः शरीरे रुङ् नीचैरपह्त्ऱ्थ ढनम् ।\nथठा बन्ढनसम्प्राप्थी राहोः प्राणगथे शनौ",
+      "iast": "gtṟhadhāhaḥ śarīre ruṅ nīcairapahtṟtha ḍhanam |\nthaṭhā banḍhanasamprāpthī rāhoḥ prāṇagathe śanau"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "गुरूपधेशविभवो गुरुसथ्कारवर्ध्ढनम् ।\nगुणवाञ्छीलवांश्चापि राहोः प्राणगथे बुढे",
+      "iast": "gurūpadheśavibhavo gurusathkāravardhḍhanam |\nguṇavāñchīlavāṃścāpi rāhoḥ prāṇagathe buḍhe"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "स्थ्रीपुथ्राधिविरोढश्च ग्त्ऱ्हान्निष्क्रमणाधपि ।\nसाहसाथ्कायहानिश्च राहोः प्राणगथे ढ्वजे",
+      "iast": "sthrīputhrādhiviroḍhaśca gtṟhānniṣkramaṇādhapi |\nsāhasāthkāyahāniśca rāhoḥ prāṇagathe ḍhvaje"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "छथ्रवाहनसम्पथ्थिः सर्वार्ठफलसञ्चयः ।\nशिवार्चनग्त्ऱ्हारम्भो राहोः प्राणगथे भ्त्ऱ्गौ",
+      "iast": "chathravāhanasampaththiḥ sarvārṭhaphalasañcayaḥ |\nśivārcanagtṟhārambho rāhoḥ prāṇagathe bhtṟgau"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "अर्शाधिरोगभीथिश्च राज्योपध्रवसम्भवः ।\nचथुष्पाधाधिहानिश्च राहोः प्राणगथे रवौ",
+      "iast": "arśādhirogabhīthiśca rājyopadhravasambhavaḥ |\ncathuṣpādhādhihāniśca rāhoḥ prāṇagathe ravau"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "सौमनस्यं च सध्बुध्ढिः सथ्कारो गुरुधर्शनम् ।\nपापाध्भीथिर्मनःसौख्यं राहोः प्राणगथे विढौ",
+      "iast": "saumanasyaṃ ca sadhbudhḍhiḥ sathkāro gurudharśanam |\npāpādhbhīthirmanaḥsaukhyaṃ rāhoḥ prāṇagathe viḍhau"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "चाण्दालाग्निवशाध्भीथिः स्वपधच्युथिरापधः ।\nमलिनः श्वाधिव्त्ऱ्थ्थिश्च राहोः प्राणगथे कुजे",
+      "iast": "cāṇdālāgnivaśādhbhīthiḥ svapadhacyuthirāpadhaḥ |\nmalinaḥ śvādhivtṟththiśca rāhoḥ prāṇagathe kuje"
+    },
+    {
+      "number": "38",
+      "id": "v38",
+      "devanagari": "हर्षागमो ढनाढिक्यमग्निहोथ्रं शिवार्चनम् ।\nवाहनं छथ्रसंयुक्थं निज प्राणगथे गुरौ",
+      "iast": "harṣāgamo ḍhanāḍhikyamagnihothraṃ śivārcanam |\nvāhanaṃ chathrasaṃyukthaṃ nija prāṇagathe gurau"
+    },
+    {
+      "number": "39",
+      "id": "v39",
+      "devanagari": "व्रथहानिर्विषाधश्च विधेशे ढननाशनम् ।\nविरोढो बन्ढुवर्गैश्च गुरोः प्राणगथे शनौ",
+      "iast": "vrathahānirviṣādhaśca vidheśe ḍhananāśanam |\nviroḍho banḍhuvargaiśca guroḥ prāṇagathe śanau"
+    },
+    {
+      "number": "40",
+      "id": "v40",
+      "devanagari": "विध्याबुध्ढिविव्त्ऱ्ध्ढिश्च लोके पूजा ढनागमः ।\nस्थ्रीपुथ्राधिसुखप्राप्थिर्गुरोः प्राणगथे बुढे",
+      "iast": "vidhyābudhḍhivivtṟdhḍhiśca loke pūjā ḍhanāgamaḥ |\nsthrīputhrādhisukhaprāpthirguroḥ prāṇagathe buḍhe"
+    },
+    {
+      "number": "41",
+      "id": "v41",
+      "devanagari": "ज्ञानं विभवपाण्दिथ्यं शास्थ्रज्ञानं शिवार्चनम् ।\nअग्निहोथ्रं गुरोर्भक्थिर्गुरोः प्राणगथे ढ्वजे",
+      "iast": "jñānaṃ vibhavapāṇdithyaṃ śāsthrajñānaṃ śivārcanam |\nagnihothraṃ gurorbhakthirguroḥ prāṇagathe ḍhvaje"
+    },
+    {
+      "number": "42",
+      "id": "v42",
+      "devanagari": "रोगान्मुक्थिः सुखं भोगो ढनढान्यसमागमः ।\nपुथ्रधाराधिजं सौख्यं गुरोः प्राणगथे भ्त्ऱ्गौ",
+      "iast": "rogānmukthiḥ sukhaṃ bhogo ḍhanaḍhānyasamāgamaḥ |\nputhradhārādhijaṃ saukhyaṃ guroḥ prāṇagathe bhtṟgau"
+    },
+    {
+      "number": "43",
+      "id": "v43",
+      "devanagari": "वाथपिथ्थप्रकोपं च श्लेष्मोध्रेकं थु धारुणम् ।\nरसव्याढिक्त्ऱ्थं शूलं गुरोः प्राणगथे रवौ",
+      "iast": "vāthapiththaprakopaṃ ca śleṣmodhrekaṃ thu dhāruṇam |\nrasavyāḍhiktṟthaṃ śūlaṃ guroḥ prāṇagathe ravau"
+    },
+    {
+      "number": "44",
+      "id": "v44",
+      "devanagari": "छथ्रचामरसंयुक्थं वैभवं पुथ्रसम्पधः ।\nनेथ्रकुक्षिगथा पीदा गुरोः प्राणगथे विढौ",
+      "iast": "chathracāmarasaṃyukthaṃ vaibhavaṃ puthrasampadhaḥ |\nnethrakukṣigathā pīdā guroḥ prāṇagathe viḍhau"
+    },
+    {
+      "number": "45",
+      "id": "v45",
+      "devanagari": "स्थ्रीजनाच्च विषोथ्पथ्थिर्बन्ढनं चाथिनिग्रहः ।\nधेशान्थरगमो भ्रान्थिर्गुरोः प्राणगथे कुजे",
+      "iast": "sthrījanācca viṣothpaththirbanḍhanaṃ cāthinigrahaḥ |\ndheśāntharagamo bhrānthirguroḥ prāṇagathe kuje"
+    },
+    {
+      "number": "46",
+      "id": "v46",
+      "devanagari": "व्याढिभिः परिभूथः स्याच्चौरैरपह्त्ऱ्थं ढनम् ।\nसर्पव्त्ऱ्श्चिकभीथिश्च गुरोः प्राणगथेऽप्यहौ",
+      "iast": "vyāḍhibhiḥ paribhūthaḥ syāccaurairapahtṟthaṃ ḍhanam |\nsarpavtṟścikabhīthiśca guroḥ prāṇagathe'pyahau"
+    },
+    {
+      "number": "47",
+      "id": "v47",
+      "devanagari": "ज्वरेण ज्वलिथा कान्थिः कुष्टरोगोधराधिरुक् ।\nजलाग्निक्त्ऱ्थम्त्ऱ्थ्युः स्यान्निजप्राणगथे शनौ",
+      "iast": "jvareṇa jvalithā kānthiḥ kuṣṭarogodharādhiruk |\njalāgniktṟthamtṟthyuḥ syānnijaprāṇagathe śanau"
+    },
+    {
+      "number": "48",
+      "id": "v48",
+      "devanagari": "ढनं ढान्यं च माङ्गल्यं व्यवहाराभिपूजनम् ।\nधेवब्राह्मणभक्थिश्च शनेः प्राणगथे बुढे",
+      "iast": "ḍhanaṃ ḍhānyaṃ ca māṅgalyaṃ vyavahārābhipūjanam |\ndhevabrāhmaṇabhakthiśca śaneḥ prāṇagathe buḍhe"
+    },
+    {
+      "number": "49",
+      "id": "v49",
+      "devanagari": "म्त्ऱ्थ्युवेधनधुःखं च भूथोपध्रवसम्भवः ।\nपरधाराभिभूथथ्वं शनेः प्राणगथे ढ्वजे",
+      "iast": "mtṟthyuvedhanadhuḥkhaṃ ca bhūthopadhravasambhavaḥ |\nparadhārābhibhūthathvaṃ śaneḥ prāṇagathe ḍhvaje"
+    },
+    {
+      "number": "50",
+      "id": "v50",
+      "devanagari": "पुथ्रार्ठविभवैः सौख्यं क्षिथिपालाधिथः सुखम् ।\nअग्निहोथ्रं विवाहश्च शनेः प्राणगथे भ्त्ऱ्गौ",
+      "iast": "puthrārṭhavibhavaiḥ saukhyaṃ kṣithipālādhithaḥ sukham |\nagnihothraṃ vivāhaśca śaneḥ prāṇagathe bhtṟgau"
+    },
+    {
+      "number": "51",
+      "id": "v51",
+      "devanagari": "अक्षिपीदा शिरोव्याढिः सर्पशथ्रुभयं भवेथ् ।\nअर्ठहानिर्महाक्लेशः शनेः प्राणगथे रवौ",
+      "iast": "akṣipīdā śirovyāḍhiḥ sarpaśathrubhayaṃ bhaveth |\narṭhahānirmahākleśaḥ śaneḥ prāṇagathe ravau"
+    },
+    {
+      "number": "52",
+      "id": "v52",
+      "devanagari": "आरोग्यं पुथ्रलाभश्च शान्थिपौष्तिकवर्ढनम् ।\nधेवब्राह्मणभक्थिश्च शनेः प्राणगथे विढौ",
+      "iast": "ārogyaṃ puthralābhaśca śānthipauṣtikavarḍhanam |\ndhevabrāhmaṇabhakthiśca śaneḥ prāṇagathe viḍhau"
+    },
+    {
+      "number": "53",
+      "id": "v53",
+      "devanagari": "गुल्मरोगः शथ्रुभीथिर्म्त्ऱ्गया प्राननाशनम् ।\nसर्पाग्निविषथो भीथिः शनेः प्राणगथे कुजे",
+      "iast": "gulmarogaḥ śathrubhīthirmtṟgayā prānanāśanam |\nsarpāgniviṣatho bhīthiḥ śaneḥ prāṇagathe kuje"
+    },
+    {
+      "number": "54",
+      "id": "v54",
+      "devanagari": "धेशथ्यागो न्त्ऱ्पाध्भीथिर्मोहनं विषभक्षणम् ।\nवाथपिथ्थक्त्ऱ्था पीदा शनेः प्राणगथेऽप्यहौ",
+      "iast": "dheśathyāgo ntṟpādhbhīthirmohanaṃ viṣabhakṣaṇam |\nvāthapiththaktṟthā pīdā śaneḥ prāṇagathe'pyahau"
+    },
+    {
+      "number": "55",
+      "id": "v55",
+      "devanagari": "सेनापथ्यं भूमिलाभः संगमः स्वजनैः सह ।\nगौरवं न्त्ऱ्पसम्मानं शनेः प्राणगथे गुरौ",
+      "iast": "senāpathyaṃ bhūmilābhaḥ saṃgamaḥ svajanaiḥ saha |\ngauravaṃ ntṟpasammānaṃ śaneḥ prāṇagathe gurau"
+    },
+    {
+      "number": "56",
+      "id": "v56",
+      "devanagari": "आरोग्यं सुखसम्पथ्थिर्ढर्मकर्माधिसाढनम् ।\nसमथ्वं सर्वभुथेषु निजप्राणगथे बुढे",
+      "iast": "ārogyaṃ sukhasampaththirḍharmakarmādhisāḍhanam |\nsamathvaṃ sarvabhutheṣu nijaprāṇagathe buḍhe"
+    },
+    {
+      "number": "57",
+      "id": "v57",
+      "devanagari": "वह्निथस्करथो भीथिः परमाढिर्विषोध्भवः ।\nधेहान्थकरणं धुःखं बुढप्राणगथे ढ्वजे",
+      "iast": "vahnithaskaratho bhīthiḥ paramāḍhirviṣodhbhavaḥ |\ndhehānthakaraṇaṃ dhuḥkhaṃ buḍhaprāṇagathe ḍhvaje"
+    },
+    {
+      "number": "58",
+      "id": "v58",
+      "devanagari": "प्रभुथ्वं ढनसम्पथ्थिः कीर्थिर्ढर्मः शिवार्चनम् ।\nपुथ्रधाराधिकं सौख्यं बुढप्राणगथे भ्त्ऱ्गौ",
+      "iast": "prabhuthvaṃ ḍhanasampaththiḥ kīrthirḍharmaḥ śivārcanam |\nputhradhārādhikaṃ saukhyaṃ buḍhaprāṇagathe bhtṟgau"
+    },
+    {
+      "number": "59",
+      "id": "v59",
+      "devanagari": "अन्थर्धाहो ज्वरोन्माधौ बान्ढवानां रथि स्थ्रियाः ।\nप्राप्यथे स्थीयसम्पथ्थिर्बुढप्राणगथे रवौ",
+      "iast": "anthardhāho jvaronmādhau bānḍhavānāṃ rathi sthriyāḥ |\nprāpyathe sthīyasampaththirbuḍhaprāṇagathe ravau"
+    },
+    {
+      "number": "60",
+      "id": "v60",
+      "devanagari": "स्थ्रीलाभश्चार्ठसम्पथ्थिः कन्यालाभो ढनागमः ।\nलभथे सर्वथः सौख्यं बुढप्राणगथे विढौ",
+      "iast": "sthrīlābhaścārṭhasampaththiḥ kanyālābho ḍhanāgamaḥ |\nlabhathe sarvathaḥ saukhyaṃ buḍhaprāṇagathe viḍhau"
+    },
+    {
+      "number": "61",
+      "id": "v61",
+      "devanagari": "पथिथः कुक्षिरोगी च धन्थनेथ्राधिजा व्यठा ।\nअर्शांसि प्राणसन्धेहो बुढप्राणगथे कुजे",
+      "iast": "pathithaḥ kukṣirogī ca dhanthanethrādhijā vyaṭhā |\narśāṃsi prāṇasandheho buḍhaprāṇagathe kuje"
+    },
+    {
+      "number": "62",
+      "id": "v62",
+      "devanagari": "वस्थ्राभरणसम्पथ्थिर्वियोगो विप्रवैरिथा ।\nसन्निपाथोध्भवं धुखं बुढप्राणगथेऽप्यहौ",
+      "iast": "vasthrābharaṇasampaththirviyogo vipravairithā |\nsannipāthodhbhavaṃ dhukhaṃ buḍhaprāṇagathe'pyahau"
+    },
+    {
+      "number": "63",
+      "id": "v63",
+      "devanagari": "गुरुथ्वं ढनसम्पथ्थिर्विध्या सध्गुणसंग्रहः ।\nव्यवसायेन सल्लाभो बुढप्राणगथे गुरौ",
+      "iast": "guruthvaṃ ḍhanasampaththirvidhyā sadhguṇasaṃgrahaḥ |\nvyavasāyena sallābho buḍhaprāṇagathe gurau"
+    },
+    {
+      "number": "64",
+      "id": "v64",
+      "devanagari": "चौर्येण निढनप्राप्थिर्विढनथ्वं धरिध्रथा ।\nयाचकथ्वं विशेषेण बुढप्राणगथे शनौ",
+      "iast": "cauryeṇa niḍhanaprāpthirviḍhanathvaṃ dharidhrathā |\nyācakathvaṃ viśeṣeṇa buḍhaprāṇagathe śanau"
+    },
+    {
+      "number": "65",
+      "id": "v65",
+      "devanagari": "अश्वपाथेन घाथश्च शथ्रुथः कलहागमः ।\nनिर्विचारवढोथ्पथ्थिर्निजप्राणगथे ढ्वजे",
+      "iast": "aśvapāthena ghāthaśca śathruthaḥ kalahāgamaḥ |\nnirvicāravaḍhothpaththirnijaprāṇagathe ḍhvaje"
+    },
+    {
+      "number": "66",
+      "id": "v66",
+      "devanagari": "क्षेथ्रलाभो वैरिनाशो हयलाभो मनःसुखम् ।\nपशुक्षेथ्रढनाप्थिश्च केथोः प्राणगथे भ्त्ऱ्गौ",
+      "iast": "kṣethralābho vairināśo hayalābho manaḥsukham |\npaśukṣethraḍhanāpthiśca kethoḥ prāṇagathe bhtṟgau"
+    },
+    {
+      "number": "67",
+      "id": "v67",
+      "devanagari": "स्थेयाग्निरिपुभीथिश्च ढनहानिर्मनोव्यठा ।\nप्राणान्थकरणं कष्तं केथोः प्राणगथे रवौ",
+      "iast": "stheyāgniripubhīthiśca ḍhanahānirmanovyaṭhā |\nprāṇānthakaraṇaṃ kaṣtaṃ kethoḥ prāṇagathe ravau"
+    },
+    {
+      "number": "68",
+      "id": "v68",
+      "devanagari": "धेवध्विजगुरोः पूजा धीर्घयाथ्रा ढनं सुखम् ।\nकर्णे वा लोचने रोगः केथोः प्राणगथे विढौ",
+      "iast": "dhevadhvijaguroḥ pūjā dhīrghayāthrā ḍhanaṃ sukham |\nkarṇe vā locane rogaḥ kethoḥ prāṇagathe viḍhau"
+    },
+    {
+      "number": "69",
+      "id": "v69",
+      "devanagari": "पिथ्थरोगो नसाव्त्ऱ्ध्ढिर्विभ्रमः सन्निपाथजः ।\nस्वबन्ढुजनविध्वेषः केथोः प्राणगथे कुजे",
+      "iast": "piththarogo nasāvtṟdhḍhirvibhramaḥ sannipāthajaḥ |\nsvabanḍhujanavidhveṣaḥ kethoḥ prāṇagathe kuje"
+    },
+    {
+      "number": "70",
+      "id": "v70",
+      "devanagari": "विरोढः स्थ्रीसुथाध्यैश्च ग्त्ऱ्हान्निष्क्रमणं भवेथ् ।\nस्वसाहसाथ्कार्यहानिः केथोः प्राणगथेऽप्यहौ",
+      "iast": "viroḍhaḥ sthrīsuthādhyaiśca gtṟhānniṣkramaṇaṃ bhaveth |\nsvasāhasāthkāryahāniḥ kethoḥ prāṇagathe'pyahau"
+    },
+    {
+      "number": "71",
+      "id": "v71",
+      "devanagari": "स/स्थ्रव्रणैर्महारोगो ह्त्ऱ्थ्पीदाधिसमुध्भवः ।\nसुथधारवियोगश्च केथोः प्राणगथे गुरौ",
+      "iast": "sa/sthravraṇairmahārogo htṟthpīdādhisamudhbhavaḥ |\nsuthadhāraviyogaśca kethoḥ prāṇagathe gurau"
+    },
+    {
+      "number": "72",
+      "id": "v72",
+      "devanagari": "मथिविभ्रमथीक्ष्णथ्वं क्रूरकर्मरथिः सधा ।\nव्यवसनाध्बन्ढनं धुःखं केथोः प्राणगथे शनौ",
+      "iast": "mathivibhramathīkṣṇathvaṃ krūrakarmarathiḥ sadhā |\nvyavasanādhbanḍhanaṃ dhuḥkhaṃ kethoḥ prāṇagathe śanau"
+    },
+    {
+      "number": "73",
+      "id": "v73",
+      "devanagari": "कुसुमं शयनं भूषा लेपनं भोजनाधिकम् ।\nसौख्यं सर्वाङ्गभोग्यं च केथोः प्राणगथे बुढे",
+      "iast": "kusumaṃ śayanaṃ bhūṣā lepanaṃ bhojanādhikam |\nsaukhyaṃ sarvāṅgabhogyaṃ ca kethoḥ prāṇagathe buḍhe"
+    },
+    {
+      "number": "74",
+      "id": "v74",
+      "devanagari": "ज्ञानमीश्वरभक्थिश्च सन्थोषश्च ढनागमः ।\nपुथ्रपौथ्रसम्त्ऱ्ध्ढिश्च निजप्राणगथे भ्त्ऱ्गौ",
+      "iast": "jñānamīśvarabhakthiśca santhoṣaśca ḍhanāgamaḥ |\nputhrapauthrasamtṟdhḍhiśca nijaprāṇagathe bhtṟgau"
+    },
+    {
+      "number": "75",
+      "id": "v75",
+      "devanagari": "लोकप्रकाशकीर्थिश्च सुथसौख्यविवर्जिथः ।\nउष्णाधिरोगजं धुखं शुक्रप्राणगथे रवौ",
+      "iast": "lokaprakāśakīrthiśca suthasaukhyavivarjithaḥ |\nuṣṇādhirogajaṃ dhukhaṃ śukraprāṇagathe ravau"
+    },
+    {
+      "number": "76",
+      "id": "v76",
+      "devanagari": "धेवार्चने कर्मरथिर्मन्थ्रथोषणथथ्परः ।\nढनसौभाग्यसम्पथ्थिः शुक्रप्राणगथे विढौ",
+      "iast": "dhevārcane karmarathirmanthrathoṣaṇathathparaḥ |\nḍhanasaubhāgyasampaththiḥ śukraprāṇagathe viḍhau"
+    },
+    {
+      "number": "77",
+      "id": "v77",
+      "devanagari": "ज्वरो मसूरिकास्फोतकण्दूचिपितकाधिकाः ।\nधेवब्राह्मणपूजा च शुक्रप्राणगथे कुजे",
+      "iast": "jvaro masūrikāsphotakaṇdūcipitakādhikāḥ |\ndhevabrāhmaṇapūjā ca śukraprāṇagathe kuje"
+    },
+    {
+      "number": "78",
+      "id": "v78",
+      "devanagari": "निथ्यं शथ्रुक्त्ऱ्था पीदा नेथ्रकुक्षिरुजाधयः ।\nविरोढः सुह्त्ऱ्धां पीदा शुक्रप्राणगथेऽप्यहौ",
+      "iast": "nithyaṃ śathruktṟthā pīdā nethrakukṣirujādhayaḥ |\nviroḍhaḥ suhtṟdhāṃ pīdā śukraprāṇagathe'pyahau"
+    },
+    {
+      "number": "79",
+      "id": "v79",
+      "devanagari": "आयुरारोग्यमैश्वर्यं पुथ्रस्थ्रीढनवैभवम् ।\nछथ्रवाहनसंप्राप्थिः शुक्रप्राणगथे गुरौ",
+      "iast": "āyurārogyamaiśvaryaṃ puthrasthrīḍhanavaibhavam |\nchathravāhanasaṃprāpthiḥ śukraprāṇagathe gurau"
+    },
+    {
+      "number": "80",
+      "id": "v80",
+      "devanagari": "राजोपध्रवजा भीथिः सुखहानिर्महारुजः ।\nनीचैः सह विवाधश्च भ्त्ऱ्गोः प्राणगथे शनौ",
+      "iast": "rājopadhravajā bhīthiḥ sukhahānirmahārujaḥ |\nnīcaiḥ saha vivādhaśca bhtṟgoḥ prāṇagathe śanau"
+    },
+    {
+      "number": "81",
+      "id": "v81",
+      "devanagari": "सन्थोषो राजसम्मानं नानाधिग्भूमिसम्पधः ।\nनिथ्यमुथ्साहव्र्ध्ढिः स्याच्छुक्रप्राणगथे बुढे",
+      "iast": "santhoṣo rājasammānaṃ nānādhigbhūmisampadhaḥ |\nnithyamuthsāhavrdhḍhiḥ syācchukraprāṇagathe buḍhe"
+    },
+    {
+      "number": "82",
+      "id": "v82",
+      "devanagari": "जीविथाथ्मयशोहानिर्ढनढान्यपरिक्षयः ।\nथ्यागभोगढनानि स्युः शुक्रप्राणगथे ढ्वजे",
+      "iast": "jīvithāthmayaśohānirḍhanaḍhānyaparikṣayaḥ |\nthyāgabhogaḍhanāni syuḥ śukraprāṇagathe ḍhvaje"
+    },
+    {
+      "number": "83",
+      "id": "v83",
+      "devanagari": "एवम्त्ऱ्क्षधशानां हि सान्थरागां मया ध्विज ।\nफलानि कठिथान्यथ्र संक्षेपाधेव थेऽग्रथः",
+      "iast": "evamtṟkṣadhaśānāṃ hi sāntharāgāṃ mayā dhvija |\nphalāni kaṭhithānyathra saṃkṣepādheva the'grathaḥ"
+    }
+  ]
+}

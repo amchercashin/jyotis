@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "84",
+  "title": {
+    "ru": "Граха-шанти",
+    "en": "Graha shanti"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85896",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "ग्रहाणां दोषशान्त्यर्थं तेषां पूजाविधिं वद ।\nमानवानां हितार्थाय संक्षेपात् कृपया मुने",
+      "iast": "grahāṇāṃ doṣaśāntyarthaṃ teṣāṃ pūjāvidhiṃ vada |\nmānavānāṃ hitārthāya saṃkṣepāt kṛpayā mune"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "ग्रहा सूर्यादयः पूर्वं मया प्रोक्ता द्विजोत्तम ।\nजगत्यां सर्वजन्तूनां तदधीनं सुखाऽसुखम्",
+      "iast": "grahā sūryādayaḥ pūrvaṃ mayā proktā dvijottama |\njagatyāṃ sarvajantūnāṃ tadadhīnaṃ sukhā'sukham"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "तस्मात् सुशान्तिकामो वा श्रीकामो वा सुचेतसा ।\nवृष्टायायुः पुष्टिकामो वा तेषां यज्ञं समाचरेत्",
+      "iast": "tasmāt suśāntikāmo vā śrīkāmo vā sucetasā |\nvṛṣṭāyāyuḥ puṣṭikāmo vā teṣāṃ yajñaṃ samācaret"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "ताभ्राच्च स्फटिकाद्रक्तचन्दनात् स्वर्णकादुभौ ।\nरजतादयसः सीसात् कांस्यात् कार्याः क्रामद् ग्रहाः",
+      "iast": "tābhrācca sphaṭikādraktacandanāt svarṇakādubhau |\nrajatādayasaḥ sīsāt kāṃsyāt kāryāḥ krāmad grahāḥ"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "पूर्वोक्तैः स्वस्ववर्णैर्वा पटे लेख्या द्विजोत्तमैः ।\nस्वस्वोक्तदिग्विभागेषु गन्द्याद्यैर्मण्डनेषु वा",
+      "iast": "pūrvoktaiḥ svasvavarṇairvā paṭe lekhyā dvijottamaiḥ |\nsvasvoktadigvibhāgeṣu gandyādyairmaṇḍaneṣu vā"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "पद्मासनः पद्महस्तः पद्मपत्रसमद्युतिः ।\nसप्ताश्वरथसंस्थश्च द्विभुजश्च दिवाकरः",
+      "iast": "padmāsanaḥ padmahastaḥ padmapatrasamadyutiḥ |\nsaptāśvarathasaṃsthaśca dvibhujaśca divākaraḥ"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "श्वेतः श्वेताम्बरो देवो दशाश्वः श्वेतभूषणः ।\nगदाहस्तो द्विबाहुश्च विधातव्यो विधुर्द्विज",
+      "iast": "śvetaḥ śvetāmbaro devo daśāśvaḥ śvetabhūṣaṇaḥ |\ngadāhasto dvibāhuśca vidhātavyo vidhurdvija"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "रक्तमाल्याम्बरधरो शक्तिशूलगदाधरः ।\nवरदस्तु चतुर्बाहुर्मङ्गलो मेषवाहनः",
+      "iast": "raktamālyāmbaradharo śaktiśūlagadādharaḥ |\nvaradastu caturbāhurmaṅgalo meṣavāhanaḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "पीतमाल्याम्बरधरः कर्णिकारसमद्युतिः ।\nखड्गचर्मगदापाणिः सिंहस्थो वरदो बुधः",
+      "iast": "pītamālyāmbaradharaḥ karṇikārasamadyutiḥ |\nkhaḍgacarmagadāpāṇiḥ siṃhastho varado budhaḥ"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "गुरुशुक्रौ क्रमात् पीतश्वेतवर्णौ चतुर्भुजौ ।\nदण्डिनौ वरदौ कार्यौ साक्षसूत्रकमण्डलू",
+      "iast": "guruśukrau kramāt pītaśvetavarṇau caturbhujau |\ndaṇḍinau varadau kāryau sākṣasūtrakamaṇḍalū"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "इन्द्रनीलद्युतिः शूली वरदो गृध्रवाहनः ।\nवाणवाणासनधरो विज्ञेयोऽर्कसुतो द्विज",
+      "iast": "indranīladyutiḥ śūlī varado gṛdhravāhanaḥ |\nvāṇavāṇāsanadharo vijñeyo'rkasuto dvija"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "करालवदनः खड्गचर्मशूली वरप्रदः ।\nसिंहस्थो नीलवर्णश्च राहुरेवं प्रकल्प्यते",
+      "iast": "karālavadanaḥ khaḍgacarmaśūlī varapradaḥ |\nsiṃhastho nīlavarṇaśca rāhurevaṃ prakalpyate"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "धूम्रा द्विबाहवः सर्वे गदिनो विकृताननाः ।\nगृध्रासना नित्यं केतवः स्युर्वरप्रदा",
+      "iast": "dhūmrā dvibāhavaḥ sarve gadino vikṛtānanāḥ |\ngṛdhrāsanā nityaṃ ketavaḥ syurvarapradā"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "सर्वे किरीटिनः कार्या ग्रहा लोकहितप्रदाः ।\nस्वांगुलेनोच्छ्रिता विज्ञैः शतमष्टोत्तरं सदा",
+      "iast": "sarve kirīṭinaḥ kāryā grahā lokahitapradāḥ |\nsvāṃgulenocchritā vijñaiḥ śatamaṣṭottaraṃ sadā"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "यथावर्णं प्रदेयानि सुद्ष्पाणि वसनानि च ।\nगन्धो दीपो बलिश्चैव धूपो देयश्च गुग्गुलुः",
+      "iast": "yathāvarṇaṃ pradeyāni sudṣpāṇi vasanāni ca |\ngandho dīpo baliścaiva dhūpo deyaśca gugguluḥ"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "यस्य ग्रहस्य यद्द्रव्यमन्नं यस्य च यत् प्रियम् ।\nतच्च तस्यै प्रदातव्यं भक्तियुक्तेन चेतसा",
+      "iast": "yasya grahasya yaddravyamannaṃ yasya ca yat priyam |\ntacca tasyai pradātavyaṃ bhaktiyuktena cetasā"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "आकृष्णेन इमं देवा अग्निर्मूर्धा दिवः ककुत् ।\nउद्बुध्यस्वेति मन्त्रांश्च जपेदथ बृहस्पते",
+      "iast": "ākṛṣṇena imaṃ devā agnirmūrdhā divaḥ kakut |\nudbudhyasveti mantrāṃśca japedatha bṛhaspate"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "अन्नात् परिश्रुतश्चेति शन्नो देवीरभीष्टये ।\nकया नश्चित्र इत्येवं केतु कृण्वन्निमांस्तथा",
+      "iast": "annāt pariśrutaśceti śanno devīrabhīṣṭaye |\nkayā naścitra ityevaṃ ketu kṛṇvannimāṃstathā"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "सप्त रुद्रा दिशो नन्दा नवचन्द्रा नृपास्तथा ।\nत्रिपक्षा अष्टचन्द्राश्च सप्तचन्द्रास्तथैव च",
+      "iast": "sapta rudrā diśo nandā navacandrā nṛpāstathā |\ntripakṣā aṣṭacandrāśca saptacandrāstathaiva ca"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "इमाः संख्याः सहस्रघ्ना जपसंख्याः प्रकीर्तिताः ।\nक्रमादर्कादिखेटानां प्रीत्यर्थं द्विजपुङ्गव",
+      "iast": "imāḥ saṃkhyāḥ sahasraghnā japasaṃkhyāḥ prakīrtitāḥ |\nkramādarkādikheṭānāṃ prītyarthaṃ dvijapuṅgava"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "अर्कः पलाशः खदिरस्त्वपामार्गस्तु पिप्पलः ।\nउदुम्बरः शमी दुर्वा कुशाश्च समिधः क्रमात्",
+      "iast": "arkaḥ palāśaḥ khadirastvapāmārgastu pippalaḥ |\nudumbaraḥ śamī durvā kuśāśca samidhaḥ kramāt"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "होतव्या मधुसर्पिभ्यां दध्ना क्षीरेण वा युताः ।\nएकैकस्य त्वष्ट शतमष्टाविंशतिरेव वा",
+      "iast": "hotavyā madhusarpibhyāṃ dadhnā kṣīreṇa vā yutāḥ |\nekaikasya tvaṣṭa śatamaṣṭāviṃśatireva vā"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "गुडैदनं पायसं च हविष्यं क्षीरषाष्टिकम् ।\nदध्योदनं हविश्चूर्णं मांसं चित्रान्नमेव च",
+      "iast": "guḍaidanaṃ pāyasaṃ ca haviṣyaṃ kṣīraṣāṣṭikam |\ndadhyodanaṃ haviścūrṇaṃ māṃsaṃ citrānnameva ca"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "दद्याद् ग्रहक्रमादेवं विप्रेभ्यो भोजनं द्विज ।\nशक्तितो वा यथालाभं देयं सत्कारपूर्वकम्",
+      "iast": "dadyād grahakramādevaṃ viprebhyo bhojanaṃ dvija |\nśaktito vā yathālābhaṃ deyaṃ satkārapūrvakam"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "धेनुः शङ्खस्तथाऽनड्वान् हेम वासो हयः क्रमात् ।\nकृष्णा गौरायसं छाग एता रव्यादिदक्षिणाः",
+      "iast": "dhenuḥ śaṅkhastathā'naḍvān hema vāso hayaḥ kramāt |\nkṛṣṇā gaurāyasaṃ chāga etā ravyādidakṣiṇāḥ"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "यस्य यश्च यदा दुःस्थः स तं यत्नेन पूजयेत् ।\nएषां धात्रा वरो दत्तः पूजिताः पूजयिष्यथ",
+      "iast": "yasya yaśca yadā duḥsthaḥ sa taṃ yatnena pūjayet |\neṣāṃ dhātrā varo dattaḥ pūjitāḥ pūjayiṣyatha"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "मानवानां ग्रहाधीना उञ्छ्रायाः पतनानि च ।\nभावाऽभावौ च जगतां तस्मात् पूज्यतमा ग्रहाः",
+      "iast": "mānavānāṃ grahādhīnā uñchrāyāḥ patanāni ca |\nbhāvā'bhāvau ca jagatāṃ tasmāt pūjyatamā grahāḥ"
+    }
+  ]
+}

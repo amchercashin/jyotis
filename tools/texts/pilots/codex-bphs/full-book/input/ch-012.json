@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "12",
+  "title": {
+    "ru": "Первый дом",
+    "en": "First house"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74388",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "सपापो देहपोऽष्टारिव्ययगो देहसौख्यहृत्।\nकेन्द्रे कोणे स्थितोऽङ्गेशः सदा देहसुखं दिशेत्",
+      "iast": "sapāpo dehapo'ṣṭārivyayago dehasaukhyahṛt|\nkendre koṇe sthito'ṅgeśaḥ sadā dehasukhaṃ diśet"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत्।\nशुभः केन्द्रत्रिकोणस्था सर्वरोगहराः स्मृताः",
+      "iast": "lagnapo'staṅgato nīce śatrubhe rogakṛd bhavet|\nśubhaḥ kendratrikoṇasthā sarvarogaharāḥ smṛtāḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "लग्ने चन्द्रेऽथव क्रूरग्रहैर्दृष्टेऽथवा युते।\nशुभदृष्टिविहीने च जन्तोर्देहसुखं न हि",
+      "iast": "lagne candre'thava krūragrahairdṛṣṭe'thavā yute|\nśubhadṛṣṭivihīne ca jantordehasukhaṃ na hi"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "लग्ने सौम्ये सुरूपः स्यात् क्रूरेरूपविवर्जितः।\nसौम्यखेटैर्युते दृष्टे लग्ने देहसुखान्वितः",
+      "iast": "lagne saumye surūpaḥ syāt krūrerūpavivarjitaḥ|\nsaumyakheṭairyute dṛṣṭe lagne dehasukhānvitaḥ"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "लग्नेशो ज्ञा गुरुर्वाऽपि शुक्रो वा केन्द्रकोणगः।\nदीर्घायुर्धनवान् जातो बुद्धिमान् राजवल्लभः",
+      "iast": "lagneśo jñā gururvā'pi śukro vā kendrakoṇagaḥ|\ndīrghāyurdhanavān jāto buddhimān rājavallabhaḥ"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "लग्नेशे चरराशिस्थे शुभग्रहनिरीक्षिते।\nकीर्तिश्रीमान् महाभोगी देहसौख्यसमन्वितः",
+      "iast": "lagneśe cararāśisthe śubhagrahanirīkṣite|\nkīrtiśrīmān mahābhogī dehasaukhyasamanvitaḥ"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "बुधो जीवोऽथवा शुक्रो लग्ने चन्द्रसमन्वितः।\nलग्नात् केन्द्रगतो वाऽपि राजलक्षणसंयुतः",
+      "iast": "budho jīvo'thavā śukro lagne candrasamanvitaḥ|\nlagnāt kendragato vā'pi rājalakṣaṇasaṃyutaḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "ससौरे सकुजे वापि लग्ने मेषे वृषे हरौ।\nराश्यंशसदृशौ गात्रे स जातो नालविष्टितः",
+      "iast": "sasaure sakuje vāpi lagne meṣe vṛṣe harau|\nrāśyaṃśasadṛśau gātre sa jāto nālaviṣṭitaḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "चतुष्पदगतो भानुः परे वीर्यसमन्विताः।\nद्विस्वभावगता जातौ यमलाविति निर्दिशेत्",
+      "iast": "catuṣpadagato bhānuḥ pare vīryasamanvitāḥ|\ndvisvabhāvagatā jātau yamalāviti nirdiśet"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "रवौन्दू एकभावस्थावेकंशकसमन्वितौ।\nत्रिमात्रा च थिभिर्मासैः पित्रा भ्रात्रा च पोषितः",
+      "iast": "ravaundū ekabhāvasthāvekaṃśakasamanvitau|\ntrimātrā ca thibhirmāsaiḥ pitrā bhrātrā ca poṣitaḥ"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः।\nअथ जातनरस्याङ्गे व्रणचिह्नादिकं ब्रुवे",
+      "iast": "evameva phalaṃ vācyaṃ candrādapi sadā budhaiḥ|\natha jātanarasyāṅge vraṇacihnādikaṃ bruve"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "शिरो नेत्रे तथ कर्णौ नासिके च कपोलकौ।\nहनूर्मुखं च लग्नाद्या तनावाद्यदृकाणके",
+      "iast": "śiro netre tatha karṇau nāsike ca kapolakau|\nhanūrmukhaṃ ca lagnādyā tanāvādyadṛkāṇake"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "मध्यद्रेष्काणगे लग्ने कण्ठोंऽसौ च भुजौ तथा।\nपार्श्वे च हृदये क्रोडे नाभिश्चेति यथाक्रमम्",
+      "iast": "madhyadreṣkāṇage lagne kaṇṭhoṃ'sau ca bhujau tathā|\npārśve ca hṛdaye kroḍe nābhiśceti yathākramam"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "वस्तिर्लिङ्गगुदे मुष्कावूरू जानू च जंघके।\nपादश्चेत्युदितैर्वाममङ्गं ज्ञेयं तृतीयके",
+      "iast": "vastirliṅgagude muṣkāvūrū jānū ca jaṃghake|\npādaścetyuditairvāmamaṅgaṃ jñeyaṃ tṛtīyake"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "यस्मिन्नङ्गे स्थितः पापो व्रणं तत्र समादिशेत्।\nनियतं सबुधैः क्रूरैः सौम्यैर्लक्ष्म वदेद् बुधः",
+      "iast": "yasminnaṅge sthitaḥ pāpo vraṇaṃ tatra samādiśet|\nniyataṃ sabudhaiḥ krūraiḥ saumyairlakṣma vaded budhaḥ"
+    }
+  ]
+}

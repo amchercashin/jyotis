@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "88",
+  "title": {
+    "ru": "Шанти для отдельных сочетаний",
+    "en": "Shanti for particular combinations"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85905",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथाऽहं संप्रवक्ष्यामि भद्रायामवमे तथा ।\nव्यातूपातादिदुर्योगे यमघण्टादिके च यत्",
+      "iast": "athā'haṃ saṃpravakṣyāmi bhadrāyāmavame tathā |\nvyātūpātādiduryoge yamaghaṇṭādike ca yat"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "जन्माशुभफलं प्रोक्तं तस्य शान्तिविधिं द्विज ।\nप्राप्ते प्रसूतिदुर्योगे शान्तिं कुर्याद् विचक्षणः",
+      "iast": "janmāśubhaphalaṃ proktaṃ tasya śāntividhiṃ dvija |\nprāpte prasūtiduryoge śāntiṃ kuryād vicakṣaṇaḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "दैवज्ञैर्दर्शिते वाऽपि सुलग्ने सुदिने गृही ।\nपूजनं देवतानां च ग्रहाणां यजनं तथा",
+      "iast": "daivajñairdarśite vā'pi sulagne sudine gṛhī |\npūjanaṃ devatānāṃ ca grahāṇāṃ yajanaṃ tathā"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "शङ्करस्याऽभिषेकं च घृतदीपं शिवालये ।\nआयुर्वृद्धिकरं कुर्यादश्वत्थस्य प्रदक्षिणम्",
+      "iast": "śaṅkarasyā'bhiṣekaṃ ca ghṛtadīpaṃ śivālaye |\nāyurvṛddhikaraṃ kuryādaśvatthasya pradakṣiṇam"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "हवनं विष्णुमन्त्रेण स/तमष्टोत्तरं सुधीः ।\nब्राह्मणान् भोजयेत् शक्त्या ततः कल्याणमाप्नुयात्",
+      "iast": "havanaṃ viṣṇumantreṇa sa/tamaṣṭottaraṃ sudhīḥ |\nbrāhmaṇān bhojayet śaktyā tataḥ kalyāṇamāpnuyāt"
+    }
+  ]
+}

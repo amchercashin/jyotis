@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "39",
+  "title": {
+    "ru": "Раджа-йоги",
+    "en": "Raja yogas"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74916",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथाऽतः सम्प्रवक्ष्यामि राययोगान् द्विजोत्तम।\nयेषां विज्ञानमात्रेण राजपूज्यो जनो भवेत्",
+      "iast": "athā'taḥ sampravakṣyāmi rāyayogān dvijottama|\nyeṣāṃ vijñānamātreṇa rājapūjyo jano bhavet"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "ये योगाः शम्भुना प्रोक्ताः पुरा शैलसुताग्रतः।\nतेषां सारमहं वक्ष्ये तवाग्रे द्विजनन्दन",
+      "iast": "ye yogāḥ śambhunā proktāḥ purā śailasutāgrataḥ|\nteṣāṃ sāramahaṃ vakṣye tavāgre dvijanandana"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "चिन्तयेत् कारकांशे वा जनुर्लग्नेऽथ वा द्विज।\nराजयोगकरौ द्वौ द्वौ स्फुटौ खेटौ प्रयत्नतः",
+      "iast": "cintayet kārakāṃśe vā janurlagne'tha vā dvija|\nrājayogakarau dvau dvau sphuṭau kheṭau prayatnataḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "आत्मकारकपुत्राभ्यां योगमेकं प्रकल्पयेत्।\nतनुपञ्चमनाथाभ्यां तथैव द्विजसत्तम",
+      "iast": "ātmakārakaputrābhyāṃ yogamekaṃ prakalpayet|\ntanupañcamanāthābhyāṃ tathaiva dvijasattama"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "लग्नपुत्रेशयोरात्मपुत्रकारकयोर्द्वयोः।\nसम्बन्धात् पूर्णमर्धं वा पादं वीर्यानुसारतः",
+      "iast": "lagnaputreśayorātmaputrakārakayordvayoḥ|\nsambandhāt pūrṇamardhaṃ vā pādaṃ vīryānusārataḥ"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "लग्नेशे पञ्चमे भावे पञ्चमेशे च लग्ने।\nपुत्रात्मकारकौ विप्र लग्ने च पञ्चमे स्थित",
+      "iast": "lagneśe pañcame bhāve pañcameśe ca lagne|\nputrātmakārakau vipra lagne ca pañcame sthita"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "स्वोच्चे स्वंशे स्वभे वाऽपि शुभग्रहनिरीक्षितो।\nमहाराजाख्ययोगोऽत्र जातः ख्यातः सुखान्वितः",
+      "iast": "svocce svaṃśe svabhe vā'pi śubhagrahanirīkṣito|\nmahārājākhyayogo'tra jātaḥ khyātaḥ sukhānvitaḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "भाग्येशः कारको लग्ने पञ्चमे सप्तमेऽपि वा।\nराजयोगप्रदातारौ शुभखेटयुतेक्षितौ",
+      "iast": "bhāgyeśaḥ kārako lagne pañcame saptame'pi vā|\nrājayogapradātārau śubhakheṭayutekṣitau"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "लग्नेशात् कारकाच्चापि धने तुर्ये च पञ्चमे।\nशुभखेटयुते भावे जातो राजा भवेद् ध्रुवम्",
+      "iast": "lagneśāt kārakāccāpi dhane turye ca pañcame|\nśubhakheṭayute bhāve jāto rājā bhaved dhruvam"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "तृतीये षष्ठभे ताभ्यां पापग्रहयुतेक्षिते।\nजातो राजा भवेदेवं मिश्रे मिश्रफलं वदेत्",
+      "iast": "tṛtīye ṣaṣṭhabhe tābhyāṃ pāpagrahayutekṣite|\njāto rājā bhavedevaṃ miśre miśraphalaṃ vadet"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "स्वांशे वा पञ्चमे शुक्रे जीवेन्दुयुतवीक्षिते।\nलग्ने लग्नपदे वाऽपि राजवर्गो भवेन्नरः",
+      "iast": "svāṃśe vā pañcame śukre jīvenduyutavīkṣite|\nlagne lagnapade vā'pi rājavargo bhavennaraḥ"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "जन्माङ्गे कालहोराङ्गे कालङ्गे येन केनचित्।\nएकग्रहेण सन्दृष्टे त्रितये राजभाग् जनः",
+      "iast": "janmāṅge kālahorāṅge kālaṅge yena kenacit|\nekagraheṇa sandṛṣṭe tritaye rājabhāg janaḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "लग्नषड्वर्गके चैवमेकखेटयुतेक्षिते।\nराजयोगो भवत्येव निर्विशंक द्विजोत्तम",
+      "iast": "lagnaṣaḍvargake caivamekakheṭayutekṣite|\nrājayogo bhavatyeva nirviśaṃka dvijottama"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "पूर्णदृष्टे पूर्नयोगमर्धदृष्टेऽर्धमेव च।\nपाददृष्टे पादयोगमिति ज्ञेयं क्रमात् फलम्",
+      "iast": "pūrṇadṛṣṭe pūrnayogamardhadṛṣṭe'rdhameva ca|\npādadṛṣṭe pādayogamiti jñeyaṃ kramāt phalam"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "लग्नत्रये स्वभोच्चस्थे खेटे राजा भवेद् ध्रुवम्।\nयद्वा लग्ने दृकाणेंऽशे स्वोच्चखेटयुते द्विज",
+      "iast": "lagnatraye svabhoccasthe kheṭe rājā bhaved dhruvam|\nyadvā lagne dṛkāṇeṃ'śe svoccakheṭayute dvija"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "पदे शुभ सचंद्रे च धने देवगुरौ तथा।\nस्वोच्चस्थखेटसन्दृष्टे राजयोगो न संशयः",
+      "iast": "pade śubha sacaṃdre ca dhane devagurau tathā|\nsvoccasthakheṭasandṛṣṭe rājayogo na saṃśayaḥ"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "शुभे लग्ने शुभे त्वर्थे तृतीये पापखेचरे।\nचतुर्थे च शुभे प्राप्ते राजा वा तत्समोऽपि वा",
+      "iast": "śubhe lagne śubhe tvarthe tṛtīye pāpakhecare|\ncaturthe ca śubhe prāpte rājā vā tatsamo'pi vā"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "स्वोच्चस्थो हरिणांको वा जीवो वा शुक्र एव वा।\nबुधो वा धनभावस्थः श्रियं दिशति देहिनः",
+      "iast": "svoccastho hariṇāṃko vā jīvo vā śukra eva vā|\nbudho vā dhanabhāvasthaḥ śriyaṃ diśati dehinaḥ"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "षष्ठेऽष्टमे तृतीये वा स्वस्वनीचगता ग्रहाः।\nलग्नं पश्येत् स्वभोच्चस्थो लग्नपो राज्ययोगदः",
+      "iast": "ṣaṣṭhe'ṣṭame tṛtīye vā svasvanīcagatā grahāḥ|\nlagnaṃ paśyet svabhoccastho lagnapo rājyayogadaḥ"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "षष्ठाऽष्टमव्ययाधीशा नीचस्था रिपुभेऽस्थगाः।\nस्वोच्चस्वभगलग्नेशो लग्नं पश्यंश्च राज्यदः",
+      "iast": "ṣaṣṭhā'ṣṭamavyayādhīśā nīcasthā ripubhe'sthagāḥ|\nsvoccasvabhagalagneśo lagnaṃ paśyaṃśca rājyadaḥ"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "स्वोच्चस्वभस्थराज्येशो लग्नं पश्यंश्च राज्यदः।\nशुभाः केन्द्रस्थिता वाऽपि राज्यदः नाऽत्र संशयः",
+      "iast": "svoccasvabhastharājyeśo lagnaṃ paśyaṃśca rājyadaḥ|\nśubhāḥ kendrasthitā vā'pi rājyadaḥ nā'tra saṃśayaḥ"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "शुभराशौ शुभांशे च कारको धनवान् भवेत्।\nतदंशकेन्द्रेषु शुभे नूनं राजा प्रजायते",
+      "iast": "śubharāśau śubhāṃśe ca kārako dhanavān bhavet|\ntadaṃśakendreṣu śubhe nūnaṃ rājā prajāyate"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "लग्नारूढं दारपदं मिथः केन्द्र स्थितं यदि।\nत्रिलाभे वा त्रिकोणे वा तदा राजा न संशयः",
+      "iast": "lagnārūḍhaṃ dārapadaṃ mithaḥ kendra sthitaṃ yadi|\ntrilābhe vā trikoṇe vā tadā rājā na saṃśayaḥ"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "भावहोराघटीसंज्ञलग्नानि च प्रपश्यति।\nस्वोच्चग्र्हो राजयोगो लग्नद्वयमथापि वा",
+      "iast": "bhāvahorāghaṭīsaṃjñalagnāni ca prapaśyati|\nsvoccagrho rājayogo lagnadvayamathāpi vā"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "राशेर्द्रेष्काणतोंऽशाच्च राशेरंशादथापि वा।\nयद्वा राशिदृकाणाभ्यां लग्नद्रष्टा तु योगदः",
+      "iast": "rāśerdreṣkāṇatoṃ'śācca rāśeraṃśādathāpi vā|\nyadvā rāśidṛkāṇābhyāṃ lagnadraṣṭā tu yogadaḥ"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "पदे स्वोच्चखगाक्रान्ते चन्द्राक्रान्ते विशेषतः।\nक्रान्ते च गुरुशुक्राभ्यां केनाप्युच्चग्रहेण वा",
+      "iast": "pade svoccakhagākrānte candrākrānte viśeṣataḥ|\nkrānte ca guruśukrābhyāṃ kenāpyuccagraheṇa vā"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "दुष्टार्गलग्रहाभावे राजयोगो न संशयः।\nशुभारूढे तत्र चन्द्रे धने देवगुरौ तथा",
+      "iast": "duṣṭārgalagrahābhāve rājayogo na saṃśayaḥ|\nśubhārūḍhe tatra candre dhane devagurau tathā"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "दुःस्थानेशोऽपि नीचस्थो यदि लग्नं प्रपश्यति।\nतदाऽपि राजयोगः स्यादिति ज्ञेयं द्विजोत्तम",
+      "iast": "duḥsthāneśo'pi nīcastho yadi lagnaṃ prapaśyati|\ntadā'pi rājayogaḥ syāditi jñeyaṃ dvijottama"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "चतुर्थदशमार्थायपतिदृष्टे विलग्नभे।\nपदाल्लाभे तु शुक्रेण दृष्टेऽप्यारूढभे शुभे",
+      "iast": "caturthadaśamārthāyapatidṛṣṭe vilagnabhe|\npadāllābhe tu śukreṇa dṛṣṭe'pyārūḍhabhe śubhe"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "राजा वा तत्समो वापि जातको जायते ध्रुवम्।\nष।ष्ठाष्टमगते नीचे लग्नं पश्यति वा तथा",
+      "iast": "rājā vā tatsamo vāpi jātako jāyate dhruvam|\nṣa|ṣṭhāṣṭamagate nīce lagnaṃ paśyati vā tathā"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "तृतीयलाभगे नीचे लग्नं पश्यति वा तथा।\nलग्नांशकेन्द्रेषु शुभे निग्रहानुग्रहक्षमः",
+      "iast": "tṛtīyalābhage nīce lagnaṃ paśyati vā tathā|\nlagnāṃśakendreṣu śubhe nigrahānugrahakṣamaḥ"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "अथाऽहं सम्प्रवक्ष्यामि राजयोगादिकं परम्।\nग्रहाणां स्थानभेदेन दृष्टियोगवशात् फलम्",
+      "iast": "athā'haṃ sampravakṣyāmi rājayogādikaṃ param|\ngrahāṇāṃ sthānabhedena dṛṣṭiyogavaśāt phalam"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "तपःस्थानाधिपो मन्त्री मन्त्राधीशो विशेषतः।\nउभावन्योन्यसंदृष्टौ जातश्चेदिह राज्यभाक्",
+      "iast": "tapaḥsthānādhipo mantrī mantrādhīśo viśeṣataḥ|\nubhāvanyonyasaṃdṛṣṭau jātaścediha rājyabhāk"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "यत्र कुत्रापि संयुक्तौ तौ वापि समसप्तमौ।\nराजवंशभवो बालो राजा भवति निश्चितम्",
+      "iast": "yatra kutrāpi saṃyuktau tau vāpi samasaptamau|\nrājavaṃśabhavo bālo rājā bhavati niścitam"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "वाहनेशस्तथा माने मानेशो वाहने स्थितः।\nबुद्धधर्माधिपाभ्यां तु दृष्टश्चेदिह राज्यभाक्",
+      "iast": "vāhaneśastathā māne māneśo vāhane sthitaḥ|\nbuddhadharmādhipābhyāṃ tu dṛṣṭaścediha rājyabhāk"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "सुतकर्मसुहृल्लग्ननाथा धर्मपसंयुताः।\nयस्य जन्मनि भूपोऽसौ कीर्त्या ख्यातो दिगन्तरे",
+      "iast": "sutakarmasuhṛllagnanāthā dharmapasaṃyutāḥ|\nyasya janmani bhūpo'sau kīrtyā khyāto digantare"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "सुखकर्मादिपौ वापि मन्त्रिनाथेन संयुतौ।\nधर्मनाथेन वा युक्तौ जातश्चेदिह राज्यभाक्",
+      "iast": "sukhakarmādipau vāpi mantrināthena saṃyutau|\ndharmanāthena vā yuktau jātaścediha rājyabhāk"
+    },
+    {
+      "number": "38",
+      "id": "v38",
+      "devanagari": "सुतेशे धर्मनाथेन युते लग्नेश्वरेण वा।\nलग्ने सुखेऽथवा माने स्थिते जातो नृपो भवेत्",
+      "iast": "suteśe dharmanāthena yute lagneśvareṇa vā|\nlagne sukhe'thavā māne sthite jāto nṛpo bhavet"
+    },
+    {
+      "number": "39",
+      "id": "v39",
+      "devanagari": "धर्मस्थाने स्थिते जीवे स्वगृहे भृगुसंयुते।\nपंचमाधिपयुक्ते वा जातश्चेदिह राजभाक्",
+      "iast": "dharmasthāne sthite jīve svagṛhe bhṛgusaṃyute|\npaṃcamādhipayukte vā jātaścediha rājabhāk"
+    },
+    {
+      "number": "40",
+      "id": "v40",
+      "devanagari": "दिनार्धाच्च निशार्धाच्च परं सार्धद्विनाडिका।\nशुभा वेला तदुत्पन्नो राजा स्यात्तत्समोऽपि वा",
+      "iast": "dinārdhācca niśārdhācca paraṃ sārdhadvināḍikā|\nśubhā velā tadutpanno rājā syāttatsamo'pi vā"
+    },
+    {
+      "number": "41",
+      "id": "v41",
+      "devanagari": "चन्द्रः कविं कविश्चन्द्रमन्योऽन्यं त्रिभवस्थितः।\nमिथः पश्यति वा क्वापि राजयोग उदाहृतः",
+      "iast": "candraḥ kaviṃ kaviścandramanyo'nyaṃ tribhavasthitaḥ|\nmithaḥ paśyati vā kvāpi rājayoga udāhṛtaḥ"
+    },
+    {
+      "number": "42",
+      "id": "v42",
+      "devanagari": "चन्द्रे वर्गोत्तमांशस्थे सबले चतुरादिभिः।\nग्रहैर्दृष्टे च यो जातः स राजा भवति ध्रुवम्",
+      "iast": "candre vargottamāṃśasthe sabale caturādibhiḥ|\ngrahairdṛṣṭe ca yo jātaḥ sa rājā bhavati dhruvam"
+    },
+    {
+      "number": "43",
+      "id": "v43",
+      "devanagari": "उत्तमांशगते लग्ने चन्द्रान्यैश्चतुरादिभिः।\nग्रहैर्दृष्टेऽपि यो जातः सोऽपि भूमिपतिर्भवेत्",
+      "iast": "uttamāṃśagate lagne candrānyaiścaturādibhiḥ|\ngrahairdṛṣṭe'pi yo jātaḥ so'pi bhūmipatirbhavet"
+    },
+    {
+      "number": "44",
+      "id": "v44",
+      "devanagari": "त्र्यल्पैरुच्चस्थितैः खेटे राजा राजकुलोद्भवः।\nअन्यवंशभवस्तत्र राजतुल्यो धनैर्युतः",
+      "iast": "tryalpairuccasthitaiḥ kheṭe rājā rājakulodbhavaḥ|\nanyavaṃśabhavastatra rājatulyo dhanairyutaḥ"
+    },
+    {
+      "number": "45",
+      "id": "v45",
+      "devanagari": "चतुर्भिः पञ्चभिर्वाऽपि खेटैः स्वोच्चत्रिकोणगैः।\nहीनवंशभवश्चापि राजा भवति निश्चितः",
+      "iast": "caturbhiḥ pañcabhirvā'pi kheṭaiḥ svoccatrikoṇagaiḥ|\nhīnavaṃśabhavaścāpi rājā bhavati niścitaḥ"
+    },
+    {
+      "number": "46",
+      "id": "v46",
+      "devanagari": "षड्भिरुच्चगतैः खेटैश्चक्रवर्तित्वमाप्नुयात्।\nएवं बहुविधा राजयोगा ज्ञेया द्विजोत्तम",
+      "iast": "ṣaḍbhiruccagataiḥ kheṭaiścakravartitvamāpnuyāt|\nevaṃ bahuvidhā rājayogā jñeyā dvijottama"
+    },
+    {
+      "number": "47",
+      "id": "v47",
+      "devanagari": "एको गुरुर्भृगुर्वापि बुधो वा स्वोच्चसंस्थितः।\nशुभग्रहयुते केन्द्रे राजा वा तत्समो भवेत्",
+      "iast": "eko gururbhṛgurvāpi budho vā svoccasaṃsthitaḥ|\nśubhagrahayute kendre rājā vā tatsamo bhavet"
+    },
+    {
+      "number": "48",
+      "id": "v48",
+      "devanagari": "केन्द्रेस्थितैः शुभैः सर्वैः पापैश्च त्रिषडायगैः।\nहीनवंशोऽपि यो जातः स राजा भवति ध्रुवम्",
+      "iast": "kendresthitaiḥ śubhaiḥ sarvaiḥ pāpaiśca triṣaḍāyagaiḥ|\nhīnavaṃśo'pi yo jātaḥ sa rājā bhavati dhruvam"
+    }
+  ]
+}

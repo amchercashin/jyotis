@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "4",
+  "title": {
+    "ru": "Свойства знаков",
+    "en": "Characteristics of signs"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74380",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अहोरात्रस्य पूर्वान्त्यलोपाद् होराऽवशिष्यते।\nतस्य विज्ञानमात्रेण जातकर्मफलं वदेत्",
+      "iast": "ahorātrasya pūrvāntyalopād horā'vaśiṣyate|\ntasya vijñānamātreṇa jātakarmaphalaṃ vadet"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "यदव्यक्तात्मको विष्णुः कालरुपो जनार्दनः।\nतस्याङ्गानि निबोध त्वं क्रमान्मेषादिराश्यः",
+      "iast": "yadavyaktātmako viṣṇuḥ kālarupo janārdanaḥ|\ntasyāṅgāni nibodha tvaṃ kramānmeṣādirāśyaḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "मेषो वृषश्च मिथुनः कर्कसिंहकुमारिकाः।\nतुलालिऽश्च धनुर्नक्रे कुम्भो मीनस्ततः परम्",
+      "iast": "meṣo vṛṣaśca mithunaḥ karkasiṃhakumārikāḥ|\ntulāli'śca dhanurnakre kumbho mīnastataḥ param"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "शीर्षानने तथा बाहू हृत्क्रोडकटिबस्तयः।\nगुह्योरुयुगले जानुयुग्मे वै जङ्घके तथा",
+      "iast": "śīrṣānane tathā bāhū hṛtkroḍakaṭibastayaḥ|\nguhyoruyugale jānuyugme vai jaṅghake tathā"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "चरनौ द्वौ तथा मेषात् ज्ञेयाः शीर्षादयः क्रमात्।\nचरस्थिरद्विस्वभावाः क्रूराक्रूरौ नरस्त्रियौ",
+      "iast": "caranau dvau tathā meṣāt jñeyāḥ śīrṣādayaḥ kramāt|\ncarasthiradvisvabhāvāḥ krūrākrūrau narastriyau"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "पित्तानिलत्रिधात्वौक्यश्लेष्मिकाश्च क्रियादयः।\nरक्तवर्णो बृहद्गात्रश्चतुष्पाद्रात्रिविक्रमी",
+      "iast": "pittānilatridhātvaukyaśleṣmikāśca kriyādayaḥ|\nraktavarṇo bṛhadgātraścatuṣpādrātrivikramī"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "पूर्ववासी नृपज्ञातिः शैलचारी रजोगुणी।\nपृष्ठोदयी पावकी च मेषराशिः कुजाधिपः",
+      "iast": "pūrvavāsī nṛpajñātiḥ śailacārī rajoguṇī|\npṛṣṭhodayī pāvakī ca meṣarāśiḥ kujādhipaḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "श्वेतः शुक्राधिपो दीर्घश्चतुष्पाच्छर्वरीबली।\nयाम्येट् ग्राम्यो वणिग्भूमिरजः पृष्ठोदयो वृषः",
+      "iast": "śvetaḥ śukrādhipo dīrghaścatuṣpāccharvarībalī|\nyāmyeṭ grāmyo vaṇigbhūmirajaḥ pṛṣṭhodayo vṛṣaḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "शीर्षोदयी नृमिथुनं सगदं च सवीणकम्।\nप्रत्यग्वायुर्द्विपाद्रात्रिबली ग्रामव्रजोऽनिली",
+      "iast": "śīrṣodayī nṛmithunaṃ sagadaṃ ca savīṇakam|\npratyagvāyurdvipādrātribalī grāmavrajo'nilī"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "समगात्रो हरिद्विर्णो मिथुनाख्यो बुधाधिपः।\nपाटलो वनचारी च ब्राह्मणो निशि वीर्यवान्",
+      "iast": "samagātro haridvirṇo mithunākhyo budhādhipaḥ|\npāṭalo vanacārī ca brāhmaṇo niśi vīryavān"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "बहुपादचरः स्थौल्यतनुः सत्त्वगुणी जली।\nपृष्ठोदयी कर्कराशिर्मृगांकाऽधिपतिः स्मृतः",
+      "iast": "bahupādacaraḥ sthaulyatanuḥ sattvaguṇī jalī|\npṛṣṭhodayī karkarāśirmṛgāṃkā'dhipatiḥ smṛtaḥ"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "सिंहः सूर्याधिपः सत्त्वी चतुष्पात् क्षत्रियो वनी।\nशीर्षोदयी बृहद्गात्रःपाण्डुः पूर्वेड् द्युवीर्यवान्",
+      "iast": "siṃhaḥ sūryādhipaḥ sattvī catuṣpāt kṣatriyo vanī|\nśīrṣodayī bṛhadgātraḥpāṇḍuḥ pūrveḍ dyuvīryavān"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "पार्वतीयाथ कन्याख्या राशिर्दिनबलान्विता।\nशीर्षोदया च मध्यांगा द्विपाद्याम्यचरा च सा",
+      "iast": "pārvatīyātha kanyākhyā rāśirdinabalānvitā|\nśīrṣodayā ca madhyāṃgā dvipādyāmyacarā ca sā"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "सा सस्यदहना वैश्या चित्रवर्णा प्रभञ्जिनी।\nकुमारी तमसा युक्ता बालभावा बुधाधिपा",
+      "iast": "sā sasyadahanā vaiśyā citravarṇā prabhañjinī|\nkumārī tamasā yuktā bālabhāvā budhādhipā"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "शीर्षोदयी द्युवीर्याढ्यस्तुलः कृष्णो रजोगुणी।\nपश्चिमो भूचरो घाती शूद्रो मध्यतनुर्द्विपात्",
+      "iast": "śīrṣodayī dyuvīryāḍhyastulaḥ kṛṣṇo rajoguṇī|\npaścimo bhūcaro ghātī śūdro madhyatanurdvipāt"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "शुक्राऽधिपोऽथ स्वल्पांगो बहुपाद्ब्राह्मणो बिली।\nसौम्यस्थो दिनवीर्याढ्यः पिशंगो जलभूवः",
+      "iast": "śukrā'dhipo'tha svalpāṃgo bahupādbrāhmaṇo bilī|\nsaumyastho dinavīryāḍhyaḥ piśaṃgo jalabhūvaḥ"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "रोमस्वाढ्योऽतितीक्ष्णाग्रो वृश्चिकश्च कुजाधिपः।\nपृष्ठोदयी त्वथ धनुर्गुरुस्वामी च सात्त्विकः",
+      "iast": "romasvāḍhyo'titīkṣṇāgro vṛścikaśca kujādhipaḥ|\npṛṣṭhodayī tvatha dhanurgurusvāmī ca sāttvikaḥ"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "पिंगलो निशिवीर्याढ्यः पावकः क्षत्रियो द्विपाद्।\nआदावन्ते चतुष्पादः समगात्रो धनुर्धरः",
+      "iast": "piṃgalo niśivīryāḍhyaḥ pāvakaḥ kṣatriyo dvipād|\nādāvante catuṣpādaḥ samagātro dhanurdharaḥ"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "पूर्वस्थो वसुधाचारी तेजस्वी ब्रह्मणा कृतः।\nमन्दाधिपस्तमी भौमी याम्येट् च निशि वीर्यवान्",
+      "iast": "pūrvastho vasudhācārī tejasvī brahmaṇā kṛtaḥ|\nmandādhipastamī bhaumī yāmyeṭ ca niśi vīryavān"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "पृष्ठोदयी बृहद्गात्रः कर्बुरो वनभूचरः।\nआदौ चतुष्पदोन्ते तु विपदो जलगो मतः",
+      "iast": "pṛṣṭhodayī bṛhadgātraḥ karburo vanabhūcaraḥ|\nādau catuṣpadonte tu vipado jalago mataḥ"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "कुम्भः कुम्भी नरो बभ्रुवर्णो मध्यतनुर्द्विपात्।\nद्युवीर्यो जलमध्यस्थो वातशीर्षोदयी तमः",
+      "iast": "kumbhaḥ kumbhī naro babhruvarṇo madhyatanurdvipāt|\ndyuvīryo jalamadhyastho vātaśīrṣodayī tamaḥ"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "शूद्रः पश्चिमदेशस्य स्वामी दैवाकरिः स्मृतः।\nमीनौ पुच्छास्यसंलग्नौ मीनराशिर्दिवाबली",
+      "iast": "śūdraḥ paścimadeśasya svāmī daivākariḥ smṛtaḥ|\nmīnau pucchāsyasaṃlagnau mīnarāśirdivābalī"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "जली सत्त्वगुणाढ्यश्च स्वस्थो जलचरो द्विजः।\nअपदो मध्यदेही च सौम्यस्थो ह्युभयोदयी",
+      "iast": "jalī sattvaguṇāḍhyaśca svastho jalacaro dvijaḥ|\napado madhyadehī ca saumyastho hyubhayodayī"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "सुराचार्याधिपश्चेति राशीनां गदिता गुणाः।\nत्रिंशद्भागात्मकानां च स्थूलसूक्ष्मफलाय च",
+      "iast": "surācāryādhipaśceti rāśīnāṃ gaditā guṇāḥ|\ntriṃśadbhāgātmakānāṃ ca sthūlasūkṣmaphalāya ca"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "अथातः सम्प्रवक्ष्यामि शृणुष्व मुनिपुंगव।\nजन्मलग्नं च संशोध्य निषेकं परिशोधयेत्",
+      "iast": "athātaḥ sampravakṣyāmi śṛṇuṣva munipuṃgava|\njanmalagnaṃ ca saṃśodhya niṣekaṃ pariśodhayet"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "तदहं संप्रवक्ष्यामि मैत्रेय त्वं विधारय।\nजन्मलग्नात् परिज्ञानं निषेकं सर्व्जन्तु यत्",
+      "iast": "tadahaṃ saṃpravakṣyāmi maitreya tvaṃ vidhāraya|\njanmalagnāt parijñānaṃ niṣekaṃ sarvjantu yat"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "यस्मिन् भावे स्थितो मन्दस्तस्य मान्देर्यदन्तरम्।\nलग्नभाग्यान्तरं योज्यं यच्च राश्यादि जायते",
+      "iast": "yasmin bhāve sthito mandastasya mānderyadantaram|\nlagnabhāgyāntaraṃ yojyaṃ yacca rāśyādi jāyate"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "मासादि तन्मितं ज्ञेयं जन्मतः प्रक् निषेकजम्।\nयद्यदृश्यदलेङ्गेशस्तदेन्दोर्भुक्तभागयुक्",
+      "iast": "māsādi tanmitaṃ jñeyaṃ janmataḥ prak niṣekajam|\nyadyadṛśyadaleṅgeśastadendorbhuktabhāgayuk"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "तत्काले साधयेल्लग्नं शोधयेत् पूर्ववत्तनुम्।\nतस्माच्छुभाशुभं वाच्यं गर्भस्थस्य विशेषतः",
+      "iast": "tatkāle sādhayellagnaṃ śodhayet pūrvavattanum|\ntasmācchubhāśubhaṃ vācyaṃ garbhasthasya viśeṣataḥ"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "शुभाशुभं वदेत् पित्रोर्जीवनं मरणं तथा।\nएवं निषेकलग्नेन सम्यग् ज्ञेयं स्वकल्पनात्",
+      "iast": "śubhāśubhaṃ vadet pitrorjīvanaṃ maraṇaṃ tathā|\nevaṃ niṣekalagnena samyag jñeyaṃ svakalpanāt"
+    }
+  ]
+}

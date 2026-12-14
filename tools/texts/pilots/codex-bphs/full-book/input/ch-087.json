@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "87",
+  "title": {
+    "ru": "Шанти при рождении в Кришна-чатурдаши",
+    "en": "Shanti for Krishna Chaturdashi"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85902",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "कृष्णपक्षचतुर्दश्याः षड्भागेषु फलं क्रमात् ।\nजन्म चेत् प्रथमे भागे तदा ज्ञेयं शुभं द्विज",
+      "iast": "kṛṣṇapakṣacaturdaśyāḥ ṣaḍbhāgeṣu phalaṃ kramāt |\njanma cet prathame bhāge tadā jñeyaṃ śubhaṃ dvija"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "द्वितीये पितरं हन्ति मातरं च तृतीयके ।\nचतुर्थे मातुलं चैव पञ्चमे वंशनाशनम्",
+      "iast": "dvitīye pitaraṃ hanti mātaraṃ ca tṛtīyake |\ncaturthe mātulaṃ caiva pañcame vaṃśanāśanam"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "षष्ठे तु धननाशः स्यादात्मनो नाश एव वा ।\nतद्दोषपरिहारार्थं शान्तिं कुर्याद् प्रयत्नतः",
+      "iast": "ṣaṣṭhe tu dhananāśaḥ syādātmano nāśa eva vā |\ntaddoṣaparihārārthaṃ śāntiṃ kuryād prayatnataḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "शिवस्य प्रतिमां कुर्यात् सौवर्णीं कर्षसम्मिताम् ।\nतदर्धार्धमितां वाऽपि यथावित्तं मनोहराम्",
+      "iast": "śivasya pratimāṃ kuryāt sauvarṇīṃ karṣasammitām |\ntadardhārdhamitāṃ vā'pi yathāvittaṃ manoharām"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "बालचन्द्रकिरीटाञ्च श्वेतमाल्याम्बरान्विताम् ।\nत्रिनेत्रां च वृषासीनां वराभयकरामथ",
+      "iast": "bālacandrakirīṭāñca śvetamālyāmbarānvitām |\ntrinetrāṃ ca vṛṣāsīnāṃ varābhayakarāmatha"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "त्रयम्बकं चेति मन्त्रेण पूजां कुर्यादतन्द्रितः ।\nआवाह्य वारुणैर्मन्त्रैराचार्यो मन्त्रतत्त्ववित्",
+      "iast": "trayambakaṃ ceti mantreṇa pūjāṃ kuryādatandritaḥ |\nāvāhya vāruṇairmantrairācāryo mantratattvavit"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "इमं मे वरुणे त्येवं तत्त्वा यामी त्यृचा पुनः ।\nत्त्वन्न अग्ने इत्यनया सत्वं नो इत्यृचापि च",
+      "iast": "imaṃ me varuṇe tyevaṃ tattvā yāmī tyṛcā punaḥ |\nttvanna agne ityanayā satvaṃ no ityṛcāpi ca"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "आग्नेयं कुम्भमारभ्य पूजयेद् भक्तितः क्रमात् ।\nआ नोभद्रेति सूक्तं च भद्रा अग्नेश्च सूक्तकम्",
+      "iast": "āgneyaṃ kumbhamārabhya pūjayed bhaktitaḥ kramāt |\nā nobhadreti sūktaṃ ca bhadrā agneśca sūktakam"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "जप्त्वा पुरुषसूक्तं च कन्द्रुद्रेति तथा जपेत् ।\nशङ्करस्याऽभिषेकं च ग्रहपूजां च कारयेत्",
+      "iast": "japtvā puruṣasūktaṃ ca kandrudreti tathā japet |\nśaṅkarasyā'bhiṣekaṃ ca grahapūjāṃ ca kārayet"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "समिदाज्यचरूंश्चैव तिलमाषांश्च सर्पपान् ।\nअश्वस्थल्पक्षपालासखादिराः समिधः शुभाः",
+      "iast": "samidājyacarūṃścaiva tilamāṣāṃśca sarpapān |\naśvasthalpakṣapālāsakhādirāḥ samidhaḥ śubhāḥ"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "अष्टोत्तरशतं वह्नौ जुहुयाद् विधिपूर्वकम् ।\nअष्टविंशतिसंख्या वा होमं कुर्यात् पृथक् पृथक्",
+      "iast": "aṣṭottaraśataṃ vahnau juhuyād vidhipūrvakam |\naṣṭaviṃśatisaṃkhyā vā homaṃ kuryāt pṛthak pṛthak"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "मन्त्रेण त्र्यम्बकेनाथ तिलान् व्याहृतिभिस्तथा ।\nग्रहहोमं च विधिवत् कुर्याद् क्षेमं ततो भवेत्",
+      "iast": "mantreṇa tryambakenātha tilān vyāhṛtibhistathā |\ngrahahomaṃ ca vidhivat kuryād kṣemaṃ tato bhavet"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "अभिषेकं च जातस्य तत्पित्रोश्चापि मन्त्रवित् ।\nकुर्यात् ततो यथाशक्ति ब्राह्मणान् भोजयेत् सुधीः",
+      "iast": "abhiṣekaṃ ca jātasya tatpitroścāpi mantravit |\nkuryāt tato yathāśakti brāhmaṇān bhojayet sudhīḥ"
+    }
+  ]
+}

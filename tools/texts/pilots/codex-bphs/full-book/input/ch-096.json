@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "96",
+  "title": {
+    "ru": "Особые обстоятельства рождения",
+    "en": "Unusual birth circumstances"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85922",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथाऽहं सम्प्रवक्ष्यामि विकारं प्रसवोद्भवम् ।\nयेनाऽरिष्टं समस्तस्य ग्रामस्य च कुलस्य च",
+      "iast": "athā'haṃ sampravakṣyāmi vikāraṃ prasavodbhavam |\nyenā'riṣṭaṃ samastasya grāmasya ca kulasya ca"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "अत्यल्पे वाऽधिके काले प्रसवो यदि जायते ।\nहीनाङ्गोवाऽधिकाङ्गो वा विशिरा द्विशिरास्तथा",
+      "iast": "atyalpe vā'dhike kāle prasavo yadi jāyate |\nhīnāṅgovā'dhikāṅgo vā viśirā dviśirāstathā"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "नार्या पश्वाकृतिर्वापि पशुष्वपि नराकृतिः ।\nप्रसवस्य विकारोऽयं विनाशायोपजायते",
+      "iast": "nāryā paśvākṛtirvāpi paśuṣvapi narākṛtiḥ |\nprasavasya vikāro'yaṃ vināśāyopajāyate"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "यस्य स्त्रियाः पशुनां वा विकाराः प्रसवोद्भवः ।\nअनिष्टं भवने तस्य कुलेऽपि च महद् भवेत्",
+      "iast": "yasya striyāḥ paśunāṃ vā vikārāḥ prasavodbhavaḥ |\naniṣṭaṃ bhavane tasya kule'pi ca mahad bhavet"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "तद्दोषपरिहारार्थं शान्तिः कार्या प्रयत्नतः ।\nस्त्री वा गौवंडवा वापि परित्याज्या हितार्थिना",
+      "iast": "taddoṣaparihārārthaṃ śāntiḥ kāryā prayatnataḥ |\nstrī vā gauvaṃḍavā vāpi parityājyā hitārthinā"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "नार्याः पञ्चदशे वर्षे जन्मतः षोडशोऽपि वा ।\nगर्भो वा प्रसवो वाऽपि न शुभाय प्रजायते",
+      "iast": "nāryāḥ pañcadaśe varṣe janmataḥ ṣoḍaśo'pi vā |\ngarbho vā prasavo vā'pi na śubhāya prajāyate"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "सिंहराशिस्थितेऽर्क गौनक्रस्थे महिषी तथा ।\nप्रसूता स्वामिनं हन्ति स्वयं चापि विनश्यति",
+      "iast": "siṃharāśisthite'rka gaunakrasthe mahiṣī tathā |\nprasūtā svāminaṃ hanti svayaṃ cāpi vinaśyati"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "ब्राह्मणाय प्रदद्यात् तां शान्तिं वापि समाचरेत् ।\nब्रह्मविष्णुमहेशानां ग्रहाणां चैव पूजनम्",
+      "iast": "brāhmaṇāya pradadyāt tāṃ śāntiṃ vāpi samācaret |\nbrahmaviṣṇumaheśānāṃ grahāṇāṃ caiva pūjanam"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "सर्वं होमादिकं कर्म कुर्यात् त्रितरशान्तिवत् ।\nततो गृहो सुखी भूत्वा सर्वपापैः प्रमुच्यते",
+      "iast": "sarvaṃ homādikaṃ karma kuryāt tritaraśāntivat |\ntato gṛho sukhī bhūtvā sarvapāpaiḥ pramucyate"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "एवं त्वरिष्टे सम्प्राप्ते नरः शान्तिं करोति यः ।\nसर्वान् कामानवाप्नोति चिरजीवी सुखी च सः",
+      "iast": "evaṃ tvariṣṭe samprāpte naraḥ śāntiṃ karoti yaḥ |\nsarvān kāmānavāpnoti cirajīvī sukhī ca saḥ"
+    }
+  ]
+}

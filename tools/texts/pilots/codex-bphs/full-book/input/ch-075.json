@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "75",
+  "title": {
+    "ru": "Пять махапуруш",
+    "en": "The five mahapurushas"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85878",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् ।\nस्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः",
+      "iast": "atha vakṣyāmyahaṃ pañcamahāpuruṣalakṣaṇam |\nsvabhoccagatakendrasthairbalibhiśca kujādibhiḥ"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "क्रमशो रुचको भद्रो हंसो मालव्य एव च ।\nशशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः",
+      "iast": "kramaśo rucako bhadro haṃso mālavya eva ca |\nśaśaścaite budhaiḥ sarvairmahāntaḥ puruṣāḥ smṛtāḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "दीर्घाननो महोत्साहो स्वच्छकान्तिर्महाबलः ।\nचारुभ्रूर्नीलकेशश्च सुरुचिश्च रणप्रियः",
+      "iast": "dīrghānano mahotsāho svacchakāntirmahābalaḥ |\ncārubhrūrnīlakeśaśca suruciśca raṇapriyaḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "रक्तश्यामोऽरिहन्ता च मन्त्रविच्चोरनायकः ।\nक्रूरोभर्ता मनुष्याणां क्षामाऽङ्घ्रिर्द्विजपूजकः",
+      "iast": "raktaśyāmo'rihantā ca mantraviccoranāyakaḥ |\nkrūrobhartā manuṣyāṇāṃ kṣāmā'ṅghrirdvijapūjakaḥ"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "वीणावज्रधनुःपाशवृषचक्राङ्कितः करे ।\nमन्त्राभिचारकुशली दैर्ध्ये चैव शतांगुलः",
+      "iast": "vīṇāvajradhanuḥpāśavṛṣacakrāṅkitaḥ kare |\nmantrābhicārakuśalī dairdhye caiva śatāṃgulaḥ"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "मुखदैर्घ्यसमं मध्यं तस्य विज्ञैः प्रकीर्तितम् ।\nतुल्यस्तुलासहस्रेण रुचको द्विजपुङ्गव",
+      "iast": "mukhadairghyasamaṃ madhyaṃ tasya vijñaiḥ prakīrtitam |\ntulyastulāsahasreṇa rucako dvijapuṅgava"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "भुनक्ति विन्ध्यसह्याद्रिप्रदेशं सप्ततिं समाः ।\nशत्रेण वह्निना वापि स प्रयाति सुरालयम्",
+      "iast": "bhunakti vindhyasahyādripradeśaṃ saptatiṃ samāḥ |\nśatreṇa vahninā vāpi sa prayāti surālayam"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "शार्दूलप्रतिभह् पीनवक्षा गजगतिः पुमान् ।\nपीनाजानुभुजः प्राज्ञश्चतुरस्रश्च योगवित्",
+      "iast": "śārdūlapratibhah pīnavakṣā gajagatiḥ pumān |\npīnājānubhujaḥ prājñaścaturasraśca yogavit"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "सात्त्विकः शोभनांघ्रश्च शोभनश्मश्रुसंयुतः ।\nकामी शङ्खगदाचक्रशरकुञ्जरचिह्नकैः",
+      "iast": "sāttvikaḥ śobhanāṃghraśca śobhanaśmaśrusaṃyutaḥ |\nkāmī śaṅkhagadācakraśarakuñjaracihnakaiḥ"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "ध्वजलाङ्गलचिह्नैश्च चिह्नितांघ्रिकराम्बुजः ।\nसुनासश्शास्त्रविद् धीरः कृष्णाकुञ्चितकेशभृत्",
+      "iast": "dhvajalāṅgalacihnaiśca cihnitāṃghrikarāmbujaḥ |\nsunāsaśśāstravid dhīraḥ kṛṣṇākuñcitakeśabhṛt"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "स्वतन्त्रः सर्वकार्येषु स्वजनप्रीणनक्षमः ।\nऐश्वर्यं भुज्यते चास्य नित्यं मित्रजनैः परैः",
+      "iast": "svatantraḥ sarvakāryeṣu svajanaprīṇanakṣamaḥ |\naiśvaryaṃ bhujyate cāsya nityaṃ mitrajanaiḥ paraiḥ"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "तुलया तुलितो भारप्रमितः स्त्रीसुतान्वितः ।\nसक्षेमो भूपतिः पाति मध्यदेशं शतं समाः",
+      "iast": "tulayā tulito bhārapramitaḥ strīsutānvitaḥ |\nsakṣemo bhūpatiḥ pāti madhyadeśaṃ śataṃ samāḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "हंसो हंसस्वरो गौरः सुमुखोन्नतनासिकः ।\nश्लेष्मलो मधुपिङ्गाक्षो रक्तवर्णनखः सुधीः",
+      "iast": "haṃso haṃsasvaro gauraḥ sumukhonnatanāsikaḥ |\nśleṣmalo madhupiṅgākṣo raktavarṇanakhaḥ sudhīḥ"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "पीनगण्डस्थलो वृत्तशिराः सुचरणो नृपः ।\nमत्स्याऽङ्कुशधनुःशंखकञ्जखट्वाङ्गचिह्नकैः",
+      "iast": "pīnagaṇḍasthalo vṛttaśirāḥ sucaraṇo nṛpaḥ |\nmatsyā'ṅkuśadhanuḥśaṃkhakañjakhaṭvāṅgacihnakaiḥ"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "चिह्नतांघ्रिकरः स्त्रीषु कामार्तो नैति तुष्टताम् ।\nषण्ण्वत्यंगुलो दैर्घ्ये जलक्रीडारतः सुखी",
+      "iast": "cihnatāṃghrikaraḥ strīṣu kāmārto naiti tuṣṭatām |\nṣaṇṇvatyaṃgulo dairghye jalakrīḍārataḥ sukhī"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "गङ्गायमुनयोर्मध्यदेशं पाति शतं समाः ।\nवनान्ते निधनं याति भुक्त्वा सर्वसुखं भुवि",
+      "iast": "gaṅgāyamunayormadhyadeśaṃ pāti śataṃ samāḥ |\nvanānte nidhanaṃ yāti bhuktvā sarvasukhaṃ bhuvi"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "समौष्ठः कृशमध्यश्च चन्द्रकान्तिरुचिः पुमान् ।\nसुगन्धो नातिरक्ताङ्गो न ह्रस्वो नातिदीर्घकः",
+      "iast": "samauṣṭhaḥ kṛśamadhyaśca candrakāntiruciḥ pumān |\nsugandho nātiraktāṅgo na hrasvo nātidīrghakaḥ"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "समस्वच्छरदो हस्तिनाद आजानुबाहुधृक् ।\nमुखं विश्वांगुलं दैर्घ्ये विस्तारे च दशाङ्गुलम्",
+      "iast": "samasvaccharado hastināda ājānubāhudhṛk |\nmukhaṃ viśvāṃgulaṃ dairghye vistāre ca daśāṅgulam"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "मालव्यो मालवाख्यं च देशं पाति ससिन्धुकम् ।\nसुखं सप्ततिवर्षान्तं भुक्त्वा याति सुलालयम्",
+      "iast": "mālavyo mālavākhyaṃ ca deśaṃ pāti sasindhukam |\nsukhaṃ saptativarṣāntaṃ bhuktvā yāti sulālayam"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "तनुद्विजमुखः शूरो नातिह्रस्वः कृशोदरः ।\nमध्ये क्षामः सुजंघश्च मतिमान् पररन्ध्रवित्",
+      "iast": "tanudvijamukhaḥ śūro nātihrasvaḥ kṛśodaraḥ |\nmadhye kṣāmaḥ sujaṃghaśca matimān pararandhravit"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "शक्तो वनाद्रिदुर्गेषु सेनानीर्दन्तुरः शशः ।\nचंचलो धातुवादी च स्त्रीशक्तोऽन्यधानान्वितः",
+      "iast": "śakto vanādridurgeṣu senānīrdanturaḥ śaśaḥ |\ncaṃcalo dhātuvādī ca strīśakto'nyadhānānvitaḥ"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "मालावीणामृदङ्गाऽस्त्ररेखाङ्कितकरांघ्रिकः ।\nभूपोऽयं वसुधा पाति जीवन् खाद्रिसमाः सुखी",
+      "iast": "mālāvīṇāmṛdaṅgā'strarekhāṅkitakarāṃghrikaḥ |\nbhūpo'yaṃ vasudhā pāti jīvan khādrisamāḥ sukhī"
+    }
+  ]
+}

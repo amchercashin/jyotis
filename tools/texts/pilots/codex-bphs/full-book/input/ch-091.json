@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "91",
+  "title": {
+    "ru": "Рождение при затмении",
+    "en": "Birth during an eclipse"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85911",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "सूर्येन्दुग्रहणे काले येषां जन्म भवेद् द्विज ।\nव्याधिः कष्टं च दारिद्र्यं तेषां मृत्युभयं भवेत्",
+      "iast": "sūryendugrahaṇe kāle yeṣāṃ janma bhaved dvija |\nvyādhiḥ kaṣṭaṃ ca dāridryaṃ teṣāṃ mṛtyubhayaṃ bhavet"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "अतः शान्तिं प्रवक्ष्यामि जनानां हितकाङ्क्षया ।\nसूर्यस्येन्दोश्च ग्रहेणं यस्मिनृक्षे प्रजायते",
+      "iast": "ataḥ śāntiṃ pravakṣyāmi janānāṃ hitakāṅkṣayā |\nsūryasyendośca graheṇaṃ yasminṛkṣe prajāyate"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "तन्नक्षत्रपते रूपं सुवर्णेन प्रकल्पयेत् ।\nसूर्यग्रहे सूर्यरूपं सुवर्णेन स्वशक्तितः",
+      "iast": "tannakṣatrapate rūpaṃ suvarṇena prakalpayet |\nsūryagrahe sūryarūpaṃ suvarṇena svaśaktitaḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "चन्द्रग्रहे चन्द्ररूपं रजतेन तथैव च ।\nराहुरूपं प्रकुर्वीत सीसकेन विचक्षणः",
+      "iast": "candragrahe candrarūpaṃ rajatena tathaiva ca |\nrāhurūpaṃ prakurvīta sīsakena vicakṣaṇaḥ"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "शुचौ देशे समं स्थानं गोमयेन प्रलेपयेत् ।\nतत्र च स्थापयेद् वस्त्रं नूतनं सुमनोहरम्",
+      "iast": "śucau deśe samaṃ sthānaṃ gomayena pralepayet |\ntatra ca sthāpayed vastraṃ nūtanaṃ sumanoharam"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "त्रयाणामेव रूपाणां स्थापनं तत्र कारयेत् ।\nसूर्यग्रहे प्रदातव्यं सूर्यप्रीतिकरं च यत्",
+      "iast": "trayāṇāmeva rūpāṇāṃ sthāpanaṃ tatra kārayet |\nsūryagrahe pradātavyaṃ sūryaprītikaraṃ ca yat"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "रक्ताक्षतं रक्तगन्धं रक्तमाल्याम्बरादिकम् ।\nचन्द्रग्रहे प्रदातव्यं चन्द्रप्रीतिकरं च यत्",
+      "iast": "raktākṣataṃ raktagandhaṃ raktamālyāmbarādikam |\ncandragrahe pradātavyaṃ candraprītikaraṃ ca yat"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "श्वेतगन्धं श्वेतपुष्पं श्वेतमाल्याम्बरादिकम् ।\nराहवे च प्रदातव्यं कृष्णपुष्पाम्बरादिकम्",
+      "iast": "śvetagandhaṃ śvetapuṣpaṃ śvetamālyāmbarādikam |\nrāhave ca pradātavyaṃ kṛṣṇapuṣpāmbarādikam"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "दद्यान्नक्षत्रनाथाय श्वेतगन्धादिकं तथा ।\nसूर्यं सम्पूजयेद्धीमानाकृष्णेति च मन्त्रतः",
+      "iast": "dadyānnakṣatranāthāya śvetagandhādikaṃ tathā |\nsūryaṃ sampūjayeddhīmānākṛṣṇeti ca mantrataḥ"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "अथा चन्द्रं इमे देवा इति मन्त्रेण भक्तितः ।\nदूर्वाभि पूजयेद्राहुं कया न इति मन्त्रतः",
+      "iast": "athā candraṃ ime devā iti mantreṇa bhaktitaḥ |\ndūrvābhi pūjayedrāhuṃ kayā na iti mantrataḥ"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "सूर्येन्द्वोरर्कपालाशमिद्भिर्जुहुयात् क्रमात् ।\nतथा च राहोः प्रीत्यर्थं दूर्वाभिर्द्विजसत्तम",
+      "iast": "sūryendvorarkapālāśamidbhirjuhuyāt kramāt |\ntathā ca rāhoḥ prītyarthaṃ dūrvābhirdvijasattama"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "ब्रह्मवृक्षसमिद्भिश्च भेशाय जुहुयात् पुनः ।\nअभिषेकं ततः कुर्यात् जातस्य कलहोदकैः",
+      "iast": "brahmavṛkṣasamidbhiśca bheśāya juhuyāt punaḥ |\nabhiṣekaṃ tataḥ kuryāt jātasya kalahodakaiḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "आचार्यं पूजयेद्भक्त्या सुशान्तो विजितेन्द्रियः ।\nब्राह्मणान् भोजयेत्वा तु यथाशक्ति विसर्जयेत्",
+      "iast": "ācāryaṃ pūjayedbhaktyā suśānto vijitendriyaḥ |\nbrāhmaṇān bhojayetvā tu yathāśakti visarjayet"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "एवं ग्रहणजातस्य शान्तिं कृत्वा विधानतः ।\nसर्वविघ्नं विनिर्जित्वा सौभाग्यं लभते नरः",
+      "iast": "evaṃ grahaṇajātasya śāntiṃ kṛtvā vidhānataḥ |\nsarvavighnaṃ vinirjitvā saubhāgyaṃ labhate naraḥ"
+    }
+  ]
+}

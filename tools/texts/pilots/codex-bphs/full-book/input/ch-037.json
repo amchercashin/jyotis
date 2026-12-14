@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "37",
+  "title": {
+    "ru": "Лунные йоги",
+    "en": "Lunar yogas"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74914",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "सहस्ररश्मितचन्द्रे कण्टकादिगते क्रमात्।\nधनधीनैपुणादीनि न्यूनमध्योत्तमानि हि",
+      "iast": "sahasraraśmitacandre kaṇṭakādigate kramāt|\ndhanadhīnaipuṇādīni nyūnamadhyottamāni hi"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "स्वांशे वा स्वाधिमित्रांशे स्थितश्च दिवसे शशी।\nगुरुणा दृश्यते तत्र जातो धनसुखान्वितः",
+      "iast": "svāṃśe vā svādhimitrāṃśe sthitaśca divase śaśī|\nguruṇā dṛśyate tatra jāto dhanasukhānvitaḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "स्वांशे वा स्वाधिमित्रांशे स्थितश्च शशभृन्निशि।\nशुक्रेण दृश्यते तत्र जातो धनसुखान्वितः",
+      "iast": "svāṃśe vā svādhimitrāṃśe sthitaśca śaśabhṛnniśi|\nśukreṇa dṛśyate tatra jāto dhanasukhānvitaḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "एतद्विपर्ययस्थे च शुक्रेज्यानवलोकिते।\nजायतेऽल्पधनो बालो योगेऽस्मिन्निर्धनोऽथवा",
+      "iast": "etadviparyayasthe ca śukrejyānavalokite|\njāyate'lpadhano bālo yoge'sminnirdhano'thavā"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "चन्द्राद्रन्ध्रारिकामस्थै सौम्यैः स्याधियोगकः।\nतत्र राजा च मन्त्री च सेनाधीशश्च बलक्रमात्",
+      "iast": "candrādrandhrārikāmasthai saumyaiḥ syādhiyogakaḥ|\ntatra rājā ca mantrī ca senādhīśaśca balakramāt"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "चन्द्राद् वृद्धिगतैः सर्वैः शुभैर्जातो महाधनी।\nद्वाभ्यां मध्यधनो जात एकेनाऽल्पधनो भवेत्",
+      "iast": "candrād vṛddhigataiḥ sarvaiḥ śubhairjāto mahādhanī|\ndvābhyāṃ madhyadhano jāta ekenā'lpadhano bhavet"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "चन्द्रात् स्वान्त्योभयस्थे हि ग्रहे सूर्यं बिना क्रमात्।\nसुनफाख्तोऽनफाख्यश्च योगो दुरधराह्वयः",
+      "iast": "candrāt svāntyobhayasthe hi grahe sūryaṃ binā kramāt|\nsunaphākhto'naphākhyaśca yogo duradharāhvayaḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "राजा वा राजतुल्यो वा धीधनख्यातिमाञ्जनः।\nस्वभुजार्जितवित्तश्च सुनफायोगसम्भवः",
+      "iast": "rājā vā rājatulyo vā dhīdhanakhyātimāñjanaḥ|\nsvabhujārjitavittaśca sunaphāyogasambhavaḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "भूपोऽगदशरीरश्च शीलवान् ख्यातकीर्तिमान्।\nसुरूपश्चाऽनफाजातो सुखैः सर्वैः समन्वितः",
+      "iast": "bhūpo'gadaśarīraśca śīlavān khyātakīrtimān|\nsurūpaścā'naphājāto sukhaiḥ sarvaiḥ samanvitaḥ"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "उत्पन्नसुखभुग् दाता धनवाहनसंयुतः।\nसद्भृत्यो जायते नूनं जनो दुरधराभवः",
+      "iast": "utpannasukhabhug dātā dhanavāhanasaṃyutaḥ|\nsadbhṛtyo jāyate nūnaṃ jano duradharābhavaḥ"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः।\nकश्चित् स्याद्वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा",
+      "iast": "candrādādyadhanā'ntyastho vinā bhānuṃ na cedgrahaḥ|\nkaścit syādvā vinā candraṃ lagnāt kendragato'tha vā"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "योगः केमद्रुमो नाम तत्र जातोऽतिगर्हितः।\nबुद्धिविद्याविहीनश्च दरिद्रापत्तिसंयुतः",
+      "iast": "yogaḥ kemadrumo nāma tatra jāto'tigarhitaḥ|\nbuddhividyāvihīnaśca daridrāpattisaṃyutaḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "अन्ययोगफलं हन्ति चन्द्रयोगो विशेषतः।\nस्वफलं प्रददातीति बुधो यत्नाद् विचिन्तयेत्",
+      "iast": "anyayogaphalaṃ hanti candrayogo viśeṣataḥ|\nsvaphalaṃ pradadātīti budho yatnād vicintayet"
+    }
+  ]
+}

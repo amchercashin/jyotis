@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "86",
+  "title": {
+    "ru": "Шанти при рождении в новолуние",
+    "en": "Shanti for the new moon"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85900",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "मैत्रेय दर्शजातानां मातापित्रोर्दरिद्रता ।\nतद्दोषपरिहाराय शान्तिं कुर्याद् विचक्षणः",
+      "iast": "maitreya darśajātānāṃ mātāpitrordaridratā |\ntaddoṣaparihārāya śāntiṃ kuryād vicakṣaṇaḥ"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "कलशस्थापनं कृत्वा प्रथमं विधिपूर्वकम् ।\nउदुम्बरटाश्वत्थचूतानां पल्लवांस्तथा",
+      "iast": "kalaśasthāpanaṃ kṛtvā prathamaṃ vidhipūrvakam |\nudumbaraṭāśvatthacūtānāṃ pallavāṃstathā"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "सनिम्बानां च मूलनि त्वचस्तत्र विनिक्षिपेत् ।\nपंचरत्नानि निक्षिप्य वस्त्रयुग्मेन चेष्टयेत्",
+      "iast": "sanimbānāṃ ca mūlani tvacastatra vinikṣipet |\npaṃcaratnāni nikṣipya vastrayugmena ceṣṭayet"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "सर्वे समुद्र इति चाऽपोहिष्ठादित्र्यृचेन च ।\nआमन्त्र्य कलशे तच्च स्थापयेद् वह्निकोणके",
+      "iast": "sarve samudra iti cā'pohiṣṭhāditryṛcena ca |\nāmantrya kalaśe tacca sthāpayed vahnikoṇake"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "दर्शस्य देवयोश्चाऽथ चन्द्रभास्करयोः क्रमात् ।\nप्रतिमां स्वर्णजां नित्यं राजतीं ताम्रजां तथा",
+      "iast": "darśasya devayoścā'tha candrabhāskarayoḥ kramāt |\npratimāṃ svarṇajāṃ nityaṃ rājatīṃ tāmrajāṃ tathā"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "आप्यायस्वेति मन्त्रेनऽ सविता पश्चात्तमेव च ।\nउपचारैः समाराध्य ततो होमं समाचरेत्",
+      "iast": "āpyāyasveti mantrena' savitā paścāttameva ca |\nupacāraiḥ samārādhya tato homaṃ samācaret"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "समिधश्च चरुं विद्वान् क्रमेण जुहुयात् व्रती ।\nभक्त्या सवितृमन्त्रेण सोमो धेनुश्च मन्त्रतः",
+      "iast": "samidhaśca caruṃ vidvān krameṇa juhuyāt vratī |\nbhaktyā savitṛmantreṇa somo dhenuśca mantrataḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "अष्टोत्तरशतं वापि अष्टविंशतिरेव वा ।\nअभिषेकं तथा कुर्यात् दम्पत्योश्च सुपुत्रयोः",
+      "iast": "aṣṭottaraśataṃ vāpi aṣṭaviṃśatireva vā |\nabhiṣekaṃ tathā kuryāt dampatyośca suputrayoḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "हिरण्यं रजतं चैव कृष्णधेनुश्च दक्षिणा ।\nब्राह्मणान् भोजयेत् शक्त्या ततः क्षेममवाप्नुयात्",
+      "iast": "hiraṇyaṃ rajataṃ caiva kṛṣṇadhenuśca dakṣiṇā |\nbrāhmaṇān bhojayet śaktyā tataḥ kṣemamavāpnuyāt"
+    }
+  ]
+}

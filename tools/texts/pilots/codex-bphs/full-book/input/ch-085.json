@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "85",
+  "title": {
+    "ru": "Условия рождения",
+    "en": "Birth conditions"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85898",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथाऽन्यत् संप्रवक्ष्यामि सुलग्ने सुग्रहेष्वपि ।\nयदन्यकारणेनापि भवेज्जन्माऽशुभप्रदम्",
+      "iast": "athā'nyat saṃpravakṣyāmi sulagne sugraheṣvapi |\nyadanyakāraṇenāpi bhavejjanmā'śubhapradam"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "दर्शे कृष्णाचतुर्दश्यां विष्ट्यां सोदरभे तथा ।\nपितृभे सूर्यसंक्रान्तौ पातेऽर्केन्दुग्रहे तथा",
+      "iast": "darśe kṛṣṇācaturdaśyāṃ viṣṭyāṃ sodarabhe tathā |\npitṛbhe sūryasaṃkrāntau pāte'rkendugrahe tathā"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "व्यतीपातादिदुर्योगे गण्डान्ते त्रिविधेऽपि वा ।\nयमघण्टेऽवभे दग्धयोगे त्रीतरजन्म च",
+      "iast": "vyatīpātādiduryoge gaṇḍānte trividhe'pi vā |\nyamaghaṇṭe'vabhe dagdhayoge trītarajanma ca"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "प्रसवस्य त्रिकारेऽपि ज्ञेयं जन्माऽशुभप्रदम् ।\nशान्त्या भवति कल्याणं तदुपायं च वच्म्यहम्",
+      "iast": "prasavasya trikāre'pi jñeyaṃ janmā'śubhapradam |\nśāntyā bhavati kalyāṇaṃ tadupāyaṃ ca vacmyaham"
+    }
+  ]
+}

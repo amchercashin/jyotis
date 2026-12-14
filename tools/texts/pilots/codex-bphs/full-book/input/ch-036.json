@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "36",
+  "title": {
+    "ru": "Разные йоги",
+    "en": "Various yogas"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74913",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "लग्ने शुभयुते योगः शुभः पापयुतेऽशुभः।\nव्ययस्वगैः शुभैः पापैः क्रमाद्योगौ शुभाऽशुभौ",
+      "iast": "lagne śubhayute yogaḥ śubhaḥ pāpayute'śubhaḥ|\nvyayasvagaiḥ śubhaiḥ pāpaiḥ kramādyogau śubhā'śubhau"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "शुभयोगोद्भवो वाग्मी रूपशीलगुणवन्वितः।\nपापयोगोद्भवः कामी पापकर्मा परार्थयुक्",
+      "iast": "śubhayogodbhavo vāgmī rūpaśīlaguṇavanvitaḥ|\npāpayogodbhavaḥ kāmī pāpakarmā parārthayuk"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "केन्द्रे देवगुरौ लग्नाच्चन्द्राद्वा शुभदृग्युते।\nनीचास्तारिगृहैर्हीने योगोऽयं गजकेसरी",
+      "iast": "kendre devagurau lagnāccandrādvā śubhadṛgyute|\nnīcāstārigṛhairhīne yogo'yaṃ gajakesarī"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "गजकेसरीसञ्जातस्तेजस्वी धनवान् भवेत्।\nमेधावी गुणसम्पन्नो राजप्रियकरो नरः",
+      "iast": "gajakesarīsañjātastejasvī dhanavān bhavet|\nmedhāvī guṇasampanno rājapriyakaro naraḥ"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "दशमेऽङ्गात्तथा चन्द्रात् केवलैश्च शुभैर्युते।\nस योगोऽमलकीत्र्त्याख्यः कीर्तिराचन्द्रतारकी",
+      "iast": "daśame'ṅgāttathā candrāt kevalaiśca śubhairyute|\nsa yogo'malakītrtyākhyaḥ kīrtirācandratārakī"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "राजपूज्ये महाभोगी दाता बन्धुजनप्रियः।\nपरोपकारी धर्मात्मा गुणढ्योऽमलकीर्तिजः",
+      "iast": "rājapūjye mahābhogī dātā bandhujanapriyaḥ|\nparopakārī dharmātmā guṇaḍhyo'malakīrtijaḥ"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "सप्तमे चाऽष्टमे शुद्धे शुभग्रहयुतेऽथवा।\nकेन्द्रेषु शुभयुक्तेषु योगः पर्वतसंज्ञकः",
+      "iast": "saptame cā'ṣṭame śuddhe śubhagrahayute'thavā|\nkendreṣu śubhayukteṣu yogaḥ parvatasaṃjñakaḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "भाग्यवान् पर्वतोत्पन्नः वाग्मी दाता च शास्त्रवित्।\nहास्यप्रियो यशस्वी च तेजस्वी पुरनायकः",
+      "iast": "bhāgyavān parvatotpannaḥ vāgmī dātā ca śāstravit|\nhāsyapriyo yaśasvī ca tejasvī puranāyakaḥ"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "सुखेशेज्यौ मिथः केन्द्रगतौ बलिनि लग्नपे।\nकाहलो वा स्वभोच्चस्थे सुखेशे कर्मपान्विते",
+      "iast": "sukheśejyau mithaḥ kendragatau balini lagnape|\nkāhalo vā svabhoccasthe sukheśe karmapānvite"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "ओजस्वी साहसी धूर्तश्चतुरङ्गबलान्वितः।\nयत्किञ्चिद् ग्रामनाथश्च काहले जायते नरः",
+      "iast": "ojasvī sāhasī dhūrtaścaturaṅgabalānvitaḥ|\nyatkiñcid grāmanāthaśca kāhale jāyate naraḥ"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "लग्नेशे तुङ्गगे केन्द्रे गुरुदृष्टे तु चामरः।\nशुभद्वये विलग्ने वा नवमे दशमे मदे",
+      "iast": "lagneśe tuṅgage kendre gurudṛṣṭe tu cāmaraḥ|\nśubhadvaye vilagne vā navame daśame made"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "राजा वा राजपुज्यो वा चिरजीवी च पण्डितः।\nवाग्मी सर्वकलाविद् वा चामरे जायते जनः",
+      "iast": "rājā vā rājapujyo vā cirajīvī ca paṇḍitaḥ|\nvāgmī sarvakalāvid vā cāmare jāyate janaḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "सवले लग्नपे पुत्रषष्ठपौ केन्द्रगौ मिथः।\nशंखो वा लग्नकर्मेशौ चरे बलिनि भाग्यपे",
+      "iast": "savale lagnape putraṣaṣṭhapau kendragau mithaḥ|\nśaṃkho vā lagnakarmeśau care balini bhāgyape"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "धनस्त्रीपुत्रसंयुक्तो दयालुः पुण्यवान् सुधीः।\nपुण्यकर्मा चिरञ्जीवी शंखयोगोद्भवो नरः",
+      "iast": "dhanastrīputrasaṃyukto dayāluḥ puṇyavān sudhīḥ|\npuṇyakarmā cirañjīvī śaṃkhayogodbhavo naraḥ"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "सबले भाग्यपे भेरी खगैः स्वान्त्योदयास्तगैः।\nसबले भाग्यपे वाऽसौ केन्द्रे शुक्रेज्यलग्नपैः",
+      "iast": "sabale bhāgyape bherī khagaiḥ svāntyodayāstagaiḥ|\nsabale bhāgyape vā'sau kendre śukrejyalagnapaiḥ"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "धनस्त्रीपुत्रसंयुक्तो भूपः कीर्तिगुणान्वितः।\nआचारवान् सुखी भोगी भेरीयोगे जनो भवेत्",
+      "iast": "dhanastrīputrasaṃyukto bhūpaḥ kīrtiguṇānvitaḥ|\nācāravān sukhī bhogī bherīyoge jano bhavet"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "सबले लग्नपे खेटाः केन्द्रे कोणे स्वभोच्चगाः।\nमृगङ्गयोगो जातोऽत्र भूपो वा तत्समः सुखी",
+      "iast": "sabale lagnape kheṭāḥ kendre koṇe svabhoccagāḥ|\nmṛgaṅgayogo jāto'tra bhūpo vā tatsamaḥ sukhī"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "केमेशे कर्मगे तुङ्गे कर्मेशे भाग्यपान्विते।\nयोगः श्रीनाथसंज्ञोऽत्र जातः शुक्रसमो नृपः",
+      "iast": "kemeśe karmage tuṅge karmeśe bhāgyapānvite|\nyogaḥ śrīnāthasaṃjño'tra jātaḥ śukrasamo nṛpaḥ"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "कर्मेशे सुतगे केन्द्रे बुधेऽर्के सबले स्वभे।\nचन्द्रात् कोणे गुरौ ज्ञे वा कुजे लाभे च शारदः",
+      "iast": "karmeśe sutage kendre budhe'rke sabale svabhe|\ncandrāt koṇe gurau jñe vā kuje lābhe ca śāradaḥ"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "धनस्त्रीपुत्रसंयुक्तः सुखी विद्वान् नृपप्रियः।\nतपस्वी धर्मसंयुक्तः शारदे जायते जनः",
+      "iast": "dhanastrīputrasaṃyuktaḥ sukhī vidvān nṛpapriyaḥ|\ntapasvī dharmasaṃyuktaḥ śārade jāyate janaḥ"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "धर्मलग्नगते सौम्ये पञ्चमे सदसद्युते।\nपापे च चतुरस्रस्थे योगोऽयं मत्स्यसंज्ञकः",
+      "iast": "dharmalagnagate saumye pañcame sadasadyute|\npāpe ca caturasrasthe yogo'yaṃ matsyasaṃjñakaḥ"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "कालज्ञः करुणामूर्तिर्गुणधीबलरूपवान्।\nयशोविद्यातपस्वी च मत्स्ययोगे हि जायते",
+      "iast": "kālajñaḥ karuṇāmūrtirguṇadhībalarūpavān|\nyaśovidyātapasvī ca matsyayoge hi jāyate"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "पुत्रारिमदगाः सौम्याः स्वभोच्चसुहृदंशगाः।\nत्रिलाभोदयगाः पापाः कूर्मयोगः स्वभोच्चगाः",
+      "iast": "putrārimadagāḥ saumyāḥ svabhoccasuhṛdaṃśagāḥ|\ntrilābhodayagāḥ pāpāḥ kūrmayogaḥ svabhoccagāḥ"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "कूर्मयोगे जनो भूपो धीरो धर्मगुणान्वितः।\nकीर्तिमानुपकारी च सुखी मानवनायकः",
+      "iast": "kūrmayoge jano bhūpo dhīro dharmaguṇānvitaḥ|\nkīrtimānupakārī ca sukhī mānavanāyakaḥ"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "भाग्येशे धनभावास्थे धनेशे भाग्यभावगे।\nलग्नेशे केन्द्रकोणस्थे खड्गयोगः स कथ्यते",
+      "iast": "bhāgyeśe dhanabhāvāsthe dhaneśe bhāgyabhāvage|\nlagneśe kendrakoṇasthe khaḍgayogaḥ sa kathyate"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "खड्गयोगे समुत्पन्नो धनभाग्यसुखान्वितः।\nशास्त्रज्ञो बुद्धिवीर्याढ्यः कृतज्ञः कुशलो नरः",
+      "iast": "khaḍgayoge samutpanno dhanabhāgyasukhānvitaḥ|\nśāstrajño buddhivīryāḍhyaḥ kṛtajñaḥ kuśalo naraḥ"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "केन्द्रे मूलत्रिकोणस्ते भाग्येशे वा स्वभोच्चगे।\nलग्नाधिपे बलाढ्ये च लक्ष्मीयोगः प्रकीर्त्यते",
+      "iast": "kendre mūlatrikoṇaste bhāgyeśe vā svabhoccage|\nlagnādhipe balāḍhye ca lakṣmīyogaḥ prakīrtyate"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "सुरूपो गुणवान् भूपो बहुपुत्रधनान्वितः।\nयशस्वी धर्मसम्पन्नो लक्ष्मीयोगे जनो भवेत्",
+      "iast": "surūpo guṇavān bhūpo bahuputradhanānvitaḥ|\nyaśasvī dharmasampanno lakṣmīyoge jano bhavet"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "लग्ने स्थिरे भृगौ केन्द्रे चन्द्रकोणे शभान्विते।\nमानस्थानगते सौरे योगोऽयं कुसुमाभिधः",
+      "iast": "lagne sthire bhṛgau kendre candrakoṇe śabhānvite|\nmānasthānagate saure yogo'yaṃ kusumābhidhaḥ"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "भूपो वा भूपतुल्यो वा दता भोगी सुखी जनः।\nकुलमुख्यो गुणी विद्वान् जायते कुसुमाह्वये",
+      "iast": "bhūpo vā bhūpatulyo vā datā bhogī sukhī janaḥ|\nkulamukhyo guṇī vidvān jāyate kusumāhvaye"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "द्वितीये पञ्चमे जीवे बुधशुक्रयुतेक्षिते।\nक्षत्रे तयोर्वा सम्प्रप्ते योगः स च कलानिधिः",
+      "iast": "dvitīye pañcame jīve budhaśukrayutekṣite|\nkṣatre tayorvā samprapte yogaḥ sa ca kalānidhiḥ"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "कलानिधिसमुत्पन्नो गुणवान् भूपवन्दितः।\nरोगहीनः सुखी जातो धनविद्यासमन्वितः",
+      "iast": "kalānidhisamutpanno guṇavān bhūpavanditaḥ|\nrogahīnaḥ sukhī jāto dhanavidyāsamanvitaḥ"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "लग्नेशतद्गतर्क्षेशतद्गतर्क्षेशतदंशपाः।\nकेन्द्रे कोणे स्वतुङ्गे वा योगः कल्पद्रुमो मतः",
+      "iast": "lagneśatadgatarkṣeśatadgatarkṣeśatadaṃśapāḥ|\nkendre koṇe svatuṅge vā yogaḥ kalpadrumo mataḥ"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "सर्वैश्वर्ययुतो भूपो धर्मात्मा बलसंयुतः।\nयुद्धप्रियो दयालुश्च पारिजाते नरो भवेत्",
+      "iast": "sarvaiśvaryayuto bhūpo dharmātmā balasaṃyutaḥ|\nyuddhapriyo dayāluśca pārijāte naro bhavet"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "स्वान्त्याष्टस्थैर्द्वितीयेशाद् हरियोगः शुभग्रहैः।\nकामेशाद् बन्धुधर्माष्टस्थितैः सौम्यैर्हराभिधः",
+      "iast": "svāntyāṣṭasthairdvitīyeśād hariyogaḥ śubhagrahaiḥ|\nkāmeśād bandhudharmāṣṭasthitaiḥ saumyairharābhidhaḥ"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "लग्नेशाद् बन्धुकर्मायस्थितैर्ब्रह्माह्वयः स्मृतः।\nएषु जातः सुखी विद्वान् धनपुत्रादिसंयुतः",
+      "iast": "lagneśād bandhukarmāyasthitairbrahmāhvayaḥ smṛtaḥ|\neṣu jātaḥ sukhī vidvān dhanaputrādisaṃyutaḥ"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "लग्नान्मदाष्टगैः सौम्यैः पापदृग्योगवर्जितैः।\nयोगो लग्नाधियोगोऽस्मिन् महात्मा शास्त्रवित् सुखी",
+      "iast": "lagnānmadāṣṭagaiḥ saumyaiḥ pāpadṛgyogavarjitaiḥ|\nyogo lagnādhiyogo'smin mahātmā śāstravit sukhī"
+    },
+    {
+      "number": "38",
+      "id": "v38",
+      "devanagari": "लग्नपे पारिजातस्थे सुखी वर्गोत्तमे ह्यरुक्।\nगोपुरे धनधान्याढ्या भूपः सिंहासने स्थिते",
+      "iast": "lagnape pārijātasthe sukhī vargottame hyaruk|\ngopure dhanadhānyāḍhyā bhūpaḥ siṃhāsane sthite"
+    },
+    {
+      "number": "39",
+      "id": "v39",
+      "devanagari": "विद्वान् पारावते श्रीमान् देवलोके सवाहनः।\nऐरावतस्थिते जातो विख्यातो भूपवन्दितः",
+      "iast": "vidvān pārāvate śrīmān devaloke savāhanaḥ|\nairāvatasthite jāto vikhyāto bhūpavanditaḥ"
+    }
+  ]
+}

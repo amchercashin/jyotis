@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "92",
+  "title": {
+    "ru": "Рождение в ганданте",
+    "en": "Birth in gandanta"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85913",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "तिथिनक्षत्रलग्नानां गण्डान्तं त्रिविधं स्मृतम् ।\nजन्मयात्राविवाहादौ भवेत्तन्निधनप्रदम्",
+      "iast": "tithinakṣatralagnānāṃ gaṇḍāntaṃ trividhaṃ smṛtam |\njanmayātrāvivāhādau bhavettannidhanapradam"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "पूर्णानन्दाख्ययोस्तिथ्योः सन्धौ नाडीचतुष्टयम् ।\nअध ऊर्ध्वं च मैत्रेय तिथिगण्डान्तमुच्यते",
+      "iast": "pūrṇānandākhyayostithyoḥ sandhau nāḍīcatuṣṭayam |\nadha ūrdhvaṃ ca maitreya tithigaṇḍāntamucyate"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "रेवतीदास्रयोः साप्रमघयोः शाक्रमूलयोः ।\nसन्धौ नक्षत्रगण्डान्तमेवं नाडीचतुष्टयम्",
+      "iast": "revatīdāsrayoḥ sāpramaghayoḥ śākramūlayoḥ |\nsandhau nakṣatragaṇḍāntamevaṃ nāḍīcatuṣṭayam"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "मीनाजयोः कर्किहर्योर्लग्नयोरलिचापयोः ।\nसन्धौ च लग्नगण्डान्तमधऊर्ध्व घटीमितम्",
+      "iast": "mīnājayoḥ karkiharyorlagnayoralicāpayoḥ |\nsandhau ca lagnagaṇḍāntamadhaūrdhva ghaṭīmitam"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "एषु चाभुक्तमूलाख्यं महाविघ्नपदं स्मृतम् ।\nइन्द्रराक्षसयोः सन्धौ पञ्चाष्टघटिकाः क्रमात्",
+      "iast": "eṣu cābhuktamūlākhyaṃ mahāvighnapadaṃ smṛtam |\nindrarākṣasayoḥ sandhau pañcāṣṭaghaṭikāḥ kramāt"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "अथ गण्डान्तजातस्य शिशोः शान्तिविधिं ब्रुवे ।\nगण्डान्तकालजातस्य सूतकान्त्यदिने पिता",
+      "iast": "atha gaṇḍāntajātasya śiśoḥ śāntividhiṃ bruve |\ngaṇḍāntakālajātasya sūtakāntyadine pitā"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "शान्तिंशुभेऽह्नि वा कुर्यात् पश्येत् तावन्न तं शिशुम् ।\nवृषभं तिथिगण्डान्ते नक्षत्रे धनुमेव च",
+      "iast": "śāntiṃśubhe'hni vā kuryāt paśyet tāvanna taṃ śiśum |\nvṛṣabhaṃ tithigaṇḍānte nakṣatre dhanumeva ca"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "काञ्चनं लग्नगण्डान्ते दद्यात्तद्दोषप्रशान्तये ।\nआद्यभागे प्रजातस्य पितुश्चाप्यभिषेचनम्",
+      "iast": "kāñcanaṃ lagnagaṇḍānte dadyāttaddoṣapraśāntaye |\nādyabhāge prajātasya pituścāpyabhiṣecanam"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "द्वितीये तु शिशोर्मातुरभिषेकं च कारयेत् ।\nसुवर्णेन तदर्धेण यथावित्तं द्विजोत्तम ।\nतिथिभेषादिरूपं च कृत्वा वस्त्रसमन्वितम्",
+      "iast": "dvitīye tu śiśormāturabhiṣekaṃ ca kārayet |\nsuvarṇena tadardheṇa yathāvittaṃ dvijottama |\ntithibheṣādirūpaṃ ca kṛtvā vastrasamanvitam"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "उपचारैर्यथाशक्ति कलहोपरि पूजयेत् ।\nपूजान्ते समिदन्नज्यैर्होम।\nकुर्याद्यथाविधि",
+      "iast": "upacārairyathāśakti kalahopari pūjayet |\npūjānte samidannajyairhoma|\nkuryādyathāvidhi"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "ब्राह्मणान् भोजयेत् पश्चादेवं दोषात्प्रमुच्यते ।\nआयुरारोग्यमैश्वर्यं सम्प्राप्नोति दिने दिने",
+      "iast": "brāhmaṇān bhojayet paścādevaṃ doṣātpramucyate |\nāyurārogyamaiśvaryaṃ samprāpnoti dine dine"
+    }
+  ]
+}

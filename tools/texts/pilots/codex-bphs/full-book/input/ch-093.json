@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "93",
+  "title": {
+    "ru": "Абхукта-мула",
+    "en": "Abhukta Mula"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85915",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "ज्येष्ठामूलमयोर्यस्मादधिपाविन्द्रराक्षसौ ।\nमहावैरात् तयोः सन्धिर्महादोषप्रदः स्मृतः",
+      "iast": "jyeṣṭhāmūlamayoryasmādadhipāvindrarākṣasau |\nmahāvairāt tayoḥ sandhirmahādoṣapradaḥ smṛtaḥ"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "अभुक्तमूलजं पुत्रं पुत्रीं वाऽपि परित्यजेत् ।\nअथवाऽब्दाष्टकं तातस्तन्मुखं न विलोकयेत्",
+      "iast": "abhuktamūlajaṃ putraṃ putrīṃ vā'pi parityajet |\nathavā'bdāṣṭakaṃ tātastanmukhaṃ na vilokayet"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "तद्दोषपरिहारार्थमथ शान्तिविधिं ब्रुवे ।\nतत्राऽदौ दोषबहुल्यान् मूलशान्तिर्निगद्यते",
+      "iast": "taddoṣaparihārārthamatha śāntividhiṃ bruve |\ntatrā'dau doṣabahulyān mūlaśāntirnigadyate"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "जन्मतो द्वादशाहे वा तदृक्षे वा शुभे दिने ।\nजातस्य वाऽष्टमे वर्षे शान्तिं कुर्याद् विधानतः",
+      "iast": "janmato dvādaśāhe vā tadṛkṣe vā śubhe dine |\njātasya vā'ṣṭame varṣe śāntiṃ kuryād vidhānataḥ"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "सुसमे च शुभे स्थाने गोमयेनोपलेपिते ।\nमण्डपं स्वगृहात् प्राच्यामुदीच्यां वा प्रकल्पयेत्",
+      "iast": "susame ca śubhe sthāne gomayenopalepite |\nmaṇḍapaṃ svagṛhāt prācyāmudīcyāṃ vā prakalpayet"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "चतुर्द्वारसमायुक्तं तोरणाद्यैरलङ्कृतम् ।\nकुण्डं ग्रहादियज्ञार्थं तद्बहिश्च प्रकल्पयेत्",
+      "iast": "caturdvārasamāyuktaṃ toraṇādyairalaṅkṛtam |\nkuṇḍaṃ grahādiyajñārthaṃ tadbahiśca prakalpayet"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "सुवर्णेन तदर्धेन तदर्धार्धेन वा पुनः ।\nनक्षत्रदेवतारूपं कुर्याद् वित्तानुसारतः",
+      "iast": "suvarṇena tadardhena tadardhārdhena vā punaḥ |\nnakṣatradevatārūpaṃ kuryād vittānusārataḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "श्यामवर्णं महोग्रं च द्विशिरस्कं वृकाननम् ।\nखड्गचर्मधरं तद्वद् ध्येयं कुणपवाहनम्",
+      "iast": "śyāmavarṇaṃ mahograṃ ca dviśiraskaṃ vṛkānanam |\nkhaḍgacarmadharaṃ tadvad dhyeyaṃ kuṇapavāhanam"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "सुवर्णस्य च मूल्यं वा स्थापयित्वा प्रपूजयेत् ।\nसुवर्णं सर्वदैवत्यं यतः शास्त्रेषु निश्चितम्",
+      "iast": "suvarṇasya ca mūlyaṃ vā sthāpayitvā prapūjayet |\nsuvarṇaṃ sarvadaivatyaṃ yataḥ śāstreṣu niścitam"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "आचार्यं वरयेत् पश्चात् स्वस्तिवाचनुपूर्वकम् ।\nकलशस्थापनं कुर्यात् स्वगृह्योक्तविधानतः",
+      "iast": "ācāryaṃ varayet paścāt svastivācanupūrvakam |\nkalaśasthāpanaṃ kuryāt svagṛhyoktavidhānataḥ"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "पञ्चगव्यादिकं क्षेप्यं कलशे तीर्थवारि च ।\nशतौषध्यादिकं तत्र शतच्छिद्रघटे क्षिपेत्",
+      "iast": "pañcagavyādikaṃ kṣepyaṃ kalaśe tīrthavāri ca |\nśatauṣadhyādikaṃ tatra śatacchidraghaṭe kṣipet"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "वंशपात्रं च संस्थाप्य तत्र वै पश्चिमामुखम् ।\nअर्चेयेन्निरृतिं देवं शुक्लवस्त्राक्षतादिभिः",
+      "iast": "vaṃśapātraṃ ca saṃsthāpya tatra vai paścimāmukham |\narceyennirṛtiṃ devaṃ śuklavastrākṣatādibhiḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "इन्द्रं तदधिदेवं च जलं प्रत्यधिदैवतम् ।\nस्वस्वशाखोक्तमन्त्रेण प्रधानादीन्प्रपूजयेत्",
+      "iast": "indraṃ tadadhidevaṃ ca jalaṃ pratyadhidaivatam |\nsvasvaśākhoktamantreṇa pradhānādīnprapūjayet"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "देवाधिदेवप्रीत्यर्थं होमं कुर्याद्यथाविधि ।\nअष्टोत्तरं सहस्रं वा शतं वा नियतेन्द्रियः",
+      "iast": "devādhidevaprītyarthaṃ homaṃ kuryādyathāvidhi |\naṣṭottaraṃ sahasraṃ vā śataṃ vā niyatendriyaḥ"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "मृत्युप्रशमनार्थं च मन्त्रं त्रयम्बकं जपेत् ।\nप्रार्थयेच्च ततो देवमभिषेकार्थमादरात्",
+      "iast": "mṛtyupraśamanārthaṃ ca mantraṃ trayambakaṃ japet |\nprārthayecca tato devamabhiṣekārthamādarāt"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "भद्रासनोपविष्टस्य सस्त्रीपुत्रस्य मन्त्रवित् ।\nआचार्यो यजमानस्य कुर्यात् प्रीत्याभिषेचनम्",
+      "iast": "bhadrāsanopaviṣṭasya sastrīputrasya mantravit |\nācāryo yajamānasya kuryāt prītyābhiṣecanam"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "वस्त्रान्तरितकुम्भाभ्यां स्नापयेत्तदनन्तरम् ।\nशुक्लाम्बरधरस्तद्वत् श्वेतगन्धानुलेपनः",
+      "iast": "vastrāntaritakumbhābhyāṃ snāpayettadanantaram |\nśuklāmbaradharastadvat śvetagandhānulepanaḥ"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "धेनुं पयस्विनीं दद्यादाचार्याय च शक्तितः ।\nऋत्विग्भ्यो दक्षिणां दद्याद् ब्राह्मणांश्चापि भोजयेत्",
+      "iast": "dhenuṃ payasvinīṃ dadyādācāryāya ca śaktitaḥ |\nṛtvigbhyo dakṣiṇāṃ dadyād brāhmaṇāṃścāpi bhojayet"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "यत्पापं यच्च मे दौःस्थ्यं सर्वगात्रेष्ववस्थितम् ।\nतत्सर्वं भक्षयाज्य त्वं लक्ष्मीं पुष्टिं च वर्धय",
+      "iast": "yatpāpaṃ yacca me dauḥsthyaṃ sarvagātreṣvavasthitam |\ntatsarvaṃ bhakṣayājya tvaṃ lakṣmīṃ puṣṭiṃ ca vardhaya"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "अनेनैव तु मन्त्रेण सम्यगाज्यं विलोकयेत् ।\nमूलगण्डोद्भवस्तैवं सर्पपापं प्रणश्यति",
+      "iast": "anenaiva tu mantreṇa samyagājyaṃ vilokayet |\nmūlagaṇḍodbhavastaivaṃ sarpapāpaṃ praṇaśyati"
+    }
+  ]
+}

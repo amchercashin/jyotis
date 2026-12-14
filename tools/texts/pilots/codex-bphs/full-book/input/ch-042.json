@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "42",
+  "title": {
+    "ru": "Даридра-йоги",
+    "en": "Daridra yogas"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85819",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "बहवो धनदा योगा श्रुतास्त्वत्तो मया मुने ।\nदरिद्रजन्मदान् योगान् कृपया कथय प्रभो",
+      "iast": "bahavo dhanadā yogā śrutāstvatto mayā mune |\ndaridrajanmadān yogān kṛpayā kathaya prabho"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "लग्नेशे च व्ययस्थाने व्ययेशे लग्नमागते ।\nमारकेशयुते दृष्टे निर्धनो जायते नरः",
+      "iast": "lagneśe ca vyayasthāne vyayeśe lagnamāgate |\nmārakeśayute dṛṣṭe nirdhano jāyate naraḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "लग्नेशे षष्ठभावस्थे षष्ठेशे लग्नमागते ।\nमारकेशेन युग्दृष्टे धनहीनः प्रजायते",
+      "iast": "lagneśe ṣaṣṭhabhāvasthe ṣaṣṭheśe lagnamāgate |\nmārakeśena yugdṛṣṭe dhanahīnaḥ prajāyate"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "लग्नेन्दू केतुसंयुक्तौ लग्नपे निधनं गते ।\nमारकेशयुते दृष्टे जातो वै निर्धनो भवेत्",
+      "iast": "lagnendū ketusaṃyuktau lagnape nidhanaṃ gate |\nmārakeśayute dṛṣṭe jāto vai nirdhano bhavet"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "षष्ठाष्टमव्ययगते लग्नपे पापसंयुते ।\nधनेशे रिपुभे नीचे राजवंश्योऽपि निर्धनः",
+      "iast": "ṣaṣṭhāṣṭamavyayagate lagnape pāpasaṃyute |\ndhaneśe ripubhe nīce rājavaṃśyo'pi nirdhanaḥ"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "त्रिकेशेन समायुक्ते पापदृष्टे विलग्नपे ।\nशनियुक्तेऽधवा सौम्यैरदृष्टे निर्धनो नरः",
+      "iast": "trikeśena samāyukte pāpadṛṣṭe vilagnape |\nśaniyukte'dhavā saumyairadṛṣṭe nirdhano naraḥ"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "मन्त्रेशो धर्मनाथश्च क्रमात् षष्ठव्ययस्थितौ ।\nदृष्टौ चेन्मारकेशेन निर्धनो जायते नरः",
+      "iast": "mantreśo dharmanāthaśca kramāt ṣaṣṭhavyayasthitau |\ndṛṣṭau cenmārakeśena nirdhano jāyate naraḥ"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "पापग्रहे लग्नगते राज्यधर्माधिपौ विना ।\nमारकेशयुते दृष्टे जातः स्यन्निर्धनो भवेत्",
+      "iast": "pāpagrahe lagnagate rājyadharmādhipau vinā |\nmārakeśayute dṛṣṭe jātaḥ syannirdhano bhavet"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "त्रिकेशा यत्र भावस्था तद्भावेशास्त्रिकस्थिताः ।\nपापदृष्टयुत बालो दुःखाक्रान्तश्च निर्धनः",
+      "iast": "trikeśā yatra bhāvasthā tadbhāveśāstrikasthitāḥ |\npāpadṛṣṭayuta bālo duḥkhākrāntaśca nirdhanaḥ"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "चन्द्राक्रान्तनवंशेशो मारकेशयुतो यदि ।\nमारकस्थानगो वाऽपि जातोऽत्र निर्धनो नरः",
+      "iast": "candrākrāntanavaṃśeśo mārakeśayuto yadi |\nmārakasthānago vā'pi jāto'tra nirdhano naraḥ"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "लग्नेशलग्नभागेशौ रिश्फरन्ध्रारिगौ यदि ।\nमारकेशयुतौ दृष्टौ जातोऽसौ निर्धनो नरः",
+      "iast": "lagneśalagnabhāgeśau riśpharandhrārigau yadi |\nmārakeśayutau dṛṣṭau jāto'sau nirdhano naraḥ"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "शुभस्थानगताः पापाः पापस्थानगताः शुभाः ।\nनिर्धनो जायते बालो भोजनेन प्रपीडितः",
+      "iast": "śubhasthānagatāḥ pāpāḥ pāpasthānagatāḥ śubhāḥ |\nnirdhano jāyate bālo bhojanena prapīḍitaḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "कोणेशदृष्टिहीना ये त्रिकेशैः संयुता ग्रहाः ।\nते सर्वे स्वदशाकाले धनहानिकराः स्मृताः",
+      "iast": "koṇeśadṛṣṭihīnā ye trikeśaiḥ saṃyutā grahāḥ |\nte sarve svadaśākāle dhanahānikarāḥ smṛtāḥ"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "कारकाद् वा विलग्नाद् वा रन्ध्रेरिष्फे द्विजोत्तम ।\nकारकाङ्गपयोदृष्ट्या धनहीनः प्रजायते",
+      "iast": "kārakād vā vilagnād vā randhreriṣphe dvijottama |\nkārakāṅgapayodṛṣṭyā dhanahīnaḥ prajāyate"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "कारकेशो व्ययं स्वस्मात् लग्नेशो लग्नतो व्ययम् ।\nवीक्षते चेत् तदा बालो व्ययशीलो भवेद्ध्रुवम्",
+      "iast": "kārakeśo vyayaṃ svasmāt lagneśo lagnato vyayam |\nvīkṣate cet tadā bālo vyayaśīlo bhaveddhruvam"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "अथ दारिद्र्ययोगांस्त् कथयामि सभङ्गकान् ।\nधनसंस्थौ तु भौमार्की कथितौ धननाशकौ",
+      "iast": "atha dāridryayogāṃst kathayāmi sabhaṅgakān |\ndhanasaṃsthau tu bhaumārkī kathitau dhananāśakau"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "बुधेक्षितौ महावित्तं कुरुतो नात्र संशयः ।\nनिःस्वतां कुरुते तत्र रविर्नित्यं यमेक्षितः",
+      "iast": "budhekṣitau mahāvittaṃ kuruto nātra saṃśayaḥ |\nniḥsvatāṃ kurute tatra ravirnityaṃ yamekṣitaḥ"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "महाधनयुतं ख्यातं शन्यदृष्टः करोत्यसौ ।\nशनिश्चापि रवेर्दृष्ट्या फलमेवं प्रयच्छति",
+      "iast": "mahādhanayutaṃ khyātaṃ śanyadṛṣṭaḥ karotyasau |\nśaniścāpi raverdṛṣṭyā phalamevaṃ prayacchati"
+    }
+  ]
+}

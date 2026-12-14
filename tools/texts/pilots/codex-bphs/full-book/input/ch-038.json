@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "38",
+  "title": {
+    "ru": "Солнечные йоги",
+    "en": "Solar yogas"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74915",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "सूर्यात् स्वन्त्योभयस्थैश्च विना चन्द्रं कुजादिभिः।\nवेशिवोशिसमाख्यौ च तथोभयचरः क्रमात्",
+      "iast": "sūryāt svantyobhayasthaiśca vinā candraṃ kujādibhiḥ|\nveśivośisamākhyau ca tathobhayacaraḥ kramāt"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "समदृक् सत्यवाङ् मर्त्यो दीर्घकायोऽलसस्तथा।\nसुखभागल्पवित्तोऽपि वेशियोगसमुद्भवः",
+      "iast": "samadṛk satyavāṅ martyo dīrghakāyo'lasastathā|\nsukhabhāgalpavitto'pi veśiyogasamudbhavaḥ"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "वोशौ च निपुणो दाता यशोविद्याबलावन्तिः।\nतथोभयचरे जातो भूपो वा तत्समः सुखी",
+      "iast": "vośau ca nipuṇo dātā yaśovidyābalāvantiḥ|\ntathobhayacare jāto bhūpo vā tatsamaḥ sukhī"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "शुभग्रहभवे योगे फलमेवं विचिन्तयेत्।\nपापग्रहसमुत्पन्ने योगे तु फलमन्यथा",
+      "iast": "śubhagrahabhave yoge phalamevaṃ vicintayet|\npāpagrahasamutpanne yoge tu phalamanyathā"
+    }
+  ]
+}

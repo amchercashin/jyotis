@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "14",
+  "title": {
+    "ru": "Третий дом",
+    "en": "Third house"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74390",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "अथ विक्रमभावस्य फलं वक्ष्यामि भो द्विज।\nसहजे सौम्ययुग्दृष्टे भ्रातृमान् विक्रमी नरः",
+      "iast": "atha vikramabhāvasya phalaṃ vakṣyāmi bho dvija|\nsahaje saumyayugdṛṣṭe bhrātṛmān vikramī naraḥ"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "सभौमो भ्रातृभावेशो भ्रातृभावं प्रपश्यति।\nभ्रात्र्क्षेत्रगतो वाऽपि भ्रातृभावं विनिर्दिशेत्",
+      "iast": "sabhaumo bhrātṛbhāveśo bhrātṛbhāvaṃ prapaśyati|\nbhrātrkṣetragato vā'pi bhrātṛbhāvaṃ vinirdiśet"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "पापयोगेन तौ पापक्षेत्रयोगेन वा पुनः।\nउत्पाट्य सहजान् सद्यो निहन्तरौ न संशयः",
+      "iast": "pāpayogena tau pāpakṣetrayogena vā punaḥ|\nutpāṭya sahajān sadyo nihantarau na saṃśayaḥ"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "स्त्रीग्रहो भ्रातृभावेशः स्त्रीग्रहो भ्रातृभावगः।\nभगिनी स्यात् तथा भ्राता पुंगृहे पुंग्रहो यदि",
+      "iast": "strīgraho bhrātṛbhāveśaḥ strīgraho bhrātṛbhāvagaḥ|\nbhaginī syāt tathā bhrātā puṃgṛhe puṃgraho yadi"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "मिश्रे मिश्रफलं वाच्यं बलाबलविनिर्णयात्।\nमृतौ कुजतृतीयेशौ सहोदरविनाशकौ",
+      "iast": "miśre miśraphalaṃ vācyaṃ balābalavinirṇayāt|\nmṛtau kujatṛtīyeśau sahodaravināśakau"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "केन्द्रत्रिकोणगे वाऽपि स्वोच्चमित्रस्ववर्गगे।\nकारके सहजेशे या भ्रातृसौख्यं विनिर्दिशेत्",
+      "iast": "kendratrikoṇage vā'pi svoccamitrasvavargage|\nkārake sahajeśe yā bhrātṛsaukhyaṃ vinirdiśet"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "भ्रातृभे बुधसंयुक्ते तदीशे चन्द्रसंयुते।\nकारके मन्दसंयुक्ते भगिन्येकाग्रतो भवेत्",
+      "iast": "bhrātṛbhe budhasaṃyukte tadīśe candrasaṃyute|\nkārake mandasaṃyukte bhaginyekāgrato bhavet"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "पश्चात् सहोदरोऽप्येकस्तृतीयस्तु मृतो भवेत्।\nकारके राहुसंयुक्ते सहजेशे तु नीचगे",
+      "iast": "paścāt sahodaro'pyekastṛtīyastu mṛto bhavet|\nkārake rāhusaṃyukte sahajeśe tu nīcage"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "पश्चात् सहोदराभावं पूर्वं तु तत्त्रयं वदेत्।\nभ्रातृस्थानाधिपे केन्द्रे कारके तत्त्रिकोणगे",
+      "iast": "paścāt sahodarābhāvaṃ pūrvaṃ tu tattrayaṃ vadet|\nbhrātṛsthānādhipe kendre kārake tattrikoṇage"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "जीवेन सहिते चोच्चे ज्ञेया द्वादश सोदराः।\nतत्र ज्येष्ठद्वियं तद्वज्जातकाच्च तृतीयकम्",
+      "iast": "jīvena sahite cocce jñeyā dvādaśa sodarāḥ|\ntatra jyeṣṭhadviyaṃ tadvajjātakācca tṛtīyakam"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "सप्तमं नवमं चैव द्वादशं च मृतं वदेत्।\nशेषाः सहोदराः षड् वै भवेयुर्दीर्घजीवनाः",
+      "iast": "saptamaṃ navamaṃ caiva dvādaśaṃ ca mṛtaṃ vadet|\nśeṣāḥ sahodarāḥ ṣaḍ vai bhaveyurdīrghajīvanāḥ"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "व्ययेशेन युतो भौमो गुरुणा सहितोऽपि वा।\nभ्रातृभावे स्थिते चन्द्रे सप्तसंख्यास्तु सोदराः",
+      "iast": "vyayeśena yuto bhaumo guruṇā sahito'pi vā|\nbhrātṛbhāve sthite candre saptasaṃkhyāstu sodarāḥ"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "भ्रातृस्थाने शशियुते केवलं पुङ्ग्रहेक्षिते।\nसहजा भ्रातरो ज्ञेयाः शुक्रयुक्तेक्षितेऽन्यथा",
+      "iast": "bhrātṛsthāne śaśiyute kevalaṃ puṅgrahekṣite|\nsahajā bhrātaro jñeyāḥ śukrayuktekṣite'nyathā"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "अग्रे जातं रविर्हन्ति पृष्ठे जातं शनैश्चरः।\nअग्रजं पृष्ठजं हन्ति सहजस्थो धरासुतः",
+      "iast": "agre jātaṃ ravirhanti pṛṣṭhe jātaṃ śanaiścaraḥ|\nagrajaṃ pṛṣṭhajaṃ hanti sahajastho dharāsutaḥ"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "एतेषां विप्र योगानां बलाबलविनिर्णयात्।\nभ्रातृणां भगिनीनां वा जातकस्य फलं वदेत्",
+      "iast": "eteṣāṃ vipra yogānāṃ balābalavinirṇayāt|\nbhrātṛṇāṃ bhaginīnāṃ vā jātakasya phalaṃ vadet"
+    }
+  ]
+}

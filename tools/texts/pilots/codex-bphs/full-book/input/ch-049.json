@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "treatiseId": "bphs",
+  "chapter": "49",
+  "title": {
+    "ru": "Калачакра-даша",
+    "en": "Kalachakra dasha"
+  },
+  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "attribution": {
+    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=85833",
+    "translationNote": {
+      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
+      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+    }
+  },
+  "note": "Source-only snapshot for an independent Codex translation pass. Existing working translations and synopses are not included; compare against them only after this blind pass is complete.",
+  "verses": [
+    {
+      "number": "1",
+      "id": "v1",
+      "devanagari": "कथयाम्यथ विप्रेन्द्र कालचक्रदशाफलम् ।\nतत्रादौ राशिनाथानां सूर्यादीनां फलं ब्रुवे",
+      "iast": "kathayāmyatha viprendra kālacakradaśāphalam |\ntatrādau rāśināthānāṃ sūryādīnāṃ phalaṃ bruve"
+    },
+    {
+      "number": "2",
+      "id": "v2",
+      "devanagari": "रक्तपित्तादितो व्याधिं नृणामर्कफलं वदेत् ।\nधनकीर्तिप्रजावृद्धिवस्त्राभरणदः शशी",
+      "iast": "raktapittādito vyādhiṃ nṛṇāmarkaphalaṃ vadet |\ndhanakīrtiprajāvṛddhivastrābharaṇadaḥ śaśī"
+    },
+    {
+      "number": "3",
+      "id": "v3",
+      "devanagari": "ज्वरमाशु दिशेत् पैत्त्यं ग्रन्थिस्फोटं कुजस्तथा ।\nप्रजानां च धनानां च सदा वृद्धिं बुधो दिशेत्",
+      "iast": "jvaramāśu diśet paittyaṃ granthisphoṭaṃ kujastathā |\nprajānāṃ ca dhanānāṃ ca sadā vṛddhiṃ budho diśet"
+    },
+    {
+      "number": "4",
+      "id": "v4",
+      "devanagari": "धनं कीर्तिं प्रजावृद्धिं नानाभोगं बृहस्पतिः ।\nविद्यावृद्धिर्विवाहश्च गृहं धान्यं भृगोः फलम्",
+      "iast": "dhanaṃ kīrtiṃ prajāvṛddhiṃ nānābhogaṃ bṛhaspatiḥ |\nvidyāvṛddhirvivāhaśca gṛhaṃ dhānyaṃ bhṛgoḥ phalam"
+    },
+    {
+      "number": "5",
+      "id": "v5",
+      "devanagari": "तापाधिक्यं महद्दुःखं बन्धुनाशः शनेः फलम् ।\nएवमर्कादियोगेन वदेद्राशिदशाफलम्",
+      "iast": "tāpādhikyaṃ mahadduḥkhaṃ bandhunāśaḥ śaneḥ phalam |\nevamarkādiyogena vadedrāśidaśāphalam"
+    },
+    {
+      "number": "6",
+      "id": "v6",
+      "devanagari": "मेषे तु रक्तपीडा च वृषभे धान्यवर्द्धनम् ।\nमिथुने ज्ञानसम्पान्नश्चान्द्रे धनपतिर्भवेत्",
+      "iast": "meṣe tu raktapīḍā ca vṛṣabhe dhānyavarddhanam |\nmithune jñānasampānnaścāndre dhanapatirbhavet"
+    },
+    {
+      "number": "7",
+      "id": "v7",
+      "devanagari": "सूर्यक्षे शत्रुबाधा च कन्या स्त्रीणां च नाशनं ।\nतालिके राजमन्त्रित्वं वृश्चिके मरणं भवेत्",
+      "iast": "sūryakṣe śatrubādhā ca kanyā strīṇāṃ ca nāśanaṃ |\ntālike rājamantritvaṃ vṛścike maraṇaṃ bhavet"
+    },
+    {
+      "number": "8",
+      "id": "v8",
+      "devanagari": "अर्थलाभो भवेच्चापे मेषस्य नवभागके ।\nमकरे पापकर्माणि कुम्भे वाणिज्यमेव च",
+      "iast": "arthalābho bhaveccāpe meṣasya navabhāgake |\nmakare pāpakarmāṇi kumbhe vāṇijyameva ca"
+    },
+    {
+      "number": "9",
+      "id": "v9",
+      "devanagari": "मीने सर्वार्थसिद्धिश्च वृश्चिकेष्वग्नितो भयम् ।\nतौलिके राजपूज्यश्च कन्यायां शत्रुवर्धनम्",
+      "iast": "mīne sarvārthasiddhiśca vṛścikeṣvagnito bhayam |\ntaulike rājapūjyaśca kanyāyāṃ śatruvardhanam"
+    },
+    {
+      "number": "10",
+      "id": "v10",
+      "devanagari": "शशिभे दारसम्बाधा सिंहे च त्वक्षिरोगकृत् ।\nमिथुने वृत्तिबाधा स्याद्वृषभस्य नवांशके",
+      "iast": "śaśibhe dārasambādhā siṃhe ca tvakṣirogakṛt |\nmithune vṛttibādhā syādvṛṣabhasya navāṃśake"
+    },
+    {
+      "number": "11",
+      "id": "v11",
+      "devanagari": "वृषभे त्वर्थलाभाश्च मेषे तु ज्वररोगकृत् ।\nमीने तु मातुलप्रीतिः कुम्भे शत्रुप्रवर्द्धनम्",
+      "iast": "vṛṣabhe tvarthalābhāśca meṣe tu jvararogakṛt |\nmīne tu mātulaprītiḥ kumbhe śatrupravarddhanam"
+    },
+    {
+      "number": "12",
+      "id": "v12",
+      "devanagari": "मृगे चौरस्य सम्बाधा धनुषि शस्त्रवर्धनम् ।\nमेषे तु शस्त्रसंघातो वृषभे कलहो भवेत्",
+      "iast": "mṛge caurasya sambādhā dhanuṣi śastravardhanam |\nmeṣe tu śastrasaṃghāto vṛṣabhe kalaho bhavet"
+    },
+    {
+      "number": "13",
+      "id": "v13",
+      "devanagari": "मिथुने सुखमाप्नोति मिथुनस्य नवांशके ।\nकर्कटे सङ्कटप्राप्तिः सिंहे राजप्रकोपकृत्",
+      "iast": "mithune sukhamāpnoti mithunasya navāṃśake |\nkarkaṭe saṅkaṭaprāptiḥ siṃhe rājaprakopakṛt"
+    },
+    {
+      "number": "14",
+      "id": "v14",
+      "devanagari": "कन्यायां भ्रातृपूजा व तौलिके प्रियकृन्नरः ।\nवृश्चिके पितृबाधा स्यात् चापे ज्ञानधनोदयः",
+      "iast": "kanyāyāṃ bhrātṛpūjā va taulike priyakṛnnaraḥ |\nvṛścike pitṛbādhā syāt cāpe jñānadhanodayaḥ"
+    },
+    {
+      "number": "15",
+      "id": "v15",
+      "devanagari": "मकरे जलभीतिः स्यात् कुम्भे धान्यविवर्धनम् ।\nमीने च सुखसम्पत्तिः कर्कटस्य नवांशके",
+      "iast": "makare jalabhītiḥ syāt kumbhe dhānyavivardhanam |\nmīne ca sukhasampattiḥ karkaṭasya navāṃśake"
+    },
+    {
+      "number": "16",
+      "id": "v16",
+      "devanagari": "वृश्चिके कलः पीडा तौलिके ह्यधिकं फलम् ।\nकन्यायामतिलाभश्च शशांके मृगबाधिका",
+      "iast": "vṛścike kalaḥ pīḍā taulike hyadhikaṃ phalam |\nkanyāyāmatilābhaśca śaśāṃke mṛgabādhikā"
+    },
+    {
+      "number": "17",
+      "id": "v17",
+      "devanagari": "सिंहे च पुत्रलाभश्च मिथुने शत्रुवर्द्धनम् ।\nवृषेः चतुष्पदाल्लाभो मेषांशे पशुतो भयम् ।\nमीने तु दीर्घयात्रा स्यात् सिंहस्य नवभागके",
+      "iast": "siṃhe ca putralābhaśca mithune śatruvarddhanam |\nvṛṣeḥ catuṣpadāllābho meṣāṃśe paśuto bhayam |\nmīne tu dīrghayātrā syāt siṃhasya navabhāgake"
+    },
+    {
+      "number": "18",
+      "id": "v18",
+      "devanagari": "कुम्भे तु धनलाभश्च मकरे द्रव्यलाभकृत् ।\nधनुषि भ्रातृसंसर्गो मेषे मातृविवर्द्धनम्",
+      "iast": "kumbhe tu dhanalābhaśca makare dravyalābhakṛt |\ndhanuṣi bhrātṛsaṃsargo meṣe mātṛvivarddhanam"
+    },
+    {
+      "number": "19",
+      "id": "v19",
+      "devanagari": "वृषभे पुत्रवृद्धिः स्यान्मिथुने शत्रुवर्द्धनम् ।\nशशिभे तु स्त्रियां प्रीतिः सिंहे व्याधिविवर्द्धनम्",
+      "iast": "vṛṣabhe putravṛddhiḥ syānmithune śatruvarddhanam |\nśaśibhe tu striyāṃ prītiḥ siṃhe vyādhivivarddhanam"
+    },
+    {
+      "number": "20",
+      "id": "v20",
+      "devanagari": "कन्यायां पुत्रवृद्धिः स्यात्कन्याया नवमांशके ।\nतुलायामर्थलाभश्च वृश्चिके भ्रातृवर्द्धनम्",
+      "iast": "kanyāyāṃ putravṛddhiḥ syātkanyāyā navamāṃśake |\ntulāyāmarthalābhaśca vṛścike bhrātṛvarddhanam"
+    },
+    {
+      "number": "21",
+      "id": "v21",
+      "devanagari": "चापे च तातसौख्यं च मृगे मातृविरोधिता ।\nकुम्भे पुत्रार्थलाभश्च मीने शत्रुविरोधिता",
+      "iast": "cāpe ca tātasaukhyaṃ ca mṛge mātṛvirodhitā |\nkumbhe putrārthalābhaśca mīne śatruvirodhitā"
+    },
+    {
+      "number": "22",
+      "id": "v22",
+      "devanagari": "अलौ जायाविरोधश्च तुले च जलबाधता ।\nकन्यायां धनवृद्धिः स्यात् तुलाया नवभागके",
+      "iast": "alau jāyāvirodhaśca tule ca jalabādhatā |\nkanyāyāṃ dhanavṛddhiḥ syāt tulāyā navabhāgake"
+    },
+    {
+      "number": "23",
+      "id": "v23",
+      "devanagari": "कर्कटे ह्यर्थनाशश्च सिंहे राजविरोधिता ।\nमिथुने भूमिलाभश्च वृषभे चाऽर्थलाभकृत्",
+      "iast": "karkaṭe hyarthanāśaśca siṃhe rājavirodhitā |\nmithune bhūmilābhaśca vṛṣabhe cā'rthalābhakṛt"
+    },
+    {
+      "number": "24",
+      "id": "v24",
+      "devanagari": "मेषे सर्पादिभीतिः स्यान्मीने चैव जलाद् भयम् ।\nकुम्भे व्यापारतो लाभो मकरेऽपि रुजो भयम्",
+      "iast": "meṣe sarpādibhītiḥ syānmīne caiva jalād bhayam |\nkumbhe vyāpārato lābho makare'pi rujo bhayam"
+    },
+    {
+      "number": "25",
+      "id": "v25",
+      "devanagari": "चापे तु धनलाभः स्याद् वृश्चिकस्य नवांशके ।\nमेषे तु धनलाभः स्याद् वृषे भूमिविवर्द्धनम्",
+      "iast": "cāpe tu dhanalābhaḥ syād vṛścikasya navāṃśake |\nmeṣe tu dhanalābhaḥ syād vṛṣe bhūmivivarddhanam"
+    },
+    {
+      "number": "26",
+      "id": "v26",
+      "devanagari": "मिथुने सर्वसिद्धिः स्यात्कर्कटे सर्वसिद्धिकृत् ।\nसिंहे तु पूर्ववृद्धिः स्यात्कन्यायां कलहो भवेत्",
+      "iast": "mithune sarvasiddhiḥ syātkarkaṭe sarvasiddhikṛt |\nsiṃhe tu pūrvavṛddhiḥ syātkanyāyāṃ kalaho bhavet"
+    },
+    {
+      "number": "27",
+      "id": "v27",
+      "devanagari": "तौलिके चार्थलाभः स्याद् वृश्चिके रोओगमाप्नुयात् ।\nचापे तु सुतवृद्धिः स्याच्चापस्य नवमांशके",
+      "iast": "taulike cārthalābhaḥ syād vṛścike roogamāpnuyāt |\ncāpe tu sutavṛddhiḥ syāccāpasya navamāṃśake"
+    },
+    {
+      "number": "28",
+      "id": "v28",
+      "devanagari": "मकरे पुत्रलाभः स्यात्कुम्भे धान्यविवर्द्धनम् ।\nमीने कल्याणमाप्नोति वृश्चिके विषबाधिता",
+      "iast": "makare putralābhaḥ syātkumbhe dhānyavivarddhanam |\nmīne kalyāṇamāpnoti vṛścike viṣabādhitā"
+    },
+    {
+      "number": "29",
+      "id": "v29",
+      "devanagari": "तौलिके त्वर्थलाभश्च कन्यायां शत्रुवर्द्धनम् ।\nशशिभे स्र्/इयमाप्नोति सिंहे तु मृगबाधिता",
+      "iast": "taulike tvarthalābhaśca kanyāyāṃ śatruvarddhanam |\nśaśibhe sr/iyamāpnoti siṃhe tu mṛgabādhitā"
+    },
+    {
+      "number": "30",
+      "id": "v30",
+      "devanagari": "मिथुने वृक्षबाधा च मृगस्य नवभागके ।\nवृषभे त्वर्थलाभश्च मेषभे त्वक्षिरोगकृत्",
+      "iast": "mithune vṛkṣabādhā ca mṛgasya navabhāgake |\nvṛṣabhe tvarthalābhaśca meṣabhe tvakṣirogakṛt"
+    },
+    {
+      "number": "31",
+      "id": "v31",
+      "devanagari": "मीने तु दीर्घयात्रा स्यात्कुम्भे धनविवर्द्धनम् ।\nमकरे सर्वसिद्धिः स्याच्चापे शत्रुविवर्द्धनम्",
+      "iast": "mīne tu dīrghayātrā syātkumbhe dhanavivarddhanam |\nmakare sarvasiddhiḥ syāccāpe śatruvivarddhanam"
+    },
+    {
+      "number": "32",
+      "id": "v32",
+      "devanagari": "मेषे सौख्यविनाशश्च वृषभे मरणं भवेत् ।\nयुग्मे कल्याणमाप्नोति कुम्भस्य नवमांशके",
+      "iast": "meṣe saukhyavināśaśca vṛṣabhe maraṇaṃ bhavet |\nyugme kalyāṇamāpnoti kumbhasya navamāṃśake"
+    },
+    {
+      "number": "33",
+      "id": "v33",
+      "devanagari": "कर्कटे धनवृद्दिः स्यात् सिंहे तु राजपूजनम् ।\nकन्यायामर्थलाभस्तु तुलायां लाभमाप्नुयात्",
+      "iast": "karkaṭe dhanavṛddiḥ syāt siṃhe tu rājapūjanam |\nkanyāyāmarthalābhastu tulāyāṃ lābhamāpnuyāt"
+    },
+    {
+      "number": "34",
+      "id": "v34",
+      "devanagari": "वृश्चिके ज्वरमाप्नोति चापे शत्रुविवर्द्धनम् ।\nमृगे जायाविरोधश्च कुम्भे जलविरोधता",
+      "iast": "vṛścike jvaramāpnoti cāpe śatruvivarddhanam |\nmṛge jāyāvirodhaśca kumbhe jalavirodhatā"
+    },
+    {
+      "number": "35",
+      "id": "v35",
+      "devanagari": "मीने तु सर्वसौभाग्यं मीनस्य नवभागके ।\nदशाअंशक्रमेणैवं ज्ञात्वा सर्वफलं वदेत्",
+      "iast": "mīne tu sarvasaubhāgyaṃ mīnasya navabhāgake |\ndaśāaṃśakrameṇaivaṃ jñātvā sarvaphalaṃ vadet"
+    },
+    {
+      "number": "36",
+      "id": "v36",
+      "devanagari": "क्रूरग्रहदशाकाले शान्तिं कुर्याद्विचक्षणः ।\nयत् प्रोक्तं राजयोगादौ संज्ञाध्याये च यत् फलम्",
+      "iast": "krūragrahadaśākāle śāntiṃ kuryādvicakṣaṇaḥ |\nyat proktaṃ rājayogādau saṃjñādhyāye ca yat phalam"
+    },
+    {
+      "number": "37",
+      "id": "v37",
+      "devanagari": "तत्सर्वं चत्रकाले हि सुबुद्ध्या योजयेद् बुधः ।\nइति संक्षेपतः प्रोक्तं कालचक्रदशाफलम्",
+      "iast": "tatsarvaṃ catrakāle hi subuddhyā yojayed budhaḥ |\niti saṃkṣepataḥ proktaṃ kālacakradaśāphalam"
+    }
+  ]
+}
