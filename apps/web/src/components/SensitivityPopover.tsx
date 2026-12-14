@@ -1,12 +1,12 @@
-import { useMemo } from 'react';
 import {
   assessChartSensitivity,
-  formatMinutesCompact,
   type ChartSensitivity,
+  formatMinutesCompact,
   type LayerStabilityStatus,
   type TzUncertaintyContext,
 } from '@jyotish/core';
 import { Info } from 'lucide-react';
+import { useMemo } from 'react';
 import {
   formatGrahaName,
   formatRashiName,
@@ -231,6 +231,7 @@ export function SensitivityPopover({
                 className={`chip ${corridorMinutes === p.min ? 'active' : ''}`}
                 style={{ flex: 1, padding: '3px 6px', fontSize: 11.2, textAlign: 'center' }}
                 onClick={() => onChangeCorridor(p.min)}
+                aria-pressed={corridorMinutes === p.min}
               >
                 {ru ? p.labelRu : p.labelEn}
               </button>

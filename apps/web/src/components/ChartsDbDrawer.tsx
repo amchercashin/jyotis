@@ -1,22 +1,22 @@
-import { useMemo, useState } from 'react';
 import type { SavedChartRecord } from '@jyotish/core';
 import { BookmarkPlus, Check, FileUp, Folder, Pin, PinOff, Trash2, X } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import {
-  FAMOUS_CHARTS_COUNT,
   FAMOUS_CHART_CATEGORIES,
+  FAMOUS_CHARTS_COUNT,
   type FamousChartCategory,
   type FamousChartEntry,
 } from '../data/roddenMeta.ts';
-import { UI_TEXT, formatRashiName, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
+import { formatRashiName, type Locale, type TerminologyStyle, UI_TEXT } from '../i18n/terms.ts';
 import type { StorageStatus } from '../services/storageProtection.ts';
+import { type DbPanelTab, formatOffsetStr, splitIsoLocal } from '../utils/chartHelpers.ts';
 import {
+  type ClockFormat,
+  type DateFormatId,
   formatIsoDateForDisplay,
   formatIsoTimeForDisplay,
   getDateFormatSpec,
-  type ClockFormat,
-  type DateFormatId,
 } from '../utils/dateTimeInput.ts';
-import { formatOffsetStr, splitIsoLocal, type DbPanelTab } from '../utils/chartHelpers.ts';
 import { HoverTooltip } from './HoverTooltip.tsx';
 import { RoddenBadge } from './RoddenBadge.tsx';
 import { StorageStatusCard } from './StorageStatusCard.tsx';
@@ -67,6 +67,8 @@ interface ChartsDbDrawerProps {
   onDeleteChart: (rec: SavedChartRecord) => void;
   onOpenFamousChart: (entry: FamousChartEntry) => void;
   onSaveFamousToMyCharts: (entry: FamousChartEntry) => void;
+  /** Mobile parent already provides «Данные / Сохранённые / Библиотека». */
+  hideViewTabs?: boolean;
 }
 
 export function ChartsDbDrawer({
@@ -114,6 +116,7 @@ export function ChartsDbDrawer({
   onDeleteChart,
   onOpenFamousChart,
   onSaveFamousToMyCharts,
+  hideViewTabs = false,
 }: ChartsDbDrawerProps) {
   const t = UI_TEXT[locale];
   const [folderFilter, setFolderFilter] = useState<string>('__all__');
@@ -141,50 +144,53 @@ export function ChartsDbDrawer({
 
   return (
     <div className="panel drawer-panel drawer-db-panel">
-      <div className="db-head">
-        <div className="chip-group db-view-tabs" role="group" aria-label={t.chartsDb}>
-          <button
-            type="button"
-            aria-pressed={dbView === 'saved'}
-            className={`chip ${dbView === 'saved' ? 'active' : ''}`}
-            onClick={() => onChangeDbView('saved')}
-          >
-            {t.myChartsTab} ({savedCharts.length})
-          </button>
-          <button
-            type="button"
-            aria-pressed={dbView === 'library'}
-            className={`chip ${dbView === 'library' ? 'active' : ''}`}
-            onClick={() => onChangeDbView('library')}
-          >
-            {t.libraryTab} ({famousLibrary?.length ?? FAMOUS_CHARTS_COUNT})
-          </button>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          {canPinDrawer && (
+      {!hideViewTabs && (
+        <div className="db-head">
+          <div className="chip-group db-view-tabs" role="group" aria-label={t.chartsDb}>
             <button
               type="button"
-              className={`btn btn-icon desktop-only ${drawerPinned ? 'btn-active' : ''}`}
-              style={{ padding: '3px 5px' }}
-              onClick={onTogglePinDrawer}
-              title={drawerPinned ? t.unpinPanel : t.pinPanel}
-              aria-label={drawerPinned ? t.unpinPanel : t.pinPanel}
+              aria-pressed={dbView === 'saved'}
+              className={`chip ${dbView === 'saved' ? 'active' : ''}`}
+              onClick={() => onChangeDbView('saved')}
             >
-              {drawerPinned ? <PinOff size={13.5} /> : <Pin size={13.5} />}
+              {t.myChartsTab} ({savedCharts.length})
             </button>
-          )}
-          <button
-            type="button"
-            className="btn btn-icon desktop-only"
-            style={{ padding: '3px 5px' }}
-            onClick={onCloseDrawer}
-            title={t.close}
-            aria-label={t.close}
-          >
-            <X size={13.5} />
-          </button>
+            <button
+              type="button"
+              aria-pressed={dbView === 'library'}
+              className={`chip ${dbView === 'library' ? 'active' : ''}`}
+              onClick={() => onChangeDbView('library')}
+            >
+              {t.libraryTab} ({famousLibrary?.length ?? FAMOUS_CHARTS_COUNT})
+            </button>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            {canPinDrawer && (
+              <button
+                type="button"
+                className={`btn btn-icon desktop-only ${drawerPinned ? 'btn-active' : ''}`}
+                style={{ padding: '3px 5px' }}
+                onClick={onTogglePinDrawer}
+                title={drawerPinned ? t.unpinPanel : t.pinPanel}
+                aria-label={drawerPinned ? t.unpinPanel : t.pinPanel}
+                aria-pressed={drawerPinned}
+              >
+                {drawerPinned ? <PinOff size={13.5} /> : <Pin size={13.5} />}
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn-icon desktop-only"
+              style={{ padding: '3px 5px' }}
+              onClick={onCloseDrawer}
+              title={t.close}
+              aria-label={t.close}
+            >
+              <X size={13.5} />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {dbView === 'saved' ? (
         <>
@@ -264,6 +270,7 @@ export function ChartsDbDrawer({
                 type="button"
                 className={`chip ${folderFilter === '__all__' ? 'active' : ''}`}
                 onClick={() => setFolderFilter('__all__')}
+                aria-pressed={folderFilter === '__all__'}
               >
                 {locale === 'ru' ? 'Все' : 'All'} ({savedCharts.length})
               </button>
@@ -273,6 +280,7 @@ export function ChartsDbDrawer({
                   type="button"
                   className={`chip ${folderFilter === f ? 'active' : ''}`}
                   onClick={() => setFolderFilter(f)}
+                  aria-pressed={folderFilter === f}
                 >
                   <Folder size={10.5} /> {f}
                 </button>
@@ -282,6 +290,7 @@ export function ChartsDbDrawer({
                   type="button"
                   className={`chip ${folderFilter === '__none__' ? 'active' : ''}`}
                   onClick={() => setFolderFilter('__none__')}
+                  aria-pressed={folderFilter === '__none__'}
                 >
                   {locale === 'ru' ? 'Без папки' : 'No folder'}
                 </button>
@@ -418,6 +427,7 @@ export function ChartsDbDrawer({
                 type="button"
                 className={`lib-filter-pill ${libraryCategory === cat.id ? 'active' : ''}`}
                 onClick={() => onChangeLibraryCategory(cat.id)}
+                aria-pressed={libraryCategory === cat.id}
               >
                 {locale === 'ru' ? cat.labelRu : cat.labelEn}
               </button>

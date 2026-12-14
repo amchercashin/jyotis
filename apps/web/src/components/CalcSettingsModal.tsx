@@ -1,7 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
 import {
-  PRESET_CLASSIC_RU,
-  PRESET_JHORA_SJC,
   type AyanamshaId,
   type CalculationConfig,
   type CalendarSystem,
@@ -11,22 +8,25 @@ import {
   type MandiRule,
   type NodeType,
   type PolarFallback,
+  PRESET_CLASSIC_RU,
+  PRESET_JHORA_SJC,
   type SunriseMode,
   type VargaVariants,
 } from '@jyotish/core';
 import { Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
+import { type ReactNode, useEffect, useId, useRef } from 'react';
 import { useFocusTrap } from '../hooks/useFocusTrap.ts';
 import {
-  UI_TEXT,
   type Locale,
   type RetrogradeStyle,
   type TerminologyStyle,
+  UI_TEXT,
 } from '../i18n/terms.ts';
-import { Term } from './Term.tsx';
-import type { ChartLayers, ChartStyle } from './VedicChartSvg.tsx';
 import { isPreview } from '../services/channel.ts';
 import type { DesktopLayoutPreference } from '../services/layoutMode.ts';
 import type { ExperienceMode } from '../services/uiPrefs.ts';
+import { Term } from './Term.tsx';
+import type { ChartLayers, ChartStyle } from './VedicChartSvg.tsx';
 
 interface CalcSettingsModalProps {
   open: boolean;
@@ -157,6 +157,7 @@ export function CalcSettingsModal({
                   type="button"
                   className={`chip ${experienceMode === 'astrologer' ? 'active' : ''}`}
                   onClick={() => onChangeExperienceMode('astrologer')}
+                  aria-pressed={experienceMode === 'astrologer'}
                 >
                   {ru ? 'Астролог' : 'Astrologer'}
                 </button>
@@ -164,6 +165,7 @@ export function CalcSettingsModal({
                   type="button"
                   className={`chip ${experienceMode === 'simple' ? 'active' : ''}`}
                   onClick={() => onChangeExperienceMode('simple')}
+                  aria-pressed={experienceMode === 'simple'}
                 >
                   {ru ? 'Простой' : 'Simple'}
                 </button>
@@ -177,6 +179,7 @@ export function CalcSettingsModal({
                   type="button"
                   className={`chip ${chartStyle === 'north' ? 'active' : ''}`}
                   onClick={() => onChangeChartStyle('north')}
+                  aria-pressed={chartStyle === 'north'}
                 >
                   {t.northStyle}
                 </button>
@@ -184,6 +187,7 @@ export function CalcSettingsModal({
                   type="button"
                   className={`chip ${chartStyle === 'south' ? 'active' : ''}`}
                   onClick={() => onChangeChartStyle('south')}
+                  aria-pressed={chartStyle === 'south'}
                 >
                   {t.southStyle}
                 </button>
@@ -198,6 +202,7 @@ export function CalcSettingsModal({
                   className={`chip ${theme === 'paper' ? 'active' : ''}`}
                   onClick={() => onChangeTheme('paper')}
                   style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                  aria-pressed={theme === 'paper'}
                 >
                   <Sun size={12} /> {ru ? 'Светлая' : 'Light'}
                 </button>
@@ -206,6 +211,7 @@ export function CalcSettingsModal({
                   className={`chip ${theme === 'graphite' ? 'active' : ''}`}
                   onClick={() => onChangeTheme('graphite')}
                   style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                  aria-pressed={theme === 'graphite'}
                 >
                   <Moon size={12} /> {ru ? 'Тёмная' : 'Dark'}
                 </button>
@@ -219,6 +225,7 @@ export function CalcSettingsModal({
                   type="button"
                   className={`chip ${locale === 'ru' ? 'active' : ''}`}
                   onClick={() => onChangeLocale('ru')}
+                  aria-pressed={locale === 'ru'}
                 >
                   RU
                 </button>
@@ -226,6 +233,7 @@ export function CalcSettingsModal({
                   type="button"
                   className={`chip ${locale === 'en' ? 'active' : ''}`}
                   onClick={() => onChangeLocale('en')}
+                  aria-pressed={locale === 'en'}
                 >
                   EN
                 </button>
@@ -240,6 +248,7 @@ export function CalcSettingsModal({
                   className={`chip ${terminology === 'localized' ? 'active' : ''}`}
                   title={t.termsLocalizedHint}
                   onClick={() => onChangeTerminology('localized')}
+                  aria-pressed={terminology === 'localized'}
                 >
                   {t.termsLocalized}
                 </button>
@@ -248,6 +257,7 @@ export function CalcSettingsModal({
                   className={`chip ${terminology === 'sanskrit' ? 'active' : ''}`}
                   title={t.termsSanskritHint}
                   onClick={() => onChangeTerminology('sanskrit')}
+                  aria-pressed={terminology === 'sanskrit'}
                 >
                   {t.termsSanskrit}
                 </button>
@@ -266,6 +276,7 @@ export function CalcSettingsModal({
                       : 'Parentheses — JHora & Astro.Expert standard'
                   }
                   onClick={() => onChangeRetroStyle('parentheses')}
+                  aria-pressed={retroStyle === 'parentheses'}
                 >
                   (Sa)
                 </button>
@@ -278,6 +289,7 @@ export function CalcSettingsModal({
                       : 'Superscript R — Vedic-Horo / AstroSage style'
                   }
                   onClick={() => onChangeRetroStyle('index_r')}
+                  aria-pressed={retroStyle === 'index_r'}
                 >
                   Sa<sup style={{ fontSize: '0.72em' }}>R</sup>
                 </button>
@@ -288,6 +300,7 @@ export function CalcSettingsModal({
                     ru ? 'Классический астрологический символ ℞' : 'Classical retrograde glyph ℞'
                   }
                   onClick={() => onChangeRetroStyle('rx')}
+                  aria-pressed={retroStyle === 'rx'}
                 >
                   Sa&#8201;℞
                 </button>
@@ -302,6 +315,7 @@ export function CalcSettingsModal({
                   className={`chip ${desktopLayout === 'studio' || !canToggleDesktopLayout ? 'active' : ''}`}
                   title={t.switchToStudioHint}
                   onClick={() => onChangeDesktopLayout('studio')}
+                  aria-pressed={desktopLayout === 'studio' || !canToggleDesktopLayout}
                 >
                   {t.layoutStudioLabel}
                 </button>
@@ -317,6 +331,7 @@ export function CalcSettingsModal({
                         : '1×4 Panorama requires a wide display (≥ 1560 px)'
                   }
                   onClick={() => onChangeDesktopLayout('panorama')}
+                  aria-pressed={desktopLayout === 'panorama' && canToggleDesktopLayout}
                 >
                   {t.layoutPanoramaLabel}
                 </button>
@@ -407,6 +422,7 @@ export function CalcSettingsModal({
                 type="button"
                 className={`btn btn-wrap ${config.presetId === 'classic_ru' ? 'btn-active' : ''}`}
                 onClick={() => onChangeConfig({ ...PRESET_CLASSIC_RU })}
+                aria-pressed={config.presetId === 'classic_ru'}
               >
                 {t.presetClassic}
               </button>
@@ -414,6 +430,7 @@ export function CalcSettingsModal({
                 type="button"
                 className={`btn btn-wrap ${config.presetId === 'jhora_sjc' ? 'btn-active' : ''}`}
                 onClick={() => onChangeConfig({ ...PRESET_JHORA_SJC })}
+                aria-pressed={config.presetId === 'jhora_sjc'}
               >
                 {t.presetJhora}
               </button>

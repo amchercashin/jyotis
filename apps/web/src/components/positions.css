@@ -21,7 +21,8 @@
   background: none;
   border: none;
   color: var(--muted);
-  padding: 7px 6px;
+  padding: 8px 6px;
+  min-height: 32px;
   cursor: pointer;
 }
 .pos-nav > button[aria-pressed="true"] {
@@ -40,7 +41,7 @@
   margin-top: 8px;
 }
 .pos-hint {
-  font-size: 11.5px;
+  font-size: 12.5px;
   justify-content: space-between;
   color: var(--muted);
 }
@@ -48,7 +49,7 @@
   flex: 1;
 }
 .pos-hint button {
-  padding: 2px;
+  padding: 4px 8px;
   color: var(--accent);
   font-weight: 600;
 }
@@ -81,7 +82,7 @@
   font-size: 12.5px;
 }
 .pos-table.data-table th {
-  font-size: 11px;
+  font-size: 12px;
   text-transform: none;
   letter-spacing: 0;
   white-space: normal;
@@ -99,7 +100,7 @@
   overflow: visible;
 }
 .pos-table.data-table .badge {
-  font-size: 10.6px;
+  font-size: 12px;
   padding: 1px 3px;
   margin-right: 2px;
 }
@@ -126,21 +127,21 @@
 }
 @container positions (min-width: 470px) and (max-width: 680px) {
   .pos-table.data-table {
-    font-size: 11.6px;
+    font-size: 12px;
   }
   .pos-table.data-table :is(th, td) {
     padding: 5px 3px;
   }
   .pos-table.data-table th {
-    font-size: 10.5px;
+    font-size: 12px;
   }
   .pos-table.expanded :is(th, td) {
     overflow-wrap: normal;
-    font-size: 11px;
+    font-size: 12px;
     padding-inline: 2px;
   }
   .pos-table.expanded th {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 @container positions (min-width: 470px) and (max-width: 639px) {
@@ -197,10 +198,15 @@
     margin-left: auto;
   }
   .pos-nav > button[aria-pressed] {
-    font-size: 12px;
-    padding: 6px 6px;
+    font-size: 12.5px;
+    padding: 8px 7px;
     line-height: 1.25;
     min-width: 0;
+    min-height: 44px;
+  }
+  .pos-hint button {
+    min-height: 44px;
+    padding: 8px 10px;
   }
   .pos-table,
   .pos-table thead,
@@ -226,13 +232,13 @@
     padding: 0;
     border: none;
     text-align: left;
-    font-size: 12px;
+    font-size: 12.5px;
   }
   .pos-table.data-table tr th {
-    font-size: 10.7px;
+    font-size: 12px;
   }
   .pos-table.compact tr {
-    grid-template-columns: 1fr 1fr 37px 1.85fr;
+    grid-template-columns: 1.25fr 0.8fr 34px 1.75fr;
   }
   .pos-table.compact tr > :nth-child(3) {
     grid-area: 2 / 2;
@@ -256,7 +262,7 @@
   .pos-table.compact tr td:is(:nth-child(3), :nth-child(6)),
   .pos-table.expanded tr td:is(:nth-child(2), :nth-child(5), :nth-child(6), :nth-child(7)) {
     color: var(--ink-secondary);
-    font-size: 11.5px;
+    font-size: 12.2px;
   }
   .pos-table.expanded tr > :is(th, td):is(:nth-child(2), :nth-child(6), :nth-child(7)) {
     text-align: left;
@@ -289,26 +295,26 @@
     display: none;
   }
   .pos-table.data-table .badge {
-    font-size: 10px;
-    padding: 1px 2px;
+    font-size: 12px;
+    padding: 1px 3px;
     margin-right: 1px;
   }
 }
 @container positions (max-width: 311px) {
   .pos-table.data-table tr :is(th, td) {
-    font-size: 11px;
+    font-size: 12px;
   }
   .pos-table.data-table tr th {
-    font-size: 10px;
+    font-size: 12px;
   }
   .pos-table.compact tr {
-    grid-template-columns: 60px 61px 33px 1fr;
+    grid-template-columns: 68px 58px 30px 1fr;
   }
   .pos-table.compact tr td:nth-child(3) {
-    font-size: 10.7px;
+    font-size: 12px;
   }
   .pos-nav > button[aria-pressed] {
-    font-size: 10.7px;
+    font-size: 12px;
   }
 }
 .period-link,
@@ -374,7 +380,7 @@
   min-width: 0;
   max-width: 55%;
   padding: 2px 7px;
-  font-size: 11.2px;
+  font-size: 12px;
   text-transform: none;
   letter-spacing: normal;
 }

@@ -1,4 +1,3 @@
-import { memo, useId, useMemo } from 'react';
 import type {
   CelestialBody,
   FullChartResult,
@@ -7,26 +6,27 @@ import type {
   TransitResult,
   VargaId,
 } from '@jyotish/core';
-import type { DetectedYoga } from '@jyotish/rules';
-import { getFullAspectOffsets } from '@jyotish/rules/aspects';
 import {
   ALL_GRAHAS,
-  SHODASHAVARGAS,
   calculateAshtakavarga,
   calculateJaiminiSummary,
   charaKarakas,
   formatDms,
   getRashiDrishtiTargets,
   getVargaSignDignity,
+  SHODASHAVARGAS,
 } from '@jyotish/core';
+import type { DetectedYoga } from '@jyotish/rules';
+import { getFullAspectOffsets } from '@jyotish/rules/aspects';
+import { memo, useId, useMemo } from 'react';
 import {
-  UI_TEXT,
   formatGrahaName,
   formatGrahaShort,
   formatRashiName,
   type Locale,
   type RetrogradeStyle,
   type TerminologyStyle,
+  UI_TEXT,
 } from '../i18n/terms.ts';
 
 export type ChartStyle = 'north' | 'south';
@@ -148,6 +148,10 @@ interface VedicChartSvgProps {
   rotatedLagnaSign?: RashiIndex | null;
   /** Клик по номеру знака для поворота карты от выбранного дома */
   onRotateToSign?: (sign: RashiIndex | null) => void;
+  /** Явная подсветка выбранного дома (Simple mode): знак получает рамку. */
+  highlightedHouse?: number | null;
+  /** Клик/Enter по номеру знака выбирает дом (Simple mode). */
+  onSelectHouse?: (house: number) => void;
 }
 
 export function getAspectOffsets(
@@ -413,23 +417,23 @@ function layoutItemsForShape(
     const showDeg = wantDegrees && !compact && (hasKaraka ? count <= 1 : count <= 2);
     const fontSize =
       count <= 1
-        ? 11
+        ? 12.2
         : count === 2
           ? hasKaraka
-            ? 9.4
-            : 10.6
+            ? 10.8
+            : 11.8
           : count === 3
             ? hasKaraka
-              ? 8.7
+              ? 10.0
               : hasDenseStatus
-                ? 9.0
-                : 9.6
+                ? 10.2
+                : 11.0
             : count <= 4
-              ? 9.0
+              ? 10.6
               : count <= 6
-                ? 8.4
-                : 7.9;
-    const lineHeight = count <= 4 ? 12.6 : 11.2;
+                ? 10.2
+                : 9.8;
+    const lineHeight = count <= 4 ? 14.2 : 12.8;
 
     // Distribute items across trapezoidal rows: widest row closest to horizontal outer wall
     let rowCapacities: number[];
@@ -486,8 +490,8 @@ function layoutItemsForShape(
 
     if (count <= 5) {
       const fontSize =
-        count <= 2 ? (hasKaraka ? 9.8 : 10.8) : count <= 4 ? (hasKaraka ? 8.9 : 9.6) : 8.6;
-      const lineHeight = count <= 3 ? 14.5 : 12.8;
+        count <= 2 ? (hasKaraka ? 11.2 : 12.0) : count <= 4 ? (hasKaraka ? 10.2 : 11.2) : 10.4;
+      const lineHeight = count <= 3 ? 15.8 : 14.0;
       const startY = cy - ((count - 1) * lineHeight) / 2 + fontSize * 0.35;
       return items.map((item, idx) => ({
         item,
@@ -504,8 +508,8 @@ function layoutItemsForShape(
     // Stellium (6–9 items): 5 items in outer long column, remaining 1–4 in inner shorter column
     const col1Items = items.slice(0, 5);
     const col2Items = items.slice(5);
-    const fontSize = 8.4;
-    const lineHeight = 12.2;
+    const fontSize = 10.0;
+    const lineHeight = 13.2;
     const positioned: PositionedItem[] = [];
 
     const startY1 = cy - ((col1Items.length - 1) * lineHeight) / 2 + fontSize * 0.35;
@@ -548,61 +552,61 @@ function layoutItemsForShape(
   if (shape === 'square') {
     if (count <= 2) {
       cols = 1;
-      fontSize = hasKaraka ? 10.6 : 11.8;
-      lineHeight = 15.8;
+      fontSize = hasKaraka ? 11.8 : 12.4;
+      lineHeight = 17;
       showDeg = wantDegrees && !compact && (!hasKaraka || count === 1);
     } else if (count === 3 && (hasKaraka || hasDenseStatus)) {
       cols = 1;
-      fontSize = 9.2;
-      lineHeight = 13.4;
+      fontSize = 10.6;
+      lineHeight = 15;
       showDeg = false;
     } else if (count === 4 && hasKaraka) {
       cols = 1;
-      fontSize = 8.4;
-      lineHeight = 12;
+      fontSize = 10.0;
+      lineHeight = 13.8;
       showDeg = false;
     } else if (count <= 4) {
       cols = 2;
-      fontSize = 9.6;
-      lineHeight = 14;
+      fontSize = 11.0;
+      lineHeight = 15.2;
       showDeg = false;
     } else if (count <= 6) {
       cols = 2;
-      fontSize = hasKaraka ? 8.2 : 9.0;
-      lineHeight = 12.6;
+      fontSize = hasKaraka ? 9.8 : 10.6;
+      lineHeight = 14.2;
       showDeg = false;
     } else {
       cols = 2;
-      fontSize = 7.9;
-      lineHeight = 11.8;
+      fontSize = 9.8;
+      lineHeight = 13.2;
       showDeg = false;
     }
   } else {
     // Diamond
     if (count <= 2) {
       cols = 1;
-      fontSize = hasKaraka ? 10.8 : 11.8;
-      lineHeight = items.some((it) => it.isTransit) ? 19.2 : 16.2;
+      fontSize = hasKaraka ? 12.2 : 12.8;
+      lineHeight = items.some((it) => it.isTransit) ? 20 : 17;
       showDeg = wantDegrees && !compact && (!hasKaraka || count === 1);
     } else if (count === 3 && hasKaraka) {
       cols = 1;
-      fontSize = 9.8;
-      lineHeight = 14;
+      fontSize = 11.0;
+      lineHeight = 15.6;
       showDeg = false;
     } else if (count <= 4) {
       cols = 2;
-      fontSize = hasKaraka ? 9.2 : 10.2;
-      lineHeight = 14.4;
+      fontSize = hasKaraka ? 10.6 : 11.4;
+      lineHeight = 15.8;
       showDeg = wantDegrees && !compact && !hasKaraka && count <= 3;
     } else if (count <= 6) {
       cols = 2;
-      fontSize = hasKaraka ? 8.6 : 9.4;
-      lineHeight = 13;
+      fontSize = hasKaraka ? 10.0 : 10.8;
+      lineHeight = 14.2;
       showDeg = false;
     } else {
       cols = 3;
-      fontSize = 8.2;
-      lineHeight = 12;
+      fontSize = 9.8;
+      lineHeight = 13.2;
       showDeg = false;
     }
   }
@@ -779,6 +783,8 @@ export const VedicChartSvg = memo(function VedicChartSvg({
   transitSky = null,
   rotatedLagnaSign = null,
   onRotateToSign,
+  highlightedHouse = null,
+  onSelectHouse,
 }: VedicChartSvgProps) {
   const clipId = useId();
   const isChalit = varga === 'CHALIT';
@@ -837,6 +843,11 @@ export const VedicChartSvg = memo(function VedicChartSvg({
     varga === 'D1' && rotatedLagnaSign !== null && rotatedLagnaSign !== baseLagnaSign;
   const lagnaSign: RashiIndex = isRotatedView ? rotatedLagnaSign : baseLagnaSign;
   const canRotateByClick = varga === 'D1' && Boolean(onRotateToSign);
+  const canSelectHouseByNumber = varga === 'D1' && Boolean(onSelectHouse);
+  const selectedHouseSign: RashiIndex | null =
+    varga === 'D1' && highlightedHouse
+      ? (((lagnaSign + highlightedHouse - 1) % 12) as RashiIndex)
+      : null;
 
   // Compute aspected signs when a graha is selected (Graha Drishti or Jaimini Rashi Drishti)
   const selectedSign: RashiIndex | null = selectedGraha
@@ -848,6 +859,27 @@ export const VedicChartSvg = memo(function VedicChartSvg({
     : null;
   const aspectMap = new Map<RashiIndex, string>();
   const ketuAspects = chart.config.ketuAspects !== false;
+  const altHouseLines = Array.from({ length: 12 }, (_, idx) => {
+    const house = idx + 1;
+    const signIndex = ((lagnaSign + idx) % 12) as RashiIndex;
+    const signName = formatRashiName(signIndex, locale, terminology);
+    const items = itemsBySign.get(signIndex) ?? [];
+    const occupants =
+      items.length > 0
+        ? items
+            .map((it) => {
+              const nm = it.body ? formatGrahaName(it.body, locale, terminology) : it.label;
+              const details = [it.statusText, it.degText].filter(Boolean).join(' ');
+              return details ? `${nm} ${details}` : nm;
+            })
+            .join(', ')
+        : locale === 'ru'
+          ? 'нет планет'
+          : 'no planets';
+    return locale === 'ru'
+      ? `Дом ${house}, ${signName}: ${occupants}.`
+      : `House ${house}, ${signName}: ${occupants}.`;
+  });
   if (selectedGraha && selectedSign !== null) {
     if (layers.rashiDrishti) {
       for (const targetSign of getRashiDrishtiTargets(selectedSign)) {
@@ -1160,6 +1192,18 @@ export const VedicChartSvg = memo(function VedicChartSvg({
           }}
         >
           {inner}
+          <rect
+            className="chart-focus-ring"
+            x={(item.isTransit ? Math.min(hitX, pillX) : hitX) - 2}
+            y={y - hitH * 0.72 - 1}
+            width={(item.isTransit ? Math.max(hitW, pillW) : hitW) + 4}
+            height={hitH + 2}
+            rx={4}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth={1.8}
+            vectorEffect="non-scaling-stroke"
+          />
         </g>
       );
     });
@@ -1212,7 +1256,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                 x={badgeX}
                 y={badgeY + 3.5}
                 textAnchor="middle"
-                fontSize={10}
+                fontSize={11.8}
                 fontWeight={700}
                 fill={yogaToneStroke}
               >
@@ -1241,8 +1285,9 @@ export const VedicChartSvg = memo(function VedicChartSvg({
             viewBox="6 6 388 388"
             width="100%"
             height="100%"
-            role="img"
-            aria-label={titleText}
+            className="vedic-chart-svg"
+            role="group"
+            aria-label={`${titleText}. ${lagnaFullText}`}
             onClick={() => onSelectGraha(null)}
             style={{ display: 'block', fontVariantNumeric: 'tabular-nums' }}
           >
@@ -1272,6 +1317,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
               const x = pad + col * cell;
               const y = pad + row * cell;
               const isOwn = selectedSign === signIndex;
+              const isHighlightedHouse = selectedHouseSign === signIndex;
               const isYogaSign = yogaSignSet.has(signIndex);
               const aspectLabel = aspectMap.get(signIndex);
               const isLagna = signIndex === lagnaSign;
@@ -1290,18 +1336,26 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                     width={cell}
                     height={cell}
                     fill={
-                      isYogaSign
-                        ? yogaToneFill
-                        : isOwn
-                          ? 'var(--accent-soft)'
-                          : aspectLabel
-                            ? 'var(--drishti-fill)'
-                            : isMoonSign
-                              ? 'var(--moon-soft)'
-                              : 'transparent'
+                      isHighlightedHouse
+                        ? 'var(--accent-soft)'
+                        : isYogaSign
+                          ? yogaToneFill
+                          : isOwn
+                            ? 'var(--accent-soft)'
+                            : aspectLabel
+                              ? 'var(--drishti-fill)'
+                              : isMoonSign
+                                ? 'var(--moon-soft)'
+                                : 'transparent'
                     }
-                    stroke={isYogaSign ? yogaToneStroke : 'var(--border-strong)'}
-                    strokeWidth={isYogaSign ? 1.6 : 1}
+                    stroke={
+                      isHighlightedHouse
+                        ? 'var(--accent)'
+                        : isYogaSign
+                          ? yogaToneStroke
+                          : 'var(--border-strong)'
+                    }
+                    strokeWidth={isHighlightedHouse ? 2.2 : isYogaSign ? 1.6 : 1}
                     vectorEffect="non-scaling-stroke"
                   />
                   {isLagna && (
@@ -1327,7 +1381,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                       <text
                         x={x + 23}
                         y={y + 12}
-                        fontSize={8}
+                        fontSize={9.5}
                         fontWeight={700}
                         fill="var(--accent)"
                         style={{ userSelect: 'none' }}
@@ -1347,7 +1401,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                             x={x + cell - 20}
                             y={y + 12.5}
                             textAnchor="end"
-                            fontSize={7.6}
+                            fontSize={10.2}
                             fontWeight={ar.isMajor ? 700 : 600}
                             fill={ar.isMajor ? 'var(--accent)' : 'var(--muted)'}
                           >
@@ -1356,61 +1410,103 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                         </g>
                       );
                     })()}
-                  <g
-                    style={{ cursor: canRotateByClick ? 'pointer' : 'default' }}
-                    onClick={
-                      canRotateByClick
-                        ? (e) => {
-                            e.stopPropagation();
-                            onRotateToSign?.(
-                              signIndex === baseLagnaSign || signIndex === rotatedLagnaSign
-                                ? null
-                                : signIndex,
-                            );
-                          }
-                        : undefined
-                    }
-                  >
-                    {canRotateByClick && (
-                      <>
-                        <title>
-                          {locale === 'ru'
-                            ? signIndex === lagnaSign && isRotatedView
-                              ? 'Вернуть натальную Лагну'
-                              : `Повернуть карту от ${formatRashiName(signIndex, locale, terminology)} (Бхават-бхавам)`
-                            : signIndex === lagnaSign && isRotatedView
-                              ? 'Restore natal Lagna'
-                              : `Rotate chart to ${formatRashiName(signIndex, locale, terminology)} (Bhavat Bhavam)`}
-                        </title>
-                        <rect
-                          x={x + cell - 18}
-                          y={y + 2}
-                          width={16}
-                          height={15}
-                          fill="transparent"
-                        />
-                      </>
-                    )}
-                    <text
-                      x={x + cell - 6}
-                      y={y + 13}
-                      textAnchor="end"
-                      fontSize={9}
-                      fontWeight={isRotatedView && signIndex === lagnaSign ? 700 : 500}
-                      fill={
-                        isRotatedView && signIndex === lagnaSign ? 'var(--accent)' : 'var(--muted)'
+                  {(() => {
+                    const houseNum = ((signIndex - lagnaSign + 12) % 12) + 1;
+                    const signLabel = formatRashiName(signIndex, locale, terminology);
+                    const actionLabel = canRotateByClick
+                      ? locale === 'ru'
+                        ? signIndex === lagnaSign && isRotatedView
+                          ? 'Вернуть натальную Лагну'
+                          : `Повернуть карту от ${signLabel} (Бхават-бхавам)`
+                        : signIndex === lagnaSign && isRotatedView
+                          ? 'Restore natal Lagna'
+                          : `Rotate chart to ${signLabel} (Bhavat Bhavam)`
+                      : locale === 'ru'
+                        ? `Выбрать дом ${houseNum}, ${signLabel}`
+                        : `Select house ${houseNum}, ${signLabel}`;
+                    const activatable = canRotateByClick || canSelectHouseByNumber;
+                    const activate = (e: { stopPropagation: () => void }) => {
+                      e.stopPropagation();
+                      if (canRotateByClick) {
+                        onRotateToSign?.(
+                          signIndex === baseLagnaSign || signIndex === rotatedLagnaSign
+                            ? null
+                            : signIndex,
+                        );
+                      } else if (onSelectHouse) {
+                        onSelectHouse(houseNum);
                       }
-                      opacity={isRotatedView && signIndex === lagnaSign ? 1 : 0.75}
-                      style={{ userSelect: 'none' }}
-                    >
-                      {signIndex + 1}
-                    </text>
-                  </g>
+                    };
+                    return (
+                      // biome-ignore lint/a11y/useAriaPropsSupportedByRole: role="button" is set for the activatable state
+                      <g
+                        style={{ cursor: activatable ? 'pointer' : 'default' }}
+                        role={activatable ? 'button' : undefined}
+                        tabIndex={activatable ? 0 : undefined}
+                        aria-label={activatable ? actionLabel : undefined}
+                        aria-pressed={canSelectHouseByNumber ? isHighlightedHouse : undefined}
+                        onClick={activatable ? activate : undefined}
+                        onKeyDown={
+                          activatable
+                            ? (e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  activate(e);
+                                }
+                              }
+                            : undefined
+                        }
+                      >
+                        {activatable && (
+                          <>
+                            <title>{actionLabel}</title>
+                            <rect
+                              x={x + cell - 32}
+                              y={y - 2}
+                              width={32}
+                              height={28}
+                              fill="transparent"
+                            />
+                            <rect
+                              className="chart-focus-ring"
+                              x={x + cell - 32}
+                              y={y - 2}
+                              width={32}
+                              height={28}
+                              rx={4}
+                              fill="none"
+                              stroke="var(--accent)"
+                              strokeWidth={1.8}
+                              vectorEffect="non-scaling-stroke"
+                            />
+                          </>
+                        )}
+                        <text
+                          x={x + cell - 6}
+                          y={y + 14}
+                          textAnchor="end"
+                          fontSize={12.5}
+                          fontWeight={isRotatedView && signIndex === lagnaSign ? 700 : 500}
+                          fill={
+                            isHighlightedHouse
+                              ? 'var(--accent)'
+                              : isRotatedView && signIndex === lagnaSign
+                                ? 'var(--accent)'
+                                : 'var(--muted)'
+                          }
+                          opacity={isRotatedView && signIndex === lagnaSign ? 1 : 0.85}
+                          style={{ userSelect: 'none' }}
+                        >
+                          {signIndex + 1}
+                        </text>
+                      </g>
+                    );
+                  })()}
                   {aspectLabel && (
                     <text
                       x={x + 6}
                       y={y + cell - 6}
-                      fontSize={8.5}
+                      fontSize={10.8}
                       fontWeight={700}
                       fill="var(--drishti-stroke)"
                       style={{ userSelect: 'none' }}
@@ -1423,7 +1519,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                       x={x + cell - 5}
                       y={y + cell - 6}
                       textAnchor="end"
-                      fontSize={isMoonSign ? 9 : 8.2}
+                      fontSize={isMoonSign ? 10.5 : 9.8}
                       fontWeight={isMoonSign ? 700 : 600}
                       fill="var(--moon-layer)"
                       opacity={isMoonSign ? 1 : 0.85}
@@ -1436,7 +1532,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                     (() => {
                       const av = getAvDisplay(signIndex);
                       if (!av) return null;
-                      const avW = av.text.length * 5.2 + 6;
+                      const avW = av.text.length * 5.9 + 7;
                       return (
                         <g style={{ userSelect: 'none' }}>
                           <title>{av.tip}</title>
@@ -1453,7 +1549,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                             x={x + cell / 2}
                             y={y + cell - 6}
                             textAnchor="middle"
-                            fontSize={8.2}
+                            fontSize={10.2}
                             fontWeight={700}
                             fill={av.fill}
                             opacity={0.94}
@@ -1467,7 +1563,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                     <text
                       x={x + 6}
                       y={y + cell - 6}
-                      fontSize={8.5}
+                      fontSize={10.8}
                       fontWeight={700}
                       fill="var(--drishti-stroke)"
                       opacity={0.85}
@@ -1502,13 +1598,13 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                 x={200}
                 y={158}
                 textAnchor="middle"
-                fontSize={titleText.length > 20 ? 12.5 : 14.5}
+                fontSize={titleText.length > 20 ? 13.5 : 15.5}
                 fontWeight={700}
                 fill="var(--ink)"
               >
                 {titleText}
               </text>
-              <text x={200} y={180} textAnchor="middle" fontSize={10.5} fill="var(--ink-secondary)">
+              <text x={200} y={180} textAnchor="middle" fontSize={11.8} fill="var(--ink-secondary)">
                 {lagnaLines.map((ln, idx) => (
                   <tspan key={idx} x={200} dy={idx === 0 ? 0 : 13}>
                     {ln}
@@ -1519,7 +1615,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                 x={200}
                 y={lagnaLines.length > 1 ? 215 : 206}
                 textAnchor="middle"
-                fontSize={9.6}
+                fontSize={11}
                 fill="var(--muted)"
               >
                 {domainLines.map((ln, idx) => (
@@ -1532,7 +1628,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                 x={200}
                 y={254}
                 textAnchor="middle"
-                fontSize={9.2}
+                fontSize={10.8}
                 fill="var(--muted)"
                 opacity={0.85}
               >
@@ -1547,8 +1643,9 @@ export const VedicChartSvg = memo(function VedicChartSvg({
         viewBox="6 6 388 388"
         width="100%"
         height="100%"
-        role="img"
-        aria-label={titleText}
+        className="vedic-chart-svg"
+        role="group"
+        aria-label={`${titleText}. ${lagnaFullText}`}
         onClick={() => onSelectGraha(null)}
         style={{ display: 'block', fontVariantNumeric: 'tabular-nums' }}
       >
@@ -1566,6 +1663,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
         {NORTH_HOUSES.map((h) => {
           const signIndex = ((lagnaSign + h.house - 1) % 12) as RashiIndex;
           const isOwn = selectedSign === signIndex;
+          const isHighlightedHouse = selectedHouseSign === signIndex;
           const isYogaSign = yogaSignSet.has(signIndex);
           const aspectLabel = aspectMap.get(signIndex);
           const moonHouseNum = ((signIndex - moonSignIndex + 12) % 12) + 1;
@@ -1580,70 +1678,117 @@ export const VedicChartSvg = memo(function VedicChartSvg({
               <polygon
                 points={h.points}
                 fill={
-                  isYogaSign
-                    ? yogaToneFill
-                    : isOwn
-                      ? 'var(--accent-soft)'
-                      : aspectLabel
-                        ? 'var(--drishti-fill)'
-                        : isMoonSign
-                          ? 'var(--moon-soft)'
-                          : 'transparent'
+                  isHighlightedHouse
+                    ? 'var(--accent-soft)'
+                    : isYogaSign
+                      ? yogaToneFill
+                      : isOwn
+                        ? 'var(--accent-soft)'
+                        : aspectLabel
+                          ? 'var(--drishti-fill)'
+                          : isMoonSign
+                            ? 'var(--moon-soft)'
+                            : 'transparent'
                 }
-                stroke={isYogaSign ? yogaToneStroke : 'var(--border-strong)'}
-                strokeWidth={isYogaSign ? 1.6 : 1}
+                stroke={
+                  isHighlightedHouse
+                    ? 'var(--accent)'
+                    : isYogaSign
+                      ? yogaToneStroke
+                      : 'var(--border-strong)'
+                }
+                strokeWidth={isHighlightedHouse ? 2.2 : isYogaSign ? 1.6 : 1}
                 strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
               />
               {/* Muted sign number (1..12) tucked in inner corner — clickable on D-1 to rotate */}
-              <g
-                style={{ cursor: canRotateByClick ? 'pointer' : 'default' }}
-                onClick={
-                  canRotateByClick
-                    ? (e) => {
-                        e.stopPropagation();
-                        onRotateToSign?.(
-                          signIndex === baseLagnaSign || signIndex === rotatedLagnaSign
-                            ? null
-                            : signIndex,
-                        );
+              {(() => {
+                const signLabel = formatRashiName(signIndex, locale, terminology);
+                const actionLabel = canRotateByClick
+                  ? locale === 'ru'
+                    ? h.house === 1 && isRotatedView
+                      ? 'Вернуть натальную Лагну'
+                      : `Повернуть карту от ${h.house}-го дома (${signLabel}) · Бхават-бхавам`
+                    : h.house === 1 && isRotatedView
+                      ? 'Restore natal Lagna'
+                      : `Rotate chart from house ${h.house} (${signLabel}) · Bhavat Bhavam`
+                  : locale === 'ru'
+                    ? `Выбрать дом ${h.house}, ${signLabel}`
+                    : `Select house ${h.house}, ${signLabel}`;
+                const activatable = canRotateByClick || canSelectHouseByNumber;
+                const activate = (e: { stopPropagation: () => void }) => {
+                  e.stopPropagation();
+                  if (canRotateByClick) {
+                    onRotateToSign?.(
+                      signIndex === baseLagnaSign || signIndex === rotatedLagnaSign
+                        ? null
+                        : signIndex,
+                    );
+                  } else if (onSelectHouse) {
+                    onSelectHouse(h.house);
+                  }
+                };
+                return (
+                  // biome-ignore lint/a11y/useAriaPropsSupportedByRole: role="button" is set for the activatable state
+                  <g
+                    style={{ cursor: activatable ? 'pointer' : 'default' }}
+                    role={activatable ? 'button' : undefined}
+                    tabIndex={activatable ? 0 : undefined}
+                    aria-label={activatable ? actionLabel : undefined}
+                    aria-pressed={canSelectHouseByNumber ? isHighlightedHouse : undefined}
+                    onClick={activatable ? activate : undefined}
+                    onKeyDown={
+                      activatable
+                        ? (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              activate(e);
+                            }
+                          }
+                        : undefined
+                    }
+                  >
+                    {activatable && (
+                      <>
+                        <title>{actionLabel}</title>
+                        <circle cx={h.signX} cy={h.signY - 3} r={15} fill="transparent" />
+                        <circle
+                          className="chart-focus-ring"
+                          cx={h.signX}
+                          cy={h.signY - 3}
+                          r={16.5}
+                          fill="none"
+                          stroke="var(--accent)"
+                          strokeWidth={1.8}
+                          vectorEffect="non-scaling-stroke"
+                        />
+                      </>
+                    )}
+                    <text
+                      x={h.signX}
+                      y={h.signY}
+                      textAnchor="middle"
+                      fontSize={12.5}
+                      fontWeight={isRotatedView && h.house === 1 ? 700 : 500}
+                      fill={
+                        isHighlightedHouse || (isRotatedView && h.house === 1)
+                          ? 'var(--accent)'
+                          : 'var(--muted)'
                       }
-                    : undefined
-                }
-              >
-                {canRotateByClick && (
-                  <>
-                    <title>
-                      {locale === 'ru'
-                        ? h.house === 1 && isRotatedView
-                          ? 'Вернуть натальную Лагну'
-                          : `Повернуть карту от ${h.house}-го дома (${formatRashiName(signIndex, locale, terminology)}) · Бхават-бхавам`
-                        : h.house === 1 && isRotatedView
-                          ? 'Restore natal Lagna'
-                          : `Rotate chart from house ${h.house} (${formatRashiName(signIndex, locale, terminology)}) · Bhavat Bhavam`}
-                    </title>
-                    <circle cx={h.signX} cy={h.signY - 3} r={10} fill="transparent" />
-                  </>
-                )}
-                <text
-                  x={h.signX}
-                  y={h.signY}
-                  textAnchor="middle"
-                  fontSize={9.5}
-                  fontWeight={isRotatedView && h.house === 1 ? 700 : 500}
-                  fill={isRotatedView && h.house === 1 ? 'var(--accent)' : 'var(--muted)'}
-                  opacity={isRotatedView && h.house === 1 ? 1 : 0.78}
-                  style={{ userSelect: 'none' }}
-                >
-                  {signIndex + 1}
-                </text>
-              </g>
+                      opacity={isRotatedView && h.house === 1 ? 1 : 0.85}
+                      style={{ userSelect: 'none' }}
+                    >
+                      {signIndex + 1}
+                    </text>
+                  </g>
+                );
+              })()}
               {showArudhaOverlay &&
                 (() => {
                   const ar = getArudhaDisplay(signIndex);
                   if (!ar) return null;
                   const pos = getNorthArudhaPos(h);
-                  const arW = ar.text.length * 4.9 + 6;
+                  const arW = ar.text.length * 5.9 + 8;
                   const arBgX =
                     pos.anchor === 'start'
                       ? pos.x - 3
@@ -1666,7 +1811,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                         x={pos.x}
                         y={pos.y}
                         textAnchor={pos.anchor}
-                        fontSize={7.8}
+                        fontSize={10.2}
                         fontWeight={ar.isMajor ? 700 : 600}
                         fill={ar.isMajor ? 'var(--accent)' : 'var(--muted)'}
                         opacity={0.94}
@@ -1681,7 +1826,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                   x={h.badgeX}
                   y={h.badgeY}
                   textAnchor="middle"
-                  fontSize={8.4}
+                  fontSize={10.8}
                   fontWeight={700}
                   fill="var(--drishti-stroke)"
                   style={{ userSelect: 'none' }}
@@ -1694,7 +1839,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                   x={h.moonX}
                   y={h.moonY}
                   textAnchor={h.moonAnchor}
-                  fontSize={isMoonSign ? 9 : 8.1}
+                  fontSize={isMoonSign ? 10.5 : 9.8}
                   fontWeight={isMoonSign ? 700 : 600}
                   fill="var(--moon-layer)"
                   opacity={isMoonSign ? 1 : 0.85}
@@ -1708,7 +1853,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                   const av = getAvDisplay(signIndex);
                   if (!av) return null;
                   const pos = getNorthAvPos(h);
-                  const avW = av.text.length * 5.2 + 6;
+                  const avW = av.text.length * 5.9 + 7;
                   const avBgX =
                     pos.anchor === 'start'
                       ? pos.x - 3
@@ -1731,7 +1876,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                         x={pos.x}
                         y={pos.y}
                         textAnchor={pos.anchor}
-                        fontSize={8.2}
+                        fontSize={10.2}
                         fontWeight={700}
                         fill={av.fill}
                         opacity={0.94}
@@ -1746,7 +1891,7 @@ export const VedicChartSvg = memo(function VedicChartSvg({
                   x={h.badgeX}
                   y={h.badgeY}
                   textAnchor="middle"
-                  fontSize={8.5}
+                  fontSize={10.8}
                   fontWeight={700}
                   fill="var(--drishti-stroke)"
                   opacity={0.85}
@@ -1768,5 +1913,22 @@ export const VedicChartSvg = memo(function VedicChartSvg({
       </svg>
     );
 
-  return <div style={{ width: '100%' }}>{svgNode}</div>;
+  return (
+    <div className="vedic-chart" style={{ width: '100%' }}>
+      {svgNode}
+      <section
+        className="sr-only"
+        aria-label={locale === 'ru' ? 'Текстовая версия карты' : 'Text chart alternative'}
+      >
+        <p>
+          {titleText}. {lagnaFullText}.
+        </p>
+        <ul>
+          {altHouseLines.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
 });

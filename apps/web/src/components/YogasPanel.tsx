@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { sourceRefToPediaRoute, type PediaRoute } from '@jyotish/knowledge/routing';
+import { type PediaRoute, sourceRefToPediaRoute } from '@jyotish/knowledge/routing';
 import { formatSourceRef } from '@jyotish/knowledge/sources';
 import type { ChartYogaReport, DetectedYoga, YogaCategory, YogaLens } from '@jyotish/rules';
 import { BookOpen, Eye, Sparkles } from 'lucide-react';
+import { useState } from 'react';
 import type { Locale } from '../i18n/terms.ts';
+import { InfoPopover } from './InfoPopover.tsx';
 
 interface YogasPanelProps {
   report: ChartYogaReport;
@@ -15,6 +16,8 @@ interface YogasPanelProps {
   onPinYoga: (yoga: DetectedYoga | null) => void;
   onShowOnChart?: (yoga: DetectedYoga) => void;
   onOpenPedia: (target: string | PediaRoute) => void;
+  hint?: boolean | undefined;
+  onDismissHint?: (() => void) | undefined;
 }
 
 const CATEGORY_TAG: Record<YogaCategory, { readonly ru: string; readonly en: string }> = {
@@ -46,9 +49,14 @@ export function YogasPanel({
   onPinYoga,
   onShowOnChart,
   onOpenPedia,
+  hint = false,
+  onDismissHint,
 }: YogasPanelProps) {
   const ru = locale === 'ru';
   const [showSambandha, setShowSambandha] = useState(true);
+  const guideText = ru
+    ? 'Нажмите или наведите на карточку — нужные дома, планеты и связи подсветятся на соответствующей карте. Полная легенда цветов и значков — в ⓘ на карте.'
+    : 'Hover or click any card to highlight its houses, planets, and links on the matching chart. The full colour and glyph legend lives under ⓘ on the chart.';
 
   const rawList = lensFilter === 'all' ? report.all : report.byLens[lensFilter];
   const visible = showSambandha ? rawList : rawList.filter((y) => y.category !== 'sambandha');
@@ -61,7 +69,11 @@ export function YogasPanel({
   return (
     <div className="yogas-panel">
       <div className="yogas-toolbar">
-        <div className="chip-group compact-chips" role="tablist">
+        <div
+          className="chip-group compact-chips"
+          role="tablist"
+          aria-label={ru ? 'Линза йог' : 'Yoga lens'}
+        >
           {(['all', 'D1', 'CHANDRA', 'D9'] as const).map((lens) => (
             <button
               key={lens}
@@ -84,16 +96,35 @@ export function YogasPanel({
           />
           <span>{ru ? 'Связи' : 'Links'}</span>
         </label>
+        <InfoPopover
+          title={ru ? 'Как читать йоги' : 'Reading yogas'}
+          ariaLabel={ru ? 'Как читать йоги' : 'Reading yogas'}
+          align="right"
+          width={330}
+        >
+          <p>
+            <Sparkles size={12} style={{ flexShrink: 0 }} /> {guideText}
+          </p>
+          <p>
+            {ru
+              ? 'Карточка йоги — это гипотеза по классическому правилу, а не приговор. Смотрите источники, силу и оговорки; «с оговоркой» и «отменена» меняют вывод.'
+              : 'A yoga card is a hypothesis based on a classical rule, not a verdict. Check its sources, strength and modifiers; “modified” and “cancelled” change the reading.'}
+          </p>
+        </InfoPopover>
       </div>
 
-      <p className="yogas-hint">
-        <Sparkles size={12} style={{ flexShrink: 0 }} />
-        <span>
-          {ru
-            ? 'Нажмите или наведите на карточку — нужные дома, планеты и связи подсветятся на соответствующей карте.'
-            : 'Hover or click any card to highlight its houses, planets, and links directly on the matching chart.'}
-        </span>
-      </p>
+      {hint && (
+        <div className="pos-hint">
+          <span>
+            <Sparkles size={12} style={{ flexShrink: 0, verticalAlign: '-1px' }} /> {guideText}
+          </span>
+          {onDismissHint && (
+            <button type="button" onClick={onDismissHint}>
+              {ru ? 'Понятно' : 'Got it'}
+            </button>
+          )}
+        </div>
+      )}
 
       {visible.length === 0 ? (
         <div className="yogas-empty">

@@ -1,0 +1,197 @@
+// @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ModeSwitch } from '../src/components/ModeSwitch.tsx';
+import { buildSimpleTodayQuery } from '../src/utils/simpleToday.ts';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const WEB_ROOT = join(__dirname, '..');
+const read = (rel: string) => readFileSync(join(WEB_ROOT, rel), 'utf8');
+
+afterEach(() => {
+  cleanup();
+});
+
+describe('W3: constant Simple / Astrologer switch (U1)', () => {
+  it('renders a two-option group with real aria-pressed state and reports the chosen mode', () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<ModeSwitch mode="astrologer" locale="ru" onChange={onChange} />);
+
+    expect(screen.getByRole('group', { name: 'Режим интерфейса' })).toBeTruthy();
+    const simple = screen.getByRole('button', { name: 'Простой' });
+    const astrologer = screen.getByRole('button', { name: 'Астролог' });
+    expect(simple.getAttribute('aria-pressed')).toBe('false');
+    expect(astrologer.getAttribute('aria-pressed')).toBe('true');
+
+    fireEvent.click(simple);
+    expect(onChange).toHaveBeenCalledWith('simple');
+
+    rerender(<ModeSwitch mode="simple" locale="ru" onChange={onChange} />);
+    expect(screen.getByRole('button', { name: 'Простой' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'Астролог' }).getAttribute('aria-pressed')).toBe(
+      'false',
+    );
+  });
+
+  it('is a permanent part of the desktop rail and the mobile topbar/menu (no demo-only path)', () => {
+    const rail = read('src/components/ActivityRail.tsx');
+    const topbar = read('src/components/MobileTopbar.tsx');
+    const analytics = read('src/components/AnalyticsWorkspace.tsx');
+    const app = read('src/App.tsx');
+
+    expect(rail).toContain('ModeSwitch');
+    expect(topbar).toContain('ModeSwitch');
+    expect(topbar).toContain('mode-badge');
+    expect(app).toContain('<ActivityRail');
+    expect(app).toContain('onChangeExperienceMode');
+    // Dead branch removed: there is no direct Simple-only button hidden behind the preset ternary.
+    expect(analytics).not.toContain('onSwitchToSimpleMode');
+    expect(analytics).not.toContain('Switch to Simple mode');
+  });
+
+  it('mobile Table/Dasha navigation asks before leaving Simple instead of switching silently', () => {
+    const app = read('src/App.tsx');
+    expect(app).toContain('handleMobileNav');
+    expect(app).toContain('open in Astrologer mode');
+    expect(app).toContain('открываются в режиме астролога');
+    // Old silent setExperienceMode('astrologer') calls in the bottom-nav handlers are gone.
+    const bottomNav = app.slice(app.indexOf('MOBILE BOTTOM NAVIGATION'));
+    expect(bottomNav).not.toContain("prefs.setExperienceMode('astrologer')");
+    expect(bottomNav).toContain("handleMobileNav('table', 'table')");
+    expect(bottomNav).toContain("handleMobileNav('dasha', 'dasha')");
+  });
+});
+
+describe('W3: Simple "today" is never the event-date sky (U3)', () => {
+  it('builds the today query from nowJd and ignores any event-date value', () => {
+    const observer = { latitude: 55.75, longitude: 37.62 };
+    const config = { whatever: true } as never;
+    const withStrayEventDate = {
+      experienceMode: 'simple' as const,
+      chartReady: true,
+      nowJd: 2461380.5,
+      observer,
+      config,
+      ephe: 'ready',
+      // Legacy input from the previous implementation; must be ignored.
+      eventJd: 2458863.5,
+    };
+    const query = buildSimpleTodayQuery(withStrayEventDate as never);
+    expect(query).not.toBeNull();
+    expect(query?.request.jdUt).toBe(2461380.5);
+    expect(query?.request.jdUt).not.toBe(2458863.5);
+    expect(query?.request.observer).toEqual(observer);
+
+    expect(
+      buildSimpleTodayQuery({ ...withStrayEventDate, experienceMode: 'astrologer' } as never),
+    ).toBeNull();
+    expect(buildSimpleTodayQuery({ ...withStrayEventDate, chartReady: false } as never)).toBeNull();
+  });
+
+  it('App wires Simple to the now-based query and passes explicit date/place labels', () => {
+    const app = read('src/App.tsx');
+    expect(app).toContain('buildSimpleTodayQuery');
+    expect(app).toContain('todayDateLabel={simpleTodayDate}');
+    expect(app).toContain('todayPlaceLabel={simpleTodayPlace}');
+    expect(app).toContain('transitSky={simpleTodaySky}');
+    // The transit overlay (event-date) query no longer includes Simple mode.
+    const overlayBlock = app.slice(
+      app.indexOf('const transitOverlayQuery = useMemo'),
+      app.indexOf('const chartTransitSky'),
+    );
+    expect(overlayBlock).not.toContain("prefs.experienceMode === 'simple'");
+    expect(overlayBlock).toContain('prefs.layers.transits');
+  });
+});
+
+describe('W3: print, reduced-motion, focus and contrast hardening (U7/U8/U9)', () => {
+  const css = read('src/styles/app.css');
+  const indexHtml = read('index.html');
+
+  it('does not hide the workspace for native Cmd/Ctrl+P before the print sheet exists', () => {
+    expect(css).toMatch(/html:has\(\.print-sheet\) \.workspace/);
+    expect(css).toMatch(/html:not\(:has\(\.print-sheet\)\) \.workspace/);
+    expect(css).toContain('overflow: visible !important;');
+    expect(css).toMatch(/@media print\s*\{/);
+  });
+
+  it('adds global focus-visible, reduced-motion and paper-theme contrast fixes', () => {
+    expect(css).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(css).toContain(
+      ':where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible',
+    );
+    expect(css).toContain('--muted: #5f665f;');
+    expect(css).toContain('--drishti-stroke: #93601a;');
+    expect(css).toContain('--control-border: #8a8175;');
+    expect(css).toContain('border: 1px solid var(--control-border);');
+    // Old 10.1px compressed analytics tabs are gone.
+    expect(css).not.toContain('font-size: 10.1px');
+    expect(css).toMatch(/\.rail-btn\s*\{[^}]*font-size:\s*12px;/s);
+    // Touch hit-area section exists.
+    expect(css).toContain('@media (pointer: coarse)');
+    // Boot reduced-motion kept; a global app-level rule now exists too.
+    expect(indexHtml).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(css).toContain('.sr-only');
+    expect(css).toContain('.skip-link');
+  });
+
+  it('adds a main landmark, one h1 and a skip link', () => {
+    const app = read('src/App.tsx');
+    expect(app).toContain('id="main-workspace"');
+    expect(app).toContain('<main');
+    expect(app).toContain('</main>');
+    expect(app).toContain('className="skip-link"');
+    expect(app).toContain('<h1 className="sr-only">');
+  });
+
+  it('renames the mobile Dasha tab and splits mobile input/DB into segments', () => {
+    const terms = read('src/i18n/terms.ts');
+    const app = read('src/App.tsx');
+    expect(terms).toMatch(/dashaTab: 'Даши'/);
+    expect(terms).toMatch(/dashaTab: 'Dashas'/);
+    expect(app).toContain('mobile-db-tabs');
+    expect(app).toContain("setMobileDbTab('data')");
+    expect(app).toContain("setMobileDbTab('saved')");
+    expect(app).toContain('hideViewTabs={isMobileViewport}');
+  });
+});
+
+describe('W3: honest task preset (U5)', () => {
+  it('marks manual slot/layer/table changes as custom and clears a stale focus house', () => {
+    const app = read('src/App.tsx');
+    const analytics = read('src/components/AnalyticsWorkspace.tsx');
+    const prefs = read('src/services/uiPrefs.ts');
+
+    expect(app).toContain('setPresetCustom(true)');
+    expect(app).toContain('setPresetCustom(false)');
+    expect(app).toContain('setInspectedHouse(preset.focusHouse ?? null)');
+    expect(app).toContain("leavesThroughHouse || (activePresetId === 'simple' && !presetCustom)");
+    expect(app).toContain('markPresetCustom');
+    expect(app).toContain('handleChangeChartSlot');
+    expect(app).toContain('handleToggleLayer');
+    expect(app).toContain('handleChangeTableView');
+    expect(analytics).toContain('Задача: вручную');
+    expect(analytics).toContain('Раскладка изменена вручную');
+    expect(prefs).toContain('activePresetId');
+    expect(prefs).toContain('presetCustom');
+    expect(app).toContain('WORKFLOW_PRESETS');
+  });
+});
+
+describe('W3: "Проверить UTC" is reachable and focuses the field (U9)', () => {
+  it('hides the duplicate badge under the open overlay drawer and focuses the UTC input', () => {
+    const app = read('src/App.tsx');
+    const analytics = read('src/components/AnalyticsWorkspace.tsx');
+    const drawer = read('src/components/BirthDataDrawer.tsx');
+    expect(analytics).toContain("activeDrawer !== 'input' && sensitivityBadge");
+    expect(app).toContain('focusUtcField');
+    expect(app).toContain("document.querySelector<HTMLInputElement>('[data-utc-offset-input]')");
+    expect(drawer).toContain('data-utc-offset-input="true"');
+    expect(drawer).toContain('Часовой пояс (UTC), формат ±ЧЧ:ММ');
+  });
+});

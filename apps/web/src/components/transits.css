@@ -39,7 +39,7 @@
   text-align: left;
 }
 .transit-table thead th {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-secondary);
   padding-block: 5px;
 }
@@ -57,7 +57,7 @@
 .transit-table th span[title] {
   color: var(--ink-secondary);
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 12px;
 }
 .transit-table small {
   display: inline-block;
@@ -82,7 +82,7 @@
     padding-inline: 1px;
   }
   .transit-table {
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .transit-table thead th:nth-child(3),
   .transit-table thead th:nth-child(4) {
@@ -142,7 +142,7 @@
 
 .ti-desc {
   margin: 0;
-  font-size: 11.4px;
+  font-size: 12px;
   color: var(--ink-secondary);
   line-height: 1.38;
 }
@@ -155,7 +155,7 @@
 }
 
 .ti-phase-pill {
-  font-size: 10.6px;
+  font-size: 12px;
   padding: 2px 6px;
   border-radius: 99px;
   background: var(--surface);
@@ -184,7 +184,7 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
-  font-size: 11.8px;
+  font-size: 12px;
 }
 
 .transit-mini-badge.tone-good {
@@ -198,18 +198,18 @@
 }
 
 .ti-mini-k {
-  font-size: 10.6px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .transit-mini-badge small {
-  font-size: 10.6px;
+  font-size: 12px;
   color: var(--ink-secondary);
   line-height: 1.32;
 }
 
 .ti-double-transit {
-  font-size: 11.5px;
+  font-size: 12px;
   padding: 5px 8px;
   border-radius: 7px;
   background: var(--accent-soft);
@@ -224,7 +224,7 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  font-size: 10.8px;
+  font-size: 12px;
   font-weight: 600;
   padding: 1px 5px;
   border-radius: 99px;

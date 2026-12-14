@@ -1,11 +1,11 @@
-import { useId, type MutableRefObject } from 'react';
 import type { CalendarSystem } from '@jyotish/core';
-import type { CityRecord } from '@jyotish/geo/cities';
 import type { TimezoneResolution } from '@jyotish/geo';
+import type { CityRecord } from '@jyotish/geo/cities';
 import { Download, Pin, PinOff, Save, X } from 'lucide-react';
-import { UI_TEXT, type Locale } from '../i18n/terms.ts';
-import type { ClockFormat, DateFormatId } from '../utils/dateTimeInput.ts';
+import { type MutableRefObject, useId } from 'react';
+import { type Locale, UI_TEXT } from '../i18n/terms.ts';
 import { formatOffsetHm, formatOffsetStr, parseOffsetHm } from '../utils/chartHelpers.ts';
+import type { ClockFormat, DateFormatId } from '../utils/dateTimeInput.ts';
 import { DateInput, TimeInput } from './DateTimeInputs.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
 
@@ -204,6 +204,7 @@ export function BirthDataDrawer({
               onClick={onTogglePinDrawer}
               title={drawerPinned ? t.unpinPanel : t.pinPanel}
               aria-label={drawerPinned ? t.unpinPanel : t.pinPanel}
+              aria-pressed={drawerPinned}
             >
               {drawerPinned ? <PinOff size={13.5} /> : <Pin size={13.5} />}
             </button>
@@ -368,14 +369,7 @@ export function BirthDataDrawer({
                     ? 'Офлайн-база городов недоступна'
                     : 'Offline city index unavailable'}
                 </span>
-                <button
-                  type="button"
-                  className="field-micro-action"
-                  onPointerDown={(e) => {
-                    e.preventDefault();
-                    onRetryCitiesIndex();
-                  }}
-                >
+                <button type="button" className="field-micro-action" onClick={onRetryCitiesIndex}>
                   {locale === 'ru' ? 'Повторить' : 'Retry'}
                 </button>
               </div>
@@ -385,10 +379,7 @@ export function BirthDataDrawer({
                 key={c.id}
                 type="button"
                 className={`city-option ${idx === cityActiveIdx ? 'focused' : ''}`}
-                onPointerDown={(e) => {
-                  e.preventDefault();
-                  onSelectCity(c);
-                }}
+                onClick={() => onSelectCity(c)}
               >
                 <span>{c.nameRu ? `${c.nameRu} (${c.nameEn})` : c.nameEn}</span>
                 <span className="city-option-meta">
@@ -401,10 +392,7 @@ export function BirthDataDrawer({
                 type="button"
                 className="city-option"
                 style={{ color: 'var(--accent)', fontWeight: 600 }}
-                onPointerDown={(e) => {
-                  e.preventDefault();
-                  onSearchOsm();
-                }}
+                onClick={onSearchOsm}
               >
                 <span>{osmSearching ? '...' : `🌐 ${t.searchOsm}: «${cityQuery}»`}</span>
               </button>
@@ -487,7 +475,8 @@ export function BirthDataDrawer({
             type="text"
             value={offsetText}
             placeholder="+03:00"
-            aria-label="UTC offset ±HH:MM"
+            data-utc-offset-input="true"
+            aria-label={locale === 'ru' ? 'Часовой пояс (UTC), формат ±ЧЧ:ММ' : 'UTC offset ±HH:MM'}
             onFocus={() => {
               offsetFocusedRef.current = true;
             }}
@@ -628,6 +617,7 @@ export function BirthDataDrawer({
                         onChangeUtcOffsetMinutes(alt.utcOffsetMinutes);
                       }
                     }}
+                    aria-pressed={isCurrent}
                   >
                     {locale === 'ru' ? alt.labelRu : alt.labelEn}
                   </button>
