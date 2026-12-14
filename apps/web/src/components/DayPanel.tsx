@@ -1,15 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { cityDate, LIMBS, type DayResult, type CalculationConfig } from '@jyotish/core';
+import {
+  cityDate,
+  LIMBS,
+  type DayResult,
+  type CalculationConfig,
+  type SevenGraha,
+} from '@jyotish/core';
 import { ChevronLeft, ChevronRight, Sunrise, Sunset, X } from 'lucide-react';
 import { useFocusTrap } from '../hooks/useFocusTrap.ts';
-import { formatGrahaName, formatAyanamshaName, UI_TEXT, type Locale } from '../i18n/terms.ts';
+import {
+  formatGrahaName,
+  formatAyanamshaName,
+  UI_TEXT,
+  type Locale,
+  type TerminologyStyle,
+} from '../i18n/terms.ts';
 import { sharedComputeService, type EpheUpgradeStatus } from '../services/computeService.ts';
 import { CitySearch } from './CitySearch.tsx';
 import type { DayCity } from '../services/uiPrefs.ts';
+import { dayClock } from '../utils/daySchedule.ts';
+import { DayGuidance } from './DayGuidance.tsx';
+import { Term } from './Term.tsx';
 import './day.css';
 
 interface DayProps {
   locale: Locale;
+  terminology: TerminologyStyle;
+  suspended: boolean;
   config: CalculationConfig;
   ephe: EpheUpgradeStatus;
   city: DayCity | null;
@@ -26,16 +43,13 @@ const example: DayCity = {
   longitude: 37.6173,
   ianaTimezone: 'Europe/Moscow',
 };
-const goals = [
-  { lord: 'Mercury', ru: 'Переписка', en: 'Correspondence' },
-  { lord: 'Jupiter', ru: 'Учёба', en: 'Study' },
-  { lord: 'Venus', ru: 'Творчество', en: 'Creative work' },
-] as const;
 const shift = (date: string, days: number) =>
   new Date(Date.parse(date + 'T00:00:00Z') + days * 86400000).toISOString().slice(0, 10);
 
 export default function DayPanel({
   locale,
+  terminology,
+  suspended,
   config,
   ephe,
   city,
@@ -47,10 +61,10 @@ export default function DayPanel({
   const ru = locale === 'ru',
     t = UI_TEXT[locale];
   const ref = useRef<HTMLDivElement>(null);
-  useFocusTrap(ref, true);
+  useFocusTrap(ref, !suspended);
   const [clock, setClock] = useState(Date.now);
   const [picked, pick] = useState<string | null>(null);
-  const [goal, setGoal] = useState<(typeof goals)[number]>(goals[0]);
+  const [goal, setGoal] = useState<SevenGraha | null>(null);
   const [retry, setRetry] = useState(0);
   const place = city ?? example;
   const zone = place.ianaTimezone;
@@ -59,12 +73,16 @@ export default function DayPanel({
   const label = (c: DayCity) => (ru ? c.nameRu || c.nameEn : c.nameEn) + ', ' + c.country;
   const request = useMemo(
     () => ({
-      date,
-      timeZone: zone,
-      observer: { latitude: place.latitude, longitude: place.longitude },
-      config,
+      calculation: {
+        date,
+        timeZone: zone,
+        observer: { latitude: place.latitude, longitude: place.longitude },
+        config,
+      },
+      ephe,
+      retry,
     }),
-    [date, zone, place.latitude, place.longitude, config],
+    [date, zone, place.latitude, place.longitude, config, ephe, retry],
   );
   const [data, setData] = useState<{ request: typeof request; day: DayResult | null } | null>(null);
   const result = data?.request === request ? data.day : undefined;
@@ -79,8 +97,7 @@ export default function DayPanel({
   }, []);
   useEffect(() => {
     let live = true;
-    setData(null);
-    sharedComputeService.calcDay(request).then(
+    sharedComputeService.calcDay(request.calculation).then(
       ({ result }) => {
         if (live) setData({ request, day: result });
       },
@@ -91,25 +108,12 @@ export default function DayPanel({
     return () => {
       live = false;
     };
-  }, [request, ephe, retry]);
-  const windows =
-    result?.horas
-      .filter((h) => h.lord === goal.lord)
-      .flatMap((h) => {
-        const skip = result.rahu;
-        if (!skip || h.start >= skip.end || h.end <= skip.start) return [h];
-        return [
-          { ...h, end: skip.start },
-          { ...h, start: skip.end },
-        ].filter((x) => x.end > x.start);
-      }) ?? [];
-  const timeFormat = new Intl.DateTimeFormat('en-GB', {
-    timeZone: zone,
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  });
-  const time = (ms: number) => timeFormat.format(ms);
+  }, [request]);
+  const display = useMemo(
+    () => dayClock(zone, result?.start ?? 0, result?.end ?? 1),
+    [zone, result?.start, result?.end],
+  );
+  const { time, range, change } = display;
   const shortDate = new Intl.DateTimeFormat(ru ? 'ru-RU' : 'en-GB', {
     timeZone: zone,
     weekday: 'long',
@@ -131,6 +135,8 @@ export default function DayPanel({
   return (
     <div
       className="modal-backdrop day-overlay no-print"
+      hidden={suspended}
+      inert={suspended}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -149,7 +155,9 @@ export default function DayPanel({
         }}
       >
         <div className="modal-head">
-          <strong>{ru ? 'Панчанга на день' : 'Daily panchanga'}</strong>
+          <strong>
+            <Term id="panchanga.overview">{ru ? 'Панчанга на день' : 'Daily panchanga'}</Term>
+          </strong>
           <button type="button" className="btn" onClick={onClose}>
             {ru ? 'Закрыть' : 'Close'} <X size={14} />
           </button>
@@ -231,6 +239,19 @@ export default function DayPanel({
                   </span>
                 )}
               </div>
+              {change && (
+                <p className="day-clock-change">
+                  {ru ? 'Перевод часов' : 'Clock change'} · {change.before} → {change.after}.{' '}
+                  {ru
+                    ? 'У повторяющегося времени указано смещение.'
+                    : 'Repeated times include a UTC offset.'}
+                </p>
+              )}
+              {result.approximate && (
+                <p className="day-clock-change">
+                  {ru ? 'Приближённый расчёт · Moshier' : 'Approximate positions · Moshier'}
+                </p>
+              )}
               {result.rise !== null && result.set !== null && result.rahu ? (
                 <div className="day-sun tabular">
                   <div>
@@ -243,9 +264,7 @@ export default function DayPanel({
                   </div>
                   <div>
                     {ru ? 'Раху-кала' : 'Rahu Kalam'}{' '}
-                    <b>
-                      {time(result.rahu.start)}–{time(result.rahu.end)}
-                    </b>
+                    <b>{range(result.rahu.start, result.rahu.end)}</b>
                   </div>
                 </div>
               ) : (
@@ -256,71 +275,53 @@ export default function DayPanel({
                 </p>
               )}
               {result.rahu && (
-                <div className="day-prompt">
-                  <div className="day-controls">
-                    {goals.map((item) => (
-                      <button
-                        type="button"
-                        key={item.lord}
-                        aria-pressed={item === goal}
-                        className={'btn ' + (item === goal ? 'btn-active' : '')}
-                        onClick={() => setGoal(item)}
-                      >
-                        {item[locale]}
-                      </button>
-                    ))}
-                  </div>
-                  <p>
-                    <strong>
-                      {ru ? 'Дневная хора' : 'Daytime hora'} ·{' '}
-                      {formatGrahaName(goal.lord, locale, 'localized')}
-                    </strong>{' '}
-                    {windows.length
-                      ? windows.map((h) => time(h.start) + '–' + time(h.end)).join(' · ')
-                      : ru
-                        ? 'Нет интервала вне Раху-калы'
-                        : 'No interval outside Rahu Kalam'}
-                  </p>
-                  <p>
-                    {ru
-                      ? 'В традиции джйотиш новые начинания откладывают на время после Раху-калы. Этот интервал исключён из подсказки.'
-                      : 'Traditionally, new beginnings are deferred during Rahu Kalam. That interval is excluded above.'}
-                  </p>
-                  <small>
-                    {ru
-                      ? 'Ориентир по планетарным часам для выбранного города. Без привязки к карте рождения.'
-                      : 'Based on planetary hours in the selected city, independent of the birth chart.'}
-                  </small>
-                </div>
+                <DayGuidance
+                  result={result}
+                  clock={clock}
+                  locale={locale}
+                  terminology={terminology}
+                  display={display}
+                  goal={goal}
+                  onGoal={setGoal}
+                  nextDay={() => pick(shift(date, 1))}
+                />
               )}
-              <details className="day-method">
-                <summary>{ru ? 'Все 12 дневных хор' : 'All 12 daytime horas'}</summary>
-                {result.horas.map((h) => (
-                  <div key={h.start} className="day-row">
-                    <span>
-                      {time(h.start)}–{time(h.end)}
-                    </span>
-                    <b>{formatGrahaName(h.lord, locale, 'localized')}</b>
-                  </div>
-                ))}
-                {!result.horas.length && (
-                  <p>{ru ? 'Нет данных о восходе или закате' : 'Sunrise or sunset unavailable'}</p>
-                )}
-              </details>
-              <div className="day-schedule">
+              {!!result.civilHoras.length && (
+                <details className="day-method">
+                  <summary>{ru ? 'Дневные и ночные хоры' : 'Day and night horas'}</summary>
+                  {result.civilHoras.map((h) => {
+                    const active = h.start <= clock && clock < h.end;
+                    return (
+                      <div
+                        key={h.start}
+                        className={'day-row day-hour' + (active ? ' day-active' : '')}
+                      >
+                        <span className="tabular">{range(h.start, h.end)}</span>
+                        <b>{formatGrahaName(h.lord, locale, terminology)}</b>
+                        <span>
+                          {h.night ? (ru ? 'Ночь' : 'Night') : ru ? 'День' : 'Day'}
+                          {active && <small>{ru ? 'сейчас' : 'now'}</small>}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </details>
+              )}
+              <div className={change ? 'day-schedule day-clock-shift' : 'day-schedule'}>
                 {LIMBS.map((key) => (
                   <div className="day-row" key={key}>
-                    <strong>{limbLabels[key]}</strong>
+                    <strong>
+                      <Term id={key === 'nakshatra' ? 'concept.nakshatra' : 'panchanga.' + key}>
+                        {limbLabels[key]}
+                      </Term>
+                    </strong>
                     <div>
                       {result.spans[key].length
                         ? result.spans[key].map((span) => {
                             const active = span.start <= clock && clock < span.end;
                             return (
                               <div key={span.start} className={active ? 'day-active' : ''}>
-                                <span className="tabular">
-                                  {time(span.start)}–
-                                  {span.end === result.end ? '24:00' : time(span.end)}
-                                </span>
+                                <span className="tabular">{range(span.start, span.end)}</span>
                                 <span>
                                   {span[locale]} {active && <small>{ru ? 'сейчас' : 'now'}</small>}
                                 </span>
@@ -338,8 +339,8 @@ export default function DayPanel({
                 </summary>
                 <p>
                   {ru
-                    ? 'Показаны местные гражданские сутки. Вара меняется на восходе. Титхи и карана зависят от разности долгот Луны и Солнца, йога — от суммы, накшатра — от долготы Луны. Моменты перехода показаны с точностью до минуты.'
-                    : 'Local civil day. Vara changes at sunrise. Tithi and karana use the Moon–Sun longitude difference, yoga their sum and nakshatra the Moon’s longitude. Times are shown to the minute.'}
+                    ? 'Показаны местные гражданские сутки. До восхода продолжается вара предыдущего дня. Вара меняется на восходе. Титхи и карана зависят от разности долгот Луны и Солнца, йога — от суммы, накшатра — от долготы Луны. Моменты перехода показаны с точностью до минуты.'
+                    : 'Local civil day. The previous vara continues until sunrise. Tithi and karana use the Moon–Sun longitude difference, yoga their sum and nakshatra the Moon’s longitude. Times are shown to the minute.'}
                 </p>
                 <p>
                   {ru
@@ -355,8 +356,8 @@ export default function DayPanel({
                 </p>
                 <p>
                   {ru
-                    ? 'Хора — двенадцатая часть времени от восхода до заката. Первая принадлежит управителю дня. Подбор занятия — редакционный пример традиционных ассоциаций, без гарантии результата.'
-                    : 'Each daytime hora spans one twelfth of daylight. The weekday lord starts the sequence. Suggested activities illustrate traditional associations and do not guarantee an outcome.'}{' '}
+                    ? 'Дневные хоры делят время от восхода до заката на 12 частей, ночные — от заката до следующего восхода ещё на 12. Порядок начинается с управителя дня на восходе. Показаны части, попавшие в выбранные гражданские сутки. Подбор занятия — редакционный пример традиционных ассоциаций, без гарантии результата.'
+                    : 'Divide sunrise to sunset into 12 equal parts and sunset to the next sunrise into another 12. The weekday lord starts the sequence at sunrise. Only the portions within this civil date are shown. Suggested activities illustrate traditional associations and do not guarantee an outcome.'}{' '}
                   <a
                     href="https://www.drikpanchang.com/muhurat/hora.html"
                     target="_blank"

@@ -64,6 +64,7 @@ export interface JyotishpediaWorkspaceProps {
   route: PediaRoute;
   onNavigate: (route: PediaRoute) => void;
   onClose?: () => void;
+  returnToDay?: boolean;
   presentation: JyotishpediaPresentation;
   locale: Locale;
   terminology: TerminologyStyle;
@@ -107,6 +108,7 @@ export function JyotishpediaWorkspace({
   route,
   onNavigate,
   onClose,
+  returnToDay = false,
   presentation,
   locale,
   terminology,
@@ -633,7 +635,9 @@ export function JyotishpediaWorkspace({
               }
               onClick={onClose}
               title={
-                isDocked
+                returnToDay
+                  ? ru ? 'Вернуться к панчанге на день' : 'Return to the daily panchanga'
+                  : isDocked
                   ? ru
                     ? 'Скрыть панель Джйотишпедии'
                     : 'Close Jyotishpedia panel'
@@ -642,9 +646,9 @@ export function JyotishpediaWorkspace({
                     : 'Return to chart (Esc)'
               }
             >
-              {isDocked ? <X size={14} /> : <ArrowLeft size={14} />}
+              {isDocked && !returnToDay ? <X size={14} /> : <ArrowLeft size={14} />}
               <span className="pedia-btn-label">
-                {isDocked ? (ru ? 'Скрыть' : 'Close') : ru ? 'К карте' : 'Back to chart'}
+                {returnToDay ? (ru ? 'Ко дню' : 'Back to day') : isDocked ? (ru ? 'Скрыть' : 'Close') : ru ? 'К карте' : 'Back to chart'}
               </span>
             </button>
           )}

@@ -1,3 +1,11 @@
+@media screen {
+  html:has(.day-overlay:not([hidden])) {
+    overflow-y: hidden;
+  }
+}
+.day-card .modal-body {
+  overscroll-behavior: contain;
+}
 .day-card {
   font-size: 13px;
   line-height: 1.45;
@@ -69,6 +77,12 @@
   padding: 6px 0;
   align-items: baseline;
 }
+.day-row span {
+  overflow-wrap: anywhere;
+}
+.day-windows span {
+  font-size: 12px;
+}
 .day-row > div > div {
   display: grid;
   grid-template-columns: 105px 1fr;
@@ -108,6 +122,9 @@
   .day-card .modal-body {
     padding: 10px;
   }
+  .day-controls input {
+    flex: 1;
+  }
   .day-card .day-tools input {
     font-size: 16px;
   }
@@ -118,9 +135,6 @@
   }
   .day-controls .btn {
     padding-inline: 6px;
-  }
-  .day-controls input {
-    flex: 1;
   }
   .day-row {
     grid-template-columns: 1fr;
@@ -136,13 +150,6 @@
 .day-controls input[type="date"] {
   width: 145px;
   max-width: 100%;
-}
-.day-prompt .day-controls {
-  flex-wrap: wrap;
-  margin-bottom: 7px;
-}
-.day-method .day-row {
-  grid-template-columns: 108px 1fr;
 }
 .day-prompt .btn {
   font-size: 12px;
@@ -160,5 +167,79 @@
   }
   .day-prompt {
     padding: 8px;
+  }
+}
+.day-overlay[hidden] {
+  display: none;
+}
+.day-clock-change {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin: 2px 0 6px;
+}
+.day-now,
+.day-choices,
+.day-windows {
+  display: flex;
+  align-items: center;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+}
+.day-now {
+  justify-content: space-between;
+}
+.day-now strong {
+  color: var(--accent);
+}
+
+.day-choices {
+  margin: 8px 0;
+}
+.day-choices select {
+  max-width: 100%;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 5px;
+  cursor: pointer;
+}
+.day-windows {
+  flex: 1 1 235px;
+}
+.day-prompt small {
+  display: block;
+  line-height: 1.35;
+}
+.day-method .day-hour {
+  grid-template-columns: minmax(110px, 1.3fr) 1fr 1fr;
+  gap: 4px;
+}
+.day-schedule.day-clock-shift .day-row > div > div {
+  grid-template-columns: minmax(95px, 1fr) 1.6fr;
+}
+.day-schedule .day-row strong {
+  align-self: start;
+}
+@media (max-width: 580px) {
+  .day-now {
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+  .day-choices select {
+    font-size: 16px;
+  }
+  .day-card .modal-head {
+    padding: 9px 10px;
+  }
+  .day-card .modal-foot {
+    padding: 8px 10px;
+  }
+  .day-card .modal-head .btn {
+    flex: none;
+  }
+  .day-method .day-hour {
+    grid-template-columns: minmax(91px, 1fr) 1fr 0.9fr;
   }
 }

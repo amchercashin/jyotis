@@ -204,6 +204,7 @@ export function App() {
   const [dayOpen, setDayOpen] = useState(() => prefs.startWithDay && !window.location.hash);
   const showDay = () => {
     setMobileMenuOpen(false);
+    if (pediaOpen) closePedia();
     setDayOpen(true);
   };
   const { locale, terminology, layout, effectiveDrawerPinned, pediaPresentation } = prefs;
@@ -1265,10 +1266,11 @@ export function App() {
       >
         <JyotishpediaWorkspace
           route={pediaRoute}
+          returnToDay={dayOpen}
           onNavigate={setPediaRoute}
           onClose={() => {
             closePedia();
-            if (isPediaMobileScreen) returnToMobileChart();
+            if (isPediaMobileScreen && !dayOpen) returnToMobileChart();
           }}
           presentation={presentation}
           locale={locale}
@@ -1339,6 +1341,7 @@ export function App() {
         {dayOpen && <ChunkErrorBoundary modal locale={locale} onDismiss={()=>setDayOpen(false)} onReloadApp={()=>window.location.reload()}>
           <Suspense fallback={null}>
             <DayPanel locale={locale} config={editor.calcConfig} ephe={epheStatus.status}
+              terminology={terminology} suspended={pediaOpen}
               city={prefs.dayCity} onCity={prefs.setDayCity}
               auto={prefs.startWithDay} onAuto={prefs.setStartWithDay}
               onClose={()=>setDayOpen(false)} />
@@ -1440,12 +1443,14 @@ export function App() {
             locale={locale}
             activeDrawer={activeDrawer}
             onToggleDrawer={(tab) => {
+              setDayOpen(false);
               if (isPediaFullscreen) closePedia();
               setActiveDrawer((d) => (d === tab ? null : tab));
             }}
             savedChartsCount={savedCharts.length}
             hasDbAttentionDot={Boolean(storageHealth.showReminder || storageError)}
             onNewChart={() => {
+              setDayOpen(false);
               if (isPediaFullscreen) closePedia();
               if (!canLeaveChart()) return;
               editor.handleNewChart();
@@ -1463,6 +1468,7 @@ export function App() {
               prefs.setDesktopLayout((m) => (m === 'studio' ? 'panorama' : 'studio'))
             }
             onChart={() => {
+              setDayOpen(false);
               closePedia();
               setActiveDrawer(null);
             }}
