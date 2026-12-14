@@ -40,7 +40,7 @@ JHora и юридическую проверку. Если утверждени�
 
 | # | Область / утверждение | Чем подтверждено | Статус | Что НЕ проверено / ограничение |
 | --- | --- | --- | --- | --- |
-| 1 | **Сборка и автоматические гейты.** `lint`, `format:check`, `typecheck`, `vitest` (361), `build:web`, `check:bundle`, Playwright E2E (12/12) | Локальный прогон на `main` (`2.3.0`) + GitHub Actions `Deploy to GitHub Pages` (Chromium E2E + сборка + публикация) | ✅ подтверждено | Зелёный CI не является проверкой точности астрологической школы и пилота; бюджеты бандла близки к лимиту (`CSS 98.4/100`, `entry 442.5/450`) |
+| 1 | **Сборка и автоматические гейты.** `lint` (0 warnings / 0 infos), `format:check`, `typecheck`, `vitest` (361), `build:web`, `check:bundle`, Playwright E2E (12/12) | Локальный прогон на `refactor/engineering-headroom` (и `main` `2.3.0` + GitHub Actions `Deploy to GitHub Pages`) | ✅ подтверждено | Зелёный CI не является проверкой точности астрологической школы и пилота; новый прогон GitHub Actions — после слияния ветки в `main` |
 | 2 | **Публикация.** `build:pages` собирает `/jyotis/`; `dist/pages` и прод содержат `LICENSE`, `NOTICE.md`, `LICENSES/`; `version.json.appVersion` = `2.3.0` | `pnpm build:pages` + GitHub Actions deploy + проверка живого `https://amchercashin.github.io/jyotis/version.json` и лицензионных файлов | ✅ подтверждено | Проверен режим `newver`. Режимы `both`/`stable` собирают закреплённый `d96242b` (v1) и новых лицензионных файлов не содержат |
 | 3 | **Астрономия (Contour 1).** WASM-провайдер сверяется с нативным C-оракулом на 50 кейсах; допуски: долгота/аянамша/лагна ≤ 0.1″, скорость ≤ 0.001°/день, восход ≤ 1 с | `node tools/verify/verify-ephemeris.mjs --no-write` — **50/50 PASS** (max lon diff `1.117e-6″`, восход/закат `0.000 s`, 3 полярных кейса); pinned Swiss Ephemeris 2.10.04 (`255717a`); `ephemeris-reference.test.ts` в каждом `pnpm test`; workflow `ephemeris-native-verify.yml` (weekly/manual) | ✅ локально · ⏳ weekly/manual workflow на GitHub | Не сравниваются mean node, topocentric, другие системы домов, куспиды кроме Asc/MC; вне `1800–2399` — Moshier-fallback вне допусков. Астрономия ≠ астрологическая школа; JHora-эталона нет |
 | 4 | **Базовое расчётное ядро.** 16 варг, Вимшоттари (вкл. строгий `solar_360_deg`), Аштакаварга, часовые пояса, Панчанга, Бхава-чалит | `packages/core/tests/*`, `packages/geo/tests/*`, `apps/web/tests/*`; историческое саморевью v0.1 на 4 картах; аудит v2.2–2.3 | ◐ | Нет JHora-эталонов и `golden/`-корпуса; это не сертификация. Контур 1 покрывает только астрономию |
@@ -91,13 +91,13 @@ Actions (`Deploy to GitHub Pages`).
 
 | Проверка | Результат | Артефакт / примечание |
 | --- | --- | --- |
-| `pnpm format:check` | ✅ passed | Biome (201 файл) |
-| `pnpm lint` | ✅ exit 0 | 110 warnings / 38 infos (в основном CSS-специфичность); 0 ошибок |
+| `pnpm format:check` | ✅ passed | Biome (218 файлов) |
+| `pnpm lint` | ✅ exit 0 | **0 ошибок, 0 warnings, 0 infos** на 218 файлах |
 | `pnpm typecheck` | ✅ passed | Все пакеты и `apps/web` (включая worker и тесты) |
 | `pnpm test` | ✅ **43 test files / 361 tests passed** | Vitest, включая `v22-reference.test.ts` и `ephemeris-reference.test.ts` |
-| `pnpm test:e2e` | ✅ **12/12 passed** | `e2e/state-safety.spec.ts` (S1, S1b, S2, S2b, S2c, S3, S3b, S3c, S4, S5, boot, mobile dirty badge); порт `5179`, `reuseExistingServer: false`; Chrome, bundled Chromium и GitHub Actions. WebKit не входит |
-| `pnpm build:web` | ✅ passed | PWA precache `79 entries / 2851.36 KiB`; `dist/` содержит `LICENSE`, `NOTICE.md`, `LICENSES/` |
-| `pnpm check:bundle` | ✅ passed | entry JS `442.5/450 кБ`; CSS `98.4/100 кБ`; geo worker `100.5/120 кБ`; ephemeris worker `84.4/110 кБ` (`Шадбала и Бхавабала`: entry = 0, AskAiModal = 1) |
+| `pnpm test:e2e` | ✅ **12/12 passed** | `e2e/state-safety.spec.ts` (S1, S1b, S2, S2b, S2c, S3, S3b, S3c, S4, S5, boot, mobile dirty badge); порт `5179`, `reuseExistingServer: false`; Chrome и bundled Chromium. WebKit не входит |
+| `pnpm build:web` | ✅ passed | PWA precache `102 entries / 2863.94 KiB`; `dist/` содержит `LICENSE`, `NOTICE.md`, `LICENSES/` |
+| `pnpm check:bundle` | ✅ passed | entry JS `383.7/450 кБ` (запас `66.3 кБ`); CSS `73.3/100 кБ` (запас `26.7 кБ`); geo worker `100.5/120 кБ`; ephemeris worker `84.4/110 кБ` (`Шадбала и Бхавабала`: entry = 0, AskAiModal = 1) |
 | Аудит A4 PDF (36 карт) | ✅ **36/36 PASS** | Headless Chrome: 0 расхождений DOM/PDF, 0 переполнений, ≤ 3 стр. (10×2 стр., 26×3 стр.), max `272.2/279 мм`, блок сил ≤ `37.3 мм`, однострочный дисклеймер `2.5 мм` |
 | `node tools/verify/verify-ephemeris.mjs --no-write` | ✅ **50/50 PASS** | max planet lon diff `1.117e-6″`; sunrise/sunset `0.000 s`; 3 полярных кейса; pinned Swiss Ephemeris 2.10.04 `255717a` |
 | `pnpm build:pages` + деплой | ✅ passed | GitHub Actions `Deploy to GitHub Pages` зелёный; `version.json.appVersion = "2.3.0"`; `LICENSE`/`NOTICE.md`/`LICENSES/` в `dist/pages` и на `/jyotis/` |
@@ -110,12 +110,6 @@ Smoke не заменяет пилот с практиками и не покр�
 - **School-допущения без JHora-эталона:** пункты выше не подтверждены
   независимым экспертом; `packages/core/tests/golden/` отсутствует; «паритет с
   JHora» не доказан.
-- **Узкий запас бюджетов бандла:** `CSS 98.4 / 100 кБ` (запас `1.6 кБ`) и
-  `entry JS 442.5 / 450 кБ` (запас `7.5 кБ`) — до добавления новых крупных фич
-  требуется оптимизация/разгрузка.
-- **Поддерживаемость:** `apps/web/src/App.tsx` (~2 605 строк) перегружен и
-  требует декомпозиции; `pnpm lint` держит 110 warnings (в основном
-  CSS-специфичность).
 - **Покрытие сред и a11y:** WebKit/iOS Safari не тестировались; E2E только
   Chrome/Chromium; полный WCAG-аудит со скринридером не проводился; унификация
   порядка вкладок частичная; плотность SVG-слоёв остаётся ограничением.

@@ -6,6 +6,25 @@ semver, даты — ISO 8601. До 2.3.0 история версий не ве�
 Ни один тег до 2.3.0, кроме `v1-legacy-backup`, не ставился; предыдущее публичное
 состояние v2.2 (`3c3fc51`) закреплено откаточным тегом `v2.2.0-pre-2.3`.
 
+## [Unreleased]
+
+### Changed
+
+- **Инженерный запас и поддерживаемость (`refactor/engineering-headroom`):**
+  - Высвобождены бюджеты бандла: `Main CSS` `98.4 → 73.3 / 100 кБ` (−25.1 кБ;
+    стили `PrintSheet`, `YogasPanel`, `StorageStatusCard`/`AppVersionCard`,
+    `PwaInstallModal`, `CalcSettingsModal`, `ChartsDbDrawer`, `BirthDataDrawer`,
+    `DateTimeInputs`, `AskAiModal` вынесены в отдельные ленивые `.css`) и
+    `Main entry JS` `442.5 → 383.7 / 450 кБ` (−58.8 кБ; лениво загружаются
+    `BirthDataDrawer`, `ChartsDbDrawer`, `StorageStatusCard`, `AppVersionCard`,
+    `PwaInstallModal`, `YogasPanel`).
+  - `apps/web/src/App.tsx` декомпозирован с `2 606` до `1 564` строк (−40%) с
+    выделением 8 модулей (`useToast`, `useTransitState`, `usePediaNavigation`,
+    `useChartHydration`, `useAppWindowEffects`, `tzPresentation`, `AppSidebar`,
+    `AppOverlays`) и фиксом порядка эффектов ре-локализации при гидратации.
+  - Устранены все 110 предупреждений и 38 infos Biome (`pnpm lint` — 0 ошибок,
+    0 warnings, 0 infos на 218 файлах).
+
 ## [2.3.0] — 2026-12-14
 
 Опорный выпуск (чекпоинт) на `main` и публикация на `/jyotis/` (база `3c3fc51`,
