@@ -36,6 +36,9 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
 
       - name: Build and verify primary and newver PWAs
         run: pnpm build:pages
