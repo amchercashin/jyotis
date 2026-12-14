@@ -16,7 +16,7 @@
 > черновики shared-link и закрытой вкладки, длинное нажатие в списке городов,
 > строгий `solar_360_deg`, единая формула `Drig`/`Bhava-drishti`, кэш переходов
 > Сатурна в worker, типографика печати и EN/RU локализация). Все инженерные врата
-> (366 тестов, 12/12 E2E в Chrome/Chromium, GitHub Actions и локальном macOS
+> (367 тестов, 12/12 E2E в Chrome/Chromium, GitHub Actions и локальном macOS
 > WebKit, 50/50 нативная астрономия, 36/36 A4 PDF) пройдены ([матрица](docs/verification.md)). Пилот с практиками,
 > независимый эталон JHora, юридическая проверка и WTP остаются открытыми внешними
 > блокерами — см. [чекпоинт и направления дальше](docs/07-release-plan.md).
@@ -168,7 +168,7 @@ pnpm dev:web          # локальный dev-сервер
 pnpm lint             # Biome lint
 pnpm format:check     # Biome format
 pnpm typecheck        # TypeScript (включая worker и тесты)
-pnpm test             # Vitest (43 файла / 361 тест)
+pnpm test             # Vitest (43 файла / 367 тестов)
 pnpm test:e2e         # Playwright state-safety (Chrome; в CI — Chromium)
 pnpm build:web        # production PWA-сборка + LICENSE/NOTICE/LICENSES в dist/
 pnpm build:pages      # артефакт GitHub Pages по channels.json (проверяет лицензии)

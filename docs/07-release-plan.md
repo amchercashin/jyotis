@@ -10,7 +10,7 @@
 
 > **Статус чекпоинта `2.3.0`.** Это зафиксированная опорная точка на `main`,
 > опубликованная на `/jyotis/` с откаточным тегом `v2.2.0-pre-2.3` (`3c3fc51`).
-> Все инженерные врата (`43 файла / 366 тестов`, `12/12 E2E` в Chrome/Chromium,
+> Все инженерные врата (`43 файла / 367 тестов`, `12/12 E2E` в Chrome/Chromium,
 > GitHub Actions и локальном macOS desktop WebKit, `50/50` астрономическая
 > сверка с нативным C-оракулом, `36/36` A4 PDF в реальном Chrome и визуальный
 > smoke) пройдены; рабочие ветки и worktrees W1–W6 вычищены.
@@ -193,10 +193,10 @@
 ### Инженерные врата и выпуск — выполнено
 
 - [x] `pnpm format:check` (Biome, 218 файлов), `pnpm lint` (**0 ошибок, 0 warnings, 0 infos**), `pnpm typecheck` — passed.
-- [x] `pnpm test` — **43 test files / 366 tests passed**.
+- [x] `pnpm test` — **43 test files / 367 tests passed**.
 - [x] `pnpm test:e2e` и `pnpm test:e2e:webkit` — **12/12 passed** в Chrome/Chromium (локально и в GitHub Actions `Deploy to GitHub Pages`, изолированный порт `5179`) и **12/12 passed** в локальном macOS desktop WebKit.
 - [x] `node tools/verify/verify-ephemeris.mjs --no-write` — **50/50 PASS** (max lon diff `1.117e-6″`, sunrise/sunset `0.000 s`, pinned Swiss Ephemeris 2.10.04 `255717a`).
-- [x] `pnpm build:web`, `pnpm check:bundle` — passed: entry JS `385.3 / 450 кБ` (запас `64.7 кБ`), CSS `73.5 / 100 кБ` (запас `26.5 кБ`), geo worker `100.5 / 120 кБ`, ephemeris worker `84.4 / 110 кБ`, PWA precache `102 entries / 2865.74 KiB`.
+- [x] `pnpm build:web`, `pnpm check:bundle` — passed: entry JS `385.3 / 450 кБ` (запас `64.7 кБ`), CSS `73.5 / 100 кБ` (запас `26.5 кБ`), geo worker `100.5 / 120 кБ`, ephemeris worker `84.4 / 110 кБ`, PWA precache `102 entries / 2909.72 KiB`.
 - [x] Реальный A4 PDF-аудит всех 36 карт библиотеки в headless Chrome — **36/36 PASS**: 0 расхождений DOM/PDF, 0 переполнений, ≤ 3 листа, max высота `272.2 / 279 мм`.
 - [x] `pnpm build:pages` и публикация на `https://amchercashin.github.io/jyotis/` через GitHub Actions: `version.json.appVersion = "2.3.0"`, `LICENSE`/`NOTICE.md`/`LICENSES/` доступны в `dist/pages` и на проде.
 - [x] Живой визуальный smoke (1440/1280/375, `paper`/`graphite`, RU/EN, Simple↔Астролог, Шадбала/Джаймини, альт-даши, транзиты, ИИ-паспорт): 0 ошибок в консоли, 0 горизонтальных переполнений.
