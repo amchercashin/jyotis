@@ -1,10 +1,15 @@
-# План доработки Jyotish Workbench по итогам независимого ревью v2.2
+# План доработки Jyotish Workbench по итогам независимого ревью v2.2 (архив)
 
-**Статус:** выполнен и сведён в `integration/v2.3-review` (14.12.2026); кандидат 2.3.0 не выпущен — внешние блокеры открыты.
+> **Архивный статус (закрыто 14.12.2026).** Все потоки W1–W6 выполнены, прошли
+> финальное ревью, **смержены в `main`**, отмечены тегом `v2.3.0` и
+> **опубликованы на `/jyotis/`** (откатный тег `v2.2.0-pre-2.3`). Рабочие ветки
+> и worktrees из таблицы ниже удалены после слияния. Актуальный чекпоинт и
+> свежие метрики (361 тест, 12/12 E2E в CI, 36/36 PDF) — в
+> [docs/07-release-plan.md](../07-release-plan.md) и
+> [docs/verification.md](../verification.md). Внешние блокеры (пилот, JHora,
+> юрист, WTP) остаются открытыми.
 
-**База:** `3c3fc51` → `integration/v2.3-review` (`8133c51` + docs-синхронизация W4b). Обзор: [v2-independent-review.md](./v2-independent-review.md); фактические итоги и остатки: ниже, [v2.3-integration-report.md](./v2.3-integration-report.md) и [docs/verification.md](../verification.md).
-
-**Правило:** изменения идут в отдельные ветки; в `main` ничего не мержим и никуда не пушим без отдельного решения владельца. Ветки готовятся к ревью, затем — интеграционная ветка и проверка.
+**Исходная база плана:** `3c3fc51` → выпуск `2.3.0` на `main`. Обзор: [v2-independent-review.md](./v2-independent-review.md); архив интеграции: [v2.3-integration-report.md](./v2.3-integration-report.md).
 
 ## Фактические итоги (14.12.2026)
 
@@ -29,10 +34,12 @@
 - **W6 — `integration/v2.3-review` (`8133c51`):** сведение, интеграционные фиксы
   `eb883bf`, E2E в CI/deploy, ручной smoke; отчёт —
   [v2.3-integration-report.md](./v2.3-integration-report.md).
-- **Врата:** 43 test files / 358 tests; E2E 8/8; verify PASS; lint exit 0
-  (110 warnings/38 infos); entry 441.0/450 кБ; CSS 98.4/100; `build:pages` pass
-  (`appVersion 2.3.0`, LICENSE/NOTICE/LICENSES в `dist/pages`). GitHub workflows
-  E2E/verify не запускались; теги/деплой/push не выполнялись.
+- **Врата (на момент финализации `2.3.0` на `main`):** 43 test files / 361
+  tests; E2E 12/12 локально и в GitHub Actions; `verify-ephemeris --no-write`
+  50/50 PASS; 36/36 A4 PDF PASS; `lint` exit 0 (110 warnings / 38 infos);
+  entry 442.5/450 кБ; CSS 98.4/100 кБ; `build:pages` + деплой на `/jyotis/`
+  (`appVersion 2.3.0`, LICENSE/NOTICE/LICENSES); рабочие ветки/worktrees W1–W6
+  удалены.
 
 ## Ветки и потоки
 
@@ -156,12 +163,12 @@ W4b синхронизирует README/docs/CHANGELOG/AGENTS/план с ито
 - [x] Отдельный review-отчёт по диффу; критерии приёмки и список того, что осталось внешним блокером (пилот, юрист, WTP).
 - [x] Не мержить в `main` и не пушить; передать владельцу ветки, порядок мержа и результаты проверки.
 
-**Итог W6:** интеграционная ветка `integration/v2.3-review`, HEAD `8133c51` +
-docs-синхронизация W4b; конфликт `apps/web/tests/components.test.tsx` разрешён
-при слиянии W5 (`329689d`), затем интеграционные фиксы `eb883bf` и E2E в
-CI/deploy `8133c51`. Подробности, врата и smoke — в
-[v2.3-integration-report.md](./v2.3-integration-report.md). В `main` не мержили,
-не пушили; теги не ставились.
+**Итог W6:** интеграционная ветка `integration/v2.3-review` сведена, прошла
+финальное независимое ревью и стабилизацию состояния и **смержена в `main` как
+выпуск `v2.3.0`** (опубликовано на `/jyotis/`, откат `v2.2.0-pre-2.3`); все
+временные ветки и worktrees W1–W6 удалены. Подробности — в
+[v2.3-integration-report.md](./v2.3-integration-report.md) и
+[docs/07-release-plan.md](../07-release-plan.md).
 
 ## Внешние блокеры (не решаются кодом)
 
