@@ -1,0 +1,265 @@
+{
+  "range": "38-74",
+  "auditor": "audit-38-74",
+  "verses": [
+    {
+      "number": "38",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "39",
+      "verdict": "issue",
+      "severity": "major",
+      "comment": "Строка источника, видимо, испорчена: sūrye — это, скорее всего, sūryo (sūryaḥ), ср. 40 (putre → putro) и стандартное чтение «sūryo janayati sthūlān durbhagān sūryaputrakaḥ» (комм. Падмабхавы: «स्थूल वृक्षों को सूर्य, कुत्सित वृक्षों को शनि»). В переводе локатив «при Солнце» оставляет Солнце без объекта, а Шани порождает и толстые (sthūla), и злосчастные (durbhaga) деревья.",
+      "proposal": "ru: «Солнце порождает толстые [деревья], а сын Солнца (Шани) — злосчастные; Луна — исполненные молока (сока); сын Земли (Мангала) — жгучие и прочие». en: «The Sun brings forth stout [trees], and the son of the Sun (Saturn) ill-fated ones; the Moon, those full of milk (sap); the son of Earth (Mars), the pungent and the rest». В примечании: sūrye — вероятно, опечатка вместо sūryo."
+    },
+    {
+      "number": "40",
+      "verdict": "issue",
+      "severity": "minor",
+      "comment": "bhṛgoḥ putre — вероятно, искажение bhṛgoḥ putro (им. п. ед. ч.; ср. 39 и стандартное чтение). «При сыне Бхригу» — локатив; отнесение цветущего дерева к Шукре сохраняется, но страдает морфология и параллелизм с gurujñau и sūryaputraḥ.",
+      "proposal": "ru: «Сын Бхригу (Шукра) [порождает] цветущее дерево; Гуру и Джня (Юпитер и Меркурий) — плодоносное и бесплодное; сын Солнца (Шани) — лишённые сока». en: «The son of Bhṛgu (Venus) [brings forth] a flowering tree; Guru and Jña (Jupiter and Mercury), the fruit-bearing and the fruitless; the son of the Sun (Saturn), the sapless ones». В примечании: putre → putro."
+    },
+    {
+      "number": "41",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "42",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "43",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "44",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "45",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "46",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "47",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "48",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "49",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "50",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "51",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "52",
+      "verdict": "issue",
+      "severity": "minor",
+      "comment": "В основном тексте пропущено trikoṇam: «meṣe'rkāṃśās tu bhaumasya trikoṇam apare svabham» — 12° Овна суть (мула)трикона Марса, остальное — свой знак. В 51 trikoṇa переведена, в 52–54 — нет; без неё неясно, что означают 12° (и 5°, 10°, 15°, 20° в 53–54).",
+      "proposal": "ru: «В Меше (Овне) у Бхаумы (Мангалы) двенадцать градусов (арка = 12) — мулатрикона (трикона); остальные — свой знак (свабха)». en: «In Meṣa (Aries), Bhauma (Mars) has twelve degrees (arka = 12) as mūlatrikoṇa (trikoṇa); the remaining [degrees] are own sign (svabha)»."
+    },
+    {
+      "number": "53",
+      "verdict": "issue",
+      "severity": "minor",
+      "comment": "Опущено trikoṇam в обеих половинах: «tataḥ pañcāṃśakāḥ proktaṃ trikoṇam apare svabham» и «cāpe daśāṃśā jīvasya trikoṇam apare svabham». Пять градусов после 15° Девы и десять градусов Стрельца — (мула)трикона, а не просто градусы; в 51 термин передан.",
+      "proposal": "ru: «Затем объявлены пять градусов [продолжения для Будхи] — мулатрикона (трикона); остальные — свой знак (свабха). В Чапе (Стрельце) у Дживы (Гуру) — десять градусов — мулатрикона (трикона); остальные — свой знак». en: «Then five degrees are declared [continuing for Budha] as mūlatrikoṇa (trikoṇa); the remaining [degrees] are own sign (svabha). In Cāpa (Sagittarius), Jīva (Jupiter) has ten degrees as mūlatrikoṇa (trikoṇa); the remaining [degrees] are own sign»."
+    },
+    {
+      "number": "54",
+      "verdict": "issue",
+      "severity": "minor",
+      "comment": "Опущено trikoṇam в обеих половинах: «tule śukrasya tithy-aṃśās trikoṇam apare svabham» и «śaneḥ kumbhe nakhāṃśāś ca trikoṇam apare svabham». 15° Весов и 20° Водолея — (мула)триконы Венеры и Сатурна; в основном тексте термин не назван.",
+      "proposal": "ru: «В Туле (Весах) у Шукры — пятнадцать градусов (титхи = 15) — мулатрикона (трикона); остальные — свой знак (свабха). У Шани в Кумбхе (Водолее) — двадцать градусов — мулатрикона (трикона); остальные — свой знак (свабха)». en: «In Tulā (Libra), Śukra (Venus) has fifteen degrees (tithi = 15) as mūlatrikoṇa (trikoṇa); the remaining [degrees] are own sign (svabha). In Kumbha (Aquarius), Śani (Saturn) has twenty degrees as mūlatrikoṇa (trikoṇa); the remaining [degrees] are own sign (svabha)»."
+    },
+    {
+      "number": "55",
+      "verdict": "issue",
+      "severity": "major",
+      "comment": "Неверно разобрана вторая половина: «ripavaśvānve» — испорченное «ripavaś cānye» (ripavaḥ ca anye), т. е. «а прочие [владыки] — враги», а не «враги (рипу) и прочие». В переводе выпадает правило для врагов (все владыки остальных домов), а «обладающие обоими признаками» не раскрыты как «друзья и враги» (такие грахи — сама). Ср. комм. Падмабхавы: «अन्य स्थान के अधिपति शत्रु होते हैं; एक तरफ से शत्रु और अन्य तरफ से मित्र होने वाले सम कहलाते हैं».",
+      "proposal": "ru: «… — друзья (сухрид); а прочие [владыки] — враги (рипу); равные (сама) же — те, кто обладает обоими признаками [дружбы и вражды]». en: «… are friends (suhṛd); and the others are enemies (ripu); those possessing both characteristics [friendship and enmity] are neutral (sama)». В примечании — чтение ripavaś cānye."
+    },
+    {
+      "number": "56",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "57",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "58",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "59",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "60",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "61",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "62",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "63",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "64",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "65",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "66",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "67",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "68",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "69",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "70",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "",
+      "proposal": ""
+    },
+    {
+      "number": "71",
+      "verdict": "issue",
+      "severity": "major",
+      "comment": "carādi в carādyarkatrikoṇabhāt — не «начиная с подвижного [знака]», а «подвижный [и прочие]», т. е. подвижный, неподвижный и двойной знак (ср. 72: carāga-dvi-bha-saṃsthe'rke). Знак отсчёта — трикона Солнца, выбираемая в зависимости от того, в каком знаке стоит Солнце; 72 уточняет: прямо от Солнца / 9-й / 5-й. Нынешнее «начиная с подвижного» даёт неверное правило (и расходится с примечанием к 72).",
+      "proposal": "ru: «Пранами, равными падам бхамши (бхамша-пада), [отсчитывают] от знака — триконы Солнца (в зависимости от того, подвижный, неподвижный или двойной [знак]); от восхода до конца избранного времени (ишта-калы) — какой знак [получится], тот и есть Пранапада». en: «With prāṇas equal to the pādas of the bhāṃśa, [counting] from the Sun's trine sign (according to whether [the Sun is] in a movable, fixed, or dual sign), ... the sign [so reached] is Prāṇapada»."
+    },
+    {
+      "number": "72",
+      "verdict": "issue",
+      "severity": "minor",
+      "comment": "Основной текст не раскрывает tithyāptam: tithi здесь — числительное 15, т. е. ишта-калу в палах делят на 15 (1 знак = 15 пал); «добытое через титхи» непонятно. По смыслу: «разделив на пятнадцать, получают [величину], состоящую из знаков (бха) и прочего». Остальное (3 типа знака; прямо / 9-й / 5-й) передано верно.",
+      "proposal": "ru: «Обратив своё избранное время (ишта-калу) в палы и разделив [их] на пятнадцать (титхи), получают [величину], состоящую из знаков (бха) и прочего. Когда Солнце находится в подвижном, неподвижном или двойном знаке, [полученное] присоединяют к [знаку] Солнца, к девятому или к пятому [от него]». en: «Having converted one's chosen time (iṣṭa-kāla) into palas and divided [them] by fifteen (tithi), [one takes] what is obtained, consisting of signs (bha) and so forth. ...»."
+    },
+    {
+      "number": "73",
+      "verdict": "issue",
+      "severity": "major",
+      "comment": "dvikoṇe — «во 2-м [доме] и в триконах (5-м, 9-м)», а не только «в обоих тринах»: комментарий Падмабхавы и пер. Сантханама дают список 2, 5, 9, 4, 10, 11 (в 74 добавляется 11-й). Текущий перевод теряет 2-й дом, и примечание не рассматривает чтение «2-й + оба трина» (альтернатива «только 2-й» дала бы 2,4,10,11 — это не тот случай).",
+      "proposal": "ru: «Если [она] находится во 2-м, 5-м, 9-м, 4-м или 10-м (раджье) от лагны, тогда [это] Пранапада». en: «When [Prāṇapada stands] in the 2nd, 5th, 9th, 4th, or 10th (rājya) from the lagna, then [it is] Prāṇapada». Примечание: dvi-koṇa = 2-й дом + триконы (5-й, 9-й)."
+    },
+    {
+      "number": "74",
+      "verdict": "issue",
+      "severity": "minor",
+      "comment": "Список благоприятных домов воспроизводит пропуск из 73: если dvi-koṇa = 2-й + 5-й + 9-й, то благоприятны также 2-й (2, 5, 9, 4, 10, 11). Сам стих переведён верно («также в 11-м»).",
+      "proposal": "ru: «Благоприятным (шубха) следует считать рождение, [если Пранапада стоит] во 2-м, 5-м, 9-м, 4-м, 10-м, а также в 11-м. Если же [она] оказалась в другом месте, тогда следует говорить о неблагоприятном (ашубха) рождении». en: «One should know the birth to be auspicious [if Prāṇapada stands] in the 2nd, 5th, 9th, the 4th, the 10th, and likewise in the 11th. ...»."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "range": "20-37",
+  "translator": "pass-b",
+  "verses": [
+    {
+      "number": "20",
+      "ru": "Огонь, земля, эфир, вода и воздух, о дваждырождённый, — таковы по порядку таттвы планет, начиная с Марса, в должной последовательности.",
+      "en": "Fire, earth, ether, water, and air, O twice-born, are the tattvas of the planets beginning with Mars, in due order.",
+      "notes": "agni-bhūmi-nabhas-toya-vāyu — dvandva пяти элементов. bhaumādīnām — пять планет от Марса до Сатурна, по порядку соотнесённые с пятью таттвами; соответствие задаётся только kramataḥ/yathākramam. tattva передано как «таттва (первоэлемент)».",
+      "uncertainties": []
+    },
+    {
+      "number": "21",
+      "ru": "Юпитер и Венера — брахманской варны, Марс и Солнце — кшатрии, о дваждырождённый; Луна и Меркурий — варны вайшьев, Сатурн — шудра, о лучший из дваждырождённых.",
+      "en": "Jupiter and Venus are of brahmin varṇa, Mars and the Sun are kṣatriyas, O twice-born; the Moon and Mercury are of vaiśya varṇa, Saturn is a śūdra, O best of the twice-born.",
+      "notes": "varṇa — социальное сословие, не цвет. śaśisomyau — «Луна и Меркурий»: somya, вероятно, вариант saumya (эпитет Будхи/Меркурия); иначе śaśin и soma обозначали бы одну и ту же Луну.",
+      "uncertainties": [
+        "śaśisomyau: второе слово (somya) принято за saumya «Меркурий»; возможно иное чтение/толкование."
+      ]
+    },
+    {
+      "number": "22",
+      "ru": "Юпитер (Джива), Солнце и Луна — саттва; Меркурий и Венера — раджас; сын Солнца и сын Бхары — по природе тамас, о дваждырождённый.",
+      "en": "Jupiter (Jīva), the Sun, and the Moon are sattva; Mercury and Venus are rajas; the son of the Sun and the son of Bharā are of tamas nature, O twice-born.",
+      "notes": "jīvasūryendravaḥ — испорченное чтение; принимаю jīva-sūryendavaḥ («Юпитер, Солнце, Луна»), иначе «Индра» не входит в ряд планет и нарушает конструкцию. bharāputrau — тёмное место: по контексту (sūryaputra = Сатурн, пара к тамасу) это, вероятно, Марс, «сын Земли» (bharā ≈ bhūmi); в переводе оставлено буквальное «сын Бхары».",
+      "uncertainties": [
+        "jīvasūryendravaḥ: чтение повреждено; принято jīva-sūryendavaḥ (Юпитер, Солнце, Луна).",
+        "bharāputrau: неясное слово; возможно, «сын Земли» (= Марс) или искажение bhūmiputra/bhaumaputra; буквально переведено «сын Бхары»."
+      ]
+    },
+    {
+      "number": "23",
+      "ru": "Солнце — с медово-золотистыми глазами, с квадратным [телом], чистое, о дваждырождённый, природы питты, мудрое, мужского пола, с редкими волосами, о дваждырождённый.",
+      "en": "The Sun has honey-golden eyes and a square build; he is pure, O twice-born, of pitta nature, wise, male, and has sparse hair, O twice-born.",
+      "notes": "madhupiṅgala-dṛk — «с медово-рыжими/золотистыми глазами»; caturasra — «четырёхугольный, квадратный» (о телосложении); śuci — «чистый»; alpakaca — «с малым количеством волос»; dvija повторено дважды (рефрен).",
+      "uncertainties": [
+        "caturasra: «квадратный» может относиться к телосложению или лицу; принято телосложение.",
+        "alpakaca: не уточнено, о волосах на голове или на теле."
+      ]
+    },
+    {
+      "number": "24",
+      "ru": "Луна — с обилием ваты и капхи, мудрая, с округлым телом, с благими (прекрасными) глазами и медовой речью, непостоянная, любовью измученная, о дваждырождённый.",
+      "en": "The Moon has much vāta and kapha, is wise, round-bodied, of fair eyes and honeyed speech, fickle, and love-sick, O twice-born.",
+      "notes": "bahu-vāta-kapha — «с обилием ваты и капхи»; vṛttatanu — «с округлым телом»; śubhadṛk — «с благим/прекрасным взором»; madhuvākya — «с медовой речью»; madanātura — букв. «страдающий от Маданы (Камы)», т. е. любовный недуг.",
+      "uncertainties": [
+        "śubhadṛk: «благие (благоприятные)» или «прекрасные» глаза/взор.",
+        "madanātura: «измученный любовью» или «одержимый похотью»; принято нейтральное «любовью измученный»."
+      ]
+    },
+    {
+      "number": "25",
+      "ru": "Марс — свирепый, красноглазый, подвижный, с крупным телом, природы питты, гневливый, с тонкой талией, о дваждырождённый.",
+      "en": "Mars is fierce, red-eyed, restless, of a large body, of pitta nature, wrathful, and slender-waisted, O twice-born.",
+      "notes": "capala-udāra-mūrtika — capala «подвижный, непостоянный», udāra «крупный, широкий» или «благородный, щедрый», mūrtika «имеющий тело/облик»; принято телесное значение. kṛśa-madhya-tanu — «с тонкой серединой тела», т. е. тонкостанный.",
+      "uncertainties": [
+        "capalodāramūrtikaḥ: udāra может значить «крупный/широкий» или «благородный/щедрый»; возможно, «подвижный и благородный обликом»."
+      ]
+    },
+    {
+      "number": "26",
+      "ru": "Меркурий — с превосходным телом, со связной (складной) речью, любящий много смеяться; он обладает питтой и капхой, о дваждырождённый, а также природой марута (ветра).",
+      "en": "Mercury is of excellent body, of well-knit speech, and takes delight in much laughter; he has pitta and kapha, O twice-born, and also a māruta (wind) nature.",
+      "notes": "vapuḥ-śreṣṭha — «превосходный телом»; śliṣṭa-vāk — «связная, плавная, сжатая» речь; ati-hāsya-ruci — «находящий усладу в обильном смехе»; текст перечисляет питту, капху и природу ветра (māruta) — все три доши, не сглаживаю.",
+      "uncertainties": [
+        "śliṣṭavāk: возможны оттенки «связная/краткая/плавная/умелая речь».",
+        "pittavān kaphavān ... mārutaprakṛtiḥ: неясно, имеется ли в виду преобладание ветра или перечисление всех трёх дош; оставлено буквально."
+      ]
+    },
+    {
+      "number": "27",
+      "ru": "Юпитер — крупнотелый, с рыжевато-золотистыми волосами и глазами, природы капхи, мудрый, сведущий во всех шастрах.",
+      "en": "Jupiter is large-bodied and tawny in his hair and eyes, of kapha nature, wise, and skilled in all the śāstras.",
+      "notes": "piṅgala — «рыжевато-бурый, золотистый»; mūrddhajekṣaṇe — loc. dual «в волосах и глазах» (mūrdhaja «волос», īkṣaṇa «глаз»); формально согласования с guru нет, возможна порча.",
+      "uncertainties": [
+        "mūrddhajekṣaṇe: форма loc. dual «в волосах и глазах»; возможно искажение вместо mūrddhajekṣaṇaḥ или иная синтаксическая связь."
+      ]
+    },
+    {
+      "number": "28",
+      "ru": "Сын Бхригу (Венера) — счастливый, прекрасный телом, превосходный, с прекрасными глазами, творец кавьи (поэт), с избытком капхи, природы анилы (ветра), с кудрявыми волосами.",
+      "en": "The son of Bhṛgu (Venus) is happy, of lovely form, excellent, fair-eyed, a poet, with an excess of kapha, of vāta (anila) nature, and with curly hair.",
+      "notes": "bhṛgoḥ sutaḥ — Венера (Шукра); kaphādhikya и anilātmā стоят рядом: избыток капхи и ветряная природа — не сглаживаю; vakramūrdhaja — «с вьющимися волосами»; kāvyakartā — «творец кавьи», поэт.",
+      "uncertainties": [
+        "anilātmā при kaphādhikya: сочетание избытка капхи с природой ветра оставлено буквально; возможно, anila здесь означает одну из дош без строгого противопоставления."
+      ]
+    },
+    {
+      "number": "29",
+      "ru": "Шаури (Сатурн) — худой и высокий, с рыжевато-бурыми глазами, природы ветра, с крупными зубами, ленивый, хромой, с грубыми волосами, о дваждырождённый.",
+      "en": "Śauri (Saturn) is lean and tall, tawny-eyed, of vāta nature, thick-toothed, lazy, lame, and coarse-haired, O twice-born.",
+      "notes": "kṛśdīrghatanuḥ — сжатая/повреждённая форма, читаю kṛśa-dīrgha-tanuḥ; śauri — имя Сатурна (ср. sauri); khara-roma-kaca — букв. «с грубыми волосами тела (roman) и головы (kaca)»; paṅgu — «хромой».",
+      "uncertainties": [
+        "kṛśdīrghatanuḥ: отсутствует ожидаемая гласная (kṛśa-); вероятно, метрическое сжатие или опечатка.",
+        "khara-romakaca: не вполне ясно, относятся ли грубые волосы к телу, голове или к обоим."
+      ]
+    },
+    {
+      "number": "30",
+      "ru": "Сварбхану (Раху) — дымчатого облика, с тёмно-синим телом; хотя он обитает в лесу, он страшен; природы ветра, мудрый. Шикхин (Кету) равен ему.",
+      "en": "Svarbhānu (Rāhu) has a smoky appearance and a dark-blue body; though he dwells in the forest, he is terrifying; he is of vāta nature and wise. Śikhin (Ketu) is his equal.",
+      "notes": "dhūmrākāra — «дымчатого облика/цвета»; vanastha — «пребывающий в лесу», принято буквально; svarbhānu — Раху, śikhin — Кету; tatsamaḥ — «равный ему» (по тем же качествам).",
+      "uncertainties": [
+        "dhūmrākāraḥ: «дымчатого цвета» или «дымчатого вида»; принято «облика».",
+        "vanastha: буквальное «живущий в лесу»; возможно, устойчивый эпитет без буквального смысла."
+      ]
+    },
+    {
+      "number": "31",
+      "ru": "Кость, кровь, костный мозг, кожа, жир, семя и сухожилие — их владыки по порядку суть Солнце и остальные, о дваждырождённый.",
+      "en": "Bone, blood, marrow, skin, fat, semen, and sinew — their lords are, in order, the Sun and the rest, O twice-born.",
+      "notes": "Семь веществ (asthi, rakta, majjā, tvak, vasā, vīrya, snāyu) идут в одном порядке с семью планетами от Солнца; adhīśāḥ — «владыки»; vīrya — «семя» (также «жизненная сила»).",
+      "uncertainties": [
+        "vīrya: «семя» или «жизненная сила/потенция»; в анатомическом ряду принято «семя»."
+      ]
+    },
+    {
+      "number": "32",
+      "ru": "Храма и воды, огня, игры и прочего, а также сокровищницы, ложа и кучи владыки по порядку суть Солнце и остальные.",
+      "en": "The Sun and the rest are, in order, the lords of the temple and water, of fire, play, and the like, and of the treasury, bed, and heap.",
+      "notes": "nāthāṃ — вероятно, опечатка вместо nāthāḥ (nom. pl.); devālayajalam — ожидался бы gen. pl., понимаю как два члена перечня «храм и вода» (возможно и «храмовая вода»); vahnikrīḍādīnām — «огня, игры и т. д.»; utkara — «куча, груда» (возможно, «мусорная куча, хлам»).",
+      "uncertainties": [
+        "nāthāṃ: формально не nom. pl.; читаю nāthāḥ «владыки».",
+        "devālayajalam: не genitive; понимаю как dvandva «храм и вода» (альтернатива — «храмовая вода»).",
+        "vahnikrīḍādīnām: «огня, игры и прочего» — неясно, почему ādi стоит уже после двух членов; возможно, перечень повреждён.",
+        "utkara: «куча/груда» или «мусор, отбросы»; точное значение в ряду неясно."
+      ]
+    },
+    {
+      "number": "33",
+      "ru": "Полугодие, мгновение, день недели, сезон, месяц, полмесяца и год, о дваждырождённый, следует знать как относящиеся по порядку к Солнцу и остальным, без сомнения, о лучший из дваждырождённых.",
+      "en": "The half-year, the moment, the weekday, the season, the month, the fortnight, and the year are to be known, O twice-born, in order as belonging to the Sun and the rest, without doubt, O best of the twice-born.",
+      "notes": "ayana — полугодие (солнцестояние), kṣaṇa — мгновение, vāra — день недели, ṛtu — сезон, māsa — месяц, pakṣa — полмесяца/лунная половина, samā — год; nirviśaṅkam — «без сомнения»; «относящиеся к» передаёт gen. sūryādīnām при jñeyāḥ.",
+      "uncertainties": [
+        "samā: «год» или «полугодие»; принято «год» (в паре с ayana «полугодие»)."
+      ]
+    },
+    {
+      "number": "34",
+      "ru": "Острый (жгучий), солёный, горький, смешанный, сладкий, кислый и вяжущий — все они по порядку должны быть известны как вкусы Солнца и остальных.",
+      "en": "Pungent, salty, bitter, mixed, sweet, sour, and astringent — all are to be known, in order, as the tastes of the Sun and the rest.",
+      "notes": "Семь вкусовых обозначений для семи планет; miśra — «смешанный» (не один из шести классических рас); kṣāra — «солёный/щелочной»; kaṣāya — «вяжущий».",
+      "uncertainties": [
+        "miśra: «смешанный» — возможно, «смесь [вкусов]», а не отдельный вкус."
+      ]
+    },
+    {
+      "number": "35",
+      "ru": "Меркурий и Юпитер сильны на востоке; Солнце и Марс — на юге; на западе — Сатурн; Венера и Луна — на севере.",
+      "en": "Mercury and Jupiter are strong in the east; the Sun and Mars in the south; Saturn in the west; Venus and the Moon in the north.",
+      "notes": "budhejyau — budha + ijya (Юпитер); balinau — «обладающие силой, сильные»; sūryaputra — Сатурн; sitacandrau — «Белая (Венера) и Луна»; «сильны» подразумевается во всех четырёх частях.",
+      "uncertainties": []
+    },
+    {
+      "number": "36",
+      "ru": "Ночью сильны Луна, Марс и Сатурн; Меркурий следует всегда знать сильным; днём — остальные, о лучший из дваждырождённых.",
+      "en": "At night the Moon, Mars, and Saturn are strong; Mercury is to be known as always strong; by day the rest [are strong], O best of the twice-born.",
+      "notes": "jña — Меркурий («знающий»); saura — Сатурн («сын Солнца»); śeṣāḥ — «остальные» (Солнце, Юпитер, Венера), с эллипсисом balinaḥ «сильны»; bhavanti hi — усилительное «поистине суть».",
+      "uncertainties": [
+        "dine śeṣāḥ: подразумевается «сильны»; состав «остальных» выводится из перечня (Солнце, Юпитер, Венера)."
+      ]
+    },
+    {
+      "number": "37",
+      "ru": "В тёмную [половину месяца] сильны злые (злотворные), в светлую — благие, наделённые силой. В северном полугодии сильна благая планета, в южном — другая.",
+      "en": "In the dark [half of the month] the malefics are strong; in the bright [half] the benefics are endowed with vigour. In the northern course the benefic planet is strong; in the southern course, the other.",
+      "notes": "kṛṣṇe / site — подразумевается pakṣa (тёмная и светлая половина месяца); saumyāyana — северный путь (уттараяна), yāmyāyana — южный (дакшинаяна); saumyakheṭa — «благая планета»; aparaḥ — «другая».",
+      "uncertainties": [
+        "saumyakheṭaḥ / aparaḥ: можно понимать как общее противопоставление благотворной и злотворной планеты, либо видеть в saumyakheṭa Меркурия (Saumya), а в apara — другую планету; текст не уточняет.",
+        "kṛṣṇe / site: без существительного; «половина месяца» (pakṣa) подразумевается."
+      ]
+    }
+  ]
+}

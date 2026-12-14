@@ -1,0 +1,503 @@
+sanskrit	ru	en	note
+# Глоссарий к БПХШ, гл. 3 (пилот Jyotish Workbench). Ссылки: vN — стих source.json; renderings bphs.3.N — строка renderings.tsv; knowledge:<id> — статья packages/knowledge/src/entries.			
+# В renderings.tsv: строка 2 = bphs.3.3, 3 = bphs.3.4, 4 = bphs.3.5, 5 = bphs.3.6.			
+# СПОРНО — неоднозначный выбор; омоним — то же слово в другом значении. Строки с # — разделы и комментарии, не термины. Порядок: разделы A–L.			
+# ===== A. ИМЕНА, ЭПИТЕТЫ И БОЖЕСТВА ГРАХ =====			
+# --- A1. Солнце (Sūrya) ---			
+ravi	Солнце	Sun	Основное имя (3.10, 3.14); ср. renderings bphs.3.5. Синонимы: sūrya, arka, bhāskara, bhānu.
+sūrya	Солнце	Sun	Основное имя (3.15 sūryādi, 3.22); синоним ravi; ср. renderings bphs.3.5.
+arka	Солнце	Sun	Эпитет (3.5, 3.11); букв. «сияющий, луч». В 3.52 arkāṃśa = 12° (см. раздел J).
+bhāskara	Солнце	Sun	Эпитет (3.43); букв. «создающий свет».
+bhānu	Солнце	Sun	Эпитет (3.19, 3.45 kujabhānu = Марс и Солнце); букв. «свет, сияние».
+divānātha	владыка дня (Солнце)	lord of the day (Sun)	Эпитет (3.12).
+divādhīśa	владыка дня (Солнце)	lord of the day (Sun)	Эпитет (3.16); вариант divānātha.
+sarvātmā	Всеобщая Душа (Солнце)	the Self of all (Sun)	Эпитет (3.12); букв. «душа всех».
+# --- A2. Луна (Candra) ---			
+candra	Луна	Moon	Основное имя (3.10, 3.14, 3.24); ср. renderings bphs.3.5.
+indu	Луна	Moon	Эпитет (3.19, 3.43, 3.65); букв. «капля, нектар».
+śaśin	Луна	Moon	Эпитет (3.21); букв. «несущий зайца» (пятно на Луне).
+niśākara	ночное светило (Луна)	maker of night (Moon)	Эпитет (3.16); букв. «творящий ночь».
+kumudabāndhava	друг ночных лотосов (Луна)	friend of the night lotuses (Moon)	Эпитет (3.12); kumuda — ночной лотос.
+manas	ум (Луна)	mind (Moon)	Эпитет (3.12): Луна — ум.
+kṣīṇendu	убывающая Луна	waning Moon	3.11: вредитель — только убывающая Луна; не вся Луна.
+# --- A3. Марс (Maṅgala) ---			
+maṅgala	Марс	Mars	Основное имя (3.10).
+kuja	Марс	Mars	Эпитет (3.12, 3.16, 3.44); букв. «рождённый на земле». Синоним aṅgāraka в гл. 3 не встречается (см. K).
+bhauma	Марс	Mars	Эпитет (3.19, 3.25, 3.52); «земной».
+bhūputra	сын Земли (Марс)	son of Earth (Mars)	Эпитет (3.11); bhū — Земля.
+dharātmaja	сын Земли (Марс)	son of Earth (Mars)	Эпитет (3.14); dhara — Земля.
+dharāsuta	сын Земли (Марс)	son of Earth (Mars)	Эпитет (3.39).
+āra	Ара (Марс)	Āra (Mars)	Редкий эпитет (3.47 rāhvāra = Раху и Ара); граница слова и чтение СПОРНЫ.
+bharāputra	сын Бхары? (Марс)	son of Bharā? (Mars)	3.22 (sūryaputra-bharāputrau); вероятно порча bhūputra/bhauma; СПОРНО.
+# --- A4. Меркурий (Budha) ---			
+budha	Меркурий	Mercury	Основное имя (3.10, 3.12, 3.26); ср. renderings bphs.3.5.
+saumya	Меркурий	Mercury	3.19 (saumya = Меркурий), 3.69 (saumyāṃśa = доля Меркурия). Омоним: saumya «благодетель» (3.11, 3.37).
+somya	Меркурий	Mercury	Написание 3.21 (śaśi-somyau = Луна и Меркурий); вариант saumya.
+jña	Меркурий	Mercury (Jña)	Эпитет (3.36 jñaḥ); букв. «знающий».
+vid	Меркурий	Mercury (Vid)	3.45 (vidaḥ): «осень — Меркурия» или «по словам знающих»; СПОРНО; омоним vid «знающий» (3.8).
+vāṇīpradāyaka	дарующий речь (Меркурий)	bestower of speech (Mercury)	Эпитет (3.12).
+rājakumāra	царевич (Меркурий)	prince (Mercury)	Роль (3.14).
+# --- A5. Юпитер (Guru) ---			
+guru	Юпитер	Jupiter	Основное имя (3.10, 3.17, 3.27); ср. renderings bphs.3.5.
+jīva	Юпитер	Jupiter	Эпитет (3.22, 3.53); букв. «живой, душа». Синоним bṛhaspati в гл. 3 не встречается (см. K).
+devejya	почитаемый богами (Юпитер)	worshipped by the gods (Jupiter)	Эпитет (3.13); букв. «кому поклоняются боги».
+gurujñau	Юпитер и Меркурий	Jupiter and Mercury	Двойственное (3.40): guru + jña.
+saciva	советник (Юпитер и Венера)	counsellor (Jupiter and Venus)	Роль (3.14, sacivau gurubhārgavau).
+# --- A6. Венера (Śukra) ---			
+śukra	Венера	Venus	Основное имя (3.10, 3.17, 3.54); ср. renderings bphs.3.5.
+bhṛgu	Венера (Бхригу)	Venus (Bhṛgu)	Патроним (3.13, 3.19).
+bhārgava	Венера (Бхаргава)	Venus (Bhārgava)	Эпитет (3.14 gurubhārgavau); «потомок Бхригу».
+bhṛgoḥ suta	сын Бхригу (Венера)	son of Bhṛgu (Venus)	3.28; также bhṛgoḥ putra (3.40).
+sita	Венера (в 3.35)	Venus (in sitacandrau)	3.35 sitacandrau = Венера и Луна; sita также «белый» (3.43) и «светлая половина» (3.37) — см. E.
+kāvya-kartā	поэт (Венера)	poet (Venus)	Эпитет (3.28); kāvya «поэзия» — также имя Венеры.
+# --- A7. Сатурн (Śani) ---			
+śani	Сатурн	Saturn	Основное имя (3.10, 3.44).
+śauri	Сатурн	Saturn	Эпитет (3.29); ср. saurī.
+saurī	Сатурн	Saturn	Эпитет (3.19); «сын Солнца».
+saura	Сатурн	Saturn	Эпитет (3.36 candra-kuja-saurāḥ).
+manda	Сатурн	Saturn	Эпитет (3.41, 3.48); букв. «медленный».
+paṅgu	Хромой (Сатурн)	the Lame (Saturn)	Эпитет (3.47); букв. «хромой» (в источнике paṃgu); также черта 3.29.
+sūryaputra	сын Солнца (Сатурн)	son of the Sun (Saturn)	Перифраз (3.22, 3.35, 3.40); также sūryaputraka (3.39).
+raviputra	сын Рави (Сатурн)	son of Ravi (Saturn)	Перифраз (3.15).
+chāyāsūnu	сын Чхайи (Сатурн)	son of Chāyā (Saturn)	Эпитет (3.13); букв. «сын Тени».
+# --- A8. Раху (Rāhu) ---			
+rāhu	Раху	Rahu	Основное имя (3.10); лунный узел; knowledge:concept.lunar_nodes.
+svarbhānu	Сварбхану (Раху)	Svarbhānu (Rahu)	Эпитет (3.15, 3.30, 3.41, 3.46); имя демона затмения.
+phanīndra	владыка змей (Раху)	lord of snakes (Rahu)	Эпитет (3.42); ср. svarbhānu.
+# --- A9. Кету (Ketu) ---			
+ketu	Кету	Ketu	Основное имя (3.10); в 3.63–64 также Упакету (упаграха) — по контексту; knowledge:concept.lunar_nodes.
+śikhin	Шикхин (Кету)	Śikhin (Ketu)	Эпитет (3.30, 3.41); букв. «пламенный, павлиний, хохлатый».
+pucchaka	Хвостатый (Кету)	the Tailed (Ketu)	Перифраз (3.15 svarbhānu-pucchakau = Раху и Кету).
+chidrayuta	с прорехами (Кету)	with holes (Ketu)	3.42; о «дырявой» одежде/знаке Кету; ср. citrakanthā (Раху).
+jātyantara	иного рода (Кету)	of another caste (Ketu)	3.41.
+ketukhaga	Кету-упаграха (Упакету)	Ketukhaga / Upaketu	3.63; спорное чтение: «Кету, движущийся по небу» / Упакету.
+# --- A10. Парные и групповые обозначения ---			
+ravi-candrau	Солнце и Луна (два царя)	Sun and Moon (the two kings)	3.14 rājānau.
+gurubhārgavau	Юпитер и Венера (два советника)	Jupiter and Venus (the two ministers)	3.14 sacivau.
+budhejyau	Меркурий и Юпитер	Mercury and Jupiter	3.35; сильны на востоке.
+sitacandrau	Венера и Луна	Venus and Moon	3.35; сильны на севере.
+kujārkau	Марс и Солнце	Mars and Sun	3.21 (кшатрии); 3.45 (лето; также kujabhānu).
+kujabhānu	Марс и Солнце	Mars and Sun	3.45; лето.
+sūryaputrabharāputrau	Сатурн и Марс	Saturn and Mars	3.22 (тамас); bharāputra — спорное имя Марса.
+svarbhānupucchakau	Раху и Кету (войско)	Rahu and Ketu (the army)	3.15.
+śikhi-svarbhānu-manda	Кету, Раху и Сатурн	Ketu, Rahu and Saturn	3.41; их жилище — муравейник.
+sūryādi	начиная с Солнца	beginning with the Sun	3.15, 3.31–34, 3.49.
+bhaumādi	начиная с Марса	beginning with Mars	3.20.
+# --- A11. Божества грах (3.18) ---			
+vahni	Агни (бог Солнца)	Agni (deity of the Sun)	3.18; букв. «огонь».
+ambu	Варуна / вода (бог Луны)	water / Varuṇa (deity of the Moon)	3.18; букв. «вода».
+śikhijā	Сканда / Картикея (бог Марса)	Skanda / Kārttikeya (deity of Mars)	3.18; букв. «рождённый Шикхином (павлином)».
+viṣṇu	Вишну (бог Меркурия)	Viṣṇu (deity of Mercury)	3.18.
+viḍhaujas	Индра / Видхауджас (бог Юпитера)	Indra (Viḍhaujas) (deity of Jupiter)	3.18; тёмное слово; вариант viḍhaujā.
+śacikā	Шачи (богиня Венеры)	Śacī (deity of Venus)	3.18.
+dvija	Брахма (бог Сатурна)	Brahmā (deity of Saturn)	3.18: здесь dvija — имя Брахмы, НЕ обращение; ср. dvija-звательный в 3.17 и др.
+deva	божество	deity	3.18.
+# ===== B. БАЗОВЫЕ ПОНЯТИЯ И УСТРОЙСТВО ГЛАВЫ (3.1–9) =====			
+graha	граха (планета)	graha (planet)	3.3–4, 3.10; 9 грах; knowledge:concept.graha; renderings bphs.3.3–3.5.
+grahāvataraṇa	нисхождение грах	descent of the grahas	3.1; букв. «нисхождение грах»; допустимо «происхождение/введение»; СПОРНО.
+guṇasvarūpa	природа и качества	nature and qualities	3.1; заголовок главы — «Природа и свойства грах»; guṇa + svarūpa.
+svarūpa	собственная природа, сущность	own nature	3.1; не «форма» (rūpa — облик).
+paristhiti	расположение, состояние	disposition, situation	3.2; в 3.2 bhagrahāṇām — возможно, bha-grahāṇām «светил и грах».
+jyotirbimba	светящийся диск, светило	luminous orb	3.2; мн. jyotirbimbāni.
+bha	светило; знак	luminary; sign	3.4 bhāni = светила; 3.50/60 = знак (bha); многозначно — см. контекст.
+bhacakra	круг светил, зодиак	circle of stars, zodiac	3.4; renderings bphs.3.4.
+nakṣatra	накшатра (лунная стоянка)	nakshatra (lunar mansion)	3.3–4; 27 стоянок; knowledge:concept.nakshatra; renderings bphs.3.3–3.4.
+rāśi	раши (знак зодиака)	rashi (zodiac sign)	3.5; 12 делений; knowledge:concept.rashi; renderings bphs.3.5.
+lagna	лагна (восходящий знак)	lagna (ascendant)	3.6; knowledge:concept.lagna; renderings bphs.3.6.
+rāśyudaya	восхождение знаков	rising of the signs	3.6, 3.9.
+udaya	восход, восхождение	rising	3.6, 3.71; знака или Солнца — по контексту.
+grahayoga	соединение грах	conjunction of grahas	3.6; yoga здесь «соединение».
+grahaviyoga	разъединение, расхождение грах	separation of grahas	3.6; renderings bphs.3.6 «соединения и разъединения».
+phala	плод, результат	result, fruit	3.6, 3.58–60, 3.70.
+śubha	благоприятный	auspicious	3.6, 3.59, 3.74; renderings bphs.3.6.
+aśubha	неблагоприятный	inauspicious	3.6, 3.63, 3.74.
+sthira-sthāna	неподвижная стоянка	fixed station	3.3; о накшатрах; renderings bphs.3.3.
+saṃjñā	имя, обозначение	name, designation	3.3, 3.5, 3.7.
+kheṭa	планета, небесное тело	planet, celestial body	3.8–9; поэтическое имя graha.
+khaga	планета, небесное тело	planet, celestial body	3.18, 3.40; букв. «идущий по небу».
+khecara	небесное тело, планета	celestial body	3.47; в dhātukhecarāḥ.
+sāmānyaśāstra	общие шастры	general scriptures	3.7; «по общим руководствам».
+nakṣatravṛnda	собрание накшатр	assemblage of nakshatras	3.7.
+rāśikheṭa	знаки и планеты	signs and planets	3.7.
+dṛggaṇita	согласие наблюдения и расчёта	observation and calculation	3.8; dṛk + gaṇita; dṛggaṇitaikatā = согласованность.
+sphuṭa	точный, исправленный	precise, corrected	3.8–9, 3.70, 3.73; «сфута» = уточнённое положение.
+dik	направление, сторона света	direction	3.8 (dikkālau); ср. diś 3.35–37.
+kāla	время	time	3.8; омоним Kāla — упаграха (3.68).
+svasvadeśa	своя местность	one's own locality	3.9, 3.69–70; svasvadeśodbhava.
+jāti	род, каста; вид	caste, kind	3.9 (jāti-rūpa-guṇa), 3.41 (cāṇḍāla-jāti, jātyantara).
+rūpa	облик, форма	appearance, form	3.9; jāti-rūpa-guṇa.
+guṇa	качество; гуна	quality; guṇa	3.1, 3.9; в 3.22 — три гуны; не «достоинство» (dignity).
+jāti-rūpa-guṇa	природа, облик и качества	caste, appearance and qualities	3.9; формула содержания главы.
+tulya	равный	equal	3.5 (двенадцать равных делений).
+kramāt	по порядку, последовательно	in order	3.20 (kramataḥ), 3.31–33, 3.49, 3.66; частый маркер перечней.
+yathākramam	по порядку	in due order	3.10, 3.20.
+apara	другой, остальные	other, the rest	3.47 (aparā jīvasaṃjñakāḥ), 3.51–54 (apare = остальные градусы).
+bhāva	бхава (дом)	bhava (house)	В гл. 3 слово не встречается; сводный термин; knowledge:concept.bhava.
+# ===== C. ДОСТОИНСТВО, ДРУЖБА, СИЛА ПЛОДОВ (3.49–60) =====			
+ucca	экзальтация (учча)	exaltation	3.49–51, 59; принято «учча/экзальтация»; knowledge:dignity.exalted.
+ucca-rāśi	знак экзальтации	exaltation sign	3.49.
+nīca	падение (нича)	debilitation	3.50, 60; knowledge:dignity.debilitated.
+mūlatrikoṇa	мулатрикона	moolatrikona	3.51–54; knowledge:dignity.moolatrikona; в стихах — trikoṇa.
+trikoṇa	мулатрикона (3.51–59)	mūlatrikoṇa	3.51–59: здесь trikoṇa = мулатрикона, НЕ «трикона» 1/5/9 (knowledge:concept.trikona); ловушка.
+svakṣetra	свой знак (свакшетра)	own sign	Сводный термин; в гл. 3 буквально svabha (3.51–54) и svarkṣa (3.59); knowledge:dignity.own.
+svabha	свой знак	own sign	3.51–54.
+svarkṣa	свой знак	own sign	3.59.
+svocca	собственная экзальтация	own exaltation	3.59.
+sva-tuṅga	собственная экзальтация	own exaltation	3.55 (sva-tuṅga-pāḥ = владыка знака своей экзальтации).
+saptama-bha	седьмой знак	seventh sign	3.50; от знака экзальтации — знак падения.
+mitra	друг	friend	3.56–59; knowledge:panchadha.friend.
+suhṛd	друг (естественный)	natural friend	3.55; синоним mitra; друзья — владыки 2,4,5,8,9,12 от мулатриконы и знака экзальтации.
+śatru	враг	enemy	3.57–60; knowledge:panchadha.enemy.
+ripu	враг	enemy	3.55–56; синоним śatru.
+sama	нейтральный, равный	neutral, equal	3.55, 58, 60; knowledge:panchadha.neutral; «нейтрал».
+adhimitra	большой друг	great friend	3.57; knowledge:panchadha.great_friend.
+adhiśatru	большой враг	great enemy	3.58; knowledge:panchadha.great_enemy.
+adhiśatrutā	большая вражда	great enmity	3.58; абстрактная форма adhiśatru.
+ubhaya-lakṣaṇa	обладающий обоими признаками	having both characteristics	3.55; отсюда sama.
+tatkāla	временный (о дружбе)	temporal	3.56–57; временные друзья — 2,3,4,10,11,12 от планеты, прочие — враги; tatkāla-mitra.
+nisarga	естественный (о дружбе)	natural	3.57; nisarga-mitra = естественный друг.
+mitra-samatva	друг + нейтрал → друг	friend + neutral → friend	3.57; панчадха: mitra.
+śatru-samatva	враг + нейтрал → враг	enemy + neutral → enemy	3.57.
+mitra-ripu-tva	друг + враг → нейтрал	friend + enemy → neutral	3.58; sama.
+śatrutva	вражда (оба — враги) → большой враг	enmity (both enemies)	3.58; adhiśatrutā.
+mitra-gṛha	дом друга (знак друга)	friend's sign	3.59.
+asta	закат; сожжение	setting; combustion	3.60 (nīcāstaśatrubhe); не aṣṭa «восемь»; knowledge:status.combust.
+pāda	четверть (доля плода)	quarter	3.59–60; здесь 1/4 результата, не пада накшатры.
+pādārdha	половина пады (1/8)	half a quarter (1/8)	3.60.
+ardha	половина	half	3.59.
+pūrṇa	полный	full	3.59.
+pāda-varjita	за вычетом четверти (3/4)	less one quarter (3/4)	3.59.
+pāda-mātra	только четверть	only a quarter	3.59.
+śūnya	ноль, пустой	zero, void	3.60.
+duṣṭa-phala	дурной плод	evil result	3.60.
+vyatyaya	обратный порядок; наоборот	reverse order; conversely	3.60 vyatyayena; СПОРНО, относится ли к порядку или к «наоборот».
+vicakṣaṇa	проницательный	discerning	3.60.
+daivajña	астролог, знаток судьбы	astrologer	3.58.
+jātaka	рождённый; гороскоп	native; horoscope	3.58, 3.70.
+# --- C1. Знаки зодиака, названные в 3.49–54 ---			
+meṣa	Овен	Aries	3.49, 3.52.
+vṛṣa	Телец	Taurus	3.49, 3.51.
+mṛga	Козерог	Capricorn	3.49; букв. «зверь, олень»; редкое обозначение Козерога; СПОРНО, не путать с makara.
+kanyā	Дева	Virgo	3.49, 3.52.
+karka	Рак	Cancer	3.49.
+mīna	Рыбы	Pisces	3.49.
+tulā	Весы	Libra	3.49, 3.54.
+siṃha	Лев	Leo	3.51.
+kumbha	Водолей	Aquarius	3.54.
+cāpa	Стрелец	Sagittarius	3.53; букв. «лук»; омоним cāpa — упаграха (3.63).
+# ===== D. ПРИРОДА, ГУНЫ, КОНСТИТУЦИЯ, СПОСОБНОСТИ (3.11–64) =====			
+krūra	вредитель; жестокий	malefic; cruel	3.11, 3.37 = вредитель; 3.25 = свирепый (Марс); контекст.
+saumya	благодетель; мягкий	benefic; gentle	3.11, 3.37; омоним saumya = Меркурий (3.19, 3.69); 3.37 saumya-kheṭa.
+pāpa	злотворный; вредитель	malefic; evil	3.64; о теневых грахах; не «грех» в этом контексте.
+doṣa	вред, порок, напасть	defect, affliction	3.61–65; не «доша» (гумор): в 3.23–26 питта/капха/вата.
+doṣada	пагубный	harmful	3.62–63.
+doṣaprada	причиняющий вред	causing affliction	3.64.
+mahādoṣa	великая напасть	great affliction	3.61.
+atidoṣakṛt	причиняющий великий вред	causing extreme harm	3.62.
+balin	сильный	strong	3.35–38; 3.35–37 — сильный в стороне/время (дигбала/калабала).
+balī	сильный	strong	3.36–37; вариант balin.
+vīrya	сила; семя	vigour; semen	3.13 (сила), 3.31 (семя); по контексту.
+vīryavat	сильный, мощный	vigorous	3.38.
+vīryayuta	наделённый силой	endowed with strength	3.37.
+sattva	сила, мужество (3.12)	prowess, courage	3.12: Марс назван sattva; НЕ гуна саттва (3.22); омоним/СПОРНО.
+sattva	саттва (гуна благости)	sattva (quality of goodness)	3.22: Юпитер, Солнце, Луна; не путать с 3.12.
+rajas	раджас (гуна страсти)	rajas (passion)	3.22: Меркурий, Венера.
+tamas	тамас (гуна тьмы)	tamas (darkness)	3.22: Сатурн, Марс.
+tamaḥ-prakṛtika	с тамасной природой	of tamasic nature	3.22.
+prakṛti	природа, конституция	nature, constitution	3.22–30; pitta-/kapha-/vāta-prakṛti.
+pitta	питта (желчь)	pitta (bile)	3.23, 25–26.
+kapha	капха (слизь)	kapha (phlegm)	3.24, 26–28.
+vāta	вата (ветер)	vāta (wind)	3.24, 30.
+vāyu	воздух, ветер	air, wind	3.20 (элемент).
+anila	ветер (вата)	wind (vāta)	3.28–29.
+māruta	ветер (вата)	wind (vāta)	3.26.
+pitta-prakṛtika	с питта-природой	pitta constitution	3.23, 25.
+kapha-prakṛtika	с капха-природой	kapha constitution	3.27.
+vāta-prakṛtika	с вата-природой	vāta constitution	3.30.
+kapha-ādhikya	преобладание капхи	excess of kapha	3.28.
+pitta-vat	с питтой	having pitta	3.26.
+kapha-vat	с капхой	having kapha	3.26.
+bahu-vāta-kapha	с обилием ваты и капхи	abundant vāta and kapha	3.24.
+dhīmat	разумный, мудрый	intelligent, wise	3.23, 27, 30.
+prājña	мудрый	wise	3.24.
+puman	мужчина, мужской	male	3.23; ср. nara 3.19.
+klīva	бесполый, среднего рода	neuter	3.19 (Меркурий, Сатурн).
+nara	мужчина, мужской	male	3.19 (Солнце, Марс, Юпитер).
+yuvatī	дева, женский	female	3.19 (Луна, Венера).
+cāṇḍāla-jāti	чандала по рождению	of Chāṇḍāla caste	3.41 (Раху).
+rājan	царь	king	3.14 (ravi-candrau rājānau).
+netā	предводитель	leader	3.14 (Марс).
+preṣyaka	слуга, посланец	servant	3.15 (Сатурн).
+senā	войско	army	3.15 (Раху и Кету).
+# ===== E. СТИХИИ, ВАРНЫ, ВКУСЫ, СТОРОНЫ СВЕТА, ВРЕМЯ (3.20–46) =====			
+tattva	первоэлемент, стихия	element	3.20; 5 таттв от Марса: agni→bhūmi→nabhas→toya→vāyu; не «25 таттв».
+agni	огонь	fire	3.20; бог Солнца — vahni (3.18).
+bhūmi	земля	earth	3.20.
+nabhas	эфир, небо	ether, sky	3.20.
+toya	вода	water	3.20.
+varṇa	варна, сословие	varṇa, class	3.21; в этом контексте не «цвет».
+vipra-varṇa	брахманское сословие	brahmin class	3.21 (Юпитер, Венера).
+kṣatriya	кшатрий	kshatriya	3.21.
+vaiśya	вайшья	vaishya	3.21.
+śūdra	шудра	shudra	3.21.
+diś	сторона света	direction	3.35–37; ср. dik 3.8.
+pūrva	восток	east	3.35.
+dakṣiṇa	юг	south	3.35.
+paścima	запад	west	3.35.
+uttara	север	north	3.35.
+ayana	полугодие, путь Солнца	half-year, course	3.33; 3.37 saumyāyana / yāmyāyana.
+saumyāyana	северный путь (уттараяна)	northern course	3.37; здесь saumya = «северный».
+yāmyāyana	южный путь (дакшинаяна)	southern course	3.37.
+kṣaṇa	мгновение	moment	3.33.
+vāra	день недели	weekday	3.33, 3.66.
+ṛtu	сезон	season	3.33, 3.45.
+māsa	месяц	month	3.33, 3.46.
+pakṣa	половина лунного месяца	fortnight	3.33.
+samā	год	year	3.33; синоним varṣa.
+varṣa	год	year	3.38.
+aha	день	day	3.38.
+horā	хора (планетный час)	hora	3.38.
+pati	владыка	lord	3.38.
+vasanta	весна	spring	3.45 (Венера).
+grīṣma	лето	summer	3.45 (Марс и Солнце).
+varṣā	сезон дождей	rainy season	3.45 (Луна).
+śarad	осень	autumn	3.45 (Меркурий; см. vid).
+hemanta	ранняя зима	early winter	3.46 (Юпитер).
+śiśira	поздняя зима	late winter	3.46 (Сатурн).
+kṛṣṇa	тёмная половина месяца	dark fortnight	3.37; букв. «тёмный».
+sita	светлая половина месяца; белый	bright fortnight; white	3.37, 3.43; также Венера в 3.35 (см. A6); омоним.
+rasa	вкус	taste	3.34.
+kaṭu	острый	pungent	3.34.
+kṣāra	солёный	saline	3.34.
+tikta	горький	bitter	3.34.
+miśra	смешанный	mixed	3.34.
+madhura	сладкий	sweet	3.34.
+amla	кислый	sour	3.34.
+kaṣāya	вяжущий	astringent	3.34.
+kaṭukādi	острый и т.п.	pungent etc.	3.39.
+# ===== F. ТЕЛО, ТКАНИ, ПРЕДМЕТЫ, ОДЕЖДА, РАСТЕНИЯ (3.31–44) =====			
+asthi	кость	bone	3.31.
+rakta	кровь; красный	blood; red	3.31 (кровь); также 3.16, 25, 43–44 (красный).
+majjā	костный мозг	marrow	3.31.
+tvac	кожа	skin	3.31; в источнике tvag.
+vasā	жир	fat	3.31.
+snāyu	сухожилие	sinew	3.31.
+adhīśa	владыка	lord	3.31; мн. adhīśāḥ.
+devālaya	храм	temple	3.32.
+jala	вода	water	3.32.
+vahni-krīḍā	огненные игры	fire-play	3.32; СПОРНО: игры с огнём / пожары.
+kośa	казна, сокровищница	treasury	3.32.
+śayyā	ложе	bed	3.32.
+utkara	куча, груда	heap	3.32; тёмное слово; в 3.32 шесть предметов на семь планет — СПОРНО.
+vṛkṣa	дерево	tree	3.40.
+puṣpa-vṛkṣa	цветущее дерево	flowering tree	3.40.
+saphala	плодоносный	fruitful	3.40.
+aphala	бесплодный	fruitless	3.40.
+nīrasa	без сока, сухой	sapless	3.40.
+kṣīropeta	молочный, сочный	milky	3.39.
+sthūla	крупный, толстый	corpulent, large	3.39; также sthūla-danta 3.29.
+durbhaga	несчастный, обездоленный	unfortunate	3.39.
+valmīka	муравейник	anthill	3.41.
+sthāna	место, жилище	abode, station	3.41; также sthira-sthāna 3.3.
+citrakanthā	пёстрая/лоскутная одежда (Раху)	variegated/patched cloth (Rahu)	3.42; СПОРНО: букв. «пёстрая шея»; ср. chidrayuta.
+sīsa	свинец	lead	3.42.
+nīlamaṇi	синий самоцвет, сапфир	sapphire	3.42; букв. «синий камень».
+pītāmbara	жёлтая одежда	yellow garment	3.43.
+kṣauma	шёлк, шёлковая ткань	silk	3.43–44; словарно также «льняная ткань».
+raktakṣauma	красный шёлк	red silk	3.43.
+kṛṣṇa-kṣauma	чёрный шёлк	black silk	3.44.
+rakta-vastra	красная одежда	red garment	3.44.
+vastra	одежда	garment	3.44.
+citra	пёстрый, разноцветный	variegated	3.44.
+paṭṭa-vastra	шёлковая одежда	silk cloth	3.44; paṭṭa — шёлк.
+# ===== G. ОПИСАНИЯ ОБЛИКА, ХАРАКТЕРА, КОНСТИТУЦИИ (3.16–30) =====			
+raktaśyāma	красновато-тёмный (Солнце)	reddish-dark (Sun)	3.16.
+gaura-gātra	со светлым телом (Луна, Юпитер)	fair-bodied	3.16, 17.
+nātyuccāṅga	не очень высокий (Марс)	not very tall (Mars)	3.16; na ati-uccha-aṅga.
+dūrvāśyāma	тёмный, как трава дурва (Меркурий)	dark as dūrvā grass	3.16.
+śyāva	тёмно-коричневый, смуглый (Венера)	dark brown, swarthy	3.17.
+kṛṣṇa-deha	с тёмным телом (Сатурн)	dark-bodied	3.17.
+madhupiṅgala-dṛś	с медово-рыжими глазами (Солнце)	honey-coloured, tawny eyes	3.23.
+caturasra	четырёхугольный, квадратный (Солнце)	square, quadrangular	3.23.
+śuci	чистый	pure	3.23.
+alpa-kaca	с редкими волосами	sparse-haired	3.23.
+vṛtta-tanu	округлое тело	round body	3.24.
+śubha-dṛś	благой взор, добрые глаза	auspicious eyes	3.24.
+madhu-vākya	сладкоречивый	sweet-spoken	3.24.
+cañcala	непостоянный, подвижный	restless, fickle	3.24.
+madanātura	томимый страстью	lovesick	3.24.
+rakta-īkṣaṇa	красноглазый	red-eyed	3.25.
+capala	порывистый, непостоянный	impulsive, fickle	3.25.
+udāra-mūrtika	крупного/видного телосложения	of noble/large physique	3.25; СПОРНО: udāra «щедрый, высокий, благородный».
+krodhin	гневливый	prone to anger	3.25.
+kṛśa-madhya-tanu	тонкий станом, с худой талией	slender-waisted	3.25.
+vapuḥ-śreṣṭha	с превосходным телом	of excellent physique	3.26.
+śliṣṭa-vāc	связная, гладкая речь	fluent, connected speech	3.26.
+ati-hāsya-ruci	любящий смеяться	fond of laughter	3.26.
+bṛhad-gātra	крупнотелый	large-bodied	3.27; в источнике bṛhadgātro.
+piṅgala	рыжеватый, золотисто-бурый	tawny, reddish-brown	3.27.
+mūrdhaja-īkṣaṇa	с глазами [цвета] волос	hair-coloured eyes	3.27; СПОРНО: «с рыжеватыми волосами и глазами».
+sarva-śāstra-viśārada	сведущий во всех шастрах	expert in all scriptures	3.27.
+sukhi	счастливый	happy	3.28.
+kānta-vapu	с прекрасным телом	charming-bodied	3.28.
+su-locana	с прекрасными глазами	fine-eyed	3.28.
+vakra-mūrdhaja	с вьющимися волосами	curly-haired	3.28.
+kṛśa-dīrgha-tanu	худой и высокий	lean and tall	3.29; в источнике kṛśdīrghatanu (без -a-).
+piṅga-dṛṣṭi	рыжеватый взгляд	tawny-eyed	3.29.
+sthūla-danta	с крупными зубами	large-toothed	3.29.
+alasa	ленивый	lazy	3.29.
+paṅgu	хромой	lame	3.29 (в источнике paṃgu); также эпитет Сатурна 3.47.
+khara-roma-kaca	с жёсткими волосами на теле и голове	rough body- and head-hair	3.29.
+dhūma-ākāra	дымчатый обликом	smoky appearance	3.30.
+nīla-tanu	с синим/тёмным телом	blue-bodied	3.30.
+vanastha	обитающий в лесу	dwelling in the forest	3.30.
+bhayaṃkara	устрашающий	formidable	3.30.
+tatsama	равный ему (Кету = Раху)	equal to him (Ketu = Rahu)	3.30.
+# ===== H. УПАГРАХИ, ТЕНЕВЫЕ ТОЧКИ, ПРАНАПАДА (3.61–74) =====			
+# --- H0. Разряды планет и долголетие (3.47–48) ---			
+dhātu	металл, минерал	metal, mineral	3.47: dhātukhecarāḥ — «планеты металлов/минералов».
+dhātukhecarāḥ	планеты металлов/минералов (Раху, Марс, Сатурн, Луна)	planets of metals/minerals	3.47; ср. mūlagraha, jīvasaṃjñaka.
+mūlagraha	корневая планета (Солнце, Венера)	root planet	3.47; дв. mūlagrahau = Солнце и Венера; букв. «планета корней».
+jīvasaṃjñaka	«наделённый именем джива» (Меркурий, Юпитер, Кету)	designated as jīva	3.47: aparā jīvasaṃjñakāḥ — прочие планеты живых существ.
+vṛddha	старый	old	3.48 (mando vṛddho'sti — Сатурн старший).
+āyurvṛddhipradāyaka	дарующий прирост жизни	bestower of increased longevity	3.48 (о Сатурне).
+naisargika	естественный, природный	natural	3.48 (naisargike — в естественном [даша-порядке]).
+vṛddhi	рост, увеличение	increase	3.38, 3.48; vṛddhitaḥ = по возрастанию.
+bahu-samān	многие годы	many years	3.48; samā = год (3.33); «даёт многие годы»; возможно «многим равным» — СПОРНО.
+aprakāśa-graha	невидимая (теневая) граха	non-luminous graha	3.64; о Дхуме и других упаграхах.
+upagraha	упаграха (теневая/расчётная планета)	upagraha (sub-planet)	В гл. 3 слово не встречается; сводный термин; букв. aprakāśa-graha 3.64, dhūmādi-doṣa 3.65; knowledge:concept.gulika.
+dhūmādi-doṣa	напасти начиная с Дхумы	afflictions beginning with Dhūma	3.65; о теневых точках.
+dhūma	Дхума (дым)	Dhūma (smoke)	3.61–62; упаграха Солнца; 4 знака + 13°20′ от Солнца; mahādoṣa.
+vyatīpāta	Вьятипата	Vyatīpāta	3.62; 360° − Дхума; букв. «великое бедствие».
+pariveṣa	Паривеша (ореол)	Pariveṣa (halo)	3.62–63; Вьятипата + 180°.
+indracāpa	Индрачапа (радуга)	Indracāpa (rainbow)	3.63; Паривеша − 180°.
+cāpa	Чапа (лук; Индрачапа/Упакету)	Cāpa (bow)	3.63; ср. indracāpa; также cāpa = Стрелец (3.53).
+ketukhaga	Кету-упаграха (Упакету)	Ketukhaga / Upaketu	3.63; спорное чтение/имя; ср. ketu.
+ekarāśiyuta	соединённый в одном знаке	joined in one sign	3.64; о Кету [с Солнцем?] — СПОРНО.
+sūryatulya	равный Солнцу	equal to the Sun	3.64.
+maṇḍala	круг, диск (Солнца)	orb, disk	3.62; maṇḍalataḥ = от диска/круга.
+śuddha	очищенный, вычтенный; вычисленный	cleansed, derived	3.62; СПОРНО: «вычисленный от диска Солнца».
+saṣadbha	с шестью знаками (+180°)	with six signs (+180°)	3.62.
+cakra	круг, зодиак	circle, zodiac	3.63.
+cyuta	смещённый, вычтенный	subtracted, fallen	3.63.
+sūryendu-lagna-ga	в знаках Солнца, Луны и Лагны	in the signs of Sun, Moon and Lagna	3.65; чтение/смысл спорны: «в домах Солнца, Луны, Лагны».
+vaṃśa	род, династия	lineage	3.65.
+āyus	жизнь, долголетие	lifespan	3.65.
+jñāna	знание	knowledge	3.65.
+nāśana	гибель, уничтожение	destruction	3.65.
+sthiti	положение, учение	position, statement	3.65.
+padmāsanodita	возвещённое Падмасаной	declared by Padmāsana	3.65; СПОРНО: Падмасана — мудрец или Брахма («сидящий на лотосе»).
+gulika	Гулика	Gulika	3.66–68, 70; доля Сатурна; knowledge:concept.gulika.
+gulikādi	Гулика и прочие	Gulika and the others	3.66; ряд упаграх.
+vāreśa	владыка дня недели	lord of the weekday	3.66–67.
+aṣṭadhā	на восемь частей	into eight parts	3.66–67.
+aṣṭama-aṃśa	восьмая доля	eighth portion	3.67.
+nirīśa	без владыки	lordless	3.67.
+śani-aṃśa	доля Сатурна	Saturn's portion	3.67–68.
+rātri	ночь	night	3.67.
+khaṇḍa	доля, отрезок	segment	3.68.
+niṣyati	Нишьяти (?)	Niṣyati (?)	3.68; тёмное слово: название 8-й доли/упаграхи; чтение и значение СПОРНЫ.
+ravi-aṃśa	доля Солнца	Sun's portion	3.68.
+kāla	Кала (упаграха)	Kāla (upagraha)	3.68; доля Солнца; омоним kāla «время» (3.8).
+bhauma-aṃśa	доля Марса	Mars's portion	3.69.
+mṛtyu	Мритью (смерть)	Mṛtyu (Death)	3.69; доля Марса.
+guru-aṃśa	доля Юпитера	Jupiter's portion	3.69.
+yamaghaṇṭa	Ямагханта	Yamaghaṇṭa	3.69; доля Юпитера; также yamaghaṇṭaka.
+saumya-aṃśa	доля Меркурия	Mercury's portion	3.69 (в источнике somyāṃśo).
+ardhaprahara	Ардхапрахара	Ardhaprahara	3.69; доля Меркурия; букв. «половина прахары».
+svasvadeśodbhava	рождённый в своей местности	born of one's own locality	3.69; о локальном расчёте.
+gulika-iṣṭa	ишта-время Гулики	chosen time of Gulika	3.70.
+iṣṭa	избранный; ишта	chosen; iṣṭa	3.70–72.
+svasvadeśaja	рождённый в своей местности	born of one's own locality	3.70.
+prāṇapada	Пранапада	Prāṇapada	3.71–74; упаграха/точка; букв. «стопа праны».
+prāṇa	прана (единица времени)	prāṇa (time unit)	3.71; точный эквивалент СПОРЕН.
+bhāṃśa-pāda	четверть знака (7°30′?)	quarter of a sign	3.71; СПОРНО: чтение и единица.
+cara-ādi-arka-trikoṇa-bha	знак в триконе от Солнца, начиная с подвижного	sign in trine from the Sun, starting from movable	3.71; тёмная формула.
+iṣṭakāla	ишта-кала (избранное время)	chosen time (iṣṭakāla)	3.71–72.
+pala	пала (единица времени)	pala (time unit)	3.72.
+palīkṛtya	обратив в палы	converting into palas	3.72.
+tithyāpta	полученное через титхи (?)	obtained through the tithi (?)	3.72; тёмное место.
+bhādika	относящийся к знаку (?)	relating to the sign (?)	3.72; тёмное место.
+dvibha	два знака	two signs	3.72; СПОРНО.
+anya-sthāna	другое место	another place	3.74.
+śubha-janma	благоприятное рождение	auspicious birth	3.74.
+janma-aśubha	неблагоприятное рождение	inauspicious birth	3.74.
+prāṇapada-ākhya	именуемый Пранападой	named Prāṇapada	3.73.
+# ===== I. ОБРАЩЕНИЯ И ЭПИТЕТЫ АДРЕСАТА =====			
+muni	муни, мудрец	sage	3.1 (звательный mune); обращение.
+vipra	брахман, випра	brahmin	3.2, 3.15, 3.26, 3.43–44; обращение; допустимо «дваждырождённый».
+dvija	дваждырождённый	twice-born	3.16–19, 22–23, 29–31, 40–46 и др.; звательное обращение. В 3.18 dvija — имя Брахмы (см. A11)!
+dvijottama	лучший из дваждырождённых	best of the twice-born	3.21, 33, 36, 42, 73.
+dvijasattama	лучший из дваждырождённых	best of the twice-born	3.17, 48.
+vid	о знающий	O learned one	3.8 (звательный vid); омоним vid = Меркурий (3.45).
+# ===== J. ЧИСЛИТЕЛЬНЫЕ, ДОМОВЫЕ КОДЫ, ИНОСКАЗАНИЯ =====			
+# --- J1. Числовые слова ---			
+aṃśa	доля; градус	portion; degree	3.50–54; в числовых оборотах = градус (tryaṃśa, pañcadaśāṃśa и т.п.).
+bhāga	доля, часть; градус	portion; degree	3.50 (bhāgā daśa = десять градусов); 3.61.
+dvādaśa	двенадцать	twelve	3.5 (12 делений).
+daśa	десять	ten	3.50 (Солнце 10°); 3.56 = 10-й дом (см. J2).
+traya	три	three	3.50 (Луна 3°).
+aṣṭa	восемь	eight	3.50 aṣṭāśvi; 3.67 aṣṭama; 3.66–67 aṣṭadhā.
+aṣṭāśvi	двадцать восемь (8 и 2)	twenty-eight	3.50 (Марс 28°); aṣṭa + aśvi.
+tithi	пятнадцать	fifteen	3.50 (Меркурий 15°); ср. tithyaṃśa 3.54.
+akṣa	пять	five	3.50 (Юпитер 5°); букв. «глаз, чувство».
+bha	двадцать семь	twenty-seven	3.50 (bhamitā = 27, Венера 27°); омоним bha «знак/светило».
+nakha	двадцать	twenty	3.50 (Сатурн 20°); 3.51, 3.54; букв. «ноготь».
+tryaṃśa	три (3°); треть	three (3°); one-third	3.51 (Луна 3°); 3.61 — 20′ (1/3°); СПОРНО/омоним.
+arkāṃśa	двенадцать (12°)	twelve	3.52 (Марс, мулатрикона 12°); arka = 12 Адитьев; НЕ «доля Солнца = 10».
+pañcadaśāṃśa	пятнадцать	fifteen	3.52 (Меркурий 15°).
+pañcāṃśa	пять	five	3.53 (Меркурий, мулатрикона 5°).
+daśāṃśa	десять	ten	3.53 (Юпитер, мулатрикона 10°).
+tithyaṃśa	пятнадцать	fifteen	3.54 (Венера, мулатрикона 15°).
+nakhāṃśa	двадцать	twenty	3.51 (Солнце), 3.54 (Сатурн).
+viśva	тринадцать	thirteen	3.61; в формуле Дхумы: 4 знака + 13°20′; разбор СПОРЕН.
+catura	четыре	four	3.61; 4 знака в формуле Дхумы (caturbhiḥ).
+ṣaḍ	шесть	six	3.62 saṣadbha (+180°).
+naga	семь	seven	3.4; naga = 7 (горы); в nagaśvyaṃśā.
+aśva	два (Ашвин); конь	two (Aśvins); horse	3.4 aśvin = 2 (два Ашвина); в иных контекстах aśva = 7; СПОРНО.
+nagaśvyaṃśā	двадцать семь долей	twenty-seven divisions	3.4; naga=7 + aśvin=2, читать справа налево → 27; renderings bphs.3.4; СПОРНО.
+aṣṭama	восьмой	eighth	3.67.
+pañcama	пятый	fifth	3.67; ночной счёт с 5-го владыки от владыки дня.
+navama	девятый	ninth	3.72.
+# --- J2. Домовые коды (номер дома = слово-признак) ---			
+sukha	4-й дом	4th house	3.55; «счастье» → 4-й знак от мулатриконы (друг).
+sva	2-й дом; свой	2nd house; own	3.55 (2-й знак); омоним sva «свой» (svocca, svarkṣa).
+antya	12-й дом	12th house	3.55–56.
+dhī	5-й дом	5th house	3.55; «разум» → 5-й.
+dharma	9-й дом	9th house	3.55.
+āyuḥ	8-й дом	8th house	3.55.
+bandhu	4-й дом	4th house	3.56.
+āya	11-й дом	11th house	3.56; «доход».
+sahaja	3-й дом	3rd house	3.56; «брат».
+daśa	10-й дом	10th house	3.56; омоним «десять» (3.50).
+suta	сын; 5-й дом	son; 5th house	3.72.
+nava	девятый; 9-й дом	ninth; 9th house	3.72.
+turya	четвёртый; 4-й дом	fourth; 4th house	3.73.
+rājya	царство; 10-й дом	kingdom; 10th house	3.73.
+ekādaśa	одиннадцатый; 11-й дом	eleventh; 11th house	3.74.
+dvikoṇa	2-й дом (?)	2nd house (?)	3.73; СПОРНО; ср. благоприятные 2/4/5/9/10/11 в 3.73–74.
+# ===== K. СИНОНИМЫ ВНЕ ГЛ. 3 (справочно; в тексте не встречаются) =====			
+ina	Солнце	Sun	В гл. 3 не встречается; обычный синоним sūrya; не путать с indu «Луна».
+aṅgāraka	Марс	Mars	В гл. 3 не встречается; синоним kuja/bhauma.
+bṛhaspati	Юпитер	Jupiter	В гл. 3 не встречается; синоним guru/jīva.
+soma	Луна; сома	Moon; soma	В гл. 3 как имя Луны не встречается (есть indu, candra, śaśin); не путать с saumya/somya = Меркурий.
+# ===== L. СПОРНЫЕ И ТЁМНЫЕ МЕСТА (краткая сводка; подробности в строках) =====			
+# 1) trikoṇa в 3.51–59 = мулатрикона, а не «трикона» (1/5/9); см. C.			
+# 2) saumya: 3.11/3.37 «благодетель», но 3.19/3.69 «Меркурий»; saumyāyana (3.37) «северный путь».			
+# 3) sattva: 3.12 «сила/мужество» (Марс) ≠ 3.22 «гуна саттва».			
+# 4) dvija: везде обращение, кроме 3.18, где это Брахма (божество Сатурна).			
+# 5) asta (3.60) = закат/сожжение, не aṣṭa «восемь»; aṣṭa/aṣṭama — 3.50, 3.67.			
+# 6) naga/aśvin (3.4): числовая загадка 7 и 2 → 27; возможны иные чтения.			
+# 7) nakha/tithi/akṣa/bha (3.50): 20/15/5/27; arkāṃśa (3.52) = 12°, не 10; bhamitā = 27.			
+# 8) mṛga (3.49) = Козерог; cāpa (3.53) = Стрелец; не буквальные «олень» и «лук».			
+# 9) bharāputra (3.22) — вероятно порча; sūryaputra-bharāputrau = Сатурн и Марс.			
+# 10) citrakanthā (3.42) — пёстрая/лоскутная одежда, chidrayuta — с прорехами; не «шея» буквально.			
+# 11) vid (3.45): vidaḥ = «Меркурия» (осень Меркурия) или «знающий»; СПОРНО.			
+# 12) Тёмные/спорные: udāra-mūrtika, mūrdhaja-īkṣaṇa, utkara, niṣyati, padmāsanodita, dvikoṇa, bhāṃśa-pāda.			
+# 13) sita: 3.37 «светлая половина», 3.43 «белый», 3.35 «Венера» (sitacandrau).			
+# 14) 3.71–74 (prāṇapada): формула тёмная; dvikoṇa = 2-й дом?; bhāṃśa-pāda — требует арбитража.			
+# 15) 3.32: шесть предметов на семь планет (devālaya, jala, vahnikrīḍā, kośa, śayyā, utkara) — возможна лакуна/иное деление.			
+# 16) 3.22: jīvasūryendravaḥ — вероятно, jīva-sūrya-indavaḥ (Юпитер, Солнце, Луна).			
+# 17) 3.33: ayana/kṣaṇa/vāra/ṛtu/māsa/pakṣa/samā — соответствия Солнце→Сатурн; samā = год.			
+# 18) 3.47: dhātukhecarāḥ = Раху, Марс, Сатурн, Луна; mūlagrahau = Солнце и Венера; aparā jīvasaṃjñakāḥ = Меркурий, Юпитер, Кету.			
+# 19) 3.61–63: цепочка Дхума → Вьятипата → Паривеша → Индрачапа → Упакету; см. H.			

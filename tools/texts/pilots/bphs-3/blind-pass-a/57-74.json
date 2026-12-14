@@ -1,0 +1,233 @@
+{
+  "range": "57-74",
+  "translator": "pass-a",
+  "verses": [
+    {
+      "number": "57",
+      "grammar": "Сандхи: tatkāle ca nisarge ca mitraṃ cet adhimitrakam (cet + adhimitrakam → cedadhimitrakam); mitraṃ mitrasamatve tu śatruḥ śatrusamatvake. tat-kāla m. loc. sg. «в то время» (здесь: временная, tātkālika, связь); nisarga m. loc. sg. «по природе» (naisargika); ca … ca «и … и». mitram n. nom./acc. sg. — именная часть сказуемого; cet «если»; adhimitrakam n. nom./acc. sg. от adhimitraka (ср. adhimitra n. «occasional friend» у MW). Во второй половине: mitram n. nom. sg. — сказуемое при loc. sg. mitrasamatve (mitra-samatva n. «состояние равенства/нейтральности к другу»); tu «же, но»; śatruḥ m. nom. sg. — сказуемое; śatrusamatvake loc. sg. от прилаг. śatru-samatvaka «находящийся в состоянии равенства с врагом». Глагол-связка не выражен (эллипсис).",
+      "literalRu": "Если в [связи] того времени и в [связи] природы [есть] друг, [то это] адхимитрака. Друг — при равенстве с другом, но враг — при равенстве с врагом.",
+      "literalEn": "If [there is] a friend in the temporal and in the natural [relation], [then it is] adhimitraka. Mitra [comes] in friend-equality; but śatru in enemy-equality.",
+      "uncertainties": [
+        "adhimitrakam — n. nom. sg. от adhimitraka; словарь MW знает только adhimitra n. «occasional friend». Возможно, это прилагательное при mitram, а не отдельный термин.",
+        "mitrasamatva / śatrusamatva(ka) словарно не засвидетельствованы; разбор «равенство/нейтральность с другом (врагом)» — контекстная гипотеза; возможен иной смысл (например, «равный друг»).",
+        "Синтаксис второй половины эллиптичен: не выражено, что именно возникает в случаях mitrasamatva и śatrusamatva; «[есть]» восстановлено условно.",
+        "nisarge может значить «при рождении» или «по природе»; tatkāle — «в то время»."
+      ]
+    },
+    {
+      "number": "58",
+      "grammar": "Сандхи: samaḥ mitrariputve tu śatrutve tu adhiśatrutā → samo … śatrutve tvadhiśatrutā. samaḥ m. nom. sg. «равный, нейтральный» (название ступени отношения); mitrariputve loc. sg. от mitra-ripu-tva «состояние [когда один] друг, [другой] враг»; tu; śatrutve loc. sg. от śatru-tva «состояние вражды»; adhiśatrutā f. nom. sg. «состояние adhiśatru, великая вражда». evam «так»; vivicya — absol. vi-vic «различив, рассмотрев»; daivajñaḥ m. nom. sg. «астролог, знаток судьбы»; jātakasya gen. sg. «рождённого / гороскопа»; phalam n. acc. sg. «плод»; vadet — opt. 3 sg. vad «пусть скажет».",
+      "literalRu": "Равный (sama) — при состоянии «друг — враг», но при состоянии вражды — адхишатрута. Так, различив, астролог пусть скажет плод рождённого.",
+      "literalEn": "Sama [is] in the state of friend [and] enemy; but in the state of enmity [there is] adhiśatrutā. Having thus discriminated, the astrologer should state the fruit of the native.",
+      "uncertainties": [
+        "mitrariputva буквально «состояние друг-враг»; имеется ли в виду сочетание одной дружеской и одной враждебной связи, прямо не сказано (это следует из контекста ст. 57–58).",
+        "śatrutva — «состояние вражды»; adhiśatrutā — абстрактное существительное от adhiśatru («сверх-враг»); буквальные значения терминов условны.",
+        "jātaka — «рождённый» или «гороскоп / натальная карта»."
+      ]
+    },
+    {
+      "number": "59",
+      "grammar": "Сандхи: svocce (sva + ucca → svocca) loc. sg. «в собственной экзальтации (высоком положении)»; svarkṣe = sva-ṛkṣe loc. sg. «в собственном знаке»; śubham phalam n. nom./acc. sg. «благой плод»; pūrṇa — в тексте без конечного -m/анусвары (вероятно pūrṇam, согласовано с phalam); trikoṇe loc. sg. «в триконе (треугольнике/трине)»; pādavarjitam = pāda-varjita n. nom./acc. sg. «с исключённой четвертью»; ardham n. «половина»; mitragehe = mitra-geha loc. sg. «в доме друга»; tu; pādamātram n. «только четверть»; prakīrtitam — PPP pra-kīrt «объявлено, провозглашено». Связка опущена; prakīrtitam, вероятно, относится ко всей последовательности.",
+      "literalRu": "В собственной экзальтации — полный благой плод; в триконе — [плод] с исключённой четвертью; в собственном знаке — половина; в доме друга — только четверть объявлена.",
+      "literalEn": "In [its] own exaltation — a full auspicious fruit; in a trine — [one] with a quarter excluded; in [its] own sign — a half; in a friend's house — only a quarter is declared.",
+      "uncertainties": [
+        "pūrṇa в источнике без конечного -m; вероятно pūrṇam (согласование с phalam) или наречное «полностью».",
+        "Не указано, от какой точки/знака отсчитываются svocca, trikoṇa, svarkṣa, mitrageha; референс в стихе не назван.",
+        "pādavarjita можно понять «без четверти» (3/4) или «с отнятой четвертью»; pāda здесь, вероятно, единица силы = четверть.",
+        "trikoṇa — «треугольник/трин»; конкретная трина (5-я или 9-я) не названа.",
+        "mitrageha — дом/знак друга; geha n. «дом, жилище»."
+      ]
+    },
+    {
+      "number": "60",
+      "grammar": "pādārdham n. «половина четверти, восьмая часть» (словарно); samabhe loc. sg. от sama-bha «в равном/нейтральном знаке» (bha = знак; ср. śatrubha = śatrugṛha); proktam PPP pra-vac «объявлено»; śūnyam n. «ноль, пусто»; nīcāstaśatrubhe — loc. sg., вероятно nīca-asta-śatru-bha «в знаке [планеты] в падении (nīca), заходе (asta) или во враждебном (śatru)»; tadvat нареч. «так же, подобно»; duṣṭaphalam n. «дурной плод»; brūyāt opt. 3 sg. brū «пусть скажет»; vyatyayena instr. sg. vyatyaya «обратным порядком, наоборот»; vicakṣaṇaḥ m. nom. sg. «проницательный [муж]».",
+      "literalRu": "Половина четверти (1/8) объявлена в равном [знаке]; ноль — в [знаке] падения, захода или врага. Так же проницательный пусть скажет дурной плод обратным порядком.",
+      "literalEn": "Half a quarter is declared in a neutral [sign]; zero in a debilitated, set, or enemy sign. Likewise the discerning one should state an evil result by reversal.",
+      "uncertainties": [
+        "nīcāstaśatrubhe — тёмное место: разбор nīca-asta-śatru-bha условен; asta может значить «заход / соединение с Солнцем»; не исключено иное деление или порча.",
+        "samabha словарно не засвидетельствовано; значение «нейтральный знак» выводится из sama и bha.",
+        "vyatyayena — «обратным порядком»; не уточнено, что именно обращается (порядок значений силы или что-либо иное).",
+        "tadvat может относиться к способу действия («так же»), а не к «дурному плоду».",
+        "pādārdha словарно = 1/8; чтение «полтора пада» грамматически маловероятно."
+      ]
+    },
+    {
+      "number": "61",
+      "grammar": "tryaṃśāḍhyaviśvabhāgaiḥ — instr. pl.: try-aṃśa-āḍhya-viśva-bhāga; viśva в bhūtasaṃkhyā = 13, bhāga «часть/градус», tryaṃśāḍhya «увеличенный на треть» → 13⅓° (13°20′); caturbhiḥ instr. pl. «с четырьмя» (существительное не выражено; по смыслу «с четырьмя знаками»); sahitaḥ PPP sah «соединённый с» + instr.; raviḥ nom. sg. «Солнце»; dhūmaḥ nom. sg. «Дхӯма» (букв. дым); nāma «по имени»; mahādoṣaḥ nom. sg. «великий порок»; sarvakarmavināśakaḥ nom. sg. «уничтожающий все деяния».",
+      "literalRu": "Солнце, соединённое с четырьмя [знаками] и с тринадцатью частями, увеличенными на треть (13°20′), — [это] по имени Дхӯма, великий порок, уничтожитель всех деяний.",
+      "literalEn": "The Sun joined with four [signs] and with the thirteen parts augmented by a third (13°20′) is Dhūma by name, a great fault, destroyer of all actions.",
+      "uncertainties": [
+        "tryaṃśāḍhya-viśvabhāga: понимание viśva = 13 (bhūtasaṃkhyā) и tryaṃśāḍhya = «плюс треть градуса» (13°20′) вероятно, но не единственно; возможны «часть целого (viśva)», «богатый тремя частями» и т. п.",
+        "caturbhiḥ: существительное при числительном не выражено; по смыслу вероятно «четырьмя знаками» (тогда всего 4 знака 13°20′); возможно и «четырьмя частями».",
+        "sarvakarma — «все деяния / обряды / карма»; mahādoṣaḥ — приложение к dhūma или отдельное сказуемое.",
+        "nāma может быть частью имени (Dhūma-nāman); здесь — наречие «по имени»."
+      ]
+    },
+    {
+      "number": "62",
+      "grammar": "dhūmaḥ nom. sg.; maṇḍalataḥ abl. sg. maṇḍala «от круга/диска/орбиты»; śuddhaḥ PPP śudh «очищенный; в матем. языке также вычтенный»; vyatīpātaḥ nom. sg. «Вьятипата»; atra «здесь / при этом»; doṣadaḥ nom. sg. «дающий порок»; saṣaḍbhaḥ = sa-ṣaḍ-bha nom. sg. «с шестью знаками»; vyatīpātaḥ; pariveṣaḥ nom. sg. «Паривеша (гало)»; atidoṣakṛt nom. sg. «чрезмерно причиняющий порок».",
+      "literalRu": "Дхӯма, вычтенный из круга, [есть] здесь Вьятипата, дающий порок. Вьятипата с шестью [добавленными] знаками здесь — Паривеша, чрезмерно причиняющий порок.",
+      "literalEn": "Dhūma, subtracted from the circle, [is] here Vyatīpāta, the fault-giver. Vyatīpāta here together with six signs [is] Pariveṣa, exceedingly fault-causing.",
+      "uncertainties": [
+        "maṇḍalataḥ śuddhaḥ: śuddha может значить «чистый» или «вычтенный»; без математического чтения фраза малопонятна; возможно также «очищенный от диска/орбиты».",
+        "saṣaḍbhaḥ: разбор sa-ṣaḍ-bha «с шестью знаками» условен; форма необычна и, возможно, искажена; не исключено «шестизначный».",
+        "pariveṣa, vyatīpāta здесь — имена точек (упаграх), а не только «ореол» и «порча».",
+        "atra — «здесь» или «в этом случае»."
+      ]
+    },
+    {
+      "number": "63",
+      "grammar": "pariveṣaḥ nom. sg.; cyutaḥ PPP cyu «сошедший, смещённый»; cakrāt abl. sg. «от круга»; indracāpaḥ nom. sg. «Индрачапа (радуга)»; tu; doṣadaḥ. vitryaṃśāsyaṣṭibhāgādhyaḥ — nom. sg. m., тёмное сложное образование (возможные деления: vi-tryaṃśa-aṣṭi-bhāga-āḍhyaḥ, vi-tryaṃśa-asya-aṣṭi-bhāga-āḍhyaḥ); ādhya с dental d, вероятно, опечатка вместо āḍhya «наделённый, увеличенный»; aṣṭi словарно может быть «число 16», tryaṃśa — «третья часть»; cāpaḥ nom. sg. «лук» (= Indracāpa); ketukhagaḥ nom. sg. = ketu-khaga «Кету-планета» (khaga «идущий по небу», также «планета»); aśubhaḥ «неблагоприятный».",
+      "literalRu": "Паривеша, сошедшая с круга, — но Индрачапа даёт порок. Лук (cāpa), наделённый [составом] vi-tryaṃśa и aṣṭi-bhāga, [и] Кету-планета — неблагоприятны.",
+      "literalEn": "Pariveṣa fallen from the circle — but Indracāpa is fault-giving. The bow (cāpa), endowed with vi-tryaṃśa and aṣṭi-bhāga, [and] the Ketu planet are inauspicious.",
+      "uncertainties": [
+        "vitryaṃśāsyaṣṭibhāgādhyaḥ — сильно испорченное/непонятное сложное слово; деление и смысл неясны (см. грамматику). Надёжно только окончание ...āḍhyaḥ «наделённый».",
+        "pariveṣaḥ cyutaḥ cakrāt: буквально «Паривеша, сошедшая с круга»; не сказано прямо, что получается Индрачапа, хотя порядок перечисления это предполагает; cakra — круг/диск/зодиак.",
+        "ketukhagaḥ: может быть «планета Кету» или «Кету, движущийся в небе»; неясно, отдельный ли это субъект или эпитет cāpaḥ.",
+        "aśubhaḥ ед. ч. может относиться только к cāpaḥ или к обоим субъектам.",
+        "indracāpaḥ в первой половине и cāpaḥ во второй, вероятно, одно и то же."
+      ]
+    },
+    {
+      "number": "64",
+      "grammar": "eka-rāśi-yutaḥ nom. sg. «соединённый с одним знаком» (или «в одном знаке»); ketuḥ nom. sg.; sūrya-tulyaḥ nom. sg. «равный Солнцу»; prajāyate — pass./Atm. 3 sg. pra-jan «рождается, возникает, становится»; aprakāśa-grahāḥ nom. pl. «не-светящиеся (невидимые) планеты»; ca; ete nom. pl. m. «эти»; pāpāḥ nom. pl. «злые, малефические»; doṣa-pradāḥ nom. pl. «дающие порок»; smṛtāḥ PPP smṛ nom. pl. «считаются, названы».",
+      "literalRu": "Кету, соединённый с одним знаком, рождается равным Солнцу. И эти не-светящиеся планеты считаются злыми, дающими порок.",
+      "literalEn": "Ketu joined with one sign is born equal to the Sun. And these non-luminous planets are remembered as evil, fault-giving.",
+      "uncertainties": [
+        "ekarāśiyutaḥ: можно понять «соединённый [с Солнцем] в одном знаке» (в том же знаке) или «с одним добавленным знаком (+1 знак)»; стих не уточняет, с чем соединён Кету.",
+        "sūryatulyaḥ — «равный Солнцу»: по положению, силе или вредоносности? Не сказано.",
+        "aprakāśa-grahāḥ — букв. «не-светящиеся/непроявленные планеты»; отнесение к упомянутым выше упаграхам — вывод из контекста.",
+        "prajāyate может значить «рождается / возникает / становится»."
+      ]
+    },
+    {
+      "number": "65",
+      "grammar": "sūrya-indu-lagna-geṣu — loc. pl. от geha (n. «дом»): «в домах/знаках Солнца, Луны и лагны»; eṣu loc. pl. «в этих»; vaṃśa-āyus-jñāna-nāśanam — n. nom./acc. sg. «уничтожение рода, жизни, знания» (āyus + jñāna → āyurjñāna); iti «так»; dhūma-ādi-doṣāṇām gen. pl. «пороков, начиная с Дхӯмы»; sthitiḥ nom. sg. «положение/описание»; padma-āsana-uditā nom. sg. f. «изречённая лотосопрестольным» (udita от vad «сказано» или от ud-i «возникло»).",
+      "literalRu": "В этих домах Солнца, Луны и лагны — уничтожение рода, жизни и знания. Так [изложено] положение пороков, начиная с Дхӯмы, изречённое лотосопрестольным.",
+      "literalEn": "In these houses of the Sun, Moon, and Lagna [there is] destruction of lineage, life, and knowledge. Thus [is] the account of the faults beginning with Dhūma, spoken by the lotus-seated one.",
+      "uncertainties": [
+        "sūryendulagnageṣu: не уточнено, что такое geha (знак, дом) и как соотносятся «дома Солнца, Луны и лагны»; буквально «в домах Солнца, Луны, лагны».",
+        "vaṃśa — род/линия (не «бамбук»); āyus — жизнь/продолжительность жизни; jñāna — знание.",
+        "nāśanam — существительное «уничтожение» или прилагательное «уничтожающий» (тогда согласование иное).",
+        "padmāsanoditā: udita можно возвести к vad «сказано» или к ud-i «возникло/поднялось»; padmāsana — эпитет Брахмы/Вишну/Шивы/Солнца; здесь имя не названо.",
+        "iti может завершать цитату или значить «так»."
+      ]
+    },
+    {
+      "number": "66",
+      "grammar": "ravi-vāra-ādi-śani-antam — adverbial acc. «начиная с дня Рави (воскресенья) и кончая Шани (субботой)»; gulikādi n. sg. «Гулика и прочие»; nirūpyate — pass. 3 sg. nir-ūp «определяется/устанавливается»; divasān acc. pl. divasa «дни» (или «дневное время»); aṣṭadhā «на восемь частей»; bhaktvā — absol. bhaj «разделив»; vāreśāt abl. sg. «от владыки дня»; gaṇeyat — вероятно, опечатка вместо gaṇayet, opt. 3 sg. gaṇ «пусть считает»; kramāt abl. «по порядку».",
+      "literalRu": "Гулика и прочие определяются [начиная] с дня Рави и до Шани. Разделив день на восемь частей, пусть считает от владыки дня по порядку.",
+      "literalEn": "Gulika and the rest are determined [beginning] from Ravi's day and ending with Śani. Having divided the day into eight parts, one should count from the day-lord in order.",
+      "uncertainties": [
+        "gaṇeyat выглядит опечаткой вместо gaṇayet (opt. 3 sg. gaṇ); форма с -e- ненормативна.",
+        "divasān — acc. pl. «дни» / «дневное время»; неясно, почему множественное число (возможно, собирательное «дни»).",
+        "gulikādi — «Гулика и др.»; не сказано, все ли упаграхи имеются в виду.",
+        "ravivārādiśanyantam — «от воскресенья до субботы» (или буквально «с днём Рави в начале и Шани в конце»).",
+        "vāreśa — владыка дня (планета дня недели)."
+      ]
+    },
+    {
+      "number": "67",
+      "grammar": "aṣṭmoṃ'śo — вероятно, aṣṭamo 'ṃśaḥ (в тексте «aṣṭmoṃ'śo»); nom. sg. «восьмая часть»; nirīśaḥ nom. sg. «не имеющая владыки» (nir-īśa); syāt opt. 3 sg. as «пусть будет / должна быть»; chanyaṃśaḥ — sandhi: syāt + śanyaṃśaḥ → syāc chanyaṃśaḥ; śanyaṃśa «часть Шани» (śani + aṃśa); gulikaḥ nom. sg.; smṛtaḥ «считается/назван»; rātrim acc. sg. rātri «ночь»; api «также»; aṣṭadhā; kṛtvā absol. kṛ «сделав»; vāreśāt abl.; pañcamāt abl. «от пятого»; itaḥ «отсюда, начиная с этого места».",
+      "literalRu": "Восьмая часть должна быть без владыки; часть Шани считается Гуликой. Разделив также ночь на восемь [частей], [считай] от владыки дня, начиная с пятого.",
+      "literalEn": "The eighth part should be lordless; the part of Śani is remembered as Gulika. Having also divided the night into eight [parts], [count] from the day-lord, starting from the fifth.",
+      "uncertainties": [
+        "aṣṭmoṃ'śo — испорченное написание; вероятно aṣṭamo 'ṃśaḥ «восьмая часть».",
+        "chanyaṃśo (śanyaṃśa) — вероятно «часть Шани»; не исключено иное восстановление (например, śūnyāṃśa «пустая часть»).",
+        "nirīśaḥ — «без владыки»; чья именно восьмая часть остаётся без владыки, не сказано.",
+        "vāreśāt pañcamād itaḥ: неясно, «начиная с пятой [части] от владыки дня» или «от владыки дня начиная с пятого [дня недели]»; возможно также деление pañcama-āditaḥ «начиная с пятого».",
+        "rātrim — ночь; порядок отсчёта ночью не раскрыт."
+      ]
+    },
+    {
+      "number": "68",
+      "grammar": "gaṇayet — opt. 3 sg. gaṇ «пусть сосчитает» (в сандхи gaṇayed aṣṭamaḥ); aṣṭamaḥ nom. sg. «восьмой»; khaṇḍaḥ nom. sg. «отрезок, часть»; niṣyatiḥ nom. sg. f. — имя собственное (название восьмой части); parikīrtitaḥ PPP pari-kīrt «объявлен, назван»; śnyaṃśaḥ — вероятно, śanyaṃśaḥ «часть Шани» (с выпавшим -a-); gulikaḥ; proktaḥ PPP pra-vac «провозглашён»; ravyaṃśaḥ = ravi-aṃśaḥ «часть Рави (Солнца)»; kālasaṃjñakaḥ nom. sg. «носящий имя Кāла» (kāla-saṃjñaka).",
+      "literalRu": "Сосчитанная восьмая часть объявлена «Нишьяти». Часть Шани провозглашена Гуликой; часть Рави — носящая имя Кāла.",
+      "literalEn": "The counted eighth part is declared Niṣyati. The śanya-aṃśa is proclaimed Gulika; the Sun's part [is] named Kāla.",
+      "uncertainties": [
+        "śnyaṃśo — почти наверняка искажено; наиболее вероятно śanyaṃśaḥ «часть Шани», но возможно śūnyāṃśaḥ «пустая часть».",
+        "niṣyatiḥ — не словарное нарицательное слово; вероятно, собственное имя восьмой части/точки; этимология неясна.",
+        "gaṇayedaṣṭamaḥ — возможно, следует читать gaṇayet aṣṭamaḥ (оптатив gaṇ) или aṣṭamaṃ khaṇḍam; согласование aṣṭamaḥ khaṇḍaḥ допустимо.",
+        "kālasaṃjñakaḥ — «имеющий имя Кāла» или «называемый Временем»; kāla — имя упаграхи.",
+        "ravyaṃśa — часть Рави; не исключено, что это особая точка."
+      ]
+    },
+    {
+      "number": "69",
+      "grammar": "bhaumāṃśaḥ = bhauma-aṃśaḥ «часть Бхаумы (Марса)»; mṛtyuḥ nom. sg. — имя упаграхи «Смерть»; ādiṣṭaḥ PPP ā-diś «назначен, указан»; gurvaṃśaḥ = guru-aṃśaḥ «часть Гуру (Юпитера)»; yamaghaṇṭkaḥ — вероятно, yama-ghaṇṭakaḥ / Yamaghaṇṭa (имя упаграхи; ср. yamaghaṇṭa — название астрологической йоги); somyāṃśaḥ = somya-aṃśaḥ «часть Сомьи»; ardhapraharakaḥ — «Ардхапрахара-ка»; svasvadeśodbhavaḥ = sva-sva-deśa-udbhavaḥ «возникший в своём собственном месте»; sphuṭaḥ nom. sg. «ясный, точный».",
+      "literalRu": "Часть Бхаумы назначена [как] Мритью; часть Гуру — Ямагханта(ка); часть Сомьи — Ардхапрахарака; [они] возникшие в своих собственных местах, точные.",
+      "literalEn": "The part of Bhauma is assigned Mṛtyu; the part of Guru [is] Yama-ghaṇṭa(ka); the part of Somya [is] Ardhaprahara(ka); [they are] arisen in their own respective places, exact.",
+      "uncertainties": [
+        "yamaghaṇṭkaḥ — ненормативное написание; вероятно yamaghaṇṭa- или yamaghaṇṭaka-; в словаре yamaghaṇṭa — название астрологической йоги, здесь — имя упаграхи.",
+        "somyāṃśaḥ: somya может относиться к Соме/Луне, а не к Меркурию (saumya); контекст (Бхаума—Марс, Гуру—Юпитер) намекает на планету, но прямо она не названа. Возможно, имеется в виду Меркурий.",
+        "svasvadeśodbhavaḥ sphuṭaḥ: неясно, относится ли ко всем перечисленным частям или только к Ардхапрахаре; sphuṭa — «точный [долготный]» или «явный».",
+        "ardhapraharakaḥ: букв. «полу-прахара» (prahara — стража/3 часа; ardhaprahara = 1,5 часа); также имя упаграхи."
+      ]
+    },
+    {
+      "number": "70",
+      "grammar": "gulika-iṣṭa-vaśāt abl. sg. «по силе / вследствие iṣṭa Гулики»; iṣṭa здесь, вероятно, «желаемое [время]» (iṣṭakāla); lagnam n. nom./acc. sg.; sphuṭam n. «точная/явная»; yat relative; svasvadeśajam = sva-sva-deśa-ja «рождённая в своём месте»; gulikam n. nom./acc. sg. — предикат при lagnam; procyate pass. 3 sg. pra-vac «называется, объявляется»; tasmāt abl. «оттого, поэтому»; jātakasya gen. sg.; phalam acc. sg.; vadet opt. 3 sg.",
+      "literalRu": "По силе iṣṭa Гулики то точное ланьгна, которое рождено в своём собственном месте, называется Гуликой; оттого пусть скажет плод рождённого.",
+      "literalEn": "By the force of Gulika's iṣṭa, whichever exact lagna is born of its own respective place — that is called Gulika; from that one should declare the fruit of the native.",
+      "uncertainties": [
+        "gulikeṣṭa: iṣṭa не определено; вероятно «желаемое/выбранное [время] Гулики» (iṣṭakāla), но возможно «желаемая долгота» или иной технический смысл.",
+        "gulikaṃ procyate: gulikam n. nom./acc. sg.; при пассиве ожидалось бы nom., поэтому вероятно, что это именная часть сказуемого при lagnam (n.) — «[это ланьгна] называется Гуликой»; формально возможно и винительное при безличном procyate.",
+        "svasvadeśaja — «рождённый в своём месте»; не уточнено, что такое «своё место» (знак/дом/направление).",
+        "lagnam sphuṭam: sphuṭa — «точное/явное»; возможно наречное «точно»."
+      ]
+    },
+    {
+      "number": "71",
+      "grammar": "bhāṃśa-pāda-samaiḥ instr. pl. «равными падам бхамш»; bhāṃśa m. «часть созвездия/знака» (MW: portion of an asterism); prāṇaiḥ instr. pl. «пранами» (prāṇa — мера времени); cara-ādi-arka-trikoṇa-bhāt abl. sg. «от знака, который есть трикона (трин) Солнца, [и] подвижный и т. д.»; udaya-ādi-iṣṭa-kāla-antam acc. adv. «до конца желаемого времени от восхода»; yat bham «какой знак»; prāṇapadam nom./acc. sg. «Пра̄напада»; hi «именно, же»; tat «то».",
+      "literalRu": "Пранами, равными падам бхамш, от знака — триконы Солнца, [начиная с] подвижных и т. д. — до конца желаемого времени от восхода: какой знак [получится], тот именно и есть Пра̄напада.",
+      "literalEn": "With prāṇas equal to the pādas of bhāṃśas, from the sign that is the trine of the Sun, [which is] movable and so on, up to the end of the desired time from sunrise — whichever sign [that is], that indeed is Prāṇapada.",
+      "uncertainties": [
+        "bhāṃśapādasamaiḥ prāṇaiḥ: буквально «с пранами, равными падам бхамш»; не указано, сколько пранов соответствует одному паду (возможна импликация 1 пад = 200 пранов при сутках = 21600 пранов).",
+        "bhāṃśa — часть накшатры/созвездия; pāda — четверть.",
+        "carādyarkatrikoṇabhāt: возможно «от знака, являющегося трином Солнца, [а именно] подвижного и т. д.»; или cara-ādi-arka — эпитет Солнца «источник движения»; или «от подвижного знака, [взятого] как трин Солнца». Толкование неоднозначно.",
+        "udayādiṣṭakālāntam — «до конца iṣṭa-kāla от восхода»; udaya-ādi может быть «начиная с восхода»; iṣṭa-kāla — «желаемое время» (в астрологии — время от восхода до рождения).",
+        "bham — знак/созвездие; Prāṇapada — технический термин, оставлен в транслитерации."
+      ]
+    },
+    {
+      "number": "72",
+      "grammar": "Сандхи: sveṣṭakālaṃ (sva-iṣṭa-kāla), tithyāptam (tithi-āpta или tithyā + āpta), carāgadvibhasaṃsthe'rke (… saṃsthe arke), pañcamād itaḥ и т. п. sveṣṭakālam acc. sg. «свой iṣṭa-kāla»; palīkṛtya — absol. от palī-kṛ «превратив в палы» (pala — мера времени); tithyāptam «полученное титхи» (tithi + āpta), n. sg.; bhādikam — тёмное слово, возможно bha/bhā + ādika «начиная с бха (знака/созвездия)» или производное от bhā; ca; yat relative. carāgadvibhasaṃsthe — loc. sg., вероятно искажённое; возможна конъектура carādi-vibhāgasaṃsthe «когда Солнце находится в отделе, начиная с подвижного [знака]»; arke loc. sg. «когда Солнце»; bhanau loc. sg. — вероятно, bhanu «Солнце» (или искажение); yuṅ — вероятно, sandhi от yuj/yug перед n; navame loc. sg. «в девятом»; sute loc. sg. «в сыне» (suta) или иное.",
+      "literalRu": "Свой iṣṭa-kāla превратив в палы, то, что получено титхи и [есть] bhādika, — при Солнце, находящемся в carāgadvibha, в bhanu, при соединении в девятом, в сыне — …",
+      "literalEn": "Having made one's own iṣṭa-kāla into palas, [and] that which is obtained by the tithi and [is] bhādika — when the Sun is situated in carāgadvibha, in bhanu, having joined in the ninth, in the son — …",
+      "uncertainties": [
+        "Стих 72 сильно испорчен; связная синтаксическая конструкция не восстанавливается без конъектур. Перевод передаёт слова по возможности буквально; «…» отмечает незавершённость.",
+        "carāgadvibhasaṃsthe — вероятно, ошибка; допустимая конъектура carādi-vibhāgasaṃsthe «когда Солнце находится в отделе/доле, начиная с подвижного [знака]»; но это лишь догадка.",
+        "bhanau — loc. sg. от bhanu/bhānu «Солнце»; тогда arke bhanau — плеоназм («когда Солнце [находится] в Солнце»), что указывает на порчу; возможно, следует читать bhave/bhane (в знаке) или иное.",
+        "yuṅ — вероятно, sandhi от yuj (соединять) или yug (пара) перед n-; форма и синтаксическая роль неясны.",
+        "navame sute — буквально «в девятом, в сыне»; sute — loc. sg. от suta «сын» (или sutā «дочь»); возможно, «в девятом [знаке] от сына» или искажение.",
+        "tithyāptam — можно делить как tithi-āpta «полученное титхи» или tithyā āptam «достигнутое титхи»; bhādika — не словарное слово; возможно, «относящееся к бха (знаку/созвездию)» или «начиная с бха».",
+        "palīkṛtya — «обратив в палы» (pala — мера времени); точное значение и дальнейшая арифметика в стихе не ясны."
+      ]
+    },
+    {
+      "number": "73",
+      "grammar": "sphuṭam — нареч. «точно» или n. acc. «точное»; prāṇapada-ākhyam «именуемое Пра̄нападой»; tat lagnam n. acc. sg. «то ланьгна»; jñeyam gerundive jñā «должно знать»; dvija-uttama voc. sg. «о лучший из дваждырождённых»; lagnāt abl. «от лагны»; dvi-koṇe loc. sg. «в двуконе» (тёмный термин; словарно «двуугольный»); turye loc. sg. «в четвёртом»; ca; rājye loc. sg. «в царстве» (обычно 10-й дом); prāṇapadam n. nom. sg.; tadā «тогда».",
+      "literalRu": "То ланьгна, именуемое точной Пра̄нападой, должно знать, о лучший из дваждырождённых. От лагны — в двуконе (dvikoṇa), в четвёртом и в «царстве» (rājya), тогда [это] Пра̄напада.",
+      "literalEn": "That lagna called the exact Prāṇapada is to be known, O best of the twice-born. From the lagna, in the two-cornered (dvikoṇa), in the fourth, and in the royal (rājya) [house] — then [it is] Prāṇapada.",
+      "uncertainties": [
+        "dvikoṇe — словарное значение только «двуугольный»; в астрологическом контексте может обозначать 2-й дом, два трина (5-й и 9-й) или иное; стих не поясняет. Главная неоднозначность стиха.",
+        "turye — «в четвёртом»; существительное (bhāva/rāśi?) не названо; turya также «четверть».",
+        "rājye — букв. «в царстве»; понимается как 10-й дом от лагны, но это условность; слова «дом» в стихе нет.",
+        "prāṇapadākhyaṃ ... lagnaṃ — отождествляет ли Prāṇapada с лагной или речь о точке, вычисляемой как лагна.",
+        "dvija-uttama — обращение к слушателю."
+      ]
+    },
+    {
+      "number": "74",
+      "grammar": "śubham janma n. acc./nom. sg. «благоприятное рождение»; vijānīyāt opt. 3 sg. vi-jñā «пусть узнает / считает»; tathā eva «точно так же»; ekādaśe loc. sg. «в одиннадцатом»; api ca «также и»; anya-sthāne loc. sg. «в другом месте»; sthitam n. nom./acc. sg. PPP sthā «находящееся»; cet «если»; syāt opt. 3 sg. as «будет / окажется»; tadā «тогда»; janma-aśubham n. «неблагоприятное рождение»; vadet «пусть скажет».",
+      "literalRu": "Благоприятным рождение пусть узнает [и] точно так же в одиннадцатом. Если [оно] находится в другом месте, тогда пусть скажет, что рождение неблагоприятно.",
+      "literalEn": "One should know the birth auspicious, and likewise in the eleventh also. If it is situated in another place, then one should say the birth is inauspicious.",
+      "uncertainties": [
+        "janma — подлежащее/дополнение «рождение»; неясно, «благоприятное рождение» или «благоприятно [для] рождения».",
+        "sthitam — средний род; относится к подразумеваемому prāṇapadam (n.) из ст. 73.",
+        "ekādaśe — «в одиннадцатом [доме/знаке от лагны]»; слово «дом» не выражено.",
+        "tathaiva ... api ca усиливает «также и»; anyasthāne — «в другом месте» (любом ином, кроме перечисленных)."
+      ]
+    }
+  ]
+}

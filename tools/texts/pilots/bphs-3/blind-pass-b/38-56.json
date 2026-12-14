@@ -1,0 +1,181 @@
+{
+  "range": "38-56",
+  "translator": "pass-b",
+  "verses": [
+    {
+      "number": "38",
+      "ru": "Владыки года, месяца, дня и часа сильны; начиная с Шани, Мангалы, Будхи, Гуру, Шукры, Чандры и Рави, каждый следующий мощнее по мере возрастания (вриддхи).",
+      "en": "The lords of the year, the month, the day and the hour are strong; beginning with Śani, Maṅgala, Budha, Guru, Śukra, Candra and Ravi, each next one is more powerful by increase (vṛddhi).",
+      "notes": "«śamaṃbuguśucaṃrādyā» — сжатый перечень сокращений: Ша, Ма, Бу, Гу, Шу, Ча, Ра = Шани, Мангала, Будха, Гуру, Шукра, Чандра, Рави; «ādyāḥ» — «начиная с…». «vṛddhitaḥ» — «по возрастанию/по старшинству»; «vīryavattaraḥ» стоит в ед. ч. при мн. «patayaḥ» (согласование с подразумеваемым «patiḥ» или порча вместо -āḥ).",
+      "uncertainties": [
+        "śamaṃbuguśucaṃrādyā — дефектная сокращённая строка; читаю как перечень планет от Шани до Рави.",
+        "vṛddhito vīryavattaraḥ — смысл vṛddhitaḥ («по возрастанию» или «по старшинству») и ед. ч. vīryavattaraḥ при мн. patayaḥ неясны; возможно, утрачено -āḥ."
+      ]
+    },
+    {
+      "number": "39",
+      "ru": "Когда Солнце [находится в знаке], сын Солнца (Шани) порождает тучных и несчастливых; Чандра — наделённых молоком; сын Земли (Мангала) — [обладающих] острым [вкусом] и тому подобным.",
+      "en": "When the Sun [is in a sign], the son of the Sun (Saturn) generates the stout and the ill-fated; the Moon likewise those endowed with milk; the son of Earth (Mars) those beginning with pungent [taste].",
+      "notes": "«sūrye» — loc. abs. без определяемого («при Солнце»); вероятно, пропущено «в знаке», каком — не сказано. Дополнения при «janayati» — субстантивированные прилагательные без существительного; по контексту 40 (puṣpavṛkṣa, saphalāphala, nīrasa) речь, вероятно, о растениях/деревьях. «kaṭukādyān» — «начиная с острого» (о вкусе).",
+      "uncertainties": [
+        "sūrye — неясно, о каком условии/знаке речь (locative absolute без уточнения); вероятно, пропущено слово вроде rāśau.",
+        "Объект при janayati не назван; что это растения/деревья — контекстуальная догадка (ср. 40)."
+      ]
+    },
+    {
+      "number": "40",
+      "ru": "Когда сын Бхригу (Шукра) [находится в знаке], [он порождает] цветущее дерево; Гуру и Джня (Юпитер и Меркурий) — плодоносящее и бесплодное; а сын Солнца (Шани) — бессочные. Так должно понимать планеты, о дваждырождённый.",
+      "en": "When Bhṛgu's son (Venus) [is in a sign], [he generates] a flowering tree; Guru and Jñā (Jupiter and Mercury), the one with fruit and the one without fruit; and the son of the Sun (Saturn), the sapless ones. Thus the planets are to be understood, O twice-born.",
+      "notes": "«bhṛgoḥ putre» — loc. sg. «в сыне Бхригу»: либо loc. abs. «когда Шукра [в знаке]», либо порча им. «bhṛgoḥ putraḥ». «gurujñau» — им. дв. «Гуру и Джня»; «saphalāphalau» — дв. ч. «плодоносящий и бесплодный». «sūryaputra» снова = Шани; «nīrasān» — «лишённых сока».",
+      "uncertainties": [
+        "bhṛgoḥ putre — loc. sg. «в сыне Бхригу»; возможно, искажение им. bhṛgoḥ putraḥ; синтаксис первой пады неясен.",
+        "saphalāphalau — дв. ч.: относятся ли два прилагательных к двум планетам или к двум видам деревьев, не совсем ясно."
+      ]
+    },
+    {
+      "number": "41",
+      "ru": "Раху — касты чандала, а Кету — иной касты; для Шикхи (Кету), Сварбхану (Раху) и Манды (Шани) местом (обителью) назван термитник (валмика).",
+      "en": "Rāhu is of the Caṇḍāla caste, and Ketu is of another caste; for Śikhi (Ketu), Svarbhānu (Rāhu) and Manda (Saturn), a termite-mound (valmīka) is said to be the place.",
+      "notes": "«jātyantara» — «иной касты» (какая — не сказано). «valmīka» — термитник; «sthānam» — место, обиталище. «śikhi» = Кету, «svarbhānu» = Раху, «manda» = Шани.",
+      "uncertainties": [
+        "jātyantara — «иной касты»: какая каста имеется в виду, не сказано; возможно, «смешанного происхождения»."
+      ]
+    },
+    {
+      "number": "42",
+      "ru": "Пёстрая заплатанная одежда (читракантха) — у змеиного владыки (Раху); Кету, о дваждырождённый, — с дырами (чхидраюта). Свинец (сиса) — Раху; синий камень (ниламани) — Кету, о лучший из дваждырождённых.",
+      "en": "A variegated patched garment (citrakanthā) [belongs] to the lord of serpents (Rāhu); Ketu, O twice-born, is possessed of holes (chidrayuta). Lead (sīsa) is Rāhu's; a blue gem (nīlamaṇi) is to be known as Ketu's, O best of the twice-born.",
+      "notes": "«citrakanthā» — букв. «пёстрая кантха»; kanthā — заплатанное/лоскутное одеяние; понимаю как пёструю одежду Раху (в ряду одежд 43–44). «chidrayuta» — «с отверстиями/дырами»; вероятно, об одежде Кету, но предмет не назван. «sīsa» — свинец (словари дают и «олово»); «nīlamaṇi» — синий камень (сапфир); «phanīndra» = Раху.",
+      "uncertainties": [
+        "citrakanthā — возможно, не «одежда» (ср. citrakaṇṭha «голубь»); по контексту одежд 43–44 понимаю как пёстрое заплатанное одеяние.",
+        "chidrayuta — к чему относится «с дырами» (одежда Кету или сам Кету), не сказано.",
+        "sīsa — свинец или олово (словари допускают оба)."
+      ]
+    },
+    {
+      "number": "43",
+      "ru": "У Гуру — жёлтая одежда, о дваждырождённый; у Бхригу (Шукры) — равным образом кшаума (льняная ткань); красная кшаума — у Бхаскары (Солнца); у Инду (Луны) — белая кшаума, о дваждырождённый.",
+      "en": "Guru's is a yellow garment, O twice-born; Bhṛgu's (Venus's) likewise kṣauma (linen); the Sun's is red kṣauma; the Moon's kṣauma is white, O twice-born.",
+      "notes": "«kṣauma» — льняная ткань (MW: linen); в астрологических переводах иногда «шёлк», поэтому оставляю транслитерацию с пояснением. «pītāmbara» — «жёлтая одежда»; «bhāskara» = Солнце, «indu» = Луна.",
+      "uncertainties": [
+        "kṣauma — лён/льняная ткань, не шёлк; в астрологическом употреблении возможно и «шёлк»."
+      ]
+    },
+    {
+      "number": "44",
+      "ru": "У Будхи — чёрная кшаума; у Куджи (Мангалы) — красная одежда; у Шани — пёстрая одежда, о дваждырождённый; а также равным образом одежда из патты (шёлковая).",
+      "en": "Mercury's is black kṣauma; Mars's is a red garment; Saturn's garment is variegated, O twice-born, and likewise a paṭṭa garment (silk).",
+      "notes": "«paṭṭavastraṃ tathaiva ca» — грамматически продолжает «vastraṃ citraṃ śaneḥ»: одежда Шани — пёстрая и, равным образом, шёлковая; если это отдельный предмет, субъект не назван (возможно, Раху/Кету). «paṭṭa» — ткань, шёлк (MW: coloured/fine cloth, woven silk); «citraṃ vastram» — пёстрая одежда.",
+      "uncertainties": [
+        "paṭṭavastraṃ tathaiva ca — может относиться к Шани (как в переводе) либо быть отдельной одеждой с пропущенным субъектом (Раху/Кету).",
+        "paṭṭa — шёлк/парча/полоса ткани; точное значение неоднозначно."
+      ]
+    },
+    {
+      "number": "45",
+      "ru": "У Бхригу — весна (васанта); у Куджи и Бхану — лето (гришмака); у Чандры — сезон дождей (варша); осень же — у Вида (Знающего).",
+      "en": "Bhṛgu's (Venus's) season is spring; that of Kuja (Mars) and Bhānu (Sun) is summer; the rainy season is to be known as the Moon's; and autumn likewise of Vida (the knowing one).",
+      "notes": "«vidaḥ» — род. п. ед. ч. от «vid» «знающий»; вероятно, эпитет или искажение «Будха» (Меркурий, чей сезон — осень); буквально «у знающего». «grīṣmakaḥ» — лето; «śarad» — осень.",
+      "uncertainties": [
+        "vidaḥ — тёмное слово; вероятно, искажённое «Будха» (Меркурий, его сезон — осень) или эпитет «знающий»; перевожу буквально."
+      ]
+    },
+    {
+      "number": "46",
+      "ru": "Хеманта (ранняя зима) — у Гуру, о дваждырождённый; у Шани же — шишира (поздняя зима). Восемь месяцев — у Сварбхану (Раху); три месяца — у Кету, о дваждырождённый.",
+      "en": "Hemanta (early winter) is to be known as Guru's; Śiśira (late winter) as Śani's, O twice-born. Eight months belong to Svarbhānu (Rāhu); three months, O twice-born, to Ketu.",
+      "notes": "«hemanta» и «śiśira» — ранняя и поздняя зима. «aṣṭau māsāḥ» и «māsatrayam» — при Раху и Кету подразумевается длительность их сезона (8 и 3 месяца); глагол не выражен.",
+      "uncertainties": []
+    },
+    {
+      "number": "47",
+      "ru": "Раху, Ара (Мангала), Пангу (Шани) и Чандра — да будут известны как дхату-кхечары (планеты минералов/стихий). Две корневые планеты (мула-грахи) — Солнце и Шукра; остальные называются джива (живые).",
+      "en": "Rāhu, Āra (Mars), Paṅgu (Saturn) and Candra are to be known as the dhātukhecaras ('mineral/element planets'). The two root planets (mūlagrahas) are the Sun and Venus; the others are designated jīva ('living').",
+      "notes": "«dhātukhecarāḥ», «mūlagrahau», «jīvasaṃjñakāḥ» — технические обозначения, их содержание в стихе не раскрыто; перевожу с транслитерацией. «rāhvārapaṃgucandraḥ» = Раху, Ара (Марс), Пангу (Шани), Чандра. «aparā» — вероятно, «прочие» (форма, возможно, искажена вместо apare/aparāḥ).",
+      "uncertainties": [
+        "dhātukhecarāḥ, mūlagrahau, jīvasaṃjñakāḥ — смысл классификации неясен; текст его не объясняет.",
+        "aparā — вероятно, «прочие»; согласование ненормативно (ожидалось бы apare/aparāḥ)."
+      ]
+    },
+    {
+      "number": "48",
+      "ru": "Среди планет Манда (Шани) — старейший, дарующий прирост жизни; в естественном [порядке] он даёт многие годы, о лучший из дваждырождённых.",
+      "en": "Among the planets Manda (Saturn) is the eldest, the giver of increase of lifespan; in the natural (naisargika) [order] he grants many years, O best of the twice-born.",
+      "notes": "«vṛddha» — старый/старший (обыгрывается с «āyur-vṛddhi» — «прирост жизни»). «naisargike» — loc. «в естественном [порядке/состоянии]». «bahusamān» — acc. pl. от bahu-sama «многие годы» (sama «год»); возможно и «многих равных».",
+      "uncertainties": [
+        "naisargike bahusamān dadāti — синтаксис тёмный: принято «в естественном порядке дарует многие годы»; возможно чтение «многих равных»."
+      ]
+    },
+    {
+      "number": "49",
+      "ru": "Овен, Телец, Козерог (Мрига), Дева, Рак, Рыбы и Весы — в порядке [планет] начиная с Солнца это названы знаками возвышения (учча-раши).",
+      "en": "Aries, Taurus, Capricorn (Mṛga), Virgo, Cancer, Pisces and Libra — in order from the Sun onwards, these are declared the signs of exaltation (ucca-rāśi).",
+      "notes": "«mṛga» («олень») здесь — название Козерога (makara): знак возвышения Марса. «uccarāśyaḥ» = ucca-rāśayaḥ, «знаки возвышения». Порядок планет — от Солнца: Солнце, Луна, Марс, Меркурий, Юпитер, Венера, Сатурн.",
+      "uncertainties": [
+        "mṛga — «олень», здесь, по-видимому, Козерог (makara); возможно иное название знака."
+      ]
+    },
+    {
+      "number": "50",
+      "ru": "Десять, три, двадцать восемь, пятнадцать, пять, двадцать семь и двадцать [долей] — [таковы градусы возвышения Солнца и прочих по порядку]. Седьмой знак от возвышения — падение (нича); оно объявлено [приходящимся] на те же самые доли.",
+      "en": "Ten, three, twenty-eight, fifteen, five, twenty-seven and twenty [degrees]: [these are the exaltation degrees of the Sun and the rest in order]. The seventh sign from exaltation is debilitation (nīca); it is declared [to fall] at those very degrees.",
+      "notes": "Числа: daśa 10, trayaḥ 3, aṣṭāśvi 28 (тёмное; ср. aṣṭāviṃśati), tithyaḥ 15, akṣā 5, bhamitā 27 (bha = 27 накшатр), nakhāḥ 20 (ногти). «tair evāṃśaiḥ» — «теми же амшами»; «uccāt saptamabham» — «седьмой знак от возвышения».",
+      "uncertainties": [
+        "aṣṭāśvi — неясное числительное; по ряду градусов возвышения (10, 3, 28, 15, 5, 27, 20) понимаю как 28.",
+        "bhamitā — разбираю как 27 (bha = 27 накшатр); чтение не вполне надёжно."
+      ]
+    },
+    {
+      "number": "51",
+      "ru": "У Солнца во Льве — двадцать долей: [это] трикона; в остальных [долях] — собственный [знак] (свабха). Возвышение Луны — в Тельце, три доли; остальные доли — трикона.",
+      "en": "For the Sun in Leo, twenty aṃśas: [these are] the trine-portion (mūlatrikoṇa); in the remainder, the own-sign (svabha) [status]. The Moon's exaltation is in Taurus, three aṃśas; the remaining aṃśas are the trine-portion (mūlatrikoṇa).",
+      "notes": "«trikoṇam» здесь — технически мулатрикона (корневая тригона); «apare» — «в остальном/остальные»; «svabham» — «собственный [знак]» (svakṣetra). У Луны 3° — возвышение, остальные градусы Тельца — мулатрикона. Связка не выражена.",
+      "uncertainties": [
+        "trikoṇam apare svabham — эллиптическая тёмная формула; принято «трикона (мулатрикона), а в остатке — собственный знак»; для Луны — «остальные амши — трикона»."
+      ]
+    },
+    {
+      "number": "52",
+      "ru": "У Мангалы в Овне — двенадцать долей; [это] трикона, а в остальных — собственный [знак]. Возвышение Будхи в Деве объявлено [равным] пятнадцати долям.",
+      "en": "For Mars in Aries, twelve aṃśas; [these are] the trine-portion; in the remainder, the own-sign [status]. Mercury's exaltation in Virgo is declared as fifteen aṃśas.",
+      "notes": "«arkāṃśāḥ» — букв. «доли Солнца»; принимаю 12 (число Ādityas; ср. мулатрикона Марса в Овне 0–12°). «uccaṃ budhasya kanyāyām ... pañcadaśāṃśakāḥ» — 15° возвышения Меркурия в Деве. «bhaumasya» — род. п. «Мангалы».",
+      "uncertainties": [
+        "arkāṃśāḥ — «доли Солнца»; принимаю 12 (мулатрикона Марса), хотя можно понять и как 10 (градус возвышения Солнца)."
+      ]
+    },
+    {
+      "number": "53",
+      "ru": "Затем объявлены пять долей — трикона; в остальных — собственный [знак]. У Дживы (Юпитера) в Стрельце — десять долей; [это] трикона, а в остальных — собственный [знак].",
+      "en": "Thereafter five aṃśas are declared [as] the trine-portion; in the remainder, the own-sign [status]. For Jīva (Jupiter) in Sagittarius, ten aṃśas: [these are] the trine-portion; in the remainder, the own-sign [status].",
+      "notes": "«tataḥ» — «после этого»: продолжение о Меркурии из 52 (после 15° возвышения в Деве 5° — мулатрикона, т. е. 16–20°). «cāpe» — «в Стрельце»; «jīvasya» — Юпитер. Формула «trikoṇam apare svabham» та же, что в 51–52.",
+      "uncertainties": [
+        "tataḥ отсылает к предыдущему стиху (Меркурий); без 52-го границы 16–20° неясны."
+      ]
+    },
+    {
+      "number": "54",
+      "ru": "У Шукры в Весах — пятнадцать долей (титхи-амши); [это] трикона, а в остальных — собственный [знак]. У Шани в Водолее — двадцать долей; [это] трикона, а в остальных — собственный [знак].",
+      "en": "For Venus in Libra, fifteen aṃśas: [these are] the trine-portion; in the remainder, the own-sign [status]. For Saturn in Aquarius, twenty aṃśas: [these are] the trine-portion; in the remainder, the own-sign [status].",
+      "notes": "«tithyaṃśāḥ» — 15 амш (tithi = 15); «kumbhe» — Водолей. Та же формула мулатриконы/свабхи, что в 51–53.",
+      "uncertainties": []
+    },
+    {
+      "number": "55",
+      "ru": "Считая от собственной мулатриконы (корневой тригоны): владыки 4-го (сукха), 2-го (сва), 12-го (антья), 5-го (дхи), 9-го (дхарма), 8-го (аюс) [знаков] и собственного возвышения (сва-тунга) — друзья; владыки остальных — враги; прочие же — «равные» (сама) и отмечены обоими признаками.",
+      "en": "Counted from one's own mūlatrikoṇa (root-trine): the lords of the 4th (sukha), 2nd (sva), 12th (antya), 5th (dhī), 9th (dharma) and 8th (āyuḥ) [signs] and of one's own exaltation (svatuṅga) are friends; the lords of the remaining [signs] are enemies; the others are 'equal' (sama) and marked by both characteristics.",
+      "notes": "Первая пада — сжатая мнемоника: «trikoṇāt svāt» — «от собственной мулатриконы»; sukha = 4-й дом, sva = 2-й, antya = 12-й, dhī = 5-й, dharma = 9-й, āyuḥ = 8-й, svatuṅga = собственный знак возвышения; «pāḥ» = «владыки». Проверка: правило даёт классическую таблицу природной дружбы (для Солнца от Льва друзья — Марс, Юпитер, Луна; Меркурий во 2-м и 11-м → «оба» → сама; Венера, Шани — враги). «ripavaśvānve» — порча; читаю «ripavaś cānye». «samāś cobhayalakṣaṇāḥ» — «равные, отмеченные обоими [признаками]» = нейтральные.",
+      "uncertainties": [
+        "ripavaśvānve — явная порча; предположительно ripavaś cānye («а прочие…»).",
+        "Первая половина — тёмная сжатая мнемоника; разбор домовых имён и отсчёт от мулатриконы — реконструкция, хотя получающаяся таблица точно совпадает с классической природной дружбой.",
+        "ubhayalakṣaṇāḥ — «обладающие обоими признаками»: понимаю как «и друг, и враг» → нейтральный (sama)."
+      ]
+    },
+    {
+      "number": "56",
+      "ru": "Находящиеся в 10-м, 4-м (бандху), 11-м (айя), 3-м (сахаджа), 2-м (сва) и 12-м (антья) [домах] друг от друга становятся в это время друзьями; враги — находящиеся в ином месте.",
+      "en": "Those standing in the 10th, 4th (bandhu), 11th (āya), 3rd (sahaja), 2nd (sva) and 12th (antya) [houses] from one another become friends at that time; those situated elsewhere are enemies.",
+      "notes": "«daśa-bandhu-āya-sahaja-sva-antya-sthāḥ» — дома 10, 4, 11, 3, 2, 12 от планеты: стандартный набор таткалика-дружбы. «anyatra» — в остальных домах (1, 5, 6, 7, 8, 9); «parasparam» — «взаимно, друг от друга».",
+      "uncertainties": []
+    }
+  ]
+}

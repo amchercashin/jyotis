@@ -1,0 +1,265 @@
+{
+  "range": "1-37",
+  "auditor": "audit-01-37",
+  "verses": [
+    {
+      "number": "1",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Смысл верен: kathitaṃ bhavatā premṇā… guṇasvarūpādi… kathyatāṃ punaḥ. «Теперь» — вводное слово, смысл не меняет.",
+      "proposal": ""
+    },
+    {
+      "number": "2",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "paristhiti — «расположение»; bha-graha — «бха-грахи» (ср. 4); jyotirbimba — «светящиеся диски». Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "3",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Обрыв на cai передан многоточием; продолжение — в 4. sthirasthāni — «неподвижные стоянки». Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "4",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "nagaśvyaṃśā = 27 долей (naga 7 + aśvi 2); согласуется с числом накшатр и aśvinyādi. «Захватывают бха» — этимология graha. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "5",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Двенадцать равных долей; раши с Меши, грахи с Арки. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "6",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Лагна — восход знаков; tadvaśāt — «от неё зависит»; graha-yoga-viyoga — соединения и разъединения. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "7",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "saṃjñā… sāmānyaśāstrataḥ и etacchāstrānusāreṇa переданы верно; kheṭa = граха. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "8",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "dṛg-gaṇita-ekatā — согласие наблюдения и расчёта; sphuṭa; dikkālau; vida — императив «знай». Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "9",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "svasvadeśodbhava — местные восходы знаков; jāti-rūpa-guṇa — род, облик, качества. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "10",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Все девять грах названы в правильном порядке. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "11",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "kṣīṇendu — убывающая Луна; krūrayuta — соединённый со злотворной; saumya — благотворные. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "12",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "sattva для Куджи — «сила, мужество» (не гуна); согласуется с 22 (саттва — у Юпитера, Солнца, Луны). Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "13",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Devejya, Bhṛgu, Chāyāsūnu; vīrya — семя / мужская сила. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "14",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Цари — Рави и Чандра; нета — Мангала; царевич — Будха; советники — Гуру и Бхаргава. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "15",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "preṣyaka — слуга; senā — войско; svarbhānu/pucchaka — Раху/Кету. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "16",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "raktaśyāma, gaura-gātra, nātyuccāṅga, dūrvāśyāma — все признаки верны.",
+      "proposal": ""
+    },
+    {
+      "number": "17",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "gaura-gātra, śyāva, kṛṣṇa-deha; сын Рави = Шани. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "18",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Семь имён соответствуют семи грахам от Солнца до Шани (Агни, Варуна/вода, Сканда, Вишну, Индра, Шачи, Брахма); dvija — имя Брахмы, не обращение; чтение подтверждается стандартным списком адидеват. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "19",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Два бесполых — Будха и Шани; Инду и Бхригу — юные женщины; мужчины — Бхану, Бхаума, Гуру. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "20",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Пять элементов: огонь, земля, набхас, вода, воздух — начиная с Бхаумы. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "21",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Варны: Гуру/Шукра — брахманы; Куджа/Арка — кшатрии; Шашин/Саумья — вайшьи; Шани — шудра. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "22",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "jīvasūryendravaḥ → Джива, Сурья, Инду (Юпитер, Солнце, Луна) и bharāputra → Мангала — обоснованные эмендации; три гуны распределены по стандартной схеме. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "23",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Признаки Солнца: мадху-пингала-дрик, чатурасра, шучи, питта, пуман, алпа-кача. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "24",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Признаки Луны: баху-вата-капха, праджня, вритта-тану, шубха-дрик, мадху-вакья, чанчала, мадана-атура. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "25",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Признаки Мангалы: крура, ракта-икшана, чапала, удара-мурти, питта, кродхи, криша-мадхья-тану. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "26",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Признаки Будхи: вапух-шрештха, шлишта-вач, ати-хасья-ручи, питта+капха+марута. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "27",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Признаки Гуру: брихад-гатра, пингала в волосах и глазах, капха, дхиман, сарва-шастра-вишарада. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "28",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Признаки Шукры: сукхи, канта-вапу, шрештха, су-лочана, кавья-картри, капха-адхикья, анила-атман, вакра-мурдхаджа. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "29",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Признаки Шани: криша-диргха-тану, пинга-дришти, вата, стхула-данта, аласа, пангу, кхара-рома-кача. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "30",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Признаки Раху: дхумра-акара, нила-тану, вана-стха, бхая-кара, вата, дхиман; Кету равен ему. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "31",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Семь телесных субстанций и их владыки по порядку (Солнце…Шани). Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "32",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Семь предметов (дева-алая, джала, вахни, крида, коша, шайя, уткара) и их владыки по порядку. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "33",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Семь сроков (аяна, кшана, вара, риту, маса, пакша, сама) и их владыки по порядку. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "34",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Семь рас по порядку: кату, кшара, тикта, мишра, мадхура, амла, кашая. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "35",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Направления: восток — Будха/Иджья; юг — Рави/Бхаума; запад — Шани; север — Сита/Чандра. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "36",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Ночь — Чандра/Куджа/Саура; Будха силён всегда; день — остальные. Верно.",
+      "proposal": ""
+    },
+    {
+      "number": "37",
+      "verdict": "ok",
+      "severity": "none",
+      "comment": "Тёмная половина — круры, светлая — саумьи; саумья-аяна — благотворная кхета, ямья-аяна — другая (злотворная). Верно.",
+      "proposal": ""
+    }
+  ]
+}

@@ -1,0 +1,682 @@
+{
+  "range": "1-74",
+  "translator": "whole-d",
+  "verses": [
+    {
+      "number": "1",
+      "ru": "Ты, о муни, с любовью рассказал о нисхождении грах. Скажи же снова, милостиво, об их гунах, собственной природе и прочем.",
+      "en": "O muni, out of affection you have told of the descent of the grahas. Please tell again, out of compassion, about their qualities, own nature, and the rest.",
+      "notes": "grahāvataraṇa — букв. «нисхождение/воплощение грах»; guṇasvarūpādi — «качества, собственная природа и т. п.»; kṛpayā — «из милосердия».",
+      "uncertainties": [
+        "Адресат «mune» не назван: это может быть обращение Майтереи к Парашаре или иного слушателя.",
+        "guṇasvarūpādi допускает членение и как guṇa-svarūpa-ādi («качества, природа и пр.»), и как guṇa-svarūpa-ādya («начиная с качеств и собственной природы»)."
+      ]
+    },
+    {
+      "number": "2",
+      "ru": "Слушай, о випра: я поведаю о состоянии (паристхити) бха-грах — тех, что видны в небе как многие светящиеся диски.",
+      "en": "Listen, O vipra: I shall declare the condition (paristhiti) of the bha-grahas — those that are seen in the sky as many luminous orbs.",
+      "notes": "paristhiti — «состояние, положение, природа»; jyotirbimba — «светящийся диск/образ».",
+      "uncertainties": [
+        "bhagrahāṇām можно понять как bha-grahāṇām («звёзд и планет» / «небесных грах») или как искажение вместо grahāṇām.",
+        "jyotirbimbātyanekaśaḥ — возможно, jyotirbimba-ati-anekaśaḥ («весьма многие светящиеся диски»), либо искажённое jyotirbimbāni anekaśaḥ; синтаксис не вполне ясен."
+      ]
+    },
+    {
+      "number": "3",
+      "ru": "Среди них некоторые — с обозначением «накшатра», некоторые — с обозначением «граха». Те — имена накшатр, что суть неподвижные места; а те, которые...",
+      "en": "Among them some are designated as nakṣatras, some as grahas. Those are the names of the nakṣatras which are fixed stations; and those which...",
+      "notes": "Синтаксис продолжается в v4 (…yāni ca / gacchanto bhāni gṛhṇanti…); sthirasthāni — «неподвижные места».",
+      "uncertainties": [
+        "Строка обрывается на «cai» (ca); перевод дан с учётом продолжения в v4."
+      ]
+    },
+    {
+      "number": "4",
+      "ru": "Те, что, двигаясь, постоянно занимают бха, — это грахи. Части бхачакры, [именуемые] нагашви, носят названия, начиная с Ашвини.",
+      "en": "Those which, moving, always take up the asterisms (bhāni) — they are the grahas. The divisions of the bhacakra, [called] nagaśvi, bear names beginning with Aśvinī.",
+      "notes": "gacchantaḥ — «движущиеся»; bhāni gṛhṇanti — «занимают созвездия»; aśvinyādi-samāhvayāḥ — «имеющие названия начиная с Ашвини».",
+      "uncertainties": [
+        "nagaśvyaṃśā — тёмное сложное: возможно «naga-aśvi-aṃśāḥ» («части нага и ашва») или искажение; неясно, о каких делениях бхачакры речь.",
+        "Связь с v4 восстановлена по смыслу: v3 заканчивается на «cai»."
+      ]
+    },
+    {
+      "number": "5",
+      "ru": "Его двенадцать делений, равные [по размеру], с обозначениями начиная с Меши, — известные раши. Грахи же — с обозначениями начиная с Арки (Солнца).",
+      "en": "Its twelve divisions, equal [in measure], designated beginning with Meṣa, are the well-known rāśis. The grahas, however, are designated beginning with Arka (the Sun).",
+      "notes": "tad-dvādaśa-vibhāgāḥ — «его двенадцать делений»; tulya — «равные»; meṣādi — «Меша (Овен) и далее».",
+      "uncertainties": []
+    },
+    {
+      "number": "6",
+      "ru": "Восход раши — это лагна; от неё же [зависит] рождённый. Плод — благой и неблагой — следует обдумывать по соединениям и разъединениям грах.",
+      "en": "The rising of a rāśi is the lagna; from that indeed [comes the lot] of those born. The auspicious and inauspicious result is to be considered from the conjunctions and separations of the grahas.",
+      "notes": "udaya — «восход»; graha-yoga-viyoga — «соединение и разъединение грах» (yoga — соединение, viyoga — разлучение); janminām — «рождённых».",
+      "uncertainties": [
+        "tadvaśād eva janminām — эллиптично; возможно «от неё зависит [лагна] рождённых» или «от неё — [судьба] рождённых»."
+      ]
+    },
+    {
+      "number": "7",
+      "ru": "Обозначения множеств накшатр следует знать из общего шастра. Согласно этому шастра, я поведаю плод раши и планет (кхета).",
+      "en": "The designations of the groups of nakṣatras are to be known from the general śāstra. In accordance with this śāstra, I shall state the fruit of the rāśis and planets (kheṭa).",
+      "notes": "nakṣatravṛnda — «множество/группа накшатр»; sāmānyaśāstra — «общее учение»; rāśikheṭaphala — «плод раши и планет».",
+      "uncertainties": [
+        "sāmānyaśāstrataḥ может значить «из общего учения» или «из общего правила»."
+      ]
+    },
+    {
+      "number": "8",
+      "ru": "В то время, с которого планеты (кхета) приходят к согласию с наблюдённым расчётом (дриг-ганита), от того [момента] и следует делать точные (сфута) [положения]; а направления и времена — точными — знай.",
+      "en": "At the time from which the planets attain agreement with observed computation (dṛg-gaṇita), from that very [time] the accurate (sphuṭa) [positions] are to be made; and know the directions and times as accurate.",
+      "notes": "dṛg-gaṇita — «наблюдённый/видимый расчёт»; ekatā — «единство, согласие»; sphuṭa — «точный, вычисленный».",
+      "uncertainties": [
+        "dikkālau ca sphuṭau vida — «направления и времена» или «стороны света и время»; vida — императив 2 л. мн. ч. от vid «знай»."
+      ]
+    },
+    {
+      "number": "9",
+      "ru": "Точную лагну следует установить по восходам раши, возникающим в соответствующих местах (сва-сва-деша). Теперь сначала я поведаю о джати, рупе и гунах планет.",
+      "en": "The accurate lagna is to be derived from the risings of the rāśis arising in the respective localities. Now, first, I shall state the caste (jāti), form (rūpa), and qualities (guṇa) of the planets.",
+      "notes": "svasvadeśodbhava — «возникший в своей собственной местности» (местные времена восхода); jāti-rūpa-guṇa — «вид/каста, облик, качества».",
+      "uncertainties": [
+        "svasvadeśodbhava — возможно «рождённый в своей стране» или указание на местные параметры расчёта лагны."
+      ]
+    },
+    {
+      "number": "10",
+      "ru": "Атха: кхеты — Рави, Чандра, Мангала, а также Будха, Гуру, Шукра, Шани, Раху и Кету — эти по порядку.",
+      "en": "Now the planets (kheṭa): Ravi, Candra, Maṅgala, and Budha likewise, Guru, Śukra, Śani, Rāhu, and Ketu — these in order.",
+      "notes": "yathākramam — «в порядке [перечисления]».",
+      "uncertainties": []
+    },
+    {
+      "number": "11",
+      "ru": "Из них Арка, Шани, Бху-путра (Мангала), убывающий Инду, Раху и Кету — жестокие (крура); остальные грахи — мягкие (саумья); Будха, соединённый с жестокой, — жесток.",
+      "en": "Among them Arka (the Sun), Śani, Bhūputra (Mars), the waning Indu (Moon), Rāhu and Ketu are cruel (krūra); the remaining grahas are mild (saumya); Budha joined with a cruel [planet] is cruel.",
+      "notes": "krūra — «жестокий, злотворный»; saumya — «мягкий, благотворный»; kṣīṇendu — «убывающая Луна»; krūrayuta — «соединённый с жестокой».",
+      "uncertainties": [
+        "kṣīṇendu — «убывающая Луна» (фаза/период) или просто «истощённая Луна»; точный критерий не указан."
+      ]
+    },
+    {
+      "number": "12",
+      "ru": "Сарватман (вселенская душа) и владыка дня — [Солнце]; ум и друг ночного лотоса (кумуда-бандхава) — [Луна]. Саттва — Куджа, как сказано мудрецами; Будха — податель речи.",
+      "en": "The universal Self (sarvātman) and lord of the day is [the Sun]; the mind and friend of the night-lotus (kumuda-bandhava) is [the Moon]. Kuja is declared by the wise to be sattva; Budha is the bestower of speech.",
+      "notes": "kumudabāndhava — «друг кумуды», т. е. Луна; sattva — одна из трёх гун; vāṇīpradāyaka — «дающий речь».",
+      "uncertainties": [
+        "sattvaṃ kujo budhaiḥ proktaḥ можно понять и как «Куджа назван [носителем] саттвы», и как «Куджа назван мудрецами [как] саттва»."
+      ]
+    },
+    {
+      "number": "13",
+      "ru": "Деве-джа (Гуру) — податель знания и счастья; Бхригу — податель мужской силы (вирьи). Шани, сын Чхаи, объявлен древними риши подателем страдания.",
+      "en": "Devejya (Guru) is the giver of knowledge and happiness; Bhṛgu is the giver of virility (vīrya). The son of Chāyā (Śani) is declared by the ancient ṛṣis to be the giver of suffering.",
+      "notes": "devejya — «почитаемый богами» (Гуру); vīryapradayaka — «дающий семя/мужскую силу»; chāyāsūnu — «сын Чхаи» (Шани).",
+      "uncertainties": [
+        "vīrya — «семя, мужская сила, доблесть»; перевод «мужская сила» условен."
+      ]
+    },
+    {
+      "number": "14",
+      "ru": "Рави и Чандра — цари; вождь (нета) — достойный познания Дхара-атмаджа (Мангала). Будха — царевич; Гуру и Бхаргава — два советника.",
+      "en": "Ravi and Candra are kings; the son of Earth (Mars) is to be known as the leader (netṛ). Budha is the prince; Guru and Bhārgava are the two ministers.",
+      "notes": "dharātmaja — «сын Земли» (Марс); netā — «вождь, предводитель»; sacivau — дв. ч. «два советника».",
+      "uncertainties": []
+    },
+    {
+      "number": "15",
+      "ru": "Слуга — сын Рави (Шани); войско — Сварбхану и Пуцчака (хвостатый, Кету). Так, по порядку, о випра, следует размышлять о Сурье и остальных.",
+      "en": "The servant is the son of Ravi (Śani); the army is Svarbhānu and Pucchaka (the tailed one, Ketu). Thus, in order, O vipra, one should consider Sūrya and the rest.",
+      "notes": "preṣyaka — «слуга, посыльный»; senā — «войско»; svarbhānu — Раху; pucchaka — «хвостатый» (Кету).",
+      "uncertainties": []
+    },
+    {
+      "number": "16",
+      "ru": "Красно-тёмный (ракта-шьяма) — владыка дня; светлый телом (гаура-гатра) — ночной создатель (Луна). Не очень высокий — Куджа (Марс), красный; Будха же — тёмно-зелёный, как трава дурва.",
+      "en": "The lord of the day is red-dark (rakta-śyāma); the night-maker (Moon) is fair-bodied (gaura-gātra). Kuja (Mars) is not very tall and red; Budha is dark green like dūrvā grass.",
+      "notes": "raktaśyāma — «красновато-тёмный»; gauragātra — «со светлым телом»; dūrvāśyāma — «тёмный, как трава дурва».",
+      "uncertainties": [
+        "raktaśyāma можно понять и как «красный и тёмный», и как «красновато-смуглый»."
+      ]
+    },
+    {
+      "number": "17",
+      "ru": "Гуру следует знать светлым телом; Шукра — таким же тёмно-коричневым (шьява); сын Рави (Шани) познаётся как имеющий чёрное тело, о лучший из дваждырождённых.",
+      "en": "Guru is to be known as fair-bodied; Śukra likewise as dark-brown (śyāva); the son of Ravi (Śani) is known as black-bodied, O best of the twice-born.",
+      "notes": "śyāva — «тёмно-коричневый, бурый, смуглый» (светлее kṛṣṇa); kṛṣṇadeha — «с чёрным телом».",
+      "uncertainties": []
+    },
+    {
+      "number": "18",
+      "ru": "Огонь, вода, Шикхи-джа (рождённый от Шикхи/павлина — Сканда), Вишну, Видхауджас (Индра) и Шачика — [эти] боги, о дваждырождённый. Боги грах (кхага) — Сурьи и остальных — должны быть познаны по порядку.",
+      "en": "Fire, water, Śikhi-ja (born of Śikhi/the peacock — Skanda), Viṣṇu, Viḍhaujas (Indra), and Śacikā — [these] are the deities, O twice-born, of the planets (khaga) beginning with Sūrya, to be known in order.",
+      "notes": "vahni — Агни; ambu — вода; śikhija — «рождённый от Шикхи» (Сканда/Карттикея) или «рождённый от огня»; viḍhaujas — Индра; śacikā — Шачи.",
+      "uncertainties": [
+        "В перечне шесть имён для девяти грах: Шани (и, вероятно, Раху/Кету) не названы; возможно, текст неполон. Соответствие «ambu» Луне и «śacikā» Венере предположительно.",
+        "śikhija может относиться к огню (śikhi = огонь) или павлину; в обоих случаях это Сканда."
+      ]
+    },
+    {
+      "number": "19",
+      "ru": "Два бесполых (клива) — Саумья и Саури; юные женщины — Инду и Бхригу, о двиджа. Остальные же должны быть познаны как мужчины: Бхану, Бхаума и Гуру.",
+      "en": "Two are neuter (klīva): Saumya and Saurī; the young women are Indu and Bhṛgu, O dvija. The rest are to be known as males: Bhānu, Bhauma, and Guru.",
+      "notes": "klīva — «бесполый, кастрированный, среднего рода»; yuvatī — «молодая женщина»; narāḥ śeṣāḥ — «остальные мужчины».",
+      "uncertainties": [
+        "yuvatīndubhṛgū: «yuvatī» стоит в ед. ч. (ж. р.), тогда как «indubhṛgū» — двойственное; возможно нестрогое согласование («две юные женщины: Инду и Бхригу») или опечатка (следовало yuvatyau).",
+        "Раху и Кету в классификации пола не упомянуты."
+      ]
+    },
+    {
+      "number": "20",
+      "ru": "Огонь, земля, эфир (набхас), вода, воздух — по порядку, о двиджа, суть таттвы грах начиная с Бхаумы (Мангала), так по порядку.",
+      "en": "Fire, earth, ether (nabhas), water, and air — in order, O dvija, are the tattvas of the grahas beginning with Bhauma (Mars), thus in order.",
+      "notes": "bhaumādi — «начиная с Бхаумы» (Марс, Меркурий, Юпитер, Венера, Сатурн); tattva — «первоэлемент, сущность».",
+      "uncertainties": []
+    },
+    {
+      "number": "21",
+      "ru": "Гуру и Шукра — брахманской варны; Куджа и Арка — кшатрии, о двиджа; Шашин и Саумья — вайшьи; Шани — шудра, о лучший из дваждырождённых.",
+      "en": "Guru and Śukra are of brāhmaṇa caste; Kuja and Arka are kṣatriyas, O dvija; Śaśin (Moon) and Saumya (Mercury) are of vaiśya caste; Śani is śūdra, O best of the twice-born.",
+      "notes": "vipravarṇa — «брахманской варны»; śaśin — Луна; saumya — Меркурий.",
+      "uncertainties": []
+    },
+    {
+      "number": "22",
+      "ru": "Джива, Сурья и Инду (Луна) — саттва; Будха и Шукра — раджас; сын Сурьи (Шани) и сын Бхары (Мангала) — природы тамаса, о двиджа.",
+      "en": "Jīva, Sūrya, and Indu (the Moon) are sattva; Budha and Śukra are rajas; the son of Sūrya (Śani) and the son of Bharā (Mars) are of tamas nature, O dvija.",
+      "notes": "sattva/rajas/tamas — три гуны; sūryaputra — Шани; bharāputra — «сын Бхары», по-видимому, Земли (ср. dhara-ātmaja, bhū-putra), т. е. Мангала.",
+      "uncertainties": [
+        "В тексте «jīvasūryendravaḥ»; вероятно, искажение «jīvasūryendavaḥ» («Джива, Сурья, Инду»); чтение «Индрава» как имени неясно.",
+        "bharāputra — чтение тёмное; отождествление с Мангалой («сыном Земли/Бхары») предположительно."
+      ]
+    },
+    {
+      "number": "23",
+      "ru": "Солнце — с медово-рыжими (мадху-пингала) глазами, четырёхугольное (чатурасра), чистое, о двиджа; природы питты, мудрое (дхимат), мужчина, с малым количеством волос, о двиджа.",
+      "en": "The Sun is honey-brown-eyed (madhu-piṅgala-dṛk), quadrangular (caturasra), pure (śuci), O dvija; of pitta nature, wise (dhīmat), male (pumān), with little hair (alpa-kaca), O dvija.",
+      "notes": "madhu-piṅgala-dṛk — «с медово-рыжими глазами»; caturasra — «четырёхугольный»; alpakaca — «маловолосый».",
+      "uncertainties": [
+        "caturasra, вероятно, о форме тела (или лица); в тексте не уточнено."
+      ]
+    },
+    {
+      "number": "24",
+      "ru": "Луна имеет много ваты и капхи, мудра (праджня), круглотела (вритта-тану), о двиджа; с благим взглядом (шубха-дрик), сладкоречива (мадху-вакья), непостоянна (чанчала) и мучима страстью (мадана-атура).",
+      "en": "The Moon has much vāta and kapha, is wise (prājña), round-bodied (vṛtta-tanu), O dvija; of auspicious gaze (śubha-dṛk), sweet-spoken (madhu-vākya), fickle (cañcala), and tormented by passion (madana-ātura).",
+      "notes": "vāta, kapha — две доши; vṛttatanu — «с круглым телом»; madanātura — «охваченный страстью».",
+      "uncertainties": []
+    },
+    {
+      "number": "25",
+      "ru": "Бхаума (Марс) жесток, красноок, подвижен (чапала), с благородным/обильным телом (удара-муртика); природы питты, гневлив (кродхин), с тонкой серединой тела (криша-мадхья-тану), о двиджа.",
+      "en": "Bhauma (Mars) is cruel, red-eyed, fickle (capala), of a generous/ample body (udāra-mūrtika); of pitta nature, angry (krodhin), with a slender middle (kṛśa-madhya-tanu), O dvija.",
+      "notes": "capalodāramūrtika — «подвижный и с обильным/благородным телом»; kṛśamadhyatanu — «с тонкой талией/серединой».",
+      "uncertainties": [
+        "udāramūrtika — «имеющий благородное/большое тело»; оттенок неясен."
+      ]
+    },
+    {
+      "number": "26",
+      "ru": "Будха — превосходный телом (вапух-шрештха), с внятной/связной речью (шлишта-вак), любящий смеяться (ати-хасья-ручи), о випра; он обладает питтой и капхой и [имеет] природу ветра (марута-пракрити).",
+      "en": "Budha is of excellent form (vapuḥ-śreṣṭha), of coherent speech (śliṣṭa-vāk), and fond of much laughter (ati-hāsya-ruci), O vipra; he has pitta and kapha, and [is] of wind (māruta) nature.",
+      "notes": "śliṣṭavāk — «со связной/сжатой речью»; atihāsyaruci — «склонный к сильному смеху»; pittavān kaphavān — «обладающий питтой и капхой».",
+      "uncertainties": [
+        "pittavān kaphavān … mārutaprakṛti — соединение питты, капхи и ваты нетипично; возможно, речь о смешанной природе."
+      ]
+    },
+    {
+      "number": "27",
+      "ru": "Гуру — крупнотелый, рыжеватый (пингала) [цветом] волос на голове и глаз; природы капхи, мудрый, сведущий во всех шастрах.",
+      "en": "Guru is large-bodied, tawny (piṅgala) in the hair of the head and the eyes; of kapha nature, wise, skilled in all śāstras.",
+      "notes": "mūrddhajekṣaṇe — лок. дв. ч. «в волосах головы и глазах»; piṅgala — «рыжеватый, бурый»; sarvaśāstraviśārada — «искусный во всех шастрах».",
+      "uncertainties": [
+        "mūrddhajekṣaṇe синтаксически допускает и «с рыжими волосами и глазами», и «в отношении волос и глаз»."
+      ]
+    },
+    {
+      "number": "28",
+      "ru": "Сын Бхригу (Шукра) счастлив (сукхи), прекрасен телом (канта-вапу), превосходен (шрештха), с прекрасными глазами (су-лочана); творец поэзии (кавья-картри), с преобладанием капхи, ветряной природы (анила-атма), с волнистыми волосами (вакра-мурдхаджа).",
+      "en": "The son of Bhṛgu (Śukra) is happy (sukhī), of lovely form (kānta-vapu), excellent (śreṣṭha), with beautiful eyes (su-locana); a poet (kāvya-kartṛ), with a predominance of kapha, of wind nature (anila-ātmā), with wavy hair (vakra-mūrdhaja).",
+      "notes": "kāvyakartā — «сочинитель поэзии»; kaphādhikya — «избыток капхи»; vakramūrdhaja — «с курчавыми/волнистыми волосами».",
+      "uncertainties": []
+    },
+    {
+      "number": "29",
+      "ru": "Шаури (Шани) — тонкий и высокий телом (криша-диргха-тану), с рыжеватым взглядом (пинга-дришти), ветряной природы; с толстыми зубами, ленивый, хромой, с грубыми волосами на теле и на голове, о двиджа.",
+      "en": "Śauri (Śani) is thin and tall-bodied (kṛśa-dīrgha-tanu), tawny-eyed (piṅga-dṛṣṭi), of wind nature; thick-toothed, lazy, lame, with coarse body-hair and head-hair, O dvija.",
+      "notes": "kṛśdīrghatanu — вероятно, kṛśa-dīrgha-tanu; khara-roma-kaca — «с жёсткими волосами на теле и голове».",
+      "uncertainties": [
+        "В источнике «kṛśdīrghatanuḥ» — пропущена гласная (сандхи/опечатка)."
+      ]
+    },
+    {
+      "number": "30",
+      "ru": "Сварбхану (Раху) — дымчатого вида (дхумра-акара), с тёмно-синим телом (нила-тану), хотя и обитающий в лесу (вана-стха), ужасающий (бхаямкара); ветряной природы, мудрый. Шикхи (Кету) равен ему (тат-сама).",
+      "en": "Svarbhānu (Rāhu) is smoky in appearance (dhūmrākāra), dark-blue-bodied (nīla-tanu), though dwelling in the forest (vanastha), terrifying (bhayaṃkara); of wind nature, wise. Śikhī (Ketu) is equal to him (tatsama).",
+      "notes": "dhūmrākāra — «дымчатого облика»; vanastha — «находящийся в лесу»; śikhī — Кету; tatsama — «равный ему».",
+      "uncertainties": [
+        "vanastha — «живущий в лесу» может быть указанием на место/обиталище, а не на природу."
+      ]
+    },
+    {
+      "number": "31",
+      "ru": "Кость, кровь, затем мозг, кожа, жир, семя (вирья) и сухожилие (снаю) — их повелители, по порядку, Сурья и остальные, о двиджа.",
+      "en": "Bone, blood, then marrow, skin, fat, semen (vīrya), and sinew (snāyu) — Sūrya and the rest are their lords, in order, O dvija.",
+      "notes": "asthi — кость; rakta — кровь; majjā — мозг; tvac — кожа; vasā — жир; vīrya — семя; snāyu — сухожилие; adhīśa — «владыка».",
+      "uncertainties": []
+    },
+    {
+      "number": "32",
+      "ru": "Храмы и вода, огонь и игры, и прочее так же, а также сокровищницы, ложа и груды — Сурья и остальные суть их владыки по порядку.",
+      "en": "Temples and water, fire, play, and the rest likewise, and also treasuries, beds, and heaps — Sūrya and the rest are their lords in order.",
+      "notes": "devālaya — храм; jala — вода; vahni — огонь; krīḍā — игра; kośa — сокровищница; śayyā — ложе; utkara — груда/куча. Семь предметов по числу семи грах.",
+      "uncertainties": [
+        "Синтаксис перечисления свободный: «devālayajalaṃ vahnikrīḍādīnāṃ … kośaśayyotkarāṇāṃ» — вероятно, список из семи предметов (по числу Сурьи и др.).",
+        "nāthāṃ — вероятно, опечатка вместо nāthāḥ (им. мн.).",
+        "vahnikrīḍādīnām можно читать и как одно сложное «vahni-krīḍā» («огненные игры»)."
+      ]
+    },
+    {
+      "number": "33",
+      "ru": "Аяна (полугодие), кшана (мгновение), вара (день недели), риту (сезон), маса (месяц), пакша (полумесяц) и сама (год) — по порядку, о двиджа, должны быть познаны как [относящиеся к] Сурье и остальным, без сомнения, о лучший из дваждырождённых.",
+      "en": "Half-year (ayana), moment (kṣaṇa), weekday (vāra), season (ṛtu), month (māsa), fortnight (pakṣa), and year (samā) — in order, O dvija, are to be known as [belonging] to Sūrya and the rest, without doubt, O best of the twice-born.",
+      "notes": "В стихе нет сказуемого «владыки»; jñeyā + sūryādīnāṃ kramāt — «[владыки] Сурьи и остальных по порядку».",
+      "uncertainties": [
+        "samā — «год» (или «равный»); ayana — «полугодие/солнцестояние»; распределение по семи грахам не названо, но подразумевается порядком перечисления."
+      ]
+    },
+    {
+      "number": "34",
+      "ru": "Острый (кату), щелочной (кшара), горький (тикта), смешанный (мишра), сладкий (мадхура), кислый (амла) и вяжущий (кашая) — все они по порядку должны быть познаны как расы (вкусы) Сурьи и остальных.",
+      "en": "Pungent (kaṭu), alkaline (kṣāra), bitter (tikta), mixed (miśra), sweet (madhura), sour (amla), and astringent (kaṣāya) — all these are to be known, in order, as the rasas (tastes) of Sūrya and the rest.",
+      "notes": "Семь рас вместо обычных шести: kṣāra (щелочь) и miśra (смешанный) заменяют lavaṇa (солёный); порядок — по Сурье и др.",
+      "uncertainties": [
+        "kṣāra и miśra не входят в классическую шестёрку рас; возможно, текстовая порча (ожидались lavaṇa и т. п.).",
+        "miśra может относиться к «смешанному» вкусу или быть искажением."
+      ]
+    },
+    {
+      "number": "35",
+      "ru": "Будха и Иджья (Гуру) сильны на востоке; Рави и Бхаума — на юге; на западе — сын Сурьи (Шани); Шита (Шукра) и Чандра — на севере.",
+      "en": "Budha and Ijya (Guru) are strong in the east; Ravi and Bhauma in the south; in the west, the son of Sūrya (Śani); Śita (Śukra) and Candra in the north.",
+      "notes": "balinau — дв. ч. «сильные»; Ijya — «почитаемый» (Гуру); Śita — «белый» (Шукра).",
+      "uncertainties": []
+    },
+    {
+      "number": "36",
+      "ru": "Ночью сильными становятся Чандра, Куджа и Саура. Всегда сильным следует знать Джню (Меркурия); днём — остальных, о лучший из дваждырождённых.",
+      "en": "At night, Candra, Kuja, and Saura (Saturn) are strong. Jña (Mercury) is always to be known as strong; by day, the rest, O best of the twice-born.",
+      "notes": "jña — «знающий», эпитет Меркурия; śeṣāḥ — «остальные».",
+      "uncertainties": [
+        "dine śeṣāḥ — «днём остальные [сильны]» — эллипсис; подразумевается «сильны»."
+      ]
+    },
+    {
+      "number": "37",
+      "ru": "В тёмной [половине месяца] (кришна) сильны жестокие (крура); в светлой (сита) благотворные (саумья) наделены силой. В северном пути (саумья-аяна) сильна благотворная планета; в южном (ямья-аяна) — другая.",
+      "en": "In the dark [fortnight] the cruel ones are strong; in the bright [fortnight] the benefics are endowed with strength. In the northern course (saumyāyana) the benefic planet is strong; in the southern (yāmyāyana), the other.",
+      "notes": "kṛṣṇa/sita — тёмная/светлая половина месяца; saumyāyana — северный путь Солнца (уттараяна), yāmyāyana — южный.",
+      "uncertainties": [
+        "saumyakheṭa можно понять и как «благотворная планета», и как «планета Саумья (Меркурий)»; контекст (противопоставление saumya/krūra) склоняет к первому.",
+        "aparaḥ — «другая» (т. е. злотворная) или «следующая»."
+      ]
+    },
+    {
+      "number": "38",
+      "ru": "Владыки года, месяца, дня и хоры сильны так же; [перечисление] ша-мам-бу-гу-шу-чам-ра и т. д.; чем больше возрастание (вриддхи), тем более силён (вирьяваттара).",
+      "en": "The lords of the year, month, day, and horā are strong likewise; [the sequence] śa-maṃ-bu-gu-śu-caṃ-rā and so on; the more the increase (vṛddhi), the more vigorous (vīryavattara).",
+      "notes": "varṣa-māsa-aha-horā — год, месяц, день, хора; patayaḥ — «владыки»; vṛddhitaḥ — «от возрастания/прироста»; vīryavattara — «более сильный».",
+      "uncertainties": [
+        "śamaṃbuguśucaṃrādyā — тёмное место; возможно, сокращения планет (Шани, Мангала, Будха, Гуру, Шукра, Чандра, Рави) или искажённый перечень; синтаксис и смысл неясны.",
+        "vṛddhitaḥ — «по мере увеличения» (возраста?) или «от убывания/прибывания» (фазы); неясно."
+      ]
+    },
+    {
+      "number": "39",
+      "ru": "При Солнце сын Сурьи (Шани) порождает тучных, несчастных (дурбхага); Луна — наделённых молоком (кшира-упета); сын Земли (Мангала) — острых и прочих (катука-ади).",
+      "en": "When the Sun [is the year-lord?], the son of Sūrya (Śani) generates the stout, the unfortunate; the Moon, those endowed with milk (kṣīra-upeta); the son of Earth (Mars), the pungent and so on (kaṭuka-ādi).",
+      "notes": "janayati — «порождает»; kṣīropeta — «наделённый молоком/соком»; kaṭukādi — «острые и т. п.»; durbhaga — «несчастный, обделённый».",
+      "uncertainties": [
+        "Не сказано, что именно порождается (растения? деревья? люди?) и каково управление «sūrye»; возможно, эллипсис «когда [годовой владыка] — Солнце».",
+        "Связь с v40 (деревья: цветущие, плодоносные, без сока) наводит на мысль о растениях, но в тексте этого нет."
+      ]
+    },
+    {
+      "number": "40",
+      "ru": "При сыне Бхригу (Шукре) — цветущее дерево; при Гуру и Джне — плодоносное и бесплодное; при сыне Сурьи — бессочные. Так следует знать планеты, о двиджа.",
+      "en": "With the son of Bhṛgu (Śukra) [there is] a flowering tree; with Guru and Jña, a fruit-bearing and a fruitless one; with the son of Sūrya (Śani), sapless ones. Thus the planets are to be known, O dvija.",
+      "notes": "puṣpavṛkṣa — «цветущее дерево»; saphalāphala — «плодоносное и бесплодное»; nīrasa — «бессочное»; khaga — «планета».",
+      "uncertainties": [
+        "Не указано, кто из пары «gurujñau» (Гуру и Джня) даёт saphala, а кто aphala; порядок перечисления не обязательно соответствует.",
+        "bhṛgoḥ putre — лок. «при сыне Бхригу», т. е. при Венере."
+      ]
+    },
+    {
+      "number": "41",
+      "ru": "Раху — касты чандала, а Кету — иной касты (джати-антара); для Шикхи (Кету), Сварбхану (Раху) и Манды (Шани) местом (стхана) называется термитник (валмика).",
+      "en": "Rāhu is of caṇḍāla caste, and Ketu is of another caste (jātyantara); for Śikhi (Ketu), Svarbhānu (Rāhu), and Manda (Śani), an anthill (valmīka) is said to be the place (sthāna).",
+      "notes": "caṇḍāla — «чандала» (вневарновая каста); jātyantara — «иной касты»; valmīka — «термитник, муравейник».",
+      "uncertainties": [
+        "jātyantara — «иной/другой касты» (или «иного рода»); точный статус не уточнён."
+      ]
+    },
+    {
+      "number": "42",
+      "ru": "Пёстрая одежда (читракантха) — у змеиного владыки (Раху); Кету — с отверстиями (чхидра-юта), о двиджа. Свинец (сиса) — Раху; синий камень (нила-мани) — Кету, о лучший из дваждырождённых.",
+      "en": "A variegated garment (citrakanthā) [belongs] to the lord of serpents (Rāhu); Ketu is possessed of holes (chidra-yuta), O dvija. Lead (sīsa) is Rāhu's; the blue gem (nīlamaṇi) is Ketu's, O best of the twice-born.",
+      "notes": "citrakanthā — «пёстрая/лоскутная одежда»; phanīndra — «владыка змеев» (Раху); chidrayuta — «с отверстиями».",
+      "uncertainties": [
+        "citrakanthā — «пёстрая одежда» или «лоскутное одеяло»; относится ли она к Раху (змеиный владыка) или к Кету — синтаксис допускает варианты.",
+        "chidrayuta — «с дырами» (об одежде) или «с отверстиями» (о теле); неясно."
+      ]
+    },
+    {
+      "number": "43",
+      "ru": "У Гуру — жёлтая одежда (пита-амбара), о випра; у Бхригу — шёлк (кшаума) так же; у Бхаскары (Солнца) — красный шёлк; у Инду (Луны) — белый шёлк, о двиджа.",
+      "en": "Guru's [garment is] a yellow cloth (pītāmbara), O vipra; Bhṛgu's is silk (kṣauma) likewise; Bhāskara's (Sun's) is red silk; Indu's (Moon's) is white silk, O dvija.",
+      "notes": "pītāmbara — «жёлтая одежда»; kṣauma — «шёлк (или льняная ткань)»; sita — «белый».",
+      "uncertainties": [
+        "kṣauma может означать шёлк или тонкое льняное полотно."
+      ]
+    },
+    {
+      "number": "44",
+      "ru": "У Будхи — чёрный шёлк; у Куджи — красная одежда; у Шани — пёстрая одежда, о випра, и также шёлковая (патта) одежда.",
+      "en": "Budha's is black silk; Kuja's is a red garment; Śani's is a variegated garment, O vipra, and a silk (paṭṭa) garment likewise.",
+      "notes": "kṛṣṇakṣauma — «чёрный шёлк»; citravastra — «пёстрая одежда»; paṭṭavastra — «шёлковая/патта одежда».",
+      "uncertainties": [
+        "«paṭtavastraṃ tathaiva ca» — относится ли шёлковая одежда тоже к Шани или это отдельный (пропущенный) пункт; в источнике «पट्तवस्त्रं» (возможно, опечатка вместо paṭṭa-)."
+      ]
+    },
+    {
+      "number": "45",
+      "ru": "У Бхригу — время года весна (васанта); у Куджи и Бхану — лето (гришмака); у Чандры — дожди (варша); у Виду (Меркурия) — осень (шарад).",
+      "en": "Bhṛgu's season is spring (vasanta); Kuja's and Bhānu's is summer (grīṣma); Candra's is to be known as the rains (varṣā); and Vidu's (Mercury's) as autumn (śarad).",
+      "notes": "ṛtu — «сезон/время года»; vidu — «знающий», эпитет Меркурия; grīṣmaka — лето.",
+      "uncertainties": [
+        "«tathā vidaḥ»: vidaḥ может быть род. п. от «vidu» (Меркурий) или иной формой; принято как Меркурий."
+      ]
+    },
+    {
+      "number": "46",
+      "ru": "Хеманта (ранняя зима) также [должна быть познана] как [пора] Гуру; Шани же — шишира (поздняя зима), о двиджа. Восемь месяцев — Сварбхану; Кету — три месяца, о двиджа.",
+      "en": "Hemanta (early winter) is to be known as Guru's; and Śiśira (late winter) as Śani's, O dvija. Eight months are Svarbhānu's; three months, Ketu's, O dvija.",
+      "notes": "hemanta, śiśira — две зимние поры; svarbhānu — Раху; māsatraya — «три месяца».",
+      "uncertainties": []
+    },
+    {
+      "number": "47",
+      "ru": "Раху, Ара (Мангала), Пангу (Шани) и Чандра — должны быть познаны как дхату-кхечары. Коренные (мула) грахи — Сурья и Шукра; другие [называются] джива-самджняка.",
+      "en": "Rāhu, Āra (Mars), Paṅgu (Saturn), and Candra are to be known as dhātu-khecaras. The root (mūla) grahas are Sūrya and Śukra; the others are designated jīva.",
+      "notes": "dhātukhecara — «планеты, связанные с дхату (минералами/тканями)»; āra — «Ара» (Мангала?); paṅgu — «хромой» (Шани); mūlagraha — «коренная планета»; jīva-saṃjñaka — «носящий название джива».",
+      "uncertainties": [
+        "«dhātukhecarāḥ» — вероятно, класс планет, связанных с минералами/металлами; точное значение неясно.",
+        "«āra» — возможно, Ангарака (Марс) или иное имя; «paṅgu» — вероятно, Шани (ср. v29).",
+        "«aparā jīvasaṃjñakāḥ» — «прочие называются джива» — крайне неясно; возможно, «другие — джива-санджняка (живые)»."
+      ]
+    },
+    {
+      "number": "48",
+      "ru": "Среди грах Манда (Шани) — старейший (вриддха), податель прироста жизни (аюр-вриддхи-прадаяка); в естественном (наисаргика) он даёт многих равных (?) (баху-саман), о лучший из дваждырождённых.",
+      "en": "Among the grahas, Manda (Śani) is the eldest (vṛddha), the bestower of increase of lifespan; in the natural (naisargika) he gives many equal [ones?] (bahu-samān), O best of the twice-born.",
+      "notes": "vṛddha — «старый, старший»; āyurvṛddhipradāyaka — «дающий прирост жизни»; naisargika — «естественный (по природной силе?)».",
+      "uncertainties": [
+        "naisargike bahusamān dadāti — тёмное место; «naisargike» может относиться к естественной силе (naisargika-bala), «bahusamān» — «многих равных» или «много равного»; смысл неясен.",
+        "Возможно, «bahusamān» — искажение «bahu-sammānam» («великую честь»)."
+      ]
+    },
+    {
+      "number": "49",
+      "ru": "Меша, Вриша, Мрига (Козерог), Канья, Карка, Мина и Тула — эти по порядку, начиная с Сурьи, объявлены раши экзальтации (учча-раши).",
+      "en": "Meṣa (Aries), Vṛṣa (Taurus), Mṛga (Capricorn), Kanyā (Virgo), Karka (Cancer), Mīna (Pisces), and Tulā (Libra) — these, in order beginning with Sūrya, are declared the exaltation signs (ucca-rāśi).",
+      "notes": "mṛga — «олень», здесь обозначение Козерога (Макара); uccarāśi — «знак экзальтации».",
+      "uncertainties": [
+        "«mṛga» как название знака — необычное словоупотребление (обычно makara); по порядку грах соответствует Козерогу."
+      ]
+    },
+    {
+      "number": "50",
+      "ru": "Десять, три, восемь-и-два (ашташви), пятнадцать, пять, двадцать семь, двадцать — градусы (бхаги). От уччи седьмой знак (бха) — нича (дебилитация); теми же амшами (градусами) это провозглашено.",
+      "en": "Ten, three, eight-and-two (aṣṭāśvi), fifteen, five, twenty-seven, twenty degrees. From exaltation, the seventh sign is debilitation; by those very degrees it is proclaimed.",
+      "notes": "Числа даны словами-числительными: daśa 10, trayaḥ 3, aṣṭāśvi 28, tithi 15, akṣa 5, bha 27, nakhāḥ 20 — это градусы экзальтации Сурьи, Чандры, Мангала, Будхи, Гуру, Шукри и Шани.",
+      "uncertainties": [
+        "aṣṭāśvi — букв. «восемь и (два?) ашвина»; принято 28 (ср. 28° экзальтации Марса).",
+        "bhamitā — чтение и число неясны; принято 27 (bha = 27 накшатр) по соответствию экзальтации Венеры в 27° Рыб.",
+        "akṣa — «игральная кость/пять» → 5; возможно и иное числовое значение."
+      ]
+    },
+    {
+      "number": "51",
+      "ru": "У Рави в Симхе — двадцать амш (град.) — трикона (мулатрикона); иной (?) собственный знак (свабха). Учча Инду — во Врише, три амши; трикона — прочие амши (?).",
+      "en": "For Ravi in Siṃha (Leo), the twenty aṃśas are the trikoṇa (mūlatrikoṇa); the other [is his] own sign (svabha). The exaltation of Indu (Moon) is in Vṛṣa (Taurus), three aṃśas; the trikoṇa — the other aṃśas...",
+      "notes": "Стихи 51–54 перечисляют мулатрикону (особые градусы «трикона»): Сурья — Лев 20°, Чандра — Телец 3°, Мангала — Овен 12°, Будха — Дева 15°, Гуру — Стрелец 10°, Шукра — Весы 15°, Шани — Водолей 20°. Фраза «trikoṇam apare svabham» повторяется и неясна.",
+      "uncertainties": [
+        "«trikoṇam apare svabham» — синтаксис неясен: возможно «трикона [и] другой собственный знак» или «трин в другом собственном знаке».",
+        "«uccam indor vṛṣe tryaṃśāḥ» — 3° экзальтации Луны (традиционно 3°); «trikoṇam apareṃ'śakāḥ» — неясно, относится ли к мулатриконе Луны (традиционно Телец 4–30°)."
+      ]
+    },
+    {
+      "number": "52",
+      "ru": "В Меше у Бхаумы (Марса) — двенадцать амш (арка-амши); трикона — иной (?) собственный знак. Учча Будхи в Канье объявлена с пятнадцатью амшами.",
+      "en": "In Meṣa (Aries), Bhauma's (Mars's) [portion is] twelve aṃśas (arka-aṃśas); the trikoṇa — the other own sign. The exaltation of Budha is declared in Kanyā (Virgo) with fifteen aṃśas.",
+      "notes": "arkāṃśa — «двенадцать амш» (arka = 12, солнц); 12° Овна — мулатрикона Марса; 15° Девы — мулатрикона Меркурия.",
+      "uncertainties": [
+        "«trikoṇam apare svabham» — см. v51; синтаксис неясен.",
+        "Связь «pañcadaśāṃśakāḥ» с мулатриконой Меркурия (а не с экзальтацией) — по контексту 51–54; формулировка сжата."
+      ]
+    },
+    {
+      "number": "53",
+      "ru": "Затем пять амш объявлены [у Меркурия]; трикона — иной (?) собственный знак. В Чапе (Стрельце) у Дживы десять амш; трикона — иной (?) собственный знак.",
+      "en": "Then five aṃśas are declared; the trikoṇa — the other own sign. In Cāpa (Sagittarius), Jīva's [portion is] ten aṃśas; the trikoṇa — the other own sign.",
+      "notes": "tataḥ pañcāṃśakāḥ — «затем пять амш» (продолжение о Меркурии?); cāpa — «лук», Стрелец; daśāṃśa — 10°; 10° Стрельца — мулатрикона Юпитера.",
+      "uncertainties": [
+        "«tataḥ pañcāṃśakāḥ» — к какому градусу/планете относится, неясно (вероятно, продолжение о Меркурии: 16–20° Девы).",
+        "«trikoṇam apare svabham» — см. v51."
+      ]
+    },
+    {
+      "number": "54",
+      "ru": "В Туле у Шукры — пятнадцать амш (титхи-амши); трикона — иной (?) собственный знак. У Шани в Кумбхе — двадцать амш; трикона — иной (?) собственный знак.",
+      "en": "In Tulā (Libra), Śukra's [portion is] fifteen aṃśas (tithi-aṃśas); the trikoṇa — the other own sign. Of Śani in Kumbha (Aquarius) — twenty aṃśas; the trikoṇa — the other own sign.",
+      "notes": "tithyaṃśa — «пятнадцать амш» (tithi = 15); 15° Весов — мулатрикона Венеры; 20° Водолея — мулатрикона Сатурна.",
+      "uncertainties": [
+        "«trikoṇam apare svabham» — см. v51; вероятно, формула о «другом собственном знаке» (свакшетре) каждого грахи."
+      ]
+    },
+    {
+      "number": "55",
+      "ru": "От собственной триконы (мулатриконы) — властители (pāḥ) 4-го (сукха), 12-го (антья), 5-го (дхи), 9-го (дхарма), 8-го (аюс), своего (сва) и экзальтации (тунга) суть друзья (сухрид); враги (рипу); прочие (?) — нейтральные, обладающие обоими признаками.",
+      "en": "From one's own trikoṇa (mūlatrikoṇa), the lords of the 4th (sukha), 12th (antya), 5th (dhī), 9th (dharma), 8th (āyuḥ), own (sva), and exaltation (tuṅga) are friends (suhṛd); enemies (ripu); the rest (?) are neutral, possessing both characteristics.",
+      "notes": "Названия домов: sukha 4-й, antya 12-й, dhī 5-й, dharma 9-й, āyuḥ 8-й, sva 1-й, tuṅga — знак экзальтации; pāḥ — «владыки/охранители»; suhṛd, ripu, sama — друг, враг, нейтральный.",
+      "uncertainties": [
+        "Синтаксис и список домов тёмны: «trikoṇāt svāt» может значить «от собственной мулатриконы» или «от триконы и своего [знака]»; «sva» может относиться к 1-му дому или к «своей экзальтации» (sva-tuṅga).",
+        "«ripavaśvānve» — неясная форма; возможно, «ripavaḥ ca anye» («враги и прочие») или искажение; принято «друзья; враги; прочие»."
+      ]
+    },
+    {
+      "number": "56",
+      "ru": "Стоящие в 10-м (даша), 4-м (бандху), 11-м (ая), 3-м (сахаджа), собственном (сва, 1-м) и 12-м (антья) [от планеты] становятся взаимными друзьями в это [время]; враги — стоящие в других [местах].",
+      "en": "Those standing in the 10th (daśa), 4th (bandhu), 11th (āya), 3rd (sahaja), own (1st), and 12th (antya) [from a planet] become mutual friends at that time; enemies are those standing elsewhere.",
+      "notes": "Речь о временной (таткалика) дружбе: дома 10, 4, 11, 3, 1, 12; прочие — враги. bandhu — 4-й дом; sahaja — 3-й; antya — 12-й; sva — 1-й; āya — 11-й (доход).",
+      "uncertainties": [
+        "«āya» обычно 11-й дом (доход), но иногда 2-й; тогда список иной. Классический перечень временных друзей иногда включает 2-й дом вместо 1-го (сва).",
+        "daśavandhvāyasahajasvāntyasthāḥ — сандхи допускает разные членения (daśa-bandhu-āya-sahaja-sva-antya-sthāḥ)."
+      ]
+    },
+    {
+      "number": "57",
+      "ru": "Если [планета] — друг и в временном, и в природном [отношении], [это] адхимитра (великий друг). [Если] друг при равенстве [т. е. друг + нейтральный] — митра (друг); [если] враг при равенстве с врагом (?) — шатру (враг).",
+      "en": "If [a planet] is a friend both in the temporal and the natural [relation], [it is] adhimitra (a great friend). [If] a friend in the case of friend-and-neutral, [it is] mitra (a friend); [if] an enemy in the case of enemy-and-neutral, [it is] śatru (an enemy).",
+      "notes": "Сочетания таткалика и наисаргика: друг+друг → адхимитра; друг+нейтральный (mitra-samatva) → митра; враг+нейтральный (śatru-samatva) → шатру.",
+      "uncertainties": [
+        "«mitraṃ mitrasamatve» и «śatruḥ śatrusamatvake» — эллиптические формулы; «śatru-samatvake» можно понять и как «при равенстве врагов» (оба враги), что дало бы адхишатру вопреки порядку в v58."
+      ]
+    },
+    {
+      "number": "58",
+      "ru": "Нейтральный (сама) — при [сочетании] друга и врага (митра-рипу-тва); при [обоих] врагах — адхишатру (великая вражда). Так, разобрав [отношения], астролог (дайваджня) пусть скажет плод гороскопа (джатаки).",
+      "en": "Neutral (sama) in the case of friend-and-enemy (mitra-ripu-tva); in the case of [both] enemies, adhiśatrutā (great enmity). Thus, having distinguished [these], the astrologer (daivajña) should declare the result of the horoscope (jātaka).",
+      "notes": "Пять состояний: адхимитра, митра, сама, шатру, адхишатру; sama — «равный, нейтральный»; daivajña — «знаток судьбы, астролог».",
+      "uncertainties": [
+        "«mitrariputve» — букв. «при [сочетании] друга и врага»; принято «один друг, один враг»."
+      ]
+    },
+    {
+      "number": "59",
+      "ru": "В своей экзальтации (свочча) благой плод полный; в триконе (трине) — без одной четверти (пада-варджита); в своём знаке (сваркша) — половина; в доме друга объявлена лишь четверть (пада-матра).",
+      "en": "In one's own exaltation (svocca), the auspicious result is full; in a trine (trikoṇa), [it is] minus a quarter (pāda-varjita); in one's own sign (svarkṣa), half; in a friend's house, only a quarter (pāda-mātra) is declared.",
+      "notes": "pādavarjita — «лишённый четверти» (3/4); ardha — «половина»; pādamātra — «только четверть»; svocca — «своя экзальтация».",
+      "uncertainties": []
+    },
+    {
+      "number": "60",
+      "ru": "Половина четверти (1/8) объявлена в нейтральном (сама) [доме]; ноль — в [доме] дебилитации, заката (аста) или врага. Так же и злой плод пусть назовёт проницательный (вичакшана) — в обратном порядке.",
+      "en": "A half-quarter (1/8) is declared in a neutral (sama) [house]; zero in [the house of] debilitation, setting (asta), or an enemy. Likewise the wise one should state the evil (duṣṭa) result in the reverse [order].",
+      "notes": "pādārdha — «половина пады» (1/8); śūnya — «ноль»; vyatyaya — «обратный порядок, перестановка»; vicakṣaṇa — «проницательный»; asta — «зашедший, ослабший (или сожжённый)».",
+      "uncertainties": [
+        "nīcāstaśatrubhe — возможно, «nīca-asta-śatru-bhe» (дебилитация, «зашедший»/ослабленный, или враждебный дом) или искажение; принято «в доме дебилитации, заката или врага»."
+      ]
+    },
+    {
+      "number": "61",
+      "ru": "Солнце, соединённое с тремя амшами, увеличенными на тринадцать бхаг, и с четырьмя, — [это] Дхума по имени, великий порок, уничтожитель всех дел.",
+      "en": "The Sun joined with three aṃśas increased by thirteen bhāgas, and with four — [that] is Dhūma by name, a great defect, the destroyer of all works.",
+      "notes": "Речь о Дхуме — одном из солнечных упраграх; sahitaḥ — «соединённый»; mahādoṣa — «великий порок»; sarvakarmavināśaka — «разрушитель всех дел».",
+      "uncertainties": [
+        "Числительные, вероятно, задают смещение Дхумы от Солнца (традиционно 3 знака 13°20′); «tryaṃśa» может значить «три амши» или «три знака», «caturbhiḥ» — неясно, к чему относится (4°? 4′? 4 пады?).",
+        "Синтаксис «…sahitaḥ raviḥ» допускает и иное членение: «Солнце, соединённое [с точкой] на 3 амши + 13 бхаг + 4»."
+      ]
+    },
+    {
+      "number": "62",
+      "ru": "Дхума — чист/свободен от диска (мандала); Вьятипата здесь вредоносна; здесь Вьятипата с шестью знаками (?) — Паривеша — творитель великого порока.",
+      "en": "Dhūma is clear of the disc (maṇḍala); Vyatīpāta here is harmful; here Vyatīpāta with six signs (?) — Pariveṣa is a great maker of faults.",
+      "notes": "maṇḍalataḥ śuddha — «чистый от диска» (вне солнечного диска?); doṣada — «вредоносный»; pariveṣa — «ореол/гало» (упраграха); atidoṣakṛt — «творящий великий порок».",
+      "uncertainties": [
+        "«saṣadbho'tra vyatīpātaḥ» — повтор имени Вьятипаты и «с шестью знаками» делают фразу тёмной; возможно, «saṣadbhaḥ» относится к Паривеше (6 знаков) или к Вьятипате (6°?), а слово «vyatīpātaḥ» здесь — порча.",
+        "maṇḍalataḥ śuddha — «свободный от диска» или «очищенный кругом»; неясно."
+      ]
+    },
+    {
+      "number": "63",
+      "ru": "Паривеша — совлечённый с круга (чакрат); Индрачапа же вредоносна; ... Чапа, увеличенная на два-три амши и восемь бхаг; Кету-кхага (упраграха Кету) неблага.",
+      "en": "Pariveṣa [is] fallen from the circle (cakra); Indracāpa is harmful; ... Cāpa, increased by two-and-three aṃśas and eight bhāgas; Ketu-khaga (the upagraha Ketu) is inauspicious.",
+      "notes": "pariveṣa — «ореол»; indracāpa — «радуга»; cyutaś cakrāt — «совлечённый с круга»; ketukhaga — «Кету-планета» (упраграха).",
+      "uncertainties": [
+        "«vitryaṃśāsyaṣṭibhāgādhyaḥ» — числовая формула тёмна: возможно «увеличенный на 2×3 амши и 8 бхаг» (или 20 амш и 8°); членение «vi-tryaṃśa-asya…» предположительно.",
+        "cyutaś cakrāt — «сброшенный с круга» или «отстоящий от круга»; точный смысл неясен."
+      ]
+    },
+    {
+      "number": "64",
+      "ru": "Кету, соединённый в одном знаке [с Солнцем], становится равным Солнцу; эти [упраграхи] — невидимые (апракаша) грахи, названные злотворными (папа) и дающими пороки.",
+      "en": "Ketu joined in one sign (with the Sun) becomes equal to the Sun; these are non-luminous (aprakāśa) grahas, remembered as malefics (pāpa) and givers of faults.",
+      "notes": "ekarāśiyuta — «соединённый [в] одном знаке»; sūryatulya — «равный Солнцу»; aprakāśagraha — «невидимая планета»; pāpa — «злотворный».",
+      "uncertainties": [
+        "«ekarāśiyutaḥ» — «соединённый в одном знаке [с Солнцем]» или «соединённый с одним знаком [от Солнца]»; принято первое.",
+        "aprakāśagrahāḥ — «невидимые/тёмные планеты» (упраграхи), а не только Кету."
+      ]
+    },
+    {
+      "number": "65",
+      "ru": "Эти [пороки], [находясь] в [знаках] Сурьи, Инду и лагны, уничтожают род (вамша), жизнь (аюс) и знание (джняна). Так [изложено] состояние пороков начиная с Дхумы, возвещённое Падмасаной (восседающим на лотосе).",
+      "en": "These [faults], [being] in [the signs of] Sūrya, Indu, and the lagna, destroy lineage (vaṃśa), lifespan (āyus), and knowledge (jñāna). Thus is the condition of the defects beginning with Dhūma, declared by Padmāsana (the lotus-seated one).",
+      "notes": "sūryendulagnageṣu — «в [знаках] Сурьи, Луны и лагны»; vaṃśa — род; āyus — жизнь; jñāna — знание; padmāsana — «восседающий на лотосе» (эпитет).",
+      "uncertainties": [
+        "«padmāsanoditā» — кем именно провозглашено: Брахмой (Падмасана) или иным «восседающим на лотосе» (возможно, самим рассказчиком); неясно.",
+        "Синтаксис «sūryendulagnageṣveṣu» — «в знаках, занятых Сурьей, Луной и лагной» — предположителен."
+      ]
+    },
+    {
+      "number": "66",
+      "ru": "От воскресенья (Рави-вара) до субботы (Шани-анта) описываются Гулика и остальные. Разделив день на восемь частей, следует считать от владыки дня недели (вара-иша) по порядку.",
+      "en": "From Sunday (Ravi-vāra) to Saturday (Śani-anta), Gulika and the rest are described. Having divided the day into eight parts, one should count from the lord of the weekday (vāreśa) in order.",
+      "notes": "gulikādi — «Гулика и т. д.»; divasān aṣṭadhā bhaktvā — «разделив день на восемь частей»; vāreśa — «владыка дня недели».",
+      "uncertainties": [
+        "«gaṇeyat» в источнике — вероятно, опечатка вместо «gaṇayet» («следует считать»).",
+        "divasān — винительный мн. ч. «дни»; вероятно, «день (светлое время)»."
+      ]
+    },
+    {
+      "number": "67",
+      "ru": "Восьмая часть — без владыки (нириша); часть Шани (Шани-амша) считается Гуликой. Разделив ночь также на восемь частей, от владыки дня недели, начиная с пятого [по порядку]...",
+      "en": "The eighth part is lordless (nirīśa); the Saturn part is remembered as Gulika. Having divided the night also into eight parts, from the weekday lord, beginning with the fifth...",
+      "notes": "aṣṭama-aṃśa — «восьмая часть»; nirīśa — «без владыки»; śanyaṃśa — «часть Шани».",
+      "uncertainties": [
+        "«pañcamād itaḥ» — «начиная с пятого [от владыки дня]»; не указано, как именно считается для ночи; конец фразы переносится в v68 («gaṇayet»)."
+      ]
+    },
+    {
+      "number": "68",
+      "ru": "Следует считать: восьмая часть объявлена Нишьяти (Niṣyati). Часть Шани названа Гуликой; часть Рави обозначается Кала (Kāla).",
+      "en": "One should count: the eighth part is declared Niṣyati. The Saturn part is called Gulika; the Sun part is designated Kāla.",
+      "notes": "niṣyati — собственное имя восьмой (безвладычной) части/упраграхи; śanyaṃśa — «часть Шани»; ravyaṃśa — «часть Солнца»; kālasaṃjñaka — «носящий имя Кала».",
+      "uncertainties": [
+        "В источнике «śnyaṃśo» — вероятно, пропуск гласной в «śanyaṃśo» (часть Шани), ср. v67.",
+        "niṣyati — имя/термин с неясной этимологией; принято как имя собственное."
+      ]
+    },
+    {
+      "number": "69",
+      "ru": "Часть Бхаумы (Марса) объявлена Мритью (Mṛtyu); часть Гуру — Ямагхантака (Yamaghaṇṭaka); часть Сомы/Саумьи — Ардхапрахара (Ardhaprahara); точная [точка] возникает из своей собственной местности.",
+      "en": "The portion of Bhauma (Mars) is declared Mṛtyu; the portion of Guru is Yamaghaṇṭaka; the portion of Soma/Saumya is Ardhaprahara; the accurate [point] arises from one's own locality.",
+      "notes": "bhaumāṃśa — «часть Марса»; gurvaṃśa — «часть Гуру»; somyāṃśa — «часть Сомы (Луны) или Саумьи (Меркурия)»; svasvadeśodbhava — «возникший в своей местности».",
+      "uncertainties": [
+        "somyāṃśa — можно понять как «часть Сомы (Луны)» или «часть Саумьи (Меркурия)»; форма допускает оба чтения.",
+        "svasvadeśodbhavaḥ sphuṭaḥ — «точная [долгота], возникающая из своей местности» — неясно, о местном времени/параметрах или о локальной точке."
+      ]
+    },
+    {
+      "number": "70",
+      "ru": "По силе (вашат) Гулика-ишты точная лагна, рождённая в своей местности, [и есть] Гулика; из неё следует возвещать плод гороскопа (джатаки).",
+      "en": "By the force of the Gulika-iṣṭa, the accurate lagna born of one's own locality is called Gulika; from that one should declare the result of the native.",
+      "notes": "gulikeṣṭa — «ишта (истекшее время) Гулики»; svasvadeśaja — «рождённый в своей местности»; jātaka — «гороскоп/рождённый».",
+      "uncertainties": [
+        "gulikeṣṭa — возможно «ишта Гулики» (время Гулики) или название метода; «svasvadeśaja» — «местный» (расчёт по местности).",
+        "Как именно из «Гулика-ишты» получается лагна, стих не поясняет."
+      ]
+    },
+    {
+      "number": "71",
+      "ru": "С пранами (prāṇas), равными падам (четвертям) бхамши (bhāṃśa), — от бхи (bha), триконы Солнца, начиная с подвижных [знаков]; знак (бха), [достигнутый] к концу ишта-калы от восхода, — это и есть Пранапада (Prāṇapada).",
+      "en": "With prāṇas equal to the pādas (quarters) of the bhāṃśa, from the bha (sign) which is the trine of the Sun beginning with the movable [signs] — the sign [reached] at the end of the iṣṭa-kāla from sunrise is indeed the Prāṇapada.",
+      "notes": "bhāṃśa — неясный термин (возможно, «доля знака/накшатры»); prāṇa — мера времени; cara — «подвижный [знак]»; iṣṭakāla — «прошедшее [от восхода] время»; prāṇapada — название лагны/точки.",
+      "uncertainties": [
+        "Синтаксис и технический смысл стиха крайне тёмны: «bhāṃśapādasamaiḥ prāṇaiḥ», «carādyarkatrikoṇabhāt» допускают разные членения и толкования.",
+        "bhāṃśa — возможно, искажение (bhāṃśa / bhāga-aṃśa / bha-aṃśa); значение не установлено."
+      ]
+    },
+    {
+      "number": "72",
+      "ru": "Свою ишта-калу превратив в палы (palas), [полученное] через титхи (tithi), бха (bha) и т. д.; когда Солнце находится в [знаке] ... (чара-ага-двибха?), в девятом (?) ...",
+      "en": "Having turned one's iṣṭa-kāla into palas, [what is] obtained through the tithi, the bha, etc.; when the Sun is situated in the [sign] ... (carāgadvibha?), in the ninth ...",
+      "notes": "palīkṛtya — «превратив в палы»; tithyāpta — «полученное из титхи»; bhādika — «начиная с бха»; carāgadvibhasaṃsthe — «в [знаке] ...».",
+      "uncertainties": [
+        "Стих сильно испорчен/тёмен: «tithyāptaṃ bhādikaṃ», «carāgadvibhasaṃsthe'rke», «bhanau yuṅ navame sute» — чтения и смысл не установлены.",
+        "Возможны членения «cara-ādi-dvi-bha-saṃsthe» («в знаке, втором от подвижного»?) или «cara-āga-dvi-bha»; «bhanau» — «в созвездии/знаке», «yuṅ» — возможно, «yut» (соединённый) или «yuj»."
+      ]
+    },
+    {
+      "number": "73",
+      "ru": "Точную [точку] под названием Пранапада следует знать как лагну, о лучший из дваждырождённых. [Когда Пранапада] — в триконе (5/9), 4-м и 10-м (раджье) от лагны, тогда...",
+      "en": "The accurate [point] called Prāṇapada is to be known as the lagna, O best of the twice-born. [When Prāṇapada is] in the trine (5th/9th), the 4th, and the 10th (rājya) from the lagna, then...",
+      "notes": "prāṇapadākhya — «именуемый Пранападой»; dvikoṇa — «трин (5-й/9-й)»; turya — «4-й»; rājya — «10-й дом».",
+      "uncertainties": [
+        "Синтаксис «lagnād dvikoṇe turye ca rājye prāṇapadaṃ tadā» — неясно, что именно находится в этих домах: Пранапада от лагны; «tadā» связывается с v74 («тогда…»).",
+        "dvikoṇa может означать «треугольник» или «две стороны» (5-й и 9-й)."
+      ]
+    },
+    {
+      "number": "74",
+      "ru": "Тогда следует знать рождение (джанма) благим, а также в 11-м. Если же [Пранапада] находится в другом месте, тогда следует сказать, что рождение неблагое.",
+      "en": "Then one should know the birth (janma) auspicious, and likewise in the 11th. If [Prāṇapada] is situated in another place, then one should declare the birth inauspicious.",
+      "notes": "janma — «рождение»; ekādaśa — «11-й [дом]»; anyasthāna — «другое место»; janmāśubha — «неблагое рождение».",
+      "uncertainties": [
+        "Не названо подлежащее при «sthitaṃ» — вероятно, Пранапада (из v73); также не сказано, от чего считаются дома (от лагны)."
+      ]
+    }
+  ]
+}
