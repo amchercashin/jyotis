@@ -27,7 +27,9 @@ it('matches native Swiss Ephemeris across a sign ingress inside a repeated New Y
     200.325772206294, 299.99201432302, 231.892893647252, 182.055312739213, 147.104518321069,
     223.092271144051, 358.612217872083, 281.992756930041, 101.992756930041,
   ];
-  ALL_GRAHAS.forEach((g, i) => expect(first.grahas[g].longitude).toBeCloseTo(native[i]!, 7));
+  for (const [i, g] of ALL_GRAHAS.entries()) {
+    expect(first.grahas[g].longitude).toBeCloseTo(native[i]!, 7);
+  }
   expect(first.grahas.Saturn.isRetrograde).toBe(true);
   expect(first.grahas.Moon.signIndex).toBe(9);
   const second = at(-300);

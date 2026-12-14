@@ -4,11 +4,18 @@ import {
   type CelestialBody,
   findActiveVimshottariChainFromSummary,
   type DashaPeriod,
-  type VimshottariSummary,
+  type FullChartResult,
 } from '@jyotish/core';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { formatGrahaName, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
+import {
+  formatGrahaName,
+  type Locale,
+  type RetrogradeStyle,
+  type TerminologyStyle,
+} from '../i18n/terms.ts';
 import { EventControls, type EventControlsProps } from './EventControls.tsx';
+import type { EpheUpgradeStatus } from '../services/computeService.ts';
+import { TransitPanel } from './TransitPanel.tsx';
 import './dasha.css';
 import { Term } from './Term.tsx';
 
@@ -22,14 +29,17 @@ const LEVEL_TERM_IDS = [
 ] as const;
 
 export interface PeriodLookup extends EventControlsProps {
+  transitHint: boolean;
+  dismissTransits: () => void;
   inspect: (body: CelestialBody) => void;
   format: (jd: number, full?: boolean) => string;
 }
 
 interface DashaTreeProps {
   lookup: PeriodLookup;
-  vimshottari: VimshottariSummary;
-  birthJdUt: number;
+  chart: FullChartResult;
+  ephe: EpheUpgradeStatus;
+  retroStyle: RetrogradeStyle;
   locale: Locale;
   terminology: TerminologyStyle;
 }
@@ -125,12 +135,14 @@ const DashaNode = memo(function DashaNode({
 });
 
 export const DashaTree = memo(function DashaTree({
-  vimshottari,
-  birthJdUt,
+  chart,
+  ephe,
+  retroStyle,
   locale,
   terminology,
   lookup,
 }: DashaTreeProps) {
+  const { vimshottari, jdUt: birthJdUt } = chart;
   const ru = locale === 'ru';
   const { offset, targetJd: target } = lookup.clock;
   const balYears = Math.floor(vimshottari.balanceYears);
@@ -177,6 +189,17 @@ export const DashaTree = memo(function DashaTree({
           </p>
         )
       )}
+      <TransitPanel
+        chart={chart}
+        clock={lookup.clock}
+        ephe={ephe}
+        chain={activeChain}
+        locale={locale}
+        terminology={terminology}
+        retroStyle={retroStyle}
+        hint={lookup.transitHint}
+        dismiss={lookup.dismissTransits}
+      />
       <div className="period-meta tabular">
         <span>
           <Term id="dasha.balance">{ru ? 'Баланс при рождении' : 'Balance at birth'}</Term>

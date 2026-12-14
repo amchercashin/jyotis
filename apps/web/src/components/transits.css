@@ -1,0 +1,100 @@
+.transits {
+  margin-bottom: 10px;
+  border-block: 1px solid var(--border);
+}
+.transit-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.transit-open {
+  appearance: none;
+  border: none;
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  align-items: center;
+  padding: 8px 0;
+  color: var(--accent);
+  text-align: left;
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  cursor: pointer;
+}
+.transit-open:hover {
+  text-decoration: underline;
+}
+.transit-table {
+  font-size: 12px;
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+}
+.transit-table :is(th, td) {
+  font-weight: 400;
+  padding: 4px 2px;
+}
+.transit-table :is(th, td):nth-child(-n + 2) {
+  text-align: left;
+}
+.transit-table thead th {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  padding-block: 5px;
+}
+.transit-table tbody tr {
+  border-top: 1px solid var(--border);
+}
+.transit-table tbody tr:is(:hover, :focus-within) {
+  background: var(--surface-2);
+}
+.transit-table th strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+.transit-table small,
+.transit-table th span[title] {
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  font-size: 11px;
+}
+.transit-table small {
+  display: inline-block;
+  margin-left: 6px;
+}
+.transit-table .info-popover-anchor {
+  display: flex;
+}
+.transit-table .av-value {
+  min-width: 25px;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+@container dasha (max-width: 485px) {
+  .transit-table small {
+    display: block;
+    margin-left: 0;
+  }
+}
+@container dasha (max-width: 380px) {
+  .transit-table :is(th, td) {
+    padding-inline: 1px;
+  }
+  .transit-table {
+    font-size: 11.5px;
+  }
+  .transit-table thead th:nth-child(3),
+  .transit-table thead th:nth-child(4) {
+    max-width: 43px;
+  }
+  .transit-table thead .term-trigger {
+    white-space: normal;
+  }
+  .transit-table th[scope="row"] {
+    max-width: 76px;
+  }
+  .transit-table .av-value {
+    min-height: 32px;
+  }
+}

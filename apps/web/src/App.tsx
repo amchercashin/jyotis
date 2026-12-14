@@ -500,18 +500,22 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [mobileSheetOpen, setSelectedGraha]);
 
-  // Keep current JD fresh for active Vimshottari dasha highlight
+  // Tick at the start of the minute shown in the event field. On returning
+  // to a suspended tab, recalculate immediately and resynchronise the timer.
   const [nowJd, setNowJd] = useState(() => nowAsJdUt());
   useEffect(() => {
-    const refreshNow = () => setNowJd(nowAsJdUt());
-    const onVis = () => {
-      if (document.visibilityState === 'visible') refreshNow();
+    let timer: number;
+    const sync = () => {
+      window.clearTimeout(timer);
+      if (document.visibilityState === 'hidden') return;
+      setNowJd(nowAsJdUt());
+      timer = window.setTimeout(sync, 60000 - (Date.now() % 60000) + 10);
     };
-    const timer = window.setInterval(refreshNow, 60 * 1000);
-    document.addEventListener('visibilitychange', onVis);
+    sync();
+    document.addEventListener('visibilitychange', sync);
     return () => {
-      window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', onVis);
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', sync);
     };
   }, []);
 
@@ -1671,6 +1675,8 @@ export function App() {
                 onChange: setEvent,
                 hint: !prefs.dismissedHints.periodLookup,
                 dismiss: prefs.dismissPeriodLookup,
+                transitHint: !prefs.dismissedHints.transits,
+                dismissTransits: prefs.dismissTransits,
                 inspect: (body) => { setInspectorFirst(true); setSelectedGraha(body); },
               }}
               positions={{

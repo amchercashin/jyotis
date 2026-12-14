@@ -25,6 +25,7 @@ export interface DismissedHints {
   nakshatras?: boolean;
   ashtakavarga?: boolean;
   periodLookup?: boolean;
+  transits?: boolean;
   /** Контекстная мини-легенда подсветки домов при первом клике по грахе */
   chartHighlight: boolean;
 }
@@ -208,6 +209,7 @@ export function loadUiPrefs(): UiPrefs {
     const rawHints = obj?.dismissedHints;
     const dismissedHints: DismissedHints = {
       ...(rawHints?.privacy === true ? { privacy: true } : {}),
+      ...(rawHints?.transits === true ? { transits: true } : {}),
       ...(rawHints?.periodLookup === true ? { periodLookup: true } : {}),
       ...(rawHints?.houses === true ? { houses: true } : {}),
       ...(rawHints?.ashtakavarga === true ? { ashtakavarga: true } : {}),

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import {
   ALL_GRAHAS,
   PRESET_CLASSIC_RU,
@@ -17,6 +17,7 @@ import {
   isCombust,
   isGandanta,
   type CelestialBody,
+  type TransitResult,
   type EnrichedGraha,
   type FullChartResult,
   type RashiIndex,
@@ -38,6 +39,8 @@ import { JyotishpediaWorkspace } from '../src/components/JyotishpediaWorkspace.t
 import { NakshatraPanel } from '../src/components/NakshatraPanel.tsx';
 import { Positions } from '../src/components/Positions.tsx';
 import { Term } from '../src/components/Term.tsx';
+import { TransitPanel } from '../src/components/TransitPanel.tsx';
+import { sharedComputeService, type ComputeResponse } from '../src/services/computeService.ts';
 import { TermContextProvider } from '../src/components/TermContext.tsx';
 import { VedicChartSvg } from '../src/components/VedicChartSvg.tsx';
 import { YogasPanel } from '../src/components/YogasPanel.tsx';
@@ -160,6 +163,50 @@ const DEFAULT_TERM_CTX = {
 };
 
 describe('React UI component interactions (happy-dom)', () => {
+  it('only calculates open transits, ignores superseded results and explains natal BAV at a moving sign', async () => {
+    const chart = makeTestChart();
+    const observer = { latitude: 38, longitude: 25 };
+    const pending: ((res: ComputeResponse<TransitResult>) => void)[] = [];
+    const compute = vi.spyOn(sharedComputeService, 'calcTransits').mockImplementation(
+      () => new Promise(resolve => pending.push(resolve)),
+    );
+    const view = (jd: number | null) => (
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <TransitPanel chart={chart} chain={[]} ephe="ready" locale="ru" terminology="localized"
+          retroStyle="rx" hint={false} dismiss={vi.fn()} clock={{
+            date: '', targetJd: jd, offset: 0, observer, choices: [], problem: null,
+            resolution: null, fixed: true, retry: vi.fn(),
+          }} />
+      </TermContextProvider>
+    );
+    try {
+      const { rerender } = render(view(chart.jdUt));
+      expect(compute).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole('button', { name: 'Транзиты на дату события' }));
+      expect(compute).toHaveBeenCalledWith({ jdUt: chart.jdUt, observer, config: chart.config });
+      rerender(view(chart.jdUt + 1));
+      const result = {
+        jdUt: chart.jdUt + 1, ephemerisSource: chart.ephemerisSource,
+        grahas: { ...chart.grahas, Moon: { ...chart.grahas.Moon, longitude: 310, signIndex: 10 as const, degreeInSign: 10 } },
+      };
+      await act(async () => pending[1]!({ version: 'test', computeMs: 1, result }));
+      await act(async () => pending[0]!({ version: 'test', computeMs: 1, result: chart }));
+      const row = screen.getByRole('row', {name: /^Луна Водолей/});
+      const cells = row.querySelectorAll('td');
+      expect(cells[1]!.textContent).toBe('9');
+      expect(cells[2]!.textContent).toBe('11');
+      expect(screen.queryByRole('button', {name:/^Раху · /})).toBeNull();
+      fireEvent.click(screen.getByRole('button', {name:/^Луна · Водолей · /}));
+      expect(screen.getByRole('dialog').querySelectorAll('tbody tr')).toHaveLength(8);
+      fireEvent.keyDown(window, {key:'Escape'});
+      rerender(view(null));
+      expect(screen.queryByRole('table')).toBeNull();
+      expect(compute).toHaveBeenCalledTimes(2);
+    } finally {
+      compute.mockRestore();
+    }
+  });
+
   it('separates glossary, periods, local event day and chart actions', () => {
     const chart = makeTestChart();
     const inspect = vi.fn();
@@ -171,11 +218,12 @@ describe('React UI component interactions (happy-dom)', () => {
         choices: [], problem: null, resolution: null, fixed: true, retry: vi.fn(),
       },
       anonymize: false, inspect, onChange, hint: false, dismiss: vi.fn(),
+      transitHint: false, dismissTransits: vi.fn(),
       format: periodDisplay('ru', 'dmy-dot', '24h', 0),
     };
     const { container } = render(
       <TermContextProvider value={DEFAULT_TERM_CTX}>
-        <DashaTree vimshottari={chart.vimshottari} birthJdUt={chart.jdUt}
+        <DashaTree chart={chart} ephe="ready" retroStyle="rx"
           lookup={lookup} locale="ru" terminology="localized" />
       </TermContextProvider>
     );

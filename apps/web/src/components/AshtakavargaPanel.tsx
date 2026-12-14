@@ -2,7 +2,6 @@ import { useMemo, useState, type KeyboardEvent } from 'react';
 import {
   SEVEN_GRAHAS,
   calculateAshtakavarga,
-  explainAshtakavargaCell,
   type FullChartResult,
   type RashiIndex,
   type SevenGraha,
@@ -16,7 +15,7 @@ import {
 } from '../i18n/terms.ts';
 import { Term } from './Term.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
-import './ashtakavarga.css';
+import { AshtakavargaScore, ashtakavargaSource } from './AshtakavargaScore.tsx';
 
 interface Props {
   chart: FullChartResult;
@@ -27,67 +26,6 @@ interface Props {
 }
 
 const sum = (values: readonly number[]) => values.reduce((n, v) => n + v, 0);
-const source =
-  'https://chestofbooks.com/new-age/astrology/Brihat-Jataka/Chapter-IX-On-Ashtakavargas.html';
-
-function Breakdown({
-  chart,
-  locale,
-  terminology,
-  sign,
-  planet,
-}: Omit<Props, 'hint' | 'dismiss'> & { sign: RashiIndex; planet: SevenGraha }) {
-  const ru = locale === 'ru';
-  return (
-    <>
-      <p>
-        {ru
-          ? 'Начальный знак считаем первым. Совпадение с числом в списке даёт балл.'
-          : 'Count the original sign as one. A distance in the list adds one point.'}
-      </p>
-      <table className="av-breakdown tabular">
-        <thead>
-          <tr>
-            <th>{ru ? 'Откуда' : 'From'}</th>
-            <th>{ru ? 'Счёт' : 'Count'}</th>
-            <th>{ru ? 'Дают балл' : 'Scoring distances'}</th>
-            <th>{ru ? 'Балл' : 'Point'}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {explainAshtakavargaCell(chart, planet, sign).map(
-            ({ source, origin, distance, places, point }) => (
-              <tr key={source}>
-                <td>
-                  {source === 'Lagna'
-                    ? ru
-                      ? 'Лагна'
-                      : 'Lagna'
-                    : formatGrahaName(source, locale, terminology)}
-                  <small>{formatRashiName(origin, locale, terminology)}</small>
-                </td>
-                <td>{distance}</td>
-                <td>
-                  <div className="av-places">
-                    {places.map((n) => (
-                      <span key={n}>{n === distance ? <strong>{n}</strong> : n} </span>
-                    ))}
-                  </div>
-                </td>
-                <td>{point}</td>
-              </tr>
-            ),
-          )}
-        </tbody>
-      </table>
-      <a className="av-source" href={source} target="_blank" rel="noreferrer">
-        {ru ? 'Брихат-джатака' : 'Brihat Jataka'} IX.{SEVEN_GRAHAS.indexOf(planet) + 1} · N. C.
-        Aiyar ↗
-      </a>
-    </>
-  );
-}
-
 export default function AshtakavargaPanel({ chart, locale, terminology, hint, dismiss }: Props) {
   const ru = locale === 'ru';
   const { bav, sav } = useMemo(() => calculateAshtakavarga(chart), [chart]);
@@ -144,7 +82,7 @@ export default function AshtakavargaPanel({ chart, locale, terminology, hint, di
               ? 'Стрелками можно перемещаться по таблице. Enter открывает расчёт, Esc возвращает в ячейку.'
               : 'Use the arrow keys to move, Enter to check a cell and Esc to return.'}
           </p>
-          <a className="av-source" href={source} target="_blank" rel="noreferrer">
+          <a className="av-source" href={ashtakavargaSource} target="_blank" rel="noreferrer">
             {ru ? 'Правила · Брихат-джатака' : 'Rules · Brihat Jataka'} IX.1–7 ↗
           </a>
         </InfoPopover>
@@ -185,7 +123,6 @@ export default function AshtakavargaPanel({ chart, locale, terminology, hint, di
                 {SEVEN_GRAHAS.map((planet, j) => {
                   const score = bav[planet][sign]!;
                   const natal = chart.grahas[planet].signIndex === sign;
-                  const label = `${name(planet)} · ${title} · ${score}/8`;
                   const id = i * 7 + j;
                   return (
                     <td
@@ -193,25 +130,16 @@ export default function AshtakavargaPanel({ chart, locale, terminology, hint, di
                       className={natal ? 'av-natal' : undefined}
                       onFocus={() => setTabStop(id)}
                     >
-                      <InfoPopover
-                        trigger={String(score)}
-                        title={label}
-                        width={398}
-                        cardClassName="av-popup"
-                        triggerClassName="av-value"
-                        triggerTabIndex={id === tabStop ? 0 : -1}
-                        ariaLabel={
-                          natal ? label + (ru ? ' · знак рождения' : ' · natal sign') : label
-                        }
-                      >
-                        <Breakdown
-                          chart={chart}
-                          locale={locale}
-                          terminology={terminology}
-                          planet={planet}
-                          sign={sign}
-                        />
-                      </InfoPopover>
+                      <AshtakavargaScore
+                        chart={chart}
+                        locale={locale}
+                        terminology={terminology}
+                        planet={planet}
+                        sign={sign}
+                        score={score}
+                        natal={natal}
+                        tabIndex={id === tabStop ? 0 : -1}
+                      />
                     </td>
                   );
                 })}

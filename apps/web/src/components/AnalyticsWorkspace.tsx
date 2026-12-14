@@ -277,8 +277,9 @@ export function AnalyticsWorkspace({
           >
             <DashaTree
               lookup={periodLookup}
-              vimshottari={chart.vimshottari}
-              birthJdUt={chart.jdUt}
+              chart={chart}
+              ephe={epheStatus.status}
+              retroStyle={retroStyle}
               locale={locale}
               terminology={terminology}
             />
@@ -564,7 +565,7 @@ export function AnalyticsWorkspace({
     <section className="panel dasha-panel">
       <div className="panel-title">
         <span>
-          {t.dashaTab}
+          {locale === 'ru' ? 'Вимшоттари и транзиты' : 'Vimshottari & transits'}
         </span>
       </div>
       {renderDashaContent()}
@@ -686,7 +687,7 @@ export function AnalyticsWorkspace({
                         onChangeMobileSection('dasha');
                       }}
                     >
-                      {t.dashaTab}
+                      {locale === 'ru' ? 'Вимшоттари и транзиты' : 'Vimshottari & transits'}
                     </button>)}
                     <button
                       type="button"

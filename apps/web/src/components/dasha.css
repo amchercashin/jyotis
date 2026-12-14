@@ -26,9 +26,6 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 3px;
 }
-.period-time .event-date-picker .btn {
-  padding-inline: 5px;
-}
 .period-time input {
   min-width: 0;
   width: 100%;
@@ -37,6 +34,9 @@
 }
 .period-time .btn {
   padding: 5px 8px;
+}
+.period-time .event-date-picker .btn {
+  padding-inline: 5px;
 }
 .event-zone-button {
   grid-column: 1 / -1;

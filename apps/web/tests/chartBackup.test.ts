@@ -174,17 +174,18 @@ describe('uiPrefs', () => {
       clockFormatOverrides: { ru: '24h' as const, en: '12h' as const },
       tableView: 'vargas' as const,
       pinnedCharts: ['chart-1','chart-2'],
-      dismissedHints: { privacy: true, chartHighlight: true, positions: true, houses: true, ashtakavarga: true, vargas: true, nakshatras: true },
+      dismissedHints: { privacy: true, transits: true, periodLookup: true, chartHighlight: true, positions: true, houses: true, ashtakavarga: true, vargas: true, nakshatras: true },
     };
     saveUiPrefs(custom);
     expect(loadUiPrefs()).toEqual(custom);
 
     store.set('jyotish_ui_prefs_v1', JSON.stringify({
-      pinnedCharts: [null, '', 'abc', 'abc', {}], tableView: 'obsolete', dismissedHints: {positions: 'yes'},
+      pinnedCharts: [null, '', 'abc', 'abc', {}], tableView: 'obsolete', dismissedHints: {positions: 'yes', transits: 'true'},
     }));
     expect(loadUiPrefs().pinnedCharts).toEqual(['abc']);
     expect(loadUiPrefs().tableView).toBe('positions');
     expect(loadUiPrefs().dismissedHints.positions).toBeUndefined();
+    expect(loadUiPrefs().dismissedHints.transits).toBeUndefined();
 
     // Legacy prefs JSON without dismissedHints falls back cleanly
     store.set(

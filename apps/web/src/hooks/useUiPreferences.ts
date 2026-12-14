@@ -225,6 +225,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
     toggleChartPin: (id: string) => setPinnedCharts(prev =>
       prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]),
 
+    dismissTransits: () => setDismissedHints(prev => ({ ...prev, transits: true })),
     dismissPeriodLookup: () => setDismissedHints(prev => ({ ...prev, periodLookup: true })),
     dismissTableHint: (key: 'positions' | 'houses' | 'vargas' | 'nakshatras' | 'ashtakavarga') =>
       setDismissedHints((prev) => ({ ...prev, [key]: true })),
