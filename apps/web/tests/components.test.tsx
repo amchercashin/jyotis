@@ -1,52 +1,54 @@
 // @vitest-environment happy-dom
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+
 import {
   ALL_GRAHAS,
-  PRESET_CLASSIC_RU,
-  SEVEN_GRAHAS,
-  SHODASHAVARGAS,
   buildAllShodashavargas,
+  type CelestialBody,
   calculateVimshottariMahadashas,
   computeFunctionalNature,
   computePanchadhaMaitri,
+  type EnrichedGraha,
+  type FullChartResult,
   getBaseDignity,
   getDegreeInSign,
   getNakshatraPosition,
   getRashiIndex,
   isCombust,
   isGandanta,
-  type CelestialBody,
-  type TransitResult,
-  type EnrichedGraha,
-  type FullChartResult,
+  PRESET_CLASSIC_RU,
   type RashiIndex,
+  SEVEN_GRAHAS,
   type SevenGraha,
+  SHODASHAVARGAS,
+  type TransitResult,
 } from '@jyotish/core';
 import type { PediaRoute, TreatiseChapterDoc } from '@jyotish/knowledge';
 import { evaluateChartYogas } from '@jyotish/rules';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import AshtakavargaPanel from '../src/components/AshtakavargaPanel.tsx';
 import { ChapterReader } from '../src/components/ChapterReader.tsx';
 import { ChartLegendPopover } from '../src/components/ChartLegendPopover.tsx';
-import { DateInput, TimeInput } from '../src/components/DateTimeInputs.tsx';
 import { DashaTree } from '../src/components/DashaTree.tsx';
-import { NOW_AT_BIRTHPLACE } from '../src/hooks/useEventTime.ts';
-import { periodDisplay } from '../src/utils/periodDates.ts';
+import { DateInput, TimeInput } from '../src/components/DateTimeInputs.tsx';
 import { GrahaInspector } from '../src/components/GrahaInspector.tsx';
-import { InfoPopover } from '../src/components/InfoPopover.tsx';
 import { HousePanel } from '../src/components/HousePanel.tsx';
+import { InfoPopover } from '../src/components/InfoPopover.tsx';
 import { JyotishpediaWorkspace } from '../src/components/JyotishpediaWorkspace.tsx';
 import { NakshatraPanel } from '../src/components/NakshatraPanel.tsx';
 import { Positions } from '../src/components/Positions.tsx';
 import { SensitivityPopover } from '../src/components/SensitivityPopover.tsx';
 import { SimpleReadingWorkspace } from '../src/components/SimpleReadingWorkspace.tsx';
-import { shiftIsoLocalDateTimeSeconds } from '../src/utils/chartHelpers.ts';
 import { Term } from '../src/components/Term.tsx';
-import { TransitPanel } from '../src/components/TransitPanel.tsx';
-import { sharedComputeService, type ComputeResponse } from '../src/services/computeService.ts';
 import { TermContextProvider } from '../src/components/TermContext.tsx';
+import { TransitPanel } from '../src/components/TransitPanel.tsx';
 import { VedicChartSvg } from '../src/components/VedicChartSvg.tsx';
 import { YogasPanel } from '../src/components/YogasPanel.tsx';
+import { NOW_AT_BIRTHPLACE } from '../src/hooks/useEventTime.ts';
+import { type ComputeResponse, sharedComputeService } from '../src/services/computeService.ts';
+import { shiftIsoLocalDateTimeSeconds } from '../src/utils/chartHelpers.ts';
+import { periodDisplay } from '../src/utils/periodDates.ts';
 
 afterEach(() => {
   cleanup();
@@ -416,6 +418,9 @@ describe('React UI component interactions (happy-dom)', () => {
     const btn = screen.getByRole('button', { name: /Обозначения/i });
     fireEvent.click(btn);
     expect(screen.getByText(/Sa℞/)).toBeTruthy();
+    expect(screen.getAllByText(/Раши-дришти/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Арудха-пады/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/AK…DK/).length).toBeGreaterThan(0);
   });
 
   it('VedicChartSvg renders North & South charts and selects grahas via click and Enter key', () => {
@@ -1175,5 +1180,156 @@ describe('React UI component interactions (happy-dom)', () => {
     // First house (top diamond) now carries sign 7 (Libra, index 6) due to rotation
     const texts = Array.from(container.querySelectorAll('text')).map((el) => el.textContent);
     expect(texts).toContain('7');
+  });
+
+  it('VedicChartSvg exposes a labelled group, a text alternative, and keyboard house selection/rotation', () => {
+    const chart = makeTestChart();
+    const onSelectHouse = vi.fn();
+    const onRotate = vi.fn();
+    const layers = {
+      degrees: true,
+      statuses: true,
+      upagrahas: false,
+      chalitShift: false,
+      moonHouses: false,
+    };
+    const { container, unmount } = render(
+      <VedicChartSvg
+        chart={chart}
+        varga="D1"
+        style="north"
+        layers={layers}
+        locale="ru"
+        terminology="localized"
+        selectedGraha={null}
+        onSelectGraha={() => {}}
+        highlightedHouse={10}
+        onSelectHouse={onSelectHouse}
+      />,
+    );
+    expect(screen.queryByRole('img', { name: /D-1/ })).toBeNull();
+    expect(screen.getByRole('group', { name: /D1 · Раши/ })).toBeTruthy();
+    const alternative = container.querySelector('section.sr-only');
+    expect(alternative?.textContent).toContain('Дом 10, Козерог');
+    expect(alternative?.textContent).toContain('Дом 1, Овен');
+    const houseButton = screen.getByRole('button', { name: /Выбрать дом 10, Козерог/ });
+    expect(houseButton.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.keyDown(houseButton, { key: 'Enter' });
+    expect(onSelectHouse).toHaveBeenLastCalledWith(10);
+    const outlined = Array.from(container.querySelectorAll('.vedic-chart-svg g > polygon')).filter(
+      (el) =>
+        el.getAttribute('stroke') === 'var(--accent)' && el.getAttribute('stroke-width') === '2.2',
+    );
+    expect(outlined.length).toBe(1);
+    unmount();
+
+    render(
+      <VedicChartSvg
+        chart={chart}
+        varga="D1"
+        style="north"
+        layers={layers}
+        locale="ru"
+        terminology="localized"
+        selectedGraha={null}
+        onSelectGraha={() => {}}
+        onRotateToSign={onRotate}
+      />,
+    );
+    const rotateButton = screen.getByRole('button', {
+      name: /Повернуть карту от 2-го дома \(Телец\)/,
+    });
+    fireEvent.keyDown(rotateButton, { key: 'Enter' });
+    expect(onRotate).toHaveBeenCalledWith(1);
+  });
+
+  it('Simple reading: today card shows date/place, a house choice outlines that house and selects its ruler, and the highlight hint is dismissible', () => {
+    const chart = makeTestChart();
+    const transitSky = {
+      jdUt: chart.jdUt + 365,
+      ephemerisSource: 'swieph' as const,
+      grahas: Object.fromEntries(
+        Object.entries(chart.grahas).map(([body, g]) => [
+          body,
+          { ...g, signIndex: ((g.signIndex + 1) % 12) as RashiIndex, degreeInSign: 12.5 },
+        ]),
+      ),
+    } as unknown as TransitResult;
+    const onSelectGraha = vi.fn();
+    const onDismiss = vi.fn();
+    function Harness() {
+      const [graha, setGraha] = useState<CelestialBody | null>(null);
+      return (
+        <TermContextProvider value={DEFAULT_TERM_CTX}>
+          <SimpleReadingWorkspace
+            chart={chart}
+            displayChartTitle="Тестовая карта"
+            birthDate="14.07.1986"
+            birthTime="14:25:00"
+            utcOffsetMinutes={240}
+            displayPlace="Тестовый город"
+            corridorMinutes={5}
+            nowJdUt={chart.jdUt + 1000}
+            locale="ru"
+            terminology="localized"
+            chartStyle="north"
+            retroStyle="parentheses"
+            selectedGraha={graha}
+            onSelectGraha={(body) => {
+              onSelectGraha(body);
+              setGraha(body);
+            }}
+            transitSky={transitSky}
+            todayDateLabel="14 декабря 2026 г."
+            todayPlaceLabel="Москва"
+            showChartHighlightHint={true}
+            onDismissChartHighlightHint={onDismiss}
+            onOpenInput={vi.fn()}
+            onOpenDb={vi.fn()}
+            onOpenAi={vi.fn()}
+            onSwitchToAstrologer={vi.fn()}
+          />
+        </TermContextProvider>
+      );
+    }
+    render(<Harness />);
+    expect(screen.getByText(/14 декабря 2026 г\./)).toBeTruthy();
+    expect(screen.getByText(/Москва/)).toBeTruthy();
+    expect(screen.getByText(/независимо от даты события/)).toBeTruthy();
+    expect(screen.queryByText(/Рамка — выбранный дом/)).toBeNull();
+    const houseButton = screen.getByRole('button', { name: /Выбрать дом 10, Козерог/ });
+    expect(houseButton.getAttribute('aria-pressed')).toBe('false');
+
+    fireEvent.click(screen.getByRole('button', { name: /10\.\s*профессия и статус/i }));
+    expect(onSelectGraha).toHaveBeenCalledWith('Saturn');
+    expect(
+      screen.getByRole('button', { name: /Выбрать дом 10, Козерог/ }).getAttribute('aria-pressed'),
+    ).toBe('true');
+    expect(screen.getByText(/Рамка — выбранный дом/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Понятно' }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it('YogasPanel hint can be dismissed and leaves a quiet info point instead of permanent noise', () => {
+    const chart = makeTestChart();
+    const report = evaluateChartYogas(chart);
+    const onDismiss = vi.fn();
+    const props = {
+      report,
+      locale: 'ru' as const,
+      activeYogaId: null,
+      lensFilter: 'all' as const,
+      onChangeLensFilter: () => {},
+      onHoverYoga: () => {},
+      onPinYoga: () => {},
+      onOpenPedia: () => {},
+    };
+    const { rerender } = render(<YogasPanel {...props} hint={true} onDismissHint={onDismiss} />);
+    expect(screen.getByText(/Нажмите или наведите/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Понятно' }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+    rerender(<YogasPanel {...props} hint={false} onDismissHint={onDismiss} />);
+    expect(screen.queryByText(/Нажмите или наведите/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Как читать йоги' })).toBeTruthy();
   });
 });

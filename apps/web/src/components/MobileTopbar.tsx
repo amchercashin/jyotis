@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import {
   BookOpen,
   Eye,
@@ -10,20 +9,22 @@ import {
   SlidersHorizontal,
   Smartphone,
   Sparkles,
-  Sunrise,
   Sun,
+  Sunrise,
 } from 'lucide-react';
+import type { ReactNode } from 'react';
 import {
-  UI_TEXT,
   type Locale,
   type RetrogradeStyle,
   type TerminologyStyle,
+  UI_TEXT,
 } from '../i18n/terms.ts';
 import type { AppUpdateSnapshot } from '../services/appUpdater.ts';
 import type { Platform } from '../services/storageProtection.ts';
-import type { Theme } from '../services/uiPrefs.ts';
+import type { ExperienceMode, Theme } from '../services/uiPrefs.ts';
 import { formatOffsetStr, type MobileSection } from '../utils/chartHelpers.ts';
 import { InfoPopover } from './InfoPopover.tsx';
+import { ModeSwitch } from './ModeSwitch.tsx';
 
 interface MobileTopbarProps {
   mobileSection: MobileSection;
@@ -51,8 +52,9 @@ interface MobileTopbarProps {
   canShowInstallGuide: boolean;
   platform: Platform;
   onDay: () => void;
-  experienceMode: 'astrologer' | 'simple';
-  onToggleExperienceMode: () => void;
+  experienceMode: ExperienceMode;
+  onChangeExperienceMode: (next: ExperienceMode) => void;
+  canSwitchMode?: boolean;
   onOpenAi: () => void;
   onOpenPedia: () => void;
   onOpenSettings: () => void;
@@ -88,7 +90,8 @@ export function MobileTopbar({
   platform,
   onDay,
   experienceMode,
-  onToggleExperienceMode,
+  onChangeExperienceMode,
+  canSwitchMode = true,
   onOpenAi,
   onOpenPedia,
   onOpenSettings,
@@ -133,9 +136,37 @@ export function MobileTopbar({
       </div>
 
       {mobileSection === 'charts' && landscapeBadge}
+      <button
+        type="button"
+        className={`mode-badge mode-badge-${experienceMode}`}
+        aria-label={
+          locale === 'ru'
+            ? `Режим: ${experienceMode === 'simple' ? 'Простой' : 'Астролог'}. Открыть меню режима`
+            : `Mode: ${experienceMode === 'simple' ? 'Simple' : 'Astrologer'}. Open mode menu`
+        }
+        title={locale === 'ru' ? 'Режим интерфейса' : 'Interface mode'}
+        aria-expanded={mobileMenuOpen}
+        aria-controls="mobile-overflow-menu"
+        onClick={onToggleMobileMenu}
+      >
+        {experienceMode === 'simple'
+          ? locale === 'ru'
+            ? 'Простой'
+            : 'Simple'
+          : locale === 'ru'
+            ? 'Астролог'
+            : 'Astrologer'}
+      </button>
       <div className="topbar-actions">
-        <button type="button" className="btn" onClick={onDay}>
-          <Sunrise size={15} /> {locale === 'ru' ? 'День' : 'Day'}
+        <button
+          type="button"
+          className="btn topbar-day-btn"
+          aria-label={locale === 'ru' ? 'Панчанга на день' : 'Daily panchanga'}
+          title={locale === 'ru' ? 'Панчанга на день' : 'Daily panchanga'}
+          onClick={onDay}
+        >
+          <Sunrise size={15} />{' '}
+          <span className="topbar-day-label">{locale === 'ru' ? 'День' : 'Day'}</span>
         </button>
 
         <div className="overflow-anchor">
@@ -144,31 +175,32 @@ export function MobileTopbar({
             className={`btn btn-icon ${mobileMenuOpen ? 'btn-active' : ''}`}
             aria-label={t.more}
             aria-expanded={mobileMenuOpen}
-            aria-haspopup="menu"
+            aria-controls="mobile-overflow-menu"
             onClick={onToggleMobileMenu}
           >
             <MoreHorizontal size={16} />
           </button>
 
           {mobileMenuOpen && (
-            <div className="overflow-menu">
-              <button
-                type="button"
-                className="btn"
-                disabled={!hasChart}
-                onClick={() => {
-                  onCloseMobileMenu();
-                  onToggleExperienceMode();
-                }}
-              >
-                {experienceMode === 'simple'
-                  ? locale === 'ru'
-                    ? 'Режим астролога'
-                    : 'Astrologer mode'
-                  : locale === 'ru'
-                    ? 'Простой режим'
-                    : 'Simple mode'}
-              </button>
+            <div
+              id="mobile-overflow-menu"
+              className="overflow-menu"
+              role="group"
+              aria-label={locale === 'ru' ? 'Дополнительные настройки' : 'More settings'}
+            >
+              <div className="overflow-row overflow-row-mode">
+                <span>{locale === 'ru' ? 'Режим' : 'Mode'}</span>
+                <ModeSwitch
+                  mode={experienceMode}
+                  locale={locale}
+                  disabled={!canSwitchMode}
+                  onChange={(next) => {
+                    if (!canSwitchMode || next === experienceMode) return;
+                    onCloseMobileMenu();
+                    onChangeExperienceMode(next);
+                  }}
+                />
+              </div>
               <button
                 type="button"
                 className="btn"
@@ -186,6 +218,7 @@ export function MobileTopbar({
                   <button
                     type="button"
                     className={`chip ${locale === 'ru' ? 'active' : ''}`}
+                    aria-pressed={locale === 'ru'}
                     onClick={() => onChangeLocale('ru')}
                   >
                     RU
@@ -193,6 +226,7 @@ export function MobileTopbar({
                   <button
                     type="button"
                     className={`chip ${locale === 'en' ? 'active' : ''}`}
+                    aria-pressed={locale === 'en'}
                     onClick={() => onChangeLocale('en')}
                   >
                     EN
@@ -206,6 +240,7 @@ export function MobileTopbar({
                   <button
                     type="button"
                     className={`chip ${terminology === 'localized' ? 'active' : ''}`}
+                    aria-pressed={terminology === 'localized'}
                     title={t.termsLocalizedHint}
                     onClick={() => onChangeTerminology('localized')}
                   >
@@ -214,6 +249,7 @@ export function MobileTopbar({
                   <button
                     type="button"
                     className={`chip ${terminology === 'sanskrit' ? 'active' : ''}`}
+                    aria-pressed={terminology === 'sanskrit'}
                     title={t.termsSanskritHint}
                     onClick={() => onChangeTerminology('sanskrit')}
                   >
@@ -228,6 +264,7 @@ export function MobileTopbar({
                   <button
                     type="button"
                     className={`chip ${retroStyle === 'parentheses' ? 'active' : ''}`}
+                    aria-pressed={retroStyle === 'parentheses'}
                     onClick={() => onChangeRetroStyle('parentheses')}
                   >
                     (Sa)
@@ -235,6 +272,7 @@ export function MobileTopbar({
                   <button
                     type="button"
                     className={`chip ${retroStyle === 'index_r' ? 'active' : ''}`}
+                    aria-pressed={retroStyle === 'index_r'}
                     onClick={() => onChangeRetroStyle('index_r')}
                   >
                     Sa<sup style={{ fontSize: '0.72em' }}>R</sup>
@@ -242,6 +280,7 @@ export function MobileTopbar({
                   <button
                     type="button"
                     className={`chip ${retroStyle === 'rx' ? 'active' : ''}`}
+                    aria-pressed={retroStyle === 'rx'}
                     onClick={() => onChangeRetroStyle('rx')}
                   >
                     Sa&#8201;℞
@@ -304,6 +343,7 @@ export function MobileTopbar({
               <button
                 type="button"
                 className={`btn ${anonymize ? 'btn-active' : ''}`}
+                aria-pressed={anonymize}
                 style={{ width: '100%', justifyContent: 'flex-start' }}
                 onClick={() => {
                   onToggleAnonymize();

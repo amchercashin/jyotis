@@ -1,21 +1,15 @@
-import { Suspense, lazy, useRef, useLayoutEffect, useState, type ReactNode } from 'react';
 import {
-  formatDms,
-  findActiveVimshottariChainFromSummary,
   type CelestialBody,
   type FullChartResult,
+  findActiveVimshottariChainFromSummary,
+  formatDms,
   type RashiIndex,
 } from '@jyotish/core';
 import type { PediaRoute } from '@jyotish/knowledge/routing';
 import type { ChartYogaReport, DetectedYoga, YogaLens } from '@jyotish/rules';
 import { ChevronDown, Compass, Save } from 'lucide-react';
+import { lazy, type ReactNode, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import {
-  WORKFLOW_PRESETS,
-  type WorkflowPreset,
-  type WorkflowPresetId,
-} from '../services/workflowPresets.ts';
-import {
-  UI_TEXT,
   formatAyanamshaName,
   formatGrahaName,
   formatRashiName,
@@ -24,12 +18,18 @@ import {
   type Locale,
   type RetrogradeStyle,
   type TerminologyStyle,
+  UI_TEXT,
 } from '../i18n/terms.ts';
 import type { BackupReminderReason } from '../services/backupReminder.ts';
 import type { EpheStatusSnapshot } from '../services/computeService.ts';
 import type { WorkspaceLayoutInfo } from '../services/layoutMode.ts';
-import { formatOffsetStr } from '../utils/chartHelpers.ts';
+import {
+  WORKFLOW_PRESETS,
+  type WorkflowPreset,
+  type WorkflowPresetId,
+} from '../services/workflowPresets.ts';
 import type { CenterTab, DrawerTab, MobileSection } from '../utils/chartHelpers.ts';
+import { formatOffsetStr } from '../utils/chartHelpers.ts';
 import { ChunkErrorBoundary } from './ChunkErrorBoundary.tsx';
 import { GrahaInspector, type InspectorYogaChip } from './GrahaInspector.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
@@ -53,7 +53,9 @@ interface AnalyticsWorkspaceProps {
   onDismissAshtakavargaHint: () => void;
   nakshatrasHint: boolean;
   onDismissNakshatrasHint: () => void;
-  onSwitchToSimpleMode: () => void;
+  yogasHint?: boolean;
+  onDismissYogasHint?: () => void;
+  presetCustom?: boolean;
   activePresetId?: WorkflowPresetId;
   onApplyWorkflowPreset?: (preset: WorkflowPreset) => void;
   periodLookup: PeriodLookup;
@@ -126,7 +128,9 @@ export function AnalyticsWorkspace({
   onDismissAshtakavargaHint,
   nakshatrasHint,
   onDismissNakshatrasHint,
-  onSwitchToSimpleMode,
+  yogasHint = false,
+  onDismissYogasHint,
+  presetCustom = false,
   activePresetId = 'reading',
   onApplyWorkflowPreset,
   periodLookup,
@@ -405,6 +409,8 @@ export function AnalyticsWorkspace({
         onPinYoga={onPinYoga}
         onShowOnChart={onShowYogaOnChart}
         onOpenPedia={onOpenPedia}
+        hint={yogasHint}
+        onDismissHint={onDismissYogasHint}
       />
     );
   };
@@ -650,6 +656,7 @@ export function AnalyticsWorkspace({
             type="button"
             className={`chip ${extraTab === 'panchanga' ? 'active' : ''}`}
             onClick={() => onChangeExtraTab('panchanga')}
+            aria-pressed={extraTab === 'panchanga'}
           >
             {t.panchangaTab}
           </button>
@@ -657,6 +664,7 @@ export function AnalyticsWorkspace({
             type="button"
             className={`chip ${extraTab === 'yogas' ? 'active' : ''}`}
             onClick={() => onChangeExtraTab('yogas')}
+            aria-pressed={extraTab === 'yogas'}
           >
             ✦ {t.yogasTab}
             {yogaReport ? ` (${yogaReport.all.length})` : ''}
@@ -665,6 +673,7 @@ export function AnalyticsWorkspace({
             type="button"
             className={`chip ${extraTab === 'notes' ? 'active' : ''}`}
             onClick={() => onChangeExtraTab('notes')}
+            aria-pressed={extraTab === 'notes'}
           >
             {t.notesTab}
             {!anonymize && notes.trim().length > 0 && (
@@ -728,65 +737,72 @@ export function AnalyticsWorkspace({
             <span className="right-meta-spacer" />
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
-            {onApplyWorkflowPreset ? (
+            {onApplyWorkflowPreset && (
               <InfoPopover
                 trigger={
                   <span className="workflow-preset-trigger">
                     <Compass size={12.5} />
                     <span>
-                      {(() => {
-                        const p =
-                          WORKFLOW_PRESETS.find((x) => x.id === activePresetId) ??
-                          WORKFLOW_PRESETS[1]!;
-                        return locale === 'ru' ? `Задача: ${p.shortRu}` : `Focus: ${p.shortEn}`;
-                      })()}
+                      {presetCustom
+                        ? locale === 'ru'
+                          ? 'Задача: вручную'
+                          : 'Focus: custom'
+                        : (() => {
+                            const p =
+                              WORKFLOW_PRESETS.find((x) => x.id === activePresetId) ??
+                              WORKFLOW_PRESETS[1]!;
+                            return locale === 'ru' ? `Задача: ${p.shortRu}` : `Focus: ${p.shortEn}`;
+                          })()}
                     </span>
                     <ChevronDown size={11.5} />
                   </span>
                 }
                 title={
-                  locale === 'ru' ? 'Рабочий сценарий (под задачу)' : 'Workspace focus (by task)'
+                  presetCustom
+                    ? locale === 'ru'
+                      ? 'Раскладка изменена вручную — выберите сценарий заново'
+                      : 'Layout changed manually — choose a focus again'
+                    : locale === 'ru'
+                      ? 'Рабочий сценарий (под задачу)'
+                      : 'Workspace focus (by task)'
                 }
                 ariaLabel={locale === 'ru' ? 'Выбрать рабочий сценарий' : 'Choose workspace preset'}
                 align="right"
                 width={308}
                 open={presetMenuOpen}
                 onOpenChange={setPresetMenuOpen}
-                triggerClassName="btn workflow-preset-btn"
+                triggerClassName={`btn workflow-preset-btn ${presetCustom ? 'is-custom' : ''}`}
               >
+                {presetCustom && (
+                  <p className="workflow-preset-note">
+                    {locale === 'ru'
+                      ? 'Раскладка изменена вручную. Выберите сценарий, чтобы применить его настройки заново.'
+                      : 'Layout changed manually. Choose a focus to apply its settings again.'}
+                  </p>
+                )}
                 <div className="workflow-preset-list">
-                  {WORKFLOW_PRESETS.map((preset) => (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      className={`workflow-preset-item ${activePresetId === preset.id ? 'active' : ''}`}
-                      onClick={() => {
-                        onApplyWorkflowPreset(preset);
-                        setPresetMenuOpen(false);
-                      }}
-                    >
-                      <strong>{locale === 'ru' ? preset.labelRu : preset.labelEn}</strong>
-                      <small>{locale === 'ru' ? preset.descRu : preset.descEn}</small>
-                    </button>
-                  ))}
+                  {WORKFLOW_PRESETS.map((preset) => {
+                    const active = !presetCustom && activePresetId === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        className={`workflow-preset-item ${active ? 'active' : ''}`}
+                        aria-pressed={active}
+                        onClick={() => {
+                          onApplyWorkflowPreset(preset);
+                          setPresetMenuOpen(false);
+                        }}
+                      >
+                        <strong>{locale === 'ru' ? preset.labelRu : preset.labelEn}</strong>
+                        <small>{locale === 'ru' ? preset.descRu : preset.descEn}</small>
+                      </button>
+                    );
+                  })}
                 </div>
               </InfoPopover>
-            ) : (
-              <button
-                type="button"
-                className="btn"
-                style={{ padding: '3px 8px', fontSize: 11.5 }}
-                onClick={onSwitchToSimpleMode}
-                title={
-                  locale === 'ru'
-                    ? 'Переключиться в простой режим (одна карта D-1 и понятные пояснения)'
-                    : 'Switch to Simple mode (single D-1 chart with plain explanations)'
-                }
-              >
-                {locale === 'ru' ? 'Простой режим' : 'Simple mode'}
-              </button>
             )}
-            {sensitivityBadge}
+            {activeDrawer !== 'input' && sensitivityBadge}
           </div>
         </div>
 
@@ -857,6 +873,7 @@ export function AnalyticsWorkspace({
                           onChangeCenterTab('table');
                           onChangeMobileSection('table');
                         }}
+                        aria-pressed={centerTab === 'table'}
                       >
                         {t.tableTab}
                       </button>
@@ -867,6 +884,7 @@ export function AnalyticsWorkspace({
                           onChangeCenterTab('ashtakavarga');
                           onChangeMobileSection('table');
                         }}
+                        aria-pressed={centerTab === 'ashtakavarga'}
                       >
                         {locale === 'ru' ? 'Аштакаварга' : 'Ashtakavarga'}
                       </button>
@@ -877,6 +895,7 @@ export function AnalyticsWorkspace({
                           onChangeCenterTab('nakshatras');
                           onChangeMobileSection('table');
                         }}
+                        aria-pressed={centerTab === 'nakshatras'}
                       >
                         {locale === 'ru' ? 'Накшатры' : 'Nakshatras'}
                       </button>
@@ -887,6 +906,7 @@ export function AnalyticsWorkspace({
                           onChangeCenterTab('yogas');
                           onChangeMobileSection('table');
                         }}
+                        aria-pressed={centerTab === 'yogas'}
                       >
                         {t.yogasTab}
                         {yogaReport ? ` (${yogaReport.all.length})` : ''}
@@ -899,6 +919,7 @@ export function AnalyticsWorkspace({
                             onChangeCenterTab('dasha');
                             onChangeMobileSection('dasha');
                           }}
+                          aria-pressed={centerTab === 'dasha'}
                         >
                           {locale === 'ru' ? 'Даши и транзиты' : 'Dashas & transits'}
                         </button>
@@ -910,6 +931,7 @@ export function AnalyticsWorkspace({
                           onChangeCenterTab('panchanga');
                           if (isMobileViewport) onChangeMobileSection('table');
                         }}
+                        aria-pressed={centerTab === 'panchanga'}
                       >
                         {t.panchangaTab}
                       </button>
@@ -920,6 +942,7 @@ export function AnalyticsWorkspace({
                           onChangeCenterTab('notes');
                           if (isMobileViewport) onChangeMobileSection('table');
                         }}
+                        aria-pressed={centerTab === 'notes'}
                       >
                         {t.notesTab}
                         {!anonymize && notes.trim().length > 0 && (
@@ -963,6 +986,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${effectivePrimaryTab === 'table' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('table')}
+                        aria-pressed={effectivePrimaryTab === 'table'}
                       >
                         {t.tableTab}
                       </button>
@@ -970,6 +994,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${effectivePrimaryTab === 'ashtakavarga' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('ashtakavarga')}
+                        aria-pressed={effectivePrimaryTab === 'ashtakavarga'}
                       >
                         {locale === 'ru' ? 'Аштакаварга' : 'Ashtakavarga'}
                       </button>
@@ -977,6 +1002,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${effectivePrimaryTab === 'nakshatras' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('nakshatras')}
+                        aria-pressed={effectivePrimaryTab === 'nakshatras'}
                       >
                         {locale === 'ru' ? 'Накшатры' : 'Nakshatras'}
                       </button>
@@ -984,6 +1010,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${effectivePrimaryTab === 'yogas' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('yogas')}
+                        aria-pressed={effectivePrimaryTab === 'yogas'}
                       >
                         ✦ {t.yogasTab}
                         {yogaReport ? ` (${yogaReport.all.length})` : ''}
@@ -992,6 +1019,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${effectivePrimaryTab === 'panchanga' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('panchanga')}
+                        aria-pressed={effectivePrimaryTab === 'panchanga'}
                       >
                         {t.panchangaTab}
                       </button>
@@ -999,6 +1027,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${effectivePrimaryTab === 'notes' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('notes')}
+                        aria-pressed={effectivePrimaryTab === 'notes'}
                       >
                         {t.notesTab}
                         {!anonymize && notes.trim().length > 0 && (
@@ -1038,6 +1067,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${splitPrimaryTab === 'table' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('table')}
+                        aria-pressed={splitPrimaryTab === 'table'}
                       >
                         {t.tableTab}
                       </button>
@@ -1045,6 +1075,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${splitPrimaryTab === 'ashtakavarga' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('ashtakavarga')}
+                        aria-pressed={splitPrimaryTab === 'ashtakavarga'}
                       >
                         {locale === 'ru' ? 'Аштакаварга' : 'Ashtakavarga'}
                       </button>
@@ -1052,6 +1083,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${splitPrimaryTab === 'nakshatras' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('nakshatras')}
+                        aria-pressed={splitPrimaryTab === 'nakshatras'}
                       >
                         {locale === 'ru' ? 'Накшатры' : 'Nakshatras'}
                       </button>
@@ -1089,6 +1121,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${splitPrimaryTab === 'table' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('table')}
+                        aria-pressed={splitPrimaryTab === 'table'}
                       >
                         {t.tableTab}
                       </button>
@@ -1096,6 +1129,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${splitPrimaryTab === 'ashtakavarga' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('ashtakavarga')}
+                        aria-pressed={splitPrimaryTab === 'ashtakavarga'}
                       >
                         {locale === 'ru' ? 'Аштакаварга' : 'Ashtakavarga'}
                       </button>
@@ -1103,6 +1137,7 @@ export function AnalyticsWorkspace({
                         type="button"
                         className={`chip ${splitPrimaryTab === 'nakshatras' ? 'active' : ''}`}
                         onClick={() => onChangeCenterTab('nakshatras')}
+                        aria-pressed={splitPrimaryTab === 'nakshatras'}
                       >
                         {locale === 'ru' ? 'Накшатры' : 'Nakshatras'}
                       </button>

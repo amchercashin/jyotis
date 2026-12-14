@@ -1,42 +1,47 @@
-import { channelKey } from '../services/channel.ts';
-import { useCallback, useEffect, useMemo, useState } from 'react';
 import type {
   PediaDockMode,
   PediaFontScale,
   PediaReadingMode,
   SanskritScriptMode,
 } from '@jyotish/knowledge/routing';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ChartLayers, ChartStyle, ChartViewId } from '../components/VedicChartSvg.tsx';
 import type { Locale, RetrogradeStyle, TerminologyStyle } from '../i18n/terms.ts';
+import { channelKey } from '../services/channel.ts';
 import {
+  type DesktopLayoutPreference,
   resolvePediaPresentation,
   resolveWorkspaceLayout,
-  type DesktopLayoutPreference,
 } from '../services/layoutMode.ts';
 import {
-  loadUiPrefs,
-  saveUiPrefs,
   type ClockFormatOverrides,
   type DismissedHints,
   type ExperienceMode,
+  loadUiPrefs,
+  saveUiPrefs,
   type Theme,
 } from '../services/uiPrefs.ts';
+import type { WorkflowPresetId } from '../services/workflowPresets.ts';
 import {
-  cycleEnDateFormatId,
-  detectClockFormat,
-  detectDateFormatId,
-  type ClockFormat,
-  type DateFormatId,
-} from '../utils/dateTimeInput.ts';
-import {
-  loadSavedChartSlots,
   type ChartSlotsTuple,
   type DrawerTab,
+  loadSavedChartSlots,
 } from '../utils/chartHelpers.ts';
+import {
+  type ClockFormat,
+  cycleEnDateFormatId,
+  type DateFormatId,
+  detectClockFormat,
+  detectDateFormatId,
+} from '../utils/dateTimeInput.ts';
 
 export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   const [initialPrefs] = useState(loadUiPrefs);
   const [experienceMode, setExperienceMode] = useState<ExperienceMode>(initialPrefs.experienceMode);
+  const [activePresetId, setActivePresetId] = useState<WorkflowPresetId>(
+    initialPrefs.activePresetId,
+  );
+  const [presetCustom, setPresetCustom] = useState(initialPrefs.presetCustom);
   const [showChakrasTable, setShowChakrasTable] = useState(initialPrefs.showChakrasTable);
   const [hideIdentity, setHideIdentity] = useState(initialPrefs.hideIdentity);
   const [dayCity, setDayCity] = useState(initialPrefs.dayCity);
@@ -141,6 +146,8 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   useEffect(() => {
     saveUiPrefs({
       experienceMode,
+      activePresetId,
+      presetCustom,
       showChakrasTable,
       hideIdentity,
       dayCity,
@@ -166,6 +173,8 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
     });
   }, [
     experienceMode,
+    activePresetId,
+    presetCustom,
     showChakrasTable,
     hideIdentity,
     dayCity,
@@ -215,6 +224,10 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
   return {
     experienceMode,
     setExperienceMode,
+    activePresetId,
+    setActivePresetId,
+    presetCustom,
+    setPresetCustom,
     showChakrasTable,
     setShowChakrasTable,
     hideIdentity,
@@ -239,6 +252,7 @@ export function useUiPreferences(activeDrawer: DrawerTab, pediaOpen = false) {
     dismissDemoWelcome: () => setDismissedHints((prev) => ({ ...prev, demoWelcome: true })),
     dismissChartRotation: () => setDismissedHints((prev) => ({ ...prev, chartRotation: true })),
     dismissRashiDrishti: () => setDismissedHints((prev) => ({ ...prev, rashiDrishti: true })),
+    dismissYogasHint: () => setDismissedHints((prev) => ({ ...prev, yogas: true })),
     dismissPeriodLookup: () => setDismissedHints((prev) => ({ ...prev, periodLookup: true })),
     dismissTableHint: (
       key: 'positions' | 'shadbala' | 'houses' | 'vargas' | 'nakshatras' | 'ashtakavarga',

@@ -1,16 +1,7 @@
 import {
-  Suspense,
-  lazy,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-} from 'react';
-import {
-  decodeChartFromHash,
   type CelestialBody,
+  decodeChartFromHash,
+  fromJd,
   type RashiIndex,
   type SavedChartRecord,
   type TransitResult,
@@ -26,6 +17,16 @@ import {
 } from '@jyotish/knowledge/routing';
 import type { DetectedYoga, YogaLens } from '@jyotish/rules';
 import { Database, Layers, Plus, Table2, Timer, X } from 'lucide-react';
+import {
+  type CSSProperties,
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { ActivityRail } from './components/ActivityRail.tsx';
 import { AnalyticsWorkspace } from './components/AnalyticsWorkspace.tsx';
 import { AppVersionCard } from './components/AppVersionCard.tsx';
@@ -40,53 +41,56 @@ import { PwaUpdateBanner } from './components/PwaUpdateBanner.tsx';
 import { SensitivityPopover } from './components/SensitivityPopover.tsx';
 import { StorageStatusCard } from './components/StorageStatusCard.tsx';
 import { TermContextProvider } from './components/TermContext.tsx';
+import type { ChartLayers, ChartViewId } from './components/VedicChartSvg.tsx';
 import {
   FAMOUS_CHARTS_COUNT,
-  matchesFamousQuery,
   type FamousChartCategory,
   type FamousChartEntry,
+  matchesFamousQuery,
 } from './data/roddenMeta.ts';
 import { STARTER_CHARTS_BY_ID } from './data/starterCharts.ts';
 import { useChartCalculation } from './hooks/useChartCalculation.ts';
-import { useChartPersistence } from './hooks/useChartPersistence.ts';
-import { useEventTime, NOW_AT_BIRTHPLACE } from './hooks/useEventTime.ts';
-import { periodDisplay, shiftEventTime } from './utils/periodDates.ts';
 import { useChartEditor } from './hooks/useChartEditor.ts';
+import { useChartPersistence } from './hooks/useChartPersistence.ts';
+import { NOW_AT_BIRTHPLACE, useEventTime } from './hooks/useEventTime.ts';
 import { useFocusTrap } from './hooks/useFocusTrap.ts';
 import { usePwaInstall } from './hooks/usePwaInstall.ts';
 import { useStorageHealth } from './hooks/useStorageHealth.ts';
+import { useUiPreferences } from './hooks/useUiPreferences.ts';
+import { UI_TEXT } from './i18n/terms.ts';
+import { type AppUpdateSnapshot, sharedAppUpdater } from './services/appUpdater.ts';
+import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
+import { channelTitle } from './services/channel.ts';
+import { chartRepository, DEMO_CHARTS } from './services/chartDb.ts';
+import { safeCopyText } from './services/clipboard.ts';
+import { sharedComputeService } from './services/computeService.ts';
+import { ensureOfflineCitiesIndexed } from './services/geoService.ts';
+import type { ExperienceMode, TableView } from './services/uiPrefs.ts';
+import {
+  type DashaSystemId,
+  WORKFLOW_PRESETS,
+  type WorkflowPreset,
+} from './services/workflowPresets.ts';
+import {
+  buildPrintDocumentTitle,
+  type CenterTab,
+  type DbPanelTab,
+  type DrawerTab,
+  formatOffsetStr,
+  jdToLocalTimeStr,
+  type MobileSection,
+  nowAsJdUt,
+  shiftIsoLocalDateTimeSeconds,
+  splitIsoLocal,
+  type ToastState,
+} from './utils/chartHelpers.ts';
 import {
   formatIsoDateForDisplay,
   formatIsoTimeForDisplay,
   getDateFormatSpec,
 } from './utils/dateTimeInput.ts';
-import { useUiPreferences } from './hooks/useUiPreferences.ts';
-import { UI_TEXT } from './i18n/terms.ts';
-import { channelTitle } from './services/channel.ts';
-import { sharedAppUpdater, type AppUpdateSnapshot } from './services/appUpdater.ts';
-import {
-  type DashaSystemId,
-  type WorkflowPreset,
-  type WorkflowPresetId,
-} from './services/workflowPresets.ts';
-import { registerServiceWorkerDeferred } from './services/bootProgress.ts';
-import { DEMO_CHARTS, chartRepository } from './services/chartDb.ts';
-import { safeCopyText } from './services/clipboard.ts';
-import { sharedComputeService } from './services/computeService.ts';
-import { ensureOfflineCitiesIndexed } from './services/geoService.ts';
-import {
-  buildPrintDocumentTitle,
-  formatOffsetStr,
-  jdToLocalTimeStr,
-  nowAsJdUt,
-  shiftIsoLocalDateTimeSeconds,
-  splitIsoLocal,
-  type CenterTab,
-  type DbPanelTab,
-  type DrawerTab,
-  type MobileSection,
-  type ToastState,
-} from './utils/chartHelpers.ts';
+import { periodDisplay, shiftEventTime } from './utils/periodDates.ts';
+import { buildSimpleTodayQuery } from './utils/simpleToday.ts';
 
 const loadAskAiModal = () =>
   import('./components/AskAiModal.tsx').then((m) => ({ default: m.AskAiModal }));
@@ -148,6 +152,7 @@ export function App() {
     () => initialHashPedia ?? { view: 'glossary' },
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileDbTab, setMobileDbTab] = useState<'data' | 'saved' | 'library'>('data');
   const [printReady, setPrintReady] = useState(false);
 
   // Toast notifications
@@ -201,6 +206,10 @@ export function App() {
     setDayOpen(true);
   };
   const { locale, terminology, layout, effectiveDrawerPinned, pediaPresentation } = prefs;
+  const activePresetId = prefs.activePresetId;
+  const setActivePresetId = prefs.setActivePresetId;
+  const presetCustom = prefs.presetCustom;
+  const setPresetCustom = prefs.setPresetCustom;
   const isMobileViewport = layout.isMobileViewport;
   const t = UI_TEXT[locale];
 
@@ -212,8 +221,30 @@ export function App() {
   const [birthTimeShiftSec, setBirthTimeShiftSec] = useState(0);
   const [rotatedD1Sign, setRotatedD1Sign] = useState<RashiIndex | null>(null);
   const [dashaSystem, setDashaSystem] = useState<DashaSystemId>('vimshottari');
-  const [activePresetId, setActivePresetId] = useState<WorkflowPresetId>('reading');
   const [autoOpenTransits, setAutoOpenTransits] = useState(false);
+
+  // If prefs predate persisted preset state (or slots/layers survived from an
+  // older session), never claim that the default task still applies.
+  const presetCheckDoneRef = useRef(false);
+  useEffect(() => {
+    if (presetCheckDoneRef.current) return;
+    presetCheckDoneRef.current = true;
+    if (prefs.presetCustom || prefs.activePresetId !== 'reading') return;
+    const reading = WORKFLOW_PRESETS.find((p) => p.id === 'reading');
+    if (!reading) return;
+    const slotsMatch =
+      !reading.slots || reading.slots.every((slot, i) => slot === prefs.chartSlots[i]);
+    const tableMatch = !reading.tableView || reading.tableView === prefs.tableView;
+    const layersMatch =
+      !reading.layersPatch ||
+      Object.entries(reading.layersPatch).every(
+        ([key, value]) => Boolean(prefs.layers[key as keyof ChartLayers]) === value,
+      );
+    if (!slotsMatch || !tableMatch || !layersMatch) setPresetCustom(true);
+    // Run once on mount: prefs are loaded synchronously above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const clearSelection = useCallback(() => {
     setEvent(NOW_AT_BIRTHPLACE);
     setBirthTimeShiftSec(0);
@@ -564,12 +595,10 @@ export function App() {
     ],
   );
 
-  // On-demand transit sky synced with EventControls when SVG transit overlay or Simple mode is active
+  // On-demand transit sky synced with EventControls for the SVG transit overlay (event date).
   const transitOverlayQuery = useMemo(
     () =>
-      (prefs.layers.transits || prefs.experienceMode === 'simple') &&
-      res &&
-      eventClock.targetJd !== null
+      prefs.layers.transits && res && eventClock.targetJd !== null
         ? {
             request: {
               jdUt: eventClock.targetJd,
@@ -579,14 +608,7 @@ export function App() {
             ephe: epheStatus.status,
           }
         : null,
-    [
-      prefs.layers.transits,
-      prefs.experienceMode,
-      res,
-      eventClock.targetJd,
-      eventClock.observer,
-      epheStatus.status,
-    ],
+    [prefs.layers.transits, res, eventClock.targetJd, eventClock.observer, epheStatus.status],
   );
   const [transitOverlayState, setTransitOverlayState] = useState<{
     query: NonNullable<typeof transitOverlayQuery>;
@@ -611,6 +633,64 @@ export function App() {
     transitOverlayQuery && transitOverlayState?.query === transitOverlayQuery
       ? transitOverlayState.sky
       : null;
+
+  // Simple mode's "Фон сегодняшнего дня" always uses the real current instant,
+  // independently from the event date chosen for the dasha lookup.
+  const simpleTodayQuery = useMemo(
+    () =>
+      buildSimpleTodayQuery({
+        experienceMode: prefs.experienceMode,
+        chartReady: Boolean(res),
+        nowJd,
+        observer: eventClock.observer,
+        config: res?.config as NonNullable<typeof res>['config'],
+        ephe: epheStatus.status,
+      }),
+    [prefs.experienceMode, res, nowJd, eventClock.observer, epheStatus.status],
+  );
+  const [simpleTodayState, setSimpleTodayState] = useState<{
+    query: NonNullable<typeof simpleTodayQuery>;
+    sky: TransitResult | null;
+  } | null>(null);
+  useEffect(() => {
+    if (!simpleTodayQuery) return;
+    let active = true;
+    void sharedComputeService.calcTransits(simpleTodayQuery.request).then(
+      ({ result }) => {
+        if (active) setSimpleTodayState({ query: simpleTodayQuery, sky: result });
+      },
+      () => {
+        if (active) setSimpleTodayState({ query: simpleTodayQuery, sky: null });
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [simpleTodayQuery]);
+  const simpleTodaySky =
+    simpleTodayQuery && simpleTodayState?.query === simpleTodayQuery ? simpleTodayState.sky : null;
+
+  const simpleTodayDate = useMemo(() => {
+    const zone = event.city?.ianaTimezone ?? editor.ianaTimezone;
+    try {
+      return new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'en-GB', {
+        ...(zone ? { timeZone: zone } : {}),
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(fromJd(nowJd));
+    } catch {
+      return undefined;
+    }
+  }, [nowJd, locale, event.city?.ianaTimezone, editor.ianaTimezone]);
+
+  const simpleTodayPlace = event.city
+    ? locale === 'ru'
+      ? event.city.nameRu || event.city.nameEn
+      : event.city.nameEn || event.city.nameRu
+    : anonymize
+      ? undefined
+      : editor.locationName || undefined;
   const chartTransitLabel =
     eventClock.targetJd !== null ? formatPeriod(eventClock.targetJd, true) : undefined;
   const handleShiftTransit = useCallback(
@@ -634,6 +714,91 @@ export function App() {
       }
     },
     [isMobileViewport],
+  );
+
+  // Any manual change to the working layout makes the active task preset
+  // "custom" instead of pretending the chosen scenario still applies.
+  const markPresetCustom = useCallback(() => setPresetCustom(true), []);
+  const handleChangeChartSlot = useCallback(
+    (idx: 0 | 1 | 2 | 3, view: ChartViewId) => {
+      markPresetCustom();
+      prefs.setChartSlot(idx, view);
+    },
+    [markPresetCustom, prefs.setChartSlot],
+  );
+  const handleToggleLayer = useCallback(
+    (key: keyof ChartLayers) => {
+      markPresetCustom();
+      prefs.toggleLayer(key);
+    },
+    [markPresetCustom, prefs.toggleLayer],
+  );
+  const handleChangeTableView = useCallback(
+    (view: TableView) => {
+      markPresetCustom();
+      prefs.setTableView(view);
+    },
+    [markPresetCustom, prefs.setTableView],
+  );
+  const handleChangeDashaSystem = useCallback(
+    (next: DashaSystemId) => {
+      markPresetCustom();
+      setDashaSystem(next);
+    },
+    [markPresetCustom],
+  );
+  const handleChangeExperienceMode = useCallback(
+    (next: ExperienceMode) => {
+      if (next === prefs.experienceMode) return;
+      if (next === 'astrologer') {
+        // Leaving Simple via a mode switch must not leave a stale preset label.
+        // If Simple itself was selected as the preset, the old layout is now a
+        // custom state instead of "Базовый разбор".
+        if (activePresetId === 'simple' && !presetCustom) setPresetCustom(true);
+        prefs.setExperienceMode('astrologer');
+      } else {
+        prefs.setExperienceMode('simple');
+      }
+      if (isMobileViewport) switchMobileSection('charts');
+    },
+    [
+      prefs.experienceMode,
+      prefs.setExperienceMode,
+      activePresetId,
+      presetCustom,
+      isMobileViewport,
+      switchMobileSection,
+    ],
+  );
+  const handleMobileNav = useCallback(
+    (sec: MobileSection, tab?: CenterTab) => {
+      if ((sec === 'table' || sec === 'dasha') && prefs.experienceMode === 'simple') {
+        const sectionName =
+          sec === 'table'
+            ? locale === 'ru'
+              ? 'Таблицы'
+              : 'Tables'
+            : locale === 'ru'
+              ? 'Даши'
+              : 'Dashas';
+        showToast(
+          locale === 'ru'
+            ? `${sectionName} открываются в режиме астролога.`
+            : `${sectionName} open in Astrologer mode.`,
+          {
+            undoLabel: locale === 'ru' ? 'Открыть' : 'Open',
+            onUndo: () => {
+              handleChangeExperienceMode('astrologer');
+              switchMobileSection(sec, tab);
+            },
+            ms: 8000,
+          },
+        );
+        return;
+      }
+      switchMobileSection(sec, tab);
+    },
+    [prefs.experienceMode, locale, showToast, handleChangeExperienceMode, switchMobileSection],
   );
 
   // Keep the planet highlighted while making the whole chart visible. The
@@ -812,6 +977,7 @@ export function App() {
           setMobileSlotIdx(existingSlot as 0 | 1 | 2 | 3);
         }
       } else {
+        markPresetCustom();
         prefs.setChartSlot(3, yoga.lens);
         if (isMobileViewport) setMobileSlotIdx(3);
       }
@@ -820,7 +986,14 @@ export function App() {
         switchMobileSection('charts');
       }
     },
-    [prefs.chartSlots, prefs.setChartSlot, isMobileViewport, switchMobileSection, setSelectedGraha],
+    [
+      prefs.chartSlots,
+      prefs.setChartSlot,
+      markPresetCustom,
+      isMobileViewport,
+      switchMobileSection,
+      setSelectedGraha,
+    ],
   );
 
   const selectedGrahaYogaChips = useMemo<InspectorYogaChip[]>(() => {
@@ -997,6 +1170,7 @@ export function App() {
   const applyWorkflowPreset = useCallback(
     (preset: WorkflowPreset) => {
       setActivePresetId(preset.id);
+      setPresetCustom(false);
       if (preset.experienceMode === 'simple') {
         prefs.setExperienceMode('simple');
         return;
@@ -1016,7 +1190,7 @@ export function App() {
       if (preset.tableView) prefs.setTableView(preset.tableView);
       if (preset.dashaSystem) setDashaSystem(preset.dashaSystem);
       setAutoOpenTransits(preset.id === 'forecast');
-      if (preset.focusHouse) setInspectedHouse(preset.focusHouse);
+      setInspectedHouse(preset.focusHouse ?? null);
       showToast(locale === 'ru' ? `Сценарий: ${preset.labelRu}` : `Focus: ${preset.labelEn}`);
     },
     [prefs, isMobileViewport, switchMobileSection, showToast, locale],
@@ -1041,6 +1215,18 @@ export function App() {
     );
   }, [birthTimeShiftSec, effectiveLocalDateTimeIso, editor, locale, showToast]);
 
+  const focusUtcField = useCallback(() => {
+    // Wait for the input drawer / mobile data tab to mount, then take the user
+    // straight to the problematic UTC field instead of just re-opening a panel.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const input = document.querySelector<HTMLInputElement>('[data-utc-offset-input]');
+        input?.focus({ preventScroll: true });
+        input?.scrollIntoView({ block: 'center', behavior: 'auto' });
+      });
+    });
+  }, []);
+
   const sensitivityBadge = useMemo(() => {
     if (incomplete || zoneProblem) {
       const label = incomplete
@@ -1056,7 +1242,15 @@ export function App() {
           className="btn"
           style={{ color: 'var(--malefic)' }}
           title={zoneProblem ?? label}
-          onClick={() => (isMobileViewport ? switchMobileSection('db') : setActiveDrawer('input'))}
+          onClick={() => {
+            if (isMobileViewport) {
+              setMobileDbTab('data');
+              switchMobileSection('db');
+            } else {
+              setActiveDrawer('input');
+            }
+            focusUtcField();
+          }}
         >
           {label}
         </button>
@@ -1088,6 +1282,7 @@ export function App() {
     zoneProblem,
     isMobileViewport,
     switchMobileSection,
+    focusUtcField,
     birthTimeShiftSec,
     shiftedDisplayTime,
     handleApplyBirthTimeShift,
@@ -1171,6 +1366,7 @@ export function App() {
     if (!canLeaveChart()) return;
     editor.handleNewChart();
     if (isMobileViewport) {
+      setMobileDbTab('data');
       switchMobileSection('db');
     } else {
       setActiveDrawer('input');
@@ -1205,7 +1401,11 @@ export function App() {
           <button type="button" className="btn btn-primary" onClick={openNewChartFlow}>
             <Plus size={12.5} /> {locale === 'ru' ? 'Построить свою карту' : 'Build your chart'}
           </button>
-          <button type="button" className="btn" onClick={() => prefs.setExperienceMode('simple')}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => handleChangeExperienceMode('simple')}
+          >
             {locale === 'ru' ? 'Простой режим' : 'Simple mode'}
           </button>
           <button
@@ -1275,9 +1475,24 @@ export function App() {
     </nav>
   );
 
+  const showBirthDrawer = isMobileViewport
+    ? mobileSection === 'db' && mobileDbTab === 'data'
+    : activeDrawer === 'input' || incomplete;
+  const showDbDrawer = isMobileViewport
+    ? mobileSection === 'db' && mobileDbTab !== 'data'
+    : activeDrawer === 'db';
+
   return (
     <TermContextProvider value={termContextValue}>
       <div className="app-shell">
+        <a className="skip-link" href="#main-workspace">
+          {locale === 'ru' ? 'Перейти к содержанию' : 'Skip to content'}
+        </a>
+        <h1 className="sr-only">
+          {locale === 'ru'
+            ? 'Jyotish Workbench — рабочая область'
+            : 'Jyotish Workbench — workspace'}
+        </h1>
         {/* Hidden file inputs */}
         <input
           ref={jhdInputRef}
@@ -1344,18 +1559,17 @@ export function App() {
         <MobileTopbar
           onDay={showDay}
           experienceMode={prefs.experienceMode}
-          onToggleExperienceMode={() => {
-            const next = prefs.experienceMode === 'simple' ? 'astrologer' : 'simple';
-            prefs.setExperienceMode(next);
-            switchMobileSection('charts');
-          }}
+          onChangeExperienceMode={handleChangeExperienceMode}
+          canSwitchMode={Boolean(res)}
           mobileSection={mobileSection}
           displayChartTitle={chartHeading}
           birthDate={chartDate}
           birthTime={chartTime}
           utcOffsetMinutes={editor.utcOffsetMinutes}
           displayPlace={displayPlace}
-          landscapeBadge={layout.isMobileLandscape ? sensitivityBadge : null}
+          landscapeBadge={
+            layout.isMobileLandscape && mobileSection !== 'db' ? sensitivityBadge : null
+          }
           hasChart={canExport}
           mobileMenuOpen={mobileMenuOpen}
           onToggleMobileMenu={() => setMobileMenuOpen((o) => !o)}
@@ -1418,7 +1632,9 @@ export function App() {
         )}
 
         {/* MAIN ADAPTIVE WORKSPACE */}
-        <div
+        <main
+          id="main-workspace"
+          tabIndex={-1}
           data-layout-mode={layout.mode}
           style={
             isPediaDocked
@@ -1438,6 +1654,9 @@ export function App() {
           <ActivityRail
             onDay={showDay}
             locale={locale}
+            experienceMode={prefs.experienceMode}
+            onChangeExperienceMode={handleChangeExperienceMode}
+            canSwitchMode={Boolean(res)}
             activeDrawer={activeDrawer}
             onToggleDrawer={(tab) => {
               setDayOpen(false);
@@ -1495,7 +1714,36 @@ export function App() {
                 : 'desktop-closed'
             }`}
           >
-            {(isMobileViewport || activeDrawer === 'input' || incomplete) && (
+            {isMobileViewport && mobileSection === 'db' && (
+              <div
+                className="mobile-db-tabs"
+                role="group"
+                aria-label={locale === 'ru' ? 'Данные и база карт' : 'Birth data and chart library'}
+              >
+                {(
+                  [
+                    ['data', locale === 'ru' ? 'Данные' : 'Birth data'],
+                    ['saved', locale === 'ru' ? 'Сохранённые' : 'Saved'],
+                    ['library', locale === 'ru' ? 'Библиотека' : 'Library'],
+                  ] as const
+                ).map(([tab, label]) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    className={`mobile-db-tab ${mobileDbTab === tab ? 'active' : ''}`}
+                    aria-pressed={mobileDbTab === tab}
+                    onClick={() => {
+                      setMobileDbTab(tab);
+                      if (tab !== 'data') setDbView(tab);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {showBirthDrawer && (
               <BirthDataDrawer
                 locale={locale}
                 isMobileViewport={isMobileViewport}
@@ -1578,8 +1826,9 @@ export function App() {
               />
             )}
 
-            {(isMobileViewport || activeDrawer === 'db') && (
+            {showDbDrawer && (
               <ChartsDbDrawer
+                hideViewTabs={isMobileViewport}
                 clockFormat={prefs.effectiveClockFormat}
                 dateFormat={prefs.effectiveDateFormatId}
                 locale={locale}
@@ -1660,20 +1909,36 @@ export function App() {
                     selectedGraha={selectedGraha}
                     onSelectGraha={setSelectedGraha}
                     isDemoChart={isDemoChart}
-                    transitSky={chartTransitSky}
+                    transitSky={simpleTodaySky}
+                    todayDateLabel={simpleTodayDate}
+                    todayPlaceLabel={simpleTodayPlace}
+                    showChartHighlightHint={!prefs.dismissedHints.chartHighlight}
+                    onDismissChartHighlightHint={prefs.dismissChartHighlightHint}
                     onCreateNewChart={openNewChartFlow}
                     onOpenInput={() => {
-                      if (isMobileViewport) switchMobileSection('db');
-                      else setActiveDrawer('input');
+                      if (isMobileViewport) {
+                        setMobileDbTab('data');
+                        switchMobileSection('db');
+                      } else setActiveDrawer('input');
                     }}
                     onOpenDb={() => {
-                      if (isMobileViewport) switchMobileSection('db');
-                      else setActiveDrawer('db');
+                      if (isMobileViewport) {
+                        setMobileDbTab('saved');
+                        setDbView('saved');
+                        switchMobileSection('db');
+                      } else setActiveDrawer('db');
                     }}
                     onOpenAi={() => setAiModalOpen(true)}
                     onSwitchToAstrologer={(opts) => {
+                      const leavesThroughHouse = Boolean(opts?.openHouse);
+                      // A round-trip through Simple never claims that the old
+                      // layout is still "Базовый разбор": if Simple was chosen
+                      // as a preset (or a house was carried over), mark the
+                      // working layout as custom.
+                      if (leavesThroughHouse || (activePresetId === 'simple' && !presetCustom)) {
+                        setPresetCustom(true);
+                      }
                       prefs.setExperienceMode('astrologer');
-                      setActivePresetId((prev) => (prev === 'simple' ? 'reading' : prev));
                       if (opts?.openHouse) {
                         setInspectedHouse(opts.openHouse);
                         prefs.setTableView('houses');
@@ -1704,13 +1969,13 @@ export function App() {
                   onSnoozeReminder={storageHealth.snoozeReminder}
                   chart={res}
                   chartSlots={prefs.chartSlots}
-                  onChangeChartSlot={prefs.setChartSlot}
+                  onChangeChartSlot={handleChangeChartSlot}
                   mobileSlotIdx={mobileSlotIdx}
                   onChangeMobileSlotIdx={setMobileSlotIdx}
                   chartStyle={prefs.chartStyle}
                   retroStyle={prefs.retroStyle}
                   layers={prefs.layers}
-                  onToggleLayer={prefs.toggleLayer}
+                  onToggleLayer={handleToggleLayer}
                   locale={locale}
                   terminology={terminology}
                   selectedGraha={selectedGraha}
@@ -1755,7 +2020,9 @@ export function App() {
                   onDismissAshtakavargaHint={() => prefs.dismissTableHint('ashtakavarga')}
                   nakshatrasHint={!prefs.dismissedHints.nakshatras}
                   onDismissNakshatrasHint={() => prefs.dismissTableHint('nakshatras')}
-                  onSwitchToSimpleMode={() => prefs.setExperienceMode('simple')}
+                  yogasHint={!prefs.dismissedHints.yogas}
+                  onDismissYogasHint={prefs.dismissYogasHint}
+                  presetCustom={presetCustom}
                   activePresetId={activePresetId}
                   onApplyWorkflowPreset={applyWorkflowPreset}
                   periodLookup={{
@@ -1771,7 +2038,7 @@ export function App() {
                     dateFormatId: prefs.effectiveDateFormatId,
                     clockFormat: prefs.effectiveClockFormat,
                     dashaSystem,
-                    onChangeDashaSystem: setDashaSystem,
+                    onChangeDashaSystem: handleChangeDashaSystem,
                     autoOpenTransits,
                     inspect: (body) => {
                       setInspectorFirst(true);
@@ -1781,7 +2048,7 @@ export function App() {
                   positions={{
                     view: prefs.tableView,
                     houseLookup: { value: inspectedHouse, onChange: setInspectedHouse },
-                    onView: prefs.setTableView,
+                    onView: handleChangeTableView,
                     hint: !prefs.dismissedHints[tableHintKey],
                     dismiss: () => prefs.dismissTableHint(tableHintKey),
                     corridorMinutes: timeCorridorMin,
@@ -1795,7 +2062,10 @@ export function App() {
                       setInspectorFirst(false);
                       setGraha(body);
                       const existing = prefs.chartSlots.indexOf(id);
-                      if (existing < 0) prefs.setChartSlot(3, id);
+                      if (existing < 0) {
+                        markPresetCustom();
+                        prefs.setChartSlot(3, id);
+                      }
                       if (isMobileViewport) {
                         setMobileSlotIdx((existing < 0 ? 3 : existing) as 0 | 1 | 2 | 3);
                         returnToMobileChart();
@@ -1867,6 +2137,7 @@ export function App() {
                   onPinYoga={(y) => {
                     setPinnedYoga(y);
                     if (y && !prefs.chartSlots.includes(y.lens)) {
+                      markPresetCustom();
                       prefs.setChartSlot(3, y.lens);
                     }
                   }}
@@ -1883,7 +2154,7 @@ export function App() {
 
           {(isPediaFullscreen || isPediaDocked) &&
             renderPediaWorkspace(isPediaDocked ? 'docked' : 'workspace')}
-        </div>
+        </main>
 
         {/* MOBILE FULL-SCREEN JYOTISHPEDIA */}
         {isPediaMobileScreen && renderPediaWorkspace('mobile-screen')}
@@ -1976,7 +2247,7 @@ export function App() {
                 retroStyle={prefs.retroStyle}
                 onChangeRetroStyle={prefs.setRetroStyle}
                 layers={prefs.layers}
-                onToggleLayer={prefs.toggleLayer}
+                onToggleLayer={handleToggleLayer}
                 theme={prefs.theme}
                 onChangeTheme={prefs.setTheme}
                 locale={locale}
@@ -2070,7 +2341,7 @@ export function App() {
             ref={mobileChartButton}
             aria-current={mobileSection === 'charts' ? 'page' : undefined}
             className={`mobile-nav-btn ${mobileSection === 'charts' ? 'active' : ''}`}
-            onClick={() => switchMobileSection('charts')}
+            onClick={() => handleMobileNav('charts')}
           >
             <Layers size={18} />
             <span>{t.chartsTab}</span>
@@ -2079,10 +2350,7 @@ export function App() {
             type="button"
             aria-current={mobileSection === 'table' ? 'page' : undefined}
             className={`mobile-nav-btn ${mobileSection === 'table' ? 'active' : ''}`}
-            onClick={() => {
-              if (prefs.experienceMode === 'simple') prefs.setExperienceMode('astrologer');
-              switchMobileSection('table', 'table');
-            }}
+            onClick={() => handleMobileNav('table', 'table')}
           >
             <Table2 size={18} />
             <span>{t.tableTab}</span>
@@ -2091,10 +2359,7 @@ export function App() {
             type="button"
             aria-current={mobileSection === 'dasha' ? 'page' : undefined}
             className={`mobile-nav-btn ${mobileSection === 'dasha' ? 'active' : ''}`}
-            onClick={() => {
-              if (prefs.experienceMode === 'simple') prefs.setExperienceMode('astrologer');
-              switchMobileSection('dasha', 'dasha');
-            }}
+            onClick={() => handleMobileNav('dasha', 'dasha')}
           >
             <Timer size={18} />
             <span>{t.dashaTab}</span>
@@ -2109,6 +2374,11 @@ export function App() {
           >
             <Database size={18} />
             <span>{t.inputAndDb}</span>
+            {(storageHealth.showReminder || storageError) && (
+              <span className="sr-only">
+                {locale === 'ru' ? 'Есть напоминание о резервной копии' : 'Backup reminder'}
+              </span>
+            )}
           </button>
         </nav>
 

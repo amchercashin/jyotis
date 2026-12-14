@@ -1,10 +1,10 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { serializeChartForAi, type CalendarSystem, type FullChartResult } from '@jyotish/core';
+import { type CalendarSystem, type FullChartResult, serializeChartForAi } from '@jyotish/core';
 import { formatSourceRef } from '@jyotish/knowledge/sources';
 import type { ChartYogaReport } from '@jyotish/rules';
 import { Check, Copy, ExternalLink, Eye, EyeOff, Share2, Sparkles, X } from 'lucide-react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useFocusTrap } from '../hooks/useFocusTrap.ts';
-import { UI_TEXT, type Locale, type TerminologyStyle } from '../i18n/terms.ts';
+import { type Locale, type TerminologyStyle, UI_TEXT } from '../i18n/terms.ts';
 import { safeCopyText } from '../services/clipboard.ts';
 
 interface AskAiModalProps {
@@ -256,6 +256,7 @@ export function AskAiModal({
                   className={`btn ${templateId === id ? 'btn-active' : ''}`}
                   style={{ padding: '4px 9px', fontSize: 12 }}
                   onClick={() => setTemplateId(id)}
+                  aria-pressed={templateId === id}
                 >
                   {id === 'dasha' && meta.eventLocalTime
                     ? locale === 'ru'
@@ -271,6 +272,7 @@ export function AskAiModal({
                 className={`btn ${templateId === 'custom' ? 'btn-active' : ''}`}
                 style={{ padding: '4px 9px', fontSize: 12 }}
                 onClick={() => setTemplateId('custom')}
+                aria-pressed={templateId === 'custom'}
               >
                 {locale === 'ru' ? 'Свой вопрос' : 'Custom'}
               </button>

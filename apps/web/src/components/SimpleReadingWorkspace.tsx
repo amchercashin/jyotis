@@ -1,18 +1,18 @@
-import { useMemo, useState } from 'react';
 import {
   ALL_GRAHAS,
-  RASHIS,
   analyzeTransitInsights,
   assessChartSensitivity,
+  type CelestialBody,
   calculateShadbala,
+  type FullChartResult,
   findActiveVimshottariChainFromSummary,
   formatDms,
-  type CelestialBody,
-  type FullChartResult,
+  RASHIS,
   type RashiIndex,
   type TransitResult,
 } from '@jyotish/core';
 import { ArrowRight, Database, PenLine, Plus, Sparkles } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { HOUSE_TOPICS } from '../data/houseTopics.ts';
 import {
   formatDignity,
@@ -25,7 +25,7 @@ import {
 import { formatOffsetStr } from '../utils/chartHelpers.ts';
 import { ChartLegendPopover } from './ChartLegendPopover.tsx';
 import { Term } from './Term.tsx';
-import { VedicChartSvg, type ChartLayers, type ChartStyle } from './VedicChartSvg.tsx';
+import { type ChartLayers, type ChartStyle, VedicChartSvg } from './VedicChartSvg.tsx';
 import './simpleMode.css';
 
 export interface SimpleReadingWorkspaceProps {
@@ -45,6 +45,10 @@ export interface SimpleReadingWorkspaceProps {
   onSelectGraha: (body: CelestialBody | null) => void;
   isDemoChart?: boolean;
   transitSky?: TransitResult | null;
+  todayDateLabel?: string | undefined;
+  todayPlaceLabel?: string | undefined;
+  showChartHighlightHint?: boolean;
+  onDismissChartHighlightHint?: () => void;
   onCreateNewChart?: () => void;
   onOpenInput: () => void;
   onOpenDb: () => void;
@@ -78,6 +82,10 @@ export function SimpleReadingWorkspace({
   onSelectGraha,
   isDemoChart = false,
   transitSky = null,
+  todayDateLabel,
+  todayPlaceLabel,
+  showChartHighlightHint = false,
+  onDismissChartHighlightHint,
   onCreateNewChart,
   onOpenInput,
   onOpenDb,
@@ -86,6 +94,7 @@ export function SimpleReadingWorkspace({
 }: SimpleReadingWorkspaceProps) {
   const ru = locale === 'ru';
   const [selectedHouse, setSelectedHouse] = useState<number>(1);
+  const [houseHighlighted, setHouseHighlighted] = useState(false);
   const name = (b: CelestialBody) => formatGrahaName(b, locale, terminology);
   const sign = (idx: RashiIndex) => formatRashiName(idx, locale, terminology);
   const lagnesh = RASHIS[chart.lagna.signIndex]!.lord;
@@ -152,6 +161,25 @@ export function SimpleReadingWorkspace({
       ? chart.functionalNature.ruledHouses[selectedGraha]
       : [];
 
+  // A selected planet moves the house focus to where it sits; an explicit
+  // house choice highlights the house itself and its ruler separately.
+  const selectGraha = (body: CelestialBody | null) => {
+    if (body) {
+      setSelectedHouse(chart.grahas[body].wholeSignHouse);
+      setHouseHighlighted(true);
+    } else {
+      setHouseHighlighted(false);
+    }
+    onSelectGraha(body);
+  };
+  const chooseHouse = (num: number) => {
+    setSelectedHouse(num);
+    setHouseHighlighted(true);
+    const chosenSign = ((chart.lagna.signIndex + num - 1) % 12) as RashiIndex;
+    onSelectGraha(RASHIS[chosenSign]!.lord);
+  };
+  const highlightedHouse = houseHighlighted ? selectedHouse : null;
+
   return (
     <div className="simple-workspace" data-testid="simple-reading-workspace">
       <div className="simple-chart-col">
@@ -185,6 +213,9 @@ export function SimpleReadingWorkspace({
             <button type="button" className="btn" onClick={onOpenDb}>
               <Database size={14} /> {ru ? 'База' : 'Charts'}
             </button>
+            <button type="button" className="btn" onClick={() => onSwitchToAstrologer()}>
+              {ru ? 'Режим астролога' : 'Astrologer mode'} <ArrowRight size={13} />
+            </button>
           </div>
         </div>
 
@@ -216,13 +247,51 @@ export function SimpleReadingWorkspace({
               locale={locale}
               terminology={terminology}
               selectedGraha={selectedGraha}
-              onSelectGraha={onSelectGraha}
+              onSelectGraha={selectGraha}
+              highlightedHouse={highlightedHouse}
+              onSelectHouse={chooseHouse}
             />
           </div>
         </div>
 
         {selectedGraha && selectedInfo && (
           <div className="simple-selected-planet">
+            {showChartHighlightHint && (
+              <div className="chart-highlight-hint" role="note">
+                <div className="chart-highlight-hint-top">
+                  <div className="chart-highlight-swatches">
+                    <span className="chart-highlight-key">
+                      <span className="legend-swatch house" aria-hidden="true" />
+                      <span>{ru ? 'Выбранный дом' : 'Selected house'}</span>
+                    </span>
+                    <span className="chart-highlight-key">
+                      <span className="legend-swatch own" aria-hidden="true" />
+                      <span>{ru ? 'Дом грахи' : "Graha's house"}</span>
+                    </span>
+                    <span className="chart-highlight-key">
+                      <span className="legend-swatch drishti tabular" aria-hidden="true">
+                        7↗
+                      </span>
+                      <span>{ru ? 'Аспекты (дришти)' : 'Aspects (drishti)'}</span>
+                    </span>
+                  </div>
+                  {onDismissChartHighlightHint && (
+                    <button
+                      type="button"
+                      className="chart-highlight-dismiss"
+                      onClick={onDismissChartHighlightHint}
+                    >
+                      {ru ? 'Понятно' : 'Got it'}
+                    </button>
+                  )}
+                </div>
+                <p className="chart-highlight-hint-sub">
+                  {ru
+                    ? 'Рамка — выбранный дом из «12 сфер жизни»; заливка — дом выбранной грахи. Повторный клик снимает выбор; полная легенда — в ⓘ у названия карты.'
+                    : 'Outline marks the house chosen in “12 areas of life”; fill marks the selected graha’s house. Click again to clear; full legend lives under ⓘ by the chart title.'}
+                </p>
+              </div>
+            )}
             <div className="simple-selected-planet-head">
               <strong>
                 {name(selectedGraha)} · {sign(selectedInfo.signIndex)}{' '}
@@ -232,7 +301,7 @@ export function SimpleReadingWorkspace({
                 type="button"
                 className="btn"
                 style={{ padding: '2px 7px', fontSize: 11.5 }}
-                onClick={() => onSelectGraha(null)}
+                onClick={() => selectGraha(null)}
               >
                 {ru ? 'Сбросить' : 'Clear'}
               </button>
@@ -264,14 +333,6 @@ export function SimpleReadingWorkspace({
         <section className="panel simple-section">
           <h2>
             <span>{ru ? 'Точность времени рождения' : 'Birth time reliability'}</span>
-            <button
-              type="button"
-              className="btn"
-              style={{ fontSize: 12 }}
-              onClick={() => onSwitchToAstrologer()}
-            >
-              {ru ? 'Режим астролога' : 'Astrologer mode'} <ArrowRight size={13} />
-            </button>
           </h2>
           {assessment && (
             <div className={`simple-sensitivity risk-${assessment.riskLevel}`}>
@@ -289,7 +350,10 @@ export function SimpleReadingWorkspace({
               : 'Select any card or planet on the chart to highlight it. Underlined terms open an explanation.'}
           </p>
           <div className="simple-triad">
-            <div className={`simple-card ${selectedGraha === lagnesh ? 'is-selected' : ''}`}>
+            <div
+              className={`simple-card ${selectedGraha === lagnesh ? 'is-selected' : ''}`}
+              onClick={() => selectGraha(selectedGraha === lagnesh ? null : lagnesh)}
+            >
               <small>
                 <Term id="concept.lagna">{ru ? 'Восходящий знак' : 'Rising sign'}</Term>
               </small>
@@ -297,7 +361,7 @@ export function SimpleReadingWorkspace({
                 type="button"
                 className="simple-card-trigger"
                 aria-pressed={selectedGraha === lagnesh}
-                onClick={() => onSelectGraha(selectedGraha === lagnesh ? null : lagnesh)}
+                aria-label={`${ru ? 'Восходящий знак' : 'Rising sign'}: ${sign(chart.lagna.signIndex)}, ${ru ? 'управитель' : 'ruler'} ${name(lagnesh)}`}
               >
                 <strong>{sign(chart.lagna.signIndex)}</strong>
                 <p>
@@ -307,13 +371,16 @@ export function SimpleReadingWorkspace({
               </button>
             </div>
 
-            <div className={`simple-card ${selectedGraha === 'Moon' ? 'is-selected' : ''}`}>
+            <div
+              className={`simple-card ${selectedGraha === 'Moon' ? 'is-selected' : ''}`}
+              onClick={() => selectGraha(selectedGraha === 'Moon' ? null : 'Moon')}
+            >
               <small>{ru ? 'Луна и накшатра' : 'Moon & nakshatra'}</small>
               <button
                 type="button"
                 className="simple-card-trigger"
                 aria-pressed={selectedGraha === 'Moon'}
-                onClick={() => onSelectGraha(selectedGraha === 'Moon' ? null : 'Moon')}
+                aria-label={`${ru ? 'Луна и накшатра' : 'Moon & nakshatra'}: ${sign(moon.signIndex)}, ${moon.nakshatra[locale]}, ${ru ? 'пада' : 'pada'} ${moon.pada}`}
               >
                 <strong>{sign(moon.signIndex)}</strong>
               </button>
@@ -323,13 +390,16 @@ export function SimpleReadingWorkspace({
               </p>
             </div>
 
-            <div className={`simple-card ${selectedGraha === 'Sun' ? 'is-selected' : ''}`}>
+            <div
+              className={`simple-card ${selectedGraha === 'Sun' ? 'is-selected' : ''}`}
+              onClick={() => selectGraha(selectedGraha === 'Sun' ? null : 'Sun')}
+            >
               <small>{ru ? 'Солнце' : 'Sun'}</small>
               <button
                 type="button"
                 className="simple-card-trigger"
                 aria-pressed={selectedGraha === 'Sun'}
-                onClick={() => onSelectGraha(selectedGraha === 'Sun' ? null : 'Sun')}
+                aria-label={`${ru ? 'Солнце' : 'Sun'}: ${sign(sun.signIndex)}, ${ru ? 'дом' : 'house'} ${sun.wholeSignHouse}`}
               >
                 <strong>{sign(sun.signIndex)}</strong>
                 <p>
@@ -373,35 +443,51 @@ export function SimpleReadingWorkspace({
               )}
             </div>
             {todayInsights && (
-              <div className="simple-now-strip">
-                <div className="simple-now-item">
-                  <small>
-                    <Term id="concept.sade_sati">{ru ? 'Цикл Сатурна' : 'Saturn cycle'}</Term>
-                  </small>
-                  <strong>
-                    {ru ? todayInsights.sadeSati.labelRu : todayInsights.sadeSati.labelEn}
-                  </strong>
-                  <span>
-                    {ru ? todayInsights.sadeSati.summaryRu : todayInsights.sadeSati.summaryEn}
-                  </span>
+              <>
+                <div className="simple-now-head">
+                  <strong>{ru ? 'Фон сегодняшнего дня' : 'Today’s background'}</strong>
+                  {(todayDateLabel || todayPlaceLabel) && (
+                    <span className="simple-now-date tabular">
+                      {ru ? 'на' : 'for'} {todayDateLabel}
+                      {todayPlaceLabel ? ` · ${todayPlaceLabel}` : ''}
+                    </span>
+                  )}
                 </div>
-                <div className="simple-now-item">
-                  <small>
-                    <Term id="concept.tarabala">
-                      {ru ? 'Фон сегодняшнего дня' : 'Personal tone today'}
-                    </Term>
-                  </small>
-                  <strong>
-                    {todayInsights.tarabala.number}.{' '}
-                    {ru ? todayInsights.tarabala.nameRu : todayInsights.tarabala.nameEn} ·{' '}
-                    {todayInsights.chandrabala.houseFromNatalMoon}-
-                    {ru ? 'й от Луны' : 'th from Moon'}
-                  </strong>
-                  <span>
-                    {ru ? todayInsights.tarabala.meaningRu : todayInsights.tarabala.meaningEn}
-                  </span>
+                <p className="simple-now-note">
+                  {ru
+                    ? 'Считается на текущий момент, независимо от даты события в разделе даш.'
+                    : 'Calculated for the current moment, regardless of the event date chosen in Dashas.'}
+                </p>
+                <div className="simple-now-strip">
+                  <div className="simple-now-item">
+                    <small>
+                      <Term id="concept.sade_sati">{ru ? 'Цикл Сатурна' : 'Saturn cycle'}</Term>
+                    </small>
+                    <strong>
+                      {ru ? todayInsights.sadeSati.labelRu : todayInsights.sadeSati.labelEn}
+                    </strong>
+                    <span>
+                      {ru ? todayInsights.sadeSati.summaryRu : todayInsights.sadeSati.summaryEn}
+                    </span>
+                  </div>
+                  <div className="simple-now-item">
+                    <small>
+                      <Term id="concept.tarabala">
+                        {ru ? 'Тарабала и Чандрабала' : 'Tarabala & Chandrabala'}
+                      </Term>
+                    </small>
+                    <strong>
+                      {todayInsights.tarabala.number}.{' '}
+                      {ru ? todayInsights.tarabala.nameRu : todayInsights.tarabala.nameEn} ·{' '}
+                      {todayInsights.chandrabala.houseFromNatalMoon}-
+                      {ru ? 'й от Луны' : 'th from Moon'}
+                    </strong>
+                    <span>
+                      {ru ? todayInsights.tarabala.meaningRu : todayInsights.tarabala.meaningEn}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </>
             )}
           </section>
         )}
@@ -420,10 +506,9 @@ export function SimpleReadingWorkspace({
                 <button
                   type="button"
                   className="simple-period-box simple-pillar-btn"
+                  aria-pressed={selectedGraha === strongestGraha.body}
                   onClick={() =>
-                    onSelectGraha(
-                      selectedGraha === strongestGraha.body ? null : strongestGraha.body,
-                    )
+                    selectGraha(selectedGraha === strongestGraha.body ? null : strongestGraha.body)
                   }
                 >
                   <small>
@@ -443,7 +528,8 @@ export function SimpleReadingWorkspace({
                 <button
                   type="button"
                   className="simple-period-box simple-pillar-btn"
-                  onClick={() => setSelectedHouse(strongestHouse.house)}
+                  aria-pressed={houseHighlighted && selectedHouse === strongestHouse.house}
+                  onClick={() => chooseHouse(strongestHouse.house)}
                 >
                   <small>
                     {ru ? 'Сильнейшая сфера (Бхавабала)' : 'Strongest house (Bhavabala)'}
@@ -468,7 +554,8 @@ export function SimpleReadingWorkspace({
                   key={body}
                   type="button"
                   className={`simple-highlight-chip ${selectedGraha === body ? 'is-selected' : ''}`}
-                  onClick={() => onSelectGraha(selectedGraha === body ? null : body)}
+                  aria-pressed={selectedGraha === body}
+                  onClick={() => selectGraha(selectedGraha === body ? null : body)}
                 >
                   <strong>{name(body)}</strong>
                   {tags.map((tag) => (
@@ -502,11 +589,7 @@ export function SimpleReadingWorkspace({
                   type="button"
                   className="simple-topic-btn"
                   aria-pressed={selectedHouse === num}
-                  onClick={() => {
-                    setSelectedHouse(num);
-                    const s = ((chart.lagna.signIndex + idx) % 12) as RashiIndex;
-                    onSelectGraha(RASHIS[s]!.lord);
-                  }}
+                  onClick={() => chooseHouse(num)}
                 >
                   <strong>{num}.</strong> {topic[locale]}
                 </button>

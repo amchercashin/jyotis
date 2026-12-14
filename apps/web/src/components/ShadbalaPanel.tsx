@@ -1,14 +1,14 @@
-import { useMemo, useState } from 'react';
 import {
+  type CelestialBody,
   calculateJaiminiSummary,
   calculateShadbala,
+  type FullChartResult,
   getRashiDrishtiTargets,
   RASHIS,
-  type CelestialBody,
-  type FullChartResult,
   type SevenGraha,
 } from '@jyotish/core';
 import { ChevronDown, ChevronRight } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import {
   formatGrahaName,
   formatRashiName,
@@ -67,7 +67,11 @@ export default function ShadbalaPanel({
       )}
 
       <div className="shadbala-head">
-        <div className="chip-group compact-chips" role="tablist">
+        <div
+          className="chip-group compact-chips"
+          role="tablist"
+          aria-label={ru ? 'Раздел сил' : 'Strength view'}
+        >
           <button
             type="button"
             role="tab"

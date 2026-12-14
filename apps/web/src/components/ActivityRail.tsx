@@ -4,8 +4,8 @@ import {
   Database,
   Eye,
   EyeOff,
-  LayoutGrid,
   Layers,
+  LayoutGrid,
   Link2,
   PenLine,
   Plus,
@@ -14,13 +14,18 @@ import {
   Sparkles,
   Sunrise,
 } from 'lucide-react';
-import { UI_TEXT, type Locale } from '../i18n/terms.ts';
+import { type Locale, UI_TEXT } from '../i18n/terms.ts';
 import type { AppUpdateSnapshot } from '../services/appUpdater.ts';
 import type { DesktopLayoutPreference } from '../services/layoutMode.ts';
+import type { ExperienceMode } from '../services/uiPrefs.ts';
 import type { DrawerTab } from '../utils/chartHelpers.ts';
+import { ModeSwitch } from './ModeSwitch.tsx';
 
 interface ActivityRailProps {
   locale: Locale;
+  experienceMode: ExperienceMode;
+  onChangeExperienceMode: (next: ExperienceMode) => void;
+  canSwitchMode?: boolean;
   activeDrawer: DrawerTab;
   onToggleDrawer: (tab: Exclude<DrawerTab, null>) => void;
   savedChartsCount: number;
@@ -48,6 +53,9 @@ interface ActivityRailProps {
 
 export function ActivityRail({
   locale,
+  experienceMode,
+  onChangeExperienceMode,
+  canSwitchMode = true,
   activeDrawer,
   onToggleDrawer,
   savedChartsCount,
@@ -75,13 +83,24 @@ export function ActivityRail({
   const t = UI_TEXT[locale];
 
   return (
-    <nav className="activity-rail desktop-only no-print" aria-label="Workspace navigation">
+    <nav
+      className="activity-rail desktop-only no-print"
+      aria-label={locale === 'ru' ? 'Навигация по рабочему столу' : 'Workspace navigation'}
+    >
       <div
         className="rail-brand"
         title={`${t.appTitle} · ${t.subtitle}${calcVersion ? ` · Swiss Ephemeris ${calcVersion}` : ''}${computeMs !== undefined ? ` · ${computeMs.toFixed(1)} ms` : ''}`}
       >
         <img src={`${import.meta.env.BASE_URL}icon.svg`} alt={t.appTitle} className="brand-mark" />
       </div>
+
+      <ModeSwitch
+        mode={experienceMode}
+        onChange={onChangeExperienceMode}
+        locale={locale}
+        className="mode-switch-rail"
+        disabled={!canSwitchMode}
+      />
 
       <button
         type="button"
@@ -98,7 +117,7 @@ export function ActivityRail({
         type="button"
         className={`rail-btn ${activeDrawer === 'input' ? 'active' : ''}`}
         onClick={() => onToggleDrawer('input')}
-        aria-label={locale === 'ru' ? 'Данные карты' : 'Birth Data'}
+        aria-label={locale === 'ru' ? 'Ввод — данные карты' : 'Input — birth data'}
         aria-pressed={activeDrawer === 'input'}
       >
         <PenLine size={16.5} />
@@ -117,6 +136,11 @@ export function ActivityRail({
         <Database size={16.5} />
         <span>{t.railDb}</span>
         <span className="rail-count tabular">{savedChartsCount}</span>
+        {hasDbAttentionDot && (
+          <span className="sr-only">
+            {locale === 'ru' ? 'Есть напоминание о резервной копии' : 'Backup reminder'}
+          </span>
+        )}
       </button>
 
       <button type="button" className="rail-btn" onClick={onNewChart} aria-label={t.newChart}>
@@ -152,7 +176,9 @@ export function ActivityRail({
         className={`rail-btn ${anonymize ? 'active' : ''}`}
         onClick={onToggleAnonymize}
         title={anonymize ? t.showIdentity : t.anonymize}
-        aria-label={anonymize ? t.showIdentity : t.anonymize}
+        aria-label={
+          anonymize ? `${locale === 'ru' ? 'Скрыто' : 'Hidden'} — ${t.showIdentity}` : t.anonymize
+        }
         aria-pressed={anonymize}
       >
         {anonymize ? <EyeOff size={16.5} /> : <Eye size={16.5} />}
@@ -204,7 +230,7 @@ export function ActivityRail({
         className={`rail-btn ${pediaOpen ? 'active' : ''}`}
         onClick={onOpenPedia}
         title={t.pediaTitle}
-        aria-label={t.pediaTitle}
+        aria-label={`${t.railPedia}: ${t.pediaTitle}`}
         aria-pressed={pediaOpen}
       >
         <BookOpen size={16.5} />
@@ -220,10 +246,17 @@ export function ActivityRail({
         }`}
         onClick={onOpenSettings}
         title={t.calcSettingsTitle}
-        aria-label={t.calcSettingsTitle}
+        aria-label={
+          locale === 'ru'
+            ? `${t.railSettings} — ${t.calcSettingsTitle}`
+            : `Settings — ${t.calcSettingsTitle}`
+        }
       >
         <SlidersHorizontal size={16.5} />
         <span>{t.railSettings}</span>
+        {(isCustomPreset || updateSnapshot.updateAvailable || updateSnapshot.updatedInOtherTab) && (
+          <span className="sr-only">{locale === 'ru' ? 'Есть уведомление' : 'Notification'}</span>
+        )}
       </button>
     </nav>
   );

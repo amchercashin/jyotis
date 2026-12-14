@@ -182,7 +182,7 @@
   justify-content: space-between;
 }
 .period-boundaries {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-secondary);
 }
 .dasha-lookup .dasha-dates {
@@ -248,7 +248,7 @@
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 11.8px;
+  font-size: 12px;
   color: var(--ink-secondary);
   padding: 5px 8px;
   background: var(--bg);
@@ -276,7 +276,7 @@
 }
 
 .alt-dasha-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   font-weight: 400;
 }

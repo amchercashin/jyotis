@@ -18,7 +18,7 @@
 .house-panel button.house-source {
   text-decoration: underline;
   text-underline-offset: 3px;
-  font-size: 11.5px;
+  font-size: 12px;
   min-height: 28px;
 }
 .house-focus {
@@ -85,13 +85,13 @@
   }
   .house-table.data-table :is(th, td) {
     padding: 4px 2px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .house-table.data-table th {
-    font-size: 10.5px;
+    font-size: 12px;
   }
   .house-focus {
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .house-focus b {
     display: block;
@@ -104,14 +104,14 @@
 }
 @container positions (max-width: 319px) {
   .house-table.data-table :is(th, td) {
-    font-size: 10.5px;
+    font-size: 12px;
   }
   .house-panel .pos-select,
   .house-panel button.house-source {
-    font-size: 11px;
+    font-size: 12px;
   }
   .house-table.data-table th {
-    font-size: 10px;
+    font-size: 12px;
     vertical-align: bottom;
   }
 }

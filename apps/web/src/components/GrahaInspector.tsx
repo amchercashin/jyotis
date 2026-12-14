@@ -1,17 +1,16 @@
 import {
-  RASHIS,
-  SEVEN_GRAHAS,
   angularDistance,
+  type CelestialBody,
+  type FullChartResult,
   formatDms,
   getNaturalRelation,
   getVargaSignDignity,
-  type CelestialBody,
-  type FullChartResult,
+  RASHIS,
+  SEVEN_GRAHAS,
   type SevenGraha,
 } from '@jyotish/core';
 import { X } from 'lucide-react';
 import {
-  UI_TEXT,
   formatDignity,
   formatDignityReferenceSub,
   formatDignityShortTag,
@@ -26,13 +25,14 @@ import {
   type Locale,
   type RetrogradeStyle,
   type TerminologyStyle,
+  UI_TEXT,
 } from '../i18n/terms.ts';
 import { Term } from './Term.tsx';
 import {
+  type ChartViewId,
+  getAspectOffsets,
   getChartViewLagnaSign,
   getChartViewShortTab,
-  getAspectOffsets,
-  type ChartViewId,
 } from './VedicChartSvg.tsx';
 
 export interface InspectorYogaChip {
@@ -499,6 +499,7 @@ export function GrahaInspector({
                 type="button"
                 className={`yoga-mini-chip tone-${chip.tone} ${chip.active ? 'active' : ''}`}
                 onClick={chip.onClick}
+                aria-pressed={chip.active}
               >
                 ✦ {chip.label}
               </button>

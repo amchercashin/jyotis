@@ -47,10 +47,10 @@
 @container positions (min-width: 425px) and (max-width: 590px) {
   .varga-table.data-table td {
     padding: 5px 3px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .varga-table.data-table th {
-    font-size: 9.6px;
+    font-size: 12px;
   }
 }
 @container positions (max-width: 424px) {
@@ -62,13 +62,13 @@
   }
   .varga-table.data-table td {
     padding-block: 9px;
-    font-size: 11.8px;
+    font-size: 12px;
   }
   .varga-table.data-table th {
     max-width: 67px;
     white-space: normal;
   }
   .varga-controls label {
-    font-size: 11px;
+    font-size: 12px;
   }
 }

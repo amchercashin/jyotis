@@ -1,29 +1,29 @@
-import type { ReactNode } from 'react';
 import {
-  SHODASHAVARGAS,
   type CelestialBody,
   type FullChartResult,
   type RashiIndex,
+  SHODASHAVARGAS,
   type TransitResult,
 } from '@jyotish/core';
 import type { ChartYogaReport, DetectedYoga, YogaLens } from '@jyotish/rules';
 import { Layers, RotateCcw, X } from 'lucide-react';
+import type { ReactNode } from 'react';
 import {
-  TERM_EXPLANATIONS,
-  UI_TEXT,
   formatRashiName,
   type Locale,
   type RetrogradeStyle,
+  TERM_EXPLANATIONS,
   type TerminologyStyle,
+  UI_TEXT,
 } from '../i18n/terms.ts';
 import type { BackupReminderReason } from '../services/backupReminder.ts';
 import {
-  MOBILE_SLOT_ORDER,
-  REFINING_VARGAS,
+  type ChartSlotsTuple,
   formatOffsetStr,
   formatSlotRefCaption,
-  type ChartSlotsTuple,
+  MOBILE_SLOT_ORDER,
   type MobileSection,
+  REFINING_VARGAS,
 } from '../utils/chartHelpers.ts';
 import { ChartLegendPopover } from './ChartLegendPopover.tsx';
 import { ChartYogasPopover } from './ChartYogasPopover.tsx';
@@ -31,12 +31,12 @@ import { HoverTooltip } from './HoverTooltip.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
 import { StorageBackupBanner } from './StorageBackupBanner.tsx';
 import {
-  VedicChartSvg,
-  getChartViewMeta,
-  getChartViewShortTab,
   type ChartLayers,
   type ChartStyle,
   type ChartViewId,
+  getChartViewMeta,
+  getChartViewShortTab,
+  VedicChartSvg,
 } from './VedicChartSvg.tsx';
 
 const D9_META = SHODASHAVARGAS.find((v) => v.id === 'D9')!;
@@ -372,6 +372,20 @@ export function ChartsStage({
                                       </button>
                                     )}
                                   </div>
+                                  {!rotatedHouseNumber &&
+                                    showChartRotationHint &&
+                                    onDismissChartRotationHint && (
+                                      <div className="pos-hint" style={{ marginBottom: 6 }}>
+                                        <span>
+                                          {ru
+                                            ? 'Нажмите номер дома, чтобы повернуть D-1 (Бхават-бхавам); вернуть Лагну можно кнопкой «1» или «Сбросить».'
+                                            : 'Pick a house number to rotate D-1 (Bhavat Bhavam); restore the Lagna with “1” or “Reset”.'}
+                                        </span>
+                                        <button type="button" onClick={onDismissChartRotationHint}>
+                                          {ru ? 'Понятно' : 'Got it'}
+                                        </button>
+                                      </div>
+                                    )}
                                   <div className="chart-rotate-grid">
                                     {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const).map(
                                       (houseNum) => {
@@ -380,12 +394,19 @@ export function ChartsStage({
                                         const isCurrent =
                                           (houseNum === 1 && rotatedHouseNumber === null) ||
                                           rotatedHouseNumber === houseNum;
+                                        const houseLabel = `${houseNum} · ${formatRashiName(sign, locale, terminology)}`;
                                         return (
                                           <button
                                             key={houseNum}
                                             type="button"
                                             className={`chart-rotate-btn ${isCurrent ? 'active' : ''}`}
-                                            title={`${houseNum} · ${formatRashiName(sign, locale, terminology)}`}
+                                            aria-pressed={isCurrent}
+                                            aria-label={
+                                              ru
+                                                ? `Повернуть D-1 от ${houseNum}-го дома · ${formatRashiName(sign, locale, terminology)}`
+                                                : `Rotate D-1 from house ${houseNum} · ${formatRashiName(sign, locale, terminology)}`
+                                            }
+                                            title={houseLabel}
                                             onClick={() =>
                                               onRotateD1Sign(houseNum === 1 ? null : sign)
                                             }
@@ -512,8 +533,8 @@ export function ChartsStage({
               <div className="pos-hint" style={{ marginTop: 6 }}>
                 <span>
                   {ru
-                    ? 'Включены Раши-дришти (аспекты знаков Джаймини): при клике на планету подсвечиваются знаковые аспекты (RD↗) вместо Граха-дришти.'
-                    : 'Rashi Drishti (Jaimini sign aspects) enabled: clicking a planet highlights sign aspects (RD↗) instead of Graha Drishti.'}
+                    ? 'Включены Раши-дришти (аспекты знаков Джаймини): при клике на планету подсвечиваются знаковые аспекты (RD↗) вместо Граха-дришти. Полная легенда — в ⓘ у названия карты.'
+                    : 'Rashi Drishti (Jaimini sign aspects) enabled: clicking a planet highlights sign aspects (RD↗) instead of Graha Drishti. Full legend is under ⓘ by the chart title.'}
                 </span>
                 <button type="button" onClick={onDismissRashiDrishtiHint}>
                   {ru ? 'Понятно' : 'Got it'}
@@ -565,6 +586,7 @@ export function ChartsStage({
                     <button
                       type="button"
                       className={`btn ${transitIsNow ? 'btn-active' : ''}`}
+                      aria-pressed={transitIsNow}
                       onClick={onResetTransitNow}
                     >
                       {ru ? 'Сейчас' : 'Now'}

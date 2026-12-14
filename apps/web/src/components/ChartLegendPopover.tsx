@@ -71,6 +71,19 @@ export function ChartLegendPopover({
               </div>
             </div>
             <div className="legend-row">
+              <span className="legend-swatch drishti tabular" aria-hidden="true">
+                RD↗
+              </span>
+              <div className="legend-desc">
+                <strong>{isRu ? 'Раши-дришти (Джаймини)' : 'Rashi Drishti (Jaimini)'}</strong>
+                <span>
+                  {isRu
+                    ? ' — знаковые аспекты RD↗, когда включён слой «Раши-дришти»; заменяют граха-дришти в подсветке.'
+                    : ' — sign aspects marked RD↗ when the Rashi Drishti layer is on; they replace Graha Drishti in the highlight.'}
+                </span>
+              </div>
+            </div>
+            <div className="legend-row">
               <span className="legend-swatch moon tabular" aria-hidden="true">
                 ☾1
               </span>
@@ -118,11 +131,39 @@ export function ChartLegendPopover({
                 28
               </span>
               <div className="legend-desc">
-                <strong>{isRu ? 'Баллы SAV / BAV и караки' : 'SAV / BAV scores & karakas'}</strong>
+                <strong>{isRu ? 'Баллы SAV / BAV' : 'SAV / BAV scores'}</strong>
                 <span>
                   {isRu
-                    ? ' — в меню «Слои» можно включить баллы Аштакаварги в знаках (при клике на планету — BAV/SAV) и роли чара-карак (AK…DK).'
-                    : ' — enable Ashtakavarga scores (BAV/SAV when a planet is selected) and Chara Karakas (AK…DK) in the Layers menu.'}
+                    ? ' — в меню «Слои» включаются баллы Аштакаварги в знаках; при выбранной планете пара BAV/SAV. SAV — сумма по всем, BAV — вклад одной грахи.'
+                    : ' — the Layers menu enables Ashtakavarga scores in signs; when a planet is selected the pair is BAV/SAV. SAV is the total, BAV is one graha’s contribution.'}
+                </span>
+              </div>
+            </div>
+            <div className="legend-row">
+              <span className="legend-swatch own tabular" aria-hidden="true">
+                AL
+              </span>
+              <div className="legend-desc">
+                <strong>
+                  {isRu ? 'Арудха-пады (AL / UL / A2–A11)' : 'Arudha padas (AL / UL / A2–A11)'}
+                </strong>
+                <span>
+                  {isRu
+                    ? ' — производные знаки Джаймини: AL — Арудха-лагна, UL — Упапада; включаются в «Слоях». Это знаки, а не планеты.'
+                    : ' — Jaimini derived signs: AL is Arudha Lagna, UL is Upapada; enabled in Layers. They are signs, not planets.'}
+                </span>
+              </div>
+            </div>
+            <div className="legend-row">
+              <span className="legend-swatch yoga tabular" aria-hidden="true">
+                AK
+              </span>
+              <div className="legend-desc">
+                <strong>{isRu ? 'Чара-караки (AK…DK)' : 'Chara karakas (AK…DK)'}</strong>
+                <span>
+                  {isRu
+                    ? ' — AK Атма, AmK Аматья, BK Бхратри, MK Матри, PiK Питри, PK Путра, GK Гнати, DK Дара. Включаются в «Слоях»; роль определяется градусом.'
+                    : ' — AK Atma, AmK Amatya, BK Bhratri, MK Matri, PiK Pitri, PK Putra, GK Jnati, DK Dara. Enabled in Layers; assigned by degree.'}
                 </span>
               </div>
             </div>

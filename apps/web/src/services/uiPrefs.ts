@@ -1,14 +1,15 @@
-import { channelKey } from './channel.ts';
 import type {
   PediaDockMode,
   PediaFontScale,
   PediaReadingMode,
   SanskritScriptMode,
 } from '@jyotish/knowledge/routing';
-import type { Locale, RetrogradeStyle, TerminologyStyle } from '../i18n/terms.ts';
 import type { ChartLayers, ChartStyle } from '../components/VedicChartSvg.tsx';
+import type { Locale, RetrogradeStyle, TerminologyStyle } from '../i18n/terms.ts';
 import type { ClockFormat, DateFormatId } from '../utils/dateTimeInput.ts';
+import { channelKey } from './channel.ts';
 import type { DesktopLayoutPreference } from './layoutMode.ts';
+import type { WorkflowPresetId } from './workflowPresets.ts';
 
 export type Theme = 'paper' | 'graphite';
 
@@ -43,6 +44,7 @@ export interface DismissedHints {
   demoWelcome?: boolean;
   chartRotation?: boolean;
   rashiDrishti?: boolean;
+  yogas?: boolean;
   /** Контекстная мини-легенда подсветки домов при первом клике по грахе */
   chartHighlight: boolean;
 }
@@ -81,6 +83,9 @@ function sanitizeCity(city: DayCity | null | undefined): DayCity | null {
 
 export interface UiPrefs {
   experienceMode: ExperienceMode;
+  /** Last chosen task scenario; `presetCustom` marks manual divergence. */
+  activePresetId: WorkflowPresetId;
+  presetCustom: boolean;
   showChakrasTable: boolean;
   hideIdentity: boolean;
   dayCity: DayCity | null;
@@ -110,9 +115,21 @@ const LEGACY_EN_DATE_FORMAT_KEY = channelKey('jyotish_en_date_format');
 const LEGACY_CLOCK_FORMAT_KEY = channelKey('jyotish_clock_format');
 
 const VALID_EN_DATE_FORMATS = new Set<DateFormatId>(['dmy-slash', 'mdy-slash', 'ymd-dash']);
+const VALID_WORKFLOW_PRESETS = new Set<WorkflowPresetId>([
+  'simple',
+  'reading',
+  'strength',
+  'forecast',
+  'jaimini',
+  'relationships',
+  'career',
+  'rectification',
+]);
 
 export const DEFAULT_UI_PREFS: UiPrefs = {
   experienceMode: 'astrologer',
+  activePresetId: 'reading',
+  presetCustom: false,
   showChakrasTable: false,
   hideIdentity: false,
   startWithDay: false,
@@ -267,6 +284,7 @@ export function loadUiPrefs(): UiPrefs {
       ...(rawHints?.demoWelcome === true ? { demoWelcome: true } : {}),
       ...(rawHints?.chartRotation === true ? { chartRotation: true } : {}),
       ...(rawHints?.rashiDrishti === true ? { rashiDrishti: true } : {}),
+      ...(rawHints?.yogas === true ? { yogas: true } : {}),
       ...(rawHints?.shadbala === true ? { shadbala: true } : {}),
       ...(rawHints?.periodLookup === true ? { periodLookup: true } : {}),
       ...(rawHints?.houses === true ? { houses: true } : {}),
@@ -299,6 +317,12 @@ export function loadUiPrefs(): UiPrefs {
     const showChakrasTable = obj?.showChakrasTable === true;
     const experienceMode: ExperienceMode =
       obj?.experienceMode === 'simple' ? 'simple' : 'astrologer';
+    const activePresetId: WorkflowPresetId = VALID_WORKFLOW_PRESETS.has(
+      obj?.activePresetId as WorkflowPresetId,
+    )
+      ? (obj?.activePresetId as WorkflowPresetId)
+      : 'reading';
+    const presetCustom = obj?.presetCustom === true;
     // Keep only structural table sub-views in tableView; ashtakavarga/nakshatras are top-level tabs.
     const tableView: TableView =
       rawTableView === 'positions' ||
@@ -312,6 +336,8 @@ export function loadUiPrefs(): UiPrefs {
 
     return {
       experienceMode,
+      activePresetId,
+      presetCustom,
       showChakrasTable,
       hideIdentity: obj?.hideIdentity === true,
       dayCity: sanitizeCity(obj?.dayCity),
