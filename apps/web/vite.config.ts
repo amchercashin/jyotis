@@ -8,8 +8,18 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '../..');
 const GEO_SRC = path.resolve(__dirname, '../../packages/geo/data');
 const TEXTS_SRC = path.resolve(__dirname, '../../packages/knowledge/texts');
+const LICENSES_SRC = path.join(ROOT_DIR, 'LICENSES');
+
+const APP_VERSION = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8')).version as string;
+  } catch {
+    return '0.0.0';
+  }
+})();
 
 const BASE_PATH = process.env.VITE_BASE_PATH ?? '/';
 const preview = BASE_PATH.endsWith('/newver/');
@@ -46,6 +56,22 @@ interface BuildMetaPayload {
   builtAt: string;
   citiesHash: string;
   tzHash: string;
+  appVersion: string;
+}
+
+/**
+ * License/attribution files are part of the distributed static app, not build
+ * leftovers. Copy them into dist/ (and serve them in dev) so the links in the
+ * app's "App version" card work offline and GitHub Pages ships them too.
+ */
+function copyLicenseFiles(distDir: string): void {
+  for (const name of ['LICENSE', 'NOTICE.md']) {
+    const src = path.join(ROOT_DIR, name);
+    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(distDir, name));
+  }
+  if (fs.existsSync(LICENSES_SRC)) {
+    fs.cpSync(LICENSES_SRC, path.join(distDir, 'LICENSES'), { recursive: true });
+  }
 }
 
 /**
@@ -69,6 +95,27 @@ function staticDataAssetsPlugin(meta: BuildMetaPayload): Plugin {
           res.setHeader('Cache-Control', 'no-store');
           res.end(versionJson);
           return;
+        }
+        if (cleanUrl === '/LICENSE' || cleanUrl === '/NOTICE.md') {
+          const full = path.join(ROOT_DIR, cleanUrl.slice(1));
+          if (fs.existsSync(full)) {
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            fs.createReadStream(full).pipe(res);
+            return;
+          }
+        }
+        if (cleanUrl.startsWith('/LICENSES/')) {
+          const rel = cleanUrl.slice('/LICENSES/'.length).replace(/^\/+/, '');
+          const full = path.resolve(LICENSES_SRC, rel);
+          if (
+            full.startsWith(`${LICENSES_SRC}${path.sep}`) &&
+            fs.existsSync(full) &&
+            fs.statSync(full).isFile()
+          ) {
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            fs.createReadStream(full).pipe(res);
+            return;
+          }
         }
         if (cleanUrl.startsWith('/geo/')) {
           const filename = path.basename(cleanUrl);
@@ -113,6 +160,7 @@ function staticDataAssetsPlugin(meta: BuildMetaPayload): Plugin {
       }
 
       fs.writeFileSync(path.join(distDir, 'version.json'), versionJson, 'utf-8');
+      copyLicenseFiles(distDir);
     },
   };
 }
@@ -133,6 +181,7 @@ export default defineConfig(({ command }) => {
     builtAt,
     citiesHash,
     tzHash,
+    appVersion: APP_VERSION,
   };
 
   return {
@@ -143,6 +192,7 @@ export default defineConfig(({ command }) => {
       __JYOTISH_BUILT_AT__: JSON.stringify(buildMeta.builtAt),
       __JYOTISH_CITIES_HASH__: JSON.stringify(buildMeta.citiesHash),
       __JYOTISH_TZ_HASH__: JSON.stringify(buildMeta.tzHash),
+      __JYOTISH_APP_VERSION__: JSON.stringify(buildMeta.appVersion),
     },
     plugins: [
       react(),
@@ -208,6 +258,7 @@ export default defineConfig(({ command }) => {
             '**/*.{js,css,html,wasm}', 'apple-touch-icon.png', 'geo/tz-transitions.json.gz',
             'texts/manifest.json', 'texts/muhurta_chintamani/ch-{1,2,4}.json',
             'texts/bphs/ch-{3,6,7,8,11,26,32,34,36,37,46,51,66,72,74,75}.json',
+            'LICENSE', 'NOTICE.md', 'LICENSES/**/*.txt', 'LICENSES/**/*.md',
           ],
           globIgnores: ['**/version.json'],
           navigateFallbackDenylist: [...(preview ? [] : [/^\/jyotis\/newver(?:\/|$)/]), /\/version\.json$/],

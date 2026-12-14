@@ -1,39 +1,50 @@
 # 02. Техническая архитектура и инженерные контракты
 
+> [!WARNING]
+> **Статус (14.12.2026): архитектурный замысел + частично as-built; это не ТЗ текущего кода.**
+> Документ сохраняет исходный проект устройства. В v2.2 / кандидате 2.3.0
+> **не реализованы**: `AES-GCM`/шифрованный бэкап, `Fast/Full`-пайплайн как
+> 60 fps-скраббер, перенос правил йог в Web Worker, `AstroModule Registry`,
+> `ChartRepository`, `RemoteComputeAdapter`, `CloudSyncRepository`, ректификация,
+> «двойной контур» в CI, `golden/`-тесты JHora, `tools/build-swisseph-wasm/`.
+> Не используйте этот текст как описание as-built — сверяйтесь с [README](../README.md),
+> [docs/07-release-plan.md](07-release-plan.md) и [docs/verification.md](verification.md).
+> Ниже такие места помечены `[замысел]`; что подтверждено — только в verification.md.
+
 ## 1. Общая архитектура и слои
 
-Приложение строится как **local-first статическое PWA** с чистым разделением на независимые пакеты внутри монорепы (`pnpm workspaces`). Все вычисления выполняются в Web Worker на устройстве пользователя без обязательного бэкенда.
+Приложение строится как **local-first статическое PWA** с чистым разделением на независимые пакеты внутри монорепы (`pnpm workspaces`). Эфемеридные расчёты, транзиты и «День» выполняются в Web Worker на устройстве пользователя; правила йог в v2.2 считаются в основном потоке. Обязательного бэкенда нет.
 
 ```mermaid
 flowchart TB
-    subgraph UI["apps/web — React + TypeScript + Vite + PWA (MIT/Apache-2.0)"]
-        Shell["Workspace Shell (Pro / Basic / Student)"]
+    subgraph UI["apps/web — React + TypeScript + Vite + PWA (MIT)"]
+        Shell["Workspace Shell (as-built: Простой / Астролог)"]
         Charts["SVG Chart Engine (North / South + Safe-Box + @media print)"]
-        Views["Модули UI (Натал, Даши, Силы, Транзиты, Ректификация)"]
+        Views["Модули UI (Натал, Даши, Силы, Транзиты, День, Проверка времени)"]
         Inspector["Инспектор + Заметки + Задай вопрос ИИ (Clipboard / Share)"]
         I18N["i18n (RU/EN × Terminology: Sanskrit/Localized/Dual)"]
     end
 
     subgraph Storage["Слой хранения и обмена"]
-        Repo["ChartRepository (абстракция, schemaVersion)"]
+        Repo["chartDb.ts + Dexie (ChartRepository — замысел)"]
         IDB["IndexedDB (Dexie.js)"]
-        Codecs["Кодеки: .jhd / JSON (AES-GCM) / URL-hash / Anonymizer"]
-        Sync["CloudSyncRepository (будущий PRO / E2EE)"]
+        Codecs["Кодеки: .jhd / JSON (без шифрования) / URL-hash / Anonymizer"]
+        Sync["CloudSyncRepository — не реализовано"]
     end
 
-    subgraph Worker["Web Worker (Fast 1–3ms / Full debounce 150ms)"]
+    subgraph Worker["Web Worker (as-built: полный расчёт, транзиты, День; Fast/Full — замысел)"]
         Core["@jyotish/core (Pure TS: варги, даши, Аштакаварга, Джаймини)"]
-        Rules["@jyotish/rules (TS-детекторы йог и самбандх)"]
-        Knowledge["@jyotish/knowledge (TS-справочник: 142 термина, 7 трактатов)"]
-        Mods["AstroModule Registry (Варшапхала, Прашна, Мухурта, Совместимость)"]
+        Rules["@jyotish/rules — считается в основном потоке, не в Worker"]
+        Knowledge["@jyotish/knowledge (TS-справочник: 156 статей, 7 трактатов)"]
+        Mods["AstroModule Registry — не реализовано"]
         Iface["@jyotish/ephemeris-interface (MIT)"]
-        SweWasm["@jyotish/ephemeris-swisseph-wasm (свой Docker/Emscripten билд, AGPLv3)"]
-        JplAlt["JplDe440Provider / LicensedSwe (резерв под коммерческий PRO)"]
+        SweWasm["@jyotish/ephemeris-swisseph-wasm (Emscripten-билд, AGPLv3)"]
+        JplAlt["JplDe440Provider / LicensedSwe — не реализовано"]
     end
 
     subgraph GeoLayer["Офлайн-геокодинг (@jyotish/geo)"]
-        GeoBundle["Единый сжатый GeoNames (~1.5–2 МБ gzip) → индекс в IndexedDB"]
-        TzBackzone["Сборка IANA tzdata с PACKRATDATA=backzone (~100 КБ gzip)"]
+        GeoBundle["Единый сжатый GeoNames (cities.json.gz ~1.1 МБ, 42 799 городов) → индекс в IndexedDB"]
+        TzBackzone["Сборка IANA tzdata с PACKRATDATA=backzone (~41 КБ gzip)"]
         OsmFallback["OSM Nominatim + tz-lookup (онлайн-фолбэк)"]
     end
 
@@ -86,14 +97,31 @@ jyotis/
     └── verify/                     # Скрипты перекрёстной сверки с pyswisseph и дампами JHora
 ```
 
-**Как работает лицензирование на практике:**
-- Пока публичный сайт собирается с бесплатным `ephemeris-swisseph-wasm`, *собранный дистрибутив* распространяется под **AGPLv3** (требования Swiss Ephemeris полностью соблюдены).
-- При этом исходный код `core`, `knowledge`, `rules`, `geo` и `apps/web` остаётся под пермиссивной лицензией **MIT**, а сторонние контрибуции принимаются под ту же пермиссивную лицензию.
-- При запуске коммерческого PRO-слоя (отдельный приватный репозиторий плагинов) достаточно либо купить разовую коммерческую лицензию Swiss Ephemeris у Astrodienst (код не меняется), либо подключить альтернативный `EphemerisProvider` поверх открытых данных NASA **JPL DE440**.
+**Как работает лицензирование на практике (кратко; полный текст — [NOTICE.md](../NOTICE.md) и [LICENSES/README.md](../LICENSES/README.md)):**
+- Пока публичный сайт собирается с бесплатным `ephemeris-swisseph-wasm`, *собранный дистрибутив* включает AGPL-компонент и распространяется с обязанностями **AGPLv3**. «Требования полностью соблюдены» — не проверялось юристом; это внешний блокер.
+- Исходный код `core`, `rules`, `geo`, `apps/web` и код `knowledge` — **MIT**; тексты `packages/knowledge/texts/**` и `tools/texts/*.tsv` — **CC BY-SA 4.0** (смешанный пакет, см. `packages/knowledge/LICENSE`). GeoNames — CC BY 4.0, OSM/Nominatim — ODbL 1.0.
+- **Замысел [требует юридической проверки]:** запуск коммерческого PRO-слоя в «отдельном приватном репозитории плагинов» якобы снимает AGPL-обязанности. Это не подтверждено; возможные варианты — коммерческая лицензия Swiss Ephemeris у Astrodienst или провайдер без AGPL (например, JPL DE440). Условия AGPL для платного слоя не проверены.
+
+**As-built (v2.2) фактическое дерево:** `packages/core/src/*.ts` — плоский набор
+(`chart`, `vargas`, `dasha`, `altDashas`, `ashtakavarga`, `shadbala`, `jaimini`,
+`transits`, `transitInsights`, `panchanga`, `chalit`, `day`, `sensitivity`,
+`zodiac`, `config`, `formats`, `index`); подкаталогов `config/`, `dashas/`,
+`strength/`, `jaimini/`, `rectification/`, `formats/`, `serializer/` и
+`tests/golden/` нет. `tools/build-swisseph-wasm/` отсутствует: сборка WASM —
+`packages/ephemeris-swisseph-wasm/scripts/build-wasm.sh` (требует внешние
+`.tools/swisseph-src` и emsdk). `AstroModule Registry`, `RemoteComputeAdapter`,
+`CloudSyncRepository` и JHora-golden-набор не реализованы.
 
 ---
 
 ## 3. Собственная сборка Swiss Ephemeris в WASM
+
+> **As-built:** `packages/ephemeris-swisseph-wasm/wasm/swisseph.wasm` — 403 КБ
+> (≈198 КБ gzip); `.se1` 1800–2400 — 2,1 МБ распакованных (`sepl_18.se1` + `semo_18.se1`,
+> без ленивых `sepl_12/24`). Скрипт сборки лежит в
+> `packages/ephemeris-swisseph-wasm/scripts/build-wasm.sh`, а не в
+> `tools/build-swisseph-wasm/`; Docker-образа и закреплённых исходников в репозитории
+> нет — воспроизводимость сборки не подтверждена. Числа ниже — замысел/ориентир.
 
 Вместо зависимости от сторонних/устаревших npm-обёрток `swisseph-wasm` собираем **собственный минимальный и воспроизводимый WASM-модуль** через Docker + Emscripten напрямую из официального C-репозитория Swiss Ephemeris:
 - Экспортируем только ~8 нужных C-функций (`swe_julday`, `swe_calc_ut`, `swe_houses_ex`, `swe_get_ayanamsa_ut`, `swe_rise_trans`, `swe_set_sid_mode`, `swe_set_ephe_path`, `swe_set_topo`).
@@ -176,7 +204,7 @@ export interface CalculationConfig {
   gulikaMandiRule: 'parashara_end' | 'middle_of_part' | 'start_of_part';
 }
 
-/** Золотой дефолт по умолчанию ('classic_ru' — 1-в-1 с Astro.Expert / Vedic-Horo):
+/** Целевой дефолт ('classic_ru'; совпадение 1-в-1 с Astro.Expert / Vedic-Horo НЕ подтверждено):
  *  ayanamsha: 'lahiri_standard', nodeType: 'true', coordinateFrame: 'geocentric',
  *  sunriseMode: 'upper_limb_refraction', houseSystem: 'whole_sign' (+ Шрипати в Бхава-чалит),
  *  charaKarakaScheme: 7, arudhaException: 'parashara_standard',
@@ -219,7 +247,7 @@ export interface EphemerisProvider {
 
 Вместо хрупкого DSL логика детекции и структурированная база знаний строго разделены по двум изоморфным пакетам без DOM-зависимостей:
 - **`@jyotish/rules`** (`packages/rules/src/detectors/d1Yogas.ts`, `chandraYogas.ts`, `d9Features.ts`) — детекция йог и связей с жёстким разделением по линзам (`D-1`, `CHANDRA`, `D-9`), расчётом модификаторов (*бханга* / *усиление*) и поддержкой терминологии (`localized` / `sanskrit`).
-- **`@jyotish/knowledge`** (`packages/knowledge/src/entries/*`, `treatises.ts`, `texts/`) — типобезопасный двуязычный каталог (148 статей, 7 классических трактатов, шкалы достоинств, Панчадха-майтри и Родден) и встроенные санскритские тексты БПХШ (97 глав) и «Мухурта Чинтамани» (14 глав) из `sa.wikisource.org` (CC BY-SA 4.0) с автоматическим IAST, 174 двуязычными пересказами и 56 рабочими переводами ключевых строф (`workingTranslation`, отделено от пользовательских `translations`). Лениво подгружается в браузере (подпути `@jyotish/knowledge/sources` и `@jyotish/knowledge/meta` не тянут основной корпус в стартовый бандл). 100% ссылок на встроенные трактаты сверены тестами.
+- **`@jyotish/knowledge`** (`packages/knowledge/src/entries/*`, `treatises.ts`, `texts/`) — типобезопасный двуязычный каталог (**156 статей** на 14.12.2026, 7 классических трактатов, шкалы достоинств, Панчадха-майтри и Родден) и встроенные санскритские тексты БПХШ (97 глав / 3 904 стиха) и «Мухурта Чинтамани» (14 глав / 488 стихов) из `sa.wikisource.org` (CC BY-SA 4.0) с автоматическим IAST, 174 + 29 пересказами и 56 рабочими переводами ключевых строф (`workingTranslation`, отделено от пользовательских `translations`). Лениво подгружается в браузере. **100 % встроенных ссылок разрешаются в закреплённой редакции Викитеки** (`oldid`, тест `corpus.test.ts`); это не сверка с печатными изданиями Сантханама/Шармы и не филологическая рецензия. Смешанная лицензия пакета — см. `packages/knowledge/LICENSE`.
 
 Пример структуры метаданных (исходный концепт, реализованный в `packages/knowledge/src/entries/yogas.ts`):
 
@@ -256,23 +284,29 @@ modifierLabels:
 ## 7. Офлайн-геокодинг и историческая IANA `tzdata` с `backzone`
 
 1. **Единый сжатый пакет GeoNames + индексация в IndexedDB (`@jyotish/geo`):**
-   - Из открытого датасета GeoNames (`cities15000` + `cities5000` для РФ/СНГ + `alternateNamesV2` для кириллицы) собирается **один компактный сжатый файл** (`~1.5–2 МБ gzip`, 1 HTTP-запрос при установке PWA).
-   - При первом запуске файл в фоне распаковывается Web Worker'ом и записывается в `IndexedDB` с префиксным индексом. Итог: **100% городов доступны в авиарежиме сразу**, поиск `< 5 мс`, потребление RAM `~0 МБ` (без сотен мелких файлов и без загрузки массива в память).
+   - Из открытого датасета GeoNames (РФ/СНГ от 1 000, Индия от 5 000, мир от 15 000, `alternateNamesV2` для кириллицы) собирается **один компактный сжатый файл** (`cities.json.gz` ≈ 1,1 МБ, 42 799 городов на 14.12.2026, 1 HTTP-запрос при установке PWA).
+   - При первом запуске файл в фоне распаковывается Web Worker'ом и записывается в `IndexedDB` с префиксным индексом. **Ориентир (не измерялся независимо в этой ветке):** города доступны офлайн, поиск `< 5 мс`, потребление RAM `~0 МБ` (без загрузки массива в память).
 2. **Онлайн-фолбэк:** при отсутствии мелкого села в локальном индексе и наличии сети — запрос к OpenStreetMap Nominatim + локальное определение IANA-таймзоны по координатам (`tz-lookup`).
 3. **Собственная сборка IANA `tzdata` с `backzone`:**
-   - Стандартные npm-сборки tzdb часто теряют часть исторических отличий до 1970 года. Наш билд-скрипт компилирует официальную `tzdata` с флагом **`PACKRATDATA=backzone`** (~100 КБ gzip), не завися от ICU браузера.
+   - Стандартные npm-сборки tzdb часто теряют часть исторических отличий до 1970 года. Наш билд-скрипт компилирует официальную `tzdata` с флагом **`PACKRATDATA=backzone`** (`tz-transitions.json.gz` ≈ 41 КБ на 14.12.2026), не завися от ICU браузера.
    - Встроенная таблица «зон повышенного внимания» (СССР 1919–1991, реформы РФ 2011/2014, Индия до 1947, LMT до введения поясного времени) выводит явный индикатор с возможностью ручной правки `UTC±` / `LMT`.
 
 ---
 
-## 8. Производительность, Web Worker и память (Fast / Full пайплайн)
+## 8. Производительность, Web Worker и память (замысел; as-built — см. врезку)
 
-- **Все тяжёлые вычисления — в Web Worker:** WASM-эфемериды, 16 варг, даши, Аштакаварга, правила йог и сканирование ректификации не блокируют главный поток.
+> **As-built v2.2:** интерфейс вызывает `calcFullChart` в Web Worker с debounce ~120 мс;
+> `calcBasicChart` в UI не используется. `Fast/Full`-пайплайна для 60 fps и
+> сканирования ректификации нет. `evaluateChartYogas` считается в основном потоке
+> после динамического импорта `@jyotish/rules`. Шифрованного бэкапа нет. Задержки
+> ниже не измерены и не подтверждены.
+
+- **Замысел:** все тяжёлые вычисления — в Web Worker (WASM-эфемериды, 16 варг, даши, Аштакаварга, правила йог, сканирование ректификации). **Факт:** эфемериды, транзиты и «День» — в Worker; йоги — в основном потоке; ректификации нет.
 - **Двухуровневый пересчёт (для плавных 60 fps на скруббере времени):**
   - **`Fast` (~1–3 мс):** запускается при каждом сдвиге ползунка (throttled к `requestAnimationFrame`) — пересчитывает грахи, Лагну, видимые варги и 2 верхних уровня даш;
-  - **`Full` (debounce 150 мс):** запускается после остановки ползунка — догружает 5 уровней даш, все йоги, Аштакаваргу (и с v1.1 — Шадбалу).
+   - **`Full` (debounce 150 мс):** запускается после остановки ползунка — догружает 5 уровней даш, все йоги, Аштакаваргу (и с v1.1 — Шадбалу). **Фактически в UI — только полный расчёт после debounce ~120 мс; `Fast` не подключён.**
 - **Алгоритмическая ректификация (Уровень 2, PRO):** вместо перебора по секундам сканирует только **точки смены Лагн варг** (`D-1`, `D-9`, `D-10`, `D-60`) внутри коридора неопределённости (~80–150 окон на 2 часа → **~0.2–0.4 с** в WASM прямо на телефоне).
-- **Хранение и обмен:** `IndexedDB` (`Dexie.js`) с `schemaVersion`, опциональный шифрованный бэкап (Web Crypto API `AES-GCM` + `PBKDF2`), URL-шаринг карты через `#chart=...` (base64url без сервера).
+- **Хранение и обмен:** `IndexedDB` (`Dexie.js`) с `schemaVersion`, **открытый** JSON-бэкап, URL-шаринг карты через `#chart=...` (base64url без сервера). **Шифрованный бэкап (`AES-GCM` + `PBKDF2`) — не реализован.**
 
 ---
 
@@ -301,6 +335,12 @@ modifierLabels:
 ---
 
 ## 10. Готовность к будущему серверу (Server-Ready Boundaries)
+
+> **As-built v2.2:** из «четырёх границ» реально есть `ComputeService` (локальный
+> Worker) и изоморфность пакетов. `RemoteComputeAdapter`, `CloudSyncRepository`,
+> `ChartRepository` и серверные подписки **не реализованы**. `EntitlementProvider`
+> существует только как интерфейс + `LocalOpenEntitlementProvider` (заглушка), в
+> приложении не подключён; гейтов и оплаты нет. Всё ниже про JWT/подписки — замысел.
 
 Хотя v0.1–v1.5 работают полностью как статическое offline-first PWA без сервера, в архитектуру с первого коммита заложены **четыре чистые границы**, позволяющие в любой момент добавить лёгкий бэкенд (Node.js / Cloudflare Workers / Supabase) для проверки подписок, разблокировки PRO-фич, серверных вычислений или облачной синхронизации — **без переписывания ядра и UI**:
 
@@ -333,8 +373,17 @@ modifierLabels:
 
 ---
 
-## 11. Двойной контур верификации точности
+## 11. Верификация точности: замысел и фактическое состояние
 
-Запускается в CI на каждый коммит:
+**Фактически в v2.2 / кандидате 2.3.0 этот контур в CI не запускается и не
+подтверждён.** CI (`.github/workflows/ci.yml`) выполняет `lint`, `format:check`,
+`typecheck`, `vitest`, `build:web`, `check:bundle`. `verify:ephemeris` — ручной
+скрипт, требующий внешний `.tools/swisseph-src`; `packages/core/tests/golden/`
+отсутствует; 15–20 JHora-карт и эталонных таблиц нет. Статусы и ограничения —
+[docs/verification.md](verification.md). W1 (C11) должен сделать `verify:ephemeris`
+воспроизводимым и добавить эталонные фикстуры; до этого никакие «100 %» и
+«паритет с JHora» не заявляются.
+
+**Исходный замысел (не подтверждён):** запускать в CI на каждый коммит:
 1. **Контур 1 — Астрономия (`tools/verify`):** сверка нашего `swisseph-wasm` с нативным `pyswisseph` на 50 датах (1700–2100 гг., экватор, > 67°N полярный круг, южное полушарие). Допуск: долгота `≤ 0.1"`, восход `≤ 1 с`.
 2. **Контур 2 — Астрология («Золотые карты JHora»):** 15–20 контрольных `.jhd`-карт (пограничные Лагны, ночные рождения до рассвета, реформы часовых поясов СССР, стеллиумы, затмения) с эталонными таблицами из JHora. Сверка: 16 варг (100%), даши (`≤ 1 ч`, целевой `≤ 1 мин`), BAV/SAV (100%), Джаймини и Панчанга (100%), а с v1.1 — Шадбала (`≤ 0.5` шаштиамши) и Нараяна-даша.

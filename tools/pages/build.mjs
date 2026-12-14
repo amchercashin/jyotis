@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -82,6 +90,20 @@ function build(cwd, basePath, target) {
     assert.equal(manifest.treatises.bphs.chapters.length, 97);
     assert.equal(manifest.treatises.muhurta_chintamani.chapters.length, 14);
     for (const chapter of [1, 2, 4]) assert(sw.includes(`texts/muhurta_chintamani/ch-${chapter}.json`));
+    for (const rel of [
+      'LICENSE',
+      'NOTICE.md',
+      'LICENSES/README.md',
+      'LICENSES/AGPL-3.0-only.txt',
+      'LICENSES/CC-BY-SA-4.0.txt',
+      'LICENSES/CC-BY-4.0.txt',
+      'LICENSES/MIT.txt',
+    ]) {
+      assert(existsSync(join(target, rel)), `Missing license/notice file in built pages: ${rel}`);
+    }
+    const rootVersion = JSON.parse(read(join(root, 'package.json'))).version;
+    const builtVersion = JSON.parse(read(join(target, 'version.json'))).appVersion;
+    assert.equal(builtVersion, rootVersion, 'version.json appVersion must match root package.json');
   }
   console.log(`Verified ${basePath} ${sha}`);
 }

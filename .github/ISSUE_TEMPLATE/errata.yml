@@ -1,0 +1,68 @@
+name: Errata — текст, перевод, ссылка, атрибуция
+description: Сообщить об ошибке в санскритском тексте, переводе, пересказе, номере шлоки или атрибуции.
+title: "[errata] "
+labels: ["errata", "content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что помогаете сохранить честность корпуса. Приложите источник
+        (издание, редакцию, ссылку, oldid) и, по возможности, страницу/сканирование.
+        Номера стихов зависят от редакции: в приложении используются закреплённые
+        версии Викитеки (`tools/texts/revisions.json`).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Тип ошибки
+      options:
+        - Перевод (`workingTranslation`)
+        - Краткий пересказ (`synopses`)
+        - Санскрит / IAST / деванагари
+        - Номер главы или шлоки
+        - Ссылка на источник / редакция
+        - Атрибуция или лицензия
+        - Другое
+    validations:
+      required: true
+  - type: input
+    id: treatise
+    attributes:
+      label: Трактат и глава
+      placeholder: "БПХШ, гл. 75 · или Мухурта Чинтамани, гл. 1"
+    validations:
+      required: true
+  - type: input
+    id: verse
+    attributes:
+      label: Стих / диапазон
+      placeholder: "например, 75.1–2"
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: Что неверно и что должно быть
+      description: Цитата из приложения + предлагаемая правка.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Основание
+      description: Издание и страница/шлока, ссылка на сканирование или oldid, либо аргумент по грамматике санскрита.
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: Версия приложения (если известно)
+      placeholder: "SHA/дата из карточки «Версия приложения»"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Подтверждение
+      options:
+        - label: Я не приложил персональные данные клиентов.
+          required: true
+        - label: Я понимаю, что правка пройдёт редакционную проверку и может быть отклонена или уточнена.
+          required: true
