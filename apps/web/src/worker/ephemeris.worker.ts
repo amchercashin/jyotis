@@ -7,6 +7,9 @@ import leapAssetUrl from '@jyotish/ephemeris-swisseph-wasm/ephe/seleapsec.txt?ur
 import {
   calculateBasicChart,
   calculateDay,
+  calculateTransits,
+  type TransitRequest,
+  type TransitResult,
   type DayRequest,
   type DayResult,
   calculateFullChart,
@@ -20,6 +23,7 @@ import {
 export type EpheUpgradeStatus = 'idle' | 'loading' | 'ready' | 'error';
 
 export type WorkerRequest =
+  | { id: number; type: 'transits'; request: TransitRequest }
   | {id: number; type: 'day'; request: DayRequest}
   | {
       id: number;
@@ -58,6 +62,7 @@ export type WorkerEvent =
     };
 
 export type WorkerResponse =
+  | { id: number; type: 'transits'; ok: true; result: TransitResult; version: string; computeMs: number }
   | {id: number; type: 'day'; ok:true; result: DayResult; version:string; computeMs:number}
   | {
       id: number;
@@ -345,7 +350,13 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
     }
 
     const t0 = performance.now();
-    if (req.type === 'day') {
+    if (req.type === 'transits') {
+      const result = calculateTransits(provider, req.request);
+      self.postMessage({
+        id: req.id, type: 'transits', ok: true, version: provider.version,
+        computeMs: performance.now() - t0, result,
+      } satisfies WorkerResponse);
+    } else if (req.type === 'day') {
       const result = calculateDay(provider,req.request);
       self.postMessage({id:req.id,type:'day',ok:true,version:provider.version,
         computeMs:performance.now()-t0,result} satisfies WorkerResponse);

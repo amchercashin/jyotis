@@ -7,7 +7,6 @@ import {
   type EphemerisSource,
   type GeoCoordinates,
   type HousesResult,
-  type PlanetPosition,
   type SunRiseSet,
   type UtDateTime,
 } from '@jyotish/ephemeris-interface';
@@ -52,9 +51,9 @@ import {
   type ChartSensitivity,
 } from './sensitivity.ts';
 
-export interface EnrichedGraha extends PlanetPosition {
-  readonly signIndex: RashiIndex;
-  readonly degreeInSign: number;
+import { calculateTransits, type TransitPosition } from './transits.ts';
+
+export interface EnrichedGraha extends TransitPosition {
   readonly wholeSignHouse: number;
   readonly nakshatra: NakshatraInfo;
   readonly pada: 1 | 2 | 3 | 4;
@@ -239,21 +238,16 @@ export function calculateBasicChart(
   const lagnaSign = getRashiIndex(houses.ascendant);
   const lagnaNak = getNakshatraPosition(houses.ascendant);
 
-  const rawPositions = {} as Record<CelestialBody, PlanetPosition>;
-  let ephemerisSource: EphemerisSource = 'swieph';
-  for (const body of ALL_GRAHAS) {
-    const pos = provider.calcPlanet(jdUt, body, config, observer);
-    rawPositions[body] = pos;
-    if (pos.ephemerisSource === 'moshier') ephemerisSource = 'moshier';
-  }
-
+  const { grahas: rawPositions, ephemerisSource } = calculateTransits(provider, {
+    jdUt, observer, config,
+  });
   const sunLon = rawPositions.Sun.longitude;
   const grahas = {} as Record<CelestialBody, EnrichedGraha>;
   const sevenSigns = {} as Record<SevenGraha, RashiIndex>;
 
   for (const body of ALL_GRAHAS) {
     const pos = rawPositions[body];
-    const signIndex = getRashiIndex(pos.longitude);
+    const { signIndex } = pos;
     const nak = getNakshatraPosition(pos.longitude);
     const wholeSignHouse = ((signIndex - lagnaSign + 12) % 12) + 1;
 
@@ -263,8 +257,6 @@ export function calculateBasicChart(
 
     grahas[body] = {
       ...pos,
-      signIndex,
-      degreeInSign: getDegreeInSign(pos.longitude),
       wholeSignHouse,
       nakshatra: nak.nakshatra,
       pada: nak.pada,

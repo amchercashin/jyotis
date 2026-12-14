@@ -2,6 +2,8 @@ import type {
   BasicChartResult,
   DayRequest,
   DayResult,
+  TransitRequest,
+  TransitResult,
   CalculationConfig,
   FullChartResult,
   GeoCoordinates,
@@ -34,6 +36,7 @@ export interface EpheStatusSnapshot {
  */
 export interface ComputeService {
   calcDay(request: DayRequest): Promise<ComputeResponse<DayResult>>;
+  calcTransits(request: TransitRequest): Promise<ComputeResponse<TransitResult>>;
   warmup(): void;
   retryEphemerisUpgrade(): void;
   getEpheStatus(): EpheStatusSnapshot;
@@ -209,6 +212,10 @@ export class LocalWorkerComputeService implements ComputeService {
 
   calcDay(request: DayRequest): Promise<ComputeResponse<DayResult>> {
     return this.dispatch(id => ({id, type:'day',request}));
+  }
+
+  calcTransits(request: TransitRequest): Promise<ComputeResponse<TransitResult>> {
+    return this.dispatch((id) => ({ id, type: 'transits', request }));
   }
 
   calcBasicChart(
