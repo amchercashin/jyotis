@@ -1,0 +1,42 @@
+name: Ephemeris native verification
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install clang for the native C oracle
+        run: sudo apt-get update -qq && sudo apt-get install -y clang
+
+      - name: Fetch pinned Swiss Ephemeris 2.10.04 sources
+        run: |
+          mkdir -p .tools/swisseph-src
+          curl -fsSL https://github.com/aloistr/swisseph/archive/255717a309b3f14d1c7610baa1810b1d74510437.tar.gz \
+            | tar -xz --strip-components=1 -C .tools/swisseph-src
+          grep -q '2.10.04' .tools/swisseph-src/sweph.h
+
+      - name: Rebuild native oracle and compare 50 cases (do not rewrite the fixture)
+        run: node tools/verify/verify-ephemeris.mjs --no-write
+
+      - name: Committed reference fixture vs WASM (independent of the native run)
+        run: pnpm exec vitest run packages/core/tests/ephemeris-reference.test.ts

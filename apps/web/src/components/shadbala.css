@@ -17,6 +17,13 @@
   color: var(--muted);
 }
 
+.shadbala-method-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .shadbala-cols-head {
   display: grid;
   grid-template-columns: minmax(108px, 1.15fr) minmax(110px, 1.35fr) 74px 74px;

@@ -181,6 +181,11 @@ export function detectD1Yogas(
   const collectMods = (bodies: readonly CelestialBody[], checkDusthana = false) =>
     collectGrahaModifiers(chart, bodies, checkDusthana, terminology);
   const out: DetectedYoga[] = [];
+  // Ketu's 5/7/9 full aspects are a school option (`ketuAspects`). It must gate
+  // both the chart overlays and the rule engine (sambandha / Neecha-Bhanga
+  // aspect checks), otherwise the SAV "Ketu aspects off" setting changes the
+  // drawing but not the yoga report.
+  const ketuAspects = chart.config.ketuAspects !== false;
   const lagnaSign = chart.lagna.signIndex;
   const moonSign = chart.grahas.Moon.signIndex;
 
@@ -322,7 +327,7 @@ export function detectD1Yogas(
 
       const gK = chart.grahas[k.lord];
       const gT = chart.grahas[tr.lord];
-      const linkKind = detectSambandha(k.lord, gK.signIndex, tr.lord, gT.signIndex);
+      const linkKind = detectSambandha(k.lord, gK.signIndex, tr.lord, gT.signIndex, ketuAspects);
       if (!linkKind) continue;
 
       rajaPairSeen.add(pairKey);
@@ -379,7 +384,7 @@ export function detectD1Yogas(
 
       const g1 = chart.grahas[w1.lord];
       const g2 = chart.grahas[w2.lord];
-      const linkKind = detectSambandha(w1.lord, g1.signIndex, w2.lord, g2.signIndex);
+      const linkKind = detectSambandha(w1.lord, g1.signIndex, w2.lord, g2.signIndex, ketuAspects);
       if (!linkKind) continue;
 
       dhanaPairSeen.add(pairKey);
@@ -578,7 +583,7 @@ export function detectD1Yogas(
       reasonsEn.push(`conjunct dispositor ${GRAHA_LABELS[disp].en}`);
       if (!supportGrahas.includes(disp)) supportGrahas.push(disp);
       supportSigns.push(dispG.signIndex);
-    } else if (disp !== body && castsFullAspect(disp, dispG.signIndex, g.signIndex)) {
+    } else if (disp !== body && castsFullAspect(disp, dispG.signIndex, g.signIndex, ketuAspects)) {
       reasonsRu.push(`диспозитор ${GRAHA_LABELS[disp].ru} аспектирует планету`);
       reasonsEn.push(`dispositor ${GRAHA_LABELS[disp].en} aspects the planet`);
       if (!supportGrahas.includes(disp)) supportGrahas.push(disp);
@@ -696,7 +701,7 @@ export function detectD1Yogas(
   const cmLink =
     gMoon.signIndex === gMars.signIndex
       ? 'conjunction'
-      : isMutualAspect('Moon', gMoon.signIndex, 'Mars', gMars.signIndex)
+      : isMutualAspect('Moon', gMoon.signIndex, 'Mars', gMars.signIndex, ketuAspects)
         ? 'mutual_aspect'
         : null;
   if (cmLink) {
@@ -834,7 +839,7 @@ export function detectD1Yogas(
             sources: conjKe?.sources ?? [{ treatiseId: 'saravali', chapter: 15, verses: '1-3' }],
           });
         }
-      } else if (isMutualAspect(a, gA.signIndex, b, gB.signIndex)) {
+      } else if (isMutualAspect(a, gA.signIndex, b, gB.signIndex, ketuAspects)) {
         coveredPairs.add(key);
         out.push({
           id: `d1_mutual_${key}`,
@@ -863,6 +868,47 @@ export function detectD1Yogas(
           ],
         });
       }
+    }
+  }
+
+  // 11b. Ketu's 5/7/9 full aspects (school option) can form a mutual-aspect
+  // sambandha with any of the seven grahas. With `ketuAspects: false` Ketu
+  // casts no aspect at all, so the chart and the yoga report stay consistent.
+  if (ketuAspects) {
+    const gKetu = chart.grahas.Ketu;
+    for (const a of SEVEN_GRAHAS) {
+      const gA = chart.grahas[a];
+      if (gA.signIndex === gKetu.signIndex) continue;
+      const key = [a, 'Ketu'].sort().join('_');
+      if (coveredPairs.has(key)) continue;
+      if (!isMutualAspect(a, gA.signIndex, 'Ketu', gKetu.signIndex, true)) continue;
+      coveredPairs.add(key);
+      out.push({
+        id: `d1_mutual_${key}`,
+        knowledgeId: 'yoga.sambandha_mutual_aspect',
+        lens: 'D1',
+        category: 'sambandha',
+        tone: 'accent',
+        strength: 'full',
+        reliability: 'classical_shloka',
+        nameRu: `Взаимный аспект: ${GRAHA_LABELS[a].ru} ↔ ${GRAHA_LABELS.Ketu.ru}`,
+        nameEn: `Mutual Aspect: ${GRAHA_LABELS[a].en} ↔ ${GRAHA_LABELS.Ketu.en}`,
+        sanskritIast: 'Paraspara Dṛṣṭi',
+        grahas: [a, 'Ketu'],
+        signs: [gA.signIndex, gKetu.signIndex],
+        houses: uniqueHouses([gA.wholeSignHouse, gKetu.wholeSignHouse]),
+        links: [
+          { kind: 'mutual_aspect', fromSign: gA.signIndex, toSign: gKetu.signIndex, glyph: '↔' },
+        ],
+        modifiers: [],
+        explanationRu: `${GRAHA_LABELS[a].ru} (${gA.wholeSignHouse}д) и ${GRAHA_LABELS.Ketu.ru} (${gKetu.wholeSignHouse}д) видят друг друга полными аспектами (Кету: 5/7/9 по настройке «аспекты Кету»).`,
+        explanationEn: `${GRAHA_LABELS[a].en} (H${gA.wholeSignHouse}) and ${GRAHA_LABELS.Ketu.en} (H${gKetu.wholeSignHouse}) cast mutual full aspects on each other (Ketu 5/7/9 enabled by the “Ketu aspects” setting).`,
+        summaryRu: mutKe?.shortDef.ru ?? '',
+        summaryEn: mutKe?.shortDef.en ?? '',
+        sources: mutKe?.sources ?? [
+          { treatiseId: 'bphs', edition: 'sa-wikisource', chapter: 26, verses: '2-5' },
+        ],
+      });
     }
   }
 

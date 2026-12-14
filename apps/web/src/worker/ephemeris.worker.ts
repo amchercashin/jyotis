@@ -359,7 +359,9 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
 
     const t0 = performance.now();
     if (req.type === 'transits') {
-      const result = calculateTransits(provider, req.request);
+      const result = calculateTransits(provider, req.request, {
+        includeSaturnSignTransitions: true,
+      });
       self.postMessage({
         id: req.id,
         type: 'transits',

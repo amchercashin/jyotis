@@ -176,8 +176,13 @@ export function calculateArudhaPadas(
 
 export function calculateJaiminiSummary(
   chart: FullChartResult,
-  exceptionRule: ArudhaExceptionRule = 'parashara',
+  exceptionRule?: ArudhaExceptionRule,
 ): JaiminiSummary {
+  // Respect the chart's calculation setting unless a caller explicitly overrides
+  // it. `no_exception` maps to the strict BPHS 29 reading without the 1st/7th
+  // shift; all preset charts use `parashara_standard`.
+  const arudhaRule: ArudhaExceptionRule =
+    exceptionRule ?? (chart.config.arudhaException === 'no_exception' ? 'strict' : 'parashara');
   const karakas = charaKarakas(chart.grahas, chart.config.charaKarakaScheme);
   const findByRole = (role: CharaKaraka): CelestialBody | null => {
     for (const body of ALL_GRAHAS_LIST_INTERNAL) {
@@ -194,7 +199,7 @@ export function calculateJaiminiSummary(
   const karakamshaHouseInD1 =
     karakamshaSign !== null ? ((karakamshaSign - chart.lagna.signIndex + 12) % 12) + 1 : null;
 
-  const arudhas = calculateArudhaPadas(chart, exceptionRule);
+  const arudhas = calculateArudhaPadas(chart, arudhaRule);
   const arudhasBySign = new Map<RashiIndex, string[]>();
   for (const pada of arudhas) {
     const list = arudhasBySign.get(pada.signIndex) ?? [];

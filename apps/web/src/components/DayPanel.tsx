@@ -4,6 +4,7 @@ import {
   calculateTarabala,
   cityDate,
   LIMBS,
+  moonSignAt,
   type DayResult,
   type CalculationConfig,
   type RashiIndex,
@@ -334,7 +335,12 @@ export default function DayPanel({
                     natalMoon.nakshatraIndex,
                     Math.max(0, Math.min(26, activeNakSpan.number - 1)),
                   );
-                  const chandra = calculateChandrabala(natalMoon.signIndex, result.moonSignIndex);
+                  // Chandrabala uses the Moon's sign at the same selected moment as
+                  // Tarabala (not the sunrise sign): the Moon can change sign within
+                  // the civil day.
+                  const moonSign = moonSignAt(result.moonSignSpans, clock);
+                  if (moonSign === null) return null;
+                  const chandra = calculateChandrabala(natalMoon.signIndex, moonSign);
                   return (
                     <div className="day-personal-card">
                       <div className="day-personal-head">

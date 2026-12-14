@@ -208,6 +208,31 @@ export function calculateDrishtiVirupas(aspecting: SevenGraha, angleDeg: number)
   return Math.max(0, Math.min(60, base));
 }
 
+/**
+ * Drig Bala contribution of a single aspector, BPHS 27.19.
+ *
+ * The common quarter rule is applied first: +d/4 for a natural benefic and −d/4
+ * for a natural malefic. BPHS 27.19 additionally names Mercury and Jupiter, whose
+ * aspect is taken in full: the missing 3/4 of the full aspect is added in the
+ * positive sign. Consequences of this reading:
+ * - benefic Mercury / Jupiter: +d/4 + 3d/4 = +d (full aspect);
+ * - malefic Mercury (joined with malefics): −d/4 + 3d/4 = +d/2.
+ * We deliberately do not use the "replace the quarter with a signed full aspect"
+ * alternative (malefic Mercury would then be −d): the BPHS clause adds the
+ * Mercury/Jupiter aspect and does not turn it negative. The choice is documented
+ * in the Shadbala panel and pinned by tests.
+ */
+export function drigBalaContribution(
+  aspecting: SevenGraha,
+  angleDeg: number,
+  aspectorIsBenefic: boolean,
+): number {
+  const d = calculateDrishtiVirupas(aspecting, angleDeg);
+  let value = aspectorIsBenefic ? d * 0.25 : -d * 0.25;
+  if (aspecting === 'Mercury' || aspecting === 'Jupiter') value += d * 0.75;
+  return value;
+}
+
 function circularMidpoint(lonA: number, lonB: number): number {
   const a = normalizeLongitude(lonA);
   const b = normalizeLongitude(lonB);
@@ -297,10 +322,24 @@ export function calculateShadbala(chart: FullChartResult): ShadbalaResult {
       Math.min(1, (chart.jdUt - intervalStartJd) / (intervalEndJd - intervalStartJd)),
     );
   }
-  // Unnata: 60 at local midday (day progress = 0.5), 0 at local midnight (night progress = 0.5)
-  const unnata = isDayBirth
-    ? 60 * (1 - Math.abs(intervalProgress - 0.5) * 1.0)
-    : 60 * (Math.abs(intervalProgress - 0.5) * 1.0);
+  // Natonnata Bala (BPHS 27.8–9): apparent solar time measured from local apparent
+  // midnight (0 at midnight, 60 at noon; the day/night groups take complementary
+  // values). The Sun is on the local meridian at solar noon, which is the midpoint of
+  // the birth day's sunrise and sunset. For a night birth the midpoint of sunset and
+  // the next sunrise is local apparent midnight, so the preceding noon is half a day
+  // earlier. This uses the sunrise/sunset symmetry as the apparent-time definition and
+  // ignores the tiny equation-of-time drift within a single day. A configured polar
+  // fallback supplies the synthetic sunrise/sunset; when no interval exists (polar
+  // fallback 'none') all planets fall back to a neutral 30/30 split.
+  let unnata = 30;
+  if (intervalStartJd !== null && intervalEndJd !== null && intervalEndJd > intervalStartJd) {
+    const solarNoonJd = isDayBirth
+      ? (intervalStartJd + intervalEndJd) / 2
+      : (intervalStartJd + intervalEndJd) / 2 - 0.5;
+    const hoursFromMidnight = ((((chart.jdUt - solarNoonJd) * 24 + 12) % 24) + 24) % 24;
+    const foldedHours = Math.min(hoursFromMidnight, 24 - hoursFromMidnight);
+    unnata = (foldedHours * 15) / 3;
+  }
   const nata = 60 - unnata;
 
   // Tribhaga lord
@@ -309,8 +348,11 @@ export function calculateShadbala(chart: FullChartResult): ShadbalaResult {
     ? (['Mercury', 'Sun', 'Saturn'] as const)[thirdIdx]!
     : (['Moon', 'Venus', 'Mars'] as const)[thirdIdx]!;
 
-  // Abda / Masa / Vara / Hora lords
+  // Abda / Masa / Vara / Hora lords. The ahargana is anchored at the sunrise that
+  // opened the astrological day. For a pre-dawn birth `sunRiseSet.sunriseJdUt` is the
+  // *next* civil sunrise, so prefer the sunrise recorded on `astrologicalDay`.
   const refSunriseJd =
+    chart.astrologicalDay.dayStartSunriseJd ??
     chart.sunRiseSet.sunriseJdUt ??
     (intervalStartJd !== null
       ? isDayBirth
@@ -527,8 +569,7 @@ export function calculateShadbala(chart: FullChartResult): ShadbalaResult {
     for (const other of SEVEN_GRAHAS) {
       if (other === body) continue;
       const angle = normalizeLongitude(g.longitude - chart.grahas[other].longitude);
-      const d = calculateDrishtiVirupas(other, angle);
-      drig += isNaturalBenefic(other) ? d * 0.25 : -d * 0.25;
+      drig += drigBalaContribution(other, angle, isNaturalBenefic(other));
     }
 
     const totalVirupas = round2(

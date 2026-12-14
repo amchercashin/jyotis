@@ -57,6 +57,13 @@ export interface AstrologicalDayInfo {
   readonly varaWeekday: number;
   readonly isBeforeSunrise: boolean;
   readonly varaLord: SevenGraha;
+  /**
+   * Sunrise that opened the astrological (sunrise-to-sunrise) day, even when the
+   * birth fell before the civil day's sunrise. `null` when no real/fallback
+   * sunrise exists (e.g. polar fallback 'none'). Used by Shadbala for the
+   * Abda/Masa/Vara ahargana: a pre-dawn birth belongs to the previous sunrise.
+   */
+  readonly dayStartSunriseJd?: number | null;
 }
 
 const VARA_LORDS: readonly SevenGraha[] = [
@@ -140,6 +147,7 @@ function resolveAstrologicalSunCycle(
         varaWeekday: calendarWeekday,
         isBeforeSunrise: false,
         varaLord: VARA_LORDS[calendarWeekday]!,
+        dayStartSunriseJd: prevCycle.sunriseJdUt,
       },
       sunInterval: {
         isDayBirth: prevCycle.polarCondition === 'polar_day',
@@ -178,6 +186,7 @@ function resolveAstrologicalSunCycle(
       varaWeekday,
       isBeforeSunrise,
       varaLord: VARA_LORDS[varaWeekday]!,
+      dayStartSunriseJd: prevSunrise,
     },
     sunInterval,
   };

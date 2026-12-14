@@ -32,7 +32,7 @@ const example = (req: DayRequest): DayResult => {
       ...horas,
       { start: start + 18 * hour, end: start + 24 * hour, lord: 'Moon', night: true },
     ],
-    moonSignIndex: 0,
+    moonSignSpans: [],
   };
 };
 

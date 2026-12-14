@@ -1,0 +1,3172 @@
+{
+  "meta": {
+    "generator": "tools/verify/verify-ephemeris.mjs",
+    "swissephVersion": "2.10.04",
+    "swissephCommit": "255717a309b3f14d1c7610baa1810b1d74510437",
+    "pinnedCommit": "255717a309b3f14d1c7610baa1810b1d74510437",
+    "ephemerisFiles": ["sepl_18.se1", "semo_18.se1", "seleapsec.txt"],
+    "caseCount": 50,
+    "tolerances": {
+      "ayanamshaArcsec": 0.1,
+      "planetLongitudeArcsec": 0.1,
+      "planetLatitudeArcsec": 0.1,
+      "planetSpeedDegPerDay": 0.001,
+      "ascendantArcsec": 0.1,
+      "sunriseSeconds": 1,
+      "sunsetSeconds": 1
+    },
+    "provenance": "Native C Swiss Ephemeris oracle (swe_ref.c, clang -O3) reading the committed .se1 files; no WASM involved."
+  },
+  "cases": [
+    {
+      "label": "#1 1805-01-01 Moscow",
+      "year": 1805,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2380322.5,
+      "ayanamshaDeg": 21.134376255462,
+      "ascendant": 190.534993080621,
+      "mc": 114.206909939491,
+      "planets": {
+        "Sun": {
+          "longitude": 259.082006252302,
+          "latitude": -0.000046101069,
+          "speedLon": 1.019814125807
+        },
+        "Moon": {
+          "longitude": 258.647017753329,
+          "latitude": -1.434934422337,
+          "speedLon": 12.010813071197
+        },
+        "Mars": {
+          "longitude": 117.043496216448,
+          "latitude": 3.785423669038,
+          "speedLon": -0.159056574923
+        },
+        "Mercury": {
+          "longitude": 277.496710681091,
+          "latitude": -1.569501321645,
+          "speedLon": 1.333566287345
+        },
+        "Jupiter": {
+          "longitude": 216.37054442536,
+          "latitude": 0.867980970517,
+          "speedLon": 0.189568485295
+        },
+        "Venus": {
+          "longitude": 223.578282583317,
+          "latitude": 1.752967168752,
+          "speedLon": 1.22457808818
+        },
+        "Saturn": {
+          "longitude": 174.500288766544,
+          "latitude": 2.426810327678,
+          "speedLon": 0.042519606846
+        },
+        "Rahu": {
+          "longitude": 274.409951531005,
+          "latitude": 0,
+          "speedLon": -0.01843221347
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2380322.7500155955,
+      "setCode": 0,
+      "sunset": 2380323.046537695
+    },
+    {
+      "label": "#2 1811-02-08 New Delhi",
+      "year": 1811,
+      "month": 2,
+      "day": 8,
+      "hour": 3.73,
+      "lat": 28.6139,
+      "lon": 77.209,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2382551.6554166665,
+      "ayanamshaDeg": 21.208668086708,
+      "ascendant": 339.523878313012,
+      "mc": 249.261708034446,
+      "planets": {
+        "Sun": {
+          "longitude": 297.336234225021,
+          "latitude": -0.000060126338,
+          "speedLon": 1.011492243927
+        },
+        "Moon": {
+          "longitude": 113.750503297464,
+          "latitude": -3.448968582551,
+          "speedLon": 11.832735109667
+        },
+        "Mars": {
+          "longitude": 207.090560660646,
+          "latitude": 1.407645412725,
+          "speedLon": 0.484001371682
+        },
+        "Mercury": {
+          "longitude": 281.263131141359,
+          "latitude": 3.189887351833,
+          "speedLon": -0.541224081051
+        },
+        "Jupiter": {
+          "longitude": 31.037926068992,
+          "latitude": -0.778552402049,
+          "speedLon": 0.074874502636
+        },
+        "Venus": {
+          "longitude": 255.330111751527,
+          "latitude": 5.383388980051,
+          "speedLon": 0.636259468918
+        },
+        "Saturn": {
+          "longitude": 242.910674186031,
+          "latitude": 1.273310278466,
+          "speedLon": 0.084031928763
+        },
+        "Rahu": {
+          "longitude": 155.505182781421,
+          "latitude": 0,
+          "speedLon": -0.10475901787
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2382551.5694625573,
+      "setCode": 0,
+      "sunset": 2382552.021997302
+    },
+    {
+      "label": "#3 1817-03-15 Mumbai",
+      "year": 1817,
+      "month": 3,
+      "day": 15,
+      "hour": 7.46,
+      "lat": 19.076,
+      "lon": 72.8777,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2384778.8108333335,
+      "ayanamshaDeg": 21.304665031265,
+      "ascendant": 74.118788768615,
+      "mc": 335.775572309452,
+      "planets": {
+        "Sun": {
+          "longitude": 333.087856443927,
+          "latitude": -0.000139589592,
+          "speedLon": 0.995132287065
+        },
+        "Moon": {
+          "longitude": 304.125703816567,
+          "latitude": -5.03078523403,
+          "speedLon": 12.431602182706
+        },
+        "Mars": {
+          "longitude": 285.928808743639,
+          "latitude": -1.040923116588,
+          "speedLon": 0.754663749924
+        },
+        "Mercury": {
+          "longitude": 306.956794787579,
+          "latitude": -1.641220989311,
+          "speedLon": 1.28923386093
+        },
+        "Jupiter": {
+          "longitude": 229.246859733466,
+          "latitude": 0.868627958616,
+          "speedLon": 0.038421260847
+        },
+        "Venus": {
+          "longitude": 19.212520789635,
+          "latitude": 2.974328585688,
+          "speedLon": 0.967111873616
+        },
+        "Saturn": {
+          "longitude": 308.526757993763,
+          "latitude": -1.321641137777,
+          "speedLon": 0.113808160624
+        },
+        "Rahu": {
+          "longitude": 38.122188164754,
+          "latitude": 0,
+          "speedLon": -0.188939101
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2384778.5538442573,
+      "setCode": 0,
+      "sunset": 2384779.0543053467
+    },
+    {
+      "label": "#4 1823-04-22 Quito (Equator)",
+      "year": 1823,
+      "month": 4,
+      "day": 22,
+      "hour": 11.19,
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2387007.96625,
+      "ayanamshaDeg": 21.381804355571,
+      "ascendant": 9.812492724335,
+      "mc": 275.652684985334,
+      "planets": {
+        "Sun": {
+          "longitude": 10.113375648188,
+          "latitude": -0.000170490418,
+          "speedLon": 0.973629616138
+        },
+        "Moon": {
+          "longitude": 156.21852125088,
+          "latitude": -4.108486388328,
+          "speedLon": 13.25229976122
+        },
+        "Mars": {
+          "longitude": 3.996537625008,
+          "latitude": -0.496730514041,
+          "speedLon": 0.752645729673
+        },
+        "Mercury": {
+          "longitude": 2.383500420471,
+          "latitude": -1.323773100652,
+          "speedLon": 2.01863356644
+        },
+        "Jupiter": {
+          "longitude": 46.485503196593,
+          "latitude": -0.464234295359,
+          "speedLon": 0.208695301374
+        },
+        "Venus": {
+          "longitude": 38.784028898243,
+          "latitude": 0.790253436544,
+          "speedLon": 1.209431149403
+        },
+        "Saturn": {
+          "longitude": 20.426459401951,
+          "latitude": -2.104758460568,
+          "speedLon": 0.127116926493
+        },
+        "Rahu": {
+          "longitude": 281.240847621279,
+          "latitude": 0,
+          "speedLon": -0.14628229096
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2387007.9670518925,
+      "setCode": 0,
+      "sunset": 2387008.466765135
+    },
+    {
+      "label": "#5 1829-05-02 Sydney (South)",
+      "year": 1829,
+      "month": 5,
+      "day": 2,
+      "hour": 14.92,
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2389210.1216666666,
+      "ayanamshaDeg": 21.474007542682,
+      "ascendant": 309.361175033139,
+      "mc": 216.066023105334,
+      "planets": {
+        "Sun": {
+          "longitude": 20.422529505071,
+          "latitude": -0.000043515677,
+          "speedLon": 0.968957466094
+        },
+        "Moon": {
+          "longitude": 10.994693056326,
+          "latitude": -2.223227950105,
+          "speedLon": 14.377111701905
+        },
+        "Mars": {
+          "longitude": 54.485457718541,
+          "latitude": 0.949868069217,
+          "speedLon": 0.660032908819
+        },
+        "Mercury": {
+          "longitude": 14.05063503113,
+          "latitude": -0.902056788701,
+          "speedLon": 2.080632829809
+        },
+        "Jupiter": {
+          "longitude": 232.318264521906,
+          "latitude": 0.802375274519,
+          "speedLon": -0.090209761642
+        },
+        "Venus": {
+          "longitude": 15.558367872764,
+          "latitude": -1.00635487026,
+          "speedLon": 1.232556391118
+        },
+        "Saturn": {
+          "longitude": 96.924808137822,
+          "latitude": 0.524460515722,
+          "speedLon": 0.058904556143
+        },
+        "Rahu": {
+          "longitude": 165.751764766372,
+          "latitude": 0,
+          "speedLon": -0.047483475806
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2389210.35460688,
+      "setCode": 0,
+      "sunset": 2389210.800561748
+    },
+    {
+      "label": "#6 1835-06-09 Ushuaia (Far South)",
+      "year": 1835,
+      "month": 6,
+      "day": 9,
+      "hour": 18.65,
+      "lat": -54.8019,
+      "lon": -68.303,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2391439.277083333,
+      "ayanamshaDeg": 21.548532334106,
+      "ascendant": 205.241893186513,
+      "mc": 85.852032369714,
+      "planets": {
+        "Sun": {
+          "longitude": 56.593825658509,
+          "latitude": 0.000007804278,
+          "speedLon": 0.955340889239
+        },
+        "Moon": {
+          "longitude": 220.144164104434,
+          "latitude": 0.610298483564,
+          "speedLon": 15.028622838942
+        },
+        "Mars": {
+          "longitude": 117.938817975949,
+          "latitude": 1.353647084898,
+          "speedLon": 0.564734419579
+        },
+        "Mercury": {
+          "longitude": 78.887187225353,
+          "latitude": 1.956592381569,
+          "speedLon": 1.471253269337
+        },
+        "Jupiter": {
+          "longitude": 60.960517125024,
+          "latitude": -0.29073062936,
+          "speedLon": 0.229684211275
+        },
+        "Venus": {
+          "longitude": 25.91344771535,
+          "latitude": -1.708722486516,
+          "speedLon": 1.19396612253
+        },
+        "Saturn": {
+          "longitude": 174.947550399126,
+          "latitude": 2.636171645045,
+          "speedLon": -0.016630423336
+        },
+        "Rahu": {
+          "longitude": 46.755061538816,
+          "latitude": 0,
+          "speedLon": 0.003562040724
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2391439.041101032,
+      "setCode": 0,
+      "sunset": 2391439.336484728
+    },
+    {
+      "label": "#7 1842-07-16 New York",
+      "year": 1842,
+      "month": 7,
+      "day": 16,
+      "hour": 22.38,
+      "lat": 40.7128,
+      "lon": -74.006,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2394033.4325,
+      "ayanamshaDeg": 21.658340603614,
+      "ascendant": 243.034458222363,
+      "mc": 175.733013156738,
+      "planets": {
+        "Sun": {
+          "longitude": 92.216666415933,
+          "latitude": -0.000142537686,
+          "speedLon": 0.954005490257
+        },
+        "Moon": {
+          "longitude": 207.653882799431,
+          "latitude": -4.648740263401,
+          "speedLon": 13.302813502771
+        },
+        "Mars": {
+          "longitude": 86.011506368725,
+          "latitude": 0.937040114984,
+          "speedLon": 0.654550064596
+        },
+        "Mercury": {
+          "longitude": 80.633801630265,
+          "latitude": -4.573400559528,
+          "speedLon": -0.259316688017
+        },
+        "Jupiter": {
+          "longitude": 265.283189705792,
+          "latitude": -0.268546866331,
+          "speedLon": -0.127055040506
+        },
+        "Venus": {
+          "longitude": 126.078305387087,
+          "latitude": 1.568531114551,
+          "speedLon": 1.188668529236
+        },
+        "Saturn": {
+          "longitude": 258.492060246641,
+          "latitude": 0.518813097277,
+          "speedLon": -0.070383208084
+        },
+        "Rahu": {
+          "longitude": 269.117558403161,
+          "latitude": 0,
+          "speedLon": 0.004230114197
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2394032.9011942474,
+      "setCode": 0,
+      "sunset": 2394033.517517412
+    },
+    {
+      "label": "#8 1848-08-23 Tokyo",
+      "year": 1848,
+      "month": 8,
+      "day": 23,
+      "hour": 2.1099999999999994,
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2396262.5879166666,
+      "ayanamshaDeg": 21.726051538021,
+      "ascendant": 201.736753624956,
+      "mc": 118.667055861743,
+      "planets": {
+        "Sun": {
+          "longitude": 128.292441886735,
+          "latitude": -0.000170055536,
+          "speedLon": 0.964933224227
+        },
+        "Moon": {
+          "longitude": 56.898607028224,
+          "latitude": -5.240306272385,
+          "speedLon": 14.022704718639
+        },
+        "Mars": {
+          "longitude": 146.104771616502,
+          "latitude": 0.902137357524,
+          "speedLon": 0.638076002539
+        },
+        "Mercury": {
+          "longitude": 118.371969680352,
+          "latitude": 1.518515463566,
+          "speedLon": 1.948996884296
+        },
+        "Jupiter": {
+          "longitude": 106.562903108192,
+          "latitude": 0.478215561255,
+          "speedLon": 0.21311444364
+        },
+        "Venus": {
+          "longitude": 136.878186554174,
+          "latitude": 1.427273880383,
+          "speedLon": 1.237712992868
+        },
+        "Saturn": {
+          "longitude": 331.825997090851,
+          "latitude": -2.362248565249,
+          "speedLon": -0.067124129927
+        },
+        "Rahu": {
+          "longitude": 149.99749358972,
+          "latitude": 0,
+          "speedLon": -0.023550673512
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2396262.34037588,
+      "setCode": 0,
+      "sunset": 2396262.886792663
+    },
+    {
+      "label": "#9 1854-09-03 Reykjavik (High N)",
+      "year": 1854,
+      "month": 9,
+      "day": 3,
+      "hour": 5.84,
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2398464.743333333,
+      "ayanamshaDeg": 21.827701992188,
+      "ascendant": 134.012419595488,
+      "mc": 28.324092733867,
+      "planets": {
+        "Sun": {
+          "longitude": 138.547383976509,
+          "latitude": -0.000091437438,
+          "speedLon": 0.969251774178
+        },
+        "Moon": {
+          "longitude": 268.285871746865,
+          "latitude": -4.109629243226,
+          "speedLon": 14.653708162978
+        },
+        "Mars": {
+          "longitude": 192.357208330557,
+          "latitude": -0.476494576727,
+          "speedLon": 0.660003160991
+        },
+        "Mercury": {
+          "longitude": 129.855760927481,
+          "latitude": 1.7317953446,
+          "speedLon": 1.927783917968
+        },
+        "Jupiter": {
+          "longitude": 266.056777429427,
+          "latitude": -0.465046285328,
+          "speedLon": -0.034631169831
+        },
+        "Venus": {
+          "longitude": 113.147119036207,
+          "latitude": 0.632581551772,
+          "speedLon": 1.218594498647
+        },
+        "Saturn": {
+          "longitude": 53.485083734912,
+          "latitude": -1.711729584346,
+          "speedLon": 0.044628132647
+        },
+        "Rahu": {
+          "longitude": 33.636269889282,
+          "latitude": 0,
+          "speedLon": -0.09769434627
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2398464.760099049,
+      "setCode": 0,
+      "sunset": 2398465.359424952
+    },
+    {
+      "label": "#10 1860-10-10 Murmansk (Arctic)",
+      "year": 1860,
+      "month": 10,
+      "day": 10,
+      "hour": 9.57,
+      "lat": 68.9585,
+      "lon": 33.0827,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2400693.89875,
+      "ayanamshaDeg": 21.893145657638,
+      "ascendant": 208.911134225818,
+      "mc": 175.293250690974,
+      "planets": {
+        "Sun": {
+          "longitude": 175.406069471562,
+          "latitude": -0.000035705186,
+          "speedLon": 0.990153998209
+        },
+        "Moon": {
+          "longitude": 116.614997616646,
+          "latitude": -1.717051610136,
+          "speedLon": 14.307049317679
+        },
+        "Mars": {
+          "longitude": 283.274813965139,
+          "latitude": -3.160573074498,
+          "speedLon": 0.515856527941
+        },
+        "Mercury": {
+          "longitude": 188.072741335535,
+          "latitude": -0.473218078494,
+          "speedLon": 1.557058689135
+        },
+        "Jupiter": {
+          "longitude": 119.363358076583,
+          "latitude": 0.659398045154,
+          "speedLon": 0.164077916904
+        },
+        "Venus": {
+          "longitude": 129.682671296729,
+          "latitude": -0.331960007289,
+          "speedLon": 1.059016282082
+        },
+        "Saturn": {
+          "longitude": 133.498243719557,
+          "latitude": 1.448679731921,
+          "speedLon": 0.105376870029
+        },
+        "Rahu": {
+          "longitude": 276.733904241095,
+          "latitude": 0,
+          "speedLon": -0.035434294737
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2400693.6986518567,
+      "setCode": 0,
+      "sunset": 2400694.0982648404
+    },
+    {
+      "label": "#11 1866-11-17 Moscow",
+      "year": 1866,
+      "month": 11,
+      "day": 17,
+      "hour": 13.299999999999997,
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2402923.0541666667,
+      "ayanamshaDeg": 21.998104418158,
+      "ascendant": 35.215293185775,
+      "mc": 269.735113067892,
+      "planets": {
+        "Sun": {
+          "longitude": 213.008304968399,
+          "latitude": -0.000038359745,
+          "speedLon": 1.009062602009
+        },
+        "Moon": {
+          "longitude": 326.789126635796,
+          "latitude": 1.117074166626,
+          "speedLon": 13.528799247144
+        },
+        "Mars": {
+          "longitude": 96.942068480483,
+          "latitude": 1.985691433973,
+          "speedLon": 0.175479581286
+        },
+        "Mercury": {
+          "longitude": 235.115824945702,
+          "latitude": -2.589606297928,
+          "speedLon": 1.056984169324
+        },
+        "Jupiter": {
+          "longitude": 275.745923396024,
+          "latitude": -0.58459558569,
+          "speedLon": 0.164418774437
+        },
+        "Venus": {
+          "longitude": 244.878619094676,
+          "latitude": -4.128769759441,
+          "speedLon": 0.140419205373
+        },
+        "Saturn": {
+          "longitude": 204.221703669874,
+          "latitude": 2.090437921434,
+          "speedLon": 0.119000485574
+        },
+        "Rahu": {
+          "longitude": 159.351415892458,
+          "latitude": 0,
+          "speedLon": 0.01578030826
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2402922.714307806,
+      "setCode": 0,
+      "sunset": 2402923.0555881686
+    },
+    {
+      "label": "#12 1872-12-24 New Delhi",
+      "year": 1872,
+      "month": 12,
+      "day": 24,
+      "hour": 17.03,
+      "lat": 28.6139,
+      "lon": 77.209,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2405152.209583333,
+      "ayanamshaDeg": 22.067229522129,
+      "ascendant": 137.018657585708,
+      "mc": 45.894209396078,
+      "planets": {
+        "Sun": {
+          "longitude": 251.212129484212,
+          "latitude": 0.000097590953,
+          "speedLon": 1.019128562249
+        },
+        "Moon": {
+          "longitude": 179.699924458601,
+          "latitude": 3.453429043263,
+          "speedLon": 12.705226206038
+        },
+        "Mars": {
+          "longitude": 174.021547244451,
+          "latitude": 1.805183255579,
+          "speedLon": 0.519902835046
+        },
+        "Mercury": {
+          "longitude": 234.739105957813,
+          "latitude": 3.059587882446,
+          "speedLon": -0.326457197231
+        },
+        "Jupiter": {
+          "longitude": 129.326333224157,
+          "latitude": 1.009083535004,
+          "speedLon": -0.025005740532
+        },
+        "Venus": {
+          "longitude": 290.637642784627,
+          "latitude": -1.950426293011,
+          "speedLon": 1.203412468807
+        },
+        "Saturn": {
+          "longitude": 269.218579099353,
+          "latitude": -0.017714206945,
+          "speedLon": 0.114703717627
+        },
+        "Rahu": {
+          "longitude": 41.017566347509,
+          "latitude": 0,
+          "speedLon": 0.025247196134
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2405151.573418501,
+      "setCode": 0,
+      "sunset": 2405151.997608408
+    },
+    {
+      "label": "#13 1879-01-04 Mumbai",
+      "year": 1879,
+      "month": 1,
+      "day": 4,
+      "hour": 20.759999999999998,
+      "lat": 19.076,
+      "lon": 72.8777,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2407354.365,
+      "ayanamshaDeg": 22.167483932497,
+      "ascendant": 193.739182375563,
+      "mc": 103.809749437377,
+      "planets": {
+        "Sun": {
+          "longitude": 262.018032807118,
+          "latitude": 0.000072482953,
+          "speedLon": 1.019012516993
+        },
+        "Moon": {
+          "longitude": 39.11827190515,
+          "latitude": 4.668985060631,
+          "speedLon": 12.363812934876
+        },
+        "Mars": {
+          "longitude": 225.787435956989,
+          "latitude": 0.058642542092,
+          "speedLon": 0.696732668242
+        },
+        "Mercury": {
+          "longitude": 243.606339539649,
+          "latitude": 3.076880919946,
+          "speedLon": -0.137472260121
+        },
+        "Jupiter": {
+          "longitude": 289.189679921234,
+          "latitude": -0.679043041943,
+          "speedLon": 0.22532855129
+        },
+        "Venus": {
+          "longitude": 269.232196205595,
+          "latitude": -1.043052102857,
+          "speedLon": 1.256819348894
+        },
+        "Saturn": {
+          "longitude": 335.130181027623,
+          "latitude": -2.288232280026,
+          "speedLon": 0.062317785007
+        },
+        "Rahu": {
+          "longitude": 281.993939091475,
+          "latitude": 0,
+          "speedLon": -0.055079833734
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2407354.5717278197,
+      "setCode": 0,
+      "sunset": 2407355.0310993413
+    },
+    {
+      "label": "#14 1885-02-11 Quito (Equator)",
+      "year": 1885,
+      "month": 2,
+      "day": 11,
+      "hour": 0.490000000000002,
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2409583.5204166668,
+      "ayanamshaDeg": 22.241177275251,
+      "ascendant": 136.219678333876,
+      "mc": 49.407898931386,
+      "planets": {
+        "Sun": {
+          "longitude": 300.258021443277,
+          "latitude": 0.000105898985,
+          "speedLon": 1.011064157188
+        },
+        "Moon": {
+          "longitude": 254.666685641866,
+          "latitude": 5.13923613213,
+          "speedLon": 11.909995131618
+        },
+        "Mars": {
+          "longitude": 300.363638986983,
+          "latitude": -1.077187837746,
+          "speedLon": 0.790439265805
+        },
+        "Mercury": {
+          "longitude": 279.167740659922,
+          "latitude": -1.121940734466,
+          "speedLon": 1.432420934384
+        },
+        "Jupiter": {
+          "longitude": 129.727811171858,
+          "latitude": 1.242887915204,
+          "speedLon": -0.128599394458
+        },
+        "Venus": {
+          "longitude": 279.525250066259,
+          "latitude": -0.472969881233,
+          "speedLon": 1.245879046687
+        },
+        "Saturn": {
+          "longitude": 55.076112807497,
+          "latitude": -1.299296663043,
+          "speedLon": -0.011163331352
+        },
+        "Rahu": {
+          "longitude": 163.376299351119,
+          "latitude": 0,
+          "speedLon": -0.121921032881
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2409582.977883982,
+      "setCode": 0,
+      "sunset": 2409583.478137542
+    },
+    {
+      "label": "#15 1891-03-18 Sydney (South)",
+      "year": 1891,
+      "month": 3,
+      "day": 18,
+      "hour": 4.219999999999999,
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2411809.6758333333,
+      "ayanamshaDeg": 22.33778992272,
+      "ascendant": 80.087284807069,
+      "mc": 9.797546069302,
+      "planets": {
+        "Sun": {
+          "longitude": 334.968733746234,
+          "latitude": 0.000094140726,
+          "speedLon": 0.993948478229
+        },
+        "Moon": {
+          "longitude": 74.062076365356,
+          "latitude": 2.378990718766,
+          "speedLon": 12.338399243599
+        },
+        "Mars": {
+          "longitude": 14.631473693942,
+          "latitude": 0.299242913373,
+          "speedLon": 0.709634788337
+        },
+        "Mercury": {
+          "longitude": 329.321005866435,
+          "latitude": -1.855779704844,
+          "speedLon": 1.898987680557
+        },
+        "Jupiter": {
+          "longitude": 310.023930308123,
+          "latitude": -0.83041490041,
+          "speedLon": 0.229032945854
+        },
+        "Venus": {
+          "longitude": 290.811145072711,
+          "latitude": 0.719103218113,
+          "speedLon": 1.133203274179
+        },
+        "Saturn": {
+          "longitude": 140.396603373955,
+          "latitude": 2.175743773777,
+          "speedLon": -0.075979511007
+        },
+        "Rahu": {
+          "longitude": 46.053602669241,
+          "latitude": 0,
+          "speedLon": -0.016938155852
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2411809.3308189563,
+      "setCode": 0,
+      "sunset": 2411809.840374295
+    },
+    {
+      "label": "#16 1897-04-25 Ushuaia (Far South)",
+      "year": 1897,
+      "month": 4,
+      "day": 25,
+      "hour": 7.950000000000003,
+      "lat": -54.8019,
+      "lon": -68.303,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2414039.83125,
+      "ayanamshaDeg": 22.414059473465,
+      "ascendant": 333.898057563777,
+      "mc": 242.571663532093,
+      "planets": {
+        "Sun": {
+          "longitude": 12.931755737978,
+          "latitude": -0.000049744815,
+          "speedLon": 0.972599912036
+        },
+        "Moon": {
+          "longitude": 299.969658097294,
+          "latitude": 0.957510052213,
+          "speedLon": 12.709407286262
+        },
+        "Mars": {
+          "longitude": 84.829516466203,
+          "latitude": 1.836036892287,
+          "speedLon": 0.535013764864
+        },
+        "Mercury": {
+          "longitude": 33.040882001046,
+          "latitude": 2.576471616327,
+          "speedLon": 1.236434112822
+        },
+        "Jupiter": {
+          "longitude": 127.805714117102,
+          "latitude": 1.256795104827,
+          "speedLon": -0.003074938871
+        },
+        "Venus": {
+          "longitude": 18.381889333313,
+          "latitude": 5.775379309423,
+          "speedLon": -0.607991559858
+        },
+        "Saturn": {
+          "longitude": 216.688927846503,
+          "latitude": 2.277793166177,
+          "speedLon": -0.064766839596
+        },
+        "Rahu": {
+          "longitude": 289.037029392536,
+          "latitude": 0,
+          "speedLon": -0.012355583341
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2414039.9928900474,
+      "setCode": 0,
+      "sunset": 2414040.38292589
+    },
+    {
+      "label": "#17 1903-05-05 New York",
+      "year": 1903,
+      "month": 5,
+      "day": 5,
+      "hour": 11.68,
+      "lat": 40.7128,
+      "lon": -74.006,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2416239.986666667,
+      "ayanamshaDeg": 22.507149342075,
+      "ascendant": 53.158821290457,
+      "mc": 298.46266630297,
+      "planets": {
+        "Sun": {
+          "longitude": 21.292318730803,
+          "latitude": -0.000088981074,
+          "speedLon": 0.968290691343
+        },
+        "Moon": {
+          "longitude": 126.647101224064,
+          "latitude": -3.799765428438,
+          "speedLon": 13.895610020769
+        },
+        "Mars": {
+          "longitude": 155.039507913726,
+          "latitude": 1.665394997906,
+          "speedLon": -0.053724549788
+        },
+        "Mercury": {
+          "longitude": 41.693880694125,
+          "latitude": 2.497759708514,
+          "speedLon": 1.339411695001
+        },
+        "Jupiter": {
+          "longitude": 323.845765107352,
+          "latitude": -1.004659039351,
+          "speedLon": 0.17983656203
+        },
+        "Venus": {
+          "longitude": 57.916002025299,
+          "latitude": 1.786374940276,
+          "speedLon": 1.175043409947
+        },
+        "Saturn": {
+          "longitude": 286.631099120511,
+          "latitude": -0.460536491261,
+          "speedLon": 0.024303621967
+        },
+        "Rahu": {
+          "longitude": 173.152366404416,
+          "latitude": 0,
+          "speedLon": 0.018573594893
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2416239.910447889,
+      "setCode": 0,
+      "sunset": 2416240.496525443
+    },
+    {
+      "label": "#18 1909-06-12 Tokyo",
+      "year": 1909,
+      "month": 6,
+      "day": 12,
+      "hour": 15.409999999999997,
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2418470.1420833333,
+      "ayanamshaDeg": 22.580711588355,
+      "ascendant": 339.181665018666,
+      "mc": 248.442691943926,
+      "planets": {
+        "Sun": {
+          "longitude": 58.405091466895,
+          "latitude": -0.000059783369,
+          "speedLon": 0.95548397328
+        },
+        "Moon": {
+          "longitude": 348.75604136497,
+          "latitude": -4.798926095218,
+          "speedLon": 14.277911193921
+        },
+        "Mars": {
+          "longitude": 318.128817005013,
+          "latitude": -2.950133128844,
+          "speedLon": 0.583232847065
+        },
+        "Mercury": {
+          "longitude": 61.934890412046,
+          "latitude": -2.925937588769,
+          "speedLon": -0.544701504579
+        },
+        "Jupiter": {
+          "longitude": 134.479706177017,
+          "latitude": 1.180486188008,
+          "speedLon": 0.114017726856
+        },
+        "Venus": {
+          "longitude": 70.428269299064,
+          "latitude": 0.818203011522,
+          "speedLon": 1.226211444815
+        },
+        "Saturn": {
+          "longitude": 358.296207764676,
+          "latitude": -2.353698942219,
+          "speedLon": 0.082749019045
+        },
+        "Rahu": {
+          "longitude": 54.061055326183,
+          "latitude": 0,
+          "speedLon": 0.004750556262
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2418470.312085665,
+      "setCode": 0,
+      "sunset": 2418470.9116053656
+    },
+    {
+      "label": "#19 1916-07-19 Reykjavik (High N)",
+      "year": 1916,
+      "month": 7,
+      "day": 19,
+      "hour": 19.14,
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2421064.2975,
+      "ayanamshaDeg": 22.691580651063,
+      "ascendant": 220.272887314297,
+      "mc": 181.495668205394,
+      "planets": {
+        "Sun": {
+          "longitude": 94.03402823164,
+          "latitude": 0.000161802567,
+          "speedLon": 0.95417286754
+        },
+        "Moon": {
+          "longitude": 337.075407938704,
+          "latitude": 4.6260892636,
+          "speedLon": 13.770271728491
+        },
+        "Mars": {
+          "longitude": 155.272333916493,
+          "latitude": 0.473165191318,
+          "speedLon": 0.589986361509
+        },
+        "Mercury": {
+          "longitude": 84.133416155766,
+          "latitude": 0.724323121574,
+          "speedLon": 2.048311860183
+        },
+        "Jupiter": {
+          "longitude": 10.597147665358,
+          "latitude": -1.277029279699,
+          "speedLon": 0.11084063827
+        },
+        "Venus": {
+          "longitude": 71.146070173245,
+          "latitude": -5.867612564688,
+          "speedLon": -0.224840486513
+        },
+        "Saturn": {
+          "longitude": 88.31549894731,
+          "latitude": -0.101712347209,
+          "speedLon": 0.129403068638
+        },
+        "Rahu": {
+          "longitude": 276.287589179637,
+          "latitude": 0,
+          "speedLon": 0.00312308077
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2421063.6608440313,
+      "setCode": 0,
+      "sunset": 2421064.4678124683
+    },
+    {
+      "label": "#20 1922-08-26 Murmansk (Arctic)",
+      "year": 1922,
+      "month": 8,
+      "day": 26,
+      "hour": 22.870000000000005,
+      "lat": 68.9585,
+      "lon": 33.0827,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2423293.452916667,
+      "ayanamshaDeg": 22.758292973048,
+      "ascendant": 109.08878815957,
+      "mc": 326.937607622027,
+      "planets": {
+        "Sun": {
+          "longitude": 130.129074406428,
+          "latitude": 0.000093016247,
+          "speedLon": 0.965837619704
+        },
+        "Moon": {
+          "longitude": 187.147437277466,
+          "latitude": 2.623297360718,
+          "speedLon": 14.399088380327
+        },
+        "Mars": {
+          "longitude": 238.439755784575,
+          "latitude": -3.581981450477,
+          "speedLon": 0.444329361859
+        },
+        "Mercury": {
+          "longitude": 147.557834853569,
+          "latitude": 0.552810982141,
+          "speedLon": 1.622897536132
+        },
+        "Jupiter": {
+          "longitude": 174.683805820425,
+          "latitude": 1.123954838226,
+          "speedLon": 0.181811051863
+        },
+        "Venus": {
+          "longitude": 175.366082979718,
+          "latitude": -1.142874120948,
+          "speedLon": 1.069488228322
+        },
+        "Saturn": {
+          "longitude": 163.322522016773,
+          "latitude": 2.226208863871,
+          "speedLon": 0.109740466715
+        },
+        "Rahu": {
+          "longitude": 157.227610023271,
+          "latitude": 0,
+          "speedLon": 0.024382969681
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2423293.58012206,
+      "setCode": 0,
+      "sunset": 2423294.236421573
+    },
+    {
+      "label": "#21 1928-09-06 Moscow",
+      "year": 1928,
+      "month": 9,
+      "day": 6,
+      "hour": 2.5999999999999943,
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2425495.6083333334,
+      "ayanamshaDeg": 22.860997176684,
+      "ascendant": 138.24703663695,
+      "mc": 40.721858559174,
+      "planets": {
+        "Sun": {
+          "longitude": 140.386421146207,
+          "latitude": 0.000049507093,
+          "speedLon": 0.970238073075
+        },
+        "Moon": {
+          "longitude": 39.436939859323,
+          "latitude": -0.160914970901,
+          "speedLon": 14.157418323259
+        },
+        "Mars": {
+          "longitude": 53.91408145727,
+          "latitude": -0.697616270876,
+          "speedLon": 0.553410475523
+        },
+        "Mercury": {
+          "longitude": 157.821947662474,
+          "latitude": 0.186359723588,
+          "speedLon": 1.581802720668
+        },
+        "Jupiter": {
+          "longitude": 17.490032079079,
+          "latitude": -1.397913312539,
+          "speedLon": -0.022442651467
+        },
+        "Venus": {
+          "longitude": 158.556832340491,
+          "latitude": 1.147512331306,
+          "speedLon": 1.233244546011
+        },
+        "Saturn": {
+          "longitude": 229.969063444698,
+          "latitude": 1.415316908382,
+          "speedLon": 0.032236406303
+        },
+        "Rahu": {
+          "longitude": 41.259053391651,
+          "latitude": 0,
+          "speedLon": -0.001204503926
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2425495.6131581743,
+      "setCode": 0,
+      "sunset": 2425496.1747057997
+    },
+    {
+      "label": "#22 1934-10-13 New Delhi",
+      "year": 1934,
+      "month": 10,
+      "day": 13,
+      "hour": 6.329999999999998,
+      "lat": 28.6139,
+      "lon": 77.209,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2427723.76375,
+      "ayanamshaDeg": 22.925547852882,
+      "ascendant": 246.701063445135,
+      "mc": 171.503106462866,
+      "planets": {
+        "Sun": {
+          "longitude": 176.300031023922,
+          "latitude": -0.000056272971,
+          "speedLon": 0.990509086504
+        },
+        "Moon": {
+          "longitude": 233.431278091846,
+          "latitude": -3.918176248237,
+          "speedLon": 13.723916782199
+        },
+        "Mars": {
+          "longitude": 124.126447185811,
+          "latitude": 1.382522432911,
+          "speedLon": 0.598318248694
+        },
+        "Mercury": {
+          "longitude": 201.206578347007,
+          "latitude": -3.048398631723,
+          "speedLon": 0.864731112183
+        },
+        "Jupiter": {
+          "longitude": 187.514790615612,
+          "latitude": 1.023476421001,
+          "speedLon": 0.215831450091
+        },
+        "Venus": {
+          "longitude": 166.974456392466,
+          "latitude": 1.4234996458,
+          "speedLon": 1.249670314952
+        },
+        "Saturn": {
+          "longitude": 298.722529843553,
+          "latitude": -1.457957087339,
+          "speedLon": -0.022635216363
+        },
+        "Rahu": {
+          "longitude": 284.281834849615,
+          "latitude": 0,
+          "speedLon": -0.08577509925
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2427723.5375350807,
+      "setCode": 0,
+      "sunset": 2427724.0144639406
+    },
+    {
+      "label": "#23 1940-11-20 Mumbai",
+      "year": 1940,
+      "month": 11,
+      "day": 20,
+      "hour": 10.060000000000002,
+      "lat": 19.076,
+      "lon": 72.8777,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2429953.9191666665,
+      "ayanamshaDeg": 23.031455078457,
+      "ascendant": 353.590532581775,
+      "mc": 258.970567184021,
+      "planets": {
+        "Sun": {
+          "longitude": 214.915758712995,
+          "latitude": -0.000127519058,
+          "speedLon": 1.009773889549
+        },
+        "Moon": {
+          "longitude": 96.650432661793,
+          "latitude": -4.832167902464,
+          "speedLon": 13.161719527924
+        },
+        "Mars": {
+          "longitude": 186.770807668436,
+          "latitude": 0.727127189281,
+          "speedLon": 0.657490954491
+        },
+        "Mercury": {
+          "longitude": 199.067685937935,
+          "latitude": 2.243830556259,
+          "speedLon": -0.140300646236
+        },
+        "Jupiter": {
+          "longitude": 15.321613391088,
+          "latitude": -1.363686329763,
+          "speedLon": -0.120220315686
+        },
+        "Venus": {
+          "longitude": 179.507834202077,
+          "latitude": 1.887602326203,
+          "speedLon": 1.218843539169
+        },
+        "Saturn": {
+          "longitude": 16.970006514044,
+          "latitude": -2.625038536082,
+          "speedLon": -0.074569657097
+        },
+        "Rahu": {
+          "longitude": 166.746468923679,
+          "latitude": 0,
+          "speedLon": -0.076184520229
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2429953.5546275224,
+      "setCode": 0,
+      "sunset": 2429954.0204393435
+    },
+    {
+      "label": "#24 1946-12-27 Quito (Equator)",
+      "year": 1946,
+      "month": 12,
+      "day": 27,
+      "hour": 13.790000000000006,
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2432182.0745833335,
+      "ayanamshaDeg": 23.099779400075,
+      "ascendant": 288.323806883971,
+      "mc": 203.195212767696,
+      "planets": {
+        "Sun": {
+          "longitude": 252.123967944664,
+          "latitude": -0.000070478619,
+          "speedLon": 1.019213125264
+        },
+        "Moon": {
+          "longitude": 296.18723274095,
+          "latitude": -4.8508662878,
+          "speedLon": 12.205818603249
+        },
+        "Mars": {
+          "longitude": 254.586287238189,
+          "latitude": -0.844473209406,
+          "speedLon": 0.762710474113
+        },
+        "Mercury": {
+          "longitude": 237.108591997458,
+          "latitude": 0.081976210099,
+          "speedLon": 1.484626421057
+        },
+        "Jupiter": {
+          "longitude": 206.467077060515,
+          "latitude": 0.989157568986,
+          "speedLon": 0.18318466461
+        },
+        "Venus": {
+          "longitude": 210.498172065953,
+          "latitude": 3.791706591985,
+          "speedLon": 0.612013959891
+        },
+        "Saturn": {
+          "longitude": 104.578263897948,
+          "latitude": 0.530708554944,
+          "speedLon": -0.062340827238
+        },
+        "Rahu": {
+          "longitude": 48.447954175231,
+          "latitude": 0,
+          "speedLon": -0.067395142003
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2432181.9683958837,
+      "setCode": 0,
+      "sunset": 2432182.4690009193
+    },
+    {
+      "label": "#25 1953-01-07 Sydney (South)",
+      "year": 1953,
+      "month": 1,
+      "day": 7,
+      "hour": 17.519999999999996,
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2434385.23,
+      "ayanamshaDeg": 23.200889738897,
+      "ascendant": 244.871951061808,
+      "mc": 136.214114211269,
+      "planets": {
+        "Sun": {
+          "longitude": 263.939348112438,
+          "latitude": -0.000118111205,
+          "speedLon": 1.019120971706
+        },
+        "Moon": {
+          "longitude": 166.237147887289,
+          "latitude": -4.401545720101,
+          "speedLon": 12.055742573662
+        },
+        "Mars": {
+          "longitude": 312.829576648604,
+          "latitude": -0.930846660184,
+          "speedLon": 0.770007606146
+        },
+        "Mercury": {
+          "longitude": 248.530796644175,
+          "latitude": -0.395719487903,
+          "speedLon": 1.486161195683
+        },
+        "Jupiter": {
+          "longitude": 17.781618735287,
+          "latitude": -1.085069816425,
+          "speedLon": 0.008290782059
+        },
+        "Venus": {
+          "longitude": 309.362528613061,
+          "latitude": -1.322984560492,
+          "speedLon": 1.129994920746
+        },
+        "Saturn": {
+          "longitude": 183.389791746623,
+          "latitude": 2.457835189503,
+          "speedLon": 0.048823749193
+        },
+        "Rahu": {
+          "longitude": 289.421894808542,
+          "latitude": 0,
+          "speedLon": 0.012377340162
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2434385.2868422056,
+      "setCode": 0,
+      "sunset": 2434385.8820407083
+    },
+    {
+      "label": "#26 1959-02-14 Ushuaia (Far South)",
+      "year": 1959,
+      "month": 2,
+      "day": 14,
+      "hour": 21.25,
+      "lat": -54.8019,
+      "lon": -68.303,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2436614.3854166665,
+      "ayanamshaDeg": 23.273896237347,
+      "ascendant": 63.722747937138,
+      "mc": 13.652487690445,
+      "planets": {
+        "Sun": {
+          "longitude": 302.167305222557,
+          "latitude": -0.000121315891,
+          "speedLon": 1.010161433233
+        },
+        "Moon": {
+          "longitude": 22.209566819031,
+          "latitude": -2.683262664875,
+          "speedLon": 11.80539714432
+        },
+        "Mars": {
+          "longitude": 38.616933738798,
+          "latitude": 1.990792709371,
+          "speedLon": 0.447934245492
+        },
+        "Mercury": {
+          "longitude": 302.705967394904,
+          "latitude": -1.983882459531,
+          "speedLon": 1.805775689875
+        },
+        "Jupiter": {
+          "longitude": 217.155509619195,
+          "latitude": 1.003287972039,
+          "speedLon": 0.094268264536
+        },
+        "Venus": {
+          "longitude": 324.872722254921,
+          "latitude": -1.342248966357,
+          "speedLon": 1.241575843994
+        },
+        "Saturn": {
+          "longitude": 250.929607764977,
+          "latitude": 0.936949611848,
+          "speedLon": 0.087729645837
+        },
+        "Rahu": {
+          "longitude": 170.942564110558,
+          "latitude": 0,
+          "speedLon": 0.017115619979
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2436613.895676246,
+      "setCode": 0,
+      "sunset": 2436614.502720073
+    },
+    {
+      "label": "#27 1965-03-21 New York",
+      "year": 1965,
+      "month": 3,
+      "day": 21,
+      "hour": 0.980000000000004,
+      "lat": 40.7128,
+      "lon": -74.006,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2438840.5408333335,
+      "ayanamshaDeg": 23.37125117228,
+      "ascendant": 179.612305827536,
+      "mc": 93.621066140838,
+      "planets": {
+        "Sun": {
+          "longitude": 336.83612922401,
+          "latitude": 0.000152373261,
+          "speedLon": 0.992630145163
+        },
+        "Moon": {
+          "longitude": 201.577233003699,
+          "latitude": 2.670640377912,
+          "speedLon": 12.839714768503
+        },
+        "Mars": {
+          "longitude": 140.969150419447,
+          "latitude": 3.732997133278,
+          "speedLon": -0.353128016021
+        },
+        "Mercury": {
+          "longitude": 355.277281801366,
+          "latitude": 2.188060650784,
+          "speedLon": 1.058989998421
+        },
+        "Jupiter": {
+          "longitude": 29.965929833405,
+          "latitude": -0.721232680554,
+          "speedLon": 0.183873029943
+        },
+        "Venus": {
+          "longitude": 331.196841717289,
+          "latitude": -1.441782052537,
+          "speedLon": 1.243992791979
+        },
+        "Saturn": {
+          "longitude": 316.951572379846,
+          "latitude": -1.604439306591,
+          "speedLon": 0.117246069536
+        },
+        "Rahu": {
+          "longitude": 53.509229371948,
+          "latitude": 0,
+          "speedLon": -0.083685779662
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2438839.95815502,
+      "setCode": 0,
+      "sunset": 2438840.4638605993
+    },
+    {
+      "label": "#28 1971-04-01 Tokyo",
+      "year": 1971,
+      "month": 4,
+      "day": 1,
+      "hour": 4.709999999999994,
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2441042.69625,
+      "ayanamshaDeg": 23.44560986256,
+      "ascendant": 114.707495183148,
+      "mc": 18.183244307632,
+      "planets": {
+        "Sun": {
+          "longitude": 347.366479263966,
+          "latitude": 0.000165171487,
+          "speedLon": 0.987085040474
+        },
+        "Moon": {
+          "longitude": 59.905623822164,
+          "latitude": 4.419756467148,
+          "speedLon": 13.261893917832
+        },
+        "Mars": {
+          "longitude": 258.356357342032,
+          "latitude": -0.478977870213,
+          "speedLon": 0.585388975811
+        },
+        "Mercury": {
+          "longitude": 6.17755105396,
+          "latitude": 2.570111172991,
+          "speedLon": 0.968852672868
+        },
+        "Jupiter": {
+          "longitude": 222.888913886352,
+          "latitude": 1.001778866472,
+          "speedLon": -0.027361229584
+        },
+        "Venus": {
+          "longitude": 309.66050519443,
+          "latitude": -0.696214169808,
+          "speedLon": 1.191103303733
+        },
+        "Saturn": {
+          "longitude": 26.794785266198,
+          "latitude": -1.975675879523,
+          "speedLon": 0.109801810277
+        },
+        "Rahu": {
+          "longitude": 298.982544133458,
+          "latitude": 0,
+          "speedLon": -0.042365097148
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2441042.356762512,
+      "setCode": 0,
+      "sunset": 2441042.8736457317
+    },
+    {
+      "label": "#29 1977-05-08 Reykjavik (High N)",
+      "year": 1977,
+      "month": 5,
+      "day": 8,
+      "hour": 8.439999999999998,
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2443271.8516666666,
+      "ayanamshaDeg": 23.540703965181,
+      "ascendant": 89.561555398257,
+      "mc": 305.018940734319,
+      "planets": {
+        "Sun": {
+          "longitude": 24.085232185208,
+          "latitude": 0.000060337284,
+          "speedLon": 0.967019989894
+        },
+        "Moon": {
+          "longitude": 270.875840971246,
+          "latitude": 5.251218601811,
+          "speedLon": 14.109119803249
+        },
+        "Mars": {
+          "longitude": 344.687523070765,
+          "latitude": -1.188999056173,
+          "speedLon": 0.766726182848
+        },
+        "Mercury": {
+          "longitude": 12.307402863674,
+          "latitude": -1.395206770113,
+          "speedLon": -0.400692393932
+        },
+        "Jupiter": {
+          "longitude": 43.862255366275,
+          "latitude": -0.532824556875,
+          "speedLon": 0.226420624237
+        },
+        "Venus": {
+          "longitude": 346.877877675853,
+          "latitude": 0.912014837754,
+          "speedLon": 0.378759472346
+        },
+        "Saturn": {
+          "longitude": 107.0646972112,
+          "latitude": 0.981079471719,
+          "speedLon": 0.047311297607
+        },
+        "Rahu": {
+          "longitude": 180.585275672574,
+          "latitude": 0,
+          "speedLon": -0.031560261144
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2443271.6922347043,
+      "setCode": 0,
+      "sunset": 2443272.4263886143
+    },
+    {
+      "label": "#30 1983-06-15 Murmansk (Arctic)",
+      "year": 1983,
+      "month": 6,
+      "day": 15,
+      "hour": 12.170000000000002,
+      "lat": 68.9585,
+      "lon": 33.0827,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2445501.0070833336,
+      "ayanamshaDeg": 23.613217818451,
+      "ascendant": 171.100034476553,
+      "mc": 93.198294587882,
+      "planets": {
+        "Sun": {
+          "longitude": 60.227785481308,
+          "latitude": 0.000180021764,
+          "speedLon": 0.955359915255
+        },
+        "Moon": {
+          "longitude": 119.483281875071,
+          "latitude": 4.488251424593,
+          "speedLon": 14.520566907041
+        },
+        "Mars": {
+          "longitude": 57.01880039432,
+          "latitude": 0.542975966938,
+          "speedLon": 0.685411040131
+        },
+        "Mercury": {
+          "longitude": 37.93207054194,
+          "latitude": -2.716002780872,
+          "speedLon": 1.347777980925
+        },
+        "Jupiter": {
+          "longitude": 220.173291746323,
+          "latitude": 0.8632663208,
+          "speedLon": -0.112941002517
+        },
+        "Venus": {
+          "longitude": 105.580525907809,
+          "latitude": 2.084833050122,
+          "speedLon": 0.962909370503
+        },
+        "Saturn": {
+          "longitude": 184.322316202053,
+          "latitude": 2.614756666665,
+          "speedLon": -0.025798291996
+        },
+        "Rahu": {
+          "longitude": 61.481720351901,
+          "latitude": 0,
+          "speedLon": 0.001862740609
+        }
+      },
+      "riseCode": -2,
+      "sunrise": 0,
+      "setCode": -2,
+      "sunset": 0
+    },
+    {
+      "label": "#31 1990-07-22 Moscow",
+      "year": 1990,
+      "month": 7,
+      "day": 22,
+      "hour": 15.900000000000006,
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2448095.1625,
+      "ayanamshaDeg": 23.725157064686,
+      "ascendant": 243.303958570676,
+      "mc": 194.91098870078,
+      "planets": {
+        "Sun": {
+          "longitude": 95.85446176161,
+          "latitude": 0.000022357315,
+          "speedLon": 0.955168813055
+        },
+        "Moon": {
+          "longitude": 103.018516673805,
+          "latitude": 0.047338110063,
+          "speedLon": 14.104473298377
+        },
+        "Mars": {
+          "longitude": 12.950537588861,
+          "latitude": -2.054803158643,
+          "speedLon": 0.652480515994
+        },
+        "Mercury": {
+          "longitude": 115.703364876798,
+          "latitude": 1.28943718172,
+          "speedLon": 1.657604263919
+        },
+        "Jupiter": {
+          "longitude": 90.426198352248,
+          "latitude": 0.240697066675,
+          "speedLon": 0.223774184891
+        },
+        "Venus": {
+          "longitude": 69.290925366067,
+          "latitude": -0.640679215992,
+          "speedLon": 1.204460274
+        },
+        "Saturn": {
+          "longitude": 267.706854774559,
+          "latitude": 0.063735705612,
+          "speedLon": -0.072992870712
+        },
+        "Rahu": {
+          "longitude": 283.531151662763,
+          "latitude": 0,
+          "speedLon": -0.000232096834
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2448094.5529773706,
+      "setCode": 0,
+      "sunset": 2448095.246168938
+    },
+    {
+      "label": "#32 1996-08-02 New Delhi",
+      "year": 1996,
+      "month": 8,
+      "day": 2,
+      "hour": 19.629999999999995,
+      "lat": 28.6139,
+      "lon": 77.209,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2450298.3179166666,
+      "ayanamshaDeg": 23.792040216514,
+      "ascendant": 43.786992120119,
+      "mc": 297.148738305029,
+      "planets": {
+        "Sun": {
+          "longitude": 106.970018425831,
+          "latitude": 0.000010311414,
+          "speedLon": 0.956897768566
+        },
+        "Moon": {
+          "longitude": 334.157097917777,
+          "latitude": 1.040026645393,
+          "speedLon": 14.297962847723
+        },
+        "Mars": {
+          "longitude": 71.599428503913,
+          "latitude": 0.498384440746,
+          "speedLon": 0.666477768199
+        },
+        "Mercury": {
+          "longitude": 128.026141799753,
+          "latitude": 0.816453761666,
+          "speedLon": 1.580903235965
+        },
+        "Jupiter": {
+          "longitude": 255.56475782765,
+          "latitude": -0.130706119059,
+          "speedLon": -0.092193150953
+        },
+        "Venus": {
+          "longitude": 62.59081040541,
+          "latitude": -4.307127462941,
+          "speedLon": 0.785703277689
+        },
+        "Saturn": {
+          "longitude": 343.419368879128,
+          "latitude": -2.46786410173,
+          "speedLon": -0.024835465604
+        },
+        "Rahu": {
+          "longitude": 165.901176983024,
+          "latitude": 0,
+          "speedLon": -0.022971129014
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2450298.512322778,
+      "setCode": 0,
+      "sunset": 2450299.0670086504
+    },
+    {
+      "label": "#33 2002-09-09 Mumbai",
+      "year": 2002,
+      "month": 9,
+      "day": 9,
+      "hour": 23.36,
+      "lat": 19.076,
+      "lon": 72.8777,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2452527.473333333,
+      "ayanamshaDeg": 23.894666981338,
+      "ascendant": 120.626129897811,
+      "mc": 30.580282146273,
+      "planets": {
+        "Sun": {
+          "longitude": 143.208456634381,
+          "latitude": 0.000094747591,
+          "speedLon": 0.972032558487
+        },
+        "Moon": {
+          "longitude": 183.362629567077,
+          "latitude": 3.583556077221,
+          "speedLon": 14.862210556248
+        },
+        "Mars": {
+          "longitude": 133.340530413172,
+          "latitude": 1.138825087739,
+          "speedLon": 0.636184843468
+        },
+        "Mercury": {
+          "longitude": 168.224421280651,
+          "latitude": -3.536936588784,
+          "speedLon": 0.444724765726
+        },
+        "Jupiter": {
+          "longitude": 104.404309196656,
+          "latitude": 0.407009669276,
+          "speedLon": 0.195518081812
+        },
+        "Venus": {
+          "longitude": 187.573111968493,
+          "latitude": -3.942347478897,
+          "speedLon": 0.780964517304
+        },
+        "Saturn": {
+          "longitude": 64.295369922172,
+          "latitude": -1.288255107968,
+          "speedLon": 0.055500280913
+        },
+        "Rahu": {
+          "longitude": 48.85528863442,
+          "latitude": 0,
+          "speedLon": -0.104662444725
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2452527.5382981007,
+      "setCode": 0,
+      "sunset": 2452528.052609105
+    },
+    {
+      "label": "#34 2008-10-16 Quito (Equator)",
+      "year": 2008,
+      "month": 10,
+      "day": 16,
+      "hour": 3.0900000000000034,
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2454755.62875,
+      "ayanamshaDeg": 23.958357083638,
+      "ascendant": 59.441687083952,
+      "mc": 328.300202061235,
+      "planets": {
+        "Sun": {
+          "longitude": 179.164135530537,
+          "latitude": 0.000155202957,
+          "speedLon": 0.991396768304
+        },
+        "Moon": {
+          "longitude": 16.774956018906,
+          "latitude": 5.015522718135,
+          "speedLon": 14.717354162619
+        },
+        "Mars": {
+          "longitude": 194.167001069837,
+          "latitude": 0.039375618217,
+          "speedLon": 0.686116061554
+        },
+        "Mercury": {
+          "longitude": 163.61244176401,
+          "latitude": 0.889536033902,
+          "speedLon": 0.053398299395
+        },
+        "Jupiter": {
+          "longitude": 260.787073316062,
+          "latitude": -0.33898678897,
+          "speedLon": 0.112553455298
+        },
+        "Venus": {
+          "longitude": 212.833331824719,
+          "latitude": -0.933591228831,
+          "speedLon": 1.213488807162
+        },
+        "Saturn": {
+          "longitude": 143.032790833927,
+          "latitude": 1.748826392212,
+          "speedLon": 0.109883328592
+        },
+        "Rahu": {
+          "longitude": 292.167204061864,
+          "latitude": 0,
+          "speedLon": -0.173890688114
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2454754.95794828,
+      "setCode": 0,
+      "sunset": 2454755.4580288506
+    },
+    {
+      "label": "#35 2014-11-23 Sydney (South)",
+      "year": 2014,
+      "month": 11,
+      "day": 23,
+      "hour": 6.819999999999993,
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2456984.7841666667,
+      "ayanamshaDeg": 24.065142121028,
+      "ascendant": 14.170642232831,
+      "mc": 289.14860761669,
+      "planets": {
+        "Sun": {
+          "longitude": 216.825952325513,
+          "latitude": 0.000055724459,
+          "speedLon": 1.010859497987
+        },
+        "Moon": {
+          "longitude": 226.429158054383,
+          "latitude": 4.055104651956,
+          "speedLon": 13.723485658294
+        },
+        "Mars": {
+          "longitude": 266.906728586686,
+          "latitude": -1.424118635567,
+          "speedLon": 0.766575080857
+        },
+        "Mercury": {
+          "longitude": 208.305055119577,
+          "latitude": 0.602459960201,
+          "speedLon": 1.587333836399
+        },
+        "Jupiter": {
+          "longitude": 118.170379464854,
+          "latitude": 0.702841980234,
+          "speedLon": 0.049635928303
+        },
+        "Venus": {
+          "longitude": 224.080103069992,
+          "latitude": -0.031038638311,
+          "speedLon": 1.25531474039
+        },
+        "Saturn": {
+          "longitude": 212.447426393013,
+          "latitude": 1.912306656455,
+          "speedLon": 0.119012181915
+        },
+        "Rahu": {
+          "longitude": 174.534165209749,
+          "latitude": 0,
+          "speedLon": -0.115661412217
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2456984.2775516333,
+      "setCode": 0,
+      "sunset": 2456984.8635829315
+    },
+    {
+      "label": "#36 2020-12-03 Ushuaia (Far South)",
+      "year": 2020,
+      "month": 12,
+      "day": 3,
+      "hour": 10.550000000000011,
+      "lat": -54.8019,
+      "lon": -68.303,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2459186.939583333,
+      "ayanamshaDeg": 24.129529891648,
+      "ascendant": 262.79799623681,
+      "mc": 137.082377216617,
+      "planets": {
+        "Sun": {
+          "longitude": 227.594334022104,
+          "latitude": 0.000010592558,
+          "speedLon": 1.013936024443
+        },
+        "Moon": {
+          "longitude": 81.952833450394,
+          "latitude": 2.33806073877,
+          "speedLon": 12.572223414652
+        },
+        "Mars": {
+          "longitude": 353.458090096247,
+          "latitude": 0.052100252804,
+          "speedLon": 0.228847029608
+        },
+        "Mercury": {
+          "longitude": 218.391372072122,
+          "latitude": 0.267673791684,
+          "speedLon": 1.560821093313
+        },
+        "Jupiter": {
+          "longitude": 272.504198851199,
+          "latitude": -0.466052115477,
+          "speedLon": 0.19913867724
+        },
+        "Venus": {
+          "longitude": 200.613146354321,
+          "latitude": 1.598618029798,
+          "speedLon": 1.243667799084
+        },
+        "Saturn": {
+          "longitude": 274.505123536624,
+          "latitude": -0.362822751766,
+          "speedLon": 0.093121142888
+        },
+        "Rahu": {
+          "longitude": 55.78350554552,
+          "latitude": 0,
+          "speedLon": 0.01239884472
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2459186.8346663127,
+      "setCode": 0,
+      "sunset": 2459187.531485636
+    },
+    {
+      "label": "#37 2027-01-10 New York",
+      "year": 2027,
+      "month": 1,
+      "day": 10,
+      "hour": 14.280000000000001,
+      "lat": 40.7128,
+      "lon": -74.006,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2461416.095,
+      "ayanamshaDeg": 24.23463192628,
+      "ascendant": 302.539809661972,
+      "mc": 227.367304586101,
+      "planets": {
+        "Sun": {
+          "longitude": 265.864705302235,
+          "latitude": 0.00006001821,
+          "speedLon": 1.019303448863
+        },
+        "Moon": {
+          "longitude": 295.610178058485,
+          "latitude": -0.076275791684,
+          "speedLon": 11.943893491267
+        },
+        "Mars": {
+          "longitude": 136.191200729446,
+          "latitude": 3.609288513942,
+          "speedLon": -0.000727607324
+        },
+        "Mercury": {
+          "longitude": 271.324300830924,
+          "latitude": -2.106001961569,
+          "speedLon": 1.661481150499
+        },
+        "Jupiter": {
+          "longitude": 121.487547327647,
+          "latitude": 0.966910353795,
+          "speedLon": -0.08810140232
+        },
+        "Venus": {
+          "longitude": 219.151419335665,
+          "latitude": 3.314815005883,
+          "speedLon": 1.059670085686
+        },
+        "Saturn": {
+          "longitude": 344.535308221271,
+          "latitude": -2.417064043447,
+          "speedLon": 0.053894331196
+        },
+        "Rahu": {
+          "longitude": 296.444329156911,
+          "latitude": 0,
+          "speedLon": -0.001654809331
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2461416.013605995,
+      "setCode": 0,
+      "sunset": 2461416.408139257
+    },
+    {
+      "label": "#38 2033-02-17 Tokyo",
+      "year": 2033,
+      "month": 2,
+      "day": 17,
+      "hour": 18.00999999999999,
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2463646.2504166667,
+      "ayanamshaDeg": 24.307066853692,
+      "ascendant": 245.414666832295,
+      "mc": 175.00748212287,
+      "planets": {
+        "Sun": {
+          "longitude": 305.078916813003,
+          "latitude": -0.000150610383,
+          "speedLon": 1.008753947055
+        },
+        "Moon": {
+          "longitude": 162.588411090113,
+          "latitude": -1.369378639704,
+          "speedLon": 11.788576986629
+        },
+        "Mars": {
+          "longitude": 222.010065181027,
+          "latitude": 0.774438040296,
+          "speedLon": 0.55204272145
+        },
+        "Mercury": {
+          "longitude": 321.144528448191,
+          "latitude": 2.25088143269,
+          "speedLon": 0.19522751831
+        },
+        "Jupiter": {
+          "longitude": 293.577509916706,
+          "latitude": -0.625370267904,
+          "speedLon": 0.235942322553
+        },
+        "Venus": {
+          "longitude": 342.361217874848,
+          "latitude": 4.988101453835,
+          "speedLon": 0.360610477107
+        },
+        "Saturn": {
+          "longitude": 66.034926871543,
+          "latitude": -0.828368555603,
+          "speedLon": -0.022344042053
+        },
+        "Rahu": {
+          "longitude": 178.046833561214,
+          "latitude": 0,
+          "speedLon": -0.043160819964
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2463646.395335623,
+      "setCode": 0,
+      "sunset": 2463646.8484285637
+    },
+    {
+      "label": "#39 2039-03-24 Reykjavik (High N)",
+      "year": 2039,
+      "month": 3,
+      "day": 24,
+      "hour": 21.74000000000001,
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2465872.4058333333,
+      "ayanamshaDeg": 24.405087055365,
+      "ascendant": 176.426334946462,
+      "mc": 99.660053169405,
+      "planets": {
+        "Sun": {
+          "longitude": 339.704320172322,
+          "latitude": -0.000163378769,
+          "speedLon": 0.991862507939
+        },
+        "Moon": {
+          "longitude": 341.509844971758,
+          "latitude": -4.923889833345,
+          "speedLon": 12.536134826498
+        },
+        "Mars": {
+          "longitude": 300.048698102519,
+          "latitude": -1.191014693087,
+          "speedLon": 0.771317455215
+        },
+        "Mercury": {
+          "longitude": 317.02447064012,
+          "latitude": 0.573143024442,
+          "speedLon": 0.105270457731
+        },
+        "Jupiter": {
+          "longitude": 117.900288572273,
+          "latitude": 1.143208242254,
+          "speedLon": -0.072247378258
+        },
+        "Venus": {
+          "longitude": 16.291101178876,
+          "latitude": 0.672651999693,
+          "speedLon": 1.190182598372
+        },
+        "Saturn": {
+          "longitude": 150.876205370469,
+          "latitude": 2.453738902927,
+          "speedLon": -0.07768289204
+        },
+        "Rahu": {
+          "longitude": 61.329819357184,
+          "latitude": 0,
+          "speedLon": -0.229519121538
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2465871.8020977806,
+      "setCode": 0,
+      "sunset": 2465872.329704693
+    },
+    {
+      "label": "#40 2045-04-04 Murmansk (Arctic)",
+      "year": 2045,
+      "month": 4,
+      "day": 4,
+      "hour": 1.4699999999999989,
+      "lat": 68.9585,
+      "lon": 33.0827,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2468074.56125,
+      "ayanamshaDeg": 24.478648756886,
+      "ascendant": 39.483486912042,
+      "mc": 225.098771692092,
+      "planets": {
+        "Sun": {
+          "longitude": 350.211983671538,
+          "latitude": -0.000090517127,
+          "speedLon": 0.985065227185
+        },
+        "Moon": {
+          "longitude": 199.439999920072,
+          "latitude": -4.92280828689,
+          "speedLon": 13.406512126991
+        },
+        "Mars": {
+          "longitude": 356.753200010826,
+          "latitude": -0.445327988128,
+          "speedLon": 0.758461685081
+        },
+        "Mercury": {
+          "longitude": 327.59432014239,
+          "latitude": -0.106917808771,
+          "speedLon": 0.129860682489
+        },
+        "Jupiter": {
+          "longitude": 307.382961501064,
+          "latitude": -0.783436634675,
+          "speedLon": 0.205543589332
+        },
+        "Venus": {
+          "longitude": 354.294735134863,
+          "latitude": -1.138944490139,
+          "speedLon": 1.240390108715
+        },
+        "Saturn": {
+          "longitude": 227.134581875719,
+          "latitude": 1.93662220959,
+          "speedLon": -0.023435904234
+        },
+        "Rahu": {
+          "longitude": 306.480322614128,
+          "latitude": 0,
+          "speedLon": -0.124949825182
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2468074.617552506,
+      "setCode": 0,
+      "sunset": 2468075.2043503006
+    },
+    {
+      "label": "#41 2051-05-11 Moscow",
+      "year": 2051,
+      "month": 5,
+      "day": 11,
+      "hour": 5.199999999999989,
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2470302.716666667,
+      "ayanamshaDeg": 24.574556740145,
+      "ascendant": 84.855055178709,
+      "mc": 318.685603266203,
+      "planets": {
+        "Sun": {
+          "longitude": 25.925701906028,
+          "latitude": -0.000122426886,
+          "speedLon": 0.966836540281
+        },
+        "Moon": {
+          "longitude": 36.68382841345,
+          "latitude": -2.541324078112,
+          "speedLon": 14.670485012485
+        },
+        "Mars": {
+          "longitude": 65.554717490109,
+          "latitude": 1.185518766043,
+          "speedLon": 0.640299769452
+        },
+        "Mercury": {
+          "longitude": 2.785320288479,
+          "latitude": -2.771788127545,
+          "speedLon": 1.512923944694
+        },
+        "Jupiter": {
+          "longitude": 121.833910255824,
+          "latitude": 1.121904763996,
+          "speedLon": 0.057350442916
+        },
+        "Venus": {
+          "longitude": 2.894918742943,
+          "latitude": -1.59020927873,
+          "speedLon": 1.218069671423
+        },
+        "Saturn": {
+          "longitude": 295.694198183678,
+          "latitude": -0.868866824421,
+          "speedLon": 0.032101154734
+        },
+        "Rahu": {
+          "longitude": 187.907927259522,
+          "latitude": 0,
+          "speedLon": -0.028333461991
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2470302.559846954,
+      "setCode": 0,
+      "sunset": 2470303.227105945
+    },
+    {
+      "label": "#42 2057-06-18 New Delhi",
+      "year": 2057,
+      "month": 6,
+      "day": 18,
+      "hour": 8.930000000000007,
+      "lat": 28.6139,
+      "lon": 77.209,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2472532.8720833333,
+      "ayanamshaDeg": 24.646021163594,
+      "ascendant": 180.146581817768,
+      "mc": 91.608378317541,
+      "planets": {
+        "Sun": {
+          "longitude": 62.997240607448,
+          "latitude": -0.000044306217,
+          "speedLon": 0.954399297324
+        },
+        "Moon": {
+          "longitude": 261.097423418734,
+          "latitude": -1.144960447781,
+          "speedLon": 15.035262711543
+        },
+        "Mars": {
+          "longitude": 129.425045211928,
+          "latitude": 1.141072179787,
+          "speedLon": 0.551486172799
+        },
+        "Mercury": {
+          "longitude": 69.343085031165,
+          "latitude": 1.555195127722,
+          "speedLon": 2.137704602223
+        },
+        "Jupiter": {
+          "longitude": 322.274176468931,
+          "latitude": -1.122138348742,
+          "speedLon": 0.056648861169
+        },
+        "Venus": {
+          "longitude": 19.063877388898,
+          "latitude": -2.562573436472,
+          "speedLon": 1.084415980147
+        },
+        "Saturn": {
+          "longitude": 8.405564260612,
+          "latitude": -2.339177475859,
+          "speedLon": 0.09085143168
+        },
+        "Rahu": {
+          "longitude": 68.642463811457,
+          "latitude": 0,
+          "speedLon": 0.003775081559
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2472532.4984524674,
+      "setCode": 0,
+      "sunset": 2472533.0744314673
+    },
+    {
+      "label": "#43 2064-07-25 Mumbai",
+      "year": 2064,
+      "month": 7,
+      "day": 25,
+      "hour": 12.659999999999997,
+      "lat": 19.076,
+      "lon": 72.8777,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2475127.0275,
+      "ayanamshaDeg": 24.759108118275,
+      "ascendant": 262.434742994638,
+      "mc": 184.077136986487,
+      "planets": {
+        "Sun": {
+          "longitude": 98.618656931543,
+          "latitude": -0.000044517835,
+          "speedLon": 0.954895595918
+        },
+        "Moon": {
+          "longitude": 244.885693476932,
+          "latitude": -3.800228692792,
+          "speedLon": 13.368155524748
+        },
+        "Mars": {
+          "longitude": 97.046088037076,
+          "latitude": 1.077045068942,
+          "speedLon": 0.645879589064
+        },
+        "Mercury": {
+          "longitude": 119.764798553332,
+          "latitude": -3.316781384944,
+          "speedLon": 0.077158747605
+        },
+        "Jupiter": {
+          "longitude": 160.464225925953,
+          "latitude": 1.207983775598,
+          "speedLon": 0.148192045812
+        },
+        "Venus": {
+          "longitude": 115.595309745568,
+          "latitude": 1.499787791391,
+          "speedLon": 1.22587915445
+        },
+        "Saturn": {
+          "longitude": 98.633615893248,
+          "latitude": 0.358440240562,
+          "speedLon": 0.128360448666
+        },
+        "Rahu": {
+          "longitude": 291.006198596446,
+          "latitude": 0,
+          "speedLon": -0.026678762962
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2475126.530041395,
+      "setCode": 0,
+      "sunset": 2475127.074151312
+    },
+    {
+      "label": "#44 2070-08-05 Quito (Equator)",
+      "year": 2070,
+      "month": 8,
+      "day": 5,
+      "hour": 16.389999999999986,
+      "lat": -0.1807,
+      "lon": -78.4678,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2477329.182916667,
+      "ayanamshaDeg": 24.824929060821,
+      "ascendant": 189.42653120832,
+      "mc": 94.959672794964,
+      "planets": {
+        "Sun": {
+          "longitude": 108.799778445508,
+          "latitude": -0.000109230256,
+          "speedLon": 0.95803190349
+        },
+        "Moon": {
+          "longitude": 99.500775220915,
+          "latitude": -4.864718089245,
+          "speedLon": 14.579773470702
+        },
+        "Mars": {
+          "longitude": 139.872956280776,
+          "latitude": 0.915278338452,
+          "speedLon": 0.626124576343
+        },
+        "Mercury": {
+          "longitude": 130.357349753682,
+          "latitude": -3.669214702887,
+          "speedLon": 0.066266864113
+        },
+        "Jupiter": {
+          "longitude": 4.50762496073,
+          "latitude": -1.389084459007,
+          "speedLon": 0.043030237036
+        },
+        "Venus": {
+          "longitude": 91.708170882594,
+          "latitude": 0.383027356098,
+          "speedLon": 1.223464102321
+        },
+        "Saturn": {
+          "longitude": 170.027826328923,
+          "latitude": 2.369492180065,
+          "speedLon": 0.078130943044
+        },
+        "Rahu": {
+          "longitude": 173.848548903063,
+          "latitude": 0,
+          "speedLon": -0.165574761
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2477328.972344505,
+      "setCode": 0,
+      "sunset": 2477329.4720050665
+    },
+    {
+      "label": "#45 2076-09-12 Sydney (South)",
+      "year": 2076,
+      "month": 9,
+      "day": 12,
+      "hour": 20.120000000000005,
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2479559.3383333334,
+      "ayanamshaDeg": 24.928673194901,
+      "ascendant": 148.514322292745,
+      "mc": 61.151961665725,
+      "planets": {
+        "Sun": {
+          "longitude": 146.023849210765,
+          "latitude": -0.000170365624,
+          "speedLon": 0.972728808625
+        },
+        "Moon": {
+          "longitude": 323.344200370731,
+          "latitude": -4.992869764278,
+          "speedLon": 15.174015438189
+        },
+        "Mars": {
+          "longitude": 205.747932418979,
+          "latitude": -0.96561870352,
+          "speedLon": 0.670201509004
+        },
+        "Mercury": {
+          "longitude": 128.56873939605,
+          "latitude": -0.126803422447,
+          "speedLon": 0.626714024299
+        },
+        "Jupiter": {
+          "longitude": 172.683632402283,
+          "latitude": 1.098077746568,
+          "speedLon": 0.203910189744
+        },
+        "Venus": {
+          "longitude": 105.373622284632,
+          "latitude": -0.494601755907,
+          "speedLon": 1.148525874306
+        },
+        "Saturn": {
+          "longitude": 238.586458741471,
+          "latitude": 1.062139318957,
+          "speedLon": 0.027237944439
+        },
+        "Rahu": {
+          "longitude": 56.913586522983,
+          "latitude": 0,
+          "speedLon": -0.187037832142
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2479559.3310538493,
+      "setCode": 0,
+      "sunset": 2479559.823394381
+    },
+    {
+      "label": "#46 2082-10-19 Ushuaia (Far South)",
+      "year": 2082,
+      "month": 10,
+      "day": 19,
+      "hour": 23.849999999999994,
+      "lat": -54.8019,
+      "lon": -68.303,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2481787.49375,
+      "ayanamshaDeg": 24.991461024469,
+      "ascendant": 7.488860097823,
+      "mc": 290.892612592614,
+      "planets": {
+        "Sun": {
+          "longitude": 182.043410328084,
+          "latitude": 0.000055393101,
+          "speedLon": 0.99358505047
+        },
+        "Moon": {
+          "longitude": 156.588514853719,
+          "latitude": -3.015298855171,
+          "speedLon": 14.966983222818
+        },
+        "Mars": {
+          "longitude": 312.10146734462,
+          "latitude": -3.127294110769,
+          "speedLon": 0.230389120254
+        },
+        "Mercury": {
+          "longitude": 179.461908717114,
+          "latitude": 1.066012045892,
+          "speedLon": 1.705638707642
+        },
+        "Jupiter": {
+          "longitude": 5.256251676909,
+          "latitude": -1.543569573855,
+          "speedLon": -0.135304752875
+        },
+        "Venus": {
+          "longitude": 162.683525474814,
+          "latitude": -5.599869450914,
+          "speedLon": -0.331000995716
+        },
+        "Saturn": {
+          "longitude": 307.91848511891,
+          "latitude": -1.818701238588,
+          "speedLon": -0.028259990897
+        },
+        "Rahu": {
+          "longitude": 300.143374086688,
+          "latitude": 0,
+          "speedLon": -0.093598268764
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2481786.8881968814,
+      "setCode": 0,
+      "sunset": 2481787.4710798566
+    },
+    {
+      "label": "#47 2088-11-26 New York",
+      "year": 2088,
+      "month": 11,
+      "day": 26,
+      "hour": 3.5800000000000125,
+      "lat": 40.7128,
+      "lon": -74.006,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2484016.6491666664,
+      "ayanamshaDeg": 25.099203807294,
+      "ascendant": 119.976616460671,
+      "mc": 23.108547597004,
+      "planets": {
+        "Sun": {
+          "longitude": 219.752039533333,
+          "latitude": -0.000036691963,
+          "speedLon": 1.01121344207
+        },
+        "Moon": {
+          "longitude": 6.451290820446,
+          "latitude": -0.38727309398,
+          "speedLon": 14.131251076526
+        },
+        "Mars": {
+          "longitude": 113.44822774634,
+          "latitude": 2.306056220011,
+          "speedLon": 0.282486586608
+        },
+        "Mercury": {
+          "longitude": 232.315693285723,
+          "latitude": -1.946190095515,
+          "speedLon": 1.515017288294
+        },
+        "Jupiter": {
+          "longitude": 191.746217299106,
+          "latitude": 1.051706074336,
+          "speedLon": 0.204702053181
+        },
+        "Venus": {
+          "longitude": 265.241974135054,
+          "latitude": -2.689711956142,
+          "speedLon": 1.131101202793
+        },
+        "Saturn": {
+          "longitude": 27.908816419161,
+          "latitude": -2.41132413001,
+          "speedLon": -0.078827542581
+        },
+        "Rahu": {
+          "longitude": 182.180697308646,
+          "latitude": 0,
+          "speedLon": -0.008105673556
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2484015.9967411486,
+      "setCode": 0,
+      "sunset": 2484016.3964776094
+    },
+    {
+      "label": "#48 2095-12-06 Tokyo",
+      "year": 2095,
+      "month": 12,
+      "day": 6,
+      "hour": 7.310000000000002,
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "sidMode": 27,
+      "ayanamsha": "lahiri_true_chitrapaksha",
+      "rsmiMod": 896,
+      "sunriseMode": "center_no_refraction",
+      "jdUt": 2486582.8045833334,
+      "ayanamshaDeg": 25.176782484907,
+      "ascendant": 48.108876850505,
+      "mc": 297.148398689144,
+      "planets": {
+        "Sun": {
+          "longitude": 229.254070695546,
+          "latitude": -0.000135740155,
+          "speedLon": 1.014444098903
+        },
+        "Moon": {
+          "longitude": 341.62252293008,
+          "latitude": -4.722477680052,
+          "speedLon": 14.357157055773
+        },
+        "Mars": {
+          "longitude": 296.065074716271,
+          "latitude": -1.33347465323,
+          "speedLon": 0.749323417461
+        },
+        "Mercury": {
+          "longitude": 249.446182659322,
+          "latitude": -2.343158491193,
+          "speedLon": 1.255101968028
+        },
+        "Jupiter": {
+          "longitude": 45.439528107908,
+          "latitude": -0.808867623557,
+          "speedLon": -0.135818400594
+        },
+        "Venus": {
+          "longitude": 191.26724689564,
+          "latitude": 2.076926278521,
+          "speedLon": 1.209501794685
+        },
+        "Saturn": {
+          "longitude": 129.956002561782,
+          "latitude": 1.443217862762,
+          "speedLon": 0.017360963317
+        },
+        "Rahu": {
+          "longitude": 44.727243848229,
+          "latitude": 0,
+          "speedLon": 0.0055930682
+        }
+      },
+      "riseCode": 0,
+      "sunrise": 2486582.4036396546,
+      "setCode": 0,
+      "sunset": 2486582.8076656577
+    },
+    {
+      "label": "#49 Murmansk Polar Day (2024-06-21)",
+      "year": 2024,
+      "month": 6,
+      "day": 21,
+      "hour": 12,
+      "lat": 68.9585,
+      "lon": 33.0827,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2460483,
+      "ayanamshaDeg": 24.198941940897,
+      "ascendant": 172.736377557087,
+      "mc": 96.838552095663,
+      "planets": {
+        "Sun": {
+          "longitude": 66.404193326181,
+          "latitude": -0.000172142378,
+          "speedLon": 0.953798345628
+        },
+        "Moon": {
+          "longitude": 239.545562455916,
+          "latitude": -4.756621800511,
+          "speedLon": 13.40520294383
+        },
+        "Mars": {
+          "longitude": 14.873160558132,
+          "latitude": -1.034599347912,
+          "speedLon": 0.730451195459
+        },
+        "Mercury": {
+          "longitude": 74.62477779433,
+          "latitude": 1.712325400334,
+          "speedLon": 2.094309204059
+        },
+        "Jupiter": {
+          "longitude": 41.924346671408,
+          "latitude": -0.700547066138,
+          "speedLon": 0.223898977034
+        },
+        "Venus": {
+          "longitude": 71.00586096986,
+          "latitude": 0.593755315084,
+          "speedLon": 1.228389271839
+        },
+        "Saturn": {
+          "longitude": 325.172576574177,
+          "latitude": -1.942599199249,
+          "speedLon": 0.013748417342
+        },
+        "Rahu": {
+          "longitude": 348.140827621159,
+          "latitude": 0,
+          "speedLon": -0.189974302652
+        }
+      },
+      "riseCode": -2,
+      "sunrise": 0,
+      "setCode": -2,
+      "sunset": 0
+    },
+    {
+      "label": "#50 Murmansk Polar Night (2024-12-21)",
+      "year": 2024,
+      "month": 12,
+      "day": 21,
+      "hour": 12,
+      "lat": 68.9585,
+      "lon": 33.0827,
+      "sidMode": 1,
+      "ayanamsha": "lahiri_standard",
+      "rsmiMod": 0,
+      "sunriseMode": "upper_limb_refraction",
+      "jdUt": 2460666,
+      "ayanamshaDeg": 24.2059414831,
+      "ascendant": 91.787976984234,
+      "mc": 277.191398677309,
+      "planets": {
+        "Sun": {
+          "longitude": 245.906911467527,
+          "latitude": 0.000028240534,
+          "speedLon": 1.018228981417
+        },
+        "Moon": {
+          "longitude": 140.282363392617,
+          "latitude": 1.530353009168,
+          "speedLon": 12.089456657108
+        },
+        "Mars": {
+          "longitude": 100.518965662669,
+          "latitude": 3.487540055327,
+          "speedLon": -0.200235278134
+        },
+        "Mercury": {
+          "longitude": 224.448181149268,
+          "latitude": 2.491216777203,
+          "speedLon": 0.732768985575
+        },
+        "Jupiter": {
+          "longitude": 50.240138110241,
+          "latitude": -0.634240379543,
+          "speedLon": -0.12631468886
+        },
+        "Venus": {
+          "longitude": 291.995996374772,
+          "latitude": -1.998060458528,
+          "speedLon": 1.116277747427
+        },
+        "Saturn": {
+          "longitude": 319.602115156573,
+          "latitude": -2.00249905427,
+          "speedLon": 0.060478427791
+        },
+        "Rahu": {
+          "longitude": 337.89745703935,
+          "latitude": 0,
+          "speedLon": -0.02070408586
+        }
+      },
+      "riseCode": -2,
+      "sunrise": 0,
+      "setCode": -2,
+      "sunset": 0
+    }
+  ]
+}
