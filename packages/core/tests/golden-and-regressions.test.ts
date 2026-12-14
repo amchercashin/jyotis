@@ -20,8 +20,8 @@ import {
   getVargaSignDignity,
   localToUtDateTime,
   parseJhdFile,
-  serializeChartForAi,
 } from '../src/index.ts';
+import { serializeChartForAi } from '../src/aiPassport.ts';
 
 describe('v0.1.1 — Golden Charts & P0 Regression Suite', () => {
   const provider = new SwissEphemerisWasmProvider();

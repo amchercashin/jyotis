@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { serializeChartForAi, type CalendarSystem, type FullChartResult } from '@jyotish/core';
+import type { CalendarSystem, FullChartResult } from '@jyotish/core';
+import { serializeChartForAi } from '@jyotish/core/ai-passport';
 import { formatSourceRef } from '@jyotish/knowledge/sources';
 import type { ChartYogaReport } from '@jyotish/rules';
 import { Check, Copy, ExternalLink, Eye, EyeOff, Share2, Sparkles, X } from 'lucide-react';
