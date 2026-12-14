@@ -78,7 +78,7 @@ execFileSync(
   { stdio: 'inherit' },
 );
 
-// 2. Generate 50 diverse test cases across 1805–2099, global latitudes, polar day/night, both presets
+// 2. Generate 50 diverse test cases across 1805–2095, global latitudes, polar day/night, both presets
 const locations = [
   { name: 'Moscow', lat: 55.7558, lon: 37.6173 },
   { name: 'New Delhi', lat: 28.6139, lon: 77.209 },

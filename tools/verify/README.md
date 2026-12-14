@@ -51,7 +51,7 @@ pnpm exec biome format --write tools/verify/ephemeris-reference.json
 
 ## Scope and limits
 
-- 50 cases: 48 spread across 1805–2099 at 10 global locations (both Lahiri modes
+- 50 cases: 48 spread across 1805–2095 at 10 global locations (both Lahiri modes
   and both sunrise definitions, alternating) plus two Murmansk polar solstice
   cases. The practical range of the committed `.se1` files is 1800–2399;
   outside it the provider silently falls back to Moshier (reported as

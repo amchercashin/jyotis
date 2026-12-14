@@ -93,7 +93,7 @@ function angleArcsec(a: number, b: number): number {
   return d * 3600;
 }
 
-describe('Pinned native Swiss Ephemeris reference (50 cases, 1805–2099)', () => {
+describe('Pinned native Swiss Ephemeris reference (50 cases, 1805–2095)', () => {
   const provider = new SwissEphemerisWasmProvider();
 
   beforeAll(async () => {

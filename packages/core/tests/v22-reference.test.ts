@@ -89,6 +89,22 @@ describe('v2.2 Shadbala reference values (BPHS 27.8–9, 27.19; ahargana before 
     expect(calculateShadbala(spbSolsticeChart).grahas.Moon.kala.natonnata).toBeCloseTo(20.04, 2);
     expect(calculateShadbala(murmanskChart).grahas.Sun.kala.natonnata).toBeCloseTo(41.04, 2);
     expect(calculateShadbala(murmanskChart).grahas.Moon.kala.natonnata).toBeCloseTo(18.96, 2);
+
+    // Night birth: the sunset→next-sunrise midpoint is local apparent midnight, so
+    // the preceding noon is half a day earlier. 23:00 MSK on the SPb solstice is
+    // ~22.0 h apparent time from midnight (folded 2.0 h) -> Sun 10.05, Moon 49.95.
+    const night = calculateFullChart(
+      provider,
+      localToUtDateTime('2024-06-21T23:00:00', 180),
+      spb,
+      PRESET_CLASSIC_RU,
+      180,
+    );
+    expect(night.sunInterval.isDayBirth).toBe(false);
+    const nightSb = calculateShadbala(night);
+    expect(nightSb.grahas.Sun.kala.natonnata).toBeCloseTo(10.05, 2);
+    expect(nightSb.grahas.Moon.kala.natonnata).toBeCloseTo(49.95, 2);
+    expect(nightSb.grahas.Mercury.kala.natonnata).toBe(60);
   });
 
   it('Drig Bala: quarter ± plus the full Mercury/Jupiter aspect (documented malefic-Mercury sign)', () => {
