@@ -173,29 +173,35 @@ export const PrintSheet = memo(function PrintSheet({
 
   // v2.2 consultation result: Shadbala/Bhavabala, Jaimini (AK, Karakamsha,
   // AL/UL) and active Chara/Yogini chains at the same "now" as Vimshottari.
-  // Read-only consumers of the verified core APIs; no formulas are duplicated.
-  const strength = useMemo(() => {
-    const shadbala = calculateShadbala(chart);
-    const jaimini = calculateJaiminiSummary(chart);
-    const charaChain = findActiveCharaChain(
-      chart,
-      calculateCharaMahadashas(chart, 2),
-      nowJdUt,
-      chart.utcOffsetMinutes,
-    );
-    const yoginiChain = findActiveYoginiChain(
-      calculateYoginiMahadashas(chart, 3),
-      nowJdUt,
-      chart.utcOffsetMinutes,
-    );
-    return {
-      shadbala,
-      jaimini,
-      charaChain,
-      yoginiChain,
+  // Keep chart-only calculations independent of the live minute clock.
+  const baseStrength = useMemo(
+    () => ({
+      shadbala: calculateShadbala(chart),
+      jaimini: calculateJaiminiSummary(chart),
+      charaMahadashas: calculateCharaMahadashas(chart, 2),
+      yoginiMahadashas: calculateYoginiMahadashas(chart, 3),
+    }),
+    [chart],
+  );
+  const strength = useMemo(
+    () => ({
+      shadbala: baseStrength.shadbala,
+      jaimini: baseStrength.jaimini,
+      charaChain: findActiveCharaChain(
+        chart,
+        baseStrength.charaMahadashas,
+        nowJdUt,
+        chart.utcOffsetMinutes,
+      ),
+      yoginiChain: findActiveYoginiChain(
+        baseStrength.yoginiMahadashas,
+        nowJdUt,
+        chart.utcOffsetMinutes,
+      ),
       asOfDate: jdUtToLocalDateTime(nowJdUt, chart.utcOffsetMinutes).date,
-    };
-  }, [chart, nowJdUt]);
+    }),
+    [chart, baseStrength, nowJdUt],
+  );
 
   const hasChalitData = !chart.chalit.hasDegenerateHouses && chart.chalit.houses.length === 12;
   const includeChalitCusps = hasChalitData && (showChalitCusps || chartSlots.includes('CHALIT'));

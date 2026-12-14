@@ -22,6 +22,7 @@ import {
 } from '../i18n/terms.ts';
 import { sharedComputeService, type EpheUpgradeStatus } from '../services/computeService.ts';
 import type { EventTime } from '../hooks/useEventTime.ts';
+import { resolveTransitSky } from '../utils/transitSky.ts';
 import { AshtakavargaScore } from './AshtakavargaScore.tsx';
 import { InfoPopover } from './InfoPopover.tsx';
 import { Term } from './Term.tsx';
@@ -319,7 +320,10 @@ export function TransitPanel({
     sky: TransitResult | null;
   } | null>(null);
   useEffect(() => {
-    if (!query) return;
+    if (!query) {
+      setLoaded(null);
+      return;
+    }
     let active = true;
     void sharedComputeService.calcTransits(query.request).then(
       ({ result }) => {
@@ -334,7 +338,7 @@ export function TransitPanel({
     };
   }, [query]);
   if (!valid) return null;
-  const sky = loaded?.query === query ? loaded.sky : undefined;
+  const sky = resolveTransitSky(query, loaded, chart.jdUt);
   const help = ru ? 'Как читать транзиты' : 'Reading transits';
   const retro = formatRetroTableBadge(retroStyle);
   const guide = ru

@@ -7,6 +7,7 @@ import { nowAsJdUt } from '../utils/chartHelpers.ts';
 import type { ClockFormat, DateFormatId } from '../utils/dateTimeInput.ts';
 import { periodDisplay, shiftEventTime } from '../utils/periodDates.ts';
 import { buildSimpleTodayQuery } from '../utils/simpleToday.ts';
+import { resolveTransitSky } from '../utils/transitSky.ts';
 import { type EventSelection, NOW_AT_BIRTHPLACE, useEventTime } from './useEventTime.ts';
 
 interface UseTransitStateParams {
@@ -47,18 +48,32 @@ export function useTransitState({
   // to a suspended tab, recalculate immediately and resynchronise the timer.
   const [nowJd, setNowJd] = useState(() => nowAsJdUt());
   useEffect(() => {
-    let timer: number;
-    const sync = () => {
+    let timer: number | undefined;
+    const schedule = () => {
       window.clearTimeout(timer);
       if (document.visibilityState === 'hidden') return;
-      setNowJd(nowAsJdUt());
-      timer = window.setTimeout(sync, 60000 - (Date.now() % 60000) + 10);
+      timer = window.setTimeout(
+        () => {
+          if (document.visibilityState === 'hidden') return;
+          setNowJd(nowAsJdUt());
+          schedule();
+        },
+        60000 - (Date.now() % 60000) + 10,
+      );
     };
-    sync();
-    document.addEventListener('visibilitychange', sync);
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        window.clearTimeout(timer);
+        return;
+      }
+      setNowJd(nowAsJdUt());
+      schedule();
+    };
+    schedule();
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
       window.clearTimeout(timer);
-      document.removeEventListener('visibilitychange', sync);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
 
@@ -101,7 +116,10 @@ export function useTransitState({
     sky: TransitResult | null;
   } | null>(null);
   useEffect(() => {
-    if (!transitOverlayQuery) return;
+    if (!transitOverlayQuery) {
+      setTransitOverlayState(null);
+      return;
+    }
     let active = true;
     void sharedComputeService.calcTransits(transitOverlayQuery.request).then(
       ({ result }) => {
@@ -115,10 +133,7 @@ export function useTransitState({
       active = false;
     };
   }, [transitOverlayQuery]);
-  const chartTransitSky =
-    transitOverlayQuery && transitOverlayState?.query === transitOverlayQuery
-      ? transitOverlayState.sky
-      : null;
+  const chartTransitSky = resolveTransitSky(transitOverlayQuery, transitOverlayState) ?? null;
 
   // Simple mode's "Фон сегодняшнего дня" always uses the real current instant,
   // independently from the event date chosen for the dasha lookup.
@@ -139,7 +154,10 @@ export function useTransitState({
     sky: TransitResult | null;
   } | null>(null);
   useEffect(() => {
-    if (!simpleTodayQuery) return;
+    if (!simpleTodayQuery) {
+      setSimpleTodayState(null);
+      return;
+    }
     let active = true;
     void sharedComputeService.calcTransits(simpleTodayQuery.request).then(
       ({ result }) => {
@@ -153,8 +171,7 @@ export function useTransitState({
       active = false;
     };
   }, [simpleTodayQuery]);
-  const simpleTodaySky =
-    simpleTodayQuery && simpleTodayState?.query === simpleTodayQuery ? simpleTodayState.sky : null;
+  const simpleTodaySky = resolveTransitSky(simpleTodayQuery, simpleTodayState) ?? null;
 
   const simpleTodayDate = useMemo(() => {
     const zone = event.city?.ianaTimezone ?? birthPlace.ianaTimezone;
