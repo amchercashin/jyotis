@@ -3297,7 +3297,9 @@ input[type="time"] {
     gap: 4px;
   }
   .chart-card-head-left {
-    max-width: 60%;
+    /* Keep the chart selector wide enough for "D-1 · Раши" after the rail
+       gained the mode switch; 60% ellipsised the selected chart name. */
+    max-width: 72%;
     gap: 3px;
   }
   .chart-slot-select {
@@ -5051,6 +5053,7 @@ input[type="time"] {
   .info-popover-card,
   .hover-tooltip,
   .toast,
+  .skip-link,
   .no-print {
     display: none !important;
   }

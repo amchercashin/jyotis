@@ -774,12 +774,12 @@ export function App() {
     }
   }, [nowJd, locale, event.city?.ianaTimezone, editor.ianaTimezone]);
 
-  const simpleTodayPlace = event.city
-    ? locale === 'ru'
-      ? event.city.nameRu || event.city.nameEn
-      : event.city.nameEn || event.city.nameRu
-    : anonymize
-      ? undefined
+  const simpleTodayPlace = anonymize
+    ? undefined
+    : event.city
+      ? locale === 'ru'
+        ? event.city.nameRu || event.city.nameEn
+        : event.city.nameEn || event.city.nameRu
       : editor.locationName || undefined;
   const chartTransitLabel =
     eventClock.targetJd !== null ? formatPeriod(eventClock.targetJd, true) : undefined;
