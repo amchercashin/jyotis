@@ -1604,4 +1604,94 @@ describe('React UI component interactions (happy-dom)', () => {
     expect(onToggleLayer).toHaveBeenCalledTimes(3);
     expect(onRotateD1Sign).toHaveBeenCalledWith(null);
   });
+
+  it('explains completed 120-year Vimshottari cycle calmly in DashaTree and preserves today background in SimpleReadingWorkspace', () => {
+    const chart = makeTestChart();
+    const lastMd = chart.vimshottari.mahadashas[chart.vimshottari.mahadashas.length - 1]!;
+    const afterCycleJd = lastMd.endJd + 365 * 20;
+
+    const lookup = {
+      selection: { ...NOW_AT_BIRTHPLACE, time: null, fixed: null },
+      clock: {
+        date: '2026-12-16T12:00',
+        targetJd: afterCycleJd,
+        offset: 0,
+        observer: { latitude: 48.4011, longitude: 9.9876 },
+        choices: [],
+        problem: null,
+        resolution: null,
+        fixed: false,
+        retry: vi.fn(),
+      },
+      anonymize: false,
+      inspect: vi.fn(),
+      onChange: vi.fn(),
+      hint: false,
+      dismiss: vi.fn(),
+      transitHint: false,
+      dismissTransits: vi.fn(),
+      format: periodDisplay('ru', 'dmy-dot', '24h', 0),
+    };
+    const { container: dashaContainer } = render(
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <DashaTree
+          chart={chart}
+          ephe="ready"
+          retroStyle="rx"
+          lookup={lookup}
+          locale="ru"
+          terminology="localized"
+        />
+      </TermContextProvider>,
+    );
+    const status = dashaContainer.querySelector('[role="status"]');
+    expect(status?.textContent).toContain('120-летний цикл Вимшоттари завершился');
+    expect(status?.className).toContain('period-meta');
+    expect(dashaContainer.querySelectorAll('.dasha-row').length).toBeGreaterThan(0);
+
+    cleanup();
+
+    const transitSky = {
+      jdUt: afterCycleJd,
+      ephemerisSource: 'swieph' as const,
+      grahas: Object.fromEntries(
+        Object.entries(chart.grahas).map(([body, g]) => [
+          body,
+          { ...g, signIndex: ((g.signIndex + 1) % 12) as RashiIndex, degreeInSign: 12.5 },
+        ]),
+      ),
+    } as unknown as TransitResult;
+    const { container: simpleContainer } = render(
+      <TermContextProvider value={DEFAULT_TERM_CTX}>
+        <SimpleReadingWorkspace
+          chart={chart}
+          displayChartTitle="Альберт Эйнштейн"
+          birthDate="1879-03-14"
+          birthTime="11:30:00"
+          utcOffsetMinutes={39.9504}
+          displayPlace="Ульм, DE"
+          corridorMinutes={5}
+          nowJdUt={afterCycleJd}
+          locale="ru"
+          terminology="localized"
+          chartStyle="north"
+          retroStyle="parentheses"
+          selectedGraha={null}
+          onSelectGraha={() => {}}
+          transitSky={transitSky}
+          todayDateLabel="16 декабря 2026"
+          onOpenInput={() => {}}
+          onOpenDb={() => {}}
+          onOpenAi={() => {}}
+          onSwitchToAstrologer={() => {}}
+        />
+      </TermContextProvider>,
+    );
+    const simpleText = simpleContainer.textContent ?? '';
+    expect(simpleText).toContain(
+      '120-летний цикл Вимшоттари для этой исторической карты завершился',
+    );
+    expect(simpleText).toContain('Фон сегодняшнего дня');
+    expect(simpleText).toContain('Цикл Сатурна');
+  });
 });

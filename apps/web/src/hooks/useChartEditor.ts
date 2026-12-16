@@ -36,6 +36,35 @@ import {
 const INITIAL_DEMO = DEMO_CHARTS[0]!;
 const INITIAL_DEMO_DT = splitIsoLocal(INITIAL_DEMO.localDateTime);
 
+/**
+ * Estimates today's modern UTC offset for a carried-over IANA zone so creating
+ * a new chart from a pre-standard-time historical record (e.g. 1879 LMT +00:39:57)
+ * never leaks fractional LMT seconds into a 2026 chart or its offline recovery button.
+ */
+function estimateModernZoneOffsetMinutes(ianaTimezone: string, fallbackMinutes: number): number {
+  if (!ianaTimezone || ianaTimezone === 'UTC') return 0;
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: ianaTimezone,
+      timeZoneName: 'shortOffset',
+    }).formatToParts(new Date());
+    const tzPart = parts.find((p) => p.type === 'timeZoneName')?.value ?? '';
+    if (tzPart === 'GMT' || tzPart === 'UTC') return 0;
+    const match = tzPart.match(/^(?:GMT|UTC)([+-])(\d{1,2})(?::(\d{2}))?$/);
+    if (match) {
+      const sign = match[1] === '-' ? -1 : 1;
+      const hours = Number.parseInt(match[2]!, 10);
+      const mins = match[3] ? Number.parseInt(match[3], 10) : 0;
+      return sign * (hours * 60 + mins);
+    }
+  } catch {
+    // Ignore unsupported IANA / Intl implementations and fall back below.
+  }
+  return Math.abs(fallbackMinutes - Math.round(fallbackMinutes)) > 1e-6
+    ? Math.round(fallbackMinutes / 15) * 15
+    : fallbackMinutes;
+}
+
 interface UseChartEditorParams {
   locale: Locale;
   showToast: (
@@ -156,29 +185,28 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
   const localDateTimeIso = `${birthDate}T${birthTime.length === 5 ? `${birthTime}:00` : birthTime}`;
   const birthYear = parseInt(birthDate.slice(0, 4), 10) || 2000;
 
-  const currentDraftSignature = useMemo(
-    () =>
-      makeEditorDraftSignature({
-        id: activeId,
-        name: chartName,
-        birthDate,
-        birthTime,
-        calendar,
-        locationName,
-        latitude,
-        longitude,
-        ianaTimezone,
-        utcOffsetMinutes,
-        isManualOffset,
-        presetId: calcConfig.presetId,
-        calcConfig,
-        elevationMeters,
-        regionCode,
-        countryCode,
-        folder,
-        tagsInput,
-        notes,
-      }),
+  const currentDraftFields = useMemo(
+    () => ({
+      id: activeId,
+      name: chartName,
+      birthDate,
+      birthTime,
+      calendar,
+      locationName,
+      latitude,
+      longitude,
+      ianaTimezone,
+      utcOffsetMinutes,
+      isManualOffset,
+      presetId: calcConfig.presetId,
+      calcConfig,
+      elevationMeters,
+      regionCode,
+      countryCode,
+      folder,
+      tagsInput,
+      notes,
+    }),
     [
       activeId,
       chartName,
@@ -200,7 +228,34 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
       notes,
     ],
   );
+  const currentDraftSignature = useMemo(
+    () => makeEditorDraftSignature(currentDraftFields),
+    [currentDraftFields],
+  );
   const hasUnsavedEdits = currentDraftSignature !== savedDraftSignature;
+  const autoOffsetSyncRef = useRef({
+    isPristineNewChart: false,
+    draftFields: currentDraftFields,
+  });
+  autoOffsetSyncRef.current = {
+    isPristineNewChart: savedUpdatedAt === null && !hasUnsavedEdits,
+    draftFields: currentDraftFields,
+  };
+
+  // Automatic timezone resolution for a brand-new untouched chart (e.g. after
+  // clicking "New chart" from a historical LMT record) must update the baseline
+  // signature too so async tzdb completion never marks an unedited form dirty.
+  const syncAutoUtcOffset = useCallback((nextOffset: number) => {
+    setUtcOffsetMinutes(nextOffset);
+    if (autoOffsetSyncRef.current.isPristineNewChart) {
+      setSavedDraftSignature(
+        makeEditorDraftSignature({
+          ...autoOffsetSyncRef.current.draftFields,
+          utcOffsetMinutes: nextOffset,
+        }),
+      );
+    }
+  }, []);
 
   // Pending timezone / city responses belong to the previous chart or location.
   const resetCitySearch = useCallback(() => {
@@ -318,7 +373,12 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     // A fixed UTC offset belongs to the previous record and must not leak into
     // an automatic lookup when the IANA zone is simply 'UTC'.
     const hasPriorLocation = Boolean(locationName.trim() || countryCode || regionCode);
-    const nextUtcOffsetMinutes = !ianaTimezone || ianaTimezone === 'UTC' ? 0 : utcOffsetMinutes;
+    const nextUtcOffsetMinutes =
+      !ianaTimezone || ianaTimezone === 'UTC'
+        ? 0
+        : isManualOffset
+          ? estimateModernZoneOffsetMinutes(ianaTimezone, utcOffsetMinutes)
+          : utcOffsetMinutes;
     setActiveId(nextId);
     setFormResetSeq((s) => s + 1);
     setChartName(t.newChart);
@@ -375,6 +435,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     longitude,
     ianaTimezone,
     utcOffsetMinutes,
+    isManualOffset,
     calcConfig,
     resetCitySearch,
   ]);
@@ -630,6 +691,7 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
     ianaTimezone,
     utcOffsetMinutes,
     setUtcOffsetMinutes,
+    syncAutoUtcOffset,
     offsetText,
     setOffsetText,
     offsetFocusedRef,

@@ -3,32 +3,35 @@ import { famousChartToSavedRecord, type FamousChartEntry } from './roddenMeta.ts
 
 export const STARTER_FAMOUS_CHARTS: readonly FamousChartEntry[] = [
   {
-    id: 'famous-putin-1952',
-    category: 'leaders',
-    rodden: 'DD',
-    reliability: 'rectified',
+    id: 'famous-einstein-1879',
+    category: 'culture',
+    rodden: 'AA',
+    reliability: 'verified',
     isStarter: true,
-    lagnaSignIndex: 6, // Libra
-    nameRu: 'Владимир Путин (09:30)',
-    nameEn: 'Vladimir Putin (09:30)',
-    localDateTime: '1952-10-07T09:30:00',
+    lagnaSignIndex: 2, // Gemini
+    nameRu: 'Альберт Эйнштейн',
+    nameEn: 'Albert Einstein',
+    localDateTime: '1879-03-14T11:30:00',
     calendar: 'auto',
-    locationNameRu: 'Ленинград (СПб), RU',
-    locationNameEn: 'Leningrad (St. Petersburg), RU',
-    countryCode: 'RU',
-    regionCode: 'RU-SPE',
-    coordinates: { latitude: 59.9343, longitude: 30.3351, elevationMeters: 12 },
-    ianaTimezone: 'Europe/Moscow',
-    utcOffsetMinutes: 180,
-    isManualOffset: false,
-    summaryRu: 'Малавья в 1-м, стеллиум в 12-м, Паривартана 3↔7 · D-9 на границе',
-    summaryEn: 'Malavya in 1st, 12th-house stellium, 3↔7 Parivartana · D-9 on cusp',
+    locationNameRu: 'Ульм, DE',
+    locationNameEn: 'Ulm, DE',
+    countryCode: 'DE',
+    coordinates: { latitude: 48.4011, longitude: 9.9876, elevationMeters: 478 },
+    ianaTimezone: 'Europe/Berlin',
+    utcOffsetMinutes: 39.9504,
+    isManualOffset: true,
+    historicalNoteRu:
+      'Германия до 1893 г.: местное солнечное время Ульма LMT +00:39:57.',
+    historicalNoteEn:
+      'Pre-1893 Germany: Ulm Local Mean Time LMT +00:39:57.',
+    summaryRu: 'Паривартана 9↔10, Малавья + Ничабханга Меркурия, стеллиум в 10-м',
+    summaryEn: '9↔10 Parivartana, Malavya + Mercury Neecha Bhanga, 10th stellium',
     notesRu:
-      'Источник: официально не верифицировано (Rodden DD). 09:30 MSK — самый распространённый рабочий консенсус; в сидерическом Lahiri это Весы 10°01′ (не путать с западным тропическим Скорпионом!). Малавья-йога Венеры в 1-м, стеллиум Солнце+Меркурий(Варготтама)+Сатурн в 12-м (закрытые структуры), Паривартана Марс(3)↔Юпитер(7), Луна в Тельце (Криттика п.4) в 8-м. Внимание: D-9 стоит в 0.1 мин от границы Стрелец/Козерог — часть школ ректифицирует карту иначе (вплоть до Скорпиона или Девы).',
+      'Источник: официальный реестр г. Ульм (Rodden AA, LMT +00:39:57) и «Notable Horoscopes» Б.В. Рамана (карта №45). Один из лучших учебных эталонов в джйотиш: Близнецы 19°28′, Дхарма-Кармадхипати Паривартана 9↔10 (Юпитер↔Сатурн), Малавья-йога экзальтированной Венеры и полная Ничабханга управителя Лагны Меркурия в 4-планетном стеллиуме 10-го дома (Рыбы), экз. Марс в 8-м, Гаджакесари.',
     notesEn:
-      'Source: unverified officially (Rodden DD). 09:30 MSK is the most widely circulated working consensus; in sidereal Lahiri this is Libra 10°01′ (not Western tropical Scorpio!). Malavya Yoga (Venus in 1st), Sun+Mercury(Vargottama)+Saturn stellium in 12th (covert/intelligence themes), Mars(3)↔Jupiter(7) Parivartana, Moon in Taurus (Krittika p.4) in 8th. Note: D-9 sits 0.1 min from the Sagittarius/Capricorn boundary — several schools rectify to other times (Scorpio or Virgo).',
-    tagsRu: ['политика', 'DD-консенсус', 'ректификация'],
-    tagsEn: ['leaders', 'DD-consensus', 'rectification'],
+      'Source: Ulm civil birth registry (Rodden AA, LMT +00:39:57) and B.V. Raman’s Notable Horoscopes (#45). Arguably the single best Jyotish teaching chart: Gemini 19°28′, Dharma-Karmadhipati 9↔10 Parivartana (Jupiter↔Saturn), Malavya Yoga of exalted Venus canceling debilitation of Lagna lord Mercury in a 4-planet 10th-house stellium (Pisces), exalted Mars in 8th, Gajakesari.',
+    tagsRu: ['наука', 'AA', 'паривартана'],
+    tagsEn: ['science', 'AA', 'parivartana'],
   },
   {
     id: 'famous-trump-1946',
@@ -94,7 +97,7 @@ const STARTER_BASE_TIME_MS = Date.parse('2026-12-06T12:00:00Z');
 
 /**
  * Стартовые карты для чистой личной базы (отсортированы по updatedAt DESC так,
- * чтобы первой шла карта Путина, затем Трампа, затем Маска).
+ * чтобы первой шла карта Эйнштейна, затем Трампа, затем Маска).
  */
 export function buildStarterDemoCharts(locale: 'ru' | 'en' = 'ru'): SavedChartRecord[] {
   return STARTER_FAMOUS_CHARTS.map((entry, idx) => {

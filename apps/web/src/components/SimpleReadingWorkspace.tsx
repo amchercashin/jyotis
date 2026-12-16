@@ -111,6 +111,11 @@ export function SimpleReadingWorkspace({
     : [];
   const mahadasha = activeChain[0];
   const antardasha = activeChain[1];
+  const firstMahadasha = chart.vimshottari?.mahadashas?.[0];
+  const lastMahadasha = chart.vimshottari?.mahadashas?.[chart.vimshottari.mahadashas.length - 1];
+  const historicalVimshottariEnded = Boolean(
+    !mahadasha && firstMahadasha && lastMahadasha && nowJdUt >= lastMahadasha.endJd,
+  );
 
   const shadbala = useMemo(() => {
     try {
@@ -415,37 +420,55 @@ export function SimpleReadingWorkspace({
           </div>
         </section>
 
-        {mahadasha && (
+        {(mahadasha || historicalVimshottariEnded || todayInsights) && (
           <section className="panel simple-section">
             <h2>
               <span>
                 <Term id="dasha.vimshottari">
-                  {ru ? 'Текущий период (Вимшоттари)' : 'Current period (Vimshottari)'}
+                  {mahadasha
+                    ? ru
+                      ? 'Текущий период (Вимшоттари)'
+                      : 'Current period (Vimshottari)'
+                    : ru
+                      ? 'Периоды и фон дня'
+                      : 'Periods & today’s sky'}
                 </Term>
               </span>
             </h2>
-            <div className="simple-period-row tabular">
-              <div className="simple-period-box">
-                <small>{ru ? 'Большой период (Махадаша)' : 'Main period (Mahadasha)'}</small>
-                <strong>{name(mahadasha.lord)}</strong>
-                <span>
-                  {mahadasha.startDate} — {mahadasha.endDate} · {ru ? 'дом' : 'house'}{' '}
-                  {chart.grahas[mahadasha.lord].wholeSignHouse} (
-                  {HOUSE_TOPICS[chart.grahas[mahadasha.lord].wholeSignHouse - 1]![locale]})
-                </span>
-              </div>
-              {antardasha && (
+            {mahadasha ? (
+              <div className="simple-period-row tabular">
                 <div className="simple-period-box">
-                  <small>{ru ? 'Подпериод (Антардаша)' : 'Sub-period (Antardasha)'}</small>
-                  <strong>{name(antardasha.lord)}</strong>
+                  <small>{ru ? 'Большой период (Махадаша)' : 'Main period (Mahadasha)'}</small>
+                  <strong>{name(mahadasha.lord)}</strong>
                   <span>
-                    {antardasha.startDate} — {antardasha.endDate} · {ru ? 'дом' : 'house'}{' '}
-                    {chart.grahas[antardasha.lord].wholeSignHouse} (
-                    {HOUSE_TOPICS[chart.grahas[antardasha.lord].wholeSignHouse - 1]![locale]})
+                    {mahadasha.startDate} — {mahadasha.endDate} · {ru ? 'дом' : 'house'}{' '}
+                    {chart.grahas[mahadasha.lord].wholeSignHouse} (
+                    {HOUSE_TOPICS[chart.grahas[mahadasha.lord].wholeSignHouse - 1]![locale]})
                   </span>
                 </div>
-              )}
-            </div>
+                {antardasha && (
+                  <div className="simple-period-box">
+                    <small>{ru ? 'Подпериод (Антардаша)' : 'Sub-period (Antardasha)'}</small>
+                    <strong>{name(antardasha.lord)}</strong>
+                    <span>
+                      {antardasha.startDate} — {antardasha.endDate} · {ru ? 'дом' : 'house'}{' '}
+                      {chart.grahas[antardasha.lord].wholeSignHouse} (
+                      {HOUSE_TOPICS[chart.grahas[antardasha.lord].wholeSignHouse - 1]![locale]})
+                    </span>
+                  </div>
+                )}
+              </div>
+            ) : (
+              historicalVimshottariEnded &&
+              firstMahadasha &&
+              lastMahadasha && (
+                <p className="simple-now-note" role="status">
+                  {ru
+                    ? `120-летний цикл Вимшоттари для этой исторической карты завершился (${firstMahadasha.startDate.slice(0, 4)}–${lastMahadasha.endDate.slice(0, 4)}). Периоды на любую дату жизни можно посмотреть в режиме астролога.`
+                    : `The 120-year Vimshottari cycle for this historical chart ended (${firstMahadasha.startDate.slice(0, 4)}–${lastMahadasha.endDate.slice(0, 4)}). You can inspect periods for any date of life in Astrologer mode.`}
+                </p>
+              )
+            )}
             {todayInsights && (
               <>
                 <div className="simple-now-head">

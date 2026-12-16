@@ -22,6 +22,7 @@ beforeEach(async () => {
     // Suppress starter seeding; each test starts from an explicit saved chart.
     await db.meta.put({ key: 'seeded_v1', value: 'true' });
     await db.meta.put({ key: 'seeded_v2', value: 'true' });
+    await db.meta.put({ key: 'seeded_v3', value: 'true' });
   });
 });
 

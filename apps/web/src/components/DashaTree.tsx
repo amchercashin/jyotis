@@ -163,6 +163,13 @@ export const DashaTree = memo(function DashaTree({
   const { offset, targetJd: target } = lookup.clock;
   const balYears = Math.floor(vimshottari.balanceYears);
   const balMonths = Math.floor((vimshottari.balanceYears - balYears) * 12);
+  const firstMd = vimshottari.mahadashas[0];
+  const lastMd = vimshottari.mahadashas[vimshottari.mahadashas.length - 1];
+  const vimshottariEnded = Boolean(lastMd && target !== null && target >= lastMd.endJd);
+  const cycleSpan =
+    firstMd && lastMd
+      ? `${lookup.format(firstMd.startJd, false)} — ${lookup.format(lastMd.endJd, false)}`
+      : '';
   const activeChain = useMemo(
     () =>
       target === null ? [] : findActiveVimshottariChainFromSummary(vimshottari, birthJdUt, target),
@@ -231,17 +238,24 @@ export const DashaTree = memo(function DashaTree({
             ))}
           </div>
         ) : (
-          target !== null && (
+          target !== null &&
+          (target < birthJdUt ? (
             <p className="notice-warn" role="status">
-              {target < birthJdUt
-                ? ru
-                  ? 'Событие раньше рождения.'
-                  : 'The event precedes birth.'
-                : ru
-                  ? 'Дата за пределами рассчитанных периодов.'
-                  : 'The date falls outside the computed periods.'}
+              {ru ? 'Событие раньше рождения.' : 'The event precedes birth.'}
             </p>
-          )
+          ) : vimshottariEnded ? (
+            <p className={lookup.selection.time ? 'notice-warn' : 'period-meta'} role="status">
+              {ru
+                ? `120-летний цикл Вимшоттари завершился${cycleSpan ? ` (${cycleSpan})` : ''}. Укажите дату события внутри этого диапазона или раскройте Махадаши ниже.`
+                : `The 120-year Vimshottari cycle ended${cycleSpan ? ` (${cycleSpan})` : ''}. Enter an event date within this span or expand the Mahadashas below.`}
+            </p>
+          ) : (
+            <p className="notice-warn" role="status">
+              {ru
+                ? 'Дата за пределами рассчитанных периодов.'
+                : 'The date falls outside the computed periods.'}
+            </p>
+          ))
         ))}
       <TransitPanel
         chart={chart}

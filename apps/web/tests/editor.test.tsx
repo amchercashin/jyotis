@@ -146,6 +146,29 @@ describe('Chart editor', () => {
     expect(result.current.utcOffsetMinutes).toBe(0);
   });
 
+  it('replaces a manual historical LMT offset with a clean modern offset on New Chart and stays clean on auto-sync', () => {
+    const { result } = setup();
+    // Starter demo is Einstein (Europe/Berlin, manual LMT +00:39:57 -> 39.9504 min)
+    expect(result.current.isManualOffset).toBe(true);
+    expect(result.current.utcOffsetMinutes).toBeCloseTo(39.9504, 3);
+
+    act(() => result.current.handleNewChart());
+    expect(result.current.isManualOffset).toBe(false);
+    expect([60, 120]).toContain(result.current.utcOffsetMinutes);
+    expect(result.current.hasUnsavedEdits).toBe(false);
+
+    // Async tzdb resolution on a pristine new chart must not mark it dirty.
+    act(() => result.current.syncAutoUtcOffset(120));
+    expect(result.current.utcOffsetMinutes).toBe(120);
+    expect(result.current.hasUnsavedEdits).toBe(false);
+
+    // Once the user edits the chart, auto-sync preserves dirty state.
+    act(() => result.current.setChartName('Новая запись'));
+    expect(result.current.hasUnsavedEdits).toBe(true);
+    act(() => result.current.syncAutoUtcOffset(60));
+    expect(result.current.hasUnsavedEdits).toBe(true);
+  });
+
   it('autosaves an edited chart, flushes on pagehide/beforeunload and restores it as dirty', async () => {
     vi.useFakeTimers();
     clearChartDraft();

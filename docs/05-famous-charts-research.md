@@ -1,6 +1,7 @@
 # 05. Исследование: эталонные и известные карты для обучения и разбора в Jyotish
 
 > **Статус:** **реализовано в v0.4.0** — 36 кураторских карт вынесены в [famousCharts.ts](../apps/web/src/data/famousCharts.ts) (3 стартовые карты в [starterCharts.ts](../apps/web/src/data/starterCharts.ts), метаданные Родден в [roddenMeta.ts](../apps/web/src/data/roddenMeta.ts)) и верифицируются автотестами [famousCharts.test.ts](../apps/web/tests/famousCharts.test.ts). Ниже сохранено исходное исследование и обоснование отбора.  
+> **Обновление 16.12.2026:** заглавная стартовая карта заменена на Альберта Эйнштейна (`AA`); Трамп и Маск остаются стартовыми, Путин (`DD`) перенесён в библиотеку. Артефакт — [famousCharts.test.ts](../apps/web/tests/famousCharts.test.ts).
 > **Проверка расчётов:** все приведённые ниже градусы Лагны, знаки D-9/D-10, Луна, накшатры, йоги и чувствительность ко времени рассчитаны и перепроверены локально через движок `@jyotish/core` (`Swiss Ephemeris WASM`, пресет `classic_ru`: **Standard Lahiri + True Nodes**) и `@jyotish/geo` (историческая `IANA tzdata + backzone`).
 
 ---

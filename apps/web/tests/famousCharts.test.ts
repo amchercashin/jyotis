@@ -82,9 +82,9 @@ describe('FAMOUS_CHARTS dataset integrity & astronomical verification', () => {
     }
   });
 
-  it('seeds compact starter DEMO_CHARTS in Putin → Trump → Musk order with descending updatedAt', () => {
+  it('seeds compact starter DEMO_CHARTS in Einstein → Trump → Musk order with descending updatedAt', () => {
     expect(DEMO_CHARTS.map((c) => c.id)).toEqual([
-      'famous-putin-1952',
+      'famous-einstein-1879',
       'famous-trump-1946',
       'famous-musk-1971',
     ]);
@@ -93,6 +93,20 @@ describe('FAMOUS_CHARTS dataset integrity & astronomical verification', () => {
     for (const demo of DEMO_CHARTS) {
       expect(isUntouchedDemoChart(demo)).toBe(true);
     }
+    expect(FAMOUS_CHARTS_BY_ID.get('famous-einstein-1879')?.isStarter).toBe(true);
+    expect(FAMOUS_CHARTS_BY_ID.get('famous-putin-1952')?.isStarter).toBeUndefined();
+  });
+
+  it('keeps the AA Einstein chart as the first starter and the DD Putin chart in the library only', () => {
+    const starters = FAMOUS_CHARTS.filter((c) => c.isStarter).map((c) => c.id);
+    expect(starters).toEqual(['famous-einstein-1879', 'famous-trump-1946', 'famous-musk-1971']);
+    const einstein = FAMOUS_CHARTS[0]!;
+    expect(einstein.id).toBe('famous-einstein-1879');
+    expect(einstein.rodden).toBe('AA');
+    const putin = FAMOUS_CHARTS_BY_ID.get('famous-putin-1952');
+    expect(putin).toBeDefined();
+    expect(putin?.rodden).toBe('DD');
+    expect(putin?.isStarter).toBeUndefined();
   });
 
   it('still recognizes untouched legacy v1 demo charts without triggering false own-chart counts', () => {

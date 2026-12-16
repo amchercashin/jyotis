@@ -124,6 +124,45 @@ const LEGACY_V1_DEMO_BY_ID = new Map<string, SavedChartRecord>(
   LEGACY_V1_DEMO_CHARTS.map((c) => [c.id, c]),
 );
 
+/**
+ * Прежняя стартовая карта v2 (до замены заглавной карты на Эйнштейна AA в v3).
+ * Хранится отдельно от ленивого чанка famousCharts.ts, чтобы:
+ * 1) корректно распознавать нетронутые записи из ранних v2-баз без seedFingerprint
+ *    (без ложных напоминаний о бэкапе);
+ * 2) безопасно заменить только нетронутую стартовую запись Путина на Эйнштейна
+ *    у существующих пользователей при обновлении v2 → v3.
+ */
+const LEGACY_V2_RETIRED_STARTERS: readonly SavedChartRecord[] = [
+  {
+    id: 'famous-putin-1952',
+    schemaVersion: STORAGE_SCHEMA_VERSION,
+    name: 'Владимир Путин (09:30)',
+    localDateTime: '1952-10-07T09:30:00',
+    calendar: 'auto',
+    locationName: 'Ленинград (СПб), RU',
+    countryCode: 'RU',
+    regionCode: 'RU-SPE',
+    coordinates: { latitude: 59.9343, longitude: 30.3351, elevationMeters: 12 },
+    ianaTimezone: 'Europe/Moscow',
+    utcOffsetMinutes: 180,
+    isManualOffset: false,
+    tags: ['политика', 'DD-консенсус', 'ректификация'],
+    notes:
+      'Источник: официально не верифицировано (Rodden DD). 09:30 MSK — самый распространённый рабочий консенсус; в сидерическом Lahiri это Весы 10°01′ (не путать с западным тропическим Скорпионом!). Малавья-йога Венеры в 1-м, стеллиум Солнце+Меркурий(Варготтама)+Сатурн в 12-м (закрытые структуры), Паривартана Марс(3)↔Юпитер(7), Луна в Тельце (Криттика п.4) в 8-м. Внимание: D-9 стоит в 0.1 мин от границы Стрелец/Козерог — часть школ ректифицирует карту иначе (вплоть до Скорпиона или Девы).',
+    presetId: 'classic_ru',
+    createdAt: '2026-12-06T12:00:03.000Z',
+    updatedAt: '2026-12-06T12:00:03.000Z',
+  },
+];
+
+const LEGACY_V2_RETIRED_BY_ID = new Map<string, SavedChartRecord>(
+  LEGACY_V2_RETIRED_STARTERS.map((c) => [c.id, c]),
+);
+
+const V2_TO_V3_STARTER_REPLACEMENTS: ReadonlyMap<string, string> = new Map([
+  ['famous-putin-1952', 'famous-einstein-1879'],
+]);
+
 function matchesTemplateRecord(record: SavedChartRecord, template: SavedChartRecord): boolean {
   return (
     record.updatedAt === template.updatedAt && chartContentKey(record) === chartContentKey(template)
@@ -155,6 +194,8 @@ export function isUntouchedDemoChart(record: SavedChartRecord): boolean {
   }
   const demo = DEMO_CHARTS_BY_ID.get(record.id);
   if (demo && matchesTemplateRecord(record, demo)) return true;
+  const retiredV2 = LEGACY_V2_RETIRED_BY_ID.get(record.id);
+  if (retiredV2 && matchesTemplateRecord(record, retiredV2)) return true;
   return isUntouchedLegacyV1DemoChart(record);
 }
 
@@ -163,6 +204,7 @@ export interface StarterSyncPlan {
   readonly toDeleteIds: string[];
   readonly markSeededV1: boolean;
   readonly markSeededV2: boolean;
+  readonly markSeededV3: boolean;
 }
 
 /**
@@ -171,21 +213,25 @@ export interface StarterSyncPlan {
  * 1. Пользовательские карты и отредактированные копии стартовых карт НИКОГДА не перезаписываются.
  * 2. Удалённые пользователем стартовые карты (soft-deleted) НИКОГДА не воскрешаются.
  * 3. Нетронутые стартовые карты в IndexedDB мягко обновляются при обновлении данных библиотеки.
+ * 4. При переходе v2 → v3 нетронутая стартовая запись Путина заменяется на Эйнштейна AA,
+ *    не затрагивая отредактированные или удалённые пользователем записи.
  */
 export function planStarterChartsSync(
   allRecords: readonly SavedChartRecord[],
   starterCharts: readonly SavedChartRecord[],
-  meta: { seededV1: boolean; seededV2: boolean },
+  meta: { seededV1: boolean; seededV2: boolean; seededV3?: boolean },
 ): StarterSyncPlan {
+  const seededV3 = Boolean(meta.seededV3);
   const active = allRecords.filter((c) => !c.deletedAt);
 
   if (active.length === 0) {
-    if (!meta.seededV1 && !meta.seededV2) {
+    if (!meta.seededV1 && !meta.seededV2 && !seededV3) {
       return {
         toPut: [...starterCharts],
         toDeleteIds: [],
         markSeededV1: true,
         markSeededV2: true,
+        markSeededV3: true,
       };
     }
     return {
@@ -193,21 +239,40 @@ export function planStarterChartsSync(
       toDeleteIds: [],
       markSeededV1: false,
       markSeededV2: !meta.seededV2,
+      markSeededV3: !seededV3,
     };
   }
 
-  // Безопасная замена v1 → v2+, только если пользователь ни разу не добавлял и не правил карты.
+  // Безопасная замена v1 → v3, только если пользователь ни разу не добавлял и не правил карты.
   if (!meta.seededV2 && active.every((c) => isUntouchedLegacyV1DemoChart(c))) {
     return {
       toPut: [...starterCharts],
       toDeleteIds: active.map((c) => c.id),
       markSeededV1: !meta.seededV1,
       markSeededV2: true,
+      markSeededV3: true,
     };
   }
 
   const starterById = new Map(starterCharts.map((c) => [c.id, c]));
+  const allById = new Map(allRecords.map((c) => [c.id, c]));
   const toPut: SavedChartRecord[] = [];
+  const toDeleteIds: string[] = [];
+
+  if (!seededV3) {
+    for (const rec of active) {
+      const replacementId = V2_TO_V3_STARTER_REPLACEMENTS.get(rec.id);
+      if (!replacementId || !isUntouchedDemoChart(rec)) continue;
+      toDeleteIds.push(rec.id);
+      const replacement = starterById.get(replacementId);
+      // Never overwrite an active copy or resurrect a soft-deleted record of the replacement chart.
+      if (replacement && !allById.has(replacement.id)) {
+        toPut.push(
+          replacement.seedFingerprint ? replacement : stampStarterChartRecord(replacement),
+        );
+      }
+    }
+  }
 
   for (const rec of active) {
     const latestStarter = starterById.get(rec.id);
@@ -230,9 +295,10 @@ export function planStarterChartsSync(
 
   return {
     toPut,
-    toDeleteIds: [],
+    toDeleteIds,
     markSeededV1: false,
     markSeededV2: !meta.seededV2,
+    markSeededV3: !seededV3,
   };
 }
 
@@ -642,22 +708,25 @@ export function parseChartsBackupJson(
 
 export class IndexedDbChartRepository implements ChartRepository {
   async list(): Promise<SavedChartRecord[]> {
-    const [all, seededV1Row, seededV2Row] = await Promise.all([
+    const [all, seededV1Row, seededV2Row, seededV3Row] = await Promise.all([
       db.charts.orderBy('updatedAt').reverse().toArray(),
       db.meta.get('seeded_v1'),
       db.meta.get('seeded_v2'),
+      db.meta.get('seeded_v3'),
     ]);
 
     const plan = planStarterChartsSync(all, DEMO_CHARTS, {
       seededV1: Boolean(seededV1Row),
       seededV2: Boolean(seededV2Row),
+      seededV3: Boolean(seededV3Row),
     });
 
     if (
       plan.toPut.length > 0 ||
       plan.toDeleteIds.length > 0 ||
       plan.markSeededV1 ||
-      plan.markSeededV2
+      plan.markSeededV2 ||
+      plan.markSeededV3
     ) {
       await db.transaction('rw', [db.charts, db.meta], async () => {
         if (plan.toDeleteIds.length > 0) {
@@ -671,6 +740,9 @@ export class IndexedDbChartRepository implements ChartRepository {
         }
         if (plan.markSeededV2) {
           await db.meta.put({ key: 'seeded_v2', value: 'true' });
+        }
+        if (plan.markSeededV3) {
+          await db.meta.put({ key: 'seeded_v3', value: 'true' });
         }
       });
 
@@ -743,6 +815,7 @@ export class IndexedDbChartRepository implements ChartRepository {
       await db.charts.put(clean);
       await db.meta.put({ key: 'seeded_v1', value: 'true' });
       await db.meta.put({ key: 'seeded_v2', value: 'true' });
+      await db.meta.put({ key: 'seeded_v3', value: 'true' });
       return clean;
     });
     notifyChartChange();
@@ -802,6 +875,7 @@ export class IndexedDbChartRepository implements ChartRepository {
       if (plan.records.length) await db.charts.bulkPut(plan.records);
       await db.meta.put({ key: 'seeded_v1', value: 'true' });
       await db.meta.put({ key: 'seeded_v2', value: 'true' });
+      await db.meta.put({ key: 'seeded_v3', value: 'true' });
       return plan;
     });
     if (result.records.length > 0) notifyChartChange();

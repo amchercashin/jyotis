@@ -96,10 +96,10 @@ test('S1: a new chart keeps the previous city visible and warns instead of inher
   await waitForApp(page);
   await page.getByRole('button', { name: 'Новая карта' }).click();
   await expect(page.locator('.toast')).toContainText('Локация «');
-  await expect(page.locator('input[placeholder*="Город"]')).toHaveValue(/Ленинград/);
+  await expect(page.locator('input[placeholder*="Город"]')).toHaveValue(/Ульм/);
   // Coordinates/zone belong to that visibly carried city, not to an empty label.
-  await expect(page.locator('input[placeholder="55.7558"]')).toHaveValue('59.9343');
-  await expect(page.locator('input[placeholder="37.6173"]')).toHaveValue('30.3351');
+  await expect(page.locator('input[placeholder="55.7558"]')).toHaveValue('48.4011');
+  await expect(page.locator('input[placeholder="37.6173"]')).toHaveValue('9.9876');
 });
 
 test('S2: edits autosave as a draft, survive reload with a toast, and are cleared after Save', async ({
@@ -163,7 +163,7 @@ test('S2b: discarding the restored draft via toast clears it and returns to the 
   await expect(page.locator('.toast .toast-action')).toHaveText('Сбросить черновик');
   await page.locator('.toast .toast-action').click();
   await expect(page.locator('.toast')).toHaveCount(0);
-  await expect(page.locator('.right-meta-who strong')).toContainText('Владимир Путин');
+  await expect(page.locator('.right-meta-who strong')).toContainText('Альберт Эйнштейн');
   expect(await draftKeys(page)).toHaveLength(0);
 });
 
@@ -236,7 +236,7 @@ test('S3b: a chart hash pasted into an open dirty tab asks first and consumes th
   await page.evaluate((h) => {
     location.hash = h;
   }, hash);
-  await expect(page.locator('.right-meta-who strong')).toContainText('Владимир Путин');
+  await expect(page.locator('.right-meta-who strong')).toContainText('Альберт Эйнштейн');
   expect(await page.evaluate(() => location.hash)).toBe('');
   await expect(page.locator('textarea[aria-label="Заметки"]')).toHaveValue(
     'Черновик перед переходом',
@@ -363,7 +363,7 @@ test('S1b: holding a city option for 500 ms still selects it', async ({ page }) 
   await page.waitForTimeout(500);
   await page.mouse.up();
   await expect(cityInput).toHaveValue(/Москва/);
-  await expect(cityInput).not.toHaveValue(/Ленинград/);
+  await expect(cityInput).not.toHaveValue(/Ульм/);
   await expect(page.getByText(/Локация перенесена из предыдущей карты/)).toHaveCount(0);
 });
 
@@ -373,6 +373,37 @@ test('boot: missing timezone data dismisses the splash and exposes recovery', as
 }) => {
   await context.route('**/geo/tz-transitions.json.gz*', (route) => route.abort());
   await page.goto(APP, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#jyotish-boot')).toHaveCount(0, { timeout: 25_000 });
+  // The starter Einstein chart is a documented manual LMT record and therefore
+  // does not need the tz database. A new chart switches to automatic lookup,
+  // which is the path that must recover when the timezone dataset is missing.
+  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await expect(page.getByRole('alert')).toContainText(
+    'Не удалось проверить часовой пояс. Проверьте смещение UTC.',
+    { timeout: 20_000 },
+  );
+  const manualBtn = page.getByRole('button', { name: /^Задать вручную UTC/ });
+  await expect(manualBtn).toBeVisible();
+  // Must NOT leak Einstein's historical LMT (+00:39:57) into the 2026 recovery button.
+  await expect(manualBtn).not.toContainText('00:39');
+});
+
+test('boot: missing timezone data also dismisses the splash when the top chart uses auto-UTC', async ({
+  page,
+  context,
+}) => {
+  // First boot normally and save a chart with automatic UTC lookup (isManualOffset: false)
+  // so it becomes list[0] on the next load.
+  await waitForApp(page);
+  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await page.getByLabel('Имя / название').fill('Auto-UTC Boot Chart');
+  await page.getByRole('button', { name: 'Сохранить карту' }).click();
+  await expect(page.locator('.toast')).toContainText('сохранена');
+
+  // Now block tzdb before reloading: boot MUST dismiss #jyotish-boot via zoneFailed recovery
+  // and immediately expose "Проверить UTC".
+  await context.route('**/geo/tz-transitions.json.gz*', (route) => route.abort());
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('#jyotish-boot')).toHaveCount(0, { timeout: 25_000 });
   await expect(page.getByRole('button', { name: 'Проверить UTC' })).toBeVisible({
     timeout: 20_000,

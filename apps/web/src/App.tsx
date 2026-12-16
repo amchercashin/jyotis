@@ -235,7 +235,7 @@ export function App() {
       regionCode: editor.regionCode,
       utcOffsetMinutes: editor.utcOffsetMinutes,
       isManualOffset: editor.isManualOffset,
-      onSyncUtcOffset: editor.setUtcOffsetMinutes,
+      onSyncUtcOffset: editor.syncAutoUtcOffset,
       latitude: editor.latitude,
       longitude: editor.longitude,
       elevationMeters: editor.elevationMeters,

@@ -553,7 +553,8 @@ export function BirthDataDrawer({
           className={`tz-compact-bar tabular ${
             zoneProblem ||
             (
-              tzResolution &&
+              !isManualOffset &&
+                tzResolution &&
                 (tzResolution.isAmbiguousDst ||
                   tzResolution.isNonExistentGap ||
                   tzResolution.sourceType === 'regional_override' ||

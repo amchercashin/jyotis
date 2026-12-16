@@ -82,7 +82,7 @@ describe('Real-world A4 pagination audit across all 36 FAMOUS_CHARTS', () => {
     // real 190 mm print column (248 mm + 2.8 mm body gaps). The hard invariant is
     // now: no chart exceeds 3 A4 sheets, and every page stays within budget.
     expect(overThreeCount, 'charts exceeding 3 A4 sheets').toBe(0);
-    // Starter control charts (Putin stellium/borderline D-9, Trump AA, Musk B) stay
+    // Starter control charts (Einstein AA, Trump AA, Musk B) stay
     // within the 2–3 sheet limit; at least a quarter of the library still prints as 2 sheets.
     for (const entry of FAMOUS_CHARTS.filter((c) => c.isStarter)) {
       const row = summaryRows.find((r) => r.startsWith(`${entry.id}:`));
