@@ -35,6 +35,10 @@
       "workingTranslation": {
         "ru": "Если владыка Сукхи в Сукха-бхаве или там находится владыка лагны и на него падает благой взгляд, предскажи рождённому полное счастье в доме.",
         "en": "If the lord of Sukha occupies Sukha-bhāva or the lord of the lagna is there, with a benefic aspect upon him, predict complete domestic happiness for the person born."
+      },
+      "commentary": {
+        "ru": "Неясно, относится ли śubhadṛṣṭe к обоим вариантам или лишь ко второму.",
+        "en": "It is unclear whether śubhadṛṣṭe applies to both options or only to the second."
       }
     },
     {
@@ -68,6 +72,10 @@
       "workingTranslation": {
         "ru": "Если владыка дома Бандху благой, соединён с благой грахой и под её взглядом, а Шашиджа в лагне, человек будет в почёте у родных.",
         "en": "If the lord of the house of Bandhu is a benefic, joined to and aspected by a benefic graha, and Śaśija is in the lagna, the person will be honoured by relatives."
+      },
+      "commentary": {
+        "ru": "Возможен разбор с именем Саумья. В yutekṣite не указано, обязательны ли оба условия.",
+        "en": "An analysis reading the name Saumya is possible; yutekṣite does not specify whether both conditions are required."
       }
     },
     {
@@ -90,6 +98,10 @@
       "workingTranslation": {
         "ru": "Если владыка Сукхи в одной из кендр, Бхригу тоже в кендре, а Шашиджа в раши своей уччи, предскажи матери полное счастье.",
         "en": "If the lord of Sukha occupies a kendra, Bhṛgu is likewise in a kendra and Śaśija is in the rāśi of his ucca, predict complete happiness for the mother."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «полное счастье от матери».",
+        "en": "The sense “complete happiness from the mother” is also possible."
       }
     },
     {
@@ -112,6 +124,10 @@
       "workingTranslation": {
         "ru": "Если Сукха приходится на подвижный знак и в ней стоит владыка этого раши, а Бхаума в шестом [доме] или в Вьяе, человек теряет дар речи.",
         "en": "If Sukha falls in a movable sign and its rāśi lord is there, while Bhauma occupies the sixth [house] or Vyaya, the person loses the power of speech."
+      },
+      "commentary": {
+        "ru": "Связь подвижного знака, Сукхи и её владыки нарушена. Предложенное распределение положений предположительно.",
+        "en": "The link between the movable sign, Sukha, and its lord is broken; the proposed assignment of placements is tentative."
       }
     },
     {
@@ -123,6 +139,10 @@
       "workingTranslation": {
         "ru": "Если владыка лагны благой, владыка Сукхи в раши ничи, карака в Вьяя-бхаве, а владыка Сукхи связан с Лабхой…",
         "en": "If the lord of the lagna is a benefic, the lord of Sukha occupies the rāśi of his nīca, the kāraka is in Vyaya-bhāva and the lord of Sukha is connected with Lābha…"
+      },
+      "commentary": {
+        "ru": "Возможны отдельные сочетания. saumye может обозначать Будху.",
+        "en": "Separate combinations are possible; saumye may denote Budha."
       }
     },
     {

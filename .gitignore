@@ -10,3 +10,12 @@ coverage/
 tools/verify/swe_ref
 test-results/
 playwright-report/
+
+# Intermediate BPHS translation pipeline outputs for future batches (20–97):
+# accepted translations/notes are tracked in tools/texts/renderings*.tsv and packages/knowledge/texts/.
+# Already-tracked full-book/input/* and out/ch-001..019.json remain intact while parallel Codex runs are active.
+tools/texts/pilots/codex-bphs/full-book/out/ch-*.json
+tools/texts/pilots/codex-bphs/full-book/review/ch-*.review.md
+tools/texts/pilots/codex-bphs/full-book/review/ch-*.fixes.md
+tools/texts/pilots/codex-bphs/full-book/review/CODEX_FIX_REQUEST.md
+tools/texts/pilots/codex-bphs/chapter-3/out/ch-*.json

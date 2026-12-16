@@ -24,9 +24,9 @@ tools/texts/pilots/codex-bphs/
     ├── manifest.json          ← список глав, число стихов, sha256
     ├── schema.json            ← JSON Schema результата (справочно)
     ├── job-order.txt          ← порядок: 001, 002, 004…097 (глава 003 пропущена — уже переведена)
-    ├── input/ch-001.json … ch-097.json  ← source-only входы (97 файлов)
+    ├── input/ch-001.json … ch-097.json  ← source-only входы (97 файлов; после завершения всех глав можно убрать из git)
     ├── validate.py            ← валидатор (одна глава, --all, --next)
-    └── out/                   ← сюда Codex пишет ch-001.json, ch-002.json, ch-004.json …
+    └── out/                   ← сюда Codex пишет ch-XXX.json (новые ch-020…097 в .gitignore; в git хранится terms.md)
 ```
 
 ## Главный сценарий: остальные 96 глав, глава 3 уже переведена
@@ -75,9 +75,14 @@ python3 validate.py out/ch-003.json
    [FIX_PROMPT.md](FIX_PROMPT.md). Codex сам сверяет каждое замечание по
    санскриту, вносит минимальные правки или отклоняет с причиной; после
    правок `validate.py` должен снова дать `OK`.
-3. **Финальная интеграция** — интегратор (я): добавить принятые `out/ch-XXX.json`
-   в `tools/texts/renderings.tsv`, запустить `tools/texts/build.py` и тесты,
-   обновить счётчики и документацию, запушить `main` и проверить live-версию.
+3. **Финальная интеграция** — интегратор (я): добавить принятые переводы из
+   `out/ch-XXX.json` в `tools/texts/renderings.tsv`, а открытые `uncertainties`
+   — двуязычно в `tools/texts/renderings-notes.tsv` (`commentary` в читалке),
+   запустить `tools/texts/build.py` и тесты, обновить счётчики и документацию.
+   Новые `out/ch-*.json` (главы 20–97) и поглавные `review/ch-*.md` находятся в
+   `.gitignore` и в git не коммитятся (в git остаются `out/terms.md`,
+   `review/SUMMARY.md` и итоговый отчёт в `docs/reviews/`). После завершения
+   всего тома (97 глав) можно убрать из git и `full-book/input/` + `out/ch-001..019.json`.
    Последний шаг — не Codex.
 
 ## Что важно не делать

@@ -46,6 +46,10 @@
       "workingTranslation": {
         "ru": "Один лишь сильный Джива в лагне уничтожает всё скопище бед, как поклон Шулину, совершённый с преданностью, истребляет грехи.",
         "en": "A strong Jīva alone in the lagna destroys a whole host of misfortunes, just as a devoted bow to Śūlin wipes away sins."
+      },
+      "commentary": {
+        "ru": "Винительный pāpakṣayam с hanti синтаксически затруднителен. Сравнение передано по смыслу.",
+        "en": "The accusative pāpakṣayam with hanti is syntactically awkward; the comparison is rendered according to sense."
       }
     },
     {
@@ -68,6 +72,10 @@
       "workingTranslation": {
         "ru": "Рождение ночью в светлую пакшу, когда на лагну смотрит благая [граха], а в тёмную пакшу — наоборот, также устраняет аришту.",
         "en": "Birth at night in the bright pakṣa, with the lagna aspected by a benefic [graha], and the reverse in the dark pakṣa, likewise cancels ariṣṭa."
+      },
+      "commentary": {
+        "ru": "По смыслу viparītam может подразумевать рождение днём. Неясно, касается ли перемена также взгляда на лагну.",
+        "en": "In context viparītam may imply daytime birth; it is unclear whether the reversal also applies to the aspect on the lagna."
       }
     },
     {
@@ -90,6 +98,10 @@
       "workingTranslation": {
         "ru": "Когда Гуру и Бхаума соединены или на Куджу смотрит Гуру, [Куджа], уничтожив аришту без остатка, принесёт благо матери.",
         "en": "When Guru and Bhauma are joined or Guru aspects Kuja, [Kuja] will destroy every trace of ariṣṭa and bring good fortune to the mother."
+      },
+      "commentary": {
+        "ru": "Единственное число во второй строке отнесено к Кудже. Подразумеваться может и само сочетание.",
+        "en": "The singular in the second line is taken to refer to Kuja, though the combination itself may be intended."
       }
     },
     {
@@ -101,6 +113,10 @@
       "workingTranslation": {
         "ru": "Когда пагубная [граха] в четвёртом или десятом [доме] стоит между благими, а благие занимают кендры и триконы, эта йога приносит счастье отцу.",
         "en": "When a malefic [graha] in the fourth or tenth [house] stands between benefics, with benefics in kendras and trikoṇas, this yoga brings happiness to the father."
+      },
+      "commentary": {
+        "ru": "Возможно, четвёртый и десятый дома подразумеваются вместе.",
+        "en": "The fourth and tenth houses may be intended together."
       }
     },
     {
@@ -112,6 +128,10 @@
       "workingTranslation": {
         "ru": "Когда пагубные [грахи] находятся между благими, а благие — в кендрах и триконах, [эта йога] тотчас уничтожает аришту, но не плод, происходящий от данной бхавы.",
         "en": "When malefic [grahas] lie between benefics and benefics occupy kendras and trikoṇas, [this yoga] at once cancels ariṣṭa, but not the result arising from the bhāva in question."
+      },
+      "commentary": {
+        "ru": "Конечное na tat допускает и чтение «такой плод от этой бхавы не [возникает]».",
+        "en": "The closing na tat also admits the reading “such a result from this bhāva does not [arise]”."
       }
     }
   ]

@@ -24,6 +24,10 @@
       "workingTranslation": {
         "ru": "Если владыка Дехи (тела) вместе с пагубной [грахой] стоит в восьмом [доме], в Ари или Вьяе, он лишает телесного благополучия. Владыка Анги в кендре или коне всегда сулит телесное благополучие.",
         "en": "The lord of Deha (the body), if with a malefic [graha] in the eighth [house], Ari or Vyaya, takes away bodily well-being. The lord of Aṅga in a kendra or koṇa always promises bodily well-being."
+      },
+      "commentary": {
+        "ru": "Возможен разбор, при котором соединение с пагубной грахой и положение в этих домах — отдельные условия.",
+        "en": "An analysis where conjunction with a malefic graha and placement in these houses are separate conditions is also possible."
       }
     },
     {
@@ -57,6 +61,10 @@
       "workingTranslation": {
         "ru": "Если в лагне благая [граха], человек красив, если суровая — лишён красоты. Когда лагну занимают благие кхеты и они смотрят на неё, человек наделён телесным благополучием.",
         "en": "With a benefic [graha] in the lagna a person is handsome, with a fierce one devoid of beauty. When benefic kheṭas occupy and aspect the lagna, the person enjoys bodily well-being."
+      },
+      "commentary": {
+        "ru": "Занятие лагны и взгляд на неё могут быть альтернативами.",
+        "en": "Occupying the lagna and aspecting it may be alternatives."
       }
     },
     {
@@ -68,6 +76,10 @@
       "workingTranslation": {
         "ru": "Если владыка лагны, Джня, Гуру или Шукра стоит в кендре или коне, рождённый долговечен, богат, умён и любим царём.",
         "en": "If the lord of the lagna, Jña, Guru or Śukra occupies a kendra or koṇa, the person born is long-lived, wealthy, intelligent and dear to the king."
+      },
+      "commentary": {
+        "ru": "Возможно, перечислены только те случаи, когда владыкой лагны служит один из трёх названных.",
+        "en": "It may list only the cases where one of the three named grahas is lord of the lagna."
       }
     },
     {
@@ -90,6 +102,10 @@
       "workingTranslation": {
         "ru": "Если Будха, Джива или Шукра вместе с Чандрой в лагне либо в кендре от лагны, [рождённый] наделён признаками царя.",
         "en": "If Budha, Jīva or Śukra is with Candra in the lagna or in a kendra from the lagna, [the person born] bears the marks of a king."
+      },
+      "commentary": {
+        "ru": "Неясно, требуется ли соединение с Чандрой и при втором положении.",
+        "en": "It is unclear whether conjunction with Candra is also required in the second placement."
       }
     },
     {
@@ -101,6 +117,10 @@
       "workingTranslation": {
         "ru": "Когда в лагне Меша, Вриша или Хари вместе с Саурой либо Куджей, [ребёнок] рождается обвитым пуповиной в той части тела, которая соответствует раши и амше.",
         "en": "When Meṣa, Vṛṣa or Hari rises with Saura or Kuja, [the child] is born with the umbilical cord wound around the part of the body corresponding to the rāśi and aṃśa."
+      },
+      "commentary": {
+        "ru": "Возможно, речь о сходстве самих раши и амши. Падежная связь нарушена.",
+        "en": "It may refer to similarity of the rāśi and aṃśa themselves; case agreement is broken."
       }
     },
     {
@@ -123,6 +143,10 @@
       "workingTranslation": {
         "ru": "Когда Рави и Инду в одной бхаве и в одной амшаке, [ребёнка] растят три матери, а через три месяца — отец и брат.",
         "en": "When Ravi and Indu occupy the same bhāva and the same aṃśaka, [the child] is reared by three mothers, and after three months by the father and brother."
+      },
+      "commentary": {
+        "ru": "Вторая строка сильно повреждена. Число матерей, срок и последовательность участия отца и брата ненадёжны.",
+        "en": "The second line is severely corrupt; the number of mothers, timeframe, and sequence of the father’s and brother’s roles are unreliable."
       }
     },
     {
@@ -156,6 +180,10 @@
       "workingTranslation": {
         "ru": "Когда лагна в средней дрешкане, по порядку идут шея, оба плеча, обе руки, бока, две стороны области сердца, две стороны груди и пупок.",
         "en": "When the lagna is in the middle dreṣkāṇa the order is neck, both shoulders, both arms, flanks, the two sides of the heart region, the two sides of the breast and the navel."
+      },
+      "commentary": {
+        "ru": "Формы hṛdaye и kroḍe можно принять и за местный падеж единственного числа.",
+        "en": "The forms hṛdaye and kroḍe can also be read as locative singular."
       }
     },
     {
@@ -167,6 +195,10 @@
       "workingTranslation": {
         "ru": "В третьей [дрешкане] — мочевой пузырь, половой член и задний проход, оба яичка, оба бедра, оба колена, обе голени и стопа. По уже взошедшим [знакам] определяй левую сторону тела.",
         "en": "In the third [dreṣkāṇa] come the bladder, penis and anus, both testicles, both thighs, both knees, both lower legs and the foot. Identify the left side of the body by the [signs] that have risen."
+      },
+      "commentary": {
+        "ru": "При uditaiḥ определяемое слово пропущено. Возможны и уже взошедшие дома.",
+        "en": "The noun modified by uditaiḥ is omitted; houses that have already risen are also possible."
       }
     },
     {
@@ -178,6 +210,10 @@
       "workingTranslation": {
         "ru": "В какой части тела находится пагубная [граха], там предскажи рану. При суровых [грахах] с Будхой [рана] несомненна, при благих сведущий предскажет отметину.",
         "en": "Predict a wound in the part of the body occupied by a malefic [graha]. With fierce [grahas] accompanied by Budha, [a wound] is certain. With benefics the discerning will predict a mark."
+      },
+      "commentary": {
+        "ru": "Слово niyatam может усиливать и предсказание первой строки.",
+        "en": "The word niyatam may also reinforce the prediction of the first line."
       }
     }
   ]

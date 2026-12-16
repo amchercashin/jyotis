@@ -8,30 +8,44 @@ semver, даты — ISO 8601. До 2.3.0 история версий не ве�
 
 ## [Unreleased]
 
+## [2.4.0] — 2026-12-16
+
+Выпуск инженерной стабилизации, стартовой эталонной карты, доступности и
+первого батча переводов БПХШ на `main` (тег `v2.4.0`, поверх `v2.3.0`).
+Внешние блокеры (пилот с практиками, независимый эталон JHora, юрист, WTP)
+остаются открытыми.
+
 ### Added
 
-- **Codex-батч 1 БПХШ (15.12.2026):** 18 глав (1–2, 4–19), 408 стихов; слепое
+- **Codex-батч 1 БПХШ (15–16.12.2026):** 18 глав (1–2, 4–19), 408 стихов; слепое
   ревью — 0 major и 5 minor, все исправлены; переводы интегрированы
   (`renderings.tsv`, 498 рабочих переводов всего; ранее существовавшие 36
-  переводов глав 6, 7 и 11 заменены). У 170 стихов есть `uncertainties`,
-  пока не выведенные в UI. Отчёт:
+  переводов глав 6, 7 и 11 заменены). Все **170 `uncertainties`** перенесены
+  двуязычно (RU/EN) в `renderings-notes.tsv` → видимое поле `commentary`
+  читалки (вместе с 6 примечаниями гл. 3 — **176** примечаний); в главы 16 и 18
+  добавлены вступительные пояснения `intro` о дословном повторе глав 15 и 17 в
+  закреплённой редакции Викитеки. Отчёт:
   [docs/reviews/bphs-codex-batch-1-review.md](docs/reviews/bphs-codex-batch-1-review.md).
 - **Пилотный AI-перевод БПХШ 3 (14.12.2026):** все 74 стиха главы получили
   рабочий перевод RU/EN: 70 новых строк в `renderings.tsv` (4 прежних перевода
   3.3–3.6 сохранены), 74/74 `workingTranslation` в гл. 3; для шести открытых
   сомнений (22, 55, 71, 72, 73, 74) добавлены видимые примечания `commentary`
   (`renderings-notes.tsv`), вступление к главе помечает перевод как пилотный.
-  Общее число рабочих переводов: 56 → 126. Метод, аудит и ограничения —
+  Общее число рабочих переводов: 56 → 126 → 498. Метод, аудит и ограничения —
   [docs/reviews/bphs-ch3-translation-pilot.md](docs/reviews/bphs-ch3-translation-pilot.md).
 - **Поддержка Playwright WebKit E2E (`pnpm test:e2e:webkit`, `PW_BROWSER=webkit`):**
-  12/12 сценариев `e2e/state-safety.spec.ts` проверены в локальном macOS desktop
-  WebKit 27.2 (с пассивным наблюдением копирования ссылки вместо запрещённого в
+  сценарии `e2e/state-safety.spec.ts` проверены в локальном macOS desktop
+  WebKit (с пассивным наблюдением копирования ссылки вместо запрещённого в
   WebKit программного `clipboard.readText()`).
 - **Адаптация плотности SVG-слоёв и быстрый сброс:** в перегруженных домах
   `VedicChartSvg` автоматически скрывает встроенные подписи Чара-карак (сохраняя
   их в `<title>` и инспекторе); у арудх южного стиля добавлена подложка от
   коллизии с `Asc`; кнопка «Слои» показывает счётчик `Слои · N` и строку
   «Сбросить слои» внутри поповера при ≥ 2 активных доп. слоях.
+- **Контроль бюджета PWA precache:** в `tools/verify/check-bundle-budget.mjs`
+  добавлен порог суммарного precache (`≤ 3 500 кБ`) по манифесту `dist/sw.js` с
+  проверкой существования каждого файла (исполняется в PR CI и внутри
+  `pnpm build:pages` при деплое).
 
 ### Changed
 
@@ -46,7 +60,7 @@ semver, даты — ISO 8601. До 2.3.0 история версий не ве�
     завершённого цикла Вимшоттари в `DashaTree`, сохранение блока «Фон
     сегодняшнего дня» в `SimpleReadingWorkspace`, сброс ручного LMT-сдвига на
     современный пояс при создании «Новой карты» и 13-й E2E-сценарий boot-recovery
-    для авто-UTC карт (`13/13` Chromium + `13/13` macOS WebKit, `376` Vitest).
+    для авто-UTC карт.
 - **Унификация вкладок и доступность (`feat/ux-a11y-webkit-polish`):**
   - Единый порядок вкладок во всех раскладках (`✦ Йоги` → `Панчанга` →
     `Заметки`), единый префикс `✦` и заголовок «Даши и транзиты» на выделенной
@@ -55,25 +69,56 @@ semver, даты — ISO 8601. До 2.3.0 история версий не ве�
     `role="toolbar"` на панелях вкладок аналитики; `aria-live="polite"
     aria-atomic="true"` на тостах; тематический цвет ссылок в `AppVersionCard`.
 - **Инженерный запас и поддерживаемость (`refactor/engineering-headroom`):**
-  - Высвобождены бюджеты бандла: `Main CSS` `98.4 → 73.5 / 100 кБ` (стили
+  - Высвобождены бюджеты бандла: `Main CSS` `98.4 → 73.4 / 100 кБ` (стили
     `PrintSheet`, `YogasPanel`, `StorageStatusCard`/`AppVersionCard`,
     `PwaInstallModal`, `CalcSettingsModal`, `ChartsDbDrawer`, `BirthDataDrawer`,
     `DateTimeInputs`, `AskAiModal` вынесены в отдельные ленивые `.css`) и
-    `Main entry JS` `442.5 → 385.3 / 450 кБ` (лениво загружаются
+    `Main entry JS` `442.5 → 386.4 / 450 кБ` (лениво загружаются
     `BirthDataDrawer`, `ChartsDbDrawer`, `StorageStatusCard`, `AppVersionCard`,
     `PwaInstallModal`, `YogasPanel`).
-  - `apps/web/src/App.tsx` декомпозирован с `2 606` до `1 564` строк (−40%) с
+  - `apps/web/src/App.tsx` декомпозирован с `2 606` до `1 565` строк (−40%) с
     выделением 8 модулей (`useToast`, `useTransitState`, `usePediaNavigation`,
     `useChartHydration`, `useAppWindowEffects`, `tzPresentation`, `AppSidebar`,
     `AppOverlays`) и фиксом порядка эффектов ре-локализации при гидратации.
   - Устранены все 110 предупреждений и 38 infos Biome (`pnpm lint` — 0 ошибок,
-    0 warnings, 0 infos на 218 файлах).
+    0 warnings, 0 infos на 220 файлах).
+- **Гигиена переводческого конвейера и репозитория:** из git удалены завершённые
+  черновики пилота гл. 3 (`blind-pass-*`, `whole-pass`) и поглавные
+  `review/ch-*.md` батча 1 (сводка сохранена в `review/SUMMARY.md`); новые
+  `out/ch-*.json` и `review/ch-*.md` (гл. 20–97) добавлены в `.gitignore` без
+  затрагивания активных входных файлов Codex. Версия всех пакетов поднята до
+  `2.4.0`, документация (`README.md`, `NOTICE.md`, `docs/07`, `verification.md`,
+  `release-checklist.md`) синхронизирована.
 
 ### Fixed
 
+- **Мерцание при минутном обновлении живых транзитов (`ca8bd15`):** во время
+  фонового пересчёта текущих транзитов предыдущий результат остаётся видимым без
+  мигания пустым состоянием (`apps/web/tests/transitLiveRefresh.test.tsx`).
 - **Кнопка «Сохранить карту» во вкладке «Заметки»:** передан `saveBlocked` в
   `AnalyticsWorkspace`, чтобы кнопка отключалась во время расчёта, пробного
   сдвига времени и при некорректной зоне/дате (выявлено прогоном WebKit E2E).
+
+### Removed
+
+- **Недостижимый legacy-режим `view === 'plain'`:** удалены мёртвый блок
+  `.plain-reading` (58 строк) в `Positions.tsx`, его стили в `positions.css` и
+  значение `'plain'` из `TABLE_VIEWS` в `uiPrefs.ts` (полностью заменён
+  `SimpleReadingWorkspace.tsx`).
+
+### Verification (16.12.2026, выпуск 2.4.0)
+
+- `pnpm lint` (0 ошибок / 0 warnings / 0 infos на 220 файлах), `pnpm format:check`,
+  `pnpm typecheck` — passed.
+- `pnpm test` — **44 test files / 376 tests passed** (включая проверку 176
+  двуязычных примечаний `commentary` и `intro` гл. 16/18 в `corpus.test.ts`).
+- `pnpm test:e2e` — **13/13 passed** (Chrome/Chromium, 27.0 с);
+  `pnpm test:e2e:webkit` — **13/13 passed** (локальный macOS desktop WebKit, 30.6 с).
+- `pnpm build:pages` + `pnpm check:bundle` — passed: entry JS `386.4/450 кБ`
+  (запас `63.6 кБ`), CSS `73.4/100 кБ` (запас `26.6 кБ`), geo worker
+  `100.5/120 кБ`, ephemeris worker `84.4/110 кБ`, PWA precache
+  `2988.8/3500 кБ` (`102 entries`, Workbox `2965.52 KiB`); `dist/pages/version.json`
+  → `appVersion = "2.4.0"`, `LICENSE`/`NOTICE.md`/`LICENSES/` на месте.
 
 ## [2.3.0] — 2026-12-14
 

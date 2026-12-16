@@ -10,18 +10,21 @@
 [Сообщить об ошибке](https://github.com/amchercashin/jyotis/issues/new?template=bug_report.yml) ·
 [Errata](https://github.com/amchercashin/jyotis/issues/new?template=errata.yml)
 
-> **Статус (чекпоинт 2.3.0).** Выпуск **2.3.0** на `main` (тег `v2.3.0`, откатный
-> тег предыдущей v2.2 — `v2.2.0-pre-2.3`), опубликован на `/jyotis/`. Влиты
-> W1–W5b, закрыты регрессии повторного и независимого ревью (boot-TZ/сплэш,
-> черновики shared-link и закрытой вкладки, длинное нажатие в списке городов,
-> строгий `solar_360_deg`, единая формула `Drig`/`Bhava-drishti`, кэш переходов
-> Сатурна в worker, типографика печати и EN/RU локализация). Все инженерные врата
-> (371 тест, 12/12 E2E в Chrome/Chromium, GitHub Actions и локальном macOS
-> WebKit, 50/50 нативная астрономия, 36/36 A4 PDF) пройдены ([матрица](docs/verification.md)). Пилот с практиками,
-> независимый эталон JHora, юридическая проверка и WTP остаются открытыми внешними
-> блокерами — см. [чекпоинт и направления дальше](docs/07-release-plan.md).
+> **Статус (выпуск 2.4.0).** Выпуск **2.4.0** на `main` (тег `v2.4.0`,
+> откатные теги `v2.3.0`, `v2.2.0-pre-2.3` и `v1-legacy-backup`), публикуется на
+> `/jyotis/`: инженерный запас по бандлу и `App.tsx`, 0 предупреждений Biome,
+> эталонная стартовая карта Эйнштейна (`AA`, миграция `seeded_v3`), 498 рабочих
+> переводов БПХШ (гл. 1–19) со всеми **176** видимыми примечаниями к
+> сомнительным чтениям, полировка вкладок/SVG/a11y, фикс мерцания живых
+> транзитов и контроль бюджета PWA precache. Инженерные врата
+> (`44 файла / 376 тестов`, `13/13 E2E` Chrome/Chromium + macOS WebKit, `50/50`
+> нативная астрономия на `v2.3.0` + fixture в `pnpm test`, `36/36` A4 PDF,
+> `build:pages` с `appVersion = 2.4.0`) пройдены ([матрица](docs/verification.md)).
+> Пилот с практиками, независимый эталон JHora, юридическая проверка и WTP
+> остаются открытыми внешними блокерами — см.
+> [чекпоинт и направления дальше](docs/07-release-plan.md).
 
-## Что умеет (as-built 2.3.0)
+## Что умеет (as-built 2.4.0)
 
 - **Карта и база.** Расчёт в браузере (Swiss Ephemeris WASM в Web Worker), 16
   Шодашаварг, Вимшоттари до 5 уровней, Бхава-чалит, Панчанга, чувствительность
@@ -63,8 +66,11 @@
   Викитеки, 174 + 29 пересказов, 498 «рабочих переводов» (главы 1–19 — полностью;
   гл. 3 — [AI-пилот](docs/reviews/bphs-ch3-translation-pilot.md), гл. 1–2, 4–19 —
   [Codex-батч после слепого ревью](docs/reviews/bphs-codex-batch-1-review.md);
-  остальные — ключевые строфы; без академической рецензии). Ссылки на встроенные
-  тексты сверены с выбранной редакцией; с печатными изданиями — нет.
+  остальные — ключевые строфы; без академической рецензии) и **176** двуязычных
+  примечаний `commentary` к спорным местам (6 в гл. 3 + 170 в батче 1), плюс
+  явные предупреждения `intro` о дублировании глав 15/17 в гл. 16/18 Викитеки.
+  Ссылки на встроенные тексты сверены с выбранной редакцией; с печатными
+  изданиями — нет.
 - **Библиотека и приватность.** 36 известных карт с рейтингом Родден (3 стартовых
   + 33 в библиотеке), 8 рабочих пресетов задач, анонимизация для экспорта.
   Нет сервера, аккаунтов и телеметрии; карты и настройки остаются на устройстве.
@@ -94,14 +100,15 @@
   49 стихов `agreed`, 19 `resolved`, 6 `uncertain` (22, 55, 71, 72, 73, 74);
   гл. 1–2, 4–19 — Codex-батч: 0 major, 5 minor исправлено ([отчёт](docs/reviews/bphs-codex-batch-1-review.md));
   подробности и ограничения — в [отчёте по гл. 3](docs/reviews/bphs-ch3-translation-pilot.md).
-- E2E — Chrome/Chromium (12/12 локально и в GitHub Actions) и локальный macOS
-  desktop WebKit (`pnpm test:e2e:webkit`, 12/12); физическое устройство iOS
+- E2E — Chrome/Chromium (13/13 локально и в GitHub Actions) и локальный macOS
+  desktop WebKit (`pnpm test:e2e:webkit`, 13/13); физическое устройство iOS
   Safari и полный ручной WCAG-аудит со скринридером не проводились.
 - `ephemeris-native-verify.yml` проверен локально (50/50 PASS), расписание на
-  GitHub — еженедельное/ручное. Бюджеты бандла с запасом (`entry 385.9/450 кБ`,
-  `CSS 73.5/100 кБ`); `pnpm lint` — 0 ошибок и 0 предупреждений.
-- Публичный `/jyotis/` публикует `main` (`2.3.0`); `/newver/` — только redirect.
-  Отработанные ветки и worktrees W1–W6 вычищены.
+  GitHub — еженедельное/ручное. Бюджеты бандла с запасом (`entry 386.4/450 кБ`,
+  `CSS 73.4/100 кБ`, `PWA precache 2988.8/3500 кБ`); `pnpm lint` — 0 ошибок и 0
+  предупреждений.
+- Публичный `/jyotis/` публикует `main` по `publish: "newver"` в
+  [channels.json](tools/pages/channels.json); `/newver/` — только redirect.
 
 ## Проверка и обратная связь
 
@@ -170,11 +177,12 @@ pnpm dev:web          # локальный dev-сервер
 pnpm lint             # Biome lint
 pnpm format:check     # Biome format
 pnpm typecheck        # TypeScript (включая worker и тесты)
-pnpm test             # Vitest (44 файла / 371 тест)
-pnpm test:e2e         # Playwright state-safety (Chrome; в CI — Chromium)
+pnpm test             # Vitest (44 файла / 376 тестов)
+pnpm test:e2e         # Playwright state-safety (13/13; Chrome; в CI — Chromium)
+pnpm test:e2e:webkit  # Playwright state-safety в macOS desktop WebKit (13/13)
 pnpm build:web        # production PWA-сборка + LICENSE/NOTICE/LICENSES в dist/
-pnpm build:pages      # артефакт GitHub Pages по channels.json (проверяет лицензии)
-pnpm check:bundle     # бюджеты бандла
+pnpm build:pages      # артефакт GitHub Pages по channels.json (проверяет бюджеты и лицензии)
+pnpm check:bundle     # бюджеты бандла и суммарного PWA precache
 node tools/verify/verify-ephemeris.mjs --no-write  # Contour 1: native C vs WASM, 50 кейсов
 ```
 
@@ -189,11 +197,11 @@ node tools/verify/verify-ephemeris.mjs --no-write  # Contour 1: native C vs WASM
 | Документ | Содержание |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Актуальные правила для агентов: UX-принципы, инженерные границы, DoD, school-допущения и ссылки |
-| [docs/07-release-plan.md](docs/07-release-plan.md) | **Чекпоинт 2.3.0 и план**: стабильное ядро, модули с допущениями, направления следующей работы, внешние блокеры |
+| [docs/07-release-plan.md](docs/07-release-plan.md) | **Чекпоинт 2.4.0 и план**: стабильное ядро, модули с допущениями, направления следующей работы, внешние блокеры |
 | [docs/verification.md](docs/verification.md) | Матрица проверок, school-допущения, результаты прогона, остаточные риски |
 | [docs/reviews/v2.3-integration-report.md](docs/reviews/v2.3-integration-report.md) | Итоговый архив интеграции 2.3: ветки, коммиты, врата, закрытые находки ревью |
-| [CHANGELOG.md](CHANGELOG.md) | История изменений: выпуск 2.3.0 и предыдущее состояние 2.2.0 (`3c3fc51`) |
-| [docs/release-checklist.md](docs/release-checklist.md) | Чек-лист чекпоинта 2.3.0: выполненные врата/деплой и открытые внешние блокеры |
+| [CHANGELOG.md](CHANGELOG.md) | История изменений: выпуск 2.4.0, чекпоинт 2.3.0 и состояние 2.2.0 (`3c3fc51`) |
+| [docs/release-checklist.md](docs/release-checklist.md) | Чек-лист выпуска 2.4.0: выполненные врата и открытые внешние блокеры |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Как присылать изменения, ошибки и errata; Definition of Done |
 | [docs/06-workflows.md](docs/06-workflows.md) | Сценарии консультации, обзор других программ и критерии проверки интерфейса |
 | [docs/04-expert-validation-checklist.md](docs/04-expert-validation-checklist.md) | Опросник для пилота с практиками (итоги пока не заполнены) |
@@ -207,9 +215,9 @@ node tools/verify/verify-ephemeris.mjs --no-write  # Contour 1: native C vs WASM
 
 ## Публикация и откат
 
-Основной адрес `/jyotis/` публикует `main` (`2.3.0`) по
+Основной адрес `/jyotis/` публикует `main` по
 `publish: "newver"` в [tools/pages/channels.json](tools/pages/channels.json);
 `/newver/` — redirect на основной адрес с сохранением хэша и очисткой прежнего
-preview-кэша. Предыдущая v2.2 (`3c3fc51`) закреплена тегом `v2.2.0-pre-2.3`;
-v1 закреплён тегом `v1-legacy-backup` (`d96242b`). Подробности —
+preview-кэша. Откатные теги: `v2.3.0` (`d9385b8`), предыдущая v2.2
+(`v2.2.0-pre-2.3`, `3c3fc51`), v1 (`v1-legacy-backup`, `d96242b`). Подробности —
 [tools/pages/README.md](tools/pages/README.md).

@@ -58,6 +58,10 @@
       "workingTranslation": {
         "ru": "Двойственный [раши] смотрит на двойственные, кроме себя самого. Кхеты, находящиеся в этих [раши], смотрят так же, исключая соседний [знак].",
         "en": "A dual [rāśi] looks at the dual ones, excluding itself. The kheṭas occupying these [rāśis] look in the same way, leaving out the adjacent [sign]."
+      },
+      "commentary": {
+        "ru": "Возможно, исключение соседнего знака относится и к самим раши в ст. 2. Существительное в оригинале отсутствует.",
+        "en": "The exclusion of the adjacent sign may also apply to the rāśis themselves in v. 2; the noun is omitted in the original."
       }
     },
     {
@@ -88,6 +92,10 @@
       "workingTranslation": {
         "ru": "Сурья и прочие [кхеты], находясь в двойственных [раши], смотрят на те, что находятся в двойственных. Кхеты смотрят, исключая ближайшее [положение]. Так гласит предание.",
         "en": "Sūrya and the other [kheṭas] in dual [rāśis] look at those in dual ones. The kheṭas cast their glance excluding the nearest [position]. Such is the teaching handed down."
+      },
+      "commentary": {
+        "ru": "У nikaṭastham нет явного определяемого слова. Возможен как соседний знак, так и находящаяся рядом кхета.",
+        "en": "nikaṭastham has no explicit head noun; it may mean either the adjacent sign or a nearby kheṭa."
       }
     },
     {
@@ -121,6 +129,10 @@
       "workingTranslation": {
         "ru": "В углу Иши (на северо-востоке) помести Митхуну, на северо-западе — Каньяку. Вписав Чапу на юго-западе, в углу Вахни (на юго-востоке) впиши Чхашу.",
         "en": "Put Mithuna in Īśa’s corner (northeast) and Kanyakā in the northwest. Having written Cāpa in the southwest, write Chaṣa in Vahni’s corner (southeast)."
+      },
+      "commentary": {
+        "ru": "Возможна описка chaṣa вместо jhaṣa «рыба». Написание источника сохранено.",
+        "en": "Possible scribal error chaṣa for jhaṣa (“fish”); the source spelling is preserved."
       }
     },
     {

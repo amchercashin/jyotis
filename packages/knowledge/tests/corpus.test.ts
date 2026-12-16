@@ -99,6 +99,18 @@ describe('Sanskrit reading editions', () => {
       '73',
       '74',
     ]);
+    // Batch 1 (chapters 1–2, 4–19): all 170 translator uncertainties surfaced as bilingual commentary
+    const batch1Commentary = bphs
+      .slice(0, 19)
+      .filter((doc) => doc.chapter !== '3')
+      .flatMap((doc) => doc.passages)
+      .filter((v) => v.commentary?.ru && v.commentary.en);
+    expect(batch1Commentary).toHaveLength(170);
+    // Chapters 16 and 18 disclose verbatim Wikisource duplication of chapters 15 and 17
+    expect(bphs[15]?.intro?.ru).toContain('главы 15');
+    expect(bphs[15]?.intro?.en).toContain('chapter 15');
+    expect(bphs[17]?.intro?.ru).toContain('главы 17');
+    expect(bphs[17]?.intro?.en).toContain('chapter 17');
   });
 });
 

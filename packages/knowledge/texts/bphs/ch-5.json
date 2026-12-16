@@ -156,6 +156,10 @@
       "workingTranslation": {
         "ru": "…если оба числа одной чётности, то есть оба нечётные или оба чётные, пусть сложит их, а если разной — вычтет одно из другого.",
         "en": "…if the two counts are of the same kind, both odd or both even, let them be added. If they differ in kind, subtract one from the other."
+      },
+      "commentary": {
+        "ru": "Не сказано, которое число вычитать из которого.",
+        "en": "It is not stated which number is subtracted from which."
       }
     },
     {
@@ -167,6 +171,10 @@
       "workingTranslation": {
         "ru": "Раши, к которому затем придёшь, [считая] от Меши или Мины, и есть Варнада. Теперь объясню, для чего это нужно. Слушай, лучший из дваждырождённых. Варнада-дашу следует вести от более сильного из двух раши — хора-лагны и лагны [рождения].",
         "en": "The rāśi then reached by [counting] from Meṣa or Mīna is Varṇada. I shall explain its use. Listen, foremost of the twice-born. Begin the Varṇada-daśā from the stronger of the two rāśis, that of the horā-lagna and that of the [birth] lagna."
+      },
+      "commentary": {
+        "ru": "Здесь не уточняется, как выбрать исходный раши для нового счёта.",
+        "en": "How to choose the starting rāśi for the new count is not specified here."
       }
     },
     {
@@ -178,6 +186,10 @@
       "workingTranslation": {
         "ru": "Каков по счёту Варнада от лагны, по такому числу и ведут дашу, различая прямой и обратный порядок для нечётного и чётного [раши] соответственно.",
         "en": "The ordinal place of Varṇada from the lagna gives the count for the daśā. Proceed forward for an odd [rāśi] and backward for an even one."
+      },
+      "commentary": {
+        "ru": "Не вполне ясно, задаёт ли число также длительность периода и к какому раши относится чётность.",
+        "en": "It is not fully clear whether the number also sets the period length, nor which rāśi the parity rule applies to."
       }
     },
     {
@@ -189,6 +201,10 @@
       "workingTranslation": {
         "ru": "Если в триконе от Варнады есть дришти (взгляд) пагубной [грахи] или соединение с пагубной [грахой], жизнь человека длится лишь до этого раши.",
         "en": "If a trikoṇa from Varṇada receives the dṛṣṭi (aspect) of a malefic [graha] or has a conjunction with a malefic [graha], the person’s life lasts only up to that rāśi."
+      },
+      "commentary": {
+        "ru": "Союз между двумя условиями отсутствует. Возможна и их совокупность.",
+        "en": "There is no conjunction between the two conditions; their combination is also possible."
       }
     },
     {
@@ -233,6 +249,10 @@
       "workingTranslation": {
         "ru": "…а по девятой бхаве — отца. Так следует судить о сроке жизни. Когда даша шула-раши сильна, [грозит] беда.",
         "en": "…and the father’s from the ninth bhāva. Thus one should judge the length of life. When the daśā of the śūla-rāśi is strong, misfortune [threatens]."
+      },
+      "commentary": {
+        "ru": "Не уточнено, что именно делает дашу сильной.",
+        "en": "What specifically makes a daśā strong is not specified."
       }
     },
     {
@@ -244,6 +264,10 @@
       "workingTranslation": {
         "ru": "Так следует установить Варнада-дашу для бхав, начиная с Тану. Как и прежде, надлежит узнать, какие плоды, благие и дурные, ждут воплощённых существ.",
         "en": "In this way determine the Varṇada-daśā for the bhāvas beginning with Tanu. As before, ascertain what results, good and ill, await embodied beings."
+      },
+      "commentary": {
+        "ru": "Возможен самостоятельный краткий вариант названия.",
+        "en": "An independent short variant of the name is also possible."
       }
     },
     {

@@ -24,6 +24,10 @@
       "workingTranslation": {
         "ru": "Теперь, о дваждырождённый, расскажу о плодах Викрама-бхавы. Если Сахаджу занимает благая [граха] и на неё падает благой взгляд, у человека есть братья, и сам он отважен.",
         "en": "Now, twice-born one, I shall tell you the results of Vikrama-bhāva. If Sahaja is occupied and aspected by benefic [grahas], the person has brothers and is courageous."
+      },
+      "commentary": {
+        "ru": "Возможно, достаточно одного из двух условий.",
+        "en": "Either one of the two conditions may suffice."
       }
     },
     {
@@ -35,6 +39,10 @@
       "workingTranslation": {
         "ru": "Если владыка Бхратри-бхавы (дома братьев) вместе с Бхаумой смотрит на дом братьев или сам находится в кшетре братьев, предскажи, что у человека будут братья.",
         "en": "If the lord of Bhrātṛ-bhāva (the house of brothers), together with Bhauma, aspects the house of brothers or occupies the kṣetra of brothers, predict that the person will have brothers."
+      },
+      "commentary": {
+        "ru": "Неясно, требуется ли присутствие Бхаумы и при втором условии.",
+        "en": "It is unclear whether Bhauma’s presence is also required under the second condition."
       }
     },
     {
@@ -68,6 +76,10 @@
       "workingTranslation": {
         "ru": "В смешанном случае предскажи смешанный плод, определив силу и слабость [грах]. Куджа и владыка третьего [дома], находясь в Мрити, губят братьев и сестёр.",
         "en": "In a mixed case, predict a mixed result after assessing strength and weakness [of the grahas]. Kuja and the lord of the third [house] in Mṛti destroy the siblings."
+      },
+      "commentary": {
+        "ru": "Возможен также разбор mṛtau как двойственного числа «оба мертвы».",
+        "en": "mṛtau can also be parsed as a dual meaning “both dead”."
       }
     },
     {
@@ -79,6 +91,10 @@
       "workingTranslation": {
         "ru": "Если карака (показатель) или владыка Сахаджи находится в кендре, триконе, своей учче, [варге] друга или собственной варге, следует предсказать радость от братьев.",
         "en": "If the kāraka (significator) or the lord of Sahaja occupies a kendra, a trikoṇa, his own ucca, a friend’s [varga] or his own varga, predict happiness from brothers."
+      },
+      "commentary": {
+        "ru": "При mitra может подразумеваться просто знак друга.",
+        "en": "mitra may simply imply the sign of a friend."
       }
     },
     {
@@ -101,6 +117,10 @@
       "workingTranslation": {
         "ru": "…после него — ещё один брат, а третий [ребёнок] умрёт. Если карака соединён с Раху, а владыка Сахаджи находится в ниче…",
         "en": "…after him there will be one brother, but the third [child] will die. If the kāraka is joined to Rāhu and the lord of Sahaja is in nīca…"
+      },
+      "commentary": {
+        "ru": "Неясно, входит ли сам рождённый в счёт при слове «третий».",
+        "en": "It is unclear whether the native is included in the count for “third”."
       }
     },
     {
@@ -123,6 +143,10 @@
       "workingTranslation": {
         "ru": "…и при этом [карака] соединён с Дживой и находится в учче, знай, что братьев и сестёр двенадцать. Из них двое старших, а также третий, считая от самого рождённого…",
         "en": "…and [the kāraka] is joined to Jīva and in ucca, know that there are twelve siblings. Of these, the two eldest and also the third counting from the person born…"
+      },
+      "commentary": {
+        "ru": "Неясно, относится ли отсчёт от рождённого также к последующим порядковым числам.",
+        "en": "It is unclear whether counting from the native also applies to the subsequent ordinals."
       }
     },
     {
@@ -156,6 +180,10 @@
       "workingTranslation": {
         "ru": "Когда в доме братьев Шашин и на этот дом смотрит только мужская граха, знай, что родятся братья. Если же в нём Шукра и на него падает взгляд Шукры, будет иначе.",
         "en": "When Śaśin occupies the house of brothers and only a male graha aspects it, know that the siblings will be brothers. If Śukra occupies and aspects the house, it will be otherwise."
+      },
+      "commentary": {
+        "ru": "śukrayuktekṣite может также означать, что Шукра либо занимает дом, либо смотрит на него. Возможно и различие между участниками соединения и взгляда.",
+        "en": "śukrayuktekṣite may also mean that Śukra either occupies or aspects the house; the agents of conjunction and aspect may also differ."
       }
     },
     {
@@ -167,6 +195,10 @@
       "workingTranslation": {
         "ru": "Рави губит того, кто родился раньше, Шанайшчара — того, кто родился позже. Дхарасута в Сахадже губит и старшего, и младшего.",
         "en": "Ravi destroys the one born earlier, Śanaiścara the one born later. Dharāsuta in Sahaja destroys both the elder and the younger."
+      },
+      "commentary": {
+        "ru": "Возможно, положение в Сахадже подразумевается для всех троих.",
+        "en": "Placement in Sahaja may be implied for all three."
       }
     },
     {

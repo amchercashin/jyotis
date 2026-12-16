@@ -24,6 +24,10 @@
       "workingTranslation": {
         "ru": "Прежде всего, о брахман, по лагне рождения рассмотри, грозит ли беда или нет. Затем поведай, какие плоды сулят рождённому бхавы, начиная с Тану.",
         "en": "First, Brahmin, examine the birth lagna for danger or its absence. Then tell what results the bhāvas beginning with Tanu hold for the person born."
+      },
+      "commentary": {
+        "ru": "Отдельно ariṣṭa, в том числе в следующей строфе, само означает беду или угрозу.",
+        "en": "On its own, ariṣṭa — including in the next stanza — means misfortune or danger."
       }
     },
     {
@@ -35,6 +39,10 @@
       "workingTranslation": {
         "ru": "Пока со дня рождения не минует двадцать четыре года, сохраняется угроза джанмаришты (беды, связанной с рождением). До тех пор не следует исчислять срок жизни.",
         "en": "Until twenty-four years have passed since birth, the danger of janmāriṣṭa (misfortune attending birth) remains. Until then one should not calculate the lifespan."
+      },
+      "commentary": {
+        "ru": "Окончание āyurdāyuṃ ненадёжно.",
+        "en": "The ending āyurdāyuṃ is unreliable."
       }
     },
     {
@@ -46,6 +54,10 @@
       "workingTranslation": {
         "ru": "Чандра в шестом, восьмом [доме] или в Ришпхе под взглядом суровых кхет несёт рождённому немедленную смерть, а под взглядом благих — через восемь лет.",
         "en": "Candra in the sixth or eighth [house] or in Riṣpha, aspected by fierce kheṭas, brings immediate death to the newborn. Aspected by benefics, he brings death in eight years."
+      },
+      "commentary": {
+        "ru": "Обозначение лет повреждено. Неясно, заменяет ли благой взгляд суровый или добавляется к нему.",
+        "en": "The wording for years is corrupt; it is unclear whether a benefic aspect replaces a harsh one or is added to it."
       }
     },
     {
@@ -79,6 +91,10 @@
       "workingTranslation": {
         "ru": "Бхаума в лагне под взглядом пагубной [грахи], в соединении [с ней] и без взгляда благой несёт смерть. Так же и в восьмом [доме], если он соединён с Саурой или Аркой.",
         "en": "Bhauma in the lagna, aspected by a malefic [graha], joined [to it] and without a benefic’s aspect, brings death. So too in the eighth [house] when joined to Saura or Arka."
+      },
+      "commentary": {
+        "ru": "При yutaḥ в первой строке не назван второй участник соединения.",
+        "en": "With yutaḥ in the first line the second party to the conjunction is not named."
       }
     },
     {
@@ -90,6 +106,10 @@
       "workingTranslation": {
         "ru": "Если при затмении Чандры или Сурьи Раху соединён с Чандрой или Сурьей, а на лагну смотрят Саури и Бхаума, [ребёнок] проживёт одну пакшу (половину лунного месяца).",
         "en": "If at an eclipse of Candra or Sūrya, Rāhu is joined to Candra or Sūrya and Sauri and Bhauma aspect the lagna, [the child] lives for one pakṣa (half a lunar month)."
+      },
+      "commentary": {
+        "ru": "Обе пары имён прочитаны распределительно, возможна и совместная связь.",
+        "en": "Both pairs of names are read distributively; a joint relation is also possible."
       }
     },
     {
@@ -123,6 +143,10 @@
       "workingTranslation": {
         "ru": "Если в хоре Сурья на девятом месте, Шанайшчара на седьмом, а Гуру и Шукра на одиннадцатом, [ребёнок] проживёт один месяц.",
         "en": "If in the horā Sūrya is in the ninth, Śanaiścara in the seventh, and Guru and Śukra in the eleventh, [the child] lives for one month."
+      },
+      "commentary": {
+        "ru": "Отношение horāyām к navame неясно. Возможно, хора здесь служит началом отсчёта.",
+        "en": "The relation of horāyām to navame is unclear; horā may serve here as the starting point of the count."
       }
     },
     {
@@ -134,6 +158,10 @@
       "workingTranslation": {
         "ru": "В Вьяе все грахи неблагоприятны. Особенно губительны Сурья, Шукра, Инду и Раху. Они могут также одним взглядом вызвать разрушение.",
         "en": "All grahas are unfavourable in Vyaya. Sūrya, Śukra, Indu and Rāhu are especially destructive. They may also cause a disruption by their aspect."
+      },
+      "commentary": {
+        "ru": "Не названо, что нарушается. bhaṅga может означать и отмену неблагоприятного действия.",
+        "en": "What is broken is not named; bhaṅga may also mean cancellation of an adverse effect."
       }
     },
     {
@@ -145,6 +173,10 @@
       "workingTranslation": {
         "ru": "Если Шашин вместе с пагубной [грахой] находится в Дхарме, Дьюне или лагне и благие [грахи] смотрят на него и соединены с ним, он несёт младенцу смерть.",
         "en": "If Śaśin is with a malefic [graha] in Dharma, Dyūna or the lagna, and benefic [grahas] aspect him and are joined to him, he brings death to the infant."
+      },
+      "commentary": {
+        "ru": "Возможно иное членение śubhair a-vekṣita… с отрицанием. В тексте нет однозначного указания на отсутствие благого влияния.",
+        "en": "Another split śubhair a-vekṣita… with negation is possible; the text does not unambiguously rule out benefic influence."
       }
     },
     {
@@ -156,6 +188,10 @@
       "workingTranslation": {
         "ru": "[Рождение] в сумерки, в хору Чандры, в ганданте ведёт к смерти. В каждом из этих случаев Чандра и пагубные [грахи] в кендрах приносят гибель.",
         "en": "[Birth] at twilight, in Candra’s horā, at a gaṇḍānta, leads to death. In each case Candra and malefic [grahas] in kendras bring destruction."
+      },
+      "commentary": {
+        "ru": "Неясно, должны ли все три условия совпасть. Возможно также «по одному в каждой кендре».",
+        "en": "It is unclear whether all three conditions must hold simultaneously; “one in each kendra” is also possible."
       }
     },
     {
@@ -178,6 +214,10 @@
       "workingTranslation": {
         "ru": "Если в восточной половине круга находятся суровые [грахи], в западной — благие, а в лагне — знак Киты, [рождённый] умирает. Здесь нечего больше раздумывать.",
         "en": "If fierce [grahas] occupy the eastern half of the circle, benefics the western half, and the sign Kīṭa is in the lagna, [the person born] dies. No further deliberation is needed here."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «первая и вторая половины круга».",
+        "en": "The sense “first and second halves of the zodiacal circle” is also possible."
       }
     },
     {
@@ -189,6 +229,10 @@
       "workingTranslation": {
         "ru": "Если суровые [грахи] в Вьяе и Шатру, а также в Мритью и Дравье, а лагна между пагубными [грахами], следует с уверенностью предсказать смерть.",
         "en": "If fierce [grahas] occupy Vyaya and Śatru, and also Mṛtyu and Dravya, with the lagna between malefics, one should predict death with certainty."
+      },
+      "commentary": {
+        "ru": "Неясно, даны ли две пары как отдельные условия.",
+        "en": "It is unclear whether the two pairs are given as separate conditions."
       }
     },
     {
@@ -233,6 +277,10 @@
       "workingTranslation": {
         "ru": "Если Чандра находится в лагне между двумя пагубными [грахами], а ещё одна пагубная [граха] — в седьмом или восьмом [доме], младенец умирает вместе с матерью.",
         "en": "If Candra occupies the lagna between two malefic [grahas], with another malefic in the seventh or eighth [house], the infant dies with the mother."
+      },
+      "commentary": {
+        "ru": "Не исключено, что подразумеваются оба дома.",
+        "en": "It cannot be ruled out that both houses are intended."
       }
     },
     {
@@ -255,6 +303,10 @@
       "workingTranslation": {
         "ru": "Если у кого в дрешкане и в Ямитре стоит грозная граха, то убывающий Чандра в лагне тотчас отнимает у него жизнь.",
         "en": "If a dreadful graha occupies the dreṣkāṇa and Yāmitra, the waning Candra in the lagna takes that person’s life at once."
+      },
+      "commentary": {
+        "ru": "Неясно, о какой дрешкане говорится и как соотносятся два места при одной грахе. Возможен смысл «в противоположной дрешкане».",
+        "en": "It is unclear which dreṣkāṇa is meant and how two placements relate for one graha; “in the opposite dreṣkāṇa” is also possible."
       }
     },
     {
@@ -332,6 +384,10 @@
       "workingTranslation": {
         "ru": "Когда пагубная граха находится в двенадцатом [доме] и в Рипу-бхаве, знай, что опасность грозит матери, а в четвёртом и десятом — отцу.",
         "en": "When a malefic graha is in the twelfth [house] and in Ripu-bhāva, know that danger threatens the mother. In the fourth and tenth it threatens the father."
+      },
+      "commentary": {
+        "ru": "Союз ca не позволяет уверенно решить, достаточно ли одного из двух положений.",
+        "en": "The conjunction ca does not allow deciding confidently whether either placement alone suffices."
       }
     },
     {
@@ -365,6 +421,10 @@
       "workingTranslation": {
         "ru": "Когда в триконе от убывающего Чандры стоят пагубные [грахи] без благих, мать через шесть месяцев оставит ребёнка. В этом нет сомнения.",
         "en": "When malefic [grahas] occupy a trikoṇa from the waning Candra without benefics, the mother will leave the child after six months. There is no doubt of it."
+      },
+      "commentary": {
+        "ru": "Буквальное чтение «мать лишится сил» также возможно.",
+        "en": "A literal reading “the mother will lose strength” is also possible."
       }
     },
     {
@@ -376,6 +436,10 @@
       "workingTranslation": {
         "ru": "Если Манда и Ара находятся в одной амшаке, где бы они ни стояли, или оба в кендре от Шашина, [ребёнок] не выживет и с двумя матерями.",
         "en": "If Manda and Āra are in a single aṃśaka, wherever they may be, or if both are in a kendra from Śaśin, [the child] will not survive even with two mothers."
+      },
+      "commentary": {
+        "ru": "Фраза «с двумя матерями» неясна. Возможен и смысл разлуки с обеими матерями.",
+        "en": "The phrase “with two mothers” is unclear; separation from both mothers is also a possible sense."
       }
     },
     {
@@ -387,6 +451,10 @@
       "workingTranslation": {
         "ru": "Если при рождении в лагне Манда, в Маде Бхаума, а на шестом месте Чандрамас, отец [ребёнка] не выживет.",
         "en": "If at birth Manda is in the lagna, Bhauma in Mada and Candramas in the sixth place, the [child’s] father will not survive."
+      },
+      "commentary": {
+        "ru": "Имя первой грахи восстановлено по близости начертаний и сходному перечню в ст. 39.",
+        "en": "The name of the first graha is restored from graphical similarity and the parallel list in v. 39."
       }
     },
     {
@@ -409,6 +477,10 @@
       "workingTranslation": {
         "ru": "Если Сурья соединён с пагубной [грахой] или находится между пагубными, а седьмое место от Сурьи занимает пагубная [граха], отец погибнет.",
         "en": "If Sūrya is joined to a malefic [graha] or lies between malefics, and a malefic occupies the seventh from Sūrya, the father will die."
+      },
+      "commentary": {
+        "ru": "Связь второй строки с первой не выражена союзом. Это может быть и самостоятельное условие.",
+        "en": "The second line is not linked to the first by a conjunction and may form an independent condition."
       }
     },
     {
@@ -453,6 +525,10 @@
       "workingTranslation": {
         "ru": "Если Бхану стоит в амшаке Бхаумы и на него смотрит Шани, отец ребёнка уйдёт или даже умрёт ещё до его рождения.",
         "en": "If Bhānu occupies an aṃśaka of Bhauma and Śani aspects him, the child’s father will depart or even die before the child is born."
+      },
+      "commentary": {
+        "ru": "nivṛtti может означать уход, отступление от дел или прекращение чего-либо. Обстоятельства не указаны.",
+        "en": "nivṛtti may mean withdrawal, retirement from affairs, or cessation of something; the circumstances are not specified."
       }
     },
     {
@@ -464,6 +540,10 @@
       "workingTranslation": {
         "ru": "Когда две пагубные [грахи] стоят в четвёртом, десятом и двенадцатом [домах], [рождённый], погубив отца и мать, уйдёт из одной страны в другую.",
         "en": "When two malefic [grahas] occupy the fourth, tenth and twelfth [houses], [the person born], having brought about the death of father and mother, will go from one land to another."
+      },
+      "commentary": {
+        "ru": "Распределение двух грах по трём домам неясно. Текст может быть неполон.",
+        "en": "How the two grahas are distributed across three houses is unclear; the text may be incomplete."
       }
     },
     {
@@ -475,6 +555,10 @@
       "workingTranslation": {
         "ru": "Если Раху и Джива в кшетре врага, в лагне или в четвёртом [доме], на двадцать третьем году сын не видит отца.",
         "en": "If Rāhu and Jīva are in an enemy’s kṣetra, in the lagna or in the fourth [house], the son does not see his father in his twenty-third year."
+      },
+      "commentary": {
+        "ru": "Неясно, относится ли ripukṣetre к обоим названным домам или это самостоятельное положение.",
+        "en": "It is unclear whether ripukṣetre applies to both named houses or forms a separate placement."
       }
     },
     {
@@ -497,6 +581,10 @@
       "workingTranslation": {
         "ru": "…знай наверняка, что отцу новорождённого грозит беда. Если пагубные [грахи] без благих стоят в шестом и восьмом знаках от Бхану или в Сукха-бхаве, также предскажи беду отцу.",
         "en": "…know for certain that danger threatens the newborn’s father. If malefic [grahas] without benefics occupy the sixth and eighth signs from Bhānu or Sukha-bhāva, likewise foretell danger to the father."
+      },
+      "commentary": {
+        "ru": "Не вполне ясно, ведётся ли отсчёт Сукха-бхавы тоже от Бхану.",
+        "en": "It is not fully clear whether Sukha-bhāva is also counted from Bhānu."
       }
     },
     {

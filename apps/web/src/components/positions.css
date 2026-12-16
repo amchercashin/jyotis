@@ -172,20 +172,6 @@
   color: var(--accent);
   font-weight: 600;
 }
-.plain-reading h3 {
-  color: var(--accent);
-}
-.plain-reading {
-  line-height: 1.55;
-  font-size: 13px;
-}
-.plain-reading h3 {
-  font-size: 14px;
-  margin: 12px 0 2px;
-}
-.plain-reading p {
-  margin: 4px 0;
-}
 /* A compact screen keeps the same cells, arranged as pairs with their
    headers in the same positions. No separate phone-only data model. */
 @container positions (max-width: 469.99px) {

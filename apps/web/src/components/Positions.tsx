@@ -97,7 +97,6 @@ const labels = {
     chakra: 'Накшатры',
     centers: 'Чакры',
     ashtakavarga: 'Аштакаварга',
-    plain: 'Я не астролог',
   },
   en: {
     positions: 'Positions',
@@ -108,7 +107,6 @@ const labels = {
     chakra: 'Nakshatras',
     centers: 'Chakras',
     ashtakavarga: 'Ashtakavarga',
-    plain: 'Basics',
   },
 };
 
@@ -603,64 +601,6 @@ export function Positions({
             />
           </Suspense>
         </ChunkErrorBoundary>
-      )}
-      {view === 'plain' && (
-        <div className="plain-reading">
-          <p>
-            {ru
-              ? 'Начните с трёх ориентиров. Дома — это двенадцать областей карты. У каждого знака есть планета-управитель.'
-              : 'Start with three reference points. Houses are twelve areas of the chart. Each sign has a ruling planet.'}
-          </p>
-          <h3>
-            <Term id="concept.lagna">{ru ? 'Восходящий знак' : 'Rising sign'}</Term> ·{' '}
-            {sign(chart.lagna.signIndex)}
-          </h3>
-          <p>
-            {ru
-              ? 'Этот знак восходил на востоке в момент рождения. С него начинается отсчёт домов.'
-              : 'This sign rose in the east at birth. It marks the first house.'}
-          </p>
-          <h3>
-            {ru ? 'Управитель первого дома' : 'First house ruler'} · {name(lagnesh)}
-          </h3>
-          <p>
-            {ru
-              ? 'Его положение связывает первый дом с темой'
-              : 'Its position links the first house to'}{' '}
-            «{HOUSE_TOPICS[chart.grahas[lagnesh].wholeSignHouse - 1]![locale]}» (
-            {ru ? 'дом' : 'house'} {chart.grahas[lagnesh].wholeSignHouse}).
-          </p>
-          <h3>
-            {name('Moon')} · {sign(chart.grahas.Moon.signIndex)}
-          </h3>
-          <p>
-            {ru
-              ? 'Лунный путь делят на 27 участков. При рождении Луна находилась на участке'
-              : 'The lunar path has 27 sectors. At birth the Moon occupied'}{' '}
-            <Term id={`nakshatra.${chart.grahas.Moon.nakshatra.index}`}>
-              {chart.grahas.Moon.nakshatra[locale]}
-            </Term>
-            .{' '}
-            {ru
-              ? 'От него отсчитывают периоды Вимшоттари.'
-              : 'This sets the starting point for Vimshottari periods.'}
-          </p>
-          <p>
-            {ru
-              ? 'Темы домов отражают традиционный способ чтения карты.'
-              : 'House themes reflect a traditional way of reading the chart.'}
-          </p>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => {
-              houseLookup.onChange(chart.grahas[lagnesh].wholeSignHouse);
-              onView('houses');
-            }}
-          >
-            {ru ? 'Посмотреть темы всех 12 домов' : 'Explore all 12 house themes'}
-          </button>
-        </div>
       )}
     </div>
   );

@@ -73,6 +73,10 @@
       "workingTranslation": {
         "ru": "…вимшамша, ведавахвамша, бхамша, затем тримшамшака, кхаведамша, акшаведамша и, наконец, шаштьямша.",
         "en": "…viṃśāṃśa, vedavāhvaṃśa, bhāṃśa, then triṃśāṃśaka, khavedāṃśa, akṣavedāṃśa and finally ṣaṣṭhyaṃśa."
+      },
+      "commentary": {
+        "ru": "Возможно vedabāhvaṃśa, от veda и bāhu, то есть 24. Форма источника не вполне прозрачна.",
+        "en": "Possibly vedabāhvaṃśa, from veda and bāhu (24); the source form is not fully transparent."
       }
     },
     {
@@ -133,6 +137,10 @@
       "workingTranslation": {
         "ru": "Они принадлежат по порядку самому раши, пятому и девятому от него. В [раши], начиная с подвижных, владыки дрешкан — Нарада, Агасти и Дурвасас.",
         "en": "They belong in turn to the rāśi itself, the fifth from it and the ninth. In [rāśis] beginning with the movable ones, the lords of the dreṣkāṇas are Nārada, Agasti and Durvāsas."
+      },
+      "commentary": {
+        "ru": "Прямо не сказано, меняется ли порядок трёх имён с типом раши.",
+        "en": "It is not stated explicitly whether the order of the three names changes with the rāśi type."
       }
     },
     {
@@ -178,6 +186,10 @@
       "workingTranslation": {
         "ru": "В нечётном [раши] идут солёная вода, молоко, простокваша, топлёное масло, то, что рождается из сока сахарного тростника, хмельной напиток и чистая вода. В чётном начинают с чистой воды.",
         "en": "In an odd [rāśi] come salt water, milk, curds, clarified butter, what is produced from sugarcane juice, an intoxicating drink and pure water. In an even one the series begins with pure water."
+      },
+      "commentary": {
+        "ru": "При буквальном madhya «середина» шестой член ряда неясен. Не уточнено, что именно получают из тростникового сока.",
+        "en": "With literal madhya (“middle”) the sixth item in the series is unclear; what product of sugarcane juice is meant is also unspecified."
       }
     },
     {
@@ -223,6 +235,10 @@
       "workingTranslation": {
         "ru": "…Варуна, Марута, Кубера, Ишана, Падмаджа и Ананта. В нечётном [раши] они идут по порядку, а в чётном — в обратном.",
         "en": "…Varuṇa, Māruta, Kubera, Īśāna, Padmaja and Ananta. In an odd [rāśi] they follow this order, in an even one the reverse."
+      },
+      "commentary": {
+        "ru": "Слово со значением «нечётный» восстановлено предположительно.",
+        "en": "The word meaning “odd” is restored tentatively."
       }
     },
     {
@@ -253,6 +269,10 @@
       "workingTranslation": {
         "ru": "В [раши], начиная с подвижных, шодашамши следует считать соответственно от Аджи, Симхи и Ашвина. В нечётном [раши идут] Аджа, Вишну, Хара и Сурья, в чётном — в обратном порядке.",
         "en": "In [rāśis] beginning with the movable ones, reckon the ṣoḍaśāṃśas respectively from Aja, Siṃha and Aśvin. In an odd [rāśi come] Aja, Viṣṇu, Hara and Sūrya, in an even one the reverse."
+      },
+      "commentary": {
+        "ru": "В aśvito предполагается aśvin «обладающий конём», вероятно Дханус. Разбор не бесспорен.",
+        "en": "aśvito is taken as aśvin (“having a horse”), likely Dhanus; the analysis is not indisputable."
       }
     },
     {
@@ -268,6 +288,10 @@
       "workingTranslation": {
         "ru": "Теперь о владыках двадцати долей, которых назвал Брахма. В подвижном [раши считай] от Крии, в неподвижном — от Чапы, в двойственном — от Мригендры.",
         "en": "Now for the lords of the twenty parts as given by Brahmā. In a movable [rāśi count] from Kriyā, in a fixed one from Cāpa, in a dual one from Mṛgendra."
+      },
+      "commentary": {
+        "ru": "Восстановление имени Mṛgendra предположительно.",
+        "en": "The restoration of the name Mṛgendra is tentative."
       }
     },
     {
@@ -298,6 +322,10 @@
       "workingTranslation": {
         "ru": "…Пратьянгира, Шачи, Раудри, Бхавани, Варада, Джая, Трипура и Сумукхи — так следует считать в нечётном [раши].",
         "en": "…Pratyaṅgirā, Śacī, Raudrī, Bhavānī, Varadā, Jayā, Tripurā and Sumukhī. Such is the reckoning in an odd [rāśi]."
+      },
+      "commentary": {
+        "ru": "Возможно, в ряду для двадцати долей пропущено имя. Место пропуска не установлено.",
+        "en": "A name may be missing from the list of twenty divisions; the position of the omission is not established."
       }
     },
     {
@@ -313,6 +341,10 @@
       "workingTranslation": {
         "ru": "В чётном раши — Дая, Медха, Чхиннаширша, Пишачини, Дхумавати, Матанги, Бала, Бхадра, Аруна, Анала…",
         "en": "In an even rāśi, Dayā, Medhā, Chinnaśīrṣā, Piśācinī, Dhūmāvatī, Mātaṅgī, Bālā, Bhadrā, Aruṇā, Analā…"
+      },
+      "commentary": {
+        "ru": "Границы и окончания последних имён не вполне ясны.",
+        "en": "The boundaries and endings of the final names are not fully clear."
       }
     },
     {
@@ -388,6 +420,10 @@
       "workingTranslation": {
         "ru": "…Арьяман, Арка, Тваштри, Марут, Шакра и Агни, Митра, Васава, Ниррити, Удака, Вишве, Аджа, Говинда, Васу, Амбупа…",
         "en": "…Aryaman, Arka, Tvaṣṭṛ, Marut, Śakra and Agni, Mitra, Vāsava, Nirṛti, Udaka, Viśve, Aja, Govinda, the Vasus, Ambupa…"
+      },
+      "commentary": {
+        "ru": "Даже при счёте пары за одно место и групп за единицу в ст. 24–26 выходит 28 позиций. Деление viśve'ja сомнительно.",
+        "en": "Even counting a pair as one slot and groups as single items, vv. 24–26 yield 28 positions; the split viśve'ja is doubtful."
       }
     },
     {
@@ -403,6 +439,10 @@
       "workingTranslation": {
         "ru": "…затем ещё названы Аджапада, Ахирбудхнья и Пушан. Владыки накшатр и есть владыки бхамш, по порядку подвижных раши, начиная с Меши.",
         "en": "…then come Ajapāda, Ahirbudhnya and Pūṣan. The lords of the nakṣatras are the lords of the bhāṃśas, in the order of the movable rāśis beginning with Meṣa."
+      },
+      "commentary": {
+        "ru": "Не поясняется, как распределять весь предыдущий ряд по подвижным раши.",
+        "en": "How to distribute the entire preceding list across movable rāśis is not explained."
       }
     },
     {
@@ -448,6 +488,10 @@
       "workingTranslation": {
         "ru": "Владык сорока делений в нечётном [раши] отсчитывай от Крии, в чётном — от Тулы, каждое [деление] со своим владыкой.",
         "en": "Reckon the lords of the forty divisions from Kriyā in an odd [rāśi] and from Tulā in an even one, each [division] with its own ruler."
+      },
+      "commentary": {
+        "ru": "Не вполне ясно, к чему относится определение svasvādhipasamanvitāḥ.",
+        "en": "It is not fully clear what the modifier svasvādhipasamanvitāḥ qualifies."
       }
     },
     {
@@ -493,6 +537,10 @@
       "workingTranslation": {
         "ru": "…в неподвижном — Иша, Ачьюта и Сураджйештха, в двойственном — Вишну, Ка и Иша. Знай, лучший из дваждырождённых, что ряд богов повторяется пятнадцать раз.",
         "en": "…in a fixed one, Īśa, Acyuta and Surajyeṣṭha, and in a dual one, Viṣṇu, Ka and Īśa. Know, best of the twice-born, that the sequence of gods repeats fifteen times."
+      },
+      "commentary": {
+        "ru": "Стяжение keśāḥ допускает иное деление.",
+        "en": "The sandhi contraction keśāḥ admits a different segmentation."
       }
     },
     {
@@ -508,6 +556,10 @@
       "workingTranslation": {
         "ru": "Отбрось целые раши в положении кхеты, удвой оставшиеся градусы с их долями и раздели на число «Арка». К остатку прибавь единицу. Владыки знаков, [отсчитанных] от данного раши, считаются владыками шаштьямш.",
         "en": "Discard the whole rāśis in the position of the kheṭa, double the remaining degrees and their fractions, and divide by the number “Arka”. Add one to the remainder. The lords of the signs [counted] from that rāśi are held to be the lords of the ṣaṣṭyaṃśas."
+      },
+      "commentary": {
+        "ru": "Переход от остатка к счёту знаков от данного раши выражен неполно.",
+        "en": "The transition from the remainder to counting signs from the given rāśi is stated incompletely."
       }
     },
     {
@@ -553,6 +605,10 @@
       "workingTranslation": {
         "ru": "…Дева, Ардра, Калинаша, Кшитиша, Камалакара, Гулика, Мритьюкала, Давагни и [тот, кого] зовут Гхора…",
         "en": "…Deva, Ārdra, Kalināśa, Kṣitīśa, Kamalākara, Gulika, Mṛtyukāla, Dāvāgni and [the one] called Ghora…"
+      },
+      "commentary": {
+        "ru": "Возможны два имени Мритью и Кала, а также чтение «Давагни, именуемый Гхорой». От этого зависит счёт.",
+        "en": "Mṛtyu and Kāla may be two separate names, and “Dāvāgni called Ghora” is also possible; the count depends on this."
       }
     },
     {
@@ -568,6 +624,10 @@
       "workingTranslation": {
         "ru": "…Яма, Кантака, Судха, Амрита, Пурнанишакара, Вишадагдха, Куланта, Мукхья, Вамшакшая…",
         "en": "…Yama, Kaṇṭaka, Sudhā, Amṛta, Pūrṇaniśākara, Viṣadagdha, Kulānta, Mukhya, Vaṃśakṣaya…"
+      },
+      "commentary": {
+        "ru": "Возможно, mukhyaḥ определяет соседнее имя. Деление цепочки kaṇṭakasudhā'mṛtau также не вполне надёжно.",
+        "en": "mukhyaḥ may modify the adjacent name; the segmentation of kaṇṭakasudhā'mṛtau is also not fully reliable."
       }
     },
     {
@@ -613,6 +673,10 @@
       "workingTranslation": {
         "ru": "В чётном раши владык шаштьямш следует брать в обратном порядке. Так они перечислены. В нечётном [раши] владыки шаштьямш [идут] от его владыки, в чётном — в обратном порядке.",
         "en": "In an even rāśi take the lords of the ṣaṣṭyaṃśas in reverse order. Thus they have been enumerated. In an odd [rāśi] the rulers of the ṣaṣṭyaṃśas [begin] with its own ruler, in an even one the order is reversed."
+      },
+      "commentary": {
+        "ru": "Конец повреждён. Неясно, совпадает ли правило для svāmin с правилом для īśa.",
+        "en": "The end is corrupt; it is unclear whether the rule for svāmin matches the rule for īśa."
       }
     },
     {
@@ -733,6 +797,10 @@
       "workingTranslation": {
         "ru": "…две дают Бхедаку, три — то, что зовётся Кумума, четыре — Нагапушпу, пять — то, что зовётся Кандука.",
         "en": "…two give Bhedaka, three what is called Kumuma, four give Nāgapuṣpa and five what is called Kanduka."
+      },
+      "commentary": {
+        "ru": "Возможна описка вместо kusuma «цветок».",
+        "en": "Possible scribal error for kusuma (“flower”)."
       }
     },
     {
@@ -748,6 +816,10 @@
       "workingTranslation": {
         "ru": "При шести получается Керала, при семи — Кальпаврикшака, при восьми — Чанданава, при девяти — Пурначандрака.",
         "en": "Six give Kerala, seven Kalpavṛkṣaka, eight Candanava and nine Pūrṇacandraka."
+      },
+      "commentary": {
+        "ru": "Возможно, в candanavaṃ нарушен порядок слогов или пропущен слог.",
+        "en": "In candanavaṃ syllables may be transposed or a syllable omitted."
       }
     },
     {
@@ -793,6 +865,10 @@
       "workingTranslation": {
         "ru": "Сведущему следует учитывать благие варги владыки собственной уччи (возвышения), мулатриконы и собственного дома, а также [варги] владык кендр от своей арудхи.",
         "en": "The discerning should include the auspicious vargas of the lord of one’s own ucca (exaltation), mūlatrikoṇa and own house, as well as [the vargas] of the lords of the kendras from one’s own ārūḍha."
+      },
+      "commentary": {
+        "ru": "Неясно, ко всему ли первому ряду относится adhipateḥ или только к «собственному дому». Не определён и носитель sva.",
+        "en": "It is unclear whether adhipateḥ applies to the whole first list or only to “own house”; the referent of sva is also unspecified."
       }
     },
     {
@@ -808,6 +884,10 @@
       "workingTranslation": {
         "ru": "[Варги], происходящие от тех [грах], которые зашли, побеждены другой грахой, находятся в ниче (падении), слабы или пребывают в состояниях, начиная с шаяны (лежания), разрушают йогу.",
         "en": "[Vargas] arising from [grahas] that have set, have been defeated by another graha, are in nīca (debilitation), are weak or are in states beginning with śayana (lying down) destroy the yoga."
+      },
+      "commentary": {
+        "ru": "Не уточнено, какие именно состояния входят в śayanādi.",
+        "en": "Which exact states are included in śayanādi is not specified."
       }
     }
   ]

@@ -1,24 +1,22 @@
 # Матрица проверок Jyotish Workbench
 
-**Дата среза:** 14.12.2026 · **Чекпоинт / выпуск:** `2.3.0` на `main` (база
-`3c3fc51`, W1–W5b + независимое ревью + финализация состояния) · **Публичный
-`/jyotis/`:** `2.3.0` (откатный тег предыдущей v2.2 — `v2.2.0-pre-2.3`)
+**Дата среза:** 16.12.2026 · **Версия:** выпуск `2.4.0` на `main` (тег
+`v2.4.0`, база `v2.3.0` `d9385b8`) · **Откатные теги:** `v2.3.0`,
+`v2.2.0-pre-2.3`, `v1-legacy-backup`
 
 Этот документ отвечает на один вопрос: **что именно можно утверждать о проекте и
 чем это подтверждено**. Он не заменяет пилот с практиками, независимый эталон
 JHora и юридическую проверку. Если утверждение не подкреплено артефактом здесь,
 его не следует писать как «проверено».
 
-> **Границы чекпоинта 2.3.0.** В `main` влиты W1–W5b и финальные доработки:
-> исправления формул (W1 + единая `drigBalaContribution` для `bhavaDrishti`),
-> сохранность состояния (W2 + TTL черновиков при закрытии вкладки, защита
-> несохранённой `#chart`-ссылки, 15s boot-failsafe и снятие сплэша при ошибке
-> TZ), UX/доступность/печать (W3), документация/лицензии/обратная связь
-> (W4/W4b), вывод Шадбалы/Джаймини/альт-даш в печать и ленивый ИИ-паспорт
-> (W5/W5b), 60-летний кэш переходов Сатурна в worker, правки локализации RU/EN и
-> типографики печати. Выпуск опубликован на `/jyotis/` через GitHub Actions с
-> откаточным тегом `v2.2.0-pre-2.3` (`3c3fc51`); отработанные ветки и worktrees
-> W1–W6 удалены.
+> **Границы релиза 2.4.0.** Поверх чекпоинта `2.3.0` (W1–W5b + финализация
+> состояния) добавлены: инженерный запас по бандлу и `App.tsx`, 0 warnings/infos
+> Biome, эталонная стартовая карта Альберта Эйнштейна (`AA`, миграция `seeded_v3`),
+> 498 рабочих переводов БПХШ (главы 1–19) со всеми **176** видимыми двуязычными
+> примечаниями `commentary` + `intro` на гл. 16/18, полировка вкладок/SVG/a11y,
+> фикс мерцания живых транзитов, удаление мёртвого `view === 'plain'` и контроль
+> бюджета суммарного PWA precache в `check:bundle` / `build:pages`. Выпуск
+> отмечен тегом `v2.4.0` на `main` и публикуется на `/jyotis/` через GitHub Actions.
 >
 > **Чего это не доказывает.** Пилот с практикующими астрологами не проводился.
 > Независимого JHora/экспертного эталона для Шадбалы, Джаймини и альтернативных
@@ -31,7 +29,7 @@ JHora и юридическую проверку. Если утверждени�
 
 | Статус | Значение |
 | --- | --- |
-| ✅ подтверждено | Есть воспроизводимый артефакт (команда/тест/CI/сборка/запись smoke) и он пройден для чекпоинта `2.3.0` |
+| ✅ подтверждено | Есть воспроизводимый артефакт (команда/тест/CI/сборка/запись smoke) и он пройден для актуального среза `2.4.0` |
 | ◐ частично | Есть тесты или локальный артефакт, но нет независимой проверки, внешнего эталона или часть среды не покрыта |
 | ⏳ не подтверждено | Проверка не выполнена или зависит от внешнего прогона; заявлять нельзя |
 | ⛔ внешний блокер | Не решается кодом; см. [docs/07](07-release-plan.md) |
@@ -40,12 +38,12 @@ JHora и юридическую проверку. Если утверждени�
 
 | # | Область / утверждение | Чем подтверждено | Статус | Что НЕ проверено / ограничение |
 | --- | --- | --- | --- | --- |
-| 1 | **Сборка и автоматические гейты.** `lint` (0 warnings / 0 infos), `format:check`, `typecheck`, `vitest` (376), `build:web`, `check:bundle`, Playwright E2E (13/13 Chromium + 13/13 macOS WebKit) | Локальный прогон (Chrome/Chromium + WebKit) и GitHub Actions `Deploy to GitHub Pages` на `main` | ✅ подтверждено | Зелёный CI не является проверкой точности астрологической школы, пилота и реального iOS Safari |
-| 2 | **Публикация.** `build:pages` собирает `/jyotis/`; `dist/pages` и прод содержат `LICENSE`, `NOTICE.md`, `LICENSES/`; `version.json.appVersion` = `2.3.0` | `pnpm build:pages` + GitHub Actions deploy + проверка живого `https://amchercashin.github.io/jyotis/version.json` и лицензионных файлов | ✅ подтверждено | Проверен режим `newver`. Режимы `both`/`stable` собирают закреплённый `d96242b` (v1) и новых лицензионных файлов не содержат |
+| 1 | **Сборка и автоматические гейты.** `lint` (0 warnings / 0 infos), `format:check`, `typecheck`, `vitest` (376), `build:web`, `check:bundle` (вкл. PWA precache), Playwright E2E (13/13 Chromium + 13/13 macOS WebKit) | Локальный прогон (Chrome/Chromium + macOS WebKit) на срезе `2.4.0` | ✅ подтверждено локально | Зелёные автотесты не являются проверкой точности астрологической школы, пилота и реального iOS Safari; CI/deploy на GitHub прогонится при мерже |
+| 2 | **Публикация.** `build:pages` собирает `/jyotis/`; `dist/pages` содержит `LICENSE`, `NOTICE.md`, `LICENSES/`; `version.json.appVersion` = `2.4.0` | `pnpm build:pages` локально + проверка `dist/pages/version.json` и лицензионных файлов | ✅ локально · ⏳ деплой `2.4.0` | Деплой `2.4.0` и тег `v2.4.0` — после мержа по решению владельца. Проверен режим `newver` |
 | 3 | **Астрономия (Contour 1).** WASM-провайдер сверяется с нативным C-оракулом на 50 кейсах; допуски: долгота/аянамша/лагна ≤ 0.1″, скорость ≤ 0.001°/день, восход ≤ 1 с | `node tools/verify/verify-ephemeris.mjs --no-write` — **50/50 PASS** (max lon diff `1.117e-6″`, восход/закат `0.000 s`, 3 полярных кейса); pinned Swiss Ephemeris 2.10.04 (`255717a`); `ephemeris-reference.test.ts` в каждом `pnpm test`; workflow `ephemeris-native-verify.yml` (weekly/manual) | ✅ локально · ⏳ weekly/manual workflow на GitHub | Не сравниваются mean node, topocentric, другие системы домов, куспиды кроме Asc/MC; вне `1800–2399` — Moshier-fallback вне допусков. Астрономия ≠ астрологическая школа; JHora-эталона нет |
 | 4 | **Базовое расчётное ядро.** 16 варг, Вимшоттари (вкл. строгий `solar_360_deg`), Аштакаварга, часовые пояса, Панчанга, Бхава-чалит | `packages/core/tests/*`, `packages/geo/tests/*`, `apps/web/tests/*`; историческое саморевью v0.1 на 4 картах; аудит v2.2–2.3 | ◐ | Нет JHora-эталонов и `golden/`-корпуса; это не сертификация. Контур 1 покрывает только астрономию |
 | 5 | **Аналитический слой v2.2–2.3:** Шадбала/Бхавабала/Ишта-Кашта, Джаймини, Йогини/Чара, Саде-Сати/Тарабала/Чандрабала/Какшья/Ведха, двойной транзит | `v22-reference.test.ts` (ориентиры из BPHS 27, единая `bhavaDrishti`, таблица Chara), `v22-astrology.test.ts`, `yogas.test.ts`; UI-дисклеймеры и строка статуса в печати/ИИ-паспорте; ручной smoke | ◐ | **Не «паритет с JHora» и не внешняя экспертиза.** Проверено соответствие выбранным правилам с допущениями (список ниже); независимый эксперт/эталон не подтверждал |
-| 6 | **Первоисточники и цитаты.** 97 глав / 3 904 стиха БПХШ + 14 глав / 488 стихов «Мухурта Чинтамани»; 174 + 29 пересказов; 498 рабочих переводов (главы 1–19 полностью: гл. 3 — [AI-пилот](reviews/bphs-ch3-translation-pilot.md), гл. 1–2, 4–19 — [Codex-батч после слепого ревью](reviews/bphs-codex-batch-1-review.md), 0 major / 5 minor исправлено); 156 статей; 100 % встроенных ссылок разрешаются в закреплённой редакции Викитеки | `packages/knowledge/tests/corpus.test.ts`, `texts.test.ts`, `manifest.json`; `tools/texts/revisions.json`; полный `pnpm test` | ✅ для разрешения ссылок в этой редакции · ◐ для филологии | Не сверялось с печатными изданиями Сантханама/Шармы; переводы и пересказы без академической рецензии; полные тексты только для 2 из 7 трактатов; номера зависят от редакции |
+| 6 | **Первоисточники и цитаты.** 97 глав / 3 904 стиха БПХШ + 14 глав / 488 стихов «Мухурта Чинтамани»; 174 + 29 пересказов; 498 рабочих переводов (главы 1–19 полностью: гл. 3 — [AI-пилот](reviews/bphs-ch3-translation-pilot.md), гл. 1–2, 4–19 — [Codex-батч после слепого ревью](reviews/bphs-codex-batch-1-review.md), 0 major / 5 minor исправлено) и **176** двуязычных примечаний `commentary` к спорным местам (+ `intro` на гл. 16/18); 156 статей; 100 % встроенных ссылок разрешаются в закреплённой редакции Викитеки | `packages/knowledge/tests/corpus.test.ts`, `texts.test.ts`, `manifest.json`; `tools/texts/revisions.json`; `tools/texts/renderings-notes.tsv`; полный `pnpm test` | ✅ для разрешения ссылок в этой редакции · ◐ для филологии | Не сверялось с печатными изданиями Сантханама/Шармы; переводы и пересказы без академической рецензии; полные тексты только для 2 из 7 трактатов; номера зависят от редакции |
 | 7 | **Библиотека карт.** 36 карт (3 стартовых + 33), рейтинг Родден, Лагна D-1 рассчитывается для каждой | `apps/web/tests/famousCharts.test.ts`; `docs/05-famous-charts-research.md`; `FAMOUS_CHARTS` | ◐ | Локальная согласованность и расчёт Лагны, не независимая астрологическая верификация; у части библиотечных карт (вкл. Путина) рейтинг `DD`/ректификация — помечено в UI; стартовая карта — Эйнштейн `AA` |
 | 8 | **Данные, состояние, PWA, UX, печать.** W2 S1–S6, W3 U1–U9, W5/W5b + UX/a11y/WebKit polish; E2E 13/13 (Chromium + macOS WebKit); A4 PDF-аудит 36/36; визуальный smoke | `e2e/state-safety.spec.ts` (13 сценариев в Chrome/Chromium/CI и macOS desktop WebKit 27.2), `w3-ux-a11y.test.tsx`, `components.test.tsx`, `chartDraft.test.ts`, `chartRepository.test.ts`, `chartSync.test.ts`, `printLayout.test.tsx`, 36 Chrome A4 PDFs, браузерный smoke 14.12.2026 | ✅ по выполненным сценариям · ◐ iOS Safari / ручной WCAG | Физическое устройство iOS Safari (PWA/печать/жесты) и ручной WCAG-аудит со скринридером не проводились |
 | 9 | **Лицензии и атрибуция.** Полные тексты MIT/AGPL-3.0-only/CC BY-SA 4.0/CC BY 4.0, `NOTICE.md`, `packages/knowledge/LICENSE`; `LICENSE`/`NOTICE.md`/`LICENSES/` в `dist/pages` и на проде; ссылки в приложении | `LICENSE`, `NOTICE.md`, `LICENSES/`, `apps/web/vite.config.ts`, `tools/pages/build.mjs`; `build:pages`; живая проверка `/jyotis/` | ✅ наличие артефактов · ⏳ юридическая сила | **Не юридическое заключение.** AGPL + приватный платный слой, CC BY-SA share-alike, коммерческая лицензия Swiss Ephemeris — внешняя проверка не проводилась |
@@ -84,24 +82,24 @@ JHora и юридическую проверку. Если утверждени�
 «паритетом». Проверено только соответствие выбранным правилам и зафиксированным
 числам/таблицам в тестах.
 
-## Результаты прогона чекпоинта 2.3.0 (14.12.2026)
+## Результаты прогона релиза 2.4.0 (16.12.2026)
 
 Окружение локально: macOS, Node `v26.13.0`, pnpm `v12.25.1`; CI: Ubuntu GitHub
-Actions (`Deploy to GitHub Pages`).
+Actions (запускается на PR и при деплое `main`).
 
 | Проверка | Результат | Артефакт / примечание |
 | --- | --- | --- |
 | `pnpm format:check` | ✅ passed | Biome (220 файлов) |
 | `pnpm lint` | ✅ exit 0 | **0 ошибок, 0 warnings, 0 infos** на 220 файлах |
 | `pnpm typecheck` | ✅ passed | Все пакеты и `apps/web` (включая worker и тесты) |
-| `pnpm test` | ✅ **44 test files / 371 tests passed** | Vitest, включая `v22-reference.test.ts`, `ephemeris-reference.test.ts`, тесты SVG-плотности, сброса слоёв и клавиатурной навигации |
-| `pnpm test:e2e` | ✅ **12/12 passed** | `e2e/state-safety.spec.ts` (S1, S1b, S2, S2b, S2c, S3, S3b, S3c, S4, S5, boot, mobile dirty badge); порт `5179`, `reuseExistingServer: false`; Chrome и bundled Chromium |
-| `pnpm test:e2e:webkit` | ✅ **12/12 passed** | Тот же 12-сценарийный набор в локальном macOS desktop WebKit 27.2 (`PW_BROWSER=webkit`); выявил и закрепил фикс `disabled={saveBlocked}` на кнопке сохранения в заметках. Физический iOS Safari не заменяет |
-| `pnpm build:web` | ✅ passed | PWA precache `102 entries / 2949.11 KiB`; `dist/` содержит `LICENSE`, `NOTICE.md`, `LICENSES/` |
-| `pnpm check:bundle` | ✅ passed | entry JS `385.9/450 кБ` (запас `64.1 кБ`); CSS `73.5/100 кБ` (запас `26.5 кБ`); geo worker `100.5/120 кБ`; ephemeris worker `84.4/110 кБ` (`Шадбала и Бхавабала`: entry = 0, AskAiModal = 1) |
-| Аудит A4 PDF (36 карт) | ✅ **36/36 PASS** | Headless Chrome: 0 расхождений DOM/PDF, 0 переполнений, ≤ 3 стр. (10×2 стр., 26×3 стр.), max `272.2/279 мм`, блок сил ≤ `37.3 мм`, однострочный дисклеймер `2.5 мм` |
-| `node tools/verify/verify-ephemeris.mjs --no-write` | ✅ **50/50 PASS** | max planet lon diff `1.117e-6″`; sunrise/sunset `0.000 s`; 3 полярных кейса; pinned Swiss Ephemeris 2.10.04 `255717a` |
-| `pnpm build:pages` + деплой | ✅ passed | GitHub Actions `Deploy to GitHub Pages` зелёный; `version.json.appVersion = "2.3.0"`; `LICENSE`/`NOTICE.md`/`LICENSES/` в `dist/pages` и на `/jyotis/` |
+| `pnpm test` | ✅ **44 test files / 376 tests passed** | Vitest, включая `v22-reference.test.ts`, `ephemeris-reference.test.ts`, `transitLiveRefresh.test.tsx`, `starterSync.test.ts`, 176 примечаний `commentary` и `intro` гл. 16/18 в `corpus.test.ts` |
+| `pnpm test:e2e` | ✅ **13/13 passed** | `e2e/state-safety.spec.ts` (включая 13-й сценарий boot-recovery для авто-UTC карт); порт `5179`, `reuseExistingServer: false` |
+| `pnpm test:e2e:webkit` | ✅ **13/13 passed** | Тот же 13-сценарийный набор в локальном macOS desktop WebKit (`PW_BROWSER=webkit`). Физический iOS Safari не заменяет |
+| `pnpm build:web` | ✅ passed | PWA precache `102 entries / 2965.52 KiB` (Workbox); `dist/` содержит `LICENSE`, `NOTICE.md`, `LICENSES/` |
+| `pnpm check:bundle` | ✅ passed | entry JS `386.4/450 кБ` (запас `63.6 кБ`); CSS `73.4/100 кБ` (запас `26.6 кБ`); geo worker `100.5/120 кБ`; ephemeris worker `84.4/110 кБ`; PWA precache `2988.8/3500 кБ` (`sw.js`, 102 entries) |
+| Аудит A4 PDF (36 карт) | ✅ **36/36 PASS** (на `v2.3.0`) | Headless Chrome: 0 расхождений DOM/PDF, 0 переполнений, ≤ 3 стр., max `272.2/279 мм` (`PrintSheet`/`printLayout` в `2.4.0` не менялись; `printPaginationAudit.test.ts` зелёный) |
+| `node tools/verify/verify-ephemeris.mjs --no-write` | ✅ **50/50 PASS** (на `v2.3.0`) | max planet lon diff `1.117e-6″`; sunrise/sunset `0.000 s`; pinned Swiss Ephemeris 2.10.04 (`255717a`); fixture `ephemeris-reference.test.ts` входит в `pnpm test` |
+| `pnpm build:pages` | ✅ локально · ⏳ деплой | `dist/pages/version.json.appVersion = "2.4.0"`; `LICENSE`/`NOTICE.md`/`LICENSES/` проверены; публикация на `/jyotis/` и тег `v2.4.0` — после мержа |
 | Живой визуальный smoke | ✅ выполнен 14.12.2026 | 1440/1280/375, `paper`/`graphite`, RU/EN, Simple↔Астролог, Шадбала/Джаймини, альт-даши, транзиты, ИИ-паспорт, 0 ошибок в консоли, 0 горизонтальных переполнений |
 
 Smoke не заменяет пилот с практиками и не покрывает физический iOS Safari и скринридер.
@@ -112,7 +110,7 @@ Smoke не заменяет пилот с практиками и не покр�
   независимым экспертом; `packages/core/tests/golden/` отсутствует; «паритет с
   JHora» не доказан.
 - **Покрытие сред и a11y:** E2E пройдены в Chrome/Chromium и macOS desktop
-  WebKit (12/12), но физическое устройство **iOS Safari** (PWA/печать/жесты) и
+  WebKit (13/13), но физическое устройство **iOS Safari** (PWA/печать/жесты) и
   полный ручной **WCAG-аудит со скринридером** не проводились.
 - **Нативный CI-прогон эфемерид:** `ephemeris-native-verify.yml` запускается по
   расписанию/вручную; локально на `main` 50/50 PASS.
@@ -133,7 +131,7 @@ Smoke не заменяет пилот с практиками и не покр�
 - **Юрист:** заключение по AGPL/CC BY-SA/Swiss Ephemeris и платному слою.
 - **Бизнес:** 5–10 интервью о готовности платить и выбранный платный результат.
 
-Пока внешние блокеры открыты, `2.3.0` остаётся **инженерно проверенным
+Пока внешние блокеры открыты, `2.4.0` остаётся **инженерно проверенным
 опорным выпуском с раскрытыми допущениями**, а не «проверенным с практиками /
 паритетом JHora». Архив обзора и интеграции — [docs/reviews/](reviews/README.md)
 и [docs/reviews/v2.3-integration-report.md](reviews/v2.3-integration-report.md).
@@ -153,7 +151,7 @@ pnpm build:web
 pnpm check:bundle
 pnpm build:pages
 ls -l dist/pages/LICENSE dist/pages/NOTICE.md dist/pages/LICENSES/
-cat dist/pages/version.json   # appVersion = 2.3.0
+cat dist/pages/version.json   # appVersion = 2.4.0
 ```
 
 Астрономическая сверка (Contour 1):

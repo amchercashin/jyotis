@@ -103,6 +103,10 @@
       "workingTranslation": {
         "ru": "По акшаведамшаке и шаштьямше следует рассматривать всё. Куда бы ни попал владыка суровой шаштьямшаки…",
         "en": "Examine everything in the akṣavedāṃśaka and the ṣaṣṭyaṃśa. Wherever the lord of a fierce ṣaṣṭyaṃśaka goes…"
+      },
+      "commentary": {
+        "ru": "Возможно, «всё» относится только к шаштьямше, а акшаведамшака продолжает ряд предыдущей строки.",
+        "en": "“All” may refer only to ṣaṣṭyaṃśa, with akṣavedāṃśaka continuing the list from the previous line."
       }
     },
     {
@@ -136,6 +140,10 @@
       "workingTranslation": {
         "ru": "О благом и дурном для бхав, начиная с восходящей, или для домов кхеты следует судить, рассмотрев вимшопаку по варгам.",
         "en": "To judge good and ill for the bhāvas beginning with the rising one, or for the houses of a kheṭa, examine the viṃśopaka of the vargas."
+      },
+      "commentary": {
+        "ru": "Возможна связь kheṭasya с vargaviṃśopakam — «вимшопака кхеты».",
+        "en": "kheṭasya may construe with vargaviṃśopakam (“the viṃśopaka of a kheṭa”)."
       }
     },
     {
@@ -158,6 +166,10 @@
       "workingTranslation": {
         "ru": "Для кхачаринов, начиная с Сурьи, рассмотри вимшопаку по домам. В собственном доме и в учче сила полная, в седьмом [месте] оттуда она равна нулю.",
         "en": "For the khacārins beginning with Sūrya examine the viṃśopaka by house. Strength is full in one’s own house and in ucca, and zero in the seventh [place] from there."
+      },
+      "commentary": {
+        "ru": "Неясно, от обоих ли положений ведётся отсчёт седьмого места.",
+        "en": "It is unclear whether the seventh place is counted from both positions."
       }
     },
     {
@@ -169,6 +181,10 @@
       "workingTranslation": {
         "ru": "Суди по положению грахи, так же и для владыки двух раши. В промежутке определяй [силу] по пропорции, различая нечётный и чётный знаки.",
         "en": "Judge by the position of the graha, and likewise for the lord of two rāśis. In between, determine [strength] by proportion, distinguishing odd and even signs."
+      },
+      "commentary": {
+        "ru": "Синтаксическая роль dvirāśyadhipatiḥ и правило выбора между двумя раши не вполне ясны.",
+        "en": "The syntactic role of dvirāśyadhipatiḥ and the rule for choosing between the two rāśis are not fully clear."
       }
     },
     {
@@ -191,6 +207,10 @@
       "workingTranslation": {
         "ru": "Будха даёт оба плода — в чётном [раши] плод Чандры, в другом плод Рави. В начале собственной хоры [есть] плод, в конце его нет.",
         "en": "Budha gives both results, Candra’s in an even [rāśi] and Ravi’s in the other. At the beginning of one’s own horā [there is] a result, at the end there is none."
+      },
+      "commentary": {
+        "ru": "Возможен иной разрыв фразы после tadanyake.",
+        "en": "A different clause break after tadanyake is possible."
       }
     },
     {
@@ -224,6 +244,10 @@
       "workingTranslation": {
         "ru": "Лагна, хора, дрикана, доля «анка», [доля] Сурьи и тримшамшака — шесть варг. Их вимшопаки по порядку…",
         "en": "The lagna, horā, dṛkāṇa, the “aṅka” part, the [part] of Sūrya and the triṃśāṃśaka are the six vargas. Their viṃśopakas in order are…"
+      },
+      "commentary": {
+        "ru": "Разделение сложного слова и числовое значение aṅka предположительны.",
+        "en": "The compound split and the numerical value of aṅka are tentative."
       }
     },
     {
@@ -235,6 +259,10 @@
       "workingTranslation": {
         "ru": "…«рама», «глаза», «абидха», пять, Ашвины и Земля. В группе из семи варг, куда добавлена саптамамшака, вишваки [таковы] — пять, «око»…",
         "en": "…“rama”, “eyes”, “abidha”, five, the Aśvins and Earth. In the set of seven vargas, with the saptamāṃśaka added, the viśvakas [are] five, “eye”…"
+      },
+      "commentary": {
+        "ru": "Чтение и числовое значение rama и abidha ненадёжны. Числа не подогнаны под сумму.",
+        "en": "The readings and numerical values of rama and abidha are unreliable; the numbers have not been adjusted to fit the total."
       }
     },
     {
@@ -246,6 +274,10 @@
       "workingTranslation": {
         "ru": "…три, два с половиной, число Вед с половиной, два и «владыка ночи». Установив грубый [приблизительный] результат, затем [выведи] из него тонкий — и так последовательно.",
         "en": "…three, two and a half, the number of the Vedas and a half, two and the “lord of the night”. Having established the gross result, then [derive] the subtle one from it — and so on."
+      },
+      "commentary": {
+        "ru": "Границы групп в trayaḥ sārddhaṃ dvayaṃ определены по согласованию.",
+        "en": "Group boundaries in trayaḥ sārddhaṃ dvayaṃ are inferred from grammatical agreement."
       }
     },
     {
@@ -301,6 +333,10 @@
       "workingTranslation": {
         "ru": "На каждую из остальных приходится половина. Так указано для собственного [места]. Полная вимшопака равна двадцати, у большого друга она равна числу «дхрити»…",
         "en": "Each of the remaining ones has a half. This is what is given for one’s own [place]. A full viṃśopaka is twenty. With a great friend it is the number “dhṛti”…"
+      },
+      "commentary": {
+        "ru": "Связь svīyam с последующим рядом отношений неоднозначна.",
+        "en": "The connection of svīyam with the following list of relationships is ambiguous."
       }
     },
     {
@@ -323,6 +359,10 @@
       "workingTranslation": {
         "ru": "Умножь вишвы варг на их собственные вишвы, затем раздели на двадцать. Полученное служит для суждения о плодах по вишвам. Если оно меньше пяти, [кхачарин] плода не даёт…",
         "en": "Multiply the viśvas of the vargas by their respective viśvas, then divide by twenty. Use this to judge the results from the viśvas. Below five [the khacārin] yields no result…"
+      },
+      "commentary": {
+        "ru": "Не сказано прямо, какая из двух величин именуется svaviśva. Возможен буквальный смысл «уменьшенное на пять».",
+        "en": "It is not stated directly which of the two quantities is called svaviśva; a literal sense “reduced by five” is also possible."
       }
     },
     {
@@ -334,6 +374,10 @@
       "workingTranslation": {
         "ru": "…выше этого даёт малый плод, выше десяти — средний, выше [числа титхи] — полный. Так следует понимать всё это для кхачаринов.",
         "en": "…above that it yields a small result, above ten a middling result, and above [the number of tithis] the full result. Understand all this to apply to the khacārins."
+      },
+      "commentary": {
+        "ru": "Восстановление последнего порога предположительно. Случаи точного равенства отдельно не оговорены.",
+        "en": "The restoration of the last threshold is tentative; boundary cases of exact equality are not stated separately."
       }
     },
     {
@@ -367,6 +411,10 @@
       "workingTranslation": {
         "ru": "Узнай, о лучший из дваждырождённых, вимшопаку по варгам и её плод. Узнав, какой плод и где возникает, именно его и назови.",
         "en": "Learn, foremost of the twice-born, the viṃśopaka of the vargas and its result. Having understood which result arises where, declare that very result."
+      },
+      "commentary": {
+        "ru": "К чему относится asya, прямо не сказано.",
+        "en": "The referent of asya is not explicitly stated."
       }
     },
     {
@@ -378,6 +426,10 @@
       "workingTranslation": {
         "ru": "Сначала [рассмотри] вимшопаку по варгам, а затем — по восходу и заходу. При сочетании полного с полным [плод] будет в высшей степени полным. Так суди всегда.",
         "en": "First [consider] the viṃśopaka of the vargas, then that of rising and setting. When full is combined with full, [the result] is full to the utmost. Judge this way throughout."
+      },
+      "commentary": {
+        "ru": "Слитные формы в ст. 31–32 допускают и повтор с iti вместо усилительного ati.",
+        "en": "The fused forms in vv. 31–32 also allow repetition with iti instead of intensive ati."
       }
     },
     {
@@ -441,6 +493,10 @@
       "workingTranslation": {
         "ru": "Четвёртый [дом] и Рандхру называют чатурасрой, лучший из дваждырождённых. От своего места знаками упачаи будут третий, шестой, Ая и Амбара.",
         "en": "The fourth [house] and Randhra are called caturasra, best of the twice-born. Counted from one’s own place, the upacaya signs are the third, the sixth, Āya and Ambara."
+      },
+      "commentary": {
+        "ru": "Неясно, о чьём месте сказано svasthāt.",
+        "en": "It is unclear whose position svasthāt refers to."
       }
     },
     {
@@ -474,6 +530,10 @@
       "workingTranslation": {
         "ru": "Об отце узнают также по девятому [дому] или по девятому от Сурьи. Всё, о чём судят по десятому и по Лабхе, [рассмотри] по десятому и по Бхаве от Сурьи.",
         "en": "One also learns about the father from the ninth [house], or from the ninth from Sūrya. Whatever is judged from the tenth and from Lābha, [examine] in the tenth and in Bhava from Sūrya."
+      },
+      "commentary": {
+        "ru": "Возможно, bhave — искажённое окончание глагола bhavet.",
+        "en": "bhave may be a corrupted form of the verb bhavet."
       }
     },
     {
@@ -485,6 +545,10 @@
       "workingTranslation": {
         "ru": "То, о чём судят по четвёртому [дому], Тану, Дхане, Лабхе и Бхагье, непременно рассмотри по четвёртому, Тану, Лабхе и Бхагье от Чандры.",
         "en": "What is judged from the fourth [house], Tanu, Dhana, Lābha and Bhāgya must also be examined in the fourth, Tanu, Lābha and Bhāgya from Candra."
+      },
+      "commentary": {
+        "ru": "Возможен пропуск второго дома в ряду от Чандры.",
+        "en": "The second house may have been omitted in the series counted from Candra."
       }
     },
     {
@@ -518,6 +582,10 @@
       "workingTranslation": {
         "ru": "Какой плод надлежит рассмотреть по той или иной бхаве, тот же плод узнают и по её владыке. Его и следует признать плодом этой [бхавы] и судить здесь о благом и дурном.",
         "en": "Whatever result is to be judged from a given bhāva is also known from its lord. Recognise it as the result of that [bhāva] and judge good and ill there."
+      },
+      "commentary": {
+        "ru": "Местоимения tasya и tatra могут относиться и к владыке, и к самой бхаве.",
+        "en": "The pronouns tasya and tatra may refer either to the lord or to the bhāva itself."
       }
     }
   ]

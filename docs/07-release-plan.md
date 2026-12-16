@@ -1,6 +1,6 @@
-# Чекпоинт и план развития Jyotish Workbench · 2.3.0
+# Чекпоинт и план развития Jyotish Workbench · 2.4.0
 
-Обновлено 14 декабря 2026 года · выпуск `2.3.0` на `main` (база v2.2 `3c3fc51`) ·
+Обновлено 16 декабря 2026 года · выпуск `2.4.0` на `main` (тег `v2.4.0`, база `v2.3.0` `d9385b8`) ·
 [публичная версия](https://amchercashin.github.io/jyotis/) ·
 [матрица проверок](verification.md) ·
 [архив интеграции 2.3](reviews/v2.3-integration-report.md) ·
@@ -8,12 +8,12 @@
 [CHANGELOG](../CHANGELOG.md) ·
 [чек-лист выпуска](release-checklist.md)
 
-> **Статус чекпоинта `2.3.0`.** Это зафиксированная опорная точка на `main`,
-> опубликованная на `/jyotis/` с откаточным тегом `v2.2.0-pre-2.3` (`3c3fc51`).
-> Все инженерные врата (`44 файла / 371 тест`, `12/12 E2E` в Chrome/Chromium,
-> GitHub Actions и локальном macOS desktop WebKit, `50/50` астрономическая
-> сверка с нативным C-оракулом, `36/36` A4 PDF в реальном Chrome и визуальный
-> smoke) пройдены; рабочие ветки и worktrees W1–W6 вычищены.
+> **Статус выпуска `2.4.0`.** Зафиксированный выпуск на `main` (тег `v2.4.0`,
+> откатные теги `v2.3.0`, `v2.2.0-pre-2.3` и `v1-legacy-backup`), публикуется на
+> `/jyotis/` через GitHub Actions. Инженерные врата (`44 файла / 376 тестов`,
+> `13/13 E2E` в Chrome/Chromium и macOS desktop WebKit, `50/50` астрономическая
+> сверка на `v2.3.0` + fixture в `pnpm test`, `36/36` A4 PDF в Chrome,
+> `pnpm build:pages` с `appVersion = "2.4.0"` и бюджетом PWA precache) пройдены.
 >
 > **Границы честности.** Пилот с практиками не проводился; независимого
 > JHora/экспертного эталона нет; юридическая проверка и интервью о готовности
@@ -29,7 +29,7 @@
 
 ---
 
-## 1. Чекпоинт уверенности 2.3.0: что стабильно, что с допущениями, что дальше
+## 1. Чекпоинт уверенности 2.4.0: что стабильно, что с допущениями, что дальше
 
 Ниже зафиксирована честная граница текущей версии — чтобы опираться на ядро без
 откатов назад и точно знать, какой слой требует внешней сверки или дальнейшей
@@ -55,7 +55,7 @@
   предыдущий восход), 5 уровней Вимшоттари (включая строгий `solar_360_deg` с
   обязательным `solarContext`), Аштакаварга (BAV/SAV/Какшья), проверка
   чувствительности карты к смене Лагны/Навамши.
-- **Сохранность данных и состояния (`apps/web`, 12/12 Playwright E2E).**
+- **Сохранность данных и состояния (`apps/web`, 13/13 Playwright E2E).**
   Локальное хранилище IndexedDB без сервера; черновики переживают reload и
   закрытие вкладки (TTL 7 дней) с понятным восстановлением и очисткой;
   `#chart=...` поглощается после загрузки, сохраняет признак несохранённой карты
@@ -98,10 +98,12 @@
   самбандхи Кету); 97 глав БПХШ + 14 глав «Мухурта Чинтамани» из закреплённых
   редакций Викитеки (полные тексты для 2 из 7 трактатов); 498 рабочих переводов
   (главы 1–19 полностью: гл. 3 — AI-пилот по [отчёту](reviews/bphs-ch3-translation-pilot.md),
-  гл. 1–2, 4–19 — Codex-батч после слепого ревью: [отчёт](reviews/bphs-codex-batch-1-review.md))
-  и 203 пересказа составлены без академической филологической рецензии и не
-  сверялись с печатными изданиями Сантханама/Шармы.
-- **Платформы, доступность и стартовая карта.** E2E (12/12) проходят в
+  гл. 1–2, 4–19 — Codex-батч после слепого ревью: [отчёт](reviews/bphs-codex-batch-1-review.md)),
+  **176** двуязычных примечаний `commentary` (6 из гл. 3 + все 170 `uncertainties`
+  батча 1 видны в читалке, плюс `intro` на гл. 16 и 18 о повторе гл. 15/17 в
+  Викитеке) и 203 пересказа составлены без академической филологической рецензии
+  и не сверялись с печатными изданиями Сантханама/Шармы.
+- **Платформы, доступность и стартовая карта.** E2E (13/13) проходят в
   Chrome/Chromium (локально и в CI) и в локальном macOS desktop **WebKit**
   (`pnpm test:e2e:webkit`); визуальный smoke проведён в Chrome (375/1280/1440).
   Физическая проверка на **iOS Safari** (PWA/печать/жесты) и ручной
@@ -194,19 +196,18 @@
 
 ---
 
-## 3. Проверка чекпоинта 2.3.0 (14.12.2026)
+## 3. Проверка релиза 2.4.0 (16.12.2026)
 
-### Инженерные врата и выпуск — выполнено
+### Инженерные врата — выполнено локально
 
 - [x] `pnpm format:check` (Biome, 220 файлов), `pnpm lint` (**0 ошибок, 0 warnings, 0 infos**), `pnpm typecheck` — passed.
-- [x] `pnpm test` — **44 test files / 371 tests passed**.
-- [x] `pnpm test:e2e` и `pnpm test:e2e:webkit` — **12/12 passed** в Chrome/Chromium (локально и в GitHub Actions `Deploy to GitHub Pages`, изолированный порт `5179`) и **12/12 passed** в локальном macOS desktop WebKit.
-- [x] `node tools/verify/verify-ephemeris.mjs --no-write` — **50/50 PASS** (max lon diff `1.117e-6″`, sunrise/sunset `0.000 s`, pinned Swiss Ephemeris 2.10.04 `255717a`).
-- [x] `pnpm build:web`, `pnpm check:bundle` — passed: entry JS `385.9 / 450 кБ` (запас `64.1 кБ`), CSS `73.5 / 100 кБ` (запас `26.5 кБ`), geo worker `100.5 / 120 кБ`, ephemeris worker `84.4 / 110 кБ`, PWA precache `102 entries / 2949.11 KiB`.
-- [x] Реальный A4 PDF-аудит всех 36 карт библиотеки в headless Chrome — **36/36 PASS**: 0 расхождений DOM/PDF, 0 переполнений, ≤ 3 листа, max высота `272.2 / 279 мм`.
-- [x] `pnpm build:pages` и публикация на `https://amchercashin.github.io/jyotis/` через GitHub Actions: `version.json.appVersion = "2.3.0"`, `LICENSE`/`NOTICE.md`/`LICENSES/` доступны в `dist/pages` и на проде.
-- [x] Живой визуальный smoke (1440/1280/375, `paper`/`graphite`, RU/EN, Simple↔Астролог, Шадбала/Джаймини, альт-даши, транзиты, ИИ-паспорт): 0 ошибок в консоли, 0 горизонтальных переполнений.
-- [x] Репозиторий очищен: все отработанные ветки и worktrees W1–W6 удалены, откаточные теги `v2.2.0-pre-2.3` (`3c3fc51`) и `v1-legacy-backup` (`d96242b`) сохранены, документация полностью синхронизирована.
+- [x] `pnpm test` — **44 test files / 376 tests passed** (включая проверку 176 двуязычных примечаний `commentary` и `intro` гл. 16/18).
+- [x] `pnpm test:e2e` и `pnpm test:e2e:webkit` — **13/13 passed** в Chrome/Chromium и macOS desktop WebKit (изолированный порт `5179`).
+- [x] `node tools/verify/verify-ephemeris.mjs --no-write` — **50/50 PASS** на `v2.3.0` (эфемериды и WASM с тех пор не менялись; fixture `ephemeris-reference.test.ts` проходит в каждом `pnpm test`).
+- [x] `pnpm build:web`, `pnpm check:bundle` — passed: entry JS `386.4 / 450 кБ` (запас `63.6 кБ`), CSS `73.4 / 100 кБ` (запас `26.6 кБ`), geo worker `100.5 / 120 кБ`, ephemeris worker `84.4 / 110 кБ`, PWA precache `2988.8 / 3500 кБ` (`102 entries`, Workbox `2965.52 KiB`).
+- [x] Реальный A4 PDF-аудит всех 36 карт библиотеки в headless Chrome — **36/36 PASS** (на `v2.3.0`; `PrintSheet` и `printLayout` в `2.4.0` не менялись; юнит-аудит `printPaginationAudit.test.ts` зелёный).
+- [x] `pnpm build:pages` — passed локально: `dist/pages/version.json.appVersion = "2.4.0"`, `LICENSE`/`NOTICE.md`/`LICENSES/` в `dist/pages`; публикация на `https://amchercashin.github.io/jyotis/` запускается из `main` через GitHub Actions (`Deploy to GitHub Pages`) по решению владельца.
+- [x] Репозиторий очищен от мёртвого `view === 'plain'`, завершённых черновиков пилота гл. 3 и 3 влитых worktree / 4 веток (`fix_safari_print_layout` с WIP-правками сохранён; активная папка Codex `codex-bphs/full-book/input/` и `out/ch-001..019.json` не тронуты).
 
 ### Внешние блокеры (не решаются кодом)
 
@@ -221,8 +222,8 @@
 
 ## 4. Управление версиями, откат и процесс
 
-- **Выпуск и чекпоинт:** `2.3.0` в `package.json` всех пакетов, [CHANGELOG](../CHANGELOG.md) и тег `v2.3.0` на `main`.
-- **Публичный канал:** `/jyotis/` публикует `main` (`2.3.0`) по `publish: "newver"` в [channels.json](../tools/pages/channels.json); `/newver/` — redirect на `/jyotis/` с сохранением хэша и очисткой старого preview-кэша.
-- **Откатные теги:** предыдущая v2.2 закреплена тегом `v2.2.0-pre-2.3` (`3c3fc51`); v1 закреплён тегом `v1-legacy-backup` (`d96242b`).
+- **Выпуск и чекпоинт:** `2.4.0` в `package.json` всех пакетов, [CHANGELOG](../CHANGELOG.md) и тег `v2.4.0` на `main`.
+- **Публичный канал:** `/jyotis/` публикует `main` по `publish: "newver"` в [channels.json](../tools/pages/channels.json); `/newver/` — redirect на `/jyotis/` с сохранением хэша и очисткой старого preview-кэша.
+- **Откатные теги:** `v2.3.0` (`d9385b8`), предыдущая v2.2 (`v2.2.0-pre-2.3`, `3c3fc51`) и v1 (`v1-legacy-backup`, `d96242b`).
 - **История интеграции 2.3:** состав потоков W1–W5b, коммиты и закрытые находки независимого ревью сохранены в [docs/reviews/v2.3-integration-report.md](reviews/v2.3-integration-report.md) и [docs/reviews/v2-remediation-plan.md](reviews/v2-remediation-plan.md).
 - **Процесс и DoD:** малые вертикальные PR; в одном PR — код, тесты, документация и запись о проверке ([CONTRIBUTING.md](../CONTRIBUTING.md)). Для формул и обещаний обязательны [verification.md](verification.md) и явное раскрытие school-допущений. Статусы в этом документе меняются только с датой, владельцем и ссылкой на артефакт.

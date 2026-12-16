@@ -90,6 +90,10 @@
       "workingTranslation": {
         "ru": "Передавать его следует тому, кто спокоен, предан наставнику, всегда говорит правду и исполнен веры. Тогда он обретёт благо.",
         "en": "It should be imparted to one who is calm, devoted to the teacher, always truthful and steadfast in belief. He will then attain what is good."
+      },
+      "commentary": {
+        "ru": "Не уточнено, кто обретёт благо — ученик или наставник.",
+        "en": "It is not specified who attains the benefit — the student or the teacher."
       }
     },
     {
@@ -134,6 +138,10 @@
       "workingTranslation": {
         "ru": "Постигшие истину знают, что три четверти этого божества бессмертны. Знают они и его меру — одна четверть связана с прадханой (первоматерией).",
         "en": "Those who see the truth know that three quarters of this deity are immortal. They also know its measure — one quarter is joined to pradhāna (primordial matter)."
+      },
+      "commentary": {
+        "ru": "Связь tatpramāṇam с последующим sapradhānam не вполне ясна.",
+        "en": "The syntactic link between tatpramāṇam and the following sapradhānam is not fully clear."
       }
     },
     {
@@ -145,6 +153,10 @@
       "workingTranslation": {
         "ru": "Вишну, чья природа и проявлена, и непроявлена, воспевают как Васудеву. В своей непроявленной природе Вишну наделён двумя шакти…",
         "en": "Viṣṇu, whose nature is both manifest and unmanifest, is praised as Vāsudeva. In his unmanifest nature Viṣṇu is endowed with two śaktis…"
+      },
+      "commentary": {
+        "ru": "Чтение śaktitadvaya и состав этой пары сомнительны.",
+        "en": "The reading śaktitadvaya and the composition of this pair are uncertain."
       }
     },
     {
@@ -167,6 +179,10 @@
       "workingTranslation": {
         "ru": "Третья из названных шакти зовётся Нила, она воплощает тьму. Когда же Васудева, побуждаемый Шри-шакти, стал четвёртым…",
         "en": "The third śakti spoken of is called Nīlā. She is darkness embodied. When Vāsudeva, moved by Śrī-śakti, became the fourth…"
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду, что вместе с тремя следующими формами Васудева составил четверицу.",
+        "en": "It may mean that together with the three following forms Vāsudeva formed a fourfold group."
       }
     },
     {
@@ -189,6 +205,10 @@
       "workingTranslation": {
         "ru": "…с силой раджаса — Прадьюмной, с саттвой — Анируддхой. От Санкаршаны родился Махат (Великое начало), от Прадьюмны — ахамкрити (сознание «я»).",
         "en": "…with the power of rajas, Pradyumna, and with sattva, Aniruddha. From Saṃkarṣaṇa arose Mahat (the Great Principle), and from Pradyumna, ahaṃkṛti (the sense of “I”)."
+      },
+      "commentary": {
+        "ru": "Конец pradyumnādyadahaṃakṛtiḥ повреждён, функция yad неясна.",
+        "en": "The end of pradyumnādyadahaṃakṛtiḥ is corrupt, and the function of yad is unclear."
       }
     },
     {
@@ -200,6 +220,10 @@
       "workingTranslation": {
         "ru": "От Анируддхи родился сам Брахма, принявший облик аханкары. Во всех [трёх] есть все силы, но в каждом преобладает его собственная.",
         "en": "From Aniruddha was born Brahmā himself, who took the form of ahaṃkāra. All powers are present in all [three], but each has his own in greater measure."
+      },
+      "commentary": {
+        "ru": "Неясно, к какому именно ряду относится «во всех».",
+        "en": "It is unclear which exact series “in all” refers to."
       }
     },
     {
@@ -211,6 +235,10 @@
       "workingTranslation": {
         "ru": "Аханкара, став троякой, [развернула] всё это во всём многообразии. Ахамкрити бывает саттвической, раджасической и тамасической.",
         "en": "Ahaṃkāra, becoming threefold, [unfolded] all this in its full variety. Ahaṃkṛti is sāttvika, rājasa and tāmasa."
+      },
+      "commentary": {
+        "ru": "В первой строке недостаёт сказуемого, в конце ca + id не вполне ясно.",
+        "en": "The first line lacks a finite verb, and ca + id at the end is not fully clear."
       }
     },
     {
@@ -277,6 +305,10 @@
       "workingTranslation": {
         "ru": "Так же и в их шакти, начиная со Шри, преобладает [доля Параматмана]. В других же присущих им шакти, знай, преобладает доля дживы.",
         "en": "Likewise in their śaktis, beginning with Śrī, the [portion of Paramātman] predominates. Know that in their other respective śaktis the portion of the jīva predominates."
+      },
+      "commentary": {
+        "ru": "Во второй строке нарушено согласование с местным падежом śaktiṣu. Кого именно характеризует jīvāṃśakādhikāḥ, неясно.",
+        "en": "In the second line agreement with the locative śaktiṣu is broken; it is unclear whom jīvāṃśakādhikāḥ qualifies."
       }
     }
   ]

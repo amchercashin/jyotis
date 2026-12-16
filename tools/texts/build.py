@@ -208,6 +208,16 @@ def build(cache):
                 "resolved by arbitration, 6 remain uncertain: 22, 55, 71, 72, 73, 74 "
                 "(see notes). Report: docs/reviews/bphs-ch3-translation-pilot.md.",
             )
+        if index == 16:
+            doc["intro"] = localized(
+                "В закреплённой редакции санскритской Викитеки глава 16 дословно повторяет текст главы 15 (14 стихов о 4-м доме); собственного изложения о 5-м доме в этом источнике нет.",
+                "In the pinned Sanskrit Wikisource edition, chapter 16 duplicates chapter 15 verbatim (14 stanzas on the 4th house); there is no separate exposition of the 5th house in this source.",
+            )
+        if index == 18:
+            doc["intro"] = localized(
+                "В закреплённой редакции санскритской Викитеки глава 18 дословно повторяет текст главы 17 (28 стихов о 6-м доме); собственного изложения о 7-м доме в этом источнике нет.",
+                "In the pinned Sanskrit Wikisource edition, chapter 18 duplicates chapter 17 verbatim (28 stanzas on the 6th house); there is no separate exposition of the 7th house in this source.",
+            )
         if index == 25:
             doc["intro"] = localized(
                 "После 87 в источнике идёт фрагмент 115 и повтор конца главы 24. Здесь глава заканчивается на 87.",
@@ -235,7 +245,7 @@ def build(cache):
         muhurta.TREATISE: build_muhurta(cache, documents),
     }
     documents["manifest.json"] = {
-        "schemaVersion": 1, "updatedAt": "2026-12-15", "treatises": treatises,
+        "schemaVersion": 1, "updatedAt": "2026-12-16", "treatises": treatises,
     }
     for asset, content in documents.items():
         (OUT / asset).parent.mkdir(exist_ok=True, parents=True)

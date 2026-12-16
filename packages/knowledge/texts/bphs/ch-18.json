@@ -24,6 +24,10 @@
       "workingTranslation": {
         "ru": "Теперь, о брахман, расскажу о плодах шестой бхавы — о болезнях, ранах и прочих телесных недугах. Слушай, сосредоточив ум на одном.",
         "en": "Now, Brahmin, I shall tell you what arises from the sixth bhāva — illness, wounds and other afflictions of the body. Listen with undivided attention."
+      },
+      "commentary": {
+        "ru": "В закреплённой редакции Викитеки глава 18 дословно повторяет текст главы 17; собственного изложения о седьмом доме в источнике нет.",
+        "en": "In the pinned Wikisource edition, chapter 18 duplicates chapter 17 verbatim; there is no separate exposition of the seventh house in this source."
       }
     },
     {
@@ -35,6 +39,10 @@
       "workingTranslation": {
         "ru": "Если владыка шестого [дома] стоит в своём доме, в Дехе или в восьмом [доме], рана появится на той части тела, которая соответствует шестому раши.",
         "en": "If the lord of the sixth [house] occupies his own house, Deha or the eighth [house], a wound will appear on the part of the body corresponding to the sixth rāśi."
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду тело человека, связанного с шестым раши. Слово «часть» подразумевается.",
+        "en": "This may refer to the body of a person associated with the sixth rāśi; the word “part” is implied."
       }
     },
     {
@@ -57,6 +65,10 @@
       "workingTranslation": {
         "ru": "…им тоже следует предсказать рану. При Адитье — рану на голове, при Инду — на лице, при Бхауме — на шее, при Джне — у пупка…",
         "en": "…predict a wound for them too. With Āditya, a wound on the head, with Indu on the face, with Bhauma on the neck, with Jña at the navel…"
+      },
+      "commentary": {
+        "ru": "Если na считать отрицанием, смысл первого соответствия станет обратным.",
+        "en": "If na is taken as a negation, the sense of the first correspondence is reversed."
       }
     },
     {
@@ -79,6 +91,10 @@
       "workingTranslation": {
         "ru": "Если владыка лагны стоит в кшетре Куджи или в знаке Будхи, то, где бы он ни находился, под взглядом Джни он приносит боль во рту.",
         "en": "If the lord of the lagna occupies Kuja’s kṣetra or Budha’s sign, then wherever he is placed, under Jña’s aspect he brings pain in the mouth."
+      },
+      "commentary": {
+        "ru": "Возможно, взгляд Джни при любом положении задаёт отдельное условие.",
+        "en": "Jña’s aspect from any placement may form a separate condition."
       }
     },
     {
@@ -90,6 +106,10 @@
       "workingTranslation": {
         "ru": "Если оба владыки лагны, Куджа и Будха, соединены с Чандрой вместе с Раху и Шани, следует предсказать куштху (кожный недуг).",
         "en": "If the two lords of the lagna, Kuja and Budha, are joined to Candra together with Rāhu and Śani, predict kuṣṭha (a skin ailment)."
+      },
+      "commentary": {
+        "ru": "Неясно, в каком смысле Куджа и Будха оба названы владыками лагны.",
+        "en": "It is unclear in what sense Kuja and Budha are both called lords of the lagna."
       }
     },
     {
@@ -123,6 +143,10 @@
       "workingTranslation": {
         "ru": "…[грозит] беда от лихорадки, при Кудже — опухший узел или же рана от оружия. При Будхе предскажи [расстройство] питты, при Гуру — отсутствие болезни.",
         "en": "…[there is] danger from fever, with Kuja a swelling or a wound from a weapon. With Budha predict [a disorder of] pitta, with Guru freedom from disease."
+      },
+      "commentary": {
+        "ru": "Возможен разбор jvaragaṇḍa как двух недугов — лихорадки и припухлости.",
+        "en": "jvaragaṇḍa can also be analyzed as two ailments — fever and swelling."
       }
     },
     {
@@ -134,6 +158,10 @@
       "workingTranslation": {
         "ru": "При Шукре [беда] от женщин, при Шашине — от ветра. Если [есть] соединение, беда от чандалы [грозит] области пупка. При соединении с Тамасом и Кету — опасность.",
         "en": "With Śukra [trouble comes] from women, with Śaśin from wind. If [there is] a conjunction, trouble from a Caṇḍāla [threatens] the navel. With Tamas and Ketu there is danger."
+      },
+      "commentary": {
+        "ru": "Стих синтаксически нарушен. Неясно, к чему относятся vāyunā, saṃyutaḥ и nābhau. В следующем стихе Чандре приписан иной результат.",
+        "en": "The verse is syntactically broken; what vāyunā, saṃyutaḥ, and nābhau connect to is unclear, and the next verse assigns a different result to Candra."
       }
     },
     {
@@ -178,6 +206,10 @@
       "workingTranslation": {
         "ru": "…на шестом и двенадцатом годах жизни человек болеет лихорадкой. Если Джива в шестом доме, а Чандра занимает его дом…",
         "en": "…the person suffers from fever in the sixth and twelfth years of life. If Jīva is in the sixth house and Candra occupies his house…"
+      },
+      "commentary": {
+        "ru": "tadgṛhe может обозначать дом Дживы либо тот же шестой дом.",
+        "en": "tadgṛhe may denote Jīva’s house or that same sixth house."
       }
     },
     {
@@ -189,6 +221,10 @@
       "workingTranslation": {
         "ru": "…на двадцать втором и девятнадцатом годах предскажи куштху. Если Раху в доме Роги, в кендре Манди…",
         "en": "…predict kuṣṭha in the twenty-second and nineteenth years. If Rāhu occupies the house of Roga, Māndi is in a kendra…"
+      },
+      "commentary": {
+        "ru": "Сочетание чисел прочитано предположительно. Перед второй парой условий в санскрите нет союза.",
+        "en": "The combination of numbers is read tentatively; there is no conjunction before the second pair of conditions in the Sanskrit."
       }
     },
     {
@@ -211,6 +247,10 @@
       "workingTranslation": {
         "ru": "…когда до тридцати лет останется год предскажи болезнь гулма. Если Чандра находится в доме Рипу и соединён с Шашином…",
         "en": "…at thirty years less one, predict the disease called gulma. If Candra occupies the house of Ripu and is joined to Śaśin…"
+      },
+      "commentary": {
+        "ru": "Возможны два указания возраста. Соединение Луны с самой собой указывает на вероятную порчу одного из имён.",
+        "en": "Two age indications are possible; a conjunction of the Moon with itself points to a likely corruption of one of the names."
       }
     },
     {
@@ -222,6 +262,10 @@
       "workingTranslation": {
         "ru": "…на пятьдесят пятом году предскажи красную куштху. Если владыка лагны в самом раши лагны, а Манда связан с Шатру…",
         "en": "…predict red kuṣṭha in the fifty-fifth year. If the lord of the lagna occupies the very rāśi of the lagna and Manda is connected with Śatru…"
+      },
+      "commentary": {
+        "ru": "Возможен и смысл «Манда соединён с врагом».",
+        "en": "The sense “Manda is conjoined with an enemy” is also possible."
       }
     },
     {
@@ -266,6 +310,10 @@
       "workingTranslation": {
         "ru": "Когда Сурья находится в шестом или восьмом [доме], а в двенадцатом от него Чандра, предскажи страх перед водой на пятом и девятом годах.",
         "en": "When Sūrya occupies the sixth or eighth [house] and Candra is in the twelfth from him, predict fear of water in the fifth and ninth years."
+      },
+      "commentary": {
+        "ru": "Согласование candrasaṃyutaḥ с местным падежом нарушено. Подлежащее явно не названо.",
+        "en": "Agreement of candrasaṃyutaḥ with the locative is broken; the subject is not explicitly named."
       }
     },
     {
@@ -277,6 +325,10 @@
       "workingTranslation": {
         "ru": "Если в восьмом [доме] Манда или в двенадцатом от него Куджа, на тридцатом и десятом годах предскажи волдыри и тому подобное.",
         "en": "If Manda occupies the eighth [house] or Kuja the twelfth from him, predict blisters and the like in the thirtieth and tenth years."
+      },
+      "commentary": {
+        "ru": "Возможно, Манда в восьмом доме служит общей точкой отсчёта, а не отдельным условием.",
+        "en": "Manda in the eighth house may serve as a general reference point rather than a separate condition."
       }
     },
     {
@@ -288,6 +340,10 @@
       "workingTranslation": {
         "ru": "Если владыка Рандхры соединён с Раху, а его амша находится в коне от Рандхры, на двадцать втором и восемнадцатом годах [человека] мучают уплотнения, расстройства мочеиспускания и прочие недуги.",
         "en": "If the lord of Randhra is joined to Rāhu and his aṃśa occupies a koṇa from Randhra, in the twenty-second and eighteenth years [the person] suffers from swellings, urinary ailments and the like."
+      },
+      "commentary": {
+        "ru": "Неясно, к кому относится tad в tadaṃśe и как понимать положение самой амши.",
+        "en": "It is unclear whom tad in tadaṃśe refers to and how the placement of the aṃśa itself is to be understood."
       }
     },
     {
@@ -321,7 +377,15 @@
       "workingTranslation": {
         "ru": "Когда владыка лагны в шестом раши, а владыка этого раши тоже в шестом, говорят о страхе перед собакой на десятом и девятнадцатом годах.",
         "en": "When the lord of the lagna occupies the sixth rāśi and its lord is also in the sixth, fear of a dog is foretold in the tenth and nineteenth years."
+      },
+      "commentary": {
+        "ru": "В стяжении двух числительных связь между ними не выражена.",
+        "en": "In the compound of two numerals the relation between them is not explicit."
       }
     }
-  ]
+  ],
+  "intro": {
+    "ru": "В закреплённой редакции санскритской Викитеки глава 18 дословно повторяет текст главы 17 (28 стихов о 6-м доме); собственного изложения о 7-м доме в этом источнике нет.",
+    "en": "In the pinned Sanskrit Wikisource edition, chapter 18 duplicates chapter 17 verbatim (28 stanzas on the 6th house); there is no separate exposition of the 7th house in this source."
+  }
 }

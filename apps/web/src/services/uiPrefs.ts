@@ -26,7 +26,6 @@ export const TABLE_VIEWS = [
   'chakra',
   'centers',
   'ashtakavarga',
-  'plain',
 ] as const;
 export type TableView = (typeof TABLE_VIEWS)[number];
 
