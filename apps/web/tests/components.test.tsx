@@ -24,7 +24,7 @@ import {
 } from '@jyotish/core';
 import type { PediaRoute, TreatiseChapterDoc } from '@jyotish/knowledge';
 import { evaluateChartYogas } from '@jyotish/rules';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import AshtakavargaPanel from '../src/components/AshtakavargaPanel.tsx';
@@ -994,9 +994,10 @@ describe('React UI component interactions (happy-dom)', () => {
 
     expect(screen.getByTestId('simple-reading-workspace')).toBeTruthy();
     expect(screen.getByText(/D-1\/9\/10 устойчивы/)).toBeTruthy();
-    expect(screen.getByText('Три главных ориентира карты')).toBeTruthy();
+    expect(screen.getByTestId('simple-plain-overview')).toBeTruthy();
+    // Switch to "12 сфер" tab and click the 10th house life area (selects ruler Saturn for Aries lagna)
+    fireEvent.click(screen.getByRole('tab', { name: '12 сфер' }));
     expect(screen.getByText('12 сфер жизни (дома карты)')).toBeTruthy();
-    // Clicking the 10th house life area selects its ruler (Saturn for Aries lagna)
     fireEvent.click(screen.getByRole('button', { name: /10\.\s*профессия и статус/i }));
     expect(onSelectGraha).toHaveBeenCalledWith('Saturn');
     // Switching back carries the inspected house into astrologer mode
@@ -1295,6 +1296,7 @@ describe('React UI component interactions (happy-dom)', () => {
       );
     }
     render(<Harness />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Сейчас' }));
     expect(screen.getByText(/14 декабря 2026 г\./)).toBeTruthy();
     expect(screen.getByText(/Москва/)).toBeTruthy();
     expect(screen.getByText(/независимо от даты события/)).toBeTruthy();
@@ -1302,6 +1304,7 @@ describe('React UI component interactions (happy-dom)', () => {
     const houseButton = screen.getByRole('button', { name: /Выбрать дом 10, Козерог/ });
     expect(houseButton.getAttribute('aria-pressed')).toBe('false');
 
+    fireEvent.click(screen.getByRole('tab', { name: '12 сфер' }));
     fireEvent.click(screen.getByRole('button', { name: /10\.\s*профессия и статус/i }));
     expect(onSelectGraha).toHaveBeenCalledWith('Saturn');
     expect(
@@ -1445,10 +1448,13 @@ describe('React UI component interactions (happy-dom)', () => {
         />
       </TermContextProvider>,
     );
-    const text = container.textContent ?? '';
-    expect(text).toContain('moolatrikona');
-    expect(text).toContain('2nd from Moon');
-    expect(text).not.toMatch(/\b\d+-th\b|\b1th\b|\b2th\b|\b3th\b/);
+    fireEvent.click(screen.getByRole('tab', { name: /9 planets/ }));
+    const planetsText = container.textContent ?? '';
+    expect(planetsText).toContain('moolatrikona');
+    fireEvent.click(screen.getByRole('tab', { name: 'Now' }));
+    const nowText = container.textContent ?? '';
+    expect(nowText).toContain('2nd from Moon');
+    expect(nowText).not.toMatch(/\b\d+-th\b|\b1th\b|\b2th\b|\b3th\b/);
   });
 
   it('VedicChartSvg adapts karaka suffixes in crowded houses while preserving tooltips and adds South Arudha backdrop', () => {
@@ -1687,11 +1693,73 @@ describe('React UI component interactions (happy-dom)', () => {
         />
       </TermContextProvider>,
     );
+    fireEvent.click(screen.getByRole('tab', { name: 'Сейчас' }));
     const simpleText = simpleContainer.textContent ?? '';
     expect(simpleText).toContain(
       '120-летний цикл Вимшоттари для этой исторической карты завершился',
     );
     expect(simpleText).toContain('Фон сегодняшнего дня');
     expect(simpleText).toContain('Цикл Сатурна');
+  });
+
+  it('renders plain-language overview, switches cleanly across 4 tabs, exposes all 9 planets, and opens BPHS verses without toggling selection', () => {
+    const chart = makeTestChart();
+    const openPedia = vi.fn();
+    const onSelectGraha = vi.fn();
+    render(
+      <TermContextProvider value={{ ...DEFAULT_TERM_CTX, openPedia }}>
+        <SimpleReadingWorkspace
+          chart={chart}
+          displayChartTitle="Тестовая карта"
+          birthDate="1986-07-14"
+          birthTime="14:25:00"
+          utcOffsetMinutes={240}
+          displayPlace="Москва"
+          corridorMinutes={5}
+          nowJdUt={chart.jdUt + 1000}
+          locale="ru"
+          terminology="localized"
+          chartStyle="north"
+          retroStyle="parentheses"
+          selectedGraha="Sun"
+          onSelectGraha={onSelectGraha}
+          onOpenInput={() => {}}
+          onOpenDb={() => {}}
+          onOpenAi={() => {}}
+          onSwitchToAstrologer={() => {}}
+        />
+      </TermContextProvider>,
+    );
+
+    const overview = screen.getByTestId('simple-plain-overview');
+    expect(overview.textContent).toContain('Карта простыми словами');
+    expect(overview.textContent).toContain('Главный вектор карты');
+
+    // Keyboard navigation moves from Overview tab to Houses tab
+    const overviewTab = screen.getByRole('tab', { name: 'Главное' });
+    fireEvent.keyDown(overviewTab, { key: 'ArrowRight' });
+    const houseDetail = screen.getByTestId('simple-house-detail');
+    expect(houseDetail.textContent).toContain('О чём сфера:');
+
+    // Clicking a BPHS source pill inside the house detail opens the exact chapter/verse route
+    const bphsBtn = within(houseDetail).getByRole('button', { name: 'БПХШ 11.2' });
+    fireEvent.click(bphsBtn);
+    expect(openPedia).toHaveBeenCalledWith({
+      view: 'chapter',
+      treatiseId: 'bphs',
+      chapter: '11',
+      verseRef: '2',
+      highlightTermId: 'concept.bhava',
+    });
+    expect(onSelectGraha).not.toHaveBeenCalled();
+
+    // "9 планет" tab lists all 9 planets including Rahu & Ketu and shows the selected planet reading
+    fireEvent.click(screen.getByRole('tab', { name: /9 планет/ }));
+    const planetsPanel = screen.getByRole('tabpanel', { name: /9 планет/ });
+    expect(within(planetsPanel).getByRole('button', { name: /Раху/ })).toBeTruthy();
+    expect(within(planetsPanel).getByRole('button', { name: /Кету/ })).toBeTruthy();
+    const selected = screen.getByTestId('simple-selected-planet');
+    expect(selected.textContent).toContain('Символ:');
+    expect(selected.textContent).toContain('В этом доме:');
   });
 });

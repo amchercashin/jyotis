@@ -7,7 +7,8 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./aspects": "./src/aspects.ts"
+    "./aspects": "./src/aspects.ts",
+    "./simple-reading": "./src/simpleReading/index.ts"
   },
   "dependencies": {
     "@jyotish/core": "workspace:*",
