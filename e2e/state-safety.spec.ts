@@ -450,4 +450,31 @@ test.describe('mobile dirty badge', () => {
     await page.getByRole('button', { name: 'Карты', exact: true }).click();
     await expect(badge).toBeVisible();
   });
+
+  test('Simple mode on mobile switches houses and planets inline without opening the astrologer sheet', async ({
+    page,
+  }) => {
+    await waitForApp(page);
+    await page.getByRole('button', { name: 'Простой' }).first().click();
+    await expect(page.getByTestId('simple-reading-workspace')).toBeVisible();
+
+    // "12 сфер": tapping house 7 updates plain-language detail immediately with no modal sheet
+    await page.getByRole('tab', { name: '12 сфер' }).click();
+    await page.getByRole('button', { name: /7\.\s*брак и торговля/i }).click();
+    await expect(page.getByRole('dialog', { name: 'Досье грахи' })).toHaveCount(0);
+    await expect(page.getByTestId('simple-house-detail')).toContainText('7-й дом');
+    await expect(page.getByTestId('simple-house-detail')).toContainText('О чём сфера:');
+
+    // "9 планет": tapping Mars then Rahu switches the plain-language reading immediately
+    await page.getByRole('tab', { name: /9 планет/ }).click();
+    const planetsPanel = page.getByRole('tabpanel', { name: /9 планет/ });
+    await planetsPanel.getByRole('button', { name: /Марс/ }).click();
+    await expect(page.getByRole('dialog', { name: 'Досье грахи' })).toHaveCount(0);
+    await expect(page.getByTestId('simple-selected-planet')).toContainText('Марс ·');
+
+    await planetsPanel.getByRole('button', { name: /Раху/ }).click();
+    await expect(page.getByRole('dialog', { name: 'Досье грахи' })).toHaveCount(0);
+    await expect(page.getByTestId('simple-selected-planet')).toContainText('Раху ·');
+    await expect(page.getByTestId('simple-selected-planet')).toContainText('нет собственных домов');
+  });
 });

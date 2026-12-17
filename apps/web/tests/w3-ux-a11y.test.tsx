@@ -273,4 +273,13 @@ describe('UX/a11y polish: unified tab order, keyboard toolbar navigation, live t
     expect(storageCss).toContain('.app-version-links a');
     expect(storageCss).toContain('color: var(--accent);');
   });
+
+  it('never opens the astrologer mobile GrahaInspector bottom sheet while in Simple mode', () => {
+    const app = read('src/App.tsx');
+    const sheetBlock = app.slice(
+      app.indexOf('const mobileSheetOpen = Boolean('),
+      app.indexOf('useFocusTrap(mobileSheetRef, mobileSheetOpen);'),
+    );
+    expect(sheetBlock).toContain("prefs.experienceMode !== 'simple'");
+  });
 });

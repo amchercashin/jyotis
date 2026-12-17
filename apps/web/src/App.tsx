@@ -340,6 +340,7 @@ export function App() {
   const mobileSheetOpen = Boolean(
     res &&
       selectedGraha &&
+      prefs.experienceMode !== 'simple' &&
       isMobileViewport &&
       !pediaOpen &&
       !inlineOnPhone &&

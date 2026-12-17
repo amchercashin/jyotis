@@ -13,7 +13,7 @@ import {
 } from '@jyotish/core';
 import { buildSimpleReading, type SimpleCitation } from '@jyotish/rules/simple-reading';
 import { ArrowRight, BookOpen, Database, PenLine, Plus, Sparkles } from 'lucide-react';
-import { type KeyboardEvent as ReactKeyboardEvent, useMemo, useState } from 'react';
+import { type KeyboardEvent as ReactKeyboardEvent, useMemo, useRef, useState } from 'react';
 import { HOUSE_TOPICS } from '../data/houseTopics.ts';
 import {
   formatDignity,
@@ -134,6 +134,8 @@ export function SimpleReadingWorkspace({
   const [activeTab, setActiveTab] = useState<SimpleTabId>('overview');
   const [selectedHouse, setSelectedHouse] = useState<number>(1);
   const [houseHighlighted, setHouseHighlighted] = useState(false);
+  const [inspectedPlanet, setInspectedPlanet] = useState<CelestialBody | null>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
 
   const name = (b: CelestialBody) => formatGrahaName(b, locale, terminology);
   const sign = (idx: RashiIndex) => formatRashiName(idx, locale, terminology);
@@ -208,7 +210,7 @@ export function SimpleReadingWorkspace({
     [reading.highlights],
   );
 
-  const inspectedGraha: CelestialBody = selectedGraha ?? lagnesh;
+  const inspectedGraha: CelestialBody = selectedGraha ?? inspectedPlanet ?? lagnesh;
   const inspectedInfo = chart.grahas[inspectedGraha];
   const inspectedGrahaReading = useMemo(
     () => reading.getGrahaReading(inspectedGraha),
@@ -246,6 +248,7 @@ export function SimpleReadingWorkspace({
   // Selecting a planet highlights it on the SVG and opens the "9 planets" inspector.
   const selectGraha = (body: CelestialBody | null, opts?: { switchTab?: boolean }) => {
     if (body) {
+      setInspectedPlanet(body);
       setSelectedHouse(chart.grahas[body].wholeSignHouse);
       setHouseHighlighted(true);
       if (opts?.switchTab !== false) setActiveTab('planets');
@@ -260,7 +263,9 @@ export function SimpleReadingWorkspace({
     setSelectedHouse(num);
     setHouseHighlighted(true);
     const chosenSign = ((chart.lagna.signIndex + num - 1) % 12) as RashiIndex;
-    onSelectGraha(RASHIS[chosenSign]!.lord);
+    const ruler = RASHIS[chosenSign]!.lord;
+    setInspectedPlanet(ruler);
+    onSelectGraha(ruler);
     if (opts?.switchTab !== false) setActiveTab('houses');
   };
 
@@ -413,13 +418,24 @@ export function SimpleReadingWorkspace({
                       : `${formatOrdinalEn(chart.grahas[selectedGraha].wholeSignHouse)} house`}
                     )
                   </span>
-                  <button
-                    type="button"
-                    className="simple-inline-link"
-                    onClick={() => selectGraha(null, { switchTab: false })}
-                  >
-                    {ru ? 'Сбросить' : 'Clear'}
-                  </button>
+                  <span className="simple-chart-footnote-actions">
+                    <button
+                      type="button"
+                      className="simple-inline-link simple-mobile-jump"
+                      onClick={() =>
+                        tabsRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+                      }
+                    >
+                      {ru ? 'К описанию ↓' : 'Read below ↓'}
+                    </button>
+                    <button
+                      type="button"
+                      className="simple-inline-link"
+                      onClick={() => selectGraha(null, { switchTab: false })}
+                    >
+                      {ru ? 'Сбросить' : 'Clear'}
+                    </button>
+                  </span>
                 </>
               ) : (
                 <span>
@@ -442,6 +458,7 @@ export function SimpleReadingWorkspace({
         )}
 
         <div
+          ref={tabsRef}
           className="simple-tabs"
           role="tablist"
           aria-label={ru ? 'Разделы простого режима' : 'Simple mode sections'}

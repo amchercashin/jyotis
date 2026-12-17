@@ -69,6 +69,14 @@
 .simple-chart-footnote strong {
   color: var(--ink);
 }
+.simple-chart-footnote-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.simple-mobile-jump {
+  display: none;
+}
 .simple-chart-hint-inline {
   margin-top: 8px;
 }
@@ -666,6 +674,9 @@
   }
   .simple-chart-col {
     position: static;
+  }
+  .simple-mobile-jump {
+    display: inline;
   }
   .simple-triad,
   .simple-period-row,
