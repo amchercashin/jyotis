@@ -20,49 +20,89 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथ यद्येकनक्षत्रे भ्रात्रोर्वा पितृपुत्रयोः ।\nप्रसूतिश्च तयोर्मृतुरथैवकस्य निश्चयः",
-      "iast": "atha yadyekanakṣatre bhrātrorvā pitṛputrayoḥ |\nprasūtiśca tayormṛturathaivakasya niścayaḥ"
+      "iast": "atha yadyekanakṣatre bhrātrorvā pitṛputrayoḥ |\nprasūtiśca tayormṛturathaivakasya niścayaḥ",
+      "workingTranslation": {
+        "ru": "Если два брата или отец и сын родились под одной накшатрой, неизбежна смерть обоих или одного из них.",
+        "en": "If two brothers or a father and son were born under the same nakṣatra, the death of both or of one of them is certain."
+      },
+      "commentary": {
+        "ru": "Возможно, особо выделена смерть лишь одного из двоих.",
+        "en": "The death of just one of the two may be singled out."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "तत्र शान्तिं प्रवक्ष्यामि गर्गादिमुनिभाषितम् ।\nसुदिने शुभनक्षत्रे चन्द्रताराबलान्विते",
-      "iast": "tatra śāntiṃ pravakṣyāmi gargādimunibhāṣitam |\nsudine śubhanakṣatre candratārābalānvite"
+      "iast": "tatra śāntiṃ pravakṣyāmi gargādimunibhāṣitam |\nsudine śubhanakṣatre candratārābalānvite",
+      "workingTranslation": {
+        "ru": "Я расскажу об умиротворении для такого случая, как учили Гарга и другие мудрецы. В благоприятный день под доброй накшатрой, когда есть сила Чандры и тары…",
+        "en": "I shall describe the appeasement for this case as taught by Garga and other sages. On a good day under an auspicious nakṣatra, with the strength of Candra and of the tārā…"
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "रिक्तावविष्टिविवर्ज्ये च समय शान्तिमाचरेत् ।\nशनेरीशानदिग्भागे नक्षत्रप्रतिमां शुभाम्",
-      "iast": "riktāvaviṣṭivivarjye ca samaya śāntimācaret |\nśanerīśānadigbhāge nakṣatrapratimāṃ śubhām"
+      "iast": "riktāvaviṣṭivivarjye ca samaya śāntimācaret |\nśanerīśānadigbhāge nakṣatrapratimāṃ śubhām",
+      "workingTranslation": {
+        "ru": "…в пору, свободную от Рикты и Вишти, пусть совершат умиротворение. К северо-востоку от Шани прекрасное изображение накшатры…",
+        "en": "…at a time free from Riktā and Viṣṭi, let the rite of appeasement be performed. To the northeast of Śani, a fine image of the nakṣatra…"
+      },
+      "commentary": {
+        "ru": "Между Риктой и Вишти, возможно, скрывается ещё одно название. Отсчёт от Шани необычен.",
+        "en": "Another name may lie between Riktā and Viṣṭi. Counting from Śani is unusual."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "तन्नक्षत्रोक्तमन्त्रेण पूजयेत् कलशोपरि ।\nरक्तवस्त्रेण संछाद्य वस्त्रयुग्मेन वेष्टयेत्",
-      "iast": "tannakṣatroktamantreṇa pūjayet kalaśopari |\nraktavastreṇa saṃchādya vastrayugmena veṣṭayet"
+      "iast": "tannakṣatroktamantreṇa pūjayet kalaśopari |\nraktavastreṇa saṃchādya vastrayugmena veṣṭayet",
+      "workingTranslation": {
+        "ru": "…пусть почтут на кувшине с мантрой, указанной для этой накшатры. Накрыв красной тканью, пусть обернут двумя полотнищами.",
+        "en": "…should be worshipped atop a ritual jar with the mantra prescribed for that nakṣatra. Having covered it with a red cloth, wrap it in two lengths of cloth."
+      },
+      "commentary": {
+        "ru": "Неясно, оборачивают ли изображение или сам кувшин.",
+        "en": "Whether the image or the jar itself is wrapped is unclear."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "स्वस्वशाखोक्तमार्गेण कुर्यादग्निमुखं तथा ।\nपुनस्तेनैव मन्त्रेण हुनदष्टोत्तरं शतम्",
-      "iast": "svasvaśākhoktamārgeṇa kuryādagnimukhaṃ tathā |\npunastenaiva mantreṇa hunadaṣṭottaraṃ śatam"
+      "iast": "svasvaśākhoktamārgeṇa kuryādagnimukhaṃ tathā |\npunastenaiva mantreṇa hunadaṣṭottaraṃ śatam",
+      "workingTranslation": {
+        "ru": "Следует также совершить агнимукху по правилам своей ведийской школы. Затем с той же мантрой принести в огонь по сто восемь раз…",
+        "en": "One should also perform the agnimukha according to the rules of one’s own Vedic school. Then, with the same mantra, make a hundred and eight offerings each…"
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "प्रत्येकं समिदन्नाज्यैः प्रायश्चित्तान्तमेव हि ।\nअभिषेकं ततः कुर्यादाचार्यश्च द्वयोरपि",
-      "iast": "pratyekaṃ samidannājyaiḥ prāyaścittāntameva hi |\nabhiṣekaṃ tataḥ kuryādācāryaśca dvayorapi"
+      "iast": "pratyekaṃ samidannājyaiḥ prāyaścittāntameva hi |\nabhiṣekaṃ tataḥ kuryādācāryaśca dvayorapi",
+      "workingTranslation": {
+        "ru": "…поленья, пищу и топлёное масло, завершив [обряд] искуплением. После этого учитель пусть окропит обоих.",
+        "en": "…of fuel sticks, food and clarified butter, ending [the rite] with expiation. The teacher should then sprinkle both persons."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "ऋत्विग्भ्यो दक्षिणां दद्यादाचार्याय विशेषतः ।\nब्राह्मणान् भोजयेद् भक्त्या वित्तशाठ्यविवर्जितः",
-      "iast": "ṛtvigbhyo dakṣiṇāṃ dadyādācāryāya viśeṣataḥ |\nbrāhmaṇān bhojayed bhaktyā vittaśāṭhyavivarjitaḥ"
+      "iast": "ṛtvigbhyo dakṣiṇāṃ dadyādācāryāya viśeṣataḥ |\nbrāhmaṇān bhojayed bhaktyā vittaśāṭhyavivarjitaḥ",
+      "workingTranslation": {
+        "ru": "Пусть дадут дакшину жрецам, в особенности учителю, и с преданностью накормят брахманов, не скупясь на средства.",
+        "en": "Let a dakṣiṇā be given to the officiating priests, especially the teacher, and let the Brahmins be fed with devotion, sparing no expense."
+      }
     }
   ]
 }

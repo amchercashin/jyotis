@@ -20,126 +20,198 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "घोराध्वांक्षीमहोदर्यो मन्दा मन्दाकिनी तथा ।\nमिश्रा च राक्षसी सूर्यसंक्रान्तिः सूर्यवासरात्",
-      "iast": "ghorādhvāṃkṣīmahodaryo mandā mandākinī tathā |\nmiśrā ca rākṣasī sūryasaṃkrāntiḥ sūryavāsarāt"
+      "iast": "ghorādhvāṃkṣīmahodaryo mandā mandākinī tathā |\nmiśrā ca rākṣasī sūryasaṃkrāntiḥ sūryavāsarāt",
+      "workingTranslation": {
+        "ru": "Санкранти Сурьи, если считать дни недели от дня Сурьи, именуются по порядку Гхора, Дхванкши, Маходари, Манда, Мандакини, Мишра и Ракшаси.",
+        "en": "The saṃkrāntis of Sūrya, in weekday order beginning with Sūrya’s day, are called Ghorā, Dhvāṃkṣī, Mahodarī, Mandā, Mandākinī, Miśrā and Rākṣasī."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "संक्रान्तौ च नरो जातो भवेद् दारिद्र्य दुःखभाक् ।\nशान्त्या सुखमवाप्नोति ततः शान्तिविधि ब्रुवे",
-      "iast": "saṃkrāntau ca naro jāto bhaved dāridrya duḥkhabhāk |\nśāntyā sukhamavāpnoti tataḥ śāntividhi bruve"
+      "iast": "saṃkrāntau ca naro jāto bhaved dāridrya duḥkhabhāk |\nśāntyā sukhamavāpnoti tataḥ śāntividhi bruve",
+      "workingTranslation": {
+        "ru": "Рождённому в санкранти выпадают бедность и горе. Благодаря умиротворению он обретает счастье, поэтому я изложу порядок обряда.",
+        "en": "One born at a saṃkrānti suffers poverty and sorrow. Through appeasement he finds happiness, so I shall describe the rite."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "नवग्रहमखं कुर्यात् तस्य दोषोपशान्तये ।\nगृहस्य पूर्वदिग्भागे गोमयेनोपलिप्य च",
-      "iast": "navagrahamakhaṃ kuryāt tasya doṣopaśāntaye |\ngṛhasya pūrvadigbhāge gomayenopalipya ca"
+      "iast": "navagrahamakhaṃ kuryāt tasya doṣopaśāntaye |\ngṛhasya pūrvadigbhāge gomayenopalipya ca",
+      "workingTranslation": {
+        "ru": "Чтобы умиротворить этот изъян, следует совершить жертвоприношение девяти грахам. Обмазав коровьим навозом место в восточной части дома…",
+        "en": "To appease this affliction one should offer a sacrifice to the nine grahas. Having plastered a spot in the eastern part of the house with cow dung…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "स्वलंकृतप्रदेशे तु ब्रीहिराशिं प्रकल्पयेत् ।\nपञ्चद्रोणमितं धान्यैस्तदर्धं तण्डुलैस्तथा",
-      "iast": "svalaṃkṛtapradeśe tu brīhirāśiṃ prakalpayet |\npañcadroṇamitaṃ dhānyaistadardhaṃ taṇḍulaistathā"
+      "iast": "svalaṃkṛtapradeśe tu brīhirāśiṃ prakalpayet |\npañcadroṇamitaṃ dhānyaistadardhaṃ taṇḍulaistathā",
+      "workingTranslation": {
+        "ru": "…и хорошо украсив его, пусть насыплет там груду необрушенного риса, взяв пять дрон зерна, затем [груду] очищенного риса вдвое меньше…",
+        "en": "…and decorated it well, one should make a heap of unhusked rice there with five droṇas of grain, then [a heap] of husked rice half that size…"
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "तदर्धं च तिलैः कुर्याद्राशिं च द्विजसत्तम ।\nपृथक् त्रितयराशौ तु लिखेदष्टदलं बुधैः",
-      "iast": "tadardhaṃ ca tilaiḥ kuryādrāśiṃ ca dvijasattama |\npṛthak tritayarāśau tu likhedaṣṭadalaṃ budhaiḥ"
+      "iast": "tadardhaṃ ca tilaiḥ kuryādrāśiṃ ca dvijasattama |\npṛthak tritayarāśau tu likhedaṣṭadalaṃ budhaiḥ",
+      "workingTranslation": {
+        "ru": "…а из кунжута, о лучший из дваждырождённых, пусть сделает груду вдвое меньше этой. На каждой из трёх груд знатоки пусть отдельно начертят восьмилепестковый [лотос].",
+        "en": "…and of sesame, O best of the twice-born, make a heap half the size of the latter. Let the learned draw an eight-petalled [lotus] separately on each of the three heaps."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "पुण्याहं वाचयित्वा तु आचार्यं वृणुयात् पुरा ।\nधर्मज्ञं मन्त्रतत्त्वज्ञं शान्तिकर्मणि कोविदम्",
-      "iast": "puṇyāhaṃ vācayitvā tu ācāryaṃ vṛṇuyāt purā |\ndharmajñaṃ mantratattvajñaṃ śāntikarmaṇi kovidam"
+      "iast": "puṇyāhaṃ vācayitvā tu ācāryaṃ vṛṇuyāt purā |\ndharmajñaṃ mantratattvajñaṃ śāntikarmaṇi kovidam",
+      "workingTranslation": {
+        "ru": "Прежде всего, велев провозгласить благой день, следует избрать учителя, сведущего в дхарме, знающего суть мантр и искусного в обрядах умиротворения.",
+        "en": "First, having had the auspicious day proclaimed, one should choose a teacher who knows dharma, understands the essence of mantras and is skilled in rites of appeasement."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "राशिषु स्थापयेत् कुम्भानव्रणान् सुमनोहरान् ।\nतीर्थोदकेन सम्पूर्य समृदौषधपल्लवम्",
-      "iast": "rāśiṣu sthāpayet kumbhānavraṇān sumanoharān |\ntīrthodakena sampūrya samṛdauṣadhapallavam"
+      "iast": "rāśiṣu sthāpayet kumbhānavraṇān sumanoharān |\ntīrthodakena sampūrya samṛdauṣadhapallavam",
+      "workingTranslation": {
+        "ru": "На груды следует поставить красивые, неповреждённые кувшины, наполнив их водой из святого места. Вместе с землёй, целебными травами и молодыми побегами…",
+        "en": "On the heaps place beautiful, unblemished jars filled with water from a sacred place. Together with earth, medicinal herbs and young shoots…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "पंचगव्यं क्षिपेत्तत्र वस्त्रयुग्मेन वेष्टयेत् ।\nकुम्भोपरि न्यसेत् पात्रं सूक्ष्मवस्त्रेण वेष्टितम्",
-      "iast": "paṃcagavyaṃ kṣipettatra vastrayugmena veṣṭayet |\nkumbhopari nyaset pātraṃ sūkṣmavastreṇa veṣṭitam"
+      "iast": "paṃcagavyaṃ kṣipettatra vastrayugmena veṣṭayet |\nkumbhopari nyaset pātraṃ sūkṣmavastreṇa veṣṭitam",
+      "workingTranslation": {
+        "ru": "…пусть положит туда панчагавью и обернёт [каждый кувшин] двумя полотнищами. Поверх кувшина поставит чашу, обёрнутую тонкой тканью.",
+        "en": "…add pañcagavya and wrap [each jar] in two cloths. On top of the jar place a bowl wrapped in fine cloth."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "प्रतिमां स्थापयेत् तत्र साधिप्रत्यधिदैवताम् ।\nअधिदैवं भवेत् सूर्यश्चन्द्रः प्रत्यधिदैवतम्",
-      "iast": "pratimāṃ sthāpayet tatra sādhipratyadhidaivatām |\nadhidaivaṃ bhavet sūryaścandraḥ pratyadhidaivatam"
+      "iast": "pratimāṃ sthāpayet tatra sādhipratyadhidaivatām |\nadhidaivaṃ bhavet sūryaścandraḥ pratyadhidaivatam",
+      "workingTranslation": {
+        "ru": "Там следует установить изображение [Санкранти] вместе с адхидеватой и пратьядхидеватой. Адхидевата здесь Сурья, пратьядхидевата — Чандра.",
+        "en": "Install the image [of Saṃkrānti] there with its adhidevatā and pratyadhidevatā. Sūrya is the adhidevatā and Candra the pratyadhidevatā."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "चन्द्रादित्याकृती पार्श्वे मध्ये संक्रान्तिमर्चयेत् ।\nप्रतिमां पूजने पूर्वं वस्त्रयुग्मं निवेदयेत्",
-      "iast": "candrādityākṛtī pārśve madhye saṃkrāntimarcayet |\npratimāṃ pūjane pūrvaṃ vastrayugmaṃ nivedayet"
+      "iast": "candrādityākṛtī pārśve madhye saṃkrāntimarcayet |\npratimāṃ pūjane pūrvaṃ vastrayugmaṃ nivedayet",
+      "workingTranslation": {
+        "ru": "По сторонам почитай образы Чандры и Адитьи, посередине — Санкранти. При поклонении изображению первым делом поднеси два полотнища.",
+        "en": "Worship the forms of Candra and Āditya on either side and Saṃkrānti in the middle. At the start of the worship of the image, offer two cloths."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "ततो व्याहृतिपूर्र्वेण तत्तन्मन्त्रेण पूजयेत् ।\nत्रैयम्बकेण मन्त्रेण प्रधानप्रतिभां पूजयेत्",
-      "iast": "tato vyāhṛtipūrrveṇa tattanmantreṇa pūjayet |\ntraiyambakeṇa mantreṇa pradhānapratibhāṃ pūjayet"
+      "iast": "tato vyāhṛtipūrrveṇa tattanmantreṇa pūjayet |\ntraiyambakeṇa mantreṇa pradhānapratibhāṃ pūjayet",
+      "workingTranslation": {
+        "ru": "Затем почитай каждое [божество] с его мантрой, произнеся перед ней вьяхрити. Главному изображению поклонись с мантрой «Трьямбака».",
+        "en": "Then worship each [deity] with its own mantra preceded by the vyāhṛtis. Worship the principal image with the Tryambaka mantra."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "उत्सूर्य इति मन्त्रेण सूर्यपूजां समाचरेत् ।\nआप्यायस्वेति मन्त्रेण चन्द्रपूजां समाचरेत्",
-      "iast": "utsūrya iti mantreṇa sūryapūjāṃ samācaret |\nāpyāyasveti mantreṇa candrapūjāṃ samācaret"
+      "iast": "utsūrya iti mantreṇa sūryapūjāṃ samācaret |\nāpyāyasveti mantreṇa candrapūjāṃ samācaret",
+      "workingTranslation": {
+        "ru": "Почитание Сурьи совершай с мантрой «Ут Сурья», а почитание Чандры — с мантрой «Апьяясва»…",
+        "en": "Worship Sūrya with the mantra “Ut Sūrya” and Candra with “Āpyāyasva”…"
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "उपचारैः षोडशभिर्यद्वा पञ्चोपचारकैः ।\nमृत्युंजयन मन्त्रेण प्रधानप्रतिमां स्पृशन्",
-      "iast": "upacāraiḥ ṣoḍaśabhiryadvā pañcopacārakaiḥ |\nmṛtyuṃjayana mantreṇa pradhānapratimāṃ spṛśan"
+      "iast": "upacāraiḥ ṣoḍaśabhiryadvā pañcopacārakaiḥ |\nmṛtyuṃjayana mantreṇa pradhānapratimāṃ spṛśan",
+      "workingTranslation": {
+        "ru": "…с шестнадцатью или с пятью обрядовыми подношениями. Касаясь главного изображения, мантру Мритьюнджая…",
+        "en": "…with sixteen or five ritual offerings. While touching the principal image, recite the Mṛtyuṃjaya mantra…"
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "अष्टोत्तरसहस्रं चाऽप्यष्टोत्तरशतं जपेत् ।\nअथाऽष्टाविंशतिं वापि जपेन्मन्त्रं स्वशक्तितः",
-      "iast": "aṣṭottarasahasraṃ cā'pyaṣṭottaraśataṃ japet |\nathā'ṣṭāviṃśatiṃ vāpi japenmantraṃ svaśaktitaḥ"
+      "iast": "aṣṭottarasahasraṃ cā'pyaṣṭottaraśataṃ japet |\nathā'ṣṭāviṃśatiṃ vāpi japenmantraṃ svaśaktitaḥ",
+      "workingTranslation": {
+        "ru": "…повтори тысячу восемь или сто восемь раз. Либо повтори её двадцать восемь раз, по своим силам.",
+        "en": "…a thousand and eight or a hundred and eight times. Alternatively, recite it twenty-eight times, according to your capacity."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "कुम्भेभ्यः पश्चिमे देशे स्थण्डिलेऽग्निं प्रकल्पयेत् ।\nस्वगृह्योक्तविधानेन कारयेत् संस्कृतानलम्",
-      "iast": "kumbhebhyaḥ paścime deśe sthaṇḍile'gniṃ prakalpayet |\nsvagṛhyoktavidhānena kārayet saṃskṛtānalam"
+      "iast": "kumbhebhyaḥ paścime deśe sthaṇḍile'gniṃ prakalpayet |\nsvagṛhyoktavidhānena kārayet saṃskṛtānalam",
+      "workingTranslation": {
+        "ru": "К западу от кувшинов разведи огонь на жертвенной площадке. Вели освятить огонь по правилам своей грихья-[сутры].",
+        "en": "Kindle a fire on the sacrificial ground west of the jars. Have it consecrated according to the rules of your own gṛhya [sūtra]."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "त्रयम्बकेन मन्त्रेण समिदाज्यचरून् हुनेत् ।\nअष्टोत्तरसहस्रं वा अष्टोत्तरशतं यथा",
-      "iast": "trayambakena mantreṇa samidājyacarūn hunet |\naṣṭottarasahasraṃ vā aṣṭottaraśataṃ yathā"
+      "iast": "trayambakena mantreṇa samidājyacarūn hunet |\naṣṭottarasahasraṃ vā aṣṭottaraśataṃ yathā",
+      "workingTranslation": {
+        "ru": "С мантрой «Трьямбака» приноси в огонь поленья, топлёное масло и чару. Тысячу восемь или сто восемь раз…",
+        "en": "With the Tryambaka mantra offer fuel sticks, clarified butter and caru into the fire. A thousand and eight or a hundred and eight times…"
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "अष्टविंशतिमेवापि कुर्याद् होमं स्वशक्तितः ।\nमृत्युंजयेन मन्त्रेण तिलहोमश्च कारयेत्",
-      "iast": "aṣṭaviṃśatimevāpi kuryād homaṃ svaśaktitaḥ |\nmṛtyuṃjayena mantreṇa tilahomaśca kārayet"
+      "iast": "aṣṭaviṃśatimevāpi kuryād homaṃ svaśaktitaḥ |\nmṛtyuṃjayena mantreṇa tilahomaśca kārayet",
+      "workingTranslation": {
+        "ru": "…или же двадцать восемь раз соверши хому по своим силам. С мантрой Мритьюнджая устрой также приношение кунжута в огонь.",
+        "en": "…or twenty-eight times, perform the homa according to your capacity. With the Mṛtyuṃjaya mantra also arrange for an offering of sesame into the fire."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "ततः स्विष्टकृतं हुत्वाअभिषेकं च कारयेत् ।\nब्रह्मणान् भोजयेत् पश्चादेवं शान्तिमवाप्नुयात्",
-      "iast": "tataḥ sviṣṭakṛtaṃ hutvāabhiṣekaṃ ca kārayet |\nbrahmaṇān bhojayet paścādevaṃ śāntimavāpnuyāt"
+      "iast": "tataḥ sviṣṭakṛtaṃ hutvāabhiṣekaṃ ca kārayet |\nbrahmaṇān bhojayet paścādevaṃ śāntimavāpnuyāt",
+      "workingTranslation": {
+        "ru": "Затем, совершив приношение Свиштакриту, устрой обрядовое окропление. После этого накорми брахманов. Так обретёшь покой.",
+        "en": "Then make the offering to Sviṣṭakṛt and arrange for the ritual sprinkling. Afterwards feed Brahmins. In this way you will attain peace."
+      }
     }
   ]
 }

@@ -55,6 +55,8 @@ export interface TreatiseChapterDoc {
 }
 
 export interface ChapterSummary {
+  /** Overrides the book edition when chapters come from different sources. */
+  readonly edition?: string;
   readonly chapter: string;
   readonly title: LocalizedText;
   readonly sanskritTitle?: SanskritHeading;

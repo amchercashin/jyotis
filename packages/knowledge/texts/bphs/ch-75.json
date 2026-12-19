@@ -24,6 +24,10 @@
       "synopses": {
         "ru": "Для пяти махапуруш рассматриваются сильные грахи от Марса до Сатурна в кендрах, в собственном знаке или в экзальтации.",
         "en": "The five mahapurushas are associated with strong grahas from Mars through Saturn in angles, in their own signs or in exaltation."
+      },
+      "workingTranslation": {
+        "ru": "Теперь я расскажу о признаках пяти махапуруш. Когда сильные [грахи] начиная с Куджи стоят в кендрах, в собственном знаке или в возвышении…",
+        "en": "Now I shall describe the marks of the five mahāpuruṣas. When the powerful [grahas] beginning with Kuja occupy kendras in their own signs or in exaltation…"
       }
     },
     {
@@ -35,6 +39,10 @@
       "synopses": {
         "ru": "Марсу, Меркурию, Юпитеру, Венере и Сатурну по порядку соответствуют Ручака, Бхадра, Хамса, Малавья и Шаша.",
         "en": "Mars, Mercury, Jupiter, Venus and Saturn correspond in turn to Ruchaka, Bhadra, Hamsa, Malavya and Shasha."
+      },
+      "workingTranslation": {
+        "ru": "…[им соответствуют] по порядку Ручака, Бхадра, Хамса, Малавья и Шаша. Всех их знатоки признают великими мужами.",
+        "en": "…they correspond in order to Rucaka, Bhadra, Haṃsa, Mālavya and Śaśa. All the learned recognise these as great men."
       }
     },
     {
@@ -42,140 +50,252 @@
       "number": "3",
       "kind": "shloka",
       "devanagari": "दीर्घाननो महोत्साहो स्वच्छकान्तिर्महाबलः ।\nचारुभ्रूर्नीलकेशश्च सुरुचिश्च रणप्रियः",
-      "iast": "dīrghānano mahotsāho svacchakāntirmahābalaḥ |\ncārubhrūrnīlakeśaśca suruciśca raṇapriyaḥ"
+      "iast": "dīrghānano mahotsāho svacchakāntirmahābalaḥ |\ncārubhrūrnīlakeśaśca suruciśca raṇapriyaḥ",
+      "workingTranslation": {
+        "ru": "[У Ручаки] продолговатое лицо, огромная энергия, чистое сияние и великая сила. Брови его красивы, волосы иссиня-чёрные, он привлекателен и любит битвы.",
+        "en": "[Rucaka] has a long face, great energy, a clear radiance and immense strength. His brows are handsome, his hair blue-black, his appearance pleasing, and he loves battle."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "रक्तश्यामोऽरिहन्ता च मन्त्रविच्चोरनायकः ।\nक्रूरोभर्ता मनुष्याणां क्षामाऽङ्घ्रिर्द्विजपूजकः",
-      "iast": "raktaśyāmo'rihantā ca mantraviccoranāyakaḥ |\nkrūrobhartā manuṣyāṇāṃ kṣāmā'ṅghrirdvijapūjakaḥ"
+      "iast": "raktaśyāmo'rihantā ca mantraviccoranāyakaḥ |\nkrūrobhartā manuṣyāṇāṃ kṣāmā'ṅghrirdvijapūjakaḥ",
+      "workingTranslation": {
+        "ru": "Он смугл с красноватым отливом, разит врагов, знает мантры и предводительствует ворами. Он жесток, властен над людьми, стопы у него худые, он чтит дваждырождённых.",
+        "en": "He has a dark reddish complexion, slays enemies, knows mantras and leads thieves. He is cruel, rules over men, has lean feet and honours the twice-born."
+      },
+      "commentary": {
+        "ru": "Возможно, mantravit означает знатока тайных советов, а bhartā — кормильца.",
+        "en": "mantravit may mean a master of secret counsel and bhartā a provider."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "वीणावज्रधनुःपाशवृषचक्राङ्कितः करे ।\nमन्त्राभिचारकुशली दैर्ध्ये चैव शतांगुलः",
-      "iast": "vīṇāvajradhanuḥpāśavṛṣacakrāṅkitaḥ kare |\nmantrābhicārakuśalī dairdhye caiva śatāṃgulaḥ"
+      "iast": "vīṇāvajradhanuḥpāśavṛṣacakrāṅkitaḥ kare |\nmantrābhicārakuśalī dairdhye caiva śatāṃgulaḥ",
+      "workingTranslation": {
+        "ru": "На ладони у него знаки вины, ваджры, лука, петли, быка и колеса. Он искусен в мантрах и вредоносных обрядах. Рост его — сто ангул.",
+        "en": "His palm bears the marks of a vīṇā, a vajra, a bow, a noose, a bull and a wheel. He is skilled in mantras and rites of harmful magic. His height is a hundred aṅgulas."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "मुखदैर्घ्यसमं मध्यं तस्य विज्ञैः प्रकीर्तितम् ।\nतुल्यस्तुलासहस्रेण रुचको द्विजपुङ्गव",
-      "iast": "mukhadairghyasamaṃ madhyaṃ tasya vijñaiḥ prakīrtitam |\ntulyastulāsahasreṇa rucako dvijapuṅgava"
+      "iast": "mukhadairghyasamaṃ madhyaṃ tasya vijñaiḥ prakīrtitam |\ntulyastulāsahasreṇa rucako dvijapuṅgava",
+      "workingTranslation": {
+        "ru": "По словам знатоков, мера его талии равна длине лица. О лучший из дваждырождённых, Ручака весит тысячу тул.",
+        "en": "The learned say that the measure of his waist equals the length of his face. O foremost of the twice-born, Rucaka weighs a thousand tulās."
+      },
+      "commentary": {
+        "ru": "Неясно, что именно измерено у талии. Вес необычайно велик, возможно искажение названия меры.",
+        "en": "What is measured at the waist is unclear. The unusually high weight suggests the unit’s name may be corrupt."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "भुनक्ति विन्ध्यसह्याद्रिप्रदेशं सप्ततिं समाः ।\nशत्रेण वह्निना वापि स प्रयाति सुरालयम्",
-      "iast": "bhunakti vindhyasahyādripradeśaṃ saptatiṃ samāḥ |\nśatreṇa vahninā vāpi sa prayāti surālayam"
+      "iast": "bhunakti vindhyasahyādripradeśaṃ saptatiṃ samāḥ |\nśatreṇa vahninā vāpi sa prayāti surālayam",
+      "workingTranslation": {
+        "ru": "Семьдесят лет он владеет краем гор Виндхья и Сахьядри. От оружия или огня он отходит в обитель богов.",
+        "en": "For seventy years he rules the region of the Vindhya and Sahyādri mountains. By weapon or fire he passes to the abode of the gods."
+      },
+      "commentary": {
+        "ru": "Возможно также śatruṇā «от врага».",
+        "en": "Possibly śatruṇā, “from an enemy”."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "शार्दूलप्रतिभह् पीनवक्षा गजगतिः पुमान् ।\nपीनाजानुभुजः प्राज्ञश्चतुरस्रश्च योगवित्",
-      "iast": "śārdūlapratibhah pīnavakṣā gajagatiḥ pumān |\npīnājānubhujaḥ prājñaścaturasraśca yogavit"
+      "iast": "śārdūlapratibhah pīnavakṣā gajagatiḥ pumān |\npīnājānubhujaḥ prājñaścaturasraśca yogavit",
+      "workingTranslation": {
+        "ru": "[Бхадра] обликом подобен тигру. У него широкая грудь, походка слона и мощные руки до колен. Он мудр, соразмерно сложен и сведущ в йоге.",
+        "en": "[Bhadra] resembles a tiger. He has a broad chest, the gait of an elephant and powerful arms reaching to his knees. He is wise, squarely proportioned and versed in yoga."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "सात्त्विकः शोभनांघ्रश्च शोभनश्मश्रुसंयुतः ।\nकामी शङ्खगदाचक्रशरकुञ्जरचिह्नकैः",
-      "iast": "sāttvikaḥ śobhanāṃghraśca śobhanaśmaśrusaṃyutaḥ |\nkāmī śaṅkhagadācakraśarakuñjaracihnakaiḥ"
+      "iast": "sāttvikaḥ śobhanāṃghraśca śobhanaśmaśrusaṃyutaḥ |\nkāmī śaṅkhagadācakraśarakuñjaracihnakaiḥ",
+      "workingTranslation": {
+        "ru": "В нём преобладает саттва, у него красивые стопы, красивая борода и усы. Он любвеобилен. Знаки раковины, палицы, колеса, стрелы, слона…",
+        "en": "Sattva predominates in him. He has handsome feet and a fine beard and moustache. He is amorous. The marks of a conch, a mace, a wheel, an arrow, an elephant…"
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "ध्वजलाङ्गलचिह्नैश्च चिह्नितांघ्रिकराम्बुजः ।\nसुनासश्शास्त्रविद् धीरः कृष्णाकुञ्चितकेशभृत्",
-      "iast": "dhvajalāṅgalacihnaiśca cihnitāṃghrikarāmbujaḥ |\nsunāsaśśāstravid dhīraḥ kṛṣṇākuñcitakeśabhṛt"
+      "iast": "dhvajalāṅgalacihnaiśca cihnitāṃghrikarāmbujaḥ |\nsunāsaśśāstravid dhīraḥ kṛṣṇākuñcitakeśabhṛt",
+      "workingTranslation": {
+        "ru": "…знамени и плуга украшают лотосы его стоп и ладоней. У него красивый нос и чёрные вьющиеся волосы. Он знает шастры и твёрд духом.",
+        "en": "…a banner and a plough adorn the lotuses of his feet and hands. He has a well-shaped nose and curly black hair. He knows the śāstras and is steadfast."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "स्वतन्त्रः सर्वकार्येषु स्वजनप्रीणनक्षमः ।\nऐश्वर्यं भुज्यते चास्य नित्यं मित्रजनैः परैः",
-      "iast": "svatantraḥ sarvakāryeṣu svajanaprīṇanakṣamaḥ |\naiśvaryaṃ bhujyate cāsya nityaṃ mitrajanaiḥ paraiḥ"
+      "iast": "svatantraḥ sarvakāryeṣu svajanaprīṇanakṣamaḥ |\naiśvaryaṃ bhujyate cāsya nityaṃ mitrajanaiḥ paraiḥ",
+      "workingTranslation": {
+        "ru": "Во всех делах он самостоятелен и умеет радовать своих близких. Его достатком постоянно пользуются и друзья, и чужие люди.",
+        "en": "He acts independently in all affairs and knows how to please his own people. Friends and strangers alike continually enjoy his wealth."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "तुलया तुलितो भारप्रमितः स्त्रीसुतान्वितः ।\nसक्षेमो भूपतिः पाति मध्यदेशं शतं समाः",
-      "iast": "tulayā tulito bhārapramitaḥ strīsutānvitaḥ |\nsakṣemo bhūpatiḥ pāti madhyadeśaṃ śataṃ samāḥ"
+      "iast": "tulayā tulito bhārapramitaḥ strīsutānvitaḥ |\nsakṣemo bhūpatiḥ pāti madhyadeśaṃ śataṃ samāḥ",
+      "workingTranslation": {
+        "ru": "Если взвесить его на весах, он весит одну бхару. У него есть жена и сыновья. Благополучный царь, он сто лет оберегает Мадхьядешу.",
+        "en": "Weighed in the balance, he weighs one bhāra. He has a wife and sons. A prosperous king, he protects Madhyadeśa for a hundred years."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "हंसो हंसस्वरो गौरः सुमुखोन्नतनासिकः ।\nश्लेष्मलो मधुपिङ्गाक्षो रक्तवर्णनखः सुधीः",
-      "iast": "haṃso haṃsasvaro gauraḥ sumukhonnatanāsikaḥ |\nśleṣmalo madhupiṅgākṣo raktavarṇanakhaḥ sudhīḥ"
+      "iast": "haṃso haṃsasvaro gauraḥ sumukhonnatanāsikaḥ |\nśleṣmalo madhupiṅgākṣo raktavarṇanakhaḥ sudhīḥ",
+      "workingTranslation": {
+        "ru": "У Хамсы голос лебедя, светлая кожа, красивое лицо и высокий нос. В нём преобладает слизь, глаза золотисто-карие, как мёд, ногти красные. Он умён.",
+        "en": "Haṃsa has a swan’s voice, a fair complexion, a handsome face and a prominent nose. Phlegm predominates in him. His eyes are tawny like honey, his nails red. He is intelligent."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "पीनगण्डस्थलो वृत्तशिराः सुचरणो नृपः ।\nमत्स्याऽङ्कुशधनुःशंखकञ्जखट्वाङ्गचिह्नकैः",
-      "iast": "pīnagaṇḍasthalo vṛttaśirāḥ sucaraṇo nṛpaḥ |\nmatsyā'ṅkuśadhanuḥśaṃkhakañjakhaṭvāṅgacihnakaiḥ"
+      "iast": "pīnagaṇḍasthalo vṛttaśirāḥ sucaraṇo nṛpaḥ |\nmatsyā'ṅkuśadhanuḥśaṃkhakañjakhaṭvāṅgacihnakaiḥ",
+      "workingTranslation": {
+        "ru": "У этого царя полные щёки, круглая голова и красивые стопы. Знаки рыбы, стрекала для слона, лука, раковины, лотоса и кхатванги…",
+        "en": "This king has full cheeks, a round head and handsome feet. The marks of a fish, an elephant goad, a bow, a conch, a lotus and a khaṭvāṅga…"
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "चिह्नतांघ्रिकरः स्त्रीषु कामार्तो नैति तुष्टताम् ।\nषण्ण्वत्यंगुलो दैर्घ्ये जलक्रीडारतः सुखी",
-      "iast": "cihnatāṃghrikaraḥ strīṣu kāmārto naiti tuṣṭatām |\nṣaṇṇvatyaṃgulo dairghye jalakrīḍārataḥ sukhī"
+      "iast": "cihnatāṃghrikaraḥ strīṣu kāmārto naiti tuṣṭatām |\nṣaṇṇvatyaṃgulo dairghye jalakrīḍārataḥ sukhī",
+      "workingTranslation": {
+        "ru": "…видны на его стопах и ладонях. Его томит желание, и в любви с женщинами он не знает насыщения. Ростом он девяносто шесть ангул, любит игры в воде и счастлив.",
+        "en": "…appear on his feet and hands. He is tormented by desire and never finds satisfaction with women. He stands ninety-six aṅgulas tall, delights in water sports and is happy."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "गङ्गायमुनयोर्मध्यदेशं पाति शतं समाः ।\nवनान्ते निधनं याति भुक्त्वा सर्वसुखं भुवि",
-      "iast": "gaṅgāyamunayormadhyadeśaṃ pāti śataṃ samāḥ |\nvanānte nidhanaṃ yāti bhuktvā sarvasukhaṃ bhuvi"
+      "iast": "gaṅgāyamunayormadhyadeśaṃ pāti śataṃ samāḥ |\nvanānte nidhanaṃ yāti bhuktvā sarvasukhaṃ bhuvi",
+      "workingTranslation": {
+        "ru": "Сто лет он оберегает землю между Гангой и Ямуной. Изведав все земные радости, он умирает на опушке леса.",
+        "en": "For a hundred years he protects the land between the Gaṅgā and the Yamunā. Having enjoyed every earthly pleasure, he dies at the edge of a forest."
+      },
+      "commentary": {
+        "ru": "vanānte может означать также «в глубине леса».",
+        "en": "vanānte can also mean “deep in the forest”."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "समौष्ठः कृशमध्यश्च चन्द्रकान्तिरुचिः पुमान् ।\nसुगन्धो नातिरक्ताङ्गो न ह्रस्वो नातिदीर्घकः",
-      "iast": "samauṣṭhaḥ kṛśamadhyaśca candrakāntiruciḥ pumān |\nsugandho nātiraktāṅgo na hrasvo nātidīrghakaḥ"
+      "iast": "samauṣṭhaḥ kṛśamadhyaśca candrakāntiruciḥ pumān |\nsugandho nātiraktāṅgo na hrasvo nātidīrghakaḥ",
+      "workingTranslation": {
+        "ru": "У [Малавьи] ровные губы, тонкая талия и лунное сияние. Он благоухает, тело его не слишком красно, сам он не низок и не чрезмерно высок.",
+        "en": "[Mālavya] has even lips, a slender waist and the radiance of moonlight. He is fragrant, his body is not overly red, and he is neither short nor excessively tall."
+      },
+      "commentary": {
+        "ru": "candrakānti может отсылать и к блеску лунного камня.",
+        "en": "candrakānti may refer to the lustre of moonstone."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "समस्वच्छरदो हस्तिनाद आजानुबाहुधृक् ।\nमुखं विश्वांगुलं दैर्घ्ये विस्तारे च दशाङ्गुलम्",
-      "iast": "samasvaccharado hastināda ājānubāhudhṛk |\nmukhaṃ viśvāṃgulaṃ dairghye vistāre ca daśāṅgulam"
+      "iast": "samasvaccharado hastināda ājānubāhudhṛk |\nmukhaṃ viśvāṃgulaṃ dairghye vistāre ca daśāṅgulam",
+      "workingTranslation": {
+        "ru": "Зубы его ровные и чистые, голос подобен трубному гласу слона, руки доходят до колен. Длина его лица — столько ангул, сколько Вишв, ширина — десять ангул.",
+        "en": "His teeth are even and clean, his voice like an elephant’s trumpet, and his arms reach to his knees. His face is as many aṅgulas long as there are Viśvas and ten aṅgulas wide."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "मालव्यो मालवाख्यं च देशं पाति ससिन्धुकम् ।\nसुखं सप्ततिवर्षान्तं भुक्त्वा याति सुलालयम्",
-      "iast": "mālavyo mālavākhyaṃ ca deśaṃ pāti sasindhukam |\nsukhaṃ saptativarṣāntaṃ bhuktvā yāti sulālayam"
+      "iast": "mālavyo mālavākhyaṃ ca deśaṃ pāti sasindhukam |\nsukhaṃ saptativarṣāntaṃ bhuktvā yāti sulālayam",
+      "workingTranslation": {
+        "ru": "Малавья правит страной под названием Малава вместе с Синдху. Наслаждаясь счастьем до конца семидесятого года, он отходит в обитель богов.",
+        "en": "Mālavya rules the land called Mālava together with Sindhu. Having enjoyed happiness to the end of his seventieth year, he passes to the abode of the gods."
+      },
+      "commentary": {
+        "ru": "Форма sasindhukam может обозначать и прилегающий к Синдху край.",
+        "en": "sasindhukam may denote the region adjoining Sindhu."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "तनुद्विजमुखः शूरो नातिह्रस्वः कृशोदरः ।\nमध्ये क्षामः सुजंघश्च मतिमान् पररन्ध्रवित्",
-      "iast": "tanudvijamukhaḥ śūro nātihrasvaḥ kṛśodaraḥ |\nmadhye kṣāmaḥ sujaṃghaśca matimān pararandhravit"
+      "iast": "tanudvijamukhaḥ śūro nātihrasvaḥ kṛśodaraḥ |\nmadhye kṣāmaḥ sujaṃghaśca matimān pararandhravit",
+      "workingTranslation": {
+        "ru": "[У Шаши] мелкие зубы. Он отважен, не слишком низок, живот у него подтянут, талия тонка, голени красивы. Он сообразителен и знает слабые места других.",
+        "en": "[Śaśa] has small teeth. He is brave and not too short, with a lean belly, a slender waist and shapely calves. He is intelligent and knows the weaknesses of others."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «с мелкими зубами и узким лицом».",
+        "en": "Possibly “with small teeth and a narrow face”."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "शक्तो वनाद्रिदुर्गेषु सेनानीर्दन्तुरः शशः ।\nचंचलो धातुवादी च स्त्रीशक्तोऽन्यधानान्वितः",
-      "iast": "śakto vanādridurgeṣu senānīrdanturaḥ śaśaḥ |\ncaṃcalo dhātuvādī ca strīśakto'nyadhānānvitaḥ"
+      "iast": "śakto vanādridurgeṣu senānīrdanturaḥ śaśaḥ |\ncaṃcalo dhātuvādī ca strīśakto'nyadhānānvitaḥ",
+      "workingTranslation": {
+        "ru": "Шаша умел в лесах, горах и крепостях. Он военачальник с выступающими зубами, непоседлив, занимается алхимией, привязан к женщинам и владеет чужим богатством.",
+        "en": "Śaśa is capable in forests, mountains and forts. He is a commander with prominent teeth, restless, given to alchemy, attached to women and in possession of others’ wealth."
+      },
+      "commentary": {
+        "ru": "Возможно, strīśakta означает «силён в любви», а durga — труднодоступное место.",
+        "en": "strīśakta may mean “vigorous in love” and durga an inaccessible place."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "मालावीणामृदङ्गाऽस्त्ररेखाङ्कितकरांघ्रिकः ।\nभूपोऽयं वसुधा पाति जीवन् खाद्रिसमाः सुखी",
-      "iast": "mālāvīṇāmṛdaṅgā'strarekhāṅkitakarāṃghrikaḥ |\nbhūpo'yaṃ vasudhā pāti jīvan khādrisamāḥ sukhī"
+      "iast": "mālāvīṇāmṛdaṅgā'strarekhāṅkitakarāṃghrikaḥ |\nbhūpo'yaṃ vasudhā pāti jīvan khādrisamāḥ sukhī",
+      "workingTranslation": {
+        "ru": "На ладонях и стопах у него линии в виде гирлянды, вины, мриданги и оружия. Этот царь оберегает землю и счастливо живёт «небо, горы» лет.",
+        "en": "His hands and feet bear lines in the shapes of a garland, a vīṇā, a mṛdaṅga and a weapon. This king protects the earth and lives happily for “sky, mountains” years."
+      }
     }
   ]
 }

@@ -26,8 +26,8 @@
         "en": "Two sets of movable significators are introduced, seven from the Sun to Saturn or eight including Rahu."
       },
       "workingTranslation": {
-        "ru": "Теперь я расскажу о планетах, служащих показателями начиная с атмы. Их семь, от Солнца до Сатурна, либо восемь, если последним взять Раху.",
-        "en": "Now I shall explain the planets that act as significators, beginning with the self. There are seven from the Sun through Saturn, or eight with Rahu last."
+        "ru": "Теперь я подробно расскажу о грахах, служащих караками, начиная с караки собственного Я. Их семь, от Рави до Шани, или восемь, если считать до Раху.",
+        "en": "I shall now explain in detail the grahas that serve as kārakas, beginning with the kāraka of the self. There are seven, from Ravi through Śani, or eight, ending with Rāhu."
       }
     },
     {
@@ -41,8 +41,12 @@
         "en": "The text discusses equal degrees and the distinction between seven and eight significators."
       },
       "workingTranslation": {
-        "ru": "Если две планеты равны по градусам, тогда следует учесть и Раху. Так [считают] семь показателей, иные же называют восемь.",
-        "en": "If two planets are equal in degrees, Rahu is then to be taken into account. Thus seven significators [are reckoned], while some speak of eight."
+        "ru": "Если две грахи равны по числу градусов, тогда следует вести счёт до Раху. Итак, карак всего семь, хотя некоторые называют восемь.",
+        "en": "If two grahas have the same number of degrees, the count should then extend to Rāhu. Thus there are just seven kārakas, though some speak of eight."
+      },
+      "commentary": {
+        "ru": "Стих не уточняет, как соотносятся добавление Раху при равенстве и постоянный счёт восьми карак.",
+        "en": "How adding Rāhu in a tie relates to always counting eight kārakas is unspecified."
       }
     },
     {
@@ -56,8 +60,8 @@
         "en": "The atmakaraka has advanced furthest in its sign. Ties in degrees are compared by minutes, then seconds."
       },
       "workingTranslation": {
-        "ru": "Среди планет, начиная с Солнца, показатель атмы — та, у которой больше градусов. При равенстве градусов берут ту, у которой больше минут, при равенстве минут — ту, у которой больше секунд.",
-        "en": "Among the planets beginning with the Sun, the one highest in degrees is the significator of the self. If degrees are equal, take the one with more minutes, and if these too are equal, the one with more seconds."
+        "ru": "Из кхет, начиная с Сурьи, [каракой] Я служит граха с наибольшим числом градусов. При равенстве градусов предпочтение даётся той, у которой больше минут, при равенстве минут — той, у которой больше секунд.",
+        "en": "Among the kheṭas beginning with Sūrya, the graha with the most degrees is the [kāraka of the] self. If the degrees are equal, take the one with more minutes, and if these too are equal, the one with more seconds."
       }
     },
     {
@@ -69,6 +73,14 @@
       "synopses": {
         "ru": "Роли распределяют от наибольшего градуса внутри знака к наименьшему.",
         "en": "Roles are assigned in descending order of degree within the sign."
+      },
+      "workingTranslation": {
+        "ru": "Знатоки не должны выбирать атмакараку по большему числу раши и минут. Каракой будет [граха] с наибольшим числом градусов, последним каракой — та, у которой градусов меньше всего.",
+        "en": "The discerning should not select the ātmakāraka on the basis of a greater number of rāśis and minutes. The [graha] with the most degrees will be the kāraka, and the one with the fewest degrees the last kāraka."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «по общему числу минут в раши». Связь со сравнением минут при равенстве градусов в ст. 3 неясна.",
+        "en": "Possibly “by the total minutes in a rāśi”. The link to comparing minutes for equal degrees in verse 3 is unclear."
       }
     },
     {
@@ -82,8 +94,12 @@
         "en": "When Rahu is included, its degree is subtracted from 30° because of its retrograde motion."
       },
       "workingTranslation": {
-        "ru": "Планета со средним числом градусов занимает среднее положение. Она же называется упакхетой. Поскольку Раху движется в обратном направлении, его градусы следует вычесть из тридцати.",
-        "en": "A planet with an intermediate number of degrees takes an intermediate place. It is also called an upakheta. Because Rahu moves in reverse, its degrees are to be subtracted from thirty."
+        "ru": "[Граха] со средним числом градусов будет средней кхетой. Она же и упакхета. Поскольку Раху движется вспять, его градусы следует вычесть из [числа] «пространство, огонь».",
+        "en": "The [graha] with an intermediate number of degrees is an intermediate kheṭa. That very one is an upakheṭa. Since Rāhu moves backwards, subtract his degrees from [the number] “space, fire”."
+      },
+      "commentary": {
+        "ru": "Здесь не сказано, относится ли upakheṭa ко всем промежуточным кхетам.",
+        "en": "Whether upakheṭa covers all intermediate kheṭas is unspecified."
       }
     },
     {
@@ -97,8 +113,8 @@
         "en": "These significators are called chara karakas. The atmakaraka takes precedence."
       },
       "workingTranslation": {
-        "ru": "Те, что расположены по убыванию градусов, именуются подвижными показателями. Среди них, о дваждырождённый, главным называют показатель атмы.",
-        "en": "Those arranged in descending order of degrees are called the movable significators. Among them, O twice-born one, the significator of the self is said to be foremost."
+        "ru": "Так, в порядке убывания градусов, один за другим располагаются караки, именуемые подвижными. Главным среди них, о дваждырождённый, называют караку по имени Атма.",
+        "en": "Thus the kārakas called movable follow one another in descending order of degrees. The kāraka named Ātman, twice-born one, is said to be chief among them."
       }
     },
     {
@@ -106,42 +122,70 @@
       "number": "7",
       "kind": "shloka",
       "devanagari": "स एव जातकाधीशो विज्ञेयो द्विजसत्तम।\nयथा भूमौ प्रसिद्धोऽस्ति नराणां क्षितिपालकः",
-      "iast": "sa eva jātakādhīśo vijñeyo dvijasattama|\nyathā bhūmau prasiddho'sti narāṇāṃ kṣitipālakaḥ"
+      "iast": "sa eva jātakādhīśo vijñeyo dvijasattama|\nyathā bhūmau prasiddho'sti narāṇāṃ kṣitipālakaḥ",
+      "workingTranslation": {
+        "ru": "Его и следует считать владыкой рождённого, о лучший из дваждырождённых, подобно тому как на земле всем известен правитель людей, хранитель земли…",
+        "en": "Know him to be the very lord of the person born, best of the twice-born, just as on earth the guardian of the land is known as the ruler of men…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "सर्ववार्ताधिकारी च बन्धकृन्मोक्षक्रत् तथा",
-      "iast": "sarvavārtādhikārī ca bandhakṛnmokṣakrat tathā"
+      "iast": "sarvavārtādhikārī ca bandhakṛnmokṣakrat tathā",
+      "workingTranslation": {
+        "ru": "…которому подвластны все дела, который заключает в оковы и дарует освобождение.",
+        "en": "…who has authority over all affairs, who puts people in bonds and grants them release."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "यथा राजाज्ञया विप्रा पुत्रामात्यादयो जनाः।\nसमर्था लोककार्येषु तथैवान्येपि कारकाः",
-      "iast": "yathā rājājñayā viprā putrāmātyādayo janāḥ|\nsamarthā lokakāryeṣu tathaivānyepi kārakāḥ"
+      "iast": "yathā rājājñayā viprā putrāmātyādayo janāḥ|\nsamarthā lokakāryeṣu tathaivānyepi kārakāḥ",
+      "workingTranslation": {
+        "ru": "Как по повелению царя, о брахманы, сын, советник и прочие люди обретают власть вершить мирские дела, так и остальные караки…",
+        "en": "Just as the son, the minister and others, O Brahmins, are empowered by the king’s command to conduct worldly affairs, so the other kārakas…"
+      },
+      "commentary": {
+        "ru": "Возможен также перечень «брахманы, сын, советник и другие».",
+        "en": "The list could read “brahmins, son, adviser and others”."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "आत्मानुकूलमेवात्र भवन्ति फलदायकः।\nप्रतिकूले यथा भूपे सर्वेऽमात्यादयो द्विज",
-      "iast": "ātmānukūlamevātra bhavanti phaladāyakaḥ|\npratikūle yathā bhūpe sarve'mātyādayo dvija"
+      "iast": "ātmānukūlamevātra bhavanti phaladāyakaḥ|\npratikūle yathā bhūpe sarve'mātyādayo dvija",
+      "workingTranslation": {
+        "ru": "…дают здесь плоды лишь в согласии с Атмой. Как при неблагосклонном царе, о дваждырождённый, все советники и прочие [его люди]…",
+        "en": "…give results here only in accord with Ātman. Just as, when the king is unfavourable, twice-born one, all his ministers and the others…"
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "कर्य कर्तुं मनुष्यानां न समर्था भवन्ति हि।\nतथाऽत्मकारके क्रूरे नाऽन्ये स्वशुभदायकः",
-      "iast": "karya kartuṃ manuṣyānāṃ na samarthā bhavanti hi|\ntathā'tmakārake krūre nā'nye svaśubhadāyakaḥ"
+      "iast": "karya kartuṃ manuṣyānāṃ na samarthā bhavanti hi|\ntathā'tmakārake krūre nā'nye svaśubhadāyakaḥ",
+      "workingTranslation": {
+        "ru": "…не в силах сделать что-либо для людей, так и при жестоком атмакараке остальные не могут даровать присущих им благ.",
+        "en": "…are powerless to act on behalf of the people, so when the ātmakāraka is cruel the others cannot bestow the good that is theirs to give."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "अनुकूले नृपे यद्वत् सर्वेऽमात्यादयो द्विज।\nनाशुभं कुर्वते तद्वनान्ये स्वाशुभदायकाः",
-      "iast": "anukūle nṛpe yadvat sarve'mātyādayo dvija|\nnāśubhaṃ kurvate tadvanānye svāśubhadāyakāḥ"
+      "iast": "anukūle nṛpe yadvat sarve'mātyādayo dvija|\nnāśubhaṃ kurvate tadvanānye svāśubhadāyakāḥ",
+      "workingTranslation": {
+        "ru": "И как при благосклонном царе, о дваждырождённый, все советники и прочие не творят зла, так и остальные [караки] не приносят свойственного им зла.",
+        "en": "And just as, when the king is favourable, twice-born one, all the ministers and the others do no evil, so the other [kārakas] do not bring about the ills proper to them."
+      }
     },
     {
       "id": "v13",
@@ -154,8 +198,8 @@
         "en": "After atmakaraka come amatya, bhratri and matri karakas in descending degree order."
       },
       "workingTranslation": {
-        "ru": "Тот, у кого градусов меньше, чем у атмакараки, есть аматьякарака. Следующий по убыванию — показатель брата, за ним — показатель матери.",
-        "en": "The one lower in degrees than the atmakaraka is the amatyakaraka. Next in descending order comes the significator of the brother, followed by that of the mother."
+        "ru": "[Граха], следующая по числу градусов за атмакаракой, — аматьякарака, [показатель] советника. Следующая по убыванию градусов — брат, а за ней идёт та, которую называют матерью.",
+        "en": "The [graha] next below the ātmakāraka in degrees is the amātyakāraka, [the significator] of the minister. The next lower in degrees is the brother, and the one below that is called the mother."
       }
     },
     {
@@ -169,8 +213,8 @@
         "en": "This version gives the father a separate role, followed by significators for children and kin."
       },
       "workingTranslation": {
-        "ru": "Следующий ниже — показатель отца, за ним — показатель сына. Ниже показателя сына — показатель родича. Тот же, у кого градусов ещё меньше…",
-        "en": "Next below comes the father, then the significator of the son. Below the son comes the kinsman. The one with fewer degrees than the kinsman…"
+        "ru": "У той, что обозначает отца, градусов ещё меньше. Следом за ней идёт путракарака, [показатель] сына, ниже сына по градусам — родич. А ту, у которой градусов меньше, чем у родича…",
+        "en": "The father has fewer degrees still. Next below him is the putrakāraka, [the significator] of the son. Below the son in degrees is the kinsman. The one with fewer degrees than the kinsman…"
       }
     },
     {
@@ -184,8 +228,12 @@
         "en": "The final role in this sequence is darakaraka, the significator of a spouse."
       },
       "workingTranslation": {
-        "ru": "…тот, без сомнения, должен быть признан показателем супруга, о лучший из дваждырождённых. Так в древности были изложены подвижные показатели.",
-        "en": "…is surely to be known as the significator of the spouse, O best of the twice-born. These movable significators were taught in ancient times."
+        "ru": "…без сомнения, считай даракаракой, [показателем] жены, о лучший из дваждырождённых. Об этих караках, именуемых подвижными, поведал встарь Брахма.",
+        "en": "…is without doubt to be known as the dārakāraka, [the significator] of the wife, best of the twice-born. Brahmā told of these kārakas called movable in ancient times."
+      },
+      "commentary": {
+        "ru": "Вместо имени Брахмы возможно обращение «о брахманы».",
+        "en": "The address “O brahmins” is possible in place of Brahmā’s name."
       }
     },
     {
@@ -199,8 +247,8 @@
         "en": "An alternative combines the roles of mother and child. The text then considers two grahas at equal degrees."
       },
       "workingTranslation": {
-        "ru": "Иные говорят, что сам показатель матери служит и показателем ребёнка. Если при чьём-либо рождении две планеты равны по градусам…",
-        "en": "Others say that the significator of the mother itself serves as the significator of the child. If at a person’s birth two planets are equal in degrees…"
+        "ru": "Другие называют караку матери также каракой сына. Если при чьём-либо рождении две грахи имеют поровну градусов…",
+        "en": "Others say that the very kāraka of the mother is also the kāraka of the son. If at a person’s birth two grahas have equal degrees…"
       }
     },
     {
@@ -214,8 +262,12 @@
         "en": "In a tie, one role in the sequence is omitted. The reader is directed to the corresponding fixed significator for interpretation."
       },
       "workingTranslation": {
-        "ru": "…тогда, о лучший из дваждырождённых, следует считать следующий показатель пропущенным. О его благоприятном либо неблагоприятном результате следует судить по постоянному показателю.",
-        "en": "…then, O best of the twice-born, the next significator is understood to be omitted. Its favourable or unfavourable result should be judged by the fixed significator."
+        "ru": "…то, о лучший из дваждырождённых, знай, что следующий за ними карака выпадает. О его плоде, благом или неблагом, следует судить по неподвижному караке.",
+        "en": "…know, best of the twice-born, that the next kāraka in the sequence drops out. Its result, good or bad, should be judged by the fixed kāraka."
+      },
+      "commentary": {
+        "ru": "Не сказано, осталось ли равенство и после сравнения минут и секунд по ст. 3.",
+        "en": "It is unclear whether the tie persists after comparing minutes and seconds as in verse 3."
       }
     },
     {
@@ -223,140 +275,252 @@
       "number": "18",
       "kind": "shloka",
       "devanagari": "अधुना सम्प्रवक्ष्यामि स्थिराख्यान् करकग्रहान्।\nस पितृकारको ज्ञेयो यो बली रविशुक्रयोः",
-      "iast": "adhunā sampravakṣyāmi sthirākhyān karakagrahān|\nsa pitṛkārako jñeyo yo balī raviśukrayoḥ"
+      "iast": "adhunā sampravakṣyāmi sthirākhyān karakagrahān|\nsa pitṛkārako jñeyo yo balī raviśukrayoḥ",
+      "workingTranslation": {
+        "ru": "Теперь я подробно расскажу о грахах, служащих неподвижными караками. Из Рави и Шукры считай каракой отца того, кто сильнее.",
+        "en": "I shall now describe in detail the grahas called fixed kārakas. Of Ravi and Śukra, know the stronger to be the kāraka of the father."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "चन्द्रारयोर्बली खेटो मातृकारक उच्यते।\nभौमतो भगिनी श्यालः कनीयान् जननीत्यपि",
-      "iast": "candrārayorbalī kheṭo mātṛkāraka ucyate|\nbhaumato bhaginī śyālaḥ kanīyān jananītyapi"
+      "iast": "candrārayorbalī kheṭo mātṛkāraka ucyate|\nbhaumato bhaginī śyālaḥ kanīyān jananītyapi",
+      "workingTranslation": {
+        "ru": "Из Чандры и Ары более сильную кхету называют каракой матери. По Бхауме судят о сестре, брате жены, младшем [брате], а также о матери.",
+        "en": "Of Candra and Āra, the stronger kheṭa is called the kāraka of the mother. From Bhauma judge the sister, the wife’s brother, the younger [brother] and also the mother."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "बुधान्मातृसजातीया मातुलाद्याश्च बान्धवाः।\nगुरोः पितामहः शुक्रात् पितः पुत्रः शनैश्चरात्",
-      "iast": "budhānmātṛsajātīyā mātulādyāśca bāndhavāḥ|\nguroḥ pitāmahaḥ śukrāt pitaḥ putraḥ śanaiścarāt"
+      "iast": "budhānmātṛsajātīyā mātulādyāśca bāndhavāḥ|\nguroḥ pitāmahaḥ śukrāt pitaḥ putraḥ śanaiścarāt",
+      "workingTranslation": {
+        "ru": "По Будхе судят о родне по матери — о дяде по матери и прочих родичах, по Гуру — о деде по отцу, по Шукре — об отце и сыне, по Шанайшчаре…",
+        "en": "From Budha judge the mother’s kin, the maternal uncle and other relatives, from Guru the paternal grandfather, from Śukra the father and son, and from Śanaiścara…"
+      },
+      "commentary": {
+        "ru": "Возможны иное чтение pitaḥ и отнесение сына уже к Шанайшчаре. Границы ряда в ст. 20–21 ненадёжны.",
+        "en": "Another reading of pitaḥ could assign the son to Śanaiścara. The list boundaries in verses 20–21 are uncertain."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "विप्रान्तेवासिनः पत्नी पितरौ श्वशुरौ तथा।\nमातामहादयश्चिन्त्या एते च स्थिरकारका",
-      "iast": "viprāntevāsinaḥ patnī pitarau śvaśurau tathā|\nmātāmahādayaścintyā ete ca sthirakārakā"
+      "iast": "viprāntevāsinaḥ patnī pitarau śvaśurau tathā|\nmātāmahādayaścintyā ete ca sthirakārakā",
+      "workingTranslation": {
+        "ru": "…о брахман, следует судить об учениках, жене, обоих родителях, обоих родителях жены, деде по матери и других [родичах]. Таковы неподвижные караки.",
+        "en": "…Brahmin, judge the pupils, the wife, both parents, both parents of the wife, the maternal grandfather and others. These are the fixed kārakas."
+      },
+      "commentary": {
+        "ru": "Возможен и перечень «брахманы, ученики». Неясно, все ли перечисленные лица отнесены к Шанайшчаре.",
+        "en": "“Brahmins, pupils” is possible. It is unclear whether everyone listed belongs to Śanaiścara."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "अथाऽहं कारकान् वक्ष्ये खेटभाववशाद्द्विज।\nरवितः पुन्यभे तातश्चन्द्रान्माता चतुर्थके",
-      "iast": "athā'haṃ kārakān vakṣye kheṭabhāvavaśāddvija|\nravitaḥ punyabhe tātaścandrānmātā caturthake"
+      "iast": "athā'haṃ kārakān vakṣye kheṭabhāvavaśāddvija|\nravitaḥ punyabhe tātaścandrānmātā caturthake",
+      "workingTranslation": {
+        "ru": "Теперь, о дваждырождённый, назову карак в зависимости от кхет и бхав. Об отце судят по знаку Пуньи от Рави, о матери — по четвёртому [месту] от Чандры…",
+        "en": "Now, twice-born one, I shall name the kārakas according to the kheṭas and bhāvas. Judge the father from the sign of Puṇya counted from Ravi, the mother from the fourth [place] from Candra…"
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "कुजात् तृतीयतो भ्राता बुधात् षष्थे च मातुलः।\nदेवेज्यात् पञ्चमात् पुत्रो दाराः शुक्राच्च सप्तमे",
-      "iast": "kujāt tṛtīyato bhrātā budhāt ṣaṣthe ca mātulaḥ|\ndevejyāt pañcamāt putro dārāḥ śukrācca saptame"
+      "iast": "kujāt tṛtīyato bhrātā budhāt ṣaṣthe ca mātulaḥ|\ndevejyāt pañcamāt putro dārāḥ śukrācca saptame",
+      "workingTranslation": {
+        "ru": "…о брате — по третьему от Куджи, о дяде по матери — по шестому от Будхи, о сыне — по пятому от Деведжьи, о жене — по седьмому от Шукры…",
+        "en": "…the brother from the third from Kuja, the maternal uncle from the sixth from Budha, the son from the fifth from Devejya, the wife from the seventh from Śukra…"
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "मन्दादष्टमतो मृत्युः पित्रादीनां विचिन्तयेत्।\nइति सर्व विचार्यैव बुधस्तत्तत् फलं वदेत्",
-      "iast": "mandādaṣṭamato mṛtyuḥ pitrādīnāṃ vicintayet|\niti sarva vicāryaiva budhastattat phalaṃ vadet"
+      "iast": "mandādaṣṭamato mṛtyuḥ pitrādīnāṃ vicintayet|\niti sarva vicāryaiva budhastattat phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "…о смерти отца и прочих [родичей] следует судить по восьмому от Манды. Лишь рассмотрев всё таким образом, знаток пусть предскажет плод в каждом случае.",
+        "en": "…and the death of the father and the other [relatives] from the eighth from Manda. Only after considering everything in this way should the discerning person declare the result in each case."
+      },
+      "commentary": {
+        "ru": "Возможно, «отца и прочих» отсылает ко всему перечню, а смерть названа отдельно.",
+        "en": "“Father and others” may cover the whole list, with death mentioned separately."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "अथाऽहं सम्प्रवक्ष्यामि प्रसङ्गाद्योगकारकान्।\nखेटान् जन्मनि जातस्य मिश्रः स्थितिवशाद् द्विज",
-      "iast": "athā'haṃ sampravakṣyāmi prasaṅgādyogakārakān|\nkheṭān janmani jātasya miśraḥ sthitivaśād dvija"
+      "iast": "athā'haṃ sampravakṣyāmi prasaṅgādyogakārakān|\nkheṭān janmani jātasya miśraḥ sthitivaśād dvija",
+      "workingTranslation": {
+        "ru": "Теперь, к слову, о дваждырождённый, я подробно расскажу о кхетах, которые при рождении человека становятся йогакараками в силу своего взаимного расположения.",
+        "en": "I shall now take this occasion, twice-born one, to describe the kheṭas that become yogakārakas by their relative positions at a person’s birth."
+      },
+      "commentary": {
+        "ru": "Если сохранить miśraḥ, возможен смысл «[плод] смешан в зависимости от положения».",
+        "en": "Retaining miśraḥ allows “the [result] is mixed according to position”."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "स्वर्क्षे स्वोच्चे च मित्रर्क्षे मिथः केन्द्रगता ग्रहाः।\nते सर्वे कारकास्तेषु कर्मगस्तु विशेषतः",
-      "iast": "svarkṣe svocce ca mitrarkṣe mithaḥ kendragatā grahāḥ|\nte sarve kārakāsteṣu karmagastu viśeṣataḥ"
+      "iast": "svarkṣe svocce ca mitrarkṣe mithaḥ kendragatā grahāḥ|\nte sarve kārakāsteṣu karmagastu viśeṣataḥ",
+      "workingTranslation": {
+        "ru": "Грахи, стоящие в собственных знаках, в своей учче или в знаках друзей и при этом в кендрах друг от друга, — все они караки. Особенно выделяется среди них та, что стоит в Карме.",
+        "en": "Grahas in their own signs, in their ucca or in friends’ signs, occupying kendras from one another, are all kārakas. Especially so is the one among them in Karma."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "यथा लग्ने सुखे कामे स्वोर्क्षोच्चस्था ग्रहा द्विज।\nभवन्ति कारकाख्यास्ते विशेषेण च खे स्थिताः",
-      "iast": "yathā lagne sukhe kāme svorkṣoccasthā grahā dvija|\nbhavanti kārakākhyāste viśeṣeṇa ca khe sthitāḥ"
+      "iast": "yathā lagne sukhe kāme svorkṣoccasthā grahā dvija|\nbhavanti kārakākhyāste viśeṣeṇa ca khe sthitāḥ",
+      "workingTranslation": {
+        "ru": "Так, о дваждырождённый, грахи в лагне, Сукхе и Каме, стоящие в собственных знаках или в возвышении, именуются караками, в особенности же те, что стоят в доме Кха.",
+        "en": "Thus, twice-born one, grahas in the lagna, Sukha and Kāma that occupy their own signs or are exalted are called kārakas, especially those in Kha."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "स्वमित्रोच्चर्क्षगो हेतुरन्योऽन्यं यदि केन्द्रगः।\nसुहृत् तद्गुणसम्पन्नः सोऽपि कारक उच्यते",
-      "iast": "svamitroccarkṣago heturanyo'nyaṃ yadi kendragaḥ|\nsuhṛt tadguṇasampannaḥ so'pi kāraka ucyate"
+      "iast": "svamitroccarkṣago heturanyo'nyaṃ yadi kendragaḥ|\nsuhṛt tadguṇasampannaḥ so'pi kāraka ucyate",
+      "workingTranslation": {
+        "ru": "Если [граха], создающая [йогу], стоит в собственном знаке, в знаке друга или в возвышении, а дружественная ей [граха] обладает теми же качествами и они в кендрах друг от друга, то и эту [вторую] называют каракой.",
+        "en": "If the [graha] causing [the yoga] occupies its own sign, a friend’s sign or its exaltation, and a friendly [graha] has the same qualities and the two are in kendras from each other, the latter too is called a kāraka."
+      },
+      "commentary": {
+        "ru": "Синтаксическая связь hetu с остальной строкой сомнительна. Неясно, какие именно качества подразумеваются.",
+        "en": "The syntax of hetu is doubtful. The qualities in question are uncertain."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "नीचान्वयेऽपि यो जातः विद्यमाने च कारके।\nसोऽपि राजमनो विप्र धनवान् सुखसंयुतः",
-      "iast": "nīcānvaye'pi yo jātaḥ vidyamāne ca kārake|\nso'pi rājamano vipra dhanavān sukhasaṃyutaḥ"
+      "iast": "nīcānvaye'pi yo jātaḥ vidyamāne ca kārake|\nso'pi rājamano vipra dhanavān sukhasaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "При наличии караки даже рождённый в низком роду, о брахман, будет в почёте у царя, богат и счастлив.",
+        "en": "When a kāraka is present, Brahmin, even a man born of humble lineage will be honoured by the king, wealthy and happy."
+      },
+      "commentary": {
+        "ru": "Чтение о царской милости предположительно.",
+        "en": "The reading concerning royal favour is tentative."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "राजवंशसमुत्पन्नो राजा भवति निश्चयात्।\nएवं कुलानुसारेण कारकेभ्यः फलं वदेत्",
-      "iast": "rājavaṃśasamutpanno rājā bhavati niścayāt|\nevaṃ kulānusāreṇa kārakebhyaḥ phalaṃ vadet"
+      "iast": "rājavaṃśasamutpanno rājā bhavati niścayāt|\nevaṃ kulānusāreṇa kārakebhyaḥ phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Рождённый же в царском роду непременно станет царём. Так и предсказывай плод по каракам, сообразуясь с родом человека.",
+        "en": "One born into a royal line will certainly become king. Predict the result from the kārakas in this way, taking the person’s lineage into account."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "अथाऽहं सम्प्रवक्ष्यामि विशेषं भावकारकान्।\nजनस्य जन्मलग्नं यत् विन्द्यादात्मकारकम्",
-      "iast": "athā'haṃ sampravakṣyāmi viśeṣaṃ bhāvakārakān|\njanasya janmalagnaṃ yat vindyādātmakārakam"
+      "iast": "athā'haṃ sampravakṣyāmi viśeṣaṃ bhāvakārakān|\njanasya janmalagnaṃ yat vindyādātmakārakam",
+      "workingTranslation": {
+        "ru": "Теперь я особо расскажу о караках бхав. Джанма-лагну человека следует считать его атмакаракой.",
+        "en": "I shall now speak in particular about the kārakas of the bhāvas. A person’s janma-lagna should be regarded as the ātmakāraka."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "धनभावं विजानीयाद् दारकारकमेव हि।\nएकादशेऽग्रजातस्य तृतीये तु कनीयसः",
-      "iast": "dhanabhāvaṃ vijānīyād dārakārakameva hi|\nekādaśe'grajātasya tṛtīye tu kanīyasaḥ"
+      "iast": "dhanabhāvaṃ vijānīyād dārakārakameva hi|\nekādaśe'grajātasya tṛtīye tu kanīyasaḥ",
+      "workingTranslation": {
+        "ru": "Дхана-бхаву считай именно даракаракой. По одиннадцатому [дому суди] о старшем [брате], по третьему — о младшем.",
+        "en": "Know Dhana-bhāva itself to be the dārakāraka. [Judge] the elder [brother] from the eleventh [house] and the younger from the third."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "सुते सुतं विजानीयात् पत्नीं सप्तमभावतः।\nसुतभवे ग्रहो यः स्यात् सोऽपि कारक उच्यते",
-      "iast": "sute sutaṃ vijānīyāt patnīṃ saptamabhāvataḥ|\nsutabhave graho yaḥ syāt so'pi kāraka ucyate"
+      "iast": "sute sutaṃ vijānīyāt patnīṃ saptamabhāvataḥ|\nsutabhave graho yaḥ syāt so'pi kāraka ucyate",
+      "workingTranslation": {
+        "ru": "О сыне суди по Суте, о жене — по седьмой бхаве. Граху, которая стоит в Сута-бхаве, также называют каракой.",
+        "en": "Judge the son from Suta and the wife from the seventh bhāva. A graha occupying Suta-bhāva is also called a kāraka."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "सूर्यो गुरुः कुजः सोमो गुरुर्भौभः सितः शनिः।\nगुरुश्चन्द्रसुतो जीवो मन्दश्च भवकारकाः",
-      "iast": "sūryo guruḥ kujaḥ somo gururbhaubhaḥ sitaḥ śaniḥ|\nguruścandrasuto jīvo mandaśca bhavakārakāḥ"
+      "iast": "sūryo guruḥ kujaḥ somo gururbhaubhaḥ sitaḥ śaniḥ|\nguruścandrasuto jīvo mandaśca bhavakārakāḥ",
+      "workingTranslation": {
+        "ru": "Сурья, Гуру, Куджа, Сома, Гуру, Бхаума, Сита, Шани, Гуру, Чандрасута, Джива и Манда — караки бхав.",
+        "en": "Sūrya, Guru, Kuja, Soma, Guru, Bhauma, Sita, Śani, Guru, Candrasuta, Jīva and Manda are the kārakas of the bhāvas."
+      },
+      "commentary": {
+        "ru": "Имя на шестой позиции восстановлено предположительно.",
+        "en": "The sixth name is tentatively restored."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "पुनस्तन्वादयो भावः स्थाप्यास्तेषां शुभाऽशुभम्।\nलाभस्तृतीयो रन्ध्रश्च शत्रुसंज्ञधनव्ययाः",
-      "iast": "punastanvādayo bhāvaḥ sthāpyāsteṣāṃ śubhā'śubham|\nlābhastṛtīyo randhraśca śatrusaṃjñadhanavyayāḥ"
+      "iast": "punastanvādayo bhāvaḥ sthāpyāsteṣāṃ śubhā'śubham|\nlābhastṛtīyo randhraśca śatrusaṃjñadhanavyayāḥ",
+      "workingTranslation": {
+        "ru": "Вновь расположи бхавы, начиная с Тану, и [определи], что в них благого и неблагого. Лабха, третий [дом], Рандхра, [дом] по имени Шатру, Дхана и Вьяя…",
+        "en": "Set out the bhāvas once more, beginning with Tanu, and [determine] what is good and bad in them. Lābha, the third [house], Randhra, the [house] called Śatru, Dhana and Vyaya…"
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "एते भावाः समाख्याताः क्रूराख्या द्विजसत्तम।\nएषां योगेन यो भावस्तस्य हानिः प्रजायते",
-      "iast": "ete bhāvāḥ samākhyātāḥ krūrākhyā dvijasattama|\neṣāṃ yogena yo bhāvastasya hāniḥ prajāyate"
+      "iast": "ete bhāvāḥ samākhyātāḥ krūrākhyā dvijasattama|\neṣāṃ yogena yo bhāvastasya hāniḥ prajāyate",
+      "workingTranslation": {
+        "ru": "…вот те бхавы, о лучший из дваждырождённых, которые называют жестокими. Бхава, вступающая с ними в связь, терпит ущерб.",
+        "en": "…these, best of the twice-born, are the bhāvas called cruel. A bhāva that comes into association with them suffers harm."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "भावा भद्राश्च केन्द्रारव्याः कोणाख्यौ द्विजसत्तम।\nएषां संयोगमात्रेण ह्वशुभोऽपि शुभो भवेत्",
-      "iast": "bhāvā bhadrāśca kendrāravyāḥ koṇākhyau dvijasattama|\neṣāṃ saṃyogamātreṇa hvaśubho'pi śubho bhavet"
+      "iast": "bhāvā bhadrāśca kendrāravyāḥ koṇākhyau dvijasattama|\neṣāṃ saṃyogamātreṇa hvaśubho'pi śubho bhavet",
+      "workingTranslation": {
+        "ru": "Благоприятны же бхавы, именуемые кендрами, и две, именуемые конами, о лучший из дваждырождённых. От одного лишь соединения с ними даже неблагое становится благим.",
+        "en": "Auspicious are the bhāvas called kendras and the two called koṇas, best of the twice-born. By mere association with them even what is inauspicious becomes auspicious."
+      },
+      "commentary": {
+        "ru": "В последней строке может подразумеваться как бхава, так и граха.",
+        "en": "The last line may imply either a bhāva or a graha."
+      }
     }
   ]
 }

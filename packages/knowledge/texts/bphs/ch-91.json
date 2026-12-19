@@ -20,98 +20,158 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "सूर्येन्दुग्रहणे काले येषां जन्म भवेद् द्विज ।\nव्याधिः कष्टं च दारिद्र्यं तेषां मृत्युभयं भवेत्",
-      "iast": "sūryendugrahaṇe kāle yeṣāṃ janma bhaved dvija |\nvyādhiḥ kaṣṭaṃ ca dāridryaṃ teṣāṃ mṛtyubhayaṃ bhavet"
+      "iast": "sūryendugrahaṇe kāle yeṣāṃ janma bhaved dvija |\nvyādhiḥ kaṣṭaṃ ca dāridryaṃ teṣāṃ mṛtyubhayaṃ bhavet",
+      "workingTranslation": {
+        "ru": "О дваждырождённый, тем, кто родился во время затмения Сурьи или Инду, грозят болезнь, невзгоды, бедность и страх смерти.",
+        "en": "O twice-born one, those born during an eclipse of Sūrya or Indu face illness, hardship, poverty and the danger of death."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "अतः शान्तिं प्रवक्ष्यामि जनानां हितकाङ्क्षया ।\nसूर्यस्येन्दोश्च ग्रहेणं यस्मिनृक्षे प्रजायते",
-      "iast": "ataḥ śāntiṃ pravakṣyāmi janānāṃ hitakāṅkṣayā |\nsūryasyendośca graheṇaṃ yasminṛkṣe prajāyate"
+      "iast": "ataḥ śāntiṃ pravakṣyāmi janānāṃ hitakāṅkṣayā |\nsūryasyendośca graheṇaṃ yasminṛkṣe prajāyate",
+      "workingTranslation": {
+        "ru": "Поэтому, желая людям блага, я расскажу об умиротворении. В какой накшатре происходит затмение Сурьи или Инду…",
+        "en": "Therefore, wishing people well, I shall explain the rite of appeasement. Whichever nakṣatra the eclipse of Sūrya or Indu occurs in…"
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "तन्नक्षत्रपते रूपं सुवर्णेन प्रकल्पयेत् ।\nसूर्यग्रहे सूर्यरूपं सुवर्णेन स्वशक्तितः",
-      "iast": "tannakṣatrapate rūpaṃ suvarṇena prakalpayet |\nsūryagrahe sūryarūpaṃ suvarṇena svaśaktitaḥ"
+      "iast": "tannakṣatrapate rūpaṃ suvarṇena prakalpayet |\nsūryagrahe sūryarūpaṃ suvarṇena svaśaktitaḥ",
+      "workingTranslation": {
+        "ru": "…изображение владыки той накшатры следует изготовить из золота. При затмении Сурьи по мере сил изготовь из золота образ Сурьи…",
+        "en": "…make an image of the lord of that nakṣatra in gold. At a solar eclipse make an image of Sūrya in gold according to your means…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "चन्द्रग्रहे चन्द्ररूपं रजतेन तथैव च ।\nराहुरूपं प्रकुर्वीत सीसकेन विचक्षणः",
-      "iast": "candragrahe candrarūpaṃ rajatena tathaiva ca |\nrāhurūpaṃ prakurvīta sīsakena vicakṣaṇaḥ"
+      "iast": "candragrahe candrarūpaṃ rajatena tathaiva ca |\nrāhurūpaṃ prakurvīta sīsakena vicakṣaṇaḥ",
+      "workingTranslation": {
+        "ru": "…а при затмении Чандры так же изготовь из серебра образ Чандры. Образ Раху знатоку следует изготовить из свинца.",
+        "en": "…and at a lunar eclipse likewise make an image of Candra in silver. The discerning should make the image of Rāhu in lead."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "शुचौ देशे समं स्थानं गोमयेन प्रलेपयेत् ।\nतत्र च स्थापयेद् वस्त्रं नूतनं सुमनोहरम्",
-      "iast": "śucau deśe samaṃ sthānaṃ gomayena pralepayet |\ntatra ca sthāpayed vastraṃ nūtanaṃ sumanoharam"
+      "iast": "śucau deśe samaṃ sthānaṃ gomayena pralepayet |\ntatra ca sthāpayed vastraṃ nūtanaṃ sumanoharam",
+      "workingTranslation": {
+        "ru": "В чистом месте обмажь ровную площадку коровьим навозом и расстели там новую красивую ткань.",
+        "en": "In a clean place coat a level surface with cow dung and spread a beautiful new cloth there."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "त्रयाणामेव रूपाणां स्थापनं तत्र कारयेत् ।\nसूर्यग्रहे प्रदातव्यं सूर्यप्रीतिकरं च यत्",
-      "iast": "trayāṇāmeva rūpāṇāṃ sthāpanaṃ tatra kārayet |\nsūryagrahe pradātavyaṃ sūryaprītikaraṃ ca yat"
+      "iast": "trayāṇāmeva rūpāṇāṃ sthāpanaṃ tatra kārayet |\nsūryagrahe pradātavyaṃ sūryaprītikaraṃ ca yat",
+      "workingTranslation": {
+        "ru": "Вели установить там все три изображения. При затмении Сурьи надо поднести то, что радует Сурью…",
+        "en": "Have all three images installed there. At a solar eclipse offer what delights Sūrya…"
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "रक्ताक्षतं रक्तगन्धं रक्तमाल्याम्बरादिकम् ।\nचन्द्रग्रहे प्रदातव्यं चन्द्रप्रीतिकरं च यत्",
-      "iast": "raktākṣataṃ raktagandhaṃ raktamālyāmbarādikam |\ncandragrahe pradātavyaṃ candraprītikaraṃ ca yat"
+      "iast": "raktākṣataṃ raktagandhaṃ raktamālyāmbarādikam |\ncandragrahe pradātavyaṃ candraprītikaraṃ ca yat",
+      "workingTranslation": {
+        "ru": "…красные цельные зёрна риса, красную душистую пасту, красные гирлянды, одежды и прочее. При затмении Чандры поднеси то, что радует Чандру…",
+        "en": "…red unbroken grains of rice, red fragrant paste, red garlands, clothes and the like. At a lunar eclipse offer what delights Candra…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "श्वेतगन्धं श्वेतपुष्पं श्वेतमाल्याम्बरादिकम् ।\nराहवे च प्रदातव्यं कृष्णपुष्पाम्बरादिकम्",
-      "iast": "śvetagandhaṃ śvetapuṣpaṃ śvetamālyāmbarādikam |\nrāhave ca pradātavyaṃ kṛṣṇapuṣpāmbarādikam"
+      "iast": "śvetagandhaṃ śvetapuṣpaṃ śvetamālyāmbarādikam |\nrāhave ca pradātavyaṃ kṛṣṇapuṣpāmbarādikam",
+      "workingTranslation": {
+        "ru": "…белую душистую пасту, белые цветы, белые гирлянды, одежды и прочее. Раху следует поднести чёрные цветы, одежды и прочее.",
+        "en": "…white fragrant paste, white flowers, white garlands, clothes and the like. Offer Rāhu black flowers, clothes and the like."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "दद्यान्नक्षत्रनाथाय श्वेतगन्धादिकं तथा ।\nसूर्यं सम्पूजयेद्धीमानाकृष्णेति च मन्त्रतः",
-      "iast": "dadyānnakṣatranāthāya śvetagandhādikaṃ tathā |\nsūryaṃ sampūjayeddhīmānākṛṣṇeti ca mantrataḥ"
+      "iast": "dadyānnakṣatranāthāya śvetagandhādikaṃ tathā |\nsūryaṃ sampūjayeddhīmānākṛṣṇeti ca mantrataḥ",
+      "workingTranslation": {
+        "ru": "Владыке накшатры также поднеси белую душистую пасту и прочее. Пусть мудрый почтит Сурью мантрой «А Кришна»…",
+        "en": "Offer the lord of the nakṣatra white fragrant paste and the like as well. Let the wise man worship Sūrya with the mantra “Ā kṛṣṇa”…"
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "अथा चन्द्रं इमे देवा इति मन्त्रेण भक्तितः ।\nदूर्वाभि पूजयेद्राहुं कया न इति मन्त्रतः",
-      "iast": "athā candraṃ ime devā iti mantreṇa bhaktitaḥ |\ndūrvābhi pūjayedrāhuṃ kayā na iti mantrataḥ"
+      "iast": "athā candraṃ ime devā iti mantreṇa bhaktitaḥ |\ndūrvābhi pūjayedrāhuṃ kayā na iti mantrataḥ",
+      "workingTranslation": {
+        "ru": "…а Чандру с преданностью почтит мантрой «Име дева». Пусть поклонится Раху с травой дурва и мантрой «Кая на».",
+        "en": "…and devoutly worship Candra with the mantra “Ime devā”. Let him worship Rāhu with dūrvā grass and the mantra “Kayā na”."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "सूर्येन्द्वोरर्कपालाशमिद्भिर्जुहुयात् क्रमात् ।\nतथा च राहोः प्रीत्यर्थं दूर्वाभिर्द्विजसत्तम",
-      "iast": "sūryendvorarkapālāśamidbhirjuhuyāt kramāt |\ntathā ca rāhoḥ prītyarthaṃ dūrvābhirdvijasattama"
+      "iast": "sūryendvorarkapālāśamidbhirjuhuyāt kramāt |\ntathā ca rāhoḥ prītyarthaṃ dūrvābhirdvijasattama",
+      "workingTranslation": {
+        "ru": "Для Сурьи и Инду следует приносить в огонь соответственно поленья арки и палаши, а для умилостивления Раху, о лучший из дваждырождённых, — траву дурва.",
+        "en": "For Sūrya and Indu offer sticks of arka and palāśa respectively into the fire, and to please Rāhu, O best of the twice-born, offer dūrvā grass."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "ब्रह्मवृक्षसमिद्भिश्च भेशाय जुहुयात् पुनः ।\nअभिषेकं ततः कुर्यात् जातस्य कलहोदकैः",
-      "iast": "brahmavṛkṣasamidbhiśca bheśāya juhuyāt punaḥ |\nabhiṣekaṃ tataḥ kuryāt jātasya kalahodakaiḥ"
+      "iast": "brahmavṛkṣasamidbhiśca bheśāya juhuyāt punaḥ |\nabhiṣekaṃ tataḥ kuryāt jātasya kalahodakaiḥ",
+      "workingTranslation": {
+        "ru": "Затем принеси в огонь для владыки накшатры поленья дерева Брахмы. После этого окропи новорождённого водой из [кувшинов].",
+        "en": "Next offer sticks of the tree of Brahmā into the fire for the lord of the nakṣatra. Then sprinkle the newborn with water from the [ritual jars]."
+      },
+      "commentary": {
+        "ru": "Кувшины в предшествующем описании не названы.",
+        "en": "The preceding description mentions no jars."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "आचार्यं पूजयेद्भक्त्या सुशान्तो विजितेन्द्रियः ।\nब्राह्मणान् भोजयेत्वा तु यथाशक्ति विसर्जयेत्",
-      "iast": "ācāryaṃ pūjayedbhaktyā suśānto vijitendriyaḥ |\nbrāhmaṇān bhojayetvā tu yathāśakti visarjayet"
+      "iast": "ācāryaṃ pūjayedbhaktyā suśānto vijitendriyaḥ |\nbrāhmaṇān bhojayetvā tu yathāśakti visarjayet",
+      "workingTranslation": {
+        "ru": "Успокоив ум и обуздав чувства, с преданностью почти учителя. Накорми брахманов по мере сил и отпусти их.",
+        "en": "Calm in mind and with the senses mastered, honour the teacher with devotion. Feed the Brahmins according to your means and bid them farewell."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "एवं ग्रहणजातस्य शान्तिं कृत्वा विधानतः ।\nसर्वविघ्नं विनिर्जित्वा सौभाग्यं लभते नरः",
-      "iast": "evaṃ grahaṇajātasya śāntiṃ kṛtvā vidhānataḥ |\nsarvavighnaṃ vinirjitvā saubhāgyaṃ labhate naraḥ"
+      "iast": "evaṃ grahaṇajātasya śāntiṃ kṛtvā vidhānataḥ |\nsarvavighnaṃ vinirjitvā saubhāgyaṃ labhate naraḥ",
+      "workingTranslation": {
+        "ru": "Кто так по предписанию совершит умиротворение для родившегося при затмении, тот преодолеет все препятствия и обретёт удачу.",
+        "en": "Whoever thus performs the prescribed rite of appeasement for one born during an eclipse will overcome every obstacle and attain good fortune."
+      }
     }
   ]
 }

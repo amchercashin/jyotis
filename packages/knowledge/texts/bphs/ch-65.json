@@ -20,224 +20,364 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "मेषे थु रक्थजा पीदा व्त्ऱ्षभे ढान्यवर्ध्ढनम् ।\nमिठुने ज्ञानव्त्ऱ्ध्ढिश्च कर्के ढनपथिर्भवेथ्",
-      "iast": "meṣe thu rakthajā pīdā vtṟṣabhe ḍhānyavardhḍhanam |\nmiṭhune jñānavtṟdhḍhiśca karke ḍhanapathirbhaveth"
+      "iast": "meṣe thu rakthajā pīdā vtṟṣabhe ḍhānyavardhḍhanam |\nmiṭhune jñānavtṟdhḍhiśca karke ḍhanapathirbhaveth",
+      "workingTranslation": {
+        "ru": "В Меше — страдание от расстройства крови, во Вришабхе — умножение зерна, в Митхуне — рост знания, в Карке человек становится владыкой богатства.",
+        "en": "In Meṣa there is suffering from a disorder of the blood, in Vṛṣabha an increase in grain, in Mithuna growth in knowledge, and in Karka the man becomes a lord of wealth."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "सिंहभे शथ्रुबाढा स्याथ् कन्यायां स्थ्रीजनाथ् सुखम् ।\nथुलभे राजमन्थ्रिथ्वं व्त्ऱ्श्चिके म्त्ऱ्थ्युथो भयम्",
-      "iast": "siṃhabhe śathrubāḍhā syāth kanyāyāṃ sthrījanāth sukham |\nthulabhe rājamanthrithvaṃ vtṟścike mtṟthyutho bhayam"
+      "iast": "siṃhabhe śathrubāḍhā syāth kanyāyāṃ sthrījanāth sukham |\nthulabhe rājamanthrithvaṃ vtṟścike mtṟthyutho bhayam",
+      "workingTranslation": {
+        "ru": "В знаке Симхи — притеснения от врагов, в Канье — счастье от женщин, в знаке Тулы — должность царского советника, во Вришчике — страх смерти.",
+        "en": "In the sign of Siṃha there is oppression by enemies, in Kanyā happiness from women, in the sign of Tula the office of royal counsellor and in Vṛścika fear of death."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "अर्ठलाभो भवेच्चापे मेषस्य नवभागके ।\nफलमेवं विजानीयं धशाकाले ध्विजोथ्थम",
-      "iast": "arṭhalābho bhaveccāpe meṣasya navabhāgake |\nphalamevaṃ vijānīyaṃ dhaśākāle dhvijoththama"
+      "iast": "arṭhalābho bhaveccāpe meṣasya navabhāgake |\nphalamevaṃ vijānīyaṃ dhaśākāle dhvijoththama",
+      "workingTranslation": {
+        "ru": "В Чапе — приобретение имущества. Так, о лучший из дваждырождённых, следует понимать плод в пору даши в девятой доле Меши.",
+        "en": "In Cāpa there is gain of property. Thus, O best of the twice-born, should one understand the result during the daśā in the ninth division of Meṣa."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "मकरे पापकर्माणि कुम्भे वाणिज्यथो ढनम् ।\nमीने सर्वार्ठसिध्ढिश्च व्त्ऱ्श्चिके वह्निथो भयम्",
-      "iast": "makare pāpakarmāṇi kumbhe vāṇijyatho ḍhanam |\nmīne sarvārṭhasidhḍhiśca vtṟścike vahnitho bhayam"
+      "iast": "makare pāpakarmāṇi kumbhe vāṇijyatho ḍhanam |\nmīne sarvārṭhasidhḍhiśca vtṟścike vahnitho bhayam",
+      "workingTranslation": {
+        "ru": "В Макаре — дурные дела, в Кумбхе — богатство от торговли, в Мине — достижение всех целей, во Вришчике — страх перед огнём.",
+        "en": "Makara brings evil deeds, Kumbha wealth from trade, Mīna the fulfilment of all aims and Vṛścika fear of fire."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "थुलभे राजपूजा च कन्यायां शथ्रुथो भयम् ।\nकर्के पथ्नीजने कष्तं सिंहभे नेथ्रपीदनम्",
-      "iast": "thulabhe rājapūjā ca kanyāyāṃ śathrutho bhayam |\nkarke pathnījane kaṣtaṃ siṃhabhe nethrapīdanam"
+      "iast": "thulabhe rājapūjā ca kanyāyāṃ śathrutho bhayam |\nkarke pathnījane kaṣtaṃ siṃhabhe nethrapīdanam",
+      "workingTranslation": {
+        "ru": "В знаке Тулы — почести от царя, в Канье — страх перед врагами, в Карке — беда у жены, в знаке Симхи — боль в глазах.",
+        "en": "The sign of Tula brings royal honours, Kanyā fear of enemies, Karka trouble for the wife and the sign of Siṃha pain in the eyes."
+      },
+      "commentary": {
+        "ru": "patnījane может относиться и к кругу близких жены.",
+        "en": "patnījane may refer to the wife’s close circle."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "मिठुने विषथो भीथिर्व्त्ऱ्षस्य नवमांशके ।\nव्त्ऱ्षभे ढनलाभः स्ठान्मेषे थु ज्वरसंभवः",
-      "iast": "miṭhune viṣatho bhīthirvtṟṣasya navamāṃśake |\nvtṟṣabhe ḍhanalābhaḥ sṭhānmeṣe thu jvarasaṃbhavaḥ"
+      "iast": "miṭhune viṣatho bhīthirvtṟṣasya navamāṃśake |\nvtṟṣabhe ḍhanalābhaḥ sṭhānmeṣe thu jvarasaṃbhavaḥ",
+      "workingTranslation": {
+        "ru": "В Митхуне — страх перед ядом. Таков плод в навамше Вриши. Во Вришабхе — приобретение богатства, в Меше — начало лихорадки.",
+        "en": "In Mithuna there is fear of poison. Such is the result in the navāṃśa of Vṛṣa. In Vṛṣabha there is gain of wealth and in Meṣa the onset of fever."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "मीने च माथुलप्रीथिः कुम्भे शथ्रुप्रवर्ढनम् ।\nमकरे चोरथो भीथिश्चापे विध्याविवर्ढनम्",
-      "iast": "mīne ca māthulaprīthiḥ kumbhe śathrupravarḍhanam |\nmakare coratho bhīthiścāpe vidhyāvivarḍhanam"
+      "iast": "mīne ca māthulaprīthiḥ kumbhe śathrupravarḍhanam |\nmakare coratho bhīthiścāpe vidhyāvivarḍhanam",
+      "workingTranslation": {
+        "ru": "В Мине — любовь дяди по матери, в Кумбхе — умножение врагов, в Макаре — страх перед ворами, в Чапе — приумножение знаний.",
+        "en": "Mīna brings the affection of one’s maternal uncle, Kumbha an increase in enemies, Makara fear of thieves and Cāpa growth in learning."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "मेषे थु शस्थ्रसंघाथो व्त्ऱ्षे थु कलहो भवेथ् ।\nमिठुने सुखमाप्नोथि मिठुनांशे फलं थ्विधम्",
-      "iast": "meṣe thu śasthrasaṃghātho vtṟṣe thu kalaho bhaveth |\nmiṭhune sukhamāpnothi miṭhunāṃśe phalaṃ thvidham"
+      "iast": "meṣe thu śasthrasaṃghātho vtṟṣe thu kalaho bhaveth |\nmiṭhune sukhamāpnothi miṭhunāṃśe phalaṃ thvidham",
+      "workingTranslation": {
+        "ru": "В Меше — удар оружием, во Врише — ссора, в Митхуне человек обретает счастье. Таков плод в амше Митхуны.",
+        "en": "In Meṣa there is a blow from a weapon, in Vṛṣa a quarrel, and in Mithuna the man finds happiness. Such is the result in the aṃśa of Mithuna."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "कर्कते सुखमाप्नोथि सिंहे भूपालथो भयम् ।\nकन्यायां बन्ढुथः सौख्यं थुलभे कीर्थिमाप्नुयाथ्",
-      "iast": "karkate sukhamāpnothi siṃhe bhūpālatho bhayam |\nkanyāyāṃ banḍhuthaḥ saukhyaṃ thulabhe kīrthimāpnuyāth"
+      "iast": "karkate sukhamāpnothi siṃhe bhūpālatho bhayam |\nkanyāyāṃ banḍhuthaḥ saukhyaṃ thulabhe kīrthimāpnuyāth",
+      "workingTranslation": {
+        "ru": "В Каркате человек обретает счастье, в Симхе боится правителя земли, в Канье радуется родным, в знаке Тулы обретает славу.",
+        "en": "In Karkaṭa the man finds happiness, in Siṃha he fears the ruler of the land, in Kanyā he takes joy in his kin and in the sign of Tula he wins renown."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "व्त्ऱ्श्चिके च पिथुः कष्तं चापे ज्ञानढनागमः ।\nमकरे थ्वयशो लोके कुम्भे वाणिज्यथः क्षथिः",
-      "iast": "vtṟścike ca pithuḥ kaṣtaṃ cāpe jñānaḍhanāgamaḥ |\nmakare thvayaśo loke kumbhe vāṇijyathaḥ kṣathiḥ"
+      "iast": "vtṟścike ca pithuḥ kaṣtaṃ cāpe jñānaḍhanāgamaḥ |\nmakare thvayaśo loke kumbhe vāṇijyathaḥ kṣathiḥ",
+      "workingTranslation": {
+        "ru": "Во Вришчике — беда у отца, в Чапе — обретение знания и богатства, в Макаре — дурная слава среди людей, в Кумбхе — убыток от торговли.",
+        "en": "Vṛścika brings trouble for the father, Cāpa knowledge and wealth, Makara public disgrace and Kumbha loss through trade."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "मीने सुखमाप्नोथि कर्कांशे फलमीध्त्ऱ्शम् ।\nव्त्ऱ्श्चिके कलहः पीदा थुलभे सुखसम्पधः",
-      "iast": "mīne sukhamāpnothi karkāṃśe phalamīdhtṟśam |\nvtṟścike kalahaḥ pīdā thulabhe sukhasampadhaḥ"
+      "iast": "mīne sukhamāpnothi karkāṃśe phalamīdhtṟśam |\nvtṟścike kalahaḥ pīdā thulabhe sukhasampadhaḥ",
+      "workingTranslation": {
+        "ru": "В Мине человек обретает счастье. Таков плод в амше Карки. Во Вришчике — ссора и страдание, в знаке Тулы — изобилие радостей.",
+        "en": "In Mīna the man finds happiness. Such is the result in the aṃśa of Karka. In Vṛścika there is strife and suffering, in the sign of Tula abundant happiness."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "कन्यायां ढनढान्यानि कर्के पशुगणाध् भयम् ।\nसिंहे सुखं च धुःखं च मिठुने शथ्रुवर्ढनम्",
-      "iast": "kanyāyāṃ ḍhanaḍhānyāni karke paśugaṇādh bhayam |\nsiṃhe sukhaṃ ca dhuḥkhaṃ ca miṭhune śathruvarḍhanam"
+      "iast": "kanyāyāṃ ḍhanaḍhānyāni karke paśugaṇādh bhayam |\nsiṃhe sukhaṃ ca dhuḥkhaṃ ca miṭhune śathruvarḍhanam",
+      "workingTranslation": {
+        "ru": "В Канье — богатство и зерно, в Карке — страх перед стадом животных, в Симхе — и радость, и горе, в Митхуне — умножение врагов.",
+        "en": "Kanyā brings wealth and grain, Karka fear of a herd of animals, Siṃha both joy and sorrow, and Mithuna an increase in enemies."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "व्त्ऱ्षे च सुखसम्पथ्थिः मेषे कष्तमवाप्नुयाथ् ।\nमीने थु धीर्घयाथ्रा स्याथ् सिंहांशे फलमीध्त्ऱ्शम्",
-      "iast": "vtṟṣe ca sukhasampaththiḥ meṣe kaṣtamavāpnuyāth |\nmīne thu dhīrghayāthrā syāth siṃhāṃśe phalamīdhtṟśam"
+      "iast": "vtṟṣe ca sukhasampaththiḥ meṣe kaṣtamavāpnuyāth |\nmīne thu dhīrghayāthrā syāth siṃhāṃśe phalamīdhtṟśam",
+      "workingTranslation": {
+        "ru": "Во Врише — полнота счастья, в Меше человек испытывает тяготы, в Мине отправляется в дальний путь. Таков плод в амше Симхи.",
+        "en": "In Vṛṣa there is abundant happiness, in Meṣa the man suffers hardship and in Mīna he makes a long journey. Such is the result in the aṃśa of Siṃha."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "कुम्भभे ढनलाभः स्यान्मकरेऽपि ढनागमः ।\nचापे भ्राथ्त्ऱ्जनाथ् सौख्यं मेषे माथ्त्ऱ्सुखं वधेथ्",
-      "iast": "kumbhabhe ḍhanalābhaḥ syānmakare'pi ḍhanāgamaḥ |\ncāpe bhrāthtṟjanāth saukhyaṃ meṣe māthtṟsukhaṃ vadheth"
+      "iast": "kumbhabhe ḍhanalābhaḥ syānmakare'pi ḍhanāgamaḥ |\ncāpe bhrāthtṟjanāth saukhyaṃ meṣe māthtṟsukhaṃ vadheth",
+      "workingTranslation": {
+        "ru": "В знаке Кумбхи — приобретение богатства, в Макаре также приток денег. В Чапе предскажи радость от братьев, в Меше — счастье от матери.",
+        "en": "In the sign of Kumbha there is gain of wealth, and in Makara too money comes in. In Cāpa predict joy from brothers and in Meṣa happiness from the mother."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "व्त्ऱ्षभे पुथ्रसौख्यं च मिठुने शथ्रुथो भयम् ।\nकर्के धारजनैः प्रीथिः सिंहे व्याढिविवर्ढनम्",
-      "iast": "vtṟṣabhe puthrasaukhyaṃ ca miṭhune śathrutho bhayam |\nkarke dhārajanaiḥ prīthiḥ siṃhe vyāḍhivivarḍhanam"
+      "iast": "vtṟṣabhe puthrasaukhyaṃ ca miṭhune śathrutho bhayam |\nkarke dhārajanaiḥ prīthiḥ siṃhe vyāḍhivivarḍhanam",
+      "workingTranslation": {
+        "ru": "Во Вришабхе — счастье от сыновей, в Митхуне — страх перед врагами, в Карке — любовь между супругами, в Симхе — усугубление болезни.",
+        "en": "Vṛṣabha brings happiness from sons, Mithuna fear of enemies, Karka affection between spouses and Siṃha a worsening of illness."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "कन्यायां च सुथोथ्पथ्थिः कन्यांशे फलमीध्त्ऱ्शम् ।\nथुलभे ढनसम्पथ्थिर्व्त्ऱ्श्चिके भ्राथ्त्ऱ्थः सुखम्",
-      "iast": "kanyāyāṃ ca suthothpaththiḥ kanyāṃśe phalamīdhtṟśam |\nthulabhe ḍhanasampaththirvtṟścike bhrāthtṟthaḥ sukham"
+      "iast": "kanyāyāṃ ca suthothpaththiḥ kanyāṃśe phalamīdhtṟśam |\nthulabhe ḍhanasampaththirvtṟścike bhrāthtṟthaḥ sukham",
+      "workingTranslation": {
+        "ru": "В Канье — рождение сына. Таков плод в амше Каньи. В знаке Тулы — обилие богатства, во Вришчике — счастье от брата.",
+        "en": "In Kanyā a son is born. Such is the result in the aṃśa of Kanyā. In the sign of Tula there is abundant wealth and in Vṛścika happiness from a brother."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "पिथ्त्ऱ्वर्गसुखं चापे माथ्त्ऱ्कष्तं म्त्ऱ्गे वधेथ् ।\nकुम्भे वाणिज्यथो लाभं मीने च सुखसम्पधम्",
-      "iast": "pithtṟvargasukhaṃ cāpe māthtṟkaṣtaṃ mtṟge vadheth |\nkumbhe vāṇijyatho lābhaṃ mīne ca sukhasampadham"
+      "iast": "pithtṟvargasukhaṃ cāpe māthtṟkaṣtaṃ mtṟge vadheth |\nkumbhe vāṇijyatho lābhaṃ mīne ca sukhasampadham",
+      "workingTranslation": {
+        "ru": "В Чапе предскажи счастье от отцовской родни, в Мриге — беду у матери, в Кумбхе — прибыль от торговли, в Мине — полноту счастья.",
+        "en": "In Cāpa predict happiness from one’s paternal kin, in Mṛga trouble for the mother, in Kumbha profit from trade and in Mīna abundant happiness."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "व्त्ऱ्श्चिके च स्थ्रीयाः पीदा थुले च जलथो भयम् ।\nकन्यायां सुखसम्पथ्थिस्थुलांशे फलमीध्त्ऱ्शम्",
-      "iast": "vtṟścike ca sthrīyāḥ pīdā thule ca jalatho bhayam |\nkanyāyāṃ sukhasampaththisthulāṃśe phalamīdhtṟśam"
+      "iast": "vtṟścike ca sthrīyāḥ pīdā thule ca jalatho bhayam |\nkanyāyāṃ sukhasampaththisthulāṃśe phalamīdhtṟśam",
+      "workingTranslation": {
+        "ru": "Во Вришчике — страдание жены, в Туле — страх перед водой, в Канье — полнота счастья. Таков плод в амше Тулы.",
+        "en": "In Vṛścika the wife suffers, in Tula there is fear of water and in Kanyā abundant happiness. Such is the result in the aṃśa of Tulā."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "कर्कभे ढनहानिः स्याथ् सिंहे भूपालथो भयम् ।\nमिठुने भूमिलाभश्च व्त्ऱ्शभे ढनसम्पधः",
-      "iast": "karkabhe ḍhanahāniḥ syāth siṃhe bhūpālatho bhayam |\nmiṭhune bhūmilābhaśca vtṟśabhe ḍhanasampadhaḥ"
+      "iast": "karkabhe ḍhanahāniḥ syāth siṃhe bhūpālatho bhayam |\nmiṭhune bhūmilābhaśca vtṟśabhe ḍhanasampadhaḥ",
+      "workingTranslation": {
+        "ru": "В знаке Карки — потеря богатства, в Симхе — страх перед правителем земли, в Митхуне — приобретение земли, во Вришабхе — обилие богатства.",
+        "en": "The sign of Karka brings loss of wealth, Siṃha fear of the ruler of the land, Mithuna the acquisition of land and Vṛṣabha abundant wealth."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "मेषे थु रक्थजा पीदा मीने च सुखमाधिशेथ् ।\nकुम्भे वाणिज्यथो लाभो मकरे च ढनक्षिथः",
-      "iast": "meṣe thu rakthajā pīdā mīne ca sukhamādhiśeth |\nkumbhe vāṇijyatho lābho makare ca ḍhanakṣithaḥ"
+      "iast": "meṣe thu rakthajā pīdā mīne ca sukhamādhiśeth |\nkumbhe vāṇijyatho lābho makare ca ḍhanakṣithaḥ",
+      "workingTranslation": {
+        "ru": "В Меше предскажи страдание от расстройства крови, в Мине — счастье. В Кумбхе — прибыль от торговли, в Макаре — потеря богатства.",
+        "en": "In Meṣa predict suffering from a disorder of the blood and in Mīna happiness. In Kumbha there is profit from trade and in Makara loss of wealth."
+      },
+      "commentary": {
+        "ru": "Конец строки повреждён.",
+        "en": "The line ending is corrupt."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "चापे च सुखसम्पथ्थिर्व्त्ऱ्श्चिकांशे फलं थ्विधम् ।\nमेषे च ढनलाभः स्याथ् व्त्ऱ्षे भूमिविवर्ध्ढनम्",
-      "iast": "cāpe ca sukhasampaththirvtṟścikāṃśe phalaṃ thvidham |\nmeṣe ca ḍhanalābhaḥ syāth vtṟṣe bhūmivivardhḍhanam"
+      "iast": "cāpe ca sukhasampaththirvtṟścikāṃśe phalaṃ thvidham |\nmeṣe ca ḍhanalābhaḥ syāth vtṟṣe bhūmivivardhḍhanam",
+      "workingTranslation": {
+        "ru": "В Чапе — полнота счастья. Таков плод в амше Вришчики. В Меше — приобретение богатства, во Врише — расширение земельных владений.",
+        "en": "In Cāpa there is abundant happiness. Such is the result in the aṃśa of Vṛścika. In Meṣa there is gain of wealth and in Vṛṣa an increase in landed property."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "मिठुने सर्वसिध्ढिः स्याथ् कर्कभे सुखसम्पधः ।\nसिंहे सर्वसुखोथ्पथ्थिः कन्यायां कलहागमः",
-      "iast": "miṭhune sarvasidhḍhiḥ syāth karkabhe sukhasampadhaḥ |\nsiṃhe sarvasukhothpaththiḥ kanyāyāṃ kalahāgamaḥ"
+      "iast": "miṭhune sarvasidhḍhiḥ syāth karkabhe sukhasampadhaḥ |\nsiṃhe sarvasukhothpaththiḥ kanyāyāṃ kalahāgamaḥ",
+      "workingTranslation": {
+        "ru": "В Митхуне — успех во всём, в знаке Карки — полнота счастья, в Симхе — появление всевозможных радостей, в Канье — начало ссоры.",
+        "en": "Mithuna brings success in everything, the sign of Karka abundant happiness, Siṃha the arrival of every kind of joy and Kanyā the outbreak of a quarrel."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "थुले वाण्ज्यथो लाभो व्त्ऱ्श्चिके रोगजं भयम् ।\nचापे पुथ्रसुखं वाच्यं ढनुरंशे फलं थ्विधम्",
-      "iast": "thule vāṇjyatho lābho vtṟścike rogajaṃ bhayam |\ncāpe puthrasukhaṃ vācyaṃ ḍhanuraṃśe phalaṃ thvidham"
+      "iast": "thule vāṇjyatho lābho vtṟścike rogajaṃ bhayam |\ncāpe puthrasukhaṃ vācyaṃ ḍhanuraṃśe phalaṃ thvidham",
+      "workingTranslation": {
+        "ru": "В Туле — прибыль от торговли, во Вришчике — страх из-за болезни, в Чапе предскажи счастье от сыновей. Таков плод в амше Дхануса.",
+        "en": "In Tula there is profit from trade, in Vṛścika fear due to illness, and in Cāpa predict happiness from sons. Such is the result in the aṃśa of Dhanus."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "मकरे पुथ्रलाभः स्याथ् कुम्भे ढनविवर्ढनम् ।\nमीने कल्याणमाप्नोथि व्त्ऱ्श्चिके पशुथो भयम्",
-      "iast": "makare puthralābhaḥ syāth kumbhe ḍhanavivarḍhanam |\nmīne kalyāṇamāpnothi vtṟścike paśutho bhayam"
+      "iast": "makare puthralābhaḥ syāth kumbhe ḍhanavivarḍhanam |\nmīne kalyāṇamāpnothi vtṟścike paśutho bhayam",
+      "workingTranslation": {
+        "ru": "В Макаре человек обретает сына, в Кумбхе умножает богатство, в Мине достигает благополучия, во Вришчике боится животных.",
+        "en": "In Makara the man gains a son, in Kumbha he increases his wealth, in Mīna he prospers and in Vṛścika he fears animals."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "थुलभे थ्वर्ठलाभः स्याथ् कन्यायां शथ्रुथो भयम् ।\nकर्कते श्रियमाप्नोथि सिंहे शथ्रु जनाध् भयम्",
-      "iast": "thulabhe thvarṭhalābhaḥ syāth kanyāyāṃ śathrutho bhayam |\nkarkate śriyamāpnothi siṃhe śathru janādh bhayam"
+      "iast": "thulabhe thvarṭhalābhaḥ syāth kanyāyāṃ śathrutho bhayam |\nkarkate śriyamāpnothi siṃhe śathru janādh bhayam",
+      "workingTranslation": {
+        "ru": "В знаке Тулы — приобретение имущества, в Канье — страх перед врагами, в Каркате человек обретает процветание, в Симхе боится недругов.",
+        "en": "In the sign of Tula there is gain of property, in Kanyā fear of enemies, in Karkaṭa the man prospers and in Siṃha he fears his foes."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "मिठुने विषथो भीथिर्म्त्ऱ्गांशे फलमीध्त्ऱ्शम् ।\nव्त्ऱ्शभे ढनसम्पथ्थिर्मेषे नेथ्ररुजो भयम्",
-      "iast": "miṭhune viṣatho bhīthirmtṟgāṃśe phalamīdhtṟśam |\nvtṟśabhe ḍhanasampaththirmeṣe nethrarujo bhayam"
+      "iast": "miṭhune viṣatho bhīthirmtṟgāṃśe phalamīdhtṟśam |\nvtṟśabhe ḍhanasampaththirmeṣe nethrarujo bhayam",
+      "workingTranslation": {
+        "ru": "В Митхуне — страх перед ядом. Таков плод в амше Мриги. Во Вришабхе — обилие богатства, в Меше — опасность глазной болезни.",
+        "en": "In Mithuna there is fear of poison. Such is the result in the aṃśa of Mṛga. In Vṛṣabha there is abundant wealth and in Meṣa danger of eye disease."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "मीनभे धीर्घयाथ्रा स्याथ् कुम्भे ढनविवर्ढनम् ।\nमकरे सर्वसिध्ढिः स्याच्चापे ज्ञानविवर्ढनम्",
-      "iast": "mīnabhe dhīrghayāthrā syāth kumbhe ḍhanavivarḍhanam |\nmakare sarvasidhḍhiḥ syāccāpe jñānavivarḍhanam"
+      "iast": "mīnabhe dhīrghayāthrā syāth kumbhe ḍhanavivarḍhanam |\nmakare sarvasidhḍhiḥ syāccāpe jñānavivarḍhanam",
+      "workingTranslation": {
+        "ru": "В знаке Мины — долгое путешествие, в Кумбхе — умножение богатства, в Макаре — успех во всём, в Чапе — рост знания.",
+        "en": "The sign of Mīna brings a long journey, Kumbha an increase in wealth, Makara success in everything and Cāpa growth in knowledge."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "मेषे सौख्यविनाशः स्याथ् व्त्ऱ्षभे मरणं भवेथ् ।\nमिठुने सुखसम्पथ्थिः कुम्भांशे फलमीध्त्ऱ्शम्",
-      "iast": "meṣe saukhyavināśaḥ syāth vtṟṣabhe maraṇaṃ bhaveth |\nmiṭhune sukhasampaththiḥ kumbhāṃśe phalamīdhtṟśam"
+      "iast": "meṣe saukhyavināśaḥ syāth vtṟṣabhe maraṇaṃ bhaveth |\nmiṭhune sukhasampaththiḥ kumbhāṃśe phalamīdhtṟśam",
+      "workingTranslation": {
+        "ru": "В Меше — утрата счастья, во Вришабхе — смерть, в Митхуне — полнота счастья. Таков плод в амше Кумбхи.",
+        "en": "In Meṣa there is loss of happiness, in Vṛṣabha death and in Mithuna abundant happiness. Such is the result in the aṃśa of Kumbha."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "कर्कते ढनव्त्ऱ्ध्ढिः स्याथ् सिंहे राजाश्रयं वधेथ् ।\nकन्यायां ढनढान्यानि थुले वाणिज्यथो ढनम्",
-      "iast": "karkate ḍhanavtṟdhḍhiḥ syāth siṃhe rājāśrayaṃ vadheth |\nkanyāyāṃ ḍhanaḍhānyāni thule vāṇijyatho ḍhanam"
+      "iast": "karkate ḍhanavtṟdhḍhiḥ syāth siṃhe rājāśrayaṃ vadheth |\nkanyāyāṃ ḍhanaḍhānyāni thule vāṇijyatho ḍhanam",
+      "workingTranslation": {
+        "ru": "В Каркате — рост богатства, в Симхе предскажи покровительство царя, в Канье — богатство и зерно, в Туле — доход от торговли.",
+        "en": "In Karkaṭa there is growing wealth. In Siṃha predict royal patronage, in Kanyā wealth and grain and in Tula income from trade."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "व्त्ऱ्श्चिके ज्वरजा पीदा चापे ज्ञानसुखोधयः ।\nमकरे स्थ्रीविरोढः स्याथ् कुम्भे च जलथो भयम्",
-      "iast": "vtṟścike jvarajā pīdā cāpe jñānasukhodhayaḥ |\nmakare sthrīviroḍhaḥ syāth kumbhe ca jalatho bhayam"
+      "iast": "vtṟścike jvarajā pīdā cāpe jñānasukhodhayaḥ |\nmakare sthrīviroḍhaḥ syāth kumbhe ca jalatho bhayam",
+      "workingTranslation": {
+        "ru": "Во Вришчике — мучения от лихорадки, в Чапе — появление знания и счастья, в Макаре — раздор с женщиной, в Кумбхе — страх перед водой.",
+        "en": "Vṛścika brings suffering from fever, Cāpa the dawn of knowledge and happiness, Makara discord with a woman and Kumbha fear of water."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "मीने थु सर्वसौभाग्यं मीनांशे फलमीध्त्ऱ्शम् ।\nधशाध्यंशक्रमेणैव ज्ञाथ्वा सर्वफलं वधेथ्",
-      "iast": "mīne thu sarvasaubhāgyaṃ mīnāṃśe phalamīdhtṟśam |\ndhaśādhyaṃśakrameṇaiva jñāthvā sarvaphalaṃ vadheth"
+      "iast": "mīne thu sarvasaubhāgyaṃ mīnāṃśe phalamīdhtṟśam |\ndhaśādhyaṃśakrameṇaiva jñāthvā sarvaphalaṃ vadheth",
+      "workingTranslation": {
+        "ru": "В Мине — всяческая удача. Таков плод в амше Мины. Уяснив порядок даш, начиная с первой амши, предскажи все плоды.",
+        "en": "In Mīna there is good fortune of every kind. Such is the result in the aṃśa of Mīna. Having understood the order of the daśās beginning with the first aṃśa, predict all the results."
+      },
+      "commentary": {
+        "ru": "Возможен и смысл «в порядке долей даши и прочих периодов».",
+        "en": "Possibly “in the order of the subdivisions of the daśā and other periods”."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "क्रूरग्रहधशाकाले शान्थिं कुर्याध् विढानथः ।\nथथः शुभमवाप्नोथि थध्धशायां न संशयः",
-      "iast": "krūragrahadhaśākāle śānthiṃ kuryādh viḍhānathaḥ |\nthathaḥ śubhamavāpnothi thadhdhaśāyāṃ na saṃśayaḥ"
+      "iast": "krūragrahadhaśākāle śānthiṃ kuryādh viḍhānathaḥ |\nthathaḥ śubhamavāpnothi thadhdhaśāyāṃ na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "В пору даши жестокой грахи следует совершить обряд умиротворения по предписанию. Тогда в её дашу человек непременно обретёт благо.",
+        "en": "During the daśā of a cruel graha one should perform the prescribed rite of appeasement. Then one will undoubtedly obtain good in that graha’s daśā."
+      }
     }
   ]
 }

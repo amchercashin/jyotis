@@ -88,6 +88,18 @@ function build(cwd, basePath, target) {
     assert(sw.includes('texts/bphs/ch-6.json'));
     const manifest = JSON.parse(read(join(target, 'texts/manifest.json')));
     assert.equal(manifest.treatises.bphs.chapters.length, 97);
+    let translated = 0;
+    for (const chapter of manifest.treatises.bphs.chapters) {
+      const doc = JSON.parse(read(join(target, 'texts', chapter.assetPath)));
+      assert.equal(doc.edition, chapter.edition, chapter.assetPath);
+      assert.equal(doc.passages.length, chapter.verseCount, chapter.assetPath);
+      assert(
+        doc.passages.every((v) => v.workingTranslation?.ru && v.workingTranslation.en),
+        chapter.assetPath,
+      );
+      translated += doc.passages.length;
+    }
+    assert.equal(translated, 3938);
     assert.equal(manifest.treatises.muhurta_chintamani.chapters.length, 14);
     for (const chapter of [1, 2, 4]) assert(sw.includes(`texts/muhurta_chintamani/ch-${chapter}.json`));
     for (const rel of [

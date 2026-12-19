@@ -20,140 +20,248 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथ चेष्टमनिष्टं च ग्रहानां कथयाम्यहम्।\nयद्वशाच्च प्रयच्छन्ति शुभाऽशुभदशाफलम्",
-      "iast": "atha ceṣṭamaniṣṭaṃ ca grahānāṃ kathayāmyaham|\nyadvaśācca prayacchanti śubhā'śubhadaśāphalam"
+      "iast": "atha ceṣṭamaniṣṭaṃ ca grahānāṃ kathayāmyaham|\nyadvaśācca prayacchanti śubhā'śubhadaśāphalam",
+      "workingTranslation": {
+        "ru": "Теперь расскажу об иште (желанном) и аниште (нежеланном) у грах. От них зависит, какие плоды, благие или дурные, дают грахи в свои даши.",
+        "en": "Now I shall explain the iṣṭa (desirable) and aniṣṭa (undesirable) of the grahas. On these depend the good and ill results the grahas give in their daśās."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "स्वनीचोनो ग्रह शोध्यः षड्भाधिक्ये भमण्डलात्।\nसैको राशिर्भवेदुच्चरश्मिर्द्विघ्नांशसंयुतः",
-      "iast": "svanīcono graha śodhyaḥ ṣaḍbhādhikye bhamaṇḍalāt|\nsaiko rāśirbhaveduccaraśmirdvighnāṃśasaṃyutaḥ"
+      "iast": "svanīcono graha śodhyaḥ ṣaḍbhādhikye bhamaṇḍalāt|\nsaiko rāśirbhaveduccaraśmirdvighnāṃśasaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Из [положения] грахи вычти её собственную ничу. Если получится больше шести раши, вычти [разность] из зодиакального круга. Число раши, увеличенное на единицу, вместе с удвоенными градусами составит учча-рашми (луч возвышения).",
+        "en": "Subtract the graha’s own nīca from its [position]. If the result exceeds six rāśis, subtract [the difference] from the zodiacal circle. The number of rāśis increased by one, together with the degrees doubled, gives the ucca-raśmi (ray of exaltation)."
+      },
+      "commentary": {
+        "ru": "Как соотносятся единицы раши и удвоенных градусов в окончательной записи, здесь не оговорено.",
+        "en": "The final notation does not specify how units of rāśis and doubled degrees relate."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "चेष्टाकेन्द्राच्च तद्रश्मिं साधयेदुच्चरश्मिवत्।\nचेष्टाकेन्द्रं कुजादीनां पूर्वमुक्तं मया द्विज",
-      "iast": "ceṣṭākendrācca tadraśmiṃ sādhayeduccaraśmivat|\nceṣṭākendraṃ kujādīnāṃ pūrvamuktaṃ mayā dvija"
+      "iast": "ceṣṭākendrācca tadraśmiṃ sādhayeduccaraśmivat|\nceṣṭākendraṃ kujādīnāṃ pūrvamuktaṃ mayā dvija",
+      "workingTranslation": {
+        "ru": "По чешта-кендре определи и соответствующий луч, как определял учча-рашми. О чешта-кендре Куджи и следующих за ним [грах] я уже говорил, о дваждырождённый.",
+        "en": "From the ceṣṭā-kendra determine its ray in the same way as the ucca-raśmi. I have already described the ceṣṭā-kendra of Kuja and the [grahas] following him, twice-born one."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "सायनार्कस्त्रिभोऽर्कस्य व्यर्केन्दुश्च विधोस्तथा।\nचेष्टाकेन्द्रं रसाल्पं तच्चक्राच्छोध्यं रसाधिके",
-      "iast": "sāyanārkastribho'rkasya vyarkenduśca vidhostathā|\nceṣṭākendraṃ rasālpaṃ taccakrācchodhyaṃ rasādhike"
+      "iast": "sāyanārkastribho'rkasya vyarkenduśca vidhostathā|\nceṣṭākendraṃ rasālpaṃ taccakrācchodhyaṃ rasādhike",
+      "workingTranslation": {
+        "ru": "Для Арки чешта-кендра — [положение] Арки с учётом аяны [плюс] три раши. Для Видху — [положение] Инду за вычетом Арки. Она меньше числа вкусов. Если больше числа вкусов, вычти её из полного круга.",
+        "en": "For Arka the ceṣṭā-kendra is Arka’s [position] with ayana included [plus] three rāśis. For Vidhu it is Indu’s [position] less Arka’s. It is less than the number of tastes. If it exceeds the number of tastes, subtract it from a full circle."
+      },
+      "commentary": {
+        "ru": "Знак операции с тремя раши прямо не дан. Слова rasālpam и rasādhike не описывают точного равенства.",
+        "en": "The sign of the operation with three rāśis is missing. rasālpam and rasādhike do not cover exact equality."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "चेष्टोच्चरश्मियोगार्धं शुभरश्मिः प्रकीर्त्यते।\nअष्टभ्यश्च विशुद्धोऽसाबशुभाख्यश्च कथ्यते",
-      "iast": "ceṣṭoccaraśmiyogārdhaṃ śubharaśmiḥ prakīrtyate|\naṣṭabhyaśca viśuddho'sābaśubhākhyaśca kathyate"
+      "iast": "ceṣṭoccaraśmiyogārdhaṃ śubharaśmiḥ prakīrtyate|\naṣṭabhyaśca viśuddho'sābaśubhākhyaśca kathyate",
+      "workingTranslation": {
+        "ru": "Половину суммы лучей движения и возвышения называют благим лучом. Вычти его из восьми — и получишь то, что называют неблагим [лучом].",
+        "en": "Half the sum of the rays of motion and exaltation is called the auspicious ray. Subtract it from eight to obtain what is called the inauspicious [ray]."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "उच्चचेष्टाकरान् व्येकान् दिग्भिर्हत्वा तु योजयेत्।\nतदर्धमिष्टसंज्ञं स्यात् कष्टं तत्षष्टितश्च्युतम्",
-      "iast": "uccaceṣṭākarān vyekān digbhirhatvā tu yojayet|\ntadardhamiṣṭasaṃjñaṃ syāt kaṣṭaṃ tatṣaṣṭitaścyutam"
+      "iast": "uccaceṣṭākarān vyekān digbhirhatvā tu yojayet|\ntadardhamiṣṭasaṃjñaṃ syāt kaṣṭaṃ tatṣaṣṭitaścyutam",
+      "workingTranslation": {
+        "ru": "Из каждого луча, возвышения и движения, вычти по единице, умножь остатки на число направлений и сложи. Половина суммы именуется иштой. Вычтя её из шестидесяти, получишь кашту (тяготу).",
+        "en": "Subtract one from each of the two rays, of exaltation and of motion, multiply the remainders by the number of directions and add them. Half the sum is called iṣṭa. Subtract it from sixty to obtain kaṣṭa (hardship)."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "स्वोच्चे मूलत्रिकोणे च स्वभेऽधिसुहृदीष्टभे।\nसमभे शत्रुभे चाधिशत्रुभे नीचभे क्रमात्",
-      "iast": "svocce mūlatrikoṇe ca svabhe'dhisuhṛdīṣṭabhe|\nsamabhe śatrubhe cādhiśatrubhe nīcabhe kramāt"
+      "iast": "svocce mūlatrikoṇe ca svabhe'dhisuhṛdīṣṭabhe|\nsamabhe śatrubhe cādhiśatrubhe nīcabhe kramāt",
+      "workingTranslation": {
+        "ru": "В собственной учче, в мулатриконе, в собственном знаке, у большого друга, в знаке друга, в нейтральном знаке, в знаке врага, в знаке заклятого врага и в знаке ничи по порядку…",
+        "en": "In one’s own ucca, in mūlatrikoṇa, in one’s own sign, with a great friend, in a friend’s sign, a neutral sign, an enemy’s sign, a bitter enemy’s sign and the sign of nīca, respectively…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "षष्टिरिष्वब्धयस्त्रिंशदाकृतिस्तिथयो गजाः।\nचत्वारो द्वौ च शून्यं च शुभमेतत्फलं गृहे",
-      "iast": "ṣaṣṭiriṣvabdhayastriṃśadākṛtistithayo gajāḥ|\ncatvāro dvau ca śūnyaṃ ca śubhametatphalaṃ gṛhe"
+      "iast": "ṣaṣṭiriṣvabdhayastriṃśadākṛtistithayo gajāḥ|\ncatvāro dvau ca śūnyaṃ ca śubhametatphalaṃ gṛhe",
+      "workingTranslation": {
+        "ru": "…шестьдесят, «стрелы и океаны», тридцать, «акрити», «титхи», «слоны», четыре, два и ноль. Таков благой плод в доме.",
+        "en": "…sixty, “arrows and oceans”, thirty, “ākṛti”, “tithis”, “elephants”, four, two and zero. Such is the auspicious result in a house."
+      },
+      "commentary": {
+        "ru": "Числовое прочтение ākṛti не пояснено в самой строфе.",
+        "en": "The verse does not explain the numerical reading of ākṛti."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "षष्टितः पतितं चैतच्छेषं स्यादशुभं गृहे।\nतदर्धमन्यवर्गेषु ज्ञेयं विप्र शुभाऽशुभम्",
-      "iast": "ṣaṣṭitaḥ patitaṃ caitaccheṣaṃ syādaśubhaṃ gṛhe|\ntadardhamanyavargeṣu jñeyaṃ vipra śubhā'śubham"
+      "iast": "ṣaṣṭitaḥ patitaṃ caitaccheṣaṃ syādaśubhaṃ gṛhe|\ntadardhamanyavargeṣu jñeyaṃ vipra śubhā'śubham",
+      "workingTranslation": {
+        "ru": "Вычти эту величину из шестидесяти. Остаток будет неблагим [плодом] в доме. В других варгах, о брахман, для благого и неблагого бери половину соответствующей величины.",
+        "en": "Subtract this value from sixty. The remainder is the inauspicious [result] in a house. In the other vargas, Brahmin, take half the respective value for good and ill."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "पञ्चस्विष्टफलं चाद्यात् समं षष्ठे ततः परम्।\nअशुभं त्रिषु विज्ञेयमिति शास्त्रेषु निश्चितम्",
-      "iast": "pañcasviṣṭaphalaṃ cādyāt samaṃ ṣaṣṭhe tataḥ param|\naśubhaṃ triṣu vijñeyamiti śāstreṣu niścitam"
+      "iast": "pañcasviṣṭaphalaṃ cādyāt samaṃ ṣaṣṭhe tataḥ param|\naśubhaṃ triṣu vijñeyamiti śāstreṣu niścitam",
+      "workingTranslation": {
+        "ru": "Знай, что в первых пяти [положениях] плод желанный, в шестом — нейтральный, в трёх последующих — неблагой. Так определено в шастрах.",
+        "en": "Know that in the first five [positions] the result is desirable, in the sixth neutral and in the remaining three inauspicious. So it is settled in the śāstras."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "दिग्बलं दिक्फलं तस्य तथा दिनफलं भवेत्।\nतयोः फलं शुभं प्रोक्तमशुभं षष्टितश्च्युतम्",
-      "iast": "digbalaṃ dikphalaṃ tasya tathā dinaphalaṃ bhavet|\ntayoḥ phalaṃ śubhaṃ proktamaśubhaṃ ṣaṣṭitaścyutam"
+      "iast": "digbalaṃ dikphalaṃ tasya tathā dinaphalaṃ bhavet|\ntayoḥ phalaṃ śubhaṃ proktamaśubhaṃ ṣaṣṭitaścyutam",
+      "workingTranslation": {
+        "ru": "Диг-бала [грахи] даёт её плод по направлению. Так же [определяется] плод дня. Для обоих названный плод считается благим, а вычтенный из шестидесяти [даёт] неблагой.",
+        "en": "A [graha’s] dig-bala gives its result by direction. The result of the day [is found] likewise. For both, the stated result is auspicious. Subtracting it from sixty [gives] the inauspicious result."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "शुभेऽधिके शुभं ज्ञेयमशुभं त्वशुभेऽधिके।\nदशाफलं नभोगस्य तथा भावफलं द्विज",
-      "iast": "śubhe'dhike śubhaṃ jñeyamaśubhaṃ tvaśubhe'dhike|\ndaśāphalaṃ nabhogasya tathā bhāvaphalaṃ dvija"
+      "iast": "śubhe'dhike śubhaṃ jñeyamaśubhaṃ tvaśubhe'dhike|\ndaśāphalaṃ nabhogasya tathā bhāvaphalaṃ dvija",
+      "workingTranslation": {
+        "ru": "Если перевес у благого, знай, что плод даши небесного странника благой, если у неблагого — неблагой. Так же [суди] о плоде бхавы, о дваждырождённый.",
+        "en": "If the good predominates, know that the result of the sky wanderer’s daśā is good. If the ill predominates, it is ill. [Judge] the result of a bhāva in the same way, twice-born one."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "बलैः षड्भिः समोधित्वा बलैक्येन भजेत् पृथक्।\nतत्तद्बलफलानि स्युरशुभानि शुभानि च",
-      "iast": "balaiḥ ṣaḍbhiḥ samodhitvā balaikyena bhajet pṛthak|\ntattadbalaphalāni syuraśubhāni śubhāni ca"
+      "iast": "balaiḥ ṣaḍbhiḥ samodhitvā balaikyena bhajet pṛthak|\ntattadbalaphalāni syuraśubhāni śubhāni ca",
+      "workingTranslation": {
+        "ru": "Соедини [значения плодов] с шестью силами и раздели каждое в отдельности на сумму сил. Получатся неблагие и благие плоды каждой из сил.",
+        "en": "Combine [the values of the results] with the six strengths and divide each separately by the sum of the strengths. This gives the inauspicious and auspicious results of each strength."
+      },
+      "commentary": {
+        "ru": "По первой форме нельзя надёжно определить, как именно соотносят плоды и шесть сил перед делением.",
+        "en": "The first form leaves unclear how the results and six strengths are related before division."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "शुभपापफलाभ्यां च हन्याद् दृष्टिं बलं तथा।\nदृष्टी ते शुभपापाख्ये बले स्यातां तदाह्वये",
-      "iast": "śubhapāpaphalābhyāṃ ca hanyād dṛṣṭiṃ balaṃ tathā|\ndṛṣṭī te śubhapāpākhye bale syātāṃ tadāhvaye"
+      "iast": "śubhapāpaphalābhyāṃ ca hanyād dṛṣṭiṃ balaṃ tathā|\ndṛṣṭī te śubhapāpākhye bale syātāṃ tadāhvaye",
+      "workingTranslation": {
+        "ru": "Умножь дришти, а также силу на оба плода, благой и пагубный. Получишь две дришти, благую и пагубную, и две силы с теми же названиями.",
+        "en": "Multiply the dṛṣṭi and likewise the strength by each of the two results, auspicious and malefic. This yields two dṛṣṭis, auspicious and malefic, and two strengths of the same names."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "भावानां च फले प्रोक्ते पतीनां च फले उभे।\nराशौ शुभनभोगश्चेद् भावसाधनसंभवम्",
-      "iast": "bhāvānāṃ ca phale prokte patīnāṃ ca phale ubhe|\nrāśau śubhanabhogaśced bhāvasādhanasaṃbhavam"
+      "iast": "bhāvānāṃ ca phale prokte patīnāṃ ca phale ubhe|\nrāśau śubhanabhogaśced bhāvasādhanasaṃbhavam",
+      "workingTranslation": {
+        "ru": "Названы два плода бхав и оба плода их владык. Если в раши находится благой небесный странник, то полученный при расчёте бхавы…",
+        "en": "The two results of the bhāvas and both results of their lords have been stated. If a benefic sky wanderer occupies the rāśi, then, as determined in the calculation of the bhāva…"
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "फलं तस्य शुभे युञ्ज्यादशुभे वर्जयेत् तथा।\nपापश्चेदन्यथा चैवं बले दृष्ट्यां तथैव च",
-      "iast": "phalaṃ tasya śubhe yuñjyādaśubhe varjayet tathā|\npāpaścedanyathā caivaṃ bale dṛṣṭyāṃ tathaiva ca"
+      "iast": "phalaṃ tasya śubhe yuñjyādaśubhe varjayet tathā|\npāpaścedanyathā caivaṃ bale dṛṣṭyāṃ tathaiva ca",
+      "workingTranslation": {
+        "ru": "…его плод прибавь к благому и вычти из неблагого. Если же [странник] пагубный, поступи наоборот. Так же поступай с силой и дришти.",
+        "en": "…add its result to the auspicious one and subtract it from the inauspicious one. If [the wanderer] is malefic, reverse the procedure. Do the same for strength and dṛṣṭi."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "युञ्ज्यादुच्चादिगे खेटे फलं नीचादिगे त्यजेत्।\nएवं शुभाऽशुभं ज्ञात्वा जातकस्य फलं वदेत्",
-      "iast": "yuñjyāduccādige kheṭe phalaṃ nīcādige tyajet|\nevaṃ śubhā'śubhaṃ jñātvā jātakasya phalaṃ vadet"
+      "iast": "yuñjyāduccādige kheṭe phalaṃ nīcādige tyajet|\nevaṃ śubhā'śubhaṃ jñātvā jātakasya phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Когда кхета в учче и подобных [положениях], прибавь плод. Когда она в ниче и подобных [положениях], вычти его. Узнав таким образом благое и неблагое, предскажи плод рождённому.",
+        "en": "When the kheṭa occupies ucca or a similar [position], add the result. In nīca or a similar [position], subtract it. Having thus determined good and ill, predict the result for the person born."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "अष्टवर्गफलं चैवं स्थाने च करणेऽन्यथा।\nराशिद्वयगते भावे तद्राश्यधिपतेः क्रिया",
-      "iast": "aṣṭavargaphalaṃ caivaṃ sthāne ca karaṇe'nyathā|\nrāśidvayagate bhāve tadrāśyadhipateḥ kriyā"
+      "iast": "aṣṭavargaphalaṃ caivaṃ sthāne ca karaṇe'nyathā|\nrāśidvayagate bhāve tadrāśyadhipateḥ kriyā",
+      "workingTranslation": {
+        "ru": "Так же [суди] о плоде аштаварги для стханы (места), а для караны (действия) — иначе. Если бхава захватывает два раши, расчёт ведётся по владыке соответствующего раши…",
+        "en": "[Judge] the result of the aṣṭavarga likewise for a sthāna (place), but differently for a karaṇa (operation). When a bhāva extends over two rāśis, the calculation depends on the lord of the rāśi in question…"
+      },
+      "commentary": {
+        "ru": "При двух раши слово «владыка» стоит в единственном числе. Как его выбрать, прямо не сказано.",
+        "en": "For two rāśis, “lord” is singular. How to select one is unspecified."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "स्थानाधिकेन भावेन भावलाभः प्रकीर्तितः।\nतत्समाने च तद्भावे तदानीं स्थानदान् ग्रहान्",
-      "iast": "sthānādhikena bhāvena bhāvalābhaḥ prakīrtitaḥ|\ntatsamāne ca tadbhāve tadānīṃ sthānadān grahān"
+      "iast": "sthānādhikena bhāvena bhāvalābhaḥ prakīrtitaḥ|\ntatsamāne ca tadbhāve tadānīṃ sthānadān grahān",
+      "workingTranslation": {
+        "ru": "…когда в бхаве больше стхан, говорят о приобретении бхавы. Если же в этой бхаве их поровну, тогда грахи, дающие стханы…",
+        "en": "…when a bhāva has more sthānas, this is called the gain of the bhāva. If the numbers in that bhāva are equal, then the grahas contributing sthānas…"
+      },
+      "commentary": {
+        "ru": "Не названа величина, с которой сравнивают число стхан. Возможно, сравниваются доли бхавы в двух раши.",
+        "en": "The comparison value for the number of sthānas is missing. The portions of a house in two rāśis might be compared."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "संयोज्ये स्थानसंख्याया दलमेतत्समं फलं।\nएवं सखेटभावानां फलं ज्ञेयं शुभाऽशुभम्",
-      "iast": "saṃyojye sthānasaṃkhyāyā dalametatsamaṃ phalaṃ|\nevaṃ sakheṭabhāvānāṃ phalaṃ jñeyaṃ śubhā'śubham"
+      "iast": "saṃyojye sthānasaṃkhyāyā dalametatsamaṃ phalaṃ|\nevaṃ sakheṭabhāvānāṃ phalaṃ jñeyaṃ śubhā'śubham",
+      "workingTranslation": {
+        "ru": "…сложи [вместе]. Половина числа стхан — таков равный плод. Так следует узнавать благой и неблагой плод бхав вместе с занимающими их кхетами.",
+        "en": "…are to be added [together]. Half the number of sthānas gives the equal result. In this way ascertain the good and ill results of the bhāvas together with the kheṭas occupying them."
+      },
+      "commentary": {
+        "ru": "Тёмный конец правила не позволяет уверенно решить, складываются ли количества грах или даваемые ими величины и что именно делят пополам.",
+        "en": "The obscure ending leaves uncertain whether to add the graha counts or their contributions, and what to halve."
+      }
     }
   ]
 }

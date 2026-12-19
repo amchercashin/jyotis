@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-19",
   "treatises": {
     "bphs": {
       "treatiseId": "bphs",
-      "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+      "edition": "Saṃskṛta Wikisource · Sītārāma Jhā (1952)",
       "chapters": [
         {
           "chapter": "1",
@@ -13,6 +13,7 @@
             "en": "Creation"
           },
           "assetPath": "bphs/ch-1.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 24,
           "synopsisCount": 0,
@@ -25,6 +26,7 @@
             "en": "Incarnations"
           },
           "assetPath": "bphs/ch-2.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 13,
           "synopsisCount": 0,
@@ -37,6 +39,7 @@
             "en": "Nature and qualities of the grahas"
           },
           "assetPath": "bphs/ch-3.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 74,
           "synopsisCount": 26,
@@ -49,6 +52,7 @@
             "en": "Characteristics of signs"
           },
           "assetPath": "bphs/ch-4.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 30,
           "synopsisCount": 0,
@@ -61,6 +65,7 @@
             "en": "Special ascendants"
           },
           "assetPath": "bphs/ch-5.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 24,
           "synopsisCount": 0,
@@ -73,6 +78,7 @@
             "en": "The sixteen divisions"
           },
           "assetPath": "bphs/ch-6.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 53,
           "synopsisCount": 53,
@@ -85,6 +91,7 @@
             "en": "Interpreting divisions"
           },
           "assetPath": "bphs/ch-7.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 43,
           "synopsisCount": 8,
@@ -97,6 +104,7 @@
             "en": "Sign aspects"
           },
           "assetPath": "bphs/ch-8.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 9,
           "synopsisCount": 5,
@@ -109,6 +117,7 @@
             "en": "Arishta"
           },
           "assetPath": "bphs/ch-9.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 45,
           "synopsisCount": 0,
@@ -121,6 +130,7 @@
             "en": "Cancellation of arishta"
           },
           "assetPath": "bphs/ch-10.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 9,
           "synopsisCount": 0,
@@ -133,6 +143,7 @@
             "en": "Subjects of the twelve houses"
           },
           "assetPath": "bphs/ch-11.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 16,
           "synopsisCount": 16,
@@ -145,6 +156,7 @@
             "en": "First house"
           },
           "assetPath": "bphs/ch-12.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 15,
           "synopsisCount": 0,
@@ -157,6 +169,7 @@
             "en": "Second house"
           },
           "assetPath": "bphs/ch-13.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 13,
           "synopsisCount": 0,
@@ -169,6 +182,7 @@
             "en": "Third house"
           },
           "assetPath": "bphs/ch-14.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 15,
           "synopsisCount": 0,
@@ -181,6 +195,7 @@
             "en": "Fourth house"
           },
           "assetPath": "bphs/ch-15.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 14,
           "synopsisCount": 0,
@@ -193,10 +208,11 @@
             "en": "Fifth house"
           },
           "assetPath": "bphs/ch-16.json",
+          "edition": "Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. 87–91",
           "hasSanskrit": true,
-          "verseCount": 14,
+          "verseCount": 32,
           "synopsisCount": 0,
-          "workingTranslationCount": 14
+          "workingTranslationCount": 32
         },
         {
           "chapter": "17",
@@ -205,6 +221,7 @@
             "en": "Sixth house"
           },
           "assetPath": "bphs/ch-17.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 28,
           "synopsisCount": 0,
@@ -217,10 +234,11 @@
             "en": "Seventh house"
           },
           "assetPath": "bphs/ch-18.json",
+          "edition": "Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. 96–101",
           "hasSanskrit": true,
-          "verseCount": 28,
+          "verseCount": 42,
           "synopsisCount": 0,
-          "workingTranslationCount": 28
+          "workingTranslationCount": 42
         },
         {
           "chapter": "19",
@@ -229,6 +247,7 @@
             "en": "Eighth house"
           },
           "assetPath": "bphs/ch-19.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 15,
           "synopsisCount": 0,
@@ -241,9 +260,11 @@
             "en": "Ninth house"
           },
           "assetPath": "bphs/ch-20.json",
+          "edition": "Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. 104–108",
           "hasSanskrit": true,
-          "verseCount": 15,
-          "synopsisCount": 0
+          "verseCount": 32,
+          "synopsisCount": 0,
+          "workingTranslationCount": 32
         },
         {
           "chapter": "21",
@@ -252,9 +273,11 @@
             "en": "Tenth house"
           },
           "assetPath": "bphs/ch-21.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 22,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 22
         },
         {
           "chapter": "22",
@@ -263,9 +286,11 @@
             "en": "Eleventh house"
           },
           "assetPath": "bphs/ch-22.json",
+          "edition": "Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. 111–113",
           "hasSanskrit": true,
-          "verseCount": 22,
-          "synopsisCount": 0
+          "verseCount": 11,
+          "synopsisCount": 0,
+          "workingTranslationCount": 11
         },
         {
           "chapter": "23",
@@ -274,9 +299,11 @@
             "en": "Twelfth house"
           },
           "assetPath": "bphs/ch-23.json",
+          "edition": "Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. 113–115",
           "hasSanskrit": true,
-          "verseCount": 22,
-          "synopsisCount": 0
+          "verseCount": 14,
+          "synopsisCount": 0,
+          "workingTranslationCount": 14
         },
         {
           "chapter": "24",
@@ -285,9 +312,11 @@
             "en": "House lords"
           },
           "assetPath": "bphs/ch-24.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 148,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 148
         },
         {
           "chapter": "25",
@@ -296,9 +325,11 @@
             "en": "Non-luminous grahas"
           },
           "assetPath": "bphs/ch-25.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 87,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 87
         },
         {
           "chapter": "26",
@@ -307,9 +338,11 @@
             "en": "Calculating planetary aspects"
           },
           "assetPath": "bphs/ch-26.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 13,
-          "synopsisCount": 5
+          "synopsisCount": 5,
+          "workingTranslationCount": 13
         },
         {
           "chapter": "27",
@@ -318,9 +351,11 @@
             "en": "Calculating strength"
           },
           "assetPath": "bphs/ch-27.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 40,
-          "synopsisCount": 4
+          "synopsisCount": 4,
+          "workingTranslationCount": 40
         },
         {
           "chapter": "28",
@@ -329,9 +364,11 @@
             "en": "Ishta and kashta"
           },
           "assetPath": "bphs/ch-28.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 20,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 20
         },
         {
           "chapter": "29",
@@ -340,9 +377,11 @@
             "en": "House padas"
           },
           "assetPath": "bphs/ch-29.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 37,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 37
         },
         {
           "chapter": "30",
@@ -351,9 +390,11 @@
             "en": "Upapada"
           },
           "assetPath": "bphs/ch-30.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 43,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 43
         },
         {
           "chapter": "31",
@@ -362,9 +403,11 @@
             "en": "Argala"
           },
           "assetPath": "bphs/ch-31.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 18,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 18
         },
         {
           "chapter": "32",
@@ -373,10 +416,11 @@
             "en": "Significators"
           },
           "assetPath": "bphs/ch-32.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 37,
           "synopsisCount": 11,
-          "workingTranslationCount": 10
+          "workingTranslationCount": 37
         },
         {
           "chapter": "33",
@@ -385,9 +429,11 @@
             "en": "Karak amsha"
           },
           "assetPath": "bphs/ch-33.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 99,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 99
         },
         {
           "chapter": "34",
@@ -396,9 +442,11 @@
             "en": "Yogakarakas"
           },
           "assetPath": "bphs/ch-34.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 46,
-          "synopsisCount": 8
+          "synopsisCount": 8,
+          "workingTranslationCount": 46
         },
         {
           "chapter": "35",
@@ -407,9 +455,11 @@
             "en": "Nabhasa yogas"
           },
           "assetPath": "bphs/ch-35.json",
+          "edition": "Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. 205–213",
           "hasSanskrit": true,
-          "verseCount": 46,
-          "synopsisCount": 0
+          "verseCount": 50,
+          "synopsisCount": 0,
+          "workingTranslationCount": 50
         },
         {
           "chapter": "36",
@@ -418,9 +468,11 @@
             "en": "Various yogas"
           },
           "assetPath": "bphs/ch-36.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 39,
-          "synopsisCount": 2
+          "synopsisCount": 2,
+          "workingTranslationCount": 39
         },
         {
           "chapter": "37",
@@ -429,9 +481,11 @@
             "en": "Lunar yogas"
           },
           "assetPath": "bphs/ch-37.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 13,
-          "synopsisCount": 2
+          "synopsisCount": 2,
+          "workingTranslationCount": 13
         },
         {
           "chapter": "38",
@@ -440,9 +494,11 @@
             "en": "Solar yogas"
           },
           "assetPath": "bphs/ch-38.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 4,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 4
         },
         {
           "chapter": "39",
@@ -451,9 +507,11 @@
             "en": "Raja yogas"
           },
           "assetPath": "bphs/ch-39.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 48,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 48
         },
         {
           "chapter": "40",
@@ -462,9 +520,11 @@
             "en": "Raja sambandha"
           },
           "assetPath": "bphs/ch-40.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 15,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 15
         },
         {
           "chapter": "41",
@@ -473,9 +533,11 @@
             "en": "Special wealth yogas"
           },
           "assetPath": "bphs/ch-41.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 34,
-          "synopsisCount": 3
+          "synopsisCount": 3,
+          "workingTranslationCount": 34
         },
         {
           "chapter": "42",
@@ -484,9 +546,11 @@
             "en": "Daridra yogas"
           },
           "assetPath": "bphs/ch-42.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 18,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 18
         },
         {
           "chapter": "43",
@@ -495,9 +559,11 @@
             "en": "Longevity calculations"
           },
           "assetPath": "bphs/ch-43.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 78,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 78
         },
         {
           "chapter": "44",
@@ -506,9 +572,11 @@
             "en": "Types of marakas"
           },
           "assetPath": "bphs/ch-44.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 46,
-          "synopsisCount": 3
+          "synopsisCount": 3,
+          "workingTranslationCount": 46
         },
         {
           "chapter": "45",
@@ -517,9 +585,11 @@
             "en": "States of the grahas"
           },
           "assetPath": "bphs/ch-45.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 155,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 155
         },
         {
           "chapter": "46",
@@ -528,10 +598,11 @@
             "en": "Dasha systems"
           },
           "assetPath": "bphs/ch-46.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 210,
           "synopsisCount": 6,
-          "workingTranslationCount": 4
+          "workingTranslationCount": 210
         },
         {
           "chapter": "47",
@@ -540,9 +611,11 @@
             "en": "Dasha results"
           },
           "assetPath": "bphs/ch-47.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 89,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 89
         },
         {
           "chapter": "48",
@@ -551,9 +624,11 @@
             "en": "Special nakshatra dashas"
           },
           "assetPath": "bphs/ch-48.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 20,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 20
         },
         {
           "chapter": "49",
@@ -562,9 +637,11 @@
             "en": "Kalachakra dasha"
           },
           "assetPath": "bphs/ch-49.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 37,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 37
         },
         {
           "chapter": "50",
@@ -573,9 +650,11 @@
             "en": "Chara and other dashas"
           },
           "assetPath": "bphs/ch-50.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 97,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 97
         },
         {
           "chapter": "51",
@@ -584,10 +663,11 @@
             "en": "Subperiods"
           },
           "assetPath": "bphs/ch-51.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 16,
           "synopsisCount": 2,
-          "workingTranslationCount": 2
+          "workingTranslationCount": 16
         },
         {
           "chapter": "52",
@@ -596,9 +676,11 @@
             "en": "Sun subperiods"
           },
           "assetPath": "bphs/ch-52.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 73,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 73
         },
         {
           "chapter": "53",
@@ -607,9 +689,11 @@
             "en": "Moon subperiods"
           },
           "assetPath": "bphs/ch-53.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 70,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 70
         },
         {
           "chapter": "54",
@@ -618,9 +702,11 @@
             "en": "Mars subperiods"
           },
           "assetPath": "bphs/ch-54.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 76,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 76
         },
         {
           "chapter": "55",
@@ -629,9 +715,11 @@
             "en": "Rahu subperiods"
           },
           "assetPath": "bphs/ch-55.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 83,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 83
         },
         {
           "chapter": "56",
@@ -640,9 +728,11 @@
             "en": "Jupiter subperiods"
           },
           "assetPath": "bphs/ch-56.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 80,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 80
         },
         {
           "chapter": "57",
@@ -651,9 +741,11 @@
             "en": "Saturn subperiods"
           },
           "assetPath": "bphs/ch-57.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 82,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 82
         },
         {
           "chapter": "58",
@@ -662,9 +754,11 @@
             "en": "Mercury subperiods"
           },
           "assetPath": "bphs/ch-58.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 72,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 72
         },
         {
           "chapter": "59",
@@ -673,9 +767,11 @@
             "en": "Ketu subperiods"
           },
           "assetPath": "bphs/ch-59.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 79,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 79
         },
         {
           "chapter": "60",
@@ -684,9 +780,11 @@
             "en": "Venus subperiods"
           },
           "assetPath": "bphs/ch-60.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 75,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 75
         },
         {
           "chapter": "61",
@@ -695,9 +793,11 @@
             "en": "Pratyantardashas"
           },
           "assetPath": "bphs/ch-61.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 82,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 82
         },
         {
           "chapter": "62",
@@ -706,9 +806,11 @@
             "en": "Sookshma dashas"
           },
           "assetPath": "bphs/ch-62.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 82,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 82
         },
         {
           "chapter": "63",
@@ -717,9 +819,11 @@
             "en": "Prana dashas"
           },
           "assetPath": "bphs/ch-63.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 83,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 83
         },
         {
           "chapter": "64",
@@ -728,9 +832,11 @@
             "en": "Kalachakra subperiods"
           },
           "assetPath": "bphs/ch-64.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 58,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 58
         },
         {
           "chapter": "65",
@@ -739,9 +845,11 @@
             "en": "Kalachakra and navamshas"
           },
           "assetPath": "bphs/ch-65.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 32,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 32
         },
         {
           "chapter": "66",
@@ -750,9 +858,11 @@
             "en": "Ashtakavarga"
           },
           "assetPath": "bphs/ch-66.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 72,
-          "synopsisCount": 7
+          "synopsisCount": 7,
+          "workingTranslationCount": 72
         },
         {
           "chapter": "67",
@@ -761,9 +871,11 @@
             "en": "Trikona reduction"
           },
           "assetPath": "bphs/ch-67.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 5,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 5
         },
         {
           "chapter": "68",
@@ -772,9 +884,11 @@
             "en": "Ekadhipatya reduction"
           },
           "assetPath": "bphs/ch-68.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 6,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 6
         },
         {
           "chapter": "69",
@@ -783,9 +897,11 @@
             "en": "Computing pinda"
           },
           "assetPath": "bphs/ch-69.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 4,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 4
         },
         {
           "chapter": "70",
@@ -794,9 +910,11 @@
             "en": "Interpreting ashtakavarga"
           },
           "assetPath": "bphs/ch-70.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 44,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 44
         },
         {
           "chapter": "71",
@@ -805,9 +923,11 @@
             "en": "Ashtakavarga and longevity"
           },
           "assetPath": "bphs/ch-71.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 4,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 4
         },
         {
           "chapter": "72",
@@ -816,9 +936,11 @@
             "en": "Combined ashtakavarga"
           },
           "assetPath": "bphs/ch-72.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 31,
-          "synopsisCount": 2
+          "synopsisCount": 2,
+          "workingTranslationCount": 31
         },
         {
           "chapter": "73",
@@ -827,9 +949,11 @@
             "en": "Planetary rays"
           },
           "assetPath": "bphs/ch-73.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 23,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 23
         },
         {
           "chapter": "74",
@@ -838,9 +962,11 @@
             "en": "Sudarshana chakra"
           },
           "assetPath": "bphs/ch-74.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 28,
-          "synopsisCount": 5
+          "synopsisCount": 5,
+          "workingTranslationCount": 28
         },
         {
           "chapter": "75",
@@ -849,9 +975,11 @@
             "en": "The five mahapurushas"
           },
           "assetPath": "bphs/ch-75.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 22,
-          "synopsisCount": 2
+          "synopsisCount": 2,
+          "workingTranslationCount": 22
         },
         {
           "chapter": "76",
@@ -860,9 +988,11 @@
             "en": "The five elements"
           },
           "assetPath": "bphs/ch-76.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 18,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 18
         },
         {
           "chapter": "77",
@@ -871,9 +1001,11 @@
             "en": "The three gunas"
           },
           "assetPath": "bphs/ch-77.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 22,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 22
         },
         {
           "chapter": "78",
@@ -882,9 +1014,11 @@
             "en": "Lost birth data"
           },
           "assetPath": "bphs/ch-78.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 16,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 16
         },
         {
           "chapter": "79",
@@ -893,9 +1027,11 @@
             "en": "Pravrajya yoga"
           },
           "assetPath": "bphs/ch-79.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 15,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 15
         },
         {
           "chapter": "80",
@@ -904,9 +1040,11 @@
             "en": "Stri jataka"
           },
           "assetPath": "bphs/ch-80.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 55,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 55
         },
         {
           "chapter": "81",
@@ -915,9 +1053,11 @@
             "en": "Bodily marks"
           },
           "assetPath": "bphs/ch-81.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 85,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 85
         },
         {
           "chapter": "82",
@@ -926,9 +1066,11 @@
             "en": "Moles and other marks"
           },
           "assetPath": "bphs/ch-82.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 15,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 15
         },
         {
           "chapter": "83",
@@ -937,9 +1079,11 @@
             "en": "Past-life curses"
           },
           "assetPath": "bphs/ch-83.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 111,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 111
         },
         {
           "chapter": "84",
@@ -948,9 +1092,11 @@
             "en": "Graha shanti"
           },
           "assetPath": "bphs/ch-84.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 27,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 27
         },
         {
           "chapter": "85",
@@ -959,9 +1105,11 @@
             "en": "Birth conditions"
           },
           "assetPath": "bphs/ch-85.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 4,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 4
         },
         {
           "chapter": "86",
@@ -970,9 +1118,11 @@
             "en": "Shanti for the new moon"
           },
           "assetPath": "bphs/ch-86.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 9,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 9
         },
         {
           "chapter": "87",
@@ -981,9 +1131,11 @@
             "en": "Shanti for Krishna Chaturdashi"
           },
           "assetPath": "bphs/ch-87.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 13,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 13
         },
         {
           "chapter": "88",
@@ -992,9 +1144,11 @@
             "en": "Shanti for particular combinations"
           },
           "assetPath": "bphs/ch-88.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 5,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 5
         },
         {
           "chapter": "89",
@@ -1003,9 +1157,11 @@
             "en": "Shanti for shared nakshatras"
           },
           "assetPath": "bphs/ch-89.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 7,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 7
         },
         {
           "chapter": "90",
@@ -1014,9 +1170,11 @@
             "en": "Birth at sankranti"
           },
           "assetPath": "bphs/ch-90.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 18,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 18
         },
         {
           "chapter": "91",
@@ -1025,9 +1183,11 @@
             "en": "Birth during an eclipse"
           },
           "assetPath": "bphs/ch-91.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 14,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 14
         },
         {
           "chapter": "92",
@@ -1036,9 +1196,11 @@
             "en": "Birth in gandanta"
           },
           "assetPath": "bphs/ch-92.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 11,
-          "synopsisCount": 4
+          "synopsisCount": 4,
+          "workingTranslationCount": 11
         },
         {
           "chapter": "93",
@@ -1047,9 +1209,11 @@
             "en": "Abhukta Mula"
           },
           "assetPath": "bphs/ch-93.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 20,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 20
         },
         {
           "chapter": "94",
@@ -1058,9 +1222,11 @@
             "en": "Jyeshtha and gandanta"
           },
           "assetPath": "bphs/ch-94.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 13,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 13
         },
         {
           "chapter": "95",
@@ -1069,9 +1235,11 @@
             "en": "Tritara janma"
           },
           "assetPath": "bphs/ch-95.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 9,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 9
         },
         {
           "chapter": "96",
@@ -1080,9 +1248,11 @@
             "en": "Unusual birth circumstances"
           },
           "assetPath": "bphs/ch-96.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 10,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 10
         },
         {
           "chapter": "97",
@@ -1091,9 +1261,11 @@
             "en": "Conclusion"
           },
           "assetPath": "bphs/ch-97.json",
+          "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
           "hasSanskrit": true,
           "verseCount": 25,
-          "synopsisCount": 0
+          "synopsisCount": 0,
+          "workingTranslationCount": 25
         }
       ]
     },

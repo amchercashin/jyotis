@@ -26,8 +26,8 @@
         "en": "A subperiod lasts in proportion to its lord’s share of the full cycle. The rule extends to lower levels."
       },
       "workingTranslation": {
-        "ru": "Годы даши умножают на соответствующую меру каждого [управителя] и делят на сумму лет всего цикла. Так получают отдельные антардаши, и так же — пратьянтардаши и следующие деления.",
-        "en": "Multiply the years of the period by the respective measure of each [lord] and divide by the sum of years in the full cycle. This gives the individual subperiods, and likewise the sub-subperiods and further divisions."
+        "ru": "Умножь годы даши на соответствующий каждому [владыке] срок и раздели на сумму всех сроков жизни. Так получают отдельные антардаши, а тем же способом — пратьянтардаши и прочие [деления].",
+        "en": "Multiply the years of the daśā by the respective term of each [lord] and divide by the sum of all the lifespans. This gives the individual antardaśās, and in the same way the pratyantardaśās and further [divisions]."
       }
     },
     {
@@ -41,8 +41,8 @@
         "en": "The first subperiod belongs to the lord of the parent period. Subsequent lords follow in cycle order."
       },
       "workingTranslation": {
-        "ru": "Первой идёт антардаша управителя самого периода, затем в порядке следования — остальные. Тот же порядок знающие применяют к пратьянтардаше и дальнейшим делениям.",
-        "en": "The first subperiod belongs to the lord of the period itself. The others follow in sequence. The discerning should use the same order for sub-subperiods and the divisions that follow."
+        "ru": "Первой идёт антардаша владыки паки, за ней в установленном для него порядке — остальные. Такой же порядок знатокам следует соблюдать для пратьянтардаши и прочих [делений].",
+        "en": "The antardaśā of the lord of the pāka comes first, and the others follow in his sequence. The discerning should observe the same order for the pratyantardaśā and further [divisions]."
       }
     },
     {
@@ -50,98 +50,170 @@
       "number": "3",
       "kind": "shloka",
       "devanagari": "भुक्तिर्नवानां तुल्या स्याद् विभाज्या नवधा दशा ।\nआदौ दशापतेर्भुक्तिस्तत्केन्द्रादियुजां ततः",
-      "iast": "bhuktirnavānāṃ tulyā syād vibhājyā navadhā daśā |\nādau daśāpaterbhuktistatkendrādiyujāṃ tataḥ"
+      "iast": "bhuktirnavānāṃ tulyā syād vibhājyā navadhā daśā |\nādau daśāpaterbhuktistatkendrādiyujāṃ tataḥ",
+      "workingTranslation": {
+        "ru": "Бхукти девяти [владык] равны. Раздели дашу на девять частей. Первой идёт бхукти владыки даши, затем — тех, кто занимает кендры и прочие [места] от него.",
+        "en": "The bhuktis of the nine [lords] are equal. Divide the daśā into nine parts. First comes the bhukti of the daśā lord, then those of the occupants of the kendras and other [places] from him."
+      },
+      "commentary": {
+        "ru": "Здесь дано равное деление в отличие от пропорционального в ст. 1. Название системы при этом правиле не приведено.",
+        "en": "The division here is equal, unlike the proportional division in verse 1. The system is unnamed."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "विद्यात् क्रमेण भुक्त्यंशानेवं सूक्ष्मदशादिकम् ।\nबलक्रमात् फलं विज्ञैर्वक्तव्यं पूर्वरीतितः",
-      "iast": "vidyāt krameṇa bhuktyaṃśānevaṃ sūkṣmadaśādikam |\nbalakramāt phalaṃ vijñairvaktavyaṃ pūrvarītitaḥ"
+      "iast": "vidyāt krameṇa bhuktyaṃśānevaṃ sūkṣmadaśādikam |\nbalakramāt phalaṃ vijñairvaktavyaṃ pūrvarītitaḥ",
+      "workingTranslation": {
+        "ru": "Так узнавай по порядку доли бхукти, а также сукшма-дашу и прочие [деления]. Пусть знатоки предсказывают плод по степени силы прежним способом.",
+        "en": "Thus determine in order the portions of the bhukti, the sūkṣma-daśā and further [divisions]. Let the learned predict the result according to relative strength by the method given earlier."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "कृत्वाऽर्कधा राशिदशां राशेर्भुक्तिं क्रमाद् वदेत् ।\nप्रत्यन्तर्दशाद्येवं कृत्वा तत्तत्फलं वदेत्",
-      "iast": "kṛtvā'rkadhā rāśidaśāṃ rāśerbhuktiṃ kramād vadet |\npratyantardaśādyevaṃ kṛtvā tattatphalaṃ vadet"
+      "iast": "kṛtvā'rkadhā rāśidaśāṃ rāśerbhuktiṃ kramād vadet |\npratyantardaśādyevaṃ kṛtvā tattatphalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Разделив дашу раши на [столько частей, сколько] Солнц, укажи по порядку бхукти каждого раши. Так же определи пратьянтардаши и прочие [деления] и назови плод каждого.",
+        "en": "Divide the rāśi daśā into [as many parts as there are] Suns and state the bhukti of each rāśi in order. Determine the pratyantardaśās and further [divisions] likewise and state the result of each."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "आद्यसप्तमयोर्मध्ये यो राशिर्बलवांस्ततः ।\nओजे दशाश्रये गण्याः क्रमादुत्क्रमतः समे",
-      "iast": "ādyasaptamayormadhye yo rāśirbalavāṃstataḥ |\noje daśāśraye gaṇyāḥ kramādutkramataḥ same"
+      "iast": "ādyasaptamayormadhye yo rāśirbalavāṃstataḥ |\noje daśāśraye gaṇyāḥ kramādutkramataḥ same",
+      "workingTranslation": {
+        "ru": "Из первого и седьмого раши начни с того, который сильнее. Если даша опирается на нечётный [раши], считай в прямом порядке, если на чётный — в обратном.",
+        "en": "Of the first and seventh rāśis, begin with the stronger. If the daśā rests on an odd [rāśi], count forwards, and if on an even one, backwards."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "अत्राऽपरो विशेषोऽस्ति ब्रवीमि तमहं द्विज ।\nचरेऽनुज्झितमार्गः स्यात् षष्ठषष्ठादिकाः स्थिरे",
-      "iast": "atrā'paro viśeṣo'sti bravīmi tamahaṃ dvija |\ncare'nujjhitamārgaḥ syāt ṣaṣṭhaṣaṣṭhādikāḥ sthire"
+      "iast": "atrā'paro viśeṣo'sti bravīmi tamahaṃ dvija |\ncare'nujjhitamārgaḥ syāt ṣaṣṭhaṣaṣṭhādikāḥ sthire",
+      "workingTranslation": {
+        "ru": "Есть здесь ещё одна особенность, о дваждырождённый, и я расскажу о ней. В подвижном [раши] не сходи с обычного пути, в неподвижном бери всякий раз шестой [раши]…",
+        "en": "There is a further distinction here, twice-born one, which I shall explain. For a movable [rāśi] keep to the usual course, for a fixed one take every sixth [rāśi] in turn…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "उभये कण्टकाज् ज्ञेया लग्नपञ्चमभाग्यतः ।\nचरस्थिरद्विस्वभावेष्वोजेषुः प्राक् क्रमो मतः",
-      "iast": "ubhaye kaṇṭakāj jñeyā lagnapañcamabhāgyataḥ |\ncarasthiradvisvabhāveṣvojeṣuḥ prāk kramo mataḥ"
+      "iast": "ubhaye kaṇṭakāj jñeyā lagnapañcamabhāgyataḥ |\ncarasthiradvisvabhāveṣvojeṣuḥ prāk kramo mataḥ",
+      "workingTranslation": {
+        "ru": "…в двойственном определяй [порядок] по кантакам от лагны, пятого [места] и Бхагьи. Для подвижных, неподвижных и двойственных [раши], когда они нечётные, принят прямой порядок.",
+        "en": "…for a dual one determine [the order] by the kaṇṭakas from the lagna, the fifth [place] and Bhāgya. For movable, fixed and dual [rāśis], when odd, the forward order is prescribed."
+      },
+      "commentary": {
+        "ru": "Единственное число kaṇṭakāt понято собирательно. Распределение угловых мест по трём исходным знакам не развёрнуто.",
+        "en": "Singular kaṇṭakāt is taken collectively. How to distribute the angles among the three initial signs is unexplained."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "तेष्वेव त्रिषु युग्मेषु ग्राह्यं व्युत्क्रमतोऽखिलम् ।\nएवमुल्लिखितो राशि पाकराशिरुदीर्युते",
-      "iast": "teṣveva triṣu yugmeṣu grāhyaṃ vyutkramato'khilam |\nevamullikhito rāśi pākarāśirudīryute"
+      "iast": "teṣveva triṣu yugmeṣu grāhyaṃ vyutkramato'khilam |\nevamullikhito rāśi pākarāśirudīryute",
+      "workingTranslation": {
+        "ru": "Для тех же трёх видов [раши], когда они чётные, всё бери в обратном порядке. Раши, отмеченный таким образом, называется пака-раши.",
+        "en": "For those same three kinds of [rāśi], when even, take everything in reverse order. The rāśi marked out in this way is called the pāka-rāśi."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "स एव भोगराशिः स्यात् पर्याये प्रथमे स्मृतः ।\nआद्याद् यावतिथः पाकः पर्याये यत्र दृश्यते",
-      "iast": "sa eva bhogarāśiḥ syāt paryāye prathame smṛtaḥ |\nādyād yāvatithaḥ pākaḥ paryāye yatra dṛśyate"
+      "iast": "sa eva bhogarāśiḥ syāt paryāye prathame smṛtaḥ |\nādyād yāvatithaḥ pākaḥ paryāye yatra dṛśyate",
+      "workingTranslation": {
+        "ru": "При первом обходе он же считается бхога-раши. Какое по счёту место от первого [раши] занимает пака в данном обходе…",
+        "en": "In the first round that same sign is taken as the bhoga-rāśi. Whatever place the pāka occupies when counted from the first [rāśi] in a given round…"
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "तस्मात् तावतिथो भोगः पर्याये तत्र गृह्यताम् ।\nतदिदं चरपर्यायस्थिरपर्याययोर्द्वयोः",
-      "iast": "tasmāt tāvatitho bhogaḥ paryāye tatra gṛhyatām |\ntadidaṃ caraparyāyasthiraparyāyayordvayoḥ"
+      "iast": "tasmāt tāvatitho bhogaḥ paryāye tatra gṛhyatām |\ntadidaṃ caraparyāyasthiraparyāyayordvayoḥ",
+      "workingTranslation": {
+        "ru": "…такое же по счёту место от неё прими за бхогу в этом обходе. Так для обеих [даш], Чара-парьяи и Стхира-парьяи…",
+        "en": "…take the same ordinal place counted from the pāka as the bhoga in that round. For both [daśās], Cara-paryāya and Sthira-paryāya…"
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "त्रिकोणाख्यदशायां च पाकभोगप्रकल्पनम् ।\nपाके भोगे च पापाढ्ये देपपीडा नमोव्यथा",
-      "iast": "trikoṇākhyadaśāyāṃ ca pākabhogaprakalpanam |\npāke bhoge ca pāpāḍhye depapīḍā namovyathā"
+      "iast": "trikoṇākhyadaśāyāṃ ca pākabhogaprakalpanam |\npāke bhoge ca pāpāḍhye depapīḍā namovyathā",
+      "workingTranslation": {
+        "ru": "…а также для даши по имени Трикона определяют паку и бхогу. Когда в паке и бхоге много пагубных [грах], тело страдает и душа болит.",
+        "en": "…and for the daśā named Trikoṇa, this is how pāka and bhoga are determined. When malefics abound in the pāka and the bhoga, the body suffers and the mind is troubled."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "पिण्डत्रिकदशायां तु ब्रविम्यन्तर्दशाविधिम् ।\nपूर्ण दशापतिर्दद्यात् तदर्धं तेन संयुतः",
-      "iast": "piṇḍatrikadaśāyāṃ tu bravimyantardaśāvidhim |\npūrṇa daśāpatirdadyāt tadardhaṃ tena saṃyutaḥ"
+      "iast": "piṇḍatrikadaśāyāṃ tu bravimyantardaśāvidhim |\npūrṇa daśāpatirdadyāt tadardhaṃ tena saṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Теперь расскажу, как определять антардаши в Пинда-трика-даше. Владыка даши даёт полную [долю], соединённый с ним — половину её…",
+        "en": "Now I shall explain how to determine the antardaśās in Piṇḍa-trika-daśā. The lord of the daśā gives a full [share], one in conjunction with him half of it…"
+      },
+      "commentary": {
+        "ru": "Возможно, piṇḍatrika охватывает три системы расчёта срока жизни, начиная с пинды, ср. 46.201.",
+        "en": "piṇḍatrika may cover three lifespan systems beginning with piṇḍa. Compare 46.201."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "त्रिकोणगस्तृतीयांशं तुर्यांशश्चतुरस्रगः ।\nस्मरगः सप्तमं भागं बहुष्वेको बली ग्रहः",
-      "iast": "trikoṇagastṛtīyāṃśaṃ turyāṃśaścaturasragaḥ |\nsmaragaḥ saptamaṃ bhāgaṃ bahuṣveko balī grahaḥ"
+      "iast": "trikoṇagastṛtīyāṃśaṃ turyāṃśaścaturasragaḥ |\nsmaragaḥ saptamaṃ bhāgaṃ bahuṣveko balī grahaḥ",
+      "workingTranslation": {
+        "ru": "…стоящий в триконе — треть, в чатурасре — четверть, в Смаре — седьмую часть. Если грах много, [берётся] одна сильная.",
+        "en": "…one in a trikoṇa a third, one in a caturasra a quarter, one in Smara a seventh. If there are several grahas, [take] one strong graha."
+      },
+      "commentary": {
+        "ru": "Вероятно, выбор одной грахи относится к нескольким претендентам на одну и ту же долю.",
+        "en": "Choosing one graha probably applies when several compete for the same share."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "एवं सलग्नकाः खेटाः पाचयन्ति मिथः स्थिताः ।\nसमच्छेदीकृताः प्राप्ता अंसाश्छेदविवर्जिताः",
-      "iast": "evaṃ salagnakāḥ kheṭāḥ pācayanti mithaḥ sthitāḥ |\nsamacchedīkṛtāḥ prāptā aṃsāśchedavivarjitāḥ"
+      "iast": "evaṃ salagnakāḥ kheṭāḥ pācayanti mithaḥ sthitāḥ |\nsamacchedīkṛtāḥ prāptā aṃsāśchedavivarjitāḥ",
+      "workingTranslation": {
+        "ru": "Так кхеты вместе с лагной дают плоду созреть сообразно взаимному расположению. Полученные доли приведи к общему знаменателю и отбрось знаменатель.",
+        "en": "Thus the kheṭas together with the lagna bring the result to maturity according to their relative positions. Reduce the shares obtained to a common denominator and drop the denominator."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "दशाब्दाः पृथगंशघ्ना अंशयोगविभाजिताः ।\nअन्तर्दशा भवन्त्येवं तत्प्रत्यन्तर्दशादिकाः",
-      "iast": "daśābdāḥ pṛthagaṃśaghnā aṃśayogavibhājitāḥ |\nantardaśā bhavantyevaṃ tatpratyantardaśādikāḥ"
+      "iast": "daśābdāḥ pṛthagaṃśaghnā aṃśayogavibhājitāḥ |\nantardaśā bhavantyevaṃ tatpratyantardaśādikāḥ",
+      "workingTranslation": {
+        "ru": "Годы даши умножь отдельно на каждую долю и раздели на сумму долей. Так получают антардаши, а также их пратьянтардаши и прочие [деления].",
+        "en": "Multiply the years of the daśā separately by each share and divide by the sum of the shares. This gives the antardaśās and likewise their pratyantardaśās and further [divisions]."
+      }
     }
   ]
 }

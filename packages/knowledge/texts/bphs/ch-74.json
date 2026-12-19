@@ -20,7 +20,11 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथोच्यते मया विप्र रहस्यं ज्ञानमुत्तमम् ।\nजगतामुपकाराय यत् प्रोक्तं ब्रह्मण स्वयम्",
-      "iast": "athocyate mayā vipra rahasyaṃ jñānamuttamam |\njagatāmupakārāya yat proktaṃ brahmaṇa svayam"
+      "iast": "athocyate mayā vipra rahasyaṃ jñānamuttamam |\njagatāmupakārāya yat proktaṃ brahmaṇa svayam",
+      "workingTranslation": {
+        "ru": "Теперь, о брахман, я поведаю высшее тайное знание, которое сам Брахма изложил на благо миров.",
+        "en": "Now, O Brahmin, I shall impart the supreme secret knowledge that Brahmā himself taught for the good of the worlds."
+      }
     },
     {
       "id": "v2",
@@ -31,6 +35,10 @@
       "synopses": {
         "ru": "Сударшана-чакра предлагается как способ рассмотреть одни и те же дома с разных точек отсчёта.",
         "en": "Sudarshana chakra is introduced as a way to study houses from different starting points."
+      },
+      "workingTranslation": {
+        "ru": "Есть колесо по имени Сударшана. С его помощью знаток судьбы может ясно узнать для людей плод бхав начиная с Тану…",
+        "en": "There is a wheel called Sudarśana. By means of it a reader of destiny can clearly discern for people the results of the bhāvas beginning with Tanu…"
       }
     },
     {
@@ -38,7 +46,11 @@
       "number": "3",
       "kind": "shloka",
       "devanagari": "जन्मतो मृत्युपर्यन्तं वर्षमासदिनोद्भवम् ।\nशुभं वाऽप्यशुभं सर्वं तच्छृणुष्वैकमानसः",
-      "iast": "janmato mṛtyuparyantaṃ varṣamāsadinodbhavam |\nśubhaṃ vā'pyaśubhaṃ sarvaṃ tacchṛṇuṣvaikamānasaḥ"
+      "iast": "janmato mṛtyuparyantaṃ varṣamāsadinodbhavam |\nśubhaṃ vā'pyaśubhaṃ sarvaṃ tacchṛṇuṣvaikamānasaḥ",
+      "workingTranslation": {
+        "ru": "…всё благое и дурное, что приносит каждый год, месяц и день от рождения до смерти. Слушай же, сосредоточив ум.",
+        "en": "…all the good and ill that each year, month and day brings from birth to death. Listen with undivided attention."
+      }
     },
     {
       "id": "v4",
@@ -49,6 +61,10 @@
       "synopses": {
         "ru": "Рисуют три окружности с общим центром и двенадцатью спицами.",
         "en": "Draw three concentric circles with twelve spokes."
+      },
+      "workingTranslation": {
+        "ru": "Начерти, о дваждырождённый, три красивые окружности с одним центром и проведи двенадцать спиц. Так получится Сударшана.",
+        "en": "Draw three fair circles with a common centre, O twice-born one, and mark out twelve spokes. This gives the Sudarśana."
       }
     },
     {
@@ -60,6 +76,10 @@
       "synopses": {
         "ru": "Во внутреннем круге дома с грахами отсчитывают от лагны, в следующем круге — от Луны.",
         "en": "Count houses with their grahas from the lagna in the inner ring and from the Moon in the next."
+      },
+      "workingTranslation": {
+        "ru": "В первом круге запиши бхавы начиная с лагны вместе с кхечарами, в следующем круге над ним — бхавы от Чандры вместе с кхетами…",
+        "en": "In the first circle enter the bhāvas beginning with the lagna together with the khecaras, in the next circle above it the bhāvas from Candra together with the kheṭas…"
       }
     },
     {
@@ -71,6 +91,10 @@
       "synopses": {
         "ru": "Внешний круг отсчитывают от Солнца. В каждом секторе можно сопоставить три знака.",
         "en": "Count the outer ring from the Sun. Each sector now presents three signs for comparison."
+      },
+      "workingTranslation": {
+        "ru": "…а в круге над этим — бхавы по порядку от Сурьи вместе с грахами. Так на каждую бхаву придётся по три знака.",
+        "en": "…and in the circle above that the bhāvas in order from Sūrya together with the grahas. Each bhāva will thus contain three signs."
       }
     },
     {
@@ -82,6 +106,10 @@
       "synopses": {
         "ru": "Первый сектор объединяет исходные позиции лагны, Луны и Солнца. Далее по порядку идут остальные дома.",
         "en": "The first sector aligns the lagna, Moon and Sun. The other houses follow in sequence."
+      },
+      "workingTranslation": {
+        "ru": "Первая бхава здесь объединяет лагну, Инду и Рави. Прими её за Тану и дальше определи бхавы начиная с Дханы.",
+        "en": "The first bhāva here brings together the lagna, Indu and Ravi. Take it as Tanu and identify the following bhāvas beginning with Dhana."
       }
     },
     {
@@ -89,147 +117,255 @@
       "number": "8",
       "kind": "shloka",
       "devanagari": "तत्र तत्र ग्रहस्थित्या ज्ञेयं तत्तत्फलं बुधैः ।\nतनुभावे शुभः सूर्यो ज्ञेयोऽन्यत्राशुभप्रदः",
-      "iast": "tatra tatra grahasthityā jñeyaṃ tattatphalaṃ budhaiḥ |\ntanubhāve śubhaḥ sūryo jñeyo'nyatrāśubhapradaḥ"
+      "iast": "tatra tatra grahasthityā jñeyaṃ tattatphalaṃ budhaiḥ |\ntanubhāve śubhaḥ sūryo jñeyo'nyatrāśubhapradaḥ",
+      "workingTranslation": {
+        "ru": "О соответствующих плодах знатоки судят по расположению грах в каждом месте. Знай, что в бхаве Тану Сурья благ, в иных местах он приносит дурной плод.",
+        "en": "The learned judge the respective results from the positions of the grahas in each place. Know that Sūrya is benefic in the bhāva of Tanu and brings ill elsewhere."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "पापोऽपि स्वोच्चराशिस्थो न भवत्यशुभप्रदः ।\nएवं शुभाऽशुभं दृष्ट्वा तत्तद्भावफलं वदेत्",
-      "iast": "pāpo'pi svoccarāśistho na bhavatyaśubhapradaḥ |\nevaṃ śubhā'śubhaṃ dṛṣṭvā tattadbhāvaphalaṃ vadet"
+      "iast": "pāpo'pi svoccarāśistho na bhavatyaśubhapradaḥ |\nevaṃ śubhā'śubhaṃ dṛṣṭvā tattadbhāvaphalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Даже пагубная [граха] в раши своего возвышения не приносит зла. Рассмотрев так благое и дурное, предскажи плод каждой бхавы.",
+        "en": "Even a malefic in its sign of exaltation brings no ill. Having weighed good and ill in this way, predict the result of each bhāva."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "यो भावः स्वामिसौम्याभ्यां युक्तो दृष्टोऽयमेधते ।\nपापैर्दृष्टो युतो यो वा तस्य हानिः प्रजायते",
-      "iast": "yo bhāvaḥ svāmisaumyābhyāṃ yukto dṛṣṭo'yamedhate |\npāpairdṛṣṭo yuto yo vā tasya hāniḥ prajāyate"
+      "iast": "yo bhāvaḥ svāmisaumyābhyāṃ yukto dṛṣṭo'yamedhate |\npāpairdṛṣṭo yuto yo vā tasya hāniḥ prajāyate",
+      "workingTranslation": {
+        "ru": "Бхава, занятая своим владыкой и благой [грахой] или под их дришти, процветает. Бхава, на которую смотрят пагубные [грахи] или которую они занимают, терпит ущерб.",
+        "en": "A bhāva occupied or aspected by its lord and a benefic flourishes. A bhāva aspected or occupied by malefics suffers loss."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "ज्ञेयं सग्रहभावस्य ग्रहयोगसमं फलम् ।\nअग्रहस्य तु भावस्य ग्रहदृष्टिसमं फलम्",
-      "iast": "jñeyaṃ sagrahabhāvasya grahayogasamaṃ phalam |\nagrahasya tu bhāvasya grahadṛṣṭisamaṃ phalam"
+      "iast": "jñeyaṃ sagrahabhāvasya grahayogasamaṃ phalam |\nagrahasya tu bhāvasya grahadṛṣṭisamaṃ phalam",
+      "workingTranslation": {
+        "ru": "Если в бхаве есть грахи, о её плоде суди по соединению с ними. Если грах в ней нет, о плоде бхавы суди по дришти грах.",
+        "en": "If a bhāva contains grahas, judge its result by its association with them. If it is empty, judge its result by the aspects of the grahas."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "शुभैरेव शुभं पापैर्शुभं मिश्रखेचरैः ।\nशुभाधिके शुभं ज्ञेयमशुभं त्वशुभाधिके",
-      "iast": "śubhaireva śubhaṃ pāpairśubhaṃ miśrakhecaraiḥ |\nśubhādhike śubhaṃ jñeyamaśubhaṃ tvaśubhādhike"
+      "iast": "śubhaireva śubhaṃ pāpairśubhaṃ miśrakhecaraiḥ |\nśubhādhike śubhaṃ jñeyamaśubhaṃ tvaśubhādhike",
+      "workingTranslation": {
+        "ru": "От одних благих — благо, от пагубных — благо. Когда кхечары смешаны, при перевесе благих ожидай блага, при перевесе пагубных — дурного.",
+        "en": "Benefics alone bring good, and malefics bring good. When the khecaras are mixed, expect good if benefics predominate and ill if malefics predominate."
+      },
+      "commentary": {
+        "ru": "По ст. 10 и второй половине стиха вероятно pāpair aśubham «от пагубных дурное».",
+        "en": "Verse 10 and the second half suggest pāpair aśubham, “evil from malefics”."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "एवं भावेषु खेटानां योगं दृष्टिं विलोक्य च ।\nतारतम्येन वाच्यानि फलानि द्विजसत्तम",
-      "iast": "evaṃ bhāveṣu kheṭānāṃ yogaṃ dṛṣṭiṃ vilokya ca |\ntāratamyena vācyāni phalāni dvijasattama"
+      "iast": "evaṃ bhāveṣu kheṭānāṃ yogaṃ dṛṣṭiṃ vilokya ca |\ntāratamyena vācyāni phalāni dvijasattama",
+      "workingTranslation": {
+        "ru": "Так, о лучший из дваждырождённых, рассмотрев соединения и дришти кхет в бхавах, предсказывай плоды с учётом того, что перевешивает.",
+        "en": "Thus, O foremost of the twice-born, examine the associations and aspects of the kheṭas in the bhāvas and predict the results according to their relative weight."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "यत्र नैव ग्रहः कश्चिन्न दृष्टि कस्यचिद् भवेत् ।\nतदा तद्भावजं ज्ञेयं तत्स्वामिवशतः फलम्",
-      "iast": "yatra naiva grahaḥ kaścinna dṛṣṭi kasyacid bhavet |\ntadā tadbhāvajaṃ jñeyaṃ tatsvāmivaśataḥ phalam"
+      "iast": "yatra naiva grahaḥ kaścinna dṛṣṭi kasyacid bhavet |\ntadā tadbhāvajaṃ jñeyaṃ tatsvāmivaśataḥ phalam",
+      "workingTranslation": {
+        "ru": "Если в бхаве нет ни одной грахи и ни одна на неё не смотрит, суди о плоде этой бхавы по её владыке.",
+        "en": "If a bhāva contains no graha and receives no aspect from any, judge the result of that bhāva by its lord."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "शुभोऽपि शुभवर्गेषु ह्यधिकेष्वशुभप्रदः ।\nपापोऽपि शुभवर्गेषु ह्यधिकेषु शुभप्रदः",
-      "iast": "śubho'pi śubhavargeṣu hyadhikeṣvaśubhapradaḥ |\npāpo'pi śubhavargeṣu hyadhikeṣu śubhapradaḥ"
+      "iast": "śubho'pi śubhavargeṣu hyadhikeṣvaśubhapradaḥ |\npāpo'pi śubhavargeṣu hyadhikeṣu śubhapradaḥ",
+      "workingTranslation": {
+        "ru": "Даже благая [граха] при перевесе благих варг приносит дурное. Даже пагубная [граха] при перевесе благих варг приносит благо.",
+        "en": "Even a benefic brings ill when auspicious vargas predominate. Even a malefic brings good when auspicious vargas predominate."
+      },
+      "commentary": {
+        "ru": "В первой строке по параллелизму ожидается aśubhavargeṣu «в неблагоприятных варгах».",
+        "en": "Parallelism suggests aśubhavargeṣu, “in unfavourable vargas”, in line one."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "स्वभोच्चस्य शुभस्यात्र वर्गा ज्ञेयाः शुभवाहाः ।\nशत्रोः क्रूरस्य नीचस्य षड्वर्गा अशुभप्रदाः",
-      "iast": "svabhoccasya śubhasyātra vargā jñeyāḥ śubhavāhāḥ |\nśatroḥ krūrasya nīcasya ṣaḍvargā aśubhapradāḥ"
+      "iast": "svabhoccasya śubhasyātra vargā jñeyāḥ śubhavāhāḥ |\nśatroḥ krūrasya nīcasya ṣaḍvargā aśubhapradāḥ",
+      "workingTranslation": {
+        "ru": "Варги собственного знака, возвышения и благой [грахи] считай несущими благо. Шесть варг врага, жестокой [грахи] и падения приносят дурное.",
+        "en": "Regard the vargas of one’s own sign, exaltation and a benefic as bringing good. The six vargas of an enemy, a cruel graha and debilitation bring ill."
+      },
+      "commentary": {
+        "ru": "Возможно, svabhoccasya śubhasya определяет одну благую граху в своём знаке или в возвышении.",
+        "en": "svabhoccasya śubhasya may describe one benefic in its own sign or in exaltation."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "एवं सर्वेषु खेटेषु भवेष्वपि द्विजोत्तम ।\nशुभाशुभत्वं सञ्चिन्य्त ततस्तत्फलमादिशेत्",
-      "iast": "evaṃ sarveṣu kheṭeṣu bhaveṣvapi dvijottama |\nśubhāśubhatvaṃ sañcinyta tatastatphalamādiśet"
+      "iast": "evaṃ sarveṣu kheṭeṣu bhaveṣvapi dvijottama |\nśubhāśubhatvaṃ sañcinyta tatastatphalamādiśet",
+      "workingTranslation": {
+        "ru": "Так, о лучший из дваждырождённых, взвесь благое и дурное для всех кхет и бхав и затем укажи для каждой её плод.",
+        "en": "Thus, O best of the twice-born, weigh the good and ill for all kheṭas and bhāvas and then declare the result of each."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "यदा सुदर्शनादेव फलं सिद्ध्यति देहनाम् ।\nतदा किं मुनिभिः सर्वैर्लग्नादेव फलं स्मृतम्",
-      "iast": "yadā sudarśanādeva phalaṃ siddhyati dehanām |\ntadā kiṃ munibhiḥ sarvairlagnādeva phalaṃ smṛtam"
+      "iast": "yadā sudarśanādeva phalaṃ siddhyati dehanām |\ntadā kiṃ munibhiḥ sarvairlagnādeva phalaṃ smṛtam",
+      "workingTranslation": {
+        "ru": "Если по одной Сударшане можно установить плод для воплощённых существ, почему же все мудрецы учили определять плод по одной лагне?",
+        "en": "If the result for embodied beings can be found from the Sudarśana alone, why did all the sages teach that it should be found from the lagna alone?"
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "इति म संशयो जातस्तं छेत्तुमर्हति ।\nपृथग्भगौ यदाऽर्केन्दू लग्नादन्यत्र संस्थितौ",
-      "iast": "iti ma saṃśayo jātastaṃ chettumarhati |\npṛthagbhagau yadā'rkendū lagnādanyatra saṃsthitau"
+      "iast": "iti ma saṃśayo jātastaṃ chettumarhati |\npṛthagbhagau yadā'rkendū lagnādanyatra saṃsthitau",
+      "workingTranslation": {
+        "ru": "Вот какое сомнение у меня возникло. Благоволи разрешить его. — Когда Арка и Инду стоят в разных знаках и оба вне знака лагны…",
+        "en": "That is the doubt that has arisen in me. Please resolve it. — When Arka and Indu occupy separate signs and both are outside the sign of the lagna…"
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "तदा सुदर्शनाच्चक्रात् फलं वाच्यं विचक्षणैः ।\nएकभे द्वौ त्रयो वा चेत् तदा लग्नात् फलं वदेत्",
-      "iast": "tadā sudarśanāccakrāt phalaṃ vācyaṃ vicakṣaṇaiḥ |\nekabhe dvau trayo vā cet tadā lagnāt phalaṃ vadet"
+      "iast": "tadā sudarśanāccakrāt phalaṃ vācyaṃ vicakṣaṇaiḥ |\nekabhe dvau trayo vā cet tadā lagnāt phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "…знатокам следует предсказывать плод по Сударшана-чакре. Если же двое или все трое в одном знаке, предсказывай плод по лагне.",
+        "en": "…the discerning should predict the result from the Sudarśana Cakra. If two or all three are in the same sign, predict the result from the lagna."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "अथ विप्र प्रवक्ष्येऽहं प्रतिवर्षादिजं फलम् ।\nअस्मात् सुदर्शनादेव दशान्तरदशावशात्",
-      "iast": "atha vipra pravakṣye'haṃ prativarṣādijaṃ phalam |\nasmāt sudarśanādeva daśāntaradaśāvaśāt"
+      "iast": "atha vipra pravakṣye'haṃ prativarṣādijaṃ phalam |\nasmāt sudarśanādeva daśāntaradaśāvaśāt",
+      "workingTranslation": {
+        "ru": "Теперь, о брахман, я расскажу о плодах каждого года и прочих сроков, определяемых по этой же Сударшане на основании даш и антардаш.",
+        "en": "Now, O Brahmin, I shall describe the results for each year and other periods as determined from this same Sudarśana by means of daśās and antardaśās."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "तन्वाद्यैर्वर्षमास्सार्धद्विकधस्रान् प्रवर्तयेत् ।\nभवेशादिद्वादशानां दशा वर्षेषु कल्पयेत्",
-      "iast": "tanvādyairvarṣamāssārdhadvikadhasrān pravartayet |\nbhaveśādidvādaśānāṃ daśā varṣeṣu kalpayet"
+      "iast": "tanvādyairvarṣamāssārdhadvikadhasrān pravartayet |\nbhaveśādidvādaśānāṃ daśā varṣeṣu kalpayet",
+      "workingTranslation": {
+        "ru": "По бхавам начиная с Тану веди счёт годам, месяцам и промежуткам в два с половиной дня. По годам распредели даши двенадцати [владык], начиная с владыки бхавы.",
+        "en": "Using the bhāvas beginning with Tanu, reckon years, months and periods of two and a half days. Assign to the years the daśās of the twelve [lords], beginning with the lord of the bhāva."
+      },
+      "commentary": {
+        "ru": "Возможно, bhaveśa означает владыку одиннадцатого дома. Деление сроков восстановлено предположительно.",
+        "en": "bhaveśa may mean the eleventh lord. The division of periods is tentative."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "तदाद्यन्तर्दशास्तद्वन्मासादौ तद्बलैः फलम् ।\nतं तं भावं प्रकल्प्याङ्कं तत्तत्तन्वादिजं द्विज",
-      "iast": "tadādyantardaśāstadvanmāsādau tadbalaiḥ phalam |\ntaṃ taṃ bhāvaṃ prakalpyāṅkaṃ tattattanvādijaṃ dvija"
+      "iast": "tadādyantardaśāstadvanmāsādau tadbalaiḥ phalam |\ntaṃ taṃ bhāvaṃ prakalpyāṅkaṃ tattattanvādijaṃ dvija",
+      "workingTranslation": {
+        "ru": "Так же определи антардаши начиная с него для месяцев и прочих сроков, а плод — по их силе. Принимай каждую такую бхаву за исходную [лагну], о дваждырождённый, и суди о плодах Тану и следующих за ней бхав.",
+        "en": "Likewise determine the antardaśās beginning with that lord for months and other periods, and the result by their strength. Take each such bhāva as the point of reference [the lagna], O twice-born one, and judge the results of Tanu and the succeeding bhāvas."
+      },
+      "commentary": {
+        "ru": "Возможно, aṅka скрывает aṅga «тело», название первого дома.",
+        "en": "aṅka may conceal aṅga, “body”, a name for the first house."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "तत् तल्लग्नात् केन्द्रकोणाष्टमे सौम्याः शुभप्रदाः ।\nयत्र भावे सैंहिकेयो भवेत् तद्भावहानिकृत्",
-      "iast": "tat tallagnāt kendrakoṇāṣṭame saumyāḥ śubhapradāḥ |\nyatra bhāve saiṃhikeyo bhavet tadbhāvahānikṛt"
+      "iast": "tat tallagnāt kendrakoṇāṣṭame saumyāḥ śubhapradāḥ |\nyatra bhāve saiṃhikeyo bhavet tadbhāvahānikṛt",
+      "workingTranslation": {
+        "ru": "Благие [грахи] в кендре, коне или восьмом доме от каждой такой лагны приносят благо. В какой бхаве находится Саймхикея, той бхаве он и вредит.",
+        "en": "Benefics in a kendra, a koṇa or the eighth house from each such lagna bring good. Saiṃhikeya harms whichever bhāva he occupies."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "पापा वा यत्र बहवस्तत्तद्भावविनाशनम् ।\nविरिष्फारिशुभैः पापैस्त्रिषडायस्थितैः शुभम्",
-      "iast": "pāpā vā yatra bahavastattadbhāvavināśanam |\nviriṣphāriśubhaiḥ pāpaistriṣaḍāyasthitaiḥ śubham"
+      "iast": "pāpā vā yatra bahavastattadbhāvavināśanam |\nviriṣphāriśubhaiḥ pāpaistriṣaḍāyasthitaiḥ śubham",
+      "workingTranslation": {
+        "ru": "Где много пагубных [грах], та бхава гибнет. Благо приносят благие [грахи] в Виришпхе и Ари и пагубные в третьем, шестом и Ае.",
+        "en": "Where many malefics are present, that bhāva is ruined. Benefics in Viriṣpha and Ari and malefics in the third, sixth and Āya bring good."
+      },
+      "commentary": {
+        "ru": "Возможен иной разбор viriṣphāriśubhaiḥ.",
+        "en": "viriṣphāriśubhaiḥ admits another analysis."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "एवं प्रत्यब्दमासादौ भावानां फलचिन्तनम् ।\nद्वादशानां दशाऽवृत्त्या दशाश्चायुषि चिन्तयेत्",
-      "iast": "evaṃ pratyabdamāsādau bhāvānāṃ phalacintanam |\ndvādaśānāṃ daśā'vṛttyā daśāścāyuṣi cintayet"
+      "iast": "evaṃ pratyabdamāsādau bhāvānāṃ phalacintanam |\ndvādaśānāṃ daśā'vṛttyā daśāścāyuṣi cintayet",
+      "workingTranslation": {
+        "ru": "Так суди о плодах бхав для каждого года, месяца и прочих сроков. Даши на весь срок жизни рассматривай, повторяя круг двенадцати даш.",
+        "en": "Judge the results of the bhāvas for each year, month and other periods in this way. For the entire span of life consider the daśās by repeating the cycle of twelve."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "एवं सुदर्शनाच्चक्राद् वर्षमासादिजं फलम् ।\nज्ञात्वा तथाष्टवर्गोत्थमुभाभ्यां फलनिर्णयः",
-      "iast": "evaṃ sudarśanāccakrād varṣamāsādijaṃ phalam |\njñātvā tathāṣṭavargotthamubhābhyāṃ phalanirṇayaḥ"
+      "iast": "evaṃ sudarśanāccakrād varṣamāsādijaṃ phalam |\njñātvā tathāṣṭavargotthamubhābhyāṃ phalanirṇayaḥ",
+      "workingTranslation": {
+        "ru": "Узнав так по Сударшана-чакре плод года, месяца и прочих сроков, а также плод по аштаварге, вынеси суждение на основании обоих.",
+        "en": "Having thus found the results for the year, month and other periods from the Sudarśana Cakra and also the results from the aṣṭavarga, reach a judgement from both."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "उभयत्र समत्वे हि सम्पूर्णं तत् फलं वदेत् ।\nविषमत्वे यदाधिक्यं तत्फलं च बलक्रमात्",
-      "iast": "ubhayatra samatve hi sampūrṇaṃ tat phalaṃ vadet |\nviṣamatve yadādhikyaṃ tatphalaṃ ca balakramāt"
+      "iast": "ubhayatra samatve hi sampūrṇaṃ tat phalaṃ vadet |\nviṣamatve yadādhikyaṃ tatphalaṃ ca balakramāt",
+      "workingTranslation": {
+        "ru": "Если оба согласны, предскажи плод во всей полноте. При расхождении предскажи то, что перевешивает, сообразно степени силы.",
+        "en": "If the two agree, predict that result in full. If they differ, predict the result that prevails, in proportion to its strength."
+      }
     }
   ]
 }

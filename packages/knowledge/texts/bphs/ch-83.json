@@ -20,777 +20,1329 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "महर्षे भवता प्रोक्तं फलं स्त्रीणां नृणां पृथक् ।\nअधुना श्रोतुमिच्छामि त्वत्तो वेदविदांवर",
-      "iast": "maharṣe bhavatā proktaṃ phalaṃ strīṇāṃ nṛṇāṃ pṛthak |\nadhunā śrotumicchāmi tvatto vedavidāṃvara"
+      "iast": "maharṣe bhavatā proktaṃ phalaṃ strīṇāṃ nṛṇāṃ pṛthak |\nadhunā śrotumicchāmi tvatto vedavidāṃvara",
+      "workingTranslation": {
+        "ru": "Великий риши, ты рассказал о плодах отдельно для женщин и мужчин. Теперь, о лучший из знатоков Вед, я хочу услышать от тебя [вот о чём].",
+        "en": "Great ṛṣi, you have described the results for women and men separately. Now, O foremost of those who know the Vedas, I wish to hear from you [on this matter]."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "अपुत्रस्य गतिर्नास्ति शास्त्रेषु श्रूयते मुने ।\nअपुत्रः केन पापेन भवतीति वद प्रभो",
-      "iast": "aputrasya gatirnāsti śāstreṣu śrūyate mune |\naputraḥ kena pāpena bhavatīti vada prabho"
+      "iast": "aputrasya gatirnāsti śāstreṣu śrūyate mune |\naputraḥ kena pāpena bhavatīti vada prabho",
+      "workingTranslation": {
+        "ru": "В шастрах, о мудрец, сказано, что тому, у кого нет сына, нет пути [после смерти]. Скажи, владыка, за какой грех человек остаётся без сына?",
+        "en": "The śāstras say, O sage, that a man without a son has no path [after death]. Tell me, Lord, for what sin is a man left without a son?"
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "जन्मलग्नाच्च तज्ज्ञानं कथं दैवविदां भवेत् ।\nअपुत्रस्य सुतप्राप्तेरुपायं कृपयोच्यताम्",
-      "iast": "janmalagnācca tajjñānaṃ kathaṃ daivavidāṃ bhavet |\naputrasya sutaprāpterupāyaṃ kṛpayocyatām"
+      "iast": "janmalagnācca tajjñānaṃ kathaṃ daivavidāṃ bhavet |\naputrasya sutaprāpterupāyaṃ kṛpayocyatām",
+      "workingTranslation": {
+        "ru": "Как знатоки судьбы могут узнать это по лагне рождения? Поведай милостиво, каким способом бездетный может обрести сына.",
+        "en": "How can readers of destiny know this from the birth lagna? Kindly tell me how a man without a son can obtain one."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "साधु पृष्टं त्वया विप्र कथ्यते हि तथा मया ।\nयथोमया हि पृष्टेन शिवेन कथितं पुरा",
-      "iast": "sādhu pṛṣṭaṃ tvayā vipra kathyate hi tathā mayā |\nyathomayā hi pṛṣṭena śivena kathitaṃ purā"
+      "iast": "sādhu pṛṣṭaṃ tvayā vipra kathyate hi tathā mayā |\nyathomayā hi pṛṣṭena śivena kathitaṃ purā",
+      "workingTranslation": {
+        "ru": "Хорошо ты спросил, о брахман. Я расскажу так, как поведал некогда Шива в ответ на вопрос Умы.",
+        "en": "You have asked well, O Brahmin. I shall tell it as Śiva told it long ago when Umā questioned him."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "केन योगेन पापेन ज्ञायतेऽपत्यनाशनम् ।\nतेषां च रक्षणोपायं कृपया नाथ मे वद",
-      "iast": "kena yogena pāpena jñāyate'patyanāśanam |\nteṣāṃ ca rakṣaṇopāyaṃ kṛpayā nātha me vada"
+      "iast": "kena yogena pāpena jñāyate'patyanāśanam |\nteṣāṃ ca rakṣaṇopāyaṃ kṛpayā nātha me vada",
+      "workingTranslation": {
+        "ru": "По какой пагубной йоге узнают о гибели детей? Милостиво расскажи мне, о владыка, и о том, как уберечь их.",
+        "en": "By what malefic yoga can one recognise the loss of children? Kindly tell me, Lord, how they may be protected as well."
+      },
+      "commentary": {
+        "ru": "Возможно, kena yogena pāpena задаёт два вопроса «по какой йоге» и «за какой грех».",
+        "en": "kena yogena pāpena may ask two questions, “by which yoga” and “for what sin”."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "साधु पृष्टं त्वया देवि कथयामि तवाऽधुना ।\nसन्तानहानियोगांश्च तद्रक्षोपायसंयुतान्",
-      "iast": "sādhu pṛṣṭaṃ tvayā devi kathayāmi tavā'dhunā |\nsantānahāniyogāṃśca tadrakṣopāyasaṃyutān"
+      "iast": "sādhu pṛṣṭaṃ tvayā devi kathayāmi tavā'dhunā |\nsantānahāniyogāṃśca tadrakṣopāyasaṃyutān",
+      "workingTranslation": {
+        "ru": "Хорошо ты спросила, богиня. Я расскажу тебе теперь о йогах утраты потомства и о том, как его уберечь.",
+        "en": "You have asked well, Goddess. I shall now tell you the yogas of the loss of offspring and the means of protecting them."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "गुरुलग्नेश दारेशपुत्रस्थानाधिपेषु च ।\nसर्वेषु बलहीनेषु वक्तव्या त्वनपत्यता",
-      "iast": "gurulagneśa dāreśaputrasthānādhipeṣu ca |\nsarveṣu balahīneṣu vaktavyā tvanapatyatā"
+      "iast": "gurulagneśa dāreśaputrasthānādhipeṣu ca |\nsarveṣu balahīneṣu vaktavyā tvanapatyatā",
+      "workingTranslation": {
+        "ru": "Если Гуру, владыка лагны, владыка Дары и владыка места Путры все лишены силы, следует предсказать бездетность.",
+        "en": "If Guru, the lord of the lagna, the lord of Dāra and the lord of the place of Putra all lack strength, predict childlessness."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "रव्यारराहुशनयः सबलाः पुत्रभावगाः ।\nतदाऽनपत्यता चेत् स्युरबलाः पुत्रकारकाः",
-      "iast": "ravyārarāhuśanayaḥ sabalāḥ putrabhāvagāḥ |\ntadā'napatyatā cet syurabalāḥ putrakārakāḥ"
+      "iast": "ravyārarāhuśanayaḥ sabalāḥ putrabhāvagāḥ |\ntadā'napatyatā cet syurabalāḥ putrakārakāḥ",
+      "workingTranslation": {
+        "ru": "Если сильные Рави, Ара, Раху и Шани стоят в бхаве Путры, а караки сыновей слабы, тогда будет бездетность.",
+        "en": "If strong Ravi, Āra, Rāhu and Śani occupy the bhāva of Putra and the kārakas of sons are weak, there will be childlessness."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "पुत्रस्थानगते राहौ कुजेन च निरीक्षिते ।\nकुजक्षेत्रगते वाऽपि सर्पशापात् सुतक्षयः",
-      "iast": "putrasthānagate rāhau kujena ca nirīkṣite |\nkujakṣetragate vā'pi sarpaśāpāt sutakṣayaḥ"
+      "iast": "putrasthānagate rāhau kujena ca nirīkṣite |\nkujakṣetragate vā'pi sarpaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Раху занимает место Путры и на него смотрит Куджа либо он находится во владении Куджи, сыновья гибнут из-за проклятия змеи.",
+        "en": "If Rāhu occupies the place of Putra and is aspected by Kuja, or is in Kuja’s domain, the loss of sons is due to a serpent’s curse."
+      },
+      "commentary": {
+        "ru": "Неясно, сохраняется ли для второго варианта условие о пятом доме.",
+        "en": "Whether the fifth house condition holds in the second case is unclear."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "पुत्रशे राहुसंयुक्ते पुत्रस्थे भानुनन्दने ।\nचन्द्रेण संयुते दृष्टे सर्पशापात् सुतक्षयः",
-      "iast": "putraśe rāhusaṃyukte putrasthe bhānunandane |\ncandreṇa saṃyute dṛṣṭe sarpaśāpāt sutakṣayaḥ"
+      "iast": "putraśe rāhusaṃyukte putrasthe bhānunandane |\ncandreṇa saṃyute dṛṣṭe sarpaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Путры соединён с Раху, а Бханунандана в Путре соединён с Чандрой или находится под его дришти, сыновья гибнут из-за проклятия змеи.",
+        "en": "If the lord of Putra joins Rāhu and Bhānunandana in Putra is joined or aspected by Candra, the loss of sons is due to a serpent’s curse."
+      },
+      "commentary": {
+        "ru": "Возможно, связь с Чандрой относится к владыке Путры. Союз «или» восполнен.",
+        "en": "The link to Candra may concern the lord of Putra. “Or” is supplied."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "कारके राहुसंयुक्ते पुत्रेशे बलवर्जिते ।\nलग्नेशे कुजसंयुक्ते सर्पशापात् सुतक्षयः",
-      "iast": "kārake rāhusaṃyukte putreśe balavarjite |\nlagneśe kujasaṃyukte sarpaśāpāt sutakṣayaḥ"
+      "iast": "kārake rāhusaṃyukte putreśe balavarjite |\nlagneśe kujasaṃyukte sarpaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если карака соединён с Раху, владыка Путры лишён силы, а владыка лагны соединён с Куджей, сыновья гибнут из-за проклятия змеи.",
+        "en": "If the kāraka joins Rāhu, the lord of Putra lacks strength and the lord of the lagna joins Kuja, the loss of sons is due to a serpent’s curse."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "कारके भौमसंयुक्ते लग्ने च राहुसंयुते ।\nपुत्रस्थानाधिपे दुःस्थे सर्पशापात् सुतक्षयः",
-      "iast": "kārake bhaumasaṃyukte lagne ca rāhusaṃyute |\nputrasthānādhipe duḥsthe sarpaśāpāt sutakṣayaḥ"
+      "iast": "kārake bhaumasaṃyukte lagne ca rāhusaṃyute |\nputrasthānādhipe duḥsthe sarpaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если карака соединён с Бхаумой, в лагне Раху, а владыка места Путры расположен неблагоприятно, сыновья гибнут из-за проклятия змеи.",
+        "en": "If the kāraka joins Bhauma, Rāhu occupies the lagna and the lord of the place of Putra is ill placed, the loss of sons is due to a serpent’s curse."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "भौमांशे भौमसंयुक्ते पुत्रेशे सोमनन्दने ।\nराहुमान्दियुते लग्ने सर्पशापात् सुतक्षयः",
-      "iast": "bhaumāṃśe bhaumasaṃyukte putreśe somanandane |\nrāhumāndiyute lagne sarpaśāpāt sutakṣayaḥ"
+      "iast": "bhaumāṃśe bhaumasaṃyukte putreśe somanandane |\nrāhumāndiyute lagne sarpaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Соманандана, владыка Путры, в амше Бхаумы соединён с Бхаумой, а в лагне Раху и Манди, сыновья гибнут из-за проклятия змеи.",
+        "en": "If Somanandana, lord of Putra, joins Bhauma in Bhauma’s aṃśa and Rāhu and Māndi occupy the lagna, the loss of sons is due to a serpent’s curse."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "पुत्रभावे कुजक्षेत्रे पुत्रेशे राहुसंयुते ।\nसौम्यदृष्टे युते वाऽपि सर्पशापात् सुतक्षयः",
-      "iast": "putrabhāve kujakṣetre putreśe rāhusaṃyute |\nsaumyadṛṣṭe yute vā'pi sarpaśāpāt sutakṣayaḥ"
+      "iast": "putrabhāve kujakṣetre putreśe rāhusaṃyute |\nsaumyadṛṣṭe yute vā'pi sarpaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если бхава Путры приходится на владение Куджи, а владыка Путры соединён с Раху и на него смотрит благая [граха] или соединяется с ним, сыновья гибнут из-за проклятия змеи.",
+        "en": "If the bhāva of Putra falls in Kuja’s domain and its lord joins Rāhu and is aspected or joined by a benefic, the loss of sons is due to a serpent’s curse."
+      },
+      "commentary": {
+        "ru": "Возможно, Saumya означает Будху.",
+        "en": "Saumya may denote Budha."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "पुत्रस्था भानुमन्दाराः स्वभानुः शशिजोऽङ्गिराः ।\nनिर्बलौ पुत्रलग्नेशौ सर्पशापात् सुतक्षयः",
-      "iast": "putrasthā bhānumandārāḥ svabhānuḥ śaśijo'ṅgirāḥ |\nnirbalau putralagneśau sarpaśāpāt sutakṣayaḥ"
+      "iast": "putrasthā bhānumandārāḥ svabhānuḥ śaśijo'ṅgirāḥ |\nnirbalau putralagneśau sarpaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если в Путре стоят Бхану, Манда, Ара, [Сварбхану], Шашиджа и Ангирас, а владыки Путры и лагны слабы, сыновья гибнут из-за проклятия змеи.",
+        "en": "If Bhānu, Manda, Āra, [Svarbhānu], Śaśija and Aṅgiras occupy Putra and the lords of Putra and the lagna are weak, the loss of sons is due to a serpent’s curse."
+      },
+      "commentary": {
+        "ru": "Не исключено деление на два отдельных перечня грах.",
+        "en": "Two separate lists of grahas are possible."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "लग्नेशे राहुसंयुक्ते पुत्रेशे भोमसंयुते ।\nकारके राहुयुक्ते वा सर्पशापात् सुतक्षयः",
-      "iast": "lagneśe rāhusaṃyukte putreśe bhomasaṃyute |\nkārake rāhuyukte vā sarpaśāpāt sutakṣayaḥ"
+      "iast": "lagneśe rāhusaṃyukte putreśe bhomasaṃyute |\nkārake rāhuyukte vā sarpaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны соединён с Раху, а владыка Путры — с Бхаумой или же карака — с Раху, сыновья гибнут из-за проклятия змеи.",
+        "en": "If the lord of the lagna joins Rāhu and the lord of Putra joins Bhauma, or the kāraka joins Rāhu, the loss of sons is due to a serpent’s curse."
+      },
+      "commentary": {
+        "ru": "Неясно, относится ли первое условие также к варианту с каракой.",
+        "en": "The first condition may also apply to the case involving the kāraka."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "ग्रहयोगवशेनैवं नृणां ज्ञात्वाऽनपत्यता ।\nतद्दोषपरिहारार्थं नागपूजां समारभेत्",
-      "iast": "grahayogavaśenaivaṃ nṛṇāṃ jñātvā'napatyatā |\ntaddoṣaparihārārthaṃ nāgapūjāṃ samārabhet"
+      "iast": "grahayogavaśenaivaṃ nṛṇāṃ jñātvā'napatyatā |\ntaddoṣaparihārārthaṃ nāgapūjāṃ samārabhet",
+      "workingTranslation": {
+        "ru": "Распознав так по йоге грах бездетность человека, для устранения этого изъяна следует приступить к почитанию нагов.",
+        "en": "Having thus recognised a person’s childlessness from the yoga of the grahas, one should undertake the worship of the nāgas to remove this affliction."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "स्वगृह्योक्तविधानेन प्रतिष्ठां कारयेत् सुधीः ।\nनागमूर्ति सुवर्णेन कृत्वा पूजां समाचरेत्",
-      "iast": "svagṛhyoktavidhānena pratiṣṭhāṃ kārayet sudhīḥ |\nnāgamūrti suvarṇena kṛtvā pūjāṃ samācaret"
+      "iast": "svagṛhyoktavidhānena pratiṣṭhāṃ kārayet sudhīḥ |\nnāgamūrti suvarṇena kṛtvā pūjāṃ samācaret",
+      "workingTranslation": {
+        "ru": "Сведущий, изготовив из золота изображение нага, пусть устроит его освящение по правилам своей грихья-[сутры] и совершит поклонение.",
+        "en": "Having made a golden image of a nāga, the learned man should have it consecrated according to his own gṛhya [sūtra] and offer worship."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "गोभूतिलहिरण्यादि दद्याद् वित्तानुसारतः ।\nएवं कृते तु नागेन्द्रप्रसादात् वर्धते कुलम्",
-      "iast": "gobhūtilahiraṇyādi dadyād vittānusārataḥ |\nevaṃ kṛte tu nāgendraprasādāt vardhate kulam"
+      "iast": "gobhūtilahiraṇyādi dadyād vittānusārataḥ |\nevaṃ kṛte tu nāgendraprasādāt vardhate kulam",
+      "workingTranslation": {
+        "ru": "По достатку пусть раздаст коров, землю, кунжут, золото и прочее. Когда это исполнено, род разрастается по милости владыки нагов.",
+        "en": "Let him give cows, land, sesame, gold and the like according to his means. When this is done, the lineage grows by the grace of the lord of the nāgas."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "पुत्रस्थानं गते भानौ नीचे मन्दांशकस्थिते ।\nपार्श्वयोः क्रूरसम्बन्धे पितृशापात् सुतक्षयः",
-      "iast": "putrasthānaṃ gate bhānau nīce mandāṃśakasthite |\npārśvayoḥ krūrasambandhe pitṛśāpāt sutakṣayaḥ"
+      "iast": "putrasthānaṃ gate bhānau nīce mandāṃśakasthite |\npārśvayoḥ krūrasambandhe pitṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Бхану в месте Путры в падении, в амше Манды, и с обеих сторон связан с жестокими [грахами], сыновья гибнут из-за проклятия отца.",
+        "en": "If Bhānu occupies the place of Putra in debilitation, in Manda’s aṃśa, with cruel [grahas] on either side, the loss of sons is due to the father’s curse."
+      },
+      "commentary": {
+        "ru": "Возможны отдельные условия для падения и амши Манды.",
+        "en": "Debilitation and Manda’s aṃśa may be separate conditions."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "पुत्रस्थानाधिपे भानौ त्रिकोणे पापसंयुते ।\nक्रूरान्तरे पापदृष्टे पितृशापात् सुतक्षयः",
-      "iast": "putrasthānādhipe bhānau trikoṇe pāpasaṃyute |\nkrūrāntare pāpadṛṣṭe pitṛśāpāt sutakṣayaḥ"
+      "iast": "putrasthānādhipe bhānau trikoṇe pāpasaṃyute |\nkrūrāntare pāpadṛṣṭe pitṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Бхану, владыка места Путры, в триконе соединён с пагубной [грахой], стоит между жестокими и под дришти пагубной, сыновья гибнут из-за проклятия отца.",
+        "en": "If Bhānu, lord of the place of Putra, is in a trikoṇa, joined by a malefic, hemmed in by cruel grahas and aspected by a malefic, the loss of sons is due to the father’s curse."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "भानुराशिस्थिते जीवे पुत्रेशे भानुसंयुते ।\nपुत्रे लग्ने च पापाढ्ये पितृशापात् सुतक्षयः",
-      "iast": "bhānurāśisthite jīve putreśe bhānusaṃyute |\nputre lagne ca pāpāḍhye pitṛśāpāt sutakṣayaḥ"
+      "iast": "bhānurāśisthite jīve putreśe bhānusaṃyute |\nputre lagne ca pāpāḍhye pitṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Джива находится в раши Бхану, владыка Путры соединён с Бхану, а Путра и лагна заняты пагубными [грахами], сыновья гибнут из-за проклятия отца.",
+        "en": "If Jīva occupies Bhānu’s rāśi, the lord of Putra joins Bhānu and malefics occupy Putra and the lagna, the loss of sons is due to the father’s curse."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "लग्नेशे दुर्बले पुत्रे पुत्रेशे भानुसंयुते ।\nपुत्रे लग्ने पापयुते पितृशापात् सुतक्षयः",
-      "iast": "lagneśe durbale putre putreśe bhānusaṃyute |\nputre lagne pāpayute pitṛśāpāt sutakṣayaḥ"
+      "iast": "lagneśe durbale putre putreśe bhānusaṃyute |\nputre lagne pāpayute pitṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если слабый владыка лагны в Путре, владыка Путры соединён с Бхану, а в Путре и лагне стоят пагубные [грахи], сыновья гибнут из-за проклятия отца.",
+        "en": "If the weak lord of the lagna occupies Putra, the lord of Putra joins Bhānu and malefics occupy Putra and the lagna, the loss of sons is due to the father’s curse."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "पितृस्थानाधिपे पुत्रे पुत्रेशे वापि कर्मगे ।\nपुत्रे लग्ने च पापाढ्ये पितृशापात् सुतक्षयः",
-      "iast": "pitṛsthānādhipe putre putreśe vāpi karmage |\nputre lagne ca pāpāḍhye pitṛśāpāt sutakṣayaḥ"
+      "iast": "pitṛsthānādhipe putre putreśe vāpi karmage |\nputre lagne ca pāpāḍhye pitṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка дома отца в Путре или владыка Путры в Карме, а в Путре и лагне пагубные [грахи], сыновья гибнут из-за проклятия отца.",
+        "en": "If the lord of the father’s house is in Putra or the lord of Putra is in Karma, and malefics occupy Putra and the lagna, the loss of sons is due to the father’s curse."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "पितृस्थानाधिपे भौमः पुत्रेशेन समन्वितः ।\nलग्ने पुत्रे पितृस्थाने पापे सन्ततिनाशनम्",
-      "iast": "pitṛsthānādhipe bhaumaḥ putreśena samanvitaḥ |\nlagne putre pitṛsthāne pāpe santatināśanam"
+      "iast": "pitṛsthānādhipe bhaumaḥ putreśena samanvitaḥ |\nlagne putre pitṛsthāne pāpe santatināśanam",
+      "workingTranslation": {
+        "ru": "Если Бхаума, владыка дома отца, соединён с владыкой Путры, а в лагне, Путре и доме отца стоят пагубные [грахи], потомство гибнет.",
+        "en": "If Bhauma, lord of the father’s house, joins the lord of Putra and malefics occupy the lagna, Putra and the father’s house, the offspring perish."
+      },
+      "commentary": {
+        "ru": "Возможно, при владыке дома отца стоит Бхаума.",
+        "en": "Bhauma may accompany the lord of the father’s house."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "पितृस्थानाधिपे दुःस्थे कारके पापराशिगे ।\nसपापौ पुत्रलग्नेशौ पितृशापात् सुतक्षयः",
-      "iast": "pitṛsthānādhipe duḥsthe kārake pāparāśige |\nsapāpau putralagneśau pitṛśāpāt sutakṣayaḥ"
+      "iast": "pitṛsthānādhipe duḥsthe kārake pāparāśige |\nsapāpau putralagneśau pitṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка дома отца расположен неблагоприятно, карака в раши пагубной грахи, а владыки Путры и лагны соединены с пагубными, сыновья гибнут из-за проклятия отца.",
+        "en": "If the lord of the father’s house is ill placed, the kāraka is in a malefic’s rāśi and the lords of Putra and the lagna join malefics, the loss of sons is due to the father’s curse."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "लग्नपञ्चमभावस्था भानुभौमशनैश्चराः ।\nरन्ध्रे रिष्फे राहुजीवौ पितृशापात् सुतक्षयः",
-      "iast": "lagnapañcamabhāvasthā bhānubhaumaśanaiścarāḥ |\nrandhre riṣphe rāhujīvau pitṛśāpāt sutakṣayaḥ"
+      "iast": "lagnapañcamabhāvasthā bhānubhaumaśanaiścarāḥ |\nrandhre riṣphe rāhujīvau pitṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Бхану, Бхаума и Шанайшчара занимают лагну и пятую бхаву, а Раху и Джива — Рандхру и Ришпху, сыновья гибнут из-за проклятия отца.",
+        "en": "If Bhānu, Bhauma and Śanaiścara occupy the lagna and the fifth bhāva, and Rāhu and Jīva occupy Randhra and Riṣpha, the loss of sons is due to the father’s curse."
+      },
+      "commentary": {
+        "ru": "Распределение первых трёх грах между двумя домами не дано.",
+        "en": "How the first three grahas are distributed between the two houses is unspecified."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "लग्नादष्टमगे भानौ पुत्रस्थे भानुनन्दने ।\nपुत्रेशे राहुसंयुक्ते लग्ने पापे सुतक्षयः",
-      "iast": "lagnādaṣṭamage bhānau putrasthe bhānunandane |\nputreśe rāhusaṃyukte lagne pāpe sutakṣayaḥ"
+      "iast": "lagnādaṣṭamage bhānau putrasthe bhānunandane |\nputreśe rāhusaṃyukte lagne pāpe sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Бхану в восьмом от лагны, Бханунандана в Путре, владыка Путры соединён с Раху, а в лагне пагубная [граха], сыновья гибнут.",
+        "en": "If Bhānu is eighth from the lagna, Bhānunandana is in Putra, the lord of Putra joins Rāhu and a malefic is in the lagna, sons perish."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "व्ययेशे लग्नभावस्थे रन्ध्रेशे पुत्रराशिगे ।\nपितृस्थानाधिपे रन्ध्रे पितृशापात् सुतक्षयः",
-      "iast": "vyayeśe lagnabhāvasthe randhreśe putrarāśige |\npitṛsthānādhipe randhre pitṛśāpāt sutakṣayaḥ"
+      "iast": "vyayeśe lagnabhāvasthe randhreśe putrarāśige |\npitṛsthānādhipe randhre pitṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в бхаве лагны, владыка Рандхры в знаке Путры, а владыка дома отца в Рандхре, сыновья гибнут из-за проклятия отца.",
+        "en": "If the lord of Vyaya occupies the lagna bhāva, the lord of Randhra occupies the sign of Putra and the lord of the father’s house is in Randhra, the loss of sons is due to the father’s curse."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "रोगेशे पुत्रभावस्थे पितृस्थानाधिपे रिपौ ।\nकारके राहुसंयुक्ते पितृशापात् सुतक्षयः",
-      "iast": "rogeśe putrabhāvasthe pitṛsthānādhipe ripau |\nkārake rāhusaṃyukte pitṛśāpāt sutakṣayaḥ"
+      "iast": "rogeśe putrabhāvasthe pitṛsthānādhipe ripau |\nkārake rāhusaṃyukte pitṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Роги в бхаве Путры, владыка дома отца в Рипу, а карака соединён с Раху, сыновья гибнут из-за проклятия отца.",
+        "en": "If the lord of Roga is in the bhāva of Putra, the lord of the father’s house is in Ripu and the kāraka joins Rāhu, the loss of sons is due to the father’s curse."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "तद्दोषपरिहारार्थं गयाश्राद्धं च कारयेत् ।\nब्राह्मणान् भोजयेदत्र अयुतं वा सहस्रकम्",
-      "iast": "taddoṣaparihārārthaṃ gayāśrāddhaṃ ca kārayet |\nbrāhmaṇān bhojayedatra ayutaṃ vā sahasrakam"
+      "iast": "taddoṣaparihārārthaṃ gayāśrāddhaṃ ca kārayet |\nbrāhmaṇān bhojayedatra ayutaṃ vā sahasrakam",
+      "workingTranslation": {
+        "ru": "Чтобы устранить этот изъян, следует устроить шраддху в Гае и там накормить десять тысяч или тысячу брахманов.",
+        "en": "To remove this affliction one should have a śrāddha performed at Gayā and feed ten thousand or a thousand Brahmins there."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "अथवा कन्यकादानं गोदानं च समाचरेत् ।\nएवं कृते पितुः शापान्मुच्यते नाऽत्र संशयः",
-      "iast": "athavā kanyakādānaṃ godānaṃ ca samācaret |\nevaṃ kṛte pituḥ śāpānmucyate nā'tra saṃśayaḥ"
+      "iast": "athavā kanyakādānaṃ godānaṃ ca samācaret |\nevaṃ kṛte pituḥ śāpānmucyate nā'tra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Либо следует выдать дочь замуж и подарить корову. Кто исполнит это, несомненно освободится от проклятия отца.",
+        "en": "Alternatively, one should give a daughter in marriage and make a gift of a cow. Whoever does this is undoubtedly freed from the father’s curse."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "वर्धते च कुलं तस्य पुत्रपौत्रदिभिः सदा ।\nग्रहयोगवशादेवं फलं ब्रूयात् विचक्षणः",
-      "iast": "vardhate ca kulaṃ tasya putrapautradibhiḥ sadā |\ngrahayogavaśādevaṃ phalaṃ brūyāt vicakṣaṇaḥ"
+      "iast": "vardhate ca kulaṃ tasya putrapautradibhiḥ sadā |\ngrahayogavaśādevaṃ phalaṃ brūyāt vicakṣaṇaḥ",
+      "workingTranslation": {
+        "ru": "Род его будет непрестанно умножаться сыновьями, внуками и дальнейшими потомками. Так знаток пусть предсказывает плод по йоге грах.",
+        "en": "His lineage will continually grow through sons, grandsons and later descendants. Thus should the discerning predict the result from the yoga of the grahas."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "पुत्रस्थानाधिपे चन्द्रे नीचे वा पापमध्यगे ।\nहिबुके पञ्चमे पापे मातृशापात् सुतक्षयः",
-      "iast": "putrasthānādhipe candre nīce vā pāpamadhyage |\nhibuke pañcame pāpe mātṛśāpāt sutakṣayaḥ"
+      "iast": "putrasthānādhipe candre nīce vā pāpamadhyage |\nhibuke pañcame pāpe mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Чандра, владыка места Путры, в падении или между пагубными [грахами], а в Хибуке и пятом доме стоят пагубные, сыновья гибнут из-за проклятия матери.",
+        "en": "If Candra, lord of the place of Putra, is debilitated or between malefics, and malefics occupy Hibuka and the fifth house, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "लाभे मन्दसमायुक्ते मातृस्थाने शुभेतरे ।\nनीचे पञ्चमगे चन्द्रे मातृशापात् सुतक्षयः",
-      "iast": "lābhe mandasamāyukte mātṛsthāne śubhetare |\nnīce pañcamage candre mātṛśāpāt sutakṣayaḥ"
+      "iast": "lābhe mandasamāyukte mātṛsthāne śubhetare |\nnīce pañcamage candre mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Лабха занята Мандой, в доме матери неблагая [граха], а Чандра в падении в пятом доме, сыновья гибнут из-за проклятия матери.",
+        "en": "If Manda occupies Lābha, a malefic occupies the mother’s house and Candra is debilitated in the fifth, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "पुत्रस्थानाधिपे दुःस्थे लग्नेशे नीचराशिगे ।\nचन्द्रे च पापसंयुक्ते मातृशापात् सुतक्षयः",
-      "iast": "putrasthānādhipe duḥsthe lagneśe nīcarāśige |\ncandre ca pāpasaṃyukte mātṛśāpāt sutakṣayaḥ"
+      "iast": "putrasthānādhipe duḥsthe lagneśe nīcarāśige |\ncandre ca pāpasaṃyukte mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка места Путры расположен неблагоприятно, владыка лагны в знаке падения, а Чандра соединён с пагубной [грахой], сыновья гибнут из-за проклятия матери.",
+        "en": "If the lord of the place of Putra is ill placed, the lord of the lagna is in his sign of debilitation and Candra joins a malefic, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "पुत्रेशेऽष्टारिरिष्फेस्थे चन्द्रे पापांशसंगते ।\nलग्ने पुत्रे च पापाढ्ये मातृशापात् सुतक्षयः",
-      "iast": "putreśe'ṣṭāririṣphesthe candre pāpāṃśasaṃgate |\nlagne putre ca pāpāḍhye mātṛśāpāt sutakṣayaḥ"
+      "iast": "putreśe'ṣṭāririṣphesthe candre pāpāṃśasaṃgate |\nlagne putre ca pāpāḍhye mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Путры в восьмом, в Ари или Ришпхе, Чандра в амше пагубной [грахи], а в лагне и Путре пагубные [грахи], сыновья гибнут из-за проклятия матери.",
+        "en": "If the lord of Putra is in the eighth, Ari or Riṣpha, Candra occupies a malefic’s aṃśa and malefics occupy the lagna and Putra, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "पुत्रस्थानाधिपे चन्द्रे मन्दराह्वारसंयुते ।\nभाग्ये वा पुत्रभावे वा मातृशापात् सुतक्षयः",
-      "iast": "putrasthānādhipe candre mandarāhvārasaṃyute |\nbhāgye vā putrabhāve vā mātṛśāpāt sutakṣayaḥ"
+      "iast": "putrasthānādhipe candre mandarāhvārasaṃyute |\nbhāgye vā putrabhāve vā mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Чандра, владыка места Путры, соединён с Мандой, Раху и Арой в Бхагье или в бхаве Путры, сыновья гибнут из-за проклятия матери.",
+        "en": "If Candra, lord of the place of Putra, joins Manda, Rāhu and Āra in Bhāgya or in the bhāva of Putra, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "मातृस्थानाधिपे भौमे शनिराहुसमन्विते ।\nचन्द्रभानुयुते पुत्रे लग्ने वा सन्ततिक्षयः",
-      "iast": "mātṛsthānādhipe bhaume śanirāhusamanvite |\ncandrabhānuyute putre lagne vā santatikṣayaḥ"
+      "iast": "mātṛsthānādhipe bhaume śanirāhusamanvite |\ncandrabhānuyute putre lagne vā santatikṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Бхаума, владыка дома матери, соединён с Шани и Раху, а Чандра и Бхану находятся в Путре или в лагне, потомство гибнет.",
+        "en": "If Bhauma, lord of the mother’s house, joins Śani and Rāhu and Candra and Bhānu occupy Putra or the lagna, the offspring perish."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "लग्नात्मजेशौ शत्रुस्थौ रन्ध्रे मात्रधिपः स्थितः ।\nपितृनाशाधिपौ लग्ने मातृशापात् सुतक्षयः",
-      "iast": "lagnātmajeśau śatrusthau randhre mātradhipaḥ sthitaḥ |\npitṛnāśādhipau lagne mātṛśāpāt sutakṣayaḥ"
+      "iast": "lagnātmajeśau śatrusthau randhre mātradhipaḥ sthitaḥ |\npitṛnāśādhipau lagne mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыки лагны и Атмаджи в Шатру, владыка дома матери в Рандхре, а владыки дома отца и Наши в лагне, сыновья гибнут из-за проклятия матери.",
+        "en": "If the lords of the lagna and Ātmaja are in Śatru, the lord of the mother’s house is in Randhra and the lords of the father’s house and Nāśa occupy the lagna, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "षष्ठाष्टमेशौ लग्नस्थौ व्यये मात्रधिपः सुते ।\nचन्द्रजीवौ पापयुक्तौ मातृशापात् सुतक्षयः",
-      "iast": "ṣaṣṭhāṣṭameśau lagnasthau vyaye mātradhipaḥ sute |\ncandrajīvau pāpayuktau mātṛśāpāt sutakṣayaḥ"
+      "iast": "ṣaṣṭhāṣṭameśau lagnasthau vyaye mātradhipaḥ sute |\ncandrajīvau pāpayuktau mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыки шестого и восьмого домов в лагне, владыка дома матери во Вьяе, а Чандра и Джива в Суте соединены с пагубной [грахой], сыновья гибнут из-за проклятия матери.",
+        "en": "If the lords of the sixth and eighth are in the lagna, the lord of the mother’s house is in Vyaya and Candra and Jīva join a malefic in Suta, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "पापमध्यगते लग्ने क्षीणे चन्द्रे च सप्तम ।\nमातृपुत्रे राहुमन्दौ मातृशापात् सुतक्षयः",
-      "iast": "pāpamadhyagate lagne kṣīṇe candre ca saptama |\nmātṛputre rāhumandau mātṛśāpāt sutakṣayaḥ"
+      "iast": "pāpamadhyagate lagne kṣīṇe candre ca saptama |\nmātṛputre rāhumandau mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если лагна между пагубными [грахами], убывающий Чандра в седьмом, а Раху и Манда в доме матери и в Путре, сыновья гибнут из-за проклятия матери.",
+        "en": "If the lagna lies between malefics, waning Candra is in the seventh and Rāhu and Manda occupy the mother’s house and Putra, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "नाशस्थानाधिपे पुत्रे पुत्रेशे नाशराशिगे ।\nचन्द्रमातृपतौ दुःस्थे मातृशापात् सुतक्षयः",
-      "iast": "nāśasthānādhipe putre putreśe nāśarāśige |\ncandramātṛpatau duḥsthe mātṛśāpāt sutakṣayaḥ"
+      "iast": "nāśasthānādhipe putre putreśe nāśarāśige |\ncandramātṛpatau duḥsthe mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Наши в Путре, владыка Путры в знаке Наши, а Чандра, владыка дома матери, расположен неблагоприятно, сыновья гибнут из-за проклятия матери.",
+        "en": "If the lord of Nāśa is in Putra, the lord of Putra is in the sign of Nāśa and Candra, lord of the mother’s house, is ill placed, the loss of sons is due to the mother’s curse."
+      },
+      "commentary": {
+        "ru": "Возможно, candramātṛpatau объединяет Чандру и владыку дома матери как две грахи, но дано единственное число.",
+        "en": "candramātṛpatau may combine Candra and the lord of the mother’s house as two grahas despite the singular."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "चन्द्रक्षेत्रे यदा लग्ने कुजराहुसमन्विते ।\nचन्द्रमन्दौ पुत्रसंस्थौ मातृशापात् सुतक्षयः",
-      "iast": "candrakṣetre yadā lagne kujarāhusamanvite |\ncandramandau putrasaṃsthau mātṛśāpāt sutakṣayaḥ"
+      "iast": "candrakṣetre yadā lagne kujarāhusamanvite |\ncandramandau putrasaṃsthau mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если в лагне владение Чандры с Куджей и Раху, а Чандра и Манда в Путре, сыновья гибнут из-за проклятия матери.",
+        "en": "If Candra’s domain rises in the lagna with Kuja and Rāhu, and Candra and Manda are in Putra, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "लग्ने पुत्रे मृतौ रिष्फे कुजो राहू रविः शनिः ।\nमातृलग्नाधिपौ दुःस्थौ मातृशापात् सुतक्षयः",
-      "iast": "lagne putre mṛtau riṣphe kujo rāhū raviḥ śaniḥ |\nmātṛlagnādhipau duḥsthau mātṛśāpāt sutakṣayaḥ"
+      "iast": "lagne putre mṛtau riṣphe kujo rāhū raviḥ śaniḥ |\nmātṛlagnādhipau duḥsthau mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Куджа, Раху, Рави и Шани занимают соответственно лагну, Путру, Мрити и Ришпху, а владыки дома матери и лагны расположены неблагоприятно, сыновья гибнут из-за проклятия матери.",
+        "en": "If Kuja, Rāhu, Ravi and Śani occupy the lagna, Putra, Mṛti and Riṣpha respectively and the lords of the mother’s house and the lagna are ill placed, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "नाशस्थानं गते जीवे कुजराहुसमन्विते ।\nपुत्रस्थानौ मन्दचन्द्रौ मातृशापात् सुतक्षयः",
-      "iast": "nāśasthānaṃ gate jīve kujarāhusamanvite |\nputrasthānau mandacandrau mātṛśāpāt sutakṣayaḥ"
+      "iast": "nāśasthānaṃ gate jīve kujarāhusamanvite |\nputrasthānau mandacandrau mātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Джива в доме Наши соединён с Куджей и Раху, а Манда и Чандра стоят в Путре, сыновья гибнут из-за проклятия матери.",
+        "en": "If Jīva joins Kuja and Rāhu in the house of Nāśa and Manda and Candra occupy Putra, the loss of sons is due to the mother’s curse."
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "एवं योगं बुधैदृष्ट्वा विज्ञेया त्वनपत्यता ।\nततः सन्तानरक्षार्थं कर्त्तव्या शान्तिरुत्तमा",
-      "iast": "evaṃ yogaṃ budhaidṛṣṭvā vijñeyā tvanapatyatā |\ntataḥ santānarakṣārthaṃ karttavyā śāntiruttamā"
+      "iast": "evaṃ yogaṃ budhaidṛṣṭvā vijñeyā tvanapatyatā |\ntataḥ santānarakṣārthaṃ karttavyā śāntiruttamā",
+      "workingTranslation": {
+        "ru": "Так, увидев йогу, знатоки должны распознать бездетность. Затем ради сохранения потомства следует совершить наилучший обряд умиротворения.",
+        "en": "Thus on seeing the yoga the learned should recognise childlessness. Then, to protect the offspring, one should perform the best rite of appeasement."
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "सेतुस्नानं प्रकर्तव्यं गायत्रीलक्षसंख्यका ।\nरौप्यमात्रं पयः पीत्वा ग्रहदानं प्रयत्नतः",
-      "iast": "setusnānaṃ prakartavyaṃ gāyatrīlakṣasaṃkhyakā |\nraupyamātraṃ payaḥ pītvā grahadānaṃ prayatnataḥ"
+      "iast": "setusnānaṃ prakartavyaṃ gāyatrīlakṣasaṃkhyakā |\nraupyamātraṃ payaḥ pītvā grahadānaṃ prayatnataḥ",
+      "workingTranslation": {
+        "ru": "Надо совершить омовение у Сету и повторить Гаятри сто тысяч раз. Выпив молока [из серебряного сосуда], с усердием поднести дары грахам.",
+        "en": "One should bathe at Setu and recite the Gāyatrī a hundred thousand times. After drinking milk [from a silver vessel], one should carefully make offerings to the grahas."
+      },
+      "commentary": {
+        "ru": "Неясно, относится ли серебро к сосуду с молоком либо к отдельному дару.",
+        "en": "The silver may refer to the milk vessel or a separate gift."
+      }
     },
     {
       "id": "v49",
       "number": "49",
       "kind": "shloka",
       "devanagari": "ब्राह्मणान् भोजयेत्तद्वदश्वत्थस्य प्रदक्षिणम् ।\nकर्तव्यं भक्तियुक्तेन चाष्टोत्तरसहस्रकम्",
-      "iast": "brāhmaṇān bhojayettadvadaśvatthasya pradakṣiṇam |\nkartavyaṃ bhaktiyuktena cāṣṭottarasahasrakam"
+      "iast": "brāhmaṇān bhojayettadvadaśvatthasya pradakṣiṇam |\nkartavyaṃ bhaktiyuktena cāṣṭottarasahasrakam",
+      "workingTranslation": {
+        "ru": "Следует также накормить брахманов и с преданностью обойти ашваттху тысячу восемь раз, держа её по правую руку.",
+        "en": "One should also feed Brahmins and devoutly walk around the aśvattha tree one thousand and eight times, keeping it on one’s right."
+      }
     },
     {
       "id": "v50",
       "number": "50",
       "kind": "shloka",
       "devanagari": "एवं कृते महादेवि शापान्मोक्षो भविष्यति ।\nसुपुत्रं लभते पश्चात् कुलवृद्धिश्च जायते",
-      "iast": "evaṃ kṛte mahādevi śāpānmokṣo bhaviṣyati |\nsuputraṃ labhate paścāt kulavṛddhiśca jāyate"
+      "iast": "evaṃ kṛte mahādevi śāpānmokṣo bhaviṣyati |\nsuputraṃ labhate paścāt kulavṛddhiśca jāyate",
+      "workingTranslation": {
+        "ru": "Когда это исполнено, о великая богиня, придёт освобождение от проклятия. Затем человек обретёт достойного сына, и род его разрастётся.",
+        "en": "When this is done, great Goddess, release from the curse will follow. The man will then obtain a worthy son and his lineage will grow."
+      }
     },
     {
       "id": "v51",
       "number": "51",
       "kind": "shloka",
       "devanagari": "अथो योगान् प्रवक्ष्यामि भ्रातृशापसमुद्भवान् ।\nयज्ज्ञात्वाऽपत्यरक्षार्थं यत्नं कुर्याद् विचक्षणः",
-      "iast": "atho yogān pravakṣyāmi bhrātṛśāpasamudbhavān |\nyajjñātvā'patyarakṣārthaṃ yatnaṃ kuryād vicakṣaṇaḥ"
+      "iast": "atho yogān pravakṣyāmi bhrātṛśāpasamudbhavān |\nyajjñātvā'patyarakṣārthaṃ yatnaṃ kuryād vicakṣaṇaḥ",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу о йогах, возникающих от проклятия брата. Распознав их, знаток должен приложить усилия, чтобы уберечь детей.",
+        "en": "Now I shall tell you of the yogas arising from a brother’s curse. Recognising them, the discerning should take pains to protect the children."
+      }
     },
     {
       "id": "v52",
       "number": "52",
       "kind": "shloka",
       "devanagari": "भ्रातृस्थानाधिपे पुत्रे कुजराहुसमन्विते ।\nपुत्रलग्नेश्वरौ रन्ध्रे भ्रातृशापात् सुतक्षयः",
-      "iast": "bhrātṛsthānādhipe putre kujarāhusamanvite |\nputralagneśvarau randhre bhrātṛśāpāt sutakṣayaḥ"
+      "iast": "bhrātṛsthānādhipe putre kujarāhusamanvite |\nputralagneśvarau randhre bhrātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка дома братьев в Путре соединён с Куджей и Раху, а владыки Путры и лагны в Рандхре, сыновья гибнут из-за проклятия брата.",
+        "en": "If the lord of the house of brothers joins Kuja and Rāhu in Putra and the lords of Putra and the lagna occupy Randhra, the loss of sons is due to a brother’s curse."
+      }
     },
     {
       "id": "v53",
       "number": "53",
       "kind": "shloka",
       "devanagari": "लग्ने सुते कुजे मन्दे भ्रातृपे भाग्यराशिगे ।\nकारके नाशभावस्थे भ्रातृशापात् सुतक्षयः",
-      "iast": "lagne sute kuje mande bhrātṛpe bhāgyarāśige |\nkārake nāśabhāvasthe bhrātṛśāpāt sutakṣayaḥ"
+      "iast": "lagne sute kuje mande bhrātṛpe bhāgyarāśige |\nkārake nāśabhāvasthe bhrātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Куджа в лагне, Манда в Суте, владыка дома братьев в знаке Бхагьи, а карака в бхаве Наши, сыновья гибнут из-за проклятия брата.",
+        "en": "If Kuja is in the lagna, Manda in Suta, the lord of the house of brothers in the sign of Bhāgya and the kāraka in the bhāva of Nāśa, the loss of sons is due to a brother’s curse."
+      }
     },
     {
       "id": "v54",
       "number": "54",
       "kind": "shloka",
       "devanagari": "भ्रातृस्थाने गुरुर्नीचे मन्दः पञ्चमगते यदि ।\nनाशस्थाने तु चन्द्रारौ भ्रातृशापात् सुतक्षयः",
-      "iast": "bhrātṛsthāne gururnīce mandaḥ pañcamagate yadi |\nnāśasthāne tu candrārau bhrātṛśāpāt sutakṣayaḥ"
+      "iast": "bhrātṛsthāne gururnīce mandaḥ pañcamagate yadi |\nnāśasthāne tu candrārau bhrātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Гуру в падении в доме братьев, Манда в пятом доме, а Чандра и Ара в доме Наши, сыновья гибнут из-за проклятия брата.",
+        "en": "If Guru is debilitated in the house of brothers, Manda occupies the fifth and Candra and Āra are in the house of Nāśa, the loss of sons is due to a brother’s curse."
+      }
     },
     {
       "id": "v55",
       "number": "55",
       "kind": "shloka",
       "devanagari": "तनुस्थानाधिपे रिष्फे भौमः पञ्चमगो यदि ।\nरन्ध्रे सपापपुत्रेशे भ्रातृशापात् सुतक्षयः",
-      "iast": "tanusthānādhipe riṣphe bhaumaḥ pañcamago yadi |\nrandhre sapāpaputreśe bhrātṛśāpāt sutakṣayaḥ"
+      "iast": "tanusthānādhipe riṣphe bhaumaḥ pañcamago yadi |\nrandhre sapāpaputreśe bhrātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка места Тану в Ришпхе, Бхаума в пятом доме, а владыка Путры с пагубной [грахой] в Рандхре, сыновья гибнут из-за проклятия брата.",
+        "en": "If the lord of the place of Tanu is in Riṣpha, Bhauma in the fifth and the lord of Putra with a malefic in Randhra, the loss of sons is due to a brother’s curse."
+      }
     },
     {
       "id": "v56",
       "number": "56",
       "kind": "shloka",
       "devanagari": "पापमध्यगते लग्ने पापमध्ये सुतेऽपि च ।\nलग्नेशपुत्रपौ दुःस्थौ भ्रातृशापात् सुतक्षयः",
-      "iast": "pāpamadhyagate lagne pāpamadhye sute'pi ca |\nlagneśaputrapau duḥsthau bhrātṛśāpāt sutakṣayaḥ"
+      "iast": "pāpamadhyagate lagne pāpamadhye sute'pi ca |\nlagneśaputrapau duḥsthau bhrātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если лагна между пагубными [грахами] и Сута также между пагубными, а владыки лагны и Путры расположены неблагоприятно, сыновья гибнут из-за проклятия брата.",
+        "en": "If the lagna is between malefics and Suta is likewise between malefics, and the lords of the lagna and Putra are ill placed, the loss of sons is due to a brother’s curse."
+      }
     },
     {
       "id": "v57",
       "number": "57",
       "kind": "shloka",
       "devanagari": "कर्मेशे भ्रातृभावस्थे पापयुक्ते तथा शुभे ।\nपुत्रगे कुजसंयुक्ते भ्रातृशापात् सुतक्षयः",
-      "iast": "karmeśe bhrātṛbhāvasthe pāpayukte tathā śubhe |\nputrage kujasaṃyukte bhrātṛśāpāt sutakṣayaḥ"
+      "iast": "karmeśe bhrātṛbhāvasthe pāpayukte tathā śubhe |\nputrage kujasaṃyukte bhrātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в бхаве братьев соединён с пагубной [грахой], а благая [граха] в Путре соединена с Куджей, сыновья гибнут из-за проклятия брата.",
+        "en": "If the lord of Karma joins a malefic in the bhāva of brothers and a benefic joins Kuja in Putra, the loss of sons is due to a brother’s curse."
+      },
+      "commentary": {
+        "ru": "Возможно, śubhe обозначает девятый дом, тогда субъект второго условия неясен.",
+        "en": "śubhe may denote the ninth house, leaving the subject of the second condition unclear."
+      }
     },
     {
       "id": "v58",
       "number": "58",
       "kind": "shloka",
       "devanagari": "पुत्रस्थाने बुधक्षेत्रे शमिराहुसमन्विते ।\nरिष्फे विदारौ विज्ञेयो भ्रातृशापात् सुतक्षयः",
-      "iast": "putrasthāne budhakṣetre śamirāhusamanvite |\nriṣphe vidārau vijñeyo bhrātṛśāpāt sutakṣayaḥ"
+      "iast": "putrasthāne budhakṣetre śamirāhusamanvite |\nriṣphe vidārau vijñeyo bhrātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если место Путры приходится на владение Будхи, там стоят Шани и Раху, а в Ришпхе — Вид и Ара, знай, что сыновья гибнут из-за проклятия брата.",
+        "en": "If the place of Putra is Budha’s domain with Śani and Rāhu in it and Vid and Āra occupy Riṣpha, know that the loss of sons is due to a brother’s curse."
+      }
     },
     {
       "id": "v59",
       "number": "59",
       "kind": "shloka",
       "devanagari": "लग्नेशे भ्रातृभावस्थे भ्रातृस्थानाधिपे सुते ।\nलग्नभ्रातृसुते पापे भ्रातृशापात् सुतक्षयः",
-      "iast": "lagneśe bhrātṛbhāvasthe bhrātṛsthānādhipe sute |\nlagnabhrātṛsute pāpe bhrātṛśāpāt sutakṣayaḥ"
+      "iast": "lagneśe bhrātṛbhāvasthe bhrātṛsthānādhipe sute |\nlagnabhrātṛsute pāpe bhrātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в бхаве братьев, владыка дома братьев в Суте, а лагна, дом братьев и Сута заняты пагубными [грахами], сыновья гибнут из-за проклятия брата.",
+        "en": "If the lord of the lagna is in the bhāva of brothers, the lord of the house of brothers in Suta, and malefics occupy the lagna, the house of brothers and Suta, the loss of sons is due to a brother’s curse."
+      }
     },
     {
       "id": "v60",
       "number": "60",
       "kind": "shloka",
       "devanagari": "भ्रात्रीशे मृत्युभावस्थे पुत्रस्थे कारके तथा ।\nराहुमन्देयुते दृष्टे भ्रातृशापात् सुतक्षयः",
-      "iast": "bhrātrīśe mṛtyubhāvasthe putrasthe kārake tathā |\nrāhumandeyute dṛṣṭe bhrātṛśāpāt sutakṣayaḥ"
+      "iast": "bhrātrīśe mṛtyubhāvasthe putrasthe kārake tathā |\nrāhumandeyute dṛṣṭe bhrātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка дома братьев в бхаве Мритью, а карака в Путре соединён с Раху и Мандой или находится под их дришти, сыновья гибнут из-за проклятия брата.",
+        "en": "If the lord of the house of brothers occupies the bhāva of Mṛtyu and the kāraka in Putra is joined or aspected by Rāhu and Manda, the loss of sons is due to a brother’s curse."
+      },
+      "commentary": {
+        "ru": "Возможно также «соединён с Раху и под дришти Манды».",
+        "en": "Possibly “conjoined with Rāhu and aspected by Manda”."
+      }
     },
     {
       "id": "v61",
       "number": "61",
       "kind": "shloka",
       "devanagari": "नाशस्थानाधिपे पुत्रे भ्रातृनाथेन संयुते ।\nरन्ध्रे आरार्किसंयुक्ते भ्रातृशापात् सुतक्षयः",
-      "iast": "nāśasthānādhipe putre bhrātṛnāthena saṃyute |\nrandhre ārārkisaṃyukte bhrātṛśāpāt sutakṣayaḥ"
+      "iast": "nāśasthānādhipe putre bhrātṛnāthena saṃyute |\nrandhre ārārkisaṃyukte bhrātṛśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Наши в Путре соединён с владыкой дома братьев, а в Рандхре Ара и Арки, сыновья гибнут из-за проклятия брата.",
+        "en": "If the lord of Nāśa joins the lord of the house of brothers in Putra and Āra and Ārki occupy Randhra, the loss of sons is due to a brother’s curse."
+      }
     },
     {
       "id": "v62",
       "number": "62",
       "kind": "shloka",
       "devanagari": "भ्रातृशापविमोक्षार्थं वंशस्य श्रवणं हरेः ।\nचान्द्रायण्सं चरेत् पश्चात् कावेर्य्या विष्णुसन्निधौ",
-      "iast": "bhrātṛśāpavimokṣārthaṃ vaṃśasya śravaṇaṃ hareḥ |\ncāndrāyaṇsaṃ caret paścāt kāveryyā viṣṇusannidhau"
+      "iast": "bhrātṛśāpavimokṣārthaṃ vaṃśasya śravaṇaṃ hareḥ |\ncāndrāyaṇsaṃ caret paścāt kāveryyā viṣṇusannidhau",
+      "workingTranslation": {
+        "ru": "Для освобождения от проклятия брата надо выслушать сказание о роде Хари, а затем исполнить обет Чандраяна на берегу Кавери в присутствии Вишну.",
+        "en": "To be freed from a brother’s curse one should hear the account of Hari’s lineage and then observe the Cāndrāyaṇa vow on the bank of the Kāverī in the presence of Viṣṇu."
+      },
+      "commentary": {
+        "ru": "Возможно, указание места относится к действию в ст. 63.",
+        "en": "The place may relate to the action in verse 63."
+      }
     },
     {
       "id": "v63",
       "number": "63",
       "kind": "shloka",
       "devanagari": "अश्वत्थस्थापनं कुर्याद् दशधेनूश्च दापयेत् ।\nपत्नीहस्तेन पुत्रेच्छुर्भूमिं दद्यात् फलान्विताम्",
-      "iast": "aśvatthasthāpanaṃ kuryād daśadhenūśca dāpayet |\npatnīhastena putrecchurbhūmiṃ dadyāt phalānvitām"
+      "iast": "aśvatthasthāpanaṃ kuryād daśadhenūśca dāpayet |\npatnīhastena putrecchurbhūmiṃ dadyāt phalānvitām",
+      "workingTranslation": {
+        "ru": "Следует посадить ашваттху и распорядиться о дарении десяти дойных коров. Желающий сына пусть рукой жены подарит плодоносящую землю.",
+        "en": "One should plant an aśvattha tree and arrange for ten milch cows to be given away. A man desiring a son should give fruitful land by his wife’s hand."
+      },
+      "commentary": {
+        "ru": "sthāpana может означать также обрядовое установление дерева.",
+        "en": "sthāpana may also mean the ritual installation of a tree."
+      }
     },
     {
       "id": "v64",
       "number": "64",
       "kind": "shloka",
       "devanagari": "एवं यः कुरुते भक्त्या धर्मपत्न्या समन्वितः ।\nध्रुवं तस्य भवेत् पुत्रः कुलवृद्धिश्च जायते",
-      "iast": "evaṃ yaḥ kurute bhaktyā dharmapatnyā samanvitaḥ |\ndhruvaṃ tasya bhavet putraḥ kulavṛddhiśca jāyate"
+      "iast": "evaṃ yaḥ kurute bhaktyā dharmapatnyā samanvitaḥ |\ndhruvaṃ tasya bhavet putraḥ kulavṛddhiśca jāyate",
+      "workingTranslation": {
+        "ru": "У того, кто с преданностью совершит это вместе с законной супругой, непременно будет сын и умножится род.",
+        "en": "A man who does this devoutly together with his lawful wife will certainly have a son, and his lineage will grow."
+      }
     },
     {
       "id": "v65",
       "number": "65",
       "kind": "shloka",
       "devanagari": "पुत्रस्थाने बुधे जीवे कुजराहुसमन्विते ।\nलग्ने मन्दे सुतभावो ज्ञेयो मातुलशापतः",
-      "iast": "putrasthāne budhe jīve kujarāhusamanvite |\nlagne mande sutabhāvo jñeyo mātulaśāpataḥ"
+      "iast": "putrasthāne budhe jīve kujarāhusamanvite |\nlagne mande sutabhāvo jñeyo mātulaśāpataḥ",
+      "workingTranslation": {
+        "ru": "Если в месте Путры Будха и Джива вместе с Куджей и Раху, а в лагне Манда, знай, что [отсутствие сына] вызвано проклятием дяди по матери.",
+        "en": "If Budha and Jīva are in the place of Putra with Kuja and Rāhu and Manda is in the lagna, know that [the absence of a son] is due to a maternal uncle’s curse."
+      },
+      "commentary": {
+        "ru": "Долгота гласной меняет смысл на противоположный.",
+        "en": "Vowel length reverses the meaning."
+      }
     },
     {
       "id": "v66",
       "number": "66",
       "kind": "shloka",
       "devanagari": "लग्नेपुत्रेश्वरौ पुत्रे बुधभौमार्किसंयुतौ ।\nज्ञेयं मातुलशापत्वाज्जनस्य सन्ततिक्षयः",
-      "iast": "lagneputreśvarau putre budhabhaumārkisaṃyutau |\njñeyaṃ mātulaśāpatvājjanasya santatikṣayaḥ"
+      "iast": "lagneputreśvarau putre budhabhaumārkisaṃyutau |\njñeyaṃ mātulaśāpatvājjanasya santatikṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыки лагны и Путры в Путре соединены с Будхой, Бхаумой и Арки, знай, что человек теряет потомство из-за проклятия дяди по матери.",
+        "en": "If the lords of the lagna and Putra join Budha, Bhauma and Ārki in Putra, know that the man loses his offspring through a maternal uncle’s curse."
+      }
     },
     {
       "id": "v67",
       "number": "67",
       "kind": "shloka",
       "devanagari": "लुप्ते पुत्राधिपे लग्ने सप्तमे भानुनन्दने ।\nलग्नेशे बुधसंयुक्ते तस्यापि सन्ततिक्षयः",
-      "iast": "lupte putrādhipe lagne saptame bhānunandane |\nlagneśe budhasaṃyukte tasyāpi santatikṣayaḥ"
+      "iast": "lupte putrādhipe lagne saptame bhānunandane |\nlagneśe budhasaṃyukte tasyāpi santatikṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Путры в лагне скрыт [лучами Солнца], Бханунандана в седьмом, а владыка лагны соединён с Будхой, у этого человека также гибнет потомство.",
+        "en": "If the lord of Putra in the lagna is hidden [by the Sun’s rays], Bhānunandana is in the seventh and the lord of the lagna joins Budha, this man too loses his offspring."
+      },
+      "commentary": {
+        "ru": "lupta «скрытый, исчезнувший» предположительно означает сожжение. Солнце не названо.",
+        "en": "lupta, “hidden, vanished”, is tentatively read as combustion. The Sun is unnamed."
+      }
     },
     {
       "id": "v68",
       "number": "68",
       "kind": "shloka",
       "devanagari": "ज्ञातिस्थानाधिपे लग्ने व्ययेशेन समन्विते ।\nशशिसौम्यकुजे पुत्रे विज्ञेयः सन्ततिक्षयः",
-      "iast": "jñātisthānādhipe lagne vyayeśena samanvite |\nśaśisaumyakuje putre vijñeyaḥ santatikṣayaḥ"
+      "iast": "jñātisthānādhipe lagne vyayeśena samanvite |\nśaśisaumyakuje putre vijñeyaḥ santatikṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка дома родичей в лагне соединён с владыкой Вьяи, а Шашин, Саумья и Куджа в Путре, знай, что потомство гибнет.",
+        "en": "If the lord of the house of kin joins the lord of Vyaya in the lagna and Śaśin, Saumya and Kuja occupy Putra, know that the offspring perish."
+      }
     },
     {
       "id": "v69",
       "number": "69",
       "kind": "shloka",
       "devanagari": "तद्दोषपरिहारार्थं विष्णुस्थापरमाचरेत् ।\nवापीकूपतडागादिखननं सुतबन्धुनम्",
-      "iast": "taddoṣaparihārārthaṃ viṣṇusthāparamācaret |\nvāpīkūpataḍāgādikhananaṃ sutabandhunam"
+      "iast": "taddoṣaparihārārthaṃ viṣṇusthāparamācaret |\nvāpīkūpataḍāgādikhananaṃ sutabandhunam",
+      "workingTranslation": {
+        "ru": "Для устранения этого изъяна следует установить [изображение] Вишну и вырыть водоём со ступенями, колодец, пруд и тому подобное ради [сохранения] сыновей.",
+        "en": "To remove this affliction one should install [an image of] Viṣṇu and dig a stepped reservoir, a well, a pond and the like to [preserve] sons."
+      },
+      "commentary": {
+        "ru": "Конец стиха сильно повреждён. Возможна отсылка к сыновьям и родне.",
+        "en": "The verse ending is badly corrupt. It may refer to sons and relatives."
+      }
     },
     {
       "id": "v70",
       "number": "70",
       "kind": "shloka",
       "devanagari": "पुत्रवृद्धिर्भवेत्तस्य संपद्वृद्धिः प्रजायते ।\nइति योगवशादेवं शान्तिं कुर्याद् विचक्षणः",
-      "iast": "putravṛddhirbhavettasya saṃpadvṛddhiḥ prajāyate |\niti yogavaśādevaṃ śāntiṃ kuryād vicakṣaṇaḥ"
+      "iast": "putravṛddhirbhavettasya saṃpadvṛddhiḥ prajāyate |\niti yogavaśādevaṃ śāntiṃ kuryād vicakṣaṇaḥ",
+      "workingTranslation": {
+        "ru": "У него умножатся сыновья и возрастёт достаток. Так знатоку следует совершать обряд умиротворения сообразно йоге.",
+        "en": "His sons will increase in number and his prosperity will grow. Thus the discerning should perform the rite of appeasement according to the yoga."
+      }
     },
     {
       "id": "v71",
       "number": "71",
       "kind": "shloka",
       "devanagari": "बलगर्व्व यो मर्त्यो ब्राह्मणानवमन्यते ।\nतद्दोषाद् ब्रह्मशापाच्च तस्य स्यात् सन्ततिक्षयः",
-      "iast": "balagarvva yo martyo brāhmaṇānavamanyate |\ntaddoṣād brahmaśāpācca tasya syāt santatikṣayaḥ"
+      "iast": "balagarvva yo martyo brāhmaṇānavamanyate |\ntaddoṣād brahmaśāpācca tasya syāt santatikṣayaḥ",
+      "workingTranslation": {
+        "ru": "Смертный, который, гордясь своей силой, презирает брахманов, теряет потомство из-за этой вины и проклятия брахмана.",
+        "en": "A mortal who in the pride of his strength despises Brahmins loses his offspring through this fault and a Brahmin’s curse."
+      }
     },
     {
       "id": "v72",
       "number": "72",
       "kind": "shloka",
       "devanagari": "गुरुक्षेत्रे यदा राहुः पुत्रे जीवारभानुजाः ।\nधर्मस्थानाधिपे नाशे ब्रह्मशापात् सुतक्षयः",
-      "iast": "gurukṣetre yadā rāhuḥ putre jīvārabhānujāḥ |\ndharmasthānādhipe nāśe brahmaśāpāt sutakṣayaḥ"
+      "iast": "gurukṣetre yadā rāhuḥ putre jīvārabhānujāḥ |\ndharmasthānādhipe nāśe brahmaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Раху во владении Гуру, в Путре Джива, Ара и Бхануджа, а владыка дома Дхармы в Наше, сыновья гибнут из-за проклятия брахмана.",
+        "en": "If Rāhu is in Guru’s domain, Jīva, Āra and Bhānuja are in Putra and the lord of the house of Dharma is in Nāśa, the loss of sons is due to a Brahmin’s curse."
+      }
     },
     {
       "id": "v73",
       "number": "73",
       "kind": "shloka",
       "devanagari": "धर्मेशे पुत्रभावस्थे पुत्रेशे नाशराशिगे ।\nजीवारराहुभिर्युक्ते ब्रह्मशापात् सुतक्षयः",
-      "iast": "dharmeśe putrabhāvasthe putreśe nāśarāśige |\njīvārarāhubhiryukte brahmaśāpāt sutakṣayaḥ"
+      "iast": "dharmeśe putrabhāvasthe putreśe nāśarāśige |\njīvārarāhubhiryukte brahmaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дхармы в бхаве Путры, а владыка Путры в знаке Наши соединён с Дживой, Арой и Раху, сыновья гибнут из-за проклятия брахмана.",
+        "en": "If the lord of Dharma is in the bhāva of Putra and the lord of Putra joins Jīva, Āra and Rāhu in the sign of Nāśa, the loss of sons is due to a Brahmin’s curse."
+      }
     },
     {
       "id": "v74",
       "number": "74",
       "kind": "shloka",
       "devanagari": "धर्मभावाधिपे नीचे व्ययेशे पुत्रभावगे ।\nराहुयुतेक्षिते वापि ब्रह्मशापात् सुतक्षयः",
-      "iast": "dharmabhāvādhipe nīce vyayeśe putrabhāvage |\nrāhuyutekṣite vāpi brahmaśāpāt sutakṣayaḥ"
+      "iast": "dharmabhāvādhipe nīce vyayeśe putrabhāvage |\nrāhuyutekṣite vāpi brahmaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка бхавы Дхармы в падении, а владыка Вьяи в бхаве Путры соединён с Раху или находится под его дришти, сыновья гибнут из-за проклятия брахмана.",
+        "en": "If the lord of the bhāva of Dharma is debilitated and the lord of Vyaya in the bhāva of Putra is joined or aspected by Rāhu, the loss of sons is due to a Brahmin’s curse."
+      }
     },
     {
       "id": "v75",
       "number": "75",
       "kind": "shloka",
       "devanagari": "जीवे नीचगते राहौ लग्ने वा पुत्रराशिगे ।\nपुत्रस्थानाधिपे दुःस्थे ब्रह्मशापात् सुतक्षयः",
-      "iast": "jīve nīcagate rāhau lagne vā putrarāśige |\nputrasthānādhipe duḥsthe brahmaśāpāt sutakṣayaḥ"
+      "iast": "jīve nīcagate rāhau lagne vā putrarāśige |\nputrasthānādhipe duḥsthe brahmaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Джива в падении, Раху в лагне или в знаке Путры, а владыка места Путры расположен неблагоприятно, сыновья гибнут из-за проклятия брахмана.",
+        "en": "If Jīva is debilitated, Rāhu occupies the lagna or the sign of Putra and the lord of the place of Putra is ill placed, the loss of sons is due to a Brahmin’s curse."
+      }
     },
     {
       "id": "v76",
       "number": "76",
       "kind": "shloka",
       "devanagari": "पुत्रभावाधिपे जीवे रन्ध्रे पापसमन्विते ।\nपुत्रेशे सार्कचन्द्रे वा ब्रह्मशापात् सुतक्षयः",
-      "iast": "putrabhāvādhipe jīve randhre pāpasamanvite |\nputreśe sārkacandre vā brahmaśāpāt sutakṣayaḥ"
+      "iast": "putrabhāvādhipe jīve randhre pāpasamanvite |\nputreśe sārkacandre vā brahmaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Джива, владыка бхавы Путры, в Рандхре соединён с пагубной [грахой] или владыка Путры находится с Аркой и Чандрой, сыновья гибнут из-за проклятия брахмана.",
+        "en": "If Jīva, lord of the bhāva of Putra, joins a malefic in Randhra or the lord of Putra is with Arka and Candra, the loss of sons is due to a Brahmin’s curse."
+      },
+      "commentary": {
+        "ru": "Возможно, условие о Рандхре относится и ко второму случаю.",
+        "en": "The Randhra condition may also apply to the second case."
+      }
     },
     {
       "id": "v77",
       "number": "77",
       "kind": "shloka",
       "devanagari": "मन्दांशे मन्दसंयुक्ते जीवे भौमसमन्विते ।\nपुत्रेशे व्ययराशिस्थे ब्रह्मशापात् सुतक्षयः",
-      "iast": "mandāṃśe mandasaṃyukte jīve bhaumasamanvite |\nputreśe vyayarāśisthe brahmaśāpāt sutakṣayaḥ"
+      "iast": "mandāṃśe mandasaṃyukte jīve bhaumasamanvite |\nputreśe vyayarāśisthe brahmaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Джива в амше Манды соединён с Мандой и Бхаумой, а владыка Путры в знаке Вьяи, сыновья гибнут из-за проклятия брахмана.",
+        "en": "If Jīva joins Manda and Bhauma in Manda’s aṃśa and the lord of Putra occupies the sign of Vyaya, the loss of sons is due to a Brahmin’s curse."
+      },
+      "commentary": {
+        "ru": "Возможно, с Бхаумой соединён владыка Путры.",
+        "en": "The lord of Putra may be conjoined with Bhauma."
+      }
     },
     {
       "id": "v78",
       "number": "78",
       "kind": "shloka",
       "devanagari": "लग्ने गुरुयुते मन्दे भाग्ये राहुसमन्विते ।\nव्यय वा गुरुसंयुक्ते ब्रह्मशापात् सुतक्षयः",
-      "iast": "lagne guruyute mande bhāgye rāhusamanvite |\nvyaya vā gurusaṃyukte brahmaśāpāt sutakṣayaḥ"
+      "iast": "lagne guruyute mande bhāgye rāhusamanvite |\nvyaya vā gurusaṃyukte brahmaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Манда с Гуру в лагне, а Бхагья занята Раху или же Вьяя занята Гуру, сыновья гибнут из-за проклятия брахмана.",
+        "en": "If Manda is with Guru in the lagna and Rāhu occupies Bhāgya, or Guru occupies Vyaya, the loss of sons is due to a Brahmin’s curse."
+      },
+      "commentary": {
+        "ru": "Возможен разбор «Гуру в лагне, Манда с Раху в Бхагье». Охват vā неясен.",
+        "en": "Possibly “Guru in the lagna, Manda with Rāhu in Bhāgya”. The scope of vā is unclear."
+      }
     },
     {
       "id": "v79",
       "number": "79",
       "kind": "shloka",
       "devanagari": "तस्य दोषस्य शान्त्यर्थं कुर्याच्चान्द्रायणं नरः ।\nब्रह्मकृच्छ्रत्र्यं कृत्वा धनुं दद्यात् सदक्षिणाम्",
-      "iast": "tasya doṣasya śāntyarthaṃ kuryāccāndrāyaṇaṃ naraḥ |\nbrahmakṛcchratryaṃ kṛtvā dhanuṃ dadyāt sadakṣiṇām"
+      "iast": "tasya doṣasya śāntyarthaṃ kuryāccāndrāyaṇaṃ naraḥ |\nbrahmakṛcchratryaṃ kṛtvā dhanuṃ dadyāt sadakṣiṇām",
+      "workingTranslation": {
+        "ru": "Для умиротворения этого изъяна человеку следует исполнить обет Чандраяна. Совершив три покаяния брахмакриччхра, пусть подарит [корову] вместе с дакшиной.",
+        "en": "To appease this affliction a man should observe the Cāndrāyaṇa vow. Having performed three Brahmakṛcchra penances, he should give [a cow] together with a dakṣiṇā."
+      },
+      "commentary": {
+        "ru": "Возможно, передано название лука, как в 60.11.",
+        "en": "This may name a bow, as in 60.11."
+      }
     },
     {
       "id": "v80",
       "number": "80",
       "kind": "shloka",
       "devanagari": "पञ्चरत्नानि देयानि सुवर्णसहितानि च ।\nब्राह्मणान् भोजयेत् पश्चाद्यथाशक्ति द्विजोत्तम",
-      "iast": "pañcaratnāni deyāni suvarṇasahitāni ca |\nbrāhmaṇān bhojayet paścādyathāśakti dvijottama"
+      "iast": "pañcaratnāni deyāni suvarṇasahitāni ca |\nbrāhmaṇān bhojayet paścādyathāśakti dvijottama",
+      "workingTranslation": {
+        "ru": "Следует подарить пять драгоценных камней вместе с золотом, а затем, о лучший из дваждырождённых, накормить брахманов по мере сил.",
+        "en": "One should give five gems together with gold and then, O best of the twice-born, feed Brahmins according to one’s means."
+      }
     },
     {
       "id": "v81",
       "number": "81",
       "kind": "shloka",
       "devanagari": "एवं कृते तु सत्पुत्रं लभते नाऽत्र संशयः ।\nमुक्तशापो विशुद्धात्मा स नरः सुखमेधते",
-      "iast": "evaṃ kṛte tu satputraṃ labhate nā'tra saṃśayaḥ |\nmuktaśāpo viśuddhātmā sa naraḥ sukhamedhate"
+      "iast": "evaṃ kṛte tu satputraṃ labhate nā'tra saṃśayaḥ |\nmuktaśāpo viśuddhātmā sa naraḥ sukhamedhate",
+      "workingTranslation": {
+        "ru": "Когда это исполнено, человек несомненно обретёт достойного сына. Свободный от проклятия, чистый душой, он будет возрастать в счастье.",
+        "en": "When this has been done, the man will undoubtedly obtain a worthy son. Released from the curse and purified in spirit, he will grow in happiness."
+      }
     },
     {
       "id": "v82",
       "number": "82",
       "kind": "shloka",
       "devanagari": "दारेशे पुत्रभावस्थे दारेशस्यांशपे शनौ ।\nपुत्रेशे नाशराशिस्थे पत्नीशापात् सुतक्षयः",
-      "iast": "dāreśe putrabhāvasthe dāreśasyāṃśape śanau |\nputreśe nāśarāśisthe patnīśāpāt sutakṣayaḥ"
+      "iast": "dāreśe putrabhāvasthe dāreśasyāṃśape śanau |\nputreśe nāśarāśisthe patnīśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в бхаве Путры, Шани правит амшей владыки Дары, а владыка Путры в знаке Наши, сыновья гибнут из-за проклятия жены.",
+        "en": "If the lord of Dāra occupies the bhāva of Putra, Śani rules the aṃśa occupied by the lord of Dāra and the lord of Putra is in the sign of Nāśa, the loss of sons is due to the wife’s curse."
+      }
     },
     {
       "id": "v83",
       "number": "83",
       "kind": "shloka",
       "devanagari": "नाशसंस्थे कलत्रेशे पुत्रेशे नाशराशिगे ।\nकारके पापसंयुक्ते पत्नीशापात् सुतक्षयः",
-      "iast": "nāśasaṃsthe kalatreśe putreśe nāśarāśige |\nkārake pāpasaṃyukte patnīśāpāt sutakṣayaḥ"
+      "iast": "nāśasaṃsthe kalatreśe putreśe nāśarāśige |\nkārake pāpasaṃyukte patnīśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Калатры в Наше, владыка Путры в знаке Наши, а карака соединён с пагубной [грахой], сыновья гибнут из-за проклятия жены.",
+        "en": "If the lord of Kalatra is in Nāśa, the lord of Putra in the sign of Nāśa and the kāraka joins a malefic, the loss of sons is due to the wife’s curse."
+      }
     },
     {
       "id": "v84",
       "number": "84",
       "kind": "shloka",
       "devanagari": "पुत्रस्थानगते शुक्रे कामपे रन्ध्रमाश्रिते ।\nकारके पापसंयुक्ते पत्नीशापात् सुतक्षयः",
-      "iast": "putrasthānagate śukre kāmape randhramāśrite |\nkārake pāpasaṃyukte patnīśāpāt sutakṣayaḥ"
+      "iast": "putrasthānagate śukre kāmape randhramāśrite |\nkārake pāpasaṃyukte patnīśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Шукра занимает место Путры, владыка Камы в Рандхре, а карака соединён с пагубной [грахой], сыновья гибнут из-за проклятия жены.",
+        "en": "If Śukra occupies the place of Putra, the lord of Kāma is in Randhra and the kāraka joins a malefic, the loss of sons is due to the wife’s curse."
+      }
     },
     {
       "id": "v85",
       "number": "85",
       "kind": "shloka",
       "devanagari": "कुटुम्बे पापसंयुक्ते कामपे नाशराशिगे ।\nपुत्रे पापग्रहैर्युक्ते पत्नीशापात् सुतक्षयः",
-      "iast": "kuṭumbe pāpasaṃyukte kāmape nāśarāśige |\nputre pāpagrahairyukte patnīśāpāt sutakṣayaḥ"
+      "iast": "kuṭumbe pāpasaṃyukte kāmape nāśarāśige |\nputre pāpagrahairyukte patnīśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если в Кутумбе пагубная [граха], владыка Камы в знаке Наши, а в Путре стоят пагубные грахи, сыновья гибнут из-за проклятия жены.",
+        "en": "If a malefic is in Kuṭumba, the lord of Kāma is in the sign of Nāśa and malefic grahas occupy Putra, the loss of sons is due to the wife’s curse."
+      }
     },
     {
       "id": "v86",
       "number": "86",
       "kind": "shloka",
       "devanagari": "भाग्यस्थानगते शुक्रे दारेशे नाशराशिगे ।\nलग्ने सुते च पापढ्ये पत्नीशापात् सुतक्षयः",
-      "iast": "bhāgyasthānagate śukre dāreśe nāśarāśige |\nlagne sute ca pāpaḍhye patnīśāpāt sutakṣayaḥ"
+      "iast": "bhāgyasthānagate śukre dāreśe nāśarāśige |\nlagne sute ca pāpaḍhye patnīśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Шукра в доме Бхагьи, владыка Дары в знаке Наши, а лагна и Сута заняты пагубными [грахами], сыновья гибнут из-за проклятия жены.",
+        "en": "If Śukra occupies the house of Bhāgya, the lord of Dāra the sign of Nāśa and malefics the lagna and Suta, the loss of sons is due to the wife’s curse."
+      }
     },
     {
       "id": "v87",
       "number": "87",
       "kind": "shloka",
       "devanagari": "भाग्यस्थानाधिपे शुक्रे पुत्रेशे शत्रुराशिगे ।\nगुरुलग्नेशदारेशा दुःस्थाश्चेत् सन्ततिक्षयः",
-      "iast": "bhāgyasthānādhipe śukre putreśe śatrurāśige |\ngurulagneśadāreśā duḥsthāścet santatikṣayaḥ"
+      "iast": "bhāgyasthānādhipe śukre putreśe śatrurāśige |\ngurulagneśadāreśā duḥsthāścet santatikṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Шукра — владыка дома Бхагьи, владыка Путры в знаке Шатру, а Гуру, владыки лагны и Дары расположены неблагоприятно, потомство гибнет.",
+        "en": "If Śukra is lord of the house of Bhāgya, the lord of Putra is in the sign of Śatru, and Guru and the lords of the lagna and Dāra are ill placed, the offspring perish."
+      },
+      "commentary": {
+        "ru": "śatrurāśi — шестой дом или вражеский знак.",
+        "en": "śatrurāśi may mean the sixth house or an enemy sign."
+      }
     },
     {
       "id": "v88",
       "number": "88",
       "kind": "shloka",
       "devanagari": "पुत्रस्थाने भृगुक्षेत्रे राहुचन्द्रसमन्विते ।\nव्यये लग्ने धने पापे पत्नीशापात् सुतक्षयः",
-      "iast": "putrasthāne bhṛgukṣetre rāhucandrasamanvite |\nvyaye lagne dhane pāpe patnīśāpāt sutakṣayaḥ"
+      "iast": "putrasthāne bhṛgukṣetre rāhucandrasamanvite |\nvyaye lagne dhane pāpe patnīśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если место Путры приходится на владение Бхригу с Раху и Чандрой, а во Вьяе, лагне и Дхане стоят пагубные [грахи], сыновья гибнут из-за проклятия жены.",
+        "en": "If the place of Putra falls in Bhṛgu’s domain with Rāhu and Candra and malefics occupy Vyaya, the lagna and Dhana, the loss of sons is due to the wife’s curse."
+      }
     },
     {
       "id": "v89",
       "number": "89",
       "kind": "shloka",
       "devanagari": "सप्तमे मन्दशुक्रौ च रन्ध्रेशे पुत्रभे रवौ ।\nलग्ने राहुसमायुक्ते पत्नीशापात् सुतक्षयः",
-      "iast": "saptame mandaśukrau ca randhreśe putrabhe ravau |\nlagne rāhusamāyukte patnīśāpāt sutakṣayaḥ"
+      "iast": "saptame mandaśukrau ca randhreśe putrabhe ravau |\nlagne rāhusamāyukte patnīśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Манда и Шукра в седьмом доме, Рави, владыка Рандхры, в знаке Путры, а в лагне Раху, сыновья гибнут из-за проклятия жены.",
+        "en": "If Manda and Śukra are in the seventh, Ravi, lord of Randhra, is in the sign of Putra and Rāhu occupies the lagna, the loss of sons is due to the wife’s curse."
+      }
     },
     {
       "id": "v90",
       "number": "90",
       "kind": "shloka",
       "devanagari": "धने कुजे व्यये जीवे पुत्रस्थे भृगुनन्दने ।\nशनिराहुयुते दृष्टे पत्नीशापात् सुतक्षयः",
-      "iast": "dhane kuje vyaye jīve putrasthe bhṛgunandane |\nśanirāhuyute dṛṣṭe patnīśāpāt sutakṣayaḥ"
+      "iast": "dhane kuje vyaye jīve putrasthe bhṛgunandane |\nśanirāhuyute dṛṣṭe patnīśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Куджа в Дхане, Джива во Вьяе, а Бхригу-нандана в Путре соединён с Шани и Раху или находится под их дришти, сыновья гибнут из-за проклятия жены.",
+        "en": "If Kuja is in Dhana, Jīva in Vyaya and Bhṛgunandana in Putra is joined or aspected by Śani and Rāhu, the loss of sons is due to the wife’s curse."
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду соединение с одной грахой и дришти другой.",
+        "en": "Conjunction with one graha and an aspect from the other may be intended."
+      }
     },
     {
       "id": "v91",
       "number": "91",
       "kind": "shloka",
       "devanagari": "नाशस्थौ वित्तदारेशौ पुत्रे लग्ने कुजे शनौ ।\nकारके पापसंयुक्ते पत्नीशापात् सुतक्षयः",
-      "iast": "nāśasthau vittadāreśau putre lagne kuje śanau |\nkārake pāpasaṃyukte patnīśāpāt sutakṣayaḥ"
+      "iast": "nāśasthau vittadāreśau putre lagne kuje śanau |\nkārake pāpasaṃyukte patnīśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыки Витты и Дары в Наше, Куджа в Путре, Шани в лагне, а карака соединён с пагубной [грахой], сыновья гибнут из-за проклятия жены.",
+        "en": "If the lords of Vitta and Dāra are in Nāśa, Kuja in Putra and Śani in the lagna, and the kāraka joins a malefic, the loss of sons is due to the wife’s curse."
+      }
     },
     {
       "id": "v92",
       "number": "92",
       "kind": "shloka",
       "devanagari": "लग्नपञ्चमभाग्यस्था राहुमन्दकुजाः क्रमात् ।\nरन्ध्रस्थौ पुत्रदारेशौ पत्नीशापात् सुतक्षयः",
-      "iast": "lagnapañcamabhāgyasthā rāhumandakujāḥ kramāt |\nrandhrasthau putradāreśau patnīśāpāt sutakṣayaḥ"
+      "iast": "lagnapañcamabhāgyasthā rāhumandakujāḥ kramāt |\nrandhrasthau putradāreśau patnīśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Раху, Манда и Куджа стоят соответственно в лагне, пятом доме и Бхагье, а владыки Путры и Дары в Рандхре, сыновья гибнут из-за проклятия жены.",
+        "en": "If Rāhu, Manda and Kuja occupy the lagna, the fifth and Bhāgya respectively and the lords of Putra and Dāra are in Randhra, the loss of sons is due to the wife’s curse."
+      }
     },
     {
       "id": "v93",
       "number": "93",
       "kind": "shloka",
       "devanagari": "शापमुक्त्यै च कन्यायां सत्यां तद्दानमाचरेत् ।\nकन्याभावे च श्रीविष्णोर्मूर्ति लक्ष्मीसमन्विताम्",
-      "iast": "śāpamuktyai ca kanyāyāṃ satyāṃ taddānamācaret |\nkanyābhāve ca śrīviṣṇormūrti lakṣmīsamanvitām"
+      "iast": "śāpamuktyai ca kanyāyāṃ satyāṃ taddānamācaret |\nkanyābhāve ca śrīviṣṇormūrti lakṣmīsamanvitām",
+      "workingTranslation": {
+        "ru": "Для освобождения от проклятия, если есть дочь, следует выдать её замуж. Если дочери нет, изображение Шри Вишну с Лакшми…",
+        "en": "To be freed from the curse, one should give one’s daughter in marriage if one has a daughter. If there is no daughter, an image of Śrī Viṣṇu with Lakṣmī…"
+      }
     },
     {
       "id": "v94",
       "number": "94",
       "kind": "shloka",
       "devanagari": "दद्यात् स्वर्णमयीं विप्र दशदेनुसमन्विताम् ।\nशय्यां च भूषणं वस्त्रं दम्पतिभ्यां द्विजन्मनाम्",
-      "iast": "dadyāt svarṇamayīṃ vipra daśadenusamanvitām |\nśayyāṃ ca bhūṣaṇaṃ vastraṃ dampatibhyāṃ dvijanmanām"
+      "iast": "dadyāt svarṇamayīṃ vipra daśadenusamanvitām |\nśayyāṃ ca bhūṣaṇaṃ vastraṃ dampatibhyāṃ dvijanmanām",
+      "workingTranslation": {
+        "ru": "…из золота следует подарить вместе с десятью дойными коровами, о брахман, а супружеской чете из дваждырождённых — ложе, украшение и одежду.",
+        "en": "…made of gold should be given together with ten milch cows, O Brahmin, and a bed, an ornament and clothes to a married couple of the twice-born."
+      }
     },
     {
       "id": "v95",
       "number": "95",
       "kind": "shloka",
       "devanagari": "ध्रुवं तस्य भवेत् पुत्रो भाग्यवृद्धिश्च जायते ।\nकर्मलोपे पितृणां च प्रेतत्वं तस्य जायते",
-      "iast": "dhruvaṃ tasya bhavet putro bhāgyavṛddhiśca jāyate |\nkarmalope pitṛṇāṃ ca pretatvaṃ tasya jāyate"
+      "iast": "dhruvaṃ tasya bhavet putro bhāgyavṛddhiśca jāyate |\nkarmalope pitṛṇāṃ ca pretatvaṃ tasya jāyate",
+      "workingTranslation": {
+        "ru": "У него непременно будет сын и возрастёт удача. Если же упущены обряды для предков, [усопший] становится претой…",
+        "en": "He will certainly have a son and his good fortune will grow. If the rites for the ancestors are neglected, [the deceased] becomes a preta…"
+      },
+      "commentary": {
+        "ru": "У tasya нет однозначной отсылки, возможно, претой становится сам пренебрёгший обрядами.",
+        "en": "tasya has no clear referent. The person neglecting the rites may himself become a preta."
+      }
     },
     {
       "id": "v96",
       "number": "96",
       "kind": "shloka",
       "devanagari": "तस्य प्रेतस्य शापाच्च पुत्राभावः प्रजायते ।\nअतोऽत्र तादृशान् योगात् जन्मलग्नात् प्रवच्म्यहम्",
-      "iast": "tasya pretasya śāpācca putrābhāvaḥ prajāyate |\nato'tra tādṛśān yogāt janmalagnāt pravacmyaham"
+      "iast": "tasya pretasya śāpācca putrābhāvaḥ prajāyate |\nato'tra tādṛśān yogāt janmalagnāt pravacmyaham",
+      "workingTranslation": {
+        "ru": "…и проклятие этого преты оставляет человека без сына. Поэтому я расскажу здесь о таких йогах, отсчитывая от лагны рождения.",
+        "en": "…and the curse of that preta leaves a man without a son. I shall therefore describe these yogas here, reckoning from the birth lagna."
+      }
     },
     {
       "id": "v97",
       "number": "97",
       "kind": "shloka",
       "devanagari": "पुत्रस्थानौ मन्दसूर्यौ क्षीणचन्द्रश्च सप्तमे ।\nलग्ने व्यये राहुजीवौ प्रेतशापात् सुतक्षयः",
-      "iast": "putrasthānau mandasūryau kṣīṇacandraśca saptame |\nlagne vyaye rāhujīvau pretaśāpāt sutakṣayaḥ"
+      "iast": "putrasthānau mandasūryau kṣīṇacandraśca saptame |\nlagne vyaye rāhujīvau pretaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Манда и Сурья в Путре, убывающий Чандра в седьмом, Раху в лагне, а Джива во Вьяе, сыновья гибнут из-за проклятия преты.",
+        "en": "If Manda and Sūrya occupy Putra, waning Candra is in the seventh, Rāhu in the lagna and Jīva in Vyaya, the loss of sons is due to a preta’s curse."
+      }
     },
     {
       "id": "v98",
       "number": "98",
       "kind": "shloka",
       "devanagari": "पुत्रस्थानाधिपे मन्दे नाशस्थे लग्नगे कुजे ।\nकारके नाशभावे च प्रेतशापात् सुतक्षयः",
-      "iast": "putrasthānādhipe mande nāśasthe lagnage kuje |\nkārake nāśabhāve ca pretaśāpāt sutakṣayaḥ"
+      "iast": "putrasthānādhipe mande nāśasthe lagnage kuje |\nkārake nāśabhāve ca pretaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Манда, владыка места Путры, в Наше, Куджа в лагне, а карака тоже в бхаве Наши, сыновья гибнут из-за проклятия преты.",
+        "en": "If Manda, lord of the place of Putra, is in Nāśa, Kuja is in the lagna and the kāraka too occupies the bhāva of Nāśa, the loss of sons is due to a preta’s curse."
+      }
     },
     {
       "id": "v99",
       "number": "99",
       "kind": "shloka",
       "devanagari": "लग्ने पापे व्यये भानौ सुते चारार्किसोमजाः ।\nपुत्रेशे रन्ध्रभावस्थे प्रेतशापात् सुतक्षयः",
-      "iast": "lagne pāpe vyaye bhānau sute cārārkisomajāḥ |\nputreśe randhrabhāvasthe pretaśāpāt sutakṣayaḥ"
+      "iast": "lagne pāpe vyaye bhānau sute cārārkisomajāḥ |\nputreśe randhrabhāvasthe pretaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если в лагне пагубная [граха], во Вьяе Бхану, в Суте Ара, Арки и Сомаджа, а владыка Путры в бхаве Рандхры, сыновья гибнут из-за проклятия преты.",
+        "en": "If a malefic is in the lagna, Bhānu in Vyaya, Āra, Ārki and Somaja in Suta and the lord of Putra in the bhāva of Randhra, the loss of sons is due to a preta’s curse."
+      }
     },
     {
       "id": "v100",
       "number": "100",
       "kind": "shloka",
       "devanagari": "लग्ने स्वर्भानुना युक्ते पुत्रस्थे भानुनन्दने ।\nगुरौ च नाशराशिस्थे प्रेतशापात् सुतक्षयः",
-      "iast": "lagne svarbhānunā yukte putrasthe bhānunandane |\ngurau ca nāśarāśisthe pretaśāpāt sutakṣayaḥ"
+      "iast": "lagne svarbhānunā yukte putrasthe bhānunandane |\ngurau ca nāśarāśisthe pretaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если в лагне Сварбхану, в Путре Бханунандана, а Гуру в знаке Наши, сыновья гибнут из-за проклятия преты.",
+        "en": "If Svarbhānu is in the lagna, Bhānunandana in Putra and Guru in the sign of Nāśa, the loss of sons is due to a preta’s curse."
+      }
     },
     {
       "id": "v101",
       "number": "101",
       "kind": "shloka",
       "devanagari": "लग्ने राहौ सशुक्रेज्ये चन्द्रे मन्दयुते तथा ।\nलग्नेशे मृत्युराशिस्थे प्रेतशापात् सुतक्षयः",
-      "iast": "lagne rāhau saśukrejye candre mandayute tathā |\nlagneśe mṛtyurāśisthe pretaśāpāt sutakṣayaḥ"
+      "iast": "lagne rāhau saśukrejye candre mandayute tathā |\nlagneśe mṛtyurāśisthe pretaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Раху в лагне вместе с Шукрой и Иджьей, Чандра соединён с Мандой, а владыка лагны в знаке Мритью, сыновья гибнут из-за проклятия преты.",
+        "en": "If Rāhu is in the lagna with Śukra and Ijya, Candra joins Manda and the lord of the lagna is in the sign of Mṛtyu, the loss of sons is due to a preta’s curse."
+      }
     },
     {
       "id": "v102",
       "number": "102",
       "kind": "shloka",
       "devanagari": "पुत्रस्थानाधिपे नीचे कारके नीचराशिगे ।\nनीचस्थग्रहदृष्टे च प्रेतशापात् सुतक्षयः",
-      "iast": "putrasthānādhipe nīce kārake nīcarāśige |\nnīcasthagrahadṛṣṭe ca pretaśāpāt sutakṣayaḥ"
+      "iast": "putrasthānādhipe nīce kārake nīcarāśige |\nnīcasthagrahadṛṣṭe ca pretaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка места Путры в падении, а карака в знаке падения под дришти грахи, которая также в падении, сыновья гибнут из-за проклятия преты.",
+        "en": "If the lord of the place of Putra is debilitated and the kāraka is in its sign of debilitation aspected by a graha also in debilitation, the loss of sons is due to a preta’s curse."
+      },
+      "commentary": {
+        "ru": "Возможно, дришти относится к владыке Путры.",
+        "en": "The aspect may concern the lord of Putra."
+      }
     },
     {
       "id": "v103",
       "number": "103",
       "kind": "shloka",
       "devanagari": "लग्ने मन्दे सुते राहौ रन्ध्रे भानुसमन्विते ।\nव्यये भौमेन संयुक्ते प्रेतशापात् सुतक्षयः",
-      "iast": "lagne mande sute rāhau randhre bhānusamanvite |\nvyaye bhaumena saṃyukte pretaśāpāt sutakṣayaḥ"
+      "iast": "lagne mande sute rāhau randhre bhānusamanvite |\nvyaye bhaumena saṃyukte pretaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если Манда в лагне, Раху в Суте, Рандхра занята Бхану, а Вьяя — Бхаумой, сыновья гибнут из-за проклятия преты.",
+        "en": "If Manda occupies the lagna, Rāhu Suta, Bhānu Randhra and Bhauma Vyaya, the loss of sons is due to a preta’s curse."
+      }
     },
     {
       "id": "v104",
       "number": "104",
       "kind": "shloka",
       "devanagari": "कामस्थानाधिपे दुःस्थे पुत्रे चन्द्रसमन्विते ।\nमन्दमान्दियुते लग्ने प्रेतशापात् सुतक्षयः",
-      "iast": "kāmasthānādhipe duḥsthe putre candrasamanvite |\nmandamāndiyute lagne pretaśāpāt sutakṣayaḥ"
+      "iast": "kāmasthānādhipe duḥsthe putre candrasamanvite |\nmandamāndiyute lagne pretaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка места Камы расположен неблагоприятно, в Путре Чандра, а в лагне Манда и Манди, сыновья гибнут из-за проклятия преты.",
+        "en": "If the lord of the place of Kāma is ill placed, Candra occupies Putra and Manda and Māndi occupy the lagna, the loss of sons is due to a preta’s curse."
+      }
     },
     {
       "id": "v105",
       "number": "105",
       "kind": "shloka",
       "devanagari": "वधस्थानाधिपे पुत्रे शनिशुक्रसमन्विते ।\nकारके नाशराशिस्थे प्रेतशापात् सुतक्षयः",
-      "iast": "vadhasthānādhipe putre śaniśukrasamanvite |\nkārake nāśarāśisthe pretaśāpāt sutakṣayaḥ"
+      "iast": "vadhasthānādhipe putre śaniśukrasamanvite |\nkārake nāśarāśisthe pretaśāpāt sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка дома Вадхи в Путре соединён с Шани и Шукрой, а карака в знаке Наши, сыновья гибнут из-за проклятия преты.",
+        "en": "If the lord of the house of Vadha joins Śani and Śukra in Putra and the kāraka is in the sign of Nāśa, the loss of sons is due to a preta’s curse."
+      }
     },
     {
       "id": "v106",
       "number": "106",
       "kind": "shloka",
       "devanagari": "अस्य दोषस्य शान्त्यर्थं गयाश्राद्धं समाचरेत् ।\nकुर्यांद्रुद्राभिषेकञ्च ब्रह्ममूर्ति प्रदापयेत्",
-      "iast": "asya doṣasya śāntyarthaṃ gayāśrāddhaṃ samācaret |\nkuryāṃdrudrābhiṣekañca brahmamūrti pradāpayet"
+      "iast": "asya doṣasya śāntyarthaṃ gayāśrāddhaṃ samācaret |\nkuryāṃdrudrābhiṣekañca brahmamūrti pradāpayet",
+      "workingTranslation": {
+        "ru": "Для умиротворения этого изъяна следует совершить шраддху в Гае, провести обряд возлияния над [изображением] Рудры и распорядиться о дарении изваяния Брахмы…",
+        "en": "To appease this affliction one should perform a śrāddha at Gayā, carry out the ritual bathing of [an image of] Rudra and arrange to give an image of Brahmā…"
+      }
     },
     {
       "id": "v107",
       "number": "107",
       "kind": "shloka",
       "devanagari": "धेनुं रजतपात्रं च तथा नीलमणिं द्विज ।\nब्राह्मणान् भोजयेत् पश्चात् तेभ्यश्च दक्षिणां दिशेत्",
-      "iast": "dhenuṃ rajatapātraṃ ca tathā nīlamaṇiṃ dvija |\nbrāhmaṇān bhojayet paścāt tebhyaśca dakṣiṇāṃ diśet"
+      "iast": "dhenuṃ rajatapātraṃ ca tathā nīlamaṇiṃ dvija |\nbrāhmaṇān bhojayet paścāt tebhyaśca dakṣiṇāṃ diśet",
+      "workingTranslation": {
+        "ru": "…дойной коровы, серебряного сосуда и синего самоцвета, о дваждырождённый. Затем надо накормить брахманов и дать им дакшину.",
+        "en": "…a milch cow, a silver vessel and a blue gem, O twice-born one. Then one should feed Brahmins and give them a dakṣiṇā."
+      }
     },
     {
       "id": "v108",
       "number": "108",
       "kind": "shloka",
       "devanagari": "एवं कृते मनुष्यस्य शापमोक्षा प्रजायते ।\nपुत्रोत्पत्तिर्भवेत्तस्य कुलवृद्धिश्च जायते",
-      "iast": "evaṃ kṛte manuṣyasya śāpamokṣā prajāyate |\nputrotpattirbhavettasya kulavṛddhiśca jāyate"
+      "iast": "evaṃ kṛte manuṣyasya śāpamokṣā prajāyate |\nputrotpattirbhavettasya kulavṛddhiśca jāyate",
+      "workingTranslation": {
+        "ru": "Когда это исполнено, человек освобождается от проклятия. У него рождается сын и разрастается род.",
+        "en": "When this is done, the man is released from the curse. A son is born to him and his lineage grows."
+      }
     },
     {
       "id": "v109",
       "number": "109",
       "kind": "shloka",
       "devanagari": "तथा ज्ञशुक्रजे दोषे पुत्राप्तिः शम्भुपूजनात् ।\nजीवचन्द्रकृते विप्र मन्त्रयन्त्रौषधादितः",
-      "iast": "tathā jñaśukraje doṣe putrāptiḥ śambhupūjanāt |\njīvacandrakṛte vipra mantrayantrauṣadhāditaḥ"
+      "iast": "tathā jñaśukraje doṣe putrāptiḥ śambhupūjanāt |\njīvacandrakṛte vipra mantrayantrauṣadhāditaḥ",
+      "workingTranslation": {
+        "ru": "Если изъян порождён Джней и Шукрой, сына обретают почитанием Шамбху, если Дживой и Чандрой, о брахман, — мантрами, янтрами, снадобьями и прочим…",
+        "en": "If the affliction arises from Jña and Śukra, a son is obtained by worshipping Śambhu, if from Jīva and Candra, O Brahmin, by mantras, yantras, remedies and the like…"
+      }
     },
     {
       "id": "v110",
       "number": "110",
       "kind": "shloka",
       "devanagari": "राहुजे कन्यकादानात् सूर्यजे हरिकीर्तनात् ।\nगोदानात् केतुजे दोषे रुद्रजापात् कुजाऽर्किजे",
-      "iast": "rāhuje kanyakādānāt sūryaje harikīrtanāt |\ngodānāt ketuje doṣe rudrajāpāt kujā'rkije"
+      "iast": "rāhuje kanyakādānāt sūryaje harikīrtanāt |\ngodānāt ketuje doṣe rudrajāpāt kujā'rkije",
+      "workingTranslation": {
+        "ru": "…если Раху — выдачей дочери замуж, если Сурьей — воспеванием Хари, при изъяне от Кету — дарением коровы, от Куджи и Арки — повторением [мантры] Рудры.",
+        "en": "…if from Rāhu, by giving a daughter in marriage, if from Sūrya, by singing the praises of Hari, if from Ketu, by giving a cow, and if from Kuja and Ārki, by reciting [the mantra of] Rudra."
+      },
+      "commentary": {
+        "ru": "Вне этого ряда Sūryaja могло бы означать сына Сурьи, Шани.",
+        "en": "Outside this sequence Sūryaja could mean Śani, son of Sūrya."
+      }
     },
     {
       "id": "v111",
       "number": "111",
       "kind": "shloka",
       "devanagari": "सर्वदोषविनाशाय शुभसन्तानलब्धये ।\nहरिवंशकथा भक्त्या श्रोतव्या विधिना द्विज",
-      "iast": "sarvadoṣavināśāya śubhasantānalabdhaye |\nharivaṃśakathā bhaktyā śrotavyā vidhinā dvija"
+      "iast": "sarvadoṣavināśāya śubhasantānalabdhaye |\nharivaṃśakathā bhaktyā śrotavyā vidhinā dvija",
+      "workingTranslation": {
+        "ru": "Для устранения всех изъянов и обретения благого потомства следует, о дваждырождённый, с преданностью и по предписанию слушать сказание «Харивамша».",
+        "en": "To remove every affliction and obtain good offspring, O twice-born one, listen with devotion and according to the prescribed rite to the story of the Harivaṃśa."
+      }
     }
   ]
 }

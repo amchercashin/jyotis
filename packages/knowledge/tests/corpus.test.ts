@@ -20,10 +20,18 @@ const docs = (id: 'bphs' | 'muhurta_chintamani') =>
   manifest.treatises[id]!.chapters.map((chapter) => validateChapterDoc(read(chapter.assetPath)));
 const bphs = docs('bphs');
 const muhurta = docs('muhurta_chintamani');
+const jha = new Map([
+  [16, [32, 98, 15]],
+  [18, [42, 107, 17]],
+  [20, [32, 115, 19]],
+  [22, [11, 122, 21]],
+  [23, [14, 124, 21]],
+  [35, [50, 216, 34]],
+]);
 
 describe('Sanskrit reading editions', () => {
   it.each([
-    ['bphs', bphs, 3904, 174, 498],
+    ['bphs', bphs, 3938, 174, 3938],
     ['muhurta_chintamani', muhurta, 488, 29, 0],
   ] as const)(
     'checks the pinned sources, layers and anchors in %s',
@@ -35,10 +43,23 @@ describe('Sanskrit reading editions', () => {
         expect(doc.chapter).toBe(String(i + 1));
         expect(doc.title).toEqual(meta.title);
         expect(doc.treatiseId).toBe(id);
-        expect(doc.edition).toBe(manifest.treatises[id]?.edition);
-        expect(doc.attribution?.sanskritSource).toMatch(
-          /^https:\/\/sa\.wikisource\.org\/w\/index\.php\?oldid=\d+$/,
-        );
+        expect(doc.edition).toBe(meta.edition ?? manifest.treatises[id]?.edition);
+        const restored = id === 'bphs' && jha.get(i + 1);
+        if (restored) {
+          const [count, scan, duplicate] = restored;
+          expect(meta.verseCount).toBe(count);
+          expect(doc.edition).toContain('Sītārāma Jhā');
+          expect(doc.attribution?.sanskritSource).toBe(
+            `https://archive.org/details/hpyq-brihat-parashara-hora-shastram-by-parashara-praudh/page/n${scan}/mode/1up`,
+          );
+          expect(doc.intro?.ru).toContain(`главы ${duplicate}`);
+          expect(doc.intro?.en).toContain(`chapter ${duplicate}`);
+        } else {
+          expect(doc.edition).toContain('Wikisource');
+          expect(doc.attribution?.sanskritSource).toMatch(
+            /^https:\/\/sa\.wikisource\.org\/w\/index\.php\?oldid=\d+$/,
+          );
+        }
         expect(doc.passages).toHaveLength(meta.verseCount);
         expect(new Set(doc.passages.map((v) => v.id)).size).toBe(meta.verseCount);
         expect(doc.passages.every((v) => v.iast && v.devanagari && v.verseStart)).toBe(true);
@@ -75,7 +96,9 @@ describe('Sanskrit reading editions', () => {
     expect(bphs[24]?.passages.at(-1)?.number).toBe('87');
     expect(bphs[24]?.intro?.ru).toContain('87');
     const verses = bphs[59]!.passages;
-    expect(verses.filter((v) => doesPassageMatchVerseRef(v, '12'))).toHaveLength(2);
+    const pair = verses.filter((v) => doesPassageMatchVerseRef(v, '12'));
+    expect(pair).toHaveLength(2);
+    expect(pair[0]?.workingTranslation).not.toEqual(pair[1]?.workingTranslation);
     for (const id of ['v12', 'v12b']) {
       expect(verses.filter((v) => doesPassageMatchVerseRef(v, id)).map((v) => v.id)).toEqual([id]);
     }
@@ -85,7 +108,7 @@ describe('Sanskrit reading editions', () => {
     const chapter3 = bphs[2]!;
     expect(chapter3.intro?.ru).toContain('Пилотный AI-перевод');
     expect(chapter3.passages.filter((v) => v.workingTranslation?.ru)).toHaveLength(74);
-    for (const doc of bphs.slice(0, 19)) {
+    for (const doc of bphs) {
       expect(doc.passages.every((v) => v.workingTranslation?.ru && v.workingTranslation.en)).toBe(
         true,
       );
@@ -99,18 +122,31 @@ describe('Sanskrit reading editions', () => {
       '73',
       '74',
     ]);
-    // Batch 1 (chapters 1–2, 4–19): all 170 translator uncertainties surfaced as bilingual commentary
-    const batch1Commentary = bphs
-      .slice(0, 19)
-      .filter((doc) => doc.chapter !== '3')
-      .flatMap((doc) => doc.passages)
-      .filter((v) => v.commentary?.ru && v.commentary.en);
-    expect(batch1Commentary).toHaveLength(170);
-    // Chapters 16 and 18 disclose verbatim Wikisource duplication of chapters 15 and 17
-    expect(bphs[15]?.intro?.ru).toContain('главы 15');
-    expect(bphs[15]?.intro?.en).toContain('chapter 15');
-    expect(bphs[17]?.intro?.ru).toContain('главы 17');
-    expect(bphs[17]?.intro?.en).toContain('chapter 17');
+  });
+
+  it('retains the bilingual notes, the normalized spelling and the three editorial decisions', () => {
+    const notes = bphs.flatMap((c) => c.passages).filter((v) => v.commentary);
+    expect(notes).toHaveLength(1281);
+    expect(notes.every((v) => v.commentary?.en && v.commentary.ru)).toBe(true);
+    expect(bphs[42]?.passages[17]?.devanagari).toMatch(/^अथांशायु/);
+    expect(bphs[28]?.passages[28]?.iast).toContain('bāṃdhavarjitāḥ');
+    expect(bphs[28]?.passages[28]?.commentary?.ru).toContain('bādhavarjitāḥ');
+    expect(bphs[34]?.passages[37]?.workingTranslation?.ru).toContain('Чхатра');
+    expect(bphs[34]?.passages[37]?.commentary?.en).toContain('ātapatre');
+    expect(bphs[42]?.passages[57]?.commentary?.en).toContain('applies only to Guru');
+  });
+
+  it.each([
+    [16, 23, 'соединена с Манди', 'joined with Māndi'],
+    [35, 27, 'привязаны к родным', 'Attached to relatives'],
+    [43, 66, 'третьем и одиннадцатом', 'third and eleventh'],
+    [66, 64, 'кроме Гуру и Ситы', 'except Guru and Sita'],
+    [80, 34, 'пятый дом', 'fifth house'],
+    [82, 12, 'и внизу живота.', 'lower abdomen is auspicious'],
+  ] as const)('retains the reviewed meaning of %i.%i in both languages', (ch, n, ru, en) => {
+    const pair = bphs[ch - 1]?.passages[n - 1]?.workingTranslation;
+    expect(pair?.ru).toContain(ru);
+    expect(pair?.en).toContain(en);
   });
 });
 
@@ -126,6 +162,7 @@ describe('verified citations', () => {
         ).toBe('sa-wikisource');
         const doc = documents.find((item) => item.chapter === String(source.chapter))!;
         expect(doc, `Missing chapter ${source.chapter} for ${entry.id}`).toBeDefined();
+        expect(doc.edition).toContain('Wikisource');
         for (const { start, end } of parseVerseRanges(source.verses)) {
           for (let n = start; n <= end; n++) {
             const verse = doc.passages.find((v) => v.number === String(n));

@@ -20,63 +20,107 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथाऽन्यत् संप्रवक्ष्यामि जन्मदोषप्रदं द्विज ।\nसुतत्र्ये सुताजन्म तत्त्रये सुतजन्म चेत्",
-      "iast": "athā'nyat saṃpravakṣyāmi janmadoṣapradaṃ dvija |\nsutatrye sutājanma tattraye sutajanma cet"
+      "iast": "athā'nyat saṃpravakṣyāmi janmadoṣapradaṃ dvija |\nsutatrye sutājanma tattraye sutajanma cet",
+      "workingTranslation": {
+        "ru": "Теперь, о дваждырождённый, расскажу ещё об одном обстоятельстве, приносящем изъян при рождении. Если после троих сыновей рождается дочь или после троих дочерей — сын…",
+        "en": "Now, O twice-born one, I shall describe another circumstance that brings an affliction at birth. If a daughter is born after three sons or a son after three daughters…"
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "तदाऽरिष्टभयं ज्ञेयं पितृमातृकुलद्वये ।\nतत्र शान्तिविधिं कुर्याद् वित्तशाठ्यविवर्जितः",
-      "iast": "tadā'riṣṭabhayaṃ jñeyaṃ pitṛmātṛkuladvaye |\ntatra śāntividhiṃ kuryād vittaśāṭhyavivarjitaḥ"
+      "iast": "tadā'riṣṭabhayaṃ jñeyaṃ pitṛmātṛkuladvaye |\ntatra śāntividhiṃ kuryād vittaśāṭhyavivarjitaḥ",
+      "workingTranslation": {
+        "ru": "…знай, что беда грозит обоим родам, отцовскому и материнскому. В таком случае следует совершить обряд умиротворения, не скупясь на средства.",
+        "en": "…know that misfortune threatens both families, the father’s and the mother’s. In such a case perform the rite of appeasement without stinting on the expense."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "सूतकान्तेऽथ वा शुद्धे समये च शुभे दिने ।\nआचार्यमृत्विजो वृत्वा ग्रहयज्ञपुरस्सरम्",
-      "iast": "sūtakānte'tha vā śuddhe samaye ca śubhe dine |\nācāryamṛtvijo vṛtvā grahayajñapurassaram"
+      "iast": "sūtakānte'tha vā śuddhe samaye ca śubhe dine |\nācāryamṛtvijo vṛtvā grahayajñapurassaram",
+      "workingTranslation": {
+        "ru": "По окончании послеродовой нечистоты либо в чистое время благоприятного дня, избрав учителя и жрецов и начав с жертвоприношения грахам…",
+        "en": "At the end of the period of impurity after childbirth or at a pure hour on an auspicious day, having chosen a teacher and officiating priests and begun with a sacrifice to the grahas…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "ब्रह्मविष्णु महेशेन्द्रप्रतिमाः स्वर्णजाः शुभाः ।\nपूजयेद् धान्यराशिस्थकलशोपरि भक्तितः",
-      "iast": "brahmaviṣṇu maheśendrapratimāḥ svarṇajāḥ śubhāḥ |\npūjayed dhānyarāśisthakalaśopari bhaktitaḥ"
+      "iast": "brahmaviṣṇu maheśendrapratimāḥ svarṇajāḥ śubhāḥ |\npūjayed dhānyarāśisthakalaśopari bhaktitaḥ",
+      "workingTranslation": {
+        "ru": "…с преданностью почти прекрасные золотые изображения Брахмы, Вишну, Махеши и Индры, установленные на кувшине, который стоит на груде зерна.",
+        "en": "…devoutly worship the auspicious golden images of Brahmā, Viṣṇu, Maheśa and Indra on a jar set upon a heap of grain."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "चत्वारि रुद्रसूक्तानि शान्तिसूक्तानि सर्वशः ।\nविप्र एको जपेद् होमकाले च सुचिसंयतः",
-      "iast": "catvāri rudrasūktāni śāntisūktāni sarvaśaḥ |\nvipra eko japed homakāle ca sucisaṃyataḥ"
+      "iast": "catvāri rudrasūktāni śāntisūktāni sarvaśaḥ |\nvipra eko japed homakāle ca sucisaṃyataḥ",
+      "workingTranslation": {
+        "ru": "Во время хомы один брахман, чистый и сдержанный, пусть повторяет четыре гимна Рудре и все гимны умиротворения.",
+        "en": "During the homa let one Brahmin, pure and self-restrained, recite the four hymns to Rudra and all the hymns of appeasement."
+      },
+      "commentary": {
+        "ru": "sarvaśaḥ может означать «целиком».",
+        "en": "sarvaśaḥ may mean “entirely”."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "आचार्यो जुहुयात्तत्र समिदाज्यतिलांश्चरुम् ।\nअष्टोत्तरं सहस्रं वा शतं वाऽष्टौ च विंशतिम्",
-      "iast": "ācāryo juhuyāttatra samidājyatilāṃścarum |\naṣṭottaraṃ sahasraṃ vā śataṃ vā'ṣṭau ca viṃśatim"
+      "iast": "ācāryo juhuyāttatra samidājyatilāṃścarum |\naṣṭottaraṃ sahasraṃ vā śataṃ vā'ṣṭau ca viṃśatim",
+      "workingTranslation": {
+        "ru": "Учитель пусть приносит там в огонь поленья, топлёное масло, кунжут и чару тысячу восемь, сто восемь или двадцать восемь раз…",
+        "en": "Let the teacher offer fuel sticks, clarified butter, sesame and caru into the fire a thousand and eight, a hundred and eight or twenty-eight times…"
+      },
+      "commentary": {
+        "ru": "Возможно, среднее число — сто.",
+        "en": "The middle number may be one hundred."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "ब्रह्मादिसर्वदेवेभ्यः स्वस्वगृह्योक्तमन्त्रतः ।\nततः स्विष्टकृतं हुत्वा बलिं पूर्णाहुतिं पुनः",
-      "iast": "brahmādisarvadevebhyaḥ svasvagṛhyoktamantrataḥ |\ntataḥ sviṣṭakṛtaṃ hutvā baliṃ pūrṇāhutiṃ punaḥ"
+      "iast": "brahmādisarvadevebhyaḥ svasvagṛhyoktamantrataḥ |\ntataḥ sviṣṭakṛtaṃ hutvā baliṃ pūrṇāhutiṃ punaḥ",
+      "workingTranslation": {
+        "ru": "…всем богам начиная с Брахмы, с мантрами, предписанными своей грихья-[сутрой]. После приношения Свиштакриту, жертвы бали и заключительного полного приношения…",
+        "en": "…to all the gods beginning with Brahmā, with the mantras prescribed in one’s own gṛhya [sūtra]. After the offering to Sviṣṭakṛt, the bali and the final full oblation…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "अभिषेकं च जातस्य सकुटुम्बस्य कारयेत् ।\nऋत्विग्भ्यो दक्षिणां दद्याद् ब्राह्मणांश्चापि भोजयेत्",
-      "iast": "abhiṣekaṃ ca jātasya sakuṭumbasya kārayet |\nṛtvigbhyo dakṣiṇāṃ dadyād brāhmaṇāṃścāpi bhojayet"
+      "iast": "abhiṣekaṃ ca jātasya sakuṭumbasya kārayet |\nṛtvigbhyo dakṣiṇāṃ dadyād brāhmaṇāṃścāpi bhojayet",
+      "workingTranslation": {
+        "ru": "…пусть устроит окропление новорождённого вместе со всей семьёй, даст дакшину жрецам и накормит брахманов.",
+        "en": "…let him arrange for the sprinkling of the newborn and the whole family, give a dakṣiṇā to the priests and feed the Brahmins."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "कांस्याज्यवीक्षणं कृत्वा दीनानाथांश्च तर्पयेत् ।\nएवं शान्त्या च मैत्रेय सर्वारिष्टं विलीयते",
-      "iast": "kāṃsyājyavīkṣaṇaṃ kṛtvā dīnānāthāṃśca tarpayet |\nevaṃ śāntyā ca maitreya sarvāriṣṭaṃ vilīyate"
+      "iast": "kāṃsyājyavīkṣaṇaṃ kṛtvā dīnānāthāṃśca tarpayet |\nevaṃ śāntyā ca maitreya sarvāriṣṭaṃ vilīyate",
+      "workingTranslation": {
+        "ru": "Взглянув на топлёное масло в бронзовом [сосуде], пусть досыта накормит бедных и бесприютных. Так благодаря умиротворению, о Майтрея, рассеивается всякая беда.",
+        "en": "Having gazed at the clarified butter in a bronze [vessel], let him feed the poor and the destitute to their satisfaction. Thus, Maitreya, every misfortune dissolves through appeasement."
+      }
     }
   ]
 }

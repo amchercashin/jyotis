@@ -4,20 +4,6 @@ import { TREATISES } from '@jyotish/knowledge/sources';
 import type { KnowledgeLocale, SourceRef } from '@jyotish/knowledge';
 import type { SimpleCitation } from './types.ts';
 
-/**
- * Chapters in the bundled BPHS sa-wikisource edition that already carry full
- * working translations (chapters 1–19) or editorial synopses on key verses.
- * As parallel translations land in packages/knowledge/texts, links using the
- * same chapter/verse routes automatically display the new translations.
- */
-const BPHS_TRANSLATED_CHAPTERS = new Set<number>([
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-]);
-
-const BPHS_SYNOPSIS_CHAPTERS = new Set<number>([
-  3, 6, 7, 8, 11, 26, 27, 32, 34, 36, 37, 41, 44, 46, 51, 66, 72, 74, 75, 92,
-]);
-
 function formatShortRef(ref: SourceRef, locale: KnowledgeLocale): string {
   const tr = TREATISES[ref.treatiseId];
   const short = tr.shortName[locale];
@@ -29,14 +15,7 @@ function formatShortRef(ref: SourceRef, locale: KnowledgeLocale): string {
 function describeAvailability(ref: SourceRef, locale: KnowledgeLocale): string {
   const ru = locale === 'ru';
   if (ref.treatiseId === 'bphs' && ref.edition === 'sa-wikisource' && ref.chapter !== undefined) {
-    const ch = Number(ref.chapter);
-    if (BPHS_TRANSLATED_CHAPTERS.has(ch)) {
-      return ru ? 'есть рабочий перевод' : 'working translation available';
-    }
-    if (BPHS_SYNOPSIS_CHAPTERS.has(ch)) {
-      return ru ? 'санскрит и краткий пересказ' : 'Sanskrit and synopsis';
-    }
-    return ru ? 'санскрит (перевод в работе)' : 'Sanskrit text (translation in progress)';
+    return ru ? 'есть рабочий перевод' : 'working translation available';
   }
   if (ref.treatiseId === 'muhurta_chintamani' && ref.edition === 'sa-wikisource') {
     return ru ? 'санскрит и краткий пересказ' : 'Sanskrit and synopsis';

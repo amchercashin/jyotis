@@ -49,6 +49,32 @@ afterEach(() => {
 });
 
 describe('chapter edition and load state', () => {
+  it('loads the restored text, its scan and both translation layers through the manifest', async () => {
+    vi.stubGlobal('fetch', async (url: string) =>
+      Response.json(readAsset(url.split('/texts/')[1]!)),
+    );
+    vi.spyOn(texts, 'listLocalChapters').mockResolvedValue([]);
+    render(show({ view: 'chapter', treatiseId: 'bphs', chapter: '35', verseRef: '38' }));
+    expect(await screen.findByText(/^Рождённый при йоге Чхатра/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Джха, 1952 · скан' }).getAttribute('href')).toContain(
+      '/page/n216/mode/1up',
+    );
+    expect(screen.queryByText(/Викитека · оригинал/)).toBeNull();
+    expect(screen.getByText(/Вариант ātapatre/)).toBeTruthy();
+    const chapter = await texts.loadTreatiseChapter('bphs', '35', 'corpus');
+    expect(chapter?.doc.passages[37]?.workingTranslation?.en).toContain('Chatra yoga');
+  });
+
+  it('rejects a stale chapter from a different edition even at the same path', async () => {
+    const restored = validateChapterDoc(readAsset('bphs/ch-35.json'));
+    vi.stubGlobal('fetch', async (url: string) =>
+      Response.json(
+        url.endsWith('manifest.json') ? manifest : { ...restored, edition: published.edition },
+      ),
+    );
+    expect(await texts.loadTreatiseChapter('bphs', '35', 'corpus')).toBeNull();
+  });
+
   it('keeps a cited passage on its published numbering and labels links to an imported edition', async () => {
     vi.spyOn(texts, 'loadCorpusManifest').mockResolvedValue(manifest);
     vi.spyOn(texts, 'listLocalChapters').mockResolvedValue([
@@ -76,7 +102,7 @@ describe('chapter edition and load state', () => {
     expect(screen.queryByText('R. Santhanam (1984)')).toBeNull();
     expect(await screen.findByText(/^По дому Вьомы судят/)).toBeTruthy();
     expect(
-      screen.getAllByText('Рабочий перевод с санскрита · без рецензии').length,
+      screen.getAllByText('Рабочий перевод с санскрита · без внешней рецензии').length,
     ).toBeGreaterThan(0);
     expect(load).toHaveBeenCalledWith('bphs', '11', 'corpus');
     fireEvent.click(screen.getByRole('button', { name: 'Открыть мой файл' }));
@@ -92,7 +118,7 @@ describe('chapter edition and load state', () => {
     expect(screen.getByText('В этой редакции такого номера нет')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Скопировать ссылку на раздел' }));
     expect(onCopyLink).toHaveBeenCalledWith(local);
-    fireEvent.click(screen.getByRole('button', { name: 'Открыть издание Викитеки' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Открыть издание приложения' }));
     expect(onNavigate).toHaveBeenCalledWith({
       view: 'chapter',
       treatiseId: 'bphs',

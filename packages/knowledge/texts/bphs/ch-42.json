@@ -20,126 +20,238 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "बहवो धनदा योगा श्रुतास्त्वत्तो मया मुने ।\nदरिद्रजन्मदान् योगान् कृपया कथय प्रभो",
-      "iast": "bahavo dhanadā yogā śrutāstvatto mayā mune |\ndaridrajanmadān yogān kṛpayā kathaya prabho"
+      "iast": "bahavo dhanadā yogā śrutāstvatto mayā mune |\ndaridrajanmadān yogān kṛpayā kathaya prabho",
+      "workingTranslation": {
+        "ru": "О мудрец, я услышал от тебя о многих йогах, дарующих богатство. Господин мой, прошу тебя, расскажи о йогах, при которых рождаются бедняками.",
+        "en": "Sage, I have heard from you of many yogas that bestow wealth. My lord, please tell me of the yogas under which people are born poor."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "लग्नेशे च व्ययस्थाने व्ययेशे लग्नमागते ।\nमारकेशयुते दृष्टे निर्धनो जायते नरः",
-      "iast": "lagneśe ca vyayasthāne vyayeśe lagnamāgate |\nmārakeśayute dṛṣṭe nirdhano jāyate naraḥ"
+      "iast": "lagneśe ca vyayasthāne vyayeśe lagnamāgate |\nmārakeśayute dṛṣṭe nirdhano jāyate naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в месте Вьяи, а владыка Вьяи пришёл в лагну, соединён с владыкой [дома] мараки и находится под его взглядом, человек родится бедным.",
+        "en": "If the lord of the lagna is in the place of Vyaya and the lord of Vyaya has come to the lagna, joined to and aspected by the lord of a māraka [house], the person is born poor."
+      },
+      "commentary": {
+        "ru": "Связь с маракой может относиться и к владыке лагны. Неясно, обязательны ли одновременно соединение и взгляд.",
+        "en": "The link to a māraka may also concern the lagna lord. It is unclear whether both conjunction and aspect are required."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "लग्नेशे षष्ठभावस्थे षष्ठेशे लग्नमागते ।\nमारकेशेन युग्दृष्टे धनहीनः प्रजायते",
-      "iast": "lagneśe ṣaṣṭhabhāvasthe ṣaṣṭheśe lagnamāgate |\nmārakeśena yugdṛṣṭe dhanahīnaḥ prajāyate"
+      "iast": "lagneśe ṣaṣṭhabhāvasthe ṣaṣṭheśe lagnamāgate |\nmārakeśena yugdṛṣṭe dhanahīnaḥ prajāyate",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в шестой бхаве, а владыка шестого [дома] пришёл в лагну, соединён с владыкой [дома] мараки и находится под его взглядом, человек родится лишённым богатства.",
+        "en": "If the lord of the lagna occupies the sixth bhāva and the lord of the sixth [house] has come to the lagna, joined to and aspected by the lord of a māraka [house], the person is born without wealth."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "लग्नेन्दू केतुसंयुक्तौ लग्नपे निधनं गते ।\nमारकेशयुते दृष्टे जातो वै निर्धनो भवेत्",
-      "iast": "lagnendū ketusaṃyuktau lagnape nidhanaṃ gate |\nmārakeśayute dṛṣṭe jāto vai nirdhano bhavet"
+      "iast": "lagnendū ketusaṃyuktau lagnape nidhanaṃ gate |\nmārakeśayute dṛṣṭe jāto vai nirdhano bhavet",
+      "workingTranslation": {
+        "ru": "Если лагна и Инду соединены с Кету, а владыка лагны вошёл в Нидхану, соединён с владыкой [дома] мараки и находится под его взглядом, рождённый и впрямь будет беден.",
+        "en": "If the lagna and Indu are joined to Ketu and the lord of the lagna has entered Nidhana, joined to and aspected by the lord of a māraka [house], the person born will indeed be poor."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "षष्ठाष्टमव्ययगते लग्नपे पापसंयुते ।\nधनेशे रिपुभे नीचे राजवंश्योऽपि निर्धनः",
-      "iast": "ṣaṣṭhāṣṭamavyayagate lagnape pāpasaṃyute |\ndhaneśe ripubhe nīce rājavaṃśyo'pi nirdhanaḥ"
+      "iast": "ṣaṣṭhāṣṭamavyayagate lagnape pāpasaṃyute |\ndhaneśe ripubhe nīce rājavaṃśyo'pi nirdhanaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в шестом, восьмом [доме] или в Вьяе соединён с пагубной [грахой], а владыка Дханы в знаке врага, в ниче, даже потомок царей будет беден.",
+        "en": "If the lord of the lagna is joined to a malefic in the sixth, the eighth or Vyaya, and the lord of Dhana is in an enemy’s sign, in nīca, even a scion of kings will be poor."
+      },
+      "commentary": {
+        "ru": "ripubhe может означать и «в шестом доме». Неясно, названы ли два положения владыки Дханы как альтернативы.",
+        "en": "ripubhe may mean “in the sixth house”. The two positions of the lord of Dhana may be alternatives."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "त्रिकेशेन समायुक्ते पापदृष्टे विलग्नपे ।\nशनियुक्तेऽधवा सौम्यैरदृष्टे निर्धनो नरः",
-      "iast": "trikeśena samāyukte pāpadṛṣṭe vilagnape |\nśaniyukte'dhavā saumyairadṛṣṭe nirdhano naraḥ"
+      "iast": "trikeśena samāyukte pāpadṛṣṭe vilagnape |\nśaniyukte'dhavā saumyairadṛṣṭe nirdhano naraḥ",
+      "workingTranslation": {
+        "ru": "Человек беден, если владыка лагны соединён с владыкой трики и находится под взглядом пагубной [грахи] либо соединён с Шани и лишён взглядов благих [грах].",
+        "en": "A man is poor if the lord of the lagna is joined to the lord of a trika and aspected by a malefic, or is joined to Śani and receives no benefic aspects."
+      },
+      "commentary": {
+        "ru": "Отсутствие благих взглядов может относиться и к обоим случаям.",
+        "en": "The absence of benefic aspects may apply to both cases."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "मन्त्रेशो धर्मनाथश्च क्रमात् षष्ठव्ययस्थितौ ।\nदृष्टौ चेन्मारकेशेन निर्धनो जायते नरः",
-      "iast": "mantreśo dharmanāthaśca kramāt ṣaṣṭhavyayasthitau |\ndṛṣṭau cenmārakeśena nirdhano jāyate naraḥ"
+      "iast": "mantreśo dharmanāthaśca kramāt ṣaṣṭhavyayasthitau |\ndṛṣṭau cenmārakeśena nirdhano jāyate naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Мантры и владыка Дхармы стоят соответственно в шестом [доме] и Вьяе и на них обоих смотрит владыка [дома] мараки, человек родится бедным.",
+        "en": "If the lords of Mantra and Dharma occupy the sixth [house] and Vyaya respectively and the lord of a māraka [house] aspects both, the person is born poor."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "पापग्रहे लग्नगते राज्यधर्माधिपौ विना ।\nमारकेशयुते दृष्टे जातः स्यन्निर्धनो भवेत्",
-      "iast": "pāpagrahe lagnagate rājyadharmādhipau vinā |\nmārakeśayute dṛṣṭe jātaḥ syannirdhano bhavet"
+      "iast": "pāpagrahe lagnagate rājyadharmādhipau vinā |\nmārakeśayute dṛṣṭe jātaḥ syannirdhano bhavet",
+      "workingTranslation": {
+        "ru": "Если в лагне пагубная граха, кроме владык Раджьи и Дхармы, и она соединена с владыкой [дома] мараки и находится под его взглядом, рождённый будет беден.",
+        "en": "If a malefic graha other than the lords of Rājya and Dharma occupies the lagna and is joined to and aspected by the lord of a māraka [house], the person born will be poor."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "त्रिकेशा यत्र भावस्था तद्भावेशास्त्रिकस्थिताः ।\nपापदृष्टयुत बालो दुःखाक्रान्तश्च निर्धनः",
-      "iast": "trikeśā yatra bhāvasthā tadbhāveśāstrikasthitāḥ |\npāpadṛṣṭayuta bālo duḥkhākrāntaśca nirdhanaḥ"
+      "iast": "trikeśā yatra bhāvasthā tadbhāveśāstrikasthitāḥ |\npāpadṛṣṭayuta bālo duḥkhākrāntaśca nirdhanaḥ",
+      "workingTranslation": {
+        "ru": "Если владыки трики стоят в каких-либо бхавах, а владыки этих бхав — в трике, под взглядом пагубных [грах] и в соединении с ними, ребёнок будет подавлен горем и беден.",
+        "en": "If the lords of the trika occupy certain bhāvas and the lords of those bhāvas occupy the trika, aspected by and joined to malefics, the child will be overwhelmed by sorrow and poor."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «при наличии пагубного взгляда» с отнесением ко всему сочетанию.",
+        "en": "“With a malefic aspect” could qualify the whole combination."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "चन्द्राक्रान्तनवंशेशो मारकेशयुतो यदि ।\nमारकस्थानगो वाऽपि जातोऽत्र निर्धनो नरः",
-      "iast": "candrākrāntanavaṃśeśo mārakeśayuto yadi |\nmārakasthānago vā'pi jāto'tra nirdhano naraḥ"
+      "iast": "candrākrāntanavaṃśeśo mārakeśayuto yadi |\nmārakasthānago vā'pi jāto'tra nirdhano naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка навамши, занятой Чандрой, соединён с владыкой [дома] мараки либо сам занимает место мараки, родившийся при этом человек беден.",
+        "en": "If the lord of the navāṃśa occupied by Candra is joined to the lord of a māraka [house] or himself occupies a māraka place, the person born under this condition is poor."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "लग्नेशलग्नभागेशौ रिश्फरन्ध्रारिगौ यदि ।\nमारकेशयुतौ दृष्टौ जातोऽसौ निर्धनो नरः",
-      "iast": "lagneśalagnabhāgeśau riśpharandhrārigau yadi |\nmārakeśayutau dṛṣṭau jāto'sau nirdhano naraḥ"
+      "iast": "lagneśalagnabhāgeśau riśpharandhrārigau yadi |\nmārakeśayutau dṛṣṭau jāto'sau nirdhano naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны и владыка доли лагны находятся в Ришпхе, Рандхре или Ари, соединены с владыкой [дома] мараки и под его взглядом, родившийся при этом человек беден.",
+        "en": "If the lord of the lagna and the lord of the division of the lagna are in Riṣpha, Randhra or Ari, joined to and aspected by the lord of a māraka [house], the person born under this condition is poor."
+      },
+      "commentary": {
+        "ru": "Возможно, речь о навамше лагны по аналогии со ст. 10.",
+        "en": "The navāṃśa of the lagna may be intended, as in verse 10."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "शुभस्थानगताः पापाः पापस्थानगताः शुभाः ।\nनिर्धनो जायते बालो भोजनेन प्रपीडितः",
-      "iast": "śubhasthānagatāḥ pāpāḥ pāpasthānagatāḥ śubhāḥ |\nnirdhano jāyate bālo bhojanena prapīḍitaḥ"
+      "iast": "śubhasthānagatāḥ pāpāḥ pāpasthānagatāḥ śubhāḥ |\nnirdhano jāyate bālo bhojanena prapīḍitaḥ",
+      "workingTranslation": {
+        "ru": "Если пагубные [грахи] занимают благие места, а благие — пагубные, ребёнок родится бедным и будет терпеть нужду в пище.",
+        "en": "When malefics occupy good places and benefics occupy malefic places, the child is born poor and suffers for want of food."
+      },
+      "commentary": {
+        "ru": "Возможны и страдания от самой еды.",
+        "en": "Food itself may also cause suffering."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "कोणेशदृष्टिहीना ये त्रिकेशैः संयुता ग्रहाः ।\nते सर्वे स्वदशाकाले धनहानिकराः स्मृताः",
-      "iast": "koṇeśadṛṣṭihīnā ye trikeśaiḥ saṃyutā grahāḥ |\nte sarve svadaśākāle dhanahānikarāḥ smṛtāḥ"
+      "iast": "koṇeśadṛṣṭihīnā ye trikeśaiḥ saṃyutā grahāḥ |\nte sarve svadaśākāle dhanahānikarāḥ smṛtāḥ",
+      "workingTranslation": {
+        "ru": "Все грахи, соединённые с владыками трики и лишённые взгляда владыки коны, как считается, приносят потерю богатства, каждая во время своей даши.",
+        "en": "All grahas joined to the lords of the trika and receiving no aspect from the lord of a koṇa are said to bring loss of wealth, each during its own daśā."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "कारकाद् वा विलग्नाद् वा रन्ध्रेरिष्फे द्विजोत्तम ।\nकारकाङ्गपयोदृष्ट्या धनहीनः प्रजायते",
-      "iast": "kārakād vā vilagnād vā randhreriṣphe dvijottama |\nkārakāṅgapayodṛṣṭyā dhanahīnaḥ prajāyate"
+      "iast": "kārakād vā vilagnād vā randhreriṣphe dvijottama |\nkārakāṅgapayodṛṣṭyā dhanahīnaḥ prajāyate",
+      "workingTranslation": {
+        "ru": "Если на Рандхру и Ришпху, считая от караки или от лагны, обращены взгляды караки и владыки Анги, о лучший из дваждырождённых, человек родится без богатства.",
+        "en": "If the kāraka and the lord of Aṅga cast their aspects on Randhra and Riṣpha reckoned from the kāraka or from the lagna, best of the twice-born, the person is born without wealth."
+      },
+      "commentary": {
+        "ru": "Возможны и два раздельных отсчёта, каждый со своим смотрящим, как в ст. 15.",
+        "en": "Two separate counts, each with its own aspecting graha, are possible as in verse 15."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "कारकेशो व्ययं स्वस्मात् लग्नेशो लग्नतो व्ययम् ।\nवीक्षते चेत् तदा बालो व्ययशीलो भवेद्ध्रुवम्",
-      "iast": "kārakeśo vyayaṃ svasmāt lagneśo lagnato vyayam |\nvīkṣate cet tadā bālo vyayaśīlo bhaveddhruvam"
+      "iast": "kārakeśo vyayaṃ svasmāt lagneśo lagnato vyayam |\nvīkṣate cet tadā bālo vyayaśīlo bhaveddhruvam",
+      "workingTranslation": {
+        "ru": "Если владыка караки смотрит на Вьяю от себя, а владыка лагны — на Вьяю от лагны, ребёнок непременно станет расточительным.",
+        "en": "If the lord of the kāraka aspects Vyaya from himself and the lord of the lagna aspects Vyaya from the lagna, the child will certainly be given to extravagance."
+      },
+      "commentary": {
+        "ru": "Возможно, подразумевается владыка знака, в котором стоит карака.",
+        "en": "The lord of the sign occupied by the kāraka may be implied."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "अथ दारिद्र्ययोगांस्त् कथयामि सभङ्गकान् ।\nधनसंस्थौ तु भौमार्की कथितौ धननाशकौ",
-      "iast": "atha dāridryayogāṃst kathayāmi sabhaṅgakān |\ndhanasaṃsthau tu bhaumārkī kathitau dhananāśakau"
+      "iast": "atha dāridryayogāṃst kathayāmi sabhaṅgakān |\ndhanasaṃsthau tu bhaumārkī kathitau dhananāśakau",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу о йогах бедности вместе с условиями, при которых они теряют силу. Бхауму и Арки, стоящих в Дхане, называют губителями богатства.",
+        "en": "I shall now describe the yogas of poverty together with the conditions that cancel them. Bhauma and Ārki in Dhana are said to destroy wealth."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "बुधेक्षितौ महावित्तं कुरुतो नात्र संशयः ।\nनिःस्वतां कुरुते तत्र रविर्नित्यं यमेक्षितः",
-      "iast": "budhekṣitau mahāvittaṃ kuruto nātra saṃśayaḥ |\nniḥsvatāṃ kurute tatra ravirnityaṃ yamekṣitaḥ"
+      "iast": "budhekṣitau mahāvittaṃ kuruto nātra saṃśayaḥ |\nniḥsvatāṃ kurute tatra ravirnityaṃ yamekṣitaḥ",
+      "workingTranslation": {
+        "ru": "Когда же на обоих смотрит Будха, они дают большое богатство, в этом нет сомнения. Рави там под взглядом Ямы неизменно приводит к нищете.",
+        "en": "When Budha aspects both, they give great wealth, without a doubt. Ravi there, aspected by Yama, invariably brings destitution."
+      },
+      "commentary": {
+        "ru": "Не исключено и самостоятельное имя Ямы.",
+        "en": "Yama may be a separate name."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "महाधनयुतं ख्यातं शन्यदृष्टः करोत्यसौ ।\nशनिश्चापि रवेर्दृष्ट्या फलमेवं प्रयच्छति",
-      "iast": "mahādhanayutaṃ khyātaṃ śanyadṛṣṭaḥ karotyasau |\nśaniścāpi raverdṛṣṭyā phalamevaṃ prayacchati"
+      "iast": "mahādhanayutaṃ khyātaṃ śanyadṛṣṭaḥ karotyasau |\nśaniścāpi raverdṛṣṭyā phalamevaṃ prayacchati",
+      "workingTranslation": {
+        "ru": "Без взгляда Шани тот же [Рави] делает человека очень богатым и знаменитым. Шани под взглядом Рави также даёт такой плод.",
+        "en": "Free from Śani’s aspect, that same [Ravi] makes a man very wealthy and famous. Śani under Ravi’s aspect likewise gives this result."
+      },
+      "commentary": {
+        "ru": "Слово evam отнесено к ближайшему благоприятному плоду, хотя возможна и ссылка на всё предшествующее правило.",
+        "en": "evam is taken with the nearest favourable result, possibly referring to the entire preceding rule."
+      }
     }
   ]
 }

@@ -20,91 +20,147 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "ज्येष्ठागण्डान्तजातस्तु पितुः स्वस्य च नाशकः ।\nतस्य शान्तिविधिं वक्ष्ये सर्वविघ्नोपशान्तये",
-      "iast": "jyeṣṭhāgaṇḍāntajātastu pituḥ svasya ca nāśakaḥ |\ntasya śāntividhiṃ vakṣye sarvavighnopaśāntaye"
+      "iast": "jyeṣṭhāgaṇḍāntajātastu pituḥ svasya ca nāśakaḥ |\ntasya śāntividhiṃ vakṣye sarvavighnopaśāntaye",
+      "workingTranslation": {
+        "ru": "Рождённый в ганданту Джйештхи несёт гибель своему отцу и самому себе. Чтобы устранить все препятствия, я расскажу о порядке умиротворения для него.",
+        "en": "One born during the gaṇḍānta of Jyeṣṭhā brings ruin to his father and himself. To allay every obstacle I shall describe the rite of appeasement for him."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "मूलशान्तिसमं सर्वमात्रापि मण्डपादिकम् ।\nइन्द्रोऽत्र देवता तद्वदधिदेवोऽनलस्तथा",
-      "iast": "mūlaśāntisamaṃ sarvamātrāpi maṇḍapādikam |\nindro'tra devatā tadvadadhidevo'nalastathā"
+      "iast": "mūlaśāntisamaṃ sarvamātrāpi maṇḍapādikam |\nindro'tra devatā tadvadadhidevo'nalastathā",
+      "workingTranslation": {
+        "ru": "Всё, начиная с павильона, и здесь такое же, как при умиротворении Мулы. Божество здесь Индра, а адхидева — Анала…",
+        "en": "Everything here, beginning with the pavilion, is the same as in the appeasement of Mūla. The deity here is Indra and the adhideva is Anala…"
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "विज्ञेयं च तथा विप्र रक्षः प्रत्यधिदैवतम् ।\nयथाशक्ति सुवर्णेन कुर्यादिन्द्रस्वरूपकम्",
-      "iast": "vijñeyaṃ ca tathā vipra rakṣaḥ pratyadhidaivatam |\nyathāśakti suvarṇena kuryādindrasvarūpakam"
+      "iast": "vijñeyaṃ ca tathā vipra rakṣaḥ pratyadhidaivatam |\nyathāśakti suvarṇena kuryādindrasvarūpakam",
+      "workingTranslation": {
+        "ru": "…а пратьядхидевата, знай, о брахман, — Ракшас. Из золота по мере сил изготовь изображение Индры…",
+        "en": "…and the pratyadhidevatā, know, O Brahmin, is the Rakṣas. Make an image of Indra in gold according to your means…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "वज्राङ्कुशधरं दिव्यं गजराजोपरिस्थितम् ।\nशालितण्डुलसंयुक्तकुम्भस्योपरि पूजयेत्",
-      "iast": "vajrāṅkuśadharaṃ divyaṃ gajarājoparisthitam |\nśālitaṇḍulasaṃyuktakumbhasyopari pūjayet"
+      "iast": "vajrāṅkuśadharaṃ divyaṃ gajarājoparisthitam |\nśālitaṇḍulasaṃyuktakumbhasyopari pūjayet",
+      "workingTranslation": {
+        "ru": "…божественного, держащего ваджру и стрекало, восседающего на царе слонов. Почитай его на кувшине с очищенным рисом шали…",
+        "en": "…divine, bearing a vajra and an elephant goad, seated on the king of elephants. Worship him on a jar containing husked śāli rice…"
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "स्वस्वगृह्योक्तमन्त्रेण गन्धपुष्पाक्षतादिभिः ।\nअभिषेकं च होमं च कुर्याद् ब्राह्मणभोजनम्",
-      "iast": "svasvagṛhyoktamantreṇa gandhapuṣpākṣatādibhiḥ |\nabhiṣekaṃ ca homaṃ ca kuryād brāhmaṇabhojanam"
+      "iast": "svasvagṛhyoktamantreṇa gandhapuṣpākṣatādibhiḥ |\nabhiṣekaṃ ca homaṃ ca kuryād brāhmaṇabhojanam",
+      "workingTranslation": {
+        "ru": "…с мантрой, предписанной своей грихья-[сутрой], поднося душистую пасту, цветы, цельные зёрна риса и прочее. Соверши окропление и хому и накорми брахманов.",
+        "en": "…with the mantra prescribed by your own gṛhya [sūtra], offering fragrant paste, flowers, unbroken rice grains and the like. Perform the sprinkling and homa and feed the Brahmins."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "इन्द्रसूक्तं जपेद् भक्त्या मन्त्रं मृत्युञ्जयं तथा ।\nप्रार्थयेदिन्द्रदेवं च ततः शान्तिमवाप्नुयात्",
-      "iast": "indrasūktaṃ japed bhaktyā mantraṃ mṛtyuñjayaṃ tathā |\nprārthayedindradevaṃ ca tataḥ śāntimavāpnuyāt"
+      "iast": "indrasūktaṃ japed bhaktyā mantraṃ mṛtyuñjayaṃ tathā |\nprārthayedindradevaṃ ca tataḥ śāntimavāpnuyāt",
+      "workingTranslation": {
+        "ru": "С преданностью повторяй гимн Индре и мантру Мритьюнджая. Вознеси молитву богу Индре, и тогда обретёшь покой.",
+        "en": "Devoutly recite the hymn to Indra and the Mṛtyuñjaya mantra. Pray to the god Indra, and peace will follow."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "अथ वा शक्त्यभावे तु कुर्याद् गोदानमेव हि ।\nयतः समस्तभूदानाद् गोदानमतिरिच्यते",
-      "iast": "atha vā śaktyabhāve tu kuryād godānameva hi |\nyataḥ samastabhūdānād godānamatiricyate"
+      "iast": "atha vā śaktyabhāve tu kuryād godānameva hi |\nyataḥ samastabhūdānād godānamatiricyate",
+      "workingTranslation": {
+        "ru": "Если же нет возможности [совершить всё это], пусть ограничатся дарением коровы, ибо дар коровы превосходит даже дар всей земли.",
+        "en": "If one lacks the means [to do all this], one may simply give a cow, for the gift of a cow surpasses even the gift of the whole earth."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "मूलेन्द्राहिमघागण्डजाते दद्याद् गवां त्रयम् ।\nगोयुग्मं पौष्णदास्रोत्थे गण्डान्ते च द्विजन्मने",
-      "iast": "mūlendrāhimaghāgaṇḍajāte dadyād gavāṃ trayam |\ngoyugmaṃ pauṣṇadāsrotthe gaṇḍānte ca dvijanmane"
+      "iast": "mūlendrāhimaghāgaṇḍajāte dadyād gavāṃ trayam |\ngoyugmaṃ pauṣṇadāsrotthe gaṇḍānte ca dvijanmane",
+      "workingTranslation": {
+        "ru": "При рождении в ганду Мулы, Индры, Ахи или Магхи следует подарить дваждырождённому трёх коров, а при ганданте Паушны и Дасры — пару коров.",
+        "en": "For a birth in the gaṇḍa of Mūla, Indra, Ahi or Maghā, give three cows to a twice-born man, and for the gaṇḍānta of Pauṣṇa and Dāsra a pair of cows."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "अन्यगण्डे च दुर्योगे गामेकां हि प्रदापयेत् ।\nगोरभावे च विप्राय दद्यात् तन्मूल्यमेव हि",
-      "iast": "anyagaṇḍe ca duryoge gāmekāṃ hi pradāpayet |\ngorabhāve ca viprāya dadyāt tanmūlyameva hi"
+      "iast": "anyagaṇḍe ca duryoge gāmekāṃ hi pradāpayet |\ngorabhāve ca viprāya dadyāt tanmūlyameva hi",
+      "workingTranslation": {
+        "ru": "При другой ганде или дурной йоге пусть дадут одну корову. Если коровы нет, пусть отдадут брахману её стоимость.",
+        "en": "For any other gaṇḍa or adverse yoga, give one cow. If no cow is available, give the Brahmin its value."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "ज्येष्ठनक्षत्रजा कन्या विनिहन्ति धवाग्रजम् ।\nविशाखान्त्यपदोत्पन्ना कन्या देवरघातिनी",
-      "iast": "jyeṣṭhanakṣatrajā kanyā vinihanti dhavāgrajam |\nviśākhāntyapadotpannā kanyā devaraghātinī"
+      "iast": "jyeṣṭhanakṣatrajā kanyā vinihanti dhavāgrajam |\nviśākhāntyapadotpannā kanyā devaraghātinī",
+      "workingTranslation": {
+        "ru": "Девушка, рождённая в накшатру Джйештха, несёт гибель старшему брату мужа. Рождённая в последнюю паду Вишакхи — младшему брату мужа.",
+        "en": "A girl born under the nakṣatra Jyeṣṭhā brings death to her husband’s elder brother. One born in the last pada of Viśākhā brings death to his younger brother."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "तस्याः प्रदानकालेऽतो गोदानमपि कारयेत् ।\nआश्लेषान्त्यत्रिपादोत्थौ मूलाद्यत्रिपदोद्भवौ",
-      "iast": "tasyāḥ pradānakāle'to godānamapi kārayet |\nāśleṣāntyatripādotthau mūlādyatripadodbhavau"
+      "iast": "tasyāḥ pradānakāle'to godānamapi kārayet |\nāśleṣāntyatripādotthau mūlādyatripadodbhavau",
+      "workingTranslation": {
+        "ru": "Поэтому, выдавая её замуж, следует устроить также дарение коровы. Рождённые в трёх последних падах Ашлеши или в трёх первых падах Мулы…",
+        "en": "Therefore, when giving her in marriage, one should also arrange for the gift of a cow. Those born in the last three padas of Āśleṣā or the first three of Mūla…"
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "कन्यासुतौ हतः श्वश्रूं श्वशुरञ्च यथाक्रमम् ।\nतयोर्विवाहकालेऽतः शान्तिं कुर्याद् विचक्षणः",
-      "iast": "kanyāsutau hataḥ śvaśrūṃ śvaśurañca yathākramam |\ntayorvivāhakāle'taḥ śāntiṃ kuryād vicakṣaṇaḥ"
+      "iast": "kanyāsutau hataḥ śvaśrūṃ śvaśurañca yathākramam |\ntayorvivāhakāle'taḥ śāntiṃ kuryād vicakṣaṇaḥ",
+      "workingTranslation": {
+        "ru": "…будь то дочь или сын, несут гибель соответственно матери или отцу того, с кем вступят в брак. Поэтому при заключении их брака знатоку следует совершить обряд умиротворения…",
+        "en": "…whether daughter or son, bring death respectively to the mother-in-law and father-in-law. At their marriage the discerning should therefore perform a rite of appeasement…"
+      },
+      "commentary": {
+        "ru": "Возможно и попарное отнесение дочери и сына к двум родственникам.",
+        "en": "The daughter and son may each be paired with one of the two relatives."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "तत्तदोषविनाशाय यथावित्तानुसारतः ।\nधवाग्रजद्यभावे तु न दोषाय प्रजायते",
-      "iast": "tattadoṣavināśāya yathāvittānusārataḥ |\ndhavāgrajadyabhāve tu na doṣāya prajāyate"
+      "iast": "tattadoṣavināśāya yathāvittānusārataḥ |\ndhavāgrajadyabhāve tu na doṣāya prajāyate",
+      "workingTranslation": {
+        "ru": "…для устранения каждого из этих изъянов, сообразно достатку. Если же у мужа нет старшего брата или иного [соответствующего родственника], изъяна не возникает.",
+        "en": "…to remove each of these afflictions, according to one’s means. If the husband has no elder brother or the other [relative concerned] is absent, no affliction arises."
+      }
     }
   ]
 }

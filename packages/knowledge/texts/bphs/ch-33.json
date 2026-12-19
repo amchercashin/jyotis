@@ -20,693 +20,1229 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथाऽहं सम्प्रवक्ष्यामि कारकांशफलं द्विज।\nमेषादिराशिगे स्वांशे यथावद् ब्रह्मभाषितम्",
-      "iast": "athā'haṃ sampravakṣyāmi kārakāṃśaphalaṃ dvija|\nmeṣādirāśige svāṃśe yathāvad brahmabhāṣitam"
+      "iast": "athā'haṃ sampravakṣyāmi kārakāṃśaphalaṃ dvija|\nmeṣādirāśige svāṃśe yathāvad brahmabhāṣitam",
+      "workingTranslation": {
+        "ru": "Теперь, о дваждырождённый, я подробно расскажу о плодах каракамши, когда свамша приходится на один из раши, начиная с Меши, в точности как поведал Брахма.",
+        "en": "Now, twice-born one, I shall explain in detail the results of the kārakāṃśa when the svāṃśa falls in one of the rāśis beginning with Meṣa, just as Brahmā taught."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "गृहे मूषकमार्जारा मेषांशे ह्वात्मकारके।\nसदा भयप्रदा विप्र पापयुक्ते विशेषतः",
-      "iast": "gṛhe mūṣakamārjārā meṣāṃśe hvātmakārake|\nsadā bhayapradā vipra pāpayukte viśeṣataḥ"
+      "iast": "gṛhe mūṣakamārjārā meṣāṃśe hvātmakārake|\nsadā bhayapradā vipra pāpayukte viśeṣataḥ",
+      "workingTranslation": {
+        "ru": "Если атмакарака в амше Меши, о брахман, мыши и кошки в доме постоянно внушают страх, особенно при соединении с пагубной [грахой].",
+        "en": "When the ātmakāraka is in the aṃśa of Meṣa, Brahmin, mice and cats in the house are a constant source of fear, especially with a malefic [graha] in conjunction."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "वृषांशकगते स्वस्मिन् सुखदाश्च चतुष्पदाः।\nमिथुनांशगते तस्मिन् कण्ड्वादिव्याधिसम्भवः",
-      "iast": "vṛṣāṃśakagate svasmin sukhadāśca catuṣpadāḥ|\nmithunāṃśagate tasmin kaṇḍvādivyādhisambhavaḥ"
+      "iast": "vṛṣāṃśakagate svasmin sukhadāśca catuṣpadāḥ|\nmithunāṃśagate tasmin kaṇḍvādivyādhisambhavaḥ",
+      "workingTranslation": {
+        "ru": "Если сам [карака] в амшаке Вриши, четвероногие приносят счастье. Если он в амше Митхуны, возможны зуд и другие недуги.",
+        "en": "When the [kāraka] himself is in the aṃśaka of Vṛṣa, four-footed animals bring happiness. When he is in the aṃśa of Mithuna, itching and other ailments may arise."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "कर्कांशे च जलाद्भीतिः सिम्हांशे श्वपदाद्भयम्।\nकण्डूः स्थौल्यञ्च कन्यांशे तथा वह्निकणाद्भयम्",
-      "iast": "karkāṃśe ca jalādbhītiḥ simhāṃśe śvapadādbhayam|\nkaṇḍūḥ sthaulyañca kanyāṃśe tathā vahnikaṇādbhayam"
+      "iast": "karkāṃśe ca jalādbhītiḥ simhāṃśe śvapadādbhayam|\nkaṇḍūḥ sthaulyañca kanyāṃśe tathā vahnikaṇādbhayam",
+      "workingTranslation": {
+        "ru": "В амше Карки — страх перед водой, в амше Симхи — страх перед диким зверем. В амше Каньи — зуд, тучность, а также страх перед искрой огня.",
+        "en": "In the aṃśa of Karka there is fear of water, in the aṃśa of Siṃha fear of wild beasts. In the aṃśa of Kanyā there is itching, stoutness and also fear of a spark of fire."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "तुलांशे च वणिग् जातो वस्रादिनिर्मितौ पटुः।\nअल्यंशे सर्पतो भीतिः पीडा मातुः पयोधरे",
-      "iast": "tulāṃśe ca vaṇig jāto vasrādinirmitau paṭuḥ|\nalyaṃśe sarpato bhītiḥ pīḍā mātuḥ payodhare"
+      "iast": "tulāṃśe ca vaṇig jāto vasrādinirmitau paṭuḥ|\nalyaṃśe sarpato bhītiḥ pīḍā mātuḥ payodhare",
+      "workingTranslation": {
+        "ru": "В амше Тулы рождённый будет купцом, искусным в изготовлении тканей и прочих изделий. В амше Али — страх перед змеёй и боль в груди у матери.",
+        "en": "In the aṃśa of Tulā the person born will be a merchant skilled in making cloth and other goods. In the aṃśa of Ali there is fear of snakes and pain in the mother’s breast."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "धनुरंशे क्रमादुच्चात् पतनं वाहनादपि।\nमरकांशे जलोद्भूतैर्जन्तुभिः खेचरस्तथा",
-      "iast": "dhanuraṃśe kramāduccāt patanaṃ vāhanādapi|\nmarakāṃśe jalodbhūtairjantubhiḥ khecarastathā"
+      "iast": "dhanuraṃśe kramāduccāt patanaṃ vāhanādapi|\nmarakāṃśe jalodbhūtairjantubhiḥ khecarastathā",
+      "workingTranslation": {
+        "ru": "Далее, в амше Дхануса, — падение с высоты, а также со средства передвижения. В амше Макары от водных существ, а также от птиц…",
+        "en": "Next, in the aṃśa of Dhanus, comes a fall from a height and also from a conveyance. In the aṃśa of Makara, from aquatic creatures and also from birds…"
+      },
+      "commentary": {
+        "ru": "Форма khecaraḥ не согласуется с перечислением. Возможны другое членение и значение «небесное тело».",
+        "en": "khecaraḥ disagrees with the list. Another division and the sense “celestial body” are possible."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "शंखमुक्ताप्रवालाद्यैर्लाभो भवति निश्चितः।\nकुम्भांशे च तडागादिकारको जायते जनः",
-      "iast": "śaṃkhamuktāpravālādyairlābho bhavati niścitaḥ|\nkumbhāṃśe ca taḍāgādikārako jāyate janaḥ"
+      "iast": "śaṃkhamuktāpravālādyairlābho bhavati niścitaḥ|\nkumbhāṃśe ca taḍāgādikārako jāyate janaḥ",
+      "workingTranslation": {
+        "ru": "…от раковин, жемчуга, кораллов и тому подобного непременно будет прибыль. В амше Кумбхи человек устраивает пруды и другие [водоёмы].",
+        "en": "…from conch shells, pearls, coral and the like, there will certainly be gain. In the aṃśa of Kumbha the person makes ponds and other [reservoirs]."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "मीनांशे कारके जातो मुक्तिभाग् द्विजसत्तम।\nनाऽशुभं शुभसंदृष्टे न शुभं पापवीक्षिते",
-      "iast": "mīnāṃśe kārake jāto muktibhāg dvijasattama|\nnā'śubhaṃ śubhasaṃdṛṣṭe na śubhaṃ pāpavīkṣite"
+      "iast": "mīnāṃśe kārake jāto muktibhāg dvijasattama|\nnā'śubhaṃ śubhasaṃdṛṣṭe na śubhaṃ pāpavīkṣite",
+      "workingTranslation": {
+        "ru": "Если карака в амше Мины, рождённому суждено освобождение, о лучший из дваждырождённых. Под взглядом благой [грахи] нет дурного [плода], под взглядом пагубной нет доброго.",
+        "en": "If the kāraka is in the aṃśa of Mīna, liberation is the lot of the person born, best of the twice-born. Under a benefic’s aspect there is no bad [result], under a malefic’s aspect no good one."
+      },
+      "commentary": {
+        "ru": "Последнее правило может относиться ко всему ряду знаков.",
+        "en": "The last rule may cover the whole sequence of signs."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "कारकांशे शुभे विप्र लग्नांशे च शुभग्रहे।\nशुभसंवीक्षिते जातो राजा भवति निश्चितः",
-      "iast": "kārakāṃśe śubhe vipra lagnāṃśe ca śubhagrahe|\nśubhasaṃvīkṣite jāto rājā bhavati niścitaḥ"
+      "iast": "kārakāṃśe śubhe vipra lagnāṃśe ca śubhagrahe|\nśubhasaṃvīkṣite jāto rājā bhavati niścitaḥ",
+      "workingTranslation": {
+        "ru": "Если каракамша благоприятна, о брахман, а в амше лагны стоит благая граха и [на неё] смотрит благая [граха], рождённый непременно станет царём.",
+        "en": "If the kārakāṃśa is auspicious, Brahmin, and a benefic graha occupies the aṃśa of the lagna and [that aṃśa] receives a benefic aspect, the person born will certainly be king."
+      },
+      "commentary": {
+        "ru": "Возможно также, что благие грахи должны стоять и в каракамше, и в амше лагны. Неясно, на что направлен взгляд.",
+        "en": "Benefics may be required in both the kārakāṃśa and the aṃśa of the lagna. The target of the aspect is unclear."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "स्वांशाच्छुभग्रहाः केन्द्रे कोणे वा पापवर्जिताः।\nधनविद्यायुतो जातो मिश्रैर्मिश्रफलं वदेद्",
-      "iast": "svāṃśācchubhagrahāḥ kendre koṇe vā pāpavarjitāḥ|\ndhanavidyāyuto jāto miśrairmiśraphalaṃ vaded"
+      "iast": "svāṃśācchubhagrahāḥ kendre koṇe vā pāpavarjitāḥ|\ndhanavidyāyuto jāto miśrairmiśraphalaṃ vaded",
+      "workingTranslation": {
+        "ru": "Если в кендре или коне от свамши стоят благие грахи без пагубных, рождённый наделён богатством и знаниями. При смешанном [составе] предскажи смешанный плод.",
+        "en": "If benefic grahas occupy a kendra or koṇa from the svāṃśa without malefics, the person born is endowed with wealth and learning. With a mixture predict a mixed result."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "उपग्रहे च विप्रेन्द्र स्वोच्चस्वर्क्षंसुभर्क्षगे।\nपापदृग्रहिते चाऽन्त्ये कैवल्यंतस्य निर्दिशेत्",
-      "iast": "upagrahe ca viprendra svoccasvarkṣaṃsubharkṣage|\npāpadṛgrahite cā'ntye kaivalyaṃtasya nirdiśet"
+      "iast": "upagrahe ca viprendra svoccasvarkṣaṃsubharkṣage|\npāpadṛgrahite cā'ntye kaivalyaṃtasya nirdiśet",
+      "workingTranslation": {
+        "ru": "Если упаграха, о первый из брахманов, стоит в последнем [месте], в своей учче, собственном или благом знаке, без взгляда пагубной [грахи], предскажи человеку кайвалью.",
+        "en": "If the upagraha, foremost of Brahmins, is in the last [place], in its ucca, its own sign or a benefic sign, free of any malefic aspect, predict kaivalya for the person."
+      },
+      "commentary": {
+        "ru": "antye прочитано как двенадцатое место, возможно и «под конец [жизни]». Значение upagraha в этом условии не уточнено.",
+        "en": "antye is taken as the twelfth place, possibly “towards the end [of life]”. The sense of upagraha here is unspecified."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "चन्द्राऽरभृगुवर्गस्थ कारके पारदारिकः।\nविपर्यस्थेऽन्यथा ज्ञेयं फलं सर्वं विचक्षणैः",
-      "iast": "candrā'rabhṛguvargastha kārake pāradārikaḥ|\nviparyasthe'nyathā jñeyaṃ phalaṃ sarvaṃ vicakṣaṇaiḥ"
+      "iast": "candrā'rabhṛguvargastha kārake pāradārikaḥ|\nviparyasthe'nyathā jñeyaṃ phalaṃ sarvaṃ vicakṣaṇaiḥ",
+      "workingTranslation": {
+        "ru": "Если карака в варге Чандры, Ары или Бхригу, человек сходится с чужими жёнами. При обратном положении знатокам следует судить обо всём плоде иначе.",
+        "en": "When the kāraka is in a varga of Candra, Āra or Bhṛgu, the man consorts with other men’s wives. When the placement is reversed, the discerning should judge the whole result differently."
+      },
+      "commentary": {
+        "ru": "Не определено, что здесь означает обратное положение.",
+        "en": "What constitutes the reverse position is unclear."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "कारकांशे रवौ जातो राजकार्यपरो द्विज।\nपूर्णेन्द्रौ भोगवान् विद्वान् शुक्रदृष्टे विशेषतः",
-      "iast": "kārakāṃśe ravau jāto rājakāryaparo dvija|\npūrṇendrau bhogavān vidvān śukradṛṣṭe viśeṣataḥ"
+      "iast": "kārakāṃśe ravau jāto rājakāryaparo dvija|\npūrṇendrau bhogavān vidvān śukradṛṣṭe viśeṣataḥ",
+      "workingTranslation": {
+        "ru": "Когда Рави в каракамше, о дваждырождённый, рождённый предан царским делам. При полной Луне он наслаждается благами и учён, особенно под взглядом Шукры.",
+        "en": "When Ravi is in the kārakāṃśa, twice-born one, the person born is devoted to the king’s affairs. With the full Moon he enjoys pleasures and is learned, especially under Śukra’s aspect."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "स्वांशे बलयुते भौमे जातः कन्तायुघी भवेत्।\nवह्निजीवी नरो वाऽपि रसवादी च जायते",
-      "iast": "svāṃśe balayute bhaume jātaḥ kantāyughī bhavet|\nvahnijīvī naro vā'pi rasavādī ca jāyate"
+      "iast": "svāṃśe balayute bhaume jātaḥ kantāyughī bhavet|\nvahnijīvī naro vā'pi rasavādī ca jāyate",
+      "workingTranslation": {
+        "ru": "Если сильный Бхаума в свамше, рождённый будет копейщиком либо станет зарабатывать на жизнь огнём и заниматься алхимией.",
+        "en": "When a strong Bhauma occupies the svāṃśa, the person born will be a spearman, or he will make a living by fire and practise alchemy."
+      },
+      "commentary": {
+        "ru": "Возможно, здесь перечислены три самостоятельных занятия.",
+        "en": "Three distinct occupations may be listed."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "बुधे बलयुते स्वांशे कलाशिल्पविचक्षनः।\nवाणिज्यकुशलश्चापि बुद्धिविद्यासमन्वितः",
-      "iast": "budhe balayute svāṃśe kalāśilpavicakṣanaḥ|\nvāṇijyakuśalaścāpi buddhividyāsamanvitaḥ"
+      "iast": "budhe balayute svāṃśe kalāśilpavicakṣanaḥ|\nvāṇijyakuśalaścāpi buddhividyāsamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Если сильный Будха в свамше, человек сведущ в искусствах и ремёслах, умел в торговле, наделён разумом и знаниями.",
+        "en": "When a strong Budha occupies the svāṃśa, the person is versed in the arts and crafts, skilled in trade and endowed with intelligence and learning."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "सुकर्मा ज्ञाननिष्ठश्च वेदवित् स्वांशगे गुरौ।\nशुक्रे शतेन्द्रियः कामी राजकीतो भवेन्नरः",
-      "iast": "sukarmā jñānaniṣṭhaśca vedavit svāṃśage gurau|\nśukre śatendriyaḥ kāmī rājakīto bhavennaraḥ"
+      "iast": "sukarmā jñānaniṣṭhaśca vedavit svāṃśage gurau|\nśukre śatendriyaḥ kāmī rājakīto bhavennaraḥ",
+      "workingTranslation": {
+        "ru": "При Гуру в свамше человек творит добрые дела, предан знанию и знает Веды. При Шукре он наделён сотней чувств, любострастен и состоит при царе.",
+        "en": "With Guru in the svāṃśa, the man does good deeds, is devoted to knowledge and knows the Vedas. With Śukra he has a hundred senses, is passionate and belongs to the royal court."
+      },
+      "commentary": {
+        "ru": "Возможно, śatendriya указывает на необыкновенную силу чувственных желаний. Обозначение положения при царе испорчено.",
+        "en": "śatendriya may indicate exceptionally strong sensual desires. The designation of the court position is corrupt."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "शनौ स्वांशगते जातः स्वकुलोचितकर्मकृत्।\nराहौ चौरश्च धनुष्को जातो वा लोहयन्त्रकृत्",
-      "iast": "śanau svāṃśagate jātaḥ svakulocitakarmakṛt|\nrāhau cauraśca dhanuṣko jāto vā lohayantrakṛt"
+      "iast": "śanau svāṃśagate jātaḥ svakulocitakarmakṛt|\nrāhau cauraśca dhanuṣko jāto vā lohayantrakṛt",
+      "workingTranslation": {
+        "ru": "Если Шани в свамше, рождённый занимается делом, подобающим его роду. При Раху он будет вором, лучником или мастером железных механизмов…",
+        "en": "If Śani occupies the svāṃśa, the person born follows the occupation proper to his family. With Rāhu he will be a thief, an archer or a maker of iron devices…"
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "विषवैद्योऽथवा विप्र जायते नाऽत्र संशयः।\nव्ययहारी गजादीनां केतौ चौरश्च जायते",
-      "iast": "viṣavaidyo'thavā vipra jāyate nā'tra saṃśayaḥ|\nvyayahārī gajādīnāṃ ketau cauraśca jāyate"
+      "iast": "viṣavaidyo'thavā vipra jāyate nā'tra saṃśayaḥ|\nvyayahārī gajādīnāṃ ketau cauraśca jāyate",
+      "workingTranslation": {
+        "ru": "…либо лекарем, сведущим в ядах, о брахман, в этом нет сомнения. При Кету он будет торговать слонами и другими [животными] и станет вором.",
+        "en": "…or a physician versed in poisons, Brahmin, of this there is no doubt. With Ketu he will trade in elephants and other [animals] and be a thief."
+      },
+      "commentary": {
+        "ru": "При сохранении vyaya возможно указание на расходы по содержанию слонов.",
+        "en": "Retaining vyaya may suggest the expense of keeping elephants."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "रविराहू यदा स्वांशे सर्पाद् भीतिः प्रजायते।\nशुभदृष्टौ भयं नैव पापदृष्टौ मृतिभवेत्",
-      "iast": "ravirāhū yadā svāṃśe sarpād bhītiḥ prajāyate|\nśubhadṛṣṭau bhayaṃ naiva pāpadṛṣṭau mṛtibhavet"
+      "iast": "ravirāhū yadā svāṃśe sarpād bhītiḥ prajāyate|\nśubhadṛṣṭau bhayaṃ naiva pāpadṛṣṭau mṛtibhavet",
+      "workingTranslation": {
+        "ru": "Когда Рави и Раху в свамше, возникает страх перед змеёй. Если на обоих смотрит благая [граха], страха вовсе нет, если пагубная — наступит смерть.",
+        "en": "When Ravi and Rāhu occupy the svāṃśa, fear of snakes arises. If a benefic [graha] aspects both, there is no fear at all. If a malefic aspects them, death follows."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "शुभषड्वर्गसंयुक्तौ विषवैद्यो भवेन् तदा।\nभौमेक्षिते कारकांशे भानुस्वर्भानुसंयुते",
-      "iast": "śubhaṣaḍvargasaṃyuktau viṣavaidyo bhaven tadā|\nbhaumekṣite kārakāṃśe bhānusvarbhānusaṃyute"
+      "iast": "śubhaṣaḍvargasaṃyuktau viṣavaidyo bhaven tadā|\nbhaumekṣite kārakāṃśe bhānusvarbhānusaṃyute",
+      "workingTranslation": {
+        "ru": "Если оба связаны с благой шадваргой, человек будет лекарем, сведущим в ядах. Когда на каракамшу, занятую Бхану и Сварбхану, смотрит Бхаума…",
+        "en": "If both are associated with a favourable ṣaḍvarga, the man will be a physician versed in poisons. When Bhauma aspects the kārakāṃśa occupied by Bhānu and Svarbhānu…"
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "अन्यग्र्हा न पश्यन्ति स्ववेश्मपरदाहकः।\nतस्मिन् बुधेक्षि ते चापि वह्निदो नैव जायते",
-      "iast": "anyagrhā na paśyanti svaveśmaparadāhakaḥ|\ntasmin budhekṣi te cāpi vahnido naiva jāyate"
+      "iast": "anyagrhā na paśyanti svaveśmaparadāhakaḥ|\ntasmin budhekṣi te cāpi vahnido naiva jāyate",
+      "workingTranslation": {
+        "ru": "…а другие грахи не смотрят, человек подожжёт свой дом и чужой. Если же [на каракамшу] смотрит также Будха, поджигателем он не станет.",
+        "en": "…and the other grahas do not, the man will set fire to his own house and another’s. But if Budha also aspects [the kārakāṃśa], he will not be an incendiary."
+      },
+      "commentary": {
+        "ru": "Возможно и иное членение svaveśmapara, например «[дом] за своим домом».",
+        "en": "svaveśmapara may be divided differently, e.g. “the [house] beyond one’s own”."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "पापर्क्षे गुरुणा दृष्टे समीपगृहदाहकः।\nशुक्रदृष्टे तु विप्रेन्द्र गृहदाहो न जायते",
-      "iast": "pāparkṣe guruṇā dṛṣṭe samīpagṛhadāhakaḥ|\nśukradṛṣṭe tu viprendra gṛhadāho na jāyate"
+      "iast": "pāparkṣe guruṇā dṛṣṭe samīpagṛhadāhakaḥ|\nśukradṛṣṭe tu viprendra gṛhadāho na jāyate",
+      "workingTranslation": {
+        "ru": "Если знак пагубный и на него смотрит Гуру, человек подожжёт соседний дом. Под взглядом Шукры, о первый из брахманов, пожара в доме не будет.",
+        "en": "If the sign is malefic and Guru aspects it, the man will set fire to a neighbouring house. Under Śukra’s aspect, foremost of Brahmins, there will be no house fire."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "गुलिकेन युते स्वांशे पूर्णचन्द्रेण वीक्षिते।\nचौरैर्हृतधनो जातः स्वयं चौरोऽथवा भवेत्",
-      "iast": "gulikena yute svāṃśe pūrṇacandreṇa vīkṣite|\ncaurairhṛtadhano jātaḥ svayaṃ cauro'thavā bhavet"
+      "iast": "gulikena yute svāṃśe pūrṇacandreṇa vīkṣite|\ncaurairhṛtadhano jātaḥ svayaṃ cauro'thavā bhavet",
+      "workingTranslation": {
+        "ru": "Если свамша соединена с Гуликой и на неё смотрит полная Луна, воры похитят богатство рождённого или же он сам будет вором.",
+        "en": "If the svāṃśa is joined to Gulika and aspected by the full Moon, thieves will steal the wealth of the person born or he himself will be a thief."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "गृहादृष्टे सगुलिके विपदो वा विषैर्हतः।\nबुधदृष्टे बृहद्वीजो जायते नाऽत्र संशयः",
-      "iast": "gṛhādṛṣṭe sagulike vipado vā viṣairhataḥ|\nbudhadṛṣṭe bṛhadvījo jāyate nā'tra saṃśayaḥ"
+      "iast": "gṛhādṛṣṭe sagulike vipado vā viṣairhataḥ|\nbudhadṛṣṭe bṛhadvījo jāyate nā'tra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если [свамша] с Гуликой не получает взгляда грахи, человек даст кому-либо яд или сам погибнет от ядов. Под взглядом Будхи у него будут большие яички, в этом нет сомнения.",
+        "en": "If [the svāṃśa] with Gulika receives no aspect from a graha, the man will give someone poison or be killed by poisons himself. Under Budha’s aspect he will have large testicles, of this there is no doubt."
+      },
+      "commentary": {
+        "ru": "Первая строка сильно повреждена. В vipado возможно и значение «беды», а в bīja — «семя».",
+        "en": "The first line is badly corrupt. vipado may mean “misfortunes” and bīja “seed”."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "सकेतौ कारकांशे च पापदृष्टे द्विजोत्तम।\nजातस्य कर्णरोगो वा कर्णच्छेदः प्रजायते",
-      "iast": "saketau kārakāṃśe ca pāpadṛṣṭe dvijottama|\njātasya karṇarogo vā karṇacchedaḥ prajāyate"
+      "iast": "saketau kārakāṃśe ca pāpadṛṣṭe dvijottama|\njātasya karṇarogo vā karṇacchedaḥ prajāyate",
+      "workingTranslation": {
+        "ru": "Если в каракамше Кету и на неё смотрит пагубная [граха], о лучший из дваждырождённых, рождённому грозит болезнь уха или отсечение уха.",
+        "en": "If Ketu occupies the kārakāṃśa and a malefic [graha] aspects it, best of the twice-born, the person born will suffer an ear ailment or have an ear cut off."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "भृगुपुत्रेक्षिते तस्मिन् दीक्षितो जायते जनः।\nबुधार्किदृष्टे निर्वीर्यो जायते मानवो ध्रुवम्",
-      "iast": "bhṛguputrekṣite tasmin dīkṣito jāyate janaḥ|\nbudhārkidṛṣṭe nirvīryo jāyate mānavo dhruvam"
+      "iast": "bhṛguputrekṣite tasmin dīkṣito jāyate janaḥ|\nbudhārkidṛṣṭe nirvīryo jāyate mānavo dhruvam",
+      "workingTranslation": {
+        "ru": "Если на неё смотрит Бхригупутра, человек получит посвящение. Под взглядом Будхи и Арки он непременно лишится силы.",
+        "en": "If Bhṛguputra aspects it, the man will receive initiation. Under the aspect of Budha and Ārki he will certainly lack vigour."
+      },
+      "commentary": {
+        "ru": "nirvīrya может указывать именно на половое бессилие.",
+        "en": "nirvīrya may refer specifically to impotence."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "बुधशुक्रेक्षिते तस्मिन् दासीपुत्रः प्रजायते।\nपुनर्भवासुतो वाऽपि जायते नाऽत्र संशयः",
-      "iast": "budhaśukrekṣite tasmin dāsīputraḥ prajāyate|\npunarbhavāsuto vā'pi jāyate nā'tra saṃśayaḥ"
+      "iast": "budhaśukrekṣite tasmin dāsīputraḥ prajāyate|\npunarbhavāsuto vā'pi jāyate nā'tra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если на неё смотрят Будха и Шукра, человек родится сыном служанки либо сыном женщины, вторично вышедшей замуж. В этом нет сомнения.",
+        "en": "If Budha and Śukra aspect it, he will be born the son of a serving woman or the son of a woman who has remarried. There is no doubt of this."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "तपस्वी सनिना दृष्टे जातः प्रेष्योऽथवा भवेत्।\nशनिमात्रेक्षिते तस्मिन् जातः संन्यासिवेषवान्",
-      "iast": "tapasvī saninā dṛṣṭe jātaḥ preṣyo'thavā bhavet|\nśanimātrekṣite tasmin jātaḥ saṃnyāsiveṣavān"
+      "iast": "tapasvī saninā dṛṣṭe jātaḥ preṣyo'thavā bhavet|\nśanimātrekṣite tasmin jātaḥ saṃnyāsiveṣavān",
+      "workingTranslation": {
+        "ru": "Под взглядом Шани рождённый станет подвижником либо слугой. Если на неё смотрит один лишь Шани, рождённый будет носить одеяние санньясина.",
+        "en": "Under Śani’s aspect the person born will become an ascetic or a servant. If Śani alone aspects it, the person born will wear the garb of a saṃnyāsin."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "रविसुक्रेक्षिते तस्मिन् राजप्रेष्यो जनो भवेत्।\nइतिसंक्षेपतः प्रोक्तं कारकांशफलं द्विज",
-      "iast": "ravisukrekṣite tasmin rājapreṣyo jano bhavet|\nitisaṃkṣepataḥ proktaṃ kārakāṃśaphalaṃ dvija"
+      "iast": "ravisukrekṣite tasmin rājapreṣyo jano bhavet|\nitisaṃkṣepataḥ proktaṃ kārakāṃśaphalaṃ dvija",
+      "workingTranslation": {
+        "ru": "Если на неё смотрят Рави и Шукра, человек будет царским слугой. Так вкратце изложен плод каракамши, о дваждырождённый.",
+        "en": "If Ravi and Śukra aspect it, the person will be a royal servant. Thus the result of the kārakāṃśa has been briefly set forth, twice-born one."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "स्वांशाद्धने च शुक्रारवर्गे स्यात् पारदारिकः।\nतयोर्दृग्योगतो ज्ञेयमिदमामरणं फलम्",
-      "iast": "svāṃśāddhane ca śukrāravarge syāt pāradārikaḥ|\ntayordṛgyogato jñeyamidamāmaraṇaṃ phalam"
+      "iast": "svāṃśāddhane ca śukrāravarge syāt pāradārikaḥ|\ntayordṛgyogato jñeyamidamāmaraṇaṃ phalam",
+      "workingTranslation": {
+        "ru": "Когда Дхана от свамши приходится на варгу Шукры или Ары, человек сходится с чужими жёнами. При взгляде этих двоих или соединении с ними знай, что этот плод сохранится до самой смерти.",
+        "en": "When Dhana from the svāṃśa falls in a varga of Śukra or Āra, the man consorts with other men’s wives. With the aspect or conjunction of these two, know that this result lasts until death."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "केतौ तत्प्रतिबन्धः स्यात् गुरौ तु स्रैण एव सः।\nराहौ चाऽर्थनिवृत्तिः स्यात् कारकांशाद् द्वितीयगे",
-      "iast": "ketau tatpratibandhaḥ syāt gurau tu sraiṇa eva saḥ|\nrāhau cā'rthanivṛttiḥ syāt kārakāṃśād dvitīyage"
+      "iast": "ketau tatpratibandhaḥ syāt gurau tu sraiṇa eva saḥ|\nrāhau cā'rthanivṛttiḥ syāt kārakāṃśād dvitīyage",
+      "workingTranslation": {
+        "ru": "При Кету этому будет препятствие, при Гуру же человек всецело подчинится женщинам. Если Раху во втором [месте] от каракамши, человек лишится средств.",
+        "en": "With Ketu this will be obstructed, while with Guru the man will be entirely under the sway of women. With Rāhu in the second [place] from the kārakāṃśa, he will lose his means."
+      },
+      "commentary": {
+        "ru": "Возможны значения «падкий на женщин» и «отказ от цели» соответственно.",
+        "en": "The respective senses “fond of women” and “abandoning the goal” are possible."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "स्वांशात् तृतीयगे पापे जातः शूरः प्रतापवान्।\nतस्मिन् शुभग्रहे जातः कातरो नात्र संशयः",
-      "iast": "svāṃśāt tṛtīyage pāpe jātaḥ śūraḥ pratāpavān|\ntasmin śubhagrahe jātaḥ kātaro nātra saṃśayaḥ"
+      "iast": "svāṃśāt tṛtīyage pāpe jātaḥ śūraḥ pratāpavān|\ntasmin śubhagrahe jātaḥ kātaro nātra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если в третьем [месте] от свамши пагубная [граха], рождённый храбр и могуч. Если там благая граха, рождённый робок, в этом нет сомнения.",
+        "en": "If a malefic [graha] is in the third [place] from the svāṃśa, the person born is brave and mighty. If a benefic graha is there, he is timid, without a doubt."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "स्वांशाच्चतुर्थभावे तु चन्द्रशुक्रयुतेक्षिते।\nतत्र वा स्वोच्चगे खेटे जातः प्रासादवान् भवेत्",
-      "iast": "svāṃśāccaturthabhāve tu candraśukrayutekṣite|\ntatra vā svoccage kheṭe jātaḥ prāsādavān bhavet"
+      "iast": "svāṃśāccaturthabhāve tu candraśukrayutekṣite|\ntatra vā svoccage kheṭe jātaḥ prāsādavān bhavet",
+      "workingTranslation": {
+        "ru": "Если четвёртая бхава от свамши соединена с Чандрой и Шукрой и находится под их взглядом либо если там кхета в своей учче, рождённый будет владеть дворцом.",
+        "en": "If the fourth bhāva from the svāṃśa is joined to and aspected by Candra and Śukra, or if a kheṭa is there in its ucca, the person born will own a palace."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "शनिराहुयुते तस्मैन् जातस्य च शिलागृहम्।\nऐष्टिकं कुजकेतुभ्यां गुरुणा दारवं गृहम्",
-      "iast": "śanirāhuyute tasmain jātasya ca śilāgṛham|\naiṣṭikaṃ kujaketubhyāṃ guruṇā dāravaṃ gṛham"
+      "iast": "śanirāhuyute tasmain jātasya ca śilāgṛham|\naiṣṭikaṃ kujaketubhyāṃ guruṇā dāravaṃ gṛham",
+      "workingTranslation": {
+        "ru": "Если там Шани и Раху, дом рождённого будет из камня, при Кудже и Кету — из кирпича, при Гуру — из дерева.",
+        "en": "If Śani and Rāhu are there, the house of the person born will be of stone, with Kuja and Ketu of brick, and with Guru of wood."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "तार्ण तु रविणा प्रोक्तं जातस्य भवनं द्विज।\nचन्द्रे त्वनावृते देशे पत्नीयोगः प्रजायते",
-      "iast": "tārṇa tu raviṇā proktaṃ jātasya bhavanaṃ dvija|\ncandre tvanāvṛte deśe patnīyogaḥ prajāyate"
+      "iast": "tārṇa tu raviṇā proktaṃ jātasya bhavanaṃ dvija|\ncandre tvanāvṛte deśe patnīyogaḥ prajāyate",
+      "workingTranslation": {
+        "ru": "При Рави жилище рождённого, как говорят, будет из соломы, о дваждырождённый. При Чандре соединение с женой произойдёт под открытым небом.",
+        "en": "With Ravi, the dwelling of the person born is said to be of straw, twice-born one. With Candra, union with his wife takes place in the open."
+      },
+      "commentary": {
+        "ru": "patnīyoga может обозначать и обретение жены.",
+        "en": "patnīyoga may also mean acquiring a wife."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "पञ्चमे कुजराहुभ्यां क्षयरोगस्य संभवः।\nरात्रिनाथेन दृष्टाभ्यां निश्चयेन प्रजायते",
-      "iast": "pañcame kujarāhubhyāṃ kṣayarogasya saṃbhavaḥ|\nrātrināthena dṛṣṭābhyāṃ niścayena prajāyate"
+      "iast": "pañcame kujarāhubhyāṃ kṣayarogasya saṃbhavaḥ|\nrātrināthena dṛṣṭābhyāṃ niścayena prajāyate",
+      "workingTranslation": {
+        "ru": "При Кудже и Раху в пятом [доме] возможна истощающая болезнь. Если на них обоих смотрит Ратринатха, она возникнет непременно.",
+        "en": "With Kuja and Rāhu in the fifth [house], a wasting illness may arise. If Rātrinātha aspects both, it will certainly arise."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "कुजदृष्टौ तु जातस्य पिटकादिगदो भवेत्।\nकेतुदृष्टौ तु ग्रहणी जलरोगोऽथवा द्विज",
-      "iast": "kujadṛṣṭau tu jātasya piṭakādigado bhavet|\nketudṛṣṭau tu grahaṇī jalarogo'thavā dvija"
+      "iast": "kujadṛṣṭau tu jātasya piṭakādigado bhavet|\nketudṛṣṭau tu grahaṇī jalarogo'thavā dvija",
+      "workingTranslation": {
+        "ru": "При взгляде Куджи у рождённого будут нарывы и подобные недуги, а при взгляде Кету, о дваждырождённый, — грахани или водяная болезнь.",
+        "en": "Under Kuja’s aspect the person born will suffer from boils and similar ailments, and under Ketu’s aspect, twice-born one, from grahaṇī or a water ailment."
+      },
+      "commentary": {
+        "ru": "Неясно, на что направлены взгляды. В ст. 80–81 сходные плоды связаны с положением самих грах.",
+        "en": "The targets of the aspects are unclear. Verses 80–81 link similar results to the grahas’ own positions."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "सराहुगुलिके तत्र भयं क्षुदविषोद्भवम्।\nबुधे परमहंसश्च लगुडी वा प्रजायते",
-      "iast": "sarāhugulike tatra bhayaṃ kṣudaviṣodbhavam|\nbudhe paramahaṃsaśca laguḍī vā prajāyate"
+      "iast": "sarāhugulike tatra bhayaṃ kṣudaviṣodbhavam|\nbudhe paramahaṃsaśca laguḍī vā prajāyate",
+      "workingTranslation": {
+        "ru": "Если там Раху и Гулика, есть опасность от малого количества яда. При Будхе человек станет парамахамсой либо носителем посоха.",
+        "en": "With Rāhu and Gulika there, danger arises from a small amount of poison. With Budha the person becomes a paramahaṃsa or a bearer of a staff."
+      },
+      "commentary": {
+        "ru": "Возможно и чтение kṣud-viṣa «голод и яд». Значение первой части ненадёжно.",
+        "en": "Possibly kṣud-viṣa, “hunger and poison”. The first element is uncertain."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "रवौ खेड्गधरो जातः कुजे कुन्तायुधी भवेत्।\nशनौ धनुर्धरो ज्ञेयो राहौ च लोहयन्त्रवान्",
-      "iast": "ravau kheḍgadharo jātaḥ kuje kuntāyudhī bhavet|\nśanau dhanurdharo jñeyo rāhau ca lohayantravān"
+      "iast": "ravau kheḍgadharo jātaḥ kuje kuntāyudhī bhavet|\nśanau dhanurdharo jñeyo rāhau ca lohayantravān",
+      "workingTranslation": {
+        "ru": "При Рави рождённый носит меч, при Кудже вооружён копьём. При Шани знай в нём лучника, при Раху — обладателя железных механизмов.",
+        "en": "With Ravi the person born bears a sword, with Kuja he is armed with a spear. With Śani know him to be an archer, with Rāhu a man who owns iron devices."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "केतौ च घटिकायन्त्री मानवो जायते द्विज।\nभार्गवे तु कविर्वाग्मी काव्यज्ञो जायते जनः",
-      "iast": "ketau ca ghaṭikāyantrī mānavo jāyate dvija|\nbhārgave tu kavirvāgmī kāvyajño jāyate janaḥ"
+      "iast": "ketau ca ghaṭikāyantrī mānavo jāyate dvija|\nbhārgave tu kavirvāgmī kāvyajño jāyate janaḥ",
+      "workingTranslation": {
+        "ru": "При Кету человек ведает прибором для измерения времени, о дваждырождённый. При Бхаргаве он становится красноречивым поэтом, знатоком поэзии.",
+        "en": "With Ketu the man tends a timekeeping device, twice-born one. With Bhārgava he becomes an eloquent poet versed in poetry."
+      },
+      "commentary": {
+        "ru": "Слово yantrī допускает также значение мастера, изготовляющего прибор.",
+        "en": "yantrī can also mean an instrument maker."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "स्वांशे तत्पञ्चमे वाऽपि चन्द्रेज्याभ्यां च ग्रन्थकृत्।\nशुक्रेण किञ्चिदूनोऽसौ ततोऽप्यल्पो बुधेन च",
-      "iast": "svāṃśe tatpañcame vā'pi candrejyābhyāṃ ca granthakṛt|\nśukreṇa kiñcidūno'sau tato'pyalpo budhena ca"
+      "iast": "svāṃśe tatpañcame vā'pi candrejyābhyāṃ ca granthakṛt|\nśukreṇa kiñcidūno'sau tato'pyalpo budhena ca",
+      "workingTranslation": {
+        "ru": "Если Чандра и Иджья в свамше или в пятом [месте] от неё, человек сочиняет книги. При Шукре он несколько уступает [такому автору], при Будхе — ещё больше.",
+        "en": "When Candra and Ijya are in the svāṃśa or in the fifth [place] from it, the man is an author of books. With Śukra he falls a little short [of such an author], with Budha further still."
+      },
+      "commentary": {
+        "ru": "Не сказано, идёт ли сравнение по числу сочинений или по их достоинствам.",
+        "en": "The comparison may concern the number or the merits of the works."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "गुरुणा केवलेनैव सर्वविद् ग्रन्थकृत् तथा।\nवेदवेदान्तविच्चापि न वाग्मी शाब्दकोऽपि सन्",
-      "iast": "guruṇā kevalenaiva sarvavid granthakṛt tathā|\nvedavedāntaviccāpi na vāgmī śābdako'pi san"
+      "iast": "guruṇā kevalenaiva sarvavid granthakṛt tathā|\nvedavedāntaviccāpi na vāgmī śābdako'pi san",
+      "workingTranslation": {
+        "ru": "При одном лишь Гуру он знает всё и пишет книги, знает Веды и веданту, но, хотя и сведущ в грамматике, не красноречив.",
+        "en": "With Guru alone he knows all things and writes books. He knows the Vedas and Vedānta, yet for all his skill in grammar he is no orator."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "नैयायिकः कुजेनासौ ज्ञेन मीमांसकस्तथा।\nसभाजडस्तु शनिना गीतज्ञो रविणा स्मृतः",
-      "iast": "naiyāyikaḥ kujenāsau jñena mīmāṃsakastathā|\nsabhājaḍastu śaninā gītajño raviṇā smṛtaḥ"
+      "iast": "naiyāyikaḥ kujenāsau jñena mīmāṃsakastathā|\nsabhājaḍastu śaninā gītajño raviṇā smṛtaḥ",
+      "workingTranslation": {
+        "ru": "При Кудже он знаток ньяи, при Джне — мимансы. При Шани он теряется в собрании, а при Рави слывёт знатоком пения.",
+        "en": "With Kuja he is a scholar of Nyāya, with Jña of Mīmāṃsā. With Śani he is tongue-tied in an assembly, while with Ravi he is said to be versed in song."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "चन्द्रेण सांख्ययोगज्ञः साहित्यज्ञश्च गायकः।\nकेतुना गणितज्ञोऽसौ राहणाऽपि तथैव च",
-      "iast": "candreṇa sāṃkhyayogajñaḥ sāhityajñaśca gāyakaḥ|\nketunā gaṇitajño'sau rāhaṇā'pi tathaiva ca"
+      "iast": "candreṇa sāṃkhyayogajñaḥ sāhityajñaśca gāyakaḥ|\nketunā gaṇitajño'sau rāhaṇā'pi tathaiva ca",
+      "workingTranslation": {
+        "ru": "При Чандре он знает санкхью и йогу, сведущ в словесности и сам поёт. При Кету он знаток математики, и при Раху — также.",
+        "en": "With Candra he knows Sāṃkhya and Yoga, is versed in literature and is a singer. With Ketu he knows mathematics, and so too with Rāhu."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "सप्रदायस्य सिध्हिः स्यात् गुरुसम्बन्धतो द्विज।\nस्वांशाद् द्वितीयतः केचित् फलमेवं वदन्ति हि",
-      "iast": "sapradāyasya sidhhiḥ syāt gurusambandhato dvija|\nsvāṃśād dvitīyataḥ kecit phalamevaṃ vadanti hi"
+      "iast": "sapradāyasya sidhhiḥ syāt gurusambandhato dvija|\nsvāṃśād dvitīyataḥ kecit phalamevaṃ vadanti hi",
+      "workingTranslation": {
+        "ru": "Благодаря связи с Гуру, о дваждырождённый, человек в совершенстве овладевает традицией. Некоторые предсказывают такой же плод по второму [месту] от свамши.",
+        "en": "Through a connection with Guru, twice-born one, the person masters the tradition. Some predict the same result from the second [place] from the svāṃśa."
+      },
+      "commentary": {
+        "ru": "guru может означать и наставника. Не вполне ясен охват ссылки на второе место.",
+        "en": "guru can also mean a teacher. The scope of the reference to the second place is uncertain."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "स्वांशात् षष्ठगते पापे कर्षको जायते जनः।\nशुभग्रहेऽलसश्चेति तृतीयेऽपि फलं स्मृतम्",
-      "iast": "svāṃśāt ṣaṣṭhagate pāpe karṣako jāyate janaḥ|\nśubhagrahe'lasaśceti tṛtīye'pi phalaṃ smṛtam"
+      "iast": "svāṃśāt ṣaṣṭhagate pāpe karṣako jāyate janaḥ|\nśubhagrahe'lasaśceti tṛtīye'pi phalaṃ smṛtam",
+      "workingTranslation": {
+        "ru": "С пагубной [грахой] в шестом [месте] от свамши человек становится земледельцем, а с благой грахой — ленивцем. Такой же плод приписывают и третьему [месту].",
+        "en": "With a malefic [graha] in the sixth [place] from the svāṃśa, the person becomes a farmer, with a benefic graha an idler. The same result is also ascribed to the third [place]."
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "द्यूने चन्द्रगुरु यस्य भार्या तस्यातिसुन्दरी।\nतत्र कामवती शुक्रे बुधे चैव कलावती",
-      "iast": "dyūne candraguru yasya bhāryā tasyātisundarī|\ntatra kāmavatī śukre budhe caiva kalāvatī"
+      "iast": "dyūne candraguru yasya bhāryā tasyātisundarī|\ntatra kāmavatī śukre budhe caiva kalāvatī",
+      "workingTranslation": {
+        "ru": "У того, у кого в Дьюне Чандра и Гуру, жена необыкновенно красива. При Шукре там она страстна, при Будхе сведуща в искусствах.",
+        "en": "A man with Candra and Guru in Dyūna has an exceedingly beautiful wife. With Śukra there she is passionate, with Budha accomplished in the arts."
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "रवौ च स्वकुले गुप्ता शनौ चापि वयोऽधिका।\nतपस्विनी रुजाढ्य वा राहौ च विधवा स्मृता",
-      "iast": "ravau ca svakule guptā śanau cāpi vayo'dhikā|\ntapasvinī rujāḍhya vā rāhau ca vidhavā smṛtā"
+      "iast": "ravau ca svakule guptā śanau cāpi vayo'dhikā|\ntapasvinī rujāḍhya vā rāhau ca vidhavā smṛtā",
+      "workingTranslation": {
+        "ru": "При Рави её оберегает собственная родня. При Шани она старше [мужа], ведёт подвижническую жизнь или много болеет. При Раху, как говорят, она вдова.",
+        "en": "With Ravi she is protected by her own family. With Śani she is older [than her husband], practises austerities or suffers many ailments. With Rāhu she is said to be a widow."
+      },
+      "commentary": {
+        "ru": "guptā может означать и «скрыта». Неясно, где именно начинается ряд альтернатив при Шани.",
+        "en": "guptā may also mean “hidden”. Where the alternatives involving Śani begin is unclear."
+      }
     },
     {
       "id": "v49",
       "number": "49",
       "kind": "shloka",
       "devanagari": "शुभस्वामियुते रन्ध्रे स्वांशाद् दीर्घायुरुच्यते।\nपापेक्षितयुतेऽल्पायुर्मध्यायुर्मिश्रदृग्युते",
-      "iast": "śubhasvāmiyute randhre svāṃśād dīrghāyurucyate|\npāpekṣitayute'lpāyurmadhyāyurmiśradṛgyute"
+      "iast": "śubhasvāmiyute randhre svāṃśād dīrghāyurucyate|\npāpekṣitayute'lpāyurmadhyāyurmiśradṛgyute",
+      "workingTranslation": {
+        "ru": "Если Рандхра от свамши соединена с благим владыкой, человеку предрекают долгую жизнь. Под взглядом пагубных [грах] и в соединении с ними жизнь коротка, при смешанных взглядах и соединениях — средней длины.",
+        "en": "If Randhra from the svāṃśa is joined to a benefic lord, a long life is foretold. Under malefic aspects and conjunctions life is short, with mixed aspects and conjunctions it is of medium length."
+      },
+      "commentary": {
+        "ru": "śubhasvāmi может обозначать и двух участников — благую граху и владыку дома.",
+        "en": "śubhasvāmi could denote two participants, a benefic and the house lord."
+      }
     },
     {
       "id": "v50",
       "number": "50",
       "kind": "shloka",
       "devanagari": "कारकांशाच्च नवमे शुभग्रहयुतेक्षित।\nसत्यवादी गुरौ भक्तः स्वधर्मनिरतो नरः",
-      "iast": "kārakāṃśācca navame śubhagrahayutekṣita|\nsatyavādī gurau bhaktaḥ svadharmanirato naraḥ"
+      "iast": "kārakāṃśācca navame śubhagrahayutekṣita|\nsatyavādī gurau bhaktaḥ svadharmanirato naraḥ",
+      "workingTranslation": {
+        "ru": "Если девятое [место] от каракамши соединено с благой грахой и находится под её взглядом, человек говорит правду, предан наставнику и усерден в своей дхарме.",
+        "en": "If the ninth [place] from the kārakāṃśa is joined to and aspected by a benefic graha, the man speaks the truth, is devoted to his teacher and diligently follows his own dharma."
+      }
     },
     {
       "id": "v51",
       "number": "51",
       "kind": "shloka",
       "devanagari": "स्वांशाच्च नवमे भावे पापग्रहयुतेक्षिते।\nस्वधर्मनिरतो बाल्ये मिथ्यावादी च वार्धके",
-      "iast": "svāṃśācca navame bhāve pāpagrahayutekṣite|\nsvadharmanirato bālye mithyāvādī ca vārdhake"
+      "iast": "svāṃśācca navame bhāve pāpagrahayutekṣite|\nsvadharmanirato bālye mithyāvādī ca vārdhake",
+      "workingTranslation": {
+        "ru": "Если девятая бхава от свамши соединена с пагубной грахой и находится под её взглядом, в детстве человек усерден в своей дхарме, а в старости лжив.",
+        "en": "If the ninth bhāva from the svāṃśa is joined to and aspected by a malefic graha, the man diligently follows his own dharma in childhood and tells lies in old age."
+      }
     },
     {
       "id": "v52",
       "number": "52",
       "kind": "shloka",
       "devanagari": "नवमे कारकांशाच्च शनिराहुयुतेक्षिते।\nगुरुद्रोही भवेद् बालः शास्त्रेषु विमुखो नरः",
-      "iast": "navame kārakāṃśācca śanirāhuyutekṣite|\ngurudrohī bhaved bālaḥ śāstreṣu vimukho naraḥ"
+      "iast": "navame kārakāṃśācca śanirāhuyutekṣite|\ngurudrohī bhaved bālaḥ śāstreṣu vimukho naraḥ",
+      "workingTranslation": {
+        "ru": "Если девятое [место] от каракамши соединено с Шани и Раху и находится под их взглядом, ребёнок станет врагом наставника. Такой человек отворачивается от шастр.",
+        "en": "If the ninth [place] from the kārakāṃśa is joined to and aspected by Śani and Rāhu, the child will turn against his teacher. Such a man turns away from the śāstras."
+      }
     },
     {
       "id": "v53",
       "number": "53",
       "kind": "shloka",
       "devanagari": "कारकांशाच्च नवमे गुरुभानुयुतेक्षिते।\nतदाऽपि गुरुद्रोही स्यात् गुरुवाक्यं न मन्यते",
-      "iast": "kārakāṃśācca navame gurubhānuyutekṣite|\ntadā'pi gurudrohī syāt guruvākyaṃ na manyate"
+      "iast": "kārakāṃśācca navame gurubhānuyutekṣite|\ntadā'pi gurudrohī syāt guruvākyaṃ na manyate",
+      "workingTranslation": {
+        "ru": "Если девятое [место] от каракамши соединено с Гуру и Бхану и находится под их взглядом, и тогда человек враждебен наставнику и не считается с его словом.",
+        "en": "If the ninth [place] from the kārakāṃśa is joined to and aspected by Guru and Bhānu, then too the man is hostile to his teacher and disregards his word."
+      }
     },
     {
       "id": "v54",
       "number": "54",
       "kind": "shloka",
       "devanagari": "कारकांशाच्च नवमे शुक्रभौमयुतेक्षिते।\nषड्वर्गादिकयोगे तु मरणं पारदारिकम्",
-      "iast": "kārakāṃśācca navame śukrabhaumayutekṣite|\nṣaḍvargādikayoge tu maraṇaṃ pāradārikam"
+      "iast": "kārakāṃśācca navame śukrabhaumayutekṣite|\nṣaḍvargādikayoge tu maraṇaṃ pāradārikam",
+      "workingTranslation": {
+        "ru": "Если девятое [место] от каракамши соединено с Шукрой и Бхаумой и находится под их взглядом, то при связи с шадваргой и прочими [делениями] смерть наступит из-за связи с чужой женой.",
+        "en": "If the ninth [place] from the kārakāṃśa is joined to and aspected by Śukra and Bhauma, then with a connection to the ṣaḍvarga and other [divisions], death comes through an affair with another man’s wife."
+      },
+      "commentary": {
+        "ru": "Не уточнено, в чём состоит дополнительное условие ṣaḍvargādikayoga. Возможен смысл «смерть прелюбодея».",
+        "en": "The extra condition ṣaḍvargādikayoga is unspecified. “Death of an adulterer” is possible."
+      }
     },
     {
       "id": "v55",
       "number": "55",
       "kind": "shloka",
       "devanagari": "कारकांशाच्च नवमे ज्ञेन्दुयुक्तेक्षिते द्विज।\nपरस्त्री सङ्गमाद् बालो बन्धको भवति ध्रुवम्",
-      "iast": "kārakāṃśācca navame jñenduyuktekṣite dvija|\nparastrī saṅgamād bālo bandhako bhavati dhruvam"
+      "iast": "kārakāṃśācca navame jñenduyuktekṣite dvija|\nparastrī saṅgamād bālo bandhako bhavati dhruvam",
+      "workingTranslation": {
+        "ru": "Если девятое [место] от каракамши соединено с Джней и Инду и находится под их взглядом, о дваждырождённый, связь с чужой женой непременно приведёт юношу к заключению в оковы.",
+        "en": "If the ninth [place] from the kārakāṃśa is joined to and aspected by Jña and Indu, twice-born one, an affair with another man’s wife will certainly lead the youth into bondage."
+      },
+      "commentary": {
+        "ru": "Обычное значение bandhaka — «связывающий, берущий под стражу». Возможно и «любовник».",
+        "en": "bandhaka usually means “one who binds or arrests”. “Lover” is also possible."
+      }
     },
     {
       "id": "v56",
       "number": "56",
       "kind": "shloka",
       "devanagari": "नवमे केवलेनैवे गुरुणा च युतेक्षिते।\nस्त्रीलोतुपो भवेज्जातो विषयी चैव जायते",
-      "iast": "navame kevalenaive guruṇā ca yutekṣite|\nstrīlotupo bhavejjāto viṣayī caiva jāyate"
+      "iast": "navame kevalenaive guruṇā ca yutekṣite|\nstrīlotupo bhavejjāto viṣayī caiva jāyate",
+      "workingTranslation": {
+        "ru": "Если девятое [место] соединено с одним лишь Гуру и находится под его взглядом, рождённый падок на женщин и предаётся чувственным удовольствиям.",
+        "en": "If the ninth [place] is joined to and aspected by Guru alone, the person born lusts after women and gives himself to sensual pleasures."
+      }
     },
     {
       "id": "v57",
       "number": "57",
       "kind": "shloka",
       "devanagari": "कारकांशाच्च दशमे शुभल्हेटयुतेक्षिते।\nस्थिरवित्तो भवेद् बालो गम्भीरो बलबुद्धिमान्",
-      "iast": "kārakāṃśācca daśame śubhalheṭayutekṣite|\nsthiravitto bhaved bālo gambhīro balabuddhimān"
+      "iast": "kārakāṃśācca daśame śubhalheṭayutekṣite|\nsthiravitto bhaved bālo gambhīro balabuddhimān",
+      "workingTranslation": {
+        "ru": "Если десятое [место] от каракамши соединено с благой кхетой и находится под её взглядом, у ребёнка будет прочный достаток. Он будет серьёзен, силён и умён.",
+        "en": "If the tenth [place] from the kārakāṃśa is joined to and aspected by a benefic kheṭa, the child will have lasting wealth. He will be grave, strong and intelligent."
+      }
     },
     {
       "id": "v58",
       "number": "58",
       "kind": "shloka",
       "devanagari": "दशमे कारकांशाच्च पापखेटयुतेक्षिते।\nव्यापारे जायते हानिः पितृसौख्येन वर्जितः",
-      "iast": "daśame kārakāṃśācca pāpakheṭayutekṣite|\nvyāpāre jāyate hāniḥ pitṛsaukhyena varjitaḥ"
+      "iast": "daśame kārakāṃśācca pāpakheṭayutekṣite|\nvyāpāre jāyate hāniḥ pitṛsaukhyena varjitaḥ",
+      "workingTranslation": {
+        "ru": "Если десятое [место] от каракамши соединено с пагубной кхетой и находится под её взглядом, человек несёт убытки в делах и лишён счастья, которое приносит отец.",
+        "en": "If the tenth [place] from the kārakāṃśa is joined to and aspected by a malefic kheṭa, the man suffers losses in business and is deprived of the happiness a father brings."
+      }
     },
     {
       "id": "v59",
       "number": "59",
       "kind": "shloka",
       "devanagari": "दशमे कारकांशाच्च बुधशुक्रयुतेक्षिते।\nव्यापारे बहुलाभश्च महत्कर्मकर् नरः",
-      "iast": "daśame kārakāṃśācca budhaśukrayutekṣite|\nvyāpāre bahulābhaśca mahatkarmakar naraḥ"
+      "iast": "daśame kārakāṃśācca budhaśukrayutekṣite|\nvyāpāre bahulābhaśca mahatkarmakar naraḥ",
+      "workingTranslation": {
+        "ru": "Если десятое [место] от каракамши соединено с Будхой и Шукрой и находится под их взглядом, в делах будет большая прибыль, и человек совершит великие дела.",
+        "en": "If the tenth [place] from the kārakāṃśa is joined to and aspected by Budha and Śukra, there will be great profit in business and the man will perform great deeds."
+      }
     },
     {
       "id": "v60",
       "number": "60",
       "kind": "shloka",
       "devanagari": "कारकांशाच्च दशमे रविचन्द्रयुतेक्षिते।\nगुरुदृष्टयुते विप्र जातको राज्यभाग् भवेत्",
-      "iast": "kārakāṃśācca daśame ravicandrayutekṣite|\ngurudṛṣṭayute vipra jātako rājyabhāg bhavet"
+      "iast": "kārakāṃśācca daśame ravicandrayutekṣite|\ngurudṛṣṭayute vipra jātako rājyabhāg bhavet",
+      "workingTranslation": {
+        "ru": "Если десятое [место] от каракамши соединено с Рави и Чандрой и находится под их взглядом, а также под взглядом Гуру и в соединении с ним, о брахман, рождённому достанется царская власть.",
+        "en": "If the tenth [place] from the kārakāṃśa is joined to and aspected by Ravi and Candra and is also aspected by and joined to Guru, Brahmin, the person born will come to share in royal power."
+      },
+      "commentary": {
+        "ru": "gurudṛṣṭayute допускает и смысл «наделённое взглядом Гуру» без отдельного условия соединения.",
+        "en": "gurudṛṣṭayute may mean “aspected by Guru” without a separate conjunction."
+      }
     },
     {
       "id": "v61",
       "number": "61",
       "kind": "shloka",
       "devanagari": "स्वांशादेकादशे स्थाने शुभखेटयुतेक्षिते।\nभ्रातृसौख्ययुतो बालः सर्वकार्येषु लाभकृत्",
-      "iast": "svāṃśādekādaśe sthāne śubhakheṭayutekṣite|\nbhrātṛsaukhyayuto bālaḥ sarvakāryeṣu lābhakṛt"
+      "iast": "svāṃśādekādaśe sthāne śubhakheṭayutekṣite|\nbhrātṛsaukhyayuto bālaḥ sarvakāryeṣu lābhakṛt",
+      "workingTranslation": {
+        "ru": "Если одиннадцатое место от свамши соединено с благой кхетой и находится под её взглядом, братья приносят ребёнку счастье и во всех делах он получает прибыль.",
+        "en": "If the eleventh place from the svāṃśa is joined to and aspected by a benefic kheṭa, the child enjoys the happiness his brothers bring and gains in all his undertakings."
+      }
     },
     {
       "id": "v62",
       "number": "62",
       "kind": "shloka",
       "devanagari": "एकादशे सपापे तु कुमार्गाल्लाबकृन्नरः।\nविख्यातो विक्रमी चैव जायते नाऽत्र संशयः",
-      "iast": "ekādaśe sapāpe tu kumārgāllābakṛnnaraḥ|\nvikhyāto vikramī caiva jāyate nā'tra saṃśayaḥ"
+      "iast": "ekādaśe sapāpe tu kumārgāllābakṛnnaraḥ|\nvikhyāto vikramī caiva jāyate nā'tra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Когда же в одиннадцатом [месте] пагубная [граха], человек наживается дурным путём. Он будет знаменит и отважен, в этом нет сомнения.",
+        "en": "But with a malefic [graha] in the eleventh [place], the man makes gains by wrongful means. He will be famous and valiant, without a doubt."
+      }
     },
     {
       "id": "v63",
       "number": "63",
       "kind": "shloka",
       "devanagari": "कारकांशाद् व्ययस्थाने सद्ग्रहे सद्व्ययो भवेत्।\nअसद्व्ययोऽशुभे ज्ञयो ग्रहाभावे च सत्फलम्",
-      "iast": "kārakāṃśād vyayasthāne sadgrahe sadvyayo bhavet|\nasadvyayo'śubhe jñayo grahābhāve ca satphalam"
+      "iast": "kārakāṃśād vyayasthāne sadgrahe sadvyayo bhavet|\nasadvyayo'śubhe jñayo grahābhāve ca satphalam",
+      "workingTranslation": {
+        "ru": "При доброй грахе в месте Вьяи от каракамши расходы будут на добрые дела. При неблагой ожидай трат на дурные дела, а при отсутствии грах — доброго плода.",
+        "en": "With a good graha in the place of Vyaya from the kārakāṃśa, money will be spent on good causes. With an inauspicious one expect spending on bad causes, and with no graha a good result."
+      }
     },
     {
       "id": "v64",
       "number": "64",
       "kind": "shloka",
       "devanagari": "कारकांशाद् व्ययस्थाने स्वभोच्चस्थे शुभग्रहे।\nसद्गतिर्जायते तस्य शुभलोकमवाप्नुयात्",
-      "iast": "kārakāṃśād vyayasthāne svabhoccasthe śubhagrahe|\nsadgatirjāyate tasya śubhalokamavāpnuyāt"
+      "iast": "kārakāṃśād vyayasthāne svabhoccasthe śubhagrahe|\nsadgatirjāyate tasya śubhalokamavāpnuyāt",
+      "workingTranslation": {
+        "ru": "Если в месте Вьяи от каракамши благая граха стоит в собственном знаке или в возвышении, человека ждёт благая участь, он достигнет благого мира.",
+        "en": "If a benefic graha in the place of Vyaya from the kārakāṃśa is in its own sign or exalted, the man meets a good fate and will attain an auspicious world."
+      }
     },
     {
       "id": "v65",
       "number": "65",
       "kind": "shloka",
       "devanagari": "कारकांशाद् व्यये केतौ शुभखेटयुतेक्षिते।\nतदा तु जायते मुक्तिः सायुज्यपदमाप्नुयात्",
-      "iast": "kārakāṃśād vyaye ketau śubhakheṭayutekṣite|\ntadā tu jāyate muktiḥ sāyujyapadamāpnuyāt"
+      "iast": "kārakāṃśād vyaye ketau śubhakheṭayutekṣite|\ntadā tu jāyate muktiḥ sāyujyapadamāpnuyāt",
+      "workingTranslation": {
+        "ru": "Если Кету в Вьяе от каракамши соединён с благой кхетой и находится под её взглядом, тогда приходит освобождение и человек достигает состояния саюджьи.",
+        "en": "When Ketu in Vyaya from the kārakāṃśa is joined to and aspected by a benefic kheṭa, liberation comes and the person attains the state of sāyujya."
+      }
     },
     {
       "id": "v66",
       "number": "66",
       "kind": "shloka",
       "devanagari": "मेषे धनुषि वा केतौ कारकांशात् व्यये स्थिते।\nशुभखेटेन सन्दृष्टे सायुजपदमाप्नुयात्",
-      "iast": "meṣe dhanuṣi vā ketau kārakāṃśāt vyaye sthite|\nśubhakheṭena sandṛṣṭe sāyujapadamāpnuyāt"
+      "iast": "meṣe dhanuṣi vā ketau kārakāṃśāt vyaye sthite|\nśubhakheṭena sandṛṣṭe sāyujapadamāpnuyāt",
+      "workingTranslation": {
+        "ru": "Если Кету в Вьяе от каракамши стоит в Меше или Дханусе и на него смотрит благая кхета, человек достигнет состояния единения.",
+        "en": "If Ketu in Vyaya from the kārakāṃśa occupies Meṣa or Dhanus and a benefic kheṭa aspects him, the person will attain the state of union."
+      }
     },
     {
       "id": "v67",
       "number": "67",
       "kind": "shloka",
       "devanagari": "व्यये च केवले केतौ पापयुक्तेक्षितेपि वा।\nन तदा जायते मुक्तिः शुभलोकं न पश्यति",
-      "iast": "vyaye ca kevale ketau pāpayuktekṣitepi vā|\nna tadā jāyate muktiḥ śubhalokaṃ na paśyati"
+      "iast": "vyaye ca kevale ketau pāpayuktekṣitepi vā|\nna tadā jāyate muktiḥ śubhalokaṃ na paśyati",
+      "workingTranslation": {
+        "ru": "Если же Кету в Вьяе один либо соединён с пагубной [грахой] и находится под её взглядом, тогда освобождение не приходит и человек не увидит благого мира.",
+        "en": "But if Ketu is alone in Vyaya or is joined to and aspected by a malefic [graha], liberation does not come and the person will not see an auspicious world."
+      }
     },
     {
       "id": "v68",
       "number": "68",
       "kind": "shloka",
       "devanagari": "रविणा संयुते केतौ कारकांशाद् व्ययस्थिते।\nशिवभक्तिर्भवेस्यत्त निर्विशंकं द्विजोत्तम",
-      "iast": "raviṇā saṃyute ketau kārakāṃśād vyayasthite|\nśivabhaktirbhavesyatta nirviśaṃkaṃ dvijottama"
+      "iast": "raviṇā saṃyute ketau kārakāṃśād vyayasthite|\nśivabhaktirbhavesyatta nirviśaṃkaṃ dvijottama",
+      "workingTranslation": {
+        "ru": "Если Кету в Вьяе от каракамши соединён с Рави, у человека, без сомнения, возникнет преданность Шиве, о лучший из дваждырождённых.",
+        "en": "If Ketu in Vyaya from the kārakāṃśa is joined to Ravi, the person will without doubt be devoted to Śiva, best of the twice-born."
+      }
     },
     {
       "id": "v69",
       "number": "69",
       "kind": "shloka",
       "devanagari": "चन्द्रेण संयुते केतौ कारकांशाद् व्ययस्थिते।\nगौर्यां भक्तिर्भवेत्तस्य शाक्तिको जायते नरः",
-      "iast": "candreṇa saṃyute ketau kārakāṃśād vyayasthite|\ngauryāṃ bhaktirbhavettasya śāktiko jāyate naraḥ"
+      "iast": "candreṇa saṃyute ketau kārakāṃśād vyayasthite|\ngauryāṃ bhaktirbhavettasya śāktiko jāyate naraḥ",
+      "workingTranslation": {
+        "ru": "Если Кету в Вьяе от каракамши соединён с Чандрой, человек будет предан Гаури и станет почитателем Шакти.",
+        "en": "If Ketu in Vyaya from the kārakāṃśa is joined to Candra, the person will be devoted to Gaurī and become a worshipper of Śakti."
+      }
     },
     {
       "id": "v70",
       "number": "70",
       "kind": "shloka",
       "devanagari": "शुक्रेण संयुते केतौ कारकांशाद् व्ययस्थिते।\nलक्ष्म्यां सञ्जायते भक्तिर्जातको सौ समृद्धिमान्",
-      "iast": "śukreṇa saṃyute ketau kārakāṃśād vyayasthite|\nlakṣmyāṃ sañjāyate bhaktirjātako sau samṛddhimān"
+      "iast": "śukreṇa saṃyute ketau kārakāṃśād vyayasthite|\nlakṣmyāṃ sañjāyate bhaktirjātako sau samṛddhimān",
+      "workingTranslation": {
+        "ru": "Если Кету в Вьяе от каракамши соединён с Шукрой, возникает преданность Лакшми, и рождённый будет жить в достатке.",
+        "en": "If Ketu in Vyaya from the kārakāṃśa is joined to Śukra, devotion to Lakṣmī arises and the person born will prosper."
+      }
     },
     {
       "id": "v71",
       "number": "71",
       "kind": "shloka",
       "devanagari": "कुजेन संयुते केतौ स्कन्दभक्तौ भवेन्नरः।\nवैष्णवो बुधसौरिभ्यां गुरुणा शिवभक्तिमान्",
-      "iast": "kujena saṃyute ketau skandabhaktau bhavennaraḥ|\nvaiṣṇavo budhasauribhyāṃ guruṇā śivabhaktimān"
+      "iast": "kujena saṃyute ketau skandabhaktau bhavennaraḥ|\nvaiṣṇavo budhasauribhyāṃ guruṇā śivabhaktimān",
+      "workingTranslation": {
+        "ru": "Если Кету соединён с Куджей, человек предан Сканде. При Будхе и Саури он вайшнав, при Гуру — почитатель Шивы.",
+        "en": "When Ketu is joined to Kuja, the person is devoted to Skanda. With Budha and Sauri he is a Vaiṣṇava, with Guru a devotee of Śiva."
+      },
+      "commentary": {
+        "ru": "Не уточнено, действуют ли Будха и Саури порознь или вместе.",
+        "en": "It is unclear whether Budha and Sauri act separately or jointly."
+      }
     },
     {
       "id": "v72",
       "number": "72",
       "kind": "shloka",
       "devanagari": "राहुणा तामसीं दुर्गां सेवते क्षुद्रदेवताम्।\nभक्तिः स्कन्देऽथ हेरभ्भे शिखिना केवलेन वा",
-      "iast": "rāhuṇā tāmasīṃ durgāṃ sevate kṣudradevatām|\nbhaktiḥ skande'tha herabhbhe śikhinā kevalena vā"
+      "iast": "rāhuṇā tāmasīṃ durgāṃ sevate kṣudradevatām|\nbhaktiḥ skande'tha herabhbhe śikhinā kevalena vā",
+      "workingTranslation": {
+        "ru": "При Раху он почитает Дургу в её тёмном облике, малое божество. При одном лишь Шикхине он предан Сканде либо Херамбе.",
+        "en": "With Rāhu he worships Durgā in her dark aspect, a lesser deity. With Śikhin alone he is devoted to Skanda or Heramba."
+      },
+      "commentary": {
+        "ru": "Возможно, Дурга и малое божество названы раздельно. Неясно, сохраняется ли при Раху условие соединения с Кету из ст. 71.",
+        "en": "Durgā and a minor deity may be listed separately. It is unclear whether Rāhu still requires conjunction with Ketu as in verse 71."
+      }
     },
     {
       "id": "v73",
       "number": "73",
       "kind": "shloka",
       "devanagari": "कारकांशाद् व्यये सौरिः पापराशौ यदा भवेत्।\nतदाऽपि क्षुद्रदेवस्य भक्तिस्तस्य न संशयः",
-      "iast": "kārakāṃśād vyaye sauriḥ pāparāśau yadā bhavet|\ntadā'pi kṣudradevasya bhaktistasya na saṃśayaḥ"
+      "iast": "kārakāṃśād vyaye sauriḥ pāparāśau yadā bhavet|\ntadā'pi kṣudradevasya bhaktistasya na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если Саури в Вьяе от каракамши стоит в пагубном раши, и тогда человек, без сомнения, будет предан малому божеству.",
+        "en": "When Sauri in Vyaya from the kārakāṃśa occupies a malefic rāśi, then too the person will undoubtedly be devoted to a lesser deity."
+      }
     },
     {
       "id": "v74",
       "number": "74",
       "kind": "shloka",
       "devanagari": "पापर्क्षेऽपि शनौ सुक्रे तदाऽपि क्षुद्रसेवकः।\nअमात्यकारकात् षष्ठेप्तेवमेव फलं वदेत्",
-      "iast": "pāparkṣe'pi śanau sukre tadā'pi kṣudrasevakaḥ|\namātyakārakāt ṣaṣṭheptevameva phalaṃ vadet"
+      "iast": "pāparkṣe'pi śanau sukre tadā'pi kṣudrasevakaḥ|\namātyakārakāt ṣaṣṭheptevameva phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Если Шани и Шукра в пагубном знаке, и тогда он служит малому [божеству]. Такой же плод предскажи и по шестому [месту] от аматьякараки.",
+        "en": "With Śani and Śukra in a malefic sign, here too he serves a lesser [deity]. Predict the same result also from the sixth [place] from the amātyakāraka."
+      },
+      "commentary": {
+        "ru": "Не вполне ясно, относятся ли слова о шестом месте ко всему ряду божеств.",
+        "en": "It is uncertain whether the sixth place applies to the whole list of deities."
+      }
     },
     {
       "id": "v75",
       "number": "75",
       "kind": "shloka",
       "devanagari": "कारकांशात् त्रिकोणस्थे पापखेतद्वये द्विज।\nमानवो मन्त्रतन्त्रज्ञो जायते नाऽत्र संशयः",
-      "iast": "kārakāṃśāt trikoṇasthe pāpakhetadvaye dvija|\nmānavo mantratantrajño jāyate nā'tra saṃśayaḥ"
+      "iast": "kārakāṃśāt trikoṇasthe pāpakhetadvaye dvija|\nmānavo mantratantrajño jāyate nā'tra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Когда в триконе от каракамши стоят две пагубные кхеты, о дваждырождённый, человек станет знатоком мантр и тантр, в этом нет сомнения.",
+        "en": "When two malefic kheṭas occupy a trikoṇa from the kārakāṃśa, twice-born one, the person will become versed in mantras and tantras, without a doubt."
+      }
     },
     {
       "id": "v76",
       "number": "76",
       "kind": "shloka",
       "devanagari": "पापेन वीक्षिते तत्र जातो निग्राहको भवेत्।\nशुभैर्निरीक्षिते तस्मिन् नरोऽनुग्राहको भवेत्",
-      "iast": "pāpena vīkṣite tatra jāto nigrāhako bhavet|\nśubhairnirīkṣite tasmin naro'nugrāhako bhavet"
+      "iast": "pāpena vīkṣite tatra jāto nigrāhako bhavet|\nśubhairnirīkṣite tasmin naro'nugrāhako bhavet",
+      "workingTranslation": {
+        "ru": "Если туда смотрит пагубная [граха], рождённый будет обуздывать [других]. Если же туда смотрят благие [грахи], он будет оказывать [другим] милость.",
+        "en": "If a malefic [graha] aspects that place, the person born will restrain [others]. If benefics aspect it, he will bestow favour [on others]."
+      },
+      "commentary": {
+        "ru": "В связи с мантрами и тантрами возможен более специальный смысл двух видов обрядового действия.",
+        "en": "In connection with mantras and tantras, two specific kinds of ritual may be intended."
+      }
     },
     {
       "id": "v77",
       "number": "77",
       "kind": "shloka",
       "devanagari": "शुक्रदृष्टे विधौ स्वांशे रसवादी भवेन्नरः।\nबुधदृष्टे च सद्वैद्यः सर्वरोगहरो भवेत्",
-      "iast": "śukradṛṣṭe vidhau svāṃśe rasavādī bhavennaraḥ|\nbudhadṛṣṭe ca sadvaidyaḥ sarvarogaharo bhavet"
+      "iast": "śukradṛṣṭe vidhau svāṃśe rasavādī bhavennaraḥ|\nbudhadṛṣṭe ca sadvaidyaḥ sarvarogaharo bhavet",
+      "workingTranslation": {
+        "ru": "Если на Видху в свамше смотрит Шукра, человек будет алхимиком. Если смотрит Будха, он станет искусным лекарем, исцеляющим все болезни.",
+        "en": "If Śukra aspects Vidhu in the svāṃśa, the person will be an alchemist. If Budha aspects him, he will be a skilled physician who cures all ailments."
+      }
     },
     {
       "id": "v78",
       "number": "78",
       "kind": "shloka",
       "devanagari": "शुक्रदृष्टे सुखे चन्द्रे पाण्डुश्वित्री भवेन्नरः।\nभौमदृष्टे महारोगी रक्तपित्तार्दितो भवेत्",
-      "iast": "śukradṛṣṭe sukhe candre pāṇḍuśvitrī bhavennaraḥ|\nbhaumadṛṣṭe mahārogī raktapittārdito bhavet"
+      "iast": "śukradṛṣṭe sukhe candre pāṇḍuśvitrī bhavennaraḥ|\nbhaumadṛṣṭe mahārogī raktapittārdito bhavet",
+      "workingTranslation": {
+        "ru": "Если на Чандру в Сукхе смотрит Шукра, человек будет страдать от бледности и белых пятен на коже. Если смотрит Бхаума, он будет тяжело болен, измучен рактапиттой.",
+        "en": "If Śukra aspects Candra in Sukha, the person will suffer from pallor and white patches on the skin. If Bhauma aspects him, he will be gravely ill, afflicted with raktapitta."
+      },
+      "commentary": {
+        "ru": "Возможно и единое обозначение светлых пятен pāṇḍuśvitra.",
+        "en": "pāṇḍuśvitra may be a single name for pale patches."
+      }
     },
     {
       "id": "v79",
       "number": "79",
       "kind": "shloka",
       "devanagari": "केतुदृष्टे सुखे चंद्रे नीलकुष्ठी प्रजायते।\nचतुर्थे पञ्चमेवाऽहि स्थितौ राहुकुजौ यदि",
-      "iast": "ketudṛṣṭe sukhe caṃdre nīlakuṣṭhī prajāyate|\ncaturthe pañcamevā'hi sthitau rāhukujau yadi"
+      "iast": "ketudṛṣṭe sukhe caṃdre nīlakuṣṭhī prajāyate|\ncaturthe pañcamevā'hi sthitau rāhukujau yadi",
+      "workingTranslation": {
+        "ru": "Если на Чандру в Сукхе смотрит Кету, человек заболеет синей куштхой. Если в четвёртом или пятом [доме] стоят Раху и Куджа…",
+        "en": "If Ketu aspects Candra in Sukha, the person will suffer from blue kuṣṭha. If Rāhu and Kuja occupy the fourth or fifth [house]…"
+      },
+      "commentary": {
+        "ru": "В переданном тексте возможно и ahi «змей», ещё одно обозначение Раху.",
+        "en": "The transmitted reading allows ahi, “serpent”, another name for Rāhu."
+      }
     },
     {
       "id": "v80",
       "number": "80",
       "kind": "shloka",
       "devanagari": "क्षयरोगो भवेत् तस्य चन्द्रदृष्टौ तु निश्चितः।\nस्वांशात् सुखे सुते वाऽपि केवलः संस्थितः कुजः",
-      "iast": "kṣayarogo bhavet tasya candradṛṣṭau tu niścitaḥ|\nsvāṃśāt sukhe sute vā'pi kevalaḥ saṃsthitaḥ kujaḥ"
+      "iast": "kṣayarogo bhavet tasya candradṛṣṭau tu niścitaḥ|\nsvāṃśāt sukhe sute vā'pi kevalaḥ saṃsthitaḥ kujaḥ",
+      "workingTranslation": {
+        "ru": "…у него будет истощающая болезнь, а при взгляде Чандры — непременно. Если в Сукхе или Суте от свамши стоит один лишь Куджа…",
+        "en": "…he will have a wasting illness, all the more certainly under Candra’s aspect. If Kuja alone occupies Sukha or Suta from the svāṃśa…"
+      }
     },
     {
       "id": "v81",
       "number": "81",
       "kind": "shloka",
       "devanagari": "पिट्कादिर्भवेत् तस्य तदा रोगो न संशयः।\nग्रहणी जलरोगो वा तत्र केतौ स्थिते सति",
-      "iast": "piṭkādirbhavet tasya tadā rogo na saṃśayaḥ|\ngrahaṇī jalarogo vā tatra ketau sthite sati"
+      "iast": "piṭkādirbhavet tasya tadā rogo na saṃśayaḥ|\ngrahaṇī jalarogo vā tatra ketau sthite sati",
+      "workingTranslation": {
+        "ru": "…тогда у него, без сомнения, появятся нарывы или подобный недуг. Если там стоит Кету, [возникнет] грахани или водяная болезнь.",
+        "en": "…then he will undoubtedly suffer from boils or a similar ailment. If Ketu is there, grahaṇī or a water ailment [will arise]."
+      }
     },
     {
       "id": "v82",
       "number": "82",
       "kind": "shloka",
       "devanagari": "ख्वर्भानुगुलिकौ तत्र विषवैद्यो विषार्दितः।\nस्वांशकात् पञ्चमे भावे केवले संस्थिते शनौ",
-      "iast": "khvarbhānugulikau tatra viṣavaidyo viṣārditaḥ|\nsvāṃśakāt pañcame bhāve kevale saṃsthite śanau"
+      "iast": "khvarbhānugulikau tatra viṣavaidyo viṣārditaḥ|\nsvāṃśakāt pañcame bhāve kevale saṃsthite śanau",
+      "workingTranslation": {
+        "ru": "Если там Сварбхану и Гулика, человек будет лекарем, сведущим в ядах, и сам пострадает от яда. Если в пятой бхаве от свамшаки стоит один лишь Шани…",
+        "en": "If Svarbhānu and Gulika are there, the person will be a physician versed in poisons and will himself suffer from poison. If Śani alone occupies the fifth bhāva from the svāṃśaka…"
+      },
+      "commentary": {
+        "ru": "Возможны и два альтернативных исхода при Сварбхану и Гулике.",
+        "en": "Two alternative outcomes involving Svarbhānu and Gulika are possible."
+      }
     },
     {
       "id": "v83",
       "number": "83",
       "kind": "shloka",
       "devanagari": "धनुर्विद्याविदा जाता भवन्त्यत्र न संशयः।\nकेतौ च केवले तत्र घटिकायन्त्रकारकः",
-      "iast": "dhanurvidyāvidā jātā bhavantyatra na saṃśayaḥ|\nketau ca kevale tatra ghaṭikāyantrakārakaḥ"
+      "iast": "dhanurvidyāvidā jātā bhavantyatra na saṃśayaḥ|\nketau ca kevale tatra ghaṭikāyantrakārakaḥ",
+      "workingTranslation": {
+        "ru": "…рождённые при этом будут сведущи в стрельбе из лука, в этом нет сомнения. При одном лишь Кету там человек изготовляет приборы для измерения времени.",
+        "en": "…those born under this condition will be skilled in archery, without a doubt. With Ketu alone there, the person makes timekeeping devices."
+      }
     },
     {
       "id": "v84",
       "number": "84",
       "kind": "shloka",
       "devanagari": "बुधे परमहंसो वा दण्डी भवति मानवः।\nलोहयन्त्री तथा राहौ रवौ खेड्गधरो भवेत्",
-      "iast": "budhe paramahaṃso vā daṇḍī bhavati mānavaḥ|\nlohayantrī tathā rāhau ravau kheḍgadharo bhavet"
+      "iast": "budhe paramahaṃso vā daṇḍī bhavati mānavaḥ|\nlohayantrī tathā rāhau ravau kheḍgadharo bhavet",
+      "workingTranslation": {
+        "ru": "При Будхе человек будет парамахамсой либо аскетом с посохом. При Раху он ведает железными механизмами, при Рави носит меч.",
+        "en": "With Budha the person will be a paramahaṃsa or an ascetic bearing a staff. With Rāhu he tends iron devices, with Ravi he bears a sword."
+      }
     },
     {
       "id": "v85",
       "number": "85",
       "kind": "shloka",
       "devanagari": "केवले च कुजे तत्र जातः कुन्तास्त्रधारकः।\nस्वांशे वा पन्ऽचमे स्वांशाच्चन्द्रेज्यौ संस्थितौ तदा",
-      "iast": "kevale ca kuje tatra jātaḥ kuntāstradhārakaḥ|\nsvāṃśe vā pan'came svāṃśāccandrejyau saṃsthitau tadā"
+      "iast": "kevale ca kuje tatra jātaḥ kuntāstradhārakaḥ|\nsvāṃśe vā pan'came svāṃśāccandrejyau saṃsthitau tadā",
+      "workingTranslation": {
+        "ru": "Если там один лишь Куджа, рождённый носит копьё. Когда же в свамше или в пятом [месте] от свамши стоят Чандра и Иджья…",
+        "en": "If Kuja alone is there, the person born bears a spear. When Candra and Ijya occupy the svāṃśa or the fifth [place] from the svāṃśa…"
+      }
     },
     {
       "id": "v86",
       "number": "86",
       "kind": "shloka",
       "devanagari": "ग्रन्थकर्ता भवेज्जातः सर्वविद्याविशारदः।\nतत्र दैत्यगुरौ किञ्चिदूनग्रन्थकरो भवेत्",
-      "iast": "granthakartā bhavejjātaḥ sarvavidyāviśāradaḥ|\ntatra daityagurau kiñcidūnagranthakaro bhavet"
+      "iast": "granthakartā bhavejjātaḥ sarvavidyāviśāradaḥ|\ntatra daityagurau kiñcidūnagranthakaro bhavet",
+      "workingTranslation": {
+        "ru": "…рождённый станет автором книг, сведущим во всех науках. При Дайтьягуру там он будет автором несколько меньшего достоинства.",
+        "en": "…the person born will become an author versed in every field of learning. With Daityaguru there, he will be an author of somewhat lesser merit."
+      },
+      "commentary": {
+        "ru": "Возможно, сравнивается объём сочинений или их число.",
+        "en": "The comparison may concern the length or number of works."
+      }
     },
     {
       "id": "v87",
       "number": "87",
       "kind": "shloka",
       "devanagari": "बुधे तत्र ततोऽप्यूनग्रन्थकर्त्ता प्रजायते।\nतत्र शुक्रे कविर्वाग्मी काव्यज्ञश्च प्रजायते",
-      "iast": "budhe tatra tato'pyūnagranthakarttā prajāyate|\ntatra śukre kavirvāgmī kāvyajñaśca prajāyate"
+      "iast": "budhe tatra tato'pyūnagranthakarttā prajāyate|\ntatra śukre kavirvāgmī kāvyajñaśca prajāyate",
+      "workingTranslation": {
+        "ru": "При Будхе там он будет автором ещё меньшего достоинства. При Шукре там он станет красноречивым поэтом, знатоком поэзии.",
+        "en": "With Budha there he will be an author of still lesser merit. With Śukra there he will be an eloquent poet versed in poetry."
+      }
     },
     {
       "id": "v88",
       "number": "88",
       "kind": "shloka",
       "devanagari": "सर्वविद्ग्रान्थिको जीवे न वाग्मी च सभादिषु।\nशब्दज्ञश्च विशेषेण वेदवेदान्तवित् तथा",
-      "iast": "sarvavidgrānthiko jīve na vāgmī ca sabhādiṣu|\nśabdajñaśca viśeṣeṇa vedavedāntavit tathā"
+      "iast": "sarvavidgrānthiko jīve na vāgmī ca sabhādiṣu|\nśabdajñaśca viśeṣeṇa vedavedāntavit tathā",
+      "workingTranslation": {
+        "ru": "При Дживе он всё знает и сочиняет книги, но в собраниях и подобных местах не отличается красноречием. Особенно сведущ он в учении о слове, а также знает Веды и веданту.",
+        "en": "With Jīva he knows all things and writes books, but is no orator in assemblies and the like. He is especially versed in the science of language and also knows the Vedas and Vedānta."
+      },
+      "commentary": {
+        "ru": "Допустим и смысл «знаток книг».",
+        "en": "Possibly “a scholar versed in books”."
+      }
     },
     {
       "id": "v89",
       "number": "89",
       "kind": "shloka",
       "devanagari": "सभाजडो भवेद् बाल उक्तस्थानगते शनौ।\nमीमांसको भवेन्नूनमुक्तस्थानगते बुधे",
-      "iast": "sabhājaḍo bhaved bāla uktasthānagate śanau|\nmīmāṃsako bhavennūnamuktasthānagate budhe"
+      "iast": "sabhājaḍo bhaved bāla uktasthānagate śanau|\nmīmāṃsako bhavennūnamuktasthānagate budhe",
+      "workingTranslation": {
+        "ru": "Если в названном месте стоит Шани, ребёнок теряется в собрании. Если в названном месте стоит Будха, он непременно станет знатоком мимансы.",
+        "en": "If Śani occupies the place just named, the child is tongue-tied in an assembly. If Budha occupies the place just named, he will certainly become a scholar of Mīmāṃsā."
+      }
     },
     {
       "id": "v90",
       "number": "90",
       "kind": "shloka",
       "devanagari": "स्वांशे वा पञ्चमे भौमे जातो नैयायिको भवेत्।\nचन्द्रे च सांख्ययोगज्ञः साहित्यज्ञश्च गायकः",
-      "iast": "svāṃśe vā pañcame bhaume jāto naiyāyiko bhavet|\ncandre ca sāṃkhyayogajñaḥ sāhityajñaśca gāyakaḥ"
+      "iast": "svāṃśe vā pañcame bhaume jāto naiyāyiko bhavet|\ncandre ca sāṃkhyayogajñaḥ sāhityajñaśca gāyakaḥ",
+      "workingTranslation": {
+        "ru": "Если Бхаума в свамше или в пятом [месте], рождённый станет знатоком ньяи. При Чандре он знает санкхью и йогу, сведущ в словесности и сам поёт.",
+        "en": "If Bhauma occupies the svāṃśa or the fifth [place], the person born will become a scholar of Nyāya. With Candra he knows Sāṃkhya and Yoga, is versed in literature and is a singer."
+      }
     },
     {
       "id": "v91",
       "number": "91",
       "kind": "shloka",
       "devanagari": "रवौ वेदान्तविच्चैव गीतज्ञश्च प्रजायते।\nकेतौ च गणितज्ञः स्याज्ज्योतिःशास्त्रविशारदः",
-      "iast": "ravau vedāntaviccaiva gītajñaśca prajāyate|\nketau ca gaṇitajñaḥ syājjyotiḥśāstraviśāradaḥ"
+      "iast": "ravau vedāntaviccaiva gītajñaśca prajāyate|\nketau ca gaṇitajñaḥ syājjyotiḥśāstraviśāradaḥ",
+      "workingTranslation": {
+        "ru": "При Рави он знает веданту и сведущ в пении. При Кету он будет знатоком математики, искусным в науке о светилах.",
+        "en": "With Ravi he knows Vedānta and is versed in song. With Ketu he will know mathematics and be skilled in the science of the heavenly bodies."
+      }
     },
     {
       "id": "v92",
       "number": "92",
       "kind": "shloka",
       "devanagari": "सम्प्रदायस्य संसिद्धिर्गुरुसम्बन्धतो भवेत्।\nद्वितीये च तृतीये च स्वांशादेवं विचारयेत्",
-      "iast": "sampradāyasya saṃsiddhirgurusambandhato bhavet|\ndvitīye ca tṛtīye ca svāṃśādevaṃ vicārayet"
+      "iast": "sampradāyasya saṃsiddhirgurusambandhato bhavet|\ndvitīye ca tṛtīye ca svāṃśādevaṃ vicārayet",
+      "workingTranslation": {
+        "ru": "Связь с Гуру даёт совершенное владение традицией. Так же следует судить и по второму, и по третьему [месту] от свамши.",
+        "en": "A connection with Guru brings complete mastery of the tradition. Judge in the same way from both the second and the third [places] from the svāṃśa."
+      },
+      "commentary": {
+        "ru": "guru может означать и наставника.",
+        "en": "guru may also mean a teacher."
+      }
     },
     {
       "id": "v93",
       "number": "93",
       "kind": "shloka",
       "devanagari": "भावे सूक्ष्मफलं ज्ञात्वा जातकस्य फलं वदेत्।\nकेतौ स्वांशाद्द्वितीये वा तृतीये स्तब्धवाग् भवेत्",
-      "iast": "bhāve sūkṣmaphalaṃ jñātvā jātakasya phalaṃ vadet|\nketau svāṃśāddvitīye vā tṛtīye stabdhavāg bhavet"
+      "iast": "bhāve sūkṣmaphalaṃ jñātvā jātakasya phalaṃ vadet|\nketau svāṃśāddvitīye vā tṛtīye stabdhavāg bhavet",
+      "workingTranslation": {
+        "ru": "Узнав тонкий плод бхавы, предскажи плод для рождённого. Если Кету во втором или третьем [месте] от свамши, речь человека будет скованной.",
+        "en": "Having discerned the subtle result of the bhāva, declare the result for the person born. If Ketu is in the second or third [place] from the svāṃśa, the person’s speech will be halting."
+      }
     },
     {
       "id": "v94",
       "number": "94",
       "kind": "shloka",
       "devanagari": "पापदृष्टे विशेषेण मानवो वक्तुमक्षमः।\nस्वांशाल्लग्नात् पदाद्वाऽपि द्वितीयाष्टमभावयोः",
-      "iast": "pāpadṛṣṭe viśeṣeṇa mānavo vaktumakṣamaḥ|\nsvāṃśāllagnāt padādvā'pi dvitīyāṣṭamabhāvayoḥ"
+      "iast": "pāpadṛṣṭe viśeṣeṇa mānavo vaktumakṣamaḥ|\nsvāṃśāllagnāt padādvā'pi dvitīyāṣṭamabhāvayoḥ",
+      "workingTranslation": {
+        "ru": "Особенно под взглядом пагубной [грахи] человек будет не в силах говорить. Если во второй и восьмой бхавах от свамши, лагны или пады…",
+        "en": "Especially under a malefic’s aspect, the person will be unable to speak. If in the second and eighth bhāvas from the svāṃśa, the lagna or the pada…"
+      }
     },
     {
       "id": "v95",
       "number": "95",
       "kind": "shloka",
       "devanagari": "केमद्रुमः पापसाम्ये चन्द्रदृष्टौ विशेषतः।\nअत्राऽध्याये च ये योगाः सफलाः कथिता मया",
-      "iast": "kemadrumaḥ pāpasāmye candradṛṣṭau viśeṣataḥ|\natrā'dhyāye ca ye yogāḥ saphalāḥ kathitā mayā"
+      "iast": "kemadrumaḥ pāpasāmye candradṛṣṭau viśeṣataḥ|\natrā'dhyāye ca ye yogāḥ saphalāḥ kathitā mayā",
+      "workingTranslation": {
+        "ru": "…пагубных [грах] поровну, возникает Кемадрума, особенно при взгляде Чандры. Что же до йог, которые я описал в этой главе вместе с их плодами…",
+        "en": "…there are equal numbers of malefic [grahas], Kemadruma arises, especially under Candra’s aspect. As for the yogas I have described in this chapter together with their results…"
+      },
+      "commentary": {
+        "ru": "Не исключено равенство по силе.",
+        "en": "The strengths may be equal."
+      }
     },
     {
       "id": "v96",
       "number": "96",
       "kind": "shloka",
       "devanagari": "योगकर्तृदशायान्ते ज्ञेयाः सर्वे फलप्रदाः।\nएवं दशाप्रदाद्राशैर्द्वितीयाष्टमयोर्द्विज",
-      "iast": "yogakartṛdaśāyānte jñeyāḥ sarve phalapradāḥ|\nevaṃ daśāpradādrāśairdvitīyāṣṭamayordvija"
+      "iast": "yogakartṛdaśāyānte jñeyāḥ sarve phalapradāḥ|\nevaṃ daśāpradādrāśairdvitīyāṣṭamayordvija",
+      "workingTranslation": {
+        "ru": "…знай, что все они приносят плод в дашу [грахи], образующей йогу. Так же, о дваждырождённый, если во втором и восьмом [местах] от раши, дающего дашу…",
+        "en": "…know that they all bear fruit during the daśā of [the graha] forming the yoga. Likewise, twice-born one, if in the second and eighth [places] from the rāśi giving the daśā…"
+      },
+      "commentary": {
+        "ru": "Возможно и чтение «в конце даши». Сам yogakartṛ может обозначать также иной фактор, образующий йогу.",
+        "en": "Possibly “at the end of the daśā”. yogakartṛ could also denote another factor forming the yoga."
+      }
     },
     {
       "id": "v97",
       "number": "97",
       "kind": "shloka",
       "devanagari": "ग्रहसाम्ये च विज्ञेयो योगः केमद्रुमोऽशुभः।\nदशाप्रारम्भसमये सलग्नान् साधयेद् ग्रहान्",
-      "iast": "grahasāmye ca vijñeyo yogaḥ kemadrumo'śubhaḥ|\ndaśāprārambhasamaye salagnān sādhayed grahān"
+      "iast": "grahasāmye ca vijñeyo yogaḥ kemadrumo'śubhaḥ|\ndaśāprārambhasamaye salagnān sādhayed grahān",
+      "workingTranslation": {
+        "ru": "…грах поровну, распознай неблагую йогу Кемадрума. На время начала даши вычисли положения грах вместе с лагной.",
+        "en": "…there are equal numbers of grahas, recognise the inauspicious Kemadruma yoga. Calculate the positions of the grahas together with the lagna for the time the daśā begins."
+      }
     },
     {
       "id": "v98",
       "number": "98",
       "kind": "shloka",
       "devanagari": "ज्ञेयस्तत्रापि योगोऽयं पापसाम्येऽर्थरन्ध्रयोः।\nएवं तन्वादिभावानां सूर्यादीनां नभसदाम्",
-      "iast": "jñeyastatrāpi yogo'yaṃ pāpasāmye'rtharandhrayoḥ|\nevaṃ tanvādibhāvānāṃ sūryādīnāṃ nabhasadām"
+      "iast": "jñeyastatrāpi yogo'yaṃ pāpasāmye'rtharandhrayoḥ|\nevaṃ tanvādibhāvānāṃ sūryādīnāṃ nabhasadām",
+      "workingTranslation": {
+        "ru": "И здесь распознавай эту йогу, если в Артхе и Рандхре пагубных [грах] поровну. Так, для бхав, начиная с Тану, и обитателей неба, начиная с Сурьи…",
+        "en": "Here too recognise this yoga when Artha and Randhra contain equal numbers of malefic [grahas]. Thus, for the bhāvas beginning with Tanu and the dwellers in the sky beginning with Sūrya…"
+      }
     },
     {
       "id": "v99",
       "number": "99",
       "kind": "shloka",
       "devanagari": "तत्तत्स्थित्यनुसारेण फलं वाच्यं विपश्चिता।\nइति संक्षेपतः प्रोक्तं कारकांशफलं मया",
-      "iast": "tattatsthityanusāreṇa phalaṃ vācyaṃ vipaścitā|\niti saṃkṣepataḥ proktaṃ kārakāṃśaphalaṃ mayā"
+      "iast": "tattatsthityanusāreṇa phalaṃ vācyaṃ vipaścitā|\niti saṃkṣepataḥ proktaṃ kārakāṃśaphalaṃ mayā",
+      "workingTranslation": {
+        "ru": "…знаток пусть предскажет плод сообразно положению каждого из них. Так я вкратце изложил плод каракамши.",
+        "en": "…let the discerning person predict the result according to the position of each. Thus I have briefly explained the result of the kārakāṃśa."
+      }
     }
   ]
 }

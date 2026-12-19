@@ -20,35 +20,59 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "एवं सलग्नखेतानां विढायाष्तकवर्गकम् ।\nथ्रिकोणशोढनं कुर्याधाधौ सर्वंषु राशिषु",
-      "iast": "evaṃ salagnakhetānāṃ viḍhāyāṣtakavargakam |\nthrikoṇaśoḍhanaṃ kuryādhādhau sarvaṃṣu rāśiṣu"
+      "iast": "evaṃ salagnakhetānāṃ viḍhāyāṣtakavargakam |\nthrikoṇaśoḍhanaṃ kuryādhādhau sarvaṃṣu rāśiṣu",
+      "workingTranslation": {
+        "ru": "Составив так аштакаваргу кхет вместе с лагной, сперва выполни для всех раши трикона-шодхану, вычитание по триконам.",
+        "en": "Having thus drawn up the aṣṭakavarga of the kheṭas together with the lagna, first perform trikoṇa śodhana, reduction by trines, for all the rāśis."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "थ्रिकोणं कठ्यथे विप्र मेषसिंहढनूंष्यठ ।\nव्त्ऱ्षकन्याम्त्ऱ्गस्याश्च युग्मथौलिघतास्थठा",
-      "iast": "thrikoṇaṃ kaṭhyathe vipra meṣasiṃhaḍhanūṃṣyaṭha |\nvtṟṣakanyāmtṟgasyāśca yugmathaulighatāsthaṭhā"
+      "iast": "thrikoṇaṃ kaṭhyathe vipra meṣasiṃhaḍhanūṃṣyaṭha |\nvtṟṣakanyāmtṟgasyāśca yugmathaulighatāsthaṭhā",
+      "workingTranslation": {
+        "ru": "О брахман, триконой называют Мешу, Симху и Дханус. Так же Вриша, Канья и Мрига, Югма, Таули и Гхата…",
+        "en": "O Brahmin, Meṣa, Siṃha and Dhanus are called a trikoṇa. Likewise Vṛṣa, Kanyā and Mṛga, Yugma, Tauli and Ghaṭa…"
+      },
+      "commentary": {
+        "ru": "Форма последнего имени во второй тройке повреждена.",
+        "en": "The last name in the second triad is corrupt."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "कर्कव्त्ऱ्श्चिकमीनाश्च थ्रिकोणाः स्युः परस्परम् ।\nअढोऽढः सर्वराशीनामष्तवर्गफलं न्यसेथ्",
-      "iast": "karkavtṟścikamīnāśca thrikoṇāḥ syuḥ parasparam |\naḍho'ḍhaḥ sarvarāśīnāmaṣtavargaphalaṃ nyaseth"
+      "iast": "karkavtṟścikamīnāśca thrikoṇāḥ syuḥ parasparam |\naḍho'ḍhaḥ sarvarāśīnāmaṣtavargaphalaṃ nyaseth",
+      "workingTranslation": {
+        "ru": "…а также Карка, Вришчика и Мина в каждой тройке образуют друг с другом триконы. Запиши одно под другим значения аштаварги для всех раши.",
+        "en": "…and Karka, Vṛścika and Mīna stand in trines to one another within each group of three. Write down the aṣṭavarga values for all the rāśis one below another."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "थ्रिकोणेषु च यन्न्यूनं थथ्थुल्यं थ्रिषु शोढयेथ् ।\nएकस्मिन् भवने शून्यं थथ् थ्रिकोणं न शोढयेथ्",
-      "iast": "thrikoṇeṣu ca yannyūnaṃ thaththulyaṃ thriṣu śoḍhayeth |\nekasmin bhavane śūnyaṃ thath thrikoṇaṃ na śoḍhayeth"
+      "iast": "thrikoṇeṣu ca yannyūnaṃ thaththulyaṃ thriṣu śoḍhayeth |\nekasmin bhavane śūnyaṃ thath thrikoṇaṃ na śoḍhayeth",
+      "workingTranslation": {
+        "ru": "В каждой триконе найди наименьшее число и вычти столько же из каждого из трёх чисел. Если в одном доме ноль, в этой триконе вычитания не делай.",
+        "en": "In each trikoṇa find the smallest number and subtract that amount from each of the three. If one house has zero, make no reduction in that trikoṇa."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "समथ्वे सर्वगेहेषु सर्वं संशोढयेध् बुढः ।\nपश्चाथ् विपश्चिथा कार्यमेकाढिपथिशोढनम्",
-      "iast": "samathve sarvageheṣu sarvaṃ saṃśoḍhayedh buḍhaḥ |\npaścāth vipaścithā kāryamekāḍhipathiśoḍhanam"
+      "iast": "samathve sarvageheṣu sarvaṃ saṃśoḍhayedh buḍhaḥ |\npaścāth vipaścithā kāryamekāḍhipathiśoḍhanam",
+      "workingTranslation": {
+        "ru": "Если числа во всех домах [триконы] равны, сведущему следует вычесть их целиком. Затем знаток должен выполнить экадхипати-шодхану, вычитание для [раши] с одним владыкой.",
+        "en": "If the numbers in all the houses [of a trikoṇa] are equal, the learned man should subtract them in full. Next the expert should perform ekādhipati śodhana, reduction for [rāśis] with a common lord."
+      }
     }
   ]
 }

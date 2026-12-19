@@ -20,308 +20,548 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "आथ्मस्वभावशक्थिश्च पिथ्त्ऱ्चिन्था रवेः फलम् ।\nमनोबुध्ढिप्रसाधश्च माथ्त्ऱ्चिन्था म्त्ऱ्गाङ्कथः",
-      "iast": "āthmasvabhāvaśakthiśca pithtṟcinthā raveḥ phalam |\nmanobudhḍhiprasādhaśca māthtṟcinthā mtṟgāṅkathaḥ"
+      "iast": "āthmasvabhāvaśakthiśca pithtṟcinthā raveḥ phalam |\nmanobudhḍhiprasādhaśca māthtṟcinthā mtṟgāṅkathaḥ",
+      "workingTranslation": {
+        "ru": "О собственной природе, силе и отце судят по плодам Рави. О ясности ума и разумения, а также о матери судят по Мриганке.",
+        "en": "One judges a person’s own nature, strength and father from the results of Ravi, and clarity of mind and understanding as well as the mother from Mṛgāṅka."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "भ्राथ्त्ऱ्सथ्थ्वं गुणं भूमिं भौमेनैव विचिन्थयेथ् ।\nवाणिज्यकर्म व्त्ऱ्थ्थिश्च सुह्त्ऱ्धं च बुढेन थु",
-      "iast": "bhrāthtṟsaththvaṃ guṇaṃ bhūmiṃ bhaumenaiva vicinthayeth |\nvāṇijyakarma vtṟththiśca suhtṟdhaṃ ca buḍhena thu"
+      "iast": "bhrāthtṟsaththvaṃ guṇaṃ bhūmiṃ bhaumenaiva vicinthayeth |\nvāṇijyakarma vtṟththiśca suhtṟdhaṃ ca buḍhena thu",
+      "workingTranslation": {
+        "ru": "По Бхауме следует судить о братьях, мужестве, достоинствах и земле, по Будхе — о торговле, занятиях, средствах к жизни и друге.",
+        "en": "From Bhauma one should judge brothers, courage, qualities and land, and from Budha trade, work, livelihood and a friend."
+      },
+      "commentary": {
+        "ru": "Возможно, bhrātṛsattva означает наличие братьев.",
+        "en": "bhrātṛsattva may mean having brothers."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "गुरुणा धेहपुष्तिञ्च विध्या पुथ्रार्ठसम्पधः ।\nभ्त्ऱ्गोर्विवाहकर्माणि भोगस्ठान च वाहनम्",
-      "iast": "guruṇā dhehapuṣtiñca vidhyā puthrārṭhasampadhaḥ |\nbhtṟgorvivāhakarmāṇi bhogasṭhāna ca vāhanam"
+      "iast": "guruṇā dhehapuṣtiñca vidhyā puthrārṭhasampadhaḥ |\nbhtṟgorvivāhakarmāṇi bhogasṭhāna ca vāhanam",
+      "workingTranslation": {
+        "ru": "По Гуру — о крепости тела, учёности, сыновьях и достатке. По Бхригу — о свадебных обрядах, месте наслаждений и средствах передвижения.",
+        "en": "From Guru one judges bodily vigour, learning, sons and prosperity. From Bhṛgu one judges marriage rites, a place of enjoyment and conveyances."
+      },
+      "commentary": {
+        "ru": "Возможно, bhogasthāna распадается на «наслаждения и положение».",
+        "en": "bhogasthāna may divide into “enjoyments and position”."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "वेश्यास्थ्रीजनसंयोगं शुक्रेण च निरीक्षयेथ् ।\nआयुश्च जीवनोपायं धुःखशोक भयानि च",
-      "iast": "veśyāsthrījanasaṃyogaṃ śukreṇa ca nirīkṣayeth |\nāyuśca jīvanopāyaṃ dhuḥkhaśoka bhayāni ca"
+      "iast": "veśyāsthrījanasaṃyogaṃ śukreṇa ca nirīkṣayeth |\nāyuśca jīvanopāyaṃ dhuḥkhaśoka bhayāni ca",
+      "workingTranslation": {
+        "ru": "По Шукре следует также рассматривать связи с блудницами и женщинами. А о сроке жизни, средствах к существованию, страдании, печали и страхах…",
+        "en": "From Śukra one should also examine associations with courtesans and women. As for the span of life, means of subsistence, suffering, sorrow and fears…"
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "सर्वक्षयं च मरणं मन्धेनैव निरीक्षयेथ् ।\nथथ्थध्भावफलाङ्केन गुणयेध् योगपिण्दकम्",
-      "iast": "sarvakṣayaṃ ca maraṇaṃ mandhenaiva nirīkṣayeth |\nthaththadhbhāvaphalāṅkena guṇayedh yogapiṇdakam"
+      "iast": "sarvakṣayaṃ ca maraṇaṃ mandhenaiva nirīkṣayeth |\nthaththadhbhāvaphalāṅkena guṇayedh yogapiṇdakam",
+      "workingTranslation": {
+        "ru": "…полном разорении и смерти суди именно по Манде. Умножь йога-пинду на числовое значение плода каждой соответствующей бхавы.",
+        "en": "…utter ruin and death, judge these from Manda alone. Multiply the yoga piṇḍa by the numerical value of the result for each bhāva in question."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "सप्थविंशओढ्त्ऱ्थं शेषथुल्यर्क्षे याथि भानुजः ।\nयधा थधा थस्य थस्य भावस्यार्थि विनिर्धिशेथ्",
-      "iast": "sapthaviṃśaoḍhtṟthaṃ śeṣathulyarkṣe yāthi bhānujaḥ |\nyadhā thadhā thasya thasya bhāvasyārthi vinirdhiśeth"
+      "iast": "sapthaviṃśaoḍhtṟthaṃ śeṣathulyarkṣe yāthi bhānujaḥ |\nyadhā thadhā thasya thasya bhāvasyārthi vinirdhiśeth",
+      "workingTranslation": {
+        "ru": "Раздели [произведение] на двадцать семь. Когда Бхануджа приходит в накшатру, номер которой равен остатку, предскажи беду в делах соответствующей бхавы.",
+        "en": "Divide [the product] by twenty-seven. When Bhānuja reaches the nakṣatra whose number equals the remainder, predict distress in the affairs of the corresponding bhāva."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "अर्काश्रिथर्क्षान्नवमो राशिः पिथ्त्ऱ् ग्त्ऱ्हं स्म्त्ऱ्थम् ।\nथध्राशिफलसंख्याभिर्वर्ढयेध् योगपिण्दकम्",
-      "iast": "arkāśritharkṣānnavamo rāśiḥ pithtṟ gtṟhaṃ smtṟtham |\nthadhrāśiphalasaṃkhyābhirvarḍhayedh yogapiṇdakam"
+      "iast": "arkāśritharkṣānnavamo rāśiḥ pithtṟ gtṟhaṃ smtṟtham |\nthadhrāśiphalasaṃkhyābhirvarḍhayedh yogapiṇdakam",
+      "workingTranslation": {
+        "ru": "Девятый раши от знака, занятого Аркой, считается домом отца. Умножь йога-пинду на числовое значение плода этого раши…",
+        "en": "The ninth rāśi from the sign occupied by Arka is held to be the house of the father. Multiply the yoga piṇḍa by the numerical value of the result in that rāśi…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "विभजेथ् सप्थविंशथ्या शेषर्क्षे याथि भानुजः ।\nयधा थधा पिथ्त्ऱ्क्लेशो भवथीथि न संशयः",
-      "iast": "vibhajeth sapthaviṃśathyā śeṣarkṣe yāthi bhānujaḥ |\nyadhā thadhā pithtṟkleśo bhavathīthi na saṃśayaḥ"
+      "iast": "vibhajeth sapthaviṃśathyā śeṣarkṣe yāthi bhānujaḥ |\nyadhā thadhā pithtṟkleśo bhavathīthi na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "…и раздели на двадцать семь. Когда Бхануджа придёт в накшатру, соответствующую остатку, отца несомненно постигнет беда.",
+        "en": "…and divide by twenty-seven. When Bhānuja reaches the nakṣatra corresponding to the remainder, the father will undoubtedly suffer."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "थथ्थ्रिकोणगथे वापि पिथा पिथ्त्ऱ्समोऽपि वा ।\nमरणं थस्य जानीयाथ् पीदां वा महथीं वधेथ्",
-      "iast": "thaththrikoṇagathe vāpi pithā pithtṟsamo'pi vā |\nmaraṇaṃ thasya jānīyāth pīdāṃ vā mahathīṃ vadheth"
+      "iast": "thaththrikoṇagathe vāpi pithā pithtṟsamo'pi vā |\nmaraṇaṃ thasya jānīyāth pīdāṃ vā mahathīṃ vadheth",
+      "workingTranslation": {
+        "ru": "Или когда [Бхануджа] вступит в её трикону, знай, что отец или тот, кто заменяет отца, умрёт, либо предскажи ему тяжкие страдания.",
+        "en": "Or when [Bhānuja] enters a trikoṇa of that nakṣatra, know that the father or someone who stands in his place will die, or predict severe suffering for him."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "गुणयेध् योगपिण्दं वा थध्राशिफलसंख्यया ।\nअर्कोध्ढ्त्ऱ्थावशेषर्क्षे यधा गच्छथि भानुजः",
-      "iast": "guṇayedh yogapiṇdaṃ vā thadhrāśiphalasaṃkhyayā |\narkodhḍhtṟthāvaśeṣarkṣe yadhā gacchathi bhānujaḥ"
+      "iast": "guṇayedh yogapiṇdaṃ vā thadhrāśiphalasaṃkhyayā |\narkodhḍhtṟthāvaśeṣarkṣe yadhā gacchathi bhānujaḥ",
+      "workingTranslation": {
+        "ru": "Либо умножь йога-пинду на числовое значение плода этого раши. Когда Бхануджа вступит в знак, соответствующий остатку от деления на «Солнца»…",
+        "en": "Alternatively, multiply the yoga piṇḍa by the numerical value of the result in that rāśi. When Bhānuja enters the sign corresponding to the remainder after division by the “suns”…"
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "थथ्थ्रिकोणर्क्षकं वापि पिथ्त्ऱ्कष्तं थधा वधेथ् ।\nरिष्तप्रधधशायां थु मरणं कष्तमन्यधा",
-      "iast": "thaththrikoṇarkṣakaṃ vāpi pithtṟkaṣtaṃ thadhā vadheth |\nriṣtapradhadhaśāyāṃ thu maraṇaṃ kaṣtamanyadhā"
+      "iast": "thaththrikoṇarkṣakaṃ vāpi pithtṟkaṣtaṃ thadhā vadheth |\nriṣtapradhadhaśāyāṃ thu maraṇaṃ kaṣtamanyadhā",
+      "workingTranslation": {
+        "ru": "…или в знак его триконы, предскажи тогда беду отцу. В дашу, несущую несчастье, — смерть, в ином случае — тяготы.",
+        "en": "…or a sign in trine to it, predict trouble for the father then. In a daśā that brings misfortune, predict death, otherwise hardship."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "अर्काथ्थु थुर्यगे राहौ मन्धे वा भूमिनन्धने ।\nगुरुशुक्रेक्षणम्त्ऱ्थे पिथ्त्ऱ्हा जायथे नरः",
-      "iast": "arkāththu thuryage rāhau mandhe vā bhūminandhane |\nguruśukrekṣaṇamtṟthe pithtṟhā jāyathe naraḥ"
+      "iast": "arkāththu thuryage rāhau mandhe vā bhūminandhane |\nguruśukrekṣaṇamtṟthe pithtṟhā jāyathe naraḥ",
+      "workingTranslation": {
+        "ru": "Если в четвёртом от Арки находится Раху, Манда или Бхуминандана и на него не смотрят Гуру и Шукра, рождается человек, несущий гибель отцу.",
+        "en": "If Rāhu, Manda or Bhūminandana occupies the fourth from Arka without the aspect of Guru or Śukra, the man born brings about his father’s death."
+      },
+      "commentary": {
+        "ru": "Неясно, имеется ли в виду прямое действие человека.",
+        "en": "It is unclear whether direct human action is intended."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "लग्नाथ् चन्ध्राध् गुरुस्ठाने याथे सूय्रसुथेऽठवा ।\nपापैर्ध्त्ऱ्ष्ते युथे वापि पिथ्त्ऱ्नाशं वधेध् बुढः",
-      "iast": "lagnāth candhrādh gurusṭhāne yāthe sūyrasuthe'ṭhavā |\npāpairdhtṟṣte yuthe vāpi pithtṟnāśaṃ vadhedh buḍhaḥ"
+      "iast": "lagnāth candhrādh gurusṭhāne yāthe sūyrasuthe'ṭhavā |\npāpairdhtṟṣte yuthe vāpi pithtṟnāśaṃ vadhedh buḍhaḥ",
+      "workingTranslation": {
+        "ru": "Или если сын Сурьи вступает в место наставника от лагны или Чандры и оказывается под дришти пагубных [грах] либо в соединении с ними, сведущий предскажет гибель отца.",
+        "en": "Or if the son of Sūrya enters the teacher’s place from the lagna or Candra and is aspected or joined by malefics, the learned man should predict the father’s death."
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду положение Гуру.",
+        "en": "Guru’s position may be meant."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "लग्नाथ् सुखेश्वरारिष्तधशाकाले पिथ्त्ऱ्क्षयः ।\nअनुकूलधशाकाले नेथि चिन्थ्यं विचक्षणैः",
-      "iast": "lagnāth sukheśvarāriṣtadhaśākāle pithtṟkṣayaḥ |\nanukūladhaśākāle nethi cinthyaṃ vicakṣaṇaiḥ"
+      "iast": "lagnāth sukheśvarāriṣtadhaśākāle pithtṟkṣayaḥ |\nanukūladhaśākāle nethi cinthyaṃ vicakṣaṇaiḥ",
+      "workingTranslation": {
+        "ru": "В неблагоприятную дашу владыки Сукхи, считая от лагны, — смерть отца. В благоприятную дашу её нет. Так следует рассуждать знатокам.",
+        "en": "In an adverse daśā of the lord of Sukha reckoned from the lagna, the father dies. In a favourable daśā he does not. Thus should the discerning judge."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "पिथ्त्ऱ्जन्माष्तमे जाथस्थधीशे लग्नगेऽपि वा ।\nकरोथि पिथ्त्ऱ्कार्याणि स एवाथ्र न संशयः",
-      "iast": "pithtṟjanmāṣtame jāthasthadhīśe lagnage'pi vā |\nkarothi pithtṟkāryāṇi sa evāthra na saṃśayaḥ"
+      "iast": "pithtṟjanmāṣtame jāthasthadhīśe lagnage'pi vā |\nkarothi pithtṟkāryāṇi sa evāthra na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый в восьмом [знаке] от знака рождения отца или при его владыке в лагне сам совершит обряды для отца. В этом нет сомнения.",
+        "en": "A man born in the eighth [sign] from his father’s birth sign or with its lord in the lagna will himself perform the rites for his father. Of this there is no doubt."
+      },
+      "commentary": {
+        "ru": "Возможно, pitṛkāryāṇi означает шире «дела отца». Неясно, к какому знаку относится tadīśa.",
+        "en": "pitṛkāryāṇi may more broadly mean “the father’s affairs”. The sign referred to by tadīśa is uncertain."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "सुखनाठधशायान्थु सुखप्राप्थेश्च संभवः ।\nसुखेशे लग्नलाभस्ठे चन्ध्रस्ठानाध् विशेषथः ।\nपिथ्त्ऱ्गेहसमायुक्थे जाथः पिथ्त्ऱ्वशानुगः",
-      "iast": "sukhanāṭhadhaśāyānthu sukhaprāptheśca saṃbhavaḥ |\nsukheśe lagnalābhasṭhe candhrasṭhānādh viśeṣathaḥ |\npithtṟgehasamāyukthe jāthaḥ pithtṟvaśānugaḥ"
+      "iast": "sukhanāṭhadhaśāyānthu sukhaprāptheśca saṃbhavaḥ |\nsukheśe lagnalābhasṭhe candhrasṭhānādh viśeṣathaḥ |\npithtṟgehasamāyukthe jāthaḥ pithtṟvaśānugaḥ",
+      "workingTranslation": {
+        "ru": "В дашу владыки Сукхи возможно обретение счастья, особенно если владыка Сукхи находится в лагне или Лабхе от места Чандры. Если он связан с домом отца, рождённый следует воле отца.",
+        "en": "During the daśā of the lord of Sukha, happiness may be attained, especially if that lord is in the lagna or in Lābha from Candra’s position. If he is connected with the father’s house, the person born obeys his father’s will."
+      },
+      "commentary": {
+        "ru": "Неясно, к обеим ли позициям относится отсчёт от Чандры.",
+        "en": "Whether both positions are counted from Candra is unclear."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "पिथ्त्ऱ्जन्मथ्त्ऱ्थीयर्क्षे जाथः पिथ्त्ऱ्ढनाश्रिथः ।\nपिथ्त्ऱ्कर्मग्त्ऱ्हे जाथः पिथ्त्ऱ्थुल्यगुणान्विथः",
-      "iast": "pithtṟjanmathtṟthīyarkṣe jāthaḥ pithtṟḍhanāśrithaḥ |\npithtṟkarmagtṟhe jāthaḥ pithtṟthulyaguṇānvithaḥ"
+      "iast": "pithtṟjanmathtṟthīyarkṣe jāthaḥ pithtṟḍhanāśrithaḥ |\npithtṟkarmagtṟhe jāthaḥ pithtṟthulyaguṇānvithaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый в третьем знаке от знака рождения отца живёт отцовским богатством. Рождённый в доме Кармы отца наделён такими же достоинствами, как отец.",
+        "en": "One born in the third sign from the father’s birth sign lives on the father’s wealth. One born in the father’s house of Karma has qualities equal to his father’s."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "थधीशे लग्नसंस्ठेऽपि पिथ्त्ऱ्श्रेष्टो भवेन्नरः ।\nएवं पूर्वक्थसामान्यफलं चाथ्रापि चिन्थयेथ्",
-      "iast": "thadhīśe lagnasaṃsṭhe'pi pithtṟśreṣṭo bhavennaraḥ |\nevaṃ pūrvakthasāmānyaphalaṃ cāthrāpi cinthayeth"
+      "iast": "thadhīśe lagnasaṃsṭhe'pi pithtṟśreṣṭo bhavennaraḥ |\nevaṃ pūrvakthasāmānyaphalaṃ cāthrāpi cinthayeth",
+      "workingTranslation": {
+        "ru": "Если же владыка этого дома находится в лагне, человек превосходит отца. Так и здесь следует учитывать общие плоды, описанные ранее.",
+        "en": "If the lord of that house occupies the lagna, the man surpasses his father. Here too one should consider the general results described earlier."
+      },
+      "commentary": {
+        "ru": "pitṛśreṣṭha может также означать «лучший среди отцов».",
+        "en": "pitṛśreṣṭha may mean “the best of fathers”."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "सूर्याष्तवर्गे यन्छून्यं थन्मासे वस्थरेऽपि च ।\nविवाहव्रथचूदाधि शुभकर्म परिथ्यजेथ्",
-      "iast": "sūryāṣtavarge yanchūnyaṃ thanmāse vasthare'pi ca |\nvivāhavrathacūdādhi śubhakarma parithyajeth"
+      "iast": "sūryāṣtavarge yanchūnyaṃ thanmāse vasthare'pi ca |\nvivāhavrathacūdādhi śubhakarma parithyajeth",
+      "workingTranslation": {
+        "ru": "В месяц и год, соответствующие [знаку] с нулём в аштаварге Сурьи, откажись от благих обрядов, таких как свадьба, принятие обета и первое пострижение.",
+        "en": "In the month and year corresponding to a [sign] with zero in Sūrya’s aṣṭavarga, refrain from auspicious rites such as marriage, taking a vow and the first tonsure."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "यथ्र रेखाढिका थथ्र मासे संवचरेऽपि च ।\nअनिष्तेऽपि रवौ जीवे शुभकर्म समाचरेथ्",
-      "iast": "yathra rekhāḍhikā thathra māse saṃvacare'pi ca |\naniṣte'pi ravau jīve śubhakarma samācareth"
+      "iast": "yathra rekhāḍhikā thathra māse saṃvacare'pi ca |\naniṣte'pi ravau jīve śubhakarma samācareth",
+      "workingTranslation": {
+        "ru": "А в месяц и год, соответствующие [знаку], где много черт, совершай благие обряды, даже если Рави и Джива неблагоприятны.",
+        "en": "In the month and year corresponding to a [sign] with many lines, perform auspicious rites even if Ravi and Jīva are unfavourable."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "एवं चन्ध्राष्तवर्गे च यथ्र शून्यं भवेध् बहु ।\nथथ्र थथ्र गथे चन्ध्रे शुभं कर्मं परिथ्यजेथ्",
-      "iast": "evaṃ candhrāṣtavarge ca yathra śūnyaṃ bhavedh bahu |\nthathra thathra gathe candhre śubhaṃ karmaṃ parithyajeth"
+      "iast": "evaṃ candhrāṣtavarge ca yathra śūnyaṃ bhavedh bahu |\nthathra thathra gathe candhre śubhaṃ karmaṃ parithyajeth",
+      "workingTranslation": {
+        "ru": "Так же и в аштаварге Чандры. Где много нулей, всякий раз, когда туда приходит Чандра, откажись от благого обряда.",
+        "en": "Likewise in Candra’s aṣṭavarga, wherever there are many zeros, refrain from auspicious rites whenever Candra goes there."
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду несколько мест с нулевым значением.",
+        "en": "Several positions with zero values may be intended."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "चन्ध्राच्चथुर्ठो माथ्त्ऱ्प्रसाधग्रामचिन्थनम् ।\nचन्ध्राथ् सुखफलं पिण्दं वर्ध्ढयेध् भैश्च सम्भजेथ्",
-      "iast": "candhrāccathurṭho māthtṟprasādhagrāmacinthanam |\ncandhrāth sukhaphalaṃ piṇdaṃ vardhḍhayedh bhaiśca sambhajeth"
+      "iast": "candhrāccathurṭho māthtṟprasādhagrāmacinthanam |\ncandhrāth sukhaphalaṃ piṇdaṃ vardhḍhayedh bhaiśca sambhajeth",
+      "workingTranslation": {
+        "ru": "По четвёртому от Чандры судят о матери, дворце и селении. Умножь пинду на значение Сукхи от Чандры и раздели на [число] накшатр.",
+        "en": "From the fourth from Candra one judges the mother, a palace and a village. Multiply the piṇḍa by the value of Sukha from Candra and divide by [the number of] nakṣatras."
+      },
+      "commentary": {
+        "ru": "Возможно «о милости матери и селении». При понимании bha как знака делитель был бы 12.",
+        "en": "Possibly “about the mother’s favour and the village”. Taking bha as a sign would give a divisor of 12."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "शेषम्त्ऱ्क्षं शनौ याथे माथ्त्ऱ्हानिं विनिर्धिशेथ् ।\nथथ्थ्रिकोणगथे चापि शनौ माथ्त्ऱ्रुजं वधेथ्",
-      "iast": "śeṣamtṟkṣaṃ śanau yāthe māthtṟhāniṃ vinirdhiśeth |\nthaththrikoṇagathe cāpi śanau māthtṟrujaṃ vadheth"
+      "iast": "śeṣamtṟkṣaṃ śanau yāthe māthtṟhāniṃ vinirdhiśeth |\nthaththrikoṇagathe cāpi śanau māthtṟrujaṃ vadheth",
+      "workingTranslation": {
+        "ru": "Когда Шани придёт в накшатру, соответствующую остатку, предскажи потерю матери. Когда же Шани вступит в её трикону, предскажи болезнь матери.",
+        "en": "When Śani reaches the nakṣatra corresponding to the remainder, predict the loss of the mother. When Śani enters its trikoṇa, predict illness for the mother."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "भौमाष्तवर्गे संचिन्थ्यं भ्राथ्त्ऱ्विक्रमढैर्यकम् ।\nकुजाश्रिथाथ् थ्त्ऱ्थीयर्क्षं बुढैर्भ्राथ्त्ऱ्ग्त्ऱ्हं स्म्त्ऱ्थम्",
-      "iast": "bhaumāṣtavarge saṃcinthyaṃ bhrāthtṟvikramaḍhairyakam |\nkujāśrithāth thtṟthīyarkṣaṃ buḍhairbhrāthtṟgtṟhaṃ smtṟtham"
+      "iast": "bhaumāṣtavarge saṃcinthyaṃ bhrāthtṟvikramaḍhairyakam |\nkujāśrithāth thtṟthīyarkṣaṃ buḍhairbhrāthtṟgtṟhaṃ smtṟtham",
+      "workingTranslation": {
+        "ru": "По аштаварге Бхаумы надо судить о братьях, доблести и стойкости. Третий знак от занятого Куджей знатоки считают домом братьев.",
+        "en": "From Bhauma’s aṣṭavarga one should judge brothers, valour and fortitude. The learned consider the third sign from the one occupied by Kuja to be the house of brothers."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "थ्रिकोणशोढनं क्त्ऱ्थ्वा यथ्र स्याधढिकं फलम् ।\nभूमेर्लाभोऽथ्र भार्याया भ्राथ्त्ऱ्णां सुखमुथ्थमम्",
-      "iast": "thrikoṇaśoḍhanaṃ ktṟthvā yathra syādhaḍhikaṃ phalam |\nbhūmerlābho'thra bhāryāyā bhrāthtṟṇāṃ sukhamuththamam"
+      "iast": "thrikoṇaśoḍhanaṃ ktṟthvā yathra syādhaḍhikaṃ phalam |\nbhūmerlābho'thra bhāryāyā bhrāthtṟṇāṃ sukhamuththamam",
+      "workingTranslation": {
+        "ru": "Выполнив трикона-шодхану, [смотри], где значение велико. Там — приобретение земли, великое счастье жены и братьев.",
+        "en": "After making the trikoṇa reduction, [see] where the value is high. There one gains land, and wife and brothers enjoy great happiness."
+      },
+      "commentary": {
+        "ru": "Возможно, bhāryāyāḥ зависит от lābha «обретение жены».",
+        "en": "bhāryāyāḥ may depend on lābha, “obtaining a wife”."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "भौमो बलविहीनश्चध् धीर्घायुर्भाथ्त्ऱ्को भवेथ् ।\nफलाअनि यथ्र क्षीयन्थे थथ्र भौमे गथे क्षथिह्",
-      "iast": "bhaumo balavihīnaścadh dhīrghāyurbhāthtṟko bhaveth |\nphalāani yathra kṣīyanthe thathra bhaume gathe kṣathih"
+      "iast": "bhaumo balavihīnaścadh dhīrghāyurbhāthtṟko bhaveth |\nphalāani yathra kṣīyanthe thathra bhaume gathe kṣathih",
+      "workingTranslation": {
+        "ru": "Если Бхаума лишён силы, брат будет долголетен. Когда же Бхаума приходит туда, где значения убывают, будет ущерб.",
+        "en": "If Bhauma lacks strength, the brother will be long-lived. When Bhauma reaches a place where the values diminish, there will be loss."
+      },
+      "commentary": {
+        "ru": "Возможно, dīrghāyurbhrātṛkaḥ характеризует человека как имеющего долгоживущего брата.",
+        "en": "dīrghāyurbhrātṛkaḥ may describe someone with a long-lived brother."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "थ्त्ऱ्थीयर्क्षफलेनाठ पिण्दं सम्बर्ढ्य पूर्ववथ् ।\nशेषम्त्ऱ्क्षं शनौ याथे भ्राथ्त्ऱ्कष्तं विनिर्धिशेथ्",
-      "iast": "thtṟthīyarkṣaphalenāṭha piṇdaṃ sambarḍhya pūrvavath |\nśeṣamtṟkṣaṃ śanau yāthe bhrāthtṟkaṣtaṃ vinirdhiśeth"
+      "iast": "thtṟthīyarkṣaphalenāṭha piṇdaṃ sambarḍhya pūrvavath |\nśeṣamtṟkṣaṃ śanau yāthe bhrāthtṟkaṣtaṃ vinirdhiśeth",
+      "workingTranslation": {
+        "ru": "Затем, как прежде, умножь пинду на значение третьего знака. Когда Шани вступит в накшатру, соответствующую остатку, предскажи беду брату.",
+        "en": "Then, as before, multiply the piṇḍa by the value of the third sign. When Śani enters the nakṣatra corresponding to the remainder, predict trouble for the brother."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "बुढाथ्थुर्ये कुतुम्बं च माथुलं मिथ्रमेव च ।\nबुढे फलाढिके राशौ गथे थीषां सुखं धिशेथ्",
-      "iast": "buḍhāththurye kutumbaṃ ca māthulaṃ mithrameva ca |\nbuḍhe phalāḍhike rāśau gathe thīṣāṃ sukhaṃ dhiśeth"
+      "iast": "buḍhāththurye kutumbaṃ ca māthulaṃ mithrameva ca |\nbuḍhe phalāḍhike rāśau gathe thīṣāṃ sukhaṃ dhiśeth",
+      "workingTranslation": {
+        "ru": "По четвёртому от Будхи суди о семье, дяде по матери и друге. Когда Будха придёт в раши с большим значением, предскажи им счастье.",
+        "en": "From the fourth from Budha judge the family, maternal uncle and friend. When Budha reaches a rāśi with a high value, predict happiness for them."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "बुढाष्तवर्गं संशोढ्य शेषम्त्ऱ्क्षं गथे शनौ ।\nकष्तं कुतुम्बमिथ्राणां माथुलानां च निर्धिशेथ्",
-      "iast": "buḍhāṣtavargaṃ saṃśoḍhya śeṣamtṟkṣaṃ gathe śanau |\nkaṣtaṃ kutumbamithrāṇāṃ māthulānāṃ ca nirdhiśeth"
+      "iast": "buḍhāṣtavargaṃ saṃśoḍhya śeṣamtṟkṣaṃ gathe śanau |\nkaṣtaṃ kutumbamithrāṇāṃ māthulānāṃ ca nirdhiśeth",
+      "workingTranslation": {
+        "ru": "Выполнив вычитания в аштаварге Будхи, предскажи беду семье, друзьям и дядьям по матери, когда Шани придёт в накшатру, соответствующую остатку.",
+        "en": "Having made the reductions in Budha’s aṣṭavarga, predict trouble for family, friends and maternal uncles when Śani reaches the nakṣatra corresponding to the remainder."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "जीवाथ् पञ्चमथो ज्ञानं ढर्मं पुथ्रं च चिन्थयेथ् ।\nथस्मिन् फलाअढिके राशौ सन्थानस्य सुखं धिशेथ्",
-      "iast": "jīvāth pañcamatho jñānaṃ ḍharmaṃ puthraṃ ca cinthayeth |\nthasmin phalāaḍhike rāśau santhānasya sukhaṃ dhiśeth"
+      "iast": "jīvāth pañcamatho jñānaṃ ḍharmaṃ puthraṃ ca cinthayeth |\nthasmin phalāaḍhike rāśau santhānasya sukhaṃ dhiśeth",
+      "workingTranslation": {
+        "ru": "По пятому от Дживы суди о знании, дхарме и сыне. Если значение в этом раши велико, предскажи счастье потомству.",
+        "en": "From the fifth from Jīva judge knowledge, dharma and a son. If the value in that rāśi is high, predict happiness for the offspring."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "ब्त्ऱ्हस्पथेः सुथस्ठाने फलं यथ्संख्यकं भवेथ् ।\nशथ्रुनीचग्रहं थ्यक्थ्वा थावथी सन्थथिर्ढ्रुवा",
-      "iast": "btṟhaspatheḥ suthasṭhāne phalaṃ yathsaṃkhyakaṃ bhaveth |\nśathrunīcagrahaṃ thyakthvā thāvathī santhathirḍhruvā"
+      "iast": "btṟhaspatheḥ suthasṭhāne phalaṃ yathsaṃkhyakaṃ bhaveth |\nśathrunīcagrahaṃ thyakthvā thāvathī santhathirḍhruvā",
+      "workingTranslation": {
+        "ru": "Сколько единиц в значении места Суты от Брихаспати за вычетом [вклада] грахи во вражеском знаке или в падении, столько непременно будет детей.",
+        "en": "The number in the place of Suta from Bṛhaspati, after excluding [the contribution of] a graha in an enemy’s sign or in debilitation, is the certain number of children."
+      },
+      "commentary": {
+        "ru": "śatrunīcagraha может обозначать также враждебную граху и граху в падении.",
+        "en": "śatrunīcagraha may denote a hostile graha and a debilitated graha."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "सुथभेशनवांशैश्च थुल्या वा सन्थथिर्भवेथ् ।\nसुथभावफलेनैवं पिण्दं संगुण्य पूर्ववथ्",
-      "iast": "suthabheśanavāṃśaiśca thulyā vā santhathirbhaveth |\nsuthabhāvaphalenaivaṃ piṇdaṃ saṃguṇya pūrvavath"
+      "iast": "suthabheśanavāṃśaiśca thulyā vā santhathirbhaveth |\nsuthabhāvaphalenaivaṃ piṇdaṃ saṃguṇya pūrvavath",
+      "workingTranslation": {
+        "ru": "Либо число детей будет равно числу навамш владыки знака Суты. Умножив, как прежде, пинду на значение бхавы Суты…",
+        "en": "Alternatively, the number of children will equal the number of navāṃśas of the lord of the sign of Suta. Having multiplied the piṇḍa as before by the value of the bhāva of Suta…"
+      },
+      "commentary": {
+        "ru": "Не уточнено, как отсчитывать навамши владыки.",
+        "en": "How to count the lord’s navāṃśas is unspecified."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "पुथ्रकष्तं विजानीयाथ् शेषम्त्ऱ्क्षं गथे शनौ ।\nएवं ढर्मं च विध्यां च कल्पयेथ् कालचिथ्थमः",
-      "iast": "puthrakaṣtaṃ vijānīyāth śeṣamtṟkṣaṃ gathe śanau |\nevaṃ ḍharmaṃ ca vidhyāṃ ca kalpayeth kālaciththamaḥ"
+      "iast": "puthrakaṣtaṃ vijānīyāth śeṣamtṟkṣaṃ gathe śanau |\nevaṃ ḍharmaṃ ca vidhyāṃ ca kalpayeth kālaciththamaḥ",
+      "workingTranslation": {
+        "ru": "…знай, что сыну грозит беда, когда Шани вступит в накшатру, соответствующую остатку. Так же лучший знаток времени должен рассуждать о дхарме и учении.",
+        "en": "…know that the son faces trouble when Śani enters the nakṣatra corresponding to the remainder. The foremost knower of time should reason in the same way about dharma and learning."
+      },
+      "commentary": {
+        "ru": "Восстановление эпитета не вполне надёжно.",
+        "en": "The epithet is tentatively restored."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "शथ्रुस्याकष्तवर्गं च निक्षिप्याकाशचारिषु ।\nयथ्र यथ्र फलानि स्युर्भूयांसि कलि थथ्र थु",
-      "iast": "śathrusyākaṣtavargaṃ ca nikṣipyākāśacāriṣu |\nyathra yathra phalāni syurbhūyāṃsi kali thathra thu"
+      "iast": "śathrusyākaṣtavargaṃ ca nikṣipyākāśacāriṣu |\nyathra yathra phalāni syurbhūyāṃsi kali thathra thu",
+      "workingTranslation": {
+        "ru": "Распределив аштаваргу [Шукры] по небесным странникам, определи, где особенно велики значения. Там [возможен] раздор…",
+        "en": "Having distributed [Śukra’s] aṣṭavarga among the wanderers of the sky, see where the values are especially high. There [may be] strife…"
+      },
+      "commentary": {
+        "ru": "Слово kali принято как «раздор», возможно повреждение связки со ст. 35.",
+        "en": "kali is read as “discord”. The link with verse 35 may be corrupt."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "विथ्थं कलथ्रं भूमिं च थथ्थध्धेशाध् विनिर्धिशेथ् ।\nशुक्राज्जामिथ्रथो धारलब्ढिश्चिन्थ्या विचक्षणैः",
-      "iast": "viththaṃ kalathraṃ bhūmiṃ ca thaththadhdheśādh vinirdhiśeth |\nśukrājjāmithratho dhāralabḍhiścinthyā vicakṣaṇaiḥ"
+      "iast": "viththaṃ kalathraṃ bhūmiṃ ca thaththadhdheśādh vinirdhiśeth |\nśukrājjāmithratho dhāralabḍhiścinthyā vicakṣaṇaiḥ",
+      "workingTranslation": {
+        "ru": "…а из каждой соответствующей страны предскажи обретение богатства, жены и земли. Обретение жены знатоки должны рассматривать по Джамитре от Шукры.",
+        "en": "…and from each corresponding region predict the gain of wealth, a wife and land. The discerning should judge the acquisition of a wife from Jāmitra reckoned from Śukra."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "जामिथ्रथथ्थ्रिकोणस्ठराशिधिग्धेशसम्भवा ।\nसुखेधुःखे स्थ्रियाश्चिन्थ्ये पिण्दं सम्वर्ढ्य पूर्ववथ्",
-      "iast": "jāmithrathaththrikoṇasṭharāśidhigdheśasambhavā |\nsukhedhuḥkhe sthriyāścinthye piṇdaṃ samvarḍhya pūrvavath"
+      "iast": "jāmithrathaththrikoṇasṭharāśidhigdheśasambhavā |\nsukhedhuḥkhe sthriyāścinthye piṇdaṃ samvarḍhya pūrvavath",
+      "workingTranslation": {
+        "ru": "Она родом из той страны, направление которой указывает раши в Джамитре или его триконе. О счастье и горе жены суди, умножив пинду, как прежде.",
+        "en": "She comes from a region in the direction indicated by the rāśi in Jāmitra or in its trikoṇa. Judge the wife’s happiness and sorrow by multiplying the piṇḍa as before."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "सनैश्चराश्रिथस्ठानाधष्तमं म्त्ऱ्थ्युभं स्म्त्ऱ्थम् ।\nथधेव चायुषः स्ठानं थस्माधायुर्विचिन्थयेथ्",
-      "iast": "sanaiścarāśrithasṭhānādhaṣtamaṃ mtṟthyubhaṃ smtṟtham |\nthadheva cāyuṣaḥ sṭhānaṃ thasmādhāyurvicinthayeth"
+      "iast": "sanaiścarāśrithasṭhānādhaṣtamaṃ mtṟthyubhaṃ smtṟtham |\nthadheva cāyuṣaḥ sṭhānaṃ thasmādhāyurvicinthayeth",
+      "workingTranslation": {
+        "ru": "Восьмой [знак] от места, занятого Шанайшчарой, считается знаком смерти. Это же место срока жизни, поэтому по нему и суди о долголетии.",
+        "en": "The eighth [sign] from the place occupied by Śanaiścara is held to be the sign of death. It is also the place of the span of life, so judge longevity from it."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "लग्नाथ्प्रभ्त्ऱ्थि मन्धान्थं फलान्येकथ्र कारयेथ् ।\nथध्योगफलथुल्याब्धे व्याढिं वैरं समाधिशेथ्",
-      "iast": "lagnāthprabhtṟthi mandhānthaṃ phalānyekathra kārayeth |\nthadhyogaphalathulyābdhe vyāḍhiṃ vairaṃ samādhiśeth"
+      "iast": "lagnāthprabhtṟthi mandhānthaṃ phalānyekathra kārayeth |\nthadhyogaphalathulyābdhe vyāḍhiṃ vairaṃ samādhiśeth",
+      "workingTranslation": {
+        "ru": "Сложи значения от лагны до Манды включительно. В год, число которого равно этой сумме, предскажи болезнь и вражду.",
+        "en": "Add the values from the lagna through Manda. In the year whose number equals that sum, predict illness and enmity."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "एवं मन्धाधिलग्नान्थं फलान्येकथ्र योजयेथ् ।\nथथ्थुल्यवर्षे जाथस्य थस्य व्याढिभयं वधेथ्",
-      "iast": "evaṃ mandhādhilagnānthaṃ phalānyekathra yojayeth |\nthaththulyavarṣe jāthasya thasya vyāḍhibhayaṃ vadheth"
+      "iast": "evaṃ mandhādhilagnānthaṃ phalānyekathra yojayeth |\nthaththulyavarṣe jāthasya thasya vyāḍhibhayaṃ vadheth",
+      "workingTranslation": {
+        "ru": "Так же сложи значения начиная с Манды и кончая лагной. В соответствующий год жизни рождённого предскажи ему опасность болезни.",
+        "en": "Likewise add the values beginning with Manda and ending with the lagna. In the corresponding year of the native’s life, predict danger of illness."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "ध्वयोर्योगसमे वर्षे कष्तं म्त्ऱ्थ्युसमं धिशेथ् ।\nधशारिष्तसमायोगो म्त्ऱ्थ्युरेव न संशयः",
-      "iast": "dhvayoryogasame varṣe kaṣtaṃ mtṟthyusamaṃ dhiśeth |\ndhaśāriṣtasamāyogo mtṟthyureva na saṃśayaḥ"
+      "iast": "dhvayoryogasame varṣe kaṣtaṃ mtṟthyusamaṃ dhiśeth |\ndhaśāriṣtasamāyogo mtṟthyureva na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "В год, равный сумме обоих [чисел], предскажи беду, равносильную смерти. При совпадении с несчастьем даши это несомненно будет сама смерть.",
+        "en": "In the year equal to the sum of the two [numbers], predict a calamity tantamount to death. If it coincides with the misfortune of a daśā, it will undoubtedly be death itself."
+      },
+      "commentary": {
+        "ru": "Возможно, daśāriṣṭa означает дашу, несущую несчастье, ср. ст. 11.",
+        "en": "daśāriṣṭa may mean a daśā bringing misfortune. Compare verse 11."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "पिण्दं संस्ठाप्य गुणयेथ् शनेरष्तमगैः फलैः ।\nसप्थविंशथिह्त्ऱ्च्छेषथुल्यम्त्ऱ्क्षं गथे शनौ",
-      "iast": "piṇdaṃ saṃsṭhāpya guṇayeth śaneraṣtamagaiḥ phalaiḥ |\nsapthaviṃśathihtṟccheṣathulyamtṟkṣaṃ gathe śanau"
+      "iast": "piṇdaṃ saṃsṭhāpya guṇayeth śaneraṣtamagaiḥ phalaiḥ |\nsapthaviṃśathihtṟccheṣathulyamtṟkṣaṃ gathe śanau",
+      "workingTranslation": {
+        "ru": "Запиши пинду и умножь её на значение восьмого от Шани. Когда Шани придёт в накшатру, номер которой равен остатку от деления на двадцать семь…",
+        "en": "Set down the piṇḍa and multiply it by the value of the eighth from Śani. When Śani reaches the nakṣatra whose number equals the remainder after division by twenty-seven…"
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "थथ्थ्रिकोणर्क्षगे वापि जाथकस्य म्त्ऱ्थिं वधेथ् ।\nअर्कह्त्ऱ्च्छेषराशौ वा थथ्थ्रिकोणेऽपि थध् वधेथ्",
-      "iast": "thaththrikoṇarkṣage vāpi jāthakasya mtṟthiṃ vadheth |\narkahtṟccheṣarāśau vā thaththrikoṇe'pi thadh vadheth"
+      "iast": "thaththrikoṇarkṣage vāpi jāthakasya mtṟthiṃ vadheth |\narkahtṟccheṣarāśau vā thaththrikoṇe'pi thadh vadheth",
+      "workingTranslation": {
+        "ru": "…или в накшатру её триконы, предскажи смерть рождённого. То же предскажи и для раши, соответствующего остатку от деления на «Солнца», или для его триконы.",
+        "en": "…or a nakṣatra in trine to it, predict the death of the native. Predict the same for the rāśi corresponding to the remainder after division by the “suns”, or for its trikoṇa."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "शनैश्चराष्तवर्गेषु यथ्र नास्थि फलं ग्त्ऱ्हे ।\nथथ्र नैव शुभं थस्य यधा याथि शनैश्चरः",
-      "iast": "śanaiścarāṣtavargeṣu yathra nāsthi phalaṃ gtṟhe |\nthathra naiva śubhaṃ thasya yadhā yāthi śanaiścaraḥ"
+      "iast": "śanaiścarāṣtavargeṣu yathra nāsthi phalaṃ gtṟhe |\nthathra naiva śubhaṃ thasya yadhā yāthi śanaiścaraḥ",
+      "workingTranslation": {
+        "ru": "В каком доме в аштаварге Шанайшчары нет [ни одного] плода, в том для рождённого нет блага, когда туда приходит Шанайшчара.",
+        "en": "In any house with no [positive] result in Śanaiścara’s aṣṭavarga, there is no good for the native when Śanaiścara enters it."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "यथ्र राशौ शुभाढिक्यं थथ्र याथे शनैश्चरे ।\nजाथकस्य ढ्रुवं ज्ञेयं थस्मिन् काले शुभं फलम्",
-      "iast": "yathra rāśau śubhāḍhikyaṃ thathra yāthe śanaiścare |\njāthakasya ḍhruvaṃ jñeyaṃ thasmin kāle śubhaṃ phalam"
+      "iast": "yathra rāśau śubhāḍhikyaṃ thathra yāthe śanaiścare |\njāthakasya ḍhruvaṃ jñeyaṃ thasmin kāle śubhaṃ phalam",
+      "workingTranslation": {
+        "ru": "А когда Шанайшчара вступает в раши, где преобладает благое, знай наверняка, что в эту пору плод для рождённого будет благим.",
+        "en": "But when Śanaiścara enters a rāśi where good predominates, know for certain that the result for the native at that time will be auspicious."
+      }
     }
   ]
 }

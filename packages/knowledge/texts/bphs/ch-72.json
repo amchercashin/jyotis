@@ -24,6 +24,10 @@
       "synopses": {
         "ru": "В круге из двенадцати знаков от лагны рождения записывают общие значения для каждого знака.",
         "en": "In a twelve-part chart beginning with the natal ascendant, the values are combined sign by sign."
+      },
+      "workingTranslation": {
+        "ru": "Начерти колесо с двенадцатью спицами и помести на нём знаки начиная с лагны рождения. Сложи результаты всех аштак для каждого знака и впиши их туда.",
+        "en": "Draw a wheel with twelve spokes and mark the signs on it beginning with the birth lagna. Add the results of all the aṣṭakas for each sign and enter them there."
       }
     },
     {
@@ -35,6 +39,10 @@
       "synopses": {
         "ru": "Такую сводную таблицу называют самудая-аштакаваргой.",
         "en": "The resulting combined table is called samudaya ashtakavarga."
+      },
+      "workingTranslation": {
+        "ru": "Эта аштаварга зовётся Самудая. По ней, о лучший из дваждырождённых, следует узнавать плоды для рождённых.",
+        "en": "This aṣṭavarga is called Samudāya. From it, O best of the twice-born, one should learn the results for those born."
       }
     },
     {
@@ -42,203 +50,359 @@
       "number": "3",
       "kind": "shloka",
       "devanagari": "त्रिंशाधिकफला ये स्यू राशयस्ते शुभप्रदाः ।\nपञ्चविंशादित्रिंशान्तफला मध्यफला स्मृताः",
-      "iast": "triṃśādhikaphalā ye syū rāśayaste śubhapradāḥ |\npañcaviṃśāditriṃśāntaphalā madhyaphalā smṛtāḥ"
+      "iast": "triṃśādhikaphalā ye syū rāśayaste śubhapradāḥ |\npañcaviṃśāditriṃśāntaphalā madhyaphalā smṛtāḥ",
+      "workingTranslation": {
+        "ru": "Раши со значением выше тридцати приносят благо. Те, у которых значение от двадцати пяти до тридцати включительно, считаются дающими средний плод.",
+        "en": "Rāśis with a value above thirty bring good. Those with a value from twenty-five through thirty are held to give a middling result."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "अतः क्षीणफला ये ते राशयः कष्टदुःखदा ।\nशुभे श्रेष्ठफलान् राशीन् योजयेन्मतिमान्नरः",
-      "iast": "ataḥ kṣīṇaphalā ye te rāśayaḥ kaṣṭaduḥkhadā |\nśubhe śreṣṭhaphalān rāśīn yojayenmatimānnaraḥ"
+      "iast": "ataḥ kṣīṇaphalā ye te rāśayaḥ kaṣṭaduḥkhadā |\nśubhe śreṣṭhaphalān rāśīn yojayenmatimānnaraḥ",
+      "workingTranslation": {
+        "ru": "Раши со значением ниже этого приносят тяготы и горе. Разумный человек пусть выбирает для благого дела раши с наилучшими плодами.",
+        "en": "Rāśis with a value below this bring hardship and sorrow. A wise man should choose the rāśis yielding the best results for an auspicious undertaking."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "कष्टराशीन् सुकार्येषु वर्जयेद् द्विजसत्तम ।\nश्रेष्ठराशिगतः खेटः शुभोऽन्यत्राऽशुभप्रदः",
-      "iast": "kaṣṭarāśīn sukāryeṣu varjayed dvijasattama |\nśreṣṭharāśigataḥ kheṭaḥ śubho'nyatrā'śubhapradaḥ"
+      "iast": "kaṣṭarāśīn sukāryeṣu varjayed dvijasattama |\nśreṣṭharāśigataḥ kheṭaḥ śubho'nyatrā'śubhapradaḥ",
+      "workingTranslation": {
+        "ru": "О лучший из дваждырождённых, для добрых дел избегай раши, несущих тяготы. Кхета в наилучшем раши благоприятна, в ином месте приносит дурной плод.",
+        "en": "O foremost of the twice-born, avoid troublesome rāśis for good works. A kheṭa in an excellent rāśi is auspicious, elsewhere it brings ill."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "तन्वादिव्ययपर्यन्तं दृष्ट्वा भाव्फलानि वै ।\nअधिके शोभनं ज्ञेयं हीने हानिं विनिर्दिशेत्",
-      "iast": "tanvādivyayaparyantaṃ dṛṣṭvā bhāvphalāni vai |\nadhike śobhanaṃ jñeyaṃ hīne hāniṃ vinirdiśet"
+      "iast": "tanvādivyayaparyantaṃ dṛṣṭvā bhāvphalāni vai |\nadhike śobhanaṃ jñeyaṃ hīne hāniṃ vinirdiśet",
+      "workingTranslation": {
+        "ru": "Рассмотри значения бхав от Тану до Вьяи. При высоком значении ожидай блага, при низком предскажи потерю.",
+        "en": "Examine the values of the bhāvas from Tanu to Vyaya. Expect good where the value is high and predict loss where it is low."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "मध्ये मध्यफलं ब्रूयाद् तत्तद्भावसमुद्भवम् ।\nमध्यात् फलाधिके लाभो लाभात् क्षीणगतोव्ययः",
-      "iast": "madhye madhyaphalaṃ brūyād tattadbhāvasamudbhavam |\nmadhyāt phalādhike lābho lābhāt kṣīṇagatovyayaḥ"
+      "iast": "madhye madhyaphalaṃ brūyād tattadbhāvasamudbhavam |\nmadhyāt phalādhike lābho lābhāt kṣīṇagatovyayaḥ",
+      "workingTranslation": {
+        "ru": "При среднем значении предскажи средний плод соответствующей бхавы. Если значение Лабхи выше, чем у Мадхьи, значение Вьяи ниже, чем у Лабхи…",
+        "en": "For a middling value predict a middling result arising from the bhāva in question. If the value of Lābha exceeds that of Madhya, the value of Vyaya is lower than that of Lābha…"
+      },
+      "commentary": {
+        "ru": "Возможно также «если прибыль выше среднего».",
+        "en": "Possibly “if the gain is above average”."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "लग्नं फलाधिकं यस्य भोगवानर्थवान् हि सः ।\nविपरीतेन दारिद्र्यं भवत्येव न संशयः",
-      "iast": "lagnaṃ phalādhikaṃ yasya bhogavānarthavān hi saḥ |\nviparītena dāridryaṃ bhavatyeva na saṃśayaḥ"
+      "iast": "lagnaṃ phalādhikaṃ yasya bhogavānarthavān hi saḥ |\nviparītena dāridryaṃ bhavatyeva na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "…а значение лагны у человека высоко, он богат и наслаждается благами. При обратном соотношении его несомненно ждёт бедность.",
+        "en": "…and the man’s lagna has a high value, he is wealthy and enjoys the good things of life. The reverse undoubtedly brings poverty."
+      },
+      "commentary": {
+        "ru": "Возможно, значение лагны сравнивается с Вьяей.",
+        "en": "The lagna’s value may be compared with Vyaya."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "दशावदिह भावानां कृत्वा खंडत्रयं बुधः ।\nपश्येत् पापसमारूढं खंडे कष्टकरं वदेत्",
-      "iast": "daśāvadiha bhāvānāṃ kṛtvā khaṃḍatrayaṃ budhaḥ |\npaśyet pāpasamārūḍhaṃ khaṃḍe kaṣṭakaraṃ vadet"
+      "iast": "daśāvadiha bhāvānāṃ kṛtvā khaṃḍatrayaṃ budhaḥ |\npaśyet pāpasamārūḍhaṃ khaṃḍe kaṣṭakaraṃ vadet",
+      "workingTranslation": {
+        "ru": "Здесь знаток, как и для даш, должен разделить бхавы на три части и посмотреть, где стоят пагубные [грахи]. Для занятой ими части пусть предскажет тяготы.",
+        "en": "Here, as with the daśās, the learned man should divide the bhāvas into three sections and see which is occupied by malefics. For that section let him predict hardship."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "सौम्यैर्युक्तं शुभं ब्रूयान्मिश्रैर्मिश्रफलं यथा ।\nक्रमाद् बाल्याद्यवस्थासु खंडत्रयफलं वदेत्",
-      "iast": "saumyairyuktaṃ śubhaṃ brūyānmiśrairmiśraphalaṃ yathā |\nkramād bālyādyavasthāsu khaṃḍatrayaphalaṃ vadet"
+      "iast": "saumyairyuktaṃ śubhaṃ brūyānmiśrairmiśraphalaṃ yathā |\nkramād bālyādyavasthāsu khaṃḍatrayaphalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Для части с благими [грахами] предскажи благо, при смешении — смешанный плод. Плоды трёх частей изложи по порядку для возрастов жизни начиная с детства.",
+        "en": "Predict good for a section occupied by benefics and a mixed result for a mixture. Give the results of the three sections in order for the stages of life beginning with childhood."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "रेखाभिः सप्तभिर्युक्ते मासेमृत्युभयं नृणाम् ।\nसुवर्णं विंशतिपलं दद्यात् द्वौ तिलपर्वतौ",
-      "iast": "rekhābhiḥ saptabhiryukte māsemṛtyubhayaṃ nṛṇām |\nsuvarṇaṃ viṃśatipalaṃ dadyāt dvau tilaparvatau"
+      "iast": "rekhābhiḥ saptabhiryukte māsemṛtyubhayaṃ nṛṇām |\nsuvarṇaṃ viṃśatipalaṃ dadyāt dvau tilaparvatau",
+      "workingTranslation": {
+        "ru": "В месяц с семью чертами людям грозит смерть. Следует подарить двадцать пала золота и две горы кунжута.",
+        "en": "In a month with seven lines people are in danger of death. One should give twenty palas of gold and two mountains of sesame."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "रेखाभिरष्टभिर्युक्ते मासे मृत्युबशो नरः ।\nअसत्फलविनाशाय दद्यात् कर्पूरजां तुलाम्",
-      "iast": "rekhābhiraṣṭabhiryukte māse mṛtyubaśo naraḥ |\nasatphalavināśāya dadyāt karpūrajāṃ tulām"
+      "iast": "rekhābhiraṣṭabhiryukte māse mṛtyubaśo naraḥ |\nasatphalavināśāya dadyāt karpūrajāṃ tulām",
+      "workingTranslation": {
+        "ru": "В месяц с восемью чертами человек во власти смерти. Чтобы отвести дурной плод, пусть подарит тулу камфоры.",
+        "en": "In a month with eight lines a man is in the power of death. To avert the evil result let him give a tulā of camphor."
+      },
+      "commentary": {
+        "ru": "Возможно также подношение камфоры по весу дарителя.",
+        "en": "An offering of the donor’s weight in camphor is possible."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "रेखाभिर्मवभियुक्ते मासे सर्पभयं वदेत् ।\nअश्वैश्चतुर्भिः संयुक्तं रथं दद्याच्छुभाप्तये",
-      "iast": "rekhābhirmavabhiyukte māse sarpabhayaṃ vadet |\naśvaiścaturbhiḥ saṃyuktaṃ rathaṃ dadyācchubhāptaye"
+      "iast": "rekhābhirmavabhiyukte māse sarpabhayaṃ vadet |\naśvaiścaturbhiḥ saṃyuktaṃ rathaṃ dadyācchubhāptaye",
+      "workingTranslation": {
+        "ru": "В месяц с девятью чертами предскажи опасность от змей. Для обретения блага следует подарить колесницу, запряжённую четвёркой коней.",
+        "en": "In a month with nine lines predict danger from snakes. To obtain good one should give a chariot drawn by four horses."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "रेखाभिर्दशभिर्युक्ते मासे शस्त्रभयं तथा ।\nदद्याच्छुभफलावाप्त्यै कवचं वज्रसंयुतम्",
-      "iast": "rekhābhirdaśabhiryukte māse śastrabhayaṃ tathā |\ndadyācchubhaphalāvāptyai kavacaṃ vajrasaṃyutam"
+      "iast": "rekhābhirdaśabhiryukte māse śastrabhayaṃ tathā |\ndadyācchubhaphalāvāptyai kavacaṃ vajrasaṃyutam",
+      "workingTranslation": {
+        "ru": "В месяц с десятью чертами грозит опасность от оружия. Чтобы обрести благой плод, следует подарить панцирь с алмазами.",
+        "en": "In a month with ten lines there is danger from weapons. To obtain a good result one should give a coat of armour set with diamonds."
+      },
+      "commentary": {
+        "ru": "Возможно, kavaca обозначает защитный амулет, а vajra — ваджру.",
+        "en": "kavaca may denote a protective amulet, and vajra a vajra."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "अभिशापभयं यत्र रेखा रुद्रसमा द्विज ।\nदिक्पलस्वर्णघटितां प्रदद्यात् प्रतिमां विधोः",
-      "iast": "abhiśāpabhayaṃ yatra rekhā rudrasamā dvija |\ndikpalasvarṇaghaṭitāṃ pradadyāt pratimāṃ vidhoḥ"
+      "iast": "abhiśāpabhayaṃ yatra rekhā rudrasamā dvija |\ndikpalasvarṇaghaṭitāṃ pradadyāt pratimāṃ vidhoḥ",
+      "workingTranslation": {
+        "ru": "Когда число черт равно числу Рудр, о дваждырождённый, грозит проклятие. Следует подарить изображение Видху из стольких пала золота, сколько сторон света.",
+        "en": "When the lines are as many as the Rudras, O twice-born one, there is danger of a curse. One should give an image of Vidhu made of as many palas of gold as there are directions."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "युक्ते द्वादशरेखाभिर्जले मृत्युभयं वदेत् ।\nसशस्यभूमिः विप्राय दत्वा शुभफलं भवेत्",
-      "iast": "yukte dvādaśarekhābhirjale mṛtyubhayaṃ vadet |\nsaśasyabhūmiḥ viprāya datvā śubhaphalaṃ bhavet"
+      "iast": "yukte dvādaśarekhābhirjale mṛtyubhayaṃ vadet |\nsaśasyabhūmiḥ viprāya datvā śubhaphalaṃ bhavet",
+      "workingTranslation": {
+        "ru": "При двенадцати чертах предскажи опасность смерти в воде. Дар земли с посевами брахману принесёт благой плод.",
+        "en": "With twelve lines predict danger of death in water. A gift of land with standing crops to a Brahmin will bring a good result."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "विश्वप्रमितरेखाभिर्व्याघ्रान्मृत्युभयं तथा ।\nविष्णोर्हिरण्यगर्भस्य दानं कुर्याच्चुभाप्तये",
-      "iast": "viśvapramitarekhābhirvyāghrānmṛtyubhayaṃ tathā |\nviṣṇorhiraṇyagarbhasya dānaṃ kuryāccubhāptaye"
+      "iast": "viśvapramitarekhābhirvyāghrānmṛtyubhayaṃ tathā |\nviṣṇorhiraṇyagarbhasya dānaṃ kuryāccubhāptaye",
+      "workingTranslation": {
+        "ru": "При числе черт, равном числу Вишв, грозит смерть от тигра. Чтобы обрести благо, следует поднести в дар [изображения] Вишну и Хираньягарбхи.",
+        "en": "When the lines are as many as the Viśvas, there is danger of death from a tiger. To obtain good one should give [images] of Viṣṇu and Hiraṇyagarbha."
+      },
+      "commentary": {
+        "ru": "Возможно, Hiraṇyagarbha — имя Вишну или название самого дара.",
+        "en": "Hiraṇyagarbha could be a name of Viṣṇu or the gift itself."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "शत्रप्रमितरेखाभिर्युक्ते मासे मृतेर्भयम् ।\nवराहप्रतिमां दद्यात् कनकेन विनिर्मिताम्",
-      "iast": "śatrapramitarekhābhiryukte māse mṛterbhayam |\nvarāhapratimāṃ dadyāt kanakena vinirmitām"
+      "iast": "śatrapramitarekhābhiryukte māse mṛterbhayam |\nvarāhapratimāṃ dadyāt kanakena vinirmitām",
+      "workingTranslation": {
+        "ru": "В месяц, когда число черт равно [четырнадцати], грозит смерть. Следует подарить изваяние Варахи из золота.",
+        "en": "In a month with [fourteen] lines, there is danger of death. One should give an image of Varāha made of gold."
+      },
+      "commentary": {
+        "ru": "В обеих записях śatra. Исходное слово-число не восстановлено.",
+        "en": "Both scripts read śatra. The original word numeral cannot be restored."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "तिथितिश्च नृपाद् भीतिर्दद्यात् तत्र गजं द्विज ।\nरिष्टं षोडशभिर्दद्यात् मूर्तिं कल्पतरोस्तथा",
-      "iast": "tithitiśca nṛpād bhītirdadyāt tatra gajaṃ dvija |\nriṣṭaṃ ṣoḍaśabhirdadyāt mūrtiṃ kalpatarostathā"
+      "iast": "tithitiśca nṛpād bhītirdadyāt tatra gajaṃ dvija |\nriṣṭaṃ ṣoḍaśabhirdadyāt mūrtiṃ kalpatarostathā",
+      "workingTranslation": {
+        "ru": "При числе [черт], равном числу титхи, — страх перед царём. Тогда, о дваждырождённый, следует подарить слона. При шестнадцати — несчастье. Следует подарить изображение дерева желаний.",
+        "en": "When the [lines] are as many as the tithis, there is fear of the king. Then, O twice-born one, one should give an elephant. Sixteen bring misfortune. One should give an image of the wish-fulfilling tree."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "सप्तेन्दुभिर्व्याधिभयं दद्यात् धेनुं गुडं तथा ।\nकलहोऽष्टेन्दुभिर्दद्याद् रत्नगोभूरिरण्यकम्",
-      "iast": "saptendubhirvyādhibhayaṃ dadyāt dhenuṃ guḍaṃ tathā |\nkalaho'ṣṭendubhirdadyād ratnagobhūriraṇyakam"
+      "iast": "saptendubhirvyādhibhayaṃ dadyāt dhenuṃ guḍaṃ tathā |\nkalaho'ṣṭendubhirdadyād ratnagobhūriraṇyakam",
+      "workingTranslation": {
+        "ru": "При «семи, Луне» грозит болезнь. Следует подарить дойную корову и неочищенный сахар. При «восьми, Луне» — ссора. Следует подарить драгоценность, корову, землю и золото.",
+        "en": "With “seven, moon” there is danger of illness. One should give a milch cow and unrefined sugar. With “eight, moon” there is a quarrel. One should give a jewel, a cow, land and gold."
+      },
+      "commentary": {
+        "ru": "Возможно также «драгоценность, корову и много золота».",
+        "en": "Possibly “a jewel, a cow and much gold”."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "अङ्केन्दुभिः प्रवासः स्याच्छान्तिं कुर्याद् विधानतः ।\nविंशत्या बुद्धिनाशः स्याद् गणेशं तत्र पूजयेत्",
-      "iast": "aṅkendubhiḥ pravāsaḥ syācchāntiṃ kuryād vidhānataḥ |\nviṃśatyā buddhināśaḥ syād gaṇeśaṃ tatra pūjayet"
+      "iast": "aṅkendubhiḥ pravāsaḥ syācchāntiṃ kuryād vidhānataḥ |\nviṃśatyā buddhināśaḥ syād gaṇeśaṃ tatra pūjayet",
+      "workingTranslation": {
+        "ru": "При «цифре, Луне» придётся жить вдали от дома. Следует совершить обряд умиротворения по предписанию. При двадцати — утрата рассудка. Тогда надо почтить Ганешу.",
+        "en": "With “digit, moon” one must live away from home. Perform the prescribed rite of appeasement. Twenty bring loss of reason. Then one should worship Gaṇeśa."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "रोगपीडैकविंशत्या दद्याद् धान्यस्य पर्वतम् ।\nयमाश्विभिर्बन्धुपीडा दद्यादादर्शकं द्विज",
-      "iast": "rogapīḍaikaviṃśatyā dadyād dhānyasya parvatam |\nyamāśvibhirbandhupīḍā dadyādādarśakaṃ dvija"
+      "iast": "rogapīḍaikaviṃśatyā dadyād dhānyasya parvatam |\nyamāśvibhirbandhupīḍā dadyādādarśakaṃ dvija",
+      "workingTranslation": {
+        "ru": "При двадцати одной [черте] — мучения от болезни. Следует подарить гору зерна. При «близнецах, Ашвинах» — беда у родных. Подари зеркало, о дваждырождённый.",
+        "en": "Twenty-one [lines] bring suffering from illness. One should give a mountain of grain. With “twins, Aśvins” relatives suffer. Give a mirror, O twice-born one."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "त्रयोविंशत्रिसंयुक्ते मासे क्लेशमवाप्नुयात् ।\nसौवर्णीं प्रतिमां दद्याद्रवेः सप्तपलैर्बुधः",
-      "iast": "trayoviṃśatrisaṃyukte māse kleśamavāpnuyāt |\nsauvarṇīṃ pratimāṃ dadyādraveḥ saptapalairbudhaḥ"
+      "iast": "trayoviṃśatrisaṃyukte māse kleśamavāpnuyāt |\nsauvarṇīṃ pratimāṃ dadyādraveḥ saptapalairbudhaḥ",
+      "workingTranslation": {
+        "ru": "В месяц с двадцатью тремя [чертами] человек терпит невзгоды. Знаток пусть подарит золотое изображение Рави весом в семь пала.",
+        "en": "In a month with twenty-three [lines] the man suffers hardship. Let the learned man give a gold image of Ravi weighing seven palas."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "वेदाश्विभिर्बन्धुहीनो दद्याद् गिदशकं नृपः ।\nसर्वरोगविनाशार्थं जपहोमादिकं चरेत्",
-      "iast": "vedāśvibhirbandhuhīno dadyād gidaśakaṃ nṛpaḥ |\nsarvarogavināśārthaṃ japahomādikaṃ caret"
+      "iast": "vedāśvibhirbandhuhīno dadyād gidaśakaṃ nṛpaḥ |\nsarvarogavināśārthaṃ japahomādikaṃ caret",
+      "workingTranslation": {
+        "ru": "При «Ведах, Ашвинах» человек лишается родных. Царю следует подарить десять [коров]. Для избавления от всех болезней следует совершать джапу, хому и другие обряды.",
+        "en": "With “Vedas, Aśvins” the man loses his kin. A king should give ten [cows]. To be rid of all diseases one should perform japa, homa and other rites."
+      },
+      "commentary": {
+        "ru": "Название дара повреждено.",
+        "en": "The gift’s name is corrupt."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "धीहानिः पञ्चविंशत्या पूज्या वागीश्वरी तदा ।\nषड्विंशत्याऽर्थहानिः स्यात् स्वर्णं दद्याद्विचक्षणः",
-      "iast": "dhīhāniḥ pañcaviṃśatyā pūjyā vāgīśvarī tadā |\nṣaḍviṃśatyā'rthahāniḥ syāt svarṇaṃ dadyādvicakṣaṇaḥ"
+      "iast": "dhīhāniḥ pañcaviṃśatyā pūjyā vāgīśvarī tadā |\nṣaḍviṃśatyā'rthahāniḥ syāt svarṇaṃ dadyādvicakṣaṇaḥ",
+      "workingTranslation": {
+        "ru": "При двадцати пяти — утрата разумения. Тогда надо почтить Вагишвари. При двадцати шести — потеря имущества. Знаток пусть подарит золото.",
+        "en": "Twenty-five bring loss of understanding. Then one should worship Vāgīśvarī. Twenty-six bring loss of property. Let the discerning man give gold."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "तथा च सप्तविंशत्या श्रीसुक्तं तत्र संजपेत् ।\nअष्टविंशतिसंयुक्ते मासे मासे हानिश्च सर्वथा",
-      "iast": "tathā ca saptaviṃśatyā śrīsuktaṃ tatra saṃjapet |\naṣṭaviṃśatisaṃyukte māse māse hāniśca sarvathā"
+      "iast": "tathā ca saptaviṃśatyā śrīsuktaṃ tatra saṃjapet |\naṣṭaviṃśatisaṃyukte māse māse hāniśca sarvathā",
+      "workingTranslation": {
+        "ru": "То же и при двадцати семи. Тогда следует повторять Шри-сукту. При двадцати восьми месяц за месяцем будут потери во всём.",
+        "en": "The same applies to twenty-seven. Then one should recite the Śrī Sūkta repeatedly. With twenty-eight there will be losses in every way, month after month."
+      },
+      "commentary": {
+        "ru": "Возможно, tathā лишь вводит следующий случай.",
+        "en": "tathā may simply introduce the next case."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "सूर्यहोमश्च विधिना कर्त्तव्यः शुभकांक्षिभिः ।\nएकोनत्रिंशता चापि चिन्तव्याकुलितो भवेत्",
-      "iast": "sūryahomaśca vidhinā karttavyaḥ śubhakāṃkṣibhiḥ |\nekonatriṃśatā cāpi cintavyākulito bhavet"
+      "iast": "sūryahomaśca vidhinā karttavyaḥ śubhakāṃkṣibhiḥ |\nekonatriṃśatā cāpi cintavyākulito bhavet",
+      "workingTranslation": {
+        "ru": "Желающим блага надо по предписанию совершить хому Сурье. При двадцати девяти человек охвачен тревожными мыслями.",
+        "en": "Those who desire good should perform the prescribed homa to Sūrya. With twenty-nine the man is beset by anxious thoughts."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "घृतवस्त्रसुवर्णानि तत्र दद्यात् विचक्षणः ।\nत्रिंशता पूर्णधान्याप्तिरिति जातकनिर्णयः",
-      "iast": "ghṛtavastrasuvarṇāni tatra dadyāt vicakṣaṇaḥ |\ntriṃśatā pūrṇadhānyāptiriti jātakanirṇayaḥ"
+      "iast": "ghṛtavastrasuvarṇāni tatra dadyāt vicakṣaṇaḥ |\ntriṃśatā pūrṇadhānyāptiriti jātakanirṇayaḥ",
+      "workingTranslation": {
+        "ru": "В таком случае знаток пусть подарит топлёное масло, одежды и золото. При тридцати человек получит зерно в изобилии. Таково суждение о рождённом.",
+        "en": "In that case let the discerning man give clarified butter, clothes and gold. With thirty the man obtains an abundance of grain. Such is the judgement concerning the native."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "त्रिंशाधिकामी रेखाभिर्धनपुत्रसुखाप्तयः ।\nचत्वारिंशाधिकाभिश्च पुण्यश्रीरुपचीयते",
-      "iast": "triṃśādhikāmī rekhābhirdhanaputrasukhāptayaḥ |\ncatvāriṃśādhikābhiśca puṇyaśrīrupacīyate"
+      "iast": "triṃśādhikāmī rekhābhirdhanaputrasukhāptayaḥ |\ncatvāriṃśādhikābhiśca puṇyaśrīrupacīyate",
+      "workingTranslation": {
+        "ru": "Когда черт больше тридцати, человек обретает богатство, сыновей и счастье. Когда их больше сорока, растут заслуги и благополучие.",
+        "en": "With more than thirty lines the man gains wealth, sons and happiness. With more than forty, merit and prosperity increase."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "अष्टवर्गेण ये शुद्धास्ते शुद्धाः सर्वकर्मसु ।\nअतोऽष्टवर्गसंशुद्धिरनेष्या सर्वकर्मसु",
-      "iast": "aṣṭavargeṇa ye śuddhāste śuddhāḥ sarvakarmasu |\nato'ṣṭavargasaṃśuddhiraneṣyā sarvakarmasu"
+      "iast": "aṣṭavargeṇa ye śuddhāste śuddhāḥ sarvakarmasu |\nato'ṣṭavargasaṃśuddhiraneṣyā sarvakarmasu",
+      "workingTranslation": {
+        "ru": "То, что чисто по аштаварге, чисто для всех дел. Поэтому для любого дела следует искать чистоты по аштаварге.",
+        "en": "What is pure according to the aṣṭavarga is pure for all undertakings. One should therefore seek purity according to the aṣṭavarga in every undertaking."
+      },
+      "commentary": {
+        "ru": "У ye не указан предмет, возможно, имеются в виду благоприятные сроки.",
+        "en": "ye has no explicit referent, possibly auspicious times."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "तावद्गोचरमन्वेष्यं यावन्न प्राप्यतेऽष्टकम् ।\nअष्टवर्गे तु सम्प्राप्ते गोचरं विफलं भवेत्",
-      "iast": "tāvadgocaramanveṣyaṃ yāvanna prāpyate'ṣṭakam |\naṣṭavarge tu samprāpte gocaraṃ viphalaṃ bhavet"
+      "iast": "tāvadgocaramanveṣyaṃ yāvanna prāpyate'ṣṭakam |\naṣṭavarge tu samprāpte gocaraṃ viphalaṃ bhavet",
+      "workingTranslation": {
+        "ru": "Гочару следует исследовать лишь до тех пор, пока не получена аштака. Когда же аштаварга получена, гочара становится бесплодной.",
+        "en": "One should examine gocara only until the aṣṭaka has been obtained. Once the aṣṭavarga is available, gocara becomes fruitless."
+      }
     }
   ]
 }

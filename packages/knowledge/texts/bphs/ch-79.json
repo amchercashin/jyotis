@@ -20,105 +20,177 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथ विप्र प्रवक्ष्यामि योगं प्रव्रज्यकाभिधम् ।\nप्रव्रजन्ति जना येन सम्प्रदायान्तरं गृहात्",
-      "iast": "atha vipra pravakṣyāmi yogaṃ pravrajyakābhidham |\npravrajanti janā yena sampradāyāntaraṃ gṛhāt"
+      "iast": "atha vipra pravakṣyāmi yogaṃ pravrajyakābhidham |\npravrajanti janā yena sampradāyāntaraṃ gṛhāt",
+      "workingTranslation": {
+        "ru": "Теперь, о брахман, я расскажу о йоге под названием Правраджьяка, при которой люди уходят из дома, чтобы примкнуть к иной духовной традиции.",
+        "en": "Now, O Brahmin, I shall tell you of the yoga called Pravrajyaka, through which people leave home to enter another spiritual tradition."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "चतुरादिभिरेकस्थैः प्रव्रज्या बलिभिः समाः ।\nरव्यादिभिस्तपस्वी च कपाली रक्तवस्त्रभृत्",
-      "iast": "caturādibhirekasthaiḥ pravrajyā balibhiḥ samāḥ |\nravyādibhistapasvī ca kapālī raktavastrabhṛt"
+      "iast": "caturādibhirekasthaiḥ pravrajyā balibhiḥ samāḥ |\nravyādibhistapasvī ca kapālī raktavastrabhṛt",
+      "workingTranslation": {
+        "ru": "Если в одном месте стоят четыре или более сильных [грахи], возможен уход из мира. Грахам начиная с Рави соответствуют по порядку подвижник, носитель черепа, облачённый в красное…",
+        "en": "When four or more strong [grahas] occupy one place, there is renunciation. Corresponding in order to the grahas beginning with Ravi are the ascetic, the skull-bearer, the wearer of red robes…"
+      },
+      "commentary": {
+        "ru": "Согласование samāḥ с pravrajyā неясно. Возможно, имеются в виду равные по силе грахи.",
+        "en": "The agreement of samāḥ with pravrajyā is unclear. Grahas of equal strength may be meant."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "एकदण्डी यतिश्चक्रधरो निर्ग्रन्थिकः क्रमात् ।\nज्ञेया वीर्याधिकस्यैव सबलेषु बहुष्वपि",
-      "iast": "ekadaṇḍī yatiścakradharo nirgranthikaḥ kramāt |\njñeyā vīryādhikasyaiva sabaleṣu bahuṣvapi"
+      "iast": "ekadaṇḍī yatiścakradharo nirgranthikaḥ kramāt |\njñeyā vīryādhikasyaiva sabaleṣu bahuṣvapi",
+      "workingTranslation": {
+        "ru": "…носящий один посох, яти, носящий диск и ниргрантхика. Даже если сильных [грах] много, вид подвижничества определяй только по самой сильной.",
+        "en": "…the bearer of a single staff, the yati, the bearer of the discus and the nirgranthika. Even if several [grahas] are strong, determine the form of renunciation from the strongest alone."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "सूर्येणाऽस्तं गतास्ते चेदपि वीर्यसमन्विताः ।\nअदीक्षितास्तदा ज्ञेया जनास्तद्गतभक्तयः",
-      "iast": "sūryeṇā'staṃ gatāste cedapi vīryasamanvitāḥ |\nadīkṣitāstadā jñeyā janāstadgatabhaktayaḥ"
+      "iast": "sūryeṇā'staṃ gatāste cedapi vīryasamanvitāḥ |\nadīkṣitāstadā jñeyā janāstadgatabhaktayaḥ",
+      "workingTranslation": {
+        "ru": "Если эти [грахи], при всей их силе, сожжены Сурьей, знай, что люди останутся без посвящения, хотя и будут преданы соответствующему [пути].",
+        "en": "If those [grahas], for all their strength, are combust through Sūrya, know that people will remain uninitiated though devoted to the corresponding [path]."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "अस्तंगता निर्बलाश्चेत् सबलश्च रविर्यदा ।\nतदा रविभवा ज्ञेया प्रव्रज्या द्विजसत्तम",
-      "iast": "astaṃgatā nirbalāścet sabalaśca raviryadā |\ntadā ravibhavā jñeyā pravrajyā dvijasattama"
+      "iast": "astaṃgatā nirbalāścet sabalaśca raviryadā |\ntadā ravibhavā jñeyā pravrajyā dvijasattama",
+      "workingTranslation": {
+        "ru": "Если же сожжённые [грахи] слабы, а Рави силён, знай, о лучший из дваждырождённых, что уход из мира будет таким, какой даёт Рави.",
+        "en": "If the combust [grahas] are weak and Ravi is strong, O best of the twice-born, know that the form of renunciation will be the one given by Ravi."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "जन्मभेशोऽन्यखेटैश्चेददृष्टः शनिमीक्षते ।\nतयोर्बलवशात्तत्र प्रव्रज्यामाप्नुयान्नरः",
-      "iast": "janmabheśo'nyakheṭaiścedadṛṣṭaḥ śanimīkṣate |\ntayorbalavaśāttatra pravrajyāmāpnuyānnaraḥ"
+      "iast": "janmabheśo'nyakheṭaiścedadṛṣṭaḥ śanimīkṣate |\ntayorbalavaśāttatra pravrajyāmāpnuyānnaraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка знака рождения смотрит на Шани и ни одна другая кхета не смотрит на этого владыку, человек принимает подвижничество согласно силе их обоих.",
+        "en": "If the lord of the birth sign aspects Śani and is not aspected by the other kheṭas, the man embraces renunciation according to the strength of the two."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "निर्बलो जन्मभेशश्चेत् केवलेनार्किणेक्षितः ।\nतदा शनिभवमेव प्रव्रज्यां आप्नुयाज्जनः",
-      "iast": "nirbalo janmabheśaścet kevalenārkiṇekṣitaḥ |\ntadā śanibhavameva pravrajyāṃ āpnuyājjanaḥ"
+      "iast": "nirbalo janmabheśaścet kevalenārkiṇekṣitaḥ |\ntadā śanibhavameva pravrajyāṃ āpnuyājjanaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка знака рождения слаб и на него смотрит один лишь Арки, человек принимает именно тот вид подвижничества, который даёт Шани.",
+        "en": "If the lord of the birth sign is weak and only Ārki aspects it, the man adopts the very form of renunciation that Śani gives."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "शनिदृक्काणसंस्थे च शनिभौमनवांशके ।\nशनिदृष्टे विधौ ज्ञेया प्रव्रज्या शनिसम्भवा",
-      "iast": "śanidṛkkāṇasaṃsthe ca śanibhaumanavāṃśake |\nśanidṛṣṭe vidhau jñeyā pravrajyā śanisambhavā"
+      "iast": "śanidṛkkāṇasaṃsthe ca śanibhaumanavāṃśake |\nśanidṛṣṭe vidhau jñeyā pravrajyā śanisambhavā",
+      "workingTranslation": {
+        "ru": "Когда Видху находится в дриккане Шани, в навамше Шани или Бхаумы и под дришти Шани, знай, что уход из мира обусловлен Шани.",
+        "en": "When Vidhu is in a dṛkkāṇa of Śani, in a navāṃśa of Śani or Bhauma and aspected by Śani, know that the renunciation arises from Śani."
+      },
+      "commentary": {
+        "ru": "Неясно, дриккана и навамша требуются вместе или представляют два отдельных случая.",
+        "en": "Drekkāṇa and navāṃśa may be joint requirements or separate cases."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "कुजादिषु जयी शुक्रः सौम्यगो याम्यगोऽपि वा ।\nजयी सौम्यगतश्चान्यः परस्परयुतौ भवेत्",
-      "iast": "kujādiṣu jayī śukraḥ saumyago yāmyago'pi vā |\njayī saumyagataścānyaḥ parasparayutau bhavet"
+      "iast": "kujādiṣu jayī śukraḥ saumyago yāmyago'pi vā |\njayī saumyagataścānyaḥ parasparayutau bhavet",
+      "workingTranslation": {
+        "ru": "Когда две [грахи] из числа Куджи и следующих за ним соединены, Шукра побеждает и на севере, и на юге. Другая [граха] побеждает, находясь севернее.",
+        "en": "When two of the [grahas] beginning with Kuja are conjunct, Śukra wins whether to the north or to the south. Any other [graha] wins when farther north."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "प्रव्रज्याकारकः खेटो यद्यन्येन पराजितः ।\nतदा लब्धां परिव्रज्यां परित्यजति तां पुनः",
-      "iast": "pravrajyākārakaḥ kheṭo yadyanyena parājitaḥ |\ntadā labdhāṃ parivrajyāṃ parityajati tāṃ punaḥ"
+      "iast": "pravrajyākārakaḥ kheṭo yadyanyena parājitaḥ |\ntadā labdhāṃ parivrajyāṃ parityajati tāṃ punaḥ",
+      "workingTranslation": {
+        "ru": "Если кхету, указывающую на уход из мира, побеждает другая, человек впоследствии оставляет уже принятое им странническое подвижничество.",
+        "en": "If the kheṭa indicating renunciation is defeated by another, the man later gives up the life of a wandering ascetic that he had embraced."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "बहवो जन्मकाले चेत् प्रव्रज्याकारका ग्रहाः ।\nबलतुल्यास्तदा तत्र प्रव्रज्या कतमा भवेत्",
-      "iast": "bahavo janmakāle cet pravrajyākārakā grahāḥ |\nbalatulyāstadā tatra pravrajyā katamā bhavet"
+      "iast": "bahavo janmakāle cet pravrajyākārakā grahāḥ |\nbalatulyāstadā tatra pravrajyā katamā bhavet",
+      "workingTranslation": {
+        "ru": "Если при рождении несколько грах указывают на уход из мира и равны по силе, какой тогда будет вид подвижничества?",
+        "en": "If at birth several grahas indicate renunciation and are equal in strength, which form of renunciation will it be?"
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "बहवो बलिनश्चेत् स्युः प्रव्रज्याकारका ग्रहाः ।\nतदा प्राप्नोति सर्वेषां तेषां प्रव्रज्यकां ध्रुवम्",
-      "iast": "bahavo balinaścet syuḥ pravrajyākārakā grahāḥ |\ntadā prāpnoti sarveṣāṃ teṣāṃ pravrajyakāṃ dhruvam"
+      "iast": "bahavo balinaścet syuḥ pravrajyākārakā grahāḥ |\ntadā prāpnoti sarveṣāṃ teṣāṃ pravrajyakāṃ dhruvam",
+      "workingTranslation": {
+        "ru": "Если сильных грах, указывающих на уход из мира, несколько, человек непременно примет все виды подвижничества, которые они дают.",
+        "en": "If several strong grahas indicate renunciation, the man will certainly adopt all the forms of renunciation they confer."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "तत्तद्ग्रहदशाकाले प्रव्रज्यां याति तद्भवाम् ।\nत्यक्त्वा गृहीतपूर्वां तामन्यां प्राप्नोति मानवः",
-      "iast": "tattadgrahadaśākāle pravrajyāṃ yāti tadbhavām |\ntyaktvā gṛhītapūrvāṃ tāmanyāṃ prāpnoti mānavaḥ"
+      "iast": "tattadgrahadaśākāle pravrajyāṃ yāti tadbhavām |\ntyaktvā gṛhītapūrvāṃ tāmanyāṃ prāpnoti mānavaḥ",
+      "workingTranslation": {
+        "ru": "В дашу каждой из этих грах он принимает тот вид подвижничества, который она даёт. Оставив принятый прежде, человек переходит к другому.",
+        "en": "In the daśā of each graha he embraces the form of renunciation it gives. Leaving the one previously adopted, he takes up another."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "दृष्टेष्विन्द्विज्यलग्नेषु शनिना नवमे गुरुः ।\nराजयोगेऽत्र जातोऽसौ तीर्थिकृन्नऽत्र संशयः",
-      "iast": "dṛṣṭeṣvindvijyalagneṣu śaninā navame guruḥ |\nrājayoge'tra jāto'sau tīrthikṛnna'tra saṃśayaḥ"
+      "iast": "dṛṣṭeṣvindvijyalagneṣu śaninā navame guruḥ |\nrājayoge'tra jāto'sau tīrthikṛnna'tra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если Шани смотрит на Инду, Иджью и лагну, а Гуру в девятом доме, рождённый при такой раджа-йоге несомненно станет устроителем святого места.",
+        "en": "If Śani aspects Indu, Ijya and the lagna and Guru is in the ninth house, one born under this rāja yoga will undoubtedly establish a place of pilgrimage."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «основатель религиозной школы».",
+        "en": "Possibly “founder of a religious school”."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "धर्मस्थानगते मन्दे ग्रहदृष्टिविवर्जिते ।\nराजयोगेऽत्र यो जातः स राजा दीक्षितो भवेत्",
-      "iast": "dharmasthānagate mande grahadṛṣṭivivarjite |\nrājayoge'tra yo jātaḥ sa rājā dīkṣito bhavet"
+      "iast": "dharmasthānagate mande grahadṛṣṭivivarjite |\nrājayoge'tra yo jātaḥ sa rājā dīkṣito bhavet",
+      "workingTranslation": {
+        "ru": "Если Манда в доме Дхармы и на него не падает дришти ни одной грахи, рождённый при такой раджа-йоге станет царём, принявшим посвящение.",
+        "en": "If Manda occupies the house of Dharma and receives no aspect from any graha, one born under this rāja yoga will be an initiated king."
+      }
     }
   ]
 }

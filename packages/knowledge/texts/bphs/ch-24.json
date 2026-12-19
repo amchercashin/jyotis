@@ -20,1036 +20,1756 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "लग्नेशे लग्नगे देहसुखभाग् भुजविक्रमी।\nमनस्वी चञ्चलश्चैव द्विभार्यो परगोऽपि व",
-      "iast": "lagneśe lagnage dehasukhabhāg bhujavikramī|\nmanasvī cañcalaścaiva dvibhāryo parago'pi va"
+      "iast": "lagneśe lagnage dehasukhabhāg bhujavikramī|\nmanasvī cañcalaścaiva dvibhāryo parago'pi va",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в лагне, человек наслаждается телесным благополучием и силён своими руками. Он своеволен и непостоянен, имеет двух жён или же ходит к чужой [жене].",
+        "en": "With the lord of the lagna in the lagna, a man enjoys bodily well-being and has strength in his arms. He is headstrong and fickle, has two wives or goes to another man’s [wife]."
+      },
+      "commentary": {
+        "ru": "Возможно также, что paraga означает уход на чужбину.",
+        "en": "paraga may also mean leaving for a foreign land."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "लग्नेशे धनगे बालो लाभवान् पण्डितः सुखी।\nसुशीलो धर्मविन्मानी बहुदारगुणैर्युतः",
-      "iast": "lagneśe dhanage bālo lābhavān paṇḍitaḥ sukhī|\nsuśīlo dharmavinmānī bahudāraguṇairyutaḥ"
+      "iast": "lagneśe dhanage bālo lābhavān paṇḍitaḥ sukhī|\nsuśīlo dharmavinmānī bahudāraguṇairyutaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в Дхане, ребёнку сопутствует удача в приобретениях. Он учён, счастлив, благонравен, знает дхарму, горд, у него много жён и достоинств.",
+        "en": "With the lord of the lagna in Dhana, the child prospers, is learned, happy and well behaved, knows dharma, takes pride in himself and has many wives and many virtues."
+      },
+      "commentary": {
+        "ru": "Возможен и смысл «наделён многими достоинствами жены». Этот оборот повторён в ст. 11.",
+        "en": "Possibly “endowed with many virtues of a wife”. The phrase recurs in verse 11."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "लग्नेशे सहजे जातः सिंहतुल्यपराक्रमी।\nसर्वसम्पद्युतो मानी द्विभार्यो मतिमान् सुखी",
-      "iast": "lagneśe sahaje jātaḥ siṃhatulyaparākramī|\nsarvasampadyuto mānī dvibhāryo matimān sukhī"
+      "iast": "lagneśe sahaje jātaḥ siṃhatulyaparākramī|\nsarvasampadyuto mānī dvibhāryo matimān sukhī",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в Сахадже, рождённый отвагой равен льву. Он наделён всяческим богатством, горд, имеет двух жён, умён и счастлив.",
+        "en": "With the lord of the lagna in Sahaja, the person born rivals a lion in courage. He has wealth of every kind, is proud, has two wives, and is intelligent and happy."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "लग्नेशे सुखगे बालः पितृमातृसुखान्वितः।\nबहुभ्रातृयुतः कामी गुणरूपसमन्वितः",
-      "iast": "lagneśe sukhage bālaḥ pitṛmātṛsukhānvitaḥ|\nbahubhrātṛyutaḥ kāmī guṇarūpasamanvitaḥ"
+      "iast": "lagneśe sukhage bālaḥ pitṛmātṛsukhānvitaḥ|\nbahubhrātṛyutaḥ kāmī guṇarūpasamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в Сукхе, ребёнку приносят радость отец и мать. У него много братьев, он любвеобилен, наделён достоинствами и красотой.",
+        "en": "With the lord of the lagna in Sukha, the child finds happiness in his father and mother. He has many brothers, is amorous and possesses good qualities and beauty."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "लग्नेशे सुतगे जन्तोः सुतसौख्यं च मध्यमम्।\nप्रथमापत्यनाशः स्यान्मानी क्रोधी नृपप्रियः",
-      "iast": "lagneśe sutage jantoḥ sutasaukhyaṃ ca madhyamam|\nprathamāpatyanāśaḥ syānmānī krodhī nṛpapriyaḥ"
+      "iast": "lagneśe sutage jantoḥ sutasaukhyaṃ ca madhyamam|\nprathamāpatyanāśaḥ syānmānī krodhī nṛpapriyaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в Суте, сыновья приносят человеку умеренную радость. Он теряет первенца, горд, вспыльчив и дорог царю.",
+        "en": "With the lord of the lagna in Suta, a man derives moderate happiness from his sons. He loses his firstborn, is proud and quick-tempered, and is dear to the king."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "लग्नेशे षष्ठगे जातो देहसौख्यविवर्जितः।\nपापाढ्ये शत्रुतः पीडा सौम्यदृष्टिविवर्जिते",
-      "iast": "lagneśe ṣaṣṭhage jāto dehasaukhyavivarjitaḥ|\npāpāḍhye śatrutaḥ pīḍā saumyadṛṣṭivivarjite"
+      "iast": "lagneśe ṣaṣṭhage jāto dehasaukhyavivarjitaḥ|\npāpāḍhye śatrutaḥ pīḍā saumyadṛṣṭivivarjite",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в шестом [доме], рождённый лишён телесного благополучия. Когда там много пагубных [грах] и нет благого взгляда, ему причиняет страдания враг.",
+        "en": "With the lord of the lagna in the sixth [house], the person born lacks bodily well-being. Where malefic [grahas] abound and there is no benefic aspect, an enemy causes him distress."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "लग्नेशे सप्तमे पापे भार्या तस्य न जीवति।\nशुभेऽटनो दरिद्रो वा विरक्तो वा नृपोऽपि वा",
-      "iast": "lagneśe saptame pāpe bhāryā tasya na jīvati|\nśubhe'ṭano daridro vā virakto vā nṛpo'pi vā"
+      "iast": "lagneśe saptame pāpe bhāryā tasya na jīvati|\nśubhe'ṭano daridro vā virakto vā nṛpo'pi vā",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в седьмом [доме] пагубен, жена человека не выживет. Если он благой, человек будет странником, бедняком, отрешённым от мира или даже царём.",
+        "en": "If the lord of the lagna in the seventh [house] is a malefic, the man’s wife will not survive. If a benefic, the man will be a wanderer, a pauper, one who has renounced the world, or even a king."
+      },
+      "commentary": {
+        "ru": "Оба определения могут характеризовать седьмой дом.",
+        "en": "Both attributes may describe the seventh house."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "लग्नेशेऽष्टमगे जातः सिद्धविद्याविशारदः।\nरोगी चौरो महाक्रोधी द्यूती च परदारगः",
-      "iast": "lagneśe'ṣṭamage jātaḥ siddhavidyāviśāradaḥ|\nrogī cauro mahākrodhī dyūtī ca paradāragaḥ"
+      "iast": "lagneśe'ṣṭamage jātaḥ siddhavidyāviśāradaḥ|\nrogī cauro mahākrodhī dyūtī ca paradāragaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в восьмом [доме], рождённый искусен в сиддха-видье. Он болезнен, вороват, крайне гневлив, играет в кости и ходит к чужим жёнам.",
+        "en": "With the lord of the lagna in the eighth [house], the person born is versed in siddha-vidyā. He is sickly, a thief, exceedingly irascible, a gambler at dice and a man who goes to other men’s wives."
+      },
+      "commentary": {
+        "ru": "Точное содержание siddhavidyā здесь не раскрыто.",
+        "en": "The precise content of siddhavidyā is unspecified here."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "लग्नेशे भाग्यगे जातो भाग्यवाञ्जनवल्लभः।\nविष्णुभक्तः पटुर्वाग्मी दारपुत्रधनैर्युतः",
-      "iast": "lagneśe bhāgyage jāto bhāgyavāñjanavallabhaḥ|\nviṣṇubhaktaḥ paṭurvāgmī dāraputradhanairyutaḥ"
+      "iast": "lagneśe bhāgyage jāto bhāgyavāñjanavallabhaḥ|\nviṣṇubhaktaḥ paṭurvāgmī dāraputradhanairyutaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в Бхагье, рождённый удачлив и любим людьми. Он предан Вишну, умел, красноречив, имеет жену, сыновей и богатство.",
+        "en": "With the lord of the lagna in Bhāgya, the person born is fortunate and loved by the people. He is devoted to Viṣṇu, skilful and eloquent, and has a wife, sons and wealth."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "लग्नेशे दशमे जातः पितृसौख्यसमन्वितः।\nनृपमान्यो जने ख्यातः स्वार्जितस्वो न संशयः",
-      "iast": "lagneśe daśame jātaḥ pitṛsaukhyasamanvitaḥ|\nnṛpamānyo jane khyātaḥ svārjitasvo na saṃśayaḥ"
+      "iast": "lagneśe daśame jātaḥ pitṛsaukhyasamanvitaḥ|\nnṛpamānyo jane khyātaḥ svārjitasvo na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в десятом [доме], отец приносит рождённому радость. Его чтит царь, он известен в народе и сам наживает своё состояние. В этом нет сомнения.",
+        "en": "With the lord of the lagna in the tenth [house], the person born finds happiness in his father. He is honoured by the king, is known among the people and earns his own wealth. Of this there is no doubt."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "लग्नेशे लाभगे जातः सदा लाभसमन्वितः।\nसुशीलः ख्यातकीर्तिश्च बहुदारगुणैर्युतः",
-      "iast": "lagneśe lābhage jātaḥ sadā lābhasamanvitaḥ|\nsuśīlaḥ khyātakīrtiśca bahudāraguṇairyutaḥ"
+      "iast": "lagneśe lābhage jātaḥ sadā lābhasamanvitaḥ|\nsuśīlaḥ khyātakīrtiśca bahudāraguṇairyutaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в Лабхе, рождённый всегда в прибыли. Он благонравен, слава его широко известна, у него много жён и достоинств.",
+        "en": "With the lord of the lagna in Lābha, the person born always makes gains. He is well behaved and widely renowned and has many wives and many virtues."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "लग्नेशे व्ययभावस्थे देहसौख्यविवर्जितः।\nव्यर्थव्ययी महाक्रोधी शुभदृग्योगवर्जिते",
-      "iast": "lagneśe vyayabhāvasthe dehasaukhyavivarjitaḥ|\nvyarthavyayī mahākrodhī śubhadṛgyogavarjite"
+      "iast": "lagneśe vyayabhāvasthe dehasaukhyavivarjitaḥ|\nvyarthavyayī mahākrodhī śubhadṛgyogavarjite",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в Вьяя-бхаве, человек лишён телесного благополучия. Когда нет ни благого взгляда, ни соединения с благой [грахой], он тратит деньги впустую и крайне гневлив.",
+        "en": "With the lord of the lagna in Vyaya-bhāva, a man lacks bodily well-being. Without a benefic aspect or conjunction with a benefic [graha], he squanders money and is exceedingly irascible."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "धनेशे लग्नगे जातः पुत्रवान् धनसंयुतः।\nकुटुम्बकण्टकः कामी निष्ठुरः परकार्यकृत्",
-      "iast": "dhaneśe lagnage jātaḥ putravān dhanasaṃyutaḥ|\nkuṭumbakaṇṭakaḥ kāmī niṣṭhuraḥ parakāryakṛt"
+      "iast": "dhaneśe lagnage jātaḥ putravān dhanasaṃyutaḥ|\nkuṭumbakaṇṭakaḥ kāmī niṣṭhuraḥ parakāryakṛt",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в лагне, у рождённого есть сыновья и богатство. Он как шип для семьи, любвеобилен, жесток и ведёт чужие дела.",
+        "en": "With the lord of Dhana in the lagna, the person born has sons and wealth. He is a thorn in his family’s side, is amorous and harsh, and attends to other people’s affairs."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "धनेशे धनगे जातो धनवान् गर्वसंयुतः।\nद्विभार्यो बहुभार्यो वा सुतहीनः प्रजायते",
-      "iast": "dhaneśe dhanage jāto dhanavān garvasaṃyutaḥ|\ndvibhāryo bahubhāryo vā sutahīnaḥ prajāyate"
+      "iast": "dhaneśe dhanage jāto dhanavān garvasaṃyutaḥ|\ndvibhāryo bahubhāryo vā sutahīnaḥ prajāyate",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Дхане, рождённый богат и горделив. У него две жены или много жён, но нет сыновей.",
+        "en": "With the lord of Dhana in Dhana, the person born is wealthy and proud. He has two wives or many, but no sons."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "धनेशे सहजे जातो विक्रमी मतिमान् गुणी।\nकामी लोभी शुभाढ्ये च पापाढ्ये देवनिन्दकः",
-      "iast": "dhaneśe sahaje jāto vikramī matimān guṇī|\nkāmī lobhī śubhāḍhye ca pāpāḍhye devanindakaḥ"
+      "iast": "dhaneśe sahaje jāto vikramī matimān guṇī|\nkāmī lobhī śubhāḍhye ca pāpāḍhye devanindakaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Сахадже, рождённый отважен, умён и наделён достоинствами. При обилии благих [грах] он любвеобилен и жаден, при обилии пагубных — хулит богов.",
+        "en": "With the lord of Dhana in Sahaja, the person born is brave, intelligent and virtuous. With many benefic [grahas] he is amorous and greedy, and with many malefics he reviles the gods."
+      },
+      "commentary": {
+        "ru": "Неясно, какие из предшествующих определений зависят от śubhāḍhye. Условие отнесено к ближайшей паре.",
+        "en": "It is unclear which preceding attributes depend on śubhāḍhye. The condition is taken with the nearest pair."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "धनेशे सुखभावस्थे सर्वसम्पतसमन्वितः।\nगुरुणा संयुते स्वोच्चे राजतुल्यो नरो भवेत्",
-      "iast": "dhaneśe sukhabhāvasthe sarvasampatasamanvitaḥ|\nguruṇā saṃyute svocce rājatulyo naro bhavet"
+      "iast": "dhaneśe sukhabhāvasthe sarvasampatasamanvitaḥ|\nguruṇā saṃyute svocce rājatulyo naro bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Сукха-бхаве, человек наделён всяческим достатком. Когда этот владыка в своей учче и соединён с Гуру, человек подобен царю.",
+        "en": "With the lord of Dhana in Sukha-bhāva, a man enjoys every kind of prosperity. When that lord is in his own ucca and joined to Guru, the man is the equal of a king."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "धनेशे सुतभावस्थे जातो धनसमन्वितः।\nधनोपार्जनशीलाश्च जायन्ते तत्सुता अपि",
-      "iast": "dhaneśe sutabhāvasthe jāto dhanasamanvitaḥ|\ndhanopārjanaśīlāśca jāyante tatsutā api"
+      "iast": "dhaneśe sutabhāvasthe jāto dhanasamanvitaḥ|\ndhanopārjanaśīlāśca jāyante tatsutā api",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Сута-бхаве, рождённый богат. И сыновья его с рождения склонны наживать богатство.",
+        "en": "With the lord of Dhana in Suta-bhāva, the person born has wealth. His sons too are born with a bent for acquiring wealth."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "धनेशे रिपुभावस्थे सशुभे शत्रुतो धनम्।\nसपापे शत्रुतो हानिर्जंघावैकल्यवान् भवेत्",
-      "iast": "dhaneśe ripubhāvasthe saśubhe śatruto dhanam|\nsapāpe śatruto hānirjaṃghāvaikalyavān bhavet"
+      "iast": "dhaneśe ripubhāvasthe saśubhe śatruto dhanam|\nsapāpe śatruto hānirjaṃghāvaikalyavān bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Рипу-бхаве с благой [грахой], от врага приходит богатство. С пагубной — от врага убыток, а у человека будет изъян голени.",
+        "en": "With the lord of Dhana in Ripu-bhāva alongside a benefic [graha], wealth comes from an enemy. With a malefic, an enemy causes loss and the man has a defect in the lower leg."
+      },
+      "commentary": {
+        "ru": "Последний признак может относиться к обоим случаям.",
+        "en": "The final trait may apply to both cases."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "धनेशे सप्तमे जातः परदाररतो भिषेक्।\nपापेक्षितयुते तस्य भार्या च व्यभिचारिणी",
-      "iast": "dhaneśe saptame jātaḥ paradārarato bhiṣek|\npāpekṣitayute tasya bhāryā ca vyabhicāriṇī"
+      "iast": "dhaneśe saptame jātaḥ paradārarato bhiṣek|\npāpekṣitayute tasya bhāryā ca vyabhicāriṇī",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в седьмом [доме], рождённый — лекарь, любитель чужих жён. Если на владыку смотрит пагубная [граха] и он соединён с ней, его жена тоже неверна.",
+        "en": "With the lord of Dhana in the seventh [house], the person born is a physician fond of other men’s wives. If that lord is aspected by and joined to a malefic [graha], his wife too is unfaithful."
+      },
+      "commentary": {
+        "ru": "Чтение названия занятия предположительно. В pāpekṣitayute неясно, обязательны ли оба условия.",
+        "en": "The occupation is tentatively identified. It is unclear whether pāpekṣitayute requires both conditions."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "धनेशेऽष्टमगे जातो भूरिभूमिधनैर्युतः।\nपत्नीसुखं भवेत् स्वल्पं ज्येष्ठभ्रातृसुखं न हि",
-      "iast": "dhaneśe'ṣṭamage jāto bhūribhūmidhanairyutaḥ|\npatnīsukhaṃ bhavet svalpaṃ jyeṣṭhabhrātṛsukhaṃ na hi"
+      "iast": "dhaneśe'ṣṭamage jāto bhūribhūmidhanairyutaḥ|\npatnīsukhaṃ bhavet svalpaṃ jyeṣṭhabhrātṛsukhaṃ na hi",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в восьмом [доме], у рождённого много земли и богатства. Мало радости ему от жены, а от старшего брата и вовсе никакой.",
+        "en": "With the lord of Dhana in the eighth [house], the person born has ample land and wealth. His wife brings him little happiness, his elder brother none at all."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "धनेशे धर्मभावस्थे धनवानुद्यमी पटुः।\nबाल्ये रोगी सुखी पश्चात् तीर्थधर्मव्रतादिकृत्",
-      "iast": "dhaneśe dharmabhāvasthe dhanavānudyamī paṭuḥ|\nbālye rogī sukhī paścāt tīrthadharmavratādikṛt"
+      "iast": "dhaneśe dharmabhāvasthe dhanavānudyamī paṭuḥ|\nbālye rogī sukhī paścāt tīrthadharmavratādikṛt",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Дхарма-бхаве, человек богат, предприимчив и умел. В детстве он болезнен, впоследствии счастлив, посещает святые места, исполняет дхарму, соблюдает обеты и тому подобное.",
+        "en": "With the lord of Dhana in Dharma-bhāva, a man is wealthy, enterprising and skilful. Sickly in childhood and happy later, he visits sacred places, practises dharma, observes vows and the like."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "धनेशे कर्मगे जातः कामी मानी च पण्डितः।\nबहुदार्यधनैर्युक्तः किञ्च पुत्रसुखोज्झितः",
-      "iast": "dhaneśe karmage jātaḥ kāmī mānī ca paṇḍitaḥ|\nbahudāryadhanairyuktaḥ kiñca putrasukhojjhitaḥ"
+      "iast": "dhaneśe karmage jātaḥ kāmī mānī ca paṇḍitaḥ|\nbahudāryadhanairyuktaḥ kiñca putrasukhojjhitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Карме, рождённый любвеобилен, горд и учён. У него много жён и богатства, но он лишён радости от сыновей.",
+        "en": "With the lord of Dhana in Karma, the person born is amorous, proud and learned. He has many wives and much wealth, but does not know the joy of sons."
+      },
+      "commentary": {
+        "ru": "Форма dārya в этом сложном слове сомнительна.",
+        "en": "The form dārya in this compound is doubtful."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "धनेशे लाभभावस्थे सर्वलाभसमन्वितः।\nसदोद्योगयुतो मानी कीर्तिमान् जायते नरः",
-      "iast": "dhaneśe lābhabhāvasthe sarvalābhasamanvitaḥ|\nsadodyogayuto mānī kīrtimān jāyate naraḥ"
+      "iast": "dhaneśe lābhabhāvasthe sarvalābhasamanvitaḥ|\nsadodyogayuto mānī kīrtimān jāyate naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Лабха-бхаве, человеку достаются всевозможные приобретения. Он всегда деятелен, горд и славен.",
+        "en": "With the lord of Dhana in Lābha-bhāva, a man makes gains of every kind. He is always industrious, proud and renowned."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "धनेशे व्ययभावस्थे साहमी धनवर्जितः।\nपरभाग्यरतस्तस्य ज्येष्ठापत्यसुखं नहि",
-      "iast": "dhaneśe vyayabhāvasthe sāhamī dhanavarjitaḥ|\nparabhāgyaratastasya jyeṣṭhāpatyasukhaṃ nahi"
+      "iast": "dhaneśe vyayabhāvasthe sāhamī dhanavarjitaḥ|\nparabhāgyaratastasya jyeṣṭhāpatyasukhaṃ nahi",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы в Вьяя-бхаве, человек дерзок и лишён богатства. Его влечёт чужая удача, а старший ребёнок не приносит ему радости.",
+        "en": "With the lord of Dhana in Vyaya-bhāva, a man is daring and without wealth. He is drawn to the good fortune of others and derives no happiness from his eldest child."
+      },
+      "commentary": {
+        "ru": "Восстановление sāhamī предположительно. parabhāgyarata может означать и «радующийся чужой удаче».",
+        "en": "The restoration sāhamī is tentative. parabhāgyarata could also mean “delighting in another’s good fortune”."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "लग्नगे सहजाधीशे स्वभुजार्जितवित्तवान्।\nसेवाज्ञः साहसी जातो विद्याहीनोऽपि बुद्धिमान्",
-      "iast": "lagnage sahajādhīśe svabhujārjitavittavān|\nsevājñaḥ sāhasī jāto vidyāhīno'pi buddhimān"
+      "iast": "lagnage sahajādhīśe svabhujārjitavittavān|\nsevājñaḥ sāhasī jāto vidyāhīno'pi buddhimān",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи в лагне, рождённый наживает состояние силой собственных рук. Он знает толк в службе, смел и умён даже без образования.",
+        "en": "With the lord of Sahaja in the lagna, the person born earns his wealth by the strength of his own arms. He knows how to serve, is daring and is intelligent even without an education."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "द्वितीये सहजाधीशे स्थूलो विक्रमवर्जितः।\nस्वल्पारम्भी सुखी न स्यात् परस्त्रीधनकामुकः",
-      "iast": "dvitīye sahajādhīśe sthūlo vikramavarjitaḥ|\nsvalpārambhī sukhī na syāt parastrīdhanakāmukaḥ"
+      "iast": "dvitīye sahajādhīśe sthūlo vikramavarjitaḥ|\nsvalpārambhī sukhī na syāt parastrīdhanakāmukaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи во втором [доме], человек тучен, лишён отваги, берётся за малое и не знает счастья. Он жаждет чужих жён и чужого богатства.",
+        "en": "With the lord of Sahaja in the second [house], a man is stout, lacks courage, undertakes little and knows no happiness. He covets other men’s wives and wealth."
+      },
+      "commentary": {
+        "ru": "Возможно также «жаждущий имущества чужой жены».",
+        "en": "Possibly “coveting the property of another man’s wife”."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "सहजे सहजाधीशे सहोदरसुखान्वितः।\nधनपुत्रयुतो हृष्टो भुनक्ति सुखमद्भुतम्",
-      "iast": "sahaje sahajādhīśe sahodarasukhānvitaḥ|\ndhanaputrayuto hṛṣṭo bhunakti sukhamadbhutam"
+      "iast": "sahaje sahajādhīśe sahodarasukhānvitaḥ|\ndhanaputrayuto hṛṣṭo bhunakti sukhamadbhutam",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи в Сахадже, братья и сёстры приносят человеку радость. Он богат, имеет сыновей, весел и вкушает удивительное счастье.",
+        "en": "With the lord of Sahaja in Sahaja, a man finds happiness in his siblings. He has wealth and sons, is joyful and enjoys extraordinary happiness."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "सुखस्थे सहजाधीशे सुखी च धनसंयुतः।\nमतिमान् जायते बालो दुष्टभार्यापतिश्च सः",
-      "iast": "sukhasthe sahajādhīśe sukhī ca dhanasaṃyutaḥ|\nmatimān jāyate bālo duṣṭabhāryāpatiśca saḥ"
+      "iast": "sukhasthe sahajādhīśe sukhī ca dhanasaṃyutaḥ|\nmatimān jāyate bālo duṣṭabhāryāpatiśca saḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи в Сукхе, ребёнок будет счастлив, богат и умён. Жена у него будет дурного нрава.",
+        "en": "With the lord of Sahaja in Sukha, the child will be happy, wealthy and intelligent. He will have an ill-natured wife."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "सुतस्थे सहजाधीशे पुत्रवान् गुणसंयुतः।\nभार्या तस्य भवेत् क्रूरा क्रूरग्रहयुतेक्षिते",
-      "iast": "sutasthe sahajādhīśe putravān guṇasaṃyutaḥ|\nbhāryā tasya bhavet krūrā krūragrahayutekṣite"
+      "iast": "sutasthe sahajādhīśe putravān guṇasaṃyutaḥ|\nbhāryā tasya bhavet krūrā krūragrahayutekṣite",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи в Суте, у человека есть сыновья и добрые качества. Если этот владыка соединён с суровой грахой и под её взглядом, жена его будет жестока.",
+        "en": "With the lord of Sahaja in Suta, a man has sons and good qualities. If that lord is joined to a fierce graha and receives its aspect, his wife will be cruel."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "षष्ठभावे त्र्तीयेशे भ्रातृशत्रुर्महाधनी।\nमातुलैश्च समं वैरं मातुलानीप्रियो नरः",
-      "iast": "ṣaṣṭhabhāve trtīyeśe bhrātṛśatrurmahādhanī|\nmātulaiśca samaṃ vairaṃ mātulānīpriyo naraḥ"
+      "iast": "ṣaṣṭhabhāve trtīyeśe bhrātṛśatrurmahādhanī|\nmātulaiśca samaṃ vairaṃ mātulānīpriyo naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка третьего [дома] в шестой бхаве, человек враждует с братьями и очень богат. Он также враждует с дядьями по матери, но дорог жене дяди по матери.",
+        "en": "With the lord of the third [house] in the sixth bhāva, a man is an enemy to his brothers and very wealthy. He is also at odds with his maternal uncles but dear to his maternal uncle’s wife."
+      },
+      "commentary": {
+        "ru": "Возможен и обратный смысл «ему дорога жена дяди».",
+        "en": "The reverse is also possible, “his uncle’s wife is dear to him”."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "सप्तमे सहजाधीशे राजसेवापरो नरः।\nबाल्ये दुःखी सुखी चान्ते जायते नाऽत्र संशयः",
-      "iast": "saptame sahajādhīśe rājasevāparo naraḥ|\nbālye duḥkhī sukhī cānte jāyate nā'tra saṃśayaḥ"
+      "iast": "saptame sahajādhīśe rājasevāparo naraḥ|\nbālye duḥkhī sukhī cānte jāyate nā'tra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи в седьмом [доме], человек посвящает себя царской службе. В детстве он несчастен, под конец жизни счастлив. В этом нет сомнения.",
+        "en": "With the lord of Sahaja in the seventh [house], a man devotes himself to royal service. He is unhappy in childhood and happy at the end of his life. Of this there is no doubt."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "अष्टमे सहजाधीशे जातश्चैरो नरो भवेत्।\nदासवृत्त्योपजीवी च राजद्वारे मृतिर्भवेत्",
-      "iast": "aṣṭame sahajādhīśe jātaścairo naro bhavet|\ndāsavṛttyopajīvī ca rājadvāre mṛtirbhavet"
+      "iast": "aṣṭame sahajādhīśe jātaścairo naro bhavet|\ndāsavṛttyopajīvī ca rājadvāre mṛtirbhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи в восьмом [доме], рождённый становится вором, зарабатывает на жизнь службой в неволе и умирает у царских ворот.",
+        "en": "With the lord of Sahaja in the eighth [house], the person born becomes a thief, makes his living in servitude and dies at the king’s gate."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "नवमे सहजाधीशे पितुः सुखविवर्जितः।\nस्त्रीभिर्भाग्योदयस्तस्य पुत्रादिसुखसंयुतः",
-      "iast": "navame sahajādhīśe pituḥ sukhavivarjitaḥ|\nstrībhirbhāgyodayastasya putrādisukhasaṃyutaḥ"
+      "iast": "navame sahajādhīśe pituḥ sukhavivarjitaḥ|\nstrībhirbhāgyodayastasya putrādisukhasaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи в девятом [доме], отец не приносит человеку радости. Благодаря женщинам к нему приходит удача, а сыновья и другие [близкие] приносят счастье.",
+        "en": "With the lord of Sahaja in the ninth [house], a man derives no happiness from his father. His fortunes rise through women and he finds happiness in his sons and other [kin]."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "दशमे सहजाधीशे जातः सर्वसुखान्वितः।\nस्वभुजार्जिवित्तश्च दुष्टस्त्रीभरणे रतः",
-      "iast": "daśame sahajādhīśe jātaḥ sarvasukhānvitaḥ|\nsvabhujārjivittaśca duṣṭastrībharaṇe rataḥ"
+      "iast": "daśame sahajādhīśe jātaḥ sarvasukhānvitaḥ|\nsvabhujārjivittaśca duṣṭastrībharaṇe rataḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи в десятом [доме], рождённый знает всякое счастье. Он наживает состояние силой собственных рук и охотно содержит женщин дурного нрава.",
+        "en": "With the lord of Sahaja in the tenth [house], the person born enjoys every happiness. He earns his wealth by the strength of his own arms and takes pleasure in supporting women of bad character."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "लाभगे सहजाधीशे व्यापारे लाभवान् सदा।\nविद्याहीनोऽपि मेधावी साहसी परसेवकः",
-      "iast": "lābhage sahajādhīśe vyāpāre lābhavān sadā|\nvidyāhīno'pi medhāvī sāhasī parasevakaḥ"
+      "iast": "lābhage sahajādhīśe vyāpāre lābhavān sadā|\nvidyāhīno'pi medhāvī sāhasī parasevakaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи в Лабхе, торговля всегда приносит прибыль. Даже без образования человек сметлив, смел и служит другим.",
+        "en": "With the lord of Sahaja in Lābha, trade always brings a profit. Even without an education the man is quick-witted, is daring and serves others."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "व्ययस्थे सहजाधीशे कुतार्ये व्ययकृज्जनः।\nपिता तस्य भवेत् क्रूरः स्त्रीभिर्भाग्योदयस्तथा",
-      "iast": "vyayasthe sahajādhīśe kutārye vyayakṛjjanaḥ|\npitā tasya bhavet krūraḥ strībhirbhāgyodayastathā"
+      "iast": "vyayasthe sahajādhīśe kutārye vyayakṛjjanaḥ|\npitā tasya bhavet krūraḥ strībhirbhāgyodayastathā",
+      "workingTranslation": {
+        "ru": "Если владыка Сахаджи в Вьяе, человек тратит деньги на дурные дела. Отец у него жесток, а удача приходит благодаря женщинам.",
+        "en": "With the lord of Sahaja in Vyaya, a man spends money on bad deeds. His father is cruel and his fortunes rise through women."
+      },
+      "commentary": {
+        "ru": "Слово, обозначающее предмет расходов, повреждено.",
+        "en": "The word naming the object of expenditure is corrupt."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "सुखेशे धनगे जातो विद्यागुणविभूषितः।\nभूमीवाहनसंयुक्तो मातुः सुखसमन्वितः",
-      "iast": "sukheśe dhanage jāto vidyāguṇavibhūṣitaḥ|\nbhūmīvāhanasaṃyukto mātuḥ sukhasamanvitaḥ"
+      "iast": "sukheśe dhanage jāto vidyāguṇavibhūṣitaḥ|\nbhūmīvāhanasaṃyukto mātuḥ sukhasamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Дхане, рождённого украшают учёность и достоинства. У него есть земля и средства передвижения, мать приносит ему радость.",
+        "en": "With the lord of Sukha in Dhana, the person born is adorned with learning and virtue. He has land and conveyances and finds happiness in his mother."
+      },
+      "commentary": {
+        "ru": "По порядку ряда здесь ожидалась бы лагна. В тексте отдельного стиха о таком положении нет.",
+        "en": "The sequence suggests the lagna here. There is no separate verse for this position."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "सुखेशे धनगे जातो भोगी सर्वधनान्वितः।\nकुटुम्बसहितो मानी साहसी कुहकान्वितः",
-      "iast": "sukheśe dhanage jāto bhogī sarvadhanānvitaḥ|\nkuṭumbasahito mānī sāhasī kuhakānvitaḥ"
+      "iast": "sukheśe dhanage jāto bhogī sarvadhanānvitaḥ|\nkuṭumbasahito mānī sāhasī kuhakānvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Дхане, рождённый наслаждается жизнью и владеет богатством всякого рода. Он окружён семьёй, горд, смел и лукав.",
+        "en": "With the lord of Sukha in Dhana, the person born enjoys life and has wealth of every kind. He has a family around him, is proud, daring and deceitful."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "सुखेशे सहजे जातो विक्रमी भृत्यसंयुतः।\nउदारोऽरुग् गुणी दाता स्वभुजार्जितवित्तवान्",
-      "iast": "sukheśe sahaje jāto vikramī bhṛtyasaṃyutaḥ|\nudāro'rug guṇī dātā svabhujārjitavittavān"
+      "iast": "sukheśe sahaje jāto vikramī bhṛtyasaṃyutaḥ|\nudāro'rug guṇī dātā svabhujārjitavittavān",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Сахадже, рождённый отважен, у него есть слуги. Он великодушен, здоров, наделён достоинствами, щедр на дары и наживает состояние силой собственных рук.",
+        "en": "With the lord of Sukha in Sahaja, the person born is courageous and has servants. He is generous, healthy, virtuous and open-handed, and earns his wealth by the strength of his own arms."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "सुखेशे सुखभावस्थे मन्त्री सर्वधनान्वितः।\nचतुरः शीलवान् मानी ज्ञानवान् स्त्रीप्रियः सुखी",
-      "iast": "sukheśe sukhabhāvasthe mantrī sarvadhanānvitaḥ|\ncaturaḥ śīlavān mānī jñānavān strīpriyaḥ sukhī"
+      "iast": "sukheśe sukhabhāvasthe mantrī sarvadhanānvitaḥ|\ncaturaḥ śīlavān mānī jñānavān strīpriyaḥ sukhī",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Сукха-бхаве, человек — советник, владеющий всяческим богатством. Он ловок, благонравен, горд, сведущ, любим женщинами и счастлив.",
+        "en": "With the lord of Sukha in Sukha-bhāva, a man is a counsellor with wealth of every kind. He is clever, well behaved, proud, knowledgeable, loved by women and happy."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "सुखेशे पुत्रभावस्थे सुखी सर्वजनप्रियः।\nविष्णुभक्तो गुणी मानी स्वभुजार्जितवित्तवान्",
-      "iast": "sukheśe putrabhāvasthe sukhī sarvajanapriyaḥ|\nviṣṇubhakto guṇī mānī svabhujārjitavittavān"
+      "iast": "sukheśe putrabhāvasthe sukhī sarvajanapriyaḥ|\nviṣṇubhakto guṇī mānī svabhujārjitavittavān",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Путра-бхаве, человек счастлив и всеми любим. Он предан Вишну, наделён достоинствами, горд и наживает состояние силой собственных рук.",
+        "en": "With the lord of Sukha in Putra-bhāva, a man is happy and loved by all. He is devoted to Viṣṇu, virtuous and proud, and earns his wealth by the strength of his own arms."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "सुखेशे रिपुभावस्थे मातुः सुखविवर्जितः।\nक्रोधी चोरोऽभिचारी च स्वेच्छाचारश्च दुर्मनाः",
-      "iast": "sukheśe ripubhāvasthe mātuḥ sukhavivarjitaḥ|\nkrodhī coro'bhicārī ca svecchācāraśca durmanāḥ"
+      "iast": "sukheśe ripubhāvasthe mātuḥ sukhavivarjitaḥ|\nkrodhī coro'bhicārī ca svecchācāraśca durmanāḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Рипу-бхаве, человек лишён радости от матери. Он гневлив, ворует, прибегает к злым чарам, поступает по своей прихоти и мрачен духом.",
+        "en": "With the lord of Sukha in Ripu-bhāva, a man derives no joy from his mother. He is irascible, steals, practises harmful magic, acts on his whims and is gloomy in spirit."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "सुखेशे सप्तमे जातो बहुविद्यासमन्वितः।\nपित्रार्जितधनत्यागी सभायां मूकवद् भवेत्",
-      "iast": "sukheśe saptame jāto bahuvidyāsamanvitaḥ|\npitrārjitadhanatyāgī sabhāyāṃ mūkavad bhavet"
+      "iast": "sukheśe saptame jāto bahuvidyāsamanvitaḥ|\npitrārjitadhanatyāgī sabhāyāṃ mūkavad bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в седьмом [доме], рождённый сведущ во многих науках. Он отказывается от богатства, нажитого отцом, а в собрании словно немой.",
+        "en": "With the lord of Sukha in the seventh [house], the person born is versed in many sciences. He gives up the wealth his father earned and is like a mute in an assembly."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "सुखेशे रन्ध्रभावस्थे गृहादिसुखवर्जितः।\nपित्रोः सुखं भवेदल्पं जातः क्लीबसमो भवेत्",
-      "iast": "sukheśe randhrabhāvasthe gṛhādisukhavarjitaḥ|\npitroḥ sukhaṃ bhavedalpaṃ jātaḥ klībasamo bhavet"
+      "iast": "sukheśe randhrabhāvasthe gṛhādisukhavarjitaḥ|\npitroḥ sukhaṃ bhavedalpaṃ jātaḥ klībasamo bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Рандхра-бхаве, рождённый лишён домашнего уюта и прочих радостей. Мало счастья ему от родителей, и сам он подобен бессильному мужчине.",
+        "en": "With the lord of Sukha in Randhra-bhāva, the person born lacks the comforts of home and other pleasures. He derives little happiness from his parents and is like an impotent man."
+      },
+      "commentary": {
+        "ru": "Возможно также значение «робкий, малодушный».",
+        "en": "Possibly “timid, faint-hearted”."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "सुखेशे भाग्यभावस्थे जातः सर्वजनप्रियः।\nदेवभक्तो गुणी मानी भवेत् सर्वसुखान्वितः",
-      "iast": "sukheśe bhāgyabhāvasthe jātaḥ sarvajanapriyaḥ|\ndevabhakto guṇī mānī bhavet sarvasukhānvitaḥ"
+      "iast": "sukheśe bhāgyabhāvasthe jātaḥ sarvajanapriyaḥ|\ndevabhakto guṇī mānī bhavet sarvasukhānvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Бхагья-бхаве, рождённый всеми любим. Он предан богам, наделён достоинствами, горд и знает всякое счастье.",
+        "en": "With the lord of Sukha in Bhāgya-bhāva, the person born is loved by all. He is devoted to the gods, virtuous and proud, and enjoys every happiness."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "सुखेशे कर्मभावस्थे राजमान्यो नरो भवेत्।\nरसायनी महाहृष्टो सुखभोगी जितेन्द्रियः",
-      "iast": "sukheśe karmabhāvasthe rājamānyo naro bhavet|\nrasāyanī mahāhṛṣṭo sukhabhogī jitendriyaḥ"
+      "iast": "sukheśe karmabhāvasthe rājamānyo naro bhavet|\nrasāyanī mahāhṛṣṭo sukhabhogī jitendriyaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Карма-бхаве, человека чтит царь. Он занимается расаяной, исполнен великой радости, наслаждается счастьем и владеет своими чувствами.",
+        "en": "With the lord of Sukha in Karma-bhāva, a man is honoured by the king. He practises rasāyana, is full of joy, enjoys the comforts of life and has mastered his senses."
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "सुखेशे लाभगे जातो गुप्तरोगभयान्वितः।\nउदारी गुणवान् दाता परोपकरणे रतः",
-      "iast": "sukheśe lābhage jāto guptarogabhayānvitaḥ|\nudārī guṇavān dātā paropakaraṇe rataḥ"
+      "iast": "sukheśe lābhage jāto guptarogabhayānvitaḥ|\nudārī guṇavān dātā paropakaraṇe rataḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Лабхе, рождённый боится тайной болезни. Он великодушен, наделён достоинствами, щедр на дары и охотно помогает другим.",
+        "en": "With the lord of Sukha in Lābha, the person born fears a hidden illness. He is generous, virtuous and open-handed, and delights in helping others."
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "सुखेशे व्ययभावस्थे गृहादिसुखवर्जितः।\nजातो दुर्व्यसनी मूढः सदाऽलस्यसमन्वितः",
-      "iast": "sukheśe vyayabhāvasthe gṛhādisukhavarjitaḥ|\njāto durvyasanī mūḍhaḥ sadā'lasyasamanvitaḥ"
+      "iast": "sukheśe vyayabhāvasthe gṛhādisukhavarjitaḥ|\njāto durvyasanī mūḍhaḥ sadā'lasyasamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Сукхи в Вьяя-бхаве, рождённый лишён домашнего уюта и прочих радостей. Он предаётся дурным страстям, глуп и вечно ленив.",
+        "en": "With the lord of Sukha in Vyaya-bhāva, the person born lacks the comforts of home and other pleasures. He indulges in vicious habits, is foolish and perpetually lazy."
+      }
     },
     {
       "id": "v49",
       "number": "49",
       "kind": "shloka",
       "devanagari": "सुतेशे लग्नगे जातो विद्यान् पुत्रसुखान्वितः।\nकदर्यो वक्रचित्तश्च परद्रव्यापहारकः",
-      "iast": "suteśe lagnage jāto vidyān putrasukhānvitaḥ|\nkadaryo vakracittaśca paradravyāpahārakaḥ"
+      "iast": "suteśe lagnage jāto vidyān putrasukhānvitaḥ|\nkadaryo vakracittaśca paradravyāpahārakaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в лагне, рождённый учён, сыновья приносят ему радость. Он скуп, лукав умом и присваивает чужое имущество.",
+        "en": "With the lord of Suta in the lagna, the person born is learned and finds happiness in his sons. He is miserly and devious and takes other people’s property."
+      },
+      "commentary": {
+        "ru": "Возможна также утрата слога в vidyāvān.",
+        "en": "A syllable may also have been lost in vidyāvān."
+      }
     },
     {
       "id": "v50",
       "number": "50",
       "kind": "shloka",
       "devanagari": "सुतेशे धनगे जातो बहुपुत्रो धनान्वितः।\nकुटुम्बपोषको मानी स्त्रीप्रियः सुयशा भुवि",
-      "iast": "suteśe dhanage jāto bahuputro dhanānvitaḥ|\nkuṭumbapoṣako mānī strīpriyaḥ suyaśā bhuvi"
+      "iast": "suteśe dhanage jāto bahuputro dhanānvitaḥ|\nkuṭumbapoṣako mānī strīpriyaḥ suyaśā bhuvi",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в Дхане, у рождённого много сыновей и есть богатство. Он кормит семью, горд, любим женщинами и пользуется доброй славой на земле.",
+        "en": "With the lord of Suta in Dhana, the person born has many sons and is wealthy. He supports his family, is proud and loved by women, and enjoys a good name on earth."
+      }
     },
     {
       "id": "v51",
       "number": "51",
       "kind": "shloka",
       "devanagari": "सुतेशे सहजे भावे जायते सोदरप्रियः।\nपिशुनश्च कदर्यश्च स्वकार्यनिरतः सदा",
-      "iast": "suteśe sahaje bhāve jāyate sodarapriyaḥ|\npiśunaśca kadaryaśca svakāryanirataḥ sadā"
+      "iast": "suteśe sahaje bhāve jāyate sodarapriyaḥ|\npiśunaśca kadaryaśca svakāryanirataḥ sadā",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в бхаве Сахаджи, человека любят братья и сёстры. Он злословит, скуп и вечно занят собственными делами.",
+        "en": "With the lord of Suta in the bhāva of Sahaja, a man is dear to his siblings. He speaks ill of others, is miserly and is always absorbed in his own affairs."
+      }
     },
     {
       "id": "v52",
       "number": "52",
       "kind": "shloka",
       "devanagari": "सुतेशे सुखभावस्थे सुखी मातृसुखान्वितः।\nलक्ष्मीयुक्तः सुबुद्धिश्च राज्ञोऽमात्योऽथवा गुरुः",
-      "iast": "suteśe sukhabhāvasthe sukhī mātṛsukhānvitaḥ|\nlakṣmīyuktaḥ subuddhiśca rājño'mātyo'thavā guruḥ"
+      "iast": "suteśe sukhabhāvasthe sukhī mātṛsukhānvitaḥ|\nlakṣmīyuktaḥ subuddhiśca rājño'mātyo'thavā guruḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в Сукха-бхаве, человек счастлив и знает радость от матери. Он наделён благополучием и здравым умом, служит царю советником или наставником.",
+        "en": "With the lord of Suta in Sukha-bhāva, a man is happy and finds joy in his mother. He is endowed with prosperity and good judgement and serves as the king’s counsellor or teacher."
+      }
     },
     {
       "id": "v53",
       "number": "53",
       "kind": "shloka",
       "devanagari": "सुतेशे सुतभावस्ते शुभाढ्ये पुत्रवान् नरः।\nपापाढ्येऽपत्यहीनोऽसौ गुणवान् मित्रवत्सलः",
-      "iast": "suteśe sutabhāvaste śubhāḍhye putravān naraḥ|\npāpāḍhye'patyahīno'sau guṇavān mitravatsalaḥ"
+      "iast": "suteśe sutabhāvaste śubhāḍhye putravān naraḥ|\npāpāḍhye'patyahīno'sau guṇavān mitravatsalaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в Сута-бхаве и там много благих [грах], у человека будут сыновья. При обилии пагубных он бездетен. Он наделён достоинствами и привязан к друзьям.",
+        "en": "With the lord of Suta in Suta-bhāva and many benefic [grahas] there, a man will have sons. With many malefics he is childless. He is virtuous and fond of his friends."
+      },
+      "commentary": {
+        "ru": "Условие для последних двух качеств отдельно не названо.",
+        "en": "No separate condition is given for the last two qualities."
+      }
     },
     {
       "id": "v54",
       "number": "54",
       "kind": "shloka",
       "devanagari": "सुतेशे रिपुभावस्थे पुत्रः शत्रुसमो भवेत्।\nमृतापत्योऽथवा जातो दत्तक्रीतसुतोऽथवा",
-      "iast": "suteśe ripubhāvasthe putraḥ śatrusamo bhavet|\nmṛtāpatyo'thavā jāto dattakrītasuto'thavā"
+      "iast": "suteśe ripubhāvasthe putraḥ śatrusamo bhavet|\nmṛtāpatyo'thavā jāto dattakrītasuto'thavā",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в Рипу-бхаве, сын человеку словно враг. Или рождённый теряет ребёнка, или у него сын, отданный ему [в усыновление] либо купленный.",
+        "en": "With the lord of Suta in Ripu-bhāva, a man’s son is like an enemy to him. Or the person born loses a child, or he has a son given to him [in adoption] or bought."
+      }
     },
     {
       "id": "v55",
       "number": "55",
       "kind": "shloka",
       "devanagari": "सुतेशे सप्तमे मानी सर्वधर्मसमन्वितः।\nपुत्रादिसुखयुक्तश्च परोपकरणे रतः",
-      "iast": "suteśe saptame mānī sarvadharmasamanvitaḥ|\nputrādisukhayuktaśca paropakaraṇe rataḥ"
+      "iast": "suteśe saptame mānī sarvadharmasamanvitaḥ|\nputrādisukhayuktaśca paropakaraṇe rataḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в седьмом [доме], человек горд, соблюдает все предписания дхармы, знает радость от сыновей и других [близких] и охотно помогает другим.",
+        "en": "With the lord of Suta in the seventh [house], a man is proud, observes all the duties of dharma, finds happiness in his sons and other [kin], and delights in helping others."
+      }
     },
     {
       "id": "v56",
       "number": "56",
       "kind": "shloka",
       "devanagari": "सुतेशे रन्ध्रभावस्थे स्वल्पपुत्रसुखान्वितः।\nकासश्वाससमायुक्तः क्रोधी च सुखवर्जितः",
-      "iast": "suteśe randhrabhāvasthe svalpaputrasukhānvitaḥ|\nkāsaśvāsasamāyuktaḥ krodhī ca sukhavarjitaḥ"
+      "iast": "suteśe randhrabhāvasthe svalpaputrasukhānvitaḥ|\nkāsaśvāsasamāyuktaḥ krodhī ca sukhavarjitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в Рандхра-бхаве, сыновья приносят человеку мало радости. Он страдает кашлем и одышкой, гневлив и лишён счастья.",
+        "en": "With the lord of Suta in Randhra-bhāva, a man derives little joy from his sons. He suffers from coughing and shortness of breath, is irascible and lacks happiness."
+      }
     },
     {
       "id": "v57",
       "number": "57",
       "kind": "shloka",
       "devanagari": "सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत्।\nस्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः",
-      "iast": "suteśe bhāgyage putro bhapo vā tatsamo bhavet|\nsvayaṃ vā granthakartā ca vikhyātaḥ kuladīpakaḥ"
+      "iast": "suteśe bhāgyage putro bhapo vā tatsamo bhavet|\nsvayaṃ vā granthakartā ca vikhyātaḥ kuladīpakaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в Бхагье, сын станет царём или будет ему равен. Или сам [рождённый] станет прославленным сочинителем книг, светочем своего рода.",
+        "en": "With the lord of Suta in Bhāgya, the son becomes a king or the equal of one. Or [the person born] himself will be a renowned author of books, a light to his family."
+      },
+      "commentary": {
+        "ru": "Не исключено, что svayam «сам» также относится к сыну.",
+        "en": "svayam, “himself”, may also refer to the son."
+      }
     },
     {
       "id": "v58",
       "number": "58",
       "kind": "shloka",
       "devanagari": "सुतेशे राज्यभावस्थे राजयोगो हि जायते।\nअनेकसुखभोगी च ख्यातकीर्तिर्नरो भवेत्",
-      "iast": "suteśe rājyabhāvasthe rājayogo hi jāyate|\nanekasukhabhogī ca khyātakīrtirnaro bhavet"
+      "iast": "suteśe rājyabhāvasthe rājayogo hi jāyate|\nanekasukhabhogī ca khyātakīrtirnaro bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в Раджья-бхаве, возникает раджа-йога. Человек наслаждается многими радостями, слава его широко известна.",
+        "en": "With the lord of Suta in Rājya-bhāva, a rāja-yoga arises. The man enjoys many pleasures and is widely renowned."
+      }
     },
     {
       "id": "v59",
       "number": "59",
       "kind": "shloka",
       "devanagari": "सुतेशे लाभगे जातो विद्यावान् जनवल्लभः।\nग्रन्थकर्ता महादक्षो बहुपुत्रधनान्वितः",
-      "iast": "suteśe lābhage jāto vidyāvān janavallabhaḥ|\ngranthakartā mahādakṣo bahuputradhanānvitaḥ"
+      "iast": "suteśe lābhage jāto vidyāvān janavallabhaḥ|\ngranthakartā mahādakṣo bahuputradhanānvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в Лабхе, рождённый образован и любим людьми. Он пишет книги, весьма искусен, у него много сыновей и богатства.",
+        "en": "With the lord of Suta in Lābha, the person born is educated and loved by the people. He writes books, is highly capable and has many sons and much wealth."
+      }
     },
     {
       "id": "v60",
       "number": "60",
       "kind": "shloka",
       "devanagari": "सुतेशे व्ययभावस्थे जातः पुत्रसुखोज्ज्ञितः।\nदत्तपुत्रयुतो वाऽसौ क्रीतपुत्रान्वितोऽथवा",
-      "iast": "suteśe vyayabhāvasthe jātaḥ putrasukhojjñitaḥ|\ndattaputrayuto vā'sau krītaputrānvito'thavā"
+      "iast": "suteśe vyayabhāvasthe jātaḥ putrasukhojjñitaḥ|\ndattaputrayuto vā'sau krītaputrānvito'thavā",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в Вьяя-бхаве, рождённый лишён радости от сыновей. Или у него приёмный сын, или сын, которого он купил.",
+        "en": "With the lord of Suta in Vyaya-bhāva, the person born lacks the joy of sons. Or he has an adopted son, or a son he has bought."
+      }
     },
     {
       "id": "v61",
       "number": "61",
       "kind": "shloka",
       "devanagari": "षष्ठेशे लग्नगे जातो रोगवान् कीर्तिसंयुतः।\nआत्मशत्रुर्धनी मानी साहसी गुणवान् नरः",
-      "iast": "ṣaṣṭheśe lagnage jāto rogavān kīrtisaṃyutaḥ|\nātmaśatrurdhanī mānī sāhasī guṇavān naraḥ"
+      "iast": "ṣaṣṭheśe lagnage jāto rogavān kīrtisaṃyutaḥ|\nātmaśatrurdhanī mānī sāhasī guṇavān naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в лагне, рождённый болезнен и славен. Он сам себе враг, богат, горд, смел и наделён достоинствами.",
+        "en": "With the lord of the sixth [house] in the lagna, the person born is sickly and renowned. He is his own enemy, wealthy, proud, daring and virtuous."
+      }
     },
     {
       "id": "v62",
       "number": "62",
       "kind": "shloka",
       "devanagari": "षष्ठेशे धनभावस्थे साहसी कुलविश्रुतः।\nपरदेशी सुखी वक्ता स्वकर्मनीरतः सदा",
-      "iast": "ṣaṣṭheśe dhanabhāvasthe sāhasī kulaviśrutaḥ|\nparadeśī sukhī vaktā svakarmanīrataḥ sadā"
+      "iast": "ṣaṣṭheśe dhanabhāvasthe sāhasī kulaviśrutaḥ|\nparadeśī sukhī vaktā svakarmanīrataḥ sadā",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в Дхана-бхаве, человек смел и известен в своём роду. Он живёт на чужбине, счастлив, умеет говорить и всегда занят своим делом.",
+        "en": "With the lord of the sixth [house] in Dhana-bhāva, a man is daring and well known in his family. He lives abroad, is happy, speaks well and is always devoted to his own work."
+      }
     },
     {
       "id": "v63",
       "number": "63",
       "kind": "shloka",
       "devanagari": "षष्ठेशे सहजः जातः क्रोधी विक्रमवर्जितः।\nभ्राता शत्रुसमस्तस्य भृत्यश्चोत्तरदायकः",
-      "iast": "ṣaṣṭheśe sahajaḥ jātaḥ krodhī vikramavarjitaḥ|\nbhrātā śatrusamastasya bhṛtyaścottaradāyakaḥ"
+      "iast": "ṣaṣṭheśe sahajaḥ jātaḥ krodhī vikramavarjitaḥ|\nbhrātā śatrusamastasya bhṛtyaścottaradāyakaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в Сахадже, рождённый гневлив и лишён отваги. Брат ему словно враг, а слуга ему перечит.",
+        "en": "With the lord of the sixth [house] in Sahaja, the person born is irascible and lacks courage. His brother is like an enemy to him and his servant answers back."
+      },
+      "commentary": {
+        "ru": "Возможен разбор с sahajaḥ как подлежащим «брат».",
+        "en": "sahajaḥ may be the subject, “the brother”."
+      }
     },
     {
       "id": "v64",
       "number": "64",
       "kind": "shloka",
       "devanagari": "षष्ठेशे सुखभावस्थे मातुः सुखविवर्जितः।\nमनस्वी पिशुना द्वेषी चलचित्तोऽतिवित्तवान्",
-      "iast": "ṣaṣṭheśe sukhabhāvasthe mātuḥ sukhavivarjitaḥ|\nmanasvī piśunā dveṣī calacitto'tivittavān"
+      "iast": "ṣaṣṭheśe sukhabhāvasthe mātuḥ sukhavivarjitaḥ|\nmanasvī piśunā dveṣī calacitto'tivittavān",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в Сукха-бхаве, мать не приносит человеку радости. Он своеволен, злоречив, враждебен людям, непостоянен и чрезвычайно богат.",
+        "en": "With the lord of the sixth [house] in Sukha-bhāva, a man finds no happiness in his mother. He is headstrong, slanderous, hostile, fickle and exceedingly rich."
+      }
     },
     {
       "id": "v65",
       "number": "65",
       "kind": "shloka",
       "devanagari": "षष्ठेशे सुतगो यस्य चलं तस्य धनादिकम्।\nशत्रुता पुत्रमित्रैश्च सुखी स्वार्थी दयान्वितः",
-      "iast": "ṣaṣṭheśe sutago yasya calaṃ tasya dhanādikam|\nśatrutā putramitraiśca sukhī svārthī dayānvitaḥ"
+      "iast": "ṣaṣṭheśe sutago yasya calaṃ tasya dhanādikam|\nśatrutā putramitraiśca sukhī svārthī dayānvitaḥ",
+      "workingTranslation": {
+        "ru": "У кого владыка шестого [дома] в Суте, у того богатство и прочие блага непостоянны. Он враждует с сыновьями и друзьями, счастлив, ищет своей выгоды и сострадателен.",
+        "en": "When the lord of the sixth [house] is in Suta, a man’s wealth and other possessions are unstable. He is at odds with his sons and friends, happy, intent on his own interests and compassionate."
+      },
+      "commentary": {
+        "ru": "Возможно также «с друзьями сына».",
+        "en": "Possibly “with the son’s friends”."
+      }
     },
     {
       "id": "v66",
       "number": "66",
       "kind": "shloka",
       "devanagari": "षष्ठेशे रिपुभावस्थे वैरं स्वज्ञातिमण्डलात्।\nअन्यैः सह भवेन् मैत्री सुखं मध्यं धनादिजम्",
-      "iast": "ṣaṣṭheśe ripubhāvasthe vairaṃ svajñātimaṇḍalāt|\nanyaiḥ saha bhaven maitrī sukhaṃ madhyaṃ dhanādijam"
+      "iast": "ṣaṣṭheśe ripubhāvasthe vairaṃ svajñātimaṇḍalāt|\nanyaiḥ saha bhaven maitrī sukhaṃ madhyaṃ dhanādijam",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в Рипу-бхаве, от родни исходит вражда, с другими людьми складывается дружба. Богатство и прочие блага приносят умеренное счастье.",
+        "en": "With the lord of the sixth [house] in Ripu-bhāva, hostility comes from one’s own kin and friendship arises with others. Wealth and other possessions bring a moderate degree of happiness."
+      }
     },
     {
       "id": "v67",
       "number": "67",
       "kind": "shloka",
       "devanagari": "षष्ठेशे दारभावस्थे जातो दारसुखोज्झितः।\nकीर्तिमान् गुणवान् मानी साहसी धनसंयुतः",
-      "iast": "ṣaṣṭheśe dārabhāvasthe jāto dārasukhojjhitaḥ|\nkīrtimān guṇavān mānī sāhasī dhanasaṃyutaḥ"
+      "iast": "ṣaṣṭheśe dārabhāvasthe jāto dārasukhojjhitaḥ|\nkīrtimān guṇavān mānī sāhasī dhanasaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в Дара-бхаве, рождённый лишён супружеского счастья. Он славен, наделён достоинствами, горд, смел и богат.",
+        "en": "With the lord of the sixth [house] in Dāra-bhāva, the person born lacks marital happiness. He is renowned, virtuous, proud, daring and wealthy."
+      }
     },
     {
       "id": "v68",
       "number": "68",
       "kind": "shloka",
       "devanagari": "षष्ठेशेऽष्टमगे जातो रोगी शत्रुर्मनीषिणाम्।\nपरद्रव्याभिलाषी च परदाररतोऽशुचिः",
-      "iast": "ṣaṣṭheśe'ṣṭamage jāto rogī śatrurmanīṣiṇām|\nparadravyābhilāṣī ca paradārarato'śuciḥ"
+      "iast": "ṣaṣṭheśe'ṣṭamage jāto rogī śatrurmanīṣiṇām|\nparadravyābhilāṣī ca paradārarato'śuciḥ",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в восьмом, рождённый болезнен и враждует с мудрыми. Он жаждет чужого имущества, ищет утех с чужими жёнами и нечист.",
+        "en": "With the lord of the sixth [house] in the eighth, the person born is sickly and an enemy of the wise. He covets other people’s property, takes pleasure in other men’s wives and is impure."
+      }
     },
     {
       "id": "v69",
       "number": "69",
       "kind": "shloka",
       "devanagari": "षष्ठेशे भाग्यगे जातः काष्ठपाषाणविक्रयी।\nव्यवहारे क्वचिद्धानिः क्वचिद्वृद्धिश्च जायते",
-      "iast": "ṣaṣṭheśe bhāgyage jātaḥ kāṣṭhapāṣāṇavikrayī|\nvyavahāre kvaciddhāniḥ kvacidvṛddhiśca jāyate"
+      "iast": "ṣaṣṭheśe bhāgyage jātaḥ kāṣṭhapāṣāṇavikrayī|\nvyavahāre kvaciddhāniḥ kvacidvṛddhiśca jāyate",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в Бхагье, рождённый торгует деревом и камнем. В сделках он то терпит убыток, то получает прибыль.",
+        "en": "With the lord of the sixth [house] in Bhāgya, the person born sells timber and stone. His dealings bring him a loss at times and a gain at others."
+      }
     },
     {
       "id": "v70",
       "number": "70",
       "kind": "shloka",
       "devanagari": "षष्ठेशे दशमे भावे मानवः कुलविश्रुतः।\nअभक्तश्च पितुर्वक्ता विदेशे च सुखी भवेत्",
-      "iast": "ṣaṣṭheśe daśame bhāve mānavaḥ kulaviśrutaḥ|\nabhaktaśca piturvaktā videśe ca sukhī bhavet"
+      "iast": "ṣaṣṭheśe daśame bhāve mānavaḥ kulaviśrutaḥ|\nabhaktaśca piturvaktā videśe ca sukhī bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в десятой бхаве, человек известен в своём роду. Он не предан отцу, искусен в речи и счастлив на чужбине.",
+        "en": "With the lord of the sixth [house] in the tenth bhāva, a man is well known in his family. He lacks devotion to his father, is a good speaker and is happy abroad."
+      },
+      "commentary": {
+        "ru": "Возможно иное членение pitur vaktā «говорящий об отце».",
+        "en": "Another division is pitur vaktā, “speaking of the father”."
+      }
     },
     {
       "id": "v71",
       "number": "71",
       "kind": "shloka",
       "devanagari": "षष्ठेशे लाभगे जातः शत्रुतो धनमाप्नुयात्।\nगुणवान् साहसी मानी किन्तु पुत्रसुखोज्झितः",
-      "iast": "ṣaṣṭheśe lābhage jātaḥ śatruto dhanamāpnuyāt|\nguṇavān sāhasī mānī kintu putrasukhojjhitaḥ"
+      "iast": "ṣaṣṭheśe lābhage jātaḥ śatruto dhanamāpnuyāt|\nguṇavān sāhasī mānī kintu putrasukhojjhitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в Лабхе, рождённый получит богатство от врага. Он наделён достоинствами, смел и горд, однако лишён радости от сыновей.",
+        "en": "With the lord of the sixth [house] in Lābha, the person born will gain wealth from an enemy. He is virtuous, daring and proud, but lacks the joy of sons."
+      }
     },
     {
       "id": "v72",
       "number": "72",
       "kind": "shloka",
       "devanagari": "षष्ठेशे व्ययभावस्थे व्यसने व्ययकृत् सदा।\nविद्वद्द्वेषी भवेज्जातो जीवहिंसासु तत्परः",
-      "iast": "ṣaṣṭheśe vyayabhāvasthe vyasane vyayakṛt sadā|\nvidvaddveṣī bhavejjāto jīvahiṃsāsu tatparaḥ"
+      "iast": "ṣaṣṭheśe vyayabhāvasthe vyasane vyayakṛt sadā|\nvidvaddveṣī bhavejjāto jīvahiṃsāsu tatparaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка шестого [дома] в Вьяя-бхаве, рождённый вечно тратит деньги на свои пороки. Он ненавидит учёных и охотно причиняет вред живым существам.",
+        "en": "With the lord of the sixth [house] in Vyaya-bhāva, the person born is always spending money on his vices. He hates learned people and is bent on harming living beings."
+      }
     },
     {
       "id": "v73",
       "number": "73",
       "kind": "shloka",
       "devanagari": "दारेशे लग्नगे जातः परदारेषु लम्पटः।\nदुष्टो विचक्षणोऽधीरो जनो वातरुजान्वितः",
-      "iast": "dāreśe lagnage jātaḥ paradāreṣu lampaṭaḥ|\nduṣṭo vicakṣaṇo'dhīro jano vātarujānvitaḥ"
+      "iast": "dāreśe lagnage jātaḥ paradāreṣu lampaṭaḥ|\nduṣṭo vicakṣaṇo'dhīro jano vātarujānvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в лагне, рождённый падок на чужих жён. Он дурного нрава, проницателен, нетерпелив и страдает от недуга ваты.",
+        "en": "With the lord of Dāra in the lagna, the person born lusts after other men’s wives. He is ill-natured, discerning and impatient and suffers from a disorder of vāta."
+      }
     },
     {
       "id": "v74",
       "number": "74",
       "kind": "shloka",
       "devanagari": "दारेशे धनगे जातो बहुस्त्रीभिः समन्वितः।\nदारयोगाद्धनाप्तिश्च दीर्घसूत्री च मानवः",
-      "iast": "dāreśe dhanage jāto bahustrībhiḥ samanvitaḥ|\ndārayogāddhanāptiśca dīrghasūtrī ca mānavaḥ"
+      "iast": "dāreśe dhanage jāto bahustrībhiḥ samanvitaḥ|\ndārayogāddhanāptiśca dīrghasūtrī ca mānavaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в Дхане, рождённого окружает много женщин. Брак приносит ему богатство. Он склонен откладывать дела.",
+        "en": "With the lord of Dāra in Dhana, the person born is surrounded by many women. He gains wealth through marriage and is given to procrastination."
+      }
     },
     {
       "id": "v75",
       "number": "75",
       "kind": "shloka",
       "devanagari": "दारेशे सहजे जातो मृतापत्यो हि मानवः।\nकदाचिज्जायते पुत्री यत्नात् पुत्रोऽपि जीवति",
-      "iast": "dāreśe sahaje jāto mṛtāpatyo hi mānavaḥ|\nkadācijjāyate putrī yatnāt putro'pi jīvati"
+      "iast": "dāreśe sahaje jāto mṛtāpatyo hi mānavaḥ|\nkadācijjāyate putrī yatnāt putro'pi jīvati",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в Сахадже, у рождённого умирают дети. Иногда рождается дочь. Если приложить старания, выживает и сын.",
+        "en": "With the lord of Dāra in Sahaja, the children of the person born die. Sometimes a daughter is born. With effort a son too survives."
+      }
     },
     {
       "id": "v76",
       "number": "76",
       "kind": "shloka",
       "devanagari": "दारेशे सुखभावस्थे जाया नास्य वशे सदा।\nस्वयं सत्यप्रियो धीमान् धर्मात्मा दन्तरोगयुक्",
-      "iast": "dāreśe sukhabhāvasthe jāyā nāsya vaśe sadā|\nsvayaṃ satyapriyo dhīmān dharmātmā dantarogayuk"
+      "iast": "dāreśe sukhabhāvasthe jāyā nāsya vaśe sadā|\nsvayaṃ satyapriyo dhīmān dharmātmā dantarogayuk",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в Сукха-бхаве, жена не всегда подчиняется мужу. Сам он любит правду, умён, праведен и страдает от болезни зубов.",
+        "en": "With the lord of Dāra in Sukha-bhāva, the wife does not always obey her husband. He himself loves truth, is intelligent and righteous, and suffers from dental disease."
+      },
+      "commentary": {
+        "ru": "В nāsya vaśe sadā возможно и более сильное отрицание «никогда не подчиняется».",
+        "en": "nāsya vaśe sadā could express the stronger negative “never obeys”."
+      }
     },
     {
       "id": "v77",
       "number": "77",
       "kind": "shloka",
       "devanagari": "दारेशे पञ्चमे जातो मानि सर्वगुणान्वितः।\nसर्वदा हर्षयुक्तश्च तथा सर्वधनाधिपः",
-      "iast": "dāreśe pañcame jāto māni sarvaguṇānvitaḥ|\nsarvadā harṣayuktaśca tathā sarvadhanādhipaḥ"
+      "iast": "dāreśe pañcame jāto māni sarvaguṇānvitaḥ|\nsarvadā harṣayuktaśca tathā sarvadhanādhipaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в пятом [доме], рождённый горд и наделён всеми достоинствами. Он всегда радостен и владеет богатством всякого рода.",
+        "en": "With the lord of Dāra in the fifth [house], the person born is proud and endowed with every virtue. He is always joyful and possesses wealth of every kind."
+      }
     },
     {
       "id": "v78",
       "number": "78",
       "kind": "shloka",
       "devanagari": "दारेशे रिपुभावस्थे भार्या तस्य रुजान्विता।\nस्त्रिया सहाऽथ वा वैरं स्वयं क्रोधी सुखोज्झितः",
-      "iast": "dāreśe ripubhāvasthe bhāryā tasya rujānvitā|\nstriyā sahā'tha vā vairaṃ svayaṃ krodhī sukhojjhitaḥ"
+      "iast": "dāreśe ripubhāvasthe bhāryā tasya rujānvitā|\nstriyā sahā'tha vā vairaṃ svayaṃ krodhī sukhojjhitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в Рипу-бхаве, жена человека страдает от болезни либо он враждует с женой. Сам он гневлив и лишён счастья.",
+        "en": "With the lord of Dāra in Ripu-bhāva, a man’s wife suffers from an illness or he is at odds with his wife. He himself is irascible and unhappy."
+      }
     },
     {
       "id": "v79",
       "number": "79",
       "kind": "shloka",
       "devanagari": "दारेशे सप्तमे भावे जातो दारसुखान्वितः।\nधीरो विचक्षणो धीमान् केवलं वातरोगवान्",
-      "iast": "dāreśe saptame bhāve jāto dārasukhānvitaḥ|\ndhīro vicakṣaṇo dhīmān kevalaṃ vātarogavān"
+      "iast": "dāreśe saptame bhāve jāto dārasukhānvitaḥ|\ndhīro vicakṣaṇo dhīmān kevalaṃ vātarogavān",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в седьмой бхаве, рождённый счастлив в браке. Он стоек, проницателен и умён, только страдает от болезни ваты.",
+        "en": "With the lord of Dāra in the seventh bhāva, the person born enjoys marital happiness. He is steadfast, discerning and intelligent, though he suffers from a disorder of vāta."
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду, что человек страдает только болезнью ваты.",
+        "en": "The person may suffer solely from a disorder of vāta."
+      }
     },
     {
       "id": "v80",
       "number": "80",
       "kind": "shloka",
       "devanagari": "दारेशे मृत्युभावस्थे जातो दारसुखोज्झितः।\nभार्याऽपि रोगयुक्ताऽस्य दुःशीलाऽपि न चानुगा",
-      "iast": "dāreśe mṛtyubhāvasthe jāto dārasukhojjhitaḥ|\nbhāryā'pi rogayuktā'sya duḥśīlā'pi na cānugā"
+      "iast": "dāreśe mṛtyubhāvasthe jāto dārasukhojjhitaḥ|\nbhāryā'pi rogayuktā'sya duḥśīlā'pi na cānugā",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в Мритью-бхаве, рождённый лишён супружеского счастья. Жена его к тому же болезненна, дурного нрава и не следует за ним.",
+        "en": "With the lord of Dāra in Mṛtyu-bhāva, the person born lacks marital happiness. His wife too is sickly, ill-natured and unwilling to follow him."
+      }
     },
     {
       "id": "v81",
       "number": "81",
       "kind": "shloka",
       "devanagari": "दारेशे धर्मभावस्थे नानास्त्रीभिः समागमः।\nजायाहृतमना जातो बह्वारम्भकरो नरः",
-      "iast": "dāreśe dharmabhāvasthe nānāstrībhiḥ samāgamaḥ|\njāyāhṛtamanā jāto bahvārambhakaro naraḥ"
+      "iast": "dāreśe dharmabhāvasthe nānāstrībhiḥ samāgamaḥ|\njāyāhṛtamanā jāto bahvārambhakaro naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в Дхарма-бхаве, человек сходится с разными женщинами. Сердцем его завладела жена, а сам он берётся за множество дел.",
+        "en": "With the lord of Dāra in Dharma-bhāva, a man has relations with various women. His wife has captured his heart and he embarks on many ventures."
+      }
     },
     {
       "id": "v82",
       "number": "82",
       "kind": "shloka",
       "devanagari": "दारेशे कर्मभावस्थे नास्य जाया वशानुगा।\nस्वयं धर्मरतो जातो धनपुत्रादिसंयुतः",
-      "iast": "dāreśe karmabhāvasthe nāsya jāyā vaśānugā|\nsvayaṃ dharmarato jāto dhanaputrādisaṃyutaḥ"
+      "iast": "dāreśe karmabhāvasthe nāsya jāyā vaśānugā|\nsvayaṃ dharmarato jāto dhanaputrādisaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в Карма-бхаве, жена рождённого не подчиняется его воле. Сам он предан дхарме, обладает богатством, имеет сыновей и другие [блага].",
+        "en": "With the lord of Dāra in Karma-bhāva, the wife of the person born does not submit to his will. He himself is devoted to dharma and has wealth, sons and other [blessings]."
+      }
     },
     {
       "id": "v83",
       "number": "83",
       "kind": "shloka",
       "devanagari": "दारेशे लाभभावस्थे दारैरर्थसमागमः।\nपुत्रादिसुखमल्पं च जनः कन्यप्रजो भवेत्",
-      "iast": "dāreśe lābhabhāvasthe dārairarthasamāgamaḥ|\nputrādisukhamalpaṃ ca janaḥ kanyaprajo bhavet"
+      "iast": "dāreśe lābhabhāvasthe dārairarthasamāgamaḥ|\nputrādisukhamalpaṃ ca janaḥ kanyaprajo bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в Лабха-бхаве, через жену приходит богатство. Мало радости человеку от сыновей и других [близких]. У него рождаются дочери.",
+        "en": "With the lord of Dāra in Lābha-bhāva, wealth comes through the wife. A man derives little joy from sons and other [kin]. Daughters are born to him."
+      }
     },
     {
       "id": "v84",
       "number": "84",
       "kind": "shloka",
       "devanagari": "दारेशे व्ययगे जातो दरिद्रः कृपणोऽपि वा।\nभार्यापि व्ययशीलाऽस्य वस्त्राजीवी नरो भवेत्",
-      "iast": "dāreśe vyayage jāto daridraḥ kṛpaṇo'pi vā|\nbhāryāpi vyayaśīlā'sya vastrājīvī naro bhavet"
+      "iast": "dāreśe vyayage jāto daridraḥ kṛpaṇo'pi vā|\nbhāryāpi vyayaśīlā'sya vastrājīvī naro bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Дары в Вьяе, рождённый беден или скуп. Жена его склонна к тратам, а сам он зарабатывает на жизнь одеждой.",
+        "en": "With the lord of Dāra in Vyaya, the person born is poor or miserly. His wife is given to spending and he makes his living from clothing."
+      }
     },
     {
       "id": "v85",
       "number": "85",
       "kind": "shloka",
       "devanagari": "अष्टमेशे तनौ जातस्तनुसौख्यविवर्जितः।\nदेवानां ब्राह्मणानां च निन्दको व्रणसंयुतः",
-      "iast": "aṣṭameśe tanau jātastanusaukhyavivarjitaḥ|\ndevānāṃ brāhmaṇānāṃ ca nindako vraṇasaṃyutaḥ"
+      "iast": "aṣṭameśe tanau jātastanusaukhyavivarjitaḥ|\ndevānāṃ brāhmaṇānāṃ ca nindako vraṇasaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка восьмого [дома] в Тану, рождённый лишён телесного благополучия. Он хулит богов и брахманов, на теле у него раны.",
+        "en": "With the lord of the eighth [house] in Tanu, the person born lacks bodily well-being. He reviles the gods and Brahmins and bears wounds on his body."
+      }
     },
     {
       "id": "v86",
       "number": "86",
       "kind": "shloka",
       "devanagari": "अष्टमेशे धने बाहुबलहीनः प्रजायते।\nधनं तस्य भवेत् स्वल्पं नष्ट वित्तं न लभ्यते",
-      "iast": "aṣṭameśe dhane bāhubalahīnaḥ prajāyate|\ndhanaṃ tasya bhavet svalpaṃ naṣṭa vittaṃ na labhyate"
+      "iast": "aṣṭameśe dhane bāhubalahīnaḥ prajāyate|\ndhanaṃ tasya bhavet svalpaṃ naṣṭa vittaṃ na labhyate",
+      "workingTranslation": {
+        "ru": "Если владыка восьмого [дома] в Дхане, у человека нет силы в руках. Богатство его скудно, утраченное имущество к нему не возвращается.",
+        "en": "With the lord of the eighth [house] in Dhana, a man lacks strength in his arms. He has little wealth and does not recover property he has lost."
+      }
     },
     {
       "id": "v87",
       "number": "87",
       "kind": "shloka",
       "devanagari": "रन्ध्रेशे सहजे भावे भ्रातृसौख्यं न जायते।\nसालस्यो भृत्यहीनश्च जायते बलवर्जितः",
-      "iast": "randhreśe sahaje bhāve bhrātṛsaukhyaṃ na jāyate|\nsālasyo bhṛtyahīnaśca jāyate balavarjitaḥ"
+      "iast": "randhreśe sahaje bhāve bhrātṛsaukhyaṃ na jāyate|\nsālasyo bhṛtyahīnaśca jāyate balavarjitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Рандхры в бхаве Сахаджи, братья не приносят человеку радости. Он ленив, не имеет слуг и лишён силы.",
+        "en": "With the lord of Randhra in the bhāva of Sahaja, a man derives no happiness from his brothers. He is lazy, has no servants and lacks strength."
+      }
     },
     {
       "id": "v88",
       "number": "88",
       "kind": "shloka",
       "devanagari": "रन्ध्रेशे सुखभावस्थे मातृहीनो भवेच्छिशुः।\nगृहभूमिसुखैर्हीनो मित्रद्रोही न संशयः",
-      "iast": "randhreśe sukhabhāvasthe mātṛhīno bhavecchiśuḥ|\ngṛhabhūmisukhairhīno mitradrohī na saṃśayaḥ"
+      "iast": "randhreśe sukhabhāvasthe mātṛhīno bhavecchiśuḥ|\ngṛhabhūmisukhairhīno mitradrohī na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Рандхры в Сукха-бхаве, ребёнок остаётся без матери. Он лишён радостей, которые дают дом и земля, и предаёт друзей. В этом нет сомнения.",
+        "en": "With the lord of Randhra in Sukha-bhāva, the child is left without a mother. He lacks the comforts of home and land and betrays his friends. Of this there is no doubt."
+      }
     },
     {
       "id": "v89",
       "number": "89",
       "kind": "shloka",
       "devanagari": "रन्ध्रेशे सुतभावस्थे जडबुद्धिः प्रजायते।\nस्वल्पप्रज्ञो भवेज्जतो दीर्घायुश्च धनान्वितः",
-      "iast": "randhreśe sutabhāvasthe jaḍabuddhiḥ prajāyate|\nsvalpaprajño bhavejjato dīrghāyuśca dhanānvitaḥ"
+      "iast": "randhreśe sutabhāvasthe jaḍabuddhiḥ prajāyate|\nsvalpaprajño bhavejjato dīrghāyuśca dhanānvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Рандхры в Сута-бхаве, рождённый туг на ум и малопроницателен, живёт долго и обладает богатством.",
+        "en": "With the lord of Randhra in Suta-bhāva, the person born is slow of mind and has little discernment, lives long and has wealth."
+      }
     },
     {
       "id": "v90",
       "number": "90",
       "kind": "shloka",
       "devanagari": "रन्ध्रेशे रिपुभावस्थे शत्रुजेता भवेज्जनः।\nरोगयुक्तशरीरश्च बाल्ये सर्पजलाद् भयम्",
-      "iast": "randhreśe ripubhāvasthe śatrujetā bhavejjanaḥ|\nrogayuktaśarīraśca bālye sarpajalād bhayam"
+      "iast": "randhreśe ripubhāvasthe śatrujetā bhavejjanaḥ|\nrogayuktaśarīraśca bālye sarpajalād bhayam",
+      "workingTranslation": {
+        "ru": "Если владыка Рандхры в Рипу-бхаве, человек одолевает врагов. Тело его подвержено болезням, а в детстве ему грозит опасность от змей и воды.",
+        "en": "With the lord of Randhra in Ripu-bhāva, a man conquers his enemies. His body is afflicted by disease and in childhood he faces danger from snakes and water."
+      }
     },
     {
       "id": "v91",
       "number": "91",
       "kind": "shloka",
       "devanagari": "रन्ध्रेशे दारभावस्थे तस्य भार्याद्वयं भवेत्।\nव्यापारे च भवेद्हानिस्तस्मिन् पापयुते ध्रुवम्",
-      "iast": "randhreśe dārabhāvasthe tasya bhāryādvayaṃ bhavet|\nvyāpāre ca bhavedhānistasmin pāpayute dhruvam"
+      "iast": "randhreśe dārabhāvasthe tasya bhāryādvayaṃ bhavet|\nvyāpāre ca bhavedhānistasmin pāpayute dhruvam",
+      "workingTranslation": {
+        "ru": "Если владыка Рандхры в Дара-бхаве, у человека будет две жены. При соединении этого владыки с пагубной [грахой] он непременно понесёт убыток в торговле.",
+        "en": "With the lord of Randhra in Dāra-bhāva, a man will have two wives. If that lord is joined to a malefic [graha], the man will certainly suffer a loss in trade."
+      },
+      "commentary": {
+        "ru": "tasmin может указывать как на владыку, так и на дом.",
+        "en": "tasmin may refer to either the lord or the house."
+      }
     },
     {
       "id": "v92",
       "number": "92",
       "kind": "shloka",
       "devanagari": "रन्ध्रेशे मृत्युभावस्थे जाता दीर्घायुषा युतः।\nनिर्बले मध्यमायुः स्याच्चौरो निन्द्योऽन्यनिन्दकः",
-      "iast": "randhreśe mṛtyubhāvasthe jātā dīrghāyuṣā yutaḥ|\nnirbale madhyamāyuḥ syāccauro nindyo'nyanindakaḥ"
+      "iast": "randhreśe mṛtyubhāvasthe jātā dīrghāyuṣā yutaḥ|\nnirbale madhyamāyuḥ syāccauro nindyo'nyanindakaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Рандхры в Мритью-бхаве, рождённому дана долгая жизнь. При слабом [владыке] срок жизни средний. Человек — вор, сам достоин порицания и порицает других.",
+        "en": "With the lord of Randhra in Mṛtyu-bhāva, the person born is granted a long life. If [the lord] is weak, the lifespan is middling. The man is a thief, deserving of blame himself and quick to blame others."
+      },
+      "commentary": {
+        "ru": "Неясно, зависят ли последние три определения от слабости владыки.",
+        "en": "It is unclear whether the last three attributes depend on the lord’s weakness."
+      }
     },
     {
       "id": "v93",
       "number": "93",
       "kind": "shloka",
       "devanagari": "अष्टमेशे तपःस्थाने धर्मद्रोही च नास्तिकः।\nदुष्टभार्यापतिश्चैव परद्रव्यापहारकः",
-      "iast": "aṣṭameśe tapaḥsthāne dharmadrohī ca nāstikaḥ|\nduṣṭabhāryāpatiścaiva paradravyāpahārakaḥ"
+      "iast": "aṣṭameśe tapaḥsthāne dharmadrohī ca nāstikaḥ|\nduṣṭabhāryāpatiścaiva paradravyāpahārakaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка восьмого [дома] в доме Тапаса, человек враждебен дхарме и лишён веры. Жена его дурного нрава, а сам он присваивает чужое имущество.",
+        "en": "With the lord of the eighth [house] in the house of Tapas, a man is hostile to dharma and has no faith. His wife is ill-natured and he takes other people’s property."
+      }
     },
     {
       "id": "v94",
       "number": "94",
       "kind": "shloka",
       "devanagari": "रन्ध्रेशे कर्मभावस्ते पितृसौख्यविवर्जितः।\nपिशुनः कर्महीनश्च यदि नैव शुभेक्षिते",
-      "iast": "randhreśe karmabhāvaste pitṛsaukhyavivarjitaḥ|\npiśunaḥ karmahīnaśca yadi naiva śubhekṣite"
+      "iast": "randhreśe karmabhāvaste pitṛsaukhyavivarjitaḥ|\npiśunaḥ karmahīnaśca yadi naiva śubhekṣite",
+      "workingTranslation": {
+        "ru": "Если владыка Рандхры в Карма-бхаве и на него вовсе не смотрят благие [грахи], отец не приносит человеку радости, сам он злословит и остаётся без дела.",
+        "en": "If the lord of Randhra is in Karma-bhāva and receives no aspect at all from benefic [grahas], a man derives no joy from his father, speaks ill of others and is left without work."
+      }
     },
     {
       "id": "v95",
       "number": "95",
       "kind": "shloka",
       "devanagari": "रन्ध्रेशे लाभभावस्थे सपापे धनवर्जितः।\nबाल्ये दुःखी सुखी पश्चात् दीर्घायुश्च शुभान्विते",
-      "iast": "randhreśe lābhabhāvasthe sapāpe dhanavarjitaḥ|\nbālye duḥkhī sukhī paścāt dīrghāyuśca śubhānvite"
+      "iast": "randhreśe lābhabhāvasthe sapāpe dhanavarjitaḥ|\nbālye duḥkhī sukhī paścāt dīrghāyuśca śubhānvite",
+      "workingTranslation": {
+        "ru": "Если владыка Рандхры в Лабха-бхаве с пагубной [грахой], у человека нет богатства. В детстве он несчастен, впоследствии счастлив, а при соединении с благой [грахой] живёт долго.",
+        "en": "With the lord of Randhra in Lābha-bhāva alongside a malefic [graha], a man lacks wealth. He is unhappy in childhood and happy later, and with a benefic conjunction he lives long."
+      },
+      "commentary": {
+        "ru": "Неясно, к какому из двух сочетаний относятся слова о детстве и последующих годах.",
+        "en": "It is unclear which combination the words about childhood and later years refer to."
+      }
     },
     {
       "id": "v96",
       "number": "96",
       "kind": "shloka",
       "devanagari": "रन्ध्रेशे व्ययभावस्थे कुकार्ये व्ययकृत् सदा।\nअल्पायुश्च भवेज्जातः सपापे च विशेषतः",
-      "iast": "randhreśe vyayabhāvasthe kukārye vyayakṛt sadā|\nalpāyuśca bhavejjātaḥ sapāpe ca viśeṣataḥ"
+      "iast": "randhreśe vyayabhāvasthe kukārye vyayakṛt sadā|\nalpāyuśca bhavejjātaḥ sapāpe ca viśeṣataḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Рандхры в Вьяя-бхаве, рождённый постоянно тратит деньги на дурные дела. Жизнь его коротка, особенно при соединении с пагубной [грахой].",
+        "en": "With the lord of Randhra in Vyaya-bhāva, the person born constantly spends money on bad deeds. His life is short, especially when that lord is with a malefic [graha]."
+      }
     },
     {
       "id": "v97",
       "number": "97",
       "kind": "shloka",
       "devanagari": "भाग्येशे लग्नगे जातो भाग्यवान् भूपवन्दितः।\nसुशीलश्च सुरूपश्च विद्यावान् जनपूजितः",
-      "iast": "bhāgyeśe lagnage jāto bhāgyavān bhūpavanditaḥ|\nsuśīlaśca surūpaśca vidyāvān janapūjitaḥ"
+      "iast": "bhāgyeśe lagnage jāto bhāgyavān bhūpavanditaḥ|\nsuśīlaśca surūpaśca vidyāvān janapūjitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в лагне, рождённый удачлив, и царь оказывает ему почести. Он благонравен, красив, образован и почитаем людьми.",
+        "en": "With the lord of Bhāgya in the lagna, the person born is fortunate and receives homage from the king. He is well behaved, handsome, educated and respected by the people."
+      }
     },
     {
       "id": "v98",
       "number": "98",
       "kind": "shloka",
       "devanagari": "भाग्येशे धनभावस्थे पण्डितो जनवल्लभः।\nजायते धनवान् कामी स्त्रीपुत्रादिसुखान्वितः",
-      "iast": "bhāgyeśe dhanabhāvasthe paṇḍito janavallabhaḥ|\njāyate dhanavān kāmī strīputrādisukhānvitaḥ"
+      "iast": "bhāgyeśe dhanabhāvasthe paṇḍito janavallabhaḥ|\njāyate dhanavān kāmī strīputrādisukhānvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Дхана-бхаве, человек учён и любим людьми. Он богат, любвеобилен и знает радость от жены, сыновей и других [близких].",
+        "en": "With the lord of Bhāgya in Dhana-bhāva, a man is learned and loved by the people. He is wealthy and amorous and finds joy in his wife, sons and other [kin]."
+      }
     },
     {
       "id": "v99",
       "number": "99",
       "kind": "shloka",
       "devanagari": "भाग्येशे भ्रातृभावस्थे जातो भ्रातृसुखान्वितः।\nधनवान् गुणवांश्चापि रूपशीलसमन्वितः",
-      "iast": "bhāgyeśe bhrātṛbhāvasthe jāto bhrātṛsukhānvitaḥ|\ndhanavān guṇavāṃścāpi rūpaśīlasamanvitaḥ"
+      "iast": "bhāgyeśe bhrātṛbhāvasthe jāto bhrātṛsukhānvitaḥ|\ndhanavān guṇavāṃścāpi rūpaśīlasamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Бхратри-бхаве, братья приносят рождённому радость. Он богат, наделён достоинствами, красив и благонравен.",
+        "en": "With the lord of Bhāgya in Bhrātṛ-bhāva, the person born finds happiness in his brothers. He is wealthy, virtuous, handsome and of good character."
+      }
     },
     {
       "id": "v100",
       "number": "100",
       "kind": "shloka",
       "devanagari": "भाग्येशे तुर्यभावस्थे गृहयानसुखान्वितः।\nसर्वसम्पत्तियुक्तश्च मातृभक्तो भवेन्नरः",
-      "iast": "bhāgyeśe turyabhāvasthe gṛhayānasukhānvitaḥ|\nsarvasampattiyuktaśca mātṛbhakto bhavennaraḥ"
+      "iast": "bhāgyeśe turyabhāvasthe gṛhayānasukhānvitaḥ|\nsarvasampattiyuktaśca mātṛbhakto bhavennaraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в четвёртой бхаве, дом и повозки доставляют человеку радость. Он наделён всяческим достатком и предан матери.",
+        "en": "With the lord of Bhāgya in the fourth bhāva, a man enjoys the comforts of a home and carriages. He has every kind of prosperity and is devoted to his mother."
+      }
     },
     {
       "id": "v101",
       "number": "101",
       "kind": "shloka",
       "devanagari": "भाग्येशे सुतभावस्थे सुतभाग्यसमन्वितः।\nगुरुभक्तिरतो धीरो धर्मात्मा पण्डितो नरः",
-      "iast": "bhāgyeśe sutabhāvasthe sutabhāgyasamanvitaḥ|\ngurubhaktirato dhīro dharmātmā paṇḍito naraḥ"
+      "iast": "bhāgyeśe sutabhāvasthe sutabhāgyasamanvitaḥ|\ngurubhaktirato dhīro dharmātmā paṇḍito naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Сута-бхаве, человеку дано счастье иметь сыновей. Он глубоко предан наставнику, стоек, праведен и учён.",
+        "en": "With the lord of Bhāgya in Suta-bhāva, a man has the good fortune to have sons. He is deeply devoted to his teacher, steadfast, righteous and learned."
+      },
+      "commentary": {
+        "ru": "sutabhāgya может также означать удачу, выпавшую сыну или пришедшую через сына.",
+        "en": "sutabhāgya could also mean good fortune that befalls the son or comes through him."
+      }
     },
     {
       "id": "v102",
       "number": "102",
       "kind": "shloka",
       "devanagari": "भाग्येशे रिपुभावस्थे स्वल्पभाग्यो भवेन्नरः।\nमातुलादिसुखैर्हीनः शत्रुभिः पीडितः सदा",
-      "iast": "bhāgyeśe ripubhāvasthe svalpabhāgyo bhavennaraḥ|\nmātulādisukhairhīnaḥ śatrubhiḥ pīḍitaḥ sadā"
+      "iast": "bhāgyeśe ripubhāvasthe svalpabhāgyo bhavennaraḥ|\nmātulādisukhairhīnaḥ śatrubhiḥ pīḍitaḥ sadā",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Рипу-бхаве, человеку мало везёт. Дядя по матери и другие [родные] не приносят ему радости, враги постоянно его притесняют.",
+        "en": "With the lord of Bhāgya in Ripu-bhāva, a man has little luck. He finds no joy in his maternal uncle and other [kin] and is constantly harassed by enemies."
+      }
     },
     {
       "id": "v103",
       "number": "103",
       "kind": "shloka",
       "devanagari": "भाग्येशे दारभावस्थे दारयोगात् सुखोदयः।\nगुणवान् कीर्तिमांश्चापि जायते द्विजसत्तमः",
-      "iast": "bhāgyeśe dārabhāvasthe dārayogāt sukhodayaḥ|\nguṇavān kīrtimāṃścāpi jāyate dvijasattamaḥ"
+      "iast": "bhāgyeśe dārabhāvasthe dārayogāt sukhodayaḥ|\nguṇavān kīrtimāṃścāpi jāyate dvijasattamaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Дара-бхаве, счастье приходит с браком. Человек наделён достоинствами и славой, о лучший из дваждырождённых.",
+        "en": "With the lord of Bhāgya in Dāra-bhāva, happiness comes through marriage. The man is virtuous and renowned, best of the twice-born."
+      },
+      "commentary": {
+        "ru": "В именительном падеже выражение может характеризовать самого рождённого как лучшего из дваждырождённых.",
+        "en": "In the nominative, the phrase could describe the native himself as the best of the twice-born."
+      }
     },
     {
       "id": "v104",
       "number": "104",
       "kind": "shloka",
       "devanagari": "भाग्येशे मृत्युभावस्थे भाग्यहीनो नरो भवेत्।\nज्येष्ठभ्रातृसुखं नैव तस्य जातस्य जायते",
-      "iast": "bhāgyeśe mṛtyubhāvasthe bhāgyahīno naro bhavet|\njyeṣṭhabhrātṛsukhaṃ naiva tasya jātasya jāyate"
+      "iast": "bhāgyeśe mṛtyubhāvasthe bhāgyahīno naro bhavet|\njyeṣṭhabhrātṛsukhaṃ naiva tasya jātasya jāyate",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Мритью-бхаве, человек лишён удачи. Старший брат совсем не приносит ему радости.",
+        "en": "With the lord of Bhāgya in Mṛtyu-bhāva, a man has no luck. He derives no happiness at all from his elder brother."
+      }
     },
     {
       "id": "v105",
       "number": "105",
       "kind": "shloka",
       "devanagari": "भाग्येशे भाग्यभावस्थे बहुभाग्यसमन्वितः।\nगुणसौन्दर्यसम्पन्नो सहजेभ्यः सुखं बहु",
-      "iast": "bhāgyeśe bhāgyabhāvasthe bahubhāgyasamanvitaḥ|\nguṇasaundaryasampanno sahajebhyaḥ sukhaṃ bahu"
+      "iast": "bhāgyeśe bhāgyabhāvasthe bahubhāgyasamanvitaḥ|\nguṇasaundaryasampanno sahajebhyaḥ sukhaṃ bahu",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Бхагья-бхаве, человеку во многом везёт. Он наделён достоинствами и красотой, а братья и сёстры приносят ему много радости.",
+        "en": "With the lord of Bhāgya in Bhāgya-bhāva, a man has abundant good fortune. He is endowed with virtue and beauty and derives much happiness from his siblings."
+      }
     },
     {
       "id": "v106",
       "number": "106",
       "kind": "shloka",
       "devanagari": "भाग्येशे कर्मभावस्थे जातो राजाऽथ तत्समः।\nमन्त्री सेनापतिर्वाऽपि गुणवान् जनपुजितः",
-      "iast": "bhāgyeśe karmabhāvasthe jāto rājā'tha tatsamaḥ|\nmantrī senāpatirvā'pi guṇavān janapujitaḥ"
+      "iast": "bhāgyeśe karmabhāvasthe jāto rājā'tha tatsamaḥ|\nmantrī senāpatirvā'pi guṇavān janapujitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Карма-бхаве, рождённый становится царём или равным ему, советником или военачальником. Он наделён достоинствами и почитаем людьми.",
+        "en": "With the lord of Bhāgya in Karma-bhāva, the person born becomes a king or the equal of one, a counsellor or a commander of the army. He is virtuous and honoured by the people."
+      }
     },
     {
       "id": "v107",
       "number": "107",
       "kind": "shloka",
       "devanagari": "भाग्येशे लाभभावस्थे धनलाभो दिने दिने।\nभक्तो गुरुजनानां च गुणवान् पुण्यवानपि",
-      "iast": "bhāgyeśe lābhabhāvasthe dhanalābho dine dine|\nbhakto gurujanānāṃ ca guṇavān puṇyavānapi"
+      "iast": "bhāgyeśe lābhabhāvasthe dhanalābho dine dine|\nbhakto gurujanānāṃ ca guṇavān puṇyavānapi",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Лабха-бхаве, богатство прибывает день за днём. Человек предан старшим, наделён достоинствами и благочестив.",
+        "en": "With the lord of Bhāgya in Lābha-bhāva, wealth accrues day by day. The man is devoted to his elders, virtuous and pious."
+      }
     },
     {
       "id": "v108",
       "number": "108",
       "kind": "shloka",
       "devanagari": "भाग्येशो व्ययभावस्थो भाग्यहानिकरो नृणाम्।\nशुभकार्ये व्ययो नित्यं निर्धनोऽतिथिसङ्गमात्",
-      "iast": "bhāgyeśo vyayabhāvastho bhāgyahānikaro nṛṇām|\nśubhakārye vyayo nityaṃ nirdhano'tithisaṅgamāt"
+      "iast": "bhāgyeśo vyayabhāvastho bhāgyahānikaro nṛṇām|\nśubhakārye vyayo nityaṃ nirdhano'tithisaṅgamāt",
+      "workingTranslation": {
+        "ru": "Владыка Бхагьи в Вьяя-бхаве лишает людей удачи. Человек постоянно тратит деньги на благие дела и беднеет от приёма гостей.",
+        "en": "The lord of Bhāgya in Vyaya-bhāva brings people a loss of good fortune. A man constantly spends on good deeds and is impoverished by entertaining guests."
+      }
     },
     {
       "id": "v109",
       "number": "109",
       "kind": "shloka",
       "devanagari": "कर्मेशे लग्नगे जातो विद्वान् ख्यातो धनी कवीः।\nबाल्ये रोगी सुखी पश्चाद् धनवृद्धिर्दिने दिने",
-      "iast": "karmeśe lagnage jāto vidvān khyāto dhanī kavīḥ|\nbālye rogī sukhī paścād dhanavṛddhirdine dine"
+      "iast": "karmeśe lagnage jāto vidvān khyāto dhanī kavīḥ|\nbālye rogī sukhī paścād dhanavṛddhirdine dine",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в лагне, рождённый учён, известен, богат и слагает стихи. В детстве он болезнен, впоследствии счастлив, богатство его растёт день за днём.",
+        "en": "With the lord of Karma in the lagna, the person born is learned, famous, wealthy and a poet. He is sickly in childhood and happy later, and his wealth grows day by day."
+      }
     },
     {
       "id": "v110",
       "number": "110",
       "kind": "shloka",
       "devanagari": "राज्येशे धनभावस्थे धनवान् गुणसंयुतः।\nराजमान्यो वदान्यश्च पित्रादिसुखसंयुतः",
-      "iast": "rājyeśe dhanabhāvasthe dhanavān guṇasaṃyutaḥ|\nrājamānyo vadānyaśca pitrādisukhasaṃyutaḥ"
+      "iast": "rājyeśe dhanabhāvasthe dhanavān guṇasaṃyutaḥ|\nrājamānyo vadānyaśca pitrādisukhasaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Раджьи в Дхана-бхаве, человек богат и наделён достоинствами. Царь его чтит, сам он щедр и знает радость от отца и других [близких].",
+        "en": "With the lord of Rājya in Dhana-bhāva, a man is wealthy and virtuous. He is honoured by the king, is generous and finds happiness in his father and other [kin]."
+      }
     },
     {
       "id": "v111",
       "number": "111",
       "kind": "shloka",
       "devanagari": "कर्मेशे सहजे जातो भ्रातृभृत्यसुखान्वितः।\nविक्रमी गुणसम्पन्नः वाग्मी सत्यरतो नरः",
-      "iast": "karmeśe sahaje jāto bhrātṛbhṛtyasukhānvitaḥ|\nvikramī guṇasampannaḥ vāgmī satyarato naraḥ"
+      "iast": "karmeśe sahaje jāto bhrātṛbhṛtyasukhānvitaḥ|\nvikramī guṇasampannaḥ vāgmī satyarato naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в Сахадже, братья и слуги приносят рождённому радость. Он отважен, наделён достоинствами, красноречив и любит правду.",
+        "en": "With the lord of Karma in Sahaja, the person born finds happiness in his brothers and servants. He is courageous, virtuous, eloquent and fond of truth."
+      }
     },
     {
       "id": "v112",
       "number": "112",
       "kind": "shloka",
       "devanagari": "कर्मेशे सुखभावस्थे सुखी मातृहिते रतः।\nयानभूमिगृहाधीशो गुणवान् धनवानपि",
-      "iast": "karmeśe sukhabhāvasthe sukhī mātṛhite rataḥ|\nyānabhūmigṛhādhīśo guṇavān dhanavānapi"
+      "iast": "karmeśe sukhabhāvasthe sukhī mātṛhite rataḥ|\nyānabhūmigṛhādhīśo guṇavān dhanavānapi",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в Сукха-бхаве, человек счастлив и с охотой заботится о благе матери. Он владеет повозками, землёй и домом, наделён достоинствами и богат.",
+        "en": "With the lord of Karma in Sukha-bhāva, a man is happy and delights in caring for his mother’s welfare. He owns carriages, land and a home and is virtuous and wealthy."
+      }
     },
     {
       "id": "v113",
       "number": "113",
       "kind": "shloka",
       "devanagari": "कर्मेशे सुतभावस्थे सर्वविद्यासमन्वितः।\nसर्वदा हृर्षसंयुक्तो धनवान् पुत्रवानपि",
-      "iast": "karmeśe sutabhāvasthe sarvavidyāsamanvitaḥ|\nsarvadā hṛrṣasaṃyukto dhanavān putravānapi"
+      "iast": "karmeśe sutabhāvasthe sarvavidyāsamanvitaḥ|\nsarvadā hṛrṣasaṃyukto dhanavān putravānapi",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в Сута-бхаве, человек сведущ во всех науках. Он всегда радостен, богат и имеет сыновей.",
+        "en": "With the lord of Karma in Suta-bhāva, a man is versed in all the sciences. He is always joyful, wealthy and blessed with sons."
+      }
     },
     {
       "id": "v114",
       "number": "114",
       "kind": "shloka",
       "devanagari": "कर्मेशे रिपुभावस्थे पितृसौख्यविवर्जितः।\nचतुरोऽपि धनैर्हीनः शत्रुभिः परिपीडितः",
-      "iast": "karmeśe ripubhāvasthe pitṛsaukhyavivarjitaḥ|\ncaturo'pi dhanairhīnaḥ śatrubhiḥ paripīḍitaḥ"
+      "iast": "karmeśe ripubhāvasthe pitṛsaukhyavivarjitaḥ|\ncaturo'pi dhanairhīnaḥ śatrubhiḥ paripīḍitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в Рипу-бхаве, отец не приносит человеку радости. При всём своём уме он беден, враги жестоко его притесняют.",
+        "en": "With the lord of Karma in Ripu-bhāva, a man finds no happiness in his father. For all his cleverness he is poor and sorely oppressed by enemies."
+      }
     },
     {
       "id": "v115",
       "number": "115",
       "kind": "shloka",
       "devanagari": "राज्येशे दारभावस्थे जातो दारसुखान्वितः।\nमनस्वी गुणवान् वाग्मी सत्यधर्मरतः सदा",
-      "iast": "rājyeśe dārabhāvasthe jāto dārasukhānvitaḥ|\nmanasvī guṇavān vāgmī satyadharmarataḥ sadā"
+      "iast": "rājyeśe dārabhāvasthe jāto dārasukhānvitaḥ|\nmanasvī guṇavān vāgmī satyadharmarataḥ sadā",
+      "workingTranslation": {
+        "ru": "Если владыка Раджьи в Дара-бхаве, рождённый счастлив в браке. Он силён духом, наделён достоинствами, красноречив и всегда предан правде и дхарме.",
+        "en": "With the lord of Rājya in Dāra-bhāva, the person born enjoys marital happiness. He is strong-minded, virtuous, eloquent and always devoted to truth and dharma."
+      }
     },
     {
       "id": "v116",
       "number": "116",
       "kind": "shloka",
       "devanagari": "कर्मेशे रन्ध्रभावस्थे कर्महीनो भवेन्नरः।\nदीर्घायुरप्यसौ जातः परनिन्दापरायणः",
-      "iast": "karmeśe randhrabhāvasthe karmahīno bhavennaraḥ|\ndīrghāyurapyasau jātaḥ paranindāparāyaṇaḥ"
+      "iast": "karmeśe randhrabhāvasthe karmahīno bhavennaraḥ|\ndīrghāyurapyasau jātaḥ paranindāparāyaṇaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в Рандхра-бхаве, человек остаётся без дела. Живёт он долго и только и делает, что порицает других.",
+        "en": "With the lord of Karma in Randhra-bhāva, a man is left without work. He lives long and devotes himself to finding fault with others."
+      }
     },
     {
       "id": "v117",
       "number": "117",
       "kind": "shloka",
       "devanagari": "राज्येशे भाग्यभे जातो राजा राजकुलोद्भवः।\nतत्समोऽन्यकुलोत्पन्नो धनपुत्रादिसंयुतः",
-      "iast": "rājyeśe bhāgyabhe jāto rājā rājakulodbhavaḥ|\ntatsamo'nyakulotpanno dhanaputrādisaṃyutaḥ"
+      "iast": "rājyeśe bhāgyabhe jāto rājā rājakulodbhavaḥ|\ntatsamo'nyakulotpanno dhanaputrādisaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Раджьи в знаке Бхагьи, рождённый в царском роду станет царём, а выходец из другого рода — равным царю. У него будут богатство, сыновья и прочие [блага].",
+        "en": "With the lord of Rājya in the sign of Bhāgya, one born into a royal family becomes a king, and one born into another family becomes a king’s equal. He will have wealth, sons and other [blessings]."
+      },
+      "commentary": {
+        "ru": "Последнее определение может относиться только к выходцу из другого рода.",
+        "en": "The last attribute might apply only to someone of another lineage."
+      }
     },
     {
       "id": "v118",
       "number": "118",
       "kind": "shloka",
       "devanagari": "कर्मेशे राज्यभावस्थे सर्वकर्मपटुः सुखी।\nविक्रमी सत्यवक्ता च गुरुभक्तिरतो नरः",
-      "iast": "karmeśe rājyabhāvasthe sarvakarmapaṭuḥ sukhī|\nvikramī satyavaktā ca gurubhaktirato naraḥ"
+      "iast": "karmeśe rājyabhāvasthe sarvakarmapaṭuḥ sukhī|\nvikramī satyavaktā ca gurubhaktirato naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в Раджья-бхаве, человек искусен во всех делах и счастлив. Он отважен, говорит правду и глубоко предан наставнику.",
+        "en": "With the lord of Karma in Rājya-bhāva, a man is skilful in all undertakings and happy. He is brave, speaks the truth and is deeply devoted to his teacher."
+      }
     },
     {
       "id": "v119",
       "number": "119",
       "kind": "shloka",
       "devanagari": "राज्येशे लाभभावस्थे जातो धनसुतान्वितः।\nहर्षवान् गुणवांश्चापि सत्यवक्ता सदा सुखी",
-      "iast": "rājyeśe lābhabhāvasthe jāto dhanasutānvitaḥ|\nharṣavān guṇavāṃścāpi satyavaktā sadā sukhī"
+      "iast": "rājyeśe lābhabhāvasthe jāto dhanasutānvitaḥ|\nharṣavān guṇavāṃścāpi satyavaktā sadā sukhī",
+      "workingTranslation": {
+        "ru": "Если владыка Раджьи в Лабха-бхаве, рождённый богат и имеет сыновей. Он радостен, наделён достоинствами, говорит правду и всегда счастлив.",
+        "en": "With the lord of Rājya in Lābha-bhāva, the person born has wealth and sons. He is joyful and virtuous, speaks the truth and is always happy."
+      }
     },
     {
       "id": "v120",
       "number": "120",
       "kind": "shloka",
       "devanagari": "राज्येशे व्ययभावस्थे तस्य राजगृहे व्ययः।\nशत्रुतोऽपि भयं नित्यं चतुरश्चापि चिन्तितः",
-      "iast": "rājyeśe vyayabhāvasthe tasya rājagṛhe vyayaḥ|\nśatruto'pi bhayaṃ nityaṃ caturaścāpi cintitaḥ"
+      "iast": "rājyeśe vyayabhāvasthe tasya rājagṛhe vyayaḥ|\nśatruto'pi bhayaṃ nityaṃ caturaścāpi cintitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Раджьи в Вьяя-бхаве, у человека будут расходы при царском дворе. Он постоянно боится врага и, хоть и умён, полон тревог.",
+        "en": "With the lord of Rājya in Vyaya-bhāva, a man incurs expenses at the royal court. He is always in fear of an enemy and, clever though he is, full of anxiety."
+      }
     },
     {
       "id": "v121",
       "number": "121",
       "kind": "shloka",
       "devanagari": "लाभेशे लग्नगे जातः सात्त्विको धनवान् सुखी।\nसमदृष्टिः कविर्वाग्मी सदा लाभसमन्वितः",
-      "iast": "lābheśe lagnage jātaḥ sāttviko dhanavān sukhī|\nsamadṛṣṭiḥ kavirvāgmī sadā lābhasamanvitaḥ"
+      "iast": "lābheśe lagnage jātaḥ sāttviko dhanavān sukhī|\nsamadṛṣṭiḥ kavirvāgmī sadā lābhasamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в лагне, рождённому присуща саттва. Он богат, счастлив, равно смотрит на всех, слагает стихи, красноречив и всегда в прибыли.",
+        "en": "With the lord of Lābha in the lagna, the person born is endowed with sattva. He is wealthy and happy, regards all equally, is a poet and an eloquent speaker, and always makes gains."
+      }
     },
     {
       "id": "v122",
       "number": "122",
       "kind": "shloka",
       "devanagari": "लाभेशे धनभावस्थे जातः सर्वधनान्वितः।\nसर्वसिद्धियुतो दाता धार्मिकश्च सुखी सदा",
-      "iast": "lābheśe dhanabhāvasthe jātaḥ sarvadhanānvitaḥ|\nsarvasiddhiyuto dātā dhārmikaśca sukhī sadā"
+      "iast": "lābheśe dhanabhāvasthe jātaḥ sarvadhanānvitaḥ|\nsarvasiddhiyuto dātā dhārmikaśca sukhī sadā",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Дхана-бхаве, рождённый владеет богатством всякого рода. Он во всём преуспевает, щедр на дары, верен дхарме и всегда счастлив.",
+        "en": "With the lord of Lābha in Dhana-bhāva, the person born has wealth of every kind. He succeeds in everything, gives freely, follows dharma and is always happy."
+      }
     },
     {
       "id": "v123",
       "number": "123",
       "kind": "shloka",
       "devanagari": "लाभेशे सहजे जातः कुशलः सर्वकर्मसु।\nधनी भ्रातृसुखोपेतः शूलरोगभयं क्वचित्",
-      "iast": "lābheśe sahaje jātaḥ kuśalaḥ sarvakarmasu|\ndhanī bhrātṛsukhopetaḥ śūlarogabhayaṃ kvacit"
+      "iast": "lābheśe sahaje jātaḥ kuśalaḥ sarvakarmasu|\ndhanī bhrātṛsukhopetaḥ śūlarogabhayaṃ kvacit",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Сахадже, рождённый умел во всех делах. Он богат, братья приносят ему радость, но порой ему грозит болезнь с острой болью.",
+        "en": "With the lord of Lābha in Sahaja, the person born is skilful in all undertakings. He is wealthy and finds happiness in his brothers, though at times he is in danger of an illness marked by stabbing pain."
+      }
     },
     {
       "id": "v124",
       "number": "124",
       "kind": "shloka",
       "devanagari": "लाभेशे सुखभावस्थे लाभो मातृकुलाद् भवेत्।\nतीर्थयात्राकरो जातो गृहभूमिसुखान्वितः",
-      "iast": "lābheśe sukhabhāvasthe lābho mātṛkulād bhavet|\ntīrthayātrākaro jāto gṛhabhūmisukhānvitaḥ"
+      "iast": "lābheśe sukhabhāvasthe lābho mātṛkulād bhavet|\ntīrthayātrākaro jāto gṛhabhūmisukhānvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Сукха-бхаве, прибыль приходит от родни по матери. Рождённый совершает паломничества к святым местам и наслаждается благами дома и земли.",
+        "en": "With the lord of Lābha in Sukha-bhāva, gains come from the mother’s family. The person born makes pilgrimages to sacred places and enjoys the comforts of home and land."
+      }
     },
     {
       "id": "v125",
       "number": "125",
       "kind": "shloka",
       "devanagari": "लाभेशे सुतभावस्थे भवन्ति सुखिनः सुताः।\nविद्यवन्तोऽपि सच्छीलाः स्वयं धर्मरतः सुखी",
-      "iast": "lābheśe sutabhāvasthe bhavanti sukhinaḥ sutāḥ|\nvidyavanto'pi sacchīlāḥ svayaṃ dharmarataḥ sukhī"
+      "iast": "lābheśe sutabhāvasthe bhavanti sukhinaḥ sutāḥ|\nvidyavanto'pi sacchīlāḥ svayaṃ dharmarataḥ sukhī",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Сута-бхаве, сыновья счастливы, образованны и благонравны. Сам человек предан дхарме и счастлив.",
+        "en": "With the lord of Lābha in Suta-bhāva, the sons are happy, educated and well behaved. The man himself is devoted to dharma and happy."
+      }
     },
     {
       "id": "v126",
       "number": "126",
       "kind": "shloka",
       "devanagari": "लाभेशे रोगभावस्थे जातो रोगसमन्वितः।\nक्रूरबुद्धिः प्रवासी च शत्रुभि परिपीडितः",
-      "iast": "lābheśe rogabhāvasthe jāto rogasamanvitaḥ|\nkrūrabuddhiḥ pravāsī ca śatrubhi paripīḍitaḥ"
+      "iast": "lābheśe rogabhāvasthe jāto rogasamanvitaḥ|\nkrūrabuddhiḥ pravāsī ca śatrubhi paripīḍitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Рога-бхаве, рождённый болезнен. Он жесток в помыслах, живёт вдали от дома, и враги жестоко его притесняют.",
+        "en": "With the lord of Lābha in Roga-bhāva, the person born is sickly. He harbours cruel thoughts, lives away from home and is sorely oppressed by enemies."
+      }
     },
     {
       "id": "v127",
       "number": "127",
       "kind": "shloka",
       "devanagari": "लाभेशे दारभावस्थे लाभो दारकुलात् सदा।\nउदारश्च गुणी कामी जनो भार्यावशानुगः",
-      "iast": "lābheśe dārabhāvasthe lābho dārakulāt sadā|\nudāraśca guṇī kāmī jano bhāryāvaśānugaḥ"
+      "iast": "lābheśe dārabhāvasthe lābho dārakulāt sadā|\nudāraśca guṇī kāmī jano bhāryāvaśānugaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Дара-бхаве, от родни жены всегда приходит прибыль. Человек великодушен, наделён достоинствами, любвеобилен и во всём следует воле жены.",
+        "en": "With the lord of Lābha in Dāra-bhāva, gains always come from the wife’s family. The man is generous, virtuous and amorous and submits to his wife’s will."
+      }
     },
     {
       "id": "v128",
       "number": "128",
       "kind": "shloka",
       "devanagari": "लाभेशे रन्ध्रभावस्थे हानिः कार्येषु जायते।\nतस्यायुश्च भवेद्दीर्घं प्रथमं मरणं स्त्रियः",
-      "iast": "lābheśe randhrabhāvasthe hāniḥ kāryeṣu jāyate|\ntasyāyuśca bhaveddīrghaṃ prathamaṃ maraṇaṃ striyaḥ"
+      "iast": "lābheśe randhrabhāvasthe hāniḥ kāryeṣu jāyate|\ntasyāyuśca bhaveddīrghaṃ prathamaṃ maraṇaṃ striyaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Рандхра-бхаве, дела приносят убытки. Человек живёт долго, жена умирает первой.",
+        "en": "With the lord of Lābha in Randhra-bhāva, undertakings bring losses. The man lives long and his wife dies first."
+      }
     },
     {
       "id": "v129",
       "number": "129",
       "kind": "shloka",
       "devanagari": "लभेशे भाग्यभावस्थे भाग्यवान् जायते नरः।\nचतुरः सत्यवादी च राजपुज्यो धनाधिपः",
-      "iast": "labheśe bhāgyabhāvasthe bhāgyavān jāyate naraḥ|\ncaturaḥ satyavādī ca rājapujyo dhanādhipaḥ"
+      "iast": "labheśe bhāgyabhāvasthe bhāgyavān jāyate naraḥ|\ncaturaḥ satyavādī ca rājapujyo dhanādhipaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Бхагья-бхаве, человек удачлив. Он умён, говорит правду, почитаем царём и владеет богатством.",
+        "en": "With the lord of Lābha in Bhāgya-bhāva, a man is fortunate. He is clever, speaks the truth, is honoured by the king and commands wealth."
+      }
     },
     {
       "id": "v130",
       "number": "130",
       "kind": "shloka",
       "devanagari": "लाभेशे कर्मभावस्थे भूपवन्द्यो गुणान्वितः।\nनिजधर्मरतो धीमान् सत्यवादी जितेन्द्रियः",
-      "iast": "lābheśe karmabhāvasthe bhūpavandyo guṇānvitaḥ|\nnijadharmarato dhīmān satyavādī jitendriyaḥ"
+      "iast": "lābheśe karmabhāvasthe bhūpavandyo guṇānvitaḥ|\nnijadharmarato dhīmān satyavādī jitendriyaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Карма-бхаве, царь оказывает человеку почести. Он наделён достоинствами, предан своей дхарме, умён, говорит правду и владеет чувствами.",
+        "en": "With the lord of Lābha in Karma-bhāva, a man receives homage from the king. He is virtuous, devoted to his own dharma, intelligent, truthful and master of his senses."
+      }
     },
     {
       "id": "v131",
       "number": "131",
       "kind": "shloka",
       "devanagari": "लाभेशे लाभभावस्थे लाभः सर्वेषु कर्मसु।\nपण्डित्यं च सुखं तस्य वर्द्धते च दिने दिने",
-      "iast": "lābheśe lābhabhāvasthe lābhaḥ sarveṣu karmasu|\npaṇḍityaṃ ca sukhaṃ tasya varddhate ca dine dine"
+      "iast": "lābheśe lābhabhāvasthe lābhaḥ sarveṣu karmasu|\npaṇḍityaṃ ca sukhaṃ tasya varddhate ca dine dine",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Лабха-бхаве, все дела приносят прибыль. Учёность и счастье человека растут день за днём.",
+        "en": "With the lord of Lābha in Lābha-bhāva, every undertaking brings gain. The man’s learning and happiness increase day by day."
+      }
     },
     {
       "id": "v132",
       "number": "132",
       "kind": "shloka",
       "devanagari": "लाभेशे व्ययभावस्थे सत्कार्येषु व्ययः सदा।\nकामुको बहुपत्नीको म्लेच्छसंसर्गकारकः",
-      "iast": "lābheśe vyayabhāvasthe satkāryeṣu vyayaḥ sadā|\nkāmuko bahupatnīko mlecchasaṃsargakārakaḥ"
+      "iast": "lābheśe vyayabhāvasthe satkāryeṣu vyayaḥ sadā|\nkāmuko bahupatnīko mlecchasaṃsargakārakaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в Вьяя-бхаве, человек постоянно тратит деньги на добрые дела. Он сладострастен, имеет много жён и водит знакомство с млеччхами.",
+        "en": "With the lord of Lābha in Vyaya-bhāva, a man constantly spends on good deeds. He is lustful, has many wives and associates with mlecchas."
+      }
     },
     {
       "id": "v133",
       "number": "133",
       "kind": "shloka",
       "devanagari": "व्ययेशे लग्नगे जातो व्ययशीलो जतो भवेत्।\nदुर्बलः कफरोगी च धनविद्याविवर्जितः",
-      "iast": "vyayeśe lagnage jāto vyayaśīlo jato bhavet|\ndurbalaḥ kapharogī ca dhanavidyāvivarjitaḥ"
+      "iast": "vyayeśe lagnage jāto vyayaśīlo jato bhavet|\ndurbalaḥ kapharogī ca dhanavidyāvivarjitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в лагне, рождённый по природе расточителен. Он слаб, страдает недугом капхи, лишён богатства и образования.",
+        "en": "With the lord of Vyaya in the lagna, the person born is a spendthrift by nature. He is weak, suffers from a disorder of kapha and lacks wealth and education."
+      },
+      "commentary": {
+        "ru": "Возможна порча другого определения в jato.",
+        "en": "jato may conceal a different, corrupt attribute."
+      }
     },
     {
       "id": "v134",
       "number": "134",
       "kind": "shloka",
       "devanagari": "व्ययेशे धनभावस्थे शुभकार्ये व्ययः सदा।\nधार्मिकः प्रियवादी च गुणसौख्यसमन्वितः",
-      "iast": "vyayeśe dhanabhāvasthe śubhakārye vyayaḥ sadā|\ndhārmikaḥ priyavādī ca guṇasaukhyasamanvitaḥ"
+      "iast": "vyayeśe dhanabhāvasthe śubhakārye vyayaḥ sadā|\ndhārmikaḥ priyavādī ca guṇasaukhyasamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Дхана-бхаве, человек постоянно тратит деньги на благие дела. Он верен дхарме, говорит приятные слова, наделён достоинствами и счастлив.",
+        "en": "With the lord of Vyaya in Dhana-bhāva, a man constantly spends on good deeds. He follows dharma, speaks pleasantly, is virtuous and enjoys happiness."
+      }
     },
     {
       "id": "v135",
       "number": "135",
       "kind": "shloka",
       "devanagari": "व्ययेशे सहजे जातो भ्रातृसौक्यविवर्जितः।\nभवेदन्यजनद्वेषी स्वशरीरस्य पोषकः",
-      "iast": "vyayeśe sahaje jāto bhrātṛsaukyavivarjitaḥ|\nbhavedanyajanadveṣī svaśarīrasya poṣakaḥ"
+      "iast": "vyayeśe sahaje jāto bhrātṛsaukyavivarjitaḥ|\nbhavedanyajanadveṣī svaśarīrasya poṣakaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Сахадже, братья не приносят рождённому радости. Он ненавидит других людей и питает собственное тело.",
+        "en": "With the lord of Vyaya in Sahaja, the person born derives no happiness from his brothers. He hates other people and nourishes his own body."
+      }
     },
     {
       "id": "v136",
       "number": "136",
       "kind": "shloka",
       "devanagari": "व्ययेशे सुखभावस्थे मातुः सुखविवर्जितः।\nभूमियानगृहादीनां हानिस्तस्य दिनेदिने",
-      "iast": "vyayeśe sukhabhāvasthe mātuḥ sukhavivarjitaḥ|\nbhūmiyānagṛhādīnāṃ hānistasya dinedine"
+      "iast": "vyayeśe sukhabhāvasthe mātuḥ sukhavivarjitaḥ|\nbhūmiyānagṛhādīnāṃ hānistasya dinedine",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Сукха-бхаве, мать не приносит человеку радости. День за днём он теряет землю, повозки, дома и прочее имущество.",
+        "en": "With the lord of Vyaya in Sukha-bhāva, a man derives no happiness from his mother. Day by day he loses land, carriages, houses and other possessions."
+      }
     },
     {
       "id": "v137",
       "number": "137",
       "kind": "shloka",
       "devanagari": "व्ययेशे सुतभावस्थे सुतविद्याविवर्जितः।\nपुत्रार्थे च व्ययस्तस्य तीर्थाटनपरो नरः",
-      "iast": "vyayeśe sutabhāvasthe sutavidyāvivarjitaḥ|\nputrārthe ca vyayastasya tīrthāṭanaparo naraḥ"
+      "iast": "vyayeśe sutabhāvasthe sutavidyāvivarjitaḥ|\nputrārthe ca vyayastasya tīrthāṭanaparo naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Сута-бхаве, человек лишён сыновей и образования. Он несёт расходы ради сына и предаётся странствиям по святым местам.",
+        "en": "With the lord of Vyaya in Suta-bhāva, a man has neither sons nor education. He incurs expenses for the sake of a son and devotes himself to visiting sacred places."
+      },
+      "commentary": {
+        "ru": "Возможно, putrārthe означает расходы ради обретения сына или sutavidyā относится к образованию сына.",
+        "en": "putrārthe may mean spending to obtain a son, or sutavidyā may refer to a son’s education."
+      }
     },
     {
       "id": "v138",
       "number": "138",
       "kind": "shloka",
       "devanagari": "व्ययेशे रिपुभावस्थे जातः स्वजनवैरकृत्।\nक्रोधी पापी च दुःखी च परजायारतो नरः",
-      "iast": "vyayeśe ripubhāvasthe jātaḥ svajanavairakṛt|\nkrodhī pāpī ca duḥkhī ca parajāyārato naraḥ"
+      "iast": "vyayeśe ripubhāvasthe jātaḥ svajanavairakṛt|\nkrodhī pāpī ca duḥkhī ca parajāyārato naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Рипу-бхаве, рождённый сеет вражду среди своих. Он гневлив, грешен, несчастен и ищет утех с чужой женой.",
+        "en": "With the lord of Vyaya in Ripu-bhāva, the person born stirs up enmity among his kin. He is irascible, sinful and unhappy and takes pleasure in another man’s wife."
+      }
     },
     {
       "id": "v139",
       "number": "139",
       "kind": "shloka",
       "devanagari": "व्ययेशे दारभावस्थे व्ययो दारकृतः सदा।\nतस्य भार्यासुखं नैव बलविद्याविवर्जितः",
-      "iast": "vyayeśe dārabhāvasthe vyayo dārakṛtaḥ sadā|\ntasya bhāryāsukhaṃ naiva balavidyāvivarjitaḥ"
+      "iast": "vyayeśe dārabhāvasthe vyayo dārakṛtaḥ sadā|\ntasya bhāryāsukhaṃ naiva balavidyāvivarjitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Дара-бхаве, жена постоянно вводит человека в расходы. Счастья с ней он совсем не знает, лишён силы и образования.",
+        "en": "With the lord of Vyaya in Dāra-bhāva, a man is constantly put to expense by his wife. He finds no happiness at all with her and lacks strength and education."
+      }
     },
     {
       "id": "v140",
       "number": "140",
       "kind": "shloka",
       "devanagari": "व्ययेशे मृत्युभावस्थे जातो लाभान्वितः सदा।\nप्रियवाङ् मध्यमायुश्च सम्पूर्णगुणसंयुतः",
-      "iast": "vyayeśe mṛtyubhāvasthe jāto lābhānvitaḥ sadā|\npriyavāṅ madhyamāyuśca sampūrṇaguṇasaṃyutaḥ"
+      "iast": "vyayeśe mṛtyubhāvasthe jāto lābhānvitaḥ sadā|\npriyavāṅ madhyamāyuśca sampūrṇaguṇasaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Мритью-бхаве, рождённый всегда в прибыли. Он приятен в речах, срок его жизни средний, а достоинствами он наделён сполна.",
+        "en": "With the lord of Vyaya in Mṛtyu-bhāva, the person born always makes gains. He speaks pleasantly, has a middling lifespan and is endowed with every virtue."
+      }
     },
     {
       "id": "v141",
       "number": "141",
       "kind": "shloka",
       "devanagari": "व्ययेशे भाग्यभावस्थे गुरुद्वेषी भवेन्नरः।\nमित्रैरपि भवेद्वैरं स्वार्थसाधनतत्परः",
-      "iast": "vyayeśe bhāgyabhāvasthe gurudveṣī bhavennaraḥ|\nmitrairapi bhavedvairaṃ svārthasādhanatatparaḥ"
+      "iast": "vyayeśe bhāgyabhāvasthe gurudveṣī bhavennaraḥ|\nmitrairapi bhavedvairaṃ svārthasādhanatatparaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Бхагья-бхаве, человек ненавидит наставника. Он враждует даже с друзьями и всецело занят достижением собственных целей.",
+        "en": "With the lord of Vyaya in Bhāgya-bhāva, a man hates his teacher. He is at odds even with his friends and wholly intent on pursuing his own ends."
+      }
     },
     {
       "id": "v142",
       "number": "142",
       "kind": "shloka",
       "devanagari": "व्ययेशे राज्यभावस्थे व्ययो राजकुलाद्भवेत्।\nपितृतोऽपि सुखं तस्य स्वल्पमेव हि जायते",
-      "iast": "vyayeśe rājyabhāvasthe vyayo rājakulādbhavet|\npitṛto'pi sukhaṃ tasya svalpameva hi jāyate"
+      "iast": "vyayeśe rājyabhāvasthe vyayo rājakulādbhavet|\npitṛto'pi sukhaṃ tasya svalpameva hi jāyate",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Раджья-бхаве, расходы вызваны царским домом. И отец приносит человеку совсем мало радости.",
+        "en": "With the lord of Vyaya in Rājya-bhāva, the royal household causes the man expense. His father too brings him very little happiness."
+      }
     },
     {
       "id": "v143",
       "number": "143",
       "kind": "shloka",
       "devanagari": "व्ययेशे लाभभावस्थे लाभे हानिः प्रजायते।\nपरेण रक्षितं द्रव्यं कदाचिल्लभते नरः",
-      "iast": "vyayeśe lābhabhāvasthe lābhe hāniḥ prajāyate|\npareṇa rakṣitaṃ dravyaṃ kadācillabhate naraḥ"
+      "iast": "vyayeśe lābhabhāvasthe lābhe hāniḥ prajāyate|\npareṇa rakṣitaṃ dravyaṃ kadācillabhate naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Лабха-бхаве, прибыль убывает. Иногда человек получает имущество, которое хранил другой.",
+        "en": "With the lord of Vyaya in Lābha-bhāva, gains diminish. At times a man receives property held in safekeeping by another."
+      }
     },
     {
       "id": "v144",
       "number": "144",
       "kind": "shloka",
       "devanagari": "व्ययेशे व्ययभावस्थे व्ययाधिक्यं हि जायते।\nन शरीरसुखं तस्य क्रोधी द्वेषपरो नृणाम्",
-      "iast": "vyayeśe vyayabhāvasthe vyayādhikyaṃ hi jāyate|\nna śarīrasukhaṃ tasya krodhī dveṣaparo nṛṇām"
+      "iast": "vyayeśe vyayabhāvasthe vyayādhikyaṃ hi jāyate|\nna śarīrasukhaṃ tasya krodhī dveṣaparo nṛṇām",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в Вьяя-бхаве, расходы чрезмерны. Человек не знает телесного благополучия, гневлив и полон ненависти к людям.",
+        "en": "With the lord of Vyaya in Vyaya-bhāva, expenditure is excessive. The man knows no bodily well-being, is irascible and full of hatred for others."
+      }
     },
     {
       "id": "v145",
       "number": "145",
       "kind": "shloka",
       "devanagari": "इति ते कथितं विप्र भावेशानां च यत् फलम्।\nबलाबलविवेकेन सर्वेषं तत्समादिशेत्",
-      "iast": "iti te kathitaṃ vipra bhāveśānāṃ ca yat phalam|\nbalābalavivekena sarveṣaṃ tatsamādiśet"
+      "iast": "iti te kathitaṃ vipra bhāveśānāṃ ca yat phalam|\nbalābalavivekena sarveṣaṃ tatsamādiśet",
+      "workingTranslation": {
+        "ru": "Так, о брахман, я рассказал тебе о плодах владык бхав. Предсказывай эти плоды, взвесив силу и слабость каждого из них.",
+        "en": "Thus, Brahmin, I have told you the results of the lords of the bhāvas. Predict these results after weighing the strength and weakness of each lord."
+      }
     },
     {
       "id": "v146",
       "number": "146",
       "kind": "shloka",
       "devanagari": "द्विराशीशस्य खेटस्य विदित्वोभयथा फलम्।\nविरोधे तुल्यफलयोर्द्वयोर्नाशः प्रजायते",
-      "iast": "dvirāśīśasya kheṭasya viditvobhayathā phalam|\nvirodhe tulyaphalayordvayornāśaḥ prajāyate"
+      "iast": "dvirāśīśasya kheṭasya viditvobhayathā phalam|\nvirodhe tulyaphalayordvayornāśaḥ prajāyate",
+      "workingTranslation": {
+        "ru": "Для кхеты, владеющей двумя раши, выясни плод в обоих случаях. Если два равных по силе плода противоречат друг другу, оба сходят на нет.",
+        "en": "For a kheṭa ruling two rāśis, ascertain the result in each case. If the two results are of equal force and contradict each other, both are cancelled."
+      },
+      "commentary": {
+        "ru": "Мера равенства в самой строфе не названа.",
+        "en": "The verse gives no measure of equality."
+      }
     },
     {
       "id": "v147",
       "number": "147",
       "kind": "shloka",
       "devanagari": "विभिन्नयोस्तु फलयोर्द्वयोः प्राप्तिर्भवेद्ध्रुवम्।\nग्रहे पूर्णबले पुर्णमर्धमर्धबले फलम्",
-      "iast": "vibhinnayostu phalayordvayoḥ prāptirbhaveddhruvam|\ngrahe pūrṇabale purṇamardhamardhabale phalam"
+      "iast": "vibhinnayostu phalayordvayoḥ prāptirbhaveddhruvam|\ngrahe pūrṇabale purṇamardhamardhabale phalam",
+      "workingTranslation": {
+        "ru": "Если же два плода различны, непременно проявятся оба. Когда граха в полной силе, плод даётся сполна, при половинной силе — наполовину…",
+        "en": "If the two results differ, both will certainly come to pass. When the graha is at full strength the result is full, at half strength it is half…"
+      },
+      "commentary": {
+        "ru": "Граница между различием плодов и взаимным противоречием прямо не проведена.",
+        "en": "No explicit boundary separates differing results from contradictory ones."
+      }
     },
     {
       "id": "v148",
       "number": "148",
       "kind": "shloka",
       "devanagari": "पादं हीनबले खेटे ज्ञेयमित्थं बुधैरिति।\nउक्तं भावस्थितानां ते भावेशानां पलं मया",
-      "iast": "pādaṃ hīnabale kheṭe jñeyamitthaṃ budhairiti|\nuktaṃ bhāvasthitānāṃ te bhāveśānāṃ palaṃ mayā"
+      "iast": "pādaṃ hīnabale kheṭe jñeyamitthaṃ budhairiti|\nuktaṃ bhāvasthitānāṃ te bhāveśānāṃ palaṃ mayā",
+      "workingTranslation": {
+        "ru": "…при слабой кхете — на четверть. Так надлежит понимать это знающим. Я рассказал тебе о плодах владык бхав, занимающих разные бхавы.",
+        "en": "…and with a weak kheṭa it is a quarter. So the discerning should understand it. I have told you the results of the lords of the bhāvas placed in the various bhāvas."
+      }
     }
   ]
 }

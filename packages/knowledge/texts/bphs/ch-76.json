@@ -20,126 +20,210 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथ पञ्चमहाभूतच्छायाज्ञानं वदामि ते ।\nज्ञायते येन खेटानां वर्तमानदशा बुधैः",
-      "iast": "atha pañcamahābhūtacchāyājñānaṃ vadāmi te |\njñāyate yena kheṭānāṃ vartamānadaśā budhaiḥ"
+      "iast": "atha pañcamahābhūtacchāyājñānaṃ vadāmi te |\njñāyate yena kheṭānāṃ vartamānadaśā budhaiḥ",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу тебе, как распознавать отблеск пяти великих стихий, по которому знатоки определяют, даша какой кхеты идёт сейчас.",
+        "en": "Now I shall tell you how to recognise the lustre of the five great elements, by which the learned tell which kheṭa’s daśā is current."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "शिखिभूखाम्बुवातानामधिपा मङ्गलादयः ।\nतत्तद्बलावशाज्ज्ञेयं तत्तद्भूतभवं फलम्",
-      "iast": "śikhibhūkhāmbuvātānāmadhipā maṅgalādayaḥ |\ntattadbalāvaśājjñeyaṃ tattadbhūtabhavaṃ phalam"
+      "iast": "śikhibhūkhāmbuvātānāmadhipā maṅgalādayaḥ |\ntattadbalāvaśājjñeyaṃ tattadbhūtabhavaṃ phalam",
+      "workingTranslation": {
+        "ru": "Над огнём, землёй, пространством, водой и ветром властвуют [грахи] начиная с Мангалы. По силе каждой из них суди о плоде соответствующей стихии.",
+        "en": "The [grahas] beginning with Maṅgala rule fire, earth, space, water and wind. Judge the result arising from each element by the strength of its ruler."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "सबले मङ्गले वह्निस्वभावो जायते नरः ।\nबुधे महीस्वभावः स्यादाकाशप्रकृतिर्गुरौ",
-      "iast": "sabale maṅgale vahnisvabhāvo jāyate naraḥ |\nbudhe mahīsvabhāvaḥ syādākāśaprakṛtirgurau"
+      "iast": "sabale maṅgale vahnisvabhāvo jāyate naraḥ |\nbudhe mahīsvabhāvaḥ syādākāśaprakṛtirgurau",
+      "workingTranslation": {
+        "ru": "При сильном Мангале человек рождается с природой огня, при [сильном] Будхе — с природой земли, при Гуру — с природой пространства…",
+        "en": "When Maṅgala is strong a man is born with the nature of fire, when Budha is [strong] with the nature of earth, when Guru is strong with the nature of space…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "शुक्रे जलस्वभावश्च मारुतप्रकृतिः शनौ ।\nमिश्रैर्मिश्रस्वभावश्च विज्ञेयो द्विजसत्तम",
-      "iast": "śukre jalasvabhāvaśca mārutaprakṛtiḥ śanau |\nmiśrairmiśrasvabhāvaśca vijñeyo dvijasattama"
+      "iast": "śukre jalasvabhāvaśca mārutaprakṛtiḥ śanau |\nmiśrairmiśrasvabhāvaśca vijñeyo dvijasattama",
+      "workingTranslation": {
+        "ru": "…при Шукре — с природой воды, при Шани — с природой ветра. При смешении [влияний] знай, о лучший из дваждырождённых, что и природа будет смешанной.",
+        "en": "…with Śukra he has the nature of water, with Śani the nature of wind. When [the influences] are mixed, O best of the twice-born, know that the nature too is mixed."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "सूर्ये वह्निस्वभावश्च जलप्रकृतिको विधौ ।\nस्वदशायां ग्रहाश्छायां व्यंजयन्ति स्वभूतजाम्",
-      "iast": "sūrye vahnisvabhāvaśca jalaprakṛtiko vidhau |\nsvadaśāyāṃ grahāśchāyāṃ vyaṃjayanti svabhūtajām"
+      "iast": "sūrye vahnisvabhāvaśca jalaprakṛtiko vidhau |\nsvadaśāyāṃ grahāśchāyāṃ vyaṃjayanti svabhūtajām",
+      "workingTranslation": {
+        "ru": "При Сурье природа огненная, при Видху — водная. В свою дашу каждая граха выявляет отблеск собственной стихии.",
+        "en": "With Sūrya the nature is fiery, with Vidhu watery. In its own daśā each graha brings out the lustre of its element."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "क्षुधार्तश्चपलः शूरः कृशः प्राज्ञोऽतिभक्षणः ।\nतीक्ष्नो गौरतनुर्मानी वह्निप्रकृतिको नरः",
-      "iast": "kṣudhārtaścapalaḥ śūraḥ kṛśaḥ prājño'tibhakṣaṇaḥ |\ntīkṣno gauratanurmānī vahniprakṛtiko naraḥ"
+      "iast": "kṣudhārtaścapalaḥ śūraḥ kṛśaḥ prājño'tibhakṣaṇaḥ |\ntīkṣno gauratanurmānī vahniprakṛtiko naraḥ",
+      "workingTranslation": {
+        "ru": "Человек огненной природы мучим голодом, подвижен, отважен, худ, умён, ест очень много, резок, светел телом и горд.",
+        "en": "A man of fiery nature is tormented by hunger, restless, brave, lean and intelligent. He eats a great deal, is sharp-tempered, fair of complexion and proud."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "कर्पूरोत्पलफ़न्धाढ्यो भोगी स्थिरसुखी बली ।\nक्षमावान् सिंहनादश्च महीप्रकृतिको नरः",
-      "iast": "karpūrotpalafandhāḍhyo bhogī sthirasukhī balī |\nkṣamāvān siṃhanādaśca mahīprakṛtiko naraḥ"
+      "iast": "karpūrotpalafandhāḍhyo bhogī sthirasukhī balī |\nkṣamāvān siṃhanādaśca mahīprakṛtiko naraḥ",
+      "workingTranslation": {
+        "ru": "Человек земной природы благоухает камфорой и лотосом, любит наслаждения, неизменно счастлив, силён, терпелив и голосом подобен льву.",
+        "en": "A man of earthy nature is fragrant with camphor and lotus, enjoys pleasures, is steadily happy, strong and patient, and has a voice like a lion’s roar."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "शब्दार्थवित् सुनीतिज्ञो प्रगल्भो ज्ञानसंयुतः ।\nविवृतास्योऽतिदीर्घश्च व्योमप्रकृतिसम्भवः",
-      "iast": "śabdārthavit sunītijño pragalbho jñānasaṃyutaḥ |\nvivṛtāsyo'tidīrghaśca vyomaprakṛtisambhavaḥ"
+      "iast": "śabdārthavit sunītijño pragalbho jñānasaṃyutaḥ |\nvivṛtāsyo'tidīrghaśca vyomaprakṛtisambhavaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый с природой пространства понимает смысл слов, знает правила доброго поведения, смел и сведущ. У него широкий рот и очень высокий рост.",
+        "en": "One born with the nature of space understands the meaning of words, knows the rules of good conduct, is bold and learned, has a wide mouth and is very tall."
+      },
+      "commentary": {
+        "ru": "sunīti может также означать искусство разумного правления.",
+        "en": "sunīti may also mean the art of wise government."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "कान्तिमान् भारवाही च प्रियवाक् पृथिवीपतिः ।\nबहुमित्रा मृदुर्विद्वान् जलप्रकृतिसम्भवः",
-      "iast": "kāntimān bhāravāhī ca priyavāk pṛthivīpatiḥ |\nbahumitrā mṛdurvidvān jalaprakṛtisambhavaḥ"
+      "iast": "kāntimān bhāravāhī ca priyavāk pṛthivīpatiḥ |\nbahumitrā mṛdurvidvān jalaprakṛtisambhavaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый с природой воды лучезарен, несёт бремя, приятен в речах и правит землёй. У него много друзей, он мягок и учён.",
+        "en": "One born with the nature of water is radiant, bears burdens, speaks pleasantly and rules the earth. He has many friends and is gentle and learned."
+      },
+      "commentary": {
+        "ru": "bhāravāhī может означать как несущего тяжести, так и облечённого ответственностью.",
+        "en": "bhāravāhī can denote someone carrying loads or entrusted with responsibility."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "वायुतत्त्वाधिको दाता क्रोधी गौरोऽटनप्रियः ।\nभूपतिश्च दुराधर्षः कृशाङ्गो जायते जनः",
-      "iast": "vāyutattvādhiko dātā krodhī gauro'ṭanapriyaḥ |\nbhūpatiśca durādharṣaḥ kṛśāṅgo jāyate janaḥ"
+      "iast": "vāyutattvādhiko dātā krodhī gauro'ṭanapriyaḥ |\nbhūpatiśca durādharṣaḥ kṛśāṅgo jāyate janaḥ",
+      "workingTranslation": {
+        "ru": "Человек, в котором преобладает стихия ветра, щедр, гневлив, светлокож, любит странствия. Он правитель земли, к нему трудно подступиться, телом он худ.",
+        "en": "A man in whom the element of wind predominates is generous, quick to anger, fair of complexion and fond of wandering. He is a ruler of the land, hard to assail and lean of limb."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "स्वर्णदीप्तिः शुभा दृष्टिः सर्वकार्यार्थसिद्धिता ।\nविजयो धनलाभश्च वह्निभायां प्रजायते",
-      "iast": "svarṇadīptiḥ śubhā dṛṣṭiḥ sarvakāryārthasiddhitā |\nvijayo dhanalābhaśca vahnibhāyāṃ prajāyate"
+      "iast": "svarṇadīptiḥ śubhā dṛṣṭiḥ sarvakāryārthasiddhitā |\nvijayo dhanalābhaśca vahnibhāyāṃ prajāyate",
+      "workingTranslation": {
+        "ru": "При отблеске огня появляются золотистое сияние и благой взгляд, достигаются цели во всех делах, приходят победа и богатство.",
+        "en": "The glow of fire brings a golden radiance, an auspicious gaze, the attainment of every aim, victory and gain of wealth."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "इष्टगन्धः शरीरे स्यात् सुस्निग्धनखदन्तता ।\nधर्मार्थसुखलाभश्च भूमिच्छाया यदा भवेत्",
-      "iast": "iṣṭagandhaḥ śarīre syāt susnigdhanakhadantatā |\ndharmārthasukhalābhaśca bhūmicchāyā yadā bhavet"
+      "iast": "iṣṭagandhaḥ śarīre syāt susnigdhanakhadantatā |\ndharmārthasukhalābhaśca bhūmicchāyā yadā bhavet",
+      "workingTranslation": {
+        "ru": "Когда проявляется отблеск земли, тело приятно пахнет, ногти и зубы блестят, человек обретает дхарму, богатство и счастье.",
+        "en": "When the lustre of earth appears, the body smells pleasant, the nails and teeth shine, and the man gains dharma, wealth and happiness."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "स्वच्चा गगनजा छाया वाक्पटुत्वप्रदा भवेत् ।\nसुशब्दश्रवणोद्भूतं सुखं तत्र प्रजायते",
-      "iast": "svaccā gaganajā chāyā vākpaṭutvapradā bhavet |\nsuśabdaśravaṇodbhūtaṃ sukhaṃ tatra prajāyate"
+      "iast": "svaccā gaganajā chāyā vākpaṭutvapradā bhavet |\nsuśabdaśravaṇodbhūtaṃ sukhaṃ tatra prajāyate",
+      "workingTranslation": {
+        "ru": "Чистый отблеск, рождённый пространством, дарует красноречие. Тогда человек испытывает радость, слыша прекрасные звуки.",
+        "en": "The clear lustre born of space grants eloquence. The man then delights in hearing beautiful sounds."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "मृदुता स्वस्थता देहे जलच्छाया यदा भवेत् ।\nतदाऽभिष्टरसस्वादसुखं भवति देहिनः",
-      "iast": "mṛdutā svasthatā dehe jalacchāyā yadā bhavet |\ntadā'bhiṣṭarasasvādasukhaṃ bhavati dehinaḥ"
+      "iast": "mṛdutā svasthatā dehe jalacchāyā yadā bhavet |\ntadā'bhiṣṭarasasvādasukhaṃ bhavati dehinaḥ",
+      "workingTranslation": {
+        "ru": "Когда проявляется отблеск воды, тело становится мягким и здоровым, и человек наслаждается вкусом того, что ему по душе.",
+        "en": "When the lustre of water appears, the body becomes soft and healthy, and the man enjoys savouring his favourite flavours."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "मालिन्यं मूढता दैत्यं रोगश्च पवनोद्भवाः ।\nतदा च शोकसन्तापौ वायुच्छाया यदा भवेत्",
-      "iast": "mālinyaṃ mūḍhatā daityaṃ rogaśca pavanodbhavāḥ |\ntadā ca śokasantāpau vāyucchāyā yadā bhavet"
+      "iast": "mālinyaṃ mūḍhatā daityaṃ rogaśca pavanodbhavāḥ |\ntadā ca śokasantāpau vāyucchāyā yadā bhavet",
+      "workingTranslation": {
+        "ru": "От ветра происходят тусклость, помрачение ума, [уныние] и болезнь. Когда проявляется отблеск ветра, приходят также печаль и душевная мука.",
+        "en": "Wind gives rise to a dull complexion, confusion, [dejection] and illness. When the lustre of wind appears, grief and anguish also arise."
+      },
+      "commentary": {
+        "ru": "Переданное daityaṃ может указывать на демоническую природу.",
+        "en": "The transmitted daityaṃ may indicate a demonic nature."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "एवं फलं बुधैर्ज्ञेयं सबलेषु कुजादिषु ।\nनिर्बलेषु तथा तेषु वक्तव्यं व्यत्ययाद् द्विज",
-      "iast": "evaṃ phalaṃ budhairjñeyaṃ sabaleṣu kujādiṣu |\nnirbaleṣu tathā teṣu vaktavyaṃ vyatyayād dvija"
+      "iast": "evaṃ phalaṃ budhairjñeyaṃ sabaleṣu kujādiṣu |\nnirbaleṣu tathā teṣu vaktavyaṃ vyatyayād dvija",
+      "workingTranslation": {
+        "ru": "Так знатоки должны судить о плоде, когда Куджа и следующие за ним сильны. Если же они слабы, о дваждырождённый, предсказывай обратное.",
+        "en": "Thus should the learned judge the result when Kuja and the grahas following him are strong. When they are weak, O twice-born one, predict the reverse."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "नीचशत्रुभगैश्चापि विपरीतं फलं वदेत् ।\nफलाप्तिरबलैः खेटैः स्वप्नचिन्तासु जायते",
-      "iast": "nīcaśatrubhagaiścāpi viparītaṃ phalaṃ vadet |\nphalāptirabalaiḥ kheṭaiḥ svapnacintāsu jāyate"
+      "iast": "nīcaśatrubhagaiścāpi viparītaṃ phalaṃ vadet |\nphalāptirabalaiḥ kheṭaiḥ svapnacintāsu jāyate",
+      "workingTranslation": {
+        "ru": "Обратный плод предскажи и тогда, когда [кхеты] в падении или во вражеском знаке. При бессильных кхетах плоды приходят в снах и мыслях.",
+        "en": "Predict the opposite result also when [the kheṭas] are in debilitation or in an enemy’s sign. When the kheṭas lack strength, the results come in dreams and thoughts."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "तद्दुष्टफलशान्त्यर्थमपि चाज्ञातजन्मनाम् ।\nफलपक्त्या दशा ज्ञेया वर्तमाना नभःसदाम्",
-      "iast": "tadduṣṭaphalaśāntyarthamapi cājñātajanmanām |\nphalapaktyā daśā jñeyā vartamānā nabhaḥsadām"
+      "iast": "tadduṣṭaphalaśāntyarthamapi cājñātajanmanām |\nphalapaktyā daśā jñeyā vartamānā nabhaḥsadām",
+      "workingTranslation": {
+        "ru": "Чтобы отвести дурные плоды этих небожителей, по созреванию плодов следует распознавать, чья даша идёт сейчас, в том числе у тех, чьё время рождения неизвестно.",
+        "en": "To ward off the ill effects of these dwellers in the sky, one should identify the current daśā by the ripening of its results, even for those whose time of birth is unknown."
+      }
     }
   ]
 }

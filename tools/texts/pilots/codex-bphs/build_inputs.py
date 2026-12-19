@@ -97,6 +97,8 @@ def main() -> None:
         "notes": [
             "Chapter 60 has the number 12 twice; treat the input number sequence as authoritative and do not renumber.",
             "Chapter 3 was translated in the pilot and is excluded from job-order.txt. input/ch-003.json stays in place only for an optional independent cross-check; the default book pass covers the other 96 chapters.",
+            "Chapters 16, 18, 20, 22, 23 and 35 follow Jhā (1952). See review/jha-1952.sources.md for page references, review/duplicate-chapters.sources.md for the first restoration and review/SUMMARY-2.md for the subsequent review.",
+            "43.18 removes a stray virāma after anusvāra in Wikisource oldid=85821.",
         ],
     }
     MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -118,12 +118,14 @@ export function ChapterReader({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const firstMatchRef = useRef<HTMLElement | null>(null);
 
-  const wikilink =
-    docSource === 'corpus' &&
-    /^https:\/\/sa\.wikisource\.org\/w\/index\.php\?oldid=\d+$/.test(
-      doc?.attribution?.sanskritSource ?? '',
-    )
-      ? doc?.attribution?.sanskritSource
+  const url = docSource === 'corpus' ? doc?.attribution?.sanskritSource : undefined;
+  const jhaScan =
+    /^https:\/\/archive\.org\/details\/hpyq-brihat-parashara-hora-shastram-by-parashara-praudh\/page\/n\d+\/mode\/1up$/.test(
+      url ?? '',
+    );
+  const sourceLink =
+    jhaScan || /^https:\/\/sa\.wikisource\.org\/w\/index\.php\?oldid=\d+$/.test(url ?? '')
+      ? url
       : undefined;
   const workingCount = doc?.passages.filter((p) => p.workingTranslation?.[locale]).length ?? 0;
   const synopsisOnlyCount =
@@ -134,11 +136,12 @@ export function ChapterReader({
   const citedSource = highlightTerm?.sources.find(
     (s) =>
       s.treatiseId === treatiseId &&
+      !jhaScan &&
       s.edition === 'sa-wikisource' &&
       String(s.chapter) === chapter &&
       s.verses === verseRef,
   );
-  const staleCitation = Boolean(wikilink && highlightTerm && verseRef && !citedSource);
+  const staleCitation = Boolean(sourceLink && highlightTerm && verseRef && !citedSource);
   const chapterEntries = useMemo(
     () => getEntriesForChapter(ALL_KNOWLEDGE_ENTRIES, treatiseId, chapter),
     [treatiseId, chapter],
@@ -276,17 +279,23 @@ export function ChapterReader({
             {treatise.fullName[locale]}
           </button>
           <span className="pedia-kicker-sep">·</span>
-          {wikilink ? (
+          {sourceLink ? (
             <>
-              <a href={wikilink} target="_blank" rel="noreferrer">
-                {ru ? 'Викитека · оригинал и история' : 'Wikisource · original and history'}
+              <a href={sourceLink} target="_blank" rel="noreferrer">
+                {jhaScan
+                  ? ru
+                    ? 'Джха, 1952 · скан'
+                    : 'Jhā, 1952 · scan'
+                  : ru
+                    ? 'Викитека · оригинал и история'
+                    : 'Wikisource · original and history'}
               </a>
               <a
                 href="https://creativecommons.org/licenses/by-sa/4.0/"
                 target="_blank"
                 rel="noreferrer"
               >
-                CC BY-SA 4.0
+                {jhaScan && (ru ? 'Перевод · ' : 'Translation · ')}CC BY-SA 4.0
               </a>
             </>
           ) : (
@@ -297,7 +306,9 @@ export function ChapterReader({
                     ? 'Локальный файл'
                     : 'Local file'
                   : BUNDLED_CHAPTERS[treatiseId]
-                    ? 'Saṃskṛta Wikisource'
+                    ? ru
+                      ? 'Издание приложения'
+                      : 'Bundled edition'
                     : treatise.edition)}
             </span>
           )}
@@ -305,8 +316,8 @@ export function ChapterReader({
             <button type="button" className="btn" onClick={onSwitchEdition}>
               {localEdition
                 ? ru
-                  ? 'Открыть издание Викитеки'
-                  : 'Read Wikisource edition'
+                  ? 'Открыть издание приложения'
+                  : 'Read bundled edition'
                 : ru
                   ? 'Открыть мой файл'
                   : 'Read my file'}
@@ -525,17 +536,23 @@ export function ChapterReader({
             </div>
           </div>
 
-          {wikilink && (
+          {sourceLink && (
             <p className="pedia-edition-note">
-              {ru ? 'Санскрит · IAST автоматически.' : 'Sanskrit · automated IAST.'}{' '}
+              {jhaScan
+                ? ru
+                  ? 'Санскрит по печатному изданию · IAST.'
+                  : 'Sanskrit from the printed edition · IAST.'
+                : ru
+                  ? 'Санскрит · IAST автоматически.'
+                  : 'Sanskrit · automated IAST.'}{' '}
               {workingCount > 0 && synopsisOnlyCount > 0
                 ? ru
                   ? `Рабочий перевод с санскрита для ${workingCount} строф и краткий пересказ ещё для ${synopsisOnlyCount} строф (из ${doc.passages.length}), без академической рецензии.`
-                  : `Working Sanskrit translation for ${workingCount} stanzas and AI-assisted synopses for ${synopsisOnlyCount} more (of ${doc.passages.length}), without scholarly review.`
+                  : `Working translation from Sanskrit for ${workingCount} stanzas and AI-assisted synopses for ${synopsisOnlyCount} more (of ${doc.passages.length}), without scholarly review.`
                 : workingCount > 0
                   ? ru
-                    ? `Рабочий перевод с санскрита для ${workingCount} из ${doc.passages.length} строф, без академической рецензии.`
-                    : `Working Sanskrit translation for ${workingCount} of ${doc.passages.length} stanzas, without scholarly review.`
+                    ? `Рабочий перевод с санскрита охватывает ${workingCount} из ${doc.passages.length} строф. Подготовлен с помощью ИИ без внешней филологической рецензии.`
+                    : `AI-assisted working translation from Sanskrit for ${workingCount} of ${doc.passages.length} stanzas. No external scholarly review.`
                   : synopsisOnlyCount > 0
                     ? ru
                       ? `Краткий пересказ для ${synopsisOnlyCount} из ${doc.passages.length} строф подготовлен с помощью ИИ. Это ориентир для чтения, без филологической рецензии.`
@@ -629,7 +646,7 @@ export function ChapterReader({
                     )}
                   </div>
 
-                  {wikilink &&
+                  {sourceLink &&
                     passage.id === firstMatchId &&
                     citedSource?.contextOnly &&
                     citedSource.note && (
@@ -664,8 +681,8 @@ export function ChapterReader({
                         {translation.kind === 'working' && (
                           <span className="pedia-reading-kind">
                             {ru
-                              ? 'Рабочий перевод с санскрита · без рецензии'
-                              : 'Working translation from Sanskrit · unreviewed'}
+                              ? 'Рабочий перевод с санскрита · без внешней рецензии'
+                              : 'Working translation from Sanskrit · no external review'}
                           </span>
                         )}
                         {translation.kind === 'synopsis' && (
@@ -717,7 +734,7 @@ export function ChapterReader({
 
           {doc.attribution && (
             <footer className="pedia-chapter-attribution">
-              {doc.attribution.sanskritSource && !wikilink && (
+              {doc.attribution.sanskritSource && !sourceLink && (
                 <div>
                   <strong>{ru ? 'Санскритский корпус: ' : 'Sanskrit source: '}</strong>
                   {doc.attribution.sanskritSource}
@@ -725,9 +742,9 @@ export function ChapterReader({
               )}
               {doc.attribution.translationNote?.[locale] && (
                 <div>
-                  {wikilink && (
-                    <a href={wikilink} target="_blank" rel="noreferrer">
-                      Wikisource · CC BY-SA 4.0.{' '}
+                  {sourceLink && (
+                    <a href={sourceLink} target="_blank" rel="noreferrer">
+                      {jhaScan ? 'Sītārāma Jhā · 1952. ' : 'Wikisource · CC BY-SA 4.0. '}
                     </a>
                   )}
                   {doc.attribution.translationNote[locale]}

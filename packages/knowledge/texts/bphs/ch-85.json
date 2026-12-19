@@ -20,28 +20,56 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथाऽन्यत् संप्रवक्ष्यामि सुलग्ने सुग्रहेष्वपि ।\nयदन्यकारणेनापि भवेज्जन्माऽशुभप्रदम्",
-      "iast": "athā'nyat saṃpravakṣyāmi sulagne sugraheṣvapi |\nyadanyakāraṇenāpi bhavejjanmā'śubhapradam"
+      "iast": "athā'nyat saṃpravakṣyāmi sulagne sugraheṣvapi |\nyadanyakāraṇenāpi bhavejjanmā'śubhapradam",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу ещё об одном. Даже при благоприятной лагне и благоприятных грахах рождение по иной причине может принести дурной плод.",
+        "en": "Now I shall explain another matter. Even with a favourable lagna and favourable grahas, a birth may bring ill for some other reason."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "दर्शे कृष्णाचतुर्दश्यां विष्ट्यां सोदरभे तथा ।\nपितृभे सूर्यसंक्रान्तौ पातेऽर्केन्दुग्रहे तथा",
-      "iast": "darśe kṛṣṇācaturdaśyāṃ viṣṭyāṃ sodarabhe tathā |\npitṛbhe sūryasaṃkrāntau pāte'rkendugrahe tathā"
+      "iast": "darśe kṛṣṇācaturdaśyāṃ viṣṭyāṃ sodarabhe tathā |\npitṛbhe sūryasaṃkrāntau pāte'rkendugrahe tathā",
+      "workingTranslation": {
+        "ru": "В новолуние, в четырнадцатый титхи тёмной половины месяца, при Вишти, в накшатре родного брата или сестры, в накшатре отца, при вступлении Сурьи в новый знак, при пате, при затмении Арки или Инду…",
+        "en": "At new moon, on the fourteenth tithi of the dark fortnight, during Viṣṭi, under the nakṣatra of a sibling or of the father, at Sūrya’s ingress into a sign, at a pāta, at an eclipse of Arka or Indu…"
+      },
+      "commentary": {
+        "ru": "Неясно, самостоятельное ли условие pāta «падение, узел» или часть указания на затмение.",
+        "en": "pāta, “fall, node”, may be a separate condition or part of the eclipse reference."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "व्यतीपातादिदुर्योगे गण्डान्ते त्रिविधेऽपि वा ।\nयमघण्टेऽवभे दग्धयोगे त्रीतरजन्म च",
-      "iast": "vyatīpātādiduryoge gaṇḍānte trividhe'pi vā |\nyamaghaṇṭe'vabhe dagdhayoge trītarajanma ca"
+      "iast": "vyatīpātādiduryoge gaṇḍānte trividhe'pi vā |\nyamaghaṇṭe'vabhe dagdhayoge trītarajanma ca",
+      "workingTranslation": {
+        "ru": "…при дурной йоге, такой как Вьятипата, при любом из трёх видов ганданты, при Ямагханте, при [Аваме], в Дагдха-йогу, при рождении ребёнка иного [пола] после троих…",
+        "en": "…under an adverse yoga such as Vyatīpāta, at any of the three kinds of gaṇḍānta, at Yamaghaṇṭa, at [Avama], under Dagdha yoga, at the birth of a child of the other [sex] after three…"
+      },
+      "commentary": {
+        "ru": "Чтение названия Авама предположительно. Возможно, ’vabhe содержит указание на накшатру.",
+        "en": "The name Avama is tentative. ’vabhe may refer to a nakṣatra."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "प्रसवस्य त्रिकारेऽपि ज्ञेयं जन्माऽशुभप्रदम् ।\nशान्त्या भवति कल्याणं तदुपायं च वच्म्यहम्",
-      "iast": "prasavasya trikāre'pi jñeyaṃ janmā'śubhapradam |\nśāntyā bhavati kalyāṇaṃ tadupāyaṃ ca vacmyaham"
+      "iast": "prasavasya trikāre'pi jñeyaṃ janmā'śubhapradam |\nśāntyā bhavati kalyāṇaṃ tadupāyaṃ ca vacmyaham",
+      "workingTranslation": {
+        "ru": "…а также при [отклонениях в ходе родов] знай, что рождение приносит дурной плод. Умиротворение приносит благо. Я расскажу и о том, как его совершить.",
+        "en": "…and also in cases of [abnormal delivery], know that birth brings ill. Appeasement brings good, and I shall tell you how to perform it."
+      },
+      "commentary": {
+        "ru": "В обеих записях trikāre, что может указывать на тройные роды.",
+        "en": "Both scripts read trikāre, possibly indicating the birth of triplets."
+      }
     }
   ]
 }

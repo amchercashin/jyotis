@@ -20,175 +20,295 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "यच्छास्त्रं ब्रह्मणा प्रोक्तं नारदाय महात्मने ।\nतदेव शौनकादिभ्यो नारदः प्राह सादरम्",
-      "iast": "yacchāstraṃ brahmaṇā proktaṃ nāradāya mahātmane |\ntadeva śaunakādibhyo nāradaḥ prāha sādaram"
+      "iast": "yacchāstraṃ brahmaṇā proktaṃ nāradāya mahātmane |\ntadeva śaunakādibhyo nāradaḥ prāha sādaram",
+      "workingTranslation": {
+        "ru": "Учение, которое Брахма изложил великому духом Нараде, сам Нарада с почтением передал Шаунаке и другим [мудрецам].",
+        "en": "The teaching that Brahmā imparted to the great-souled Nārada, Nārada himself reverently passed on to Śaunaka and the other [sages]."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "ततो मया यथा ज्ञातं तुभ्यमुक्तं तथा द्विज ।\nनासूयकाय दातव्यं परनिन्दारताय वा",
-      "iast": "tato mayā yathā jñātaṃ tubhyamuktaṃ tathā dvija |\nnāsūyakāya dātavyaṃ paranindāratāya vā"
+      "iast": "tato mayā yathā jñātaṃ tubhyamuktaṃ tathā dvija |\nnāsūyakāya dātavyaṃ paranindāratāya vā",
+      "workingTranslation": {
+        "ru": "А я, о дваждырождённый, поведал тебе это учение так, как сам его постиг. Не следует передавать его завистнику или тому, кто любит порочить других…",
+        "en": "And I, O twice-born one, have told you this teaching as I came to understand it. It should not be given to the envious or to one who delights in speaking ill of others…"
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "जडाय दुर्विनीताय नाज्ञाताय कदाचन ।\nदेयमेतत्सुरिलाय भक्ताय सत्यवादिने",
-      "iast": "jaḍāya durvinītāya nājñātāya kadācana |\ndeyametatsurilāya bhaktāya satyavādine"
+      "iast": "jaḍāya durvinītāya nājñātāya kadācana |\ndeyametatsurilāya bhaktāya satyavādine",
+      "workingTranslation": {
+        "ru": "…тупому, невоспитанному и тем более тому, кого вовсе не знаешь. Его следует передавать [добронравному], преданному, правдивому…",
+        "en": "…to the dull or ill-mannered, and never to a stranger. It should be given to one who is [of good character], devoted and truthful…"
+      },
+      "commentary": {
+        "ru": "Первое определение достойного ученика повреждено.",
+        "en": "The first attribute of a worthy pupil is corrupt."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "मेधाविने विनीताय सम्यग् ज्ञातकुलाय च ।\nपुण्यदं ज्यौतिषं शास्त्रमग्र्यं वेदाङ्गमुत्तमम्",
-      "iast": "medhāvine vinītāya samyag jñātakulāya ca |\npuṇyadaṃ jyautiṣaṃ śāstramagryaṃ vedāṅgamuttamam"
+      "iast": "medhāvine vinītāya samyag jñātakulāya ca |\npuṇyadaṃ jyautiṣaṃ śāstramagryaṃ vedāṅgamuttamam",
+      "workingTranslation": {
+        "ru": "…понятливому, скромному, чей род хорошо известен. Наука джйотиша приносит заслугу, она первейшая и превосходнейшая из веданг.",
+        "en": "…intelligent and modest, and whose family is well known. The science of jyotiṣa confers merit and is the foremost and most excellent of the Vedāṅgas."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "जानाति कालमानं यो ग्रहर्क्षाणां च संस्थितिम् ।\nहोराशास्त्रमिदं सम्यक् स विजानाति नाऽपरः",
-      "iast": "jānāti kālamānaṃ yo graharkṣāṇāṃ ca saṃsthitim |\nhorāśāstramidaṃ samyak sa vijānāti nā'paraḥ"
+      "iast": "jānāti kālamānaṃ yo graharkṣāṇāṃ ca saṃsthitim |\nhorāśāstramidaṃ samyak sa vijānāti nā'paraḥ",
+      "workingTranslation": {
+        "ru": "Кто знает меры времени и расположение грах и накшатр, тот и только тот верно постигает эту хора-шастру.",
+        "en": "Only one who knows the measures of time and the positions of the grahas and nakṣatras rightly understands this horāśāstra."
+      },
+      "commentary": {
+        "ru": "В graharkṣāṇām возможно также «грах и знаков».",
+        "en": "graharkṣāṇām may also mean “of grahas and signs”."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "होराशास्त्रार्थतत्त्वज्ञः सत्यवाग् विजितेन्द्रियः ।\nशुभाऽशुभं फलं वक्ति सत्यं तद्वचनं भवेत्",
-      "iast": "horāśāstrārthatattvajñaḥ satyavāg vijitendriyaḥ |\nśubhā'śubhaṃ phalaṃ vakti satyaṃ tadvacanaṃ bhavet"
+      "iast": "horāśāstrārthatattvajñaḥ satyavāg vijitendriyaḥ |\nśubhā'śubhaṃ phalaṃ vakti satyaṃ tadvacanaṃ bhavet",
+      "workingTranslation": {
+        "ru": "Когда знающий самую суть хора-шастры, правдивый и обуздавший чувства, предсказывает благой или дурной плод, слово его сбывается.",
+        "en": "When one who knows the essential meaning of horāśāstra, speaks truth and has mastered the senses predicts a result, good or ill, his words come true."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "ये सुशास्त्रं पठन्तीदं ये वा शृण्वन्ति भक्तितः ।\nतेषांमायुर्बलं वित्तं वृद्धिमेति यशः सदा",
-      "iast": "ye suśāstraṃ paṭhantīdaṃ ye vā śṛṇvanti bhaktitaḥ |\nteṣāṃmāyurbalaṃ vittaṃ vṛddhimeti yaśaḥ sadā"
+      "iast": "ye suśāstraṃ paṭhantīdaṃ ye vā śṛṇvanti bhaktitaḥ |\nteṣāṃmāyurbalaṃ vittaṃ vṛddhimeti yaśaḥ sadā",
+      "workingTranslation": {
+        "ru": "У тех, кто читает этот прекрасный труд или с преданностью слушает его, непрестанно возрастают срок жизни, сила, богатство и слава.",
+        "en": "Those who study this excellent treatise or listen to it with devotion ever increase in length of life, strength, wealth and renown."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "इत्थं पराशरेणोक्तं होराशास्त्रं चमत्कृतम् ।\nनवं नवजनप्रीत्यै विविधाध्यायसंयुतम्",
-      "iast": "itthaṃ parāśareṇoktaṃ horāśāstraṃ camatkṛtam |\nnavaṃ navajanaprītyai vividhādhyāyasaṃyutam"
+      "iast": "itthaṃ parāśareṇoktaṃ horāśāstraṃ camatkṛtam |\nnavaṃ navajanaprītyai vividhādhyāyasaṃyutam",
+      "workingTranslation": {
+        "ru": "Так Парашара изложил эту дивную хора-шастру, новую, на радость тем, кто впервые с ней знакомится, состоящую из множества разных глав…",
+        "en": "Thus Parāśara set forth this wondrous horāśāstra, a new work in many diverse chapters, for the delight of those new to it…"
+      },
+      "commentary": {
+        "ru": "Возможно, navajana означает новое поколение.",
+        "en": "navajana may mean a new generation."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "श्रेष्ठं जगद्धितायेदं मैत्रेयाय द्विजन्मने ।\nततः प्रचरितं पृथ्व्यामादृतं सादरं जनैः",
-      "iast": "śreṣṭhaṃ jagaddhitāyedaṃ maitreyāya dvijanmane |\ntataḥ pracaritaṃ pṛthvyāmādṛtaṃ sādaraṃ janaiḥ"
+      "iast": "śreṣṭhaṃ jagaddhitāyedaṃ maitreyāya dvijanmane |\ntataḥ pracaritaṃ pṛthvyāmādṛtaṃ sādaraṃ janaiḥ",
+      "workingTranslation": {
+        "ru": "…эту превосходную науку он передал дваждырождённому Майтрее на благо мира. С тех пор она распространилась по земле, и люди приняли её с глубоким почтением.",
+        "en": "…this excellent teaching he imparted to the twice-born Maitreya for the good of the world. It then spread across the earth and was received with deep respect."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "ग्रन्थेऽस्मिन् पृथगध्यायैर्विषया विनिवेशिताः ।\nसृष्टिक्रमोऽवताराश्च गुणाः खेटस्य भस्य च",
-      "iast": "granthe'smin pṛthagadhyāyairviṣayā viniveśitāḥ |\nsṛṣṭikramo'vatārāśca guṇāḥ kheṭasya bhasya ca"
+      "iast": "granthe'smin pṛthagadhyāyairviṣayā viniveśitāḥ |\nsṛṣṭikramo'vatārāśca guṇāḥ kheṭasya bhasya ca",
+      "workingTranslation": {
+        "ru": "В этой книге темы распределены по отдельным главам. Сначала идут порядок сотворения мира, аватары, свойства кхет и знаков…",
+        "en": "The subjects in this book are arranged in separate chapters. First come the order of creation, the avatāras, the qualities of the kheṭas and signs…"
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "विशेषलग्नं वर्गाश्च तद्विवेकश्च राशिदृक् ।\nअरिष्टं तद्विभङ्गश्च विवेको भावजस्तथा",
-      "iast": "viśeṣalagnaṃ vargāśca tadvivekaśca rāśidṛk |\nariṣṭaṃ tadvibhaṅgaśca viveko bhāvajastathā"
+      "iast": "viśeṣalagnaṃ vargāśca tadvivekaśca rāśidṛk |\nariṣṭaṃ tadvibhaṅgaśca viveko bhāvajastathā",
+      "workingTranslation": {
+        "ru": "…особая лагна, варги и их различение, дришти раши, аришта и её устранение, а также суждение по бхавам.",
+        "en": "…the special lagna, the vargas and their distinctions, the aspects of the rāśis, ariṣṭa and its cancellation, and judgement from the bhāvas."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "भावानां च फलाध्यायो भावेशोत्थफलं तथा ।\nअप्रकाशफलं स्पष्टखेटदृष्टिप्रसाधनम्",
-      "iast": "bhāvānāṃ ca phalādhyāyo bhāveśotthaphalaṃ tathā |\naprakāśaphalaṃ spaṣṭakheṭadṛṣṭiprasādhanam"
+      "iast": "bhāvānāṃ ca phalādhyāyo bhāveśotthaphalaṃ tathā |\naprakāśaphalaṃ spaṣṭakheṭadṛṣṭiprasādhanam",
+      "workingTranslation": {
+        "ru": "Далее следуют глава о плодах бхав, плоды их владык, плоды несветящихся [грах] и точное вычисление дришти кхет.",
+        "en": "Then come the chapter on the results of the bhāvas, the results of their lords, those of the non-luminous [grahas] and the exact calculation of the aspects of the kheṭas."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "ततः स्पष्टबलाध्यायः इष्टकष्टप्रसाधनम् ।\nपदं चोपपदं तद्वदर्गला त्वथ कारकाः",
-      "iast": "tataḥ spaṣṭabalādhyāyaḥ iṣṭakaṣṭaprasādhanam |\npadaṃ copapadaṃ tadvadargalā tvatha kārakāḥ"
+      "iast": "tataḥ spaṣṭabalādhyāyaḥ iṣṭakaṣṭaprasādhanam |\npadaṃ copapadaṃ tadvadargalā tvatha kārakāḥ",
+      "workingTranslation": {
+        "ru": "Затем — глава о точной силе, вычисление ишты и кашты, пада и упапада, аргала и далее караки.",
+        "en": "Next are the chapter on exact strength, the calculation of iṣṭa and kaṣṭa, the pada and upapada, argalā and then the kārakas."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "कारकांशफलं योगकारकाध्याय एव च ।\nनाभसा विविधा योगाश्चन्द्रयोगोऽर्कयोगकः",
-      "iast": "kārakāṃśaphalaṃ yogakārakādhyāya eva ca |\nnābhasā vividhā yogāścandrayogo'rkayogakaḥ"
+      "iast": "kārakāṃśaphalaṃ yogakārakādhyāya eva ca |\nnābhasā vividhā yogāścandrayogo'rkayogakaḥ",
+      "workingTranslation": {
+        "ru": "За ними — плоды каракамши и глава о йогакараках, набхаса-йоги, разнообразные йоги, йоги Чандры и Арки.",
+        "en": "These are followed by the results of the kārakāṃśa and the chapter on yogakārakas, the nābhasa yogas, miscellaneous yogas and the yogas of Candra and Arka."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "राजयोगस्ततः प्रोक्तो राजसम्बन्धयोगकः ।\nविशेषधनयोगाश्च योगा दारिद्र्यकारकाः",
-      "iast": "rājayogastataḥ prokto rājasambandhayogakaḥ |\nviśeṣadhanayogāśca yogā dāridryakārakāḥ"
+      "iast": "rājayogastataḥ prokto rājasambandhayogakaḥ |\nviśeṣadhanayogāśca yogā dāridryakārakāḥ",
+      "workingTranslation": {
+        "ru": "Затем изложены раджа-йога, йога связи с царём, особые йоги богатства и йоги, приносящие бедность.",
+        "en": "Then come rāja yoga, the yoga of association with a king, special yogas of wealth and yogas that bring poverty."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "आयुर्मारकभेदाश्च ग्रहावस्थाः फलान्विताः ।\nनानाविधदशाध्यायास्तत्फलाध्यायः संयुताः",
-      "iast": "āyurmārakabhedāśca grahāvasthāḥ phalānvitāḥ |\nnānāvidhadaśādhyāyāstatphalādhyāyaḥ saṃyutāḥ"
+      "iast": "āyurmārakabhedāśca grahāvasthāḥ phalānvitāḥ |\nnānāvidhadaśādhyāyāstatphalādhyāyaḥ saṃyutāḥ",
+      "workingTranslation": {
+        "ru": "Далее — срок жизни и разновидности марак, состояния грах с их плодами, главы о разных дашах вместе с [главами] об их плодах…",
+        "en": "Next come the span of life and the kinds of mārakas, the states of the grahas with their results, and chapters on the various daśās together with [chapters] on their results…"
+      },
+      "commentary": {
+        "ru": "Возможно, о плодах упомянута одна глава.",
+        "en": "Only one chapter on results may be mentioned."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "अन्तःप्रत्यन्तरप्राणसूक्ष्मसंज्ञाश्च तद्भिदाः ।\nसूर्याद्यष्टकवर्गश्च त्रिकोणपरिशोधनम्",
-      "iast": "antaḥpratyantaraprāṇasūkṣmasaṃjñāśca tadbhidāḥ |\nsūryādyaṣṭakavargaśca trikoṇapariśodhanam"
+      "iast": "antaḥpratyantaraprāṇasūkṣmasaṃjñāśca tadbhidāḥ |\nsūryādyaṣṭakavargaśca trikoṇapariśodhanam",
+      "workingTranslation": {
+        "ru": "…и подразделения даш, именуемые антара, пратьянтара, прана и сукшма. Далее идут аштакаварга Сурьи и других [грах], вычитание по триконам…",
+        "en": "…and the subdivisions of the daśās called antara, pratyantara, prāṇa and sūkṣma. Then come the aṣṭakavarga of Sūrya and the other [grahas], reduction by trines…"
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "एकाधिपत्यसंशुद्धिस्ततः पिण्डप्रसाधनम् ।\nततश्चाऽष्टकवर्गाणां प्रस्फुटानि फलानि च",
-      "iast": "ekādhipatyasaṃśuddhistataḥ piṇḍaprasādhanam |\ntataścā'ṣṭakavargāṇāṃ prasphuṭāni phalāni ca"
+      "iast": "ekādhipatyasaṃśuddhistataḥ piṇḍaprasādhanam |\ntataścā'ṣṭakavargāṇāṃ prasphuṭāni phalāni ca",
+      "workingTranslation": {
+        "ru": "…вычитание для владений одного владыки, затем вычисление пинды и подробное изложение плодов аштакаварг.",
+        "en": "…reduction for common lordship, then calculation of the piṇḍa and a detailed account of the results of the aṣṭakavargas."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "ततोऽप्यष्टकवर्गायुःसाधनं च ततः परम् ।\nसमुदायाष्टवर्गोत्थफलाध्यायः परिस्फुटः",
-      "iast": "tato'pyaṣṭakavargāyuḥsādhanaṃ ca tataḥ param |\nsamudāyāṣṭavargotthaphalādhyāyaḥ parisphuṭaḥ"
+      "iast": "tato'pyaṣṭakavargāyuḥsādhanaṃ ca tataḥ param |\nsamudāyāṣṭavargotthaphalādhyāyaḥ parisphuṭaḥ",
+      "workingTranslation": {
+        "ru": "Затем — определение срока жизни по аштакаварге, а за ним подробная глава о плодах Самудая-аштаварги.",
+        "en": "Next is the determination of the span of life from the aṣṭakavarga, followed by a detailed chapter on the results of the Samudāya aṣṭavarga."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "ग्रहरश्मिफलाध्यायः सुदर्शनफलं तथा ।\nमहापुरुषचिह्नानि महाभूतफलानि च",
-      "iast": "graharaśmiphalādhyāyaḥ sudarśanaphalaṃ tathā |\nmahāpuruṣacihnāni mahābhūtaphalāni ca"
+      "iast": "graharaśmiphalādhyāyaḥ sudarśanaphalaṃ tathā |\nmahāpuruṣacihnāni mahābhūtaphalāni ca",
+      "workingTranslation": {
+        "ru": "Далее — глава о плодах лучей грах, плоды Сударшаны, признаки махапуруш и плоды великих стихий.",
+        "en": "Then come the chapter on the results of the rays of the grahas, the results of Sudarśana, the marks of the mahāpuruṣas and the results of the great elements."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "गुणत्रयफलाध्यायस्ततोऽप्यज्ञातजन्मनाम् ।\nजन्मलग्नादिविज्ञानं प्रव्रज्यालक्षणानि च",
-      "iast": "guṇatrayaphalādhyāyastato'pyajñātajanmanām |\njanmalagnādivijñānaṃ pravrajyālakṣaṇāni ca"
+      "iast": "guṇatrayaphalādhyāyastato'pyajñātajanmanām |\njanmalagnādivijñānaṃ pravrajyālakṣaṇāni ca",
+      "workingTranslation": {
+        "ru": "После главы о плодах трёх гун — определение лагны рождения и прочих данных для тех, чьё время рождения неизвестно, и признаки ухода из мира.",
+        "en": "After the chapter on the results of the three guṇas come the determination of the birth lagna and other particulars for those whose time of birth is unknown, and the signs of renunciation."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "स्त्रीणां च फलवैष्ट्यमङ्गलक्ष्मफलानि च ।\nपूर्वपापोत्थशापोत्थयोगा वैपुत्र्यकारकाः",
-      "iast": "strīṇāṃ ca phalavaiṣṭyamaṅgalakṣmaphalāni ca |\npūrvapāpotthaśāpotthayogā vaiputryakārakāḥ"
+      "iast": "strīṇāṃ ca phalavaiṣṭyamaṅgalakṣmaphalāni ca |\npūrvapāpotthaśāpotthayogā vaiputryakārakāḥ",
+      "workingTranslation": {
+        "ru": "Изложены особенности плодов для женщин, плоды телесных признаков и йоги, возникающие от прежних грехов и от проклятий, лишающие сыновей…",
+        "en": "The special features of the results for women are described, the results of bodily marks and the yogas arising from past sins and from curses, that deprive one of sons…"
+      },
+      "commentary": {
+        "ru": "Возможны две группы йог, от прежних грехов и от проклятий.",
+        "en": "Two groups of yogas may arise respectively from past sins and from curses."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "सत्पुत्रप्राप्त्युपायाश्च सहैव प्रतिपादिताः ।\nजन्मन्यनिष्टलग्नर्क्षतिथ्यादिप्रतिपादनम्",
-      "iast": "satputraprāptyupāyāśca sahaiva pratipāditāḥ |\njanmanyaniṣṭalagnarkṣatithyādipratipādanam"
+      "iast": "satputraprāptyupāyāśca sahaiva pratipāditāḥ |\njanmanyaniṣṭalagnarkṣatithyādipratipādanam",
+      "workingTranslation": {
+        "ru": "…а вместе с ними и способы обрести достойного сына. Описаны также неблагоприятные при рождении лагны, накшатры, титхи и прочие [условия]…",
+        "en": "…together with the means of obtaining a worthy son. The lagnas, nakṣatras, tithis and other [conditions] unfavourable at birth are also described…"
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "तत्तच्छान्तिविधिश्चैव संक्षेपेण प्रदर्शितः ।\nप्रसवस्य विकाराश्च कथिताः शान्तिसंयुताः",
-      "iast": "tattacchāntividhiścaiva saṃkṣepeṇa pradarśitaḥ |\nprasavasya vikārāśca kathitāḥ śāntisaṃyutāḥ"
+      "iast": "tattacchāntividhiścaiva saṃkṣepeṇa pradarśitaḥ |\nprasavasya vikārāśca kathitāḥ śāntisaṃyutāḥ",
+      "workingTranslation": {
+        "ru": "…и для каждого вкратце показан порядок умиротворения. Рассказано и об отклонениях при родах вместе с соответствующими обрядами умиротворения.",
+        "en": "…and the rite of appeasement for each is briefly set out. Abnormalities at birth are also described together with their rites of appeasement."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "एवं जातकवर्येऽत्र निविष्टा विषयाः शतम् ।\nविज्ञाय विबुधास्त्वेतान् प्राप्नुवन्तु यशः श्रियम्",
-      "iast": "evaṃ jātakavarye'tra niviṣṭā viṣayāḥ śatam |\nvijñāya vibudhāstvetān prāpnuvantu yaśaḥ śriyam"
+      "iast": "evaṃ jātakavarye'tra niviṣṭā viṣayāḥ śatam |\nvijñāya vibudhāstvetān prāpnuvantu yaśaḥ śriyam",
+      "workingTranslation": {
+        "ru": "Так в этом превосходном труде о рождении собрано сто тем. Да обретут мудрые, постигнув их, славу и процветание!",
+        "en": "Thus a hundred subjects are gathered in this excellent treatise on birth. May the wise who master them attain renown and prosperity!"
+      }
     }
   ]
 }

@@ -1,173 +1,209 @@
 {
   "schemaVersion": 1,
   "treatiseId": "bphs",
-  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "edition": "Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. 113–115",
   "chapter": "23",
   "title": {
     "ru": "Двенадцатый дом",
     "en": "Twelfth house"
   },
   "attribution": {
-    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74903",
+    "sanskritSource": "https://archive.org/details/hpyq-brihat-parashara-hora-shastram-by-parashara-praudh/page/n124/mode/1up",
     "translationNote": {
-      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
-      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+      "ru": "Ситарама Джха, 2-е изд., Бенарес, 1952, с. 113–115. Санскритские строфы набраны по скану eGangotri. Деванагари восстановлена из IAST. Рабочие переводы на русский и английский сверены с этим текстом в ходе внутренней ИИ-проверки.",
+      "en": "Sītārāma Jhā, 2nd ed., Banaras, 1952, pp. 113–115. Sanskrit stanzas transcribed from the eGangotri scan. Devanagari generated from IAST. The Russian and English working translations were checked against this text in an internal AI review."
     }
+  },
+  "intro": {
+    "ru": "В Викитеке здесь повторяется текст главы 21. Глава 23 приведена по изданию Ситарамы Джха 1952 года.",
+    "en": "Wikisource repeats chapter 21 here. Chapter 23 follows Sītārāma Jhā’s 1952 edition."
   },
   "passages": [
     {
       "id": "v1",
       "number": "1",
       "kind": "shloka",
-      "devanagari": "कर्मभावफलं चाऽथ कथयामि तवाग्रतः।\nसृणु मैत्रेय तत्त्वेन ब्रह्मगर्गादिभाषितम्",
-      "iast": "karmabhāvaphalaṃ cā'tha kathayāmi tavāgrataḥ|\nsṛṇu maitreya tattvena brahmagargādibhāṣitam"
+      "devanagari": "अथाहं व्ययभावस्य कथयामि फलं द्विज।\nव्ययेशे शुभसंयुक्ते स्वभे स्वोच्चगतेऽपि वा",
+      "iast": "athāhaṃ vyayabhāvasya kathayāmi phalaṃ dvija|\nvyayeśe śubhasaṃyukte svabhe svoccagate'pi vā",
+      "workingTranslation": {
+        "ru": "Теперь, дваждырождённый, расскажу о плодах Вьяя-бхавы. Если владыка Вьяи соединён с благой [грахой], находится в своём раши или в своей учче…",
+        "en": "Now, twice-born one, I shall tell you the results of Vyaya-bhāva. If the lord of Vyaya joins a benefic, occupies his own rāśi or is in his own ucca…"
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
-      "devanagari": "सबले कर्मभावेशे स्वोच्चे स्वांशे स्वराशिगे।\nजातस्तातसुखेनाढ्यो यशस्वी शुभकर्मकृत्",
-      "iast": "sabale karmabhāveśe svocce svāṃśe svarāśige|\njātastātasukhenāḍhyo yaśasvī śubhakarmakṛt"
+      "devanagari": "व्यये च शुभसंयुक्ते शुभकार्ये व्ययस्तदा।\nचन्द्रो व्ययाधिपो धर्मलाभमन्त्रेषु संस्थितः",
+      "iast": "vyaye ca śubhasaṃyukte śubhakārye vyayastadā|\ncandro vyayādhipo dharmalābhamantreṣu saṃsthitaḥ",
+      "workingTranslation": {
+        "ru": "…а в самой Вьяе стоит благая [граха], расходы пойдут на благие дела. Если Чандра, владыка Вьяи, занимает Дхарму, Лабху или Мантру…",
+        "en": "…and Vyaya itself holds a benefic, the expenditure will be for good works. If Candra, as lord of Vyaya, occupies Dharma, Lābha or Mantra…"
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
-      "devanagari": "कर्माधिपो बलोनश्चेत् कर्मवैकल्यमादिशेत्।\nसैहिः केन्द्रत्रिकोणस्थो ज्योतिष्टोमादियागकृत्",
-      "iast": "karmādhipo balonaścet karmavaikalyamādiśet|\nsaihiḥ kendratrikoṇastho jyotiṣṭomādiyāgakṛt"
+      "devanagari": "स्वोच्चे स्वर्क्षे निजांशे वा लाभधर्मात्मजांशके।\nदिव्यागारादिपर्यङ्को दिव्यगन्धैकभोगवान्",
+      "iast": "svocce svarkṣe nijāṃśe vā lābhadharmātmajāṃśake|\ndivyāgārādiparyaṅko divyagandhaikabhogavān",
+      "workingTranslation": {
+        "ru": "…находится в своей учче, в своём раши или своей амше, в амшаке Лабхи, Дхармы или Атмаджи, у [человека] будут великолепные покои, ложе и прочее. Он будет наслаждаться отборными благовониями…",
+        "en": "…is in his own ucca, his own rāśi or his own aṃśa, in an aṃśaka of Lābha, Dharma or Ātmaja, [the man] will have splendid chambers, a couch and the like. He will delight in the finest perfumes…"
+      },
+      "commentary": {
+        "ru": "Перечень положений не позволяет уверенно отделить совместные условия от альтернатив. Сложное слово divyāgārādiparyaṃka допускает иные разборы.",
+        "en": "The list does not clearly distinguish joint conditions from alternatives. The compound divyāgārādiparyaṃka admits other analyses."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
-      "devanagari": "कर्मेशे शुभसंयुक्ते शुभस्थानगते तथा।\nराजद्वारे च वाणिज्ये सदा लाभोऽन्यथान्यथा",
-      "iast": "karmeśe śubhasaṃyukte śubhasthānagate tathā|\nrājadvāre ca vāṇijye sadā lābho'nyathānyathā"
+      "devanagari": "परार्ध्यरमणो दिव्यवस्त्रमाल्यादिभूषणः।\nपरार्ध्यसंयुतो विज्ञो दिनानि नयति प्रभुः",
+      "iast": "parārdhyaramaṇo divyavastramālyādibhūṣaṇaḥ|\nparārdhyasaṃyuto vijño dināni nayati prabhuḥ",
+      "workingTranslation": {
+        "ru": "…предаваться изысканным утехам и украшать себя прекрасными одеждами, гирляндами и прочим. Так проводит свои дни этот мудрый господин, обладающий всем лучшим.",
+        "en": "…enjoy the choicest pleasures and adorn himself with fine garments, garlands and the like. Thus does this discerning lord, endowed with the very best, pass his days."
+      },
+      "commentary": {
+        "ru": "parārdhyaramaṇaḥ может означать также «превосходный возлюбленный».",
+        "en": "parārdhyaramaṇaḥ may also mean “an excellent lover”."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
-      "devanagari": "दशमे पापसंयुक्ते लाभे पापसमन्विते।\nदुष्कृतिं लभते मर्त्यः स्वजनानां विदूषकः",
-      "iast": "daśame pāpasaṃyukte lābhe pāpasamanvite|\nduṣkṛtiṃ labhate martyaḥ svajanānāṃ vidūṣakaḥ"
+      "devanagari": "एवं स्वशत्रुनीचांशेऽष्टमांशे वाष्टमे रिपौ।\nसंस्थितः कुरुते जातं कान्तासुखविवर्जितम्",
+      "iast": "evaṃ svaśatrunīcāṃśe'ṣṭamāṃśe vāṣṭame ripau|\nsaṃsthitaḥ kurute jātaṃ kāntāsukhavivarjitam",
+      "workingTranslation": {
+        "ru": "Если же [Чандра] занимает амшу своего врага, амшу ничи, восьмую амшу, восьмой дом или Рипу, он лишает рождённого счастья с любимой…",
+        "en": "But if [Candra] occupies an enemy’s aṃśa, the aṃśa of nīca, the eighth aṃśa, the eighth house or Ripu, he deprives the person born of happiness with his beloved…"
+      },
+      "commentary": {
+        "ru": "Возможно раздельное перечисление своей и враждебной амш. Неясно, означает ли aṣṭamāṃśa восьмую долю или амшу восьмого дома.",
+        "en": "One’s own and an enemy’s aṃśas may be listed separately. aṣṭamāṃśa may mean an eighth part or an aṃśa of the eighth house."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
-      "devanagari": "कर्मेशे नाशराशिस्थे राहुणा संयुते तथा।\nजनद्वेषी महामूर्खो दुष्कृतिं लभते नरः",
-      "iast": "karmeśe nāśarāśisthe rāhuṇā saṃyute tathā|\njanadveṣī mahāmūrkho duṣkṛtiṃ labhate naraḥ"
+      "devanagari": "व्ययाधिक्यपरिक्लान्तं दिव्यभोगनिराकृतम्।\nस हि केन्द्रत्रिकोणस्थः स्वस्त्रियाऽलङ्कृतः स्वयम्",
+      "iast": "vyayādhikyapariklāntaṃ divyabhoganirākṛtam|\nsa hi kendratrikoṇasthaḥ svastriyā'laṅkṛtaḥ svayam",
+      "workingTranslation": {
+        "ru": "…изнуряет его чрезмерными расходами и отнимает у него изысканные удовольствия. Когда же [Чандра] в кендре или триконе, самого человека украшает его жена.",
+        "en": "…wears him down with excessive expenditure and denies him exquisite pleasures. But when [Candra] is in a kendra or a trikoṇa, the man himself is graced by his wife."
+      },
+      "commentary": {
+        "ru": "Вторая строка сжата. В ней предполагается смена подлежащего с владыки Вьяи на рождённого.",
+        "en": "The compressed second line appears to shift its subject from the lord of Vyaya to the native."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
-      "devanagari": "कर्मेशे द्यूनराशिस्थे मन्दभौमसमन्विते।\nद्यूनेशे पापसंयुते शिश्नोदरपरायणः",
-      "iast": "karmeśe dyūnarāśisthe mandabhaumasamanvite|\ndyūneśe pāpasaṃyute śiśnodaraparāyaṇaḥ"
+      "devanagari": "यथा लग्नात् फलं चैतदात्मनः परिकीर्तितम्।\nएवं भ्रात्रादिभावेषु तत्तत्सर्वं विचारयेत्",
+      "iast": "yathā lagnāt phalaṃ caitadātmanaḥ parikīrtitam|\nevaṃ bhrātrādibhāveṣu tattatsarvaṃ vicārayet",
+      "workingTranslation": {
+        "ru": "Как от лагны изложены эти плоды для самого человека, так по бхавам братьев и прочих [родных] рассмотри всё это для каждого из них.",
+        "en": "Just as these results have been set out from the lagna for the person himself, consider them in turn for his brothers and other [relatives] from their respective bhāvas."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
-      "devanagari": "तुङ्गराशिं समाश्रित्य कर्मेशे गुरुसंयुते।\nभाग्येशे कर्मराशिस्थे मानैश्वर्यप्रतापवान्",
-      "iast": "tuṅgarāśiṃ samāśritya karmeśe gurusaṃyute|\nbhāgyeśe karmarāśisthe mānaiśvaryapratāpavān"
+      "devanagari": "दृश्यचक्रार्धगाः खेटाः प्रत्यक्षफलदायकाः।\nअदृश्यार्धगताः खेटाः परोक्षे फलदाः स्मृताः",
+      "iast": "dṛśyacakrārdhagāḥ kheṭāḥ pratyakṣaphaladāyakāḥ|\nadṛśyārdhagatāḥ kheṭāḥ parokṣe phaladāḥ smṛtāḥ",
+      "workingTranslation": {
+        "ru": "Кхеты в видимой половине круга дают плоды на виду. Считается, что кхеты в невидимой половине дают плоды втайне.",
+        "en": "Kheṭas in the visible half of the circle yield their results openly. Those in the invisible half are said to yield their results in secret."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
-      "devanagari": "लाभेशे कर्मराशिस्थे कर्मेशे लग्नसंयुते।\nतावुभौ केन्द्रगौ वापि सुखजीवनभाग् भवेत्",
-      "iast": "lābheśe karmarāśisthe karmeśe lagnasaṃyute|\ntāvubhau kendragau vāpi sukhajīvanabhāg bhavet"
+      "devanagari": "व्ययस्थानगतोः राहुर्भौमार्किरविसंयुतः।\nतदीशेऽप्यर्कसंयुक्ते नरके पतनं भवेत्",
+      "iast": "vyayasthānagatoḥ rāhurbhaumārkiravisaṃyutaḥ|\ntadīśe'pyarkasaṃyukte narake patanaṃ bhavet",
+      "workingTranslation": {
+        "ru": "Если Раху в доме Вьяи в соединении с Бхаумой, Арки и Рави, а владыка этого дома также соединён с Аркой, [человек] падёт в ад.",
+        "en": "If Rāhu occupies the house of Vyaya together with Bhauma, Ārki and Ravi, and the lord of that house also joins Arka, [the person] will fall into hell."
+      },
+      "commentary": {
+        "ru": "Составное bhaumārkiravi принято как перечисление трёх грах. Возможно, имеются в виду отдельные варианты соединения.",
+        "en": "The compound bhaumārkiravi is read as a list of three grahas. Separate conjunctions may be intended."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
-      "devanagari": "कर्मेशे बलसंयुक्ते मीने गुरुसमन्विते।\nवस्त्राभरणसौख्यादि लभते नात्र संशयः",
-      "iast": "karmeśe balasaṃyukte mīne gurusamanvite|\nvastrābharaṇasaukhyādi labhate nātra saṃśayaḥ"
+      "devanagari": "व्ययस्थानगते सौम्ये तदीशे स्वोच्चराशिगे।\nशुभयुक्ते शुभैर्दृष्टे मोक्षः स्यान्नात्र संशयः",
+      "iast": "vyayasthānagate saumye tadīśe svoccarāśige|\nśubhayukte śubhairdṛṣṭe mokṣaḥ syānnātra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если в доме Вьяи стоит благая [граха], а его владыка в раши своей уччи, в соединении с благой [грахой] и под взглядом благих, несомненно наступит мокша.",
+        "en": "If a benefic occupies the house of Vyaya and its lord is in the rāśi of his ucca, joined by a benefic and aspected by benefics, mokṣa will follow without a doubt."
+      },
+      "commentary": {
+        "ru": "saumye может означать и самого Будху.",
+        "en": "saumye may also refer to Budha himself."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
-      "devanagari": "लाभस्थानगते सूर्ये राहुभौमसमन्विते।\nरविपुत्रेण संयुक्ते कर्मच्छेत्ता भवेन्नरः",
-      "iast": "lābhasthānagate sūrye rāhubhaumasamanvite|\nraviputreṇa saṃyukte karmacchettā bhavennaraḥ"
+      "devanagari": "व्ययेशे पापसंयुक्ते व्यये पापसमन्विते।\nपापग्रहेण संदृष्टे देशाद्देशान्तरं गतः",
+      "iast": "vyayeśe pāpasaṃyukte vyaye pāpasamanvite|\npāpagraheṇa saṃdṛṣṭe deśāddeśāntaraṃ gataḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи соединён с пагубной [грахой], а саму Вьяю занимает пагубная [граха] и на Вьяю падает пагубный взгляд, человек будет переходить из страны в страну.",
+        "en": "If the lord of Vyaya joins a malefic, while Vyaya itself holds a malefic and receives the aspect of a malefic graha, the person will travel from one country to another."
+      },
+      "commentary": {
+        "ru": "Взгляд может относиться и к владыке Вьяи.",
+        "en": "The aspect could also fall on the lord of Vyaya."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
-      "devanagari": "मीने जीवे भृगुयुते लग्नेशे बलसंयुते।\nस्वोच्चराशिगते चन्द्रे सम्यग्ज्ञानार्थवान् भवेत्",
-      "iast": "mīne jīve bhṛguyute lagneśe balasaṃyute|\nsvoccarāśigate candre samyagjñānārthavān bhavet"
+      "devanagari": "व्ययेशे शुभराशिस्थे व्ययर्क्षे शुभसंयुते।\nशुभग्रहेण संदृष्टे स्वदेशात् सञ्चरो भवेत्",
+      "iast": "vyayeśe śubharāśisthe vyayarkṣe śubhasaṃyute|\nśubhagraheṇa saṃdṛṣṭe svadeśāt sañcaro bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Вьяи в благом раши, а раши Вьяи занят благой [грахой] и принимает взгляд благой грахи, человек отправится в путь из родной страны.",
+        "en": "If the lord of Vyaya is in a benefic rāśi and the rāśi of Vyaya holds a benefic and is aspected by a benefic graha, the person will set out from his own country."
+      },
+      "commentary": {
+        "ru": "По противопоставлению 23.11 можно ожидать svadeśe «в своей стране», но в данном тексте стоит svadeśāt.",
+        "en": "The contrast with 23.11 suggests svadeśe, “in one’s own country”, although this text reads svadeśāt."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
-      "devanagari": "केन्द्रेशे लाभराशिस्थे लाभेशे लग्नसंस्थिते।\nकर्मराशिस्थिते शुक्रे रत्नवान् स नरो भवेत्",
-      "iast": "kendreśe lābharāśisthe lābheśe lagnasaṃsthite|\nkarmarāśisthite śukre ratnavān sa naro bhavet"
+      "devanagari": "व्यये मन्दादिसंयुक्ते भूमिजेन समन्विते।\nशुभदृष्टेर्न सम्प्राप्तिः पापमूलाद्धनार्जनम्",
+      "iast": "vyaye mandādisaṃyukte bhūmijena samanvite|\nśubhadṛṣṭerna samprāptiḥ pāpamūlāddhanārjanam",
+      "workingTranslation": {
+        "ru": "Если в Вьяе стоят Манда и другие [грахи] вместе с Бхумиджей и нет благого взгляда, богатство добывают греховным путём.",
+        "en": "If Vyaya holds Manda and others together with Bhūmija and receives no benefic aspect, wealth is earned by sinful means."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
-      "devanagari": "केन्द्रत्रिकोणगे कर्मनाथे स्वोच्चसमाश्रिते।\nगुरुणा सहिते दृष्टे स कर्मसहितो भवेत्",
-      "iast": "kendratrikoṇage karmanāthe svoccasamāśrite|\nguruṇā sahite dṛṣṭe sa karmasahito bhavet"
-    },
-    {
-      "id": "v15",
-      "number": "15",
-      "kind": "shloka",
-      "devanagari": "कर्मेशे लग्नभावस्थे लग्नेशेन समन्विते।\nकेन्द्रत्रिकोणगे चन्द्रे सत्कर्मनिरतो भवेत्",
-      "iast": "karmeśe lagnabhāvasthe lagneśena samanvite|\nkendratrikoṇage candre satkarmanirato bhavet"
-    },
-    {
-      "id": "v16",
-      "number": "16",
-      "kind": "shloka",
-      "devanagari": "कर्मस्थानगते मन्दे नीचखेचरसंयुते।\nकर्मांशे पापसंयुक्ते कर्महीनो भवेन्नरः",
-      "iast": "karmasthānagate mande nīcakhecarasaṃyute|\nkarmāṃśe pāpasaṃyukte karmahīno bhavennaraḥ"
-    },
-    {
-      "id": "v17",
-      "number": "17",
-      "kind": "shloka",
-      "devanagari": "कर्मेशे नाशराशिस्थे रन्ध्रेशे कर्मसंस्थिते।\nपापग्रहेण संयुक्ते दुष्कर्म निरतो भवेत्",
-      "iast": "karmeśe nāśarāśisthe randhreśe karmasaṃsthite|\npāpagraheṇa saṃyukte duṣkarma nirato bhavet"
-    },
-    {
-      "id": "v18",
-      "number": "18",
-      "kind": "shloka",
-      "devanagari": "कर्मेशे नीचराशिस्थे कर्मस्थे पापखेचरे।\nकर्मभात्कर्मगे पापे कर्मवैकल्यमादिशेत्",
-      "iast": "karmeśe nīcarāśisthe karmasthe pāpakhecare|\nkarmabhātkarmage pāpe karmavaikalyamādiśet"
-    },
-    {
-      "id": "v19",
-      "number": "19",
-      "kind": "shloka",
-      "devanagari": "कर्मस्थानगते चन्द्रे तदीशे तत्त्रिकोणगे।\nलग्नेशे केन्द्रभावस्थे सत्कीर्तिसहितो भवेत्",
-      "iast": "karmasthānagate candre tadīśe tattrikoṇage|\nlagneśe kendrabhāvasthe satkīrtisahito bhavet"
-    },
-    {
-      "id": "v20",
-      "number": "20",
-      "kind": "shloka",
-      "devanagari": "लाभेशे कर्मभावस्थे कर्मेशे बलसंयुक्ते।\nदेवेन्द्रगुरुणा दृष्टे सत्कीर्तिसहितो भवेत्",
-      "iast": "lābheśe karmabhāvasthe karmeśe balasaṃyukte|\ndevendraguruṇā dṛṣṭe satkīrtisahito bhavet"
-    },
-    {
-      "id": "v21",
-      "number": "21",
-      "kind": "shloka",
-      "devanagari": "कर्मस्थानाधिपे भाग्ये लग्नेशे कर्मसंयुते।\nलग्नात् पञ्चमगे चन्द्रे ख्यातनामा नरो भवेत्",
-      "iast": "karmasthānādhipe bhāgye lagneśe karmasaṃyute|\nlagnāt pañcamage candre khyātanāmā naro bhavet"
-    },
-    {
-      "id": "v22",
-      "number": "22",
-      "kind": "shloka",
-      "devanagari": "इति कर्मफलं प्रोक्तं संक्षेपेण द्विजोत्तम।\nलग्नकर्मेशसम्बन्धादूह्यमन्यदपि स्वयम्",
-      "iast": "iti karmaphalaṃ proktaṃ saṃkṣepeṇa dvijottama|\nlagnakarmeśasambandhādūhyamanyadapi svayam"
+      "devanagari": "लग्नेशे व्ययराशिस्थे व्ययेशे लग्नसंयुते।\nभृगुपुत्रेण संयुक्ते धर्ममूलाद्धनव्ययः",
+      "iast": "lagneśe vyayarāśisthe vyayeśe lagnasaṃyute|\nbhṛguputreṇa saṃyukte dharmamūlāddhanavyayaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в раши Вьяи, а владыка Вьяи в лагне в соединении с Бхригупутрой, богатство расходуют ради дхармы.",
+        "en": "If the lord of the lagna occupies the rāśi of Vyaya and the lord of Vyaya is in the lagna with Bhṛguputra, wealth is spent for the sake of dharma."
+      }
     }
   ]
 }

@@ -20,28 +20,48 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "एवं शोढ्यावशेषाङ्कं राशिमानेन वर्ध्ढयेथ् ।\nग्रहयुक्थे च थध्राशौ ग्रहमानेन वर्ध्ढयेथ्",
-      "iast": "evaṃ śoḍhyāvaśeṣāṅkaṃ rāśimānena vardhḍhayeth |\ngrahayukthe ca thadhrāśau grahamānena vardhḍhayeth"
+      "iast": "evaṃ śoḍhyāvaśeṣāṅkaṃ rāśimānena vardhḍhayeth |\ngrahayukthe ca thadhrāśau grahamānena vardhḍhayeth",
+      "workingTranslation": {
+        "ru": "После этих вычитаний умножь оставшееся число на меру раши. Если в этом раши стоит граха, умножь [остаток] также на меру грахи.",
+        "en": "After these reductions multiply the remaining number by the measure of the rāśi. If the rāśi contains a graha, also multiply [the remainder] by the measure of the graha."
+      },
+      "commentary": {
+        "ru": "Во втором предписании множимое не названо повторно.",
+        "en": "The second instruction omits the multiplicand."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "सर्वेषां च पुनर्योगः पिण्दाख्यः कठ्यथे ध्विज ।\nगोसिंहौ धशभिर्गुण्यौ वसुभिर्युग्मव्त्ऱ्श्चिकौ",
-      "iast": "sarveṣāṃ ca punaryogaḥ piṇdākhyaḥ kaṭhyathe dhvija |\ngosiṃhau dhaśabhirguṇyau vasubhiryugmavtṟścikau"
+      "iast": "sarveṣāṃ ca punaryogaḥ piṇdākhyaḥ kaṭhyathe dhvija |\ngosiṃhau dhaśabhirguṇyau vasubhiryugmavtṟścikau",
+      "workingTranslation": {
+        "ru": "Сумма всех [произведений], о дваждырождённый, называется пиндой. Для Го и Симхи умножай на десять, для Югмы и Вришчики — на «Васу»…",
+        "en": "The sum of all [the products], O twice-born one, is called the piṇḍa. For Go and Siṃha multiply by ten, for Yugma and Vṛścika by the “Vasus”…"
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "सप्थभिस्थुलमेषौ च म्त्ऱ्गकन्ये च पञ्चभिः ।\nशेषाः स्वसंख्यया गुण्या ग्रहमानमठोच्यथे",
-      "iast": "sapthabhisthulameṣau ca mtṟgakanye ca pañcabhiḥ |\nśeṣāḥ svasaṃkhyayā guṇyā grahamānamaṭhocyathe"
+      "iast": "sapthabhisthulameṣau ca mtṟgakanye ca pañcabhiḥ |\nśeṣāḥ svasaṃkhyayā guṇyā grahamānamaṭhocyathe",
+      "workingTranslation": {
+        "ru": "…для Тулы и Меши — на семь, для Мриги и Каньи — на пять. Для остальных умножай на собственное число [раши]. Теперь будет названа мера грах.",
+        "en": "…for Tula and Meṣa by seven, for Mṛga and Kanyā by five. For the others multiply by the [rāśi’s] own number. Now the measure of the grahas will be given."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "जीवारशुक्रसौम्यानां धशाष्तनगसायकाः ।\nपञ्च शेषग्रहाणां च मानं प्रोक्थमिधं क्रमाथ्",
-      "iast": "jīvāraśukrasaumyānāṃ dhaśāṣtanagasāyakāḥ |\npañca śeṣagrahāṇāṃ ca mānaṃ prokthamidhaṃ kramāth"
+      "iast": "jīvāraśukrasaumyānāṃ dhaśāṣtanagasāyakāḥ |\npañca śeṣagrahāṇāṃ ca mānaṃ prokthamidhaṃ kramāth",
+      "workingTranslation": {
+        "ru": "Для Дживы, Ары, Шукры и Саумьи меры по порядку — десять, восемь, «горы» и «стрелы», для остальных грах — пять. Так изложены их меры.",
+        "en": "For Jīva, Āra, Śukra and Saumya the measures in order are ten, eight, “mountains” and “arrows”, and for the remaining grahas five. Thus their measures have been stated."
+      }
     }
   ]
 }

@@ -20,14 +20,26 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "लग्ने शुभयुते योगः शुभः पापयुतेऽशुभः।\nव्ययस्वगैः शुभैः पापैः क्रमाद्योगौ शुभाऽशुभौ",
-      "iast": "lagne śubhayute yogaḥ śubhaḥ pāpayute'śubhaḥ|\nvyayasvagaiḥ śubhaiḥ pāpaiḥ kramādyogau śubhā'śubhau"
+      "iast": "lagne śubhayute yogaḥ śubhaḥ pāpayute'śubhaḥ|\nvyayasvagaiḥ śubhaiḥ pāpaiḥ kramādyogau śubhā'śubhau",
+      "workingTranslation": {
+        "ru": "Если лагна соединена с благой [грахой], йога благая, если с пагубной — неблагая. Когда в Вьяе и Све стоят благие или пагубные [грахи], возникают соответственно благая и неблагая йоги.",
+        "en": "If the lagna is joined to a benefic [graha], the yoga is auspicious, if to a malefic, inauspicious. Benefics or malefics in Vyaya and Sva give rise respectively to an auspicious or an inauspicious yoga."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "शुभयोगोद्भवो वाग्मी रूपशीलगुणवन्वितः।\nपापयोगोद्भवः कामी पापकर्मा परार्थयुक्",
-      "iast": "śubhayogodbhavo vāgmī rūpaśīlaguṇavanvitaḥ|\npāpayogodbhavaḥ kāmī pāpakarmā parārthayuk"
+      "iast": "śubhayogodbhavo vāgmī rūpaśīlaguṇavanvitaḥ|\npāpayogodbhavaḥ kāmī pāpakarmā parārthayuk",
+      "workingTranslation": {
+        "ru": "Рождённый при благой йоге красноречив, наделён красотой, добрым нравом и достоинствами. Рождённый при пагубной йоге любострастен, творит дурные дела и владеет чужим добром.",
+        "en": "One born under an auspicious yoga is eloquent and endowed with beauty, good conduct and virtue. One born under a malefic yoga is lustful, does evil deeds and possesses the wealth of others."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «занят чужими делами».",
+        "en": "Possibly “occupied with others’ affairs”."
+      }
     },
     {
       "id": "v3",
@@ -38,6 +50,14 @@
       "synopses": {
         "ru": "В этом варианте Гаджакесари Юпитер стоит в кендре от лагны или Луны и получает благоприятную связь. Исключены падение, сожжение и знак врага.",
         "en": "In this Gajakesari variant Jupiter is angular from the ascendant or Moon, with benefic influence and without debilitation, combustion or an enemy sign."
+      },
+      "workingTranslation": {
+        "ru": "Если Девагуру в кендре от лагны или Чандры, под взглядом благой [грахи], свободен от падения и захода и не в доме врага, это йога Гаджакесари.",
+        "en": "When Devaguru is in a kendra from the lagna or Candra, under a benefic aspect, free from debilitation and setting and outside an enemy’s house, this is the Gajakesarī yoga."
+      },
+      "commentary": {
+        "ru": "Возможен разбор śubhadṛgyute как «под взглядом благой грахи или в соединении с ней».",
+        "en": "śubhadṛgyute could mean “aspected by or conjoined with a benefic”."
       }
     },
     {
@@ -49,6 +69,10 @@
       "synopses": {
         "ru": "К традиционным толкованиям сочетания отнесены яркость, достаток, ум и расположение правителя.",
         "en": "The traditional reading of this combination includes radiance, prosperity, intelligence and royal favor."
+      },
+      "workingTranslation": {
+        "ru": "Рождённый при Гаджакесари будет блистателен и богат, проницателен, наделён достоинствами и будет угождать царю.",
+        "en": "One born under Gajakesarī will be radiant, wealthy, intelligent and full of virtues, and will do what pleases the king."
       }
     },
     {
@@ -56,245 +80,453 @@
       "number": "5",
       "kind": "shloka",
       "devanagari": "दशमेऽङ्गात्तथा चन्द्रात् केवलैश्च शुभैर्युते।\nस योगोऽमलकीत्र्त्याख्यः कीर्तिराचन्द्रतारकी",
-      "iast": "daśame'ṅgāttathā candrāt kevalaiśca śubhairyute|\nsa yogo'malakītrtyākhyaḥ kīrtirācandratārakī"
+      "iast": "daśame'ṅgāttathā candrāt kevalaiśca śubhairyute|\nsa yogo'malakītrtyākhyaḥ kīrtirācandratārakī",
+      "workingTranslation": {
+        "ru": "Если в десятом [доме] от Анги, а также от Чандры стоят одни благие [грахи], эта йога носит имя Амалакирти. Слава [рождённого продлится], пока светят Луна и звёзды.",
+        "en": "When the tenth [house] from Aṅga and likewise from Candra is occupied by benefics alone, the yoga is called Amalakīrti. [The person’s] fame [will last] as long as the Moon and stars shine."
+      },
+      "commentary": {
+        "ru": "Неясно, требуется ли выполнение условия сразу от обеих точек отсчёта.",
+        "en": "It is unclear whether the condition must hold from both starting points at once."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "राजपूज्ये महाभोगी दाता बन्धुजनप्रियः।\nपरोपकारी धर्मात्मा गुणढ्योऽमलकीर्तिजः",
-      "iast": "rājapūjye mahābhogī dātā bandhujanapriyaḥ|\nparopakārī dharmātmā guṇaḍhyo'malakīrtijaḥ"
+      "iast": "rājapūjye mahābhogī dātā bandhujanapriyaḥ|\nparopakārī dharmātmā guṇaḍhyo'malakīrtijaḥ",
+      "workingTranslation": {
+        "ru": "Рождённого при Амалакирти чтит царь. Он вкушает великие наслаждения, щедр и любим родичами, помогает другим, праведен и наделён многими добродетелями.",
+        "en": "One born under Amalakīrti is honoured by the king. He enjoys great pleasures, is generous and loved by his kin, helps others, follows dharma and abounds in virtues."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "सप्तमे चाऽष्टमे शुद्धे शुभग्रहयुतेऽथवा।\nकेन्द्रेषु शुभयुक्तेषु योगः पर्वतसंज्ञकः",
-      "iast": "saptame cā'ṣṭame śuddhe śubhagrahayute'thavā|\nkendreṣu śubhayukteṣu yogaḥ parvatasaṃjñakaḥ"
+      "iast": "saptame cā'ṣṭame śuddhe śubhagrahayute'thavā|\nkendreṣu śubhayukteṣu yogaḥ parvatasaṃjñakaḥ",
+      "workingTranslation": {
+        "ru": "Если седьмое и восьмое [места] чисты либо заняты благими грахами, а в кендрах стоят благие [грахи], йога именуется Парвата.",
+        "en": "If the seventh and eighth [places] are clear or occupied by benefic grahas, and the kendras contain benefics, the yoga is called Parvata."
+      },
+      "commentary": {
+        "ru": "śuddha «чистый» может означать как пустое место, так и свободное от пагубных влияний.",
+        "en": "śuddha, “pure”, may mean vacant or free from malefic influences."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "भाग्यवान् पर्वतोत्पन्नः वाग्मी दाता च शास्त्रवित्।\nहास्यप्रियो यशस्वी च तेजस्वी पुरनायकः",
-      "iast": "bhāgyavān parvatotpannaḥ vāgmī dātā ca śāstravit|\nhāsyapriyo yaśasvī ca tejasvī puranāyakaḥ"
+      "iast": "bhāgyavān parvatotpannaḥ vāgmī dātā ca śāstravit|\nhāsyapriyo yaśasvī ca tejasvī puranāyakaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый при Парвате удачлив, красноречив, щедр и знает шастры. Он любит шутки, славен, блистателен и стоит во главе города.",
+        "en": "One born under Parvata is fortunate, eloquent, generous and versed in the śāstras. He loves a joke, is famous and radiant, and heads a city."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "सुखेशेज्यौ मिथः केन्द्रगतौ बलिनि लग्नपे।\nकाहलो वा स्वभोच्चस्थे सुखेशे कर्मपान्विते",
-      "iast": "sukheśejyau mithaḥ kendragatau balini lagnape|\nkāhalo vā svabhoccasthe sukheśe karmapānvite"
+      "iast": "sukheśejyau mithaḥ kendragatau balini lagnape|\nkāhalo vā svabhoccasthe sukheśe karmapānvite",
+      "workingTranslation": {
+        "ru": "Кахала возникает, когда владыка Сукхи и Иджья стоят в кендрах друг от друга, а владыка лагны силён, либо когда владыка Сукхи в собственном знаке или в возвышении соединён с владыкой Кармы.",
+        "en": "Kāhala arises when the lord of Sukha and Ijya are in kendras from each other and the lord of the lagna is strong, or when the lord of Sukha, in his own sign or exalted, is joined to the lord of Karma."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "ओजस्वी साहसी धूर्तश्चतुरङ्गबलान्वितः।\nयत्किञ्चिद् ग्रामनाथश्च काहले जायते नरः",
-      "iast": "ojasvī sāhasī dhūrtaścaturaṅgabalānvitaḥ|\nyatkiñcid grāmanāthaśca kāhale jāyate naraḥ"
+      "iast": "ojasvī sāhasī dhūrtaścaturaṅgabalānvitaḥ|\nyatkiñcid grāmanāthaśca kāhale jāyate naraḥ",
+      "workingTranslation": {
+        "ru": "При Кахале человек полон сил, отважен и хитёр. У него войско из четырёх частей, и он правит несколькими селениями.",
+        "en": "Under Kāhala a man is vigorous, daring and cunning. He has a fourfold army and rules a few villages."
+      },
+      "commentary": {
+        "ru": "Возможно «глава какого-нибудь селения».",
+        "en": "Possibly “head of a village”."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "लग्नेशे तुङ्गगे केन्द्रे गुरुदृष्टे तु चामरः।\nशुभद्वये विलग्ने वा नवमे दशमे मदे",
-      "iast": "lagneśe tuṅgage kendre gurudṛṣṭe tu cāmaraḥ|\nśubhadvaye vilagne vā navame daśame made"
+      "iast": "lagneśe tuṅgage kendre gurudṛṣṭe tu cāmaraḥ|\nśubhadvaye vilagne vā navame daśame made",
+      "workingTranslation": {
+        "ru": "Чамара возникает, если владыка лагны в возвышении стоит в кендре под взглядом Гуру, либо если две благие [грахи] находятся в лагне, девятом, десятом [доме] или в Маде.",
+        "en": "Cāmara arises when the lord of the lagna is exalted in a kendra and aspected by Guru, or when two benefics occupy the lagna, the ninth, the tenth or Mada."
+      },
+      "commentary": {
+        "ru": "Не указано, должны ли обе грахи стоять вместе в одном из этих мест.",
+        "en": "Whether both grahas must be together in one of these places is unspecified."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "राजा वा राजपुज्यो वा चिरजीवी च पण्डितः।\nवाग्मी सर्वकलाविद् वा चामरे जायते जनः",
-      "iast": "rājā vā rājapujyo vā cirajīvī ca paṇḍitaḥ|\nvāgmī sarvakalāvid vā cāmare jāyate janaḥ"
+      "iast": "rājā vā rājapujyo vā cirajīvī ca paṇḍitaḥ|\nvāgmī sarvakalāvid vā cāmare jāyate janaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый при Чамаре будет царём или удостоится царских почестей. Он будет долговечным и учёным, красноречивым или сведущим во всех искусствах.",
+        "en": "One born under Cāmara will be a king or be honoured by a king. He will be long-lived and learned, eloquent or versed in all the arts."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "सवले लग्नपे पुत्रषष्ठपौ केन्द्रगौ मिथः।\nशंखो वा लग्नकर्मेशौ चरे बलिनि भाग्यपे",
-      "iast": "savale lagnape putraṣaṣṭhapau kendragau mithaḥ|\nśaṃkho vā lagnakarmeśau care balini bhāgyape"
+      "iast": "savale lagnape putraṣaṣṭhapau kendragau mithaḥ|\nśaṃkho vā lagnakarmeśau care balini bhāgyape",
+      "workingTranslation": {
+        "ru": "Шанкха возникает, когда владыка лагны силён, а владыки Путры и шестого [дома] стоят в кендрах друг от друга, либо когда владыки лагны и Кармы в подвижном [знаке], а владыка Бхагьи силён.",
+        "en": "Śaṅkha arises when the lord of the lagna is strong and the lords of Putra and the sixth [house] are in kendras from each other, or when the lords of the lagna and Karma are in a movable [sign] and the lord of Bhāgya is strong."
+      },
+      "commentary": {
+        "ru": "Единственное число care допускает указание на тип знака без обязательного соединения обоих владык.",
+        "en": "Singular care could indicate a type of sign without requiring the two lords to be together."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "धनस्त्रीपुत्रसंयुक्तो दयालुः पुण्यवान् सुधीः।\nपुण्यकर्मा चिरञ्जीवी शंखयोगोद्भवो नरः",
-      "iast": "dhanastrīputrasaṃyukto dayāluḥ puṇyavān sudhīḥ|\npuṇyakarmā cirañjīvī śaṃkhayogodbhavo naraḥ"
+      "iast": "dhanastrīputrasaṃyukto dayāluḥ puṇyavān sudhīḥ|\npuṇyakarmā cirañjīvī śaṃkhayogodbhavo naraḥ",
+      "workingTranslation": {
+        "ru": "Рождённый при йоге Шанкха наделён богатством, женой и сыновьями, сострадателен, полон благих заслуг и мудр. Он совершает добрые дела и живёт долго.",
+        "en": "One born under Śaṅkha yoga is endowed with wealth, wife and sons, compassionate, rich in merit and wise. He does good deeds and lives long."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "सबले भाग्यपे भेरी खगैः स्वान्त्योदयास्तगैः।\nसबले भाग्यपे वाऽसौ केन्द्रे शुक्रेज्यलग्नपैः",
-      "iast": "sabale bhāgyape bherī khagaiḥ svāntyodayāstagaiḥ|\nsabale bhāgyape vā'sau kendre śukrejyalagnapaiḥ"
+      "iast": "sabale bhāgyape bherī khagaiḥ svāntyodayāstagaiḥ|\nsabale bhāgyape vā'sau kendre śukrejyalagnapaiḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи силён, а обитатели неба стоят в Све, последнем [доме], на восходе и на заходе, возникает Бхери. Она же возникает при сильном владыке Бхагьи, если Шукра, Иджья и владыка лагны находятся в кендре.",
+        "en": "With the lord of Bhāgya strong and the dwellers in the sky in Sva, the last [house], the rising and the setting places, Bherī arises. It also arises with the lord of Bhāgya strong when Śukra, Ijya and the lord of the lagna occupy a kendra."
+      },
+      "commentary": {
+        "ru": "Во втором условии не уточнено, одна ли у трёх грах кендра.",
+        "en": "The second condition leaves unclear whether the three grahas share a kendra."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "धनस्त्रीपुत्रसंयुक्तो भूपः कीर्तिगुणान्वितः।\nआचारवान् सुखी भोगी भेरीयोगे जनो भवेत्",
-      "iast": "dhanastrīputrasaṃyukto bhūpaḥ kīrtiguṇānvitaḥ|\nācāravān sukhī bhogī bherīyoge jano bhavet"
+      "iast": "dhanastrīputrasaṃyukto bhūpaḥ kīrtiguṇānvitaḥ|\nācāravān sukhī bhogī bherīyoge jano bhavet",
+      "workingTranslation": {
+        "ru": "При йоге Бхери человек будет царём, наделённым богатством, женой и сыновьями, славой и достоинствами. Он соблюдает обычаи, счастлив и вкушает наслаждения.",
+        "en": "Under Bherī yoga the man will be a king endowed with wealth, wife and sons, fame and virtue. He observes good customs, is happy and enjoys pleasures."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "सबले लग्नपे खेटाः केन्द्रे कोणे स्वभोच्चगाः।\nमृगङ्गयोगो जातोऽत्र भूपो वा तत्समः सुखी",
-      "iast": "sabale lagnape kheṭāḥ kendre koṇe svabhoccagāḥ|\nmṛgaṅgayogo jāto'tra bhūpo vā tatsamaḥ sukhī"
+      "iast": "sabale lagnape kheṭāḥ kendre koṇe svabhoccagāḥ|\nmṛgaṅgayogo jāto'tra bhūpo vā tatsamaḥ sukhī",
+      "workingTranslation": {
+        "ru": "Когда владыка лагны силён, а кхеты в кендре или коне стоят в собственных знаках или в возвышении, возникает йога Мриганга. Рождённый при ней счастлив, он царь или равен царю.",
+        "en": "When the lord of the lagna is strong and the kheṭas in a kendra or koṇa occupy their own signs or are exalted, Mṛgaṅga yoga arises. One born under it is happy, a king or the equal of a king."
+      },
+      "commentary": {
+        "ru": "Возможно чтение mṛdaṅga «барабан» по аналогии с Бхери.",
+        "en": "By analogy with Bherī, mṛdaṅga, “drum”, is possible."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "केमेशे कर्मगे तुङ्गे कर्मेशे भाग्यपान्विते।\nयोगः श्रीनाथसंज्ञोऽत्र जातः शुक्रसमो नृपः",
-      "iast": "kemeśe karmage tuṅge karmeśe bhāgyapānvite|\nyogaḥ śrīnāthasaṃjño'tra jātaḥ śukrasamo nṛpaḥ"
+      "iast": "kemeśe karmage tuṅge karmeśe bhāgyapānvite|\nyogaḥ śrīnāthasaṃjño'tra jātaḥ śukrasamo nṛpaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Камы в возвышении стоит в Карме, а владыка Кармы соединён с владыкой Бхагьи, йога носит имя Шринатха. Родившийся при ней — царь, равный Шукре.",
+        "en": "When the lord of Kāma is exalted in Karma and the lord of Karma is joined to the lord of Bhāgya, the yoga is called Śrīnātha. One born under it is a king equal to Śukra."
+      },
+      "commentary": {
+        "ru": "Вместо śukrasama возможно śakrasama «равный Шакре».",
+        "en": "Instead of śukrasama, one might read śakrasama, “equal to Śakra”."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "कर्मेशे सुतगे केन्द्रे बुधेऽर्के सबले स्वभे।\nचन्द्रात् कोणे गुरौ ज्ञे वा कुजे लाभे च शारदः",
-      "iast": "karmeśe sutage kendre budhe'rke sabale svabhe|\ncandrāt koṇe gurau jñe vā kuje lābhe ca śāradaḥ"
+      "iast": "karmeśe sutage kendre budhe'rke sabale svabhe|\ncandrāt koṇe gurau jñe vā kuje lābhe ca śāradaḥ",
+      "workingTranslation": {
+        "ru": "Шарада возникает, если владыка Кармы в Суте, Будха в кендре, а сильный Арка в собственном знаке, либо если Гуру или Джня в коне от Чандры, а Куджа в Лабхе.",
+        "en": "Śārada arises if the lord of Karma is in Suta, Budha in a kendra and a strong Arka in his own sign, or if Guru or Jña is in a koṇa from Candra and Kuja in Lābha."
+      },
+      "commentary": {
+        "ru": "Место vā допускает и другой раздел условий. Возможно, сильный Арка в своём знаке относится ко второй группе.",
+        "en": "The position of vā allows another grouping. A strong Arka in his own sign might belong to the second group."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "धनस्त्रीपुत्रसंयुक्तः सुखी विद्वान् नृपप्रियः।\nतपस्वी धर्मसंयुक्तः शारदे जायते जनः",
-      "iast": "dhanastrīputrasaṃyuktaḥ sukhī vidvān nṛpapriyaḥ|\ntapasvī dharmasaṃyuktaḥ śārade jāyate janaḥ"
+      "iast": "dhanastrīputrasaṃyuktaḥ sukhī vidvān nṛpapriyaḥ|\ntapasvī dharmasaṃyuktaḥ śārade jāyate janaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый при Шараде наделён богатством, женой и сыновьями. Он счастлив, учён, любим царём, предаётся подвижничеству и следует дхарме.",
+        "en": "One born under Śārada is endowed with wealth, wife and sons. He is happy, learned and loved by the king, practises austerities and follows dharma."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "धर्मलग्नगते सौम्ये पञ्चमे सदसद्युते।\nपापे च चतुरस्रस्थे योगोऽयं मत्स्यसंज्ञकः",
-      "iast": "dharmalagnagate saumye pañcame sadasadyute|\npāpe ca caturasrasthe yogo'yaṃ matsyasaṃjñakaḥ"
+      "iast": "dharmalagnagate saumye pañcame sadasadyute|\npāpe ca caturasrasthe yogo'yaṃ matsyasaṃjñakaḥ",
+      "workingTranslation": {
+        "ru": "Когда в Дхарме и лагне стоят благие [грахи], в пятом [доме] соединены благие и пагубные, а в чатурасре стоит пагубная [граха], такая йога именуется Матсья.",
+        "en": "When benefics occupy Dharma and the lagna, benefics and malefics join in the fifth [house], and a malefic occupies a caturasra, this yoga is called Matsya."
+      },
+      "commentary": {
+        "ru": "Возможно, saumya — имя Будхи. Не уточнено, какой из домов чатурасры имеется в виду.",
+        "en": "saumya may be a name of Budha. Which caturasra house is intended is unspecified."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "कालज्ञः करुणामूर्तिर्गुणधीबलरूपवान्।\nयशोविद्यातपस्वी च मत्स्ययोगे हि जायते",
-      "iast": "kālajñaḥ karuṇāmūrtirguṇadhībalarūpavān|\nyaśovidyātapasvī ca matsyayoge hi jāyate"
+      "iast": "kālajñaḥ karuṇāmūrtirguṇadhībalarūpavān|\nyaśovidyātapasvī ca matsyayoge hi jāyate",
+      "workingTranslation": {
+        "ru": "Рождённый при йоге Матсья знает время, он само сострадание, наделён добродетелями, разумом, силой и красотой. Ему присущи слава, учёность и подвижничество.",
+        "en": "One born under Matsya yoga knows the times and is compassion itself. He is endowed with virtue, intelligence, strength and beauty, and is renowned, learned and given to austerities."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "पुत्रारिमदगाः सौम्याः स्वभोच्चसुहृदंशगाः।\nत्रिलाभोदयगाः पापाः कूर्मयोगः स्वभोच्चगाः",
-      "iast": "putrārimadagāḥ saumyāḥ svabhoccasuhṛdaṃśagāḥ|\ntrilābhodayagāḥ pāpāḥ kūrmayogaḥ svabhoccagāḥ"
+      "iast": "putrārimadagāḥ saumyāḥ svabhoccasuhṛdaṃśagāḥ|\ntrilābhodayagāḥ pāpāḥ kūrmayogaḥ svabhoccagāḥ",
+      "workingTranslation": {
+        "ru": "Когда благие [грахи] в Путре, Ари и Маде занимают собственные амши, амши возвышения или друзей, а пагубные в третьем [доме], в Лабхе и на восходе стоят в своих знаках или в возвышении, возникает йога Курма.",
+        "en": "When benefics in Putra, Ari and Mada occupy their own aṃśas, those of exaltation or those of friends, and malefics in the third [house], Lābha and the rising place occupy their own signs or are exalted, Kūrma yoga arises."
+      },
+      "commentary": {
+        "ru": "В svabhoccasuhṛdaṃśa возможно также «в собственном знаке, в возвышении или в амше друга».",
+        "en": "svabhoccasuhṛdaṃśa could also mean “in its own sign, exalted or in a friend’s aṃśa”."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "कूर्मयोगे जनो भूपो धीरो धर्मगुणान्वितः।\nकीर्तिमानुपकारी च सुखी मानवनायकः",
-      "iast": "kūrmayoge jano bhūpo dhīro dharmaguṇānvitaḥ|\nkīrtimānupakārī ca sukhī mānavanāyakaḥ"
+      "iast": "kūrmayoge jano bhūpo dhīro dharmaguṇānvitaḥ|\nkīrtimānupakārī ca sukhī mānavanāyakaḥ",
+      "workingTranslation": {
+        "ru": "При йоге Курма человек становится царём, стойким, праведным и добродетельным. Он славен, помогает другим, счастлив и ведёт за собой людей.",
+        "en": "Under Kūrma yoga the man becomes a king, steadfast, righteous and virtuous. He is famous, helpful to others, happy and a leader of men."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "भाग्येशे धनभावास्थे धनेशे भाग्यभावगे।\nलग्नेशे केन्द्रकोणस्थे खड्गयोगः स कथ्यते",
-      "iast": "bhāgyeśe dhanabhāvāsthe dhaneśe bhāgyabhāvage|\nlagneśe kendrakoṇasthe khaḍgayogaḥ sa kathyate"
+      "iast": "bhāgyeśe dhanabhāvāsthe dhaneśe bhāgyabhāvage|\nlagneśe kendrakoṇasthe khaḍgayogaḥ sa kathyate",
+      "workingTranslation": {
+        "ru": "Когда владыка Бхагьи в Дхана-бхаве, владыка Дханы в Бхагья-бхаве, а владыка лагны в кендре или коне, это называют йогой Кхадга.",
+        "en": "When the lord of Bhāgya occupies Dhana-bhāva, the lord of Dhana occupies Bhāgya-bhāva and the lord of the lagna is in a kendra or koṇa, this is called Khaḍga yoga."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "खड्गयोगे समुत्पन्नो धनभाग्यसुखान्वितः।\nशास्त्रज्ञो बुद्धिवीर्याढ्यः कृतज्ञः कुशलो नरः",
-      "iast": "khaḍgayoge samutpanno dhanabhāgyasukhānvitaḥ|\nśāstrajño buddhivīryāḍhyaḥ kṛtajñaḥ kuśalo naraḥ"
+      "iast": "khaḍgayoge samutpanno dhanabhāgyasukhānvitaḥ|\nśāstrajño buddhivīryāḍhyaḥ kṛtajñaḥ kuśalo naraḥ",
+      "workingTranslation": {
+        "ru": "Рождённый при йоге Кхадга наделён богатством, удачей и счастьем. Он знает шастры, отличается умом и доблестью, благодарен и искусен.",
+        "en": "One born under Khaḍga yoga is endowed with wealth, good fortune and happiness. He knows the śāstras, abounds in intelligence and valour, and is grateful and skilful."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "केन्द्रे मूलत्रिकोणस्ते भाग्येशे वा स्वभोच्चगे।\nलग्नाधिपे बलाढ्ये च लक्ष्मीयोगः प्रकीर्त्यते",
-      "iast": "kendre mūlatrikoṇaste bhāgyeśe vā svabhoccage|\nlagnādhipe balāḍhye ca lakṣmīyogaḥ prakīrtyate"
+      "iast": "kendre mūlatrikoṇaste bhāgyeśe vā svabhoccage|\nlagnādhipe balāḍhye ca lakṣmīyogaḥ prakīrtyate",
+      "workingTranslation": {
+        "ru": "Когда владыка Бхагьи занимает в кендре свою мулатрикону, собственный знак или знак возвышения, а владыка лагны наделён большой силой, говорят о йоге Лакшми.",
+        "en": "When the lord of Bhāgya occupies his mūlatrikoṇa, his own sign or his sign of exaltation in a kendra, and the lord of the lagna has great strength, this is called Lakṣmī yoga."
+      },
+      "commentary": {
+        "ru": "Неясно, обязательно ли положение в кендре во всех трёх случаях.",
+        "en": "It is unclear whether all three cases require a kendra."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "सुरूपो गुणवान् भूपो बहुपुत्रधनान्वितः।\nयशस्वी धर्मसम्पन्नो लक्ष्मीयोगे जनो भवेत्",
-      "iast": "surūpo guṇavān bhūpo bahuputradhanānvitaḥ|\nyaśasvī dharmasampanno lakṣmīyoge jano bhavet"
+      "iast": "surūpo guṇavān bhūpo bahuputradhanānvitaḥ|\nyaśasvī dharmasampanno lakṣmīyoge jano bhavet",
+      "workingTranslation": {
+        "ru": "При йоге Лакшми человек будет красивым и добродетельным царём. У него много сыновей и большое богатство, он славен и исполнен дхармы.",
+        "en": "Under Lakṣmī yoga the person will be a handsome and virtuous king. He has many sons and great wealth, is renowned and abounds in dharma."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "लग्ने स्थिरे भृगौ केन्द्रे चन्द्रकोणे शभान्विते।\nमानस्थानगते सौरे योगोऽयं कुसुमाभिधः",
-      "iast": "lagne sthire bhṛgau kendre candrakoṇe śabhānvite|\nmānasthānagate saure yogo'yaṃ kusumābhidhaḥ"
+      "iast": "lagne sthire bhṛgau kendre candrakoṇe śabhānvite|\nmānasthānagate saure yogo'yaṃ kusumābhidhaḥ",
+      "workingTranslation": {
+        "ru": "Когда лагна неподвижна, Бхригу в кендре, Чандра в коне с благой [грахой], а Саура в месте почёта, такая йога именуется Кусума.",
+        "en": "When the lagna is fixed, Bhṛgu is in a kendra, Candra in a koṇa with a benefic [graha], and Saura in the place of honour, this yoga is called Kusuma."
+      },
+      "commentary": {
+        "ru": "Вместо candra-koṇe «в коне от Чандры» предположено candre koṇe «при Чандре в коне».",
+        "en": "In place of candra-koṇe, “in a koṇa from Candra”, we conjecture candre koṇe, “with Candra in a koṇa”."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "भूपो वा भूपतुल्यो वा दता भोगी सुखी जनः।\nकुलमुख्यो गुणी विद्वान् जायते कुसुमाह्वये",
-      "iast": "bhūpo vā bhūpatulyo vā datā bhogī sukhī janaḥ|\nkulamukhyo guṇī vidvān jāyate kusumāhvaye"
+      "iast": "bhūpo vā bhūpatulyo vā datā bhogī sukhī janaḥ|\nkulamukhyo guṇī vidvān jāyate kusumāhvaye",
+      "workingTranslation": {
+        "ru": "При [йоге] по имени Кусума человек будет царём или равным царю, щедрым, счастливым и вкушающим наслаждения. Он глава рода, добродетелен и учён.",
+        "en": "Under [the yoga] called Kusuma a man will be a king or the equal of a king, generous, happy and enjoying pleasures. He is the head of his family, virtuous and learned."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "द्वितीये पञ्चमे जीवे बुधशुक्रयुतेक्षिते।\nक्षत्रे तयोर्वा सम्प्रप्ते योगः स च कलानिधिः",
-      "iast": "dvitīye pañcame jīve budhaśukrayutekṣite|\nkṣatre tayorvā samprapte yogaḥ sa ca kalānidhiḥ"
+      "iast": "dvitīye pañcame jīve budhaśukrayutekṣite|\nkṣatre tayorvā samprapte yogaḥ sa ca kalānidhiḥ",
+      "workingTranslation": {
+        "ru": "Когда Джива во втором или пятом [доме] соединён с Будхой и Шукрой и находится под их взглядом либо занимает кшетру одного из них, такая йога именуется Каланидхи.",
+        "en": "When Jīva in the second or fifth [house] is joined to and aspected by Budha and Śukra or occupies the kṣetra of either of them, this yoga is called Kalānidhi."
+      },
+      "commentary": {
+        "ru": "Неясно, распространяется ли условие о втором или пятом доме также на второй вариант.",
+        "en": "The second or fifth house requirement may also apply to the second case."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "कलानिधिसमुत्पन्नो गुणवान् भूपवन्दितः।\nरोगहीनः सुखी जातो धनविद्यासमन्वितः",
-      "iast": "kalānidhisamutpanno guṇavān bhūpavanditaḥ|\nrogahīnaḥ sukhī jāto dhanavidyāsamanvitaḥ"
+      "iast": "kalānidhisamutpanno guṇavān bhūpavanditaḥ|\nrogahīnaḥ sukhī jāto dhanavidyāsamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый при Каланидхи добродетелен, чтим царём, свободен от болезней, счастлив, наделён богатством и знаниями.",
+        "en": "One born under Kalānidhi is virtuous, honoured by the king, free from illness, happy and endowed with wealth and learning."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "लग्नेशतद्गतर्क्षेशतद्गतर्क्षेशतदंशपाः।\nकेन्द्रे कोणे स्वतुङ्गे वा योगः कल्पद्रुमो मतः",
-      "iast": "lagneśatadgatarkṣeśatadgatarkṣeśatadaṃśapāḥ|\nkendre koṇe svatuṅge vā yogaḥ kalpadrumo mataḥ"
+      "iast": "lagneśatadgatarkṣeśatadgatarkṣeśatadaṃśapāḥ|\nkendre koṇe svatuṅge vā yogaḥ kalpadrumo mataḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны, владыка занятого им знака, владыка знака, занятого этим последним, и владыка его амши стоят в кендре, в коне или в своём возвышении, йогу называют Кальпадрума.",
+        "en": "If the lord of the lagna, the lord of the sign he occupies, the lord of the sign occupied by that lord, and the lord of his aṃśa are in a kendra, in a koṇa or in their own exaltation, the yoga is called Kalpadruma."
+      },
+      "commentary": {
+        "ru": "Последнее tad предположительно отнесено к третьему владыке. Вид амши не указан.",
+        "en": "The last tad is tentatively linked to the third lord. The type of aṃśa is unspecified."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "सर्वैश्वर्ययुतो भूपो धर्मात्मा बलसंयुतः।\nयुद्धप्रियो दयालुश्च पारिजाते नरो भवेत्",
-      "iast": "sarvaiśvaryayuto bhūpo dharmātmā balasaṃyutaḥ|\nyuddhapriyo dayāluśca pārijāte naro bhavet"
+      "iast": "sarvaiśvaryayuto bhūpo dharmātmā balasaṃyutaḥ|\nyuddhapriyo dayāluśca pārijāte naro bhavet",
+      "workingTranslation": {
+        "ru": "При Париджате человек будет царём, наделённым всей полнотой власти, праведным и сильным. Он любит сражения и сострадателен.",
+        "en": "Under Pārijāta the man will be a king endowed with every sovereign power, righteous and strong. He loves battle and is compassionate."
+      },
+      "commentary": {
+        "ru": "Вероятно, здесь описан плод предыдущей йоги под другим именем. Прямого указания на тождество нет.",
+        "en": "This probably describes the previous yoga’s result under a different name. The identification is implicit."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "स्वान्त्याष्टस्थैर्द्वितीयेशाद् हरियोगः शुभग्रहैः।\nकामेशाद् बन्धुधर्माष्टस्थितैः सौम्यैर्हराभिधः",
-      "iast": "svāntyāṣṭasthairdvitīyeśād hariyogaḥ śubhagrahaiḥ|\nkāmeśād bandhudharmāṣṭasthitaiḥ saumyairharābhidhaḥ"
+      "iast": "svāntyāṣṭasthairdvitīyeśād hariyogaḥ śubhagrahaiḥ|\nkāmeśād bandhudharmāṣṭasthitaiḥ saumyairharābhidhaḥ",
+      "workingTranslation": {
+        "ru": "Благие грахи в Све, последнем и восьмом [домах] от владыки второго [дома] образуют йогу Хари. Благие [грахи] в Бандху, Дхарме и восьмом [доме] от владыки Камы образуют [йогу] по имени Хара.",
+        "en": "Benefic grahas in Sva, the last and the eighth [houses] from the lord of the second [house] form Hari yoga. Benefics in Bandhu, Dharma and the eighth [house] from the lord of Kāma form [the yoga] called Hara."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "लग्नेशाद् बन्धुकर्मायस्थितैर्ब्रह्माह्वयः स्मृतः।\nएषु जातः सुखी विद्वान् धनपुत्रादिसंयुतः",
-      "iast": "lagneśād bandhukarmāyasthitairbrahmāhvayaḥ smṛtaḥ|\neṣu jātaḥ sukhī vidvān dhanaputrādisaṃyutaḥ"
+      "iast": "lagneśād bandhukarmāyasthitairbrahmāhvayaḥ smṛtaḥ|\neṣu jātaḥ sukhī vidvān dhanaputrādisaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Если [благие грахи] стоят в Бандху, Карме и Ае от владыки лагны, [йога] известна под именем Брахмы. Рождённый при этих [йогах] счастлив, учён, наделён богатством, сыновьями и прочими [благами].",
+        "en": "When [benefics] occupy Bandhu, Karma and Āya from the lord of the lagna, [the yoga] is known by the name of Brahmā. One born under these [yogas] is happy, learned and endowed with wealth, sons and other [blessings]."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "लग्नान्मदाष्टगैः सौम्यैः पापदृग्योगवर्जितैः।\nयोगो लग्नाधियोगोऽस्मिन् महात्मा शास्त्रवित् सुखी",
-      "iast": "lagnānmadāṣṭagaiḥ saumyaiḥ pāpadṛgyogavarjitaiḥ|\nyogo lagnādhiyogo'smin mahātmā śāstravit sukhī"
+      "iast": "lagnānmadāṣṭagaiḥ saumyaiḥ pāpadṛgyogavarjitaiḥ|\nyogo lagnādhiyogo'smin mahātmā śāstravit sukhī",
+      "workingTranslation": {
+        "ru": "Если благие [грахи] стоят в Маде и восьмом [доме] от лагны, без взглядов пагубных [грах] и соединений с ними, возникает Лагнадхи-йога. При ней человек велик душой, знает шастры и счастлив.",
+        "en": "If benefics occupy Mada and the eighth [house] from the lagna, free from the aspects and conjunctions of malefics, Lagnādhi yoga arises. Under it a person is noble-minded, versed in the śāstras and happy."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "लग्नपे पारिजातस्थे सुखी वर्गोत्तमे ह्यरुक्।\nगोपुरे धनधान्याढ्या भूपः सिंहासने स्थिते",
-      "iast": "lagnape pārijātasthe sukhī vargottame hyaruk|\ngopure dhanadhānyāḍhyā bhūpaḥ siṃhāsane sthite"
+      "iast": "lagnape pārijātasthe sukhī vargottame hyaruk|\ngopure dhanadhānyāḍhyā bhūpaḥ siṃhāsane sthite",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в Париджате, человек счастлив, в варготтаме — здоров, в Гопуре — богат деньгами и зерном, на Симхасане — царь.",
+        "en": "With the lord of the lagna in Pārijāta the person is happy, in vargottama free of illness, in Gopura rich in wealth and grain, and in Siṃhāsana a king."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "विद्वान् पारावते श्रीमान् देवलोके सवाहनः।\nऐरावतस्थिते जातो विख्यातो भूपवन्दितः",
-      "iast": "vidvān pārāvate śrīmān devaloke savāhanaḥ|\nairāvatasthite jāto vikhyāto bhūpavanditaḥ"
+      "iast": "vidvān pārāvate śrīmān devaloke savāhanaḥ|\nairāvatasthite jāto vikhyāto bhūpavanditaḥ",
+      "workingTranslation": {
+        "ru": "В Паравате он учён, в Девалоке богат и обладает средствами передвижения. Если [владыка лагны] в Айравате, рождённый знаменит и чтим царём.",
+        "en": "In Pārāvata he is learned, in Devaloka prosperous and in possession of conveyances. When [the lord of the lagna] is in Airāvata, the person born is renowned and honoured by the king."
+      },
+      "commentary": {
+        "ru": "Возможно, богатство относится ещё к Паравате, а к Девалоке — только средства передвижения.",
+        "en": "Wealth may still belong to Pārāvata, leaving only vehicles for Devaloka."
+      }
     }
   ]
 }

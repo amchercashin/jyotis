@@ -340,7 +340,10 @@ describe('@jyotish/rules/simple-reading dictionaries and verified treatise citat
 
     const ch24Cit = makeCitation(houseLordInHouseSourceRef(1, 10), 'ru');
     expect(ch24Cit.label).toBe('БПХШ 24.10');
-    expect(ch24Cit.title).toContain('перевод в работе');
+    expect(ch24Cit.title).toContain('рабочий перевод');
+    expect(makeCitation(houseLordInHouseSourceRef(1, 10), 'en').title).toContain(
+      'working translation available',
+    );
 
     const phalaCit = makeCitation({ treatiseId: 'phaladeepika', chapter: 6, verses: '1-2' }, 'en');
     expect(phalaCit.label).toBe('Phaladeepika 6.1-2');

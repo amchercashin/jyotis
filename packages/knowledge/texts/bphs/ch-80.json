@@ -20,385 +20,685 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "बहुधा भवता प्रोक्तं यज्जातकफलं मुने ।\nतन्नारीणां कथं ज्ञेयमिति मे कथयाऽधुना",
-      "iast": "bahudhā bhavatā proktaṃ yajjātakaphalaṃ mune |\ntannārīṇāṃ kathaṃ jñeyamiti me kathayā'dhunā"
+      "iast": "bahudhā bhavatā proktaṃ yajjātakaphalaṃ mune |\ntannārīṇāṃ kathaṃ jñeyamiti me kathayā'dhunā",
+      "workingTranslation": {
+        "ru": "О мудрец, ты подробно изложил плоды рождения. Теперь расскажи мне, как судить о них для женщин.",
+        "en": "O sage, you have explained the results of birth in many ways. Now tell me how to judge them for women."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "साधु पृष्टं त्वया विप्र तदपि प्रवदाम्यहम् ।\nस्त्रीणां पुंभिः समं ज्ञेयं फलमुक्तं विपश्चिता",
-      "iast": "sādhu pṛṣṭaṃ tvayā vipra tadapi pravadāmyaham |\nstrīṇāṃ puṃbhiḥ samaṃ jñeyaṃ phalamuktaṃ vipaścitā"
+      "iast": "sādhu pṛṣṭaṃ tvayā vipra tadapi pravadāmyaham |\nstrīṇāṃ puṃbhiḥ samaṃ jñeyaṃ phalamuktaṃ vipaścitā",
+      "workingTranslation": {
+        "ru": "Ты хорошо спросил, о брахман. Об этом я также расскажу. Сведущему следует понимать изложенные плоды для женщин так же, как для мужчин.",
+        "en": "You have asked well, O Brahmin. I shall explain this too. The learned should understand the results described for women in the same way as for men."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "विशेषस्तत्र यो दृष्टः संक्षेपात् कथयामि तत् ।\nलग्ने देहफलं तस्याः पञ्चमे प्रसवस्तथा",
-      "iast": "viśeṣastatra yo dṛṣṭaḥ saṃkṣepāt kathayāmi tat |\nlagne dehaphalaṃ tasyāḥ pañcame prasavastathā"
+      "iast": "viśeṣastatra yo dṛṣṭaḥ saṃkṣepāt kathayāmi tat |\nlagne dehaphalaṃ tasyāḥ pañcame prasavastathā",
+      "workingTranslation": {
+        "ru": "Я вкратце расскажу, какие здесь замечены особенности. По лагне судят о её теле, по пятому дому — о родах…",
+        "en": "I shall briefly explain the particular features observed here. From the lagna judge her body, from the fifth house childbirth…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "सप्तमे पतिसौभाग्यं वैधव्यं निधने द्विज ।\nस्त्रीणामसम्भवं यद्यत् तत्फलं तत्पतौ वदेत्",
-      "iast": "saptame patisaubhāgyaṃ vaidhavyaṃ nidhane dvija |\nstrīṇāmasambhavaṃ yadyat tatphalaṃ tatpatau vadet"
+      "iast": "saptame patisaubhāgyaṃ vaidhavyaṃ nidhane dvija |\nstrīṇāmasambhavaṃ yadyat tatphalaṃ tatpatau vadet",
+      "workingTranslation": {
+        "ru": "…по седьмому — о счастье в замужестве, по Нидхане — о вдовстве, о дваждырождённый. Всякий плод, невозможный для женщины, предсказывай её мужу.",
+        "en": "…from the seventh her good fortune in marriage, and from Nidhana her widowhood, O twice-born one. Any result impossible for a woman should be predicted for her husband."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "लग्नेन्दू समभे यस्याः सा नारी प्रकृतिस्थिता ।\nकन्योचितगुणोपेता सुशीला शुभलक्षणा",
-      "iast": "lagnendū samabhe yasyāḥ sā nārī prakṛtisthitā |\nkanyocitaguṇopetā suśīlā śubhalakṣaṇā"
+      "iast": "lagnendū samabhe yasyāḥ sā nārī prakṛtisthitā |\nkanyocitaguṇopetā suśīlā śubhalakṣaṇā",
+      "workingTranslation": {
+        "ru": "Если у женщины лагна и Инду в чётных знаках, она верна своей природе, наделена качествами, подобающими девушке, добронравна и отмечена благими признаками.",
+        "en": "A woman whose lagna and Indu are in even signs is true to her nature, endowed with qualities befitting a maiden, of good conduct and marked by auspicious signs."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "शुभेक्षितौ सुरूपा च सदा देहसुखान्विता ।\nविषमे पुरुषाकारा दुःशीला पापवीक्षितौ",
-      "iast": "śubhekṣitau surūpā ca sadā dehasukhānvitā |\nviṣame puruṣākārā duḥśīlā pāpavīkṣitau"
+      "iast": "śubhekṣitau surūpā ca sadā dehasukhānvitā |\nviṣame puruṣākārā duḥśīlā pāpavīkṣitau",
+      "workingTranslation": {
+        "ru": "Если на обоих смотрят благие [грахи], она также красива и всегда наслаждается телесным благополучием. В нечётных знаках она мужеподобна, под дришти пагубных [грах] — дурного нрава.",
+        "en": "If both are aspected by benefics, she is also beautiful and always enjoys bodily well-being. With both in odd signs she looks masculine, and with both aspected by malefics she is of bad character."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "पापाढ्यौ च गुणैर्हीना मिश्रे मिश्रफलं वदेत् ।\nलग्नेन्द्वोर्यो बली तस्य फलं तस्य विशेषतः",
-      "iast": "pāpāḍhyau ca guṇairhīnā miśre miśraphalaṃ vadet |\nlagnendvoryo balī tasya phalaṃ tasya viśeṣataḥ"
+      "iast": "pāpāḍhyau ca guṇairhīnā miśre miśraphalaṃ vadet |\nlagnendvoryo balī tasya phalaṃ tasya viśeṣataḥ",
+      "workingTranslation": {
+        "ru": "Если оба заняты пагубными [грахами], она лишена достоинств. В смешанном случае предскажи смешанный плод. Из плодов лагны и Инду особое значение имеет плод сильнейшего.",
+        "en": "If both are occupied by malefics, she lacks virtues. In a mixed case predict a mixed result. Of the results of the lagna and Indu, that of the stronger carries particular weight."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "लग्नेन्द्वोर्यो बली विप्र त्रिंशांशैस्तदधिष्ठितैः ।\nग्रहराशिवशाद् वाच्यं फलं स्त्रीणां विशेषतः",
-      "iast": "lagnendvoryo balī vipra triṃśāṃśaistadadhiṣṭhitaiḥ |\ngraharāśivaśād vācyaṃ phalaṃ strīṇāṃ viśeṣataḥ"
+      "iast": "lagnendvoryo balī vipra triṃśāṃśaistadadhiṣṭhitaiḥ |\ngraharāśivaśād vācyaṃ phalaṃ strīṇāṃ viśeṣataḥ",
+      "workingTranslation": {
+        "ru": "О брахман, для женщин о плодах следует судить особо по тримшамшам, которые занимает сильнейший из двух, лагна или Инду, с учётом грахи и раши.",
+        "en": "O Brahmin, judge the results for women in particular from the triṃśāṃśas occupied by the stronger of the two, the lagna or Indu, taking the graha and rāśi into account."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "कन्यैवारगृहे दुष्टा भौमत्रिंशांशके भवेत् ।\nकुचरित्रा तथा शौक्रे समाया बोधने स्मृता",
-      "iast": "kanyaivāragṛhe duṣṭā bhaumatriṃśāṃśake bhavet |\nkucaritrā tathā śaukre samāyā bodhane smṛtā"
+      "iast": "kanyaivāragṛhe duṣṭā bhaumatriṃśāṃśake bhavet |\nkucaritrā tathā śaukre samāyā bodhane smṛtā",
+      "workingTranslation": {
+        "ru": "В доме Ары в тримшамше Бхаумы она испорчена уже в девичестве, в тримшамше Шукры дурного поведения, в тримшамше Бодханы слывёт хитрой…",
+        "en": "In Āra’s house, in Bhauma’s triṃśāṃśa she is corrupt even as a maiden, in Śukra’s she is of bad conduct, in Bodhana’s she is said to be cunning…"
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "जैवे साध्वी शनौ दासी ज्ञर्क्षे कौजे छलान्विता ।\nशौक्रे प्रकीर्णकामा सा बौधेंऽशे च गुणान्विता",
-      "iast": "jaive sādhvī śanau dāsī jñarkṣe kauje chalānvitā |\nśaukre prakīrṇakāmā sā baudheṃ'śe ca guṇānvitā"
+      "iast": "jaive sādhvī śanau dāsī jñarkṣe kauje chalānvitā |\nśaukre prakīrṇakāmā sā baudheṃ'śe ca guṇānvitā",
+      "workingTranslation": {
+        "ru": "…в тримшамше Дживы добродетельна, в тримшамше Шани — служанка. В знаке Джни в доле Куджи она лукава, в доле Шукры её влечёт ко многим, а в доле Будхи она наделена достоинствами…",
+        "en": "…in Jīva’s she is virtuous, in Śani’s a maidservant. In Jña’s sign, in Kuja’s division she is deceitful, in Śukra’s her desire ranges widely, and in Budha’s she is endowed with virtues…"
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "क्लीबाऽर्क्यंशे सती जैवे कौजै दुष्टा सितर्क्षके ।\nशौक्रे ख्यातगुणा बौधे कलासु निपुणा भवेत्",
-      "iast": "klībā'rkyaṃśe satī jaive kaujai duṣṭā sitarkṣake |\nśaukre khyātaguṇā baudhe kalāsu nipuṇā bhavet"
+      "iast": "klībā'rkyaṃśe satī jaive kaujai duṣṭā sitarkṣake |\nśaukre khyātaguṇā baudhe kalāsu nipuṇā bhavet",
+      "workingTranslation": {
+        "ru": "…в доле Арки она холодна, в доле Дживы верна мужу. В знаке Ситы в доле Куджи она порочна, в доле Шукры славится достоинствами, в доле Будхи владеет искусствами…",
+        "en": "…in Ārki’s division she is sexually indifferent, in Jīva’s faithful to her husband. In Sita’s sign, in Kuja’s division she is wicked, in Śukra’s renowned for her virtues, in Budha’s skilled in the arts…"
+      },
+      "commentary": {
+        "ru": "klībā может указывать также на неспособность к деторождению.",
+        "en": "klībā may also imply inability to bear children."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "जैवे गुणवती मान्दे पुनर्भूश्चन्द्रभे ततः ।\nस्वतन्त्रा कुजात्रिंशांशे शौक्रे च कुलपांसना",
-      "iast": "jaive guṇavatī mānde punarbhūścandrabhe tataḥ |\nsvatantrā kujātriṃśāṃśe śaukre ca kulapāṃsanā"
+      "iast": "jaive guṇavatī mānde punarbhūścandrabhe tataḥ |\nsvatantrā kujātriṃśāṃśe śaukre ca kulapāṃsanā",
+      "workingTranslation": {
+        "ru": "…в доле Дживы добродетельна, в доле Манды вступает в новый брак. Далее, в знаке Чандры в тримшамше Куджи она независима, а в доле Шукры позорит свой род…",
+        "en": "…in Jīva’s she is virtuous, in Manda’s she remarries. Next, in Candra’s sign, in Kuja’s triṃśāṃśa she is independent, and in Śukra’s she disgraces her family…"
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "बौधे शिल्पकलाऽभिज्ञा जैवे बहुगुणा शनौ ।\nपतिघ्नी चार्कभे कौजे वाचाला भार्गवे सती",
-      "iast": "baudhe śilpakalā'bhijñā jaive bahuguṇā śanau |\npatighnī cārkabhe kauje vācālā bhārgave satī"
+      "iast": "baudhe śilpakalā'bhijñā jaive bahuguṇā śanau |\npatighnī cārkabhe kauje vācālā bhārgave satī",
+      "workingTranslation": {
+        "ru": "…в доле Будхи сведуща в ремёслах и искусствах, в доле Дживы наделена многими достоинствами, в доле Шани несёт гибель мужу. В знаке Арки [Сурьи] в доле Куджи она болтлива, в доле Бхаргавы верна мужу…",
+        "en": "…in Budha’s she knows crafts and arts, in Jīva’s she has many virtues, in Śani’s she brings death to her husband. In Arka’s sign, in Kuja’s division she is talkative, in Bhārgava’s faithful to her husband…"
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "बौधे पुंश्चेष्टिता जैवे राज्ञी मान्दे कुलच्युता ।\nकौजे बहुगुणाऽर्यर्क्षे शौक्रे चाप्यसती मता",
-      "iast": "baudhe puṃśceṣṭitā jaive rājñī mānde kulacyutā |\nkauje bahuguṇā'ryarkṣe śaukre cāpyasatī matā"
+      "iast": "baudhe puṃśceṣṭitā jaive rājñī mānde kulacyutā |\nkauje bahuguṇā'ryarkṣe śaukre cāpyasatī matā",
+      "workingTranslation": {
+        "ru": "…в доле Будхи держится как мужчина, в доле Дживы — царица, в доле Манды изгнана из рода. В знаке Арьи в доле Куджи у неё много достоинств, в доле Шукры её считают неверной…",
+        "en": "…in Budha’s she acts like a man, in Jīva’s she is a queen, in Manda’s she is cast out of her family. In Ārya’s sign, in Kuja’s division she has many virtues, in Śukra’s she is considered unfaithful…"
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "बौधे विज्ञानसंयुता जैवेऽनेकगुणान्विता ।\nमान्दे चाल्परतिः प्रोक्ता दासी कौजे तथाऽर्किभे",
-      "iast": "baudhe vijñānasaṃyutā jaive'nekaguṇānvitā |\nmānde cālparatiḥ proktā dāsī kauje tathā'rkibhe"
+      "iast": "baudhe vijñānasaṃyutā jaive'nekaguṇānvitā |\nmānde cālparatiḥ proktā dāsī kauje tathā'rkibhe",
+      "workingTranslation": {
+        "ru": "…в доле Будхи она наделена познаниями, в доле Дживы — многими достоинствами, в доле Манды, говорят, мало склонна к любви. А в знаке Арки [Шани] в доле Куджи она служанка…",
+        "en": "…in Budha’s she possesses knowledge, in Jīva’s many virtues, in Manda’s she is said to have little desire for love. In Ārki’s sign, in Kuja’s division she is a maidservant…"
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "सुप्रज्ञा च भवेच्छौक्रे बौधे दुःस्था तथा खला ।\nजैवे पतिव्रता प्रोक्ता मान्दे नीचजनानुगा",
-      "iast": "suprajñā ca bhavecchaukre baudhe duḥsthā tathā khalā |\njaive pativratā proktā mānde nīcajanānugā"
+      "iast": "suprajñā ca bhavecchaukre baudhe duḥsthā tathā khalā |\njaive pativratā proktā mānde nīcajanānugā",
+      "workingTranslation": {
+        "ru": "…в доле Шукры очень умна, в доле Будхи несчастна и злонравна, в доле Дживы, говорят, предана мужу, в доле Манды следует за низкими людьми.",
+        "en": "…in Śukra’s she is very intelligent, in Budha’s unfortunate and malicious, in Jīva’s said to be devoted to her husband, and in Manda’s a follower of low people."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "मन्दे शून्ये शुभादृष्टे पतिः कापुरुषो भवेत् ।\nचरभे च प्रवासी स्यात् क्लीवस्तत्र ज्ञमन्दयोः",
-      "iast": "mande śūnye śubhādṛṣṭe patiḥ kāpuruṣo bhavet |\ncarabhe ca pravāsī syāt klīvastatra jñamandayoḥ"
+      "iast": "mande śūnye śubhādṛṣṭe patiḥ kāpuruṣo bhavet |\ncarabhe ca pravāsī syāt klīvastatra jñamandayoḥ",
+      "workingTranslation": {
+        "ru": "Если [седьмой дом] слаб, пуст и лишён дришти благих [грах], муж будет человеком ничтожным. В подвижном знаке он живёт вдали от дома, а при Джне и Манде в этом доме он бессилен.",
+        "en": "If the [seventh house] is weak, empty and unaspected by benefics, the husband will be a worthless man. With a movable sign he lives away from home, and with Jña and Manda there he is impotent."
+      },
+      "commentary": {
+        "ru": "Возможно, kāpuruṣa означает труса.",
+        "en": "kāpuruṣa may mean a coward."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "सूर्येऽस्तभे पतित्यक्ता बाल्ये च विधवा कुजे ।\nशनावशुभसन्दृष्टे याति कन्यैव वृद्धताम्",
-      "iast": "sūrye'stabhe patityaktā bālye ca vidhavā kuje |\nśanāvaśubhasandṛṣṭe yāti kanyaiva vṛddhatām"
+      "iast": "sūrye'stabhe patityaktā bālye ca vidhavā kuje |\nśanāvaśubhasandṛṣṭe yāti kanyaiva vṛddhatām",
+      "workingTranslation": {
+        "ru": "При Сурье в знаке Асты она покинута мужем, при Кудже уже в детстве становится вдовой. При Шани под дришти пагубных [грах] она доживает до старости девицей.",
+        "en": "With Sūrya in the sign of Asta she is abandoned by her husband, with Kuja she is widowed in childhood. With Śani aspected by malefics she grows old a maiden."
+      },
+      "commentary": {
+        "ru": "Возможен разбор śanau aśubhasandṛṣṭe как отсутствие благого дришти.",
+        "en": "śanau aśubhasandṛṣṭe may indicate the absence of a benefic aspect."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "विधवास्तगतैः पापैः सौम्यैस्तु सधवा सती ।\nमिश्रखेटैः पूनर्भूः सा ज्ञेया मिश्रफलान्विता",
-      "iast": "vidhavāstagataiḥ pāpaiḥ saumyaistu sadhavā satī |\nmiśrakheṭaiḥ pūnarbhūḥ sā jñeyā miśraphalānvitā"
+      "iast": "vidhavāstagataiḥ pāpaiḥ saumyaistu sadhavā satī |\nmiśrakheṭaiḥ pūnarbhūḥ sā jñeyā miśraphalānvitā",
+      "workingTranslation": {
+        "ru": "С пагубными [грахами] в Асте она вдова, с благими — верная жена при живом муже. При смешении кхет она вступает в повторный брак. Знай, что плод для неё смешанный.",
+        "en": "With malefics in Asta she is a widow, with benefics a faithful wife whose husband is alive. With a mixture of kheṭas she remarries. Know that her results are mixed."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "मिथोंऽशस्थौ सितारौ चेदन्यासक्ता तदाऽङ्गना ।\nसप्तमे च स्थिते चन्द्रे तदा भर्तुरनुज्ञ्या",
-      "iast": "mithoṃ'śasthau sitārau cedanyāsaktā tadā'ṅganā |\nsaptame ca sthite candre tadā bharturanujñyā"
+      "iast": "mithoṃ'śasthau sitārau cedanyāsaktā tadā'ṅganā |\nsaptame ca sthite candre tadā bharturanujñyā",
+      "workingTranslation": {
+        "ru": "Если Сита и Ара занимают амши друг друга, женщину влечёт к другому. Если в седьмом стоит ещё и Чандра, то это происходит с согласия мужа.",
+        "en": "If Sita and Āra occupy each other’s aṃśas, the woman is attracted to another man. If Candra is also in the seventh, it is with her husband’s consent."
+      },
+      "commentary": {
+        "ru": "В anyāsaktā пол другого лица не выражен однозначно.",
+        "en": "anyāsaktā leaves the other person’s sex uncertain."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "शुक्रभे शनिभे वापि सेन्दुशुक्रे च लग्नगे ।\nमात्रा सह तदा नारी वन्धकी भवति ध्रुवम्",
-      "iast": "śukrabhe śanibhe vāpi senduśukre ca lagnage |\nmātrā saha tadā nārī vandhakī bhavati dhruvam"
+      "iast": "śukrabhe śanibhe vāpi senduśukre ca lagnage |\nmātrā saha tadā nārī vandhakī bhavati dhruvam",
+      "workingTranslation": {
+        "ru": "Если в лагне восходит знак Шукры или Шани и в нём Инду с Шукрой, женщина вместе с матерью непременно становится блудницей.",
+        "en": "If a sign of Śukra or Śani rises in the lagna with Indu and Śukra in it, the woman and her mother will both become harlots."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «неверная жена».",
+        "en": "Possibly “an unfaithful wife”."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "कुजर्क्षे वा तदंशेऽस्ते स्त्रीलोलः क्रोधनः पतिः ।\nबौधर्क्षांशे तथा विद्वान् कलासु निपुणः सुधीः",
-      "iast": "kujarkṣe vā tadaṃśe'ste strīlolaḥ krodhanaḥ patiḥ |\nbaudharkṣāṃśe tathā vidvān kalāsu nipuṇaḥ sudhīḥ"
+      "iast": "kujarkṣe vā tadaṃśe'ste strīlolaḥ krodhanaḥ patiḥ |\nbaudharkṣāṃśe tathā vidvān kalāsu nipuṇaḥ sudhīḥ",
+      "workingTranslation": {
+        "ru": "Если в Асте знак Куджи или его амша, муж падок на женщин и вспыльчив. Если там знак или амша Будхи, он учён, сведущ в искусствах и умён.",
+        "en": "If Kuja’s sign or aṃśa is in Asta, the husband is fond of women and quick to anger. If Budha’s sign or aṃśa is there, he is learned, skilled in the arts and intelligent."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "जैवे सर्वगुणोपेतः पतिरस्ते जितेन्द्रियः ।\nशौक्रे सौभाग्यसंयुक्तः कान्तः स्त्रीजनवल्लभः",
-      "iast": "jaive sarvaguṇopetaḥ patiraste jitendriyaḥ |\nśaukre saubhāgyasaṃyuktaḥ kāntaḥ strījanavallabhaḥ"
+      "iast": "jaive sarvaguṇopetaḥ patiraste jitendriyaḥ |\nśaukre saubhāgyasaṃyuktaḥ kāntaḥ strījanavallabhaḥ",
+      "workingTranslation": {
+        "ru": "Если в Асте [знак или амша] Дживы, муж наделён всеми достоинствами и обуздал чувства. Если Шукры — удачлив, красив и любим женщинами.",
+        "en": "If Jīva’s [sign or aṃśa] is in Asta, the husband has every virtue and has mastered his senses. If Śukra’s, he is fortunate, handsome and loved by women."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "सौरेर्क्ष वाथ सौरांशे वृद्धो मूर्खश्च सप्तमे ।\nअतीवामृदुरर्कांशे तदृक्षेवाऽतिकर्मकृत्",
-      "iast": "saurerkṣa vātha saurāṃśe vṛddho mūrkhaśca saptame |\natīvāmṛdurarkāṃśe tadṛkṣevā'tikarmakṛt"
+      "iast": "saurerkṣa vātha saurāṃśe vṛddho mūrkhaśca saptame |\natīvāmṛdurarkāṃśe tadṛkṣevā'tikarmakṛt",
+      "workingTranslation": {
+        "ru": "Если в седьмом знак или амша Сауры, муж стар и глуп. В амше Арки или его знаке он крайне суров и чрезвычайно деятелен.",
+        "en": "If Saura’s sign or aṃśa is in the seventh, the husband is old and foolish. In Arka’s aṃśa or sign he is very harsh and exceedingly active."
+      },
+      "commentary": {
+        "ru": "Возможно, atikarmakṛt указывает на чрезмерный труд.",
+        "en": "atikarmakṛt may indicate excessive labour."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "अस्ते कर्के तदंशे वा कान्तः कामी मृदुः पतिः ।\nमिश्रे मिश्रफलं वाच्यं भांशयोश्च बलक्रमात्",
-      "iast": "aste karke tadaṃśe vā kāntaḥ kāmī mṛduḥ patiḥ |\nmiśre miśraphalaṃ vācyaṃ bhāṃśayośca balakramāt"
+      "iast": "aste karke tadaṃśe vā kāntaḥ kāmī mṛduḥ patiḥ |\nmiśre miśraphalaṃ vācyaṃ bhāṃśayośca balakramāt",
+      "workingTranslation": {
+        "ru": "Если в Асте Карка или её амша, муж красив, любвеобилен и мягок. При смешении предскажи смешанный плод сообразно соотношению сил знака и амши.",
+        "en": "If Karka or its aṃśa is in Asta, the husband is handsome, amorous and gentle. When the indications are mixed, predict a mixed result according to the relative strength of the sign and the aṃśa."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "सूर्येऽष्टमगते जाता दुःखदारिद्र्यसंयुता ।\nक्षताङ्गी खेदयुक्ता च भवेद्धर्मपराङ्मुखी",
-      "iast": "sūrye'ṣṭamagate jātā duḥkhadāridryasaṃyutā |\nkṣatāṅgī khedayuktā ca bhaveddharmaparāṅmukhī"
+      "iast": "sūrye'ṣṭamagate jātā duḥkhadāridryasaṃyutā |\nkṣatāṅgī khedayuktā ca bhaveddharmaparāṅmukhī",
+      "workingTranslation": {
+        "ru": "Если Сурья в восьмом, рождённая терпит горе и бедность. Тело её изранено, она удручена и отворачивается от дхармы.",
+        "en": "If Sūrya is in the eighth, the woman born suffers sorrow and poverty. Her body is scarred by wounds, she is despondent and turns away from dharma."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "चन्द्रेऽष्टमगते नारी कुभगा कुस्तनो कुदृग् ।\nवस्त्राभरणहीना च रोगिणी चातिगर्हिता",
-      "iast": "candre'ṣṭamagate nārī kubhagā kustano kudṛg |\nvastrābharaṇahīnā ca rogiṇī cātigarhitā"
+      "iast": "candre'ṣṭamagate nārī kubhagā kustano kudṛg |\nvastrābharaṇahīnā ca rogiṇī cātigarhitā",
+      "workingTranslation": {
+        "ru": "При Чандре в восьмом женщина несчастлива, у неё некрасивые груди и дурной взгляд. Она лишена одежды и украшений, болезненна и подвергается суровому осуждению.",
+        "en": "With Candra in the eighth the woman is unfortunate, with ill-shaped breasts and an unpleasant gaze. She lacks clothes and ornaments, is sickly and is severely censured."
+      },
+      "commentary": {
+        "ru": "kudṛg может означать также плохое зрение.",
+        "en": "kudṛg may also mean poor eyesight."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "कुजेऽष्टमगते बाला कृशाङ्गी रोगसंयुता ।\nविधवा कान्तिहीना च शोकसन्तापदुःखिता",
-      "iast": "kuje'ṣṭamagate bālā kṛśāṅgī rogasaṃyutā |\nvidhavā kāntihīnā ca śokasantāpaduḥkhitā"
+      "iast": "kuje'ṣṭamagate bālā kṛśāṅgī rogasaṃyutā |\nvidhavā kāntihīnā ca śokasantāpaduḥkhitā",
+      "workingTranslation": {
+        "ru": "При Кудже в восьмом девушка худа и болезненна. Она вдова, лишена блеска и страдает от печали и душевной муки.",
+        "en": "With Kuja in the eighth the girl is thin and sickly. She is widowed, lacks radiance and suffers from grief and anguish."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "बुधेष्टमगते जाता धर्महीना भयातुरा ।\nअभिमानधनैर्हीना निर्गुणा कलहप्रिया",
-      "iast": "budheṣṭamagate jātā dharmahīnā bhayāturā |\nabhimānadhanairhīnā nirguṇā kalahapriyā"
+      "iast": "budheṣṭamagate jātā dharmahīnā bhayāturā |\nabhimānadhanairhīnā nirguṇā kalahapriyā",
+      "workingTranslation": {
+        "ru": "При Будхе в восьмом рождённая чужда дхармы, мучима страхом, лишена чувства собственного достоинства и богатства. Нет у неё добрых качеств, и она любит ссоры.",
+        "en": "With Budha in the eighth the woman born is without dharma, tormented by fear and lacking in self-respect and wealth. She has no virtues and loves quarrels."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "गुरावष्टमगे बाला विशीला स्वल्पसन्ततिः ।\nपृथुवादकरा पत्या त्यक्ता बह्वशना भवेत्",
-      "iast": "gurāvaṣṭamage bālā viśīlā svalpasantatiḥ |\npṛthuvādakarā patyā tyaktā bahvaśanā bhavet"
+      "iast": "gurāvaṣṭamage bālā viśīlā svalpasantatiḥ |\npṛthuvādakarā patyā tyaktā bahvaśanā bhavet",
+      "workingTranslation": {
+        "ru": "При Гуру в восьмом девушка дурного нрава, детей у неё мало. Она затевает большие споры, покинута мужем и много ест.",
+        "en": "With Guru in the eighth the girl is ill-behaved and has few children. She stirs up great disputes, is deserted by her husband and eats a great deal."
+      },
+      "commentary": {
+        "ru": "Возможно, pṛthuvādakarā означает многословие.",
+        "en": "pṛthuvādakarā may indicate excessive talk."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "शुक्रेऽष्टमगते जाता प्रमत्ता धनवर्जिता ।\nनिर्दया धर्महीना च मलिना कपटान्विता",
-      "iast": "śukre'ṣṭamagate jātā pramattā dhanavarjitā |\nnirdayā dharmahīnā ca malinā kapaṭānvitā"
+      "iast": "śukre'ṣṭamagate jātā pramattā dhanavarjitā |\nnirdayā dharmahīnā ca malinā kapaṭānvitā",
+      "workingTranslation": {
+        "ru": "При Шукре в восьмом рождённая беспечна и бедна. Она безжалостна, чужда дхармы, нечистоплотна и лукава.",
+        "en": "With Śukra in the eighth the woman born is heedless and poor. She is merciless, without dharma, unclean and deceitful."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "शनावष्टमगे जाता दुःस्वभावा मलिम्लुचा ।\nप्रवंचनपरा नारी भवेत् पतिसुखोज्ज्ञिता",
-      "iast": "śanāvaṣṭamage jātā duḥsvabhāvā malimlucā |\npravaṃcanaparā nārī bhavet patisukhojjñitā"
+      "iast": "śanāvaṣṭamage jātā duḥsvabhāvā malimlucā |\npravaṃcanaparā nārī bhavet patisukhojjñitā",
+      "workingTranslation": {
+        "ru": "При Шани в восьмом женщина дурного нрава, воровата, постоянно прибегает к обману и лишена счастья с мужем.",
+        "en": "With Śani in the eighth the woman is ill-tempered, thievish, intent on deception and deprived of happiness with her husband."
+      },
+      "commentary": {
+        "ru": "malimlucā может характеризовать и нечистоплотность.",
+        "en": "malimlucā may also describe uncleanliness."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "राहावष्टमभावस्थे कुरूपा पतिवर्जिता ।\nकठोरहृदया रोगैर्युक्ता च व्यभिचारिणी",
-      "iast": "rāhāvaṣṭamabhāvasthe kurūpā pativarjitā |\nkaṭhorahṛdayā rogairyuktā ca vyabhicāriṇī"
+      "iast": "rāhāvaṣṭamabhāvasthe kurūpā pativarjitā |\nkaṭhorahṛdayā rogairyuktā ca vyabhicāriṇī",
+      "workingTranslation": {
+        "ru": "При Раху в восьмой бхаве она некрасива, лишена мужа, жестокосердна, болезненна и нарушает супружескую верность.",
+        "en": "With Rāhu in the eighth bhāva she is unattractive, without a husband, hard-hearted, afflicted by disease and adulterous."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "शशिशुक्रौ यदा लग्ने मन्दराभ्यां युतौ तदा ।\nबन्ध्या भवति सा नारी सुतभे पापदृग्युते",
-      "iast": "śaśiśukrau yadā lagne mandarābhyāṃ yutau tadā |\nbandhyā bhavati sā nārī sutabhe pāpadṛgyute"
+      "iast": "śaśiśukrau yadā lagne mandarābhyāṃ yutau tadā |\nbandhyā bhavati sā nārī sutabhe pāpadṛgyute",
+      "workingTranslation": {
+        "ru": "Если Шашин и Шукра в лагне соединены с Мандой и Арой, а на пятый дом (дом сына) смотрит пагубная [граха], женщина бесплодна.",
+        "en": "If Śaśin and Śukra are in the lagna together with Manda and Āra, and a malefic aspects the fifth house (the house of the son), the woman is barren."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "कुजांशेस्तगते सौरिदृष्टे नारी सरुग्भगा ।\nशुभांशे सप्तमे ज्ञेया सुभगा पतिवल्लभा",
-      "iast": "kujāṃśestagate sauridṛṣṭe nārī sarugbhagā |\nśubhāṃśe saptame jñeyā subhagā pativallabhā"
+      "iast": "kujāṃśestagate sauridṛṣṭe nārī sarugbhagā |\nśubhāṃśe saptame jñeyā subhagā pativallabhā",
+      "workingTranslation": {
+        "ru": "Если амша Куджи приходится на Асту и на неё смотрит Саури, женщина страдает болезнью половых органов. При благой амше в седьмом знай, что она счастлива и любима мужем.",
+        "en": "If Kuja’s aṃśa falls in Asta and Sauri aspects it, the woman suffers from a genital ailment. With an auspicious aṃśa in the seventh, know that she is fortunate and loved by her husband."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "बुधभे लग्नगे सूतौ चन्द्रशुक्रयुते द्विज ।\nज्ञेया पितृगृहे नारी सा सर्वसुखसंयुता",
-      "iast": "budhabhe lagnage sūtau candraśukrayute dvija |\njñeyā pitṛgṛhe nārī sā sarvasukhasaṃyutā"
+      "iast": "budhabhe lagnage sūtau candraśukrayute dvija |\njñeyā pitṛgṛhe nārī sā sarvasukhasaṃyutā",
+      "workingTranslation": {
+        "ru": "О дваждырождённый, если при рождении в лагне знак Будхи с Чандрой и Шукрой, знай, что в отцовском доме женщина наслаждается всяческим счастьем.",
+        "en": "O twice-born one, if at birth Budha’s sign is in the lagna with Candra and Śukra, know that the woman enjoys every happiness in her father’s house."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "लग्ने चन्द्रज्ञशुक्रेषु बहुसौख्यगुणान्विता ।\nजीव तत्रातिसम्पन्ना पुत्रवित्तसुखान्विता",
-      "iast": "lagne candrajñaśukreṣu bahusaukhyaguṇānvitā |\njīva tatrātisampannā putravittasukhānvitā"
+      "iast": "lagne candrajñaśukreṣu bahusaukhyaguṇānvitā |\njīva tatrātisampannā putravittasukhānvitā",
+      "workingTranslation": {
+        "ru": "При Чандре, Джне и Шукре в лагне она наделена многими радостями и достоинствами. Если там Джива, она очень состоятельна и счастлива сыновьями и богатством.",
+        "en": "With Candra, Jña and Śukra in the lagna she has many joys and virtues. If Jīva is there, she is very prosperous and finds happiness in sons and wealth."
+      },
+      "commentary": {
+        "ru": "Неясно, находится ли Джива там вместе с тремя названными грахами.",
+        "en": "It is unclear whether Jīva is there with the three named grahas."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "लग्नादष्टमगौ स्यातां चन्द्रार्कौ स्वर्क्षगौ तदा ।\nबन्ध्याऽथ काकबन्ध्या चेदेवं चन्द्रबुधौ यदा",
-      "iast": "lagnādaṣṭamagau syātāṃ candrārkau svarkṣagau tadā |\nbandhyā'tha kākabandhyā cedevaṃ candrabudhau yadā"
+      "iast": "lagnādaṣṭamagau syātāṃ candrārkau svarkṣagau tadā |\nbandhyā'tha kākabandhyā cedevaṃ candrabudhau yadā",
+      "workingTranslation": {
+        "ru": "Если Чандра и Арка в лагне и восьмом доме, каждый в своём знаке, женщина бесплодна. Если так стоят Чандра и Будха, она рожает лишь однажды.",
+        "en": "If Candra and Arka occupy the lagna and the eighth house, each in its own sign, the woman is barren. If Candra and Budha are so placed, she bears a child only once."
+      },
+      "commentary": {
+        "ru": "Буквально «оба в восьмом от лагны», что несовместимо с нахождением обоих в разных собственных знаках. Распределение позиций неясно.",
+        "en": "Literally “both in the eighth from the lagna”, incompatible with two different own signs. The positions are unclear."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "शनिमङ्गलभे लग्ने चन्द्रभार्गवसंयुते ।\nपापदृष्टे च सा नारी बन्ध्या भवति निश्चयात्",
-      "iast": "śanimaṅgalabhe lagne candrabhārgavasaṃyute |\npāpadṛṣṭe ca sā nārī bandhyā bhavati niścayāt"
+      "iast": "śanimaṅgalabhe lagne candrabhārgavasaṃyute |\npāpadṛṣṭe ca sā nārī bandhyā bhavati niścayāt",
+      "workingTranslation": {
+        "ru": "Если в лагне знак Шани или Мангалы, занятый Чандрой и Бхаргавой и под дришти пагубной [грахи], женщина непременно бесплодна.",
+        "en": "If a sign of Śani or Maṅgala is in the lagna, occupied by Candra and Bhārgava and aspected by a malefic, the woman is certainly barren."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "सराहौ सप्तमे सूर्ये पञ्चमे पापसंयुते ।\nशुक्रेज्यराहवो मृत्यौ मृतापत्या च सा भवेत्",
-      "iast": "sarāhau saptame sūrye pañcame pāpasaṃyute |\nśukrejyarāhavo mṛtyau mṛtāpatyā ca sā bhavet"
+      "iast": "sarāhau saptame sūrye pañcame pāpasaṃyute |\nśukrejyarāhavo mṛtyau mṛtāpatyā ca sā bhavet",
+      "workingTranslation": {
+        "ru": "Если Сурья с Раху в седьмом, а в пятом пагубная [граха], или если Шукра, Иджья и Раху в Мритью, у женщины умирают дети.",
+        "en": "If Sūrya is with Rāhu in the seventh and a malefic in the fifth, or if Śukra, Ijya and Rāhu are in Mṛtyu, the woman loses her children by death."
+      },
+      "commentary": {
+        "ru": "Союз между двумя условиями отсутствует.",
+        "en": "No conjunction links the two conditions."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "शुक्रेज्यावष्टमे सारौ सप्तमे वा कुजो भवेत् ।\nशनिना दृग्युतो नारी गलद्गर्भा प्रकीर्तिता",
-      "iast": "śukrejyāvaṣṭame sārau saptame vā kujo bhavet |\nśaninā dṛgyuto nārī galadgarbhā prakīrtitā"
+      "iast": "śukrejyāvaṣṭame sārau saptame vā kujo bhavet |\nśaninā dṛgyuto nārī galadgarbhā prakīrtitā",
+      "workingTranslation": {
+        "ru": "Если Шукра и Иджья в восьмом вместе с Арой или если Куджа в седьмом под дришти Шани, говорят, что у женщины бывают выкидыши.",
+        "en": "If Śukra and Ijya are in the eighth together with Āra, or if Kuja is in the seventh aspected by Śani, the woman is said to suffer miscarriages."
+      },
+      "commentary": {
+        "ru": "Возможно, дришти Шани относится к обоим случаям.",
+        "en": "Śani’s aspect may concern both cases."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "पापकर्तरिके लग्ने चन्द्रे जाता च कन्यका ।\nसमस्तं पितृवंशं च पतिवंशं हिहन्ति सा",
-      "iast": "pāpakartarike lagne candre jātā ca kanyakā |\nsamastaṃ pitṛvaṃśaṃ ca pativaṃśaṃ hihanti sā"
+      "iast": "pāpakartarike lagne candre jātā ca kanyakā |\nsamastaṃ pitṛvaṃśaṃ ca pativaṃśaṃ hihanti sā",
+      "workingTranslation": {
+        "ru": "Если при рождении девушки лагна и Чандра зажаты между пагубными [грахами], она губит весь род отца и весь род мужа.",
+        "en": "If at a girl’s birth the lagna and Candra are hemmed in by malefics, she brings ruin on the entire lineage of her father and that of her husband."
+      },
+      "commentary": {
+        "ru": "Возможно, условие относится к лагне или Чандре по отдельности.",
+        "en": "The condition may apply separately to the lagna or Candra."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "ससर्पाग्निजलेशर्क्षे भानुमन्दारवासरे ।\nभद्रातिथौ जनुर्यस्याः सा विषाख्या कुमारिका",
-      "iast": "sasarpāgnijaleśarkṣe bhānumandāravāsare |\nbhadrātithau januryasyāḥ sā viṣākhyā kumārikā"
+      "iast": "sasarpāgnijaleśarkṣe bhānumandāravāsare |\nbhadrātithau januryasyāḥ sā viṣākhyā kumārikā",
+      "workingTranslation": {
+        "ru": "Девушку, родившуюся в накшатре Змея, Огня или Владыки вод, в день Бхану, Манды или Ары, в титхи Бхадра, называют Вишей.",
+        "en": "A girl born under the nakṣatra of the Serpent, Fire or the Lord of Waters, on the day of Bhānu, Manda or Āra, on a Bhadrā tithi, is called Viṣā."
+      },
+      "commentary": {
+        "ru": "Неясно, нужно ли попарно соотнести три накшатры и три дня недели.",
+        "en": "The three nakṣatras and three weekdays may or may not be paired."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "सपापश्च शुभौ लग्ने द्वौ पापौ शत्रुभस्थितौ ।\nयस्या जनुषि सा कन्या विषाख्या परिकीर्तिता",
-      "iast": "sapāpaśca śubhau lagne dvau pāpau śatrubhasthitau |\nyasyā januṣi sā kanyā viṣākhyā parikīrtitā"
+      "iast": "sapāpaśca śubhau lagne dvau pāpau śatrubhasthitau |\nyasyā januṣi sā kanyā viṣākhyā parikīrtitā",
+      "workingTranslation": {
+        "ru": "Вишей называют и девушку, при рождении которой две благие [грахи] и одна пагубная находятся в лагне, а две пагубные — в знаке Шатру.",
+        "en": "A girl is also called Viṣā if at her birth there are two benefics and one malefic in the lagna, and two malefics in the sign of Śatru."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «во вражеском знаке».",
+        "en": "Possibly “in an enemy sign”."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "विषयोगे समुत्पन्ना मृतवत्सा च दुर्भगा ।\nवस्त्राभरणहीना च शोकसन्तप्तमानसा",
-      "iast": "viṣayoge samutpannā mṛtavatsā ca durbhagā |\nvastrābharaṇahīnā ca śokasantaptamānasā"
+      "iast": "viṣayoge samutpannā mṛtavatsā ca durbhagā |\nvastrābharaṇahīnā ca śokasantaptamānasā",
+      "workingTranslation": {
+        "ru": "У рождённой при Виша-йоге умирают дети, она несчастна, лишена одежды и украшений, ум её терзают скорби.",
+        "en": "One born under Viṣa yoga loses her children, is unfortunate and lacks clothes and ornaments. Her mind is tormented by grief."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "सप्तमेशः शुभो वापि सप्तमे लग्नतोऽथवा ।\nचन्द्रतो वा विषं योगं विनिहन्ति न संशयः",
-      "iast": "saptameśaḥ śubho vāpi saptame lagnato'thavā |\ncandrato vā viṣaṃ yogaṃ vinihanti na saṃśayaḥ"
+      "iast": "saptameśaḥ śubho vāpi saptame lagnato'thavā |\ncandrato vā viṣaṃ yogaṃ vinihanti na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Владыка седьмого дома или благая [граха] в седьмом от лагны либо Чандры несомненно уничтожает Виша-йогу.",
+        "en": "The lord of the seventh or a benefic in the seventh from the lagna or Candra undoubtedly cancels Viṣa yoga."
+      },
+      "commentary": {
+        "ru": "Возможно также, что сам владыка седьмого должен быть благим.",
+        "en": "The seventh lord itself may have to be benefic."
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "लग्ने व्यये सुखे वापि सप्तमे चाऽष्टमे कुजे ।\nशुभदृग्योगहीने च पतिं हन्ति न संशयः",
-      "iast": "lagne vyaye sukhe vāpi saptame cā'ṣṭame kuje |\nśubhadṛgyogahīne ca patiṃ hanti na saṃśayaḥ"
+      "iast": "lagne vyaye sukhe vāpi saptame cā'ṣṭame kuje |\nśubhadṛgyogahīne ca patiṃ hanti na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если Куджа в лагне, Вьяе, Сукхе, седьмом или восьмом доме и нет ни дришти, ни соединения с благой [грахой], женщина несомненно несёт мужу гибель.",
+        "en": "If Kuja occupies the lagna, Vyaya, Sukha, the seventh or the eighth house without the aspect or company of a benefic, the woman undoubtedly brings death to her husband."
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "यस्मिन् योगे समुत्पन्ना पतिं हन्ति कुमारिका ।\nतस्मिन् योगे समुत्पन्नो पत्नीं हन्ति नरोऽपि च",
-      "iast": "yasmin yoge samutpannā patiṃ hanti kumārikā |\ntasmin yoge samutpanno patnīṃ hanti naro'pi ca"
+      "iast": "yasmin yoge samutpannā patiṃ hanti kumārikā |\ntasmin yoge samutpanno patnīṃ hanti naro'pi ca",
+      "workingTranslation": {
+        "ru": "При какой йоге рождённая девушка несёт гибель мужу, при той же йоге рождённый мужчина несёт гибель жене.",
+        "en": "The same yoga at birth that makes a woman bring death to her husband makes a man bring death to his wife."
+      }
     },
     {
       "id": "v49",
       "number": "49",
       "kind": "shloka",
       "devanagari": "स्त्रीहन्त्रा परिणीता चेत् पतिहन्त्री कुमारिका ।\nतदा वैधव्ययोगस्य भङ्गो भवति निश्चयात्",
-      "iast": "strīhantrā pariṇītā cet patihantrī kumārikā |\ntadā vaidhavyayogasya bhaṅgo bhavati niścayāt"
+      "iast": "strīhantrā pariṇītā cet patihantrī kumārikā |\ntadā vaidhavyayogasya bhaṅgo bhavati niścayāt",
+      "workingTranslation": {
+        "ru": "Если девушка, несущая гибель мужу, выходит за мужчину, несущего гибель жене, йога вдовства несомненно утрачивает силу.",
+        "en": "If a woman who brings death to her husband marries a man who brings death to his wife, the yoga of widowhood is certainly cancelled."
+      }
     },
     {
       "id": "v50",
       "number": "50",
       "kind": "shloka",
       "devanagari": "मिथोंऽशस्थौ मिथोदृष्टौ सितार्की वा सितर्क्षके ।\nघटांशे लग्नगे नारी प्रदीप्तं मदनानलम्",
-      "iast": "mithoṃ'śasthau mithodṛṣṭau sitārkī vā sitarkṣake |\nghaṭāṃśe lagnage nārī pradīptaṃ madanānalam"
+      "iast": "mithoṃ'śasthau mithodṛṣṭau sitārkī vā sitarkṣake |\nghaṭāṃśe lagnage nārī pradīptaṃ madanānalam",
+      "workingTranslation": {
+        "ru": "Если Сита и Арки стоят в амшах друг друга и смотрят друг на друга или если в лагне знак Ситы с амшей Гхаты, женщина, томимая страстью, гасит пылающий огонь любви…",
+        "en": "If Sita and Ārki occupy each other’s aṃśas and aspect one another, or if Sita’s sign with the aṃśa of Ghaṭa is in the lagna, the woman, tormented by desire, quenches the blazing fire of love…"
+      },
+      "commentary": {
+        "ru": "Неясно, дано ли взаимное дришти как отдельное условие.",
+        "en": "It is unclear whether mutual aspect is a separate condition."
+      }
     },
     {
       "id": "v51",
       "number": "51",
       "kind": "shloka",
       "devanagari": "संशान्तिं नयति स्त्रीभिः सुखीभिर्मदनातुरा ।\nपराभिः पुरुषाकारस्थितभिर्द्विजसत्तम",
-      "iast": "saṃśāntiṃ nayati strībhiḥ sukhībhirmadanāturā |\nparābhiḥ puruṣākārasthitabhirdvijasattama"
+      "iast": "saṃśāntiṃ nayati strībhiḥ sukhībhirmadanāturā |\nparābhiḥ puruṣākārasthitabhirdvijasattama",
+      "workingTranslation": {
+        "ru": "…с другими женщинами, которые находят в этом усладу и принимают мужской облик, о лучший из дваждырождённых.",
+        "en": "…with other women who take pleasure in it and assume a man’s appearance, O best of the twice-born."
+      },
+      "commentary": {
+        "ru": "Возможно sakhībhiḥ «с подругами».",
+        "en": "Possibly sakhībhiḥ, “with female friends”."
+      }
     },
     {
       "id": "v52",
       "number": "52",
       "kind": "shloka",
       "devanagari": "कुजज्ञगुरुशुक्रैश्च बलिभिः समभे तनौ ।\nकुशलाऽनेकशास्त्रेषु सा नारी ब्रह्मवादिनी",
-      "iast": "kujajñaguruśukraiśca balibhiḥ samabhe tanau |\nkuśalā'nekaśāstreṣu sā nārī brahmavādinī"
+      "iast": "kujajñaguruśukraiśca balibhiḥ samabhe tanau |\nkuśalā'nekaśāstreṣu sā nārī brahmavādinī",
+      "workingTranslation": {
+        "ru": "Если сильные Куджа, Джня, Гуру и Шукра в Тану в чётном знаке, женщина сведуща во многих шастрах и ведёт рассуждения о Брахмане.",
+        "en": "If strong Kuja, Jña, Guru and Śukra are in Tanu in an even sign, the woman is versed in many śāstras and discourses on Brahman."
+      }
     },
     {
       "id": "v53",
       "number": "53",
       "kind": "shloka",
       "devanagari": "क्रूरे सप्तमगे कश्चित् खेचरो नवमे यदि ।\nसा प्रव्रज्यां तदाप्नोति पापखेचरसंभवाम्",
-      "iast": "krūre saptamage kaścit khecaro navame yadi |\nsā pravrajyāṃ tadāpnoti pāpakhecarasaṃbhavām"
+      "iast": "krūre saptamage kaścit khecaro navame yadi |\nsā pravrajyāṃ tadāpnoti pāpakhecarasaṃbhavām",
+      "workingTranslation": {
+        "ru": "Если в седьмом жестокая [граха], а в девятом какая-либо кхечара, женщина принимает вид подвижничества, который даёт пагубная кхечара.",
+        "en": "If the seventh contains a cruel [graha] and the ninth any khecara, the woman embraces the form of renunciation given by the malefic khecara."
+      }
     },
     {
       "id": "v54",
       "number": "54",
       "kind": "shloka",
       "devanagari": "विलग्नादष्टमे सौम्ये पापदृग्योगवर्जिते ।\nमृत्युः प्रागेव विज्ञेयस्तस्य मृत्युर्न संशयः",
-      "iast": "vilagnādaṣṭame saumye pāpadṛgyogavarjite |\nmṛtyuḥ prāgeva vijñeyastasya mṛtyurna saṃśayaḥ"
+      "iast": "vilagnādaṣṭame saumye pāpadṛgyogavarjite |\nmṛtyuḥ prāgeva vijñeyastasya mṛtyurna saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если в восьмом от лагны благая [граха] без дришти пагубных и соединения с ними, знай, что смерть [женщины] несомненно наступит прежде смерти мужа.",
+        "en": "If a benefic in the eighth from the lagna is neither aspected nor joined by malefics, know that [the woman] will certainly die before her husband."
+      },
+      "commentary": {
+        "ru": "Вторая строка синтаксически нарушена. Возможно обратное чтение «он умрёт прежде».",
+        "en": "The second line is syntactically corrupt. The reverse, “he will die first”, is possible."
+      }
     },
     {
       "id": "v55",
       "number": "55",
       "kind": "shloka",
       "devanagari": "अष्टमे शुभपापौ चेत् स्यातां तुल्यबलौ यदा ।\nसह भर्त्रा तदा मृत्युं प्राप्त्वा स्वर्याति निश्चयात्",
-      "iast": "aṣṭame śubhapāpau cet syātāṃ tulyabalau yadā |\nsaha bhartrā tadā mṛtyuṃ prāptvā svaryāti niścayāt"
+      "iast": "aṣṭame śubhapāpau cet syātāṃ tulyabalau yadā |\nsaha bhartrā tadā mṛtyuṃ prāptvā svaryāti niścayāt",
+      "workingTranslation": {
+        "ru": "Если же в восьмом стоят благая и пагубная [грахи] равной силы, женщина несомненно умрёт вместе с мужем и взойдёт на небо.",
+        "en": "If a benefic and a malefic of equal strength occupy the eighth, she will certainly die together with her husband and ascend to heaven."
+      }
     }
   ]
 }

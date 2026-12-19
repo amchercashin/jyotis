@@ -20,154 +20,270 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "कर्मभावफलं चाऽथ कथयामि तवाग्रतः।\nसृणु मैत्रेय तत्त्वेन ब्रह्मगर्गादिभाषितम्",
-      "iast": "karmabhāvaphalaṃ cā'tha kathayāmi tavāgrataḥ|\nsṛṇu maitreya tattvena brahmagargādibhāṣitam"
+      "iast": "karmabhāvaphalaṃ cā'tha kathayāmi tavāgrataḥ|\nsṛṇu maitreya tattvena brahmagargādibhāṣitam",
+      "workingTranslation": {
+        "ru": "Теперь расскажу тебе о плодах Карма-бхавы. Внимательно выслушай, Майтрея, что в точности говорили Брахма, Гарга и другие.",
+        "en": "Now I shall tell you the results of Karma-bhāva. Listen closely, Maitreya, to just what Brahmā, Garga and others have said."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "सबले कर्मभावेशे स्वोच्चे स्वांशे स्वराशिगे।\nजातस्तातसुखेनाढ्यो यशस्वी शुभकर्मकृत्",
-      "iast": "sabale karmabhāveśe svocce svāṃśe svarāśige|\njātastātasukhenāḍhyo yaśasvī śubhakarmakṛt"
+      "iast": "sabale karmabhāveśe svocce svāṃśe svarāśige|\njātastātasukhenāḍhyo yaśasvī śubhakarmakṛt",
+      "workingTranslation": {
+        "ru": "Если владыка Карма-бхавы силён и находится в своей учче, своей амше или собственном раши, рождённый знает много радости от отца, пользуется славой и совершает благие дела.",
+        "en": "If the lord of Karma-bhāva is strong and occupies his own ucca, his own aṃśa or his own rāśi, the person born derives great happiness from his father, enjoys renown and does good deeds."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "कर्माधिपो बलोनश्चेत् कर्मवैकल्यमादिशेत्।\nसैहिः केन्द्रत्रिकोणस्थो ज्योतिष्टोमादियागकृत्",
-      "iast": "karmādhipo balonaścet karmavaikalyamādiśet|\nsaihiḥ kendratrikoṇastho jyotiṣṭomādiyāgakṛt"
+      "iast": "karmādhipo balonaścet karmavaikalyamādiśet|\nsaihiḥ kendratrikoṇastho jyotiṣṭomādiyāgakṛt",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы лишён силы, предскажи помехи в делах. Если Сайхи в кендре или триконе, [человек] совершает жертвоприношения, начиная с Джьотиштомы.",
+        "en": "If the lord of Karma lacks strength, predict hindrances in undertakings. With Saihi in a kendra or trikoṇa, [the person] performs sacrifices such as the Jyotiṣṭoma."
+      },
+      "commentary": {
+        "ru": "Редкое saihiḥ, возможно, обозначает Раху по связи с именем Саймхикея. Чтение ненадёжно.",
+        "en": "The rare saihiḥ might refer to Rāhu through the name Saiṃhikeya. The reading is uncertain."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "कर्मेशे शुभसंयुक्ते शुभस्थानगते तथा।\nराजद्वारे च वाणिज्ये सदा लाभोऽन्यथान्यथा",
-      "iast": "karmeśe śubhasaṃyukte śubhasthānagate tathā|\nrājadvāre ca vāṇijye sadā lābho'nyathānyathā"
+      "iast": "karmeśe śubhasaṃyukte śubhasthānagate tathā|\nrājadvāre ca vāṇijye sadā lābho'nyathānyathā",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы соединён с благой [грахой] и занимает благоприятное место, при царском дворе и в торговле всегда будет прибыль. При иных условиях и плод иной.",
+        "en": "If the lord of Karma is joined to a benefic [graha] and occupies an auspicious place, there is always gain at the royal court and in trade. If the conditions differ, so does the outcome."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "दशमे पापसंयुक्ते लाभे पापसमन्विते।\nदुष्कृतिं लभते मर्त्यः स्वजनानां विदूषकः",
-      "iast": "daśame pāpasaṃyukte lābhe pāpasamanvite|\nduṣkṛtiṃ labhate martyaḥ svajanānāṃ vidūṣakaḥ"
+      "iast": "daśame pāpasaṃyukte lābhe pāpasamanvite|\nduṣkṛtiṃ labhate martyaḥ svajanānāṃ vidūṣakaḥ",
+      "workingTranslation": {
+        "ru": "Если в десятом [доме] пагубная [граха] и в Лабхе тоже пагубная, смертный навлекает на себя вину за дурные дела и порочит родных.",
+        "en": "If a malefic [graha] occupies the tenth [house] and a malefic occupies Lābha too, the mortal incurs guilt for wrongdoing and defames his own kin."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "कर्मेशे नाशराशिस्थे राहुणा संयुते तथा।\nजनद्वेषी महामूर्खो दुष्कृतिं लभते नरः",
-      "iast": "karmeśe nāśarāśisthe rāhuṇā saṃyute tathā|\njanadveṣī mahāmūrkho duṣkṛtiṃ labhate naraḥ"
+      "iast": "karmeśe nāśarāśisthe rāhuṇā saṃyute tathā|\njanadveṣī mahāmūrkho duṣkṛtiṃ labhate naraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в раши Наши и соединён с Раху, человек ненавидит людей, крайне глуп и навлекает на себя вину за дурные дела.",
+        "en": "If the lord of Karma occupies the rāśi of Nāśa and is joined to Rāhu, the person hates others, is exceedingly foolish and incurs guilt for wrongdoing."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "कर्मेशे द्यूनराशिस्थे मन्दभौमसमन्विते।\nद्यूनेशे पापसंयुते शिश्नोदरपरायणः",
-      "iast": "karmeśe dyūnarāśisthe mandabhaumasamanvite|\ndyūneśe pāpasaṃyute śiśnodaraparāyaṇaḥ"
+      "iast": "karmeśe dyūnarāśisthe mandabhaumasamanvite|\ndyūneśe pāpasaṃyute śiśnodaraparāyaṇaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в раши Дьюны соединён с Мандой и Бхаумой, а владыка Дьюны — с пагубной [грахой], [человек] живёт только ради похоти и чревоугодия.",
+        "en": "If the lord of Karma is in the rāśi of Dyūna with Manda and Bhauma, and the lord of Dyūna is joined to a malefic [graha], [the person] lives for lust and gluttony alone."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "तुङ्गराशिं समाश्रित्य कर्मेशे गुरुसंयुते।\nभाग्येशे कर्मराशिस्थे मानैश्वर्यप्रतापवान्",
-      "iast": "tuṅgarāśiṃ samāśritya karmeśe gurusaṃyute|\nbhāgyeśe karmarāśisthe mānaiśvaryapratāpavān"
+      "iast": "tuṅgarāśiṃ samāśritya karmeśe gurusaṃyute|\nbhāgyeśe karmarāśisthe mānaiśvaryapratāpavān",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы, заняв раши возвышения, соединён с Гуру, а владыка Бхагьи в раши Кармы, [человек] обладает почётом, властью и могуществом.",
+        "en": "When the lord of Karma occupies the rāśi of exaltation and is joined to Guru, and the lord of Bhāgya occupies the rāśi of Karma, [the person] enjoys honour, dominion and might."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "लाभेशे कर्मराशिस्थे कर्मेशे लग्नसंयुते।\nतावुभौ केन्द्रगौ वापि सुखजीवनभाग् भवेत्",
-      "iast": "lābheśe karmarāśisthe karmeśe lagnasaṃyute|\ntāvubhau kendragau vāpi sukhajīvanabhāg bhavet"
+      "iast": "lābheśe karmarāśisthe karmeśe lagnasaṃyute|\ntāvubhau kendragau vāpi sukhajīvanabhāg bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи в раши Кармы, а владыка Кармы в лагне или если оба они в кендрах, [человеку] выпадет счастливая жизнь.",
+        "en": "If the lord of Lābha occupies the rāśi of Karma and the lord of Karma is in the lagna, or if both are in kendras, [the person] will enjoy a happy life."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "कर्मेशे बलसंयुक्ते मीने गुरुसमन्विते।\nवस्त्राभरणसौख्यादि लभते नात्र संशयः",
-      "iast": "karmeśe balasaṃyukte mīne gurusamanvite|\nvastrābharaṇasaukhyādi labhate nātra saṃśayaḥ"
+      "iast": "karmeśe balasaṃyukte mīne gurusamanvite|\nvastrābharaṇasaukhyādi labhate nātra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если сильный владыка Кармы в Мине соединён с Гуру, [человеку] достанутся одежды, украшения, радости и прочие блага. В этом нет сомнения.",
+        "en": "If the strong lord of Karma is joined to Guru in Mīna, [the person] will obtain clothing, ornaments, comforts and the like. Of this there is no doubt."
+      },
+      "commentary": {
+        "ru": "Возможно также, что речь идёт о радости, которую приносят одежды и украшения.",
+        "en": "The reference may be to the pleasure afforded by clothes and ornaments."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "लाभस्थानगते सूर्ये राहुभौमसमन्विते।\nरविपुत्रेण संयुक्ते कर्मच्छेत्ता भवेन्नरः",
-      "iast": "lābhasthānagate sūrye rāhubhaumasamanvite|\nraviputreṇa saṃyukte karmacchettā bhavennaraḥ"
+      "iast": "lābhasthānagate sūrye rāhubhaumasamanvite|\nraviputreṇa saṃyukte karmacchettā bhavennaraḥ",
+      "workingTranslation": {
+        "ru": "Если Сурья в доме Лабхи соединён с Раху и Бхаумой, а также с Равипутрой, человек прерывает свои дела.",
+        "en": "If Sūrya in the house of Lābha is joined to Rāhu and Bhauma and also to Raviputra, the person breaks off his undertakings."
+      },
+      "commentary": {
+        "ru": "Возможно, речь о прекращении исполнения обрядов или о помехах чужим делам.",
+        "en": "This may mean ceasing to perform rites or obstructing others’ affairs."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "मीने जीवे भृगुयुते लग्नेशे बलसंयुते।\nस्वोच्चराशिगते चन्द्रे सम्यग्ज्ञानार्थवान् भवेत्",
-      "iast": "mīne jīve bhṛguyute lagneśe balasaṃyute|\nsvoccarāśigate candre samyagjñānārthavān bhavet"
+      "iast": "mīne jīve bhṛguyute lagneśe balasaṃyute|\nsvoccarāśigate candre samyagjñānārthavān bhavet",
+      "workingTranslation": {
+        "ru": "Когда Джива в Мине соединён с Бхригу, владыка лагны силён, а Чандра в раши своей уччи, [человек] обладает верным знанием и богатством.",
+        "en": "When Jīva is joined to Bhṛgu in Mīna, the lord of the lagna is strong and Candra occupies the rāśi of his ucca, [the person] possesses sound knowledge and wealth."
+      },
+      "commentary": {
+        "ru": "Возможна связь artha со смыслом или целью знания.",
+        "en": "artha may refer to the meaning or purpose of knowledge."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "केन्द्रेशे लाभराशिस्थे लाभेशे लग्नसंस्थिते।\nकर्मराशिस्थिते शुक्रे रत्नवान् स नरो भवेत्",
-      "iast": "kendreśe lābharāśisthe lābheśe lagnasaṃsthite|\nkarmarāśisthite śukre ratnavān sa naro bhavet"
+      "iast": "kendreśe lābharāśisthe lābheśe lagnasaṃsthite|\nkarmarāśisthite śukre ratnavān sa naro bhavet",
+      "workingTranslation": {
+        "ru": "Когда владыка кендры в раши Лабхи, владыка Лабхи в лагне, а Шукра в раши Кармы, у человека будут драгоценные камни.",
+        "en": "When the lord of a kendra occupies the rāśi of Lābha, the lord of Lābha is in the lagna and Śukra is in the rāśi of Karma, the person will own precious stones."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "केन्द्रत्रिकोणगे कर्मनाथे स्वोच्चसमाश्रिते।\nगुरुणा सहिते दृष्टे स कर्मसहितो भवेत्",
-      "iast": "kendratrikoṇage karmanāthe svoccasamāśrite|\nguruṇā sahite dṛṣṭe sa karmasahito bhavet"
+      "iast": "kendratrikoṇage karmanāthe svoccasamāśrite|\nguruṇā sahite dṛṣṭe sa karmasahito bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в кендре или триконе занимает свою уччу, соединён с Гуру и находится под его взглядом, человек будет занят делами.",
+        "en": "If the lord of Karma occupies his ucca in a kendra or trikoṇa, is joined to Guru and receives his aspect, the person will be active in his undertakings."
+      },
+      "commentary": {
+        "ru": "Между sahite и dṛṣṭe нет союза. Возможно, соединение и взгляд даны как альтернативы.",
+        "en": "No conjunction links sahite and dṛṣṭe. Conjunction and aspect might be alternatives."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "कर्मेशे लग्नभावस्थे लग्नेशेन समन्विते।\nकेन्द्रत्रिकोणगे चन्द्रे सत्कर्मनिरतो भवेत्",
-      "iast": "karmeśe lagnabhāvasthe lagneśena samanvite|\nkendratrikoṇage candre satkarmanirato bhavet"
+      "iast": "karmeśe lagnabhāvasthe lagneśena samanvite|\nkendratrikoṇage candre satkarmanirato bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в бхаве лагны соединён с её владыкой, а Чандра в кендре или триконе, человек предаётся добрым делам.",
+        "en": "If the lord of Karma is in the bhāva of the lagna with its lord, and Candra occupies a kendra or trikoṇa, the person devotes himself to good deeds."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "कर्मस्थानगते मन्दे नीचखेचरसंयुते।\nकर्मांशे पापसंयुक्ते कर्महीनो भवेन्नरः",
-      "iast": "karmasthānagate mande nīcakhecarasaṃyute|\nkarmāṃśe pāpasaṃyukte karmahīno bhavennaraḥ"
+      "iast": "karmasthānagate mande nīcakhecarasaṃyute|\nkarmāṃśe pāpasaṃyukte karmahīno bhavennaraḥ",
+      "workingTranslation": {
+        "ru": "Если Манда в доме Кармы соединён с кхечарой в ниче, а кармамшу занимает пагубная [граха], человек остаётся без дела.",
+        "en": "If Manda in the house of Karma is joined to a khecara in nīca and a malefic [graha] occupies the karmāṃśa, the person is left without work."
+      },
+      "commentary": {
+        "ru": "karmahīna может также означать «не исполняющий положенных обрядов».",
+        "en": "karmahīna may also mean “one who neglects the prescribed rites”."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "कर्मेशे नाशराशिस्थे रन्ध्रेशे कर्मसंस्थिते।\nपापग्रहेण संयुक्ते दुष्कर्म निरतो भवेत्",
-      "iast": "karmeśe nāśarāśisthe randhreśe karmasaṃsthite|\npāpagraheṇa saṃyukte duṣkarma nirato bhavet"
+      "iast": "karmeśe nāśarāśisthe randhreśe karmasaṃsthite|\npāpagraheṇa saṃyukte duṣkarma nirato bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в раши Наши, а владыка Рандхры в Карме и соединён с пагубной грахой, человек предаётся дурным делам.",
+        "en": "If the lord of Karma occupies the rāśi of Nāśa and the lord of Randhra is in Karma with a malefic graha, the person devotes himself to wrongdoing."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "कर्मेशे नीचराशिस्थे कर्मस्थे पापखेचरे।\nकर्मभात्कर्मगे पापे कर्मवैकल्यमादिशेत्",
-      "iast": "karmeśe nīcarāśisthe karmasthe pāpakhecare|\nkarmabhātkarmage pāpe karmavaikalyamādiśet"
+      "iast": "karmeśe nīcarāśisthe karmasthe pāpakhecare|\nkarmabhātkarmage pāpe karmavaikalyamādiśet",
+      "workingTranslation": {
+        "ru": "Если владыка Кармы в раши ничи, в Карме пагубный кхечара, а в десятом [доме] от знака Кармы пагубная [граха], предскажи помехи в делах.",
+        "en": "If the lord of Karma occupies the rāśi of nīca, a malefic khecara is in Karma and a malefic [graha] is in the tenth [house] from the sign of Karma, predict hindrances in undertakings."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "कर्मस्थानगते चन्द्रे तदीशे तत्त्रिकोणगे।\nलग्नेशे केन्द्रभावस्थे सत्कीर्तिसहितो भवेत्",
-      "iast": "karmasthānagate candre tadīśe tattrikoṇage|\nlagneśe kendrabhāvasthe satkīrtisahito bhavet"
+      "iast": "karmasthānagate candre tadīśe tattrikoṇage|\nlagneśe kendrabhāvasthe satkīrtisahito bhavet",
+      "workingTranslation": {
+        "ru": "Когда Чандра в доме Кармы, владыка этого дома в триконе от него, а владыка лагны в кендре, человек пользуется доброй славой.",
+        "en": "When Candra occupies the house of Karma, its lord is in a trikoṇa from it and the lord of the lagna is in a kendra, the person enjoys a good reputation."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "लाभेशे कर्मभावस्थे कर्मेशे बलसंयुक्ते।\nदेवेन्द्रगुरुणा दृष्टे सत्कीर्तिसहितो भवेत्",
-      "iast": "lābheśe karmabhāvasthe karmeśe balasaṃyukte|\ndevendraguruṇā dṛṣṭe satkīrtisahito bhavet"
+      "iast": "lābheśe karmabhāvasthe karmeśe balasaṃyukte|\ndevendraguruṇā dṛṣṭe satkīrtisahito bhavet",
+      "workingTranslation": {
+        "ru": "Когда владыка Лабхи в Карма-бхаве, а владыка Кармы силён и на него смотрит Девендрагуру, человек пользуется доброй славой.",
+        "en": "When the lord of Lābha occupies Karma-bhāva and the lord of Karma is strong and aspected by Devendraguru, the person enjoys a good reputation."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "कर्मस्थानाधिपे भाग्ये लग्नेशे कर्मसंयुते।\nलग्नात् पञ्चमगे चन्द्रे ख्यातनामा नरो भवेत्",
-      "iast": "karmasthānādhipe bhāgye lagneśe karmasaṃyute|\nlagnāt pañcamage candre khyātanāmā naro bhavet"
+      "iast": "karmasthānādhipe bhāgye lagneśe karmasaṃyute|\nlagnāt pañcamage candre khyātanāmā naro bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка дома Кармы в Бхагье, владыка лагны в Карме, а Чандра на пятом месте от лагны, имя человека станет широко известно.",
+        "en": "If the lord of the house of Karma is in Bhāgya, the lord of the lagna in Karma and Candra fifth from the lagna, the person’s name will be widely known."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "इति कर्मफलं प्रोक्तं संक्षेपेण द्विजोत्तम।\nलग्नकर्मेशसम्बन्धादूह्यमन्यदपि स्वयम्",
-      "iast": "iti karmaphalaṃ proktaṃ saṃkṣepeṇa dvijottama|\nlagnakarmeśasambandhādūhyamanyadapi svayam"
+      "iast": "iti karmaphalaṃ proktaṃ saṃkṣepeṇa dvijottama|\nlagnakarmeśasambandhādūhyamanyadapi svayam",
+      "workingTranslation": {
+        "ru": "Так, лучший из дваждырождённых, вкратце изложены плоды Кармы. Об остальном заключи сам по связи владык лагны и Кармы.",
+        "en": "Thus, best of the twice-born, the results of Karma have been set out in brief. Infer the rest yourself from the relationship between the lords of the lagna and Karma."
+      },
+      "commentary": {
+        "ru": "Возможен и разбор «связь лагны с владыкой Кармы».",
+        "en": "Another reading is “a connection between the lagna and the lord of Karma”."
+      }
     }
   ]
 }

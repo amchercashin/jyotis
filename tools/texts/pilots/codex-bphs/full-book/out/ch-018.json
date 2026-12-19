@@ -1,232 +1,324 @@
 {
-  "range": "1-28",
+  "range": "1-42",
   "translator": "codex-whole",
   "verses": [
     {
       "number": "1",
-      "ru": "Теперь, о брахман, расскажу о плодах шестой бхавы — о болезнях, ранах и прочих телесных недугах. Слушай, сосредоточив ум на одном.",
-      "en": "Now, Brahmin, I shall tell you what arises from the sixth bhāva — illness, wounds and other afflictions of the body. Listen with undivided attention.",
-      "notes": "Входной файл главы 18 озаглавлен «Седьмой дом», но все 28 его строф дословно совпадают с главой 17, включая номера и обе записи санскрита. Перевод повторён в соответствии с источником.",
-      "uncertainties": [
-        "Собственного изложения о седьмом доме в этом входном файле нет. Причина повтора не установлена."
-      ]
+      "ru": "Расскажу о плодах Джая-бхавы. Слушай, лучший из дваждырождённых. Если владыка Джаи в своём раши или в своей учче, предскажи полное счастье с женой.",
+      "en": "I shall tell you the results of Jāyā-bhāva. Listen, best of the twice-born. If the lord of Jāyā is in his own rāśi or his own ucca, predict complete happiness with one’s wife.",
+      "notes": "Джая, Калатра и Дара обозначают жену и седьмой дом.",
+      "uncertainties": []
     },
     {
       "number": "2",
-      "ru": "Если владыка шестого [дома] стоит в своём доме, в Дехе или в восьмом [доме], рана появится на той части тела, которая соответствует шестому раши.",
-      "en": "If the lord of the sixth [house] occupies his own house, Deha or the eighth [house], a wound will appear on the part of the body corresponding to the sixth rāśi.",
-      "notes": "vraṇā при bhavet понято как единственное vraṇaḥ, samāśrate — как samāśrite.",
-      "uncertainties": [
-        "Возможно, имеется в виду тело человека, связанного с шестым раши. Слово «часть» подразумевается."
-      ]
+      "ru": "Владыка Калатры, занимая Вьяю, шестой или восьмой дом, делает жену болезненной, если только он не в своём раши, в возвышении или в сходном положении.",
+      "en": "The lord of Kalatra in Vyaya, the sixth or the eighth house makes the wife sickly, unless he is in his own rāśi, in exaltation or in a similar state.",
+      "notes": "",
+      "uncertainties": []
     },
     {
       "number": "3",
-      "ru": "Так же, если владыки бхав отца и прочих [родных] соединены каждый со своим каракой, а также с владыкой ран и связаны с шестым и восьмым [домами]…",
-      "en": "Likewise, if the lords of the bhāvas of the father and other [relatives] are each joined to the corresponding kāraka as well as to the lord of wounds and are connected with the sixth and eighth [houses]…",
-      "notes": "«Владыка ран» передаёт vraṇādhipa. В ṣaṣṭhāṣṭamayutāḥ характер связи не уточнён.",
+      "ru": "Если Шукра в седьмом доме, мужчина будет чрезвычайно сладострастен. В каком бы доме Шукра ни стоял, его соединение с пагубной [грахой] влечёт смерть жены.",
+      "en": "If Śukra is in the seventh house, the man will be exceedingly lustful. Wherever Śukra may be, his conjunction with a malefic brings the death of the wife.",
+      "notes": "",
       "uncertainties": []
     },
     {
       "number": "4",
-      "ru": "…им тоже следует предсказать рану. При Адитье — рану на голове, при Инду — на лице, при Бхауме — на шее, при Джне — у пупка…",
-      "en": "…predict a wound for them too. With Āditya, a wound on the head, with Indu on the face, with Bhauma on the neck, with Jña at the navel…",
-      "notes": "Раздельное āditye na прочитано слитно как ādityena по ряду творительных падежей. Адитья — Сурья.",
-      "uncertainties": [
-        "Если na считать отрицанием, смысл первого соответствия станет обратным."
-      ]
+      "ru": "Если сильный владыка Джаи соединён с благими [грахами] или принимает их взгляд, рождённый будет богат, исполнен достоинства, счастлив и удачлив.",
+      "en": "If the powerful lord of Jāyā joins benefics or receives their aspect, the person born will be wealthy, proud, happy and fortunate.",
+      "notes": "",
+      "uncertainties": []
     },
     {
       "number": "5",
-      "ru": "…при Гуру — на носу, при Бхригу — на глазу, при Шани — на стопе, при Раху — на животе и при Кету там же.",
-      "en": "…with Guru on the nose, with Bhṛgu on the eye, with Śani on the foot, with Rāhu on the belly and with Ketu there as well.",
-      "notes": "pade связано с śaninā в следующей строке, tathā — с ближайшим kukṣau.",
+      "ru": "Если владыка Калатры лишён силы и находится в ниче, во враждебном доме или зашёл [в лучах Сурьи], жена у человека будет болезненной и жён у него будет много.",
+      "en": "If the lord of Kalatra is weak and is in nīca, occupies an enemy’s house or has set [in the rays of Sūrya], the man’s wife will be sickly and he will have many wives.",
+      "notes": "",
       "uncertainties": []
     },
     {
       "number": "6",
-      "ru": "Если владыка лагны стоит в кшетре Куджи или в знаке Будхи, то, где бы он ни находился, под взглядом Джни он приносит боль во рту.",
-      "en": "If the lord of the lagna occupies Kuja’s kṣetra or Budha’s sign, then wherever he is placed, under Jña’s aspect he brings pain in the mouth.",
-      "notes": "mukha может обозначать рот или лицо. Сохранено обобщение yatra kutra после указания двух положений.",
-      "uncertainties": [
-        "Возможно, взгляд Джни при любом положении задаёт отдельное условие."
-      ]
+      "ru": "Если владыка Джаи стоит в раши Манды или в доме Шукры и принимает благой взгляд, у человека будет много жён, особенно если [владыка] в своей учче.",
+      "en": "If the lord of Jāyā is in a rāśi of Manda or a house of Śukra and receives a benefic aspect, the man will have many wives, especially if [that lord] is in his own ucca.",
+      "notes": "",
+      "uncertainties": []
     },
     {
       "number": "7",
-      "ru": "Если оба владыки лагны, Куджа и Будха, соединены с Чандрой вместе с Раху и Шани, следует предсказать куштху (кожный недуг).",
-      "en": "If the two lords of the lagna, Kuja and Budha, are joined to Candra together with Rāhu and Śani, predict kuṣṭha (a skin ailment).",
-      "notes": "Сохранено двойственное lagnādhipau. kuṣṭha и его разновидности переданы без отождествления с конкретными современными диагнозами.",
+      "ru": "При Бхану в Маде говорят о связи с бесплодной женщиной, при Чандре число женщин соответствует числу раши. При Кудже упоминают связь с женщиной во время месячных и с бесплодной женщиной.",
+      "en": "With Bhānu in Mada, a liaison with a barren woman is indicated. With Candra, there are as many women as the number of the rāśi. With Kuja, a liaison with a menstruating woman and with a barren woman is mentioned.",
+      "notes": "Мада — седьмой дом. Условие о доме распространяется на следующий перечень.",
       "uncertainties": [
-        "Неясно, в каком смысле Куджа и Будха оба названы владыками лагны."
+        "В rāśisamastriyaḥ не уточнено, имеется ли в виду номер занятого раши или общее число знаков."
       ]
     },
     {
       "number": "8",
-      "ru": "Когда Шашин стоит в лагне вместе с Тамасом, без владыки лагны, [возникает] белая куштха, а с Шани — чёрная куштха…",
-      "en": "When Śaśin occupies the lagna with Tamas, without the lord of the lagna, white kuṣṭha [arises], and with Śani, black kuṣṭha…",
-      "notes": "tamas «тьма» принято за имя Раху по ряду грах. sveta прочитано как śveta.",
-      "uncertainties": []
+      "ru": "При Будхе называют продажную женщину, женщину низкого положения или купчиху. При Гуру [это будет] жена брахмана, а также [возможна] связь с беременной.",
+      "en": "With Budha, the woman is said to be a courtesan, a woman of low standing or a merchant. With Guru, [she will be] a Brahmin’s wife, and a liaison with a pregnant woman is also indicated.",
+      "notes": "",
+      "uncertainties": [
+        "vaṇik strī можно понять и как «жена купца»."
+      ]
     },
     {
       "number": "9",
-      "ru": "…с Куджей — красная куштха. Так суди о каждом случае. Если в лагне владыки шестого и восьмого [домов] соединены с Рави…",
-      "en": "…with Kuja, red kuṣṭha. Judge each case in this way. If the lords of the sixth and eighth [houses] are joined to Ravi in the lagna…",
-      "notes": "В ādhośau принято чтение ādhīśau.",
-      "uncertainties": []
+      "ru": "При Манде, Раху или Пханишваре следует назвать женщину низкого положения, у которой идут месячные. При Кудже у неё красивая грудь, при Манде она слаба от болезни.",
+      "en": "With Manda, Rāhu or Phaṇīśvara, speak of a woman of low standing who is menstruating. With Kuja she has beautiful breasts, with Manda she is weakened by illness.",
+      "notes": "Пханишвара — «владыка змей», вероятно Кету. puṣpiṇī понято по параллели с rajasvalā в 18.7.",
+      "uncertainties": [
+        "Возможно, hīnā и puṣpiṇī обозначают двух разных женщин."
+      ]
     },
     {
       "number": "10",
-      "ru": "…[грозит] беда от лихорадки, при Кудже — опухший узел или же рана от оружия. При Будхе предскажи [расстройство] питты, при Гуру — отсутствие болезни.",
-      "en": "…[there is] danger from fever, with Kuja a swelling or a wound from a weapon. With Budha predict [a disorder of] pitta, with Guru freedom from disease.",
-      "notes": "gaṇḍa может означать как опасность, так и припухлость. granthi — узел, уплотнение.",
+      "ru": "При Арье у неё упругая, высокая грудь, при Шукре — полная и прекрасная. Если пагубная [граха] занимает двенадцатый дом или Каму, а убывающий Чандра — пятый…",
+      "en": "With Ārya her breasts are firm and high, with Śukra full and beautiful. If a malefic occupies the twelfth house or Kāma and the waning Candra occupies the fifth…",
+      "notes": "В kaṭhinordhvakucārye выделены kaṭhinordhvakucā и ārye. Арья — Гуру. Кама — седьмой дом.",
       "uncertainties": [
-        "Возможен разбор jvaragaṇḍa как двух недугов — лихорадки и припухлости."
+        "dvādaśakāmasthe может предполагать пагубные грахи сразу в обоих домах."
       ]
     },
     {
       "number": "11",
-      "ru": "При Шукре [беда] от женщин, при Шашине — от ветра. Если [есть] соединение, беда от чандалы [грозит] области пупка. При соединении с Тамасом и Кету — опасность.",
-      "en": "With Śukra [trouble comes] from women, with Śaśin from wind. If [there is] a conjunction, trouble from a Caṇḍāla [threatens] the navel. With Tamas and Ketu there is danger.",
-      "notes": "Сохранено śaśinā «с Шашином». caṇḍāla — название социальной группы. Границы фраз проведены предположительно.",
+      "ru": "…рождённый будет во власти жены и пойдёт против своего рода. Если в Джамитре Манда и Бхаума, а владыка этого дома — Манда или Бхумиджа…",
+      "en": "…the person born will be subject to his wife and turn against his own kin. If Manda and Bhauma occupy Jāmitra and the lord of that house is Manda or Bhūmija…",
+      "notes": "Джамитра — седьмой дом. Бхаума и Бхумиджа — Куджа.",
       "uncertainties": [
-        "Стих синтаксически нарушен. Неясно, к чему относятся vāyunā, saṃyutaḥ и nābhau. В следующем стихе Чандре приписан иной результат."
+        "jāti может означать и касту. В tadīśe mandabhūmije возможна также связь владыки с обеими грахами."
       ]
     },
     {
       "number": "12",
-      "ru": "При Чандре беда бывает от воды, от капхи, слизи и тому подобного. Так же и для знаков отца и прочих [родных] по соединению с соответствующим каракой…",
-      "en": "With Candra danger comes from water, from kapha, phlegm and the like. Likewise for the signs of the father and other [relatives], according to the conjunction with each corresponding kāraka…",
-      "notes": "Сохранены рядом kapha и śleṣman, близкие по значению. В pitrādibhānām принято bha «знак», возможно также bhāvānām «домов».",
+      "ru": "…его жена, без сомнения, будет продажной женщиной или прелюбодейкой. Если Шукра в амшаке Бхаумы либо в кшетре Бхаумы…",
+      "en": "…his wife will undoubtedly be a courtesan or an adulteress. If Śukra is in an aṃśaka of Bhauma or in a kṣetra of Bhauma…",
+      "notes": "",
       "uncertainties": []
     },
     {
       "number": "13",
-      "ru": "…предскажи им беду. Так здесь следует рассуждать мудрым. Если в доме Роги (болезни) пагубная [граха], его владыка соединён с пагубной [грахой]…",
-      "en": "…predict danger for them. This is how the wise should reason here. If a malefic [graha] occupies the house of Roga (illness), its lord is joined to a malefic…",
-      "notes": "В evamuhyam предполагается evam ūhyam. Рога — шестой дом.",
+      "ru": "…и соединён с Бхаумой или принимает его взгляд, человеку доведётся целовать женские половые органы. Если Шукра в амшаке Манды или в кшетре Манды…",
+      "en": "…and joins Bhauma or receives his aspect, the person will kiss a woman’s genitals. If Śukra is in an aṃśaka of Manda or in a kṣetra of Manda…",
+      "notes": "bhaga здесь обозначает вульву. Во второй половине два положения поняты как варианты по параллели с 18.12.",
       "uncertainties": []
     },
     {
       "number": "14",
-      "ru": "…а Манда соединён с Раху, [человек] постоянно болеет. Если Бхаума стоит в доме Роги, а владыка этого дома связан с Рандхрой…",
-      "en": "…and Manda is joined to Rāhu, [the person] is constantly ill. If Bhauma occupies the house of Roga and its lord is connected with Randhra…",
+      "ru": "…и соединён с Мандой и принимает его взгляд, человек будет охотно целовать мужской член. Если владыка Дары в раши своей уччи, а в Маде есть благая [граха]…",
+      "en": "…and both joins Manda and receives his aspect, the person will delight in kissing the penis. If the lord of Dāra is in the rāśi of his ucca and Mada holds a benefic…",
+      "notes": "В отличие от 18.13 здесь стоит ca … ca.",
+      "uncertainties": [
+        "Возможно перечисление двух альтернативных условий."
+      ]
+    },
+    {
+      "number": "15",
+      "ru": "…и сильный владыка лагны занимает дом Калатры, жена человека будет наделена добродетелями и умножит число его сыновей и внуков.",
+      "en": "…and the strong lord of the lagna occupies the house of Kalatra, the man’s wife will be virtuous and will increase the number of his sons and grandsons.",
       "notes": "",
       "uncertainties": []
     },
     {
-      "number": "15",
-      "ru": "…на шестом и двенадцатом годах жизни человек болеет лихорадкой. Если Джива в шестом доме, а Чандра занимает его дом…",
-      "en": "…the person suffers from fever in the sixth and twelfth years of life. If Jīva is in the sixth house and Candra occupies his house…",
-      "notes": "ṣaḍvarṣe передано по аналогии с dvādaśe varṣe как указание на год жизни.",
-      "uncertainties": [
-        "tadgṛhe может обозначать дом Дживы либо тот же шестой дом."
-      ]
-    },
-    {
       "number": "16",
-      "ru": "…на двадцать втором и девятнадцатом годах предскажи куштху. Если Раху в доме Роги, в кендре Манди…",
-      "en": "…predict kuṣṭha in the twenty-second and nineteenth years. If Rāhu occupies the house of Roga, Māndi is in a kendra…",
-      "notes": "Повреждённое dvāviṃśaukonaviṃśe понято как dvāviṃśe и ekonaviṃśe, с сохранением порядка.",
-      "uncertainties": [
-        "Сочетание чисел прочитано предположительно. Перед второй парой условий в санскрите нет союза."
-      ]
+      "ru": "Если пагубная граха занимает Калатру или соединена с её владыкой, предскажи человеку потерю жены, особенно если [владыка] бессилен.",
+      "en": "If a malefic graha occupies Kalatra or joins its lord, predict the loss of the man’s wife, especially if [the lord] is weak.",
+      "notes": "",
+      "uncertainties": []
     },
     {
       "number": "17",
-      "ru": "…а владыка лагны в знаке Наши (гибели), на двадцать шестом [году] — истощающая болезнь. Если владыка Вьяи в знаке Роги, а его владыка в знаке Вьяи…",
-      "en": "…and the lord of the lagna is in the sign of Nāśa (destruction), a wasting illness [occurs] in the twenty-sixth [year]. If the lord of Vyaya is in the sign of Roga and its lord in the sign of Vyaya…",
-      "notes": "Наша понята как восьмой дом. kṣayaroga буквально «болезнь истощения».",
+      "ru": "Если слабый владыка Мады в шестом, восьмом или двенадцатом доме либо в раши своей ничи, предскажи потерю жены.",
+      "en": "If the weak lord of Mada is in the sixth, eighth or twelfth house or in the rāśi of his nīca, predict the loss of the wife.",
+      "notes": "",
       "uncertainties": []
     },
     {
       "number": "18",
-      "ru": "…когда до тридцати лет останется год предскажи болезнь гулма. Если Чандра находится в доме Рипу и соединён с Шашином…",
-      "en": "…at thirty years less one, predict the disease called gulma. If Candra occupies the house of Ripu and is joined to Śaśin…",
-      "notes": "В ripusthenagate принято ripusthānagate. triṃśadvarṣaikonavarṣe предположительно означает 29-й год. Чандра и Шашин — имена Луны.",
-      "uncertainties": [
-        "Возможны два указания возраста. Соединение Луны с самой собой указывает на вероятную порчу одного из имён."
-      ]
+      "ru": "Если Чандра в доме Калатры, владыка этого дома в раши Вьяи, а карака лишён силы, счастья с женой не будет.",
+      "en": "If Candra occupies the house of Kalatra, its lord is in the rāśi of Vyaya and the kāraka lacks strength, there will be no happiness with one’s wife.",
+      "notes": "",
+      "uncertainties": []
     },
     {
       "number": "19",
-      "ru": "…на пятьдесят пятом году предскажи красную куштху. Если владыка лагны в самом раши лагны, а Манда связан с Шатру…",
-      "en": "…predict red kuṣṭha in the fifty-fifth year. If the lord of the lagna occupies the very rāśi of the lagna and Manda is connected with Śatru…",
-      "notes": "śatru принято за обозначение шестого дома.",
+      "ru": "Если владыка седьмого дома в своей ниче, в пагубном раши, в соединении с пагубной [грахой], а седьмой дом приходится на раши или амшу среднего пола, у рождённого будет две жены.",
+      "en": "If the lord of the seventh is in his own nīca, in a malefic rāśi, joined by a malefic, and the seventh falls in a neuter rāśi or aṃśa, the person born will have two wives.",
+      "notes": "",
       "uncertainties": [
-        "Возможен и смысл «Манда соединён с врагом»."
+        "klīvarāśyaṃśe можно также понять как «в амше раши среднего пола»."
       ]
     },
     {
       "number": "20",
-      "ru": "…на пятьдесят девятом году [человек] страдает от болезни ваты. Если владыка Рандхры в знаке Рипу, владыка Вьяи в лагне…",
-      "en": "…in the fifty-ninth year [the person] is afflicted by a disorder of vāta. If the lord of Randhra is in the sign of Ripu, the lord of Vyaya in the lagna…",
-      "notes": "",
-      "uncertainties": []
+      "ru": "Если Бхаума занимает дом Калатры, Шукра и Шани — Джамитру, а владыка лагны — раши Рандхры, у человека будет три жены.",
+      "en": "If Bhauma occupies the house of Kalatra, Śukra and Śani occupy Jāmitra and the lord of the lagna occupies the rāśi of Randhra, the man will have three wives.",
+      "notes": "Рандхра — восьмой дом.",
+      "uncertainties": [
+        "Связь śukre с остальными словами неясна. Калатра и Джамитра здесь приняты как обозначения одного дома."
+      ]
     },
     {
       "number": "21",
-      "ru": "…а Чандра соединён с владыкой шестого [дома], в год, обозначенный числом Васу, [грозит] опасность от зверя. Если Раху в шестом или восьмом [доме], а Шани в восьмом от него…",
-      "en": "…and Candra is joined to the lord of the sixth [house], in the year denoted by the number of the Vasus [there is] danger from a wild animal. If Rāhu is in the sixth or eighth [house] and Śani in the eighth from him…",
-      "notes": "ṣaṣṭheśsaṃyukte и rahuḥ поняты как ṣaṣṭheśasaṃyukte и rāhuḥ. Число Васу, вероятно, обозначает восьмой год.",
+      "ru": "Если Шукра в двойственном раши, его владыка в своей учче, а владыка Дары силён, у человека будет много жён.",
+      "en": "If Śukra occupies a dual rāśi, its lord is in his own ucca and the lord of Dāra is strong, the man will have many wives.",
+      "notes": "",
       "uncertainties": []
     },
     {
       "number": "22",
-      "ru": "…то в первый и второй годы от рождения, о брахман, ребёнку грозит огонь, а на третьем году ему причинят вред птицы.",
-      "en": "…in the first and second years after birth, Brahmin, the child faces danger from fire, and in the third year suffers harm from birds.",
-      "notes": "vastare принято за vatsare. pakṣidoṣa передано буквально как вред от птиц.",
+      "ru": "Если владыка Дары в благом раши, а Бхригу в своей учче или в собственном раши, брак обычно приходится на пятый или девятый год жизни.",
+      "en": "If the lord of Dāra is in a benefic rāśi and Bhṛgu is in his own ucca or his own rāśi, marriage usually takes place in the fifth or ninth year of life.",
+      "notes": "В 18.22–41 приведены сроки самого текста. Парные числа для одного события приняты как альтернативы.",
       "uncertainties": []
     },
     {
       "number": "23",
-      "ru": "Когда Сурья находится в шестом или восьмом [доме], а в двенадцатом от него Чандра, предскажи страх перед водой на пятом и девятом годах.",
-      "en": "When Sūrya occupies the sixth or eighth [house] and Candra is in the twelfth from him, predict fear of water in the fifth and ninth years.",
-      "notes": "В tadvyaye принято значение двенадцатого места от Сурьи.",
-      "uncertainties": [
-        "Согласование candrasaṃyutaḥ с местным падежом нарушено. Подлежащее явно не названо."
-      ]
-    },
-    {
-      "number": "24",
-      "ru": "Если в восьмом [доме] Манда или в двенадцатом от него Куджа, на тридцатом и десятом годах предскажи волдыри и тому подобное.",
-      "en": "If Manda occupies the eighth [house] or Kuja the twelfth from him, predict blisters and the like in the thirtieth and tenth years.",
-      "notes": "В sphoṭaka выбрано значение кожного высыпания. Числа переданы в порядке источника.",
-      "uncertainties": [
-        "Возможно, Манда в восьмом доме служит общей точкой отсчёта, а не отдельным условием."
-      ]
-    },
-    {
-      "number": "25",
-      "ru": "Если владыка Рандхры соединён с Раху, а его амша находится в коне от Рандхры, на двадцать втором и восемнадцатом годах [человека] мучают уплотнения, расстройства мочеиспускания и прочие недуги.",
-      "en": "If the lord of Randhra is joined to Rāhu and his aṃśa occupies a koṇa from Randhra, in the twenty-second and eighteenth years [the person] suffers from swellings, urinary ailments and the like.",
-      "notes": "granthi и meha поняты как два вида недугов.",
-      "uncertainties": [
-        "Неясно, к кому относится tad в tadaṃśe и как понимать положение самой амши."
-      ]
-    },
-    {
-      "number": "26",
-      "ru": "Если владыка Лабхи в Рипу-бхаве, а владыка Роги в раши Лабхи, на тридцать первом году [предстоят] денежные расходы из-за врага.",
-      "en": "If the lord of Lābha occupies Ripu-bhāva and the lord of Roga the rāśi of Lābha, the thirty-first year [brings] expenditure on account of an enemy.",
+      "ru": "Если Сурья в доме Дары, а его владыка соединён с Бхригу, брак обычно приходится на седьмой или одиннадцатый год.",
+      "en": "If Sūrya occupies the house of Dāra and its lord joins Bhṛgu, marriage usually takes place in the seventh or eleventh year.",
       "notes": "",
       "uncertainties": []
     },
     {
+      "number": "24",
+      "ru": "Если Шукра в доме Кутумбы, а владыка Дары в раши Лабхи, брак обычно приходится на десятый или шестнадцатый год.",
+      "en": "If Śukra is in the house of Kuṭumba and the lord of Dāra in the rāśi of Lābha, marriage usually takes place in the tenth or sixteenth year.",
+      "notes": "Кутумба — второй дом.",
+      "uncertainties": []
+    },
+    {
+      "number": "25",
+      "ru": "Если Шукра в кендре от лагны, а владыка лагны в раши Манды, человек вступит в брак на одиннадцатом году.",
+      "en": "If Śukra is in a kendra from the lagna and the lord of the lagna in a rāśi of Manda, the man will marry in his eleventh year.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "26",
+      "ru": "Если Шукра в кендре от лагны, а Шани в Каме от него, брак обычно приходится на двенадцатый или девятнадцатый год.",
+      "en": "If Śukra is in a kendra from the lagna and Śani is seventh from him, marriage usually takes place in the twelfth or nineteenth year.",
+      "notes": "tasmāt отнесено к Шукре.",
+      "uncertainties": []
+    },
+    {
       "number": "27",
-      "ru": "Если владыка Суты в Рипу-бхаве, владыка шестого [дома] соединён с Гуру, а владыка Вьяи в бхаве лагны, сын человека станет его врагом.",
-      "en": "If the lord of Suta occupies Ripu-bhāva, the lord of the sixth [house] is joined to Guru and the lord of Vyaya is in the bhāva of the lagna, the person’s son becomes his enemy.",
-      "notes": "Сута «сын» — пятый дом.",
+      "ru": "Если Шукра в седьмом от Чандры, а Шани в седьмом от Шукры, человек вступит в брак на восемнадцатом году.",
+      "en": "If Śukra is seventh from Candra and Śani seventh from Śukra, the man will marry in his eighteenth year.",
+      "notes": "",
       "uncertainties": []
     },
     {
       "number": "28",
-      "ru": "Когда владыка лагны в шестом раши, а владыка этого раши тоже в шестом, говорят о страхе перед собакой на десятом и девятнадцатом годах.",
-      "en": "When the lord of the lagna occupies the sixth rāśi and its lord is also in the sixth, fear of a dog is foretold in the tenth and nineteenth years.",
-      "notes": "daśamaikonaviṃśe понято как сочетание daśama и ekonaviṃśa. Сохранено двукратное упоминание шестого раши.",
+      "ru": "Если владыка Дханы в раши Лабхи, а владыка лагны в раши Кармы, человек вступит в брак на пятнадцатом году.",
+      "en": "If the lord of Dhana is in the rāśi of Lābha and the lord of the lagna in the rāśi of Karma, the man will marry in his fifteenth year.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "29",
+      "ru": "Если владыка Дханы в раши Лабхи, а владыка Лабхи в раши Дханы, человек вступит в брак на тринадцатом году.",
+      "en": "If the lord of Dhana is in the rāśi of Lābha and the lord of Lābha in the rāśi of Dhana, the man will marry in his thirteenth year.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "30",
+      "ru": "Если Шукра в седьмом от Рандхры, а владыка этого дома соединён с Бхаумой, человек вступит в брак на двадцать втором или двадцать седьмом году.",
+      "en": "If Śukra is seventh from Randhra and the lord of that house joins Bhauma, the man will marry in his twenty-second or twenty-seventh year.",
+      "notes": "",
       "uncertainties": [
-        "В стяжении двух числительных связь между ними не выражена."
+        "tadīśe может обозначать владыку Рандхры или владыку седьмого от неё дома."
       ]
+    },
+    {
+      "number": "31",
+      "ru": "Если владыка лагны в амшаке Дары, а владыка Дары в Вьяе, человек вступит в брак на двадцать третьем или двадцать шестом году.",
+      "en": "If the lord of the lagna is in the aṃśaka of Dāra and the lord of Dāra in Vyaya, the man will marry in his twenty-third or twenty-sixth year.",
+      "notes": "",
+      "uncertainties": [
+        "В dārāṃśaka не указан вид деления."
+      ]
+    },
+    {
+      "number": "32",
+      "ru": "Если владыка Рандхры в раши Дары, а Бхригу занимает амшу лагны, человек вступит в брак на двадцать пятом или тридцать третьем году.",
+      "en": "If the lord of Randhra is in the rāśi of Dāra and Bhṛgu occupies the aṃśa of the lagna, the man will marry in his twenty-fifth or thirty-third year.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "33",
+      "ru": "Если Шукра в девятом от Бхагьи, а Раху во втором от него, предскажи обретение жены на тридцать первом или тридцать третьем году.",
+      "en": "If Śukra is ninth from Bhāgya and Rāhu second from him, predict that the man will take a wife in his thirty-first or thirty-third year.",
+      "notes": "В ekatriṃśātrayastriṃśe выделены два числительных.",
+      "uncertainties": [
+        "taddvaye допускает чтение «в тех двух [местах]». Форма первого числительного нарушена."
+      ]
+    },
+    {
+      "number": "34",
+      "ru": "Если Шукра в седьмом от Бхагьи, а владыка Дары в седьмом от него, человек вступит в брак на тридцатом или двадцать седьмом году.",
+      "en": "If Śukra is seventh from Bhāgya and the lord of Dāra seventh from him, the man will marry in his thirtieth or twenty-seventh year.",
+      "notes": "dyūna — седьмой дом. Отсчёт принят от Шукры.",
+      "uncertainties": []
+    },
+    {
+      "number": "35",
+      "ru": "Если владыка Дары в раши своей ничи, а Шукра в Рандхре или Ари, потеря жены приходится на восемнадцатый или тридцать третий год.",
+      "en": "If the lord of Dāra is in the rāśi of his nīca and Śukra in Randhra or Ari, the wife is lost in the eighteenth or thirty-third year.",
+      "notes": "randhrāri принято как указание на восьмой и шестой дома.",
+      "uncertainties": []
+    },
+    {
+      "number": "36",
+      "ru": "Если владыка Мады в раши Наши, а владыка Вьяи в раши Мады, предскажи потерю жены на девятнадцатом году.",
+      "en": "If the lord of Mada is in the rāśi of Nāśa and the lord of Vyaya in the rāśi of Mada, predict the loss of the wife in the nineteenth year.",
+      "notes": "Наша — восьмой дом.",
+      "uncertainties": []
+    },
+    {
+      "number": "37",
+      "ru": "Если Раху в доме Кутумбы, а Бхаума в Калатре, на третий день после свадебного обряда невеста умрёт от укуса змеи.",
+      "en": "If Rāhu occupies the house of Kuṭumba and Bhauma occupies Kalatra, the bride will die of a snakebite on the third day after the wedding rite.",
+      "notes": "pāṇigraha — обряд взятия за руку при заключении брака.",
+      "uncertainties": [
+        "tridine может обозначать и промежуток в три дня. Форма sarpadaṣṭe синтаксически неясна."
+      ]
+    },
+    {
+      "number": "38",
+      "ru": "Если Шукра в доме Рандхры, а его владыка в раши Саури, предскажи потерю жены на двенадцатом или девятнадцатом году.",
+      "en": "If Śukra occupies the house of Randhra and its lord a rāśi of Sauri, predict the loss of the wife in the twelfth or nineteenth year.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "39",
+      "ru": "Если владыка лагны в раши своей ничи, а владыка Дханы в Нидхане, с наступлением тринадцатого [года] жена умрёт.",
+      "en": "If the lord of the lagna is in the rāśi of his nīca and the lord of Dhana in Nidhana, the wife will die when the thirteenth [year] begins.",
+      "notes": "Нидхана — восьмой дом. Точка отсчёта срока здесь не названа.",
+      "uncertainties": []
+    },
+    {
+      "number": "40",
+      "ru": "Если Чандра в седьмом от Шукры, Будха в седьмом от Чандры, а владыка Рандхры в Сута-бхаве, первый [брак] приходится на десятый год…",
+      "en": "If Candra is seventh from Śukra, Budha seventh from Candra, and the lord of Randhra in Suta-bhāva, the first [marriage] falls in the tenth year…",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "41",
+      "ru": "…второй — на двадцать второй, а третий — на тридцать третий. Таковы сроки, когда смертный вступит в брак. Здесь нечего сомневаться.",
+      "en": "…the second in the twenty-second and the third in the thirty-third. Such are the times when the mortal will marry. There is no room for doubt here.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "42",
+      "ru": "Когда Бхаума в шестом доме, Раху в седьмом, а Саури в восьмом, жена человека не останется в живых.",
+      "en": "When Bhauma is in the sixth house, Rāhu in the seventh and Sauri in the eighth, the man’s wife will not survive.",
+      "notes": "",
+      "uncertainties": []
     }
   ]
 }

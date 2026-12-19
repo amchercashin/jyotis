@@ -157,6 +157,12 @@ function staticDataAssetsPlugin(meta: BuildMetaPayload): Plugin {
       if (fs.existsSync(TEXTS_SRC)) {
         const distTexts = path.join(distDir, 'texts');
         fs.cpSync(TEXTS_SRC, distTexts, { recursive: true });
+        // Keep the readable source JSON in git and compact only the distributed corpus.
+        for (const entry of fs.readdirSync(distTexts, { recursive: true, withFileTypes: true })) {
+          if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+          const file = path.join(entry.parentPath, entry.name);
+          fs.writeFileSync(file, JSON.stringify(JSON.parse(fs.readFileSync(file, 'utf8'))));
+        }
       }
 
       fs.writeFileSync(path.join(distDir, 'version.json'), versionJson, 'utf-8');
@@ -279,7 +285,8 @@ export default defineConfig(({ command }) => {
               urlPattern: /\/texts\/.*\.json(\?.*)?$/,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: channel + 'jyotish-texts-v2',
+                // Do not serve pre-restoration chapters against the new manifest.
+                cacheName: channel + 'jyotish-texts-v3',
                 expiration: { maxEntries: 250, maxAgeSeconds: 60 * 60 * 24 * 90 },
               },
             },

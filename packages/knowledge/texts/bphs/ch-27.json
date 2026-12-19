@@ -20,133 +20,253 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथ स्पष्टबलं वक्ष्ये स्थानकालादिसम्भवम्।\nनीचोनां खचरं भार्धाधिक चक्राद् विशोधयेत्",
-      "iast": "atha spaṣṭabalaṃ vakṣye sthānakālādisambhavam|\nnīconāṃ khacaraṃ bhārdhādhika cakrād viśodhayet"
+      "iast": "atha spaṣṭabalaṃ vakṣye sthānakālādisambhavam|\nnīconāṃ khacaraṃ bhārdhādhika cakrād viśodhayet",
+      "workingTranslation": {
+        "ru": "Теперь расскажу о точной силе, которая зависит от места, времени и прочего. Из [положения] небесного странника вычти его ничу. Если [разность] больше половины круга, вычти её из полного круга.",
+        "en": "Now I shall explain the exact strength arising from position, time and other factors. Subtract the sky wanderer’s nīca from its [position]. If [the difference] exceeds half a circle, subtract it from a full circle."
+      },
+      "commentary": {
+        "ru": "Буквальное деление сложного слова bhārdha не вполне ясно.",
+        "en": "The literal division of the compound bhārdha is uncertain."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "भागीकृत्य त्रिभिर्भक्तं लब्धमुच्चबलं भवेत्।\nस्वत्रिकोणस्वगेहाधिमित्रमित्रसमारिषु",
-      "iast": "bhāgīkṛtya tribhirbhaktaṃ labdhamuccabalaṃ bhavet|\nsvatrikoṇasvagehādhimitramitrasamāriṣu"
+      "iast": "bhāgīkṛtya tribhirbhaktaṃ labdhamuccabalaṃ bhavet|\nsvatrikoṇasvagehādhimitramitrasamāriṣu",
+      "workingTranslation": {
+        "ru": "Вырази [разность] в градусах и раздели на три. Частное и будет учча-балой (силой возвышения). Для [кхет] в собственной триконе, собственном доме, в домах большого друга, друга, нейтрального, врага…",
+        "en": "Express [the difference] in degrees and divide by three. The quotient is ucca-bala (strength of exaltation). For [kheṭas] in their own trikoṇa, their own house, the houses of a great friend, a friend, a neutral, an enemy…"
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "अधिशत्रुगृहे चापि स्थितानां क्रमशो बलम्।\nभूताब्धयः खाग्निनखास्तिथ्यो दश युगाः कराः",
-      "iast": "adhiśatrugṛhe cāpi sthitānāṃ kramaśo balam|\nbhūtābdhayaḥ khāgninakhāstithyo daśa yugāḥ karāḥ"
+      "iast": "adhiśatrugṛhe cāpi sthitānāṃ kramaśo balam|\nbhūtābdhayaḥ khāgninakhāstithyo daśa yugāḥ karāḥ",
+      "workingTranslation": {
+        "ru": "…а также в доме заклятого врага сила по порядку такова — «стихии и океаны», «пространство и огонь», «ногти», «титхи», десять, «юги», «руки».",
+        "en": "…and in the house of a bitter enemy, the strengths in order are “elements and oceans”, “space and fire”, “nails”, “tithis”, ten, “yugas” and “hands”."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "एवं होरादृकाणाद्रिभागांकद्वादशांशजम्।\nत्रिंशांशजं तदैक्यञ्च सप्तवर्गसमुद्भवम्",
-      "iast": "evaṃ horādṛkāṇādribhāgāṃkadvādaśāṃśajam|\ntriṃśāṃśajaṃ tadaikyañca saptavargasamudbhavam"
+      "iast": "evaṃ horādṛkāṇādribhāgāṃkadvādaśāṃśajam|\ntriṃśāṃśajaṃ tadaikyañca saptavargasamudbhavam",
+      "workingTranslation": {
+        "ru": "Так же [найди силу], происходящую от хоры, дриканы, доли «горы», доли «анка», двадашамши и тримшамши. Их сумма [с первой величиной] даёт силу семи варг.",
+        "en": "In the same way [find the strength] arising from the horā, dṛkāṇa, the “mountains” division, the “aṅka” division, the dvādaśāṃśa and the triṃśāṃśa. Their sum [with the first value] gives the strength of the seven vargas."
+      },
+      "commentary": {
+        "ru": "В стяжении не вполне ясна граница между обозначениями двух долей.",
+        "en": "The contraction obscures the boundary between the two fractions."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "शुक्रेन्दू समभांशेऽन्ये विषमेऽङ्घ्रिमितं बलम्।\nकेन्द्रादिषुस्थिताः खेटाः पूर्णाऽर्धाऽङ्घ्रिमितं क्रमात्",
-      "iast": "śukrendū samabhāṃśe'nye viṣame'ṅghrimitaṃ balam|\nkendrādiṣusthitāḥ kheṭāḥ pūrṇā'rdhā'ṅghrimitaṃ kramāt"
+      "iast": "śukrendū samabhāṃśe'nye viṣame'ṅghrimitaṃ balam|\nkendrādiṣusthitāḥ kheṭāḥ pūrṇā'rdhā'ṅghrimitaṃ kramāt",
+      "workingTranslation": {
+        "ru": "Шукра и Инду в чётном знаке и чётной амше, а остальные в нечётном знаке и нечётной амше получают по четверти силы. Кхеты в кендрах и следующих [группах домов] получают по порядку полную силу, половину и четверть.",
+        "en": "Śukra and Indu in an even sign and an even aṃśa, and the others in an odd sign and an odd aṃśa,, receive a quarter of strength. Kheṭas in the kendras and the succeeding [groups of houses] receive full strength, half and a quarter respectively."
+      },
+      "commentary": {
+        "ru": "Не уточнено, начисляется ли четверть за каждое из двух положений отдельно.",
+        "en": "It is unclear whether each position earns a separate quarter."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "आद्यमध्यावसानेषु द्रेष्काणेषु स्थिताः क्रमात्।\nपुंनपुंसकयोषाख्या दद्युरङ्घ्रिमितं बलम्",
-      "iast": "ādyamadhyāvasāneṣu dreṣkāṇeṣu sthitāḥ kramāt|\npuṃnapuṃsakayoṣākhyā dadyuraṅghrimitaṃ balam"
+      "iast": "ādyamadhyāvasāneṣu dreṣkāṇeṣu sthitāḥ kramāt|\npuṃnapuṃsakayoṣākhyā dadyuraṅghrimitaṃ balam",
+      "workingTranslation": {
+        "ru": "В первой, средней и последней дрешканах по четверти силы дают соответственно те [кхеты], которые зовутся мужскими, среднего рода и женскими.",
+        "en": "In the first, middle and last dreṣkāṇas respectively, [kheṭas] termed male, neuter and female give a quarter of strength."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "सूर्यात् कुजात् सुखं जीवाज्ज्ञाच्चाऽस्तं लग्नमार्क्रितः।\nदशमं च भृगोश्चन्द्राद् हित्वा षड्भाधिके सति",
-      "iast": "sūryāt kujāt sukhaṃ jīvājjñāccā'staṃ lagnamārkritaḥ|\ndaśamaṃ ca bhṛgoścandrād hitvā ṣaḍbhādhike sati"
+      "iast": "sūryāt kujāt sukhaṃ jīvājjñāccā'staṃ lagnamārkritaḥ|\ndaśamaṃ ca bhṛgoścandrād hitvā ṣaḍbhādhike sati",
+      "workingTranslation": {
+        "ru": "Из [положений] Сурьи и Куджи вычти Сукху, из [положений] Дживы и Джни — Асту, из [положения] Арки — лагну, из [положений] Бхригу и Чандры — десятое [место]. Если получится больше шести раши…",
+        "en": "From [the positions of] Sūrya and Kuja subtract Sukha, from those of Jīva and Jña subtract Asta, from that of Ārki the lagna, and from those of Bhṛgu and Candra the tenth [place]. If the result exceeds six rāśis…"
+      },
+      "commentary": {
+        "ru": "Форма имени Арки восстановлена предположительно.",
+        "en": "The form of the name Ārki is tentatively restored."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "चक्राद् विशोध्य तद्भागास्त्रिभिर्भक्ताश्च दिग्बलम्।\nइष्टाधटि निशीथात्तन्नतं त्रिंशच्च्युतं नतम्",
-      "iast": "cakrād viśodhya tadbhāgāstribhirbhaktāśca digbalam|\niṣṭādhaṭi niśīthāttannataṃ triṃśaccyutaṃ natam"
+      "iast": "cakrād viśodhya tadbhāgāstribhirbhaktāśca digbalam|\niṣṭādhaṭi niśīthāttannataṃ triṃśaccyutaṃ natam",
+      "workingTranslation": {
+        "ru": "…вычти это из полного круга и раздели полученные градусы на три. Такова диг-бала (сила направления). Гхати от полуночи до искомого времени дают нату. Вычтенная из тридцати, она даёт нату.",
+        "en": "…subtract it from a full circle and divide the resulting degrees by three. This is dig-bala (directional strength). The ghaṭīs from midnight to the time in question give the nata. Subtracted from thirty, it gives the nata."
+      },
+      "commentary": {
+        "ru": "В одном из двух мест, возможно, утрачено различение nata и unnata. По этой строке нельзя однозначно восстановить оба шага.",
+        "en": "The distinction between nata and unnata may be lost in one occurrence. The line does not uniquely determine both steps."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "चन्द्रभौमशनीनां च नतं द्विघ्नं कलादिकम्।\nषष्टिशुद्धं तदन्येषां सदा रूपं बुधस्य हि",
-      "iast": "candrabhaumaśanīnāṃ ca nataṃ dvighnaṃ kalādikam|\nṣaṣṭiśuddhaṃ tadanyeṣāṃ sadā rūpaṃ budhasya hi"
+      "iast": "candrabhaumaśanīnāṃ ca nataṃ dvighnaṃ kalādikam|\nṣaṣṭiśuddhaṃ tadanyeṣāṃ sadā rūpaṃ budhasya hi",
+      "workingTranslation": {
+        "ru": "Для Чандры, Бхаумы и Шани удвоенная ната даёт [силу] в калах и их долях. Для прочих вычти эту величину из шестидесяти. Для Будхи она всегда равна одной рупе.",
+        "en": "For Candra, Bhauma and Śani twice the nata gives [strength] in kalās and their fractions. For the others subtract this amount from sixty. For Budha it is always one rūpa."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "अथ पक्षबलं वक्ष्ये सूर्ये चन्द्राद् विशोध्य च।\nषड्भाधिके विशोध्यार्काद् भागीकृत्त्य त्रिभिर्भजेत्",
-      "iast": "atha pakṣabalaṃ vakṣye sūrye candrād viśodhya ca|\nṣaḍbhādhike viśodhyārkād bhāgīkṛttya tribhirbhajet"
+      "iast": "atha pakṣabalaṃ vakṣye sūrye candrād viśodhya ca|\nṣaḍbhādhike viśodhyārkād bhāgīkṛttya tribhirbhajet",
+      "workingTranslation": {
+        "ru": "Теперь расскажу о пакша-бале (силе лунной половины месяца). Вычти Сурью из Чандры. Если [разность] больше шести раши, вычти её из числа «Арка». Переведи в градусы и раздели на три.",
+        "en": "Now I shall explain pakṣa-bala (strength of the lunar fortnight). Subtract Sūrya from Candra. If [the difference] exceeds six rāśis, subtract it from the number “Arka”. Convert to degrees and divide by three."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "पक्षजं बलमिन्दुज्ञशुक्रेज्यानां तु षष्टितः।\nविशोध्य तब्दलं ज्ञेनं पापानां पक्षसंभवम्",
-      "iast": "pakṣajaṃ balamindujñaśukrejyānāṃ tu ṣaṣṭitaḥ|\nviśodhya tabdalaṃ jñenaṃ pāpānāṃ pakṣasaṃbhavam"
+      "iast": "pakṣajaṃ balamindujñaśukrejyānāṃ tu ṣaṣṭitaḥ|\nviśodhya tabdalaṃ jñenaṃ pāpānāṃ pakṣasaṃbhavam",
+      "workingTranslation": {
+        "ru": "Такова сила, происходящая от пакши, для Инду, Джни, Шукры и Иджьи. Вычти её из шестидесяти и знай, что остаток даёт силу пакши для пагубных [грах].",
+        "en": "This is the strength derived from the pakṣa for Indu, Jña, Śukra and Ijya. Subtract it from sixty and know the remainder to be the strength derived from the pakṣa for the malefic [grahas]."
+      },
+      "commentary": {
+        "ru": "indujña допускает и чтение как одного имени. В данном ряду предпочтены четыре грахи.",
+        "en": "indujña may be a single name. Four grahas are preferred in this sequence."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "दिनत्र्यंशेषु सौम्यार्कशनीनां निट्त्रिभागके।\nचन्द्रशुक्रकुजानां च बलं पूर्णं सदा गुरोः",
-      "iast": "dinatryaṃśeṣu saumyārkaśanīnāṃ niṭtribhāgake|\ncandraśukrakujānāṃ ca balaṃ pūrṇaṃ sadā guroḥ"
+      "iast": "dinatryaṃśeṣu saumyārkaśanīnāṃ niṭtribhāgake|\ncandraśukrakujānāṃ ca balaṃ pūrṇaṃ sadā guroḥ",
+      "workingTranslation": {
+        "ru": "В трёх третях дня полная сила по порядку у Саумьи, Арки и Шани, в трёх третях ночи — у Чандры, Шукры и Куджи. У Гуру сила всегда полная.",
+        "en": "In the three thirds of the day, Saumya, Arka and Śani have full strength in turn. In the three thirds of the night, Candra, Śukra and Kuja do. Guru always has full strength."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "वषमासदिनेशानां तिथ्यस्त्रिंशच्छरार्णवां।\nहोरेशस्य बलं षष्टिरुक्तं नैसर्गिकं पुरा",
-      "iast": "vaṣamāsadineśānāṃ tithyastriṃśaccharārṇavāṃ|\nhoreśasya balaṃ ṣaṣṭiruktaṃ naisargikaṃ purā"
+      "iast": "vaṣamāsadineśānāṃ tithyastriṃśaccharārṇavāṃ|\nhoreśasya balaṃ ṣaṣṭiruktaṃ naisargikaṃ purā",
+      "workingTranslation": {
+        "ru": "Сила владык года, месяца и дня — число титхи, тридцать, «стрелы и океаны» соответственно. Сила владыки хоры — шестьдесят. О естественной [силе] уже говорилось.",
+        "en": "The strengths of the lords of the year, month and day are the number of tithis, thirty, and “arrows and oceans” respectively. The lord of the horā has a strength of sixty. Natural [strength] has already been discussed."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "तन्मानां सप्तहृत्षष्टिरेकाद्येकोत्तरैर्हता।\nशमंबुगुशुचंरादिखेटानां क्रमतो द्विज",
-      "iast": "tanmānāṃ saptahṛtṣaṣṭirekādyekottarairhatā|\nśamaṃbuguśucaṃrādikheṭānāṃ kramato dvija"
+      "iast": "tanmānāṃ saptahṛtṣaṣṭirekādyekottarairhatā|\nśamaṃbuguśucaṃrādikheṭānāṃ kramato dvija",
+      "workingTranslation": {
+        "ru": "Её меру получишь, разделив шестьдесят на семь и умножая частное на числа, начиная с единицы и каждый раз прибавляя единицу. Таков порядок кхет, о дваждырождённый, — Шани, Мангала, Будха, Гуру, Шукра, Чандра, Рави.",
+        "en": "To find its measure, divide sixty by seven and multiply the quotient by successive numbers, starting at one and increasing by one each time. The order of the kheṭas, twice-born one, is Śani, Maṅgala, Budha, Guru, Śukra, Candra, Ravi."
+      },
+      "commentary": {
+        "ru": "Последний слог перед ādi допускает иную огласовку. Выбор имён следует порядку сокращений.",
+        "en": "The last syllable before ādi may have a different vowel. The names follow the order of the abbreviations."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "पञ्चाब्धयः सुराः सूर्याः खण्डकांशाः क्रमादमी।\nसायनग्रहदोराशितुल्यखण्डयुतिश्च स",
-      "iast": "pañcābdhayaḥ surāḥ sūryāḥ khaṇḍakāṃśāḥ kramādamī|\nsāyanagrahadorāśitulyakhaṇḍayutiśca sa"
+      "iast": "pañcābdhayaḥ surāḥ sūryāḥ khaṇḍakāṃśāḥ kramādamī|\nsāyanagrahadorāśitulyakhaṇḍayutiśca sa",
+      "workingTranslation": {
+        "ru": "«Пять и океаны», «боги», «Сурьи» — таковы по порядку градусы отдельных отрезков. Сложи столько отрезков, сколько целых раши в дуге дох грахи с учётом аяны…",
+        "en": "“Five and oceans”, “gods”, “Sūryas” are the degrees of the successive segments. Add as many segments as there are whole rāśis in the graha’s doḥ arc with ayana included…"
+      },
+      "commentary": {
+        "ru": "Конец строки sa синтаксически не завершён. Как получить саму дугу, здесь не объясняется.",
+        "en": "The line ends with an incomplete construction at sa. How to obtain the arc itself is unspecified."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "भागादिकहतादेष्यात् त्रिंशल्लब्धयुता लवाः।\nस्वमृणं तुलमेषादौ शनीन्द्वोश्च त्रिराशिषु",
-      "iast": "bhāgādikahatādeṣyāt triṃśallabdhayutā lavāḥ|\nsvamṛṇaṃ tulameṣādau śanīndvośca trirāśiṣu"
+      "iast": "bhāgādikahatādeṣyāt triṃśallabdhayutā lavāḥ|\nsvamṛṇaṃ tulameṣādau śanīndvośca trirāśiṣu",
+      "workingTranslation": {
+        "ru": "…и добавь к сумме частное от деления на тридцать следующего [отрезка], умноженного на оставшиеся градусы с их долями. Для Шани и Инду в трёх раши от Тулы [полученные] градусы берутся со знаком плюс, в трёх от Меши — со знаком минус…",
+        "en": "…and add to the sum the next [segment] multiplied by the remaining degrees and their fractions and divided by thirty. For Śani and Indu take the [resulting] degrees as positive in the three rāśis starting with Tulā and negative in the three starting with Meṣa…"
+      },
+      "commentary": {
+        "ru": "В тексте прямо сказано о трёх раши. Перенос правила на остальные участки не описан.",
+        "en": "The text explicitly mentions three rāśis. It gives no extension to the other intervals."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "तथाऽरार्केज्यशुक्राणां व्यस्तं ज्ञस्य सदा धनम्।\nतद्भागाश्च त्रिभिर्भक्ता ज्ञेयमायनजं बलम्",
-      "iast": "tathā'rārkejyaśukrāṇāṃ vyastaṃ jñasya sadā dhanam|\ntadbhāgāśca tribhirbhaktā jñeyamāyanajaṃ balam"
+      "iast": "tathā'rārkejyaśukrāṇāṃ vyastaṃ jñasya sadā dhanam|\ntadbhāgāśca tribhirbhaktā jñeyamāyanajaṃ balam",
+      "workingTranslation": {
+        "ru": "…для Ары, Арки, Иджьи и Шукры — наоборот. Для Джни величина всегда положительна. Раздели эти градусы на три и получишь силу, происходящую от аяны.",
+        "en": "…for Āra, Arka, Ijya and Śukra reverse the signs. For Jña the quantity is always positive. Divide these degrees by three to obtain the strength arising from ayana."
+      },
+      "commentary": {
+        "ru": "Не указано, к какой исходной величине применять знаки перед делением.",
+        "en": "The quantity to which the signs apply before division is unspecified."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "यद्रवेरायनं वीर्यं चेष्टाख्यं तावदेव हि।\nविधोः पक्षबलं यावत् तावच्चेष्टाबलं स्मृतम्",
-      "iast": "yadraverāyanaṃ vīryaṃ ceṣṭākhyaṃ tāvadeva hi|\nvidhoḥ pakṣabalaṃ yāvat tāvacceṣṭābalaṃ smṛtam"
+      "iast": "yadraverāyanaṃ vīryaṃ ceṣṭākhyaṃ tāvadeva hi|\nvidhoḥ pakṣabalaṃ yāvat tāvacceṣṭābalaṃ smṛtam",
+      "workingTranslation": {
+        "ru": "Сколько у Рави силы от аяны, столько же и силы, именуемой чештой. У Видху чешта-бала (сила движения), как считается, равна пакша-бале.",
+        "en": "Ravi’s strength called ceṣṭā is equal to his strength from ayana. Vidhu’s ceṣṭā-bala (strength of motion) is said to equal his pakṣa-bala."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "पापदृक्पादहीनं तच्छुभदृक्पादयुक् तथा।\nबलैक्यं ज्ञेज्यदृक्युक्तमेवं खेटबलं भवेत्",
-      "iast": "pāpadṛkpādahīnaṃ tacchubhadṛkpādayuk tathā|\nbalaikyaṃ jñejyadṛkyuktamevaṃ kheṭabalaṃ bhavet"
+      "iast": "pāpadṛkpādahīnaṃ tacchubhadṛkpādayuk tathā|\nbalaikyaṃ jñejyadṛkyuktamevaṃ kheṭabalaṃ bhavet",
+      "workingTranslation": {
+        "ru": "Из суммы сил вычти четверть пагубного взгляда, прибавь четверть благого и прибавь взгляды Джни и Иджьи. Так получишь силу кхеты.",
+        "en": "From the sum of strengths subtract a quarter of the malefic aspect, add a quarter of the benefic aspect and add the aspects of Jña and Ijya. This gives the strength of the kheṭa."
+      },
+      "commentary": {
+        "ru": "Неясно, входят ли эти два взгляда также в предыдущий подсчёт.",
+        "en": "It is unclear whether the earlier count also includes these two aspects."
+      }
     },
     {
       "id": "v20",
@@ -157,6 +277,10 @@
       "synopses": {
         "ru": "В планетной войне между двумя звёздными грахами разницу их сил прибавляют к силе победителя и вычитают из силы проигравшей.",
         "en": "In planetary war between two star-planets, the difference in their strengths is added to the victor and subtracted from the defeated planet."
+      },
+      "workingTranslation": {
+        "ru": "Когда две из тара-грах вступают в борьбу друг с другом, разность их сил идёт в прибавку победителю и вычитается из силы побеждённого.",
+        "en": "When two of the tāra-grahas contend with each other, the difference between their strengths is added to the victor’s strength and subtracted from the loser’s."
       }
     },
     {
@@ -168,6 +292,14 @@
       "synopses": {
         "ru": "Названы восемь видов движения грах: попятное (вакра; в тексте Викитеки опечатка чакра), возвратно-попятное, стационарное (викала), медленное, очень медленное, среднее, быстрое и очень быстрое.",
         "en": "Eight planetary motions are listed: retrograde (vakra; printed cakra in Wikisource), re-entering retrograde, stationary (vikala), slow, very slow, mean, fast and very fast."
+      },
+      "workingTranslation": {
+        "ru": "У грах восемь видов движения — вакра, анувакра, викала, манда, мандатара, сама, чара и атичара.",
+        "en": "There are eight kinds of motion for the grahas — vakrā, anuvakrā, vikalā, mandā, mandatarā, samā, carā and aticarā."
+      },
+      "commentary": {
+        "ru": "В перечне первое название начинается с ca. Чтение vakrā опирается на следующую строфу.",
+        "en": "The first name starts with ca in the list. The next verse supports vakrā."
       }
     },
     {
@@ -179,6 +311,10 @@
       "synopses": {
         "ru": "Приведены очки силы движения (чешта-балы): 60 для попятного хода (вакра), половина для возвратно-попятного, четверть для стационарного (викала) и половина для среднего.",
         "en": "Motion strength (cheshta bala) values are given: 60 for retrograde (vakra), half for re-entering retrograde, a quarter for stationary (vikala) and half for mean motion."
+      },
+      "workingTranslation": {
+        "ru": "При движении вакра сила равна шестидесяти, при анувакре — половине, при ходе викала — четверти, при среднем движении — также половине.",
+        "en": "In vakrā motion the strength is sixty, in anuvakrā half, in vikalā a quarter, and in mean motion likewise half."
       }
     },
     {
@@ -190,6 +326,14 @@
       "synopses": {
         "ru": "Продолжение шкалы силы движения: четверть для медленного хода, половина от неё для очень медленного, три четверти для быстрого и половина для очень быстрого.",
         "en": "The motion strength scale continues: a quarter for slow motion, half of that for very slow, three-quarters for fast and half for very fast motion."
+      },
+      "workingTranslation": {
+        "ru": "При движении манда [сила равна] четверти, при мандатаре — половине этой четверти. При ходе чара — [полной мере] без четверти, при атичаре — половине.",
+        "en": "In mandā motion [the strength is] a quarter, in mandatarā half of that quarter. In carā it is [the full measure] less a quarter, and in aticarā half."
+      },
+      "commentary": {
+        "ru": "Для последнего dalam основание деления пополам не повторено.",
+        "en": "For the final dalam the quantity to be halved is not repeated."
       }
     },
     {
@@ -197,119 +341,223 @@
       "number": "24",
       "kind": "shloka",
       "devanagari": "मध्यमस्फुटयोगार्धहीनं स्वस्वचलोच्चकम्।\nषड्भाधिकं च्युतं चक्राच्चेष्टाकेन्द्रं स्मृतं कुजात्",
-      "iast": "madhyamasphuṭayogārdhahīnaṃ svasvacaloccakam|\nṣaḍbhādhikaṃ cyutaṃ cakrācceṣṭākendraṃ smṛtaṃ kujāt"
+      "iast": "madhyamasphuṭayogārdhahīnaṃ svasvacaloccakam|\nṣaḍbhādhikaṃ cyutaṃ cakrācceṣṭākendraṃ smṛtaṃ kujāt",
+      "workingTranslation": {
+        "ru": "Из чалоччи каждой [грахи] вычти половину суммы её среднего и точного положений. Если разность больше шести раши, вычти её из полного круга. Это называют чешта-кендрой [грах], начиная с Куджи…",
+        "en": "From each [graha’s] calocca subtract half the sum of its mean and exact positions. If the difference exceeds six rāśis, subtract it from a full circle. This is called the ceṣṭā-kendra of [the grahas] beginning with Kuja…"
+      },
+      "commentary": {
+        "ru": "Возможно, kujāt открывает следующее указание. Слово «начиная» подразумевается.",
+        "en": "kujāt may begin the next instruction. “Starting from” is implicit."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "भागीकृतं त्रिभिर्भक्तं लब्धं चेष्टाबलं त्विति।\nस्थानदिक्कालदृक्चेष्टानिसर्गोत्थं च षड्विधम्",
-      "iast": "bhāgīkṛtaṃ tribhirbhaktaṃ labdhaṃ ceṣṭābalaṃ tviti|\nsthānadikkāladṛkceṣṭānisargotthaṃ ca ṣaḍvidham"
+      "iast": "bhāgīkṛtaṃ tribhirbhaktaṃ labdhaṃ ceṣṭābalaṃ tviti|\nsthānadikkāladṛkceṣṭānisargotthaṃ ca ṣaḍvidham",
+      "workingTranslation": {
+        "ru": "…вырази её в градусах и раздели на три. Частное и есть чешта-бала. [Сила] шести видов возникает от места, направления, времени, взгляда, движения и собственной природы…",
+        "en": "…express it in degrees and divide by three. The quotient is ceṣṭā-bala. The six kinds of [strength] arise from position, direction, time, aspect, motion and inherent nature…"
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "एवं ग्रहबलं प्रोक्तमथ भावबलं श्रृणु।\nकन्यायुग्मतुलाकुम्भचापाद्यार्धाश्च सप्तमम्",
-      "iast": "evaṃ grahabalaṃ proktamatha bhāvabalaṃ śrṛṇu|\nkanyāyugmatulākumbhacāpādyārdhāśca saptamam"
+      "iast": "evaṃ grahabalaṃ proktamatha bhāvabalaṃ śrṛṇu|\nkanyāyugmatulākumbhacāpādyārdhāśca saptamam",
+      "workingTranslation": {
+        "ru": "…так изложена сила грах. Теперь слушай о силе бхав. Из [положений] Каньи, Югмы, Тулы, Кумбхи и первой половины Чапы [вычти] седьмое [место]…",
+        "en": "…thus the strength of the grahas has been explained. Now hear about the strength of the bhāvas. From [the positions of] Kanyā, Yugma, Tulā, Kumbha and the first half of Cāpa [subtract] the seventh [place]…"
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "गोऽजसिंहमृगाद्यार्धचापान्त्यार्धात् सुखं त्यजेत्।\nकर्कवृश्चिकतो लग्नं मृगात्यार्धाज्झषाश्च खम्",
-      "iast": "go'jasiṃhamṛgādyārdhacāpāntyārdhāt sukhaṃ tyajet|\nkarkavṛścikato lagnaṃ mṛgātyārdhājjhaṣāśca kham"
+      "iast": "go'jasiṃhamṛgādyārdhacāpāntyārdhāt sukhaṃ tyajet|\nkarkavṛścikato lagnaṃ mṛgātyārdhājjhaṣāśca kham",
+      "workingTranslation": {
+        "ru": "…из [положений] Го, Аджи, Симхи, первой половины Мриги и последней половины Чапы вычти Сукху. Из Карки и Вришчики — лагну, из последней половины Мриги и из Джхаши — Кха…",
+        "en": "…from [the positions of] Go, Aja, Siṃha, the first half of Mṛga and the last half of Cāpa subtract Sukha. From Karka and Vṛścika subtract the lagna, and from the last half of Mṛga and from Jhaṣa subtract Kha…"
+      },
+      "commentary": {
+        "ru": "Окончание при Jhaṣa восстановлено по параллельному ряду исходных положений.",
+        "en": "The ending of Jhaṣa is restored from the parallel list of starting positions."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "शोध्यमङ्गाधिकं चक्राच्च्युतं भागीकृतं त्रिहृत्।\nसद्दृष्टिपादयुक्पापपापदृष्टिपादविवर्जितम्",
-      "iast": "śodhyamaṅgādhikaṃ cakrāccyutaṃ bhāgīkṛtaṃ trihṛt|\nsaddṛṣṭipādayukpāpapāpadṛṣṭipādavivarjitam"
+      "iast": "śodhyamaṅgādhikaṃ cakrāccyutaṃ bhāgīkṛtaṃ trihṛt|\nsaddṛṣṭipādayukpāpapāpadṛṣṭipādavivarjitam",
+      "workingTranslation": {
+        "ru": "…[это] и следует вычесть. Если остаток больше числа «члены тела», вычти его из полного круга, переведи в градусы и раздели на три. Прибавь четверть благого взгляда, вычти четверть пагубного…",
+        "en": "…[that] is what must be subtracted. If the remainder exceeds the number of “limbs”, subtract it from a full circle, convert to degrees and divide by three. Add a quarter of the benefic aspect and subtract a quarter of the malefic one…"
+      },
+      "commentary": {
+        "ru": "Повтор pāpa может быть и усилительным. Второй отдельной операции из него не выведено.",
+        "en": "Repeated pāpa may be emphatic. No separate second operation is inferred."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "ज्ञेज्यदृष्टियुतं तच्च स्वस्वस्वामिबलान्वितम्।\nइति भावबलं स्पष्टं सामान्यं च पुरोदितम्",
-      "iast": "jñejyadṛṣṭiyutaṃ tacca svasvasvāmibalānvitam|\niti bhāvabalaṃ spaṣṭaṃ sāmānyaṃ ca puroditam"
+      "iast": "jñejyadṛṣṭiyutaṃ tacca svasvasvāmibalānvitam|\niti bhāvabalaṃ spaṣṭaṃ sāmānyaṃ ca puroditam",
+      "workingTranslation": {
+        "ru": "…прибавь взгляды Джни и Иджьи и силу собственного владыки каждой бхавы. Такова точная сила бхав. В общих чертах она была изложена прежде.",
+        "en": "…add the aspects of Jña and Ijya and the strength of each bhāva’s own lord. Such is the exact strength of the bhāvas. Its general outline was given earlier."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "बुधेज्ययुक्तभावस्य बलमेकेन संयुतम्।\nमन्दाररवियुक्तस्य बलमेकेन वर्जितम्",
-      "iast": "budhejyayuktabhāvasya balamekena saṃyutam|\nmandāraraviyuktasya balamekena varjitam"
+      "iast": "budhejyayuktabhāvasya balamekena saṃyutam|\nmandāraraviyuktasya balamekena varjitam",
+      "workingTranslation": {
+        "ru": "К силе бхавы, занятой Будхой и Иджьей, прибавь единицу. Из силы бхавы, занятой Мандой, Арой и Рави, вычти единицу.",
+        "en": "Add one to the strength of a bhāva occupied by Budha and Ijya. Subtract one from the strength of a bhāva occupied by Manda, Āra and Ravi."
+      },
+      "commentary": {
+        "ru": "Не определено, применяется ли единица к каждой грахе в отдельности или к сочетанию в целом.",
+        "en": "It is unclear whether the unit applies to each graha or to the whole combination."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "दिने शीर्षोदयो भावः सन्ध्यायामुभयोदयः।\nनिशि पृष्ठोदयाख्यश्च दद्यात् पादमितं बलम्",
-      "iast": "dine śīrṣodayo bhāvaḥ sandhyāyāmubhayodayaḥ|\nniśi pṛṣṭhodayākhyaśca dadyāt pādamitaṃ balam"
+      "iast": "dine śīrṣodayo bhāvaḥ sandhyāyāmubhayodayaḥ|\nniśi pṛṣṭhodayākhyaśca dadyāt pādamitaṃ balam",
+      "workingTranslation": {
+        "ru": "Днём бхава, восходящая головой вперёд, в сумерки — восходящая обоими концами сразу, ночью — та, которую называют восходящей спиной вперёд, дают по четверти силы.",
+        "en": "A bhāva rising head first by day, one rising with both ends at twilight and one said to rise back first at night each give a quarter of strength."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "अंकाग्नयोऽङ्गरामाश्च खाग्नया करसिन्धवः।\nनवाग्नयः सुरास्त्रिंशद् दशसंगुणिताः क्रमात्",
-      "iast": "aṃkāgnayo'ṅgarāmāśca khāgnayā karasindhavaḥ|\nnavāgnayaḥ surāstriṃśad daśasaṃguṇitāḥ kramāt"
+      "iast": "aṃkāgnayo'ṅgarāmāśca khāgnayā karasindhavaḥ|\nnavāgnayaḥ surāstriṃśad daśasaṃguṇitāḥ kramāt",
+      "workingTranslation": {
+        "ru": "«Цифра и огонь», «члены тела и Рамы», «пространство и огонь», «руки и океаны», «девять и огонь», «боги», тридцать — каждое из этих чисел по порядку умножь на десять…",
+        "en": "“Digit and fire”, “limbs and Rāmas”, “space and fire”, “hands and oceans”, “nine and fire”, “gods”, thirty — multiply each of these numbers in turn by ten…"
+      },
+      "commentary": {
+        "ru": "Числовые значения образов предположительны, в особенности многозначного sindhu.",
+        "en": "The numerical values of the images are tentative, especially for the ambiguous sindhu."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "रव्यादीनां बलैक्यश्चेत् तदा सुबलिनो मताः।\nअधिकं पूर्णमेव स्याद् बलं चेद्बलिनो द्विज",
-      "iast": "ravyādīnāṃ balaikyaścet tadā subalino matāḥ|\nadhikaṃ pūrṇameva syād balaṃ cedbalino dvija"
+      "iast": "ravyādīnāṃ balaikyaścet tadā subalino matāḥ|\nadhikaṃ pūrṇameva syād balaṃ cedbalino dvija",
+      "workingTranslation": {
+        "ru": "…если суммы сил Рави и следующих за ним [грах] таковы, их считают весьма сильными. Если сила больше, она уже полная, и [грахи] сильны, о дваждырождённый.",
+        "en": "…if the sums of the strengths of Ravi and the [grahas] following him equal these values, they are considered very strong. If the strength is greater, it is full indeed, and [the grahas] are strong, twice-born one."
+      },
+      "commentary": {
+        "ru": "Связь adhikam, pūrṇam и balinaḥ во второй строке допускает иное членение.",
+        "en": "The second line allows a different grouping of adhikam, pūrṇam and balinaḥ."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "गुरुसौम्यरवीणां तु भूतषट्केन्दवो द्विज।\nपंचाग्नयः खभूतानि करभूमिसुधाकराः",
-      "iast": "gurusaumyaravīṇāṃ tu bhūtaṣaṭkendavo dvija|\npaṃcāgnayaḥ khabhūtāni karabhūmisudhākarāḥ"
+      "iast": "gurusaumyaravīṇāṃ tu bhūtaṣaṭkendavo dvija|\npaṃcāgnayaḥ khabhūtāni karabhūmisudhākarāḥ",
+      "workingTranslation": {
+        "ru": "Для Гуру, Саумьи и Рави, о дваждырождённый, — «стихии, шесть и Луна», «пять и огонь», «пространство и стихии», «руки, земля и творец нектара»…",
+        "en": "For Guru, Saumya and Ravi, twice-born one, the figures are “elements, six and Moon”, “five and fire”, “space and elements”, “hands, earth and the maker of nectar”…"
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "खाग्नयश्च क्रमात्स्थानदिक्चेष्टासमयाऽयने।\nसितेन्द्वोस्त्र्यग्निचन्द्राश्च खेषवः खाग्नयः शतम्",
-      "iast": "khāgnayaśca kramātsthānadikceṣṭāsamayā'yane|\nsitendvostryagnicandrāśca kheṣavaḥ khāgnayaḥ śatam"
+      "iast": "khāgnayaśca kramātsthānadikceṣṭāsamayā'yane|\nsitendvostryagnicandrāśca kheṣavaḥ khāgnayaḥ śatam",
+      "workingTranslation": {
+        "ru": "…и «пространство и огонь» — по порядку для места, направления, движения, времени и аяны. Для Ситы и Инду — «три, огонь и Луна», «пространство и стрелы», «пространство и огонь», сто…",
+        "en": "…and “space and fire”, in order for position, direction, motion, time and ayana. For Sita and Indu, “three, fire and Moon”, “space and arrows”, “space and fire”, one hundred…"
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "चत्वारिंशत् कला भौममन्दयोः षण्णव क्रमात्।\nत्रिंशत् खवेदाः सप्ताङ्गा नखाश्चेत्युदिता द्विज",
-      "iast": "catvāriṃśat kalā bhaumamandayoḥ ṣaṇṇava kramāt|\ntriṃśat khavedāḥ saptāṅgā nakhāścetyuditā dvija"
+      "iast": "catvāriṃśat kalā bhaumamandayoḥ ṣaṇṇava kramāt|\ntriṃśat khavedāḥ saptāṅgā nakhāścetyuditā dvija",
+      "workingTranslation": {
+        "ru": "…сорок кал. Для Бхаумы и Манды по порядку названы, о дваждырождённый, «шесть и девять», тридцать, «пространство и Веды», «семь и члены тела», «ногти».",
+        "en": "…forty kalās. For Bhauma and Manda, twice-born one, the figures given in order are “six and nine”, thirty, “space and Vedas”, “seven and limbs”, “nails”."
+      },
+      "commentary": {
+        "ru": "Чтение ṣaṇṇava как пары цифр опирается на число позиций в ряду.",
+        "en": "Reading ṣaṇṇava as two digits rests on the number of places in the sequence."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "एवं कृत्वा बलैक्यंच ततश्चिन्त्यम् फलं द्विज।\nभावस्थानग्रहैः प्रोक्तयोगे ये योगहेतवः",
-      "iast": "evaṃ kṛtvā balaikyaṃca tataścintyam phalaṃ dvija|\nbhāvasthānagrahaiḥ proktayoge ye yogahetavaḥ"
+      "iast": "evaṃ kṛtvā balaikyaṃca tataścintyam phalaṃ dvija|\nbhāvasthānagrahaiḥ proktayoge ye yogahetavaḥ",
+      "workingTranslation": {
+        "ru": "Так, о дваждырождённый, сложи силы и затем рассмотри плод. Из грах, которые своими положениями в бхавах образуют описанную йогу…",
+        "en": "Having thus added up the strengths, twice-born one, consider the result. Among the grahas whose positions in the bhāvas bring about the yoga described…"
+      },
+      "commentary": {
+        "ru": "Начало второй строки допускает и перечисление отдельных факторов — бхав, положений и грах.",
+        "en": "The second line may begin with a list of separate factors, namely houses, positions and grahas."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "तेषां मध्ये बली कर्ता स एवाऽस्य फलप्रदः।\nयोगेष्वाप्तेषु बहुषु नीतिरेवं प्रकीर्तिता",
-      "iast": "teṣāṃ madhye balī kartā sa evā'sya phalapradaḥ|\nyogeṣvāpteṣu bahuṣu nītirevaṃ prakīrtitā"
+      "iast": "teṣāṃ madhye balī kartā sa evā'sya phalapradaḥ|\nyogeṣvāpteṣu bahuṣu nītirevaṃ prakīrtitā",
+      "workingTranslation": {
+        "ru": "…действует сильнейшая, она и даёт плод этой йоги. Таково правило, изложенное для случая, когда одновременно возникают многие йоги.",
+        "en": "…the strongest is the one that acts, and it alone gives the result of that yoga. Such is the rule laid down when many yogas occur together."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "गणितेषु प्रवीणो यः शब्दशास्त्रे कृतश्रमः।\nन्यायविद् बुद्धिमान् देशदिक्कालज्ञो जितेन्द्रियः",
-      "iast": "gaṇiteṣu pravīṇo yaḥ śabdaśāstre kṛtaśramaḥ|\nnyāyavid buddhimān deśadikkālajño jitendriyaḥ"
+      "iast": "gaṇiteṣu pravīṇo yaḥ śabdaśāstre kṛtaśramaḥ|\nnyāyavid buddhimān deśadikkālajño jitendriyaḥ",
+      "workingTranslation": {
+        "ru": "Кто искусен в вычислениях, усердно изучал науку о слове, знает ньяю, умён, сведущ в местностях, направлениях и времени, владеет своими чувствами…",
+        "en": "One who is skilled in calculation, has diligently studied the science of language, knows nyāya, is intelligent, understands places, directions and time, and has mastered the senses…"
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "ऊहापोहपटुर्होरास्कन्धश्रवणसम्मतः।\nमैत्रेय सत्यतां यादि तस्य वाक्यं न संशयः",
-      "iast": "ūhāpohapaṭurhorāskandhaśravaṇasammataḥ|\nmaitreya satyatāṃ yādi tasya vākyaṃ na saṃśayaḥ"
+      "iast": "ūhāpohapaṭurhorāskandhaśravaṇasammataḥ|\nmaitreya satyatāṃ yādi tasya vākyaṃ na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "…умеет выдвигать и отвергать предположения и заслужил признание, слушая наставления по разделу хора, — у того, Майтрея, слово сбывается. В этом нет сомнения.",
+        "en": "…can put forward and reject conjectures and is respected for what he has learned from oral instruction in horā — that person’s words come true, Maitreya. Of this there is no doubt."
+      },
+      "commentary": {
+        "ru": "horāskandhaśravaṇasammata допускает также смысл «признанный достойным слушать раздел хора».",
+        "en": "horāskandhaśravaṇasammata may also mean “deemed worthy to hear the horā section”."
+      }
     }
   ]
 }

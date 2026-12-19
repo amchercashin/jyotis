@@ -20,105 +20,201 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "राज्यनाथे जनुर्लग्नादमात्येशयुतेक्षिते।\nअमात्यकारकेणापि प्रधानत्वं नृपालये",
-      "iast": "rājyanāthe janurlagnādamātyeśayutekṣite|\namātyakārakeṇāpi pradhānatvaṃ nṛpālaye"
+      "iast": "rājyanāthe janurlagnādamātyeśayutekṣite|\namātyakārakeṇāpi pradhānatvaṃ nṛpālaye",
+      "workingTranslation": {
+        "ru": "Если владыка Раджьи, считая от лагны рождения, соединён с владыкой Аматьи и находится под его взглядом, а также [связан] с аматьякаракой, человек займёт главное место при царском дворе.",
+        "en": "If the lord of Rājya reckoned from the lagna of birth is joined to and aspected by the lord of Amātya and is also [connected] with the amātyakāraka, the person will hold the foremost position at the royal court."
+      },
+      "commentary": {
+        "ru": "Возможно, последняя часть называет аматьякараку как альтернативу. Номер дома Аматьи не указан.",
+        "en": "The last part may give the amātyakāraka as an alternative. Amātya’s house number is unstated."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "लाभेशवीक्षिते लाभे पापदृग्योगवर्जिते।\nराज्यभावे तदा विप्र प्रधानत्वं नृपालये",
-      "iast": "lābheśavīkṣite lābhe pāpadṛgyogavarjite|\nrājyabhāve tadā vipra pradhānatvaṃ nṛpālaye"
+      "iast": "lābheśavīkṣite lābhe pāpadṛgyogavarjite|\nrājyabhāve tadā vipra pradhānatvaṃ nṛpālaye",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи смотрит на Лабху, а Раджья-бхава свободна от взглядов пагубных [грах] и соединений с ними, тогда, о брахман, человек займёт главное место при царском дворе.",
+        "en": "If the lord of Lābha aspects Lābha and Rājya-bhāva is free from malefic aspects and conjunctions, then, Brahmin, the person will hold the foremost position at the royal court."
+      },
+      "commentary": {
+        "ru": "pāpadṛgyogavarjite может относиться и к Лабхе. В таком разборе у rājyabhāve недостаёт определения.",
+        "en": "pāpadṛgyogavarjite could also refer to Lābha, leaving rājyabhāve without a qualifier."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "अमात्यकारकेणापि कारकेन्द्रेण संयुते।\nतीव्रबुद्धियुतो बालो राजमन्त्री भवेद् ध्रुवम्",
-      "iast": "amātyakārakeṇāpi kārakendreṇa saṃyute|\ntīvrabuddhiyuto bālo rājamantrī bhaved dhruvam"
+      "iast": "amātyakārakeṇāpi kārakendreṇa saṃyute|\ntīvrabuddhiyuto bālo rājamantrī bhaved dhruvam",
+      "workingTranslation": {
+        "ru": "Если [Раджья-бхава] соединена также с аматьякаракой и с главой карак, ребёнок будет острого ума и непременно станет царским советником.",
+        "en": "If [Rājya-bhāva] is also joined to the amātyakāraka and the chief of the kārakas, the child will be keen-witted and will certainly become a royal minister."
+      },
+      "commentary": {
+        "ru": "При saṃyute место соединения не названо. Раджья-бхава восполнена из ст. 2.",
+        "en": "saṃyute leaves the conjunction’s location unnamed. Rājya-bhāva is supplied from verse 2."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "अमात्यकारके विप्र सबले शुभसंयुते।\nस्वक्षेत्रेस्वोच्चगे वापि राजमन्त्री भवेद् ध्रुवम्",
-      "iast": "amātyakārake vipra sabale śubhasaṃyute|\nsvakṣetresvoccage vāpi rājamantrī bhaved dhruvam"
+      "iast": "amātyakārake vipra sabale śubhasaṃyute|\nsvakṣetresvoccage vāpi rājamantrī bhaved dhruvam",
+      "workingTranslation": {
+        "ru": "Если аматьякарака, о брахман, силён, соединён с благой [грахой] и находится в своей кшетре или в своей учче, человек непременно станет царским советником.",
+        "en": "If the amātyakāraka, Brahmin, is strong, joined to a benefic and in his own kṣetra or his ucca, the person will certainly become a royal minister."
+      },
+      "commentary": {
+        "ru": "Возможно, положение в собственной кшетре или в учче служит самостоятельным условием.",
+        "en": "Occupying one’s own kṣetra or exaltation may be a separate condition."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "अमात्यकारके लग्ने पञ्चमे नवमेऽपि वा।\nराजमन्त्री भवेद् बालो विख्यातो नाऽत्रसंशयः",
-      "iast": "amātyakārake lagne pañcame navame'pi vā|\nrājamantrī bhaved bālo vikhyāto nā'trasaṃśayaḥ"
+      "iast": "amātyakārake lagne pañcame navame'pi vā|\nrājamantrī bhaved bālo vikhyāto nā'trasaṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если аматьякарака в лагне, пятом или девятом [доме], ребёнок станет знаменитым царским советником, в этом нет сомнения.",
+        "en": "If the amātyakāraka is in the lagna, the fifth or the ninth [house], the child will become a renowned royal minister, without a doubt."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "आत्मकारकतः केन्द्रे कोणे वाऽमात्यकारके।\nतदा राजकृपायुक्तो जातो राजाश्रितः सुखी",
-      "iast": "ātmakārakataḥ kendre koṇe vā'mātyakārake|\ntadā rājakṛpāyukto jāto rājāśritaḥ sukhī"
+      "iast": "ātmakārakataḥ kendre koṇe vā'mātyakārake|\ntadā rājakṛpāyukto jāto rājāśritaḥ sukhī",
+      "workingTranslation": {
+        "ru": "Когда аматьякарака в кендре или коне от атмакараки, рождённый пользуется царской милостью, живёт под покровительством царя и счастлив.",
+        "en": "When the amātyakāraka is in a kendra or koṇa from the ātmakāraka, the person born enjoys the king’s favour, lives under his protection and is happy."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "कारकाच्च तथारूढात् लग्नाच्च द्विजसत्तम।\nतृतीये षष्ठभे पापैः सेनाधीशः प्रजायते",
-      "iast": "kārakācca tathārūḍhāt lagnācca dvijasattama|\ntṛtīye ṣaṣṭhabhe pāpaiḥ senādhīśaḥ prajāyate"
+      "iast": "kārakācca tathārūḍhāt lagnācca dvijasattama|\ntṛtīye ṣaṣṭhabhe pāpaiḥ senādhīśaḥ prajāyate",
+      "workingTranslation": {
+        "ru": "При пагубных [грахах] в третьем и шестом [местах] от караки, а также от арудхи и от лагны, о лучший из дваждырождённых, человек становится военачальником.",
+        "en": "With malefics in the third and sixth [places] from the kāraka as well as from the ārūḍha and the lagna, best of the twice-born, the person becomes a commander of the army."
+      },
+      "commentary": {
+        "ru": "Возможно, каждую из трёх точек отсчёта следует рассматривать самостоятельно.",
+        "en": "The three starting points may require separate consideration."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "कारके केन्द्रे कोणेषु स्वतुङ्गे वा स्वभे स्थिते।\nभाग्यपेन युते दृष्टे राजमन्त्री भवेद् ध्रुवम्",
-      "iast": "kārake kendre koṇeṣu svatuṅge vā svabhe sthite|\nbhāgyapena yute dṛṣṭe rājamantrī bhaved dhruvam"
+      "iast": "kārake kendre koṇeṣu svatuṅge vā svabhe sthite|\nbhāgyapena yute dṛṣṭe rājamantrī bhaved dhruvam",
+      "workingTranslation": {
+        "ru": "Когда карака в кендре или коне, в своём возвышении либо в собственном знаке, соединён с владыкой Бхагьи и находится под его взглядом, человек непременно станет царским советником.",
+        "en": "When the kāraka, in a kendra or koṇa, in his exaltation or in his own sign, is joined to and aspected by the lord of Bhāgya, the person will certainly become a royal minister."
+      },
+      "commentary": {
+        "ru": "Неясно, представляют ли кендра и кона отдельные варианты или в них требуется ещё возвышение либо собственный знак.",
+        "en": "Kendra and koṇa may be alternatives or may also require exaltation or one’s own sign."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "कारके जन्मराशीशे लग्नगे शुभसंयुते।\nमन्त्रित्वे मुख्ययोगोऽयं वार्धकेनाऽत्र संशयः",
-      "iast": "kārake janmarāśīśe lagnage śubhasaṃyute|\nmantritve mukhyayogo'yaṃ vārdhakenā'tra saṃśayaḥ"
+      "iast": "kārake janmarāśīśe lagnage śubhasaṃyute|\nmantritve mukhyayogo'yaṃ vārdhakenā'tra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если карака, владыка раши рождения, стоит в лагне вместе с благой [грахой], это главная йога для обретения должности советника в старости. В этом нет сомнения.",
+        "en": "If the kāraka, as lord of the birth rāśi, occupies the lagna with a benefic, this is the foremost yoga for becoming a minister in old age. There is no doubt of this."
+      },
+      "commentary": {
+        "ru": "Возможно, карака и владыка раши рождения — два разных участника йоги.",
+        "en": "The kāraka and the lord of the birth sign may be different participants."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "कारके शुभसंयुक्ते पञ्चमे सप्तमेऽपि वा।\nदशमे नवमे वाऽपि धनं राजाश्रयाद् भवेत्",
-      "iast": "kārake śubhasaṃyukte pañcame saptame'pi vā|\ndaśame navame vā'pi dhanaṃ rājāśrayād bhavet"
+      "iast": "kārake śubhasaṃyukte pañcame saptame'pi vā|\ndaśame navame vā'pi dhanaṃ rājāśrayād bhavet",
+      "workingTranslation": {
+        "ru": "Когда карака соединён с благой [грахой] в пятом, седьмом, десятом или девятом [доме], богатство приходит благодаря царскому покровительству.",
+        "en": "When the kāraka is joined to a benefic in the fifth, seventh, tenth or ninth [house], wealth comes through royal patronage."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "भाग्यभावपदे लग्ने कारके नवमेऽपि वा।\nराजसम्बन्धयोगोऽयं निर्विशंकं द्विजोत्तम",
-      "iast": "bhāgyabhāvapade lagne kārake navame'pi vā|\nrājasambandhayogo'yaṃ nirviśaṃkaṃ dvijottama"
+      "iast": "bhāgyabhāvapade lagne kārake navame'pi vā|\nrājasambandhayogo'yaṃ nirviśaṃkaṃ dvijottama",
+      "workingTranslation": {
+        "ru": "Если пада Бхагья-бхавы в лагне, при караке или в девятом [доме], это, без сомнения, йога связи с царём, о лучший из дваждырождённых.",
+        "en": "If the pada of Bhāgya-bhāva is in the lagna, with the kāraka or in the ninth [house], this is undoubtedly a yoga of association with the king, best of the twice-born."
+      },
+      "commentary": {
+        "ru": "Возможен и другой разбор «если пада Бхагьи в лагне либо карака в девятом доме».",
+        "en": "Another reading is “if the pada of Bhāgya is in the lagna or the kāraka in the ninth house”."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "लाभेशे लाभभावस्थे पापदृष्टिविवर्जिते।\nकारके शुभसंयुक्ते लाभस्तस्य नृपालयात्",
-      "iast": "lābheśe lābhabhāvasthe pāpadṛṣṭivivarjite|\nkārake śubhasaṃyukte lābhastasya nṛpālayāt"
+      "iast": "lābheśe lābhabhāvasthe pāpadṛṣṭivivarjite|\nkārake śubhasaṃyukte lābhastasya nṛpālayāt",
+      "workingTranslation": {
+        "ru": "Если владыка Лабхи стоит в Лабха-бхаве без взгляда пагубных [грах], а карака соединён с благой [грахой], человек получает прибыль от царского двора.",
+        "en": "If the lord of Lābha occupies Lābha-bhāva free from malefic aspects and the kāraka is joined to a benefic, the person gains from the royal court."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "लग्नेशे राज्यभावस्थे राज्येशे लग्नसंस्थिते।\nप्रबलो राजसम्बन्धयोगोऽयं परिकीर्तितः",
-      "iast": "lagneśe rājyabhāvasthe rājyeśe lagnasaṃsthite|\nprabalo rājasambandhayogo'yaṃ parikīrtitaḥ"
+      "iast": "lagneśe rājyabhāvasthe rājyeśe lagnasaṃsthite|\nprabalo rājasambandhayogo'yaṃ parikīrtitaḥ",
+      "workingTranslation": {
+        "ru": "Когда владыка лагны стоит в Раджья-бхаве, а владыка Раджьи в лагне, это называют сильной йогой связи с царём.",
+        "en": "When the lord of the lagna occupies Rājya-bhāva and the lord of Rājya occupies the lagna, this is called a powerful yoga of association with the king."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "कारकात् तुर्यंभावस्थौ सितेन्दू द्विजसत्तम।\nयस्य जन्मनि जातोऽयं राजचिह्नेन संयुतः",
-      "iast": "kārakāt turyaṃbhāvasthau sitendū dvijasattama|\nyasya janmani jāto'yaṃ rājacihnena saṃyutaḥ"
+      "iast": "kārakāt turyaṃbhāvasthau sitendū dvijasattama|\nyasya janmani jāto'yaṃ rājacihnena saṃyutaḥ",
+      "workingTranslation": {
+        "ru": "О лучший из дваждырождённых, тот, при чьём рождении Сита и Инду стоят в четвёртой бхаве от караки, отмечен знаком царской власти.",
+        "en": "Best of the twice-born, one at whose birth Sita and Indu occupy the fourth bhāva from the kāraka bears a mark of royalty."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "लग्नेशे कारके वाऽपि पञ्चमेशेन संयुते।\nकेन्द्रे कोणे स्थिते तस्मिन् राजमित्रं भवेन्नरः",
-      "iast": "lagneśe kārake vā'pi pañcameśena saṃyute|\nkendre koṇe sthite tasmin rājamitraṃ bhavennaraḥ"
+      "iast": "lagneśe kārake vā'pi pañcameśena saṃyute|\nkendre koṇe sthite tasmin rājamitraṃ bhavennaraḥ",
+      "workingTranslation": {
+        "ru": "Если владыка лагны или же карака соединён с владыкой пятого [дома] и стоит в кендре или коне, человек станет другом царя.",
+        "en": "If the lord of the lagna or the kāraka is joined to the lord of the fifth [house] and occupies a kendra or koṇa, the person will become a friend of the king."
+      },
+      "commentary": {
+        "ru": "tasmin отнесено к владыке лагны или караке, возможно также отнесение к владыке пятого дома.",
+        "en": "tasmin is linked to the lagna lord or kāraka, possibly to the fifth lord instead."
+      }
     }
   ]
 }

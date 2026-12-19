@@ -20,105 +20,181 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथाऽहं देहजातानां लांछनानां फलं ब्रुवे ।\nआवर्तानां तिलानां च मशकानां विशेषतः",
-      "iast": "athā'haṃ dehajātānāṃ lāṃchanānāṃ phalaṃ bruve |\nāvartānāṃ tilānāṃ ca maśakānāṃ viśeṣataḥ"
+      "iast": "athā'haṃ dehajātānāṃ lāṃchanānāṃ phalaṃ bruve |\nāvartānāṃ tilānāṃ ca maśakānāṃ viśeṣataḥ",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу о плодах знаков, появляющихся на теле, в особенности завитков, родинок и выпуклых родинок.",
+        "en": "Now I shall tell you the results of marks that appear on the body, especially whorls, moles and raised moles."
+      },
+      "commentary": {
+        "ru": "maśaka может быть и бородавкой.",
+        "en": "maśaka can also mean a wart."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "अङ्गनानां च वामांगे दक्षिणाङ्गे नृणां शुभम् ।\nरक्ताभं तिलकाभं वा लोम्नां चक्रमथापि वा",
-      "iast": "aṅganānāṃ ca vāmāṃge dakṣiṇāṅge nṛṇāṃ śubham |\nraktābhaṃ tilakābhaṃ vā lomnāṃ cakramathāpi vā"
+      "iast": "aṅganānāṃ ca vāmāṃge dakṣiṇāṅge nṛṇāṃ śubham |\nraktābhaṃ tilakābhaṃ vā lomnāṃ cakramathāpi vā",
+      "workingTranslation": {
+        "ru": "У женщин на левой стороне тела, у мужчин на правой благоприятно красноватое пятно, знак наподобие тилаки или кружок волос.",
+        "en": "On the left side of a woman’s body and the right side of a man’s, a reddish spot, a mark resembling a tilaka or a circle of hair is auspicious."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "तिलादिलांछनं स्त्रीणां हृदि सौभाग्यसूचकम् ।\nयस्या दक्षिणवक्षोजे रक्ते तिलकलांछने",
-      "iast": "tilādilāṃchanaṃ strīṇāṃ hṛdi saubhāgyasūcakam |\nyasyā dakṣiṇavakṣoje rakte tilakalāṃchane"
+      "iast": "tilādilāṃchanaṃ strīṇāṃ hṛdi saubhāgyasūcakam |\nyasyā dakṣiṇavakṣoje rakte tilakalāṃchane",
+      "workingTranslation": {
+        "ru": "Родинка или иной знак на груди у сердца предвещает женщине удачу. Если на правой груди у неё красная отметина в виде тилаки…",
+        "en": "A mole or other mark over a woman’s heart foretells good fortune. If she has a red tilaka-shaped mark on her right breast…"
+      },
+      "commentary": {
+        "ru": "Возможен и разбор «две красные отметины».",
+        "en": "Possibly “two red marks”."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "सा सन्ततिततिं सूते सुखसौभाग्यसंयुताम् ।\nरक्ताभं तिलकं यस्याः स्त्रिया वामे स्तने भवेत्",
-      "iast": "sā santatitatiṃ sūte sukhasaubhāgyasaṃyutām |\nraktābhaṃ tilakaṃ yasyāḥ striyā vāme stane bhavet"
+      "iast": "sā santatitatiṃ sūte sukhasaubhāgyasaṃyutām |\nraktābhaṃ tilakaṃ yasyāḥ striyā vāme stane bhavet",
+      "workingTranslation": {
+        "ru": "…она родит многочисленное потомство, наделённое счастьем и удачей. Если же у женщины красноватая тилака на левой груди…",
+        "en": "…she will bear many children blessed with happiness and good fortune. If a woman has a reddish tilaka on her left breast…"
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "एक एव सुतस्तस्या भवतीत विदो विदुः ।\nपुत्रीपुत्रयुता ज्ञेया तिलके दक्षिणे स्तने",
-      "iast": "eka eva sutastasyā bhavatīta vido viduḥ |\nputrīputrayutā jñeyā tilake dakṣiṇe stane"
+      "iast": "eka eva sutastasyā bhavatīta vido viduḥ |\nputrīputrayutā jñeyā tilake dakṣiṇe stane",
+      "workingTranslation": {
+        "ru": "…у неё будет только один сын, как знают сведущие. При тилаке на правой груди знай, что у неё будут и дочери, и сыновья.",
+        "en": "…she will have just one son, as the learned know. A tilaka on the right breast indicates that she will have both daughters and sons."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "भ्रुवोर्मध्ये ललाटे वा लांछनं राजसूचकम् ।\nकपोले मशको रक्तो नित्यं मिष्ठान्नदायकं",
-      "iast": "bhruvormadhye lalāṭe vā lāṃchanaṃ rājasūcakam |\nkapole maśako rakto nityaṃ miṣṭhānnadāyakaṃ"
+      "iast": "bhruvormadhye lalāṭe vā lāṃchanaṃ rājasūcakam |\nkapole maśako rakto nityaṃ miṣṭhānnadāyakaṃ",
+      "workingTranslation": {
+        "ru": "Знак между бровями или на лбу указывает на царское достоинство. Красная выпуклая родинка на щеке сулит всегдашнее изобилие сладкой пищи.",
+        "en": "A mark between the brows or on the forehead indicates royal rank. A red raised mole on the cheek promises a constant supply of sweet food."
+      },
+      "commentary": {
+        "ru": "Возможно, rājasūcaka указывает на связь с царём.",
+        "en": "rājasūcaka may indicate a connection with the king."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "भगस्य दक्षिणे भागे लांछनं यदि योषितः ।\nसा हि पृथ्वीपतेः पत्नी सूते वा भूपतिं सुतम्",
-      "iast": "bhagasya dakṣiṇe bhāge lāṃchanaṃ yadi yoṣitaḥ |\nsā hi pṛthvīpateḥ patnī sūte vā bhūpatiṃ sutam"
+      "iast": "bhagasya dakṣiṇe bhāge lāṃchanaṃ yadi yoṣitaḥ |\nsā hi pṛthvīpateḥ patnī sūte vā bhūpatiṃ sutam",
+      "workingTranslation": {
+        "ru": "Если у женщины есть знак справа на вульве, она будет женой правителя земли или родит сына, который станет царём.",
+        "en": "If a woman has a mark on the right side of the vulva, she will be the wife of a ruler or bear a son who will be king."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "नासाग्रे लाञ्छने रक्तं राजपत्न्याः प्रजायते ।\nकृष्णवर्णं तु यस्याः सा पुंश्चलि विधवाऽथ वा",
-      "iast": "nāsāgre lāñchane raktaṃ rājapatnyāḥ prajāyate |\nkṛṣṇavarṇaṃ tu yasyāḥ sā puṃścali vidhavā'tha vā"
+      "iast": "nāsāgre lāñchane raktaṃ rājapatnyāḥ prajāyate |\nkṛṣṇavarṇaṃ tu yasyāḥ sā puṃścali vidhavā'tha vā",
+      "workingTranslation": {
+        "ru": "Красная отметина на кончике носа бывает у жены царя. Та же, у кого она чёрная, будет распутницей или вдовой.",
+        "en": "A red mark on the tip of the nose occurs in a king’s wife. A woman with a black one will be unchaste or a widow."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "नाभेरधो नृणां स्त्रीणां लाञ्छनं च शुभप्रदम् ।\nकर्णे गण्डे करे वाऽपि कण्ठे वाऽप्यथ लाञ्छनं",
-      "iast": "nābheradho nṛṇāṃ strīṇāṃ lāñchanaṃ ca śubhapradam |\nkarṇe gaṇḍe kare vā'pi kaṇṭhe vā'pyatha lāñchanaṃ"
+      "iast": "nābheradho nṛṇāṃ strīṇāṃ lāñchanaṃ ca śubhapradam |\nkarṇe gaṇḍe kare vā'pi kaṇṭhe vā'pyatha lāñchanaṃ",
+      "workingTranslation": {
+        "ru": "У мужчин и женщин знак ниже пупка приносит благо. Знай, что отметина на ухе, щеке, руке или шее…",
+        "en": "In men and women a mark below the navel brings good. Know that a mark on the ear, cheek, hand or neck…"
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "प्राग्गर्भे पुत्रदं ज्ञेयं सुखसौभाग्यदं तथा ।\nतिलादि लाञ्छनं विप्र गुल्फगेशे च दुःखदम्",
-      "iast": "prāggarbhe putradaṃ jñeyaṃ sukhasaubhāgyadaṃ tathā |\ntilādi lāñchanaṃ vipra gulphageśe ca duḥkhadam"
+      "iast": "prāggarbhe putradaṃ jñeyaṃ sukhasaubhāgyadaṃ tathā |\ntilādi lāñchanaṃ vipra gulphageśe ca duḥkhadam",
+      "workingTranslation": {
+        "ru": "…сулит сына от первой беременности, счастье и удачу. А родинка или иной знак на лодыжке, о брахман, приносит горе.",
+        "en": "…promises a son from the first pregnancy, happiness and good fortune. A mole or other mark at the ankle, O Brahmin, brings sorrow."
+      },
+      "commentary": {
+        "ru": "prāggarbhe может означать и «до беременности».",
+        "en": "prāggarbhe can also mean “before pregnancy”."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "त्रिशूलाकृति चिह्न च ललाटे यदि जायते ।\nनारी राजप्रिया ज्ञेया भूपतिश्च नरो भवेत्",
-      "iast": "triśūlākṛti cihna ca lalāṭe yadi jāyate |\nnārī rājapriyā jñeyā bhūpatiśca naro bhavet"
+      "iast": "triśūlākṛti cihna ca lalāṭe yadi jāyate |\nnārī rājapriyā jñeyā bhūpatiśca naro bhavet",
+      "workingTranslation": {
+        "ru": "Если на лбу появляется знак в виде трезубца, знай, что женщина будет любима царём, а мужчина станет правителем земли.",
+        "en": "If a mark shaped like a trident appears on the forehead, know that a woman will be loved by a king and a man will become a ruler."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "लोम्नां प्रदक्षिणावर्तो हृदि नाभौ करे श्रुतौ ।\nदक्षपृष्ठे शुभो वस्तौ वामावर्तोऽशुभप्रदः",
-      "iast": "lomnāṃ pradakṣiṇāvarto hṛdi nābhau kare śrutau |\ndakṣapṛṣṭhe śubho vastau vāmāvarto'śubhapradaḥ"
+      "iast": "lomnāṃ pradakṣiṇāvarto hṛdi nābhau kare śrutau |\ndakṣapṛṣṭhe śubho vastau vāmāvarto'śubhapradaḥ",
+      "workingTranslation": {
+        "ru": "Завиток волос вправо благоприятен на груди у сердца, у пупка, на руке, на ухе, на правой стороне спины и внизу живота. Завиток влево приносит дурное.",
+        "en": "A clockwise whorl of hair over the heart, at the navel, on the hand, the ear, the right side of the back or the lower abdomen is auspicious. A counterclockwise whorl brings ill."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "कट्यां गुह्येऽथवाऽवर्तो स्त्रीणां दौर्भाग्यसूचकः ।\nउदरे हन्ति भर्तारं मध्यपृष्ठे च पुंश्चली",
-      "iast": "kaṭyāṃ guhye'thavā'varto strīṇāṃ daurbhāgyasūcakaḥ |\nudare hanti bhartāraṃ madhyapṛṣṭhe ca puṃścalī"
+      "iast": "kaṭyāṃ guhye'thavā'varto strīṇāṃ daurbhāgyasūcakaḥ |\nudare hanti bhartāraṃ madhyapṛṣṭhe ca puṃścalī",
+      "workingTranslation": {
+        "ru": "Завиток на пояснице или на скрытых частях тела предвещает женщине несчастье. С завитком на животе она несёт гибель мужу, с завитком посередине спины будет распутна.",
+        "en": "A whorl at the waist or on the private parts foretells misfortune for a woman. With a whorl on the belly she brings death to her husband, with one in the middle of the back she will be unchaste."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "कण्ठे ललाटे सीमन्ते मध्यभागे च मूर्धनि ।\nआवर्तो न शुभः स्त्रीणां पुसां वाऽपि द्विजोत्तम",
-      "iast": "kaṇṭhe lalāṭe sīmante madhyabhāge ca mūrdhani |\nāvarto na śubhaḥ strīṇāṃ pusāṃ vā'pi dvijottama"
+      "iast": "kaṇṭhe lalāṭe sīmante madhyabhāge ca mūrdhani |\nāvarto na śubhaḥ strīṇāṃ pusāṃ vā'pi dvijottama",
+      "workingTranslation": {
+        "ru": "Завиток на шее, лбу, проборе или посередине головы неблагоприятен и для женщин, и для мужчин, о лучший из дваждырождённых.",
+        "en": "A whorl on the neck, forehead, parting of the hair or middle of the head is inauspicious for women and men alike, O best of the twice-born."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "सुलक्षणा सुचरिता अपि मन्दायुषं पतिम् ।\nदीर्घायुषं प्रकुर्वन्ति प्रमदाश्च मुदास्पदम्",
-      "iast": "sulakṣaṇā sucaritā api mandāyuṣaṃ patim |\ndīrghāyuṣaṃ prakurvanti pramadāśca mudāspadam"
+      "iast": "sulakṣaṇā sucaritā api mandāyuṣaṃ patim |\ndīrghāyuṣaṃ prakurvanti pramadāśca mudāspadam",
+      "workingTranslation": {
+        "ru": "Женщины, отмеченные благими признаками и добрым поведением, даруют даже мужу, которому отпущен малый срок, долгую жизнь и делают его источником радости.",
+        "en": "Women of auspicious marks and good conduct make even a husband allotted a short life long-lived and a source of joy."
+      }
     }
   ]
 }

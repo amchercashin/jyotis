@@ -32,8 +32,10 @@ legal opinion.
   LICENSES/AGPL-3.0-only.txt (and packages/ephemeris-swisseph-wasm/LICENSE).
 - The Sanskrit corpus under packages/knowledge/texts and the editorial
   TSV files under tools/texts are separately licensed CC BY-SA 4.0.
-  Sanskrit Wikisource contributors, adapted with normalized punctuation,
-  machine transliteration, headings and original synopses for Jyotish Workbench.
+  Includes adaptations by Jyotish Workbench of texts by Sanskrit Wikisource
+  contributors and original transcriptions of Sanskrit stanzas in six BPHS
+  chapters from the 1952 edition by Sītārāma Jhā. This license covers the
+  project's contributions to the extent of its rights. See NOTICE.md.
   See tools/texts/README.md, the source URLs in the chapters and
   https://creativecommons.org/licenses/by-sa/4.0/.
 - GeoNames data is CC BY 4.0; OpenStreetMap / Nominatim data is ODbL 1.0.

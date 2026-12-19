@@ -20,623 +20,1067 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "श्रुताश्च बहुधा भेदा दशानां च मया मुने ।\nफलं च कीदृशं तासां कृपया मे तदुच्यताम्",
-      "iast": "śrutāśca bahudhā bhedā daśānāṃ ca mayā mune |\nphalaṃ ca kīdṛśaṃ tāsāṃ kṛpayā me taducyatām"
+      "iast": "śrutāśca bahudhā bhedā daśānāṃ ca mayā mune |\nphalaṃ ca kīdṛśaṃ tāsāṃ kṛpayā me taducyatām",
+      "workingTranslation": {
+        "ru": "О мудрец, я услышал о многих разновидностях даш. Скажи мне по милости своей, каковы их плоды?",
+        "en": "Sage, I have heard of the many varieties of daśā. Kindly tell me what results they yield."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "साधारणं विशिष्टञ्च दशानां द्विविधं फलम् ।\nग्रहाणां च स्वभावेन स्थानस्थितिवशेन च",
-      "iast": "sādhāraṇaṃ viśiṣṭañca daśānāṃ dvividhaṃ phalam |\ngrahāṇāṃ ca svabhāvena sthānasthitivaśena ca"
+      "iast": "sādhāraṇaṃ viśiṣṭañca daśānāṃ dvividhaṃ phalam |\ngrahāṇāṃ ca svabhāvena sthānasthitivaśena ca",
+      "workingTranslation": {
+        "ru": "Плод даш бывает двух видов — общий и особый, в зависимости от природы грах и от того, какие места они занимают.",
+        "en": "The results of daśās are of two kinds, general and particular, depending on the nature of the grahas and the places they occupy."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "ग्रहवीर्यानुसारेण फलं ज्ञेयं दशासु च ।\nआद्यद्रेष्काणगे खेटे दशारम्भे फलं वदेत्",
-      "iast": "grahavīryānusāreṇa phalaṃ jñeyaṃ daśāsu ca |\nādyadreṣkāṇage kheṭe daśārambhe phalaṃ vadet"
+      "iast": "grahavīryānusāreṇa phalaṃ jñeyaṃ daśāsu ca |\nādyadreṣkāṇage kheṭe daśārambhe phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "О плоде в дашах суди также по силе грахи. Если кхета в первой дрешкане, предсказывай плод в начале даши.",
+        "en": "Judge the result in a daśā also by the strength of the graha. If the kheṭa is in the first dreṣkāṇa, predict the result at the beginning of the daśā."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "दशामध्ये फलं वाच्यं मध्यद्रेष्काणगे खगे ।\nअन्ते फलं तृतीयस्थे व्यस्तं खेटे च वक्रगे",
-      "iast": "daśāmadhye phalaṃ vācyaṃ madhyadreṣkāṇage khage |\nante phalaṃ tṛtīyasthe vyastaṃ kheṭe ca vakrage"
+      "iast": "daśāmadhye phalaṃ vācyaṃ madhyadreṣkāṇage khage |\nante phalaṃ tṛtīyasthe vyastaṃ kheṭe ca vakrage",
+      "workingTranslation": {
+        "ru": "Если обитатель неба в средней дрешкане, предсказывай плод в середине даши, если в третьей — в конце. Для попятной кхеты порядок обратный.",
+        "en": "If the dweller in the sky is in the middle dreṣkāṇa, predict the result in the middle of the daśā, and if in the third, at the end. For a retrograde kheṭa the order is reversed."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "दशारम्भे दशादीशे लग्नगे शुभदृग्युते ।\nस्वोच्चे स्वभे स्वमैत्रे वा शुभं तस्य दशाफलम्",
-      "iast": "daśārambhe daśādīśe lagnage śubhadṛgyute |\nsvocce svabhe svamaitre vā śubhaṃ tasya daśāphalam"
+      "iast": "daśārambhe daśādīśe lagnage śubhadṛgyute |\nsvocce svabhe svamaitre vā śubhaṃ tasya daśāphalam",
+      "workingTranslation": {
+        "ru": "Если в начале даши её владыка занимает лагну, принимает благой взгляд, находится в своей учче, в собственном знаке или в знаке друга, плод его даши благой.",
+        "en": "If at the beginning of a daśā its lord occupies the lagna, receives a benefic aspect, is in its own ucca, in its own sign or in a friend’s sign, the result of its daśā is auspicious."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "षष्ठाऽष्टमव्ययस्थे च नीचास्तरिपुभस्थिते ।\nअशुभं तत्फलं चाऽथ ब्रुवे सर्वदशाफलम्",
-      "iast": "ṣaṣṭhā'ṣṭamavyayasthe ca nīcāstaripubhasthite |\naśubhaṃ tatphalaṃ cā'tha bruve sarvadaśāphalam"
+      "iast": "ṣaṣṭhā'ṣṭamavyayasthe ca nīcāstaripubhasthite |\naśubhaṃ tatphalaṃ cā'tha bruve sarvadaśāphalam",
+      "workingTranslation": {
+        "ru": "Если же он в шестом, восьмом [доме] или в Вьяе, в ниче, сожжён или в знаке врага, плод неблагой. Теперь расскажу о плодах всех даш.",
+        "en": "If it is in the sixth or eighth [house] or in Vyaya, in nīca, combust or in an enemy’s sign, the result is inauspicious. Now I shall tell you the results of all the daśās."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "मूलत्रिकोणे स्वक्षेत्रे स्वोच्चे वा परमोच्चगे ।\nकेन्द्रत्रिकोणलाभस्थे भाग्यकर्माधिपैर्युते",
-      "iast": "mūlatrikoṇe svakṣetre svocce vā paramoccage |\nkendratrikoṇalābhasthe bhāgyakarmādhipairyute"
+      "iast": "mūlatrikoṇe svakṣetre svocce vā paramoccage |\nkendratrikoṇalābhasthe bhāgyakarmādhipairyute",
+      "workingTranslation": {
+        "ru": "Если в мулатриконе, в собственной кшетре, в своей учче или в точке наивысшего возвышения, в кендре, триконе или Лабхе, в соединении с владыками Бхагьи и Кармы…",
+        "en": "If in mūlatrikoṇa, in its own kṣetra, in its own ucca or at the point of highest exaltation, in a kendra, a trikoṇa or Lābha, in conjunction with the lords of Bhāgya and Karma…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "सूर्ये बलसमायुक्ते निजवर्गबलैर्युते ।\nतस्मिन्दाये महत् सौख्यं धनलाभादिकं शुभम्",
-      "iast": "sūrye balasamāyukte nijavargabalairyute |\ntasmindāye mahat saukhyaṃ dhanalābhādikaṃ śubham"
+      "iast": "sūrye balasamāyukte nijavargabalairyute |\ntasmindāye mahat saukhyaṃ dhanalābhādikaṃ śubham",
+      "workingTranslation": {
+        "ru": "…стоит сильный Сурья, наделённый и силой своих варг, то в его дашу [человека ждут] великое счастье, обретение богатства и другие блага…",
+        "en": "…there stands a strong Sūrya endowed also with the strength of his own vargas, his daśā brings great happiness, acquisition of wealth and other blessings…"
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "अत्यन्तं राजसन्मानमश्वांदोल्यादिकं शुभम् ।\nसुताधिपसमायुक्ते पुत्रलाभं च विन्दति",
-      "iast": "atyantaṃ rājasanmānamaśvāṃdolyādikaṃ śubham |\nsutādhipasamāyukte putralābhaṃ ca vindati"
+      "iast": "atyantaṃ rājasanmānamaśvāṃdolyādikaṃ śubham |\nsutādhipasamāyukte putralābhaṃ ca vindati",
+      "workingTranslation": {
+        "ru": "…высочайшие почести от царя и такие блага, как кони и паланкины. При соединении [Сурьи] с владыкой Суты человек обретает и сына.",
+        "en": "…the highest honours from the king and such blessings as horses and palanquins. When [Sūrya] joins the lord of Suta, the man also gains a son."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "धनेशस्य च सम्बन्धे गजान्तैश्वर्यमादिशेत् ।\nवाहनाधिपसम्बन्धे वाहनात्रयलाभकृत्",
-      "iast": "dhaneśasya ca sambandhe gajāntaiśvaryamādiśet |\nvāhanādhipasambandhe vāhanātrayalābhakṛt"
+      "iast": "dhaneśasya ca sambandhe gajāntaiśvaryamādiśet |\nvāhanādhipasambandhe vāhanātrayalābhakṛt",
+      "workingTranslation": {
+        "ru": "При связи с владыкой Дханы предсказывай такое богатство, что будут даже слоны. Связь с владыкой Ваханы даёт обретение трёх видов средств передвижения.",
+        "en": "With a connection to the lord of Dhana, predict wealth extending even to elephants. A connection to the lord of Vāhana brings three kinds of conveyance."
+      },
+      "commentary": {
+        "ru": "Возможно, речь просто о трёх средствах передвижения.",
+        "en": "Three vehicles may simply be meant."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "नृपलतुष्टिर्वित्ताढ्यः सेनाधीशः सुखी नरः ।\nवस्त्रवाहनलाभश्च दशायां बलिनो रवेः",
-      "iast": "nṛpalatuṣṭirvittāḍhyaḥ senādhīśaḥ sukhī naraḥ |\nvastravāhanalābhaśca daśāyāṃ balino raveḥ"
+      "iast": "nṛpalatuṣṭirvittāḍhyaḥ senādhīśaḥ sukhī naraḥ |\nvastravāhanalābhaśca daśāyāṃ balino raveḥ",
+      "workingTranslation": {
+        "ru": "В дашу сильного Рави человек пользуется благоволением царя, богат, командует войском, счастлив, обретает одежды и средства передвижения.",
+        "en": "In the daśā of a strong Ravi the man enjoys the king’s favour, is wealthy, commands an army, is happy and gains clothes and conveyances."
+      },
+      "commentary": {
+        "ru": "В nṛpalatuṣṭi неясен слог la. По смыслу принято nṛpatuṣṭi «довольство царя».",
+        "en": "The syllable la in nṛpalatuṣṭi is unclear. The sense suggests nṛpatuṣṭi, “the king’s satisfaction”."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "नीचे षडष्टके रिःफे दुर्बले पापसंयुते ।\nराहुकेतुसमायुक्ते दुह्स्थानाधिपसंयुते",
-      "iast": "nīce ṣaḍaṣṭake riḥphe durbale pāpasaṃyute |\nrāhuketusamāyukte duhsthānādhipasaṃyute"
+      "iast": "nīce ṣaḍaṣṭake riḥphe durbale pāpasaṃyute |\nrāhuketusamāyukte duhsthānādhipasaṃyute",
+      "workingTranslation": {
+        "ru": "Если [Рави] в ниче, в шестом или восьмом [доме] либо в Рихпхе, слаб, соединён с пагубной [грахой], с Раху или Кету, с владыкой неблагоприятного места…",
+        "en": "If [Ravi] is in nīca, in the sixth or eighth [house] or in Riḥpha, is weak, joins a malefic [graha], Rāhu or Ketu, or the lord of an adverse place…"
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "तस्मिन्दाये महापीडा धनधान्यविनाशकृत ।\nराजकोपः प्रवासश्च राजदण्डो धनक्षयः",
-      "iast": "tasmindāye mahāpīḍā dhanadhānyavināśakṛta |\nrājakopaḥ pravāsaśca rājadaṇḍo dhanakṣayaḥ"
+      "iast": "tasmindāye mahāpīḍā dhanadhānyavināśakṛta |\nrājakopaḥ pravāsaśca rājadaṇḍo dhanakṣayaḥ",
+      "workingTranslation": {
+        "ru": "…в его дашу наступают тяжкие страдания, гибнет богатство и пропадает зерно. [Человека ждут] царский гнев, жизнь вдали от дома, наказание от царя, убыль богатства…",
+        "en": "…his daśā brings grievous suffering and the destruction of wealth and grain. [The man faces] the king’s anger, life away from home, punishment by the king, dwindling wealth…"
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "ज्वरपीडा यशोहानिर्बन्धुमित्रविरोधकृत ।\nपितृक्षयभयं चैव गृहे त्वशुभमेव च",
-      "iast": "jvarapīḍā yaśohānirbandhumitravirodhakṛta |\npitṛkṣayabhayaṃ caiva gṛhe tvaśubhameva ca"
+      "iast": "jvarapīḍā yaśohānirbandhumitravirodhakṛta |\npitṛkṣayabhayaṃ caiva gṛhe tvaśubhameva ca",
+      "workingTranslation": {
+        "ru": "…мучения от лихорадки, утрата доброй славы, распри с роднёй и друзьями, страх потерять отца и несчастье в доме.",
+        "en": "…the torments of fever, loss of good repute, strife with kin and friends, fear of losing his father and misfortune at home."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "पितृवर्गे मनस्तापं जन्द्वेषं च विन्दति ।\nशुभदृष्टियुते सूर्ये मध्ये तस्मिन् क्वचित्सुखम् ।\nपापग्र्हेण सन्दृष्टे वदेत्पापफलं बुधः",
-      "iast": "pitṛvarge manastāpaṃ jandveṣaṃ ca vindati |\nśubhadṛṣṭiyute sūrye madhye tasmin kvacitsukham |\npāpagrheṇa sandṛṣṭe vadetpāpaphalaṃ budhaḥ"
+      "iast": "pitṛvarge manastāpaṃ jandveṣaṃ ca vindati |\nśubhadṛṣṭiyute sūrye madhye tasmin kvacitsukham |\npāpagrheṇa sandṛṣṭe vadetpāpaphalaṃ budhaḥ",
+      "workingTranslation": {
+        "ru": "Он испытывает скорбь из-за отцовской родни и навлекает на себя людскую ненависть. Если Сурья принимает благой взгляд, в середине этой [даши] временами бывает счастье. Если на него смотрит пагубная граха, знаток пусть предскажет дурной плод.",
+        "en": "He suffers distress over his father’s kin and incurs people’s hatred. If Sūrya receives a benefic aspect, there is some happiness at times in the middle of this [daśā]. If a malefic graha aspects him, the wise should predict an evil result."
+      },
+      "commentary": {
+        "ru": "Возможен и обратный смысл janadveṣa — неприязнь к людям.",
+        "en": "janadveṣa may have the opposite sense, “dislike of people”."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "एवं सूर्यफलं विप्र संक्षेपादुदितं मया ।\nविंशोत्तरीमतेनाथ ब्रुवे चन्द्रदशाफलम्",
-      "iast": "evaṃ sūryaphalaṃ vipra saṃkṣepāduditaṃ mayā |\nviṃśottarīmatenātha bruve candradaśāphalam"
+      "iast": "evaṃ sūryaphalaṃ vipra saṃkṣepāduditaṃ mayā |\nviṃśottarīmatenātha bruve candradaśāphalam",
+      "workingTranslation": {
+        "ru": "Так, о брахман, я вкратце изложил плоды Сурьи. Теперь расскажу о плодах даши Чандры по учению Вимшоттари.",
+        "en": "Thus, Brahmin, I have briefly described the results of Sūrya. Now I shall tell you the results of Candra’s daśā according to the teaching of Viṃśottarī."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "स्वोच्चे स्वक्षेत्रगे चैव केन्द्रे लाभत्रिकोणगे ।\nशुभग्रहेण संयुक्ते पूर्णे चन्द्रेबलैर्युते",
-      "iast": "svocce svakṣetrage caiva kendre lābhatrikoṇage |\nśubhagraheṇa saṃyukte pūrṇe candrebalairyute"
+      "iast": "svocce svakṣetrage caiva kendre lābhatrikoṇage |\nśubhagraheṇa saṃyukte pūrṇe candrebalairyute",
+      "workingTranslation": {
+        "ru": "Если Чандра в полнолуние силён, находится в своей учче, в собственной кшетре, в кендре, Лабхе или триконе, соединён с благой грахой…",
+        "en": "If Candra, the full Moon, is strong, is in his own ucca, in his own kṣetra, in a kendra, Lābha or a trikoṇa, joins a benefic graha…"
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "कर्मभाग्याधिपैर्युक्ते वाहनेशबलैर्युते ।\nआद्यन्तैश्वर्यसौभाग्यधनधान्यादिलाभकृत",
-      "iast": "karmabhāgyādhipairyukte vāhaneśabalairyute |\nādyantaiśvaryasaubhāgyadhanadhānyādilābhakṛta"
+      "iast": "karmabhāgyādhipairyukte vāhaneśabalairyute |\nādyantaiśvaryasaubhāgyadhanadhānyādilābhakṛta",
+      "workingTranslation": {
+        "ru": "…с владыками Кармы и Бхагьи и наделён силой владыки Ваханы, то [его даша] от начала до конца приносит могущество, удачу, богатство, зерно и другие блага.",
+        "en": "…joins the lords of Karma and Bhāgya and has the strength of the lord of Vāhana, [his daśā] brings power, good fortune, wealth, grain and other gains from beginning to end."
+      },
+      "commentary": {
+        "ru": "ādyanta может указывать и на два отдельных срока, начало и конец.",
+        "en": "ādyanta may indicate two distinct times, the beginning and the end."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "गृहे तु शुभकार्याणि वाहनं राजदर्शनम् ।\nयत्नकार्यार्थसिद्धिः स्याद् गृहे लक्ष्मीकटाक्षकृत्",
-      "iast": "gṛhe tu śubhakāryāṇi vāhanaṃ rājadarśanam |\nyatnakāryārthasiddhiḥ syād gṛhe lakṣmīkaṭākṣakṛt"
+      "iast": "gṛhe tu śubhakāryāṇi vāhanaṃ rājadarśanam |\nyatnakāryārthasiddhiḥ syād gṛhe lakṣmīkaṭākṣakṛt",
+      "workingTranslation": {
+        "ru": "Дома совершаются благие дела, [человек обретает] средство передвижения и видит царя. Усилия его достигают цели, на дом обращается благосклонный взор Лакшми.",
+        "en": "Auspicious acts take place at home, [the man gains] a conveyance and sees the king. His efforts achieve their aim, and Lakṣmī casts her gracious glance upon his house."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "मित्रप्रभुवशाद्भाग्यं राज्यलाभं महत्सुखम् ।\nअश्वान्दोल्यादिलाभं च श्वेतवस्त्रादिकं लभेत्",
-      "iast": "mitraprabhuvaśādbhāgyaṃ rājyalābhaṃ mahatsukham |\naśvāndolyādilābhaṃ ca śvetavastrādikaṃ labhet"
+      "iast": "mitraprabhuvaśādbhāgyaṃ rājyalābhaṃ mahatsukham |\naśvāndolyādilābhaṃ ca śvetavastrādikaṃ labhet",
+      "workingTranslation": {
+        "ru": "От друзей и господ к нему приходит удача. Он обретает царство, великое счастье, коней, паланкины и прочее, получает белые одежды и другие [дары]…",
+        "en": "Good fortune comes to him through friends and masters. He gains a kingdom, great happiness, horses, palanquins and the like, and receives white clothes and other [gifts]…"
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "पुत्रलाभादिसन्तोषं गृहगोधनसंकुलम् ।\nधनस्थानगते चन्द्रे तुङ्गे स्वक्षेत्रगेऽपि वा",
-      "iast": "putralābhādisantoṣaṃ gṛhagodhanasaṃkulam |\ndhanasthānagate candre tuṅge svakṣetrage'pi vā"
+      "iast": "putralābhādisantoṣaṃ gṛhagodhanasaṃkulam |\ndhanasthānagate candre tuṅge svakṣetrage'pi vā",
+      "workingTranslation": {
+        "ru": "…радуется рождению сына и другим [благам]. Его дом полон коров и богатства. Если Чандра в Дхана-стхане, в возвышении или в собственной кшетре…",
+        "en": "…and rejoices at the birth of a son and other [blessings]. His house abounds in cattle and wealth. If Candra is in Dhana-sthāna, in exaltation or in his own kṣetra…"
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "अनेकधनलाभं च भाग्यवृद्धिर्महत्सुखम् ।\nनिक्षेपराजसन्मानं विद्यालाभं च विन्दति",
-      "iast": "anekadhanalābhaṃ ca bhāgyavṛddhirmahatsukham |\nnikṣeparājasanmānaṃ vidyālābhaṃ ca vindati"
+      "iast": "anekadhanalābhaṃ ca bhāgyavṛddhirmahatsukham |\nnikṣeparājasanmānaṃ vidyālābhaṃ ca vindati",
+      "workingTranslation": {
+        "ru": "…человек обретает много богатства, удача его растёт. Он познаёт великое счастье, получает на хранение ценности, удостаивается царских почестей и обретает знание.",
+        "en": "…the man acquires wealth in abundance and his good fortune grows. He enjoys great happiness, receives valuables for safekeeping, is honoured by the king and gains learning."
+      },
+      "commentary": {
+        "ru": "nikṣepa может означать также клад или запасённое имущество.",
+        "en": "nikṣepa may also mean treasure or stored property."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "नीचे वा क्षीणचन्द्रे वा धनहानिर्भविष्यति ।\nदुश्चिक्ये बलसंयुक्ते क्वचित्सौख्यं क्वचिद्धनम्",
-      "iast": "nīce vā kṣīṇacandre vā dhanahānirbhaviṣyati |\nduścikye balasaṃyukte kvacitsaukhyaṃ kvaciddhanam"
+      "iast": "nīce vā kṣīṇacandre vā dhanahānirbhaviṣyati |\nduścikye balasaṃyukte kvacitsaukhyaṃ kvaciddhanam",
+      "workingTranslation": {
+        "ru": "Если Чандра в ниче или убывает, будет потеря богатства. Если он силён в Душчикье, временами бывает счастье, временами приходит богатство.",
+        "en": "If Candra is in nīca or waning, wealth will be lost. If he is strong in Duścikya, at times there is happiness and at times wealth."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "दुर्बले पापसंयुक्ते देहजाड्यं मनोरुजम् ।\nभृत्यपीडा वित्तहानिर्मातृवर्गजनाद्वधः",
-      "iast": "durbale pāpasaṃyukte dehajāḍyaṃ manorujam |\nbhṛtyapīḍā vittahānirmātṛvargajanādvadhaḥ"
+      "iast": "durbale pāpasaṃyukte dehajāḍyaṃ manorujam |\nbhṛtyapīḍā vittahānirmātṛvargajanādvadhaḥ",
+      "workingTranslation": {
+        "ru": "Если он слаб и соединён с пагубной [грахой], [человека ждут] вялость тела, душевная боль, страдания от слуг, потеря богатства и смерть от руки кого-либо из материнской родни.",
+        "en": "If he is weak and joins a malefic [graha], [the man faces] bodily torpor, anguish of mind, trouble from servants, loss of wealth and death at the hands of one of his mother’s kin."
+      },
+      "commentary": {
+        "ru": "bhṛtyapīḍā может означать и страдания самих слуг. Для vadha возможно более слабое значение «удар».",
+        "en": "bhṛtyapīḍā may mean the servants’ own suffering. vadha can have the milder sense “a blow”."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "षष्ठाष्टमव्यये चन्द्रे दुर्बले पापसंयुते ।\nराजद्वेषो मनोदुःखं धनधान्यादिनाशनम्",
-      "iast": "ṣaṣṭhāṣṭamavyaye candre durbale pāpasaṃyute |\nrājadveṣo manoduḥkhaṃ dhanadhānyādināśanam"
+      "iast": "ṣaṣṭhāṣṭamavyaye candre durbale pāpasaṃyute |\nrājadveṣo manoduḥkhaṃ dhanadhānyādināśanam",
+      "workingTranslation": {
+        "ru": "Если Чандра в шестом, восьмом [доме] или в Вьяе, слаб и соединён с пагубной [грахой], [последуют] неприязнь царя, душевное горе, гибель богатства, зерна и прочего…",
+        "en": "If Candra is in the sixth or eighth [house] or in Vyaya, weak and joined to a malefic [graha], [there follow] the king’s displeasure, grief of mind, destruction of wealth, grain and the like…"
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "मातृक्लेषं मनस्तापं देहजाड्यं मनोरुजम् ।\nदुःस्थे चन्द्रे बलैर्युक्ते क्वचिल्लाभं क्वचित्सुखम् ।\nदेहजाड्यं क्वचिच्चैव शान्त्या तत्र शुभं दिशेत्",
-      "iast": "mātṛkleṣaṃ manastāpaṃ dehajāḍyaṃ manorujam |\nduḥsthe candre balairyukte kvacillābhaṃ kvacitsukham |\ndehajāḍyaṃ kvaciccaiva śāntyā tatra śubhaṃ diśet"
+      "iast": "mātṛkleṣaṃ manastāpaṃ dehajāḍyaṃ manorujam |\nduḥsthe candre balairyukte kvacillābhaṃ kvacitsukham |\ndehajāḍyaṃ kvaciccaiva śāntyā tatra śubhaṃ diśet",
+      "workingTranslation": {
+        "ru": "…страдания матери, скорбь, вялость тела и душевная боль. Если Чандра в неблагоприятном месте, но силён, временами бывает прибыль, временами счастье, а порой и вялость тела. При совершении умиротворительного обряда предсказывай благо.",
+        "en": "…the mother’s suffering, distress, bodily torpor and anguish of mind. If Candra is in an adverse place but strong, at times there is gain, at times happiness and at times bodily torpor. When a rite of appeasement is performed, predict good fortune."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "स्वभोच्चादिगतस्यैवं नीचशत्रुभगस्य च ।\nब्रवीमि भूमिपुर्तस्य शुभाऽशुभदशाफलम्",
-      "iast": "svabhoccādigatasyaivaṃ nīcaśatrubhagasya ca |\nbravīmi bhūmipurtasya śubhā'śubhadaśāphalam"
+      "iast": "svabhoccādigatasyaivaṃ nīcaśatrubhagasya ca |\nbravīmi bhūmipurtasya śubhā'śubhadaśāphalam",
+      "workingTranslation": {
+        "ru": "Теперь скажу, каковы благие и неблагие плоды даши Бхумипутры в собственном знаке, в возвышении и подобных местах, а также в падении и в знаке врага.",
+        "en": "Now I shall tell you the good and bad results of Bhūmiputra’s daśā in his own sign, in exaltation and similar places, and also in debilitation and in an enemy’s sign."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "परमोच्चगते भौमे स्वोच्चे मूलत्रिकोणगे ।\nस्वर्क्षे केन्द्रत्रिकोणे वा लाभे वा धनगेऽपि वा",
-      "iast": "paramoccagate bhaume svocce mūlatrikoṇage |\nsvarkṣe kendratrikoṇe vā lābhe vā dhanage'pi vā"
+      "iast": "paramoccagate bhaume svocce mūlatrikoṇage |\nsvarkṣe kendratrikoṇe vā lābhe vā dhanage'pi vā",
+      "workingTranslation": {
+        "ru": "Если Бхаума в точке наивысшего возвышения, в своей учче, в мулатриконе, в собственном знаке, в кендре или триконе, в Лабхе либо Дхане…",
+        "en": "If Bhauma is at the point of highest exaltation, in his own ucca, in mūlatrikoṇa, in his own sign, in a kendra or trikoṇa, in Lābha or Dhana…"
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "सम्पूर्णबलसंयुक्ते शुभदृष्टे शुभांशके ।\nराज्यलाभं भूमिलाभं धनधान्यादिलाभकृत्",
-      "iast": "sampūrṇabalasaṃyukte śubhadṛṣṭe śubhāṃśake |\nrājyalābhaṃ bhūmilābhaṃ dhanadhānyādilābhakṛt"
+      "iast": "sampūrṇabalasaṃyukte śubhadṛṣṭe śubhāṃśake |\nrājyalābhaṃ bhūmilābhaṃ dhanadhānyādilābhakṛt",
+      "workingTranslation": {
+        "ru": "…наделён всей полнотой силы, принимает благой взгляд, находится в благой амшаке, то [его даша] приносит царство, земли, богатство, зерно и другие блага.",
+        "en": "…has full strength, receives a benefic aspect and occupies a benefic aṃśaka, [his daśā] brings a kingdom, land, wealth, grain and other gains."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "आधिक्यं राजसम्मानं वाहनाम्बरभूषणम् ।\nविदेशे स्थानलाभं च सोदराणां सुखं लभेत्",
-      "iast": "ādhikyaṃ rājasammānaṃ vāhanāmbarabhūṣaṇam |\nvideśe sthānalābhaṃ ca sodarāṇāṃ sukhaṃ labhet"
+      "iast": "ādhikyaṃ rājasammānaṃ vāhanāmbarabhūṣaṇam |\nvideśe sthānalābhaṃ ca sodarāṇāṃ sukhaṃ labhet",
+      "workingTranslation": {
+        "ru": "Человек обретает превосходство, царские почести, средства передвижения, одежды, украшения, положение в чужой стране и счастье для братьев.",
+        "en": "The man gains preeminence, royal honours, conveyances, clothes, ornaments, a position abroad and happiness for his brothers."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "केन्द्रे गते सदा भौमे दुश्चिक्ये बलसंयुते ।\nपराक्रमाद्वित्तलाभो युद्धे शत्रुजयो भवेत्",
-      "iast": "kendre gate sadā bhaume duścikye balasaṃyute |\nparākramādvittalābho yuddhe śatrujayo bhavet"
+      "iast": "kendre gate sadā bhaume duścikye balasaṃyute |\nparākramādvittalābho yuddhe śatrujayo bhavet",
+      "workingTranslation": {
+        "ru": "Когда Бхаума в кендре или силён в Душчикье, отвага всегда приносит богатство, а в бою приходит победа над врагом.",
+        "en": "When Bhauma is in a kendra or strong in Duścikya, courage always brings wealth, and in battle there is victory over the enemy."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "कलत्रपुत्रविभवं राजसम्मानमेव च ।\nदशादौ सुखमाप्नोति दशान्ते कष्टमादिशेत्",
-      "iast": "kalatraputravibhavaṃ rājasammānameva ca |\ndaśādau sukhamāpnoti daśānte kaṣṭamādiśet"
+      "iast": "kalatraputravibhavaṃ rājasammānameva ca |\ndaśādau sukhamāpnoti daśānte kaṣṭamādiśet",
+      "workingTranslation": {
+        "ru": "[Человека ждут] благоденствие жены и сыновей и почести от царя. В начале даши он счастлив, в конце предсказывай тяготы.",
+        "en": "[The man enjoys] the prosperity of his wife and sons and honours from the king. At the beginning of the daśā he is happy. At its end predict hardship."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "नीचादिदुष्टभावस्थे भौमे बलविवर्जिते ।\nपापयुक्ते पापदृष्टे सा दशा नेष्टदायिका",
-      "iast": "nīcādiduṣṭabhāvasthe bhaume balavivarjite |\npāpayukte pāpadṛṣṭe sā daśā neṣṭadāyikā"
+      "iast": "nīcādiduṣṭabhāvasthe bhaume balavivarjite |\npāpayukte pāpadṛṣṭe sā daśā neṣṭadāyikā",
+      "workingTranslation": {
+        "ru": "Если Бхаума в ниче или другом дурном положении, лишён силы, соединён с пагубной [грахой] или принимает пагубный взгляд, эта даша не приносит желаемого.",
+        "en": "If Bhauma is in nīca or otherwise ill placed, lacks strength, joins a malefic [graha] or receives a malefic aspect, this daśā does not bring what is desired."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "एवं राहोश्च केतोश्च कथयामि गृहादिकम् ।\nतयोर्दशाफलज्ञप्त्यै तवाऽग्रे द्विजनन्दन",
-      "iast": "evaṃ rāhośca ketośca kathayāmi gṛhādikam |\ntayordaśāphalajñaptyai tavā'gre dvijanandana"
+      "iast": "evaṃ rāhośca ketośca kathayāmi gṛhādikam |\ntayordaśāphalajñaptyai tavā'gre dvijanandana",
+      "workingTranslation": {
+        "ru": "Теперь, о радость дваждырождённых, поведаю тебе о собственных домах Раху и Кету и прочих [их положениях], чтобы ты мог узнать плоды их даш.",
+        "en": "Now, joy of the twice-born, I shall tell you of the houses Rāhu and Ketu call their own and their other [positions], so that you may know the results of their daśās."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "राहोस्तु वृषभं केतोर्वृश्चिकं तुङ्गसंज्ञकम् ।\nमूलत्रिकोणकं ज्ञेयं युग्मं चापं क्रमेण च",
-      "iast": "rāhostu vṛṣabhaṃ ketorvṛścikaṃ tuṅgasaṃjñakam |\nmūlatrikoṇakaṃ jñeyaṃ yugmaṃ cāpaṃ krameṇa ca"
+      "iast": "rāhostu vṛṣabhaṃ ketorvṛścikaṃ tuṅgasaṃjñakam |\nmūlatrikoṇakaṃ jñeyaṃ yugmaṃ cāpaṃ krameṇa ca",
+      "workingTranslation": {
+        "ru": "Знаком возвышения Раху называют Вришабху, а Кету — Вришчику. Их мулатриконы по порядку — Югма и Чапа.",
+        "en": "Vṛṣabha is called the sign of exaltation of Rāhu, and Vṛścika that of Ketu. Know their mūlatrikoṇas to be Yugma and Cāpa respectively."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "कुम्भाली च गृहौ प्रोक्तौ कन्यामीनौ च केनचित् ।\nतद्दाये बहुसौख्यं च धनधान्यादिसम्पदाम्",
-      "iast": "kumbhālī ca gṛhau proktau kanyāmīnau ca kenacit |\ntaddāye bahusaukhyaṃ ca dhanadhānyādisampadām"
+      "iast": "kumbhālī ca gṛhau proktau kanyāmīnau ca kenacit |\ntaddāye bahusaukhyaṃ ca dhanadhānyādisampadām",
+      "workingTranslation": {
+        "ru": "Их домами называют Кумбху и Али, а по мнению одного [из наставников] — Канью и Мину. В эту дашу [человека ждут] великое счастье, изобилие богатства, зерна и прочего…",
+        "en": "Their houses are said to be Kumbha and Ali, though one [teacher] gives Kanyā and Mīna. In this daśā [the man enjoys] much happiness, abundance of wealth, grain and the like…"
+      },
+      "commentary": {
+        "ru": "В taddāye не указан владыка даши. В ст. 40 прямо назван Раху.",
+        "en": "taddāye leaves the daśā lord unnamed. Verse 40 explicitly names Rāhu."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "मित्र्प्रभुवशादिष्टं वाहनं पुत्रसम्भवः ।\nनवीनगृहनिर्माणं धर्मचिन्ता महोत्सवः",
-      "iast": "mitrprabhuvaśādiṣṭaṃ vāhanaṃ putrasambhavaḥ |\nnavīnagṛhanirmāṇaṃ dharmacintā mahotsavaḥ"
+      "iast": "mitrprabhuvaśādiṣṭaṃ vāhanaṃ putrasambhavaḥ |\nnavīnagṛhanirmāṇaṃ dharmacintā mahotsavaḥ",
+      "workingTranslation": {
+        "ru": "…исполнение желаний благодаря друзьям и господам, средство передвижения, рождение сына, постройка нового дома, размышления о дхарме, великое празднество…",
+        "en": "…the fulfilment of his wishes through friends and masters, a conveyance, the birth of a son, the building of a new house, thoughts of dharma, a great celebration…"
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "विदेशराजसन्मानं वस्त्रालङ्कारभूषणम् ।\nशुभयुक्ते शुभैर्दृष्टे योगकारकसंयुते",
-      "iast": "videśarājasanmānaṃ vastrālaṅkārabhūṣaṇam |\nśubhayukte śubhairdṛṣṭe yogakārakasaṃyute"
+      "iast": "videśarājasanmānaṃ vastrālaṅkārabhūṣaṇam |\nśubhayukte śubhairdṛṣṭe yogakārakasaṃyute",
+      "workingTranslation": {
+        "ru": "…почести от царя на чужбине, нарядные одежды и украшения. Если [Раху] соединён с благой [грахой], принимает взгляды благих [грах], соединён с йогакаракой…",
+        "en": "…honours from a king abroad, fine clothes and ornaments. If [Rāhu] joins a benefic [graha], receives the aspects of benefics, joins a yogakāraka…"
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "केन्द्रत्रिकोओणलाभे वा दुश्चिक्ये शुभराशिगे ।\nमहाराजप्रसादेन सर्वसम्पत्सुखावहम्",
-      "iast": "kendratrikooṇalābhe vā duścikye śubharāśige |\nmahārājaprasādena sarvasampatsukhāvaham"
+      "iast": "kendratrikooṇalābhe vā duścikye śubharāśige |\nmahārājaprasādena sarvasampatsukhāvaham",
+      "workingTranslation": {
+        "ru": "…занимает кендру, трикону, Лабху или Душчикью, находится в благом раши, то по милости великого царя [даша] приносит всевозможные богатства и счастье…",
+        "en": "…occupies a kendra, a trikoṇa, Lābha or Duścikya and is in a benefic rāśi, then by the great king’s grace [the daśā] brings every kind of wealth and happiness…"
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "यवनप्रभुसन्मानं ग्र्हे कल्याणसम्भवम् ।\nरन्ध्रे वा व्ययगे राहौ तद्दाये कष्टमादिशेत्",
-      "iast": "yavanaprabhusanmānaṃ grhe kalyāṇasambhavam |\nrandhre vā vyayage rāhau taddāye kaṣṭamādiśet"
+      "iast": "yavanaprabhusanmānaṃ grhe kalyāṇasambhavam |\nrandhre vā vyayage rāhau taddāye kaṣṭamādiśet",
+      "workingTranslation": {
+        "ru": "…почести от владыки яванов, радостное событие в доме. Если Раху в Рандхре или Вьяе, предсказывай тяготы в его дашу.",
+        "en": "…honours from a Yavana ruler and a happy event at home. If Rāhu is in Randhra or Vyaya, predict hardship in his daśā."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "पापग्रहेण सम्बन्धे मारकग्र्हसंयुते ।\nनीचराशिगते वापि स्थानभ्रंशो मनोव्यथा",
-      "iast": "pāpagraheṇa sambandhe mārakagrhasaṃyute |\nnīcarāśigate vāpi sthānabhraṃśo manovyathā"
+      "iast": "pāpagraheṇa sambandhe mārakagrhasaṃyute |\nnīcarāśigate vāpi sthānabhraṃśo manovyathā",
+      "workingTranslation": {
+        "ru": "При связи с пагубной грахой, соединении с грахой-маракой или пребывании в раши падения [следуют] утрата положения, душевная мука…",
+        "en": "A connection with a malefic graha, conjunction with a māraka graha or placement in the rāśi of debilitation brings loss of position, anguish of mind…"
+      },
+      "commentary": {
+        "ru": "Возможно также mārakagṛha «дом мараки».",
+        "en": "Possibly mārakagṛha, “the house of a māraka”."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "विनाशो दारपुत्राणां कुत्सितान्नं च भोजनम् ।\nदशादौ देहपीडा च धनधान्यपरिच्युतिः",
-      "iast": "vināśo dāraputrāṇāṃ kutsitānnaṃ ca bhojanam |\ndaśādau dehapīḍā ca dhanadhānyaparicyutiḥ"
+      "iast": "vināśo dāraputrāṇāṃ kutsitānnaṃ ca bhojanam |\ndaśādau dehapīḍā ca dhanadhānyaparicyutiḥ",
+      "workingTranslation": {
+        "ru": "…гибель жены и сыновей, скверная пища. В начале даши тело страдает, богатство и зерно уходят.",
+        "en": "…the death of wife and sons, and vile food to eat. At the beginning of the daśā the body suffers and wealth and grain are lost."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "दशामध्ये तु सौख्यं स्यात् स्वदेशे धनलाभकृत् ।\nदशान्ते कष्टमाप्नोति स्थानभ्रंशो मनोव्यथा",
-      "iast": "daśāmadhye tu saukhyaṃ syāt svadeśe dhanalābhakṛt |\ndaśānte kaṣṭamāpnoti sthānabhraṃśo manovyathā"
+      "iast": "daśāmadhye tu saukhyaṃ syāt svadeśe dhanalābhakṛt |\ndaśānte kaṣṭamāpnoti sthānabhraṃśo manovyathā",
+      "workingTranslation": {
+        "ru": "В середине даши наступает счастье, на родине приходит богатство. В конце даши человек терпит тяготы, лишается положения, мучится душой.",
+        "en": "In the middle of the daśā happiness comes, and the man gains wealth in his own country. At the end he suffers hardship, loses his position and is troubled in mind."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "यः सर्वेषु नाभोगेषु बुधैरतिशुभः स्मृतः ।\nतस्य देवेन्द्रपूज्यस्य कथयामि दशाफलम्",
-      "iast": "yaḥ sarveṣu nābhogeṣu budhairatiśubhaḥ smṛtaḥ |\ntasya devendrapūjyasya kathayāmi daśāphalam"
+      "iast": "yaḥ sarveṣu nābhogeṣu budhairatiśubhaḥ smṛtaḥ |\ntasya devendrapūjyasya kathayāmi daśāphalam",
+      "workingTranslation": {
+        "ru": "Расскажу о плодах даши Девендрапуджьи, которого мудрые почитают в высшей степени благим среди всех обитателей неба.",
+        "en": "I shall tell you the results of the daśā of Devendrapūjya, whom the wise regard as exceedingly benefic among all the dwellers in the sky."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "स्वोच्चे स्वक्षेत्रगे जीवे केन्द्रे लाभत्रिकोणगे ।\nमूलत्रिकोणलाभे वा तुंगांशे स्वांशगेऽपि वा",
-      "iast": "svocce svakṣetrage jīve kendre lābhatrikoṇage |\nmūlatrikoṇalābhe vā tuṃgāṃśe svāṃśage'pi vā"
+      "iast": "svocce svakṣetrage jīve kendre lābhatrikoṇage |\nmūlatrikoṇalābhe vā tuṃgāṃśe svāṃśage'pi vā",
+      "workingTranslation": {
+        "ru": "Если Джива в своей учче, в собственной кшетре, в кендре, Лабхе или триконе, в мулатриконе или Лабхе, в амше возвышения или в собственной амше…",
+        "en": "If Jīva is in his own ucca, in his own kṣetra, in a kendra, Lābha or a trikoṇa, in mūlatrikoṇa or Lābha, in the aṃśa of exaltation or in his own aṃśa…"
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "राज्यलाभं महापौरुषं राजसन्मानकीर्तनम् ।\nगजवाजिसमायुक्तं देवब्राह्मणपूजनम्",
-      "iast": "rājyalābhaṃ mahāpauruṣaṃ rājasanmānakīrtanam |\ngajavājisamāyuktaṃ devabrāhmaṇapūjanam"
+      "iast": "rājyalābhaṃ mahāpauruṣaṃ rājasanmānakīrtanam |\ngajavājisamāyuktaṃ devabrāhmaṇapūjanam",
+      "workingTranslation": {
+        "ru": "…[человек обретает] царство, великую доблесть, почести и хвалу от царя, слонов и коней, чтит богов и брахманов…",
+        "en": "…[the man gains] a kingdom, great valour, honours and praise from the king, elephants and horses, pays homage to gods and Brahmins…"
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "दारपुत्रादिसौख्यं च वाहनांबरलाभजम् ।\nयज्ञादिकर्मसिद्धिः स्याद्वेदान्तश्रवणादिकम्",
-      "iast": "dāraputrādisaukhyaṃ ca vāhanāṃbaralābhajam |\nyajñādikarmasiddhiḥ syādvedāntaśravaṇādikam"
+      "iast": "dāraputrādisaukhyaṃ ca vāhanāṃbaralābhajam |\nyajñādikarmasiddhiḥ syādvedāntaśravaṇādikam",
+      "workingTranslation": {
+        "ru": "…счастлив с женой, сыновьями и прочими [близкими], радуется обретению средств передвижения и одежд. Успешно совершает жертвоприношения и другие обряды, слушает учение веданты и прочее.",
+        "en": "…is happy with his wife, sons and other [kin], and delights in gaining conveyances and clothes. He successfully performs sacrifices and other rites, hears the teaching of Vedānta and the like."
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "महाराजप्रसादेनाऽभीष्टसिद्धिः सुखावहा ।\nआन्दोलिकादिलाभश्च कल्याणं च महत्सुखम्",
-      "iast": "mahārājaprasādenā'bhīṣṭasiddhiḥ sukhāvahā |\nāndolikādilābhaśca kalyāṇaṃ ca mahatsukham"
+      "iast": "mahārājaprasādenā'bhīṣṭasiddhiḥ sukhāvahā |\nāndolikādilābhaśca kalyāṇaṃ ca mahatsukham",
+      "workingTranslation": {
+        "ru": "Милость великого царя даёт ему счастье исполнения желаний, он обретает паланкин и прочее, благополучие и великое счастье…",
+        "en": "The great king’s grace brings him the joy of wishes fulfilled. He gains a palanquin and the like, well-being and great happiness…"
+      }
     },
     {
       "id": "v49",
       "number": "49",
       "kind": "shloka",
       "devanagari": "पुत्रदारादिलाभश्च अन्नदानं महत्प्रियम् ।\nनीचास्तपापसंयुक्ते जीवै रिष्फाष्टसंयुते",
-      "iast": "putradārādilābhaśca annadānaṃ mahatpriyam |\nnīcāstapāpasaṃyukte jīvai riṣphāṣṭasaṃyute"
+      "iast": "putradārādilābhaśca annadānaṃ mahatpriyam |\nnīcāstapāpasaṃyukte jīvai riṣphāṣṭasaṃyute",
+      "workingTranslation": {
+        "ru": "…обретает сыновей, жену и других [близких]. Ему особенно отрадно раздавать пищу. Если Джива в ниче, сожжён, соединён с пагубной [грахой], занимает Ришпху или восьмой [дом]…",
+        "en": "…and gains sons, a wife and other [kin]. He takes great delight in giving food. If Jīva is in nīca, combust, joined to a malefic [graha], in Riṣpha or the eighth [house]…"
+      }
     },
     {
       "id": "v50",
       "number": "50",
       "kind": "shloka",
       "devanagari": "स्थानभ्रंशं मनस्तापं पुत्रपीडामहद्भयम् ।\nपश्वादिधनहानिश्च तीर्थयात्रादिकं लभेत्",
-      "iast": "sthānabhraṃśaṃ manastāpaṃ putrapīḍāmahadbhayam |\npaśvādidhanahāniśca tīrthayātrādikaṃ labhet"
+      "iast": "sthānabhraṃśaṃ manastāpaṃ putrapīḍāmahadbhayam |\npaśvādidhanahāniśca tīrthayātrādikaṃ labhet",
+      "workingTranslation": {
+        "ru": "…человека ждут утрата положения, скорбь, страдания сына, великий страх, потеря скота и прочего имущества, а также странствия по святым местам.",
+        "en": "…the man faces loss of position, distress, suffering of his son, great fear, loss of cattle and other property, and journeys to sacred places."
+      }
     },
     {
       "id": "v51",
       "number": "51",
       "kind": "shloka",
       "devanagari": "आदौ कष्टफलं चैव चतुष्पाज्जीवलाभकृत् ।\nमध्यान्ते सुखमाप्नोति राजसम्मानवैभवम्",
-      "iast": "ādau kaṣṭaphalaṃ caiva catuṣpājjīvalābhakṛt |\nmadhyānte sukhamāpnoti rājasammānavaibhavam"
+      "iast": "ādau kaṣṭaphalaṃ caiva catuṣpājjīvalābhakṛt |\nmadhyānte sukhamāpnoti rājasammānavaibhavam",
+      "workingTranslation": {
+        "ru": "Вначале плод тягостен, [но человек] обретает четвероногий скот. В середине и конце он обретает счастье и великолепие царских почестей.",
+        "en": "At first the result is painful, [yet the man] acquires four-footed livestock. In the middle and at the end he enjoys happiness and the splendour of royal honours."
+      }
     },
     {
       "id": "v52",
       "number": "52",
       "kind": "shloka",
       "devanagari": "अथ सर्वेषु खेटेषु योऽतिहीनः प्रकीर्तितः ।\nतस्य भास्करपुत्रस्य कथयामि दशाफलम्",
-      "iast": "atha sarveṣu kheṭeṣu yo'tihīnaḥ prakīrtitaḥ |\ntasya bhāskaraputrasya kathayāmi daśāphalam"
+      "iast": "atha sarveṣu kheṭeṣu yo'tihīnaḥ prakīrtitaḥ |\ntasya bhāskaraputrasya kathayāmi daśāphalam",
+      "workingTranslation": {
+        "ru": "Теперь расскажу о плодах даши Бхаскарапутры, которого из всех кхет называют самым низким.",
+        "en": "Now I shall tell you the results of the daśā of Bhāskaraputra, who is called the lowliest of all the kheṭas."
+      }
     },
     {
       "id": "v53",
       "number": "53",
       "kind": "shloka",
       "devanagari": "स्वोच्चे स्वक्षेत्रगे मन्दे मित्रक्षेत्रेऽथ वा यदि ।\nमूलत्रिकोणे भाग्ये वा तुंगांशे स्वांशगेऽपि वा",
-      "iast": "svocce svakṣetrage mande mitrakṣetre'tha vā yadi |\nmūlatrikoṇe bhāgye vā tuṃgāṃśe svāṃśage'pi vā"
+      "iast": "svocce svakṣetrage mande mitrakṣetre'tha vā yadi |\nmūlatrikoṇe bhāgye vā tuṃgāṃśe svāṃśage'pi vā",
+      "workingTranslation": {
+        "ru": "Если Манда в своей учче, в собственной кшетре или в кшетре друга, в мулатриконе или Бхагье, в амше возвышения либо в собственной амше…",
+        "en": "If Manda is in his own ucca, in his own kṣetra or a friend’s kṣetra, in mūlatrikoṇa or Bhāgya, in the aṃśa of exaltation or in his own aṃśa…"
+      }
     },
     {
       "id": "v54",
       "number": "54",
       "kind": "shloka",
       "devanagari": "दुश्चिक्ये लाभगे चैव राजसम्मानवैभवम् ।\nसत्कीर्तिर्धनलाभश्च विद्यावादविनोदकृत्",
-      "iast": "duścikye lābhage caiva rājasammānavaibhavam |\nsatkīrtirdhanalābhaśca vidyāvādavinodakṛt"
+      "iast": "duścikye lābhage caiva rājasammānavaibhavam |\nsatkīrtirdhanalābhaśca vidyāvādavinodakṛt",
+      "workingTranslation": {
+        "ru": "…в Душчикье или Лабхе, [человека ждут] великолепие царских почестей, добрая слава, обретение богатства и радость учёных споров.",
+        "en": "…in Duścikya or Lābha, [the man enjoys] the splendour of royal honours, good repute, acquisition of wealth and the pleasure of learned debate."
+      }
     },
     {
       "id": "v55",
       "number": "55",
       "kind": "shloka",
       "devanagari": "महाराजप्रसादेन गजवाहनभूषणम् ।\nराजयोगं प्रकुर्वीत सेनाधीशान्महत्सुखम्",
-      "iast": "mahārājaprasādena gajavāhanabhūṣaṇam |\nrājayogaṃ prakurvīta senādhīśānmahatsukham"
+      "iast": "mahārājaprasādena gajavāhanabhūṣaṇam |\nrājayogaṃ prakurvīta senādhīśānmahatsukham",
+      "workingTranslation": {
+        "ru": "По милости великого царя [он обретает] слонов, средства передвижения и украшения. [Манда] создаёт раджа-йогу, от военачальника приходит великое счастье.",
+        "en": "By the great king’s grace [he gains] elephants, conveyances and ornaments. [Manda] produces a rāja-yoga, and great happiness comes from the commander of the army."
+      },
+      "commentary": {
+        "ru": "Возможно и «слон для выезда и украшения».",
+        "en": "Possibly “a riding elephant and ornaments”."
+      }
     },
     {
       "id": "v56",
       "number": "56",
       "kind": "shloka",
       "devanagari": "लक्ष्मीकटाक्षचिह्नानि राज्यलाभं करोति च ।\nगृहे कल्याणसम्पत्तिर्दारपुत्रादिलाभकृत्",
-      "iast": "lakṣmīkaṭākṣacihnāni rājyalābhaṃ karoti ca |\ngṛhe kalyāṇasampattirdāraputrādilābhakṛt"
+      "iast": "lakṣmīkaṭākṣacihnāni rājyalābhaṃ karoti ca |\ngṛhe kalyāṇasampattirdāraputrādilābhakṛt",
+      "workingTranslation": {
+        "ru": "Он являет знаки благосклонного взора Лакшми, даёт царство, приносит в дом благополучие, дарует жену, сыновей и других [близких].",
+        "en": "He brings signs of Lakṣmī’s gracious glance, grants a kingdom, brings good fortune to the house and bestows a wife, sons and other [kin]."
+      }
     },
     {
       "id": "v57",
       "number": "57",
       "kind": "shloka",
       "devanagari": "षष्ठाष्टमव्यये मन्दे नीचे वाऽस्तङ्गतेऽपि वा ।\nविषशस्त्रादिपीडा च स्थाभ्रंशं महद्भयम्",
-      "iast": "ṣaṣṭhāṣṭamavyaye mande nīce vā'staṅgate'pi vā |\nviṣaśastrādipīḍā ca sthābhraṃśaṃ mahadbhayam"
+      "iast": "ṣaṣṭhāṣṭamavyaye mande nīce vā'staṅgate'pi vā |\nviṣaśastrādipīḍā ca sthābhraṃśaṃ mahadbhayam",
+      "workingTranslation": {
+        "ru": "Если Манда в шестом, восьмом [доме] или в Вьяе, в ниче или сожжён, [следуют] страдания от яда, оружия и прочего, утрата положения, великий страх…",
+        "en": "If Manda is in the sixth or eighth [house] or in Vyaya, in nīca or combust, [there follow] suffering from poison, weapons and the like, loss of position, great fear…"
+      }
     },
     {
       "id": "v58",
       "number": "58",
       "kind": "shloka",
       "devanagari": "पितृमातृवियोगं च दारपुत्रादिपीडनम् ।\nराजवैसःअम्यकार्याणि ह्यनिष्टं बन्धनं तथा",
-      "iast": "pitṛmātṛviyogaṃ ca dāraputrādipīḍanam |\nrājavaisaḥamyakāryāṇi hyaniṣṭaṃ bandhanaṃ tathā"
+      "iast": "pitṛmātṛviyogaṃ ca dāraputrādipīḍanam |\nrājavaisaḥamyakāryāṇi hyaniṣṭaṃ bandhanaṃ tathā",
+      "workingTranslation": {
+        "ru": "…разлука с отцом и матерью, страдания жены, сыновей и других [близких], дела, вызывающие разлад с царём, несчастье и заточение.",
+        "en": "…separation from father and mother, suffering of wife, sons and other [kin], affairs that bring discord with the king, misfortune and imprisonment."
+      },
+      "commentary": {
+        "ru": "В повреждённом rājavaisaḥamyakāryāṇi предположено rājavaiṣamyakāryāṇi. Возможно, имеются в виду враждебные действия царя.",
+        "en": "For corrupt rājavaisaḥamyakāryāṇi we conjecture rājavaiṣamyakāryāṇi. The king’s hostile actions may be intended."
+      }
     },
     {
       "id": "v59",
       "number": "59",
       "kind": "shloka",
       "devanagari": "शुभयुक्तेक्षिते मन्दे योगकारकसंयुते ।\nकेन्द्रत्रिकोणलाभे वा मीनगे कार्मुके शनौ",
-      "iast": "śubhayuktekṣite mande yogakārakasaṃyute |\nkendratrikoṇalābhe vā mīnage kārmuke śanau"
+      "iast": "śubhayuktekṣite mande yogakārakasaṃyute |\nkendratrikoṇalābhe vā mīnage kārmuke śanau",
+      "workingTranslation": {
+        "ru": "Если Манда соединён с благой [грахой] или принимает её взгляд, соединён с йогакаракой, если Шани в кендре, триконе или Лабхе, в Мине или Кармуке…",
+        "en": "If Manda joins a benefic [graha] or receives its aspect, joins a yogakāraka, if Śani is in a kendra, a trikoṇa or Lābha, in Mīna or Kārmuka…"
+      }
     },
     {
       "id": "v60",
       "number": "60",
       "kind": "shloka",
       "devanagari": "राज्यलाभं महोत्साहं गजश्वाम्बरसंकुलम्",
-      "iast": "rājyalābhaṃ mahotsāhaṃ gajaśvāmbarasaṃkulam"
+      "iast": "rājyalābhaṃ mahotsāhaṃ gajaśvāmbarasaṃkulam",
+      "workingTranslation": {
+        "ru": "…[человек обретает] царство, великое воодушевление, множество слонов, коней и одежд.",
+        "en": "…[the man gains] a kingdom, great enthusiasm and an abundance of elephants, horses and clothes."
+      }
     },
     {
       "id": "v61",
       "number": "61",
       "kind": "shloka",
       "devanagari": "अथ सर्वनभोगेषु यः कुमारः प्रकीर्तितः ।\nतस्य तारेशपुत्रस्य कथयामि दशाफलम्",
-      "iast": "atha sarvanabhogeṣu yaḥ kumāraḥ prakīrtitaḥ |\ntasya tāreśaputrasya kathayāmi daśāphalam"
+      "iast": "atha sarvanabhogeṣu yaḥ kumāraḥ prakīrtitaḥ |\ntasya tāreśaputrasya kathayāmi daśāphalam",
+      "workingTranslation": {
+        "ru": "Теперь расскажу о плодах даши Тарешапутры, которого среди всех обитателей неба именуют юным царевичем.",
+        "en": "Now I shall tell you the results of the daśā of Tāreśaputra, who is called the young prince among all the dwellers in the sky."
+      }
     },
     {
       "id": "v62",
       "number": "62",
       "kind": "shloka",
       "devanagari": "स्वोच्चे स्वक्षेत्रसंयुक्ते केन्द्रलाभत्रिकोणगे ।\nमित्रक्षेत्रसमायुक्ते सौम्ये दाये महत्सुखम्",
-      "iast": "svocce svakṣetrasaṃyukte kendralābhatrikoṇage |\nmitrakṣetrasamāyukte saumye dāye mahatsukham"
+      "iast": "svocce svakṣetrasaṃyukte kendralābhatrikoṇage |\nmitrakṣetrasamāyukte saumye dāye mahatsukham",
+      "workingTranslation": {
+        "ru": "Когда Саумья в своей учче, в собственной кшетре, в кендре, Лабхе или триконе, в кшетре друга, его даша приносит великое счастье…",
+        "en": "When Saumya is in his own ucca, in his own kṣetra, in a kendra, Lābha or a trikoṇa, or in a friend’s kṣetra, his daśā brings great happiness…"
+      }
     },
     {
       "id": "v63",
       "number": "63",
       "kind": "shloka",
       "devanagari": "धनधान्यादिलाभं च सत्कीर्तिधनसम्पदाम् ।\nज्ञानाधिक्यं नृपप्रीतिं सत्कर्मगुणवर्द्धनम्",
-      "iast": "dhanadhānyādilābhaṃ ca satkīrtidhanasampadām |\njñānādhikyaṃ nṛpaprītiṃ satkarmaguṇavarddhanam"
+      "iast": "dhanadhānyādilābhaṃ ca satkīrtidhanasampadām |\njñānādhikyaṃ nṛpaprītiṃ satkarmaguṇavarddhanam",
+      "workingTranslation": {
+        "ru": "…обретение богатства, зерна и прочего, обилие доброй славы и богатства, превосходство в знании, любовь царя, приумножение добрых дел и достоинств…",
+        "en": "…gains of wealth, grain and the like, an abundance of good repute and riches, preeminence in knowledge, the king’s affection, an increase in good works and virtues…"
+      }
     },
     {
       "id": "v64",
       "number": "64",
       "kind": "shloka",
       "devanagari": "पुत्रदारादिसौख्यं च देहारोग्यं महत्सुखम् ।\nक्षीरेण भोजनं सौख्यं व्यापाराल्लभते धनम्",
-      "iast": "putradārādisaukhyaṃ ca dehārogyaṃ mahatsukham |\nkṣīreṇa bhojanaṃ saukhyaṃ vyāpārāllabhate dhanam"
+      "iast": "putradārādisaukhyaṃ ca dehārogyaṃ mahatsukham |\nkṣīreṇa bhojanaṃ saukhyaṃ vyāpārāllabhate dhanam",
+      "workingTranslation": {
+        "ru": "…счастье с сыновьями, женой и прочими [близкими], телесное здоровье, великое счастье. Человек вкушает пищу с молоком, живёт в довольстве и богатеет от торговли.",
+        "en": "…happiness with sons, wife and other [kin], bodily health and great happiness. The man enjoys food with milk, lives in comfort and gains wealth by trade."
+      }
     },
     {
       "id": "v65",
       "number": "65",
       "kind": "shloka",
       "devanagari": "शुभदृष्टियुते सौम्ये भाग्ये कर्माधिपे दशा ।\nआधिपत्ये बलवती सम्पूर्ण्फलदादिका",
-      "iast": "śubhadṛṣṭiyute saumye bhāgye karmādhipe daśā |\nādhipatye balavatī sampūrṇphaladādikā"
+      "iast": "śubhadṛṣṭiyute saumye bhāgye karmādhipe daśā |\nādhipatye balavatī sampūrṇphaladādikā",
+      "workingTranslation": {
+        "ru": "Когда Саумья принимает благой взгляд, находится в Бхагье и владеет Кармой, его даша сильна в силу этого владычества и даёт плод во всей полноте.",
+        "en": "When Saumya receives a benefic aspect, is in Bhāgya and rules Karma, his daśā is strong by virtue of this lordship and yields its result in full."
+      },
+      "commentary": {
+        "ru": "При чтении bhāgyakarmādhipe вместо bhāgye karmādhipe речь шла бы о владычестве над обоими домами.",
+        "en": "Reading bhāgyakarmādhipe instead of bhāgye karmādhipe would imply lordship of both houses."
+      }
     },
     {
       "id": "v66",
       "number": "66",
       "kind": "shloka",
       "devanagari": "पापग्रहयुते दृष्टे राजद्वेषं मनोरुजम् ।\nबन्धुजनविरोधं च विदेशगमनं लभेत्",
-      "iast": "pāpagrahayute dṛṣṭe rājadveṣaṃ manorujam |\nbandhujanavirodhaṃ ca videśagamanaṃ labhet"
+      "iast": "pāpagrahayute dṛṣṭe rājadveṣaṃ manorujam |\nbandhujanavirodhaṃ ca videśagamanaṃ labhet",
+      "workingTranslation": {
+        "ru": "При соединении с пагубной грахой или под её взглядом [человека ждут] неприязнь царя, душевная боль, распри с роднёй, отъезд на чужбину…",
+        "en": "When he joins a malefic graha or receives its aspect, [the man faces] the king’s displeasure, anguish of mind, strife with kin, departure for a foreign land…"
+      }
     },
     {
       "id": "v67",
       "number": "67",
       "kind": "shloka",
       "devanagari": "परप्रेष्यं च कलहं मूर्तकृर्च्छान्महन्भयम् ।\nषष्ठाष्टमव्यये सौम्ये लाभभोगार्थनाशनम्",
-      "iast": "parapreṣyaṃ ca kalahaṃ mūrtakṛrcchānmahanbhayam |\nṣaṣṭhāṣṭamavyaye saumye lābhabhogārthanāśanam"
+      "iast": "parapreṣyaṃ ca kalahaṃ mūrtakṛrcchānmahanbhayam |\nṣaṣṭhāṣṭamavyaye saumye lābhabhogārthanāśanam",
+      "workingTranslation": {
+        "ru": "…служба у других, ссоры и великий страх из-за [затруднённого мочеиспускания]. Если Саумья в шестом, восьмом [доме] или в Вьяе, гибнут доходы, наслаждения и имущество.",
+        "en": "…service to others, quarrels and great fear on account of [difficulty passing urine]. If Saumya is in the sixth or eighth [house] or in Vyaya, gains, pleasures and property are lost."
+      },
+      "commentary": {
+        "ru": "В mūrtakṛrcchān mahanbhayam предположено mūtrakṛcchrān mahadbhayam. Первое слово сильно искажено.",
+        "en": "For mūrtakṛrcchān mahanbhayam we conjecture mūtrakṛcchrān mahadbhayam. The first word is badly distorted."
+      }
     },
     {
       "id": "v68",
       "number": "68",
       "kind": "shloka",
       "devanagari": "वातपीडां धनं चैवं पाण्डुरोगं विनिर्दिशेत् ।\nनृपचौराग्निभीतिं च कृषिगोभूमिनाशनम्",
-      "iast": "vātapīḍāṃ dhanaṃ caivaṃ pāṇḍurogaṃ vinirdiśet |\nnṛpacaurāgnibhītiṃ ca kṛṣigobhūmināśanam"
+      "iast": "vātapīḍāṃ dhanaṃ caivaṃ pāṇḍurogaṃ vinirdiśet |\nnṛpacaurāgnibhītiṃ ca kṛṣigobhūmināśanam",
+      "workingTranslation": {
+        "ru": "Предсказывай страдания от ваты, богатство, а также болезнь панду, страх перед царём, ворами и огнём, гибель посевов, коров и земли.",
+        "en": "Predict affliction from vāta, wealth, and also the illness pāṇḍu, fear of the king, thieves and fire, and the ruin of crops, cattle and land."
+      },
+      "commentary": {
+        "ru": "В ряду бедствий стоит dhanaṃ «богатство». Указания на его утрату при этом слове нет.",
+        "en": "dhanaṃ, “wealth”, occurs among misfortunes without any explicit mention of losing it."
+      }
     },
     {
       "id": "v69",
       "number": "69",
       "kind": "shloka",
       "devanagari": "दशादौ धनधान्यं च विद्यालाभं महत्सुखम् ।\nपुत्रकल्याणसम्पत्तिः सन्मार्गे धनलाभकृत्",
-      "iast": "daśādau dhanadhānyaṃ ca vidyālābhaṃ mahatsukham |\nputrakalyāṇasampattiḥ sanmārge dhanalābhakṛt"
+      "iast": "daśādau dhanadhānyaṃ ca vidyālābhaṃ mahatsukham |\nputrakalyāṇasampattiḥ sanmārge dhanalābhakṛt",
+      "workingTranslation": {
+        "ru": "В начале даши [человек обретает] богатство и зерно, знания и великое счастье. Сын благоденствует, богатство приходит праведным путём.",
+        "en": "At the beginning of the daśā [the man gains] wealth and grain, learning and great happiness. His son prospers, and wealth comes by righteous means."
+      }
     },
     {
       "id": "v70",
       "number": "70",
       "kind": "shloka",
       "devanagari": "मध्ये नरेन्द्रसन्मानमन्ते दुःखं भविष्यति",
-      "iast": "madhye narendrasanmānamante duḥkhaṃ bhaviṣyati"
+      "iast": "madhye narendrasanmānamante duḥkhaṃ bhaviṣyati",
+      "workingTranslation": {
+        "ru": "В середине [даши] будут почести от царя, в конце — горе.",
+        "en": "In the middle [of the daśā] there will be honours from the king, and at the end sorrow."
+      }
     },
     {
       "id": "v71",
       "number": "71",
       "kind": "shloka",
       "devanagari": "यस्तमोग्रहयोर्मध्ये कबन्धः कथ्यते बुधैः ।\nतस्य केतोरिदानीं ते कथेयामि दशाफलम्",
-      "iast": "yastamograhayormadhye kabandhaḥ kathyate budhaiḥ |\ntasya ketoridānīṃ te katheyāmi daśāphalam"
+      "iast": "yastamograhayormadhye kabandhaḥ kathyate budhaiḥ |\ntasya ketoridānīṃ te katheyāmi daśāphalam",
+      "workingTranslation": {
+        "ru": "Теперь расскажу тебе о плодах даши Кету, которого из двух грах тьмы мудрые называют безглавым туловищем.",
+        "en": "Now I shall tell you the results of the daśā of Ketu, the one of the two grahas of darkness whom the wise call the headless trunk."
+      }
     },
     {
       "id": "v72",
       "number": "72",
       "kind": "shloka",
       "devanagari": "केन्द्रे लाभे त्रिकोणे व शुभराशौ शुभेक्षिते ।\nस्वोच्चे वा शुभवर्गे वा राजप्रीतिं मनोनुगम्",
-      "iast": "kendre lābhe trikoṇe va śubharāśau śubhekṣite |\nsvocce vā śubhavarge vā rājaprītiṃ manonugam"
+      "iast": "kendre lābhe trikoṇe va śubharāśau śubhekṣite |\nsvocce vā śubhavarge vā rājaprītiṃ manonugam",
+      "workingTranslation": {
+        "ru": "Если [Кету] в кендре, Лабхе или триконе, в благом раши, под благим взглядом, в своей учче или в благой варге, [предсказывай] желанную милость царя…",
+        "en": "If [Ketu] is in a kendra, Lābha or a trikoṇa, in a benefic rāśi, under a benefic aspect, in his own ucca or in a benefic varga, [predict] the king’s favour, as desired…"
+      }
     },
     {
       "id": "v73",
       "number": "73",
       "kind": "shloka",
       "devanagari": "देशाग्रामाधिपत्यं च वाहनं पुत्रसम्भवम् ।\nदेशान्तरप्रयाणं च निर्दिशेत् तत् सुखावहम्",
-      "iast": "deśāgrāmādhipatyaṃ ca vāhanaṃ putrasambhavam |\ndeśāntaraprayāṇaṃ ca nirdiśet tat sukhāvaham"
+      "iast": "deśāgrāmādhipatyaṃ ca vāhanaṃ putrasambhavam |\ndeśāntaraprayāṇaṃ ca nirdiśet tat sukhāvaham",
+      "workingTranslation": {
+        "ru": "…власть над страной и селениями, средство передвижения, рождение сына. Предсказывай и поездку в другую страну, которая принесёт счастье.",
+        "en": "…dominion over a country and villages, a conveyance and the birth of a son. Predict also a journey to another country that will bring happiness."
+      }
     },
     {
       "id": "v74",
       "number": "74",
       "kind": "shloka",
       "devanagari": "पुत्रदारसुखं चैव चतुष्पाज्जीवलाभकृत् ।\nदुश्चिक्ये षष्ठलाभे वा केतुर्दाये सुखं दिशेत्",
-      "iast": "putradārasukhaṃ caiva catuṣpājjīvalābhakṛt |\nduścikye ṣaṣṭhalābhe vā keturdāye sukhaṃ diśet"
+      "iast": "putradārasukhaṃ caiva catuṣpājjīvalābhakṛt |\nduścikye ṣaṣṭhalābhe vā keturdāye sukhaṃ diśet",
+      "workingTranslation": {
+        "ru": "[Кету] даёт счастье с сыновьями и женой, обретение четвероногого скота. Если Кету в Душчикье, шестом [доме] или Лабхе, он дарует счастье в свою дашу.",
+        "en": "[Ketu] gives happiness with sons and wife and the acquisition of four-footed livestock. If Ketu is in Duścikya, the sixth [house] or Lābha, he bestows happiness in his daśā."
+      }
     },
     {
       "id": "v75",
       "number": "75",
       "kind": "shloka",
       "devanagari": "राज्यं करोति मित्रांशं गजवाजिसमन्वितम् ।\nदशदौ राजयोगश्च दशामध्ये महद्भयम्",
-      "iast": "rājyaṃ karoti mitrāṃśaṃ gajavājisamanvitam |\ndaśadau rājayogaśca daśāmadhye mahadbhayam"
+      "iast": "rājyaṃ karoti mitrāṃśaṃ gajavājisamanvitam |\ndaśadau rājayogaśca daśāmadhye mahadbhayam",
+      "workingTranslation": {
+        "ru": "Он даёт царство со слонами и конями и долю друга. В начале даши [возникает] раджа-йога, в середине даши — великий страх…",
+        "en": "He grants a kingdom with elephants and horses and a friend’s share. At the beginning of the daśā [there arises] a rāja-yoga, in the middle great fear…"
+      },
+      "commentary": {
+        "ru": "Смысл mitrāṃśa спорен. Возможно указание на амшу друга, хотя в тексте стоит винительный падеж.",
+        "en": "The meaning of mitrāṃśa is debatable. A friend’s aṃśa may be intended despite the accusative."
+      }
     },
     {
       "id": "v76",
       "number": "76",
       "kind": "shloka",
       "devanagari": "अन्ते दूराटनं चैव देहविश्रमणं तथा ।\nधने रन्ध्रे व्यये केतौ पापदृष्टियुतेक्षिते",
-      "iast": "ante dūrāṭanaṃ caiva dehaviśramaṇaṃ tathā |\ndhane randhre vyaye ketau pāpadṛṣṭiyutekṣite"
+      "iast": "ante dūrāṭanaṃ caiva dehaviśramaṇaṃ tathā |\ndhane randhre vyaye ketau pāpadṛṣṭiyutekṣite",
+      "workingTranslation": {
+        "ru": "…в конце — дальние странствия и отдых для тела. Если Кету в Дхане, Рандхре или Вьяе, под пагубным взглядом, в соединении [с пагубной грахой] или под её взглядом…",
+        "en": "…at the end distant wanderings and rest for the body. If Ketu is in Dhana, Randhra or Vyaya, under a malefic aspect, joined to [a malefic graha] or aspected by one…"
+      },
+      "commentary": {
+        "ru": "dehaviśramaṇa «отдых тела» может быть иносказанием о смерти.",
+        "en": "dehaviśramaṇa, “rest of the body”, may be a euphemism for death."
+      }
     },
     {
       "id": "v77",
       "number": "77",
       "kind": "shloka",
       "devanagari": "निगडं बन्धुनाशं च स्थानभ्रंशं मनोरुजम् ।\nशूद्रसङ्गादिलाभं च कुरुते रोगसंकुलम्",
-      "iast": "nigaḍaṃ bandhunāśaṃ ca sthānabhraṃśaṃ manorujam |\nśūdrasaṅgādilābhaṃ ca kurute rogasaṃkulam"
+      "iast": "nigaḍaṃ bandhunāśaṃ ca sthānabhraṃśaṃ manorujam |\nśūdrasaṅgādilābhaṃ ca kurute rogasaṃkulam",
+      "workingTranslation": {
+        "ru": "…он приносит оковы, гибель родных, утрату положения, душевную боль, общество шудр и прочее, а также множество болезней.",
+        "en": "…he brings fetters, loss of kin, loss of position, anguish of mind, the company of śūdras and the like, and a host of illnesses."
+      }
     },
     {
       "id": "v78",
       "number": "78",
       "kind": "shloka",
       "devanagari": "अथ भूतेषु यः शुक्रा मदरूपेण तिष्ठति ।\nतस्य दैत्यगुरोर्विप्र कथयामि दशाफलम्",
-      "iast": "atha bhūteṣu yaḥ śukrā madarūpeṇa tiṣṭhati |\ntasya daityagurorvipra kathayāmi daśāphalam"
+      "iast": "atha bhūteṣu yaḥ śukrā madarūpeṇa tiṣṭhati |\ntasya daityagurorvipra kathayāmi daśāphalam",
+      "workingTranslation": {
+        "ru": "Теперь, о брахман, расскажу о плодах даши Шукры, наставника дайтьев, который пребывает в живых существах в облике упоения.",
+        "en": "Now, Brahmin, I shall tell you the results of the daśā of Śukra, preceptor of the Daityas, who dwells in living beings in the form of intoxication."
+      },
+      "commentary": {
+        "ru": "mada может означать также возбуждение, страсть или гордость.",
+        "en": "mada may also mean excitement, passion or pride."
+      }
     },
     {
       "id": "v79",
       "number": "79",
       "kind": "shloka",
       "devanagari": "परमोच्चगते शुक्रे स्वोच्चे स्वक्षेत्रकेन्द्रगे ।\nनृपाऽभिषेकसम्प्राप्तिर्वाहनाऽम्बरभूषणम्",
-      "iast": "paramoccagate śukre svocce svakṣetrakendrage |\nnṛpā'bhiṣekasamprāptirvāhanā'mbarabhūṣaṇam"
+      "iast": "paramoccagate śukre svocce svakṣetrakendrage |\nnṛpā'bhiṣekasamprāptirvāhanā'mbarabhūṣaṇam",
+      "workingTranslation": {
+        "ru": "Если Шукра в точке наивысшего возвышения, в своей учче, в собственной кшетре или в кендре, [человека ждут] помазание на царство, средства передвижения, одежды, украшения…",
+        "en": "If Śukra is at the point of highest exaltation, in his own ucca, in his own kṣetra or in a kendra, [the man gains] consecration as king, conveyances, clothes, ornaments…"
+      }
     },
     {
       "id": "v80",
       "number": "80",
       "kind": "shloka",
       "devanagari": "गजाश्वपशुलाभं च नित्यं मिष्ठान्नभोजनम् ।\nअखण्डमण्डलाधीशाराजसन्मानवैभवम्",
-      "iast": "gajāśvapaśulābhaṃ ca nityaṃ miṣṭhānnabhojanam |\nakhaṇḍamaṇḍalādhīśārājasanmānavaibhavam"
+      "iast": "gajāśvapaśulābhaṃ ca nityaṃ miṣṭhānnabhojanam |\nakhaṇḍamaṇḍalādhīśārājasanmānavaibhavam",
+      "workingTranslation": {
+        "ru": "…слоны, кони и скот, каждый день он ест сладкие яства, пользуется великолепными почестями от царя, владыки всей державы.",
+        "en": "…elephants, horses and livestock. Every day he eats sweet dishes and enjoys splendid honours from the king, lord of the entire realm."
+      },
+      "commentary": {
+        "ru": "В akhaṇḍamaṇḍalādhīśā неясно окончание. Возможно, сам рождённый становится владыкой всей державы.",
+        "en": "The ending of akhaṇḍamaṇḍalādhīśā is uncertain. The native himself may become ruler of the entire realm."
+      }
     },
     {
       "id": "v81",
       "number": "81",
       "kind": "shloka",
       "devanagari": "मृदङ्गवाद्यघोषं च गृहे लक्ष्मीकटाक्षकृत् ।\nत्रिकोणस्थे निजे तस्मिन् राज्यार्थगृहहसम्पदः",
-      "iast": "mṛdaṅgavādyaghoṣaṃ ca gṛhe lakṣmīkaṭākṣakṛt |\ntrikoṇasthe nije tasmin rājyārthagṛhahasampadaḥ"
+      "iast": "mṛdaṅgavādyaghoṣaṃ ca gṛhe lakṣmīkaṭākṣakṛt |\ntrikoṇasthe nije tasmin rājyārthagṛhahasampadaḥ",
+      "workingTranslation": {
+        "ru": "Звучат мриданги и другие инструменты, на дом обращается благосклонный взор Лакшми. Если [Шукра] в собственной триконе, [человека ждут] изобилие власти, богатства и домов…",
+        "en": "Mṛdaṅgas and other instruments resound, and Lakṣmī casts her gracious glance upon the house. If [Śukra] is in his own trikoṇa, [the man gains] an abundance of power, wealth and houses…"
+      },
+      "commentary": {
+        "ru": "Возможно раздельное прочтение «в триконе, в собственном [знаке]».",
+        "en": "Separate conditions, “in a trikoṇa, in its own [sign]”, are possible."
+      }
     },
     {
       "id": "v82",
       "number": "82",
       "kind": "shloka",
       "devanagari": "विवाहोत्सवकार्याणि पुत्रकल्याणवैभवम् ।\nसेनाधिपत्यं कुरुते इष्टबन्धुसमागनम्",
-      "iast": "vivāhotsavakāryāṇi putrakalyāṇavaibhavam |\nsenādhipatyaṃ kurute iṣṭabandhusamāganam"
+      "iast": "vivāhotsavakāryāṇi putrakalyāṇavaibhavam |\nsenādhipatyaṃ kurute iṣṭabandhusamāganam",
+      "workingTranslation": {
+        "ru": "…свадебные торжества, пышный праздник по случаю благополучия сына. [Шукра] даёт начальство над войском, встречу с дорогими родными…",
+        "en": "…wedding festivities and splendid celebrations of his son’s good fortune. [Śukra] gives command of an army, reunion with beloved kin…"
+      },
+      "commentary": {
+        "ru": "В putrakalyāṇa возможен более узкий смысл «свадьба сына».",
+        "en": "putrakalyāṇa may specifically mean “a son’s wedding”."
+      }
     },
     {
       "id": "v83",
       "number": "83",
       "kind": "shloka",
       "devanagari": "नष्टराज्याद्धनप्राप्तिं गृहे गोधनसङ्ग्रहम् ।\nषष्ठाष्टमव्यये शुक्रे नीचे वा व्ययराशिगे",
-      "iast": "naṣṭarājyāddhanaprāptiṃ gṛhe godhanasaṅgraham |\nṣaṣṭhāṣṭamavyaye śukre nīce vā vyayarāśige"
+      "iast": "naṣṭarājyāddhanaprāptiṃ gṛhe godhanasaṅgraham |\nṣaṣṭhāṣṭamavyaye śukre nīce vā vyayarāśige",
+      "workingTranslation": {
+        "ru": "…обретение богатства от утраченного царства, накопление скота в доме. Если Шукра в шестом, восьмом [доме] или в Вьяе, в ниче или в раши Вьяи…",
+        "en": "…wealth from a lost kingdom and the accumulation of cattle at home. If Śukra is in the sixth or eighth [house] or in Vyaya, in nīca or in the rāśi of Vyaya…"
+      },
+      "commentary": {
+        "ru": "Неясно, каким образом утраченное царство служит источником богатства.",
+        "en": "How a lost kingdom yields wealth is unclear."
+      }
     },
     {
       "id": "v84",
       "number": "84",
       "kind": "shloka",
       "devanagari": "आत्मबन्धुजनद्वेषं दारवर्गादिपीडनम् ।\nव्यवसायात्फ्लं नष्टं गोमहिष्यादिहानिकृत्",
-      "iast": "ātmabandhujanadveṣaṃ dāravargādipīḍanam |\nvyavasāyātphlaṃ naṣṭaṃ gomahiṣyādihānikṛt"
+      "iast": "ātmabandhujanadveṣaṃ dāravargādipīḍanam |\nvyavasāyātphlaṃ naṣṭaṃ gomahiṣyādihānikṛt",
+      "workingTranslation": {
+        "ru": "…[следуют] вражда со своей роднёй, страдания жены и её близких, гибель плодов труда, потеря коров, буйволиц и прочего…",
+        "en": "…[there follow] enmity with one’s own kin, suffering of the wife and her family, loss of the fruits of enterprise, loss of cows, she-buffaloes and the like…"
+      }
     },
     {
       "id": "v85",
       "number": "85",
       "kind": "shloka",
       "devanagari": "दारपुत्रादिपीडा वा आत्मबन्धुवियोगकृत् ।\nभाग्यकर्माधिपत्येन लग्नवाहनराशिगे",
-      "iast": "dāraputrādipīḍā vā ātmabandhuviyogakṛt |\nbhāgyakarmādhipatyena lagnavāhanarāśige"
+      "iast": "dāraputrādipīḍā vā ātmabandhuviyogakṛt |\nbhāgyakarmādhipatyena lagnavāhanarāśige",
+      "workingTranslation": {
+        "ru": "…или страдания жены, сыновей и других [близких], разлука со своей роднёй. Если [Шукра], владея Бхагьей и Кармой, находится в раши лагны или Ваханы…",
+        "en": "…or suffering of wife, sons and other [kin], and separation from one’s own relatives. If [Śukra], as lord of Bhāgya and Karma, occupies the rāśi of the lagna or of Vāhana…"
+      }
     },
     {
       "id": "v86",
       "number": "86",
       "kind": "shloka",
       "devanagari": "तद्दशायां महत्सौख्यं देशग्रामाधिपालता ।\nदेवालयतडागादिपुण्यकर्मसु संग्रहः",
-      "iast": "taddaśāyāṃ mahatsaukhyaṃ deśagrāmādhipālatā |\ndevālayataḍāgādipuṇyakarmasu saṃgrahaḥ"
+      "iast": "taddaśāyāṃ mahatsaukhyaṃ deśagrāmādhipālatā |\ndevālayataḍāgādipuṇyakarmasu saṃgrahaḥ",
+      "workingTranslation": {
+        "ru": "…в его дашу [человека ждут] великое счастье, управление страной и селениями, участие в благих делах, таких как возведение храмов и устройство прудов.",
+        "en": "…his daśā brings [the man] great happiness, governance of a country and villages, and a share in meritorious works such as building temples and making ponds."
+      }
     },
     {
       "id": "v87",
       "number": "87",
       "kind": "shloka",
       "devanagari": "अन्नदाने महत्सौख्यं नित्यं मिष्ठान्नभोजनम् ।\nउत्साहः कीर्तिसम्पत्ती स्त्रीपुत्रधनसम्पदः",
-      "iast": "annadāne mahatsaukhyaṃ nityaṃ miṣṭhānnabhojanam |\nutsāhaḥ kīrtisampattī strīputradhanasampadaḥ"
+      "iast": "annadāne mahatsaukhyaṃ nityaṃ miṣṭhānnabhojanam |\nutsāhaḥ kīrtisampattī strīputradhanasampadaḥ",
+      "workingTranslation": {
+        "ru": "Раздача пищи приносит ему великое счастье, каждый день он ест сладкие яства. Он полон воодушевления, славен и благоденствует, у него много жён, сыновей и добра.",
+        "en": "He takes great joy in giving food and eats sweet dishes every day. [He enjoys] enthusiasm, fame, prosperity and an abundance of wives, sons and wealth."
+      }
     },
     {
       "id": "v88",
       "number": "88",
       "kind": "shloka",
       "devanagari": "स्वभुक्तौ फलमेवं स्याद्बलान्यन्यानि भुक्तिषु ।\nद्वितीयद्यूननाथे तु देहपीडा भविष्यति",
-      "iast": "svabhuktau phalamevaṃ syādbalānyanyāni bhuktiṣu |\ndvitīyadyūnanāthe tu dehapīḍā bhaviṣyati"
+      "iast": "svabhuktau phalamevaṃ syādbalānyanyāni bhuktiṣu |\ndvitīyadyūnanāthe tu dehapīḍā bhaviṣyati",
+      "workingTranslation": {
+        "ru": "Таков будет плод в собственной бхукти. В [других] бхукти силы иные. Если же [Шукра] владеет вторым [домом] и Дьюной, тело будет страдать.",
+        "en": "Such is the result in his own bhukti. In [other] bhuktis the strengths differ. But if [Śukra] rules the second [house] and Dyūna, the body will suffer."
+      },
+      "commentary": {
+        "ru": "Возможно чтение phalāny anyāni «иные плоды». Неясно, требуется ли владение обоими домами сразу.",
+        "en": "Possibly phalāny anyāni, “other results”. It is unclear whether both houses must be ruled at once."
+      }
     },
     {
       "id": "v89",
       "number": "89",
       "kind": "shloka",
       "devanagari": "तद्दोषपरिहारार्थं रुद्रं वा त्र्यम्बकं जपेत् ।\nस्वेतां गां महिषीं दव्यादारोग्यं च ततो भवेत्",
-      "iast": "taddoṣaparihārārthaṃ rudraṃ vā tryambakaṃ japet |\nsvetāṃ gāṃ mahiṣīṃ davyādārogyaṃ ca tato bhavet"
+      "iast": "taddoṣaparihārārthaṃ rudraṃ vā tryambakaṃ japet |\nsvetāṃ gāṃ mahiṣīṃ davyādārogyaṃ ca tato bhavet",
+      "workingTranslation": {
+        "ru": "Чтобы устранить этот изъян, пусть человек повторяет [мантру] Рудры или Трьямбаки и отдаст в дар белую корову [или] буйволицу. Тогда к нему вернётся здоровье.",
+        "en": "To remove this fault, let him recite the [mantra] of Rudra or Tryambaka and give a white cow [or] a she-buffalo. Then health will return to him."
+      },
+      "commentary": {
+        "ru": "Между коровой и буйволицей союза нет. Возможно, предписаны оба дара.",
+        "en": "No conjunction links the cow and the she-buffalo. Both gifts may be prescribed."
+      }
     }
   ]
 }

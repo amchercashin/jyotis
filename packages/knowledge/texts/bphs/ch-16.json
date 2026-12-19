@@ -1,201 +1,419 @@
 {
   "schemaVersion": 1,
   "treatiseId": "bphs",
-  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "edition": "Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. 87–91",
   "chapter": "16",
   "title": {
     "ru": "Пятый дом",
     "en": "Fifth house"
   },
   "attribution": {
-    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74393",
+    "sanskritSource": "https://archive.org/details/hpyq-brihat-parashara-hora-shastram-by-parashara-praudh/page/n98/mode/1up",
     "translationNote": {
-      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
-      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+      "ru": "Ситарама Джха, 2-е изд., Бенарес, 1952, с. 87–91. Санскритские строфы набраны по скану eGangotri. Деванагари восстановлена из IAST. Рабочие переводы на русский и английский сверены с этим текстом в ходе внутренней ИИ-проверки.",
+      "en": "Sītārāma Jhā, 2nd ed., Banaras, 1952, pp. 87–91. Sanskrit stanzas transcribed from the eGangotri scan. Devanagari generated from IAST. The Russian and English working translations were checked against this text in an internal AI review."
     }
+  },
+  "intro": {
+    "ru": "В Викитеке здесь повторяется текст главы 15. Глава 16 приведена по изданию Ситарамы Джха 1952 года.",
+    "en": "Wikisource repeats chapter 15 here. Chapter 16 follows Sītārāma Jhā’s 1952 edition."
   },
   "passages": [
     {
       "id": "v1",
       "number": "1",
       "kind": "shloka",
-      "devanagari": "उक्तं तृतीयभावस्य फलं संक्षेपतो मया।\nसुखभावफलं चाऽथ कथयामि द्विजोत्तम",
-      "iast": "uktaṃ tṛtīyabhāvasya phalaṃ saṃkṣepato mayā|\nsukhabhāvaphalaṃ cā'tha kathayāmi dvijottama",
+      "devanagari": "अथ पञ्चमभावस्य कथयामि फलं द्विज।\nलग्नपे सुतभावस्थे सुतपे च सुते स्थिते",
+      "iast": "atha pañcamabhāvasya kathayāmi phalaṃ dvija|\nlagnape sutabhāvasthe sutape ca sute sthite",
       "workingTranslation": {
-        "ru": "Я вкратце изложил плоды третьей бхавы. Теперь, лучший из дваждырождённых, расскажу о плодах Сукха-бхавы.",
-        "en": "I have briefly set out the results of the third bhāva. Now, best of the twice-born, I shall tell you the results of Sukha-bhāva."
-      },
-      "commentary": {
-        "ru": "В закреплённой редакции Викитеки глава 16 дословно повторяет текст главы 15; собственного изложения о пятом доме в источнике нет.",
-        "en": "In the pinned Wikisource edition, chapter 16 duplicates chapter 15 verbatim; there is no separate exposition of the fifth house in this source."
+        "ru": "Теперь, дваждырождённый, расскажу о плодах пятой бхавы. Если владыка лагны в Сута-бхаве, а владыка Суты — в самой Суте…",
+        "en": "Now, twice-born one, I shall tell you the results of the fifth bhāva. If the lord of the lagna is in Suta-bhāva and the lord of Suta is in Suta itself…"
       }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
-      "devanagari": "सुखेशे सुखभावस्थे लग्नेशे तद्गतेऽपि वा।\nशुभदृष्टे च जातस्य पूर्णं गृहसुखं वदेत्",
-      "iast": "sukheśe sukhabhāvasthe lagneśe tadgate'pi vā|\nśubhadṛṣṭe ca jātasya pūrṇaṃ gṛhasukhaṃ vadet",
+      "devanagari": "केन्द्रत्रिकोणसंस्थे वा पूर्णं पुत्रसुखं वदेत्।\nषष्ठाष्टमव्ययस्थे तु सुताधीशे त्वपुत्रता",
+      "iast": "kendratrikoṇasaṃsthe vā pūrṇaṃ putrasukhaṃ vadet|\nṣaṣṭhāṣṭamavyayasthe tu sutādhīśe tvaputratā",
       "workingTranslation": {
-        "ru": "Если владыка Сукхи в Сукха-бхаве или там находится владыка лагны и на него падает благой взгляд, предскажи рождённому полное счастье в доме.",
-        "en": "If the lord of Sukha occupies Sukha-bhāva or the lord of the lagna is there, with a benefic aspect upon him, predict complete domestic happiness for the person born."
-      },
-      "commentary": {
-        "ru": "Неясно, относится ли śubhadṛṣṭe к обоим вариантам или лишь ко второму.",
-        "en": "It is unclear whether śubhadṛṣṭe applies to both options or only to the second."
+        "ru": "…или в кендре либо триконе, предскажи полную радость от сыновей. Если же владыка Суты в шестом, восьмом доме или в Вьяе, сыновей не будет.",
+        "en": "…or in a kendra or a trikoṇa, predict the full joy of having sons. But if the lord of Suta is in the sixth house, the eighth or Vyaya, there will be no sons."
       }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
-      "devanagari": "स्वगेहे स्वांशके स्वोच्चे सुखस्थानाधिपो यदि।\nभूमियानगृहादीनां सुखं वाद्यभवं तथा",
-      "iast": "svagehe svāṃśake svocce sukhasthānādhipo yadi|\nbhūmiyānagṛhādīnāṃ sukhaṃ vādyabhavaṃ tathā",
+      "devanagari": "सुतेशेऽस्तं गते वाऽपि पापाक्रान्ते च निर्बले।\nतदा न जायते पुत्रो जातो वा म्रियते ध्रुवम्",
+      "iast": "suteśe'staṃ gate vā'pi pāpākrānte ca nirbale|\ntadā na jāyate putro jāto vā mriyate dhruvam",
       "workingTranslation": {
-        "ru": "Если владыка дома Сукхи в собственном доме, в своей амшаке или в своей учче, [человеку доставят] радость земля, повозки, жилище и прочее, а также звучание музыкальных инструментов.",
-        "en": "If the lord of the house of Sukha is in his own house, his own aṃśaka or his own ucca, [the person will enjoy] land, carriages, a dwelling and the like, as well as the sound of musical instruments."
+        "ru": "Если владыка Суты зашёл [в лучах Сурьи] или, лишённый силы, поражён пагубными [грахами], сын не родится, а если родится, то непременно умрёт.",
+        "en": "If the lord of Suta has set [in the rays of Sūrya] or is weak and afflicted by malefics, no son will be born. If one is born, he will surely die."
       }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
-      "devanagari": "कर्माधिपेन संयुक्ते केन्द्रे कोणे गृहाधिपे।\nविचित्रसौधप्राकारैर्मण्डितं तद्गृहं वदेत्",
-      "iast": "karmādhipena saṃyukte kendre koṇe gṛhādhipe|\nvicitrasaudhaprākārairmaṇḍitaṃ tadgṛhaṃ vadet",
+      "devanagari": "षष्ठस्थाने सुताधीशे लग्नेशे कुजसंयुते।\nम्रियते प्रथमापत्यं काकवन्ध्या च गेहिनी",
+      "iast": "ṣaṣṭhasthāne sutādhīśe lagneśe kujasaṃyute|\nmriyate prathamāpatyaṃ kākavandhyā ca gehinī",
       "workingTranslation": {
-        "ru": "Если владыка Грихи в кендре или коне соединён с владыкой Кармы, скажи, что жилище человека украсят затейливые палаты и стены ограды.",
-        "en": "If the lord of Gṛha is in a kendra or koṇa joined to the lord of Karma, say that the person’s home will be adorned with elaborate halls and enclosing walls."
+        "ru": "Если владыка Суты в шестом доме, а владыка лагны соединён с Куджей, первенец умрёт и жена больше не родит.",
+        "en": "If the lord of Suta is in the sixth house and the lord of the lagna joins Kuja, the first child will die and the wife will bear no more children."
       }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
-      "devanagari": "बन्धुस्थानेश्वरे सौम्ये शुभग्रहयुतेक्षिते।\nशशिजे लग्नसंयुक्ते बन्धुपूज्यो भवेन्नरः",
-      "iast": "bandhusthāneśvare saumye śubhagrahayutekṣite|\nśaśije lagnasaṃyukte bandhupūjyo bhavennaraḥ",
+      "devanagari": "सुताधीशो हि नीचस्थो व्ययषष्ठाष्टमस्थितः।\nकाकवन्ध्या भवेन्नारी सुते केतुबुधौ यदि",
+      "iast": "sutādhīśo hi nīcastho vyayaṣaṣṭhāṣṭamasthitaḥ|\nkākavandhyā bhavennārī sute ketubudhau yadi",
       "workingTranslation": {
-        "ru": "Если владыка дома Бандху благой, соединён с благой грахой и под её взглядом, а Шашиджа в лагне, человек будет в почёте у родных.",
-        "en": "If the lord of the house of Bandhu is a benefic, joined to and aspected by a benefic graha, and Śaśija is in the lagna, the person will be honoured by relatives."
-      },
-      "commentary": {
-        "ru": "Возможен разбор с именем Саумья. В yutekṣite не указано, обязательны ли оба условия.",
-        "en": "An analysis reading the name Saumya is possible; yutekṣite does not specify whether both conditions are required."
+        "ru": "Если владыка Суты в ниче и занимает Вьяю, шестой или восьмой дом, а в Суте стоят Кету и Будха, женщина родит лишь однажды.",
+        "en": "If the lord of Suta is in nīca and occupies Vyaya, the sixth or the eighth house, while Ketu and Budha occupy Suta, the woman will give birth only once."
       }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
-      "devanagari": "मातुःस्थाने शुभयुते तदीशे स्वोच्चराशिगे।\nकारके बलसंयुक्ते मातुर्दीर्घायुरादिशेत्",
-      "iast": "mātuḥsthāne śubhayute tadīśe svoccarāśige|\nkārake balasaṃyukte māturdīrghāyurādiśet",
+      "devanagari": "सुतेशो नीचगो यत्र सुतस्थानं न पश्यति।\nतत्र सौरिबुधौ स्यातां काकवन्ध्यात्वमाप्नुयात्",
+      "iast": "suteśo nīcago yatra sutasthānaṃ na paśyati|\ntatra sauribudhau syātāṃ kākavandhyātvamāpnuyāt",
       "workingTranslation": {
-        "ru": "Если в доме матери благая [граха], его владыка в раши своей уччи, а карака силён, предскажи матери долгую жизнь.",
-        "en": "If a benefic [graha] occupies the mother’s house, its lord is in the rāśi of his ucca and the kāraka is strong, predict a long life for the mother."
+        "ru": "Если владыка Суты в ниче и не смотрит на дом Суты, а там стоят Саури и Будха, [женщина] родит лишь однажды.",
+        "en": "If the lord of Suta is in nīca and does not aspect the house of Suta, while Sauri and Budha occupy it, [the woman] will bear only one child."
+      },
+      "commentary": {
+        "ru": "tatra может относиться и к месту владыки Суты.",
+        "en": "tatra may also refer to the position of the lord of Suta."
       }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
-      "devanagari": "सुखेशे केन्द्रभावस्थे तथ केन्द्रस्थितो भृगुः।\nशशिजे स्वोच्चराशिस्थे मातुः पूर्णं सुखं वदेत्",
-      "iast": "sukheśe kendrabhāvasthe tatha kendrasthito bhṛguḥ|\nśaśije svoccarāśisthe mātuḥ pūrṇaṃ sukhaṃ vadet",
+      "devanagari": "भाग्येशो मूर्तिवर्ती चेत् सुतेशो नीचगो यदि।\nसुते केतुबुधौ स्यातां सुतं कष्टाद् विनिर्दिशेत्",
+      "iast": "bhāgyeśo mūrtivartī cet suteśo nīcago yadi|\nsute ketubudhau syātāṃ sutaṃ kaṣṭād vinirdiśet",
       "workingTranslation": {
-        "ru": "Если владыка Сукхи в одной из кендр, Бхригу тоже в кендре, а Шашиджа в раши своей уччи, предскажи матери полное счастье.",
-        "en": "If the lord of Sukha occupies a kendra, Bhṛgu is likewise in a kendra and Śaśija is in the rāśi of his ucca, predict complete happiness for the mother."
-      },
-      "commentary": {
-        "ru": "Возможен смысл «полное счастье от матери».",
-        "en": "The sense “complete happiness from the mother” is also possible."
+        "ru": "Если владыка Бхагьи в Мурти, владыка Суты в ниче, а Кету и Будха в Суте, предскажи, что сын достанется с трудом.",
+        "en": "If the lord of Bhāgya occupies Mūrti, the lord of Suta is in nīca, and Ketu and Budha are in Suta, predict that a son will be obtained only with difficulty."
       }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
-      "devanagari": "सुखे रवियुते मन्दे चन्द्रे भाग्यगते सति।\nलाभस्थानगतो भौमो गोमहिष्यादिलाभकृत्",
-      "iast": "sukhe raviyute mande candre bhāgyagate sati|\nlābhasthānagato bhaumo gomahiṣyādilābhakṛt",
+      "devanagari": "षष्ठाष्टमव्ययस्थो वा नीचो वा शत्रुराशिगः।\nसुतेशश्च सुते तस्य कष्टात् पुत्रं विनिर्दिशेत्",
+      "iast": "ṣaṣṭhāṣṭamavyayastho vā nīco vā śatrurāśigaḥ|\nsuteśaśca sute tasya kaṣṭāt putraṃ vinirdiśet",
       "workingTranslation": {
-        "ru": "Когда Манда в Сукхе соединён с Рави, а Чандра в Бхагье, Бхаума в доме Лабхи приносит коров, буйволиц и другой скот.",
-        "en": "When Manda is joined to Ravi in Sukha and Candra occupies Bhāgya, Bhauma in the house of Lābha brings cows, she-buffaloes and other livestock."
+        "ru": "Если владыка Суты в шестом, восьмом или двенадцатом доме, в ниче или во враждебном раши, предскажи, что сын у него появится с трудом.",
+        "en": "If the lord of Suta is in the sixth, eighth or twelfth house, in nīca or in an enemy’s rāśi, predict that he will have a son only with difficulty."
+      },
+      "commentary": {
+        "ru": "В обороте suteśaś ca sute tasya слово sute принято как указание на предмет суждения. Возможное дополнительное условие неясно.",
+        "en": "In suteśaś ca sute tasya, sute is taken as the topic of the prediction. A further condition may be implied."
       }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
-      "devanagari": "चरगेहसमायुक्तो सुखे तद्राशिनायके।\nषष्ठे व्यये स्थिते भौमे नरः प्राप्नोति मूकताम्",
-      "iast": "caragehasamāyukto sukhe tadrāśināyake|\nṣaṣṭhe vyaye sthite bhaume naraḥ prāpnoti mūkatām",
+      "devanagari": "पुत्रभावे बुधक्षेत्रे मन्दक्षेत्रेऽथवा पुनः।\nमन्दे मान्दियुते दृष्टे तदा दत्तादयः सुताः",
+      "iast": "putrabhāve budhakṣetre mandakṣetre'thavā punaḥ|\nmande māndiyute dṛṣṭe tadā dattādayaḥ sutāḥ",
       "workingTranslation": {
-        "ru": "Если Сукха приходится на подвижный знак и в ней стоит владыка этого раши, а Бхаума в шестом [доме] или в Вьяе, человек теряет дар речи.",
-        "en": "If Sukha falls in a movable sign and its rāśi lord is there, while Bhauma occupies the sixth [house] or Vyaya, the person loses the power of speech."
+        "ru": "Если Путра-бхава приходится на кшетру Будхи или Манды и на неё смотрит Манда, соединённый с Манди, сыновья будут приёмными или им подобными.",
+        "en": "If Putra-bhāva falls in a kṣetra of Budha or Manda and is aspected by Manda in conjunction with Māndi, the sons will be adopted or the like."
       },
       "commentary": {
-        "ru": "Связь подвижного знака, Сукхи и её владыки нарушена. Предложенное распределение положений предположительно.",
-        "en": "The link between the movable sign, Sukha, and its lord is broken; the proposed assignment of placements is tentative."
+        "ru": "В mande māndiyute dṛṣṭe нарушено согласование. Возможно также, что Манда и Манди оба участвуют в соединении или аспекте к дому.",
+        "en": "The forms in mande māndiyute dṛṣṭe disagree. Manda and Māndi might both be involved in a conjunction or an aspect to the house."
       }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
-      "devanagari": "लग्नस्थानाधिपे सौम्ये सुखेशे नीचराशिगे।\nकारके व्ययभावस्थे सुखेशे लाभसङ्गते",
-      "iast": "lagnasthānādhipe saumye sukheśe nīcarāśige|\nkārake vyayabhāvasthe sukheśe lābhasaṅgate",
+      "devanagari": "रविचन्द्रौ यदैकस्थावेकांशकसमन्वितौ।\nत्रिमातृभिरसौ यद्वा द्विपित्राऽपि च पोषितः",
+      "iast": "ravicandrau yadaikasthāvekāṃśakasamanvitau|\ntrimātṛbhirasau yadvā dvipitrā'pi ca poṣitaḥ",
       "workingTranslation": {
-        "ru": "Если владыка лагны благой, владыка Сукхи в раши ничи, карака в Вьяя-бхаве, а владыка Сукхи связан с Лабхой…",
-        "en": "If the lord of the lagna is a benefic, the lord of Sukha occupies the rāśi of his nīca, the kāraka is in Vyaya-bhāva and the lord of Sukha is connected with Lābha…"
-      },
-      "commentary": {
-        "ru": "Возможны отдельные сочетания. saumye может обозначать Будху.",
-        "en": "Separate combinations are possible; saumye may denote Budha."
+        "ru": "Если Рави и Чандра находятся вместе, в одной амшаке, человека вырастят три матери или же два отца.",
+        "en": "If Ravi and Candra are together in the same aṃśaka, the person will be brought up by three mothers or by two fathers."
       }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
-      "devanagari": "द्वदशे वत्सरे प्राप्ते वाहनस्य सुखं वदेत्।\nवाहने सूर्यसंयुक्ते स्वोच्चे तद्भावनायके",
-      "iast": "dvadaśe vatsare prāpte vāhanasya sukhaṃ vadet|\nvāhane sūryasaṃyukte svocce tadbhāvanāyake",
+      "devanagari": "पञ्चमे षड्ग्रहैर्युक्ते तदीशे व्ययराशिगे।\nलग्नेशेन्दू बलाढ्यौ चेत् तदा दत्तसुतोद्भवः",
+      "iast": "pañcame ṣaḍgrahairyukte tadīśe vyayarāśige|\nlagneśendū balāḍhyau cet tadā dattasutodbhavaḥ",
       "workingTranslation": {
-        "ru": "…когда наступит двенадцатый год, предскажи радость от средства передвижения. Если в Вахане Сурья, а владыка этой бхавы в своей учче…",
-        "en": "…predict the pleasure of a conveyance when the twelfth year begins. If Sūrya occupies Vāhana and the lord of this bhāva is in his own ucca…"
+        "ru": "Если в пятом доме сошлись шесть грах, его владыка занимает раши Вьяи, а владыка лагны и Инду сильны, появится приёмный сын.",
+        "en": "If six grahas come together in the fifth house, its lord occupies the rāśi of Vyaya, and both the lord of the lagna and Indu are strong, there will be an adopted son."
+      },
+      "commentary": {
+        "ru": "dattasutodbhavaḥ может означать также рождение человека, которого отдадут в усыновление.",
+        "en": "dattasutodbhavaḥ could also refer to the birth of someone who will be given up for adoption."
       }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
-      "devanagari": "शुक्रेण सण्युते वर्षे द्वात्रिंशे वाहनं भवेत्।\nकर्मेशेन युते बन्धुनाथे तुङ्गांशसंयुते",
-      "iast": "śukreṇa saṇyute varṣe dvātriṃśe vāhanaṃ bhavet|\nkarmeśena yute bandhunāthe tuṅgāṃśasaṃyute",
+      "devanagari": "सुते ज्ञजीवशुक्रैश्च सबलैरवलोकिते।\nभवन्ति बहवः पुत्राः सुतेशे हि बलान्विते",
+      "iast": "sute jñajīvaśukraiśca sabalairavalokite|\nbhavanti bahavaḥ putrāḥ suteśe hi balānvite",
       "workingTranslation": {
-        "ru": "…и соединён с Шукрой, на тридцать втором году появится средство передвижения. Если владыка Бандху соединён с владыкой Кармы и занимает амшу возвышения…",
-        "en": "…and joined to Śukra, a conveyance will come in the thirty-second year. If the lord of Bandhu is joined to the lord of Karma and occupies an aṃśa of exaltation…"
+        "ru": "Если на Суту смотрят сильные Джня, Джива и Шукра, а владыка Суты наделён силой, сыновей будет много.",
+        "en": "If strong Jña, Jīva and Śukra aspect Suta and the lord of Suta is powerful, there will be many sons."
       }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
-      "devanagari": "द्विचत्वारिंशके वर्षे नरो वाहनभाग् भवेत्।\nलाभेशे सुखराशिस्थे सुखेशे लाभसंयुते",
-      "iast": "dvicatvāriṃśake varṣe naro vāhanabhāg bhavet|\nlābheśe sukharāśisthe sukheśe lābhasaṃyute",
+      "devanagari": "सुतेशे चन्द्रसंयुक्ते तद्द्रेष्काणगतेऽपि वा।\nतदा हि कन्यकोत्पत्तिः प्रवदेद् दैवचिन्तकः",
+      "iast": "suteśe candrasaṃyukte taddreṣkāṇagate'pi vā|\ntadā hi kanyakotpattiḥ pravaded daivacintakaḥ",
       "workingTranslation": {
-        "ru": "…на сорок втором году человек обретёт средство передвижения. Если владыка Лабхи стоит в раши Сукхи, а владыка Сукхи связан с Лабхой…",
-        "en": "…the person will acquire a conveyance in the forty-second year. If the lord of Lābha occupies the rāśi of Sukha and the lord of Sukha is connected with Lābha…"
+        "ru": "Если владыка Суты соединён с Чандрой или находится в его дрешкане, пусть знаток судеб предскажет рождение дочери.",
+        "en": "If the lord of Suta joins Candra or occupies his dreṣkāṇa, let the reader of destinies predict the birth of a daughter."
       }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
-      "devanagari": "द्वादशे वस्तरे प्राप्ते जातो वाहनभाग् भवेत्।\nशुभं शुभत्वे भावस्य पापत्वे फलमन्यथा",
-      "iast": "dvādaśe vastare prāpte jāto vāhanabhāg bhavet|\nśubhaṃ śubhatve bhāvasya pāpatve phalamanyathā",
+      "devanagari": "सुतेशे चरराशिस्थे राहुणा सहिते विधौ।\nपुत्रस्थानं गते मन्दे परजातं वदेच्छिशुम्",
+      "iast": "suteśe cararāśisthe rāhuṇā sahite vidhau|\nputrasthānaṃ gate mande parajātaṃ vadecchiśum",
       "workingTranslation": {
-        "ru": "…с наступлением двенадцатого года рождённый обретёт средство передвижения. Когда бхава благоприятна, плод благой, когда пагубна — иной.",
-        "en": "…the person born will acquire a conveyance at the start of the twelfth year. When the bhāva is favourable the result is good, and when it is malefic the result is otherwise."
+        "ru": "Если владыка Суты в подвижном раши, Видху соединён с Раху, а Манда занимает дом Путры, скажи, что ребёнок зачат от другого мужчины.",
+        "en": "If the lord of Suta is in a movable rāśi, Vidhu joins Rāhu and Manda occupies the house of Putra, say that the child was fathered by another man."
+      }
+    },
+    {
+      "id": "v15",
+      "number": "15",
+      "kind": "shloka",
+      "devanagari": "लग्नादष्टमगे चन्द्रे चन्द्रादष्टमगे गुरौ।\nपापग्रहैर्युते दृष्टे परजातो न संशयः",
+      "iast": "lagnādaṣṭamage candre candrādaṣṭamage gurau|\npāpagrahairyute dṛṣṭe parajāto na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если Чандра в восьмом от лагны, а Гуру в восьмом от Чандры, в соединении с пагубными грахами или под их взглядом, [ребёнок] несомненно зачат от другого мужчины.",
+        "en": "If Candra is eighth from the lagna and Guru eighth from Candra, joined or aspected by malefic grahas, [the child] was undoubtedly fathered by another man."
+      },
+      "commentary": {
+        "ru": "yute dṛṣṭe отнесено к ближайшему gurau. Возможно отнесение к Чандре.",
+        "en": "yute dṛṣṭe is taken with the nearest word, gurau. It could also refer to Candra."
+      }
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "पुत्रस्थानाधिपे स्वोच्चे लग्नाद्वा द्वित्रिकोणगे।\nगुरुणा संयुते दृष्टे पुत्रभाग्यमुपैति सः",
+      "iast": "putrasthānādhipe svocce lagnādvā dvitrikoṇage|\nguruṇā saṃyute dṛṣṭe putrabhāgyamupaiti saḥ",
+      "workingTranslation": {
+        "ru": "Если владыка дома Путры в своей учче, во втором доме или в триконе от лагны и соединён с Гуру либо получает его взгляд, человека ждёт счастье иметь сыновей.",
+        "en": "If the lord of the house of Putra is in his own ucca, in the second house or in a trikoṇa from the lagna, and joins Guru or receives his aspect, the person will have the good fortune of sons."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «в одной из двух трикон».",
+        "en": "Possibly “in either of the two trikoṇas”."
+      }
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "त्रिचतुःपापसंयुक्ते सुते सौम्यविवर्जिते।\nसुतेशे नीचराशिस्थे नीचसंस्थो भवेच्छिशुः",
+      "iast": "tricatuḥpāpasaṃyukte sute saumyavivarjite|\nsuteśe nīcarāśisthe nīcasaṃstho bhavecchiśuḥ",
+      "workingTranslation": {
+        "ru": "Если в Суте три или четыре пагубные [грахи] и ни одной благой, а владыка Суты в раши своей ничи, ребёнок окажется в низком положении.",
+        "en": "If Suta holds three or four malefics and no benefic, and its lord is in the rāśi of his nīca, the child will be of low standing."
+      },
+      "commentary": {
+        "ru": "Характер низкого положения не уточнён.",
+        "en": "The nature of this low status is unspecified."
+      }
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "पुत्रस्थानं गते जीवे तदीशे भृगुसंयुते।\nद्वात्रिंशे च त्रयस्त्रिंशे वत्सरे पुत्रसम्भवः",
+      "iast": "putrasthānaṃ gate jīve tadīśe bhṛgusaṃyute|\ndvātriṃśe ca trayastriṃśe vatsare putrasambhavaḥ",
+      "workingTranslation": {
+        "ru": "Если Джива в доме Путры, а владыка этого дома соединён с Бхригу, рождение сына приходится на тридцать второй и тридцать третий годы жизни.",
+        "en": "If Jīva occupies the house of Putra and its lord joins Bhṛgu, the thirty-second and thirty-third years are indicated for the birth of a son."
+      }
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "सुतेशे केन्द्रभावस्थे कारकेण समन्विते।\nषट्त्रिंशे त्रिंशदब्दे च पुत्रोत्पत्तिं विनिर्दिशेत्",
+      "iast": "suteśe kendrabhāvasthe kārakeṇa samanvite|\nṣaṭtriṃśe triṃśadabde ca putrotpattiṃ vinirdiśet",
+      "workingTranslation": {
+        "ru": "Если владыка Суты в кендре в соединении с каракой, укажи для рождения сына тридцать шестой и тридцатый годы.",
+        "en": "If the lord of Suta is in a kendra together with the kāraka, indicate the thirty-sixth and thirtieth years for the birth of a son."
+      }
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "लग्नाद् भाग्यगते जीवे जीवाद् भाग्यगते भृगौ।\nलग्नेशे भृगुयुक्ते वा चत्वारिंशे सुतं वदेत्",
+      "iast": "lagnād bhāgyagate jīve jīvād bhāgyagate bhṛgau|\nlagneśe bhṛguyukte vā catvāriṃśe sutaṃ vadet",
+      "workingTranslation": {
+        "ru": "Если Джива в Бхагье от лагны, а Бхригу в Бхагье от Дживы или если владыка лагны соединён с Бхригу, предскажи сына на сороковом году.",
+        "en": "If Jīva is ninth from the lagna and Bhṛgu ninth from Jīva, or if the lord of the lagna joins Bhṛgu, predict a son in the fortieth year."
+      },
+      "commentary": {
+        "ru": "Неясно, сохраняется ли первое условие при втором варианте.",
+        "en": "It is unclear whether the first condition still applies in the second case."
+      }
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "पुत्रस्थानं गते राहौ तदीशे पापसंयुते।\nनीचराशिगतो जीवो द्वात्रिंशे पुत्रमृत्युदः",
+      "iast": "putrasthānaṃ gate rāhau tadīśe pāpasaṃyute|\nnīcarāśigato jīvo dvātriṃśe putramṛtyudaḥ",
+      "workingTranslation": {
+        "ru": "Если Раху в доме Путры, а его владыка соединён с пагубной [грахой], Джива в раши своей ничи приносит смерть сына на тридцать втором году.",
+        "en": "When Rāhu is in the house of Putra and its lord joins a malefic, Jīva in the rāśi of his nīca brings the death of a son in the thirty-second year."
+      }
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "जीवात् पञ्चमगे पापे लग्नात् पञ्चमगेऽपि च।\nषट्त्रिंशे च त्रयस्त्रिंशे चत्वारिंशे सुतक्षयः",
+      "iast": "jīvāt pañcamage pāpe lagnāt pañcamage'pi ca|\nṣaṭtriṃśe ca trayastriṃśe catvāriṃśe sutakṣayaḥ",
+      "workingTranslation": {
+        "ru": "Если пагубная [граха] в пятом от Дживы и также в пятом от лагны, утрата сына приходится на тридцать шестой, тридцать третий и сороковой годы.",
+        "en": "If a malefic occupies the fifth from Jīva and also the fifth from the lagna, the years indicated for the loss of a son are the thirty-sixth, thirty-third and fortieth."
+      },
+      "commentary": {
+        "ru": "Неясно, требуется ли одна и та же граха в обоих отсчётах.",
+        "en": "It is unclear whether both counts require the same graha."
+      }
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "लग्ने मान्दिसमायुक्ते लग्नेशे नीचराशिगे।\nषट्पञ्चाशत्तमेऽब्दे च पुत्रशोकसमाकुलः",
+      "iast": "lagne māndisamāyukte lagneśe nīcarāśige|\nṣaṭpañcāśattame'bde ca putraśokasamākulaḥ",
+      "workingTranslation": {
+        "ru": "Если лагна соединена с Манди, а владыка лагны в раши своей ничи, на пятьдесят шестом году человека охватит скорбь о сыне.",
+        "en": "If the lagna is joined with Māndi and its lord is in the rāśi of his nīca, grief over a son will overwhelm the person in his fifty-sixth year."
+      }
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "चतुर्थे पापसंयुक्ते षष्ठभावे तथैव हि।\nसुतेशे परमोच्चस्थे लग्नेशेन समन्विते",
+      "iast": "caturthe pāpasaṃyukte ṣaṣṭhabhāve tathaiva hi|\nsuteśe paramoccasthe lagneśena samanvite",
+      "workingTranslation": {
+        "ru": "Если в четвёртом доме пагубная [граха] и в шестой бхаве тоже, если владыка Суты в точке высшей уччи в соединении с владыкой лагны…",
+        "en": "If there is a malefic in the fourth house and likewise in the sixth bhāva, if the lord of Suta is at the point of highest ucca in conjunction with the lord of the lagna…"
+      }
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "कारके शुभसंयुक्ते दशसंख्यास्तु सूनवः।\nपरमोच्चगते जीवे धनेशे राहुसंयुते",
+      "iast": "kārake śubhasaṃyukte daśasaṃkhyāstu sūnavaḥ|\nparamoccagate jīve dhaneśe rāhusaṃyute",
+      "workingTranslation": {
+        "ru": "…а карака соединён с благой [грахой], сыновей будет десять. Если Джива в точке высшей уччи, владыка Дханы соединён с Раху…",
+        "en": "…and the kāraka joins a benefic, there will be ten sons. If Jīva is at the point of highest ucca, the lord of Dhana joins Rāhu…"
+      }
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "भाग्येशे भाग्यसंयुक्ते संख्याता नव सूनवः।\nपुत्रभाग्यगते जीवे सुतेशे बलसंयुते",
+      "iast": "bhāgyeśe bhāgyasaṃyukte saṃkhyātā nava sūnavaḥ|\nputrabhāgyagate jīve suteśe balasaṃyute",
+      "workingTranslation": {
+        "ru": "…а владыка Бхагьи занимает Бхагью, насчитывают девять сыновей. Если Джива в Путре или Бхагье, владыка Суты наделён силой…",
+        "en": "…and the lord of Bhāgya occupies Bhāgya, nine sons are counted. If Jīva is in Putra or Bhāgya, the lord of Suta is strong…"
+      }
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "धनेशे कर्मभावस्थे वसुसंख्यास्तु सूनवः।\nपञ्चमात् पञ्चमे मन्दे सुतस्थे च तदीश्वरे",
+      "iast": "dhaneśe karmabhāvasthe vasusaṃkhyāstu sūnavaḥ|\npañcamāt pañcame mande sutasthe ca tadīśvare",
+      "workingTranslation": {
+        "ru": "…а владыка Дханы в Карма-бхаве, сыновей будет столько, сколько Васу. Если Манда в пятом от пятого, а владыка Суты в самой Суте…",
+        "en": "…and the lord of Dhana is in Karma-bhāva, there will be as many sons as there are Vasus. If Manda is fifth from the fifth and the lord of Suta is in Suta itself…"
+      }
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "सूनवः सप्तसंख्याश्च द्विगर्भे यमलौ वदेत्।\nवित्तेशे पञ्चमस्थाने सुतस्थे च सुताधिपे",
+      "iast": "sūnavaḥ saptasaṃkhyāśca dvigarbhe yamalau vadet|\nvitteśe pañcamasthāne sutasthe ca sutādhipe",
+      "workingTranslation": {
+        "ru": "…предскажи семерых сыновей, а при второй беременности — близнецов. Если владыка Витты в пятом доме, а владыка Суты в Суте…",
+        "en": "…predict seven sons, with twins in the second pregnancy. If the lord of Vitta is in the fifth house and the lord of Suta is in Suta…"
+      },
+      "commentary": {
+        "ru": "dvigarbhe может обозначать и беременность двойней. Порядковое значение dvi предположительно.",
+        "en": "dvigarbhe could also mean a twin pregnancy. The ordinal reading of dvi is tentative."
+      }
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "जायन्ते षट् सुतास्तस्य तेषां च त्रिप्रजामृतिः।\nमन्दात् पञ्चमगे जीवे जीवात् पञ्चमगे शनौ",
+      "iast": "jāyante ṣaṭ sutāstasya teṣāṃ ca triprajāmṛtiḥ|\nmandāt pañcamage jīve jīvāt pañcamage śanau",
+      "workingTranslation": {
+        "ru": "…у него родятся шесть сыновей и трое из них умрут. Если Джива в пятом от Манды, а Шани в пятом от Дживы…",
+        "en": "…six sons will be born to him, and three of them will die. If Jīva is fifth from Manda and Śani fifth from Jīva…"
+      },
+      "commentary": {
+        "ru": "При обычном счёте оба положения одновременно невозможны. Возможно, перечислены альтернативы.",
+        "en": "The two positions cannot coexist under the usual count. They may be alternatives."
+      }
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "सुतभे पापसंयुक्ते पुत्रमेकं विनिर्दिशेत्।\nपञ्चमे पापयुक्ते वा जीवात् पञ्चमगे शनौ",
+      "iast": "sutabhe pāpasaṃyukte putramekaṃ vinirdiśet|\npañcame pāpayukte vā jīvāt pañcamage śanau",
+      "workingTranslation": {
+        "ru": "…и в раши Суты есть пагубная [граха], предскажи одного сына. Или же, если в пятом есть пагубная [граха], а Шани в пятом от Дживы…",
+        "en": "…and a malefic is in the rāśi of Suta, predict one son. Or if there is a malefic in the fifth and Śani is fifth from Jīva…"
+      }
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "पत्न्यन्तरे पुत्रलाभं कलत्रत्रयभाग् भवेत्।\nपञ्चमे पापसंयुक्ते जीवात् पञ्चमगे शनौ",
+      "iast": "patnyantare putralābhaṃ kalatratrayabhāg bhavet|\npañcame pāpasaṃyukte jīvāt pañcamage śanau",
+      "workingTranslation": {
+        "ru": "…[предскажи] обретение сына от другой жены. У него будет три жены. Если в пятом есть пагубная [граха], Шани в пятом от Дживы…",
+        "en": "…[predict] a son by another wife. He will have three wives. If there is a malefic in the fifth, Śani is fifth from Jīva…"
+      }
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "लग्नेशे धनभावस्थे सुतेशो भौमसंयुतः।\nजातं जातं शिशुं हन्ति दीर्घायुश्च स्वयं भवेत्",
+      "iast": "lagneśe dhanabhāvasthe suteśo bhaumasaṃyutaḥ|\njātaṃ jātaṃ śiśuṃ hanti dīrghāyuśca svayaṃ bhavet",
+      "workingTranslation": {
+        "ru": "…владыка лагны в Дхана-бхаве, а владыка Суты соединён с Бхаумой, каждый ребёнок умрёт, едва родившись, а сам человек проживёт долго.",
+        "en": "…the lord of the lagna is in Dhana-bhāva and the lord of Suta joins Bhauma, each child will die as soon as it is born, while the man himself will live long."
       }
     }
-  ],
-  "intro": {
-    "ru": "В закреплённой редакции санскритской Викитеки глава 16 дословно повторяет текст главы 15 (14 стихов о 4-м доме); собственного изложения о 5-м доме в этом источнике нет.",
-    "en": "In the pinned Sanskrit Wikisource edition, chapter 16 duplicates chapter 15 verbatim (14 stanzas on the 4th house); there is no separate exposition of the 5th house in this source."
-  }
+  ]
 }

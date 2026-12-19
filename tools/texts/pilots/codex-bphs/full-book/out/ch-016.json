@@ -1,115 +1,251 @@
 {
-  "range": "1-14",
+  "range": "1-32",
   "translator": "codex-whole",
   "verses": [
     {
       "number": "1",
-      "ru": "Я вкратце изложил плоды третьей бхавы. Теперь, лучший из дваждырождённых, расскажу о плодах Сукха-бхавы.",
-      "en": "I have briefly set out the results of the third bhāva. Now, best of the twice-born, I shall tell you the results of Sukha-bhāva.",
-      "notes": "Входной файл главы 16 озаглавлен «Пятый дом», но все 14 его строф дословно совпадают с главой 15, включая номера и обе записи санскрита. Перевод повторён в соответствии с источником.",
-      "uncertainties": [
-        "Собственного изложения о пятом доме в этом входном файле нет. Причина повтора не установлена."
-      ]
+      "ru": "Теперь, дваждырождённый, расскажу о плодах пятой бхавы. Если владыка лагны в Сута-бхаве, а владыка Суты — в самой Суте…",
+      "en": "Now, twice-born one, I shall tell you the results of the fifth bhāva. If the lord of the lagna is in Suta-bhāva and the lord of Suta is in Suta itself…",
+      "notes": "Сута — пятый дом, дом сыновей. Условие продолжается в 16.2.",
+      "uncertainties": []
     },
     {
       "number": "2",
-      "ru": "Если владыка Сукхи в Сукха-бхаве или там находится владыка лагны и на него падает благой взгляд, предскажи рождённому полное счастье в доме.",
-      "en": "If the lord of Sukha occupies Sukha-bhāva or the lord of the lagna is there, with a benefic aspect upon him, predict complete domestic happiness for the person born.",
+      "ru": "…или в кендре либо триконе, предскажи полную радость от сыновей. Если же владыка Суты в шестом, восьмом доме или в Вьяе, сыновей не будет.",
+      "en": "…or in a kendra or a trikoṇa, predict the full joy of having sons. But if the lord of Suta is in the sixth house, the eighth or Vyaya, there will be no sons.",
       "notes": "",
-      "uncertainties": [
-        "Неясно, относится ли śubhadṛṣṭe к обоим вариантам или лишь ко второму."
-      ]
+      "uncertainties": []
     },
     {
       "number": "3",
-      "ru": "Если владыка дома Сукхи в собственном доме, в своей амшаке или в своей учче, [человеку доставят] радость земля, повозки, жилище и прочее, а также звучание музыкальных инструментов.",
-      "en": "If the lord of the house of Sukha is in his own house, his own aṃśaka or his own ucca, [the person will enjoy] land, carriages, a dwelling and the like, as well as the sound of musical instruments.",
-      "notes": "В vādyabhavam принято vādya «музыкальный инструмент». Первое упоминание дома относится к положению владыки, второе — к жилищу.",
+      "ru": "Если владыка Суты зашёл [в лучах Сурьи] или, лишённый силы, поражён пагубными [грахами], сын не родится, а если родится, то непременно умрёт.",
+      "en": "If the lord of Suta has set [in the rays of Sūrya] or is weak and afflicted by malefics, no son will be born. If one is born, he will surely die.",
+      "notes": "В suteśestaṅgate принято suteśe ’staṅgate.",
       "uncertainties": []
     },
     {
       "number": "4",
-      "ru": "Если владыка Грихи в кендре или коне соединён с владыкой Кармы, скажи, что жилище человека украсят затейливые палаты и стены ограды.",
-      "en": "If the lord of Gṛha is in a kendra or koṇa joined to the lord of Karma, say that the person’s home will be adorned with elaborate halls and enclosing walls.",
-      "notes": "В gṛhādhipa слово gṛha «дом» понято как обозначение четвёртой бхавы.",
+      "ru": "Если владыка Суты в шестом доме, а владыка лагны соединён с Куджей, первенец умрёт и жена больше не родит.",
+      "en": "If the lord of Suta is in the sixth house and the lord of the lagna joins Kuja, the first child will die and the wife will bear no more children.",
+      "notes": "kākavandhyā — женщина, родившая лишь однажды.",
       "uncertainties": []
     },
     {
       "number": "5",
-      "ru": "Если владыка дома Бандху благой, соединён с благой грахой и под её взглядом, а Шашиджа в лагне, человек будет в почёте у родных.",
-      "en": "If the lord of the house of Bandhu is a benefic, joined to and aspected by a benefic graha, and Śaśija is in the lagna, the person will be honoured by relatives.",
-      "notes": "Шашиджа «сын Шашина» — Будха. saumye понято как характеристика владыки.",
-      "uncertainties": [
-        "Возможен разбор с именем Саумья. В yutekṣite не указано, обязательны ли оба условия."
-      ]
-    },
-    {
-      "number": "6",
-      "ru": "Если в доме матери благая [граха], его владыка в раши своей уччи, а карака силён, предскажи матери долгую жизнь.",
-      "en": "If a benefic [graha] occupies the mother’s house, its lord is in the rāśi of his ucca and the kāraka is strong, predict a long life for the mother.",
+      "ru": "Если владыка Суты в ниче и занимает Вьяю, шестой или восьмой дом, а в Суте стоят Кету и Будха, женщина родит лишь однажды.",
+      "en": "If the lord of Suta is in nīca and occupies Vyaya, the sixth or the eighth house, while Ketu and Budha occupy Suta, the woman will give birth only once.",
       "notes": "",
       "uncertainties": []
     },
     {
-      "number": "7",
-      "ru": "Если владыка Сукхи в одной из кендр, Бхригу тоже в кендре, а Шашиджа в раши своей уччи, предскажи матери полное счастье.",
-      "en": "If the lord of Sukha occupies a kendra, Bhṛgu is likewise in a kendra and Śaśija is in the rāśi of his ucca, predict complete happiness for the mother.",
-      "notes": "tatha принято за tathā.",
+      "number": "6",
+      "ru": "Если владыка Суты в ниче и не смотрит на дом Суты, а там стоят Саури и Будха, [женщина] родит лишь однажды.",
+      "en": "If the lord of Suta is in nīca and does not aspect the house of Suta, while Sauri and Budha occupy it, [the woman] will bear only one child.",
+      "notes": "Саури — Шани.",
       "uncertainties": [
-        "Возможен смысл «полное счастье от матери»."
+        "tatra может относиться и к месту владыки Суты."
       ]
     },
     {
-      "number": "8",
-      "ru": "Когда Манда в Сукхе соединён с Рави, а Чандра в Бхагье, Бхаума в доме Лабхи приносит коров, буйволиц и другой скот.",
-      "en": "When Manda is joined to Ravi in Sukha and Candra occupies Bhāgya, Bhauma in the house of Lābha brings cows, she-buffaloes and other livestock.",
-      "notes": "raviyute отнесено к mande по согласованию.",
+      "number": "7",
+      "ru": "Если владыка Бхагьи в Мурти, владыка Суты в ниче, а Кету и Будха в Суте, предскажи, что сын достанется с трудом.",
+      "en": "If the lord of Bhāgya occupies Mūrti, the lord of Suta is in nīca, and Ketu and Budha are in Suta, predict that a son will be obtained only with difficulty.",
+      "notes": "Мурти — первый дом.",
       "uncertainties": []
     },
     {
-      "number": "9",
-      "ru": "Если Сукха приходится на подвижный знак и в ней стоит владыка этого раши, а Бхаума в шестом [доме] или в Вьяе, человек теряет дар речи.",
-      "en": "If Sukha falls in a movable sign and its rāśi lord is there, while Bhauma occupies the sixth [house] or Vyaya, the person loses the power of speech.",
-      "notes": "В caragehasamāyukto предположено окончание местного падежа, согласованное с sukhe.",
+      "number": "8",
+      "ru": "Если владыка Суты в шестом, восьмом или двенадцатом доме, в ниче или во враждебном раши, предскажи, что сын у него появится с трудом.",
+      "en": "If the lord of Suta is in the sixth, eighth or twelfth house, in nīca or in an enemy’s rāśi, predict that he will have a son only with difficulty.",
+      "notes": "",
       "uncertainties": [
-        "Связь подвижного знака, Сукхи и её владыки нарушена. Предложенное распределение положений предположительно."
+        "В обороте suteśaś ca sute tasya слово sute принято как указание на предмет суждения. Возможное дополнительное условие неясно."
+      ]
+    },
+    {
+      "number": "9",
+      "ru": "Если Путра-бхава приходится на кшетру Будхи или Манды и на неё смотрит Манда, соединённый с Манди, сыновья будут приёмными или им подобными.",
+      "en": "If Putra-bhāva falls in a kṣetra of Budha or Manda and is aspected by Manda in conjunction with Māndi, the sons will be adopted or the like.",
+      "notes": "Путра-бхава — тот же пятый дом. datta — сын, отданный в усыновление.",
+      "uncertainties": [
+        "В mande māndiyute dṛṣṭe нарушено согласование. Возможно также, что Манда и Манди оба участвуют в соединении или аспекте к дому."
       ]
     },
     {
       "number": "10",
-      "ru": "Если владыка лагны благой, владыка Сукхи в раши ничи, карака в Вьяя-бхаве, а владыка Сукхи связан с Лабхой…",
-      "en": "If the lord of the lagna is a benefic, the lord of Sukha occupies the rāśi of his nīca, the kāraka is in Vyaya-bhāva and the lord of Sukha is connected with Lābha…",
-      "notes": "Упоминание владыки Сукхи повторяется в обеих строках. В lābhasaṅgate выбрано общее «связан с Лабхой».",
-      "uncertainties": [
-        "Возможны отдельные сочетания. saumye может обозначать Будху."
-      ]
-    },
-    {
-      "number": "11",
-      "ru": "…когда наступит двенадцатый год, предскажи радость от средства передвижения. Если в Вахане Сурья, а владыка этой бхавы в своей учче…",
-      "en": "…predict the pleasure of a conveyance when the twelfth year begins. If Sūrya occupies Vāhana and the lord of this bhāva is in his own ucca…",
-      "notes": "dvadaśe принято за dvādaśe. Вахана «средство передвижения» здесь название четвёртого дома.",
+      "ru": "Если Рави и Чандра находятся вместе, в одной амшаке, человека вырастят три матери или же два отца.",
+      "en": "If Ravi and Candra are together in the same aṃśaka, the person will be brought up by three mothers or by two fathers.",
+      "notes": "В yadvā предполагается yad vā. dvipitrā принято по параллели с trimātṛbhiḥ.",
       "uncertainties": []
     },
     {
+      "number": "11",
+      "ru": "Если в пятом доме сошлись шесть грах, его владыка занимает раши Вьяи, а владыка лагны и Инду сильны, появится приёмный сын.",
+      "en": "If six grahas come together in the fifth house, its lord occupies the rāśi of Vyaya, and both the lord of the lagna and Indu are strong, there will be an adopted son.",
+      "notes": "",
+      "uncertainties": [
+        "dattasutodbhavaḥ может означать также рождение человека, которого отдадут в усыновление."
+      ]
+    },
+    {
       "number": "12",
-      "ru": "…и соединён с Шукрой, на тридцать втором году появится средство передвижения. Если владыка Бандху соединён с владыкой Кармы и занимает амшу возвышения…",
-      "en": "…and joined to Śukra, a conveyance will come in the thirty-second year. If the lord of Bandhu is joined to the lord of Karma and occupies an aṃśa of exaltation…",
-      "notes": "saṇyute прочитано как saṃyute. tuṅga «высокий» в tuṅgāṃśa понято как возвышение.",
+      "ru": "Если на Суту смотрят сильные Джня, Джива и Шукра, а владыка Суты наделён силой, сыновей будет много.",
+      "en": "If strong Jña, Jīva and Śukra aspect Suta and the lord of Suta is powerful, there will be many sons.",
+      "notes": "Джня — Будха, Джива — Гуру.",
       "uncertainties": []
     },
     {
       "number": "13",
-      "ru": "…на сорок втором году человек обретёт средство передвижения. Если владыка Лабхи стоит в раши Сукхи, а владыка Сукхи связан с Лабхой…",
-      "en": "…the person will acquire a conveyance in the forty-second year. If the lord of Lābha occupies the rāśi of Sukha and the lord of Sukha is connected with Lābha…",
+      "ru": "Если владыка Суты соединён с Чандрой или находится в его дрешкане, пусть знаток судеб предскажет рождение дочери.",
+      "en": "If the lord of Suta joins Candra or occupies his dreṣkāṇa, let the reader of destinies predict the birth of a daughter.",
       "notes": "",
       "uncertainties": []
     },
     {
       "number": "14",
-      "ru": "…с наступлением двенадцатого года рождённый обретёт средство передвижения. Когда бхава благоприятна, плод благой, когда пагубна — иной.",
-      "en": "…the person born will acquire a conveyance at the start of the twelfth year. When the bhāva is favourable the result is good, and when it is malefic the result is otherwise.",
-      "notes": "vastare прочитано как vatsare. Второе упоминание двенадцатого года сохранено.",
+      "ru": "Если владыка Суты в подвижном раши, Видху соединён с Раху, а Манда занимает дом Путры, скажи, что ребёнок зачат от другого мужчины.",
+      "en": "If the lord of Suta is in a movable rāśi, Vidhu joins Rāhu and Manda occupies the house of Putra, say that the child was fathered by another man.",
+      "notes": "Видху — Чандра.",
+      "uncertainties": []
+    },
+    {
+      "number": "15",
+      "ru": "Если Чандра в восьмом от лагны, а Гуру в восьмом от Чандры, в соединении с пагубными грахами или под их взглядом, [ребёнок] несомненно зачат от другого мужчины.",
+      "en": "If Candra is eighth from the lagna and Guru eighth from Candra, joined or aspected by malefic grahas, [the child] was undoubtedly fathered by another man.",
+      "notes": "",
+      "uncertainties": [
+        "yute dṛṣṭe отнесено к ближайшему gurau. Возможно отнесение к Чандре."
+      ]
+    },
+    {
+      "number": "16",
+      "ru": "Если владыка дома Путры в своей учче, во втором доме или в триконе от лагны и соединён с Гуру либо получает его взгляд, человека ждёт счастье иметь сыновей.",
+      "en": "If the lord of the house of Putra is in his own ucca, in the second house or in a trikoṇa from the lagna, and joins Guru or receives his aspect, the person will have the good fortune of sons.",
+      "notes": "В dvitrikoṇage принято dvi «второй» и trikoṇa «трикона».",
+      "uncertainties": [
+        "Возможен смысл «в одной из двух трикон»."
+      ]
+    },
+    {
+      "number": "17",
+      "ru": "Если в Суте три или четыре пагубные [грахи] и ни одной благой, а владыка Суты в раши своей ничи, ребёнок окажется в низком положении.",
+      "en": "If Suta holds three or four malefics and no benefic, and its lord is in the rāśi of his nīca, the child will be of low standing.",
+      "notes": "",
+      "uncertainties": [
+        "Характер низкого положения не уточнён."
+      ]
+    },
+    {
+      "number": "18",
+      "ru": "Если Джива в доме Путры, а владыка этого дома соединён с Бхригу, рождение сына приходится на тридцать второй и тридцать третий годы жизни.",
+      "en": "If Jīva occupies the house of Putra and its lord joins Bhṛgu, the thirty-second and thirty-third years are indicated for the birth of a son.",
+      "notes": "Бхригу — Шукра. Сохранено соединительное ca.",
+      "uncertainties": []
+    },
+    {
+      "number": "19",
+      "ru": "Если владыка Суты в кендре в соединении с каракой, укажи для рождения сына тридцать шестой и тридцатый годы.",
+      "en": "If the lord of Suta is in a kendra together with the kāraka, indicate the thirty-sixth and thirtieth years for the birth of a son.",
+      "notes": "Порядок чисел сохранён. Карака сына здесь по имени не назван.",
+      "uncertainties": []
+    },
+    {
+      "number": "20",
+      "ru": "Если Джива в Бхагье от лагны, а Бхригу в Бхагье от Дживы или если владыка лагны соединён с Бхригу, предскажи сына на сороковом году.",
+      "en": "If Jīva is ninth from the lagna and Bhṛgu ninth from Jīva, or if the lord of the lagna joins Bhṛgu, predict a son in the fortieth year.",
+      "notes": "Бхагья — девятый дом.",
+      "uncertainties": [
+        "Неясно, сохраняется ли первое условие при втором варианте."
+      ]
+    },
+    {
+      "number": "21",
+      "ru": "Если Раху в доме Путры, а его владыка соединён с пагубной [грахой], Джива в раши своей ничи приносит смерть сына на тридцать втором году.",
+      "en": "When Rāhu is in the house of Putra and its lord joins a malefic, Jīva in the rāśi of his nīca brings the death of a son in the thirty-second year.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "22",
+      "ru": "Если пагубная [граха] в пятом от Дживы и также в пятом от лагны, утрата сына приходится на тридцать шестой, тридцать третий и сороковой годы.",
+      "en": "If a malefic occupies the fifth from Jīva and also the fifth from the lagna, the years indicated for the loss of a son are the thirty-sixth, thirty-third and fortieth.",
+      "notes": "",
+      "uncertainties": [
+        "Неясно, требуется ли одна и та же граха в обоих отсчётах."
+      ]
+    },
+    {
+      "number": "23",
+      "ru": "Если лагна соединена с Манди, а владыка лагны в раши своей ничи, на пятьдесят шестом году человека охватит скорбь о сыне.",
+      "en": "If the lagna is joined with Māndi and its lord is in the rāśi of his nīca, grief over a son will overwhelm the person in his fifty-sixth year.",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "24",
+      "ru": "Если в четвёртом доме пагубная [граха] и в шестой бхаве тоже, если владыка Суты в точке высшей уччи в соединении с владыкой лагны…",
+      "en": "If there is a malefic in the fourth house and likewise in the sixth bhāva, if the lord of Suta is at the point of highest ucca in conjunction with the lord of the lagna…",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "25",
+      "ru": "…а карака соединён с благой [грахой], сыновей будет десять. Если Джива в точке высшей уччи, владыка Дханы соединён с Раху…",
+      "en": "…and the kāraka joins a benefic, there will be ten sons. If Jīva is at the point of highest ucca, the lord of Dhana joins Rāhu…",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "26",
+      "ru": "…а владыка Бхагьи занимает Бхагью, насчитывают девять сыновей. Если Джива в Путре или Бхагье, владыка Суты наделён силой…",
+      "en": "…and the lord of Bhāgya occupies Bhāgya, nine sons are counted. If Jīva is in Putra or Bhāgya, the lord of Suta is strong…",
+      "notes": "putrabhāgyagate принято как два возможных положения, пятый и девятый дома.",
+      "uncertainties": []
+    },
+    {
+      "number": "27",
+      "ru": "…а владыка Дханы в Карма-бхаве, сыновей будет столько, сколько Васу. Если Манда в пятом от пятого, а владыка Суты в самой Суте…",
+      "en": "…and the lord of Dhana is in Karma-bhāva, there will be as many sons as there are Vasus. If Manda is fifth from the fifth and the lord of Suta is in Suta itself…",
+      "notes": "Васу — восемь. Пятый от пятого при включительном счёте — девятый.",
+      "uncertainties": []
+    },
+    {
+      "number": "28",
+      "ru": "…предскажи семерых сыновей, а при второй беременности — близнецов. Если владыка Витты в пятом доме, а владыка Суты в Суте…",
+      "en": "…predict seven sons, with twins in the second pregnancy. If the lord of Vitta is in the fifth house and the lord of Suta is in Suta…",
+      "notes": "Витта — второй дом.",
+      "uncertainties": [
+        "dvigarbhe может обозначать и беременность двойней. Порядковое значение dvi предположительно."
+      ]
+    },
+    {
+      "number": "29",
+      "ru": "…у него родятся шесть сыновей и трое из них умрут. Если Джива в пятом от Манды, а Шани в пятом от Дживы…",
+      "en": "…six sons will be born to him, and three of them will die. If Jīva is fifth from Manda and Śani fifth from Jīva…",
+      "notes": "Манда и Шани — одна граха.",
+      "uncertainties": [
+        "При обычном счёте оба положения одновременно невозможны. Возможно, перечислены альтернативы."
+      ]
+    },
+    {
+      "number": "30",
+      "ru": "…и в раши Суты есть пагубная [граха], предскажи одного сына. Или же, если в пятом есть пагубная [граха], а Шани в пятом от Дживы…",
+      "en": "…and a malefic is in the rāśi of Suta, predict one son. Or if there is a malefic in the fifth and Śani is fifth from Jīva…",
+      "notes": "",
+      "uncertainties": []
+    },
+    {
+      "number": "31",
+      "ru": "…[предскажи] обретение сына от другой жены. У него будет три жены. Если в пятом есть пагубная [граха], Шани в пятом от Дживы…",
+      "en": "…[predict] a son by another wife. He will have three wives. If there is a malefic in the fifth, Śani is fifth from Jīva…",
+      "notes": "Во второй половине почти дословно повторено условие из 16.30. Оно продолжается в 16.32.",
+      "uncertainties": []
+    },
+    {
+      "number": "32",
+      "ru": "…владыка лагны в Дхана-бхаве, а владыка Суты соединён с Бхаумой, каждый ребёнок умрёт, едва родившись, а сам человек проживёт долго.",
+      "en": "…the lord of the lagna is in Dhana-bhāva and the lord of Suta joins Bhauma, each child will die as soon as it is born, while the man himself will live long.",
+      "notes": "Бхаума — Куджа. В обороте jātaṃ jātaṃ śiśuṃ hanti действие приписано сочетанию грах.",
       "uncertainties": []
     }
   ]

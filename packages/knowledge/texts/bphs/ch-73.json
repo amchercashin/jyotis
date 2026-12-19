@@ -20,161 +20,273 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथ रश्मीन् प्रवक्ष्यामि ग्रहाणां द्विजसत्तम ।\nदिन् नवेष्विषुसप्ताष्टशराः स्वोच्चे करो रवेः",
-      "iast": "atha raśmīn pravakṣyāmi grahāṇāṃ dvijasattama |\ndin naveṣviṣusaptāṣṭaśarāḥ svocce karo raveḥ"
+      "iast": "atha raśmīn pravakṣyāmi grahāṇāṃ dvijasattama |\ndin naveṣviṣusaptāṣṭaśarāḥ svocce karo raveḥ",
+      "workingTranslation": {
+        "ru": "Теперь, о лучший из дваждырождённых, я расскажу о лучах грах. В собственном возвышении число лучей, начиная с Рави, — «[стороны света]», девять, «стрелы», «стрелы», семь, восемь, «стрелы».",
+        "en": "Now, O foremost of the twice-born, I shall tell you of the rays of the grahas. At their respective exaltations the numbers of rays, beginning with Ravi, are “[directions]”, nine, “arrows”, “arrows”, seven, eight and “arrows”."
+      },
+      "commentary": {
+        "ru": "Первое слово-число повреждено. В конце дано только raveḥ «Рави».",
+        "en": "The first word numeral is corrupt. Only raveḥ, “of Ravi”, appears at the end."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "नीच खं चान्तरे प्रोक्ता रश्मयश्चानुपात्तः ।\nनीचोनं तु ग्रहं भार्धाधिकं चक्राद्विशोधयेत्",
-      "iast": "nīca khaṃ cāntare proktā raśmayaścānupāttaḥ |\nnīconaṃ tu grahaṃ bhārdhādhikaṃ cakrādviśodhayet"
+      "iast": "nīca khaṃ cāntare proktā raśmayaścānupāttaḥ |\nnīconaṃ tu grahaṃ bhārdhādhikaṃ cakrādviśodhayet",
+      "workingTranslation": {
+        "ru": "В падении — «небо». Между этими точками число лучей, как сказано, определяют по пропорции. Вычти из [долготы] грахи точку падения. Если разность больше половины круга, вычти её из полного круга.",
+        "en": "At debilitation the number is “sky”. Between these points the rays are said to be found by proportion. Subtract the point of debilitation from the [longitude of the] graha. If the difference exceeds half a circle, subtract it from a full circle."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "स्वीयरश्मिहतं षड्भिर्भजेत् स्यू रश्मयः स्वकाः ।\nअपरैरत्र संस्कारविशेषः कथितो यथा",
-      "iast": "svīyaraśmihataṃ ṣaḍbhirbhajet syū raśmayaḥ svakāḥ |\naparairatra saṃskāraviśeṣaḥ kathito yathā"
+      "iast": "svīyaraśmihataṃ ṣaḍbhirbhajet syū raśmayaḥ svakāḥ |\naparairatra saṃskāraviśeṣaḥ kathito yathā",
+      "workingTranslation": {
+        "ru": "Умножь полученное на собственное число лучей [грахи] и раздели на шесть. Получатся её лучи. Другие учителя приводят здесь особую поправку…",
+        "en": "Multiply the result by the graha’s own number of rays and divide by six. This gives its rays. Other teachers give a further correction here…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "स्वोच्चभे ते त्रिगुणिताः स्वत्रिकोणे द्विसंगुणाः ।\nस्वमे त्रिघ्ना द्विसंभक्ता अधिमित्रगृहे तथा",
-      "iast": "svoccabhe te triguṇitāḥ svatrikoṇe dvisaṃguṇāḥ |\nsvame trighnā dvisaṃbhaktā adhimitragṛhe tathā"
+      "iast": "svoccabhe te triguṇitāḥ svatrikoṇe dvisaṃguṇāḥ |\nsvame trighnā dvisaṃbhaktā adhimitragṛhe tathā",
+      "workingTranslation": {
+        "ru": "…в знаке собственного возвышения утрой число лучей, в собственной триконе удвой, в своём знаке умножь на три и раздели на два, а в доме большого друга…",
+        "en": "…in the graha’s sign of exaltation triple its rays, in its own trikoṇa double them, in its own sign multiply by three and divide by two, and in the house of a great friend…"
+      },
+      "commentary": {
+        "ru": "Возможно, svatrikoṇa обозначает мулатрикону.",
+        "en": "svatrikoṇa may denote mūlatrikoṇa."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "वेदघ्ना रामसंभक्ता मित्रमे षड्गुणास्ततः ।\nपञ्चभक्तास्तथा शत्रुगृहे चेद् दलिताः कराः",
-      "iast": "vedaghnā rāmasaṃbhaktā mitrame ṣaḍguṇāstataḥ |\npañcabhaktāstathā śatrugṛhe ced dalitāḥ karāḥ"
+      "iast": "vedaghnā rāmasaṃbhaktā mitrame ṣaḍguṇāstataḥ |\npañcabhaktāstathā śatrugṛhe ced dalitāḥ karāḥ",
+      "workingTranslation": {
+        "ru": "…умножь на «Веды» и раздели на «Рам». В знаке друга умножь на шесть и затем раздели на пять. В доме врага число лучей уменьши вдвое.",
+        "en": "…multiply by the “Vedas” and divide by the “Rāmas”. In a friend’s sign multiply by six and then divide by five. In an enemy’s house halve the rays."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "अधिशत्रुगृहे द्विघ्नाः पञ्चभक्ताः समे समाः ।\nशनिशुक्रौ विना ताराग्रहा अस्ते गता यदि",
-      "iast": "adhiśatrugṛhe dvighnāḥ pañcabhaktāḥ same samāḥ |\nśaniśukrau vinā tārāgrahā aste gatā yadi"
+      "iast": "adhiśatrugṛhe dvighnāḥ pañcabhaktāḥ same samāḥ |\nśaniśukrau vinā tārāgrahā aste gatā yadi",
+      "workingTranslation": {
+        "ru": "В доме большого врага умножь их на два и раздели на пять. В нейтральном доме они остаются без изменения. Если тара-грахи, кроме Шани и Шукры, сожжены…",
+        "en": "In the house of a great enemy multiply them by two and divide by five. In a neutral house they remain unchanged. If the tārā grahas other than Śani and Śukra are combust…"
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "विरश्मयो भवन्त्येवं ज्ञेयाः स्पष्टकरा द्विज ।\nरश्मियोगवशादेवं फलं वाच्यं विचक्षणैः",
-      "iast": "viraśmayo bhavantyevaṃ jñeyāḥ spaṣṭakarā dvija |\nraśmiyogavaśādevaṃ phalaṃ vācyaṃ vicakṣaṇaiḥ"
+      "iast": "viraśmayo bhavantyevaṃ jñeyāḥ spaṣṭakarā dvija |\nraśmiyogavaśādevaṃ phalaṃ vācyaṃ vicakṣaṇaiḥ",
+      "workingTranslation": {
+        "ru": "…они вовсе лишаются лучей. Так, о дваждырождённый, определяют точное число лучей. По сумме лучей знатоки должны предсказывать плод следующим образом.",
+        "en": "…they lose all their rays. This, O twice-born one, is how to determine the exact number of rays. From the sum of the rays the discerning should predict the result as follows."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "एकादि पञ्चपर्यन्तं रश्मिसंख्या भवेद्यदि ।\nदरिद्रा दुःखसंतप्ता अपि जाताः कुलोत्तमे",
-      "iast": "ekādi pañcaparyantaṃ raśmisaṃkhyā bhavedyadi |\ndaridrā duḥkhasaṃtaptā api jātāḥ kulottame"
+      "iast": "ekādi pañcaparyantaṃ raśmisaṃkhyā bhavedyadi |\ndaridrā duḥkhasaṃtaptā api jātāḥ kulottame",
+      "workingTranslation": {
+        "ru": "Если число лучей от одного до пяти, даже рождённые в самом знатном роду бедны и измучены горем.",
+        "en": "If there are from one to five rays, even those born in the noblest family are poor and tormented by sorrow."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "परतो दशकं यावत् निर्धना भारवासकाः ।\nस्त्रीपुत्रगृहहीनाश्च जायन्ते मनुजा भुवि",
-      "iast": "parato daśakaṃ yāvat nirdhanā bhāravāsakāḥ |\nstrīputragṛhahīnāśca jāyante manujā bhuvi"
+      "iast": "parato daśakaṃ yāvat nirdhanā bhāravāsakāḥ |\nstrīputragṛhahīnāśca jāyante manujā bhuvi",
+      "workingTranslation": {
+        "ru": "Свыше пяти и до десяти включительно на свет рождаются бедняки, носильщики тяжестей, лишённые жены, сыновей и дома.",
+        "en": "With more than five and up to ten rays, men are born poor, bearers of burdens, without wife, sons or home."
+      },
+      "commentary": {
+        "ru": "Название занятия повреждено.",
+        "en": "The occupation’s name is corrupt."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "अकादशस्वल्पपुत्राः स्वल्पवित्ताश्च मानवाः ।\nद्वादशस्वल्पवित्ताश्च धूर्ता मूर्खाश्च निर्बलाः",
-      "iast": "akādaśasvalpaputrāḥ svalpavittāśca mānavāḥ |\ndvādaśasvalpavittāśca dhūrtā mūrkhāśca nirbalāḥ"
+      "iast": "akādaśasvalpaputrāḥ svalpavittāśca mānavāḥ |\ndvādaśasvalpavittāśca dhūrtā mūrkhāśca nirbalāḥ",
+      "workingTranslation": {
+        "ru": "При одиннадцати у людей мало сыновей и мало имущества. При двенадцати у них мало имущества, они плутоваты, глупы и слабы.",
+        "en": "With eleven, men have few sons and little wealth. With twelve, they have little wealth and are deceitful, foolish and weak."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "चौर्यकर्मरता नित्यं चेत् त्रयोदश रश्मयः ।\nचतुर्दशसु धर्मात्मा कुटुम्बानां च पोषकाः",
-      "iast": "cauryakarmaratā nityaṃ cet trayodaśa raśmayaḥ |\ncaturdaśasu dharmātmā kuṭumbānāṃ ca poṣakāḥ"
+      "iast": "cauryakarmaratā nityaṃ cet trayodaśa raśmayaḥ |\ncaturdaśasu dharmātmā kuṭumbānāṃ ca poṣakāḥ",
+      "workingTranslation": {
+        "ru": "При тринадцати лучах люди постоянно предаются воровству. При четырнадцати следуют дхарме и содержат свои семьи.",
+        "en": "With thirteen rays people constantly engage in theft. With fourteen they follow dharma and provide for their families."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "कुलोचितक्रियासक्तो धनविद्यासमन्वितः ।\nरश्मिभिः पञ्चदशभिः सर्वविद्यागुणान्वितः",
-      "iast": "kulocitakriyāsakto dhanavidyāsamanvitaḥ |\nraśmibhiḥ pañcadaśabhiḥ sarvavidyāguṇānvitaḥ"
+      "iast": "kulocitakriyāsakto dhanavidyāsamanvitaḥ |\nraśmibhiḥ pañcadaśabhiḥ sarvavidyāguṇānvitaḥ",
+      "workingTranslation": {
+        "ru": "При пятнадцати лучах человек предан занятиям, подобающим его роду, наделён богатством и знанием, сведущ во всех науках и полон достоинств…",
+        "en": "With fifteen rays a man devotes himself to pursuits befitting his family, possesses wealth and learning, is versed in every science and endowed with virtues…"
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "स्ववंशमुख्यो धनवानित्याह भगवान् विधिः ।\nपरतश्च कुलेशाना बहुभृत्या कुटुम्बिनः",
-      "iast": "svavaṃśamukhyo dhanavānityāha bhagavān vidhiḥ |\nparataśca kuleśānā bahubhṛtyā kuṭumbinaḥ"
+      "iast": "svavaṃśamukhyo dhanavānityāha bhagavān vidhiḥ |\nparataśca kuleśānā bahubhṛtyā kuṭumbinaḥ",
+      "workingTranslation": {
+        "ru": "…богат и стоит во главе своего рода. Так сказал владыка Видхи. Далее [рождаются] главы родов, люди со множеством слуг, семейные люди…",
+        "en": "…is wealthy and stands at the head of his lineage. So said the venerable Vidhi. Beyond this [are born] heads of families, men with many servants, householders…"
+      },
+      "commentary": {
+        "ru": "Отдельные числа от 16 до 20 к признакам явно не приписаны.",
+        "en": "The individual numbers from 16 to 20 are not explicitly assigned to the traits."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "कीर्तिमन्तो जनैः पूर्णाः सर्वे च सुखिनः क्रमात् ।\nपञ्चाशज्जनपालश्चेदेकविंशतिरश्मयः",
-      "iast": "kīrtimanto janaiḥ pūrṇāḥ sarve ca sukhinaḥ kramāt |\npañcāśajjanapālaścedekaviṃśatiraśmayaḥ"
+      "iast": "kīrtimanto janaiḥ pūrṇāḥ sarve ca sukhinaḥ kramāt |\npañcāśajjanapālaścedekaviṃśatiraśmayaḥ",
+      "workingTranslation": {
+        "ru": "…люди славные, окружённые множеством людей, и все они счастливы, [таковы плоды] по порядку. При двадцати одном луче человек опекает пятьдесят человек.",
+        "en": "…men of renown and men surrounded by crowds, all of them happy. [These are the results] in order. With twenty-one rays a man looks after fifty people."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "दानशीलः कृपायुक्तो द्वाविंशतिसुरश्मिषु ।\nसुखयुक् सौम्यशीलश्चेत् त्रयोविंशतिरश्मयः",
-      "iast": "dānaśīlaḥ kṛpāyukto dvāviṃśatisuraśmiṣu |\nsukhayuk saumyaśīlaścet trayoviṃśatiraśmayaḥ"
+      "iast": "dānaśīlaḥ kṛpāyukto dvāviṃśatisuraśmiṣu |\nsukhayuk saumyaśīlaścet trayoviṃśatiraśmayaḥ",
+      "workingTranslation": {
+        "ru": "При двадцати двух лучах он щедр и сострадателен. При двадцати трёх лучах он счастлив и кроток нравом.",
+        "en": "With twenty-two rays he is generous and compassionate. With twenty-three rays he is happy and gentle by nature."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "आत्रिंशत् परतः श्रीमान् सर्वसत्त्वसमन्वितः ।\nराजप्रियश्च तेजस्वी जनैश्च बहुभिर्वृतः",
-      "iast": "ātriṃśat parataḥ śrīmān sarvasattvasamanvitaḥ |\nrājapriyaśca tejasvī janaiśca bahubhirvṛtaḥ"
+      "iast": "ātriṃśat parataḥ śrīmān sarvasattvasamanvitaḥ |\nrājapriyaśca tejasvī janaiśca bahubhirvṛtaḥ",
+      "workingTranslation": {
+        "ru": "Далее вплоть до тридцати он благоденствует, исполнен всяческой силы, любим царём, блистателен и окружён множеством людей.",
+        "en": "From there up to thirty he prospers, is endowed with every kind of strength, is dear to the king, is radiant and has many people around him."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "अत ऊर्ध्वं तु सामन्तश्चत्वारिंशत् करावधि ।\nजनानां शतमारब्य सहस्रावधिपोषकः",
-      "iast": "ata ūrdhvaṃ tu sāmantaścatvāriṃśat karāvadhi |\njanānāṃ śatamārabya sahasrāvadhipoṣakaḥ"
+      "iast": "ata ūrdhvaṃ tu sāmantaścatvāriṃśat karāvadhi |\njanānāṃ śatamārabya sahasrāvadhipoṣakaḥ",
+      "workingTranslation": {
+        "ru": "Свыше этого и до сорока лучей он вассальный князь, на его содержании от ста до тысячи человек.",
+        "en": "Above that and up to forty rays he is a vassal prince who supports between a hundred and a thousand people."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "अत ऊर्ध्वन्तु भूपालः पंचाशत् करिणावधि ।\nतत ऊर्ध्वकरैर्विप्र चक्रवर्ती नृपो भवेत्",
-      "iast": "ata ūrdhvantu bhūpālaḥ paṃcāśat kariṇāvadhi |\ntata ūrdhvakarairvipra cakravartī nṛpo bhavet"
+      "iast": "ata ūrdhvantu bhūpālaḥ paṃcāśat kariṇāvadhi |\ntata ūrdhvakarairvipra cakravartī nṛpo bhavet",
+      "workingTranslation": {
+        "ru": "Свыше этого и до пятидесяти лучей он правитель земли. При ещё большем числе лучей, о брахман, он станет царём-чакравартином.",
+        "en": "Above that and up to fifty rays he is a ruler of the land. With still more rays, O Brahmin, he becomes a cakravartin king."
+      },
+      "commentary": {
+        "ru": "Форма kariṇā допускает связь со словом «слон», но нарушает ряд чисел лучей.",
+        "en": "kariṇā could relate to “elephant” but would disrupt the sequence of ray counts."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "एवं प्रसूतिकालोत्थनभोगकरसम्भवम् ।\nकुलक्रमनुसारेण जातकस्य फलं वदेत्",
-      "iast": "evaṃ prasūtikālotthanabhogakarasambhavam |\nkulakramanusāreṇa jātakasya phalaṃ vadet"
+      "iast": "evaṃ prasūtikālotthanabhogakarasambhavam |\nkulakramanusāreṇa jātakasya phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Так предсказывай рождённому плод, исходящий от лучей небесных странников в час рождения, сообразуясь с порядком, принятым в его роду.",
+        "en": "Thus predict for the native the result arising from the rays of the wanderers of the sky at the time of birth, taking the customs of his lineage into account."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "क्षत्रियश्चक्रवर्ती वैश्यो राजा प्रजायते ।\nशूद्रश्च सधनो विप्रो यज्ञकर्मक्रियारतः",
-      "iast": "kṣatriyaścakravartī vaiśyo rājā prajāyate |\nśūdraśca sadhano vipro yajñakarmakriyārataḥ"
+      "iast": "kṣatriyaścakravartī vaiśyo rājā prajāyate |\nśūdraśca sadhano vipro yajñakarmakriyārataḥ",
+      "workingTranslation": {
+        "ru": "Кшатрий становится чакравартином, вайшья — царём, шудра — состоятельным человеком, а брахман усердно совершает жертвенные обряды.",
+        "en": "A Kṣatriya becomes a cakravartin, a Vaiśya a king, a Śūdra a man of wealth, and a Brahmin devotes himself to performing sacrifices."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "उच्चाभिमुखखेटस्य कराः पुष्टफलप्रदाः ।\nनीचाभिमुखखेटस्य ततो न्यूनफलप्र्दाः",
-      "iast": "uccābhimukhakheṭasya karāḥ puṣṭaphalapradāḥ |\nnīcābhimukhakheṭasya tato nyūnaphalaprdāḥ"
+      "iast": "uccābhimukhakheṭasya karāḥ puṣṭaphalapradāḥ |\nnīcābhimukhakheṭasya tato nyūnaphalaprdāḥ",
+      "workingTranslation": {
+        "ru": "Лучи кхеты, движущейся к возвышению, дают обильный плод. Лучи кхеты, движущейся к падению, дают плод меньший.",
+        "en": "The rays of a kheṭa moving towards exaltation yield abundant results. Those of a kheṭa moving towards debilitation yield less."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "सर्वेषामेव खेटानामेवं रश्मिवशाद्द्विज ।\nशुभं वाऽप्यशुभं चापि फलं भवति देहिनाम्",
-      "iast": "sarveṣāmeva kheṭānāmevaṃ raśmivaśāddvija |\nśubhaṃ vā'pyaśubhaṃ cāpi phalaṃ bhavati dehinām"
+      "iast": "sarveṣāmeva kheṭānāmevaṃ raśmivaśāddvija |\nśubhaṃ vā'pyaśubhaṃ cāpi phalaṃ bhavati dehinām",
+      "workingTranslation": {
+        "ru": "Так, о дваждырождённый, от лучей всех кхет зависит, каким будет плод для воплощённых существ, благим или дурным.",
+        "en": "Thus, O twice-born one, the rays of all the kheṭas determine whether the result for embodied beings will be good or ill."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "रश्मिज्ञानं विना सम्यक् न फलं ज्ञातुमर्हति ।\nतस्माद्रश्मीन् प्रसाध्यैव फलं वाच्यं विचक्षणैः",
-      "iast": "raśmijñānaṃ vinā samyak na phalaṃ jñātumarhati |\ntasmādraśmīn prasādhyaiva phalaṃ vācyaṃ vicakṣaṇaiḥ"
+      "iast": "raśmijñānaṃ vinā samyak na phalaṃ jñātumarhati |\ntasmādraśmīn prasādhyaiva phalaṃ vācyaṃ vicakṣaṇaiḥ",
+      "workingTranslation": {
+        "ru": "Без знания лучей нельзя верно узнать плод. Поэтому знатоки должны предсказывать плод, лишь вычислив лучи.",
+        "en": "Without knowing the rays one cannot rightly ascertain the result. The discerning should therefore predict the result only after calculating the rays."
+      }
     }
   ]
 }

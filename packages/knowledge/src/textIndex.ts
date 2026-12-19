@@ -404,12 +404,14 @@ export function validateCorpusManifest(raw: unknown): CorpusManifest {
           typeof c.chapter === 'number' || typeof c.chapter === 'string'
             ? normalizeChapterKey(c.chapter)
             : '';
+        const edition = asOptionalNonEmptyString(c.edition);
         const assetPath = asOptionalNonEmptyString(c.assetPath) ?? '';
         const titleObj =
           c.title && typeof c.title === 'object' ? (c.title as Record<string, unknown>) : null;
         return {
           chapter,
           assetPath,
+          ...(edition ? { edition } : {}),
           title: {
             ru: asOptionalNonEmptyString(titleObj?.ru) ?? `Глава ${chapter}`,
             en: asOptionalNonEmptyString(titleObj?.en) ?? `Chapter ${chapter}`,

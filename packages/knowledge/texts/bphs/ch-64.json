@@ -20,406 +20,694 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "जगध्ढिथाय प्रोक्थानि पुरा यानि पुरारिणा ।\nथानि चक्रान्थर्धशाफलानि कठयाम्यहम्",
-      "iast": "jagadhḍhithāya prokthāni purā yāni purāriṇā |\nthāni cakrānthardhaśāphalāni kaṭhayāmyaham"
+      "iast": "jagadhḍhithāya prokthāni purā yāni purāriṇā |\nthāni cakrānthardhaśāphalāni kaṭhayāmyaham",
+      "workingTranslation": {
+        "ru": "Я расскажу о плодах антардаш Чакры, о которых некогда говорил Пурари на благо мира.",
+        "en": "I shall tell you the results of the antardaśās of the Cakra, which Purāri proclaimed long ago for the good of the world."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "मेषांशे स्वान्थरे भौमे ज्वरश्च व्रणसम्भवः ।\nबुढशुक्रेन्धुजीवेषु सुखं शथ्रुभयं रवौ",
-      "iast": "meṣāṃśe svānthare bhaume jvaraśca vraṇasambhavaḥ |\nbuḍhaśukrendhujīveṣu sukhaṃ śathrubhayaṃ ravau"
+      "iast": "meṣāṃśe svānthare bhaume jvaraśca vraṇasambhavaḥ |\nbuḍhaśukrendhujīveṣu sukhaṃ śathrubhayaṃ ravau",
+      "workingTranslation": {
+        "ru": "В амше Меши собственная антардаша Бхаумы приносит лихорадку и появление ран. При Будхе, Шукре, Инду и Дживе — счастье, при Рави — страх перед врагами.",
+        "en": "In the aṃśa of Meṣa, Bhauma’s own antardaśā brings fever and wounds. Budha, Śukra, Indu and Jīva bring happiness, and Ravi brings fear of enemies."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "व्त्ऱ्षांशे स्वान्थरे सौरे कलहो रोगसम्भवः ।\nविध्यालाभस्थनौ सौख्यं गुरौ थथ्र गथे फलम्",
-      "iast": "vtṟṣāṃśe svānthare saure kalaho rogasambhavaḥ |\nvidhyālābhasthanau saukhyaṃ gurau thathra gathe phalam"
+      "iast": "vtṟṣāṃśe svānthare saure kalaho rogasambhavaḥ |\nvidhyālābhasthanau saukhyaṃ gurau thathra gathe phalam",
+      "workingTranslation": {
+        "ru": "В амше Вриши в собственную антардашу Сауры возникают ссора и болезнь. Когда туда вступает Гуру, плодом будут приобретение знаний и телесное благополучие.",
+        "en": "In the aṃśa of Vṛṣa, Saura’s own antardaśā brings a quarrel and illness. When Guru enters there, the result is the acquisition of learning and bodily comfort."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "धेशथ्यागो म्त्ऱ्थिर्वापि शस्थ्रघाथो ज्वरोऽठवा ।\nव्त्ऱ्षभस्वांशके विप्र कुजे थथ्र गथे फलम्",
-      "iast": "dheśathyāgo mtṟthirvāpi śasthraghātho jvaro'ṭhavā |\nvtṟṣabhasvāṃśake vipra kuje thathra gathe phalam"
+      "iast": "dheśathyāgo mtṟthirvāpi śasthraghātho jvaro'ṭhavā |\nvtṟṣabhasvāṃśake vipra kuje thathra gathe phalam",
+      "workingTranslation": {
+        "ru": "О брахман, когда Куджа вступает в собственную амшу во Вришабхе, плодом будет отъезд из своей страны или смерть, рана от оружия или лихорадка.",
+        "en": "O Brahmin, when Kuja enters his own aṃśa in Vṛṣabha, the result is departure from one’s country or death, a wound from a weapon or fever."
+      },
+      "commentary": {
+        "ru": "Возможно, выражение целиком относится к амше самого знака.",
+        "en": "The whole phrase may refer to an aṃśa of the sign itself."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "वस्थ्राभरणलाभश्च स्थ्रीसुयोगो महथ् सुखम् ।\nशुक्रेन्धुसुथचन्ध्रेषु व्त्ऱ्षभस्वांशके फलम्",
-      "iast": "vasthrābharaṇalābhaśca sthrīsuyogo mahath sukham |\nśukrendhusuthacandhreṣu vtṟṣabhasvāṃśake phalam"
+      "iast": "vasthrābharaṇalābhaśca sthrīsuyogo mahath sukham |\nśukrendhusuthacandhreṣu vtṟṣabhasvāṃśake phalam",
+      "workingTranslation": {
+        "ru": "В собственной амше во Вришабхе при Шукре, Индусуте и Чандре плодом будут приобретение одежды и украшений, счастливый союз с женщиной и великая радость.",
+        "en": "In the respective aṃśas of Śukra, Indusuta and Candra in Vṛṣabha, the results are the acquisition of clothes and ornaments, a happy union with a woman and great joy."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "न्त्ऱ्पाध् भयं पिथ्त्ऱ्म्त्ऱ्थिः स्ववधाध्यैर्भयं रवौ ।\nमिठुने स्वांशके शुक्रे ढनवस्थ्रसमागमः",
-      "iast": "ntṟpādh bhayaṃ pithtṟmtṟthiḥ svavadhādhyairbhayaṃ ravau |\nmiṭhune svāṃśake śukre ḍhanavasthrasamāgamaḥ"
+      "iast": "ntṟpādh bhayaṃ pithtṟmtṟthiḥ svavadhādhyairbhayaṃ ravau |\nmiṭhune svāṃśake śukre ḍhanavasthrasamāgamaḥ",
+      "workingTranslation": {
+        "ru": "При Рави — страх перед царём, смерть отца и опасение, что самого убьют или постигнет иная беда. В Митхуне в собственной амше Шукры — приток денег и одежды.",
+        "en": "Ravi brings fear of the king, the father’s death and fear of being killed or suffering some other calamity. In Mithuna, Śukra’s own aṃśa brings money and clothes."
+      },
+      "commentary": {
+        "ru": "В первом полустишии знак не назван.",
+        "en": "The first half leaves the sign unnamed."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "पिथ्त्ऱ्माथ्त्ऱ्म्त्ऱ्थेर्भीथिर्ज्वरश्च व्रणसम्भवः ।\nधूरधेशप्रयाणं च मिठुने स्वांशके कुजे",
-      "iast": "pithtṟmāthtṟmtṟtherbhīthirjvaraśca vraṇasambhavaḥ |\ndhūradheśaprayāṇaṃ ca miṭhune svāṃśake kuje"
+      "iast": "pithtṟmāthtṟmtṟtherbhīthirjvaraśca vraṇasambhavaḥ |\ndhūradheśaprayāṇaṃ ca miṭhune svāṃśake kuje",
+      "workingTranslation": {
+        "ru": "В Митхуне в собственной амше Куджи — страх смерти отца и матери, лихорадка, появление ран и путешествие в далёкую страну.",
+        "en": "In Mithuna, Kuja’s own aṃśa brings fear of the death of father and mother, fever, wounds and a journey to a distant land."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "बुध्ढिविध्याविव्त्ऱ्ध्ढिश्च महाविभवसम्भवः ।\nलोके मानश्च प्रीथिश्च मिठेने स्वांशके गुरौ",
-      "iast": "budhḍhividhyāvivtṟdhḍhiśca mahāvibhavasambhavaḥ |\nloke mānaśca prīthiśca miṭhene svāṃśake gurau"
+      "iast": "budhḍhividhyāvivtṟdhḍhiśca mahāvibhavasambhavaḥ |\nloke mānaśca prīthiśca miṭhene svāṃśake gurau",
+      "workingTranslation": {
+        "ru": "В Митхуне в собственной амше Гуру растут разумение и знания, приходит великое благополучие, люди оказывают почёт и любовь.",
+        "en": "In Mithuna, Guru’s own aṃśa brings growth in understanding and learning, great prosperity and the respect and affection of others."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "विधेशगमनं व्याढिर्मरणं ढननाशनम् ।\nबन्ढुनाशोऽठवा विप्र मिठुने स्वांशके शनौ",
-      "iast": "vidheśagamanaṃ vyāḍhirmaraṇaṃ ḍhananāśanam |\nbanḍhunāśo'ṭhavā vipra miṭhune svāṃśake śanau"
+      "iast": "vidheśagamanaṃ vyāḍhirmaraṇaṃ ḍhananāśanam |\nbanḍhunāśo'ṭhavā vipra miṭhune svāṃśake śanau",
+      "workingTranslation": {
+        "ru": "О брахман, в Митхуне в собственной амше Шани — отъезд на чужбину, болезнь, смерть, потеря богатства или гибель родных.",
+        "en": "O Brahmin, in Mithuna, Śani’s own aṃśa brings travel abroad, illness, death, loss of wealth or the death of relatives."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "विध्यावस्थ्राधिलाभश्च धारपुथ्राधिजं सुखम् ।\nसर्वथ्र मानमाप्नोथि मिठुने स्वांशके बुढे",
-      "iast": "vidhyāvasthrādhilābhaśca dhāraputhrādhijaṃ sukham |\nsarvathra mānamāpnothi miṭhune svāṃśake buḍhe"
+      "iast": "vidhyāvasthrādhilābhaśca dhāraputhrādhijaṃ sukham |\nsarvathra mānamāpnothi miṭhune svāṃśake buḍhe",
+      "workingTranslation": {
+        "ru": "В Митхуне в собственной амше Будхи человек обретает знания, одежду и прочее, радуется жене, сыновьям и другим близким и повсюду пользуется почётом.",
+        "en": "In Mithuna, in Budha’s own aṃśa, the man gains learning, clothes and the like, finds happiness in his wife, sons and others, and wins honour everywhere."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "कर्क स्वांशगथे चन्ध्रे पुथ्रधारसुखं महथ् ।\nऐश्वर्यं लभथे लोके मानं प्रीथिं थठैव च",
-      "iast": "karka svāṃśagathe candhre puthradhārasukhaṃ mahath |\naiśvaryaṃ labhathe loke mānaṃ prīthiṃ thaṭhaiva ca"
+      "iast": "karka svāṃśagathe candhre puthradhārasukhaṃ mahath |\naiśvaryaṃ labhathe loke mānaṃ prīthiṃ thaṭhaiva ca",
+      "workingTranslation": {
+        "ru": "Когда Чандра вступает в собственную амшу в Карке, велико счастье от сыновей и жены. Человек приобретает могущество, почёт и любовь среди людей.",
+        "en": "When Candra enters his own aṃśa in Karka, sons and wife bring great happiness. The man gains power and wins the respect and affection of others."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "शथ्रुभ्यश्च पशुभ्यश्च भयं राजकुलाथ् थठा ।\nआढिव्याढिभयं चैव कर्के स्वांशगथे रवौ",
-      "iast": "śathrubhyaśca paśubhyaśca bhayaṃ rājakulāth thaṭhā |\nāḍhivyāḍhibhayaṃ caiva karke svāṃśagathe ravau"
+      "iast": "śathrubhyaśca paśubhyaśca bhayaṃ rājakulāth thaṭhā |\nāḍhivyāḍhibhayaṃ caiva karke svāṃśagathe ravau",
+      "workingTranslation": {
+        "ru": "Когда Рави вступает в собственную амшу в Карке, человек боится врагов, животных и царского дома, боится душевных и телесных недугов.",
+        "en": "When Ravi enters his own aṃśa in Karka, the man fears enemies, animals and the royal household, and fears ailments of mind and body."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "पुथ्रधारसुह्त्ऱ्थ्सौख्यं ढनव्त्ऱ्ध्ढिस्थठैव च ।\nलोके मानं यशश्चैव कर्कांशे बुढशुक्रयोः",
-      "iast": "puthradhārasuhtṟthsaukhyaṃ ḍhanavtṟdhḍhisthaṭhaiva ca |\nloke mānaṃ yaśaścaiva karkāṃśe buḍhaśukrayoḥ"
+      "iast": "puthradhārasuhtṟthsaukhyaṃ ḍhanavtṟdhḍhisthaṭhaiva ca |\nloke mānaṃ yaśaścaiva karkāṃśe buḍhaśukrayoḥ",
+      "workingTranslation": {
+        "ru": "В амше Карки при Будхе и Шукре — счастье от сыновей, жены и друзей, рост богатства, почёт и слава среди людей.",
+        "en": "In the aṃśa of Karka, Budha and Śukra bring happiness from sons, wife and friends, growing wealth, public honour and fame."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "विषशस्थ्रम्त्ऱ्थेर्भीथिं ज्वररोगाधिसम्भवाम् ।\nपीदां चैव समाप्नोथि कर्के स्वांशगथे कुजे",
-      "iast": "viṣaśasthramtṟtherbhīthiṃ jvararogādhisambhavām |\npīdāṃ caiva samāpnothi karke svāṃśagathe kuje"
+      "iast": "viṣaśasthramtṟtherbhīthiṃ jvararogādhisambhavām |\npīdāṃ caiva samāpnothi karke svāṃśagathe kuje",
+      "workingTranslation": {
+        "ru": "Когда Куджа вступает в собственную амшу в Карке, человек боится смерти от яда или оружия и страдает от лихорадки и других болезней.",
+        "en": "When Kuja enters his own aṃśa in Karka, the man fears death from poison or a weapon and suffers from fever and other illnesses."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "विभवस्याथिलाभश्च शरीरेऽपि सुखं थठा ।\nन्त्ऱ्पाथ् सम्मानलाभश्च कर्के स्वांशगथे गुरौ",
-      "iast": "vibhavasyāthilābhaśca śarīre'pi sukhaṃ thaṭhā |\nntṟpāth sammānalābhaśca karke svāṃśagathe gurau"
+      "iast": "vibhavasyāthilābhaśca śarīre'pi sukhaṃ thaṭhā |\nntṟpāth sammānalābhaśca karke svāṃśagathe gurau",
+      "workingTranslation": {
+        "ru": "Когда Гуру вступает в собственную амшу в Карке, человек значительно умножает своё достояние, наслаждается телесным благополучием и удостаивается почестей от царя.",
+        "en": "When Guru enters his own aṃśa in Karka, the man greatly increases his wealth, enjoys bodily comfort and receives honours from the king."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "वाधव्याढिभयं घोरं सर्पव्त्ऱ्श्चिकथो भयम् ।\nनानाकष्तमवाप्नोथि कर्के स्वांशगथे शनौ",
-      "iast": "vādhavyāḍhibhayaṃ ghoraṃ sarpavtṟścikatho bhayam |\nnānākaṣtamavāpnothi karke svāṃśagathe śanau"
+      "iast": "vādhavyāḍhibhayaṃ ghoraṃ sarpavtṟścikatho bhayam |\nnānākaṣtamavāpnothi karke svāṃśagathe śanau",
+      "workingTranslation": {
+        "ru": "Когда Шани вступает в собственную амшу в Карке, человек испытывает ужас перед спорами и болезнями, боится змей и скорпионов и терпит всевозможные беды.",
+        "en": "When Śani enters his own aṃśa in Karka, the man dreads disputes and illness, fears snakes and scorpions and endures all kinds of hardship."
+      },
+      "commentary": {
+        "ru": "Возможно vātavyādhi «болезнь ваты».",
+        "en": "Possibly vātavyādhi, “a disorder of vāta”."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "सिंहांशे स्वांशगे भौमे मुखरोगभयं धिशेथ् ।\nपिथ्थज्वरक्त्ऱ्थां वाढां शस्थ्रक्षथमठापि वा",
-      "iast": "siṃhāṃśe svāṃśage bhaume mukharogabhayaṃ dhiśeth |\npiththajvaraktṟthāṃ vāḍhāṃ śasthrakṣathamaṭhāpi vā"
+      "iast": "siṃhāṃśe svāṃśage bhaume mukharogabhayaṃ dhiśeth |\npiththajvaraktṟthāṃ vāḍhāṃ śasthrakṣathamaṭhāpi vā",
+      "workingTranslation": {
+        "ru": "Когда Бхаума вступает в собственную амшу в амше Симхи, предскажи опасность болезни рта, мучения от лихорадки питты либо рану от оружия.",
+        "en": "When Bhauma enters his own division in the aṃśa of Siṃha, predict danger of disease of the mouth, distress from a fever of pitta or a wound from a weapon."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "ढनवस्थ्राधिलाभश्च स्थ्रीपुथ्राधिसुखं थठा ।\nबुढभार्गवयोर्विप्र सिंहांशे स्वान्थरस्ठयोः",
-      "iast": "ḍhanavasthrādhilābhaśca sthrīputhrādhisukhaṃ thaṭhā |\nbuḍhabhārgavayorvipra siṃhāṃśe svāntharasṭhayoḥ"
+      "iast": "ḍhanavasthrādhilābhaśca sthrīputhrādhisukhaṃ thaṭhā |\nbuḍhabhārgavayorvipra siṃhāṃśe svāntharasṭhayoḥ",
+      "workingTranslation": {
+        "ru": "О брахман, в амше Симхи в собственные антардаши Будхи и Бхаргавы — приобретение богатства, одежды и прочего, счастье от жены, сыновей и других близких.",
+        "en": "O Brahmin, in the aṃśa of Siṃha, the respective antardaśās of Budha and Bhārgava bring wealth, clothes and the like, and happiness from wife, sons and others."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "उच्चाथ् पथनभीथिश्च स्वल्पध्रव्यसमागमः ।\nविधेशगमनं चैव सिंहे स्वान्थर्गथे विढौ",
-      "iast": "uccāth pathanabhīthiśca svalpadhravyasamāgamaḥ |\nvidheśagamanaṃ caiva siṃhe svānthargathe viḍhau"
+      "iast": "uccāth pathanabhīthiśca svalpadhravyasamāgamaḥ |\nvidheśagamanaṃ caiva siṃhe svānthargathe viḍhau",
+      "workingTranslation": {
+        "ru": "В Симхе собственная антардаша Видху приносит страх падения с высоты, немного имущества и отъезд на чужбину.",
+        "en": "In Siṃha, Vidhu’s own antardaśā brings fear of falling from a height, a little property and travel abroad."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "भयं शथ्रुजनेभ्यश्च ज्वराधिव्याध्ढिसम्भवः ।\nज्ञानहानिर्म्त्ऱ्थेर्भीथिः सिंहे स्वान्थर्गथे रवौ",
-      "iast": "bhayaṃ śathrujanebhyaśca jvarādhivyādhḍhisambhavaḥ |\njñānahānirmtṟtherbhīthiḥ siṃhe svānthargathe ravau"
+      "iast": "bhayaṃ śathrujanebhyaśca jvarādhivyādhḍhisambhavaḥ |\njñānahānirmtṟtherbhīthiḥ siṃhe svānthargathe ravau",
+      "workingTranslation": {
+        "ru": "В Симхе собственная антардаша Рави приносит страх перед врагами, лихорадку и другие болезни, утрату знания и страх смерти.",
+        "en": "In Siṃha, Ravi’s own antardaśā brings fear of enemies, fever and other illnesses, loss of knowledge and fear of death."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "ढनढान्याधिलाभं च प्रसाधं ध्विजभूपयोः ।\nविध्याव्त्ऱ्ध्ढिमवाप्नोथि सिंहे स्वान्थर्गथे गुरौ",
-      "iast": "ḍhanaḍhānyādhilābhaṃ ca prasādhaṃ dhvijabhūpayoḥ |\nvidhyāvtṟdhḍhimavāpnothi siṃhe svānthargathe gurau"
+      "iast": "ḍhanaḍhānyādhilābhaṃ ca prasādhaṃ dhvijabhūpayoḥ |\nvidhyāvtṟdhḍhimavāpnothi siṃhe svānthargathe gurau",
+      "workingTranslation": {
+        "ru": "В Симхе в собственную антардашу Гуру человек обретает богатство, зерно и прочее, снискивает милость дваждырождённого и царя и умножает знания.",
+        "en": "In Siṃha, in Guru’s own antardaśā, the man gains wealth, grain and the like, wins the favour of a twice-born man and the king, and increases his learning."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "कन्यायां स्वांशगे सौरे कष्तं प्राप्नोथि मानवः ।\nध्रयाणं च ज्वरं चैव क्षुध्भवं वैक्लवं थठा",
-      "iast": "kanyāyāṃ svāṃśage saure kaṣtaṃ prāpnothi mānavaḥ |\ndhrayāṇaṃ ca jvaraṃ caiva kṣudhbhavaṃ vaiklavaṃ thaṭhā"
+      "iast": "kanyāyāṃ svāṃśage saure kaṣtaṃ prāpnothi mānavaḥ |\ndhrayāṇaṃ ca jvaraṃ caiva kṣudhbhavaṃ vaiklavaṃ thaṭhā",
+      "workingTranslation": {
+        "ru": "Когда Саура вступает в собственную амшу в Канье, человеку выпадают тяготы, дорога, лихорадка и изнеможение от голода.",
+        "en": "When Saura enters his own aṃśa in Kanyā, the man faces hardship, travel, fever and exhaustion from hunger."
+      },
+      "commentary": {
+        "ru": "Чтение слова о поездке не вполне надёжно.",
+        "en": "The word describing the journey is uncertain."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "न्त्ऱ्पप्रसाधमैश्वर्यं सुह्त्ऱ्ध्बन्ढुसमागमम् ।\nविध्याव्त्ऱ्ध्ढिमवाप्नोथि कन्यायां स्वांशके गुरौ",
-      "iast": "ntṟpaprasādhamaiśvaryaṃ suhtṟdhbanḍhusamāgamam |\nvidhyāvtṟdhḍhimavāpnothi kanyāyāṃ svāṃśake gurau"
+      "iast": "ntṟpaprasādhamaiśvaryaṃ suhtṟdhbanḍhusamāgamam |\nvidhyāvtṟdhḍhimavāpnothi kanyāyāṃ svāṃśake gurau",
+      "workingTranslation": {
+        "ru": "В Канье в собственной амше Гуру человек снискивает милость царя, обретает могущество, встречается с друзьями и родными и умножает знания.",
+        "en": "In Kanyā, in Guru’s own aṃśa, the man wins royal favour, acquires power, meets friends and kin and increases his learning."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "पिथ्थज्वरभवा पीदा विधेशे गमनं थठा ।\nशस्थ्रघाथोऽग्निभीथिश्च कन्यायां स्वान्थरे कुजे",
-      "iast": "piththajvarabhavā pīdā vidheśe gamanaṃ thaṭhā |\nśasthraghātho'gnibhīthiśca kanyāyāṃ svānthare kuje"
+      "iast": "piththajvarabhavā pīdā vidheśe gamanaṃ thaṭhā |\nśasthraghātho'gnibhīthiśca kanyāyāṃ svānthare kuje",
+      "workingTranslation": {
+        "ru": "В Канье собственная антардаша Куджи приносит мучения от лихорадки питты, отъезд на чужбину, рану от оружия и страх перед огнём.",
+        "en": "In Kanyā, Kuja’s own antardaśā brings distress from a fever of pitta, travel abroad, a wound from a weapon and fear of fire."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "भ्त्ऱ्थ्यपुथ्रार्ठलाभश्च नानासुखसमागमः ।\nबन्ढुभार्गवचन्ध्रेषु कन्यास्वांशगथेषु च",
-      "iast": "bhtṟthyaputhrārṭhalābhaśca nānāsukhasamāgamaḥ |\nbanḍhubhārgavacandhreṣu kanyāsvāṃśagatheṣu ca"
+      "iast": "bhtṟthyaputhrārṭhalābhaśca nānāsukhasamāgamaḥ |\nbanḍhubhārgavacandhreṣu kanyāsvāṃśagatheṣu ca",
+      "workingTranslation": {
+        "ru": "Когда [Будха], Бхаргава и Чандра вступают каждый в свою амшу в Канье, человек обретает слуг, сыновей и богатство и испытывает всевозможные радости.",
+        "en": "When [Budha], Bhārgava and Candra each enter their own aṃśa in Kanyā, the man gains servants, sons and wealth and enjoys all kinds of happiness."
+      },
+      "commentary": {
+        "ru": "Имя первой грахи восстановлено предположительно.",
+        "en": "The first graha’s name is tentatively restored."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "प्रयाणं रोगभीथिश्च कलहो बन्ढुभिः सह ।\nशस्थ्रघाथभयं चैव कन्यांशे स्वांशगे रवौ",
-      "iast": "prayāṇaṃ rogabhīthiśca kalaho banḍhubhiḥ saha |\nśasthraghāthabhayaṃ caiva kanyāṃśe svāṃśage ravau"
+      "iast": "prayāṇaṃ rogabhīthiśca kalaho banḍhubhiḥ saha |\nśasthraghāthabhayaṃ caiva kanyāṃśe svāṃśage ravau",
+      "workingTranslation": {
+        "ru": "Когда Рави вступает в собственную долю амши Каньи, предстоят поездка, страх болезни, ссора с родными и опасность ранения оружием.",
+        "en": "When Ravi enters his own division in the aṃśa of Kanyā, there is travel, fear of illness, a quarrel with relatives and danger of a wound from a weapon."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "थुले स्वान्थर्गथे शुक्रे सध्बुध्ढिश्च सुखोधयः ।\nस्थ्रीपुथ्रढननवस्थ्राधिलाभो भवथि निश्चिथः",
-      "iast": "thule svānthargathe śukre sadhbudhḍhiśca sukhodhayaḥ |\nsthrīputhraḍhananavasthrādhilābho bhavathi niścithaḥ"
+      "iast": "thule svānthargathe śukre sadhbudhḍhiśca sukhodhayaḥ |\nsthrīputhraḍhananavasthrādhilābho bhavathi niścithaḥ",
+      "workingTranslation": {
+        "ru": "В Туле собственная антардаша Шукры приносит здравое суждение и начало счастливой поры. Человек непременно обретёт жену, сыновей, богатство, одежду и прочее.",
+        "en": "In Tula, Śukra’s own antardaśā brings sound judgement and the dawn of happiness. The man will certainly gain a wife, sons, wealth, clothing and the like."
+      },
+      "commentary": {
+        "ru": "Возможно также «новую одежду», если восстановить nava.",
+        "en": "Restoring nava would also allow “new clothes”."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "पिथ्त्ऱ्कष्तं सुह्त्ऱ्ध्वैरं शिरोरोगो ज्वरोधयः ।\nविषशस्थ्राग्निभीथिश्च थुले स्वान्थर्गथे कुजे",
-      "iast": "pithtṟkaṣtaṃ suhtṟdhvairaṃ śirorogo jvarodhayaḥ |\nviṣaśasthrāgnibhīthiśca thule svānthargathe kuje"
+      "iast": "pithtṟkaṣtaṃ suhtṟdhvairaṃ śirorogo jvarodhayaḥ |\nviṣaśasthrāgnibhīthiśca thule svānthargathe kuje",
+      "workingTranslation": {
+        "ru": "В Туле в собственную антардашу Куджи — беда у отца, вражда с друзьями, болезнь головы, начало лихорадки и страх перед ядом, оружием и огнём.",
+        "en": "In Tula, Kuja’s own antardaśā brings trouble for the father, enmity with friends, illness of the head, the onset of fever and fear of poison, weapons and fire."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "ध्रव्यरथ्नाधिलाभश्च ढर्मकार्यं न्त्ऱ्पाधयः ।\nसर्वथ्र सुखसम्प्राप्थिस्थुले स्वांशगथे गुरौ",
-      "iast": "dhravyarathnādhilābhaśca ḍharmakāryaṃ ntṟpādhayaḥ |\nsarvathra sukhasamprāpthisthule svāṃśagathe gurau"
+      "iast": "dhravyarathnādhilābhaśca ḍharmakāryaṃ ntṟpādhayaḥ |\nsarvathra sukhasamprāpthisthule svāṃśagathe gurau",
+      "workingTranslation": {
+        "ru": "Когда Гуру вступает в собственную амшу в Туле, человек приобретает имущество, драгоценности и прочее, совершает дела дхармы, получает доход от царя и повсюду находит счастье.",
+        "en": "When Guru enters his own aṃśa in Tula, the man gains property, jewels and the like, performs acts of dharma, receives income from the king and finds happiness everywhere."
+      },
+      "commentary": {
+        "ru": "Переданное чтение означает «царь и другие», но его связь с фразой неясна.",
+        "en": "The transmitted reading means “the king and others”, but its place in the sentence is unclear."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "प्रयाणं च महाव्याढिः क्षेथ्रधेः क्षथिरेव च ।\nशथ्रुवाढा च कार्येषु थुले स्वांशगथे शनौ",
-      "iast": "prayāṇaṃ ca mahāvyāḍhiḥ kṣethradheḥ kṣathireva ca |\nśathruvāḍhā ca kāryeṣu thule svāṃśagathe śanau"
+      "iast": "prayāṇaṃ ca mahāvyāḍhiḥ kṣethradheḥ kṣathireva ca |\nśathruvāḍhā ca kāryeṣu thule svāṃśagathe śanau",
+      "workingTranslation": {
+        "ru": "Когда Шани вступает в собственную амшу в Туле, предстоят поездка, тяжкая болезнь, ущерб полям и прочему имуществу и помехи в делах из-за врагов.",
+        "en": "When Śani enters his own aṃśa in Tula, there is travel, grave illness, damage to fields and other property and interference by enemies in one’s affairs."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "पुथ्रजन्म ढनप्राप्थिः स्थ्रीसुखं च मनःप्रियम् ।\nभाग्योधयश्च विज्नेयस्थुले स्वान्थर्गथे बुढे",
-      "iast": "puthrajanma ḍhanaprāpthiḥ sthrīsukhaṃ ca manaḥpriyam |\nbhāgyodhayaśca vijneyasthule svānthargathe buḍhe"
+      "iast": "puthrajanma ḍhanaprāpthiḥ sthrīsukhaṃ ca manaḥpriyam |\nbhāgyodhayaśca vijneyasthule svānthargathe buḍhe",
+      "workingTranslation": {
+        "ru": "Знай, что в Туле в собственную антардашу Будхи родится сын, придут деньги и милая сердцу радость от жены, улыбнётся удача.",
+        "en": "Know that in Tula, Budha’s own antardaśā brings the birth of a son, the gain of wealth, the heart’s delight in one’s wife and the rise of good fortune."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "शशाङ्कबुढशुक्रेषु व्त्ऱ्श्चिके स्वांशगेषु च ।\nनानाढान्यढनप्राप्थिर्व्याढिविनाशो महथ् सुखम्",
-      "iast": "śaśāṅkabuḍhaśukreṣu vtṟścike svāṃśageṣu ca |\nnānāḍhānyaḍhanaprāpthirvyāḍhivināśo mahath sukham"
+      "iast": "śaśāṅkabuḍhaśukreṣu vtṟścike svāṃśageṣu ca |\nnānāḍhānyaḍhanaprāpthirvyāḍhivināśo mahath sukham",
+      "workingTranslation": {
+        "ru": "Когда Шашанка, Будха и Шукра вступают каждый в свою амшу во Вришчике, человек обретает разное зерно и богатство, избавляется от болезни и познаёт великое счастье.",
+        "en": "When Śaśāṅka, Budha and Śukra each enter their own aṃśa in Vṛścika, the man gains a variety of grains and wealth, is freed from illness and finds great happiness."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "शथ्रुक्षोभभयं व्याढिमर्ठनाशं पिथुर्भयम् ।\nश्वापधाध् भयमाप्नोथि व्त्ऱ्श्चिके स्वांशगे रवौ",
-      "iast": "śathrukṣobhabhayaṃ vyāḍhimarṭhanāśaṃ pithurbhayam |\nśvāpadhādh bhayamāpnothi vtṟścike svāṃśage ravau"
+      "iast": "śathrukṣobhabhayaṃ vyāḍhimarṭhanāśaṃ pithurbhayam |\nśvāpadhādh bhayamāpnothi vtṟścike svāṃśage ravau",
+      "workingTranslation": {
+        "ru": "Когда Рави вступает в собственную амшу во Вришчике, человеку грозят смута от врагов, болезнь и потеря имущества. Он боится за отца и страшится диких зверей.",
+        "en": "When Ravi enters his own aṃśa in Vṛścika, the man faces the threat of unrest stirred up by enemies, illness and loss of property. He fears for his father and is afraid of wild beasts."
+      },
+      "commentary": {
+        "ru": "pitur bhayam допускает также «страх перед отцом» или «страх отца».",
+        "en": "pitur bhayam could mean “fear of the father” or “the father’s fear”."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "वाथपिथ्थभयं चैव मसूरीव्रणमाधिशेथ् ।\nअग्निशस्थ्राधिभीथिश्च व्त्ऱ्श्चिके स्वांशगे कुजे",
-      "iast": "vāthapiththabhayaṃ caiva masūrīvraṇamādhiśeth |\nagniśasthrādhibhīthiśca vtṟścike svāṃśage kuje"
+      "iast": "vāthapiththabhayaṃ caiva masūrīvraṇamādhiśeth |\nagniśasthrādhibhīthiśca vtṟścike svāṃśage kuje",
+      "workingTranslation": {
+        "ru": "Когда Куджа вступает в собственную амшу во Вришчике, предскажи опасность от ваты и питты, оспенные язвы и страх перед огнём, оружием и прочим.",
+        "en": "When Kuja enters his own aṃśa in Vṛścika, predict danger from vāta and pitta, smallpox sores and fear of fire, weapons and the like."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "ढनं ढान्यञ्च रथ्नं च धेवब्राह्मणपूजनम् ।\nराजप्रसाधमाप्नोथि व्त्ऱ्श्चिके स्वांशगे गुरौ",
-      "iast": "ḍhanaṃ ḍhānyañca rathnaṃ ca dhevabrāhmaṇapūjanam |\nrājaprasādhamāpnothi vtṟścike svāṃśage gurau"
+      "iast": "ḍhanaṃ ḍhānyañca rathnaṃ ca dhevabrāhmaṇapūjanam |\nrājaprasādhamāpnothi vtṟścike svāṃśage gurau",
+      "workingTranslation": {
+        "ru": "Когда Гуру вступает в собственную амшу во Вришчике, человек обретает богатство, зерно и драгоценности, чтит богов и брахманов и снискивает царскую милость.",
+        "en": "When Guru enters his own aṃśa in Vṛścika, the man gains wealth, grain and jewels, worships gods and Brahmins and wins royal favour."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "ढनबन्ढुविनाशश्च जायथे मानसी व्यठा ।\nशथ्रुवाढा महाव्याढिर्व्त्ऱ्श्चिके स्वांशगे शनौ",
-      "iast": "ḍhanabanḍhuvināśaśca jāyathe mānasī vyaṭhā |\nśathruvāḍhā mahāvyāḍhirvtṟścike svāṃśage śanau"
+      "iast": "ḍhanabanḍhuvināśaśca jāyathe mānasī vyaṭhā |\nśathruvāḍhā mahāvyāḍhirvtṟścike svāṃśage śanau",
+      "workingTranslation": {
+        "ru": "Когда Шани вступает в собственную амшу во Вришчике, человек теряет богатство и родных, испытывает душевную боль, терпит притеснения врагов и тяжко болеет.",
+        "en": "When Śani enters his own aṃśa in Vṛścika, the man loses wealth and kin, suffers mental anguish, is harassed by enemies and falls gravely ill."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "अथिधाहं ज्वरं छर्धि मुखरोगं विशेषथः ।\nनानाक्लेशमवाप्नोथि चापांशे स्वांशगे कुजे",
-      "iast": "athidhāhaṃ jvaraṃ chardhi mukharogaṃ viśeṣathaḥ |\nnānākleśamavāpnothi cāpāṃśe svāṃśage kuje"
+      "iast": "athidhāhaṃ jvaraṃ chardhi mukharogaṃ viśeṣathaḥ |\nnānākleśamavāpnothi cāpāṃśe svāṃśage kuje",
+      "workingTranslation": {
+        "ru": "Когда Куджа вступает в собственную долю амши Чапы, человек страдает от сильного жжения, лихорадки, рвоты, особенно от болезни рта, и терпит всевозможные беды.",
+        "en": "When Kuja enters his own division in the aṃśa of Cāpa, the man suffers from intense burning, fever, vomiting and especially disease of the mouth, and endures many hardships."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "श्रियं विध्यां च सौभाग्यं शथ्रुनाशं न्त्ऱ्पाथ् सुखम् ।\nभार्गवेन्धुचन्ध्राणां चापे स्वस्वांशके धिशेथ्",
-      "iast": "śriyaṃ vidhyāṃ ca saubhāgyaṃ śathrunāśaṃ ntṟpāth sukham |\nbhārgavendhucandhrāṇāṃ cāpe svasvāṃśake dhiśeth"
+      "iast": "śriyaṃ vidhyāṃ ca saubhāgyaṃ śathrunāśaṃ ntṟpāth sukham |\nbhārgavendhucandhrāṇāṃ cāpe svasvāṃśake dhiśeth",
+      "workingTranslation": {
+        "ru": "В Чапе в собственных амшах Бхаргавы, Инду и Чандры предскажи процветание, знание, удачу, гибель врагов и радость от царя.",
+        "en": "In Cāpa, in the respective aṃśas of Bhārgava, Indu and Candra, predict prosperity, learning, good fortune, the destruction of enemies and happiness from the king."
+      },
+      "commentary": {
+        "ru": "По ст. 5 возможно выпадение suta после indu, тогда Индусута — Будха.",
+        "en": "Verse 5 suggests a missing suta after indu, giving Indusuta, Budha."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "भार्याविथ्थविनाशं च कलहं च न्त्ऱ्पाध् भयम् ।\nधूरयाथ्रामवाप्नोथि चापांशे स्वांशगे रवौ",
-      "iast": "bhāryāviththavināśaṃ ca kalahaṃ ca ntṟpādh bhayam |\ndhūrayāthrāmavāpnothi cāpāṃśe svāṃśage ravau"
+      "iast": "bhāryāviththavināśaṃ ca kalahaṃ ca ntṟpādh bhayam |\ndhūrayāthrāmavāpnothi cāpāṃśe svāṃśage ravau",
+      "workingTranslation": {
+        "ru": "Когда Рави вступает в собственную долю амши Чапы, человек теряет жену и богатство, вступает в ссору, боится царя и отправляется в дальнюю дорогу.",
+        "en": "When Ravi enters his own division in the aṃśa of Cāpa, the man loses wife and wealth, quarrels, fears the king and sets out on a long journey."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "धानढर्मथपोलाभं राजपूजनमाप्नुयाथ् ।\nभार्याविभवलाभं च चापे स्वांशगथे गुरौ",
-      "iast": "dhānaḍharmathapolābhaṃ rājapūjanamāpnuyāth |\nbhāryāvibhavalābhaṃ ca cāpe svāṃśagathe gurau"
+      "iast": "dhānaḍharmathapolābhaṃ rājapūjanamāpnuyāth |\nbhāryāvibhavalābhaṃ ca cāpe svāṃśagathe gurau",
+      "workingTranslation": {
+        "ru": "Когда Гуру вступает в собственную амшу в Чапе, человек получает возможность раздавать дары, следовать дхарме и предаваться подвижничеству, удостаивается почестей от царя, обретает жену и достаток.",
+        "en": "When Guru enters his own aṃśa in Cāpa, the man gains the opportunity to give gifts, follow dharma and practise austerities, receives royal honours and acquires a wife and wealth."
+      },
+      "commentary": {
+        "ru": "Возможно, bhāryāvibhava — достояние жены.",
+        "en": "bhāryāvibhava may denote the wife’s property."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "ध्विजधेवन्त्ऱ्पोध्भूथं कोपं बन्ढुविनाशनम् ।\nधेशथ्यागमवाप्नोथि मकरस्वांशगे शनौ",
-      "iast": "dhvijadhevantṟpodhbhūthaṃ kopaṃ banḍhuvināśanam |\ndheśathyāgamavāpnothi makarasvāṃśage śanau"
+      "iast": "dhvijadhevantṟpodhbhūthaṃ kopaṃ banḍhuvināśanam |\ndheśathyāgamavāpnothi makarasvāṃśage śanau",
+      "workingTranslation": {
+        "ru": "Когда Шани вступает в собственную амшу в Макаре, человек навлекает на себя гнев дваждырождённых, богов и царя, теряет родных и покидает свою страну.",
+        "en": "When Śani enters his own aṃśa in Makara, the man incurs the anger of the twice-born, the gods and the king, loses kin and leaves his country."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "धेवार्चनं थपोढ्यानं सम्मानं भूपथेः कुले ।\nभार्गवज्ञेन्धुजीवानां म्त्ऱ्गांशेऽन्थर्धशाफलम्",
-      "iast": "dhevārcanaṃ thapoḍhyānaṃ sammānaṃ bhūpatheḥ kule |\nbhārgavajñendhujīvānāṃ mtṟgāṃśe'nthardhaśāphalam"
+      "iast": "dhevārcanaṃ thapoḍhyānaṃ sammānaṃ bhūpatheḥ kule |\nbhārgavajñendhujīvānāṃ mtṟgāṃśe'nthardhaśāphalam",
+      "workingTranslation": {
+        "ru": "В амше Мриги плоды антардаш Бхаргавы, Джни, Инду и Дживы — почитание богов, подвижничество, созерцание и почёт в доме царя.",
+        "en": "In the aṃśa of Mṛga, the results of the antardaśās of Bhārgava, Jña, Indu and Jīva are worship of the gods, austerity, meditation and honour in the king’s household."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "शिरोरोगं ज्वरं चैव करपाधक्षथं धिशेथ् ।\nरक्थपिथ्थाथिसारांश्च म्त्ऱ्गस्वांशगथे कुजे",
-      "iast": "śirorogaṃ jvaraṃ caiva karapādhakṣathaṃ dhiśeth |\nrakthapiththāthisārāṃśca mtṟgasvāṃśagathe kuje"
+      "iast": "śirorogaṃ jvaraṃ caiva karapādhakṣathaṃ dhiśeth |\nrakthapiththāthisārāṃśca mtṟgasvāṃśagathe kuje",
+      "workingTranslation": {
+        "ru": "Когда Куджа вступает в собственную амшу в Мриге, предскажи болезнь головы, лихорадку, раны на руках и ногах, рактапитту и понос.",
+        "en": "When Kuja enters his own aṃśa in Mṛga, predict illness of the head, fever, wounds to the hands and feet, raktapitta and diarrhoea."
+      },
+      "commentary": {
+        "ru": "Возможен разбор «кровавый понос и понос от питты».",
+        "en": "Possibly “bloody diarrhoea and diarrhoea due to pitta”."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "विनाशं पिथ्त्ऱ्बन्ढूनां ज्वररोगाधिकं धिशेथ् ।\nन्त्ऱ्पशथ्रुभयं चैव म्त्ऱ्गांशस्वांशगे शनौ",
-      "iast": "vināśaṃ pithtṟbanḍhūnāṃ jvararogādhikaṃ dhiśeth |\nntṟpaśathrubhayaṃ caiva mtṟgāṃśasvāṃśage śanau"
+      "iast": "vināśaṃ pithtṟbanḍhūnāṃ jvararogādhikaṃ dhiśeth |\nntṟpaśathrubhayaṃ caiva mtṟgāṃśasvāṃśage śanau",
+      "workingTranslation": {
+        "ru": "Когда Шани вступает в собственную долю амши Мриги, предскажи смерть отца и родных, лихорадку и другие болезни, страх перед царём и врагами.",
+        "en": "When Śani enters his own division in the aṃśa of Mṛga, predict the death of father and kin, fever and other illnesses and fear of the king and enemies."
+      },
+      "commentary": {
+        "ru": "Возможно, вместо второго Шани подразумевался Рави. pitṛbandhu может означать родню отца.",
+        "en": "The second Śani may stand for Ravi. pitṛbandhu can mean the father’s relatives."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "नानाविध्यार्ठलाभश्च पुथ्रस्थ्रीमिथ्रजं सुखम् ।\nशरीरारोग्यमैश्वर्यं कुम्भे स्वांशगथे भ्त्ऱ्गौ",
-      "iast": "nānāvidhyārṭhalābhaśca puthrasthrīmithrajaṃ sukham |\nśarīrārogyamaiśvaryaṃ kumbhe svāṃśagathe bhtṟgau"
+      "iast": "nānāvidhyārṭhalābhaśca puthrasthrīmithrajaṃ sukham |\nśarīrārogyamaiśvaryaṃ kumbhe svāṃśagathe bhtṟgau",
+      "workingTranslation": {
+        "ru": "Когда Бхригу вступает в собственную амшу в Кумбхе, человек приобретает разнообразные знания и богатство, радуется сыновьям, жене и друзьям, обретает телесное здоровье и могущество.",
+        "en": "When Bhṛgu enters his own aṃśa in Kumbha, the man gains varied learning and wealth, finds happiness in sons, wife and friends and enjoys bodily health and power."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "ज्वराग्निचोरजा पीदा शथ्रुणां च महध् भयम् ।\nमनोव्यठामवाप्नोथि घतांशस्वान्थरे कुजे",
-      "iast": "jvarāgnicorajā pīdā śathruṇāṃ ca mahadh bhayam |\nmanovyaṭhāmavāpnothi ghatāṃśasvānthare kuje"
+      "iast": "jvarāgnicorajā pīdā śathruṇāṃ ca mahadh bhayam |\nmanovyaṭhāmavāpnothi ghatāṃśasvānthare kuje",
+      "workingTranslation": {
+        "ru": "В амше Гхаты в собственную антардашу Куджи человек страдает от лихорадки, огня и воров, очень боится врагов и испытывает душевную боль.",
+        "en": "In the aṃśa of Ghaṭa, during Kuja’s own antardaśā, the man suffers from fever, fire and thieves, greatly fears enemies and feels mental anguish."
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "नैरुज्यं च सुखं चैव सम्मानं भूपथेः ध्विजाथ् ।\nमनःप्रसाधमाप्नोथि कुम्भांशस्वांशगे गुरौ",
-      "iast": "nairujyaṃ ca sukhaṃ caiva sammānaṃ bhūpatheḥ dhvijāth |\nmanaḥprasādhamāpnothi kumbhāṃśasvāṃśage gurau"
+      "iast": "nairujyaṃ ca sukhaṃ caiva sammānaṃ bhūpatheḥ dhvijāth |\nmanaḥprasādhamāpnothi kumbhāṃśasvāṃśage gurau",
+      "workingTranslation": {
+        "ru": "Когда Гуру вступает в собственную долю амши Кумбхи, человек свободен от болезней и счастлив, получает почести от царя и дваждырождённого и обретает душевную ясность.",
+        "en": "When Guru enters his own division in the aṃśa of Kumbha, the man is free of disease and happy, receives honours from the king and a twice-born man and gains serenity of mind."
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "ढाथुथ्रयप्रकोपं च कलहं धेशविभ्रमम् ।\nक्षयव्याढिमवाप्नोथि कुंभांशस्वांशगे शनौ",
-      "iast": "ḍhāthuthrayaprakopaṃ ca kalahaṃ dheśavibhramam |\nkṣayavyāḍhimavāpnothi kuṃbhāṃśasvāṃśage śanau"
+      "iast": "ḍhāthuthrayaprakopaṃ ca kalahaṃ dheśavibhramam |\nkṣayavyāḍhimavāpnothi kuṃbhāṃśasvāṃśage śanau",
+      "workingTranslation": {
+        "ru": "Когда Шани вступает в собственную долю амши Кумбхи, у человека приходят в расстройство три дхату, он ссорится, скитается по стране и заболевает чахоткой.",
+        "en": "When Śani enters his own division in the aṃśa of Kumbha, the man’s three dhātus become disturbed, he quarrels, wanders about the country and contracts consumption."
+      },
+      "commentary": {
+        "ru": "deśavibhrama может означать и смуту в стране.",
+        "en": "deśavibhrama may mean unrest in the country."
+      }
     },
     {
       "id": "v49",
       "number": "49",
       "kind": "shloka",
       "devanagari": "पुथ्रमिथ्रढनस्थ्रीणां लाभं चैव मनःप्रियम् ।\nसौभाग्यव्त्ऱ्ध्ढिमाप्नोथि कुम्भांशस्वांशगे बुढे",
-      "iast": "puthramithraḍhanasthrīṇāṃ lābhaṃ caiva manaḥpriyam |\nsaubhāgyavtṟdhḍhimāpnothi kumbhāṃśasvāṃśage buḍhe"
+      "iast": "puthramithraḍhanasthrīṇāṃ lābhaṃ caiva manaḥpriyam |\nsaubhāgyavtṟdhḍhimāpnothi kumbhāṃśasvāṃśage buḍhe",
+      "workingTranslation": {
+        "ru": "Когда Будха вступает в собственную долю амши Кумбхи, человек обретает сыновей, друзей, богатство и женщин, обретает то, что мило сердцу, и удача его растёт.",
+        "en": "When Budha enters his own division in the aṃśa of Kumbha, the man gains sons, friends, wealth, women and what is dear to his heart, and his good fortune grows."
+      }
     },
     {
       "id": "v50",
       "number": "50",
       "kind": "shloka",
       "devanagari": "विध्याव्त्ऱ्ध्ढिमवाप्नोथि स्थ्रीसुखं व्याढिनाशनम् ।\nसुह्त्ऱ्थ्सङ्गं मनःप्रीथिं मीनांशस्वांशगे विढौ",
-      "iast": "vidhyāvtṟdhḍhimavāpnothi sthrīsukhaṃ vyāḍhināśanam |\nsuhtṟthsaṅgaṃ manaḥprīthiṃ mīnāṃśasvāṃśage viḍhau"
+      "iast": "vidhyāvtṟdhḍhimavāpnothi sthrīsukhaṃ vyāḍhināśanam |\nsuhtṟthsaṅgaṃ manaḥprīthiṃ mīnāṃśasvāṃśage viḍhau",
+      "workingTranslation": {
+        "ru": "Когда Видху вступает в собственную долю амши Мины, человек умножает знания, радуется жене, избавляется от болезни, встречается с друзьями и веселится душой.",
+        "en": "When Vidhu enters his own division in the aṃśa of Mīna, the man grows in learning, delights in his wife, recovers from illness, meets friends and rejoices in his heart."
+      }
     },
     {
       "id": "v51",
       "number": "51",
       "kind": "shloka",
       "devanagari": "बन्ढुभिः कलहं चैव चौरभीथिं मनोव्यठाम् ।\nस्ठानभ्रंशमवाप्नोथि मीनांशस्वांशगे रवौ",
-      "iast": "banḍhubhiḥ kalahaṃ caiva caurabhīthiṃ manovyaṭhām |\nsṭhānabhraṃśamavāpnothi mīnāṃśasvāṃśage ravau"
+      "iast": "banḍhubhiḥ kalahaṃ caiva caurabhīthiṃ manovyaṭhām |\nsṭhānabhraṃśamavāpnothi mīnāṃśasvāṃśage ravau",
+      "workingTranslation": {
+        "ru": "Когда Рави вступает в собственную долю амши Мины, человек ссорится с родными, боится воров, испытывает душевную боль и лишается своего места.",
+        "en": "When Ravi enters his own division in the aṃśa of Mīna, the man quarrels with relatives, fears thieves, suffers mental anguish and loses his position."
+      }
     },
     {
       "id": "v52",
       "number": "52",
       "kind": "shloka",
       "devanagari": "रणे विजयमाप्नोथि पशुभूमिसुथागमम् ।\nढनव्त्ऱ्ध्ढिश्च मीनांशे स्वांशयोर्बुढशुक्रयोः",
-      "iast": "raṇe vijayamāpnothi paśubhūmisuthāgamam |\nḍhanavtṟdhḍhiśca mīnāṃśe svāṃśayorbuḍhaśukrayoḥ"
+      "iast": "raṇe vijayamāpnothi paśubhūmisuthāgamam |\nḍhanavtṟdhḍhiśca mīnāṃśe svāṃśayorbuḍhaśukrayoḥ",
+      "workingTranslation": {
+        "ru": "В амше Мины в собственных долях Будхи и Шукры человек побеждает в битве, приобретает скот и землю, у него рождается сын и растёт богатство.",
+        "en": "In the aṃśa of Mīna, in the respective divisions of Budha and Śukra, the man wins in battle, acquires livestock and land, gains a son and increases his wealth."
+      }
     },
     {
       "id": "v53",
       "number": "53",
       "kind": "shloka",
       "devanagari": "पिथ्थरोगं विवाधञ्च स्वजनैरपि मानवः ।\nशथ्रुणां भयमाप्नोथि मीनांशस्वांशगे कुजे",
-      "iast": "piththarogaṃ vivādhañca svajanairapi mānavaḥ |\nśathruṇāṃ bhayamāpnothi mīnāṃśasvāṃśage kuje"
+      "iast": "piththarogaṃ vivādhañca svajanairapi mānavaḥ |\nśathruṇāṃ bhayamāpnothi mīnāṃśasvāṃśage kuje",
+      "workingTranslation": {
+        "ru": "Когда Куджа вступает в собственную долю амши Мины, человек страдает от болезни питты, спорит даже со своими близкими и боится врагов.",
+        "en": "When Kuja enters his own division in the aṃśa of Mīna, the man suffers from an ailment of pitta, disputes even with his own people and fears enemies."
+      }
     },
     {
       "id": "v54",
       "number": "54",
       "kind": "shloka",
       "devanagari": "ढनवस्थ्रकलथ्राणां लाभो भूपसमाधरः ।\nप्रथिष्टा बहुढा लोके मीनांशस्वांशगे गुरौ",
-      "iast": "ḍhanavasthrakalathrāṇāṃ lābho bhūpasamādharaḥ |\nprathiṣṭā bahuḍhā loke mīnāṃśasvāṃśage gurau"
+      "iast": "ḍhanavasthrakalathrāṇāṃ lābho bhūpasamādharaḥ |\nprathiṣṭā bahuḍhā loke mīnāṃśasvāṃśage gurau",
+      "workingTranslation": {
+        "ru": "Когда Гуру вступает в собственную долю амши Мины, человек обретает богатство, одежду и жену, удостаивается уважения царя и во многих отношениях пользуется признанием среди людей.",
+        "en": "When Guru enters his own division in the aṃśa of Mīna, the man gains wealth, clothes and a wife, earns the king’s respect and wins public recognition in many ways."
+      }
     },
     {
       "id": "v55",
       "number": "55",
       "kind": "shloka",
       "devanagari": "ढननाशो मनस्थापो वेश्याधीनां च सङ्गमाथ् ।\nधेशथ्यागो भवेध्वापि मीनांशस्वांशगे शनौ",
-      "iast": "ḍhananāśo manasthāpo veśyādhīnāṃ ca saṅgamāth |\ndheśathyāgo bhavedhvāpi mīnāṃśasvāṃśage śanau"
+      "iast": "ḍhananāśo manasthāpo veśyādhīnāṃ ca saṅgamāth |\ndheśathyāgo bhavedhvāpi mīnāṃśasvāṃśage śanau",
+      "workingTranslation": {
+        "ru": "Когда Шани вступает в собственную долю амши Мины, от общения с блудницами и им подобными человек теряет богатство и мучится душой либо покидает свою страну.",
+        "en": "When Śani enters his own division in the aṃśa of Mīna, association with courtesans and the like brings the man loss of wealth and anguish of mind, or he leaves his country."
+      }
     },
     {
       "id": "v56",
       "number": "56",
       "kind": "shloka",
       "devanagari": "एवं प्राज्ञैश्च विज्ञेयं कालचक्रधशाफलम् ।\nअन्थर्धशाफलं चैव वामर्क्षेऽप्येवमेव च",
-      "iast": "evaṃ prājñaiśca vijñeyaṃ kālacakradhaśāphalam |\nanthardhaśāphalaṃ caiva vāmarkṣe'pyevameva ca"
+      "iast": "evaṃ prājñaiśca vijñeyaṃ kālacakradhaśāphalam |\nanthardhaśāphalaṃ caiva vāmarkṣe'pyevameva ca",
+      "workingTranslation": {
+        "ru": "Так мудрым следует судить о плодах Калачакра-даши и её антардаш. Так же судят и для накшатры левого ряда.",
+        "en": "Thus should the wise judge the results of the Kālacakra daśā and its antardaśās. The same applies to a nakṣatra of the left-hand series."
+      }
     },
     {
       "id": "v57",
       "number": "57",
       "kind": "shloka",
       "devanagari": "इधं फलं मया प्रोक्थं ढर्माऽढर्मक्त्ऱ्थं पुरा ।\nथथ्सर्वं पाणिभिर्निथ्यं प्राप्यथे नाऽथ्र संशयः",
-      "iast": "idhaṃ phalaṃ mayā prokthaṃ ḍharmā'ḍharmaktṟthaṃ purā |\nthathsarvaṃ pāṇibhirnithyaṃ prāpyathe nā'thra saṃśayaḥ"
+      "iast": "idhaṃ phalaṃ mayā prokthaṃ ḍharmā'ḍharmaktṟthaṃ purā |\nthathsarvaṃ pāṇibhirnithyaṃ prāpyathe nā'thra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Рассказанные мною плоды порождены прежними делами дхармы и адхармы. Живые существа неизменно пожинают их все, в этом нет сомнения.",
+        "en": "The results I have described arise from past acts of dharma and adharma. Living beings invariably reap them all. Of this there is no doubt."
+      },
+      "commentary": {
+        "ru": "Восстановление пропущенного r предположительно.",
+        "en": "The missing r is tentatively restored."
+      }
     },
     {
       "id": "v58",
       "number": "58",
       "kind": "shloka",
       "devanagari": "सुह्त्ऱ्धोऽन्थर्धशा भव्या पापस्यापि ध्विजोथ्थम ।\nशुभस्यापि रिपोश्चैवमशुभा च प्रकीर्थिथा",
-      "iast": "suhtṟdho'nthardhaśā bhavyā pāpasyāpi dhvijoththama |\nśubhasyāpi ripoścaivamaśubhā ca prakīrthithā"
+      "iast": "suhtṟdho'nthardhaśā bhavyā pāpasyāpi dhvijoththama |\nśubhasyāpi ripoścaivamaśubhā ca prakīrthithā",
+      "workingTranslation": {
+        "ru": "О лучший из дваждырождённых, благотворна антардаша друга, пусть даже он пагубен. Антардаша врага, пусть даже он благ, объявлена неблагоприятной.",
+        "en": "O best of the twice-born, the antardaśā of a friend is auspicious even if he is a malefic. That of an enemy is declared inauspicious even if he is a benefic."
+      }
     }
   ]
 }

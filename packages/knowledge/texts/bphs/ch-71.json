@@ -20,28 +20,44 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथात्रायुः प्रवक्ष्येऽहमष्टवर्गसमुद्भवम् ।\nदिनद्वयं विरेखायां रेखायां सार्धवासरम्",
-      "iast": "athātrāyuḥ pravakṣye'hamaṣṭavargasamudbhavam |\ndinadvayaṃ virekhāyāṃ rekhāyāṃ sārdhavāsaram"
+      "iast": "athātrāyuḥ pravakṣye'hamaṣṭavargasamudbhavam |\ndinadvayaṃ virekhāyāṃ rekhāyāṃ sārdhavāsaram",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу о сроке жизни, который выводят из аштаварги. При отсутствии черт — два дня, при одной черте — полтора дня.",
+        "en": "I shall now explain the span of life derived from the aṣṭavarga. No lines give two days, and one line gives a day and a half."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "दिनमेकं द्विरेखायां त्रिरखायां दिनार्धकम् ।\nवेदतुल्यासु रेखासु सार्धसप्तदिनं स्मृतम्",
-      "iast": "dinamekaṃ dvirekhāyāṃ trirakhāyāṃ dinārdhakam |\nvedatulyāsu rekhāsu sārdhasaptadinaṃ smṛtam"
+      "iast": "dinamekaṃ dvirekhāyāṃ trirakhāyāṃ dinārdhakam |\nvedatulyāsu rekhāsu sārdhasaptadinaṃ smṛtam",
+      "workingTranslation": {
+        "ru": "При двух чертах — один день, при трёх — полдня. Когда черт столько, сколько Вед, полагают семь с половиной дней.",
+        "en": "Two lines give one day and three lines half a day. When the lines are as many as the Vedas, the reckoning is seven and a half days."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "द्विवर्षं पञ्चरेखासु षड्रेखासु चतुःसमा ।\nषड्वर्षं सप्तरेखासु वसवोऽष्टासु वत्सराः",
-      "iast": "dvivarṣaṃ pañcarekhāsu ṣaḍrekhāsu catuḥsamā |\nṣaḍvarṣaṃ saptarekhāsu vasavo'ṣṭāsu vatsarāḥ"
+      "iast": "dvivarṣaṃ pañcarekhāsu ṣaḍrekhāsu catuḥsamā |\nṣaḍvarṣaṃ saptarekhāsu vasavo'ṣṭāsu vatsarāḥ",
+      "workingTranslation": {
+        "ru": "При пяти чертах — два года, при шести — четыре года, при семи — шесть лет, при восьми — столько лет, сколько Васу.",
+        "en": "Five lines give two years, six lines four years, seven lines six years, and eight lines as many years as there are Vasus."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "एवं यदागतायुः स्यात् सर्वखेटसमुद्भवम् ।\nतदर्धं स्फुटमायुः स्यादष्टवर्गभवं नृणाम्",
-      "iast": "evaṃ yadāgatāyuḥ syāt sarvakheṭasamudbhavam |\ntadardhaṃ sphuṭamāyuḥ syādaṣṭavargabhavaṃ nṛṇām"
+      "iast": "evaṃ yadāgatāyuḥ syāt sarvakheṭasamudbhavam |\ntadardhaṃ sphuṭamāyuḥ syādaṣṭavargabhavaṃ nṛṇām",
+      "workingTranslation": {
+        "ru": "Половина полученного так срока жизни, который дают все кхеты вместе, и будет точным сроком жизни человека по аштаварге.",
+        "en": "Half the span of life thus obtained from all the kheṭas together is the precise span of a person’s life according to the aṣṭavarga."
+      }
     }
   ]
 }

@@ -20,336 +20,632 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथाऽतः सम्प्रवक्ष्यामि राययोगान् द्विजोत्तम।\nयेषां विज्ञानमात्रेण राजपूज्यो जनो भवेत्",
-      "iast": "athā'taḥ sampravakṣyāmi rāyayogān dvijottama|\nyeṣāṃ vijñānamātreṇa rājapūjyo jano bhavet"
+      "iast": "athā'taḥ sampravakṣyāmi rāyayogān dvijottama|\nyeṣāṃ vijñānamātreṇa rājapūjyo jano bhavet",
+      "workingTranslation": {
+        "ru": "Теперь, о лучший из дваждырождённых, я подробно расскажу о раджа-йогах. Уже одно знание их может снискать человеку почёт у царя.",
+        "en": "Now, best of the twice-born, I shall explain the rāja-yogas in detail. The mere knowledge of them can win a person honour from the king."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "ये योगाः शम्भुना प्रोक्ताः पुरा शैलसुताग्रतः।\nतेषां सारमहं वक्ष्ये तवाग्रे द्विजनन्दन",
-      "iast": "ye yogāḥ śambhunā proktāḥ purā śailasutāgrataḥ|\nteṣāṃ sāramahaṃ vakṣye tavāgre dvijanandana"
+      "iast": "ye yogāḥ śambhunā proktāḥ purā śailasutāgrataḥ|\nteṣāṃ sāramahaṃ vakṣye tavāgre dvijanandana",
+      "workingTranslation": {
+        "ru": "Перед тобой, о радость дваждырождённых, я изложу суть тех йог, о которых встарь говорил Шамбху перед дочерью горы.",
+        "en": "Before you, delight of the twice-born, I shall set forth the essence of the yogas that Śambhu taught long ago in the presence of the daughter of the mountain."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "चिन्तयेत् कारकांशे वा जनुर्लग्नेऽथ वा द्विज।\nराजयोगकरौ द्वौ द्वौ स्फुटौ खेटौ प्रयत्नतः",
-      "iast": "cintayet kārakāṃśe vā janurlagne'tha vā dvija|\nrājayogakarau dvau dvau sphuṭau kheṭau prayatnataḥ"
+      "iast": "cintayet kārakāṃśe vā janurlagne'tha vā dvija|\nrājayogakarau dvau dvau sphuṭau kheṭau prayatnataḥ",
+      "workingTranslation": {
+        "ru": "Рассматривая каракамшу или лагну рождения, о дваждырождённый, тщательно исследуй точные положения кхет, попарно образующих раджа-йогу.",
+        "en": "When considering the kārakāṃśa or the lagna of birth, twice-born one, examine carefully the exact positions of the kheṭas that form a rāja-yoga in pairs."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "आत्मकारकपुत्राभ्यां योगमेकं प्रकल्पयेत्।\nतनुपञ्चमनाथाभ्यां तथैव द्विजसत्तम",
-      "iast": "ātmakārakaputrābhyāṃ yogamekaṃ prakalpayet|\ntanupañcamanāthābhyāṃ tathaiva dvijasattama"
+      "iast": "ātmakārakaputrābhyāṃ yogamekaṃ prakalpayet|\ntanupañcamanāthābhyāṃ tathaiva dvijasattama",
+      "workingTranslation": {
+        "ru": "Одну йогу определяй по атмакараке и [караке] сына. Так же [определяй другую] по владыкам Тану и пятого [дома], о лучший из дваждырождённых.",
+        "en": "Determine one yoga from the ātmakāraka and the [kāraka] of the son. Likewise [determine the other] from the lords of Tanu and the fifth [house], best of the twice-born."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "लग्नपुत्रेशयोरात्मपुत्रकारकयोर्द्वयोः।\nसम्बन्धात् पूर्णमर्धं वा पादं वीर्यानुसारतः",
-      "iast": "lagnaputreśayorātmaputrakārakayordvayoḥ|\nsambandhāt pūrṇamardhaṃ vā pādaṃ vīryānusārataḥ"
+      "iast": "lagnaputreśayorātmaputrakārakayordvayoḥ|\nsambandhāt pūrṇamardhaṃ vā pādaṃ vīryānusārataḥ",
+      "workingTranslation": {
+        "ru": "Связь между владыками лагны и Путры, [как и связь] между атмакаракой и путракаракой, даёт сообразно силе полный [плод], половину или четверть.",
+        "en": "The connection between the lords of the lagna and Putra, [like that] between the ātmakāraka and the putrakāraka, gives the full [result], half or a quarter according to strength."
+      },
+      "commentary": {
+        "ru": "Не уточнено, оценивается ли каждая пара отдельно или рассматривается также связь между парами.",
+        "en": "It is unclear whether each pair is judged separately or the link between pairs also matters."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "लग्नेशे पञ्चमे भावे पञ्चमेशे च लग्ने।\nपुत्रात्मकारकौ विप्र लग्ने च पञ्चमे स्थित",
-      "iast": "lagneśe pañcame bhāve pañcameśe ca lagne|\nputrātmakārakau vipra lagne ca pañcame sthita"
+      "iast": "lagneśe pañcame bhāve pañcameśe ca lagne|\nputrātmakārakau vipra lagne ca pañcame sthita",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в пятой бхаве, а владыка пятого [дома] в лагне и если, о брахман, путракарака и атмакарака стоят в лагне и пятом [доме]…",
+        "en": "If the lord of the lagna is in the fifth bhāva and the lord of the fifth [house] in the lagna, and if, Brahmin, the putrakāraka and the ātmakāraka occupy the lagna and the fifth [house]…"
+      },
+      "commentary": {
+        "ru": "Соответствие двух карак двум местам не оговорено.",
+        "en": "The text does not assign the two kārakas to the two places explicitly."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "स्वोच्चे स्वंशे स्वभे वाऽपि शुभग्रहनिरीक्षितो।\nमहाराजाख्ययोगोऽत्र जातः ख्यातः सुखान्वितः",
-      "iast": "svocce svaṃśe svabhe vā'pi śubhagrahanirīkṣito|\nmahārājākhyayogo'tra jātaḥ khyātaḥ sukhānvitaḥ"
+      "iast": "svocce svaṃśe svabhe vā'pi śubhagrahanirīkṣito|\nmahārājākhyayogo'tra jātaḥ khyātaḥ sukhānvitaḥ",
+      "workingTranslation": {
+        "ru": "…в своей учче, своей амше или собственном знаке, под взглядом благой грахи, то возникает йога по имени Махараджа. Рождённый при ней известен и счастлив.",
+        "en": "…in their ucca, their own aṃśa or their own sign, under a benefic graha’s aspect, the yoga called Mahārāja arises. One born under it is renowned and happy."
+      },
+      "commentary": {
+        "ru": "Из-за единственного числа в источнике нельзя уверенно определить, к кому относится условие о взгляде.",
+        "en": "The singular form leaves the target of the aspect uncertain."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "भाग्येशः कारको लग्ने पञ्चमे सप्तमेऽपि वा।\nराजयोगप्रदातारौ शुभखेटयुतेक्षितौ",
-      "iast": "bhāgyeśaḥ kārako lagne pañcame saptame'pi vā|\nrājayogapradātārau śubhakheṭayutekṣitau"
+      "iast": "bhāgyeśaḥ kārako lagne pañcame saptame'pi vā|\nrājayogapradātārau śubhakheṭayutekṣitau",
+      "workingTranslation": {
+        "ru": "Владыка Бхагьи и карака, находясь в лагне, пятом или седьмом [доме], в соединении с благой кхетой и под её взглядом, даруют раджа-йогу.",
+        "en": "The lord of Bhāgya and the kāraka confer a rāja-yoga when in the lagna, the fifth or the seventh [house], joined to and aspected by a benefic kheṭa."
+      },
+      "commentary": {
+        "ru": "kāraka, вероятно, обозначает атмакараку. Уточнения в этой строке нет.",
+        "en": "kāraka probably denotes the ātmakāraka. The line does not specify."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "लग्नेशात् कारकाच्चापि धने तुर्ये च पञ्चमे।\nशुभखेटयुते भावे जातो राजा भवेद् ध्रुवम्",
-      "iast": "lagneśāt kārakāccāpi dhane turye ca pañcame|\nśubhakheṭayute bhāve jāto rājā bhaved dhruvam"
+      "iast": "lagneśāt kārakāccāpi dhane turye ca pañcame|\nśubhakheṭayute bhāve jāto rājā bhaved dhruvam",
+      "workingTranslation": {
+        "ru": "Если в Дхане, четвёртой и пятой бхавах от владыки лагны, а также от караки стоит благая кхета, рождённый непременно станет царём.",
+        "en": "If a benefic kheṭa occupies Dhana, the fourth and the fifth bhāvas from the lord of the lagna and also from the kāraka, the person born will surely be king."
+      },
+      "commentary": {
+        "ru": "Места могут быть перечислены и как альтернативы.",
+        "en": "The places may be alternatives."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "तृतीये षष्ठभे ताभ्यां पापग्रहयुतेक्षिते।\nजातो राजा भवेदेवं मिश्रे मिश्रफलं वदेत्",
-      "iast": "tṛtīye ṣaṣṭhabhe tābhyāṃ pāpagrahayutekṣite|\njāto rājā bhavedevaṃ miśre miśraphalaṃ vadet"
+      "iast": "tṛtīye ṣaṣṭhabhe tābhyāṃ pāpagrahayutekṣite|\njāto rājā bhavedevaṃ miśre miśraphalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Так же станет царём рождённый, если третье и шестое [места] от этих двоих соединены с пагубной грахой и находятся под её взглядом. В смешанном случае предскажи смешанный плод.",
+        "en": "Likewise the person born will be king if the third and sixth [places] from these two are joined to and aspected by a malefic graha. In a mixed case predict a mixed result."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "स्वांशे वा पञ्चमे शुक्रे जीवेन्दुयुतवीक्षिते।\nलग्ने लग्नपदे वाऽपि राजवर्गो भवेन्नरः",
-      "iast": "svāṃśe vā pañcame śukre jīvenduyutavīkṣite|\nlagne lagnapade vā'pi rājavargo bhavennaraḥ"
+      "iast": "svāṃśe vā pañcame śukre jīvenduyutavīkṣite|\nlagne lagnapade vā'pi rājavargo bhavennaraḥ",
+      "workingTranslation": {
+        "ru": "Если Шукра в свамше, в пятом [месте], в лагне или в паде лагны соединён с Дживой и Инду и находится под их взглядом, человек войдёт в круг царей.",
+        "en": "If Śukra in the svāṃśa, in the fifth [place], in the lagna or in the pada of the lagna is joined to and aspected by Jīva and Indu, the man will rank among kings."
+      },
+      "commentary": {
+        "ru": "Пятое место, вероятно, отсчитывается от свамши. rājavarga может также означать окружение царя.",
+        "en": "The fifth place is probably counted from the svāṃśa. rājavarga may also mean the king’s entourage."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "जन्माङ्गे कालहोराङ्गे कालङ्गे येन केनचित्।\nएकग्रहेण सन्दृष्टे त्रितये राजभाग् जनः",
-      "iast": "janmāṅge kālahorāṅge kālaṅge yena kenacit|\nekagraheṇa sandṛṣṭe tritaye rājabhāg janaḥ"
+      "iast": "janmāṅge kālahorāṅge kālaṅge yena kenacit|\nekagraheṇa sandṛṣṭe tritaye rājabhāg janaḥ",
+      "workingTranslation": {
+        "ru": "Если одна и та же граха, какая бы то ни была, смотрит на все три [положения] — джанмангу, калахорангу и калангу, — человеку достанется доля царской власти.",
+        "en": "If any one graha aspects all three [positions], the janmāṅga, the kālahorāṅga and the kālāṅga, the person will have a share in royal power."
+      },
+      "commentary": {
+        "ru": "Ср. ст. 24. Полное тождество двух троек не установлено.",
+        "en": "Compare verse 24. The two triads may not be identical."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "लग्नषड्वर्गके चैवमेकखेटयुतेक्षिते।\nराजयोगो भवत्येव निर्विशंक द्विजोत्तम",
-      "iast": "lagnaṣaḍvargake caivamekakheṭayutekṣite|\nrājayogo bhavatyeva nirviśaṃka dvijottama"
+      "iast": "lagnaṣaḍvargake caivamekakheṭayutekṣite|\nrājayogo bhavatyeva nirviśaṃka dvijottama",
+      "workingTranslation": {
+        "ru": "Так же, когда шадварга лагны соединена с одной кхетой и находится под её взглядом, непременно возникает раджа-йога, о лучший из дваждырождённых. В этом нет сомнения.",
+        "en": "Likewise, when the ṣaḍvarga of the lagna is joined to and aspected by a single kheṭa, a rāja-yoga certainly arises, best of the twice-born. There is no doubt of this."
+      },
+      "commentary": {
+        "ru": "Возможно, условие должно выполняться для каждой из шести варг лагны в отдельности.",
+        "en": "The condition may have to hold separately for each of the six vargas of the lagna."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "पूर्णदृष्टे पूर्नयोगमर्धदृष्टेऽर्धमेव च।\nपाददृष्टे पादयोगमिति ज्ञेयं क्रमात् फलम्",
-      "iast": "pūrṇadṛṣṭe pūrnayogamardhadṛṣṭe'rdhameva ca|\npādadṛṣṭe pādayogamiti jñeyaṃ kramāt phalam"
+      "iast": "pūrṇadṛṣṭe pūrnayogamardhadṛṣṭe'rdhameva ca|\npādadṛṣṭe pādayogamiti jñeyaṃ kramāt phalam",
+      "workingTranslation": {
+        "ru": "При полном взгляде — полная йога, при половинном — ровно половина, при взгляде в четверть — четверть йоги. Так и определяй плод в каждом случае.",
+        "en": "With a full aspect there is a full yoga, with a half aspect just half, and with a quarter aspect a quarter of the yoga. Judge the result accordingly in each case."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "लग्नत्रये स्वभोच्चस्थे खेटे राजा भवेद् ध्रुवम्।\nयद्वा लग्ने दृकाणेंऽशे स्वोच्चखेटयुते द्विज",
-      "iast": "lagnatraye svabhoccasthe kheṭe rājā bhaved dhruvam|\nyadvā lagne dṛkāṇeṃ'śe svoccakheṭayute dvija"
+      "iast": "lagnatraye svabhoccasthe kheṭe rājā bhaved dhruvam|\nyadvā lagne dṛkāṇeṃ'śe svoccakheṭayute dvija",
+      "workingTranslation": {
+        "ru": "Если в трёх лагнах кхета стоит в собственном знаке или в возвышении, человек непременно станет царём. Или же, о дваждырождённый, если в лагне, дрикане и амше стоит кхета в своей учче, [плод тот же].",
+        "en": "If a kheṭa is in its own sign or exalted in the three lagnas, the person will certainly be king. Or, twice-born one, if a kheṭa in its ucca occupies the lagna, the dṛkāṇa and the aṃśa, [the result is the same]."
+      },
+      "commentary": {
+        "ru": "Вид амши не уточнён. Неясно, имеется ли в виду одна и та же кхета во всех положениях.",
+        "en": "The type of aṃśa is unspecified. The same kheṭa may or may not be meant throughout."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "पदे शुभ सचंद्रे च धने देवगुरौ तथा।\nस्वोच्चस्थखेटसन्दृष्टे राजयोगो न संशयः",
-      "iast": "pade śubha sacaṃdre ca dhane devagurau tathā|\nsvoccasthakheṭasandṛṣṭe rājayogo na saṃśayaḥ"
+      "iast": "pade śubha sacaṃdre ca dhane devagurau tathā|\nsvoccasthakheṭasandṛṣṭe rājayogo na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если в паде благая [граха] вместе с Чандрой, а в Дхане Девагуру под взглядом кхеты в своей учче, возникает раджа-йога, в этом нет сомнения.",
+        "en": "If a benefic [graha] is in the pada with Candra, and Devaguru in Dhana receives the aspect of a kheṭa in its ucca, a rāja-yoga arises, without a doubt."
+      },
+      "commentary": {
+        "ru": "Возможно, благой названа сама пада, как в ст. 27. Взгляд может относиться и к паде.",
+        "en": "The pada itself may be called benefic, as in verse 27. It might also receive the aspect."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "शुभे लग्ने शुभे त्वर्थे तृतीये पापखेचरे।\nचतुर्थे च शुभे प्राप्ते राजा वा तत्समोऽपि वा",
-      "iast": "śubhe lagne śubhe tvarthe tṛtīye pāpakhecare|\ncaturthe ca śubhe prāpte rājā vā tatsamo'pi vā"
+      "iast": "śubhe lagne śubhe tvarthe tṛtīye pāpakhecare|\ncaturthe ca śubhe prāpte rājā vā tatsamo'pi vā",
+      "workingTranslation": {
+        "ru": "При благой [грахе] в лагне, благой в Артхе, пагубном кхечаре в третьем [доме] и благой [грахе] в четвёртом человек станет царём или будет равен царю.",
+        "en": "With a benefic in the lagna, a benefic in Artha, a malefic khecara in the third [house] and a benefic in the fourth, the person will be a king or the equal of a king."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "स्वोच्चस्थो हरिणांको वा जीवो वा शुक्र एव वा।\nबुधो वा धनभावस्थः श्रियं दिशति देहिनः",
-      "iast": "svoccastho hariṇāṃko vā jīvo vā śukra eva vā|\nbudho vā dhanabhāvasthaḥ śriyaṃ diśati dehinaḥ"
+      "iast": "svoccastho hariṇāṃko vā jīvo vā śukra eva vā|\nbudho vā dhanabhāvasthaḥ śriyaṃ diśati dehinaḥ",
+      "workingTranslation": {
+        "ru": "Харинанка, Джива, сам Шукра или Будха, стоя в Дхана-бхаве в своей учче, дарует воплощённому благоденствие.",
+        "en": "Hariṇāṅka, Jīva, Śukra himself or Budha, when in Dhana-bhāva in his ucca, bestows prosperity on the embodied being."
+      },
+      "commentary": {
+        "ru": "Начальное сведение о возвышении и конечное о Дхана-бхаве распространены на весь ряд. Возможно и более узкое отнесение.",
+        "en": "Initial exaltation and the final mention of Dhana-bhāva are applied to the whole list. A narrower scope is possible."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "षष्ठेऽष्टमे तृतीये वा स्वस्वनीचगता ग्रहाः।\nलग्नं पश्येत् स्वभोच्चस्थो लग्नपो राज्ययोगदः",
-      "iast": "ṣaṣṭhe'ṣṭame tṛtīye vā svasvanīcagatā grahāḥ|\nlagnaṃ paśyet svabhoccastho lagnapo rājyayogadaḥ"
+      "iast": "ṣaṣṭhe'ṣṭame tṛtīye vā svasvanīcagatā grahāḥ|\nlagnaṃ paśyet svabhoccastho lagnapo rājyayogadaḥ",
+      "workingTranslation": {
+        "ru": "Если в шестом, восьмом или третьем [домах] грахи стоят каждая в своей ниче, а владыка лагны из собственного знака или из возвышения смотрит на лагну, он дарует йогу царской власти.",
+        "en": "If grahas in the sixth, eighth or third [houses] are each in their own nīca and the lord of the lagna aspects the lagna from his own sign or exaltation, he grants a yoga of kingship."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "षष्ठाऽष्टमव्ययाधीशा नीचस्था रिपुभेऽस्थगाः।\nस्वोच्चस्वभगलग्नेशो लग्नं पश्यंश्च राज्यदः",
-      "iast": "ṣaṣṭhā'ṣṭamavyayādhīśā nīcasthā ripubhe'sthagāḥ|\nsvoccasvabhagalagneśo lagnaṃ paśyaṃśca rājyadaḥ"
+      "iast": "ṣaṣṭhā'ṣṭamavyayādhīśā nīcasthā ripubhe'sthagāḥ|\nsvoccasvabhagalagneśo lagnaṃ paśyaṃśca rājyadaḥ",
+      "workingTranslation": {
+        "ru": "Если владыки шестого, восьмого [домов] и Вьяи в ниче, в знаке врага или на заходе, а владыка лагны в своей учче или собственном знаке смотрит на лагну, он дарует царскую власть.",
+        "en": "If the lords of the sixth, the eighth and Vyaya are debilitated, in an enemy’s sign or setting, and the lord of the lagna in his ucca or own sign aspects the lagna, he grants kingship."
+      },
+      "commentary": {
+        "ru": "Неясно, являются ли три состояния альтернативами. ripubha может означать и шестой дом.",
+        "en": "The three states may be alternatives. ripubha can also mean the sixth house."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "स्वोच्चस्वभस्थराज्येशो लग्नं पश्यंश्च राज्यदः।\nशुभाः केन्द्रस्थिता वाऽपि राज्यदः नाऽत्र संशयः",
-      "iast": "svoccasvabhastharājyeśo lagnaṃ paśyaṃśca rājyadaḥ|\nśubhāḥ kendrasthitā vā'pi rājyadaḥ nā'tra saṃśayaḥ"
+      "iast": "svoccasvabhastharājyeśo lagnaṃ paśyaṃśca rājyadaḥ|\nśubhāḥ kendrasthitā vā'pi rājyadaḥ nā'tra saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Владыка Раджьи в своей учче или собственном знаке, глядя на лагну, дарует царскую власть. Её даруют и благие [грахи], стоящие в кендрах, в этом нет сомнения.",
+        "en": "The lord of Rājya in his ucca or own sign bestows kingship when he aspects the lagna. Benefics occupying kendras also grant it, without a doubt."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "शुभराशौ शुभांशे च कारको धनवान् भवेत्।\nतदंशकेन्द्रेषु शुभे नूनं राजा प्रजायते",
-      "iast": "śubharāśau śubhāṃśe ca kārako dhanavān bhavet|\ntadaṃśakendreṣu śubhe nūnaṃ rājā prajāyate"
+      "iast": "śubharāśau śubhāṃśe ca kārako dhanavān bhavet|\ntadaṃśakendreṣu śubhe nūnaṃ rājā prajāyate",
+      "workingTranslation": {
+        "ru": "Если карака в благом раши и благой амше, человек будет богат. Если в кендрах от этой амши благая [граха], он непременно станет царём.",
+        "en": "If the kāraka is in a benefic rāśi and a benefic aṃśa, the person will be wealthy. With a benefic [graha] in the kendras from that aṃśa, he will certainly become king."
+      },
+      "commentary": {
+        "ru": "Возможно также, что tadaṃśa означает амшу самого караки.",
+        "en": "tadaṃśa could mean the kāraka’s own aṃśa."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "लग्नारूढं दारपदं मिथः केन्द्र स्थितं यदि।\nत्रिलाभे वा त्रिकोणे वा तदा राजा न संशयः",
-      "iast": "lagnārūḍhaṃ dārapadaṃ mithaḥ kendra sthitaṃ yadi|\ntrilābhe vā trikoṇe vā tadā rājā na saṃśayaḥ"
+      "iast": "lagnārūḍhaṃ dārapadaṃ mithaḥ kendra sthitaṃ yadi|\ntrilābhe vā trikoṇe vā tadā rājā na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Если арудха лагны и пада Дары стоят в кендрах друг от друга, в третьем и одиннадцатом [местах] друг от друга или в триконе, тогда [рождённый] — царь, в этом нет сомнения.",
+        "en": "If the ārūḍha of the lagna and the pada of Dāra are in kendras from each other, in the third and eleventh [places] from each other or in a trikoṇa, then [the person born] is a king, without a doubt."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "भावहोराघटीसंज्ञलग्नानि च प्रपश्यति।\nस्वोच्चग्र्हो राजयोगो लग्नद्वयमथापि वा",
-      "iast": "bhāvahorāghaṭīsaṃjñalagnāni ca prapaśyati|\nsvoccagrho rājayogo lagnadvayamathāpi vā"
+      "iast": "bhāvahorāghaṭīsaṃjñalagnāni ca prapaśyati|\nsvoccagrho rājayogo lagnadvayamathāpi vā",
+      "workingTranslation": {
+        "ru": "Если граха в своей учче смотрит на лагны, носящие имена Бхава, Хора и Гхати, или хотя бы на две из этих лагн, возникает раджа-йога.",
+        "en": "If a graha in its ucca aspects the lagnas called Bhāva, Horā and Ghaṭī, or even two of these lagnas, a rāja-yoga arises."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "राशेर्द्रेष्काणतोंऽशाच्च राशेरंशादथापि वा।\nयद्वा राशिदृकाणाभ्यां लग्नद्रष्टा तु योगदः",
-      "iast": "rāśerdreṣkāṇatoṃ'śācca rāśeraṃśādathāpi vā|\nyadvā rāśidṛkāṇābhyāṃ lagnadraṣṭā tu yogadaḥ"
+      "iast": "rāśerdreṣkāṇatoṃ'śācca rāśeraṃśādathāpi vā|\nyadvā rāśidṛkāṇābhyāṃ lagnadraṣṭā tu yogadaḥ",
+      "workingTranslation": {
+        "ru": "[Граха], смотрящая на лагну из раши, дрешканы и амши, либо из раши и амши, либо из раши и дриканы, даёт йогу.",
+        "en": "A [graha] aspecting the lagna from the rāśi, the dreṣkāṇa and the aṃśa, or from the rāśi and the aṃśa, or from the rāśi and the dṛkāṇa, gives rise to a yoga."
+      },
+      "commentary": {
+        "ru": "Не уточнено, какая амша имеется в виду и учитывается ли лагна отдельно в каждом делении.",
+        "en": "The aṃśa is unspecified. It is unclear whether the lagna is considered separately in each division."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "पदे स्वोच्चखगाक्रान्ते चन्द्राक्रान्ते विशेषतः।\nक्रान्ते च गुरुशुक्राभ्यां केनाप्युच्चग्रहेण वा",
-      "iast": "pade svoccakhagākrānte candrākrānte viśeṣataḥ|\nkrānte ca guruśukrābhyāṃ kenāpyuccagraheṇa vā"
+      "iast": "pade svoccakhagākrānte candrākrānte viśeṣataḥ|\nkrānte ca guruśukrābhyāṃ kenāpyuccagraheṇa vā",
+      "workingTranslation": {
+        "ru": "Если паду занимает обитатель неба в своей учче, в особенности если её занимает Чандра, если в ней Гуру и Шукра или любая граха в учче…",
+        "en": "If the pada is occupied by a dweller in the sky in its ucca, especially if occupied by Candra, if occupied by Guru and Śukra or by any exalted graha…"
+      },
+      "commentary": {
+        "ru": "Неясно, обязательно ли возвышение для Чандры, Гуру и Шукры.",
+        "en": "It is unclear whether Candra, Guru and Śukra must be exalted."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "दुष्टार्गलग्रहाभावे राजयोगो न संशयः।\nशुभारूढे तत्र चन्द्रे धने देवगुरौ तथा",
-      "iast": "duṣṭārgalagrahābhāve rājayogo na saṃśayaḥ|\nśubhārūḍhe tatra candre dhane devagurau tathā"
+      "iast": "duṣṭārgalagrahābhāve rājayogo na saṃśayaḥ|\nśubhārūḍhe tatra candre dhane devagurau tathā",
+      "workingTranslation": {
+        "ru": "…при отсутствии грахи, образующей дурную аргалу, несомненно возникает раджа-йога. Если арудха благоприятна, там Чандра, а в Дхане Девагуру…",
+        "en": "…in the absence of a graha forming a harmful argalā, a rāja-yoga undoubtedly arises. If the ārūḍha is auspicious, Candra is there and Devaguru is in Dhana…"
+      },
+      "commentary": {
+        "ru": "Во второй строке возможно и отдельное условие раджа-йоги с опущенным сказуемым, ср. ст. 16.",
+        "en": "Line two may give a separate rājayoga condition with an implicit predicate. Compare verse 16."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "दुःस्थानेशोऽपि नीचस्थो यदि लग्नं प्रपश्यति।\nतदाऽपि राजयोगः स्यादिति ज्ञेयं द्विजोत्तम",
-      "iast": "duḥsthāneśo'pi nīcastho yadi lagnaṃ prapaśyati|\ntadā'pi rājayogaḥ syāditi jñeyaṃ dvijottama"
+      "iast": "duḥsthāneśo'pi nīcastho yadi lagnaṃ prapaśyati|\ntadā'pi rājayogaḥ syāditi jñeyaṃ dvijottama",
+      "workingTranslation": {
+        "ru": "…[и] даже если на лагну смотрит владыка дурного места, стоящий в ниче, то и тогда, о лучший из дваждырождённых, знай, что возникает раджа-йога.",
+        "en": "…[and] even if the lord of an adverse place, being in nīca, aspects the lagna, then too, best of the twice-born, know that a rāja-yoga arises."
+      },
+      "commentary": {
+        "ru": "Возможно, условие с yadi составляет самостоятельное правило, независимое от ст. 27.",
+        "en": "The condition with yadi may stand independently of verse 27."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "चतुर्थदशमार्थायपतिदृष्टे विलग्नभे।\nपदाल्लाभे तु शुक्रेण दृष्टेऽप्यारूढभे शुभे",
-      "iast": "caturthadaśamārthāyapatidṛṣṭe vilagnabhe|\npadāllābhe tu śukreṇa dṛṣṭe'pyārūḍhabhe śubhe"
+      "iast": "caturthadaśamārthāyapatidṛṣṭe vilagnabhe|\npadāllābhe tu śukreṇa dṛṣṭe'pyārūḍhabhe śubhe",
+      "workingTranslation": {
+        "ru": "Если на восходящий знак смотрят владыки четвёртого и десятого [домов], Артхи и Аи, а на Лабху от пады смотрит Шукра и знак арудхи благоприятен…",
+        "en": "If the lords of the fourth and tenth [houses], Artha and Āya aspect the rising sign, and Śukra aspects Lābha from the pada and the sign of the ārūḍha is auspicious…"
+      },
+      "commentary": {
+        "ru": "Возможен и разбор «Шукра в Лабхе от пады смотрит на благой знак арудхи».",
+        "en": "Another reading is “Śukra in Lābha from the pada aspects the benefic sign of the ārūḍha”."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "राजा वा तत्समो वापि जातको जायते ध्रुवम्।\nष।ष्ठाष्टमगते नीचे लग्नं पश्यति वा तथा",
-      "iast": "rājā vā tatsamo vāpi jātako jāyate dhruvam|\nṣa|ṣṭhāṣṭamagate nīce lagnaṃ paśyati vā tathā"
+      "iast": "rājā vā tatsamo vāpi jātako jāyate dhruvam|\nṣa|ṣṭhāṣṭamagate nīce lagnaṃ paśyati vā tathā",
+      "workingTranslation": {
+        "ru": "…рождённый непременно станет царём или будет равен царю. То же и в том случае, если [граха] в ниче в шестом или восьмом [доме] смотрит на лагну.",
+        "en": "…the person born will certainly be king or the equal of a king. The same holds if a [graha] in nīca in the sixth or eighth [house] aspects the lagna."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "तृतीयलाभगे नीचे लग्नं पश्यति वा तथा।\nलग्नांशकेन्द्रेषु शुभे निग्रहानुग्रहक्षमः",
-      "iast": "tṛtīyalābhage nīce lagnaṃ paśyati vā tathā|\nlagnāṃśakendreṣu śubhe nigrahānugrahakṣamaḥ"
+      "iast": "tṛtīyalābhage nīce lagnaṃ paśyati vā tathā|\nlagnāṃśakendreṣu śubhe nigrahānugrahakṣamaḥ",
+      "workingTranslation": {
+        "ru": "То же и в том случае, если [граха] в ниче в третьем [доме] или в Лабхе смотрит на лагну. При благой [грахе] в кендрах от амши лагны человек властен карать и миловать.",
+        "en": "The same holds if a [graha] in nīca in the third [house] or in Lābha aspects the lagna. With a benefic in the kendras from the aṃśa of the lagna, the person has power to punish and to grant favours."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "अथाऽहं सम्प्रवक्ष्यामि राजयोगादिकं परम्।\nग्रहाणां स्थानभेदेन दृष्टियोगवशात् फलम्",
-      "iast": "athā'haṃ sampravakṣyāmi rājayogādikaṃ param|\ngrahāṇāṃ sthānabhedena dṛṣṭiyogavaśāt phalam"
+      "iast": "athā'haṃ sampravakṣyāmi rājayogādikaṃ param|\ngrahāṇāṃ sthānabhedena dṛṣṭiyogavaśāt phalam",
+      "workingTranslation": {
+        "ru": "Теперь я подробно расскажу о других раджа-йогах и прочих [йогах], об их плодах в зависимости от разных положений грах, их взглядов и соединений.",
+        "en": "I shall now explain further rāja-yogas and other [yogas] in detail, and their results according to the different positions, aspects and conjunctions of the grahas."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "तपःस्थानाधिपो मन्त्री मन्त्राधीशो विशेषतः।\nउभावन्योन्यसंदृष्टौ जातश्चेदिह राज्यभाक्",
-      "iast": "tapaḥsthānādhipo mantrī mantrādhīśo viśeṣataḥ|\nubhāvanyonyasaṃdṛṣṭau jātaścediha rājyabhāk"
+      "iast": "tapaḥsthānādhipo mantrī mantrādhīśo viśeṣataḥ|\nubhāvanyonyasaṃdṛṣṭau jātaścediha rājyabhāk",
+      "workingTranslation": {
+        "ru": "Владыка места подвижничества — советник, а в особенности [таков] владыка Мантры. Если оба смотрят друг на друга, рождённому при этом достанется царская власть.",
+        "en": "The lord of the place of austerity is a minister, and the lord of Mantra especially so. If the two aspect each other, one born under this condition will share in royal power."
+      },
+      "commentary": {
+        "ru": "Неясно, является ли mantrī сказуемым или ещё одним обозначением пятого дома.",
+        "en": "mantrī could be a predicate or another name for the fifth house."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "यत्र कुत्रापि संयुक्तौ तौ वापि समसप्तमौ।\nराजवंशभवो बालो राजा भवति निश्चितम्",
-      "iast": "yatra kutrāpi saṃyuktau tau vāpi samasaptamau|\nrājavaṃśabhavo bālo rājā bhavati niścitam"
+      "iast": "yatra kutrāpi saṃyuktau tau vāpi samasaptamau|\nrājavaṃśabhavo bālo rājā bhavati niścitam",
+      "workingTranslation": {
+        "ru": "Если эти двое соединены где бы то ни было либо стоят в седьмом [месте] друг от друга, ребёнок, рождённый в царском роду, непременно станет царём.",
+        "en": "If these two are joined anywhere or occupy the seventh [place] from each other, a child born into a royal line will certainly be king."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "वाहनेशस्तथा माने मानेशो वाहने स्थितः।\nबुद्धधर्माधिपाभ्यां तु दृष्टश्चेदिह राज्यभाक्",
-      "iast": "vāhaneśastathā māne māneśo vāhane sthitaḥ|\nbuddhadharmādhipābhyāṃ tu dṛṣṭaścediha rājyabhāk"
+      "iast": "vāhaneśastathā māne māneśo vāhane sthitaḥ|\nbuddhadharmādhipābhyāṃ tu dṛṣṭaścediha rājyabhāk",
+      "workingTranslation": {
+        "ru": "Так же, если владыка Ваханы в Мане, владыка Маны в Вахане и на него смотрят владыки Буддхи и Дхармы, [рождённому] достанется царская власть.",
+        "en": "Likewise, if the lord of Vāhana is in Māna, the lord of Māna in Vāhana and the lords of Buddhi and Dharma aspect him, [the person born] will share in royal power."
+      },
+      "commentary": {
+        "ru": "Возможно, взгляд относится к обоим владыкам. Первое слово сложения допускает и чтение budha «Будха».",
+        "en": "The aspect may involve both lords. The compound may begin with budha, “Budha”."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "सुतकर्मसुहृल्लग्ननाथा धर्मपसंयुताः।\nयस्य जन्मनि भूपोऽसौ कीर्त्या ख्यातो दिगन्तरे",
-      "iast": "sutakarmasuhṛllagnanāthā dharmapasaṃyutāḥ|\nyasya janmani bhūpo'sau kīrtyā khyāto digantare"
+      "iast": "sutakarmasuhṛllagnanāthā dharmapasaṃyutāḥ|\nyasya janmani bhūpo'sau kīrtyā khyāto digantare",
+      "workingTranslation": {
+        "ru": "Если при рождении человека владыки Суты, Кармы, Сухрида и лагны соединены с владыкой Дхармы, он царь, слава о котором разнеслась до дальних краёв.",
+        "en": "If at a person’s birth the lords of Suta, Karma, Suhṛd and the lagna are joined to the lord of Dharma, he is a king whose fame reaches distant lands."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "सुखकर्मादिपौ वापि मन्त्रिनाथेन संयुतौ।\nधर्मनाथेन वा युक्तौ जातश्चेदिह राज्यभाक्",
-      "iast": "sukhakarmādipau vāpi mantrināthena saṃyutau|\ndharmanāthena vā yuktau jātaścediha rājyabhāk"
+      "iast": "sukhakarmādipau vāpi mantrināthena saṃyutau|\ndharmanāthena vā yuktau jātaścediha rājyabhāk",
+      "workingTranslation": {
+        "ru": "Если же владыки Сукхи и Кармы соединены с владыкой Мантрина или с владыкой Дхармы, рождённому при этом достанется царская власть.",
+        "en": "If the lords of Sukha and Karma are joined to the lord of Mantrin or to the lord of Dharma, one born under this condition will share in royal power."
+      },
+      "commentary": {
+        "ru": "Возможно чтение mantranāthena по аналогии с mantrādhīśa в ст. 33.",
+        "en": "mantranāthena is possible by analogy with mantrādhīśa in verse 33."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "सुतेशे धर्मनाथेन युते लग्नेश्वरेण वा।\nलग्ने सुखेऽथवा माने स्थिते जातो नृपो भवेत्",
-      "iast": "suteśe dharmanāthena yute lagneśvareṇa vā|\nlagne sukhe'thavā māne sthite jāto nṛpo bhavet"
+      "iast": "suteśe dharmanāthena yute lagneśvareṇa vā|\nlagne sukhe'thavā māne sthite jāto nṛpo bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Суты соединён с владыкой Дхармы или с владыкой лагны и стоит в лагне, Сукхе или Мане, рождённый станет царём.",
+        "en": "If the lord of Suta is joined to the lord of Dharma or of the lagna and occupies the lagna, Sukha or Māna, the person born will be king."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "धर्मस्थाने स्थिते जीवे स्वगृहे भृगुसंयुते।\nपंचमाधिपयुक्ते वा जातश्चेदिह राजभाक्",
-      "iast": "dharmasthāne sthite jīve svagṛhe bhṛgusaṃyute|\npaṃcamādhipayukte vā jātaścediha rājabhāk"
+      "iast": "dharmasthāne sthite jīve svagṛhe bhṛgusaṃyute|\npaṃcamādhipayukte vā jātaścediha rājabhāk",
+      "workingTranslation": {
+        "ru": "Если Джива стоит в месте Дхармы, в собственном доме, в соединении с Бхригу или владыкой пятого [дома], рождённому при этом достанется царская власть.",
+        "en": "If Jīva occupies the place of Dharma in his own house and is joined to Bhṛgu or the lord of the fifth [house], one born under this condition will share in royal power."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "दिनार्धाच्च निशार्धाच्च परं सार्धद्विनाडिका।\nशुभा वेला तदुत्पन्नो राजा स्यात्तत्समोऽपि वा",
-      "iast": "dinārdhācca niśārdhācca paraṃ sārdhadvināḍikā|\nśubhā velā tadutpanno rājā syāttatsamo'pi vā"
+      "iast": "dinārdhācca niśārdhācca paraṃ sārdhadvināḍikā|\nśubhā velā tadutpanno rājā syāttatsamo'pi vā",
+      "workingTranslation": {
+        "ru": "Две с половиной надики после полудня и [столько же] после полуночи — благоприятное время. Родившийся в эту пору будет царём или равен царю.",
+        "en": "The two and a half nāḍikās after midday and [as many] after midnight are an auspicious time. One born then will be a king or the equal of a king."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "चन्द्रः कविं कविश्चन्द्रमन्योऽन्यं त्रिभवस्थितः।\nमिथः पश्यति वा क्वापि राजयोग उदाहृतः",
-      "iast": "candraḥ kaviṃ kaviścandramanyo'nyaṃ tribhavasthitaḥ|\nmithaḥ paśyati vā kvāpi rājayoga udāhṛtaḥ"
+      "iast": "candraḥ kaviṃ kaviścandramanyo'nyaṃ tribhavasthitaḥ|\nmithaḥ paśyati vā kvāpi rājayoga udāhṛtaḥ",
+      "workingTranslation": {
+        "ru": "Если Чандра смотрит на Кави, а Кави на Чандру, когда они в третьем [доме] и Бхаве друг от друга, или если они смотрят друг на друга где бы то ни было, это называют раджа-йогой.",
+        "en": "If Candra aspects Kavi and Kavi aspects Candra when they are in the third [house] and Bhava from each other, or if they aspect one another anywhere, this is called a rāja-yoga."
+      },
+      "commentary": {
+        "ru": "Связь tribhavasthitaḥ с взаимным взглядом неясна. Возможно, взаимное положение и взаимный взгляд являются разными условиями.",
+        "en": "The link between tribhavasthitaḥ and mutual aspect is unclear. Relative position and mutual aspect could be separate conditions."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "चन्द्रे वर्गोत्तमांशस्थे सबले चतुरादिभिः।\nग्रहैर्दृष्टे च यो जातः स राजा भवति ध्रुवम्",
-      "iast": "candre vargottamāṃśasthe sabale caturādibhiḥ|\ngrahairdṛṣṭe ca yo jātaḥ sa rājā bhavati dhruvam"
+      "iast": "candre vargottamāṃśasthe sabale caturādibhiḥ|\ngrahairdṛṣṭe ca yo jātaḥ sa rājā bhavati dhruvam",
+      "workingTranslation": {
+        "ru": "Если Чандра силён, занимает варготтама-амшу и на него смотрят четыре грахи или больше, родившийся при этом непременно станет царём.",
+        "en": "If Candra is strong, occupies a vargottama aṃśa and is aspected by four or more grahas, one born then will certainly be king."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "उत्तमांशगते लग्ने चन्द्रान्यैश्चतुरादिभिः।\nग्रहैर्दृष्टेऽपि यो जातः सोऽपि भूमिपतिर्भवेत्",
-      "iast": "uttamāṃśagate lagne candrānyaiścaturādibhiḥ|\ngrahairdṛṣṭe'pi yo jātaḥ so'pi bhūmipatirbhavet"
+      "iast": "uttamāṃśagate lagne candrānyaiścaturādibhiḥ|\ngrahairdṛṣṭe'pi yo jātaḥ so'pi bhūmipatirbhavet",
+      "workingTranslation": {
+        "ru": "Если лагна приходится на уттама-амшу и на неё смотрят четыре грахи или больше, помимо Чандры, родившийся при этом тоже станет владыкой земли.",
+        "en": "If the lagna falls in an uttama aṃśa and is aspected by four or more grahas other than Candra, one born then too will become a lord of the earth."
+      },
+      "commentary": {
+        "ru": "Возможен и смысл «Чандрой и другими».",
+        "en": "Possibly “by Candra and others”."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "त्र्यल्पैरुच्चस्थितैः खेटे राजा राजकुलोद्भवः।\nअन्यवंशभवस्तत्र राजतुल्यो धनैर्युतः",
-      "iast": "tryalpairuccasthitaiḥ kheṭe rājā rājakulodbhavaḥ|\nanyavaṃśabhavastatra rājatulyo dhanairyutaḥ"
+      "iast": "tryalpairuccasthitaiḥ kheṭe rājā rājakulodbhavaḥ|\nanyavaṃśabhavastatra rājatulyo dhanairyutaḥ",
+      "workingTranslation": {
+        "ru": "Если в возвышении стоят по меньшей мере три кхеты, родившийся в царском роду станет царём. Рождённый при этом в другом роду будет равен царю и богат.",
+        "en": "With at least three kheṭas exalted, one born into a royal family becomes king. One born under the same condition into another family will be the equal of a king and wealthy."
+      },
+      "commentary": {
+        "ru": "Сочетание tryalpaiḥ необычно. Возможно и «менее трёх».",
+        "en": "The unusual tryalpaiḥ might mean “fewer than three”."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "चतुर्भिः पञ्चभिर्वाऽपि खेटैः स्वोच्चत्रिकोणगैः।\nहीनवंशभवश्चापि राजा भवति निश्चितः",
-      "iast": "caturbhiḥ pañcabhirvā'pi kheṭaiḥ svoccatrikoṇagaiḥ|\nhīnavaṃśabhavaścāpi rājā bhavati niścitaḥ"
+      "iast": "caturbhiḥ pañcabhirvā'pi kheṭaiḥ svoccatrikoṇagaiḥ|\nhīnavaṃśabhavaścāpi rājā bhavati niścitaḥ",
+      "workingTranslation": {
+        "ru": "Когда четыре или пять кхет стоят в своей учче или в триконе, даже рождённый в низком роду непременно станет царём.",
+        "en": "When four or five kheṭas occupy their ucca or a trikoṇa, even one born of humble lineage will certainly become king."
+      },
+      "commentary": {
+        "ru": "В svoccatrikoṇa возможны также три члена «собственный знак, учча, трикона» или понимание trikoṇa как мулатриконы.",
+        "en": "svoccatrikoṇa could have three parts, “own sign, exaltation, trikoṇa”, or trikoṇa may mean mūlatrikoṇa."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "षड्भिरुच्चगतैः खेटैश्चक्रवर्तित्वमाप्नुयात्।\nएवं बहुविधा राजयोगा ज्ञेया द्विजोत्तम",
-      "iast": "ṣaḍbhiruccagataiḥ kheṭaiścakravartitvamāpnuyāt|\nevaṃ bahuvidhā rājayogā jñeyā dvijottama"
+      "iast": "ṣaḍbhiruccagataiḥ kheṭaiścakravartitvamāpnuyāt|\nevaṃ bahuvidhā rājayogā jñeyā dvijottama",
+      "workingTranslation": {
+        "ru": "При шести кхетах в возвышении человек достигнет достоинства чакравартина. Столь многообразны раджа-йоги, о лучший из дваждырождённых.",
+        "en": "With six kheṭas exalted, the person attains the rank of a cakravartin. Such is the variety of rāja-yogas, best of the twice-born."
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "एको गुरुर्भृगुर्वापि बुधो वा स्वोच्चसंस्थितः।\nशुभग्रहयुते केन्द्रे राजा वा तत्समो भवेत्",
-      "iast": "eko gururbhṛgurvāpi budho vā svoccasaṃsthitaḥ|\nśubhagrahayute kendre rājā vā tatsamo bhavet"
+      "iast": "eko gururbhṛgurvāpi budho vā svoccasaṃsthitaḥ|\nśubhagrahayute kendre rājā vā tatsamo bhavet",
+      "workingTranslation": {
+        "ru": "Если хотя бы один из троих — Гуру, Бхригу или Будха — в своей учче стоит в кендре, занятой благой грахой, человек будет царём или равен царю.",
+        "en": "If even one of the three, Guru, Bhṛgu or Budha, is in his ucca in a kendra occupied by a benefic graha, the person will be a king or the equal of a king."
+      },
+      "commentary": {
+        "ru": "Не уточнено, требуется ли в кендре ещё одна благая граха.",
+        "en": "Whether another benefic must occupy a kendra is unspecified."
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "केन्द्रेस्थितैः शुभैः सर्वैः पापैश्च त्रिषडायगैः।\nहीनवंशोऽपि यो जातः स राजा भवति ध्रुवम्",
-      "iast": "kendresthitaiḥ śubhaiḥ sarvaiḥ pāpaiśca triṣaḍāyagaiḥ|\nhīnavaṃśo'pi yo jātaḥ sa rājā bhavati dhruvam"
+      "iast": "kendresthitaiḥ śubhaiḥ sarvaiḥ pāpaiśca triṣaḍāyagaiḥ|\nhīnavaṃśo'pi yo jātaḥ sa rājā bhavati dhruvam",
+      "workingTranslation": {
+        "ru": "Когда все благие [грахи] в кендрах, а пагубные в третьем, шестом [домах] и Ае, даже человек низкого происхождения непременно станет царём.",
+        "en": "When all the benefics are in kendras and the malefics in the third, the sixth and Āya, even a person of humble birth will certainly be king."
+      }
     }
   ]
 }

@@ -20,7 +20,11 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "बहुधाऽऽयुर्भवा योगाः कथिता भवताऽधुना ।\nनृणां मारकभेदाश्च कथ्यन्तां कृपया मुने",
-      "iast": "bahudhā''yurbhavā yogāḥ kathitā bhavatā'dhunā |\nnṛṇāṃ mārakabhedāśca kathyantāṃ kṛpayā mune"
+      "iast": "bahudhā''yurbhavā yogāḥ kathitā bhavatā'dhunā |\nnṛṇāṃ mārakabhedāśca kathyantāṃ kṛpayā mune",
+      "workingTranslation": {
+        "ru": "О мудрец, ты только что рассказал о разнообразных йогах, от которых зависит срок жизни. Расскажи, прошу тебя, и о разных видах марак для людей.",
+        "en": "Sage, you have just described the many yogas that determine the span of life. Please tell me also about the different kinds of mārakas for human beings."
+      }
     },
     {
       "id": "v2",
@@ -31,6 +35,10 @@
       "synopses": {
         "ru": "Третий и восьмой дома названы домами долголетия, а двенадцатые от них — второй и седьмой — домами мараки.",
         "en": "The third and eighth houses are longevity houses; the twelfth from each — the second and seventh — are maraka houses."
+      },
+      "workingTranslation": {
+        "ru": "Третье и восьмое места, о дваждырождённый, — два места жизни. Место Вьяи от каждого из них несёт смерть. Это второе и седьмое [места].",
+        "en": "The third and eighth places, twice-born one, are the two places of life. The place of Vyaya from each is a māraka. These are the second and seventh [places]."
       }
     },
     {
@@ -42,6 +50,14 @@
       "synopses": {
         "ru": "Из двух домов мараки второй сильнее седьмого; к маракам относят их управителей и неблагоприятные грахи, стоящие в них или соединяющиеся с ними.",
         "en": "Between the two maraka houses, the second is stronger than the seventh; their lords and malefics placed in or conjoined with them act as marakas."
+      },
+      "workingTranslation": {
+        "ru": "Из этих двух второе место сильнее седьмого. Владыки этих двух мест, находящиеся там пагубные [грахи], а также соединённые с [их владыкой]…",
+        "en": "Of the two, the second place is stronger than the seventh. The lords of the two places, the malefics occupying them, and those…"
+      },
+      "commentary": {
+        "ru": "Единственное число tena «с ним» может указывать на владыку каждого из этих мест по отдельности либо только на владыку более сильного места.",
+        "en": "Singular tena, “with him”, may denote each lord separately or just the lord of the stronger place."
       }
     },
     {
@@ -53,6 +69,10 @@
       "synopses": {
         "ru": "Указанные неблагоприятные грахи именуются мараками и могут приносить завершение жизни в свои периоды.",
         "en": "Those malefic grahas are termed marakas and may bring the end of life during their dasha periods."
+      },
+      "workingTranslation": {
+        "ru": "…пагубные кхеты — все они носят имя марак. Когда созревают плоды их даш, возможна смерть людей.",
+        "en": "…malefic kheṭas that are joined to [their lord] are all called mārakas. Death may occur when the fruits of their daśās ripen."
       }
     },
     {
@@ -60,294 +80,554 @@
       "number": "5",
       "kind": "shloka",
       "devanagari": "अल्पमध्यमपूर्णायुः प्रमाणमिह योगजम् ।\nविज्ञाय प्रथमं पुंसां मारकं परिचिन्तयेत्",
-      "iast": "alpamadhyamapūrṇāyuḥ pramāṇamiha yogajam |\nvijñāya prathamaṃ puṃsāṃ mārakaṃ paricintayet"
+      "iast": "alpamadhyamapūrṇāyuḥ pramāṇamiha yogajam |\nvijñāya prathamaṃ puṃsāṃ mārakaṃ paricintayet",
+      "workingTranslation": {
+        "ru": "Определи прежде по йогам меру жизни человека — короткая она, средняя или полная. Затем рассматривай мараку.",
+        "en": "First determine from the yogas the measure of a person’s life, whether short, medium or full. Then consider the māraka."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "अलाभे पुनरेतेषां सम्बन्धेन व्ययेशितुः ।\nक्वचिच्छुभानां च दशस्वष्टमेशदशासु च",
-      "iast": "alābhe punareteṣāṃ sambandhena vyayeśituḥ |\nkvacicchubhānāṃ ca daśasvaṣṭameśadaśāsu ca"
+      "iast": "alābhe punareteṣāṃ sambandhena vyayeśituḥ |\nkvacicchubhānāṃ ca daśasvaṣṭameśadaśāsu ca",
+      "workingTranslation": {
+        "ru": "Если же этих [марак] не находят, то в силу связи с владыкой Вьяи, порой в даши благих [грах], а также в даши владыки восьмого [дома]…",
+        "en": "If these [mārakas] are not found, then through a connection with the lord of Vyaya, sometimes in the daśās of benefics and also in the daśās of the lord of the eighth [house]…"
+      },
+      "commentary": {
+        "ru": "Возможно, связь с владыкой Вьяи относится только к благим грахам.",
+        "en": "Only benefics may require a link to the lord of Vyaya."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "केवलानां च पापानां दशासु निधनं क्वचित् ।\nअल्पनीयं बुधैर्नृणां मारकाणामदर्शने",
-      "iast": "kevalānāṃ ca pāpānāṃ daśāsu nidhanaṃ kvacit |\nalpanīyaṃ budhairnṛṇāṃ mārakāṇāmadarśane"
+      "iast": "kevalānāṃ ca pāpānāṃ daśāsu nidhanaṃ kvacit |\nalpanīyaṃ budhairnṛṇāṃ mārakāṇāmadarśane",
+      "workingTranslation": {
+        "ru": "…а порой в даши одних лишь пагубных [грах] знатокам следует предполагать смерть человека, когда марак не видно.",
+        "en": "…and sometimes in the daśās of malefics alone, the discerning should consider the possibility of a person’s death when no mārakas are apparent."
+      },
+      "commentary": {
+        "ru": "Начальное слово второй строки повреждено.",
+        "en": "The first word of the second line is corrupt."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "सत्यपि स्वेन सम्बन्धे न हन्ति शुभभुक्तिषु ।\nहन्ति सत्यप्यसम्बन्धे मारकः पापभुक्तिषु",
-      "iast": "satyapi svena sambandhe na hanti śubhabhuktiṣu |\nhanti satyapyasambandhe mārakaḥ pāpabhuktiṣu"
+      "iast": "satyapi svena sambandhe na hanti śubhabhuktiṣu |\nhanti satyapyasambandhe mārakaḥ pāpabhuktiṣu",
+      "workingTranslation": {
+        "ru": "В бхукти благих [грах] марака не убивает, даже если они с ним связаны. В бхукти пагубных он убивает даже при отсутствии связи.",
+        "en": "In the bhuktis of benefics a māraka does not kill, even when they are connected with it. In the bhuktis of malefics it kills even when there is no connection."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "मारकग्रहसम्बन्धान्निहन्ता पापकृच्छनिः ।\nअतिक्रम्येतरान् सर्वान् भवत्यत्र न संशयः",
-      "iast": "mārakagrahasambandhānnihantā pāpakṛcchaniḥ |\natikramyetarān sarvān bhavatyatra na saṃśayaḥ"
+      "iast": "mārakagrahasambandhānnihantā pāpakṛcchaniḥ |\natikramyetarān sarvān bhavatyatra na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Шани, творящий зло, в силу связи с грахой-маракой становится несущим смерть, опережая всех прочих. В этом нет сомнения.",
+        "en": "Through a connection with a māraka graha, Śani the doer of harm becomes the bringer of death, taking precedence over all others. There is no doubt of this."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "अथाऽन्यदपि वक्ष्यामि द्विज मारकलक्षणं ।\nत्रिविधाश्चायुषो योगाः स्वल्पायुर्मध्यमोत्तमाः",
-      "iast": "athā'nyadapi vakṣyāmi dvija mārakalakṣaṇaṃ |\ntrividhāścāyuṣo yogāḥ svalpāyurmadhyamottamāḥ"
+      "iast": "athā'nyadapi vakṣyāmi dvija mārakalakṣaṇaṃ |\ntrividhāścāyuṣo yogāḥ svalpāyurmadhyamottamāḥ",
+      "workingTranslation": {
+        "ru": "Теперь, о дваждырождённый, укажу ещё один признак мараки. Йоги срока жизни бывают трёх видов — короткой, средней и наилучшей жизни.",
+        "en": "Now, twice-born one, I shall give another sign of a māraka. There are three kinds of lifespan yogas, those of short, medium and superior life."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "द्वाविंशात् पूर्वमल्पायुर्मध्यमायुस्ततः परम् ।\nचतुष्षष्ट्याः पुरस्तात् तु ततो दीर्घमुदाहृतम्",
-      "iast": "dvāviṃśāt pūrvamalpāyurmadhyamāyustataḥ param |\ncatuṣṣaṣṭyāḥ purastāt tu tato dīrghamudāhṛtam"
+      "iast": "dvāviṃśāt pūrvamalpāyurmadhyamāyustataḥ param |\ncatuṣṣaṣṭyāḥ purastāt tu tato dīrghamudāhṛtam",
+      "workingTranslation": {
+        "ru": "До двадцати двух [лет] жизнь короткая, после этого и до шестидесяти четырёх — средняя. Дальше её называют долгой.",
+        "en": "Up to twenty-two [years] life is short, beyond that and up to sixty-four it is medium. Thereafter it is called long."
+      },
+      "commentary": {
+        "ru": "Возможно выпадение части числительного. Неясно, входят ли граничные годы в указанные разряды.",
+        "en": "Part of a numeral may be missing. Inclusion of the boundary years is uncertain."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "उत्तमायुः शतादूर्ध्वं ज्ञातव्यं द्विजसत्तम ।\nजनैर्विंशतिवर्षान्त्यमायुर्ज्ञातं न शक्यते",
-      "iast": "uttamāyuḥ śatādūrdhvaṃ jñātavyaṃ dvijasattama |\njanairviṃśativarṣāntyamāyurjñātaṃ na śakyate"
+      "iast": "uttamāyuḥ śatādūrdhvaṃ jñātavyaṃ dvijasattama |\njanairviṃśativarṣāntyamāyurjñātaṃ na śakyate",
+      "workingTranslation": {
+        "ru": "Свыше ста [лет] жизнь считай наилучшей, о лучший из дваждырождённых. До конца двадцатого года люди не в силах узнать срок жизни.",
+        "en": "Beyond a hundred [years] life is to be considered superior, best of the twice-born. Until the end of the twentieth year people cannot know the span of life."
+      },
+      "commentary": {
+        "ru": "Возможен и смысл «нельзя узнать срок жизни, оканчивающейся на двадцатом году».",
+        "en": "Possibly “a lifespan ending in the twentieth year cannot be determined”."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "जपहोमचिकित्साद्यैर्बालरक्षां हि कारयेत् ।\nम्रियन्ते पितृदोषैश्च केचिन्मातृग्रहैरपि",
-      "iast": "japahomacikitsādyairbālarakṣāṃ hi kārayet |\nmriyante pitṛdoṣaiśca kecinmātṛgrahairapi"
+      "iast": "japahomacikitsādyairbālarakṣāṃ hi kārayet |\nmriyante pitṛdoṣaiśca kecinmātṛgrahairapi",
+      "workingTranslation": {
+        "ru": "Ребёнку следует обеспечить защиту повторением молитв, огненными приношениями, лечением и другими средствами. Одни [дети] умирают из-за изъянов отца, другие — из-за материнских грах…",
+        "en": "One should arrange for the child’s protection by reciting prayers, making fire offerings, providing treatment and other means. Some [children] die through faults of the father, others through the mother’s grahas…"
+      },
+      "commentary": {
+        "ru": "mātṛgraha может обозначать и духов-матерей, поражающих детей. pitṛdoṣa допускает также отнесение к предкам.",
+        "en": "mātṛgraha may denote mother spirits afflicting children. pitṛdoṣa may also refer to ancestors."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "केचित् स्वारिष्ट्योगाच्च त्रिविधा बालमृत्यवः ।\nततः परं नृणामायुर्गणयेद् द्विजसत्तम",
-      "iast": "kecit svāriṣṭyogācca trividhā bālamṛtyavaḥ |\ntataḥ paraṃ nṛṇāmāyurgaṇayed dvijasattama"
+      "iast": "kecit svāriṣṭyogācca trividhā bālamṛtyavaḥ |\ntataḥ paraṃ nṛṇāmāyurgaṇayed dvijasattama",
+      "workingTranslation": {
+        "ru": "…иные — из-за собственной аришта-йоги. Таковы три вида детской смерти. По истечении этого [срока], о лучший из дваждырождённых, вычисляй продолжительность жизни людей.",
+        "en": "…and some through their own ariṣṭa yoga. Such are the three kinds of death in childhood. After that [period], best of the twice-born, calculate the human lifespan."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "अथाऽन्यदपि वक्ष्यामि नृणां मारकलक्षणम् ।\nअल्पायुर्योगजातस्य विप्भे च मृतिर्भवेत्",
-      "iast": "athā'nyadapi vakṣyāmi nṛṇāṃ mārakalakṣaṇam |\nalpāyuryogajātasya vipbhe ca mṛtirbhavet"
+      "iast": "athā'nyadapi vakṣyāmi nṛṇāṃ mārakalakṣaṇam |\nalpāyuryogajātasya vipbhe ca mṛtirbhavet",
+      "workingTranslation": {
+        "ru": "Теперь назову ещё один признак мараки для людей. У родившегося при йоге короткой жизни смерть может наступить в [накшатре] Випат.",
+        "en": "Now I shall give another sign of a māraka for human beings. For one born under a yoga of short life, death may occur in the [nakṣatra] Vipat."
+      },
+      "commentary": {
+        "ru": "Название восстановлено предположительно. Неясно, имеется ли в виду время прохождения накшатры или связанный с ней период.",
+        "en": "The name is tentatively restored. The reference may be to the time taken to cross a nakṣatra or its associated period."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "मध्यायुर्योगजस्यैवं प्रत्यरौ च मृतिर्भवेत् ।\nदीर्घायुर्योगजातस्य वधभे तु मृतिर्भवेत्",
-      "iast": "madhyāyuryogajasyaivaṃ pratyarau ca mṛtirbhavet |\ndīrghāyuryogajātasya vadhabhe tu mṛtirbhavet"
+      "iast": "madhyāyuryogajasyaivaṃ pratyarau ca mṛtirbhavet |\ndīrghāyuryogajātasya vadhabhe tu mṛtirbhavet",
+      "workingTranslation": {
+        "ru": "Так же у родившегося при йоге средней жизни смерть может наступить в Пратьяри, у родившегося при йоге долгой жизни — в [накшатре] Вадха.",
+        "en": "Likewise for one born under a yoga of medium life, death may occur in Pratyari, and for one born under a yoga of long life, in the [nakṣatra] Vadha."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "द्वाविंशत्र्यंशपश्चैव तथा वैनाशिकाधिपः ।\nविपत्ताराप्रत्यरीशा वधभेशंस्तथैव च",
-      "iast": "dvāviṃśatryaṃśapaścaiva tathā vaināśikādhipaḥ |\nvipattārāpratyarīśā vadhabheśaṃstathaiva ca"
+      "iast": "dvāviṃśatryaṃśapaścaiva tathā vaināśikādhipaḥ |\nvipattārāpratyarīśā vadhabheśaṃstathaiva ca",
+      "workingTranslation": {
+        "ru": "Владыка двадцать второй трети [знака], владыка Вайнашики, владыки звезды Випат и Пратьяри, а также владыка [накшатры] Вадха…",
+        "en": "The lord of the twenty-second third [of a sign], the lord of Vaināśika, the lords of the star Vipat and of Pratyari, and also the lord of the [nakṣatra] Vadha…"
+      },
+      "commentary": {
+        "ru": "Последующее двойственное число не охватывает весь ряд однозначно. Подразумеваемый статус перечисленных владык — мараки.",
+        "en": "The subsequent dual does not clearly cover the entire list. The listed lords are understood as mārakas."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "आद्यान्तपौ च विज्ञेयौ चन्द्राक्रान्तगृहाद् द्विज ।\nमारकौ पापखेटौ तौ शुभौ चेद्रोगदौ स्मृतौ",
-      "iast": "ādyāntapau ca vijñeyau candrākrāntagṛhād dvija |\nmārakau pāpakheṭau tau śubhau cedrogadau smṛtau"
+      "iast": "ādyāntapau ca vijñeyau candrākrāntagṛhād dvija |\nmārakau pāpakheṭau tau śubhau cedrogadau smṛtau",
+      "workingTranslation": {
+        "ru": "…а также, о брахман, владыки первого и последнего [мест], считая от дома, занятого Чандрой, — всех их следует знать. Эти двое, если они пагубные кхеты, — мараки. Если благие, их считают приносящими болезнь.",
+        "en": "…and, Brahmin, the lords of the first and last [places] counted from the house occupied by Candra — all these should be known. These two are mārakas if they are malefic kheṭas. If benefic, they are said to bring illness."
+      },
+      "commentary": {
+        "ru": "Не уточнено, что считается первым и последним. Возможна связь с перечнем накшатр в ст. 17.",
+        "en": "What counts as first and last is unclear. The list of nakṣatras in verse 17 may be relevant."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "षष्ठाधिपदशायां च नृणां निधनसम्भवः ।\nषष्ठाष्टरिष्फनाथानामपहारे मृतिर्भवेत्",
-      "iast": "ṣaṣṭhādhipadaśāyāṃ ca nṛṇāṃ nidhanasambhavaḥ |\nṣaṣṭhāṣṭariṣphanāthānāmapahāre mṛtirbhavet"
+      "iast": "ṣaṣṭhādhipadaśāyāṃ ca nṛṇāṃ nidhanasambhavaḥ |\nṣaṣṭhāṣṭariṣphanāthānāmapahāre mṛtirbhavet",
+      "workingTranslation": {
+        "ru": "Смерть человека возможна и в дашу владыки шестого [дома]. Она может наступить в апахару владык шестого, восьмого [домов] и Ришпхи.",
+        "en": "A person’s death is also possible in the daśā of the lord of the sixth [house]. It may occur in the apahāra of the lords of the sixth, the eighth and Riṣpha."
+      },
+      "commentary": {
+        "ru": "Возможно, имеются в виду подпериоды именно в даше владыки шестого дома.",
+        "en": "The subperiods may fall specifically in the daśā of the sixth lord."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "मारका बहवः खेटा यदि वीर्यसमन्विताः ।\nतत्तद्दशान्तरे विप्र रोगकष्टादिसंभवः",
-      "iast": "mārakā bahavaḥ kheṭā yadi vīryasamanvitāḥ |\ntattaddaśāntare vipra rogakaṣṭādisaṃbhavaḥ"
+      "iast": "mārakā bahavaḥ kheṭā yadi vīryasamanvitāḥ |\ntattaddaśāntare vipra rogakaṣṭādisaṃbhavaḥ",
+      "workingTranslation": {
+        "ru": "Если многие кхеты-мараки наделены силой, то в соответствующие даши и подпериоды, о брахман, возможны болезни, страдания и другие [беды].",
+        "en": "If many māraka kheṭas are strong, illness, suffering and other [troubles] may arise in their respective daśās and subperiods, Brahmin."
+      },
+      "commentary": {
+        "ru": "Возможно и значение «в течение соответствующей даши».",
+        "en": "Possibly “during the corresponding daśā”."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "उक्ता ये मारकास्तेषु प्रबलो मुख्यमारकः ।\nतदवस्थानुसारेण मृतिं वा कष्टमादिशेत्",
-      "iast": "uktā ye mārakāsteṣu prabalo mukhyamārakaḥ |\ntadavasthānusāreṇa mṛtiṃ vā kaṣṭamādiśet"
+      "iast": "uktā ye mārakāsteṣu prabalo mukhyamārakaḥ |\ntadavasthānusāreṇa mṛtiṃ vā kaṣṭamādiśet",
+      "workingTranslation": {
+        "ru": "Из названных марак сильнейший — главный марака. Сообразно его состоянию предскажи смерть либо страдание.",
+        "en": "The strongest of the mārakas named is the chief māraka. According to its condition predict either death or suffering."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "रहुश्चेदथवा केतुर्लग्ने कामेऽष्टमे व्यये ।\nमारकेशान्मदे वाऽपि मारकेशेन संयुतः",
-      "iast": "rahuścedathavā keturlagne kāme'ṣṭame vyaye |\nmārakeśānmade vā'pi mārakeśena saṃyutaḥ"
+      "iast": "rahuścedathavā keturlagne kāme'ṣṭame vyaye |\nmārakeśānmade vā'pi mārakeśena saṃyutaḥ",
+      "workingTranslation": {
+        "ru": "Если Раху или Кету в лагне, Каме, восьмом [доме], Вьяе или же в Маде от владыки [дома] мараки и соединён с владыкой [дома] мараки…",
+        "en": "If Rāhu or Ketu is in the lagna, Kāma, the eighth [house], Vyaya or Mada from the lord of a māraka [house], and is joined to the lord of a māraka [house]…"
+      },
+      "commentary": {
+        "ru": "Возможно, соединение с владыкой дома мараки — ещё одна альтернатива. При отсчёте седьмого от того же владыки одновременное соединение затруднительно.",
+        "en": "Conjunction with the lord of the māraka house may be an alternative. Simultaneous conjunction is difficult if the seventh is counted from that lord."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "मारकः स च विज्ञेयः स्वदशान्तर्दशास्वपि ।\nमकरे वृश्चिके जन्म राहुस्तस्य मृतिप्रदः",
-      "iast": "mārakaḥ sa ca vijñeyaḥ svadaśāntardaśāsvapi |\nmakare vṛścike janma rāhustasya mṛtipradaḥ"
+      "iast": "mārakaḥ sa ca vijñeyaḥ svadaśāntardaśāsvapi |\nmakare vṛścike janma rāhustasya mṛtipradaḥ",
+      "workingTranslation": {
+        "ru": "…то и его следует считать маракой в его собственные даши и антардаши. Если рождение в Макаре или Вришчике, смерть этому человеку приносит Раху.",
+        "en": "…then he too should be counted as a māraka in his own daśās and antardaśās. For a birth in Makara or Vṛścika, Rāhu brings death."
+      },
+      "commentary": {
+        "ru": "Не уточнено, какой показатель рождения должен находиться в Макаре или Вришчике.",
+        "en": "The birth indicator required in Makara or Vṛścika is unspecified."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "षष्ठाऽष्टरिष्फगो राहुस्तद्दये कष्टदो भवेत् ।\nशुभग्रहयुतो दृष्टो न तदा कष्टकृन्मतः",
-      "iast": "ṣaṣṭhā'ṣṭariṣphago rāhustaddaye kaṣṭado bhavet |\nśubhagrahayuto dṛṣṭo na tadā kaṣṭakṛnmataḥ"
+      "iast": "ṣaṣṭhā'ṣṭariṣphago rāhustaddaye kaṣṭado bhavet |\nśubhagrahayuto dṛṣṭo na tadā kaṣṭakṛnmataḥ",
+      "workingTranslation": {
+        "ru": "Раху, стоящий в шестом, восьмом [доме] или в Ришпхе, приносит страдания в свой период. Если он соединён с благой грахой и находится под её взглядом, тогда, как считают, он не причиняет страданий.",
+        "en": "Rāhu in the sixth, the eighth or Riṣpha brings suffering in his period. If he is joined to and aspected by a benefic graha, he is then held not to cause suffering."
+      },
+      "commentary": {
+        "ru": "Возможно чтение taddvaye «в тех двух [периодах]», то есть в даше и антардаше.",
+        "en": "Possibly taddvaye, “in those two [periods]”, the daśā and antardaśā."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "लग्नात् तृतीयभावे तु बलिना रविणा युते ।\nराजहेतुश्च मरणं तस्य ज्ञेयं द्विजोत्तम",
-      "iast": "lagnāt tṛtīyabhāve tu balinā raviṇā yute |\nrājahetuśca maraṇaṃ tasya jñeyaṃ dvijottama"
+      "iast": "lagnāt tṛtīyabhāve tu balinā raviṇā yute |\nrājahetuśca maraṇaṃ tasya jñeyaṃ dvijottama",
+      "workingTranslation": {
+        "ru": "Если третья бхава от лагны занята сильным Рави, о лучший из дваждырождённых, знай, что причиной смерти человека будет царь.",
+        "en": "If a strong Ravi occupies the third bhāva from the lagna, best of the twice-born, know that the king will be the cause of the person’s death."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "त्रितीये चेन्दुना युक्ते दृष्टे वा यक्ष्मणा मृतिः ।\nकुजेन व्रणशस्त्राग्निदाहाद्यैर्मरणं भवेत्",
-      "iast": "tritīye cendunā yukte dṛṣṭe vā yakṣmaṇā mṛtiḥ |\nkujena vraṇaśastrāgnidāhādyairmaraṇaṃ bhavet"
+      "iast": "tritīye cendunā yukte dṛṣṭe vā yakṣmaṇā mṛtiḥ |\nkujena vraṇaśastrāgnidāhādyairmaraṇaṃ bhavet",
+      "workingTranslation": {
+        "ru": "Если третье [место] занято Инду или под его взглядом, смерть от чахотки. При Кудже смерть может наступить от ран, оружия, ожога огнём и тому подобного.",
+        "en": "If the third [place] is occupied or aspected by Indu, death comes from consumption. With Kuja, death may come from wounds, weapons, burns from fire and the like."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "तृतीये शनिराहुभ्यां युक्ते दृष्टेऽपि वा द्विज ।\nविषार्तितो मृतिर्वाच्या जलाद्वा वह्निपीडनात्",
-      "iast": "tṛtīye śanirāhubhyāṃ yukte dṛṣṭe'pi vā dvija |\nviṣārtito mṛtirvācyā jalādvā vahnipīḍanāt"
+      "iast": "tṛtīye śanirāhubhyāṃ yukte dṛṣṭe'pi vā dvija |\nviṣārtito mṛtirvācyā jalādvā vahnipīḍanāt",
+      "workingTranslation": {
+        "ru": "Если третье [место] занято Шани и Раху или находится под их взглядом, о дваждырождённый, предскажи смерть от действия яда, от воды либо от мучений в огне.",
+        "en": "If the third [place] is occupied or aspected by Śani and Rāhu, twice-born one, predict death from the effects of poison, from water or from suffering in fire."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "गर्तादुच्चात् प्रपतनाद् बन्धनाद् वा मृतिर्भवेत् ।\nतृतीये चन्द्रमान्दिभ्यां युक्ते वा वीक्षिते द्विज",
-      "iast": "gartāduccāt prapatanād bandhanād vā mṛtirbhavet |\ntṛtīye candramāndibhyāṃ yukte vā vīkṣite dvija"
+      "iast": "gartāduccāt prapatanād bandhanād vā mṛtirbhavet |\ntṛtīye candramāndibhyāṃ yukte vā vīkṣite dvija",
+      "workingTranslation": {
+        "ru": "Смерть может наступить из-за ямы, от падения с высоты либо от заточения. Если третье [место] занято Чандрой и Манди или находится под их взглядом, о дваждырождённый…",
+        "en": "Death may come from a pit, a fall from a height or confinement. If the third [place] is occupied or aspected by Candra and Māndi, twice-born one…"
+      },
+      "commentary": {
+        "ru": "Возможно, gartāt и uccāt относятся к одному prapatanāt и речь о падении с высоты в яму.",
+        "en": "gartāt and uccāt may both modify prapatanāt, indicating a fall from a height into a pit."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "कृमिकुष्ठादिना तस्य मरणं भवति ध्रुवम् ।\nतृतीये बुधसंयुक्ते वीक्षिते वापि तेन च",
-      "iast": "kṛmikuṣṭhādinā tasya maraṇaṃ bhavati dhruvam |\ntṛtīye budhasaṃyukte vīkṣite vāpi tena ca"
+      "iast": "kṛmikuṣṭhādinā tasya maraṇaṃ bhavati dhruvam |\ntṛtīye budhasaṃyukte vīkṣite vāpi tena ca",
+      "workingTranslation": {
+        "ru": "…тогда смерть его непременно наступит от червей, куштхи или подобного [недуга]. Если третье [место] занято Будхой либо он смотрит на него…",
+        "en": "…his death will certainly come from worms, kuṣṭha or the like. If the third [place] is occupied by Budha or receives his aspect…"
+      },
+      "commentary": {
+        "ru": "Возможно, kṛmikuṣṭha обозначает один вид куштхи, связанный с червями.",
+        "en": "kṛmikuṣṭha may name a single form of kuṣṭha associated with worms."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "ज्वरेण मरणं तस्य विज्ञेयं द्विजसत्तम ।\nतृतीये गुरुणा युक्ते दृष्टे शोफादिना मृतिः",
-      "iast": "jvareṇa maraṇaṃ tasya vijñeyaṃ dvijasattama |\ntṛtīye guruṇā yukte dṛṣṭe śophādinā mṛtiḥ"
+      "iast": "jvareṇa maraṇaṃ tasya vijñeyaṃ dvijasattama |\ntṛtīye guruṇā yukte dṛṣṭe śophādinā mṛtiḥ",
+      "workingTranslation": {
+        "ru": "…знай, о лучший из дваждырождённых, что он умрёт от лихорадки. Если третье [место] занято Гуру и находится под его взглядом, смерть от отёка или подобного [недуга].",
+        "en": "…know, best of the twice-born, that he will die of fever. If the third [place] is occupied and aspected by Guru, death comes from swelling or a similar [ailment]."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "तृतीये भृगुयुग्दृष्टे मेहरोगेण तन्मृतिः ।\nबहुखेटयुते तस्मिन् बहुरोगभवा मृतिः",
-      "iast": "tṛtīye bhṛguyugdṛṣṭe meharogeṇa tanmṛtiḥ |\nbahukheṭayute tasmin bahurogabhavā mṛtiḥ"
+      "iast": "tṛtīye bhṛguyugdṛṣṭe meharogeṇa tanmṛtiḥ |\nbahukheṭayute tasmin bahurogabhavā mṛtiḥ",
+      "workingTranslation": {
+        "ru": "Если третье [место] занято Бхригу и находится под его взглядом, человек умрёт от болезни меха. Если там много кхет, смерть происходит от многих болезней.",
+        "en": "If the third [place] is occupied and aspected by Bhṛgu, the person dies of meha. If many kheṭas are there, death results from many illnesses."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "तृतीये च शुभैर्युक्ते शुभदेशे मृतिर्भवेत् ।\nपापैश्च कीकटे देशे मिश्रैर्मिश्रस्थले मृतिः",
-      "iast": "tṛtīye ca śubhairyukte śubhadeśe mṛtirbhavet |\npāpaiśca kīkaṭe deśe miśrairmiśrasthale mṛtiḥ"
+      "iast": "tṛtīye ca śubhairyukte śubhadeśe mṛtirbhavet |\npāpaiśca kīkaṭe deśe miśrairmiśrasthale mṛtiḥ",
+      "workingTranslation": {
+        "ru": "Если в третьем [доме] благие [грахи], смерть наступит в благой земле, если пагубные — в земле Киката, при смешанном [составе] — в месте смешанного свойства.",
+        "en": "If benefics occupy the third [house], death comes in an auspicious land, with malefics in the land of Kīkaṭa, and with a mixture in a place of mixed character."
+      },
+      "commentary": {
+        "ru": "По противопоставлению śubhadeśa возможно нарицательное значение «в дурной, нечистой земле».",
+        "en": "The contrast with śubhadeśa allows the generic sense “in a bad, impure land”."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "तृतीये गुरुशुक्राभ्यां युक्ते ज्ञानन वै मृतिः ।\nअज्ञानेनाऽन्यखेटैश्च मृतिर्ज्ञेया द्विजोत्तम",
-      "iast": "tṛtīye guruśukrābhyāṃ yukte jñānana vai mṛtiḥ |\najñānenā'nyakheṭaiśca mṛtirjñeyā dvijottama"
+      "iast": "tṛtīye guruśukrābhyāṃ yukte jñānana vai mṛtiḥ |\najñānenā'nyakheṭaiśca mṛtirjñeyā dvijottama",
+      "workingTranslation": {
+        "ru": "Если третье [место] занято Гуру и Шукрой, человек умирает в сознании. При других кхетах, о лучший из дваждырождённых, знай, что смерть наступает в беспамятстве.",
+        "en": "When Guru and Śukra occupy the third [place], the person dies conscious. With other kheṭas, best of the twice-born, know that death comes in unconsciousness."
+      },
+      "commentary": {
+        "ru": "Возможно и духовное противопоставление знания и неведения.",
+        "en": "A spiritual contrast between knowledge and ignorance is possible."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "चरराशौ तृतीयस्थे परदेशे मृतिर्भवेत् ।\nस्थिरराशौ स्वगेहे च द्विस्वभावे पथि द्विज",
-      "iast": "cararāśau tṛtīyasthe paradeśe mṛtirbhavet |\nsthirarāśau svagehe ca dvisvabhāve pathi dvija"
+      "iast": "cararāśau tṛtīyasthe paradeśe mṛtirbhavet |\nsthirarāśau svagehe ca dvisvabhāve pathi dvija",
+      "workingTranslation": {
+        "ru": "Если в третьем [месте] подвижный раши, смерть наступит на чужбине, при неподвижном раши — у себя дома, при двойственном — в пути, о брахман.",
+        "en": "If a movable rāśi occupies the third [place], death comes in a foreign land, with a fixed rāśi at home, and with a dual one on the road, Brahmin."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "लग्नादष्टमभावाच्च निमित्तं कथितं बुधैः ।\nसूर्येऽष्टमेऽग्नितो मृत्युश्चन्द्रे मृत्युर्जलेन च",
-      "iast": "lagnādaṣṭamabhāvācca nimittaṃ kathitaṃ budhaiḥ |\nsūrye'ṣṭame'gnito mṛtyuścandre mṛtyurjalena ca"
+      "iast": "lagnādaṣṭamabhāvācca nimittaṃ kathitaṃ budhaiḥ |\nsūrye'ṣṭame'gnito mṛtyuścandre mṛtyurjalena ca",
+      "workingTranslation": {
+        "ru": "Мудрецы называли причину [смерти] и по восьмой бхаве от лагны. При Сурье в восьмом [доме] смерть от огня, при Чандре — от воды…",
+        "en": "The wise have also given the cause [of death] from the eighth bhāva from the lagna. With Sūrya in the eighth [house] death comes from fire, with Candra from water…"
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "शास्त्राद् भौमे ज्वराज् ज्ञे च गुरौ रोगात् क्षुधा भृगौ ।\nपिपासया शनौ मृत्युर्विज्ञेयो द्विजसत्तम",
-      "iast": "śāstrād bhaume jvarāj jñe ca gurau rogāt kṣudhā bhṛgau |\npipāsayā śanau mṛtyurvijñeyo dvijasattama"
+      "iast": "śāstrād bhaume jvarāj jñe ca gurau rogāt kṣudhā bhṛgau |\npipāsayā śanau mṛtyurvijñeyo dvijasattama",
+      "workingTranslation": {
+        "ru": "…при Бхауме — от оружия, при Джне — от лихорадки, при Гуру — от болезни, при Бхригу — от голода, при Шани — от жажды. Так суди о смерти, о лучший из дваждырождённых.",
+        "en": "…with Bhauma from a weapon, with Jña from fever, with Guru from illness, with Bhṛgu from hunger and with Śani from thirst. Thus should you judge death, best of the twice-born."
+      },
+      "commentary": {
+        "ru": "Гласный в переданном тексте долгий, чтение предположительно.",
+        "en": "The transmitted vowel is long. The reading is tentative."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "अष्टमे शुभदृग्युक्ते धर्मपे च शुभैर्युते ।\nतीर्थे मृतिस्तदा ज्ञेया पापाख्यैरन्यथा मृतिः",
-      "iast": "aṣṭame śubhadṛgyukte dharmape ca śubhairyute |\ntīrthe mṛtistadā jñeyā pāpākhyairanyathā mṛtiḥ"
+      "iast": "aṣṭame śubhadṛgyukte dharmape ca śubhairyute |\ntīrthe mṛtistadā jñeyā pāpākhyairanyathā mṛtiḥ",
+      "workingTranslation": {
+        "ru": "Если на восьмое [место] обращён благой взгляд, а владыка Дхармы соединён с благими [грахами], тогда знай, что смерть наступит в святом месте. При [грахах], именуемых пагубными, смерть будет иной.",
+        "en": "If the eighth [place] receives a benefic aspect and the lord of Dharma is joined to benefics, know that death comes at a sacred site. With [grahas] called malefic, death is otherwise."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "अग्न्यम्बुमिश्रत्र्यंशैर्ज्ञेयो मृत्युर्गृहाश्रितैः ।\nपरिणामः शवस्याऽत्र भस्मसंक्लेदशोषकैः",
-      "iast": "agnyambumiśratryaṃśairjñeyo mṛtyurgṛhāśritaiḥ |\npariṇāmaḥ śavasyā'tra bhasmasaṃkledaśoṣakaiḥ"
+      "iast": "agnyambumiśratryaṃśairjñeyo mṛtyurgṛhāśritaiḥ |\npariṇāmaḥ śavasyā'tra bhasmasaṃkledaśoṣakaiḥ",
+      "workingTranslation": {
+        "ru": "О смерти суди по огненным, водным и смешанным третям, приходящимся на дом. Соответственно участь тела здесь — обращение в пепел, разложение от влаги или высыхание.",
+        "en": "Judge death by the fiery, watery and mixed thirds falling in the house. The fate of the body here is respectively reduction to ashes, decay through moisture or drying out."
+      },
+      "commentary": {
+        "ru": "Прямое распределение исходов между тремя видами третей принято по порядку перечисления.",
+        "en": "The outcomes are assigned to the three types of thirds in the order listed."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "व्यालवर्गदृकाणैस्तु विडम्बो भवति ध्रुवम् ।\nशवस्य श्वशृगालाद्यैर्गृध्रकाकादिपक्षिभिः",
-      "iast": "vyālavargadṛkāṇaistu viḍambo bhavati dhruvam |\nśavasya śvaśṛgālādyairgṛdhrakākādipakṣibhiḥ"
+      "iast": "vyālavargadṛkāṇaistu viḍambo bhavati dhruvam |\nśavasya śvaśṛgālādyairgṛdhrakākādipakṣibhiḥ",
+      "workingTranslation": {
+        "ru": "При дриканах группы Вьяла тело непременно подвергнется поруганию со стороны собак, шакалов и подобных им [зверей], а также грифов, ворон и других птиц.",
+        "en": "With dṛkāṇas of the Vyāla group, the body will certainly be disfigured by dogs, jackals and the like, and by vultures, crows and other birds."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "कर्कटे मध्यमोऽन्त्यश्च वृश्चिकाद्यद्वितीयकौ ।\nमीनेऽन्तिमस्त्रिभागश्च व्यालवर्गाः प्रकीर्तिताः",
-      "iast": "karkaṭe madhyamo'ntyaśca vṛścikādyadvitīyakau |\nmīne'ntimastribhāgaśca vyālavargāḥ prakīrtitāḥ"
+      "iast": "karkaṭe madhyamo'ntyaśca vṛścikādyadvitīyakau |\nmīne'ntimastribhāgaśca vyālavargāḥ prakīrtitāḥ",
+      "workingTranslation": {
+        "ru": "К группе Вьяла относят среднюю и последнюю [трети] Каркаты, первую и вторую Вришчики и последнюю треть Мины.",
+        "en": "The middle and last [thirds] of Karkaṭa, the first and second of Vṛścika and the last third of Mīna are assigned to the Vyāla group."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "रविश्चन्द्रबलाक्रान्तत्र्यंशनाथे गुरौ जनः ।\nदेवलोकात् समायातो विज्ञेयो द्विजसत्तम",
-      "iast": "raviścandrabalākrāntatryaṃśanāthe gurau janaḥ |\ndevalokāt samāyāto vijñeyo dvijasattama"
+      "iast": "raviścandrabalākrāntatryaṃśanāthe gurau janaḥ |\ndevalokāt samāyāto vijñeyo dvijasattama",
+      "workingTranslation": {
+        "ru": "Если Гуру владеет третью [знака], занятой более сильным из двух светил, Рави и Чандры, знай, о лучший из дваждырождённых, что человек пришёл из мира богов.",
+        "en": "If Guru rules the third [of a sign] occupied by the stronger of the two luminaries, Ravi and Candra, know, best of the twice-born, that the person has come from the world of the gods."
+      },
+      "commentary": {
+        "ru": "Сравнительная степень прямо не выражена. Возможен и иной разбор связи bala с последующим ākrānta.",
+        "en": "No comparative is explicit. bala may relate differently to the following ākrānta."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "शुक्रेन्द्वोः पितृलोकात्तु मर्त्याच्च रविभौमयोः ।\nबुधाऽऽर्क्योर्नरकादेवं जन्मकालाद् वदेत् सुधिः",
-      "iast": "śukrendvoḥ pitṛlokāttu martyācca ravibhaumayoḥ |\nbudhā''rkyornarakādevaṃ janmakālād vadet sudhiḥ"
+      "iast": "śukrendvoḥ pitṛlokāttu martyācca ravibhaumayoḥ |\nbudhā''rkyornarakādevaṃ janmakālād vadet sudhiḥ",
+      "workingTranslation": {
+        "ru": "При Шукре и Инду — из мира предков, при Рави и Бхауме — из мира смертных, при Будхе и Арки — из ада. Так мудрый пусть судит по времени рождения.",
+        "en": "With Śukra and Indu, from the world of the ancestors, with Ravi and Bhauma from the mortal world, and with Budha and Ārki from hell. Thus should the wise judge from the time of birth."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "गुरुश्चन्द्रसितौ सूर्यभौमौ ज्ञार्की यथाक्रमम् ।\nदेवेन्दुभूम्यधोलोकान् नयन्त्यस्तारिरन्ध्रगाः",
-      "iast": "guruścandrasitau sūryabhaumau jñārkī yathākramam |\ndevendubhūmyadholokān nayantyastārirandhragāḥ"
+      "iast": "guruścandrasitau sūryabhaumau jñārkī yathākramam |\ndevendubhūmyadholokān nayantyastārirandhragāḥ",
+      "workingTranslation": {
+        "ru": "Гуру, Чандра и Сита, Сурья и Бхаума, Джня и Арки, стоя в Асте, Ари или Рандхре, ведут соответственно в мир богов, мир Инду, земной мир и нижний мир.",
+        "en": "Guru, the pair Candra and Sita, the pair Sūrya and Bhauma, and the pair Jña and Ārki, when placed in Asta, Ari or Randhra, lead respectively to the world of the gods, the world of Indu, the earthly world and the lower world."
+      },
+      "commentary": {
+        "ru": "При нескольких занятых домах выбор грахи здесь не пояснён.",
+        "en": "How to choose the graha when several houses are occupied is unexplained."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "अथ तत्र ग्रहभावे रन्ध्रारित्र्यंशनाथयोः ।\nयो बली स निजं लोकं नयत्यन्ते द्विजोत्तम",
-      "iast": "atha tatra grahabhāve randhrāritryaṃśanāthayoḥ |\nyo balī sa nijaṃ lokaṃ nayatyante dvijottama"
+      "iast": "atha tatra grahabhāve randhrāritryaṃśanāthayoḥ |\nyo balī sa nijaṃ lokaṃ nayatyante dvijottama",
+      "workingTranslation": {
+        "ru": "Если там нет грах, то из владык третей Рандхры и Ари тот, кто сильнее, в конце [жизни] ведёт в свой мир, о лучший из дваждырождённых.",
+        "en": "If there are no grahas there, the stronger of the lords of the thirds of Randhra and Ari leads the person at the end [of life] to his own world, best of the twice-born."
+      },
+      "commentary": {
+        "ru": "При чтении grahabhāve без исправления возможен смысл «при наличии грахи».",
+        "en": "Uncorrected grahabhāve could mean “in the presence of a graha”."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "तस्य स्वोच्चादि संस्थित्या वरमध्याऽधमाः क्रमात् ।\nतत्तल्लोकेऽपि सञ्जाता विज्ञेया द्विजसत्तम",
-      "iast": "tasya svoccādi saṃsthityā varamadhyā'dhamāḥ kramāt |\ntattalloke'pi sañjātā vijñeyā dvijasattama"
+      "iast": "tasya svoccādi saṃsthityā varamadhyā'dhamāḥ kramāt |\ntattalloke'pi sañjātā vijñeyā dvijasattama",
+      "workingTranslation": {
+        "ru": "По положению этой [грахи] в своей учче и прочих [местах], о лучший из дваждырождённых, следует различать и в каждом таком мире соответственно высшее, среднее и низшее рождение.",
+        "en": "According to that [graha’s] placement in its ucca and other [positions], best of the twice-born, distinguish in each such world a higher, middling or lower birth respectively."
+      },
+      "commentary": {
+        "ru": "Остальные положения после уччи не перечислены. Возможен и смысл «высшее, среднее и низшее положение» в соответствующем мире.",
+        "en": "Positions after exaltation are unlisted. “Highest, middle and lowest rank” in the respective world is possible."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "अन्यान् मारकभेदांश्च राशिग्रहकृतान् द्विज ।\nदशाध्यायप्रसंगेषु कथयिष्यामि सुव्रत",
-      "iast": "anyān mārakabhedāṃśca rāśigrahakṛtān dvija |\ndaśādhyāyaprasaṃgeṣu kathayiṣyāmi suvrata"
+      "iast": "anyān mārakabhedāṃśca rāśigrahakṛtān dvija |\ndaśādhyāyaprasaṃgeṣu kathayiṣyāmi suvrata",
+      "workingTranslation": {
+        "ru": "О дваждырождённый, верный обетам, о других видах марак, обусловленных раши и грахами, я расскажу по ходу изложения в главах о дашах.",
+        "en": "Twice-born one, faithful to your vows, I shall describe the other kinds of mārakas arising from rāśis and grahas as the occasion arises in the chapters on daśās."
+      }
     }
   ]
 }

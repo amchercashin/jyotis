@@ -20,140 +20,248 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "ज्येष्ठामूलमयोर्यस्मादधिपाविन्द्रराक्षसौ ।\nमहावैरात् तयोः सन्धिर्महादोषप्रदः स्मृतः",
-      "iast": "jyeṣṭhāmūlamayoryasmādadhipāvindrarākṣasau |\nmahāvairāt tayoḥ sandhirmahādoṣapradaḥ smṛtaḥ"
+      "iast": "jyeṣṭhāmūlamayoryasmādadhipāvindrarākṣasau |\nmahāvairāt tayoḥ sandhirmahādoṣapradaḥ smṛtaḥ",
+      "workingTranslation": {
+        "ru": "Владыки Джйештхи и Мулы — Индра и Ракшаса. Из-за их великой вражды считается, что стык этих накшатр приносит великое зло.",
+        "en": "The lords of Jyeṣṭhā and Mūla are Indra and the Rākṣasa. Because of their great enmity the junction of these nakṣatras is held to bring great harm."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "अभुक्तमूलजं पुत्रं पुत्रीं वाऽपि परित्यजेत् ।\nअथवाऽब्दाष्टकं तातस्तन्मुखं न विलोकयेत्",
-      "iast": "abhuktamūlajaṃ putraṃ putrīṃ vā'pi parityajet |\nathavā'bdāṣṭakaṃ tātastanmukhaṃ na vilokayet"
+      "iast": "abhuktamūlajaṃ putraṃ putrīṃ vā'pi parityajet |\nathavā'bdāṣṭakaṃ tātastanmukhaṃ na vilokayet",
+      "workingTranslation": {
+        "ru": "Сына или дочь, родившихся в Абхукта-мулу, следует оставить. Либо отец восемь лет не должен видеть лица ребёнка.",
+        "en": "A son or daughter born during Abhukta Mūla should be given up. Alternatively, the father should not look upon the child’s face for eight years."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "तद्दोषपरिहारार्थमथ शान्तिविधिं ब्रुवे ।\nतत्राऽदौ दोषबहुल्यान् मूलशान्तिर्निगद्यते",
-      "iast": "taddoṣaparihārārthamatha śāntividhiṃ bruve |\ntatrā'dau doṣabahulyān mūlaśāntirnigadyate"
+      "iast": "taddoṣaparihārārthamatha śāntividhiṃ bruve |\ntatrā'dau doṣabahulyān mūlaśāntirnigadyate",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу об обряде умиротворения для устранения этого изъяна. Из-за обилия дурных последствий первым излагается умиротворение Мулы.",
+        "en": "Now I shall describe the rite of appeasement for removing this affliction. Because of the many ill effects, the appeasement of Mūla is described first."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "जन्मतो द्वादशाहे वा तदृक्षे वा शुभे दिने ।\nजातस्य वाऽष्टमे वर्षे शान्तिं कुर्याद् विधानतः",
-      "iast": "janmato dvādaśāhe vā tadṛkṣe vā śubhe dine |\njātasya vā'ṣṭame varṣe śāntiṃ kuryād vidhānataḥ"
+      "iast": "janmato dvādaśāhe vā tadṛkṣe vā śubhe dine |\njātasya vā'ṣṭame varṣe śāntiṃ kuryād vidhānataḥ",
+      "workingTranslation": {
+        "ru": "Пусть совершат умиротворение по правилам на двенадцатый день от рождения, либо в благоприятный день под той же накшатрой, либо на восьмом году жизни ребёнка.",
+        "en": "Perform the rite of appeasement according to rule on the twelfth day from birth, on an auspicious day under that same nakṣatra, or in the child’s eighth year."
+      },
+      "commentary": {
+        "ru": "Возможно, «в благоприятный день» — отдельный срок.",
+        "en": "“On an auspicious day” may be a separate time."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "सुसमे च शुभे स्थाने गोमयेनोपलेपिते ।\nमण्डपं स्वगृहात् प्राच्यामुदीच्यां वा प्रकल्पयेत्",
-      "iast": "susame ca śubhe sthāne gomayenopalepite |\nmaṇḍapaṃ svagṛhāt prācyāmudīcyāṃ vā prakalpayet"
+      "iast": "susame ca śubhe sthāne gomayenopalepite |\nmaṇḍapaṃ svagṛhāt prācyāmudīcyāṃ vā prakalpayet",
+      "workingTranslation": {
+        "ru": "На ровной благоприятной площадке, обмазанной коровьим навозом, к востоку или северу от собственного дома следует возвести павильон…",
+        "en": "On a level, auspicious spot plastered with cow dung, east or north of one’s house, erect a pavilion…"
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "चतुर्द्वारसमायुक्तं तोरणाद्यैरलङ्कृतम् ।\nकुण्डं ग्रहादियज्ञार्थं तद्बहिश्च प्रकल्पयेत्",
-      "iast": "caturdvārasamāyuktaṃ toraṇādyairalaṅkṛtam |\nkuṇḍaṃ grahādiyajñārthaṃ tadbahiśca prakalpayet"
+      "iast": "caturdvārasamāyuktaṃ toraṇādyairalaṅkṛtam |\nkuṇḍaṃ grahādiyajñārthaṃ tadbahiśca prakalpayet",
+      "workingTranslation": {
+        "ru": "…с четырьмя входами, украшенный арками и прочими уборами. Снаружи устрой яму для жертвоприношений грахам и другим [божествам].",
+        "en": "…with four entrances, adorned with arches and other decorations. Outside it prepare a fire pit for sacrifices to the grahas and other [deities]."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "सुवर्णेन तदर्धेन तदर्धार्धेन वा पुनः ।\nनक्षत्रदेवतारूपं कुर्याद् वित्तानुसारतः",
-      "iast": "suvarṇena tadardhena tadardhārdhena vā punaḥ |\nnakṣatradevatārūpaṃ kuryād vittānusārataḥ"
+      "iast": "suvarṇena tadardhena tadardhārdhena vā punaḥ |\nnakṣatradevatārūpaṃ kuryād vittānusārataḥ",
+      "workingTranslation": {
+        "ru": "По достатку изготовь изображение божества накшатры из одной суварны [золота], половины или четверти этой меры.",
+        "en": "According to your means make an image of the deity of the nakṣatra from one suvarṇa [of gold], half or a quarter of that measure."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "श्यामवर्णं महोग्रं च द्विशिरस्कं वृकाननम् ।\nखड्गचर्मधरं तद्वद् ध्येयं कुणपवाहनम्",
-      "iast": "śyāmavarṇaṃ mahograṃ ca dviśiraskaṃ vṛkānanam |\nkhaḍgacarmadharaṃ tadvad dhyeyaṃ kuṇapavāhanam"
+      "iast": "śyāmavarṇaṃ mahograṃ ca dviśiraskaṃ vṛkānanam |\nkhaḍgacarmadharaṃ tadvad dhyeyaṃ kuṇapavāhanam",
+      "workingTranslation": {
+        "ru": "Представляй его тёмным, грозным, с двумя головами и волчьей мордой, с мечом и щитом, восседающим на мёртвом теле.",
+        "en": "Visualise the deity as dark, terrifying, two-headed and wolf-faced, bearing a sword and shield and riding on a corpse."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "सुवर्णस्य च मूल्यं वा स्थापयित्वा प्रपूजयेत् ।\nसुवर्णं सर्वदैवत्यं यतः शास्त्रेषु निश्चितम्",
-      "iast": "suvarṇasya ca mūlyaṃ vā sthāpayitvā prapūjayet |\nsuvarṇaṃ sarvadaivatyaṃ yataḥ śāstreṣu niścitam"
+      "iast": "suvarṇasya ca mūlyaṃ vā sthāpayitvā prapūjayet |\nsuvarṇaṃ sarvadaivatyaṃ yataḥ śāstreṣu niścitam",
+      "workingTranslation": {
+        "ru": "Либо положи [перед собой] стоимость золота и соверши поклонение, ибо в шастрах установлено, что золото связано со всеми божествами.",
+        "en": "Alternatively, set out the value of the gold and offer worship, for the śāstras establish that gold belongs to all the deities."
+      },
+      "commentary": {
+        "ru": "Возможно, mūlya означает соответствующее количество самого золота вместо изваяния.",
+        "en": "mūlya may denote the corresponding amount of gold in place of the image."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "आचार्यं वरयेत् पश्चात् स्वस्तिवाचनुपूर्वकम् ।\nकलशस्थापनं कुर्यात् स्वगृह्योक्तविधानतः",
-      "iast": "ācāryaṃ varayet paścāt svastivācanupūrvakam |\nkalaśasthāpanaṃ kuryāt svagṛhyoktavidhānataḥ"
+      "iast": "ācāryaṃ varayet paścāt svastivācanupūrvakam |\nkalaśasthāpanaṃ kuryāt svagṛhyoktavidhānataḥ",
+      "workingTranslation": {
+        "ru": "Затем, после провозглашения благопожеланий, избери учителя. Обрядовый кувшин установи по правилам своей грихья-[сутры].",
+        "en": "Then, after the blessings have been pronounced, choose a teacher. Set up the ritual jar according to your own gṛhya [sūtra]."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "पञ्चगव्यादिकं क्षेप्यं कलशे तीर्थवारि च ।\nशतौषध्यादिकं तत्र शतच्छिद्रघटे क्षिपेत्",
-      "iast": "pañcagavyādikaṃ kṣepyaṃ kalaśe tīrthavāri ca |\nśatauṣadhyādikaṃ tatra śatacchidraghaṭe kṣipet"
+      "iast": "pañcagavyādikaṃ kṣepyaṃ kalaśe tīrthavāri ca |\nśatauṣadhyādikaṃ tatra śatacchidraghaṭe kṣipet",
+      "workingTranslation": {
+        "ru": "Положи в кувшин панчагавью и прочее, влей воду из святого места. Там же в горшок с сотней отверстий, положи сто целебных трав и прочее.",
+        "en": "Put pañcagavya and the like into the jar and pour in water from a sacred place. There, in a pot with a hundred holes, put a hundred medicinal herbs and the like."
+      },
+      "commentary": {
+        "ru": "По двойственному числу в ст. 17 вероятно, что горшок с отверстиями — второй сосуд.",
+        "en": "The dual in verse 17 suggests that the perforated pot is the second vessel."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "वंशपात्रं च संस्थाप्य तत्र वै पश्चिमामुखम् ।\nअर्चेयेन्निरृतिं देवं शुक्लवस्त्राक्षतादिभिः",
-      "iast": "vaṃśapātraṃ ca saṃsthāpya tatra vai paścimāmukham |\narceyennirṛtiṃ devaṃ śuklavastrākṣatādibhiḥ"
+      "iast": "vaṃśapātraṃ ca saṃsthāpya tatra vai paścimāmukham |\narceyennirṛtiṃ devaṃ śuklavastrākṣatādibhiḥ",
+      "workingTranslation": {
+        "ru": "Поставив там бамбуковую чашу, почти обращённого лицом на запад бога Ниррити белой одеждой, цельными зёрнами риса и прочими дарами.",
+        "en": "Having placed a bamboo bowl there, worship the god Nirṛti facing west with white cloth, unbroken rice grains and other offerings."
+      },
+      "commentary": {
+        "ru": "Возможно, на запад обращена чаша.",
+        "en": "The bowl may face west."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "इन्द्रं तदधिदेवं च जलं प्रत्यधिदैवतम् ।\nस्वस्वशाखोक्तमन्त्रेण प्रधानादीन्प्रपूजयेत्",
-      "iast": "indraṃ tadadhidevaṃ ca jalaṃ pratyadhidaivatam |\nsvasvaśākhoktamantreṇa pradhānādīnprapūjayet"
+      "iast": "indraṃ tadadhidevaṃ ca jalaṃ pratyadhidaivatam |\nsvasvaśākhoktamantreṇa pradhānādīnprapūjayet",
+      "workingTranslation": {
+        "ru": "Индра — его адхидевата, Вода — пратьядхидевата. Главное и прочие божества почти каждое мантрой, предписанной своей ведийской школой.",
+        "en": "Indra is his adhidevatā and Water his pratyadhidevatā. Worship the principal deity and the others, each with the mantra prescribed by one’s own Vedic school."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "देवाधिदेवप्रीत्यर्थं होमं कुर्याद्यथाविधि ।\nअष्टोत्तरं सहस्रं वा शतं वा नियतेन्द्रियः",
-      "iast": "devādhidevaprītyarthaṃ homaṃ kuryādyathāvidhi |\naṣṭottaraṃ sahasraṃ vā śataṃ vā niyatendriyaḥ"
+      "iast": "devādhidevaprītyarthaṃ homaṃ kuryādyathāvidhi |\naṣṭottaraṃ sahasraṃ vā śataṃ vā niyatendriyaḥ",
+      "workingTranslation": {
+        "ru": "Ради умилостивления бога и его адхидеваты, обуздав чувства, соверши по правилам хому, сделав тысячу восемь или сто восемь приношений.",
+        "en": "With the senses restrained, perform the prescribed homa to please the god and his adhidevatā, making a thousand and eight or a hundred and eight offerings."
+      },
+      "commentary": {
+        "ru": "Возможно также «тысячу восемь или сто». devādhideva может означать «бог богов».",
+        "en": "Possibly “one thousand and eight or one hundred”. devādhideva may mean “god of gods”."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "मृत्युप्रशमनार्थं च मन्त्रं त्रयम्बकं जपेत् ।\nप्रार्थयेच्च ततो देवमभिषेकार्थमादरात्",
-      "iast": "mṛtyupraśamanārthaṃ ca mantraṃ trayambakaṃ japet |\nprārthayecca tato devamabhiṣekārthamādarāt"
+      "iast": "mṛtyupraśamanārthaṃ ca mantraṃ trayambakaṃ japet |\nprārthayecca tato devamabhiṣekārthamādarāt",
+      "workingTranslation": {
+        "ru": "Чтобы отвратить смерть, повторяй мантру «Трьямбака». Затем с почтением обратись к богу с молитвой об окроплении.",
+        "en": "To avert death recite the Tryambaka mantra. Then reverently petition the god for the ritual sprinkling."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "भद्रासनोपविष्टस्य सस्त्रीपुत्रस्य मन्त्रवित् ।\nआचार्यो यजमानस्य कुर्यात् प्रीत्याभिषेचनम्",
-      "iast": "bhadrāsanopaviṣṭasya sastrīputrasya mantravit |\nācāryo yajamānasya kuryāt prītyābhiṣecanam"
+      "iast": "bhadrāsanopaviṣṭasya sastrīputrasya mantravit |\nācāryo yajamānasya kuryāt prītyābhiṣecanam",
+      "workingTranslation": {
+        "ru": "Учитель, знающий мантры, пусть с любовью окропит устроителя жертвоприношения, сидящего с женой и сыном на почётном сиденье…",
+        "en": "Let the teacher who knows the mantras lovingly sprinkle the patron of the sacrifice seated with his wife and son on the auspicious seat…"
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "वस्त्रान्तरितकुम्भाभ्यां स्नापयेत्तदनन्तरम् ।\nशुक्लाम्बरधरस्तद्वत् श्वेतगन्धानुलेपनः",
-      "iast": "vastrāntaritakumbhābhyāṃ snāpayettadanantaram |\nśuklāmbaradharastadvat śvetagandhānulepanaḥ"
+      "iast": "vastrāntaritakumbhābhyāṃ snāpayettadanantaram |\nśuklāmbaradharastadvat śvetagandhānulepanaḥ",
+      "workingTranslation": {
+        "ru": "…а затем омоет его из двух кувшинов через ткань. Облачившись в белое и умастившись белой душистой пастой…",
+        "en": "…and then bathe him from the two jars through a cloth. Clad in white and anointed with white fragrant paste…"
+      },
+      "commentary": {
+        "ru": "vastrāntarita может указывать на ткань между кувшинами или ткань, сквозь которую льётся вода.",
+        "en": "vastrāntarita may indicate a cloth between the jars or one through which water is poured."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "धेनुं पयस्विनीं दद्यादाचार्याय च शक्तितः ।\nऋत्विग्भ्यो दक्षिणां दद्याद् ब्राह्मणांश्चापि भोजयेत्",
-      "iast": "dhenuṃ payasvinīṃ dadyādācāryāya ca śaktitaḥ |\nṛtvigbhyo dakṣiṇāṃ dadyād brāhmaṇāṃścāpi bhojayet"
+      "iast": "dhenuṃ payasvinīṃ dadyādācāryāya ca śaktitaḥ |\nṛtvigbhyo dakṣiṇāṃ dadyād brāhmaṇāṃścāpi bhojayet",
+      "workingTranslation": {
+        "ru": "…пусть [устроитель жертвоприношения] подарит учителю дойную корову по своим средствам, даст дакшину жрецам и накормит брахманов.",
+        "en": "…let [the patron] give the teacher a cow in milk according to his means, give a dakṣiṇā to the officiating priests and feed the Brahmins."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "यत्पापं यच्च मे दौःस्थ्यं सर्वगात्रेष्ववस्थितम् ।\nतत्सर्वं भक्षयाज्य त्वं लक्ष्मीं पुष्टिं च वर्धय",
-      "iast": "yatpāpaṃ yacca me dauḥsthyaṃ sarvagātreṣvavasthitam |\ntatsarvaṃ bhakṣayājya tvaṃ lakṣmīṃ puṣṭiṃ ca vardhaya"
+      "iast": "yatpāpaṃ yacca me dauḥsthyaṃ sarvagātreṣvavasthitam |\ntatsarvaṃ bhakṣayājya tvaṃ lakṣmīṃ puṣṭiṃ ca vardhaya",
+      "workingTranslation": {
+        "ru": "«Весь мой грех и всё моё неблагополучие, что таятся во всех членах тела, поглоти, о топлёное масло, и умножь моё благоденствие и силы».",
+        "en": "“Whatever sin and distress of mine abide in all my limbs, consume them all, O clarified butter, and increase my prosperity and vigour.”"
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "अनेनैव तु मन्त्रेण सम्यगाज्यं विलोकयेत् ।\nमूलगण्डोद्भवस्तैवं सर्पपापं प्रणश्यति",
-      "iast": "anenaiva tu mantreṇa samyagājyaṃ vilokayet |\nmūlagaṇḍodbhavastaivaṃ sarpapāpaṃ praṇaśyati"
+      "iast": "anenaiva tu mantreṇa samyagājyaṃ vilokayet |\nmūlagaṇḍodbhavastaivaṃ sarpapāpaṃ praṇaśyati",
+      "workingTranslation": {
+        "ru": "С этой самой мантрой следует пристально смотреть на топлёное масло. Так исчезает [всё] зло, порождённое гандой Мулы.",
+        "en": "With this very mantra one should gaze steadily at the clarified butter. Thus [all] evil arising from the gaṇḍa of Mūla vanishes."
+      },
+      "commentary": {
+        "ru": "Переданное sarpapāpaṃ может означать «змеиный грех».",
+        "en": "The transmitted sarpapāpaṃ may mean “serpent sin”."
+      }
     }
   ]
 }

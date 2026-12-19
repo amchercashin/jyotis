@@ -213,22 +213,31 @@ export function JyotishpediaWorkspace({
     return true;
   });
 
-  // Keep sidebar mode & mobile detail screen in sync with incoming route changes
+  // The same window can use either a side-by-side index or an overlay, based
+  // on the reader's container width. A deep link must reveal its target.
+  const sidebarRef = useRef<HTMLElement>(null);
+  const closeOverlay = useCallback(() => {
+    const sidebar = sidebarRef.current;
+    if (
+      presentation === 'mobile-screen' ||
+      presentation === 'docked' ||
+      (sidebar && getComputedStyle(sidebar).position === 'absolute')
+    ) {
+      setSidebarOpen(false);
+    }
+  }, [presentation]);
+
   useEffect(() => {
     if (route.view === 'glossary') {
       setSidebarMode('glossary');
       if (route.category) setCategory(route.category);
-      if (route.termId && (presentation === 'mobile-screen' || presentation === 'docked')) {
-        setSidebarOpen(false);
-      }
+      if (route.termId) closeOverlay();
     } else {
       setSidebarMode('treatises');
       setActiveTreatiseId(route.treatiseId);
-      if (presentation === 'mobile-screen' || presentation === 'docked') {
-        setSidebarOpen(false);
-      }
+      closeOverlay();
     }
-  }, [route, presentation]);
+  }, [route, closeOverlay]);
 
   // Corpus manifest + local IndexedDB chapters + active chapter document
   const [manifest, setManifest] = useState<CorpusManifest | null>(null);
@@ -547,9 +556,7 @@ export function JyotishpediaWorkspace({
   };
 
   const openTerm = (termId: string) => {
-    if (presentation === 'mobile-screen' || presentation === 'docked') {
-      setSidebarOpen(false);
-    }
+    closeOverlay();
     navigate({ view: 'glossary', termId });
   };
 
@@ -557,9 +564,7 @@ export function JyotishpediaWorkspace({
     setExpandedIndex(false);
     setChapterQuery('');
     setActiveTreatiseId(trId);
-    if (presentation === 'mobile-screen' || presentation === 'docked') {
-      setSidebarOpen(false);
-    }
+    closeOverlay();
     navigate({ view: 'treatise', treatiseId: trId });
   };
 
@@ -570,9 +575,7 @@ export function JyotishpediaWorkspace({
     highlightTermId?: string,
   ) => {
     setActiveTreatiseId(trId);
-    if (presentation === 'mobile-screen' || presentation === 'docked') {
-      setSidebarOpen(false);
-    }
+    closeOverlay();
     navigate({
       view: 'chapter',
       treatiseId: trId,
@@ -855,6 +858,7 @@ export function JyotishpediaWorkspace({
         )}
 
         <aside
+          ref={sidebarRef}
           className={`pedia-sidebar ${sidebarOpen ? 'is-open' : 'is-closed'}`}
           aria-label={ru ? 'Оглавление Джйотишпедии' : 'Jyotishpedia contents'}
         >
@@ -993,7 +997,11 @@ export function JyotishpediaWorkspace({
                         <div className="pedia-item-sub">
                           {tr.author[locale]} ·{' '}
                           {manifest?.treatises[tr.id]?.edition ??
-                            (BUNDLED_CHAPTERS[tr.id] ? 'Saṃskṛta Wikisource' : tr.edition)}
+                            (BUNDLED_CHAPTERS[tr.id]
+                              ? ru
+                                ? 'Издание приложения'
+                                : 'Bundled edition'
+                              : tr.edition)}
                         </div>
                       </button>
 
@@ -1150,7 +1158,9 @@ export function JyotishpediaWorkspace({
                   {ru ? 'Издание: ' : 'Edition: '}
                   {manifest?.treatises[selectedTreatise.id]?.edition ??
                     (BUNDLED_CHAPTERS[selectedTreatise.id]
-                      ? 'Saṃskṛta Wikisource'
+                      ? ru
+                        ? 'Издание приложения'
+                        : 'Bundled edition'
                       : selectedTreatise.edition)}
                 </span>
               </div>
@@ -1158,9 +1168,13 @@ export function JyotishpediaWorkspace({
               {BUNDLED_CHAPTERS[selectedTreatise.id] &&
                 manifest?.treatises[selectedTreatise.id] && (
                   <p className="pedia-edition-note">
-                    {ru
-                      ? 'Нумерованные строфы на санскрите, автоматическая транслитерация IAST, рабочие переводы ключевых строф и выборочные пересказы на русском и английском без академической рецензии. Номера стихов зависят от редакции.'
-                      : 'Numbered Sanskrit stanzas with automatic IAST, working translations of key verses, and selected AI-assisted synopses in English and Russian without scholarly review. Verse numbers vary by edition.'}
+                    {selectedTreatise.id === 'bphs'
+                      ? ru
+                        ? 'Все строфы доступны на санскрите, в IAST и в рабочем переводе на русский и английский. Переводы подготовлены с помощью ИИ без внешней филологической рецензии. В главах 16, 18, 20, 22, 23 и 35 использовано издание Джха 1952 года.'
+                        : 'Every stanza includes Sanskrit, IAST and working Russian and English translations. The translations are AI-assisted and have no external scholarly review. Chapters 16, 18, 20, 22, 23 and 35 follow Jhā’s 1952 edition.'
+                      : ru
+                        ? 'Санскрит, автоматическая транслитерация IAST и выборочные пересказы на русском и английском. Пересказы подготовлены с помощью ИИ без филологической рецензии. Номера стихов зависят от редакции.'
+                        : 'Sanskrit, automated IAST and selected AI-assisted synopses in Russian and English without scholarly review. Verse numbers vary by edition.'}
                   </p>
                 )}
               {selectedTreatise.id === 'brihat_jataka' && (

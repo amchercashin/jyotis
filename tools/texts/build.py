@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["beautifulsoup4==4.15.0","requests==2.34.2","indic-transliteration==2.3.117"]
 # ///
-"""Reproduce the Sanskrit reading editions from pinned Wikisource revisions."""
+"""Reproduce the Sanskrit reading editions from pinned Wikisource revisions and the Jhā transcription."""
 from pathlib import Path
 import argparse
 import json
@@ -19,6 +19,13 @@ import muhurta
 HERE = Path(__file__).parent.resolve()
 OUT = HERE.parents[1] / "packages/knowledge/texts"
 EDITION = "Saṃskṛta Wikisource · CC BY-SA 4.0"
+BPHS_EDITION = "Saṃskṛta Wikisource · Sītārāma Jhā (1952)"
+JHA_SCAN = "https://archive.org/details/hpyq-brihat-parashara-hora-shastram-by-parashara-praudh"
+# Verse count, first and last printed pages, chapter repeated on Wikisource.
+JHA_CHAPTERS = {
+    16: (32, 87, 91, 15), 18: (42, 96, 101, 17), 20: (32, 104, 108, 19),
+    22: (11, 111, 113, 21), 23: (14, 113, 115, 21), 35: (50, 205, 213, 34),
+}
 REVISIONS = json.loads((HERE / "revisions.json").read_text())
 USER_AGENT = "JyotishWorkbench (https://github.com/amchercashin/jyotis) source verification"
 
@@ -79,8 +86,8 @@ def get_notes(name="synopses.tsv"):
         if not row or row.startswith("#"):
             continue
         key, ru, en = row.split("\t")
-        if key in notes or not ru or not en:
-            raise ValueError(f"Invalid synopsis at {key}")
+        if key in notes or not ru.strip() or not en.strip():
+            raise ValueError(f"Invalid row in {name} at {key}")
         notes[key] = localized(ru, en)
     return notes
 
@@ -131,25 +138,63 @@ def build_muhurta(cache, documents):
     return {"treatiseId": muhurta.TREATISE, "edition": EDITION, "chapters": chapters}
 
 
-def get_renderings(name="renderings.tsv"):
-    renderings = {}
-    path = HERE / name
-    if not path.exists():
-        return renderings
-    for row in path.read_text().splitlines():
-        if not row or row.startswith("#"):
+def read_jha():
+    verses = {chapter: [] for chapter in JHA_CHAPTERS}
+    for line in (HERE / "jha-1952.tsv").read_text().splitlines():
+        if line.startswith("#"):
             continue
-        key, ru, en = row.split("\t")
-        if key in renderings or not ru or not en:
-            raise ValueError(f"Invalid rendering at {key}")
-        renderings[key] = localized(ru, en)
-    return renderings
+        key, iast = line.split("\t")
+        chapter, number = map(int, key.split("."))
+        if number != len(verses[chapter]) + 1 or iast.count("|") != 1:
+            raise ValueError(f"Check numbering or line break at {key}")
+        iast = iast.replace("|", "|\n")
+        dev = sanscript.transliterate(iast, sanscript.IAST, sanscript.DEVANAGARI)
+        if sanscript.transliterate(dev, sanscript.DEVANAGARI, sanscript.IAST) != iast:
+            raise ValueError(f"Check transliteration at {key}")
+        verses[chapter].append((number, dev, iast))
+    for chapter, (count, *_) in JHA_CHAPTERS.items():
+        if len(verses[chapter]) != count:
+            raise ValueError(f"Check verse count for Jhā chapter {chapter}")
+    return verses
+
+
+def bphs_verses(cache, index, jha):
+    if index in jha:
+        yield from jha[index]
+        return
+    for num, dev in parse(load_html(cache, index), index):
+        dev = re.sub(r"\s+", " ", dev).replace("। ", "।\n")
+        if (index, num) == (43, 18):
+            # A virāma immediately after anusvāra in oldid=85821.
+            if not dev.startswith("अथां्शायु"):
+                raise ValueError("Review the correction at 43.18")
+            dev = dev.replace("अथां्शायु", "अथांशायु", 1)
+        yield num, dev, sanscript.transliterate(dev, sanscript.DEVANAGARI, sanscript.IAST)
+
+
+def jha_metadata(index):
+    _, first, last, duplicate = JHA_CHAPTERS[index]
+    return {
+        "edition": f"Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. {first}–{last}",
+        "attribution": {
+            "sanskritSource": f"{JHA_SCAN}/page/n{first + 11}/mode/1up",
+            "translationNote": localized(
+                f"Ситарама Джха, 2-е изд., Бенарес, 1952, с. {first}–{last}. Санскритские строфы набраны по скану eGangotri. Деванагари восстановлена из IAST. Рабочие переводы на русский и английский сверены с этим текстом в ходе внутренней ИИ-проверки.",
+                f"Sītārāma Jhā, 2nd ed., Banaras, 1952, pp. {first}–{last}. Sanskrit stanzas transcribed from the eGangotri scan. Devanagari generated from IAST. The Russian and English working translations were checked against this text in an internal AI review.",
+            ),
+        },
+        "intro": localized(
+            f"В Викитеке здесь повторяется текст главы {duplicate}. Глава {index} приведена по изданию Ситарамы Джха 1952 года.",
+            f"Wikisource repeats chapter {duplicate} here. Chapter {index} follows Sītārāma Jhā’s 1952 edition.",
+        ),
+    }
 
 
 def build(cache):
     cache.mkdir(parents=True, exist_ok=True)
     notes = get_notes()
-    renderings = get_renderings()
+    renderings = get_notes("renderings.tsv")
+    jha = read_jha()
     commentary_notes = get_notes("renderings-notes.tsv")
     titles = (HERE / "titles.tsv").read_text().splitlines()
     if len(titles) != len(REVISIONS):
@@ -160,34 +205,26 @@ def build(cache):
         chapter = str(index)
         passages = []
         seen = set()
-        for num, dev in parse(load_html(cache, index), index):
+        for num, dev, iast in bphs_verses(cache, index, jha):
             anchor = str(num) if num not in seen else f"{num}b"
             seen.add(num)
-            dev = re.sub(r"\s+", " ", dev).replace("। ", "।\n")
             if re.search(r"[a-zA-Z<>]", dev) or not dev:
                 raise ValueError(f"Check {chapter}.{num}: {dev[:90]}")
             passage = {
                 "id": f"v{anchor}", "number": str(num), "kind": "shloka",
                 "devanagari": dev,
-                "iast": sanscript.transliterate(dev, sanscript.DEVANAGARI, sanscript.IAST),
+                "iast": iast,
             }
             if note := notes.pop(f"{chapter}.{anchor}", None):
                 passage["synopses"] = note
-            if rendering := renderings.pop(f"bphs.{chapter}.{anchor}", None):
-                passage["workingTranslation"] = rendering
+            passage["workingTranslation"] = renderings.pop(f"bphs.{chapter}.{anchor}")
             if commentary := commentary_notes.pop(f"{chapter}.{anchor}", None):
                 passage["commentary"] = commentary
             passages.append(passage)
         asset = f"bphs/ch-{chapter}.json"
         heading = {"chapter": chapter, "title": localized(*title.split("\t"))}
-        working_count = sum("workingTranslation" in v for v in passages)
-        chapters.append({
-            **heading, "assetPath": asset, "hasSanskrit": True, "verseCount": len(passages),
-            "synopsisCount": sum("synopses" in v for v in passages),
-            **({"workingTranslationCount": working_count} if working_count else {}),
-        })
-        doc = {
-            "schemaVersion": 1, "treatiseId": "bphs", "edition": EDITION, **heading,
+        metadata = jha_metadata(index) if index in jha else {
+            "edition": EDITION,
             "attribution": {
                 "sanskritSource": source(REVISIONS[chapter]),
                 "translationNote": localized(
@@ -195,6 +232,16 @@ def build(cache):
                     "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench.",
                 ),
             },
+        }
+        edition = metadata.pop("edition")
+        chapters.append({
+            **heading, "assetPath": asset, "edition": edition,
+            "hasSanskrit": True, "verseCount": len(passages),
+            "synopsisCount": sum("synopses" in v for v in passages),
+            "workingTranslationCount": len(passages),
+        })
+        doc = {
+            "schemaVersion": 1, "treatiseId": "bphs", "edition": edition, **heading, **metadata,
             "passages": passages,
         }
         if index == 3:
@@ -207,16 +254,6 @@ def build(cache):
                 "review. 49 passages were agreed by two passes, 19 disagreements were "
                 "resolved by arbitration, 6 remain uncertain: 22, 55, 71, 72, 73, 74 "
                 "(see notes). Report: docs/reviews/bphs-ch3-translation-pilot.md.",
-            )
-        if index == 16:
-            doc["intro"] = localized(
-                "В закреплённой редакции санскритской Викитеки глава 16 дословно повторяет текст главы 15 (14 стихов о 4-м доме); собственного изложения о 5-м доме в этом источнике нет.",
-                "In the pinned Sanskrit Wikisource edition, chapter 16 duplicates chapter 15 verbatim (14 stanzas on the 4th house); there is no separate exposition of the 5th house in this source.",
-            )
-        if index == 18:
-            doc["intro"] = localized(
-                "В закреплённой редакции санскритской Викитеки глава 18 дословно повторяет текст главы 17 (28 стихов о 6-м доме); собственного изложения о 7-м доме в этом источнике нет.",
-                "In the pinned Sanskrit Wikisource edition, chapter 18 duplicates chapter 17 verbatim (28 stanzas on the 6th house); there is no separate exposition of the 7th house in this source.",
             )
         if index == 25:
             doc["intro"] = localized(
@@ -241,11 +278,11 @@ def build(cache):
     if commentary_notes:
         raise ValueError(f"Unknown commentary notes: {list(commentary_notes.keys())}")
     treatises = {
-        "bphs": {"treatiseId": "bphs", "edition": EDITION, "chapters": chapters},
+        "bphs": {"treatiseId": "bphs", "edition": BPHS_EDITION, "chapters": chapters},
         muhurta.TREATISE: build_muhurta(cache, documents),
     }
     documents["manifest.json"] = {
-        "schemaVersion": 1, "updatedAt": "2026-12-16", "treatises": treatises,
+        "schemaVersion": 1, "updatedAt": "2026-12-19", "treatises": treatises,
     }
     for asset, content in documents.items():
         (OUT / asset).parent.mkdir(exist_ok=True, parents=True)

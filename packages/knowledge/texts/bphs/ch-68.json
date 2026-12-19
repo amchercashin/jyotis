@@ -20,42 +20,78 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "पूर्वं थ्रिकोणं संशोढ्य राशीनां स्ठापयेथ् फलम् ।\nप्त्ऱ्ठक् प्त्ऱ्ठक् थथः कुर्याधेकाढिपथिशोढनम्",
-      "iast": "pūrvaṃ thrikoṇaṃ saṃśoḍhya rāśīnāṃ sṭhāpayeth phalam |\nptṟṭhak ptṟṭhak thathaḥ kuryādhekāḍhipathiśoḍhanam"
+      "iast": "pūrvaṃ thrikoṇaṃ saṃśoḍhya rāśīnāṃ sṭhāpayeth phalam |\nptṟṭhak ptṟṭhak thathaḥ kuryādhekāḍhipathiśoḍhanam",
+      "workingTranslation": {
+        "ru": "Сначала выполни вычитание по триконам и запиши результат для каждого раши отдельно. Затем выполни экадхипати-шодхану.",
+        "en": "First make the reduction by trines and record the result for each rāśi separately. Then perform ekādhipati śodhana."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "क्षेथ्रध्वये फलनि स्युस्थधा संशोढयेध् यठा ।\nक्षीणेन सह चान्यस्मिन् शुढयेध् ग्रहवर्जिथे",
-      "iast": "kṣethradhvaye phalani syusthadhā saṃśoḍhayedh yaṭhā |\nkṣīṇena saha cānyasmin śuḍhayedh grahavarjithe"
+      "iast": "kṣethradhvaye phalani syusthadhā saṃśoḍhayedh yaṭhā |\nkṣīṇena saha cānyasmin śuḍhayedh grahavarjithe",
+      "workingTranslation": {
+        "ru": "Если в обоих владениях [одного владыки] есть значения, вычитание делай так. В другом [владении], свободном от грах, вычти меньшее число.",
+        "en": "If both domains [of one lord] have values, make the reduction as follows. In the other domain, free of grahas, subtract the smaller number."
+      },
+      "commentary": {
+        "ru": "Неясно, требуется ли вычесть меньшее число или уменьшить большее до меньшего.",
+        "en": "It is unclear whether to subtract the smaller number or reduce the larger to match it."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "उभयोर्ग्रहसंयोगे न संशोढ्यः कधाचन् ।\nग्रहयुक्थे फलैर्हीने ग्रहाभावे फलाढिके",
-      "iast": "ubhayorgrahasaṃyoge na saṃśoḍhyaḥ kadhācan |\ngrahayukthe phalairhīne grahābhāve phalāḍhike"
+      "iast": "ubhayorgrahasaṃyoge na saṃśoḍhyaḥ kadhācan |\ngrahayukthe phalairhīne grahābhāve phalāḍhike",
+      "workingTranslation": {
+        "ru": "Если в обоих [раши] стоят грахи, вычитания никогда не делай. Если в занятом грахой значение меньше, а в свободном от грах больше…",
+        "en": "If both [rāśis] contain grahas, never make a reduction. If the value is lower in the occupied rāśi and higher in the one free of grahas…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "ऊनेन सममन्यस्मिन् शोढयेध् ग्रहवर्जिथे ।\nफलाढिके ग्रहैर्युक्थे चान्यस्मिन् सर्वमुथ्स्त्ऱ्जेथ्",
-      "iast": "ūnena samamanyasmin śoḍhayedh grahavarjithe |\nphalāḍhike grahairyukthe cānyasmin sarvamuthstṟjeth"
+      "iast": "ūnena samamanyasmin śoḍhayedh grahavarjithe |\nphalāḍhike grahairyukthe cānyasmin sarvamuthstṟjeth",
+      "workingTranslation": {
+        "ru": "…в другом, свободном от грах, вычти величину, равную меньшей. Если значение больше в занятом грахами [раши], в другом отбрось всё.",
+        "en": "…in the other rāśi, the one free of grahas, subtract an amount equal to the smaller value. If the occupied [rāśi] has the greater value, discard everything in the other."
+      },
+      "commentary": {
+        "ru": "Возможен и смысл «уравняй с меньшим».",
+        "en": "Possibly “make equal to the smaller”."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "उभयथ्र ग्रहभावे समथ्वे सकलं थ्यजेथ् ।\nसग्रहाग्रहयोस्थुल्ये सर्वं संशोढ्यमग्रहे",
-      "iast": "ubhayathra grahabhāve samathve sakalaṃ thyajeth |\nsagrahāgrahayosthulye sarvaṃ saṃśoḍhyamagrahe"
+      "iast": "ubhayathra grahabhāve samathve sakalaṃ thyajeth |\nsagrahāgrahayosthulye sarvaṃ saṃśoḍhyamagrahe",
+      "workingTranslation": {
+        "ru": "Если в обоих нет грах и значения равны, отбрось всё. Если значения в занятом и пустом [раши] равны, вычти всё в пустом.",
+        "en": "If neither contains a graha and the values are equal, discard everything. If the occupied and the empty [rāśis] have equal values, subtract everything in the empty one."
+      },
+      "commentary": {
+        "ru": "Переданное чтение противоречит запрету в ст. 3.",
+        "en": "The transmitted reading contradicts the prohibition in verse 3."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "कुलीरसिंहयो राश्योः प्त्ऱ्ठक् क्षेथ्रं प्त्ऱ्ठक् फलम् ।\nसंशोढ्यैकाढिपथ्यं हि थथः पिण्दं प्रसाढयेथ्",
-      "iast": "kulīrasiṃhayo rāśyoḥ ptṟṭhak kṣethraṃ ptṟṭhak phalam |\nsaṃśoḍhyaikāḍhipathyaṃ hi thathaḥ piṇdaṃ prasāḍhayeth"
+      "iast": "kulīrasiṃhayo rāśyoḥ ptṟṭhak kṣethraṃ ptṟṭhak phalam |\nsaṃśoḍhyaikāḍhipathyaṃ hi thathaḥ piṇdaṃ prasāḍhayeth",
+      "workingTranslation": {
+        "ru": "У раши Кулиры и Симхи у каждого своё владение и свой результат. Выполнив вычитание для владений одного владыки, затем определи пинду.",
+        "en": "The rāśis Kulīra and Siṃha each have their own domain and their own result. Having made the reduction for common lordship, then determine the piṇḍa."
+      }
     }
   ]
 }

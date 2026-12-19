@@ -20,140 +20,232 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "स्थानस्थितिवशेनैवं फलं प्रोक्तं पुरातनैः ।\nमिथो भावेशसम्बन्धात्फलानि कथयाम्यहम्",
-      "iast": "sthānasthitivaśenaivaṃ phalaṃ proktaṃ purātanaiḥ |\nmitho bhāveśasambandhātphalāni kathayāmyaham"
+      "iast": "sthānasthitivaśenaivaṃ phalaṃ proktaṃ purātanaiḥ |\nmitho bhāveśasambandhātphalāni kathayāmyaham",
+      "workingTranslation": {
+        "ru": "Так древние изложили плоды в зависимости от занимаемого места. Я же расскажу о плодах взаимных связей владык бхав.",
+        "en": "Thus the ancients described the results according to the place occupied. I shall tell you the results of the mutual connections of the lords of the bhāvas."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "लग्नेशस्य गशाकाले सत्कीतिर्देहजं सुखम् ।\nधनेशस्य दशायां तु क्लेशो वा मृत्युतो भयम्",
-      "iast": "lagneśasya gaśākāle satkītirdehajaṃ sukham |\ndhaneśasya daśāyāṃ tu kleśo vā mṛtyuto bhayam"
+      "iast": "lagneśasya gaśākāle satkītirdehajaṃ sukham |\ndhaneśasya daśāyāṃ tu kleśo vā mṛtyuto bhayam",
+      "workingTranslation": {
+        "ru": "В дашу владыки лагны [приходят] добрая слава и телесное благополучие, в дашу владыки Дханы — страдание или страх смерти.",
+        "en": "The daśā of the lord of the lagna brings good repute and bodily well-being, that of the lord of Dhana distress or fear of death."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "सहजेशदशाकाले ज्ञेयं पापफलं नृणाम् ।\nसुखाधीशदशायां तु गृहभूमिसुखं भवेत्",
-      "iast": "sahajeśadaśākāle jñeyaṃ pāpaphalaṃ nṛṇām |\nsukhādhīśadaśāyāṃ tu gṛhabhūmisukhaṃ bhavet"
+      "iast": "sahajeśadaśākāle jñeyaṃ pāpaphalaṃ nṛṇām |\nsukhādhīśadaśāyāṃ tu gṛhabhūmisukhaṃ bhavet",
+      "workingTranslation": {
+        "ru": "В дашу владыки Сахаджи ожидай для людей дурного плода, в дашу владыки Сукхи — счастья от дома и земли.",
+        "en": "In the daśā of the lord of Sahaja expect an evil result for people, in that of the lord of Sukha happiness from house and land."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम् ।\nरोगेशस्य दशाकाले देहपीडा रिपोर्भयम्",
-      "iast": "pañcameśasya pāke ca vidyāptiḥ putrajaṃ sukham |\nrogeśasya daśākāle dehapīḍā riporbhayam"
+      "iast": "pañcameśasya pāke ca vidyāptiḥ putrajaṃ sukham |\nrogeśasya daśākāle dehapīḍā riporbhayam",
+      "workingTranslation": {
+        "ru": "Когда созревает плод [даши] владыки пятого [дома], человек обретает знания и радуется сыну. В дашу владыки Роги тело страдает и возникает страх перед врагом.",
+        "en": "When the [daśā] of the lord of the fifth [house] bears fruit, a man gains learning and joy from a son. The daśā of the lord of Roga brings bodily suffering and fear of an enemy."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "सप्तमेशस्य पाके तु स्त्रीपीडा मृत्युतो भयम् ।\nअष्टमेशदशाकाले मृत्युभीतिर्धनक्षतिः",
-      "iast": "saptameśasya pāke tu strīpīḍā mṛtyuto bhayam |\naṣṭameśadaśākāle mṛtyubhītirdhanakṣatiḥ"
+      "iast": "saptameśasya pāke tu strīpīḍā mṛtyuto bhayam |\naṣṭameśadaśākāle mṛtyubhītirdhanakṣatiḥ",
+      "workingTranslation": {
+        "ru": "Когда созревает плод [даши] владыки седьмого [дома], [наступают] страдания жены и страх смерти. В дашу владыки восьмого [дома] — страх смерти и потеря богатства.",
+        "en": "When the [daśā] of the lord of the seventh [house] bears fruit, [there is] suffering for the wife and fear of death. In the daśā of the lord of the eighth [house] there is fear of death and loss of wealth."
+      },
+      "commentary": {
+        "ru": "strīpīḍā может означать и страдание из-за женщины.",
+        "en": "strīpīḍā may mean suffering caused by a woman."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "धर्मशस्य दशायां च भूरिल्लाभो यशःसुखम् ।\nदशमेशदशाकाले सम्मानं नृपसंसदि",
-      "iast": "dharmaśasya daśāyāṃ ca bhūrillābho yaśaḥsukham |\ndaśameśadaśākāle sammānaṃ nṛpasaṃsadi"
+      "iast": "dharmaśasya daśāyāṃ ca bhūrillābho yaśaḥsukham |\ndaśameśadaśākāle sammānaṃ nṛpasaṃsadi",
+      "workingTranslation": {
+        "ru": "В дашу владыки Дхармы [приходят] обильная прибыль, слава и счастье, в дашу владыки десятого [дома] — почести при царском дворе.",
+        "en": "The daśā of the lord of Dharma brings ample gains, fame and happiness, that of the lord of the tenth [house] honours at the royal court."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "लाभेशस्य दशाकाले लाभे बाधा रुजोभयम् ।\nव्ययेशस्य दशा नृणां बहुकष्टप्रदा द्विज",
-      "iast": "lābheśasya daśākāle lābhe bādhā rujobhayam |\nvyayeśasya daśā nṛṇāṃ bahukaṣṭapradā dvija"
+      "iast": "lābheśasya daśākāle lābhe bādhā rujobhayam |\nvyayeśasya daśā nṛṇāṃ bahukaṣṭapradā dvija",
+      "workingTranslation": {
+        "ru": "В дашу владыки Лабхи [возникают] препятствия к прибыли и страх болезни. Даша владыки Вьяи приносит людям много тягот, о дваждырождённый.",
+        "en": "In the daśā of the lord of Lābha [there are] obstacles to gain and fear of illness. The daśā of the lord of Vyaya brings people many hardships, twice-born one."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "दशारम्भे शुभस्थाने स्थितस्यापि शुभं फलम् ।\nअशुभस्थानगस्यैवं शुभस्यापि न शोभनम्",
-      "iast": "daśārambhe śubhasthāne sthitasyāpi śubhaṃ phalam |\naśubhasthānagasyaivaṃ śubhasyāpi na śobhanam"
+      "iast": "daśārambhe śubhasthāne sthitasyāpi śubhaṃ phalam |\naśubhasthānagasyaivaṃ śubhasyāpi na śobhanam",
+      "workingTranslation": {
+        "ru": "Благ и плод того, кто в начале даши занимает благое место. У того же, кто занимает неблагое место, плод нехорош, даже если [сама граха] благая.",
+        "en": "The result is also good for one occupying an auspicious place at the beginning of the daśā. For one in an inauspicious place the result is poor, even if [the graha itself] is benefic."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "पञ्चमेशेन युक्तस्य कर्मेशस्य दशा शुभा ।\nनवमेशेन युक्तस्य कर्मेशस्यातिशभना",
-      "iast": "pañcameśena yuktasya karmeśasya daśā śubhā |\nnavameśena yuktasya karmeśasyātiśabhanā"
+      "iast": "pañcameśena yuktasya karmeśasya daśā śubhā |\nnavameśena yuktasya karmeśasyātiśabhanā",
+      "workingTranslation": {
+        "ru": "Даша владыки Кармы в соединении с владыкой пятого [дома] благая, а в соединении с владыкой девятого — в высшей степени благоприятная.",
+        "en": "The daśā of the lord of Karma is auspicious when he joins the lord of the fifth [house], and exceedingly favourable when he joins the lord of the ninth."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "पञ्चमेशेन युक्तस्य ग्रहस्यापि दशा शुभा ।\nतथा धर्मपयुक्तस्य दशा परमशोभना",
-      "iast": "pañcameśena yuktasya grahasyāpi daśā śubhā |\ntathā dharmapayuktasya daśā paramaśobhanā"
+      "iast": "pañcameśena yuktasya grahasyāpi daśā śubhā |\ntathā dharmapayuktasya daśā paramaśobhanā",
+      "workingTranslation": {
+        "ru": "Благая даша и у [всякой] грахи, соединённой с владыкой пятого [дома]. У соединённой с владыкой Дхармы даша в высшей степени благоприятна.",
+        "en": "The daśā of [any] graha joining the lord of the fifth [house] is likewise auspicious. That of one joining the lord of Dharma is most favourable."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "सुखेशसहितस्यापि धर्मेशस्य दशा शुभा ।\nपञ्चमस्थानगस्यापि मानेशस्य दशाशुभा",
-      "iast": "sukheśasahitasyāpi dharmeśasya daśā śubhā |\npañcamasthānagasyāpi māneśasya daśāśubhā"
+      "iast": "sukheśasahitasyāpi dharmeśasya daśā śubhā |\npañcamasthānagasyāpi māneśasya daśāśubhā",
+      "workingTranslation": {
+        "ru": "Благая даша и у владыки Дхармы, соединённого с владыкой Сукхи. Благая даша и у владыки Маны, занимающего пятое место.",
+        "en": "The daśā of the lord of Dharma joining the lord of Sukha is also auspicious. So too is that of the lord of Māna occupying the fifth place."
+      },
+      "commentary": {
+        "ru": "Слитное daśāśubhā допускает и противоположное чтение daśā aśubhā «даша неблагая».",
+        "en": "The joined form daśāśubhā allows the opposite reading daśā aśubhā, “an unfavourable daśā”."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः ।\nतथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः",
-      "iast": "evaṃ trikoṇanāthānāṃ kendrasthānāṃ daśāḥ śubhāḥ |\ntathā koṇasthitānāṃ ca kendreśānāṃ daśāḥ śubhāḥ"
+      "iast": "evaṃ trikoṇanāthānāṃ kendrasthānāṃ daśāḥ śubhāḥ |\ntathā koṇasthitānāṃ ca kendreśānāṃ daśāḥ śubhāḥ",
+      "workingTranslation": {
+        "ru": "Так, благие даши у владык трикон, стоящих в кендрах. Равным образом благие даши у владык кендр, стоящих в конах.",
+        "en": "Thus the daśās of trikoṇa lords in kendras are auspicious. Likewise auspicious are the daśās of kendra lords in koṇas."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "केन्द्रेशः कोणभावस्थः कोणेशः केन्द्रगो यदि ।\nतयोर्दशां शुभां प्राहुर्ज्योतिःशास्त्रविदो जनाः",
-      "iast": "kendreśaḥ koṇabhāvasthaḥ koṇeśaḥ kendrago yadi |\ntayordaśāṃ śubhāṃ prāhurjyotiḥśāstravido janāḥ"
+      "iast": "kendreśaḥ koṇabhāvasthaḥ koṇeśaḥ kendrago yadi |\ntayordaśāṃ śubhāṃ prāhurjyotiḥśāstravido janāḥ",
+      "workingTranslation": {
+        "ru": "Если владыка кендры занимает кона-бхаву, а владыка коны — кендру, знатоки джйотиша-шастры называют дашу каждого из них благой.",
+        "en": "If the lord of a kendra occupies a koṇa-bhāva and the lord of a koṇa a kendra, those versed in jyotiḥśāstra call the daśā of each auspicious."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "षष्ठाष्टमव्ययाधीशा अपि कोणेशसंयुता ।\nतेषां दशाऽपि शुभदा कथिता कालकोविदैः",
-      "iast": "ṣaṣṭhāṣṭamavyayādhīśā api koṇeśasaṃyutā |\nteṣāṃ daśā'pi śubhadā kathitā kālakovidaiḥ"
+      "iast": "ṣaṣṭhāṣṭamavyayādhīśā api koṇeśasaṃyutā |\nteṣāṃ daśā'pi śubhadā kathitā kālakovidaiḥ",
+      "workingTranslation": {
+        "ru": "Даже у владык шестого, восьмого [домов] и Вьяи, если они соединены с владыкой коны, даша, по словам знатоков времени, приносит благо.",
+        "en": "Even the lords of the sixth and eighth [houses] and Vyaya have a daśā that brings good fortune if they join the lord of a koṇa, say those versed in time."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "कोणेशो यदि केम्द्रस्थः केन्द्रेशो यदि कोणगः ।\nताभ्यां युक्तस्य खेटस्य दृष्टियुक्तस्य चैतयोः",
-      "iast": "koṇeśo yadi kemdrasthaḥ kendreśo yadi koṇagaḥ |\ntābhyāṃ yuktasya kheṭasya dṛṣṭiyuktasya caitayoḥ"
+      "iast": "koṇeśo yadi kemdrasthaḥ kendreśo yadi koṇagaḥ |\ntābhyāṃ yuktasya kheṭasya dṛṣṭiyuktasya caitayoḥ",
+      "workingTranslation": {
+        "ru": "Если владыка коны стоит в кендре, а владыка кендры — в коне, то дашу кхеты, соединённой с ними обоими или принимающей взгляд обоих…",
+        "en": "If the lord of a koṇa is in a kendra and the lord of a kendra in a koṇa, the daśā of a kheṭa joining them both or receiving the aspect of both…"
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "दशां शुभप्रदां प्राहुर्विद्वांसो दैवचिन्तकाः ।\nलग्नेशो धर्मभावस्थो धर्मेशो लग्नगो यदि",
-      "iast": "daśāṃ śubhapradāṃ prāhurvidvāṃso daivacintakāḥ |\nlagneśo dharmabhāvastho dharmeśo lagnago yadi"
+      "iast": "daśāṃ śubhapradāṃ prāhurvidvāṃso daivacintakāḥ |\nlagneśo dharmabhāvastho dharmeśo lagnago yadi",
+      "workingTranslation": {
+        "ru": "…учёные, размышляющие о судьбе, называют несущей благо. Если владыка лагны стоит в Дхарма-бхаве, а владыка Дхармы — в лагне…",
+        "en": "…is said by learned interpreters of fate to bring good fortune. If the lord of the lagna is in Dharma-bhāva and the lord of Dharma in the lagna…"
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "एतयोस्तु दशाकाले सुखधर्मसमुद्भवः ।\nकर्मेशो लग्नराशिस्थो लग्नेशः कर्मभावगः",
-      "iast": "etayostu daśākāle sukhadharmasamudbhavaḥ |\nkarmeśo lagnarāśistho lagneśaḥ karmabhāvagaḥ"
+      "iast": "etayostu daśākāle sukhadharmasamudbhavaḥ |\nkarmeśo lagnarāśistho lagneśaḥ karmabhāvagaḥ",
+      "workingTranslation": {
+        "ru": "…в даши этих двух [владык] возникают счастье и дхарма. Если владыка Кармы стоит в раши лагны, а владыка лагны — в Карма-бхаве…",
+        "en": "…happiness and dharma arise in the daśās of these two [lords]. If the lord of Karma is in the rāśi of the lagna and the lord of the lagna in Karma-bhāva…"
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "तयोर्दशाविपाके तु राज्यलाभो भवेद्ध्रुवम् ।\nत्रिषडायगतानां च त्रिषडायाधिपैर्युजम्",
-      "iast": "tayordaśāvipāke tu rājyalābho bhaveddhruvam |\ntriṣaḍāyagatānāṃ ca triṣaḍāyādhipairyujam"
+      "iast": "tayordaśāvipāke tu rājyalābho bhaveddhruvam |\ntriṣaḍāyagatānāṃ ca triṣaḍāyādhipairyujam",
+      "workingTranslation": {
+        "ru": "…то, когда созреет плод их даш, человек непременно обретёт царство. У занимающих третье, шестое [места] или Аю, а также у соединённых с владыками третьего, шестого [мест] или Аи…",
+        "en": "…then, when their daśās bear fruit, the man will surely gain a kingdom. For those occupying the third or sixth [place] or Āya, and for those joining the lords of the third or sixth [place] or Āya…"
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "शुभानामपि खेटानां दशा पापफलप्रदा ।\nमारकस्थानगानां च मारकेशयुजामपि",
-      "iast": "śubhānāmapi kheṭānāṃ daśā pāpaphalapradā |\nmārakasthānagānāṃ ca mārakeśayujāmapi"
+      "iast": "śubhānāmapi kheṭānāṃ daśā pāpaphalapradā |\nmārakasthānagānāṃ ca mārakeśayujāmapi",
+      "workingTranslation": {
+        "ru": "…даже если это благие кхеты, даша приносит дурной плод. У занимающих место мараки, у соединённых с владыкой мараки…",
+        "en": "…even if they are benefic kheṭas, the daśā yields an evil result. For those occupying a māraka place, for those joining a māraka lord…"
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा ।\nएवं भावेशसम्बन्धादूरनीयं दशाफलम्",
-      "iast": "randhrasthānagatānāṃ ca daśā'niṣṭaphalapradā |\nevaṃ bhāveśasambandhādūranīyaṃ daśāphalam"
+      "iast": "randhrasthānagatānāṃ ca daśā'niṣṭaphalapradā |\nevaṃ bhāveśasambandhādūranīyaṃ daśāphalam",
+      "workingTranslation": {
+        "ru": "…и у занимающих место Рандхры даша приносит нежеланный плод. Так по связям владык бхав следует судить о плоде даши.",
+        "en": "…and for those occupying the place of Randhra, the daśā yields an unwelcome result. Thus one should infer the result of a daśā from the connections of the bhāva lords."
+      },
+      "commentary": {
+        "ru": "В неясном ūranīyaṃ предположено ūhanīyaṃ «следует заключить».",
+        "en": "For the obscure ūranīyaṃ we conjecture ūhanīyaṃ, “one should infer”."
+      }
     }
   ]
 }

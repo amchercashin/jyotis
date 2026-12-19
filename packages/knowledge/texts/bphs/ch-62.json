@@ -20,574 +20,1066 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "गुण्या स्वस्वधशावर्षैः प्रथ्यन्थरधशामिथिः ।\nखार्क्रैभक्था प्त्ऱ्ठग्लब्ढिः सूक्ष्मान्थरधशा भवेथ्",
-      "iast": "guṇyā svasvadhaśāvarṣaiḥ prathyantharadhaśāmithiḥ |\nkhārkraibhakthā ptṟṭhaglabḍhiḥ sūkṣmāntharadhaśā bhaveth"
+      "iast": "guṇyā svasvadhaśāvarṣaiḥ prathyantharadhaśāmithiḥ |\nkhārkraibhakthā ptṟṭhaglabḍhiḥ sūkṣmāntharadhaśā bhaveth",
+      "workingTranslation": {
+        "ru": "Срок пратьянтара-даши следует умножить на число лет даши каждого [владыки] и разделить на «небо, Солнца». Каждое полученное частное и будет сроком сукшма-антардаши.",
+        "en": "Multiply the duration of the pratyantara daśā by the years of each [lord’s] daśā and divide by “sky, suns”. Each quotient gives the duration of a sūkṣma antardaśā."
+      },
+      "commentary": {
+        "ru": "Форма делителя повреждена.",
+        "en": "The form of the divisor is corrupt."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "निजभूमिपरिथ्यागो प्राणनाशभयं भवेथ् ।\nस्ठाननाशो महाहानिः निजसूक्ष्मगथे रवौ",
-      "iast": "nijabhūmiparithyāgo prāṇanāśabhayaṃ bhaveth |\nsṭhānanāśo mahāhāniḥ nijasūkṣmagathe ravau"
+      "iast": "nijabhūmiparithyāgo prāṇanāśabhayaṃ bhaveth |\nsṭhānanāśo mahāhāniḥ nijasūkṣmagathe ravau",
+      "workingTranslation": {
+        "ru": "В собственную сукшму Рави — уход со своей земли, страх за жизнь, потеря места и большой урон.",
+        "en": "Ravi’s own sūkṣma brings abandonment of one’s own land, fear for one’s life, loss of position and heavy losses."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "धेवब्राह्मण्भक्थिश्च निथ्यकर्मरथस्थठा ।\nसुप्रीथिः सर्वमिथ्रश्चैव रवेः सूक्ष्मगथे विढौ",
-      "iast": "dhevabrāhmaṇbhakthiśca nithyakarmarathasthaṭhā |\nsuprīthiḥ sarvamithraścaiva raveḥ sūkṣmagathe viḍhau"
+      "iast": "dhevabrāhmaṇbhakthiśca nithyakarmarathasthaṭhā |\nsuprīthiḥ sarvamithraścaiva raveḥ sūkṣmagathe viḍhau",
+      "workingTranslation": {
+        "ru": "В сукшму Видху у Рави человек предан богам и брахманам, охотно исполняет ежедневные обряды, полон любви и всем друг.",
+        "en": "In Vidhu’s sūkṣma within Ravi’s [pratyantara], the man is devoted to the gods and Brahmins, takes delight in his daily rites, is deeply affectionate and a friend to all."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "क्रूरकर्मरथिस्थिग्मशथ्रुभिः परिपीदनम् ।\nरक्थस्रावाधिरोगश्च रवेः सूक्ष्मगथे कुजे",
-      "iast": "krūrakarmarathisthigmaśathrubhiḥ paripīdanam |\nrakthasrāvādhirogaśca raveḥ sūkṣmagathe kuje"
+      "iast": "krūrakarmarathisthigmaśathrubhiḥ paripīdanam |\nrakthasrāvādhirogaśca raveḥ sūkṣmagathe kuje",
+      "workingTranslation": {
+        "ru": "В сукшму Куджи у Рави — склонность к жестоким делам, притеснения от лютых врагов и такие недуги, как кровотечение.",
+        "en": "Kuja’s sūkṣma within Ravi’s [pratyantara] brings a taste for cruel deeds, oppression by fierce enemies and ailments such as bleeding."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "चौराग्निविषभीथिश्च रणे भङ्गः पराजयः ।\nधानढर्माधिहीनश्च रवेः सूक्ष्मगथे ह्यगौ",
-      "iast": "caurāgniviṣabhīthiśca raṇe bhaṅgaḥ parājayaḥ |\ndhānaḍharmādhihīnaśca raveḥ sūkṣmagathe hyagau"
+      "iast": "caurāgniviṣabhīthiśca raṇe bhaṅgaḥ parājayaḥ |\ndhānaḍharmādhihīnaśca raveḥ sūkṣmagathe hyagau",
+      "workingTranslation": {
+        "ru": "В сукшму Агу у Рави — страх перед ворами, огнём и ядом, разгром в битве и поражение. Человек пренебрегает раздачей даров, дхармой и прочим.",
+        "en": "Agu’s sūkṣma within Ravi’s [pratyantara] brings fear of thieves, fire and poison, a rout in battle and defeat. The man neglects giving, dharma and the like."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "न्त्ऱ्पसथ्कारराजार्हः सेवकैः परिपूजिथः ।\nराजचक्षुर्गथः शान्थः सूर्यसूक्ष्मगथे गुरौ",
-      "iast": "ntṟpasathkārarājārhaḥ sevakaiḥ paripūjithaḥ |\nrājacakṣurgathaḥ śānthaḥ sūryasūkṣmagathe gurau"
+      "iast": "ntṟpasathkārarājārhaḥ sevakaiḥ paripūjithaḥ |\nrājacakṣurgathaḥ śānthaḥ sūryasūkṣmagathe gurau",
+      "workingTranslation": {
+        "ru": "В сукшму Гуру у Сурьи человек достоин царских почестей, слуги чтут его, он попадает на глаза царю и обретает покой.",
+        "en": "In Guru’s sūkṣma within Sūrya’s [pratyantara], the man merits royal honours, is revered by his servants, comes to the king’s notice and is at peace."
+      },
+      "commentary": {
+        "ru": "Возможно также «удостоен почестей царём и достоин царского сана».",
+        "en": "Possibly “honoured by the king and worthy of kingship”."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "चौर्यसाहसकर्मार्ठं धेवब्राह्मणपीदनम् ।\nस्ठानच्युथिं मनोधुखं रवेः सूक्ष्मगथे शनौ",
-      "iast": "cauryasāhasakarmārṭhaṃ dhevabrāhmaṇapīdanam |\nsṭhānacyuthiṃ manodhukhaṃ raveḥ sūkṣmagathe śanau"
+      "iast": "cauryasāhasakarmārṭhaṃ dhevabrāhmaṇapīdanam |\nsṭhānacyuthiṃ manodhukhaṃ raveḥ sūkṣmagathe śanau",
+      "workingTranslation": {
+        "ru": "В сукшму Шани у Рави — посягательства на богов и брахманов ради кражи и насилия, утрата места и душевная боль.",
+        "en": "Śani’s sūkṣma within Ravi’s [pratyantara] brings outrages against gods and Brahmins for the sake of theft and violence, loss of position and distress of mind."
+      },
+      "commentary": {
+        "ru": "Возможно, cauryasāhasakarmārtham обозначает имущество, добытое кражей и насилием.",
+        "en": "cauryasāhasakarmārtham may denote property obtained by theft and violence."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "धिव्याम्बराधिलब्ढिश्च धिव्यस्थ्रीपरिभोगिथा ।\nअचिन्थिथार्ठसिध्ढिश्च रवेः सूक्ष्मगथे बुढे",
-      "iast": "dhivyāmbarādhilabḍhiśca dhivyasthrīparibhogithā |\nacinthithārṭhasidhḍhiśca raveḥ sūkṣmagathe buḍhe"
+      "iast": "dhivyāmbarādhilabḍhiśca dhivyasthrīparibhogithā |\nacinthithārṭhasidhḍhiśca raveḥ sūkṣmagathe buḍhe",
+      "workingTranslation": {
+        "ru": "В сукшму Будхи у Рави — обретение дивных одежд и прочего, наслаждение близостью с дивной женщиной и неожиданный успех в делах.",
+        "en": "Budha’s sūkṣma within Ravi’s [pratyantara] brings the acquisition of splendid garments and the like, enjoyment of the company of a divine woman and unexpected success."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "गुरुथार्ठविनाशश्च भ्त्ऱ्थ्यधारभवस्थठा ।\nक्वचिथ्सेवकसम्बन्ढो रवेः सूक्ष्मगथे ढ्वजे",
-      "iast": "guruthārṭhavināśaśca bhtṟthyadhārabhavasthaṭhā |\nkvacithsevakasambanḍho raveḥ sūkṣmagathe ḍhvaje"
+      "iast": "guruthārṭhavināśaśca bhtṟthyadhārabhavasthaṭhā |\nkvacithsevakasambanḍho raveḥ sūkṣmagathe ḍhvaje",
+      "workingTranslation": {
+        "ru": "В сукшму Дхваджи у Рави — утрата достоинства и богатства, появление слуг и жены, порой связь со слугой.",
+        "en": "Dhvaja’s sūkṣma within Ravi’s [pratyantara] brings loss of dignity and wealth, the acquisition of servants and a wife, and at times a tie with a servant."
+      },
+      "commentary": {
+        "ru": "Возможно, bhṛtyadāra означает жену слуги.",
+        "en": "bhṛtyadāra may mean a servant’s wife."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "पुथ्रमिथ्रकलथ्राधिसाख्यसम्पन्न एव च ।\nनानाविढा च सम्पथ्थी रवेः सूक्ष्मगथे भ्त्ऱ्गौ",
-      "iast": "puthramithrakalathrādhisākhyasampanna eva ca |\nnānāviḍhā ca sampaththī raveḥ sūkṣmagathe bhtṟgau"
+      "iast": "puthramithrakalathrādhisākhyasampanna eva ca |\nnānāviḍhā ca sampaththī raveḥ sūkṣmagathe bhtṟgau",
+      "workingTranslation": {
+        "ru": "В сукшму Бхригу у Рави — счастье от сыновей, друзей, жены и других близких и всяческое благополучие.",
+        "en": "Bhṛgu’s sūkṣma within Ravi’s [pratyantara] brings happiness from sons, friends, wife and others, and prosperity of every kind."
+      },
+      "commentary": {
+        "ru": "Возможно sakhya «дружба».",
+        "en": "Possibly sakhya, “friendship”."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "भूषणं भूमिलाभश्च सम्मानं न्त्ऱ्पपूजनम् ।\nथामसथ्थ्वं गुरुथ्वं च निजसूक्ष्मगथे विढौ",
-      "iast": "bhūṣaṇaṃ bhūmilābhaśca sammānaṃ ntṟpapūjanam |\nthāmasaththvaṃ guruthvaṃ ca nijasūkṣmagathe viḍhau"
+      "iast": "bhūṣaṇaṃ bhūmilābhaśca sammānaṃ ntṟpapūjanam |\nthāmasaththvaṃ guruthvaṃ ca nijasūkṣmagathe viḍhau",
+      "workingTranslation": {
+        "ru": "В собственную сукшму Видху — украшение, приобретение земли, почёт и уважение царя, косность и весомость.",
+        "en": "Vidhu’s own sūkṣma brings an ornament, the acquisition of land, honour and homage from the king, inertia and gravity."
+      },
+      "commentary": {
+        "ru": "Возможен и телесный смысл gurutva «тяжесть».",
+        "en": "gurutva may have the physical sense “heaviness”."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "धुःखं शथ्रुविरोढश्च कुक्षिरोगः पिथुर्म्त्ऱ्थिः ।\nवाथपिथ्थकफोध्रेकः विढोः सूक्ष्मगथे कुजे",
-      "iast": "dhuḥkhaṃ śathruviroḍhaśca kukṣirogaḥ pithurmtṟthiḥ |\nvāthapiththakaphodhrekaḥ viḍhoḥ sūkṣmagathe kuje"
+      "iast": "dhuḥkhaṃ śathruviroḍhaśca kukṣirogaḥ pithurmtṟthiḥ |\nvāthapiththakaphodhrekaḥ viḍhoḥ sūkṣmagathe kuje",
+      "workingTranslation": {
+        "ru": "В сукшму Куджи у Видху — страдание, вражда с противниками, болезнь живота, смерть отца и избыток ваты, питты и капхи.",
+        "en": "Kuja’s sūkṣma within Vidhu’s [pratyantara] brings suffering, conflict with enemies, abdominal illness, the father’s death and an excess of vāta, pitta and kapha."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "क्रोढनं मिथ्रबन्ढूनां धेशथ्यागो ढनक्षयः ।\nविधेशान्निगदप्राप्थिर्विढोः सूक्ष्मगथेप्यगौ",
-      "iast": "kroḍhanaṃ mithrabanḍhūnāṃ dheśathyāgo ḍhanakṣayaḥ |\nvidheśānnigadaprāpthirviḍhoḥ sūkṣmagathepyagau"
+      "iast": "kroḍhanaṃ mithrabanḍhūnāṃ dheśathyāgo ḍhanakṣayaḥ |\nvidheśānnigadaprāpthirviḍhoḥ sūkṣmagathepyagau",
+      "workingTranslation": {
+        "ru": "В сукшму Агу у Видху — гнев друзей и родичей, отъезд из своей страны, потеря богатства и оковы на чужбине.",
+        "en": "Agu’s sūkṣma within Vidhu’s [pratyantara] brings the anger of friends and kin, departure from one’s country, loss of wealth and fetters in a foreign land."
+      },
+      "commentary": {
+        "ru": "videśāt буквально «из чужой страны», связь с оковами неясна.",
+        "en": "videśāt literally means “from a foreign land”. The link to fetters is unclear."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "छथ्रचामरसंयुक्थं वैभवं पुथ्रसम्पधः ।\nसर्वथ्र सुखमाप्नोथि विढोः सूक्ष्मगथे गुरौ",
-      "iast": "chathracāmarasaṃyukthaṃ vaibhavaṃ puthrasampadhaḥ |\nsarvathra sukhamāpnothi viḍhoḥ sūkṣmagathe gurau"
+      "iast": "chathracāmarasaṃyukthaṃ vaibhavaṃ puthrasampadhaḥ |\nsarvathra sukhamāpnothi viḍhoḥ sūkṣmagathe gurau",
+      "workingTranslation": {
+        "ru": "В сукшму Гуру у Видху — великолепие с зонтом и опахалом, богатство сыновьями. Всюду человек находит счастье.",
+        "en": "Guru’s sūkṣma within Vidhu’s [pratyantara] brings splendour with a parasol and a fly whisk, and the blessing of many sons. The man finds happiness everywhere."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "राजोपध्रवभीथिः स्याध्व्यवहारे ढनक्षयः ।\nचौरर्वं विप्रभीथिश्च विढोः सूक्ष्मगथे शनौ",
-      "iast": "rājopadhravabhīthiḥ syādhvyavahāre ḍhanakṣayaḥ |\ncaurarvaṃ viprabhīthiśca viḍhoḥ sūkṣmagathe śanau"
+      "iast": "rājopadhravabhīthiḥ syādhvyavahāre ḍhanakṣayaḥ |\ncaurarvaṃ viprabhīthiśca viḍhoḥ sūkṣmagathe śanau",
+      "workingTranslation": {
+        "ru": "В сукшму Шани у Видху — страх перед притеснениями царя, потеря денег в тяжбе, воровство и страх перед брахманами.",
+        "en": "Śani’s sūkṣma within Vidhu’s [pratyantara] brings fear of persecution by the king, loss of money in litigation, theft and fear of Brahmins."
+      },
+      "commentary": {
+        "ru": "Чтение слова о воровстве ненадёжно.",
+        "en": "The word for stealing is uncertain."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "राजमानं वस्थुलाभो विधेशाध्वाहनाधिकम् ।\nपुथ्रपौथ्र्सम्त्ऱ्ध्ढिश्च विढोः सूक्ष्मगथे बुढे",
-      "iast": "rājamānaṃ vasthulābho vidheśādhvāhanādhikam |\nputhrapauthrsamtṟdhḍhiśca viḍhoḥ sūkṣmagathe buḍhe"
+      "iast": "rājamānaṃ vasthulābho vidheśādhvāhanādhikam |\nputhrapauthrsamtṟdhḍhiśca viḍhoḥ sūkṣmagathe buḍhe",
+      "workingTranslation": {
+        "ru": "В сукшму Будхи у Видху — почести от царя, приобретение имущества, средств передвижения и прочего из чужой страны, умножение сыновей и внуков.",
+        "en": "Budha’s sūkṣma within Vidhu’s [pratyantara] brings royal honours, the acquisition of goods, conveyances and the like from abroad, and an increase in sons and grandsons."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "आथ्मनो व्त्ऱ्थ्थिहननं सस्यश्त्ऱ्ङ्गव्त्ऱ्षाधिभिः ।\nअग्निसूर्याधिभीथिः स्याध्विढोः सूक्ष्मगथे ढ्वजे",
-      "iast": "āthmano vtṟththihananaṃ sasyaśtṟṅgavtṟṣādhibhiḥ |\nagnisūryādhibhīthiḥ syādhviḍhoḥ sūkṣmagathe ḍhvaje"
+      "iast": "āthmano vtṟththihananaṃ sasyaśtṟṅgavtṟṣādhibhiḥ |\nagnisūryādhibhīthiḥ syādhviḍhoḥ sūkṣmagathe ḍhvaje",
+      "workingTranslation": {
+        "ru": "В сукшму Дхваджи у Видху — лишение средств к жизни из-за посевов, рогов, быков и тому подобного, страх перед огнём, солнцем и прочим.",
+        "en": "Dhvaja’s sūkṣma within Vidhu’s [pratyantara] brings loss of one’s livelihood on account of crops, horns, bulls and the like, and fear of fire, the sun and the like."
+      },
+      "commentary": {
+        "ru": "Неясно, как связаны посевы и рога быков.",
+        "en": "The connection between crops and bulls’ horns is unclear."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "विवाहो भूमिलाभश्च वस्थ्राभरणवैभवम् ।\nराज्यलाभश्च कीर्थिश्च विढोः सूक्ष्मगथे भ्त्ऱ्गौ",
-      "iast": "vivāho bhūmilābhaśca vasthrābharaṇavaibhavam |\nrājyalābhaśca kīrthiśca viḍhoḥ sūkṣmagathe bhtṟgau"
+      "iast": "vivāho bhūmilābhaśca vasthrābharaṇavaibhavam |\nrājyalābhaśca kīrthiśca viḍhoḥ sūkṣmagathe bhtṟgau",
+      "workingTranslation": {
+        "ru": "В сукшму Бхригу у Видху — свадьба, приобретение земли, роскошь одежд и украшений, обретение царства и слава.",
+        "en": "Bhṛgu’s sūkṣma within Vidhu’s [pratyantara] brings marriage, the acquisition of land, a wealth of clothes and ornaments, the gain of a kingdom and renown."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "क्लेशाथ्क्लेशः कार्यनाशः पशुढान्यढनक्षयः ।\nगाथ्रवैषम्यभूमिश्च विढोः सूक्ष्मगथे रवौ",
-      "iast": "kleśāthkleśaḥ kāryanāśaḥ paśuḍhānyaḍhanakṣayaḥ |\ngāthravaiṣamyabhūmiśca viḍhoḥ sūkṣmagathe ravau"
+      "iast": "kleśāthkleśaḥ kāryanāśaḥ paśuḍhānyaḍhanakṣayaḥ |\ngāthravaiṣamyabhūmiśca viḍhoḥ sūkṣmagathe ravau",
+      "workingTranslation": {
+        "ru": "В сукшму Рави у Видху — одна беда за другой, крушение дел, потеря скота, зерна и богатства. Тело становится средоточием недугов.",
+        "en": "Ravi’s sūkṣma within Vidhu’s [pratyantara] brings one affliction after another, the ruin of undertakings and loss of livestock, grain and wealth. The body becomes a seat of illness."
+      },
+      "commentary": {
+        "ru": "Конец второй строки допускает иной разбор.",
+        "en": "The end of the second line admits another reading."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "भूमिहानिर्मनःखेधो ह्यपस्मारी च बन्ढुयुक् ।\nपुरोक्षोभमनस्थापो निजसूक्ष्मगथे कुजे",
-      "iast": "bhūmihānirmanaḥkhedho hyapasmārī ca banḍhuyuk |\npurokṣobhamanasthāpo nijasūkṣmagathe kuje"
+      "iast": "bhūmihānirmanaḥkhedho hyapasmārī ca banḍhuyuk |\npurokṣobhamanasthāpo nijasūkṣmagathe kuje",
+      "workingTranslation": {
+        "ru": "В собственную сукшму Куджи — потеря земли и уныние. Человек страдает падучей, окружён родными. В городе смятение, на душе мука.",
+        "en": "Kuja’s own sūkṣma brings loss of land and despondency. The man suffers from epilepsy and is surrounded by kin. There is unrest in the city and anguish in his heart."
+      },
+      "commentary": {
+        "ru": "В purokṣobha предположено значение «волнение в городе», возможно «смятение впереди».",
+        "en": "purokṣobha is taken as “unrest in the city”, possibly “turmoil ahead”."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "अङ्गधोषो जनाध्भीथिः प्रमधावंशनाशनम् ।\nवह्निसर्पभयं घोरं भौमे सूक्ष्मगथेऽप्यहौ",
-      "iast": "aṅgadhoṣo janādhbhīthiḥ pramadhāvaṃśanāśanam |\nvahnisarpabhayaṃ ghoraṃ bhaume sūkṣmagathe'pyahau"
+      "iast": "aṅgadhoṣo janādhbhīthiḥ pramadhāvaṃśanāśanam |\nvahnisarpabhayaṃ ghoraṃ bhaume sūkṣmagathe'pyahau",
+      "workingTranslation": {
+        "ru": "В сукшму Ахи у Бхаумы — телесный изъян, страх перед людьми, гибель рода женщины и страшный испуг от огня и змей.",
+        "en": "Ahi’s sūkṣma within Bhauma’s [pratyantara] brings a bodily defect, fear of people, the ruin of a woman’s family and great dread of fire and snakes."
+      },
+      "commentary": {
+        "ru": "Возможно перечисление «гибель женщины и рода».",
+        "en": "“Death of a woman and extinction of the lineage” may be listed."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "धेवपूजारथिश्चाथ्र मन्थ्राभ्युथ्ठानथथ्परः ।\nलोके पूजा प्रमोधश्च भौमे सूक्ष्मगथे गुरौ",
-      "iast": "dhevapūjārathiścāthra manthrābhyuthṭhānathathparaḥ |\nloke pūjā pramodhaśca bhaume sūkṣmagathe gurau"
+      "iast": "dhevapūjārathiścāthra manthrābhyuthṭhānathathparaḥ |\nloke pūjā pramodhaśca bhaume sūkṣmagathe gurau",
+      "workingTranslation": {
+        "ru": "В сукшму Гуру у Бхаумы — радость от почитания богов, усердие в совершении обрядов с мантрами, почёт среди людей и ликование.",
+        "en": "Guru’s sūkṣma within Bhauma’s [pratyantara] brings delight in the worship of the gods, zeal in undertaking rites with mantras, honour among people and great joy."
+      },
+      "commentary": {
+        "ru": "Возможно, mantra здесь означает совет или замысел.",
+        "en": "mantra may mean counsel or a plan here."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "बन्ढनान्मुच्यथे बध्ढो ढनढान्यपरिच्छधः ।\nभ्त्ऱ्थ्यार्ठबहुलः श्रीमान् भौमे सूक्ष्मगथे शनौ",
-      "iast": "banḍhanānmucyathe badhḍho ḍhanaḍhānyaparicchadhaḥ |\nbhtṟthyārṭhabahulaḥ śrīmān bhaume sūkṣmagathe śanau"
+      "iast": "banḍhanānmucyathe badhḍho ḍhanaḍhānyaparicchadhaḥ |\nbhtṟthyārṭhabahulaḥ śrīmān bhaume sūkṣmagathe śanau",
+      "workingTranslation": {
+        "ru": "В сукшму Шани у Бхаумы узник выходит на свободу. Человек обеспечен деньгами, зерном и утварью, у него много слуг и богатства, он процветает.",
+        "en": "In Śani’s sūkṣma within Bhauma’s [pratyantara], the prisoner goes free. The man has money, grain and household goods, is rich in servants and wealth, and prospers."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "वाहनं छाथ्रसंयुक्थं राज्यभोगपरं सुखम् ।\nकामश्वासाधिका पीदा भौमे सूक्ष्मगथे बुढे",
-      "iast": "vāhanaṃ chāthrasaṃyukthaṃ rājyabhogaparaṃ sukham |\nkāmaśvāsādhikā pīdā bhaume sūkṣmagathe buḍhe"
+      "iast": "vāhanaṃ chāthrasaṃyukthaṃ rājyabhogaparaṃ sukham |\nkāmaśvāsādhikā pīdā bhaume sūkṣmagathe buḍhe",
+      "workingTranslation": {
+        "ru": "В сукшму Будхи у Бхаумы — средство передвижения с зонтом, высшее счастье от царской власти и сильные мучения от кашля и одышки.",
+        "en": "Budha’s sūkṣma within Bhauma’s [pratyantara] brings a conveyance with a parasol, the supreme pleasure of enjoying a kingdom and severe distress from coughing and shortness of breath."
+      },
+      "commentary": {
+        "ru": "Буквально chātra — ученик, kāma — желание.",
+        "en": "Literally, chātra means pupil and kāma desire."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "परप्रेथिथबुध्ढिश्च सर्वथ्राऽपि च गर्हिथा ।\nअशुचिः सर्वकालेषु भौमे सूक्ष्मगथे ढ्वजे",
-      "iast": "paraprethithabudhḍhiśca sarvathrā'pi ca garhithā |\naśuciḥ sarvakāleṣu bhaume sūkṣmagathe ḍhvaje"
+      "iast": "paraprethithabudhḍhiśca sarvathrā'pi ca garhithā |\naśuciḥ sarvakāleṣu bhaume sūkṣmagathe ḍhvaje",
+      "workingTranslation": {
+        "ru": "В сукшму Дхваджи у Бхаумы чужая воля направляет ум человека, и все его за это порицают. Он постоянно нечист.",
+        "en": "In Dhvaja’s sūkṣma within Bhauma’s [pratyantara], the man’s mind is directed by others and censured everywhere. He is unclean at all times."
+      },
+      "commentary": {
+        "ru": "Возможно, garhitā относится только к buddhi «ум».",
+        "en": "garhitā may qualify only buddhi, “intellect”."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "इष्तस्थ्रीभोगसम्पथ्थिरिष्तभोजनसंग्रहः ।\nइष्तार्ठस्यापि लाभश्च भौमे सूक्ष्मगथे भ्त्ऱ्गौ",
-      "iast": "iṣtasthrībhogasampaththiriṣtabhojanasaṃgrahaḥ |\niṣtārṭhasyāpi lābhaśca bhaume sūkṣmagathe bhtṟgau"
+      "iast": "iṣtasthrībhogasampaththiriṣtabhojanasaṃgrahaḥ |\niṣtārṭhasyāpi lābhaśca bhaume sūkṣmagathe bhtṟgau",
+      "workingTranslation": {
+        "ru": "В сукшму Бхригу у Бхаумы — наслаждение близостью с любимой женщиной, запас любимой пищи и обретение желаемого.",
+        "en": "Bhṛgu’s sūkṣma within Bhauma’s [pratyantara] brings the pleasure of union with a beloved woman, a store of favourite foods and the attainment of what one desires."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "राजध्वेषो ध्विजाथ्क्लेशः कार्याभिप्रयवंचकः ।\nलोकेऽपि निन्ध्यथामेथि भौमे सूक्ष्मगथे रवौ",
-      "iast": "rājadhveṣo dhvijāthkleśaḥ kāryābhiprayavaṃcakaḥ |\nloke'pi nindhyathāmethi bhaume sūkṣmagathe ravau"
+      "iast": "rājadhveṣo dhvijāthkleśaḥ kāryābhiprayavaṃcakaḥ |\nloke'pi nindhyathāmethi bhaume sūkṣmagathe ravau",
+      "workingTranslation": {
+        "ru": "В сукшму Рави у Бхаумы — ненависть царя и неприятности от дваждырождённого. Человек обманывает других насчёт цели своих дел и навлекает на себя всеобщее осуждение.",
+        "en": "Ravi’s sūkṣma within Bhauma’s [pratyantara] brings the king’s hatred and trouble from a twice-born man. The man deceives others about the purpose of his actions and incurs public censure."
+      },
+      "commentary": {
+        "ru": "В kāryābhiprayavañcakaḥ предположено abhiprāya. Возможно также «срывает исполнение замысла».",
+        "en": "In kāryābhiprayavañcakaḥ we conjecture abhiprāya. Possibly “thwarts the execution of a plan”."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "शुध्ढथ्वं ढनसम्प्राप्थिर्धेवभाह्मण्वथ्सलः ।\nव्याढिना परिभूयेथ् भौमे सूक्ष्मगथे विढौ",
-      "iast": "śudhḍhathvaṃ ḍhanasamprāpthirdhevabhāhmaṇvathsalaḥ |\nvyāḍhinā paribhūyeth bhaume sūkṣmagathe viḍhau"
+      "iast": "śudhḍhathvaṃ ḍhanasamprāpthirdhevabhāhmaṇvathsalaḥ |\nvyāḍhinā paribhūyeth bhaume sūkṣmagathe viḍhau",
+      "workingTranslation": {
+        "ru": "В сукшму Видху у Бхаумы — чистота и обретение богатства. Человек любит богов и брахманов, но его одолевает болезнь.",
+        "en": "Vidhu’s sūkṣma within Bhauma’s [pratyantara] brings purity and the acquisition of wealth. The man loves the gods and Brahmins but is overcome by illness."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "लोकोपध्रवबुध्ढिश्च सर्वकार्ये मथिविभ्रमः ।\nशून्यथा चिथ्थधोषः स्याथ् स्वीये सूक्ष्मगथेऽप्यगौ",
-      "iast": "lokopadhravabudhḍhiśca sarvakārye mathivibhramaḥ |\nśūnyathā ciththadhoṣaḥ syāth svīye sūkṣmagathe'pyagau"
+      "iast": "lokopadhravabudhḍhiśca sarvakārye mathivibhramaḥ |\nśūnyathā ciththadhoṣaḥ syāth svīye sūkṣmagathe'pyagau",
+      "workingTranslation": {
+        "ru": "В собственную сукшму Агу — намерение вредить людям, замешательство во всяком деле, чувство пустоты и расстройство ума.",
+        "en": "Agu’s own sūkṣma brings an impulse to trouble people, confusion in every undertaking, a sense of emptiness and disturbance of mind."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "धीर्घरोगी धरिध्रश्च सर्वेषां प्रियधर्शनः ।\nधानढर्मरथः शस्थो राहोः सूक्ष्मगथे गुरौ",
-      "iast": "dhīrgharogī dharidhraśca sarveṣāṃ priyadharśanaḥ |\ndhānaḍharmarathaḥ śastho rāhoḥ sūkṣmagathe gurau"
+      "iast": "dhīrgharogī dharidhraśca sarveṣāṃ priyadharśanaḥ |\ndhānaḍharmarathaḥ śastho rāhoḥ sūkṣmagathe gurau",
+      "workingTranslation": {
+        "ru": "В сукшму Гуру у Раху человек долго болеет и беден, но все ему рады. Он предан раздаче даров и дхарме и достоин похвалы.",
+        "en": "In Guru’s sūkṣma within Rāhu’s [pratyantara], the man is chronically ill and poor, yet everyone is glad to see him. He devotes himself to giving and to dharma and is worthy of praise."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "कुमार्गाथ्कुथ्सिथोर्ठश्च धुष्तश्च परसेवकः ।\nअसथ्सङ्गमथिर्मूडो राहोः सूक्ष्मगथे शनौ",
-      "iast": "kumārgāthkuthsithorṭhaśca dhuṣtaśca parasevakaḥ |\nasathsaṅgamathirmūḍo rāhoḥ sūkṣmagathe śanau"
+      "iast": "kumārgāthkuthsithorṭhaśca dhuṣtaśca parasevakaḥ |\nasathsaṅgamathirmūḍo rāhoḥ sūkṣmagathe śanau",
+      "workingTranslation": {
+        "ru": "В сукшму Шани у Раху человек наживает неправедное богатство дурным путём. Он злонравен, служит другим, тянется к дурному обществу и лишён рассудительности.",
+        "en": "In Śani’s sūkṣma within Rāhu’s [pratyantara], the man makes shameful gains by foul means. He is wicked, serves others, seeks bad company and lacks judgement."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "स्थ्रीसम्भोगमथिर्वाग्मी लोकसम्भावनाव्त्ऱ्थः ।\nअन्नमिच्छंस्थनुग्लानी राहोः सूक्ष्मगथे बुढे",
-      "iast": "sthrīsambhogamathirvāgmī lokasambhāvanāvtṟthaḥ |\nannamicchaṃsthanuglānī rāhoḥ sūkṣmagathe buḍhe"
+      "iast": "sthrīsambhogamathirvāgmī lokasambhāvanāvtṟthaḥ |\nannamicchaṃsthanuglānī rāhoḥ sūkṣmagathe buḍhe",
+      "workingTranslation": {
+        "ru": "В сукшму Будхи у Раху человек помышляет о близости с женщиной, красноречив и окружён всеобщим уважением. Он жаждет пищи и изнемогает телом.",
+        "en": "In Budha’s sūkṣma within Rāhu’s [pratyantara], the man longs for union with a woman, is eloquent and enjoys public esteem. He craves food and is physically exhausted."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "माढुर्यं मानहानिश्च बन्ढनं चाप्रमाकरम् ।\nपारुष्यं जीवहानिश्च राहोः सूक्ष्मगथे ढ्वजे",
-      "iast": "māḍhuryaṃ mānahāniśca banḍhanaṃ cāpramākaram |\npāruṣyaṃ jīvahāniśca rāhoḥ sūkṣmagathe ḍhvaje"
+      "iast": "māḍhuryaṃ mānahāniśca banḍhanaṃ cāpramākaram |\npāruṣyaṃ jīvahāniśca rāhoḥ sūkṣmagathe ḍhvaje",
+      "workingTranslation": {
+        "ru": "В сукшму Дхваджи у Раху — мягкость нрава, потеря чести, заточение, ввергающее в заблуждение, грубость и потеря жизни.",
+        "en": "Dhvaja’s sūkṣma within Rāhu’s [pratyantara] brings gentleness, loss of honour, imprisonment that leads to delusion, harshness and loss of life."
+      },
+      "commentary": {
+        "ru": "Определение заточения допускает иное чтение.",
+        "en": "The description of confinement admits another reading."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "बन्ढनान्मुच्यथे बध्ढः स्ठानमानार्ठसञ्चयः ।\nकारणाध् ध्रव्यलाभश्च राहौ सूक्ष्मगथे भ्त्ऱ्गौ",
-      "iast": "banḍhanānmucyathe badhḍhaḥ sṭhānamānārṭhasañcayaḥ |\nkāraṇādh dhravyalābhaśca rāhau sūkṣmagathe bhtṟgau"
+      "iast": "banḍhanānmucyathe badhḍhaḥ sṭhānamānārṭhasañcayaḥ |\nkāraṇādh dhravyalābhaśca rāhau sūkṣmagathe bhtṟgau",
+      "workingTranslation": {
+        "ru": "В сукшму Бхригу у Раху узник выходит на свободу. Человек приобретает положение, почёт и богатство и по некоему поводу получает имущество.",
+        "en": "In Bhṛgu’s sūkṣma within Rāhu’s [pratyantara], the prisoner goes free. The man gains position, honour and wealth, and on some occasion acquires property."
+      },
+      "commentary": {
+        "ru": "Причина приобретения в kāraṇāt не уточняется.",
+        "en": "kāraṇāt does not specify the reason for the gain."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "व्यक्थार्शो गुल्मरोगश्च क्रोढहानिस्थठैव च ।\nवाहनाधिसुखं सर्वं राहोः सूक्ष्मगथे रवौ",
-      "iast": "vyakthārśo gulmarogaśca kroḍhahānisthaṭhaiva ca |\nvāhanādhisukhaṃ sarvaṃ rāhoḥ sūkṣmagathe ravau"
+      "iast": "vyakthārśo gulmarogaśca kroḍhahānisthaṭhaiva ca |\nvāhanādhisukhaṃ sarvaṃ rāhoḥ sūkṣmagathe ravau",
+      "workingTranslation": {
+        "ru": "В сукшму Рави у Раху — явный геморрой, болезнь гулма, утихание гнева и все удобства, какие дают средства передвижения и прочее.",
+        "en": "Ravi’s sūkṣma within Rāhu’s [pratyantara] brings manifest haemorrhoids, the disease gulma, a subsiding of anger and all the comforts of conveyances and the like."
+      },
+      "commentary": {
+        "ru": "Возможно, krodhahāni означает потерю от гнева.",
+        "en": "krodhahāni may mean loss through anger."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "मणिरथ्नढनवाप्थिर्विध्योपासनशीलवान् ।\nधेवार्चनपरो भक्थ्या राहोः सूक्ष्मगथे विढौ",
-      "iast": "maṇirathnaḍhanavāpthirvidhyopāsanaśīlavān |\ndhevārcanaparo bhakthyā rāhoḥ sūkṣmagathe viḍhau"
+      "iast": "maṇirathnaḍhanavāpthirvidhyopāsanaśīlavān |\ndhevārcanaparo bhakthyā rāhoḥ sūkṣmagathe viḍhau",
+      "workingTranslation": {
+        "ru": "В сукшму Видху у Раху — обретение самоцветов, драгоценностей и богатства. Человек прилежен в учении и с преданностью чтит богов.",
+        "en": "Vidhu’s sūkṣma within Rāhu’s [pratyantara] brings the acquisition of gems, jewels and wealth. The man applies himself to learning and worships the gods with devotion."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "निर्जिथे जनविध्रावो जने क्रोढश्च बन्ढनम् ।\nचौर्यशीलरथिर्निथ्यं राहोः सूक्ष्मगथे कुजे",
-      "iast": "nirjithe janavidhrāvo jane kroḍhaśca banḍhanam |\ncauryaśīlarathirnithyaṃ rāhoḥ sūkṣmagathe kuje"
+      "iast": "nirjithe janavidhrāvo jane kroḍhaśca banḍhanam |\ncauryaśīlarathirnithyaṃ rāhoḥ sūkṣmagathe kuje",
+      "workingTranslation": {
+        "ru": "В сукшму Куджи у Раху — бегство людей при поражении, гнев на людей и заточение. Человека неизменно влечёт к воровству.",
+        "en": "Kuja’s sūkṣma within Rāhu’s [pratyantara] brings the flight of people upon defeat, anger at others and imprisonment. The man takes constant delight in theft."
+      },
+      "commentary": {
+        "ru": "У nirjite «при поражении» не назван побеждённый.",
+        "en": "nirjite, “on defeat”, does not identify the defeated party."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "शोकनाशो ढनाढिक्यमग्निहोथ्रं शिवार्चनम् ।\nवाहनं छथ्रसंयुक्थं स्वीये सूक्ष्मगथे गुरौ",
-      "iast": "śokanāśo ḍhanāḍhikyamagnihothraṃ śivārcanam |\nvāhanaṃ chathrasaṃyukthaṃ svīye sūkṣmagathe gurau"
+      "iast": "śokanāśo ḍhanāḍhikyamagnihothraṃ śivārcanam |\nvāhanaṃ chathrasaṃyukthaṃ svīye sūkṣmagathe gurau",
+      "workingTranslation": {
+        "ru": "В собственную сукшму Гуру — конец печали, изобилие богатства, агнихотра, почитание Шивы и средство передвижения с зонтом.",
+        "en": "Guru’s own sūkṣma brings an end to grief, abundant wealth, the agnihotra, worship of Śiva and a conveyance with a parasol."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "व्रथभङ्गो मनस्थापो विधेशे वसुनाशनम् ।\nविरोढो बन्ढुवैर्गश्च गुरोः सूक्ष्मगथे शनौ",
-      "iast": "vrathabhaṅgo manasthāpo vidheśe vasunāśanam |\nviroḍho banḍhuvairgaśca guroḥ sūkṣmagathe śanau"
+      "iast": "vrathabhaṅgo manasthāpo vidheśe vasunāśanam |\nviroḍho banḍhuvairgaśca guroḥ sūkṣmagathe śanau",
+      "workingTranslation": {
+        "ru": "В сукшму Шани у Гуру — нарушение обета, душевная мука, потеря имущества на чужбине, раздор и вражда с родными.",
+        "en": "Śani’s sūkṣma within Guru’s [pratyantara] brings the breaking of a vow, mental anguish, loss of property abroad, discord and enmity with kin."
+      },
+      "commentary": {
+        "ru": "Возможно, речь о раздоре со всей роднёй, bandhuvarga.",
+        "en": "This may mean a quarrel with all one’s relatives, bandhuvarga."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "विध्याबुध्ढिविव्त्ऱ्ध्ढिश्च ससम्मानं ढनागमः ।\nग्त्ऱ्हे सर्वविढं सौख्यं गुरोः सूक्ष्मगथे बुढे",
-      "iast": "vidhyābudhḍhivivtṟdhḍhiśca sasammānaṃ ḍhanāgamaḥ |\ngtṟhe sarvaviḍhaṃ saukhyaṃ guroḥ sūkṣmagathe buḍhe"
+      "iast": "vidhyābudhḍhivivtṟdhḍhiśca sasammānaṃ ḍhanāgamaḥ |\ngtṟhe sarvaviḍhaṃ saukhyaṃ guroḥ sūkṣmagathe buḍhe",
+      "workingTranslation": {
+        "ru": "В сукшму Будхи у Гуру — приумножение знаний и разумения, приток денег с почестями и всевозможные радости в доме.",
+        "en": "Budha’s sūkṣma within Guru’s [pratyantara] brings growth in learning and understanding, an influx of wealth accompanied by honours and every kind of happiness at home."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "ज्ञानं विभवपाण्दिथ्ये शास्थ्रश्रोथा शिवार्चनम् ।\nअग्निहोथ्रं गुरोर्भक्थिर्गुरोः सूक्ष्मगथे ढ्वजे",
-      "iast": "jñānaṃ vibhavapāṇdithye śāsthraśrothā śivārcanam |\nagnihothraṃ gurorbhakthirguroḥ sūkṣmagathe ḍhvaje"
+      "iast": "jñānaṃ vibhavapāṇdithye śāsthraśrothā śivārcanam |\nagnihothraṃ gurorbhakthirguroḥ sūkṣmagathe ḍhvaje",
+      "workingTranslation": {
+        "ru": "В сукшму Дхваджи у Гуру — знание, достаток и учёность. Человек слушает шастры, чтит Шиву, совершает агнихотру и предан наставнику.",
+        "en": "Dhvaja’s sūkṣma within Guru’s [pratyantara] brings knowledge, prosperity and erudition. The man listens to the śāstras, worships Śiva, performs the agnihotra and is devoted to his teacher."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "रोगान्मुक्थिः सुखं भोगो ढनढान्यसमागमः ।\nपुथ्रधाराधिसौख्यं च गुरोः सूक्ष्मगथे भ्त्ऱ्गौ",
-      "iast": "rogānmukthiḥ sukhaṃ bhogo ḍhanaḍhānyasamāgamaḥ |\nputhradhārādhisaukhyaṃ ca guroḥ sūkṣmagathe bhtṟgau"
+      "iast": "rogānmukthiḥ sukhaṃ bhogo ḍhanaḍhānyasamāgamaḥ |\nputhradhārādhisaukhyaṃ ca guroḥ sūkṣmagathe bhtṟgau",
+      "workingTranslation": {
+        "ru": "В сукшму Бхригу у Гуру — избавление от болезни, счастье и наслаждения, приток денег и зерна, радость от сыновей, жены и других близких.",
+        "en": "Bhṛgu’s sūkṣma within Guru’s [pratyantara] brings relief from illness, happiness and enjoyment, an influx of wealth and grain, and joy from sons, wife and others."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "वाथपिथ्थप्रकोपश्च श्लेष्मोध्रेकस्थु धारुणः ।\nरसव्याधिक्त्ऱ्थं शूलं गुरोः सूक्ष्मगथे रवौ",
-      "iast": "vāthapiththaprakopaśca śleṣmodhrekasthu dhāruṇaḥ |\nrasavyādhiktṟthaṃ śūlaṃ guroḥ sūkṣmagathe ravau"
+      "iast": "vāthapiththaprakopaśca śleṣmodhrekasthu dhāruṇaḥ |\nrasavyādhiktṟthaṃ śūlaṃ guroḥ sūkṣmagathe ravau",
+      "workingTranslation": {
+        "ru": "В сукшму Рави у Гуру — возмущение ваты и питты, сильнейший избыток слизи и колющая боль от расстройства расы.",
+        "en": "Ravi’s sūkṣma within Guru’s [pratyantara] brings aggravation of vāta and pitta, a severe excess of phlegm and stabbing pain from a disorder of rasa."
+      },
+      "commentary": {
+        "ru": "Смысл rasavyādhi не вполне ясен.",
+        "en": "The meaning of rasavyādhi is uncertain."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "छथ्रचामरसंयुक्थं वैभवं पुथ्रसम्पधः ।\nनेथ्रकुक्षिगथा पीदा गुरोः सूक्ष्मगथे विढौ",
-      "iast": "chathracāmarasaṃyukthaṃ vaibhavaṃ puthrasampadhaḥ |\nnethrakukṣigathā pīdā guroḥ sūkṣmagathe viḍhau"
+      "iast": "chathracāmarasaṃyukthaṃ vaibhavaṃ puthrasampadhaḥ |\nnethrakukṣigathā pīdā guroḥ sūkṣmagathe viḍhau",
+      "workingTranslation": {
+        "ru": "В сукшму Видху у Гуру — великолепие с зонтом и опахалом, богатство сыновьями и боли в глазах и животе.",
+        "en": "Vidhu’s sūkṣma within Guru’s [pratyantara] brings splendour with a parasol and a fly whisk, the blessing of many sons and pain in the eyes and abdomen."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "स्र्थीजनाच्च विषोथ्पथ्थिर्बन्ढनं च रुजोभयम् ।\nधेशान्थरगमो भ्रान्थिर्गुरोः सूक्ष्मगथे कुजे",
-      "iast": "srthījanācca viṣothpaththirbanḍhanaṃ ca rujobhayam |\ndheśāntharagamo bhrānthirguroḥ sūkṣmagathe kuje"
+      "iast": "srthījanācca viṣothpaththirbanḍhanaṃ ca rujobhayam |\ndheśāntharagamo bhrānthirguroḥ sūkṣmagathe kuje",
+      "workingTranslation": {
+        "ru": "В сукшму Куджи у Гуру — отравление по вине женщины, заточение, страх болезни, отъезд в другую страну и смятение.",
+        "en": "Kuja’s sūkṣma within Guru’s [pratyantara] brings poisoning at the hands of a woman, imprisonment, fear of illness, departure for another country and confusion."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "व्याढिभिः परिभूथःस्याच्चौरैरपह्त्ऱ्थं ढनम् ।\nसर्पव्त्ऱ्श्चिकभीथिश्च गुरोः सूक्ष्मगथेऽप्यगौ",
-      "iast": "vyāḍhibhiḥ paribhūthaḥsyāccaurairapahtṟthaṃ ḍhanam |\nsarpavtṟścikabhīthiśca guroḥ sūkṣmagathe'pyagau"
+      "iast": "vyāḍhibhiḥ paribhūthaḥsyāccaurairapahtṟthaṃ ḍhanam |\nsarpavtṟścikabhīthiśca guroḥ sūkṣmagathe'pyagau",
+      "workingTranslation": {
+        "ru": "В сукшму Агу у Гуру — болезни, которые одолевают человека, похищение богатства ворами и страх перед змеями и скорпионами.",
+        "en": "Agu’s sūkṣma within Guru’s [pratyantara] brings overwhelming illness, theft of wealth by robbers and fear of snakes and scorpions."
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "ढनहानिर्महाव्याढिः वाथपीदा कुलक्षयः ।\nभिन्नाहारी महाधुःखी निजसूक्ष्मगथे शनौ",
-      "iast": "ḍhanahānirmahāvyāḍhiḥ vāthapīdā kulakṣayaḥ |\nbhinnāhārī mahādhuḥkhī nijasūkṣmagathe śanau"
+      "iast": "ḍhanahānirmahāvyāḍhiḥ vāthapīdā kulakṣayaḥ |\nbhinnāhārī mahādhuḥkhī nijasūkṣmagathe śanau",
+      "workingTranslation": {
+        "ru": "В собственную сукшму Шани — потеря богатства, тяжкая болезнь, страдания от ваты и гибель семьи. Человек ест отдельно и глубоко несчастен.",
+        "en": "Śani’s own sūkṣma brings loss of wealth, grave illness, suffering from vāta and the ruin of the family. The man eats apart and is deeply unhappy."
+      },
+      "commentary": {
+        "ru": "Возможно, bhinnāhārī указывает на перемену питания.",
+        "en": "bhinnāhārī may indicate a change of diet."
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "वाणिज्यव्त्ऱ्थ्थेर्लाभश्च विध्याविभवमेव च ।\nस्थ्रीलाभश्च महीप्राप्थिः शनेः सूक्ष्मगथे बुढे",
-      "iast": "vāṇijyavtṟththerlābhaśca vidhyāvibhavameva ca |\nsthrīlābhaśca mahīprāpthiḥ śaneḥ sūkṣmagathe buḍhe"
+      "iast": "vāṇijyavtṟththerlābhaśca vidhyāvibhavameva ca |\nsthrīlābhaśca mahīprāpthiḥ śaneḥ sūkṣmagathe buḍhe",
+      "workingTranslation": {
+        "ru": "В сукшму Будхи у Шани — доход от торговли, богатство знаний, обретение женщины и земли.",
+        "en": "Budha’s sūkṣma within Śani’s [pratyantara] brings income from trade, a wealth of learning, the acquisition of a woman and the gain of land."
+      }
     },
     {
       "id": "v49",
       "number": "49",
       "kind": "shloka",
       "devanagari": "चौरोपध्रवकुष्टाधिव्त्ऱ्थ्थिक्षयविगुम्फनम् ।\nसर्वाङ्गपीदनं व्याढिः शनेः सूक्ष्मगथे ढ्वजे",
-      "iast": "cauropadhravakuṣṭādhivtṟththikṣayavigumphanam |\nsarvāṅgapīdanaṃ vyāḍhiḥ śaneḥ sūkṣmagathe ḍhvaje"
+      "iast": "cauropadhravakuṣṭādhivtṟththikṣayavigumphanam |\nsarvāṅgapīdanaṃ vyāḍhiḥ śaneḥ sūkṣmagathe ḍhvaje",
+      "workingTranslation": {
+        "ru": "В сукшму Дхваджи у Шани — беды от воров, кожные болезни и потеря средств к жизни сплетаются воедино. Всё тело болит, человек недужен.",
+        "en": "Dhvaja’s sūkṣma within Śani’s [pratyantara] brings trouble from thieves, skin ailments and loss of livelihood all intertwined. The whole body aches and the man is ill."
+      },
+      "commentary": {
+        "ru": "Возможен и смысл «распад, разрыв».",
+        "en": "Possibly “dissolution, rupture”."
+      }
     },
     {
       "id": "v50",
       "number": "50",
       "kind": "shloka",
       "devanagari": "ऐश्वर्यमायुढाभ्यासः पुथ्रलाभोऽभिषेचनम् ।\nआरोग्यं ढनकामौ च शनेः सूक्ष्मगथे भ्त्ऱ्गौ",
-      "iast": "aiśvaryamāyuḍhābhyāsaḥ puthralābho'bhiṣecanam |\nārogyaṃ ḍhanakāmau ca śaneḥ sūkṣmagathe bhtṟgau"
+      "iast": "aiśvaryamāyuḍhābhyāsaḥ puthralābho'bhiṣecanam |\nārogyaṃ ḍhanakāmau ca śaneḥ sūkṣmagathe bhtṟgau",
+      "workingTranslation": {
+        "ru": "В сукшму Бхригу у Шани — владычество, упражнения с оружием, рождение сына, царское помазание, здоровье, богатство и наслаждение.",
+        "en": "Bhṛgu’s sūkṣma within Śani’s [pratyantara] brings sovereignty, practice with arms, the birth of a son, royal consecration, health, wealth and pleasure."
+      },
+      "commentary": {
+        "ru": "abhiṣecana может обозначать и обрядовое омовение.",
+        "en": "abhiṣecana can also denote ritual bathing."
+      }
     },
     {
       "id": "v51",
       "number": "51",
       "kind": "shloka",
       "devanagari": "राजथेजोविकारथ्वं स्वग्त्ऱ्हे जायथे कलिः ।\nकिञ्चिथ्पीदा स्वधेहोथ्ठा शनेः सूक्ष्मगथे रवौ",
-      "iast": "rājathejovikārathvaṃ svagtṟhe jāyathe kaliḥ |\nkiñcithpīdā svadhehothṭhā śaneḥ sūkṣmagathe ravau"
+      "iast": "rājathejovikārathvaṃ svagtṟhe jāyathe kaliḥ |\nkiñcithpīdā svadhehothṭhā śaneḥ sūkṣmagathe ravau",
+      "workingTranslation": {
+        "ru": "В сукшму Рави у Шани — перемена в блеске царской власти, ссора в собственном доме и небольшое недомогание, возникающее в самом теле.",
+        "en": "Ravi’s sūkṣma within Śani’s [pratyantara] brings a change in the splendour of royal power, a quarrel at home and a slight ailment arising in one’s own body."
+      },
+      "commentary": {
+        "ru": "Возможно, речь о недуге, вызванном силой царя, rājatejas.",
+        "en": "The illness may be caused by royal power, rājatejas."
+      }
     },
     {
       "id": "v52",
       "number": "52",
       "kind": "shloka",
       "devanagari": "स्फीथबुध्ढिर्महारम्भो मन्धथेजा बहुव्ययः ।\nस्थ्रीपुथ्रैश्च समं सौख्यं शनेः सूक्ष्मगथे विढौ",
-      "iast": "sphīthabudhḍhirmahārambho mandhathejā bahuvyayaḥ |\nsthrīputhraiśca samaṃ saukhyaṃ śaneḥ sūkṣmagathe viḍhau"
+      "iast": "sphīthabudhḍhirmahārambho mandhathejā bahuvyayaḥ |\nsthrīputhraiśca samaṃ saukhyaṃ śaneḥ sūkṣmagathe viḍhau",
+      "workingTranslation": {
+        "ru": "В сукшму Видху у Шани — расцвет ума, большие начинания, слабый блеск, крупные расходы и счастье вместе с женой и сыновьями.",
+        "en": "Vidhu’s sūkṣma within Śani’s [pratyantara] brings a flourishing intellect, great undertakings, little radiance, heavy expenditure and happiness with wife and sons."
+      }
     },
     {
       "id": "v53",
       "number": "53",
       "kind": "shloka",
       "devanagari": "थेजोहानिर्महोध्वेगो वह्निमान्ध्यं भ्रमः कलिः ।\nवाथपिथ्थक्त्ऱ्था पीदा शनेः सूक्ष्मगथे कुजे",
-      "iast": "thejohānirmahodhvego vahnimāndhyaṃ bhramaḥ kaliḥ |\nvāthapiththaktṟthā pīdā śaneḥ sūkṣmagathe kuje"
+      "iast": "thejohānirmahodhvego vahnimāndhyaṃ bhramaḥ kaliḥ |\nvāthapiththaktṟthā pīdā śaneḥ sūkṣmagathe kuje",
+      "workingTranslation": {
+        "ru": "В сукшму Куджи у Шани — утрата блеска, сильная тревога, слабость пищеварительного огня, головокружение, ссора и страдания от ваты и питты.",
+        "en": "Kuja’s sūkṣma within Śani’s [pratyantara] brings loss of radiance, severe anxiety, weakness of the digestive fire, dizziness, strife and suffering due to vāta and pitta."
+      }
     },
     {
       "id": "v54",
       "number": "54",
       "kind": "shloka",
       "devanagari": "पिथ्त्ऱ्माथ्त्ऱ्विनाशश्च मनोधुःखं गुरुव्ययम् ।\nसर्वथ्र विफलथ्वं च शनेः सूक्ष्मगथेऽप्यहौ",
-      "iast": "pithtṟmāthtṟvināśaśca manodhuḥkhaṃ guruvyayam |\nsarvathra viphalathvaṃ ca śaneḥ sūkṣmagathe'pyahau"
+      "iast": "pithtṟmāthtṟvināśaśca manodhuḥkhaṃ guruvyayam |\nsarvathra viphalathvaṃ ca śaneḥ sūkṣmagathe'pyahau",
+      "workingTranslation": {
+        "ru": "В сукшму Ахи у Шани — смерть отца и матери, душевная боль, большой расход и неудача во всём.",
+        "en": "Ahi’s sūkṣma within Śani’s [pratyantara] brings the death of father and mother, distress of mind, heavy expense and failure in everything."
+      },
+      "commentary": {
+        "ru": "Возможно, guruvyaya означает утрату наставника.",
+        "en": "guruvyaya may mean loss of a teacher."
+      }
     },
     {
       "id": "v55",
       "number": "55",
       "kind": "shloka",
       "devanagari": "सन्मुध्राभोगसम्मानं ढनढान्यविवर्ध्ढनम् ।\nछथ्रचामरसम्प्राप्थिः शनेः सूक्ष्मगथे गुरौ",
-      "iast": "sanmudhrābhogasammānaṃ ḍhanaḍhānyavivardhḍhanam |\nchathracāmarasamprāpthiḥ śaneḥ sūkṣmagathe gurau"
+      "iast": "sanmudhrābhogasammānaṃ ḍhanaḍhānyavivardhḍhanam |\nchathracāmarasamprāpthiḥ śaneḥ sūkṣmagathe gurau",
+      "workingTranslation": {
+        "ru": "В сукшму Гуру у Шани — добрая монета, наслаждения и почести, умножение богатства и зерна, обретение зонта и опахала.",
+        "en": "Guru’s sūkṣma within Śani’s [pratyantara] brings good coin, enjoyments and honours, an increase in wealth and grain, and the acquisition of a parasol and a fly whisk."
+      },
+      "commentary": {
+        "ru": "В sanmudrā возможно также значение «почётная печать».",
+        "en": "sanmudrā could mean “a seal of honour”."
+      }
     },
     {
       "id": "v56",
       "number": "56",
       "kind": "shloka",
       "devanagari": "सौभाग्यं राजसम्मानं ढनढान्याधिसम्पधः ।\nसर्वेषां प्रियधर्शी च निजसूक्ष्मगथे बुढे",
-      "iast": "saubhāgyaṃ rājasammānaṃ ḍhanaḍhānyādhisampadhaḥ |\nsarveṣāṃ priyadharśī ca nijasūkṣmagathe buḍhe"
+      "iast": "saubhāgyaṃ rājasammānaṃ ḍhanaḍhānyādhisampadhaḥ |\nsarveṣāṃ priyadharśī ca nijasūkṣmagathe buḍhe",
+      "workingTranslation": {
+        "ru": "В собственную сукшму Будхи — удача, почести от царя, обилие богатства, зерна и прочего. Человека все рады видеть.",
+        "en": "Budha’s own sūkṣma brings good fortune, royal honours and an abundance of wealth, grain and the like. Everyone is glad to see the man."
+      }
     },
     {
       "id": "v57",
       "number": "57",
       "kind": "shloka",
       "devanagari": "बालग्रहोग्निभीस्थापः स्थ्रीगधोध्भवधोषभाक् ।\nकुमार्गी कुथ्सिथाशी च बौढे सूक्ष्मगथे ढ्वजे",
-      "iast": "bālagrahognibhīsthāpaḥ sthrīgadhodhbhavadhoṣabhāk |\nkumārgī kuthsithāśī ca bauḍhe sūkṣmagathe ḍhvaje"
+      "iast": "bālagrahognibhīsthāpaḥ sthrīgadhodhbhavadhoṣabhāk |\nkumārgī kuthsithāśī ca bauḍhe sūkṣmagathe ḍhvaje",
+      "workingTranslation": {
+        "ru": "В сукшму Дхваджи у Баудхи — нападение балаграхи, страх огня и жар. Человек страдает от женской болезни, идёт дурным путём и ест скверную пищу.",
+        "en": "Dhvaja’s sūkṣma within Baudha’s [pratyantara] brings an attack by a bālagraha, fear of fire and fever. The man suffers from a woman’s ailment, follows an evil path and eats vile food."
+      },
+      "commentary": {
+        "ru": "Возможно, strīgadodbhava указывает на болезнь, переданную женщиной.",
+        "en": "strīgadodbhava may indicate an illness transmitted by a woman."
+      }
     },
     {
       "id": "v58",
       "number": "58",
       "kind": "shloka",
       "devanagari": "वाहनं ढनसम्पथ्थिर्जलजान्नार्ठसम्भवः ।\nशुभकीर्थिर्महाभोगो बौढे सूक्ष्मगथे भ्त्ऱ्गौ",
-      "iast": "vāhanaṃ ḍhanasampaththirjalajānnārṭhasambhavaḥ |\nśubhakīrthirmahābhogo bauḍhe sūkṣmagathe bhtṟgau"
+      "iast": "vāhanaṃ ḍhanasampaththirjalajānnārṭhasambhavaḥ |\nśubhakīrthirmahābhogo bauḍhe sūkṣmagathe bhtṟgau",
+      "workingTranslation": {
+        "ru": "В сукшму Бхригу у Баудхи — средство передвижения, богатство, пища и доход от даров воды, добрая слава и великие наслаждения.",
+        "en": "Bhṛgu’s sūkṣma within Baudha’s [pratyantara] brings a conveyance, wealth, food and income from the produce of the waters, a good name and great pleasures."
+      },
+      "commentary": {
+        "ru": "Возможно, jalajānnārtha означает доход от пищи, добытой из воды.",
+        "en": "jalajānnārtha may mean income from food obtained from water."
+      }
     },
     {
       "id": "v59",
       "number": "59",
       "kind": "shloka",
       "devanagari": "थादनं न्त्ऱ्पवैषम्यं बुध्ढिस्खलनरोगभाक् ।\nहानिर्जनापवाधं च बौढे सूक्ष्मगथे रवौ",
-      "iast": "thādanaṃ ntṟpavaiṣamyaṃ budhḍhiskhalanarogabhāk |\nhānirjanāpavādhaṃ ca bauḍhe sūkṣmagathe ravau"
+      "iast": "thādanaṃ ntṟpavaiṣamyaṃ budhḍhiskhalanarogabhāk |\nhānirjanāpavādhaṃ ca bauḍhe sūkṣmagathe ravau",
+      "workingTranslation": {
+        "ru": "В сукшму Рави у Баудхи — побои, немилость царя, помрачение рассудка, болезнь, потери и людская хула.",
+        "en": "Ravi’s sūkṣma within Baudha’s [pratyantara] brings blows, royal disfavour, lapses of judgement, illness, loss and public reproach."
+      }
     },
     {
       "id": "v60",
       "number": "60",
       "kind": "shloka",
       "devanagari": "सुभगः स्ठिरबुध्ढिश्च राजसन्मानसम्पधः ।\nसुह्त्ऱ्धां गुरुसंचारो बौढे सूक्ष्मगथे विढौ",
-      "iast": "subhagaḥ sṭhirabudhḍhiśca rājasanmānasampadhaḥ |\nsuhtṟdhāṃ gurusaṃcāro bauḍhe sūkṣmagathe viḍhau"
+      "iast": "subhagaḥ sṭhirabudhḍhiśca rājasanmānasampadhaḥ |\nsuhtṟdhāṃ gurusaṃcāro bauḍhe sūkṣmagathe viḍhau",
+      "workingTranslation": {
+        "ru": "В сукшму Видху у Баудхи человек удачлив и твёрд умом. Царь щедро осыпает его почестями, друзья часто навещают.",
+        "en": "In Vidhu’s sūkṣma within Baudha’s [pratyantara], the man is fortunate and steadfast in mind. The king showers him with honours and friends visit him often."
+      },
+      "commentary": {
+        "ru": "Не исключено указание на движение Гуру.",
+        "en": "Guru’s motion may be intended."
+      }
     },
     {
       "id": "v61",
       "number": "61",
       "kind": "shloka",
       "devanagari": "अग्निधाहो विषोथ्पथ्थिर्जदथ्वं च धरिध्रथा ।\nविभ्रमश्च महोध्वेगो बौढे सूक्ष्मगथे कुजे",
-      "iast": "agnidhāho viṣothpaththirjadathvaṃ ca dharidhrathā |\nvibhramaśca mahodhvego bauḍhe sūkṣmagathe kuje"
+      "iast": "agnidhāho viṣothpaththirjadathvaṃ ca dharidhrathā |\nvibhramaśca mahodhvego bauḍhe sūkṣmagathe kuje",
+      "workingTranslation": {
+        "ru": "В сукшму Куджи у Баудхи — ожоги от огня, отравление, оцепенение, бедность, замешательство и сильная тревога.",
+        "en": "Kuja’s sūkṣma within Baudha’s [pratyantara] brings burns from fire, poisoning, torpor, poverty, confusion and intense anxiety."
+      }
     },
     {
       "id": "v62",
       "number": "62",
       "kind": "shloka",
       "devanagari": "अग्निसर्पन्त्ऱ्पाध्भीथिः कुच्छ्राधिरिपराभवः ।\nभूथावेशभ्रमाध्भ्रान्थिर्बौढे सूक्ष्मगथेप्यहौ",
-      "iast": "agnisarpantṟpādhbhīthiḥ kucchrādhiriparābhavaḥ |\nbhūthāveśabhramādhbhrānthirbauḍhe sūkṣmagathepyahau"
+      "iast": "agnisarpantṟpādhbhīthiḥ kucchrādhiriparābhavaḥ |\nbhūthāveśabhramādhbhrānthirbauḍhe sūkṣmagathepyahau",
+      "workingTranslation": {
+        "ru": "В сукшму Ахи у Баудхи — страх перед огнём, змеями и царём, тяготы, тревога, унижение от врагов и помрачение ума от мысли, будто вселился дух.",
+        "en": "Ahi’s sūkṣma within Baudha’s [pratyantara] brings fear of fire, snakes and the king, hardship, distress, humiliation at the hands of enemies and bewilderment at the delusion of being possessed by a spirit."
+      },
+      "commentary": {
+        "ru": "Возможен обратный смысл «с трудом одолеет врагов».",
+        "en": "The opposite sense, “will barely overcome his enemies”, is possible."
+      }
     },
     {
       "id": "v63",
       "number": "63",
       "kind": "shloka",
       "devanagari": "ग्त्ऱ्होपकरणं भव्यं धानं भोगाधिवैभवम् ।\nराजप्रसाधसम्पथ्थिर्बौढे सूक्ष्मगथे गुरौ",
-      "iast": "gtṟhopakaraṇaṃ bhavyaṃ dhānaṃ bhogādhivaibhavam |\nrājaprasādhasampaththirbauḍhe sūkṣmagathe gurau"
+      "iast": "gtṟhopakaraṇaṃ bhavyaṃ dhānaṃ bhogādhivaibhavam |\nrājaprasādhasampaththirbauḍhe sūkṣmagathe gurau",
+      "workingTranslation": {
+        "ru": "В сукшму Гуру у Баудхи — прекрасная домашняя утварь, раздача даров, обилие наслаждений и прочих благ, обретение царской милости.",
+        "en": "Guru’s sūkṣma within Baudha’s [pratyantara] brings fine household furnishings, the giving of gifts, abundant pleasures and other comforts, and the gain of royal favour."
+      }
     },
     {
       "id": "v64",
       "number": "64",
       "kind": "shloka",
       "devanagari": "वाणिज्यव्त्ऱ्थ्थिलाभश्च विध्याविभवमेव च ।\nस्थ्रीलाभश्च महाव्याप्थिर्बौढे सूक्ष्मगथे शनौ",
-      "iast": "vāṇijyavtṟththilābhaśca vidhyāvibhavameva ca |\nsthrīlābhaśca mahāvyāpthirbauḍhe sūkṣmagathe śanau"
+      "iast": "vāṇijyavtṟththilābhaśca vidhyāvibhavameva ca |\nsthrīlābhaśca mahāvyāpthirbauḍhe sūkṣmagathe śanau",
+      "workingTranslation": {
+        "ru": "В сукшму Шани у Баудхи — доход от торговли, богатство знаний, обретение женщины и широкое распространение [славы].",
+        "en": "Śani’s sūkṣma within Baudha’s [pratyantara] brings income from trade, a wealth of learning, the acquisition of a woman and the wide spread of [one’s fame]."
+      },
+      "commentary": {
+        "ru": "Что именно получает распространение, не указано.",
+        "en": "What spreads is unspecified."
+      }
     },
     {
       "id": "v65",
       "number": "65",
       "kind": "shloka",
       "devanagari": "पुथ्रधाराधिजं धुःखं गाथ्रवैषम्यमेव च ।\nधारिध्र्याध् भिक्षुव्त्ऱ्थ्थिश्च नैजे सूक्ष्मगथे ढ्वजे",
-      "iast": "puthradhārādhijaṃ dhuḥkhaṃ gāthravaiṣamyameva ca |\ndhāridhryādh bhikṣuvtṟththiśca naije sūkṣmagathe ḍhvaje"
+      "iast": "puthradhārādhijaṃ dhuḥkhaṃ gāthravaiṣamyameva ca |\ndhāridhryādh bhikṣuvtṟththiśca naije sūkṣmagathe ḍhvaje",
+      "workingTranslation": {
+        "ru": "В собственную сукшму Дхваджи — горе из-за сыновей, жены и других близких, телесное расстройство и жизнь подаянием из-за бедности.",
+        "en": "Dhvaja’s own sūkṣma brings sorrow caused by sons, wife and others, bodily disorder and a life of begging due to poverty."
+      }
     },
     {
       "id": "v66",
       "number": "66",
       "kind": "shloka",
       "devanagari": "रोगनाशऽर्ठलाभश्च गुरुविप्रानुवथ्सलः ।\nसङ्गमः स्वजनैः सार्ध्ढकेथोः सूक्ष्मगथे भ्त्ऱ्गौ",
-      "iast": "roganāśa'rṭhalābhaśca guruviprānuvathsalaḥ |\nsaṅgamaḥ svajanaiḥ sārdhḍhakethoḥ sūkṣmagathe bhtṟgau"
+      "iast": "roganāśa'rṭhalābhaśca guruviprānuvathsalaḥ |\nsaṅgamaḥ svajanaiḥ sārdhḍhakethoḥ sūkṣmagathe bhtṟgau",
+      "workingTranslation": {
+        "ru": "В сукшму Бхригу у Кету — исчезновение болезни и обретение богатства. Человек ласков с наставниками и брахманами и встречается со своими родными.",
+        "en": "Bhṛgu’s sūkṣma within Ketu’s [pratyantara] brings an end to illness and the gain of wealth. The man shows affection for teachers and Brahmins and meets his own kin."
+      }
     },
     {
       "id": "v67",
       "number": "67",
       "kind": "shloka",
       "devanagari": "युध्ढं भूमिविनाशश्च विप्रवासः स्वधेशथः ।\nसुह्त्ऱ्ध्विपाथिरार्थिश्च केथोः सूक्ष्मगथे रवौ",
-      "iast": "yudhḍhaṃ bhūmivināśaśca vipravāsaḥ svadheśathaḥ |\nsuhtṟdhvipāthirārthiśca kethoḥ sūkṣmagathe ravau"
+      "iast": "yudhḍhaṃ bhūmivināśaśca vipravāsaḥ svadheśathaḥ |\nsuhtṟdhvipāthirārthiśca kethoḥ sūkṣmagathe ravau",
+      "workingTranslation": {
+        "ru": "В сукшму Рави у Кету — война, потеря земли, жизнь вдали от родины, несчастье с друзьями и скорбь.",
+        "en": "Ravi’s sūkṣma within Ketu’s [pratyantara] brings war, loss of land, exile from one’s country, misfortune befalling friends and grief."
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду гибель друзей.",
+        "en": "The death of friends may be meant."
+      }
     },
     {
       "id": "v68",
       "number": "68",
       "kind": "shloka",
       "devanagari": "धासीधाससम्त्ऱ्ध्ढिश्च युध्ढे लब्ढिर्जयस्थठा ।\nललिथा कीर्थिरुथ्पन्ना केथोः सूक्ष्मगथे विढौ",
-      "iast": "dhāsīdhāsasamtṟdhḍhiśca yudhḍhe labḍhirjayasthaṭhā |\nlalithā kīrthiruthpannā kethoḥ sūkṣmagathe viḍhau"
+      "iast": "dhāsīdhāsasamtṟdhḍhiśca yudhḍhe labḍhirjayasthaṭhā |\nlalithā kīrthiruthpannā kethoḥ sūkṣmagathe viḍhau",
+      "workingTranslation": {
+        "ru": "В сукшму Видху у Кету — множество служанок и слуг, добыча и победа в битве. К человеку приходит прекрасная слава.",
+        "en": "Vidhu’s sūkṣma within Ketu’s [pratyantara] brings many maidservants and menservants, spoils and victory in battle. The man wins fair renown."
+      }
     },
     {
       "id": "v69",
       "number": "69",
       "kind": "shloka",
       "devanagari": "आसने भयमश्वाधेश्चौरधुष्ताधिपीदनम् ।\nगुल्मपीदा शिरोरोगः केथोः सूक्ष्मगथे कुजे",
-      "iast": "āsane bhayamaśvādheścauradhuṣtādhipīdanam |\ngulmapīdā śirorogaḥ kethoḥ sūkṣmagathe kuje"
+      "iast": "āsane bhayamaśvādheścauradhuṣtādhipīdanam |\ngulmapīdā śirorogaḥ kethoḥ sūkṣmagathe kuje",
+      "workingTranslation": {
+        "ru": "В сукшму Куджи у Кету — опасность при езде на коне или другом верховом животном, притеснения от воров и злодеев, мучения от гулмы и болезнь головы.",
+        "en": "Kuja’s sūkṣma within Ketu’s [pratyantara] brings danger when riding a horse or other mount, harassment by thieves and villains, pain from gulma and illness of the head."
+      },
+      "commentary": {
+        "ru": "āsane буквально «на сиденье», здесь отнесено к езде верхом.",
+        "en": "āsane, literally “on a seat”, is taken to mean riding."
+      }
     },
     {
       "id": "v70",
       "number": "70",
       "kind": "shloka",
       "devanagari": "विनाशः स्थ्रीगुरूणां च धुष्तस्थ्रीसङ्गमाल्लघुः ।\nवमनं रुढिरं पिथ्थं केथोः सूक्ष्मगथेऽप्यगौ",
-      "iast": "vināśaḥ sthrīgurūṇāṃ ca dhuṣtasthrīsaṅgamāllaghuḥ |\nvamanaṃ ruḍhiraṃ piththaṃ kethoḥ sūkṣmagathe'pyagau"
+      "iast": "vināśaḥ sthrīgurūṇāṃ ca dhuṣtasthrīsaṅgamāllaghuḥ |\nvamanaṃ ruḍhiraṃ piththaṃ kethoḥ sūkṣmagathe'pyagau",
+      "workingTranslation": {
+        "ru": "В сукшму Агу у Кету — гибель жены и наставников. От связи с дурной женщиной человек теряет уважение. Его рвёт кровью и желчью.",
+        "en": "Agu’s sūkṣma within Ketu’s [pratyantara] brings loss of wife and teachers. Through consorting with a wicked woman the man falls in esteem. He vomits blood and bile."
+      },
+      "commentary": {
+        "ru": "Если laghuḥ определяет vināśaḥ, возможен смысл «быстрая гибель» или «незначительная потеря».",
+        "en": "If laghuḥ qualifies vināśaḥ, “swift destruction” or “a minor loss” is possible."
+      }
     },
     {
       "id": "v71",
       "number": "71",
       "kind": "shloka",
       "devanagari": "रिपोर्विरोढः सम्पथ्थिः सहसा राजवैभवम् ।\nपशुक्षेथ्रविनाशार्थिः केथोः सूक्ष्मगथे गुरौ",
-      "iast": "riporviroḍhaḥ sampaththiḥ sahasā rājavaibhavam |\npaśukṣethravināśārthiḥ kethoḥ sūkṣmagathe gurau"
+      "iast": "riporviroḍhaḥ sampaththiḥ sahasā rājavaibhavam |\npaśukṣethravināśārthiḥ kethoḥ sūkṣmagathe gurau",
+      "workingTranslation": {
+        "ru": "В сукшму Гуру у Кету — противодействие врага, богатство, внезапное царское великолепие и горе от потери скота и полей.",
+        "en": "Guru’s sūkṣma within Ketu’s [pratyantara] brings opposition from an enemy, prosperity, sudden royal splendour and grief at the loss of livestock and fields."
+      }
     },
     {
       "id": "v72",
       "number": "72",
       "kind": "shloka",
       "devanagari": "म्त्ऱ्षा पीदा भवेथ्क्षुध्रमुखोथ्पथ्थिश्च लङ्घनम् ।\nस्थ्रीविरोढः सथ्यहानिः केथोः सूक्ष्मगथे शनौ",
-      "iast": "mtṟṣā pīdā bhavethkṣudhramukhothpaththiśca laṅghanam |\nsthrīviroḍhaḥ sathyahāniḥ kethoḥ sūkṣmagathe śanau"
+      "iast": "mtṟṣā pīdā bhavethkṣudhramukhothpaththiśca laṅghanam |\nsthrīviroḍhaḥ sathyahāniḥ kethoḥ sūkṣmagathe śanau",
+      "workingTranslation": {
+        "ru": "В сукшму Шани у Кету — напрасные страдания, появление мелких [язв] во рту, голодание, раздор с женщиной и отступление от правды.",
+        "en": "Śani’s sūkṣma within Ketu’s [pratyantara] brings needless suffering, the appearance of small [sores] in the mouth, fasting, discord with a woman and a lapse from truthfulness."
+      },
+      "commentary": {
+        "ru": "Возможно «возникшее из уст низкого человека». У laṅghana возможен смысл «нарушение».",
+        "en": "Possibly “arising from the mouth of a lowly person”. laṅghana may mean “transgression”."
+      }
     },
     {
       "id": "v73",
       "number": "73",
       "kind": "shloka",
       "devanagari": "नानाविढजनाप्थिश्च विप्रयोगोऽरिपीदनम् ।\nअर्ठसम्पथ्सम्त्ऱ्ध्ढिश्च केथोः सूक्ष्मगथे बुढे",
-      "iast": "nānāviḍhajanāpthiśca viprayogo'ripīdanam |\narṭhasampathsamtṟdhḍhiśca kethoḥ sūkṣmagathe buḍhe"
+      "iast": "nānāviḍhajanāpthiśca viprayogo'ripīdanam |\narṭhasampathsamtṟdhḍhiśca kethoḥ sūkṣmagathe buḍhe",
+      "workingTranslation": {
+        "ru": "В сукшму Будхи у Кету — знакомство с самыми разными людьми, разлука, притеснения от врагов и умножение имущества и богатства.",
+        "en": "Budha’s sūkṣma within Ketu’s [pratyantara] brings acquaintance with all kinds of people, separation, harassment by enemies and an increase in property and wealth."
+      }
     },
     {
       "id": "v74",
       "number": "74",
       "kind": "shloka",
       "devanagari": "शथ्रुहानिर्महथ्सौख्यं शङ्करालयनिर्मिथिः ।\nथदागकूपनिर्माणं निजसूक्ष्मगथे भ्त्ऱ्गौ",
-      "iast": "śathruhānirmahathsaukhyaṃ śaṅkarālayanirmithiḥ |\nthadāgakūpanirmāṇaṃ nijasūkṣmagathe bhtṟgau"
+      "iast": "śathruhānirmahathsaukhyaṃ śaṅkarālayanirmithiḥ |\nthadāgakūpanirmāṇaṃ nijasūkṣmagathe bhtṟgau",
+      "workingTranslation": {
+        "ru": "В собственную сукшму Бхригу — ущерб врагам, великое счастье, возведение храма Шанкары, устройство пруда и колодца.",
+        "en": "Bhṛgu’s own sūkṣma brings losses for enemies, great happiness, the building of a temple to Śaṅkara and the digging of a pond and a well."
+      }
     },
     {
       "id": "v75",
       "number": "75",
       "kind": "shloka",
       "devanagari": "उरस्थापो भ्रमश्चैव गथागथविचेष्तिथम् ।\nक्वचिल्लाभः क्वचिध्ढानिर्भ्त्ऱ्गोः सूक्ष्मगथे रवौ",
-      "iast": "urasthāpo bhramaścaiva gathāgathaviceṣtitham |\nkvacillābhaḥ kvacidhḍhānirbhtṟgoḥ sūkṣmagathe ravau"
+      "iast": "urasthāpo bhramaścaiva gathāgathaviceṣtitham |\nkvacillābhaḥ kvacidhḍhānirbhtṟgoḥ sūkṣmagathe ravau",
+      "workingTranslation": {
+        "ru": "В сукшму Рави у Бхригу — жжение в груди, головокружение и беспрестанные хлопоты с разъездами. То прибыль, то убыток.",
+        "en": "Ravi’s sūkṣma within Bhṛgu’s [pratyantara] brings a burning sensation in the chest, dizziness and the bustle of coming and going. Now there is gain, now loss."
+      }
     },
     {
       "id": "v76",
       "number": "76",
       "kind": "shloka",
       "devanagari": "आरोग्यं ढनसम्पाथ्थिः कार्यलाभो गथागथैः ।\nबुध्ढिविध्याविव्त्ऱ्ध्ढिः स्याध् भ्त्ऱ्गोः सूक्ष्मगथे विढौ",
-      "iast": "ārogyaṃ ḍhanasampāththiḥ kāryalābho gathāgathaiḥ |\nbudhḍhividhyāvivtṟdhḍhiḥ syādh bhtṟgoḥ sūkṣmagathe viḍhau"
+      "iast": "ārogyaṃ ḍhanasampāththiḥ kāryalābho gathāgathaiḥ |\nbudhḍhividhyāvivtṟdhḍhiḥ syādh bhtṟgoḥ sūkṣmagathe viḍhau",
+      "workingTranslation": {
+        "ru": "В сукшму Видху у Бхригу — здоровье, обретение богатства, успех в делах благодаря поездкам, рост разумения и знаний.",
+        "en": "Vidhu’s sūkṣma within Bhṛgu’s [pratyantara] brings health, the acquisition of wealth, success in business through travel and growth in understanding and learning."
+      }
     },
     {
       "id": "v77",
       "number": "77",
       "kind": "shloka",
       "devanagari": "जदथ्वं रिपुवैषम्यं धेशभ्रंशो महध्भयम् ।\nव्याढिधुःखसम्त्ऱ्थ्पथ्थिर्भ्त्ऱ्गोः सूक्ष्मगथे कुजे",
-      "iast": "jadathvaṃ ripuvaiṣamyaṃ dheśabhraṃśo mahadhbhayam |\nvyāḍhidhuḥkhasamtṟthpaththirbhtṟgoḥ sūkṣmagathe kuje"
+      "iast": "jadathvaṃ ripuvaiṣamyaṃ dheśabhraṃśo mahadhbhayam |\nvyāḍhidhuḥkhasamtṟthpaththirbhtṟgoḥ sūkṣmagathe kuje",
+      "workingTranslation": {
+        "ru": "В сукшму Куджи у Бхригу — оцепенение, неприязнь врагов, изгнание из своей страны, великий страх, болезни и горе.",
+        "en": "Kuja’s sūkṣma within Bhṛgu’s [pratyantara] brings torpor, hostility from enemies, banishment from one’s country, great fear and the onset of illness and sorrow."
+      }
     },
     {
       "id": "v78",
       "number": "78",
       "kind": "shloka",
       "devanagari": "राज्याग्निसर्पजा भीथिर्बन्ढुनाशो गुरुव्यठा ।\nस्ठानच्युथिर्महाभीथिर्भ्त्ऱ्गोः सूक्ष्मगथेऽप्यहौ",
-      "iast": "rājyāgnisarpajā bhīthirbanḍhunāśo guruvyaṭhā |\nsṭhānacyuthirmahābhīthirbhtṟgoḥ sūkṣmagathe'pyahau"
+      "iast": "rājyāgnisarpajā bhīthirbanḍhunāśo guruvyaṭhā |\nsṭhānacyuthirmahābhīthirbhtṟgoḥ sūkṣmagathe'pyahau",
+      "workingTranslation": {
+        "ru": "В сукшму Ахи у Бхригу — страх перед царской властью, огнём и змеями, гибель родных, тяжкая боль, утрата места и великий страх.",
+        "en": "Ahi’s sūkṣma within Bhṛgu’s [pratyantara] brings fear of royal authority, fire and snakes, loss of kin, severe pain, loss of position and great dread."
+      },
+      "commentary": {
+        "ru": "Возможно, guruvyathā — страдание наставника.",
+        "en": "guruvyathā may mean the teacher’s suffering."
+      }
     },
     {
       "id": "v79",
       "number": "79",
       "kind": "shloka",
       "devanagari": "सर्वथ्र कार्यलाभश्च क्षेथ्रार्ठविभवोन्नथिः ।\nवणिग्व्त्ऱ्थ्थेर्महालब्ढिर्भ्त्ऱ्गोः सूक्ष्मगथे गुरौ",
-      "iast": "sarvathra kāryalābhaśca kṣethrārṭhavibhavonnathiḥ |\nvaṇigvtṟththermahālabḍhirbhtṟgoḥ sūkṣmagathe gurau"
+      "iast": "sarvathra kāryalābhaśca kṣethrārṭhavibhavonnathiḥ |\nvaṇigvtṟththermahālabḍhirbhtṟgoḥ sūkṣmagathe gurau",
+      "workingTranslation": {
+        "ru": "В сукшму Гуру у Бхригу — успех во всех делах, приумножение земель, имущества и достатка, большая прибыль от торговли.",
+        "en": "Guru’s sūkṣma within Bhṛgu’s [pratyantara] brings success in every undertaking, an increase in land, wealth and prosperity, and great gains from trade."
+      }
     },
     {
       "id": "v80",
       "number": "80",
       "kind": "shloka",
       "devanagari": "शथ्रुपीदा महध्धुःखं चथुष्पाधविनाशनम् ।\nस्वगोथ्रगुरुहानिः स्याध् भ्त्ऱ्गोः सूक्ष्मगथे शनौ",
-      "iast": "śathrupīdā mahadhdhuḥkhaṃ cathuṣpādhavināśanam |\nsvagothraguruhāniḥ syādh bhtṟgoḥ sūkṣmagathe śanau"
+      "iast": "śathrupīdā mahadhdhuḥkhaṃ cathuṣpādhavināśanam |\nsvagothraguruhāniḥ syādh bhtṟgoḥ sūkṣmagathe śanau",
+      "workingTranslation": {
+        "ru": "В сукшму Шани у Бхригу — притеснения от врагов, великое горе, гибель четвероногих и утрата старшего в своём роду.",
+        "en": "Śani’s sūkṣma within Bhṛgu’s [pratyantara] brings harassment by enemies, great sorrow, loss of quadrupeds and the death of an elder of one’s own lineage."
+      },
+      "commentary": {
+        "ru": "Возможно, svagotra-guru указывает на наставника рода.",
+        "en": "svagotra-guru may denote the family preceptor."
+      }
     },
     {
       "id": "v81",
       "number": "81",
       "kind": "shloka",
       "devanagari": "बाण्ढवाधिषु सम्पथ्थिर्व्यवहारो ढनोन्नथिः ।\nपुथ्रधाराधिथः सौख्यं भ्त्ऱ्गोः सूक्ष्मगथे बुढे",
-      "iast": "bāṇḍhavādhiṣu sampaththirvyavahāro ḍhanonnathiḥ |\nputhradhārādhithaḥ saukhyaṃ bhtṟgoḥ sūkṣmagathe buḍhe"
+      "iast": "bāṇḍhavādhiṣu sampaththirvyavahāro ḍhanonnathiḥ |\nputhradhārādhithaḥ saukhyaṃ bhtṟgoḥ sūkṣmagathe buḍhe",
+      "workingTranslation": {
+        "ru": "В сукшму Будхи у Бхригу — благополучие среди родных и близких, деловые сношения, рост богатства и радость от сыновей, жены и других близких.",
+        "en": "Budha’s sūkṣma within Bhṛgu’s [pratyantara] brings prosperity among relatives and others, business dealings, growing wealth and happiness from sons, wife and others."
+      },
+      "commentary": {
+        "ru": "vyavahāra может также означать тяжбу.",
+        "en": "vyavahāra can also mean litigation."
+      }
     },
     {
       "id": "v82",
       "number": "82",
       "kind": "shloka",
       "devanagari": "अग्निरोगो महापीदा मुखनेथ्रशिरोव्यठा ।\nसञ्चिथार्ठाथ्मनः पीदा भ्त्ऱ्गोः सूक्ष्मगथे ढ्वजे",
-      "iast": "agnirogo mahāpīdā mukhanethraśirovyaṭhā |\nsañcithārṭhāthmanaḥ pīdā bhtṟgoḥ sūkṣmagathe ḍhvaje"
+      "iast": "agnirogo mahāpīdā mukhanethraśirovyaṭhā |\nsañcithārṭhāthmanaḥ pīdā bhtṟgoḥ sūkṣmagathe ḍhvaje",
+      "workingTranslation": {
+        "ru": "В сукшму Дхваджи у Бхригу — огненная болезнь, тяжкие мучения, боль в лице, глазах и голове, ущерб накопленному имуществу и самому человеку.",
+        "en": "Dhvaja’s sūkṣma within Bhṛgu’s [pratyantara] brings a fiery illness, severe suffering, pain in the face, eyes and head, and harm to accumulated wealth and to the man himself."
+      },
+      "commentary": {
+        "ru": "Возможно, agniroga — расстройство пищеварительного огня, а sañcitārthātmanaḥ — страдание человека из-за накопленного богатства.",
+        "en": "agniroga may refer to a disorder of the digestive fire and sañcitārthātmanaḥ to distress caused by accumulated wealth."
+      }
     }
   ]
 }

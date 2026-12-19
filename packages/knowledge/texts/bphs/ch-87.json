@@ -20,91 +20,167 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "कृष्णपक्षचतुर्दश्याः षड्भागेषु फलं क्रमात् ।\nजन्म चेत् प्रथमे भागे तदा ज्ञेयं शुभं द्विज",
-      "iast": "kṛṣṇapakṣacaturdaśyāḥ ṣaḍbhāgeṣu phalaṃ kramāt |\njanma cet prathame bhāge tadā jñeyaṃ śubhaṃ dvija"
+      "iast": "kṛṣṇapakṣacaturdaśyāḥ ṣaḍbhāgeṣu phalaṃ kramāt |\njanma cet prathame bhāge tadā jñeyaṃ śubhaṃ dvija",
+      "workingTranslation": {
+        "ru": "Вот по порядку плоды шести частей четырнадцатого титхи тёмной половины месяца. Если ребёнок родился в первой части, о дваждырождённый, знай, что это благоприятно.",
+        "en": "Here in order are the results of the six divisions of the fourteenth tithi of the dark fortnight. If a child is born in the first division, O twice-born one, know this to be auspicious."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "द्वितीये पितरं हन्ति मातरं च तृतीयके ।\nचतुर्थे मातुलं चैव पञ्चमे वंशनाशनम्",
-      "iast": "dvitīye pitaraṃ hanti mātaraṃ ca tṛtīyake |\ncaturthe mātulaṃ caiva pañcame vaṃśanāśanam"
+      "iast": "dvitīye pitaraṃ hanti mātaraṃ ca tṛtīyake |\ncaturthe mātulaṃ caiva pañcame vaṃśanāśanam",
+      "workingTranslation": {
+        "ru": "Рождение во второй части несёт гибель отцу, в третьей — матери, в четвёртой — дяде по матери, в пятой — всему роду.",
+        "en": "Birth in the second division brings death to the father, in the third to the mother, in the fourth to the maternal uncle and in the fifth ruin to the whole lineage."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "षष्ठे तु धननाशः स्यादात्मनो नाश एव वा ।\nतद्दोषपरिहारार्थं शान्तिं कुर्याद् प्रयत्नतः",
-      "iast": "ṣaṣṭhe tu dhananāśaḥ syādātmano nāśa eva vā |\ntaddoṣaparihārārthaṃ śāntiṃ kuryād prayatnataḥ"
+      "iast": "ṣaṣṭhe tu dhananāśaḥ syādātmano nāśa eva vā |\ntaddoṣaparihārārthaṃ śāntiṃ kuryād prayatnataḥ",
+      "workingTranslation": {
+        "ru": "В шестой грозит потеря богатства или гибель самого [рождённого]. Чтобы устранить этот изъян, надо со всем тщанием совершить умиротворительный обряд.",
+        "en": "The sixth brings loss of wealth or the death of the [native] himself. To remove this affliction one should perform the rite of appeasement with great care."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "शिवस्य प्रतिमां कुर्यात् सौवर्णीं कर्षसम्मिताम् ।\nतदर्धार्धमितां वाऽपि यथावित्तं मनोहराम्",
-      "iast": "śivasya pratimāṃ kuryāt sauvarṇīṃ karṣasammitām |\ntadardhārdhamitāṃ vā'pi yathāvittaṃ manoharām"
+      "iast": "śivasya pratimāṃ kuryāt sauvarṇīṃ karṣasammitām |\ntadardhārdhamitāṃ vā'pi yathāvittaṃ manoharām",
+      "workingTranslation": {
+        "ru": "Пусть изготовят прекрасное золотое изображение Шивы весом в одну каршу или, по достатку, в половину или четверть её…",
+        "en": "Let a beautiful gold image of Śiva be made weighing one karṣa or, according to one’s means, half or a quarter of that…"
+      },
+      "commentary": {
+        "ru": "Возможно, указана только четверть карши.",
+        "en": "Only a quarter of a karṣa may be meant."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "बालचन्द्रकिरीटाञ्च श्वेतमाल्याम्बरान्विताम् ।\nत्रिनेत्रां च वृषासीनां वराभयकरामथ",
-      "iast": "bālacandrakirīṭāñca śvetamālyāmbarānvitām |\ntrinetrāṃ ca vṛṣāsīnāṃ varābhayakarāmatha"
+      "iast": "bālacandrakirīṭāñca śvetamālyāmbarānvitām |\ntrinetrāṃ ca vṛṣāsīnāṃ varābhayakarāmatha",
+      "workingTranslation": {
+        "ru": "…с молодым месяцем в венце, в белой гирлянде и белых одеждах, трёхглазого, восседающего на быке, с руками, дарующими блага и бесстрашие.",
+        "en": "…with the crescent moon in his crown, wearing a white garland and white garments, three-eyed, seated on a bull, his hands granting boons and freedom from fear."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "त्रयम्बकं चेति मन्त्रेण पूजां कुर्यादतन्द्रितः ।\nआवाह्य वारुणैर्मन्त्रैराचार्यो मन्त्रतत्त्ववित्",
-      "iast": "trayambakaṃ ceti mantreṇa pūjāṃ kuryādatandritaḥ |\nāvāhya vāruṇairmantrairācāryo mantratattvavit"
+      "iast": "trayambakaṃ ceti mantreṇa pūjāṃ kuryādatandritaḥ |\nāvāhya vāruṇairmantrairācāryo mantratattvavit",
+      "workingTranslation": {
+        "ru": "Пусть неослабно совершает поклонение с мантрой «Трьямбакам». Учитель, знающий суть мантр, совершив призывание мантрами Варуны…",
+        "en": "Let him worship diligently with the mantra “Tryambakam”. The teacher who knows the essence of the mantras, having performed the invocation with the mantras of Varuṇa…"
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "इमं मे वरुणे त्येवं तत्त्वा यामी त्यृचा पुनः ।\nत्त्वन्न अग्ने इत्यनया सत्वं नो इत्यृचापि च",
-      "iast": "imaṃ me varuṇe tyevaṃ tattvā yāmī tyṛcā punaḥ |\nttvanna agne ityanayā satvaṃ no ityṛcāpi ca"
+      "iast": "imaṃ me varuṇe tyevaṃ tattvā yāmī tyṛcā punaḥ |\nttvanna agne ityanayā satvaṃ no ityṛcāpi ca",
+      "workingTranslation": {
+        "ru": "…стихом «Имам ме Варуна», затем стихом «Тат тва ями», а также стихами «Твам но Агне» и «Са твам но»…",
+        "en": "…with the verse “Imaṃ me Varuṇa”, then “Tat tvā yāmi”, and also the verses “Tvaṃ no Agne” and “Sa tvaṃ no”…"
+      },
+      "commentary": {
+        "ru": "Граница между мантрами Варуны и последующими стихами не указана.",
+        "en": "The boundary between Varuṇa’s mantras and the following verses is unspecified."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "आग्नेयं कुम्भमारभ्य पूजयेद् भक्तितः क्रमात् ।\nआ नोभद्रेति सूक्तं च भद्रा अग्नेश्च सूक्तकम्",
-      "iast": "āgneyaṃ kumbhamārabhya pūjayed bhaktitaḥ kramāt |\nā nobhadreti sūktaṃ ca bhadrā agneśca sūktakam"
+      "iast": "āgneyaṃ kumbhamārabhya pūjayed bhaktitaḥ kramāt |\nā nobhadreti sūktaṃ ca bhadrā agneśca sūktakam",
+      "workingTranslation": {
+        "ru": "…пусть с преданностью совершит поклонение по порядку, начиная с кувшина Агни. Гимн «А но бхадра» и гимн «Бхадра Агне»…",
+        "en": "…should worship devoutly in order, beginning with the jar of Agni. The hymn “Ā no bhadrā” and the hymn “Bhadrā Agne”…"
+      },
+      "commentary": {
+        "ru": "Не вполне ясно, входит ли agne в начало второго гимна.",
+        "en": "Whether agne begins the second hymn is unclear."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "जप्त्वा पुरुषसूक्तं च कन्द्रुद्रेति तथा जपेत् ।\nशङ्करस्याऽभिषेकं च ग्रहपूजां च कारयेत्",
-      "iast": "japtvā puruṣasūktaṃ ca kandrudreti tathā japet |\nśaṅkarasyā'bhiṣekaṃ ca grahapūjāṃ ca kārayet"
+      "iast": "japtvā puruṣasūktaṃ ca kandrudreti tathā japet |\nśaṅkarasyā'bhiṣekaṃ ca grahapūjāṃ ca kārayet",
+      "workingTranslation": {
+        "ru": "…и Пуруша-сукту пусть прочтёт, а затем повторит «Кад Рудра». Пусть устроит обрядовое омовение Шанкары и почитание грах.",
+        "en": "…and the Puruṣa Sūkta he should recite, and then repeat “Kad Rudrā”. Let him arrange the ritual bathing of Śaṅkara and worship of the grahas."
+      },
+      "commentary": {
+        "ru": "Начало последней мантры повреждено.",
+        "en": "The last mantra’s opening is corrupt."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "समिदाज्यचरूंश्चैव तिलमाषांश्च सर्पपान् ।\nअश्वस्थल्पक्षपालासखादिराः समिधः शुभाः",
-      "iast": "samidājyacarūṃścaiva tilamāṣāṃśca sarpapān |\naśvasthalpakṣapālāsakhādirāḥ samidhaḥ śubhāḥ"
+      "iast": "samidājyacarūṃścaiva tilamāṣāṃśca sarpapān |\naśvasthalpakṣapālāsakhādirāḥ samidhaḥ śubhāḥ",
+      "workingTranslation": {
+        "ru": "Для приношений — поленья, топлёное масло, чару, кунжут, чёрный маш и [горчица]. Хороши поленья ашваттхи, плакши, палаши и кхадиры.",
+        "en": "For the offerings use fuel sticks, clarified butter, caru, sesame, black gram and [mustard]. Sticks of aśvattha, plakṣa, palāśa and khadira are auspicious."
+      },
+      "commentary": {
+        "ru": "Названия растений восстановлены предположительно.",
+        "en": "The plant names are tentatively restored."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "अष्टोत्तरशतं वह्नौ जुहुयाद् विधिपूर्वकम् ।\nअष्टविंशतिसंख्या वा होमं कुर्यात् पृथक् पृथक्",
-      "iast": "aṣṭottaraśataṃ vahnau juhuyād vidhipūrvakam |\naṣṭaviṃśatisaṃkhyā vā homaṃ kuryāt pṛthak pṛthak"
+      "iast": "aṣṭottaraśataṃ vahnau juhuyād vidhipūrvakam |\naṣṭaviṃśatisaṃkhyā vā homaṃ kuryāt pṛthak pṛthak",
+      "workingTranslation": {
+        "ru": "Пусть по правилам совершит сто восемь приношений в огонь или по двадцать восемь, проводя хому для каждого [вида] отдельно…",
+        "en": "Let him make a hundred and eight offerings into the fire according to rule, or twenty-eight, performing the homa for each [kind] separately…"
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "मन्त्रेण त्र्यम्बकेनाथ तिलान् व्याहृतिभिस्तथा ।\nग्रहहोमं च विधिवत् कुर्याद् क्षेमं ततो भवेत्",
-      "iast": "mantreṇa tryambakenātha tilān vyāhṛtibhistathā |\ngrahahomaṃ ca vidhivat kuryād kṣemaṃ tato bhavet"
+      "iast": "mantreṇa tryambakenātha tilān vyāhṛtibhistathā |\ngrahahomaṃ ca vidhivat kuryād kṣemaṃ tato bhavet",
+      "workingTranslation": {
+        "ru": "…с мантрой «Трьямбакам», а кунжут пусть приносит с вьяхрити. Следует также по правилам совершить хому грахам. Тогда наступит благополучие.",
+        "en": "…with the mantra “Tryambakam”, offering the sesame with the vyāhṛtis. He should also perform the homa for the grahas according to rule. Well-being will follow."
+      },
+      "commentary": {
+        "ru": "Неясно, относится ли мантра также к приношению кунжута.",
+        "en": "The mantra may also apply to the sesame offering."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "अभिषेकं च जातस्य तत्पित्रोश्चापि मन्त्रवित् ।\nकुर्यात् ततो यथाशक्ति ब्राह्मणान् भोजयेत् सुधीः",
-      "iast": "abhiṣekaṃ ca jātasya tatpitroścāpi mantravit |\nkuryāt tato yathāśakti brāhmaṇān bhojayet sudhīḥ"
+      "iast": "abhiṣekaṃ ca jātasya tatpitroścāpi mantravit |\nkuryāt tato yathāśakti brāhmaṇān bhojayet sudhīḥ",
+      "workingTranslation": {
+        "ru": "Пусть знаток мантр совершит окропление новорождённого и обоих родителей, а затем, по мере сил, накормит брахманов.",
+        "en": "Let the expert in mantras sprinkle the newborn and both parents, and then feed Brahmins according to his means."
+      }
     }
   ]
 }

@@ -20,546 +20,986 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "धनाध्नाख्ययोगौ च कथितौ भवता मुने ।\nनराणामायुषो ज्ञानं कथयस्व महामते",
-      "iast": "dhanādhnākhyayogau ca kathitau bhavatā mune |\nnarāṇāmāyuṣo jñānaṃ kathayasva mahāmate"
+      "iast": "dhanādhnākhyayogau ca kathitau bhavatā mune |\nnarāṇāmāyuṣo jñānaṃ kathayasva mahāmate",
+      "workingTranslation": {
+        "ru": "О мудрец, ты рассказал о двух йогах, именуемых [йогами] богатства и бедности. О великомудрый, расскажи, как узнать срок жизни людей.",
+        "en": "Sage, you have explained the two yogas known as those of wealth and poverty. Tell me, wise one, how to know the span of human life."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "साधु पृष्टं त्वया विप्र जनानां च हितेच्छया ।\nकथयाम्यायुषो ज्ञानं दुर्ज्ञेयं यत् सुरैरपि",
-      "iast": "sādhu pṛṣṭaṃ tvayā vipra janānāṃ ca hitecchayā |\nkathayāmyāyuṣo jñānaṃ durjñeyaṃ yat surairapi"
+      "iast": "sādhu pṛṣṭaṃ tvayā vipra janānāṃ ca hitecchayā |\nkathayāmyāyuṣo jñānaṃ durjñeyaṃ yat surairapi",
+      "workingTranslation": {
+        "ru": "Хорошо ты спросил, о брахман, желая людям добра. Расскажу, как узнать срок жизни, постичь который трудно даже богам.",
+        "en": "You have asked well, Brahmin, wishing people well. I shall explain how to know the span of life, a matter hard even for the gods to fathom."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "आयुर्ज्ञानविभेदास्तु बहुभिर्बहुधोदिताः ।\nतेषां सारांशमादाय प्र्वदामि तवाऽग्रतः",
-      "iast": "āyurjñānavibhedāstu bahubhirbahudhoditāḥ |\nteṣāṃ sārāṃśamādāya prvadāmi tavā'grataḥ"
+      "iast": "āyurjñānavibhedāstu bahubhirbahudhoditāḥ |\nteṣāṃ sārāṃśamādāya prvadāmi tavā'grataḥ",
+      "workingTranslation": {
+        "ru": "Многие по-разному учили определять срок жизни. Извлеку из них самое существенное и изложу перед тобой.",
+        "en": "Many have described in many ways the various methods of finding the span of life. I shall draw out their essence and set it before you."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "स्वोच्चनीचादिसंस्थित्या ग्रहा आयुःप्रदायकाः ।\nस्वस्ववीर्यवशैर्नैवं नक्षत्राण् च राशयः",
-      "iast": "svoccanīcādisaṃsthityā grahā āyuḥpradāyakāḥ |\nsvasvavīryavaśairnaivaṃ nakṣatrāṇ ca rāśayaḥ"
+      "iast": "svoccanīcādisaṃsthityā grahā āyuḥpradāyakāḥ |\nsvasvavīryavaśairnaivaṃ nakṣatrāṇ ca rāśayaḥ",
+      "workingTranslation": {
+        "ru": "Грахи даруют срок жизни в зависимости от своего положения в учче, ниче и прочих [местах], каждая в меру собственной силы. Иначе обстоит дело с накшатрами и раши.",
+        "en": "The grahas allot a span of life according to their placement in ucca, nīca and other [positions], each according to its own strength. It is otherwise with the nakṣatras and rāśis."
+      },
+      "commentary": {
+        "ru": "Возможно, отрицание относится к определению срока по собственной силе. Не исключено чтение caivam «и так же».",
+        "en": "The negative may concern determining lifespan from one’s own strength. caivam, “and likewise”, is possible."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "पिण्डायुः प्रथमं तत्र ग्रहस्थितिवशादहम् ।\nकथयामि द्विजश्रेष्ठ श्रणुष्वेकाग्रमानसः",
-      "iast": "piṇḍāyuḥ prathamaṃ tatra grahasthitivaśādaham |\nkathayāmi dvijaśreṣṭha śraṇuṣvekāgramānasaḥ"
+      "iast": "piṇḍāyuḥ prathamaṃ tatra grahasthitivaśādaham |\nkathayāmi dvijaśreṣṭha śraṇuṣvekāgramānasaḥ",
+      "workingTranslation": {
+        "ru": "Сначала, о лучший из дваждырождённых, расскажу о пиндаюсе, зависящем от положения грах. Слушай, сосредоточив ум.",
+        "en": "First, best of the twice-born, I shall explain piṇḍāyus, which depends on the positions of the grahas. Listen with your mind intent."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "क्रमात् सूर्यादिखेटेषु स्वस्वोच्चस्थानगेष्विह ।\nनन्देन्दवस्तच्वमितास्तिथयोऽर्काः शरेन्दवः",
-      "iast": "kramāt sūryādikheṭeṣu svasvoccasthānageṣviha |\nnandendavastacvamitāstithayo'rkāḥ śarendavaḥ"
+      "iast": "kramāt sūryādikheṭeṣu svasvoccasthānageṣviha |\nnandendavastacvamitāstithayo'rkāḥ śarendavaḥ",
+      "workingTranslation": {
+        "ru": "Когда кхеты, начиная с Сурьи, занимают каждая место своей уччи, им по порядку [соответствуют числа] «Нанды, Луна», столько, сколько начал, титхи, Солнца, «стрелы, Луна»…",
+        "en": "When the kheṭas beginning with Sūrya occupy their respective places of ucca, [the numbers] in order are “Nandas, Moon”, as many as the principles, the tithis, the Suns, “arrows, Moon”…"
+      },
+      "commentary": {
+        "ru": "Расшифровка слов-чисел основана на предполагаемом порядке цифр.",
+        "en": "Decoding the word numerals relies on an assumed digit order."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "प्रकृयतो विंशतिश्चाब्दा आयुःपिण्डाः प्रकीर्तिताः ।\nनीचगेष्वेतदर्धञ्च ज्ञेयं मध्येऽनुपाततः",
-      "iast": "prakṛyato viṃśatiścābdā āyuḥpiṇḍāḥ prakīrtitāḥ |\nnīcageṣvetadardhañca jñeyaṃ madhye'nupātataḥ"
+      "iast": "prakṛyato viṃśatiścābdā āyuḥpiṇḍāḥ prakīrtitāḥ |\nnīcageṣvetadardhañca jñeyaṃ madhye'nupātataḥ",
+      "workingTranslation": {
+        "ru": "…пракрити и двадцать. Такое число лет называют долями срока жизни. В ниче бери половину этих величин, а в промежутке определяй их по пропорции.",
+        "en": "…the prakṛtis and twenty. These numbers of years are called the portions of the span of life. In nīca take half these amounts, and in between determine them by proportion."
+      },
+      "commentary": {
+        "ru": "Числовое значение испорченного слова не вполне надёжно.",
+        "en": "The numerical value of the corrupt word is uncertain."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "स्वच्चशुद्धौ ग्रहः शोध्यः षड्भादूनो भमण्ड्लात् ।\nस्वपिण्डगुणितो भक्तो भादिमानेन वत्सराः",
-      "iast": "svaccaśuddhau grahaḥ śodhyaḥ ṣaḍbhādūno bhamaṇḍlāt |\nsvapiṇḍaguṇito bhakto bhādimānena vatsarāḥ"
+      "iast": "svaccaśuddhau grahaḥ śodhyaḥ ṣaḍbhādūno bhamaṇḍlāt |\nsvapiṇḍaguṇito bhakto bhādimānena vatsarāḥ",
+      "workingTranslation": {
+        "ru": "Из [положения] уччи грахи вычти [положение] самой грахи. Если [остаток] меньше шести знаков, вычти его из полного круга. Умножь [полученное] на собственную долю [грахи] и раздели на меру в знаках и прочих [единицах]. Получишь годы.",
+        "en": "In subtracting from its own ucca, subtract the [position of the] graha. If [the remainder] is less than six signs, subtract it from the full circle. Multiply [the result] by the graha’s own portion and divide by the measure in signs and other [units]. This gives the years."
+      },
+      "commentary": {
+        "ru": "Начальный порядок вычитания и делитель не выражены однозначно. Правило для разности с переходом через начало круга не дано.",
+        "en": "The initial order of subtraction and divisor are ambiguous. No rule covers crossing the start of the circle."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "अस्तगस्तु हरेत्स्वार्ध विना शुक्रशनैश्चरौ ।\nवक्रचारं विना त्र्यांशां शज्ञुराशौ हरेद् ग्रहः",
-      "iast": "astagastu haretsvārdha vinā śukraśanaiścarau |\nvakracāraṃ vinā tryāṃśāṃ śajñurāśau hared grahaḥ"
+      "iast": "astagastu haretsvārdha vinā śukraśanaiścarau |\nvakracāraṃ vinā tryāṃśāṃ śajñurāśau hared grahaḥ",
+      "workingTranslation": {
+        "ru": "Зашедшая [граха] отнимает половину своей [доли], кроме Шукры и Шанайшчары. В раши врага граха отнимает треть, если только не движется вспять.",
+        "en": "A [graha] that has set takes away half its own [portion], except for Śukra and Śanaiścara. In an enemy’s rāśi a graha takes away a third, unless it is moving backwards."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "सर्वार्धत्रिचतुःपञ्चषष्ठभागं क्रमाद् ग्रहः ।\nव्ययाद्वामं स्थितः पापो हरेत् सौम्यश्च तद्दलम्",
-      "iast": "sarvārdhatricatuḥpañcaṣaṣṭhabhāgaṃ kramād grahaḥ |\nvyayādvāmaṃ sthitaḥ pāpo haret saumyaśca taddalam"
+      "iast": "sarvārdhatricatuḥpañcaṣaṣṭhabhāgaṃ kramād grahaḥ |\nvyayādvāmaṃ sthitaḥ pāpo haret saumyaśca taddalam",
+      "workingTranslation": {
+        "ru": "Пагубная граха, смотря по своему месту при обратном счёте от Вьяи, отнимает соответственно всю [долю], половину, треть, четверть, пятую или шестую часть. Благая — половину соответствующей величины.",
+        "en": "According to its place counting backwards from Vyaya, a malefic graha takes away the whole [portion], half, a third, a fourth, a fifth or a sixth, respectively. A benefic takes away half the corresponding amount."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "एकभे तु बहुष्वेको हरेत्स्वांशां बली ग्रहः ।\nनाऽत्र क्षीणस्य चन्द्रस्य पापत्वं मुनिभिः स्मृतम्",
-      "iast": "ekabhe tu bahuṣveko haretsvāṃśāṃ balī grahaḥ |\nnā'tra kṣīṇasya candrasya pāpatvaṃ munibhiḥ smṛtam"
+      "iast": "ekabhe tu bahuṣveko haretsvāṃśāṃ balī grahaḥ |\nnā'tra kṣīṇasya candrasya pāpatvaṃ munibhiḥ smṛtam",
+      "workingTranslation": {
+        "ru": "Когда в одном знаке несколько [грах], лишь одна, самая сильная, отнимает свою часть. Убывающего Чандру мудрецы здесь не считают пагубным.",
+        "en": "When several [grahas] occupy one sign, just one, the strongest, takes away its share. The sages do not count waning Candra as malefic here."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "लग्नांशलिप्तिका हत्वा प्रत्येकं विहगायुषा ।\nभाज्या मण्डललिप्ताभिर्लब्धं वर्षादि शोधयेत्",
-      "iast": "lagnāṃśaliptikā hatvā pratyekaṃ vihagāyuṣā |\nbhājyā maṇḍalaliptābhirlabdhaṃ varṣādi śodhayet"
+      "iast": "lagnāṃśaliptikā hatvā pratyekaṃ vihagāyuṣā |\nbhājyā maṇḍalaliptābhirlabdhaṃ varṣādi śodhayet",
+      "workingTranslation": {
+        "ru": "Умножь минуты, составляющие градусы лагны, поочерёдно на срок жизни, даваемый каждым обитателем неба, и раздели на число минут в круге. Полученные годы и прочие [единицы времени] вычти…",
+        "en": "Multiply the minutes making up the degrees of the lagna by the span of life given by each dweller in the sky in turn, and divide by the number of minutes in the circle. Subtract the resulting years and other [units of time]…"
+      },
+      "commentary": {
+        "ru": "Не вполне ясно, берутся ли минуты от начала знака лагны или от начала круга.",
+        "en": "Minutes may be counted from the start of the rising sign or of the circle."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "स्वायुषो लग्नगे सूर्ये मङ्गले च शनैश्चरे ।\nतदर्धं शुभसंदृष्टे पातयेद् द्विजसत्तम",
-      "iast": "svāyuṣo lagnage sūrye maṅgale ca śanaiścare |\ntadardhaṃ śubhasaṃdṛṣṭe pātayed dvijasattama"
+      "iast": "svāyuṣo lagnage sūrye maṅgale ca śanaiścare |\ntadardhaṃ śubhasaṃdṛṣṭe pātayed dvijasattama",
+      "workingTranslation": {
+        "ru": "…из собственного срока жизни, когда в лагне Сурья, Мангала или Шанайшчара. При взгляде благой [грахи], о лучший из дваждырождённых, вычти половину этого.",
+        "en": "…from the respective span of life when Sūrya, Maṅgala or Śanaiścara is in the lagna. With a benefic aspect, best of the twice-born, deduct half that amount."
+      },
+      "commentary": {
+        "ru": "Возможно, svāyuṣaḥ относится к общей продолжительности жизни рождённого, а не к доле отдельной грахи.",
+        "en": "svāyuṣaḥ may refer to the native’s entire lifespan rather than one graha’s share."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "लग्नराशिसमाश्चाब्दा भागाद्यैरनुपाततः ।\nमासादिका इतीच्छन्ति लग्नायुः केऽपि कोविदाः",
-      "iast": "lagnarāśisamāścābdā bhāgādyairanupātataḥ |\nmāsādikā itīcchanti lagnāyuḥ ke'pi kovidāḥ"
+      "iast": "lagnarāśisamāścābdā bhāgādyairanupātataḥ |\nmāsādikā itīcchanti lagnāyuḥ ke'pi kovidāḥ",
+      "workingTranslation": {
+        "ru": "Некоторые знатоки так определяют срок жизни от лагны. Число лет равно числу раши лагны, а месяцы и прочие [единицы времени] получают по пропорции из градусов и их долей.",
+        "en": "Some authorities reckon the span of life from the lagna as follows. The years equal the number of rāśis of the lagna, and the months and other [units of time] are found by proportion from the degrees and their fractions."
+      },
+      "commentary": {
+        "ru": "Не оговорено, берётся порядковый номер раши или количество уже пройденных раши.",
+        "en": "The sign’s ordinal number or the number of signs traversed may be intended."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "लग्नादायोंऽशतुल्यः स्यादन्तरे चाऽनुपाततः ।\nतत्पतौ बलसंयुक्ते राशितुल्यं च भाघिपे",
-      "iast": "lagnādāyoṃ'śatulyaḥ syādantare cā'nupātataḥ |\ntatpatau balasaṃyukte rāśitulyaṃ ca bhāghipe"
+      "iast": "lagnādāyoṃ'śatulyaḥ syādantare cā'nupātataḥ |\ntatpatau balasaṃyukte rāśitulyaṃ ca bhāghipe",
+      "workingTranslation": {
+        "ru": "Если владыка [амши] силён, прибавка от лагны равна числу амш, а в промежутке её находят по пропорции. Если [силён] владыка знака, она равна числу раши.",
+        "en": "If the lord of the [aṃśa] is strong, the contribution from the lagna equals the number of aṃśas, with the intervening amount found by proportion. If the lord of the sign [is strong], it equals the number of rāśis."
+      },
+      "commentary": {
+        "ru": "Возможно, подразумеваются навамши. Не указано, как поступать при силе обоих владык.",
+        "en": "Navāṃśas may be meant. No procedure is given when both lords are strong."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "अथ विप्र निसर्गायुः खेटानां कथयाम्यहम् ।\nचन्द्रारज्ञसितेज्यार्कशनीनां क्रमशोब्दका",
-      "iast": "atha vipra nisargāyuḥ kheṭānāṃ kathayāmyaham |\ncandrārajñasitejyārkaśanīnāṃ kramaśobdakā"
+      "iast": "atha vipra nisargāyuḥ kheṭānāṃ kathayāmyaham |\ncandrārajñasitejyārkaśanīnāṃ kramaśobdakā",
+      "workingTranslation": {
+        "ru": "Теперь, о брахман, расскажу о нисаргаюсе кхет. Годы Чандры, Ары, Джни, Ситы, Иджьи, Арки и Шани по порядку…",
+        "en": "Now, Brahmin, I shall explain the nisargāyus of the kheṭas. The years of Candra, Āra, Jña, Sita, Ijya, Arka and Śani in order are…"
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "एकद्वयंकनखा धृत्यः कृतिः पंचाशदेव हि ।\nजन्मकालात् क्रमाज् ज्ञेया दशाश्चैता निसर्गजाः",
-      "iast": "ekadvayaṃkanakhā dhṛtyaḥ kṛtiḥ paṃcāśadeva hi |\njanmakālāt kramāj jñeyā daśāścaitā nisargajāḥ"
+      "iast": "ekadvayaṃkanakhā dhṛtyaḥ kṛtiḥ paṃcāśadeva hi |\njanmakālāt kramāj jñeyā daśāścaitā nisargajāḥ",
+      "workingTranslation": {
+        "ru": "…один, два, цифра, ногти, дхрити, крити и ровно пятьдесят. Эти естественные даши следует отсчитывать по порядку от времени рождения.",
+        "en": "…one, two, digit, nails, dhṛti, kṛti and exactly fifty. Reckon these natural daśās in succession from the time of birth."
+      },
+      "commentary": {
+        "ru": "Членение слитной начальной группы и расшифровка чисел предположительны.",
+        "en": "The initial division of words and the numerical readings are tentative."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
-      "devanagari": "अथां्शायु सलग्नानां खेटानां कथयाम्यहम् ।\nनवांश्राशितुल्यानि खेटो वर्षाणि यच्छति",
-      "iast": "athāṃśāyu salagnānāṃ kheṭānāṃ kathayāmyaham |\nnavāṃśrāśitulyāni kheṭo varṣāṇi yacchati"
+      "devanagari": "अथांशायु सलग्नानां खेटानां कथयाम्यहम् ।\nनवांश्राशितुल्यानि खेटो वर्षाणि यच्छति",
+      "iast": "athāṃśāyu salagnānāṃ kheṭānāṃ kathayāmyaham |\nnavāṃśrāśitulyāni kheṭo varṣāṇi yacchati",
+      "workingTranslation": {
+        "ru": "Теперь расскажу об амшаюсе кхет вместе с лагной. Кхета даёт столько лет, сколько [насчитывается] раши навамши.",
+        "en": "I shall now explain the aṃśāyus of the kheṭas together with the lagna. A kheṭa gives as many years as there are [reckoned] rāśis of the navāṃśa."
+      },
+      "commentary": {
+        "ru": "В первом слове удалён лишний знак вирама после анусвары. Неясно, какие именно раши принимаются в счёт. Вычисление в ст. 19 также повреждено.",
+        "en": "A stray virāma after the anusvāra in the first word has been removed. Which rāśis to count is unclear. The calculation in verse 19 is also corrupt."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "भादिं खगं खगैः सूर्यैर्हत्वा तद्भगणादिकम् ।\nकृत्वाऽर्क्रशेषितं ज्ञेयमब्दाद्यंशायुषः स्फुटम्",
-      "iast": "bhādiṃ khagaṃ khagaiḥ sūryairhatvā tadbhagaṇādikam |\nkṛtvā'rkraśeṣitaṃ jñeyamabdādyaṃśāyuṣaḥ sphuṭam"
+      "iast": "bhādiṃ khagaṃ khagaiḥ sūryairhatvā tadbhagaṇādikam |\nkṛtvā'rkraśeṣitaṃ jñeyamabdādyaṃśāyuṣaḥ sphuṭam",
+      "workingTranslation": {
+        "ru": "Умножь [положение] обитателя неба, начиная со знаков, на [числа] «обитатели неба» и «Солнца». Вырази [произведение] в оборотах и прочих [единицах] и возьми остаток от деления на «Солнца». Так узнаешь точный амшаюс в годах и прочих [единицах времени].",
+        "en": "Multiply the [position of the] dweller in the sky, beginning with signs, by [the numbers] “dwellers in the sky” and “Suns”. Express [the product] in revolutions and other [units] and take the remainder on division by “Suns”. This gives the exact aṃśāyus in years and other [units of time]."
+      },
+      "commentary": {
+        "ru": "Неясны функция двух творительных khagaiḥ sūryaiḥ и то, к какой части результата относится взятие остатка.",
+        "en": "The role of the two instrumentals khagaiḥ sūryaiḥ and the quantity to which the remainder operation applies are unclear."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "पिण्डायुरिव तत्रापि हानिं कुर्याद् विचक्षणः ।\nअत्राऽपरो विशेषोऽपि कैम्चिद् विज्ञैरुदाहृतः",
-      "iast": "piṇḍāyuriva tatrāpi hāniṃ kuryād vicakṣaṇaḥ |\natrā'paro viśeṣo'pi kaimcid vijñairudāhṛtaḥ"
+      "iast": "piṇḍāyuriva tatrāpi hāniṃ kuryād vicakṣaṇaḥ |\natrā'paro viśeṣo'pi kaimcid vijñairudāhṛtaḥ",
+      "workingTranslation": {
+        "ru": "Знатоку следует и здесь производить вычеты, как при пиндаюсе. Некоторые сведущие люди указывают здесь ещё одну особенность.",
+        "en": "Here too the discerning should make deductions as for piṇḍāyus. Some authorities mention a further special rule here."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "साधितायुः खगे स्वोच्चे स्वर्क्षे वा त्रिगुणं स्मृतम् ।\nद्विगुणं स्वनवांशस्थे स्वद्रेष्काणे तथोत्तमे",
-      "iast": "sādhitāyuḥ khage svocce svarkṣe vā triguṇaṃ smṛtam |\ndviguṇaṃ svanavāṃśasthe svadreṣkāṇe tathottame"
+      "iast": "sādhitāyuḥ khage svocce svarkṣe vā triguṇaṃ smṛtam |\ndviguṇaṃ svanavāṃśasthe svadreṣkāṇe tathottame",
+      "workingTranslation": {
+        "ru": "Если обитатель неба в своей учче или в собственном знаке, исчисленный срок жизни, как считают, утраивается. В собственной навамше, собственной дрешкане, а также в Уттаме он удваивается.",
+        "en": "When a dweller in the sky is in its ucca or its own sign, the calculated span of life is said to be tripled. In its own navāṃśa, its own dreṣkāṇa or in Uttama, it is doubled."
+      },
+      "commentary": {
+        "ru": "Возможно, uttama здесь сокращённое обозначение варготтамы либо просто «наилучшее [положение]».",
+        "en": "uttama may abbreviate vargottama or simply mean “the best [position]”."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "उभयत्र गते खेटे कार्यं त्रिगुणमेव हि ।\nहानिद्वयेऽर्धहानिः स्यादित्यायुः प्रस्फुटं नृणाम्",
-      "iast": "ubhayatra gate kheṭe kāryaṃ triguṇameva hi |\nhānidvaye'rdhahāniḥ syādityāyuḥ prasphuṭaṃ nṛṇām"
+      "iast": "ubhayatra gate kheṭe kāryaṃ triguṇameva hi |\nhānidvaye'rdhahāniḥ syādityāyuḥ prasphuṭaṃ nṛṇām",
+      "workingTranslation": {
+        "ru": "Если кхета подпадает под оба условия, следует лишь утроить [её долю]. При двух вычетах вычитается половина. Так получают точный срок жизни людей.",
+        "en": "When a kheṭa meets both conditions, only triple [its portion]. When two deductions apply, half is deducted. Thus the exact human lifespan is found."
+      },
+      "commentary": {
+        "ru": "В hānidvaye ’rdhahāniḥ не сказано, берётся ли половина самой доли или половина суммы вычетов.",
+        "en": "hānidvaye ’rdhahāniḥ leaves unclear whether to halve the share or the sum of deductions."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "एवं संसाध्य चान्येषां हन्यात् स्वस्वपरायुषा ।\nनृणां परायुषा भक्त्वा तेषामायुः स्फुटं भवेत्",
-      "iast": "evaṃ saṃsādhya cānyeṣāṃ hanyāt svasvaparāyuṣā |\nnṛṇāṃ parāyuṣā bhaktvā teṣāmāyuḥ sphuṭaṃ bhavet"
+      "iast": "evaṃ saṃsādhya cānyeṣāṃ hanyāt svasvaparāyuṣā |\nnṛṇāṃ parāyuṣā bhaktvā teṣāmāyuḥ sphuṭaṃ bhavet",
+      "workingTranslation": {
+        "ru": "Для других [существ], произведя расчёт таким же образом, умножь [результат] на предельный срок жизни каждого [вида] и раздели на предельный срок человеческой жизни. Так получишь точный срок их жизни.",
+        "en": "For other [beings], after calculating in the same way, multiply [the result] by the maximum lifespan of each [kind] and divide by the maximum human lifespan. This gives their exact span of life."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "अथायुः परमं वक्ष्ये नानाजातिसमुद्भवम् ।\nअनन्तसंख्यं देवानामृषीणां च द्विजोत्तम",
-      "iast": "athāyuḥ paramaṃ vakṣye nānājātisamudbhavam |\nanantasaṃkhyaṃ devānāmṛṣīṇāṃ ca dvijottama"
+      "iast": "athāyuḥ paramaṃ vakṣye nānājātisamudbhavam |\nanantasaṃkhyaṃ devānāmṛṣīṇāṃ ca dvijottama",
+      "workingTranslation": {
+        "ru": "Теперь назову предельный срок жизни существ разных видов. У богов и риши, о лучший из дваждырождённых, лет без числа.",
+        "en": "Now I shall give the maximum lifespan of beings of various kinds. For the gods and ṛṣis, best of the twice-born, the years are without number."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "गृध्रोलूक्शुकध्वांक्षसर्पाणां च सहस्रकम् ।\nश्येनवानरभल्लुकमण्डूकानां शतत्रयम्",
-      "iast": "gṛdhrolūkśukadhvāṃkṣasarpāṇāṃ ca sahasrakam |\nśyenavānarabhallukamaṇḍūkānāṃ śatatrayam"
+      "iast": "gṛdhrolūkśukadhvāṃkṣasarpāṇāṃ ca sahasrakam |\nśyenavānarabhallukamaṇḍūkānāṃ śatatrayam",
+      "workingTranslation": {
+        "ru": "У грифов, сов, попугаев, ворон и змей — тысяча [лет], у ястребов, обезьян, медведей и лягушек — триста.",
+        "en": "For vultures, owls, parrots, crows and snakes it is a thousand [years], for hawks, monkeys, bears and frogs three hundred."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "पंचशदुत्तरशतं राक्षसानां प्रकीर्तितम् ।\nनगणां कुञ्जराणां च विंशोत्तरशतं तथा",
-      "iast": "paṃcaśaduttaraśataṃ rākṣasānāṃ prakīrtitam |\nnagaṇāṃ kuñjarāṇāṃ ca viṃśottaraśataṃ tathā"
+      "iast": "paṃcaśaduttaraśataṃ rākṣasānāṃ prakīrtitam |\nnagaṇāṃ kuñjarāṇāṃ ca viṃśottaraśataṃ tathā",
+      "workingTranslation": {
+        "ru": "Для ракшасов названо сто пятьдесят [лет], а для людей и слонов — сто двадцать.",
+        "en": "For rākṣasas the span is said to be a hundred and fifty [years], and for humans and elephants a hundred and twenty."
+      },
+      "commentary": {
+        "ru": "Форма nagaṇāṃ испорчена. Вид существ при числе 120 восстановлен предположительно.",
+        "en": "nagaṇāṃ is corrupt. The species associated with 120 is tentatively restored."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "द्वात्रिंशद् घोटकानाञ्च पंचविंशत् खरोष्ट्रयोः ।\nवृषाणां महिषाणां च चतुर्विंशतिवत्सरम्",
-      "iast": "dvātriṃśad ghoṭakānāñca paṃcaviṃśat kharoṣṭrayoḥ |\nvṛṣāṇāṃ mahiṣāṇāṃ ca caturviṃśativatsaram"
+      "iast": "dvātriṃśad ghoṭakānāñca paṃcaviṃśat kharoṣṭrayoḥ |\nvṛṣāṇāṃ mahiṣāṇāṃ ca caturviṃśativatsaram",
+      "workingTranslation": {
+        "ru": "Для коней — тридцать два [года], для ослов и верблюдов — двадцать пять, для быков и буйволов — двадцать четыре года.",
+        "en": "For horses it is thirty-two [years], for donkeys and camels twenty-five, for bulls and buffaloes twenty-four years."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "विंशत्यायुर्मयूराणां छागादीनां च षोडश ।\nहंसानां पंचनव च पिकानां द्वादशाब्दकाः",
-      "iast": "viṃśatyāyurmayūrāṇāṃ chāgādīnāṃ ca ṣoḍaśa |\nhaṃsānāṃ paṃcanava ca pikānāṃ dvādaśābdakāḥ"
+      "iast": "viṃśatyāyurmayūrāṇāṃ chāgādīnāṃ ca ṣoḍaśa |\nhaṃsānāṃ paṃcanava ca pikānāṃ dvādaśābdakāḥ",
+      "workingTranslation": {
+        "ru": "Срок жизни павлинов — двадцать [лет], коз и подобных им [животных] — шестнадцать, гусей — пять и девять, кукушек — двенадцать лет.",
+        "en": "The lifespan of peacocks is twenty [years], of goats and the like sixteen, of geese five and nine, of cuckoos twelve years."
+      },
+      "commentary": {
+        "ru": "Способ соединения чисел не указан. haṃsa может обозначать также лебедя.",
+        "en": "How the numbers combine is unspecified. haṃsa may also mean a swan."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "शुनां पारावतानां च कुक्कुटानां द्वादशाब्दकाः ।\nबुद्बुदाद्यण्डजानां च परायुः सप्तवत्सराः",
-      "iast": "śunāṃ pārāvatānāṃ ca kukkuṭānāṃ dvādaśābdakāḥ |\nbudbudādyaṇḍajānāṃ ca parāyuḥ saptavatsarāḥ"
+      "iast": "śunāṃ pārāvatānāṃ ca kukkuṭānāṃ dvādaśābdakāḥ |\nbudbudādyaṇḍajānāṃ ca parāyuḥ saptavatsarāḥ",
+      "workingTranslation": {
+        "ru": "Для собак, голубей и петухов — двенадцать лет. Для рождённых из яйца, начиная с будбуды, предельный срок жизни — семь лет.",
+        "en": "For dogs, pigeons and cocks it is twelve years. For egg-born creatures beginning with the budbuda, the maximum lifespan is seven years."
+      },
+      "commentary": {
+        "ru": "Значение budbuda «пузырёк» здесь мало помогает. Какой вид имеется в виду, неясно.",
+        "en": "The literal sense of budbuda, “bubble”, is unhelpful here. The species is unclear."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "यदेतदधुना प्रोक्तं त्रिधायुद्विजसत्तम ।\nतेषु किञ्च कदा ग्राह्यमिति ते कथयाम्यहम्",
-      "iast": "yadetadadhunā proktaṃ tridhāyudvijasattama |\nteṣu kiñca kadā grāhyamiti te kathayāmyaham"
+      "iast": "yadetadadhunā proktaṃ tridhāyudvijasattama |\nteṣu kiñca kadā grāhyamiti te kathayāmyaham",
+      "workingTranslation": {
+        "ru": "О лучший из дваждырождённых, я только что описал три способа [определения] срока жизни. Теперь скажу тебе, какой из них и когда следует применять.",
+        "en": "Best of the twice-born, I have just described three ways [of finding] the span of life. I shall tell you which to adopt and when."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "विलग्नपे बलोपेते शुभदृष्टेंश्शसम्भवभ् ।\nरवौ पिंडोद्भवं ग्राह्यं चन्द्रे नैसर्गिकं तथा",
-      "iast": "vilagnape balopete śubhadṛṣṭeṃśśasambhavabh |\nravau piṃḍodbhavaṃ grāhyaṃ candre naisargikaṃ tathā"
+      "iast": "vilagnape balopete śubhadṛṣṭeṃśśasambhavabh |\nravau piṃḍodbhavaṃ grāhyaṃ candre naisargikaṃ tathā",
+      "workingTranslation": {
+        "ru": "Когда владыка лагны силён и под взглядом благой [грахи], бери [срок], полученный из амш, при [сильном] Рави — полученный из пинд, при [сильном] Чандре — естественный.",
+        "en": "When the lord of the lagna is strong and aspected by a benefic, take [the span] derived from the aṃśas, with [a strong] Ravi that derived from the piṇḍas, and with [a strong] Candra the natural span."
+      },
+      "commentary": {
+        "ru": "Неясно, требуется ли благой взгляд также для Рави и Чандры.",
+        "en": "It is unclear whether Ravi and Candra also require a benefic aspect."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "बलसाम्ये द्वयोर्योगदलमायुः प्रकीर्तितम् ।\nत्रयाणां त्रियुतेस्त्र्यंशसमं ज्ञेयं द्विजोत्तम",
-      "iast": "balasāmye dvayoryogadalamāyuḥ prakīrtitam |\ntrayāṇāṃ triyutestryaṃśasamaṃ jñeyaṃ dvijottama"
+      "iast": "balasāmye dvayoryogadalamāyuḥ prakīrtitam |\ntrayāṇāṃ triyutestryaṃśasamaṃ jñeyaṃ dvijottama",
+      "workingTranslation": {
+        "ru": "Когда силы двух равны, сроком жизни называют половину суммы [двух результатов]. При равенстве всех трёх, о лучший из дваждырождённых, бери треть суммы всех трёх.",
+        "en": "When two are equal in strength, the lifespan is said to equal half the sum [of the two results]. When all three are equal, best of the twice-born, take a third of the sum of all three."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "अथाऽन्यदपि वक्ष्यामि श्र्रिणु त्वं द्विजसत्तम ।\nकैश्चिल्लग्नाष्टमेशाभ्यां मन्देन्दुभ्यां तथैव च",
-      "iast": "athā'nyadapi vakṣyāmi śrriṇu tvaṃ dvijasattama |\nkaiścillagnāṣṭameśābhyāṃ mandendubhyāṃ tathaiva ca"
+      "iast": "athā'nyadapi vakṣyāmi śrriṇu tvaṃ dvijasattama |\nkaiścillagnāṣṭameśābhyāṃ mandendubhyāṃ tathaiva ca",
+      "workingTranslation": {
+        "ru": "Теперь расскажу ещё об одном [способе]. Слушай, о лучший из дваждырождённых. Некоторые [знатоки] по владыкам лагны и восьмого [дома], а также по Манде и Инду…",
+        "en": "Now I shall describe another [method]. Listen, best of the twice-born. Some [authorities], from the lords of the lagna and the eighth [house], from Manda and Indu…"
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "लग्नहोराविलग्नाभ्यां स्फुटमायुः प्रकीर्तितम् ।\nआदौ लग्नाष्टमेशाभ्यां योगमेकं विचिन्तयेत्",
-      "iast": "lagnahorāvilagnābhyāṃ sphuṭamāyuḥ prakīrtitam |\nādau lagnāṣṭameśābhyāṃ yogamekaṃ vicintayet"
+      "iast": "lagnahorāvilagnābhyāṃ sphuṭamāyuḥ prakīrtitam |\nādau lagnāṣṭameśābhyāṃ yogamekaṃ vicintayet",
+      "workingTranslation": {
+        "ru": "…и по лагне и хора-лагне определяют точный срок жизни. Вначале рассмотри одну йогу по владыкам лагны и восьмого [дома].",
+        "en": "…and from the lagna and the horā-lagna, determine the exact span of life. First consider one yoga from the lords of the lagna and the eighth [house]."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "द्वितीयं मन्दचन्द्राभ्यां योगं पश्येद् द्विजोत्तम ।\nलग्नहोराविलग्नाभ्यां तृतीयं परिचिन्तयेत्",
-      "iast": "dvitīyaṃ mandacandrābhyāṃ yogaṃ paśyed dvijottama |\nlagnahorāvilagnābhyāṃ tṛtīyaṃ paricintayet"
+      "iast": "dvitīyaṃ mandacandrābhyāṃ yogaṃ paśyed dvijottama |\nlagnahorāvilagnābhyāṃ tṛtīyaṃ paricintayet",
+      "workingTranslation": {
+        "ru": "Вторую йогу, о лучший из дваждырождённых, рассмотри по Манде и Чандре, третью — по лагне и хора-лагне.",
+        "en": "Examine the second yoga, best of the twice-born, from Manda and Candra, and the third from the lagna and the horā-lagna."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "चरराशौ स्थितौ द्वौ चित् तदा दीर्घमुदाहृतम् ।\nएकः स्थिरेऽपरो द्वन्द्वे दीर्घमायुस्तथापि हि",
-      "iast": "cararāśau sthitau dvau cit tadā dīrghamudāhṛtam |\nekaḥ sthire'paro dvandve dīrghamāyustathāpi hi"
+      "iast": "cararāśau sthitau dvau cit tadā dīrghamudāhṛtam |\nekaḥ sthire'paro dvandve dīrghamāyustathāpi hi",
+      "workingTranslation": {
+        "ru": "Если оба [участника пары] в подвижных раши, жизнь называют долгой. Если один в неподвижном, другой в двойственном, жизнь тоже долгая.",
+        "en": "If both [members of a pair] occupy movable rāśis, life is said to be long. If one is in a fixed sign and the other in a dual one, life is long as well."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "एकश्चरे स्थिरेऽन्यश्चेत् तदामध्यमुदाहृतम् ।\nद्वौ वा द्वन्द्वे स्थितौ विप्र मध्यमायुस्तथापि च",
-      "iast": "ekaścare sthire'nyaścet tadāmadhyamudāhṛtam |\ndvau vā dvandve sthitau vipra madhyamāyustathāpi ca"
+      "iast": "ekaścare sthire'nyaścet tadāmadhyamudāhṛtam |\ndvau vā dvandve sthitau vipra madhyamāyustathāpi ca",
+      "workingTranslation": {
+        "ru": "Если один в подвижном [знаке], а другой в неподвижном, срок жизни называют средним. Если же оба в двойственных, о брахман, срок жизни также средний.",
+        "en": "If one is in a movable [sign] and the other in a fixed one, the lifespan is said to be medium. If both are in dual signs, Brahmin, the lifespan is likewise medium."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "एकश्चरेऽपरो द्वन्द्वे द्वौ वा स्थिरगतौ तदा ।\nजातकस्य तदाऽल्पायुर्ज्ञेयमेवं द्विजोत्तम",
-      "iast": "ekaścare'paro dvandve dvau vā sthiragatau tadā |\njātakasya tadā'lpāyurjñeyamevaṃ dvijottama"
+      "iast": "ekaścare'paro dvandve dvau vā sthiragatau tadā |\njātakasya tadā'lpāyurjñeyamevaṃ dvijottama",
+      "workingTranslation": {
+        "ru": "Если один в подвижном [знаке], другой в двойственном либо оба в неподвижных, тогда, о лучший из дваждырождённых, знай, что жизнь рождённого коротка.",
+        "en": "If one is in a movable [sign] and the other in a dual one, or if both are in fixed signs, know then, best of the twice-born, that the life of the person born is short."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "योगत्रयेण योगाभ्यां सिद्धं यद् ग्राह्यमेव तत् ।\nयोगत्रयविसंवादे लग्नहोराविलग्नतः",
-      "iast": "yogatrayeṇa yogābhyāṃ siddhaṃ yad grāhyameva tat |\nyogatrayavisaṃvāde lagnahorāvilagnataḥ"
+      "iast": "yogatrayeṇa yogābhyāṃ siddhaṃ yad grāhyameva tat |\nyogatrayavisaṃvāde lagnahorāvilagnataḥ",
+      "workingTranslation": {
+        "ru": "Принимай тот результат, который подтверждается тремя йогами или двумя. Когда все три йоги расходятся, [суди] по лагне и хора-лагне.",
+        "en": "Accept the result established by all three yogas or by two. When the three yogas disagree, [judge] from the lagna and the horā-lagna."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "लग्ने वा सप्तमे चन्द्रे ग्राह्यं मन्देन्दुतस्तदा ।\nह्रासो वृद्धिश्च कक्ष्याया विचिन्त्या सर्वदा बुधैः",
-      "iast": "lagne vā saptame candre grāhyaṃ mandendutastadā |\nhrāso vṛddhiśca kakṣyāyā vicintyā sarvadā budhaiḥ"
+      "iast": "lagne vā saptame candre grāhyaṃ mandendutastadā |\nhrāso vṛddhiśca kakṣyāyā vicintyā sarvadā budhaiḥ",
+      "workingTranslation": {
+        "ru": "Если же Чандра в лагне или в седьмом [доме], бери тогда [результат] по Манде и Инду. Знатокам всегда следует учитывать понижение и повышение разряда [долголетия].",
+        "en": "But if Candra is in the lagna or the seventh [house], take the [result] from Manda and Indu. The discerning should always consider a lowering or raising of the [lifespan] category."
+      },
+      "commentary": {
+        "ru": "Возможно, исключение для Чандры относится только к случаю расхождения всех трёх йог.",
+        "en": "Candra’s exception may apply only when all three yogas disagree."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "दीर्घे योगत्रयेणैवं नखचन्द्रसमाब्दकाः ।\nयोगद्वयेन वस्वाशा योगैकेन रसांककाः",
-      "iast": "dīrghe yogatrayeṇaivaṃ nakhacandrasamābdakāḥ |\nyogadvayena vasvāśā yogaikena rasāṃkakāḥ"
+      "iast": "dīrghe yogatrayeṇaivaṃ nakhacandrasamābdakāḥ |\nyogadvayena vasvāśā yogaikena rasāṃkakāḥ",
+      "workingTranslation": {
+        "ru": "Для долгой жизни при трёх йогах число лет равно [числу] «ногти, Луна», при двух йогах — «Васу, стороны света», при одной — «вкусы, цифра».",
+        "en": "For a long life, three yogas give as many years as [the number] “nails, Moon”, two yogas “Vasus, directions”, one yoga “tastes, digit”."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "मध्ये योगत्रयेणैवं खाष्टतुल्याब्दकाः स्मृताः ।\nद्व्यगा योगद्वयेनाऽत्रयोगैकेनाब्धिषण्मिताः",
-      "iast": "madhye yogatrayeṇaivaṃ khāṣṭatulyābdakāḥ smṛtāḥ |\ndvyagā yogadvayenā'trayogaikenābdhiṣaṇmitāḥ"
+      "iast": "madhye yogatrayeṇaivaṃ khāṣṭatulyābdakāḥ smṛtāḥ |\ndvyagā yogadvayenā'trayogaikenābdhiṣaṇmitāḥ",
+      "workingTranslation": {
+        "ru": "Для средней жизни при трёх йогах число лет, как считают, равно [числу] «пространство, восемь», при двух йогах — «два, горы», при одной — «океаны, шесть».",
+        "en": "For a medium life, the years with three yogas are said to equal [the number] “space, eight”, with two yogas “two, mountains”, with one “oceans, six”."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "अल्पे योगत्रयेणाऽत्रद्वात्रिंशन्मितवत्सराः ।\nयोगद्वयेन षट्त्रिंशात् योगैकेन च खाब्धयः",
-      "iast": "alpe yogatrayeṇā'tradvātriṃśanmitavatsarāḥ |\nyogadvayena ṣaṭtriṃśāt yogaikena ca khābdhayaḥ"
+      "iast": "alpe yogatrayeṇā'tradvātriṃśanmitavatsarāḥ |\nyogadvayena ṣaṭtriṃśāt yogaikena ca khābdhayaḥ",
+      "workingTranslation": {
+        "ru": "Для короткой жизни при трёх йогах — тридцать два года, при двух йогах — тридцать шесть, а при одной — «пространство, океаны».",
+        "en": "For a short life, three yogas give thirty-two years, two yogas thirty-six, and one “space, oceans”."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "एवं दीर्घसमाल्पेषु खाब्धयो रसवह्नयः ।\nखण्डा दन्तमितास्तेभ्यः स्फुटमायुः प्रसाधयेत्",
-      "iast": "evaṃ dīrghasamālpeṣu khābdhayo rasavahnayaḥ |\nkhaṇḍā dantamitāstebhyaḥ sphuṭamāyuḥ prasādhayet"
+      "iast": "evaṃ dīrghasamālpeṣu khābdhayo rasavahnayaḥ |\nkhaṇḍā dantamitāstebhyaḥ sphuṭamāyuḥ prasādhayet",
+      "workingTranslation": {
+        "ru": "Так, для долгой, средней и короткой жизни отрезки равны соответственно [числам] «пространство, океаны», «вкусы, огни» и числу зубов. По ним вычисли точный срок жизни.",
+        "en": "Thus for long, medium and short lives the intervals equal respectively [the numbers] “space, oceans”, “tastes, fires” and the number of teeth. From them calculate the exact span of life."
+      },
+      "commentary": {
+        "ru": "В этом ряду названы величины отрезков для вычета, а не все сроки из ст. 41–43.",
+        "en": "The list gives intervals for deduction and omits some lifespans in verses 41–43."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "पूर्ण राश्यादिगे चान्ते हानिर्मध्येऽनुपाततः ।\nयोगकारकखेटांशयोगस्तत्संख्यया हृतः",
-      "iast": "pūrṇa rāśyādige cānte hānirmadhye'nupātataḥ |\nyogakārakakheṭāṃśayogastatsaṃkhyayā hṛtaḥ"
+      "iast": "pūrṇa rāśyādige cānte hānirmadhye'nupātataḥ |\nyogakārakakheṭāṃśayogastatsaṃkhyayā hṛtaḥ",
+      "workingTranslation": {
+        "ru": "В начале раши [срок] полный, в конце — убыль, а в промежутке — по пропорции. Раздели сумму градусов кхет, образующих йогу, на число этих [кхет].",
+        "en": "At the beginning of a rāśi [the span] is full, at the end there is a reduction, and in between it is proportional. Divide the sum of the degrees of the kheṭas forming the yoga by their number."
+      },
+      "commentary": {
+        "ru": "Не сказано, как учитывать в этом усреднении лагну и хора-лагну, если именно они определили разряд.",
+        "en": "The text does not explain how to average the lagna and horā-lagna when they determine the category."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "लब्धांशास्तु यथाप्राप्तखण्डघ्नास्त्रिंशतोद्धृताः ।\nलब्धवर्षादिभिर्हीनं प्राप्तायुः प्रस्फुटं भवेत्",
-      "iast": "labdhāṃśāstu yathāprāptakhaṇḍaghnāstriṃśatoddhṛtāḥ |\nlabdhavarṣādibhirhīnaṃ prāptāyuḥ prasphuṭaṃ bhavet"
+      "iast": "labdhāṃśāstu yathāprāptakhaṇḍaghnāstriṃśatoddhṛtāḥ |\nlabdhavarṣādibhirhīnaṃ prāptāyuḥ prasphuṭaṃ bhavet",
+      "workingTranslation": {
+        "ru": "Полученные градусы умножь на соответствующий отрезок и раздели на тридцать. Вычти полученные годы и прочие [единицы времени] из найденного срока жизни, и он будет определён точно.",
+        "en": "Multiply the resulting degrees by the appropriate interval and divide by thirty. Subtract the resulting years and other [units of time] from the lifespan found earlier to obtain the exact span."
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "योगहेतौ शनौ कक्ष्याह्रासोऽन्यैर्वृद्धिरुच्यते ।\nन स्वर्क्षतुङ्गगे नो वा पापमात्रयुतेक्षिते",
-      "iast": "yogahetau śanau kakṣyāhrāso'nyairvṛddhirucyate |\nna svarkṣatuṅgage no vā pāpamātrayutekṣite"
+      "iast": "yogahetau śanau kakṣyāhrāso'nyairvṛddhirucyate |\nna svarkṣatuṅgage no vā pāpamātrayutekṣite",
+      "workingTranslation": {
+        "ru": "Когда причиной йоги служит Шани, разряд понижается. Другие говорят о повышении. [Понижения] нет, если он в своём знаке или в возвышении, а также если он в соединении лишь с пагубными [грахами] и под их взглядом.",
+        "en": "When Śani causes the yoga, the category is lowered. Others speak of a rise. There is no [lowering] when he is in his own sign or exalted, nor when he is joined to and aspected only by malefics."
+      },
+      "commentary": {
+        "ru": "Возможно «при других [грахах] — повышение». Неясно, относятся ли оба исключения именно к понижению и верно ли pāpamātra «только пагубные».",
+        "en": "Possibly “with other [grahas], an increase”. It is uncertain whether both exceptions concern reduction and whether pāpamātra, “malefics alone”, is correct."
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "लग्नसप्तमगे जीवे शुभमात्रयुतेक्षिते ।\nकथितस्यायुषो विप्र कक्ष्यावृद्धिः प्रजायते",
-      "iast": "lagnasaptamage jīve śubhamātrayutekṣite |\nkathitasyāyuṣo vipra kakṣyāvṛddhiḥ prajāyate"
+      "iast": "lagnasaptamage jīve śubhamātrayutekṣite |\nkathitasyāyuṣo vipra kakṣyāvṛddhiḥ prajāyate",
+      "workingTranslation": {
+        "ru": "Когда Джива в лагне или седьмом [доме] соединён лишь с благими [грахами] и находится под их взглядом, о брахман, разряд названного срока жизни повышается.",
+        "en": "When Jīva in the lagna or seventh [house] is joined to and aspected only by benefics, Brahmin, the category of the lifespan just described rises."
+      }
     },
     {
       "id": "v49",
       "number": "49",
       "kind": "shloka",
       "devanagari": "अनायुश्चेद् भवेदल्पमल्पान्मध्यं प्रजायते ।\nमध्यमाज्जायते दीर्घं दीर्घायुश्चेत्ततोऽधिकम्",
-      "iast": "anāyuśced bhavedalpamalpānmadhyaṃ prajāyate |\nmadhyamājjāyate dīrghaṃ dīrghāyuścettato'dhikam"
+      "iast": "anāyuśced bhavedalpamalpānmadhyaṃ prajāyate |\nmadhyamājjāyate dīrghaṃ dīrghāyuścettato'dhikam",
+      "workingTranslation": {
+        "ru": "Если срок жизни отсутствовал, он становится коротким, из короткого — средним, из среднего — долгим. Если жизнь уже долгая, то становится ещё дольше.",
+        "en": "If there was no span of life, it becomes short, a short span becomes medium and a medium one long. If life is already long, it becomes longer still."
+      }
     },
     {
       "id": "v50",
       "number": "50",
       "kind": "shloka",
       "devanagari": "योगहेतौ गुरवेवं कक्ष्यावृद्धेश्च लक्षणम् ।\nएतस्माद् वैपरीत्येन कक्ष्याह्रासः शनौ भवेत्",
-      "iast": "yogahetau guravevaṃ kakṣyāvṛddheśca lakṣaṇam |\netasmād vaiparītyena kakṣyāhrāsaḥ śanau bhavet"
+      "iast": "yogahetau guravevaṃ kakṣyāvṛddheśca lakṣaṇam |\netasmād vaiparītyena kakṣyāhrāsaḥ śanau bhavet",
+      "workingTranslation": {
+        "ru": "Таков признак повышения разряда, когда йога обусловлена Гуру. При Шани разряд понижается в обратном порядке.",
+        "en": "Such is the indication of a rise in category when Guru causes the yoga. With Śani the category falls in the reverse order."
+      }
     },
     {
       "id": "v51",
       "number": "51",
       "kind": "shloka",
       "devanagari": "आयुषो बहुधा भेदाः कथिता भवताऽधुना ।\nकतिधा सा कदाऽनायुरमितायुः कदा भवेत्",
-      "iast": "āyuṣo bahudhā bhedāḥ kathitā bhavatā'dhunā |\nkatidhā sā kadā'nāyuramitāyuḥ kadā bhavet"
+      "iast": "āyuṣo bahudhā bhedāḥ kathitā bhavatā'dhunā |\nkatidhā sā kadā'nāyuramitāyuḥ kadā bhavet",
+      "workingTranslation": {
+        "ru": "Ты только что описал множество различий в сроках жизни. Сколько же всего разрядов? Когда нет срока жизни и когда он безмерен?",
+        "en": "You have just described many distinctions in the span of life. How many categories are there? When is there no span of life, and when is it immeasurable?"
+      }
     },
     {
       "id": "v52",
       "number": "52",
       "kind": "shloka",
       "devanagari": "बालारिष्टं योगारिष्टमल्पं मध्यञ्च दीर्घकम् ।\nदिव्यं चैवाऽमितं चैवं सप्तधायुः प्रकीर्तितम्",
-      "iast": "bālāriṣṭaṃ yogāriṣṭamalpaṃ madhyañca dīrghakam |\ndivyaṃ caivā'mitaṃ caivaṃ saptadhāyuḥ prakīrtitam"
+      "iast": "bālāriṣṭaṃ yogāriṣṭamalpaṃ madhyañca dīrghakam |\ndivyaṃ caivā'mitaṃ caivaṃ saptadhāyuḥ prakīrtitam",
+      "workingTranslation": {
+        "ru": "Называют семь разрядов жизни — баларишта, йогаришта, короткая, средняя, долгая, божественная и безмерная жизнь.",
+        "en": "Seven categories of life are named — bālāriṣṭa, yogāriṣṭa, short, medium, long, divine and immeasurable life."
+      }
     },
     {
       "id": "v53",
       "number": "53",
       "kind": "shloka",
       "devanagari": "बालारिष्टे समा अष्टौ योगारिष्टे च विंशतिः ।\nद्वात्रिंशद् वत्ररा अल्पे चतुष्षष्टिस्तु मध्यमे",
-      "iast": "bālāriṣṭe samā aṣṭau yogāriṣṭe ca viṃśatiḥ |\ndvātriṃśad vatrarā alpe catuṣṣaṣṭistu madhyame"
+      "iast": "bālāriṣṭe samā aṣṭau yogāriṣṭe ca viṃśatiḥ |\ndvātriṃśad vatrarā alpe catuṣṣaṣṭistu madhyame",
+      "workingTranslation": {
+        "ru": "При балариште — восемь лет, при йогариште — двадцать, при короткой жизни — тридцать два года, при средней — шестьдесят четыре.",
+        "en": "For bālāriṣṭa there are eight years, for yogāriṣṭa twenty, for a short life thirty-two years, for a medium life sixty-four."
+      },
+      "commentary": {
+        "ru": "Для короткой и средней жизни здесь по одному числу, тогда как в ст. 42–43 приведены ряды по три.",
+        "en": "Short and medium lifespans have one figure each here, compared with three each in verses 42–43."
+      }
     },
     {
       "id": "v54",
       "number": "54",
       "kind": "shloka",
       "devanagari": "विंशाधिकश्तं दीर्घे दिव्ये वर्षसहस्रकम् ।\nतदूर्ध्वममितं पुण्यैरमितैराप्यते जनैः",
-      "iast": "viṃśādhikaśtaṃ dīrghe divye varṣasahasrakam |\ntadūrdhvamamitaṃ puṇyairamitairāpyate janaiḥ"
+      "iast": "viṃśādhikaśtaṃ dīrghe divye varṣasahasrakam |\ntadūrdhvamamitaṃ puṇyairamitairāpyate janaiḥ",
+      "workingTranslation": {
+        "ru": "При долгой жизни — сто двадцать лет, при божественной — тысяча. Свыше того жизнь безмерна, и люди достигают её безмерными заслугами.",
+        "en": "For a long life there are a hundred and twenty years, for a divine life a thousand. Beyond that life is immeasurable, and people attain it through immeasurable merit."
+      }
     },
     {
       "id": "v55",
       "number": "55",
       "kind": "shloka",
       "devanagari": "चन्द्रेज्यौ च कुलीरांगे ज्न्! असिअतु केन्द्रसंस्थितौ ।\nअन्ये त्र्यायारिगाः खेटा अमितायुस्तदा भवेत्",
-      "iast": "candrejyau ca kulīrāṃge jn! asiatu kendrasaṃsthitau |\nanye tryāyārigāḥ kheṭā amitāyustadā bhavet"
+      "iast": "candrejyau ca kulīrāṃge jn! asiatu kendrasaṃsthitau |\nanye tryāyārigāḥ kheṭā amitāyustadā bhavet",
+      "workingTranslation": {
+        "ru": "Если Чандра и Иджья в лагне Кулиры, [Джня и Сита] стоят в кендре, а остальные кхеты в третьем [доме], Ае и Ари, тогда жизнь безмерна.",
+        "en": "If Candra and Ijya are in the lagna of Kulīra, [Jña and Sita] occupy a kendra, and the remaining kheṭas are in the third [house], Āya and Ari, then life is immeasurable."
+      },
+      "commentary": {
+        "ru": "Имена грах в кендре восстановлены с большой неуверенностью. В обеих записях источника внутри строки стоит восклицательный знак.",
+        "en": "The names of the grahas in the kendra are highly conjectural. Both scripts have an exclamation mark within the line."
+      }
     },
     {
       "id": "v56",
       "number": "56",
       "kind": "shloka",
       "devanagari": "सौम्याः केन्द्रत्रिकोणस्थाः पापास्त्र्यायारिगास्तथा ।\nशुभराशौ स्थिते रन्ध्रे दिव्यमायुस्तदा भवेत्",
-      "iast": "saumyāḥ kendratrikoṇasthāḥ pāpāstryāyārigāstathā |\nśubharāśau sthite randhre divyamāyustadā bhavet"
+      "iast": "saumyāḥ kendratrikoṇasthāḥ pāpāstryāyārigāstathā |\nśubharāśau sthite randhre divyamāyustadā bhavet",
+      "workingTranslation": {
+        "ru": "Если благие [грахи] в кендрах и триконах, а пагубные в третьем [доме], Ае и Ари и если Рандхра приходится на благой раши, тогда жизнь божественна.",
+        "en": "If benefics are in kendras and trikoṇas, malefics in the third [house], Āya and Ari, and Randhra falls in a benefic rāśi, then the lifespan is divine."
+      }
     },
     {
       "id": "v57",
       "number": "57",
       "kind": "shloka",
       "devanagari": "गोपुरांशे गुरौ केन्द्रे शुक्रे पारावतांशके ।\nत्रिकोणे कर्कटे लग्ने युगान्तायुस्तदा द्विज",
-      "iast": "gopurāṃśe gurau kendre śukre pārāvatāṃśake |\ntrikoṇe karkaṭe lagne yugāntāyustadā dvija"
+      "iast": "gopurāṃśe gurau kendre śukre pārāvatāṃśake |\ntrikoṇe karkaṭe lagne yugāntāyustadā dvija",
+      "workingTranslation": {
+        "ru": "Если Гуру в кендре в амше Гопура, Шукра в триконе в амшаке Паравата, а лагна в Каркате, тогда, о дваждырождённый, жизнь длится до конца юги.",
+        "en": "If Guru is in a kendra in the aṃśa of Gopura, Śukra in a trikoṇa in the aṃśaka of Pārāvata, and the lagna in Karkaṭa, then, twice-born one, life lasts to the end of the yuga."
+      },
+      "commentary": {
+        "ru": "trikoṇe отнесено к Шукре по параллели с первым условием о Гуру.",
+        "en": "trikoṇe is taken with Śukra by analogy with the first condition concerning Guru."
+      }
     },
     {
       "id": "v58",
       "number": "58",
       "kind": "shloka",
       "devanagari": "देवलोकांशके मन्दे कुजे पारावतांशके ।\nगुरौ सिंहासनांशेऽङ्गे जातो मुनिसमो भवेत्",
-      "iast": "devalokāṃśake mande kuje pārāvatāṃśake |\ngurau siṃhāsanāṃśe'ṅge jāto munisamo bhavet"
+      "iast": "devalokāṃśake mande kuje pārāvatāṃśake |\ngurau siṃhāsanāṃśe'ṅge jāto munisamo bhavet",
+      "workingTranslation": {
+        "ru": "Если Манда в амшаке Девалока, Куджа в амшаке Паравата, а Гуру в амше Симхасана занимает лагну, рождённый будет равен мудрецу.",
+        "en": "If Manda is in the aṃśaka of Devaloka, Kuja in the aṃśaka of Pārāvata and Guru occupies the lagna while in the aṃśa of Siṃhāsana, the person born will be the equal of a sage."
+      },
+      "commentary": {
+        "ru": "aṅge означает «в лагне» (в первом доме) и относится только к Гуру. В двух других редакциях на этом месте прямо стоит lagne. Сравнение с мудрецом (munisamaḥ) может касаться именно продолжительности жизни.",
+        "en": "Here aṅge means “in the lagna” (the first house) and applies only to Guru. Two other editions read lagne explicitly. The comparison with a sage (munisamaḥ) may concern lifespan specifically."
+      }
     },
     {
       "id": "v59",
       "number": "59",
       "kind": "shloka",
       "devanagari": "सुयोगैर्वर्ध्यते ह्यायुः कुयोगैर्हीयते तथा ।\nअतो योगानहं वक्ष्ये पूर्णमध्याल्पकारकान्",
-      "iast": "suyogairvardhyate hyāyuḥ kuyogairhīyate tathā |\nato yogānahaṃ vakṣye pūrṇamadhyālpakārakān"
+      "iast": "suyogairvardhyate hyāyuḥ kuyogairhīyate tathā |\nato yogānahaṃ vakṣye pūrṇamadhyālpakārakān",
+      "workingTranslation": {
+        "ru": "Благие йоги продлевают жизнь, дурные её сокращают. Поэтому я расскажу о йогах, дающих полный, средний и короткий срок жизни.",
+        "en": "Good yogas lengthen life, while bad yogas shorten it. I shall therefore describe the yogas that give a full, medium or short span of life."
+      }
     },
     {
       "id": "v60",
       "number": "60",
       "kind": "shloka",
       "devanagari": "केन्द्रे शुभग्रहैर्युक्ते लग्नेशे च शुभान्विते ।\nसन्दृष्टे गुरुणा वाऽपि पूर्णमायुयुस्तदा भवेत्",
-      "iast": "kendre śubhagrahairyukte lagneśe ca śubhānvite |\nsandṛṣṭe guruṇā vā'pi pūrṇamāyuyustadā bhavet"
+      "iast": "kendre śubhagrahairyukte lagneśe ca śubhānvite |\nsandṛṣṭe guruṇā vā'pi pūrṇamāyuyustadā bhavet",
+      "workingTranslation": {
+        "ru": "Если кендра занята благими грахами, а владыка лагны соединён с благой [грахой] либо находится под взглядом Гуру, тогда срок жизни полный.",
+        "en": "If a kendra is occupied by benefic grahas and the lord of the lagna is joined to a benefic or aspected by Guru, the lifespan is full."
+      }
     },
     {
       "id": "v61",
       "number": "61",
       "kind": "shloka",
       "devanagari": "केन्द्रस्थिते विलग्नेशे गुरुशुक्रसमन्विते ।\nताभ्यां निरीक्षिते वाऽपि पूर्णमायुर्विनिर्दिशेत्",
-      "iast": "kendrasthite vilagneśe guruśukrasamanvite |\ntābhyāṃ nirīkṣite vā'pi pūrṇamāyurvinirdiśet"
+      "iast": "kendrasthite vilagneśe guruśukrasamanvite |\ntābhyāṃ nirīkṣite vā'pi pūrṇamāyurvinirdiśet",
+      "workingTranslation": {
+        "ru": "Когда владыка лагны стоит в кендре в соединении с Гуру и Шукрой либо под взглядом их обоих, предскажи полный срок жизни.",
+        "en": "When the lord of the lagna occupies a kendra in conjunction with Guru and Śukra or under the aspect of both, predict a full span of life."
+      }
     },
     {
       "id": "v62",
       "number": "62",
       "kind": "shloka",
       "devanagari": "उच्चस्थितैस्त्रिभिः खेटैर्लग्नरन्ध्रशसंयुतैः ।\nअष्टमे पापहीने च पूर्णमायुर्विनिर्दिशेत्",
-      "iast": "uccasthitaistribhiḥ kheṭairlagnarandhraśasaṃyutaiḥ |\naṣṭame pāpahīne ca pūrṇamāyurvinirdiśet"
+      "iast": "uccasthitaistribhiḥ kheṭairlagnarandhraśasaṃyutaiḥ |\naṣṭame pāpahīne ca pūrṇamāyurvinirdiśet",
+      "workingTranslation": {
+        "ru": "Когда три кхеты в возвышении соединены с владыками лагны и Рандхры, а восьмой [дом] свободен от пагубных [грах], предскажи полный срок жизни.",
+        "en": "When three exalted kheṭas are joined to the lords of the lagna and Randhra and the eighth [house] is free from malefics, predict a full span of life."
+      },
+      "commentary": {
+        "ru": "Возможен и разбор «соединены с лагной и владыкой Рандхры».",
+        "en": "Possibly “conjoined with the lagna and the lord of Randhra”."
+      }
     },
     {
       "id": "v63",
       "number": "63",
       "kind": "shloka",
       "devanagari": "अष्टमस्थैस्त्रिभि खेटैः स्वोच्चमित्रस्ववर्गगैः ।\nलग्नेशे बलसंयुक्ते दीर्घमायुस्तदा भवेत्",
-      "iast": "aṣṭamasthaistribhi kheṭaiḥ svoccamitrasvavargagaiḥ |\nlagneśe balasaṃyukte dīrghamāyustadā bhavet"
+      "iast": "aṣṭamasthaistribhi kheṭaiḥ svoccamitrasvavargagaiḥ |\nlagneśe balasaṃyukte dīrghamāyustadā bhavet",
+      "workingTranslation": {
+        "ru": "Если три кхеты в восьмом [доме] занимают свою уччу, варгу друга или собственную варгу, а владыка лагны силён, жизнь будет долгой.",
+        "en": "If three kheṭas in the eighth [house] occupy their ucca, a friend’s varga or their own varga, and the lord of the lagna is strong, life will be long."
+      },
+      "commentary": {
+        "ru": "Возможно, varga относится только к последнему члену сложения, а mitra означает знак друга.",
+        "en": "varga may apply only to the last element, with mitra meaning a friend’s sign."
+      }
     },
     {
       "id": "v64",
       "number": "64",
       "kind": "shloka",
       "devanagari": "स्वभोच्चस्थेन केनापि नभौगेन समन्वितः ।\nअष्टमेशः शनिर्वापि दीर्घमायुर्विनिर्दिशेत्",
-      "iast": "svabhoccasthena kenāpi nabhaugena samanvitaḥ |\naṣṭameśaḥ śanirvāpi dīrghamāyurvinirdiśet"
+      "iast": "svabhoccasthena kenāpi nabhaugena samanvitaḥ |\naṣṭameśaḥ śanirvāpi dīrghamāyurvinirdiśet",
+      "workingTranslation": {
+        "ru": "Если владыка восьмого [дома] или Шани соединён с каким-либо обитателем неба в его собственном знаке или в возвышении, предскажи долгую жизнь.",
+        "en": "If the lord of the eighth [house] or Śani is joined to any dweller in the sky in its own sign or exalted, predict a long life."
+      }
     },
     {
       "id": "v65",
       "number": "65",
       "kind": "shloka",
       "devanagari": "त्रिषडायगतैः पापैः शुभैः केन्द्रत्रिकोणगैः ।\nलग्नेशे बलसंयुक्ते दीर्घमायुर्विनिर्दिशेत्",
-      "iast": "triṣaḍāyagataiḥ pāpaiḥ śubhaiḥ kendratrikoṇagaiḥ |\nlagneśe balasaṃyukte dīrghamāyurvinirdiśet"
+      "iast": "triṣaḍāyagataiḥ pāpaiḥ śubhaiḥ kendratrikoṇagaiḥ |\nlagneśe balasaṃyukte dīrghamāyurvinirdiśet",
+      "workingTranslation": {
+        "ru": "Если пагубные [грахи] в третьем, шестом [домах] и Ае, благие — в кендрах и триконах, а владыка лагны силён, предскажи долгую жизнь.",
+        "en": "If malefics are in the third, the sixth and Āya, benefics in kendras and trikoṇas, and the lord of the lagna is strong, predict a long life."
+      }
     },
     {
       "id": "v66",
       "number": "66",
       "kind": "shloka",
       "devanagari": "षट्सप्तरन्ध्रभवेषु शुभखेटयुतेषु च ।\nत्रिभवेषु च पापेषु पूर्णमायुर्विनिर्दिशेत्",
-      "iast": "ṣaṭsaptarandhrabhaveṣu śubhakheṭayuteṣu ca |\ntribhaveṣu ca pāpeṣu pūrṇamāyurvinirdiśet"
+      "iast": "ṣaṭsaptarandhrabhaveṣu śubhakheṭayuteṣu ca |\ntribhaveṣu ca pāpeṣu pūrṇamāyurvinirdiśet",
+      "workingTranslation": {
+        "ru": "Если шестая и седьмая бхавы, а также Рандхра, заняты благими кхетами, а в третьем и одиннадцатом [домах] стоят пагубные [грахи], предскажи полный срок жизни.",
+        "en": "If the sixth and seventh bhāvas and Randhra are occupied by benefic kheṭas, and malefics occupy the third and eleventh [houses], predict a full span of life."
+      },
+      "commentary": {
+        "ru": "Возможны и другие разборы, в том числе tribhaveṣu «в трёх домах». Повтор bhaveṣu не позволяет уверенно определить оба ряда.",
+        "en": "Alternatives include tribhaveṣu, “in three houses”. Repeated bhaveṣu obscures the two series."
+      }
     },
     {
       "id": "v67",
       "number": "67",
       "kind": "shloka",
       "devanagari": "शत्रुव्ययगताः पापा लग्नेशो यदि केन्द्रगः ।\nरविमित्रं च रन्ध्रेशः पूर्णमायुस्तथापि हि",
-      "iast": "śatruvyayagatāḥ pāpā lagneśo yadi kendragaḥ |\nravimitraṃ ca randhreśaḥ pūrṇamāyustathāpi hi"
+      "iast": "śatruvyayagatāḥ pāpā lagneśo yadi kendragaḥ |\nravimitraṃ ca randhreśaḥ pūrṇamāyustathāpi hi",
+      "workingTranslation": {
+        "ru": "Если пагубные [грахи] в Шатру и Вьяе, владыка лагны в кендре, а владыка Рандхры — друг Рави, то и тогда срок жизни полный.",
+        "en": "If malefics occupy Śatru and Vyaya, the lord of the lagna is in a kendra and the lord of Randhra is a friend of Ravi, then too the lifespan is full."
+      }
     },
     {
       "id": "v68",
       "number": "68",
       "kind": "shloka",
       "devanagari": "आयुः स्थानस्थिताः पापाः कर्मेशः स्वोच्चगो यदा ।\nतथापि दीर्घमायु स्यात् विज्ञेयं द्विजसत्तम",
-      "iast": "āyuḥ sthānasthitāḥ pāpāḥ karmeśaḥ svoccago yadā |\ntathāpi dīrghamāyu syāt vijñeyaṃ dvijasattama"
+      "iast": "āyuḥ sthānasthitāḥ pāpāḥ karmeśaḥ svoccago yadā |\ntathāpi dīrghamāyu syāt vijñeyaṃ dvijasattama",
+      "workingTranslation": {
+        "ru": "Когда пагубные [грахи] стоят в месте жизни, а владыка Кармы в своей учче, знай, о лучший из дваждырождённых, что и тогда жизнь будет долгой.",
+        "en": "When malefics occupy the place of life and the lord of Karma is in his ucca, know, best of the twice-born, that life will be long in this case too."
+      }
     },
     {
       "id": "v69",
       "number": "69",
       "kind": "shloka",
       "devanagari": "द्विस्वभावगृहे लग्ने लग्नेशे केन्द्रसंस्थिते ।\nस्वोच्चराशित्रिकोणे वा दीर्घमायुर्विनिर्दिशेत्",
-      "iast": "dvisvabhāvagṛhe lagne lagneśe kendrasaṃsthite |\nsvoccarāśitrikoṇe vā dīrghamāyurvinirdiśet"
+      "iast": "dvisvabhāvagṛhe lagne lagneśe kendrasaṃsthite |\nsvoccarāśitrikoṇe vā dīrghamāyurvinirdiśet",
+      "workingTranslation": {
+        "ru": "Когда лагна в знаке двойственной природы, а владыка лагны в кендре, в раши своего возвышения либо в триконе, предскажи долгую жизнь.",
+        "en": "When the lagna is in a sign of dual nature and its lord is in a kendra, in the rāśi of his exaltation or in a trikoṇa, predict a long life."
+      },
+      "commentary": {
+        "ru": "Возможно и чтение svoccarāśitrikoṇe «в триконе от раши своего возвышения».",
+        "en": "Possibly svoccarāśitrikoṇe, “in a trikoṇa from the sign of its exaltation”."
+      }
     },
     {
       "id": "v70",
       "number": "70",
       "kind": "shloka",
       "devanagari": "द्विस्वभावगृहे लग्ने लग्नेशाद् बलसंयुतात् ।\nद्वौ पापौ यदि केन्द्रस्थौ दीर्घमायुस्तदा भवेत्",
-      "iast": "dvisvabhāvagṛhe lagne lagneśād balasaṃyutāt |\ndvau pāpau yadi kendrasthau dīrghamāyustadā bhavet"
+      "iast": "dvisvabhāvagṛhe lagne lagneśād balasaṃyutāt |\ndvau pāpau yadi kendrasthau dīrghamāyustadā bhavet",
+      "workingTranslation": {
+        "ru": "Если лагна в знаке двойственной природы, а две пагубные [грахи] стоят в кендрах от сильного владыки лагны, тогда жизнь будет долгой.",
+        "en": "If the lagna is in a sign of dual nature and two malefics occupy kendras from the strong lord of the lagna, life will be long."
+      }
     },
     {
       "id": "v71",
       "number": "71",
       "kind": "shloka",
       "devanagari": "लग्नाष्टमेशयोर्मध्ये यः खेटः प्रबलो भवेत् ।\nतस्मिन् केन्द्रगते दीर्घ मध्यं पणफरस्थिते",
-      "iast": "lagnāṣṭameśayormadhye yaḥ kheṭaḥ prabalo bhavet |\ntasmin kendragate dīrgha madhyaṃ paṇapharasthite"
+      "iast": "lagnāṣṭameśayormadhye yaḥ kheṭaḥ prabalo bhavet |\ntasmin kendragate dīrgha madhyaṃ paṇapharasthite",
+      "workingTranslation": {
+        "ru": "Из двух кхет, владыки лагны и владыки восьмого [дома], возьми более сильную. Если она в кендре, жизнь долгая, если в панапхаре — средней длины…",
+        "en": "Of the two kheṭas ruling the lagna and the eighth [house], take the stronger. If it is in a kendra, life is long, if in a paṇaphara, of medium length…"
+      }
     },
     {
       "id": "v72",
       "number": "72",
       "kind": "shloka",
       "devanagari": "आपोक्लिमे स्थिते स्वल्पमायुर्भवति निश्चितम् ।\nलग्नेशे च रवेर्मित्रे दीर्घंमायुः समे समम्",
-      "iast": "āpoklime sthite svalpamāyurbhavati niścitam |\nlagneśe ca ravermitre dīrghaṃmāyuḥ same samam"
+      "iast": "āpoklime sthite svalpamāyurbhavati niścitam |\nlagneśe ca ravermitre dīrghaṃmāyuḥ same samam",
+      "workingTranslation": {
+        "ru": "…а если в апоклиме, жизнь определённо коротка. Если владыка лагны — друг Рави, жизнь долгая, если нейтрален — средняя…",
+        "en": "…and if in an āpoklima, life is certainly short. If the lord of the lagna is a friend of Ravi, life is long, if neutral, of medium length…"
+      }
     },
     {
       "id": "v73",
       "number": "73",
       "kind": "shloka",
       "devanagari": "शत्रौ स्वल्पं वदेदित्थमष्टमेशादपि स्मृतम् ।\nमित्रमध्याऽरिभावस्थे तस्मिन्नेवं फलं वदेत्",
-      "iast": "śatrau svalpaṃ vadeditthamaṣṭameśādapi smṛtam |\nmitramadhyā'ribhāvasthe tasminnevaṃ phalaṃ vadet"
+      "iast": "śatrau svalpaṃ vadeditthamaṣṭameśādapi smṛtam |\nmitramadhyā'ribhāvasthe tasminnevaṃ phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "…если враг — предскажи короткую жизнь. Такое же правило приводят и для владыки восьмого [дома]. По тому, в каких он отношениях — дружеских, нейтральных или враждебных, — и предскажи плод.",
+        "en": "…if an enemy, predict a short life. The same rule is given for the lord of the eighth [house]. Predict the result accordingly, whether his relationship is friendly, neutral or hostile."
+      },
+      "commentary": {
+        "ru": "Возможно, имеются в виду дома друга, нейтральной грахи и врага.",
+        "en": "The houses of a friend, a neutral graha and an enemy may be intended."
+      }
     },
     {
       "id": "v74",
       "number": "74",
       "kind": "shloka",
       "devanagari": "सहजाधीशभूपुत्रौ द्वौ रन्ध्रेशशनैश्चरौ ।\nअस्तौ वा पापदृग्युक्तौ स्वल्पमायुः प्रयच्छतः",
-      "iast": "sahajādhīśabhūputrau dvau randhreśaśanaiścarau |\nastau vā pāpadṛgyuktau svalpamāyuḥ prayacchataḥ"
+      "iast": "sahajādhīśabhūputrau dvau randhreśaśanaiścarau |\nastau vā pāpadṛgyuktau svalpamāyuḥ prayacchataḥ",
+      "workingTranslation": {
+        "ru": "Владыка Сахаджи и Бхупутра дают короткую жизнь, если оба зашли либо находятся под взглядом пагубных [грах]. [То же относится к паре] владыки Рандхры и Шанайшчары.",
+        "en": "The lord of Sahaja and Bhūputra give a short life if both have set or receive a malefic aspect. [The same applies to the pair formed by] the lord of Randhra and Śanaiścara."
+      },
+      "commentary": {
+        "ru": "Неясно, достаточно ли одной пары или требуются обе. pāpadṛgyuktau может включать и соединение с пагубными грахами.",
+        "en": "One pair may suffice or both may be required. pāpadṛgyuktau could include conjunction with malefics."
+      }
     },
     {
       "id": "v75",
       "number": "75",
       "kind": "shloka",
       "devanagari": "षष्ठेऽष्टमे व्यये वाऽपि लग्नेशे पापसंयुते ।\nस्व पायुरनपत्यो वा शुभदृग्योगवर्जिते",
-      "iast": "ṣaṣṭhe'ṣṭame vyaye vā'pi lagneśe pāpasaṃyute |\nsva pāyuranapatyo vā śubhadṛgyogavarjite"
+      "iast": "ṣaṣṭhe'ṣṭame vyaye vā'pi lagneśe pāpasaṃyute |\nsva pāyuranapatyo vā śubhadṛgyogavarjite",
+      "workingTranslation": {
+        "ru": "Когда владыка лагны в шестом, восьмом [доме] или в Вьяе соединён с пагубной [грахой], без взгляда благой и без соединения с ней, человек будет недолговечен либо бездетен.",
+        "en": "When the lord of the lagna in the sixth, eighth or Vyaya is joined to a malefic and receives neither the aspect nor the conjunction of a benefic, the person will be short-lived or childless."
+      }
     },
     {
       "id": "v76",
       "number": "76",
       "kind": "shloka",
       "devanagari": "चतुष्ट्यगते पापे शुभदृष्टिविवर्जिते ।\nबलहीने विग्लनेशे स्वल्पमायुर्विनिर्दिशेत्",
-      "iast": "catuṣṭyagate pāpe śubhadṛṣṭivivarjite |\nbalahīne viglaneśe svalpamāyurvinirdiśet"
+      "iast": "catuṣṭyagate pāpe śubhadṛṣṭivivarjite |\nbalahīne viglaneśe svalpamāyurvinirdiśet",
+      "workingTranslation": {
+        "ru": "Если в одном из четырёх [углов] стоит пагубная [граха], лишённая взгляда благой, а владыка лагны слаб, предскажи короткую жизнь.",
+        "en": "If a malefic occupies one of the four [angles] without a benefic aspect and the lord of the lagna is weak, predict a short life."
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду вся группа четырёх углов.",
+        "en": "All four angles may be intended."
+      }
     },
     {
       "id": "v77",
       "number": "77",
       "kind": "shloka",
       "devanagari": "व्ययार्थौ पापसंयुक्तौ शुभदृग्योगवर्जितौ ।\nस्वल्पमायुस्तदा ज्ञेयं निर्विशंकं द्विजोत्तम",
-      "iast": "vyayārthau pāpasaṃyuktau śubhadṛgyogavarjitau |\nsvalpamāyustadā jñeyaṃ nirviśaṃkaṃ dvijottama"
+      "iast": "vyayārthau pāpasaṃyuktau śubhadṛgyogavarjitau |\nsvalpamāyustadā jñeyaṃ nirviśaṃkaṃ dvijottama",
+      "workingTranslation": {
+        "ru": "Когда Вьяя и Артха заняты пагубными [грахами], без взглядов благих и без соединений с ними, знай, о лучший из дваждырождённых, что жизнь, без сомнения, коротка.",
+        "en": "When Vyaya and Artha are occupied by malefics, free from benefic aspects and conjunctions, know, best of the twice-born, that life is undoubtedly short."
+      }
     },
     {
       "id": "v78",
       "number": "78",
       "kind": "shloka",
       "devanagari": "लग्नरन्ध्रेशयोरेवं दुःस्थयोर्बलहीनयोः ।\nस्वल्पमायुर्बुधैर्ज्ञेयं मिश्रयोगाच्च मध्यमम्",
-      "iast": "lagnarandhreśayorevaṃ duḥsthayorbalahīnayoḥ |\nsvalpamāyurbudhairjñeyaṃ miśrayogācca madhyamam"
+      "iast": "lagnarandhreśayorevaṃ duḥsthayorbalahīnayoḥ |\nsvalpamāyurbudhairjñeyaṃ miśrayogācca madhyamam",
+      "workingTranslation": {
+        "ru": "Так же, когда владыки лагны и Рандхры стоят неблагоприятно и лишены силы, знатокам следует считать жизнь короткой. При смешанной йоге срок жизни средний.",
+        "en": "Likewise, when the lords of the lagna and Randhra are ill-placed and weak, the discerning should judge life to be short. With a mixed yoga the span is of medium length."
+      }
     }
   ]
 }

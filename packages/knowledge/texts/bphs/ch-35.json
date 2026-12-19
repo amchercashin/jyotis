@@ -1,341 +1,649 @@
 {
   "schemaVersion": 1,
   "treatiseId": "bphs",
-  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "edition": "Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. 205–213",
   "chapter": "35",
   "title": {
     "ru": "Набхаса-йоги",
     "en": "Nabhasa yogas"
   },
   "attribution": {
-    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74912",
+    "sanskritSource": "https://archive.org/details/hpyq-brihat-parashara-hora-shastram-by-parashara-praudh/page/n216/mode/1up",
     "translationNote": {
-      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
-      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+      "ru": "Ситарама Джха, 2-е изд., Бенарес, 1952, с. 205–213. Санскритские строфы набраны по скану eGangotri. Деванагари восстановлена из IAST. Рабочие переводы на русский и английский сверены с этим текстом в ходе внутренней ИИ-проверки.",
+      "en": "Sītārāma Jhā, 2nd ed., Banaras, 1952, pp. 205–213. Sanskrit stanzas transcribed from the eGangotri scan. Devanagari generated from IAST. The Russian and English working translations were checked against this text in an internal AI review."
     }
+  },
+  "intro": {
+    "ru": "В Викитеке здесь повторяется текст главы 34. Глава 35 приведена по изданию Ситарамы Джха 1952 года.",
+    "en": "Wikisource repeats chapter 34 here. Chapter 35 follows Sītārāma Jhā’s 1952 edition."
   },
   "passages": [
     {
       "id": "v1",
       "number": "1",
       "kind": "shloka",
-      "devanagari": "कारकांशवशादेवं फलं प्रोक्तं मया द्विज।\nअथ भावाधिपत्येन ग्रहयोगफलं स्रृणु",
-      "iast": "kārakāṃśavaśādevaṃ phalaṃ proktaṃ mayā dvija|\natha bhāvādhipatyena grahayogaphalaṃ srṛṇu"
+      "devanagari": "अधुना नाभसा योगाः कथ्यन्ते द्विजसत्तम।\nद्वात्रिंशत् तत्प्रभेदास्तु शतघ्नाष्टादशोन्मिताः",
+      "iast": "adhunā nābhasā yogāḥ kathyante dvijasattama|\ndvātriṃśat tatprabhedāstu śataghnāṣṭādaśonmitāḥ",
+      "workingTranslation": {
+        "ru": "Теперь, лучший из дваждырождённых, речь пойдёт о набхаса-йогах. Их тридцать две, а разновидностей насчитывают восемнадцать сотен.",
+        "en": "Now, best of the twice-born, the Nābhasa yogas will be described. They number thirty-two, and their varieties amount to eighteen hundred."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
-      "devanagari": "केन्द्राधिपतयः सौम्या ना दिशन्ति शुभं फलम्।\nक्रूरा नैवाऽशुभं कुर्युः शुभदाश्च त्रिकोणपाः",
-      "iast": "kendrādhipatayaḥ saumyā nā diśanti śubhaṃ phalam|\nkrūrā naivā'śubhaṃ kuryuḥ śubhadāśca trikoṇapāḥ"
+      "devanagari": "आश्रयाख्यास्त्रयो योगा दलसंज्ञं द्वयं ततः।\nआकृतिर्विंशतिः संख्याः सप्त योगाः प्रकीर्तिताः",
+      "iast": "āśrayākhyāstrayo yogā dalasaṃjñaṃ dvayaṃ tataḥ|\nākṛtirviṃśatiḥ saṃkhyāḥ sapta yogāḥ prakīrtitāḥ",
+      "workingTranslation": {
+        "ru": "Три йоги носят имя Ашрая, ещё две зовутся Дала. К Акрити относят двадцать йог, к Санкхье — семь.",
+        "en": "Three yogas bear the name Āśraya and two are called Dala. Twenty yogas are classed as Ākṛti and seven as Saṃkhyā."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
-      "devanagari": "लग्नं केन्द्रत्रिकोणत्वाद् विशेषेण शुभप्रदम्।\nपञ्चमं नवमं चैव विशेषधनमुच्यते",
-      "iast": "lagnaṃ kendratrikoṇatvād viśeṣeṇa śubhapradam|\npañcamaṃ navamaṃ caiva viśeṣadhanamucyate"
+      "devanagari": "रज्जुश्च मुसलश्चैव नलश्चेत्याश्रयास्त्रयः।\nमालाख्यः सर्पसंज्ञश्च दलयोगौ प्रकीर्तितौ",
+      "iast": "rajjuśca musalaścaiva nalaścetyāśrayāstrayaḥ|\nmālākhyaḥ sarpasaṃjñaśca dalayogau prakīrtitau",
+      "workingTranslation": {
+        "ru": "Три Ашрая-йоги — Раджджу, Мусала и Нала. Две Дала-йоги известны под именами Мала и Сарпа.",
+        "en": "The three Āśraya yogas are Rajju, Musala and Nala. The two Dala yogas are known as Mālā and Sarpa."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
-      "devanagari": "सप्तमं दशमं चैव विशेषसुखमुच्यते।\nत्रिषडायाधिपाः सर्वे ग्रहाः पापफलाः स्मृताः",
-      "iast": "saptamaṃ daśamaṃ caiva viśeṣasukhamucyate|\ntriṣaḍāyādhipāḥ sarve grahāḥ pāpaphalāḥ smṛtāḥ"
+      "devanagari": "गदाख्यः शकटाख्यश्च शृङ्गाटकविहगमौ।\nहलवज्रयवाश्चैव कमलं वापियूपकौ",
+      "iast": "gadākhyaḥ śakaṭākhyaśca śṛṅgāṭakavihagamau|\nhalavajrayavāścaiva kamalaṃ vāpiyūpakau",
+      "workingTranslation": {
+        "ru": "Гада, Шаката, Шрингатака, Вихагама, Хала, Ваджра, Ява, Камала, Вапи и Юпа…",
+        "en": "Gadā, Śakaṭa, Śṛṅgāṭaka, Vihagama, Hala, Vajra, Yava, Kamala, Vāpī and Yūpa…"
+      },
+      "commentary": {
+        "ru": "Вихагама в 35.9 и 35.25 названа Вихага. В определениях Вихага предшествует Шрингатаке.",
+        "en": "Vihagama is called Vihaga in 35.9 and 35.25. In the definitions Vihaga precedes Śṛṅgāṭaka."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
-      "devanagari": "व्ययद्वितीयरन्ध्रेशाः साहचर्यात् फलप्रदाः।\nस्थानान्तरानुरोधात्ते प्रबलाश्चोत्तरोत्तरम्",
-      "iast": "vyayadvitīyarandhreśāḥ sāhacaryāt phalapradāḥ|\nsthānāntarānurodhātte prabalāścottarottaram"
+      "devanagari": "शरशक्तिदण्डनौकाकूटच्छत्रधनूंषि च।\nअर्धचन्द्रस्तु चक्रं च समुद्रश्चेति विंशतिः",
+      "iast": "śaraśaktidaṇḍanaukākūṭacchatradhanūṃṣi ca|\nardhacandrastu cakraṃ ca samudraśceti viṃśatiḥ",
+      "workingTranslation": {
+        "ru": "…Шара, Шакти, Данда, Наука, Кута, Чхатра, Дханус, Ардхачандра, Чакра и Самудра — всего двадцать.",
+        "en": "…Śara, Śakti, Daṇḍa, Naukā, Kūṭa, Chatra, Dhanus, Ardhacandra, Cakra and Samudra make twenty in all."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
-      "devanagari": "तत्र भाग्यव्ययेशत्वाद्रन्ध्रेशो न शुभप्रदः।\nत्रिमदायाधिपत्वेऽथो कोणपत्वे तु सत्फलः",
-      "iast": "tatra bhāgyavyayeśatvādrandhreśo na śubhapradaḥ|\ntrimadāyādhipatve'tho koṇapatve tu satphalaḥ"
+      "devanagari": "संख्याख्या वल्लकीदामपाशकेदारशूलकाः।\nयुगो गोलश्च सप्तैते युक्ता दन्तमिता द्विज",
+      "iast": "saṃkhyākhyā vallakīdāmapāśakedāraśūlakāḥ|\nyugo golaśca saptaite yuktā dantamitā dvija",
+      "workingTranslation": {
+        "ru": "Семь йог Санкхьи — Валлаки, Дама, Паша, Кедара, Шула, Юга и Гола. Все вместе, дваждырождённый, [йоги] числом равны зубам.",
+        "en": "The seven Saṃkhyā yogas are Vallakī, Dāma, Pāśa, Kedāra, Śūla, Yuga and Gola. Taken together, twice-born one, [the yogas] are as many as the teeth."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
-      "devanagari": "उक्तेष्वेषु बली योगो निर्बलस्य प्रबाधकः।\nन रन्ध्रेशत्वदोषोऽत्र सूर्याचन्द्रमसोर्भवेत्",
-      "iast": "ukteṣveṣu balī yogo nirbalasya prabādhakaḥ|\nna randhreśatvadoṣo'tra sūryācandramasorbhavet"
+      "devanagari": "सर्वैश्चरे स्थितै रज्जुः स्थिरस्थैर्मुसलः स्मृतः।\nनलाख्यो द्विस्वभावस्थैराश्रयाख्या इमे स्मृताः",
+      "iast": "sarvaiścare sthitai rajjuḥ sthirasthairmusalaḥ smṛtaḥ|\nnalākhyo dvisvabhāvasthairāśrayākhyā ime smṛtāḥ",
+      "workingTranslation": {
+        "ru": "Когда все [грахи] в подвижных раши, возникает Раджджу, в неподвижных — Мусала, в двойственных — Нала. Их и называют Ашрая-йогами.",
+        "en": "When all [the grahas] occupy movable rāśis, the yoga is Rajju. In fixed rāśis it is Musala, and in dual rāśis, Nala. These are known as the Āśraya yogas."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
-      "devanagari": "गुरुशुक्रौ शुभौ प्रोक्तौ चन्द्रो मध्यम उच्यते।\nउदासीनो बुधः ख्यातः पापा रव्यार्किभूमिजाः",
-      "iast": "guruśukrau śubhau proktau candro madhyama ucyate|\nudāsīno budhaḥ khyātaḥ pāpā ravyārkibhūmijāḥ"
+      "devanagari": "केन्द्रत्रयगतैः सौम्यैः पापैर्वा दलसंज्ञकौ।\nक्रमान्मालाभुजङ्गाख्यौ शुभाशुभफलप्रदौ",
+      "iast": "kendratrayagataiḥ saumyaiḥ pāpairvā dalasaṃjñakau|\nkramānmālābhujaṅgākhyau śubhāśubhaphalapradau",
+      "workingTranslation": {
+        "ru": "Когда три кендры заняты благими [грахами] либо пагубными, получаются две Дала-йоги, Мала и Бхуджанга. Первая приносит благие плоды, вторая — неблагие.",
+        "en": "When three kendras are occupied by benefics or by malefics, the two Dala yogas arise, Mālā and Bhujaṅga respectively. The first yields good results and the second adverse ones."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
-      "devanagari": "पूर्णेन्दुज्ञेज्यशुक्राश्च प्रबला उत्तरोत्तरम्।\nक्षीणेन्द्वर्कार्किभूपुत्राः प्रबलाश्च यथोत्तरम्",
-      "iast": "pūrṇendujñejyaśukrāśca prabalā uttarottaram|\nkṣīṇendvarkārkibhūputrāḥ prabalāśca yathottaram"
+      "devanagari": "आसन्नकेन्द्रद्वयगैः सर्वैर्योगो गदाह्वयः।\nशकटं लग्नजायास्थैः खाम्बुगैर्विहगः स्मृतः",
+      "iast": "āsannakendradvayagaiḥ sarvairyogo gadāhvayaḥ|\nśakaṭaṃ lagnajāyāsthaiḥ khāmbugairvihagaḥ smṛtaḥ",
+      "workingTranslation": {
+        "ru": "Когда все [грахи] занимают две соседние кендры, йога зовётся Гада. Если они в лагне и Джае, это Шаката, если в Кхе и Амбу — Вихага.",
+        "en": "When all [the grahas] occupy two adjacent kendras, the yoga is called Gadā. If they occupy the lagna and Jāyā it is Śakaṭa, and if Kha and Ambu, Vihaga."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
-      "devanagari": "केन्द्राधिपत्यदोषोयः शुभानां कथितो हि सः।\nचन्द्रज्ञगुरुशुक्राणां प्रबलाश्चोत्तरोत्तरम्",
-      "iast": "kendrādhipatyadoṣoyaḥ śubhānāṃ kathito hi saḥ|\ncandrajñaguruśukrāṇāṃ prabalāścottarottaram"
+      "devanagari": "योगः शृङ्गाटकं नाम लग्नात्मजतपःस्थितैः।\nअन्यस्थानात् त्रिकोणस्थैः सर्वैर्योगो हलाभिधः",
+      "iast": "yogaḥ śṛṅgāṭakaṃ nāma lagnātmajatapaḥsthitaiḥ|\nanyasthānāt trikoṇasthaiḥ sarvairyogo halābhidhaḥ",
+      "workingTranslation": {
+        "ru": "Когда [грахи] в лагне, Атмадже и Тапасе, йога носит имя Шрингатака. Если все они занимают триконы, считая от другого дома, йога зовётся Хала.",
+        "en": "When [the grahas] occupy the lagna, Ātmaja and Tapas, the yoga is called Śṛṅgāṭaka. When all occupy trikoṇas reckoned from another house, the yoga is called Hala."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
-      "devanagari": "केन्द्रकोणपती स्यातां परस्परगृहोपगौ।\nएकभे द्वौ स्थितौ वापि ह्येकभेऽन्यतरः स्थितः",
-      "iast": "kendrakoṇapatī syātāṃ parasparagṛhopagau|\nekabhe dvau sthitau vāpi hyekabhe'nyataraḥ sthitaḥ"
+      "devanagari": "लग्नजायास्थितैः सौम्यैः पापाख्यैः खाऽम्बुसंस्थितैः।\nयोगो वज्राभिधः प्रोक्तः वीपरीतस्थितैर्यवः",
+      "iast": "lagnajāyāsthitaiḥ saumyaiḥ pāpākhyaiḥ khā'mbusaṃsthitaiḥ|\nyogo vajrābhidhaḥ proktaḥ vīparītasthitairyavaḥ",
+      "workingTranslation": {
+        "ru": "Когда благие [грахи] в лагне и Джае, а пагубные в Кхе и Амбу, говорят о йоге Ваджра. При обратном расположении возникает Ява.",
+        "en": "When benefics occupy the lagna and Jāyā and malefics occupy Kha and Ambu, the yoga is called Vajra. With the positions reversed it is Yava."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
-      "devanagari": "पूर्णदृष्ट्येक्षितौ वापि मिथो योगकारौ तदा।\nयोगेऽस्मिन् जायते भूपो विख्यातो वा जनो भवेत्",
-      "iast": "pūrṇadṛṣṭyekṣitau vāpi mitho yogakārau tadā|\nyoge'smin jāyate bhūpo vikhyāto vā jano bhavet"
+      "devanagari": "सर्वकेन्द्रगतैः सर्वैर्मिश्रैः कमलसंज्ञकः।\nकेन्द्रादन्यत्रगैः सर्वैर्योगो वापीसमाह्वयः",
+      "iast": "sarvakendragataiḥ sarvairmiśraiḥ kamalasaṃjñakaḥ|\nkendrādanyatragaiḥ sarvairyogo vāpīsamāhvayaḥ",
+      "workingTranslation": {
+        "ru": "Когда все [грахи], благие вперемешку с пагубными, занимают все кендры, йога зовётся Камала. Когда все они вне кендр, йога зовётся Вапи.",
+        "en": "When all [the grahas], benefics mixed with malefics, occupy all the kendras, the yoga is called Kamala. When they are all outside the kendras, it is called Vāpī."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
-      "devanagari": "कोणेशत्वे यदैकस्य केन्द्रेशत्वं च जायते।\nकेन्द्रे कोणे स्थितो वाऽसौ विशेषाद्योगकारकः",
-      "iast": "koṇeśatve yadaikasya kendreśatvaṃ ca jāyate|\nkendre koṇe sthito vā'sau viśeṣādyogakārakaḥ"
+      "devanagari": "यूपो लग्नाच्चतुर्भस्थैः शरस्तुर्याच्चतुर्भगैः।\nशक्तिर्मदाच्चतुर्भस्थैर्दण्डो मध्याच्चतुर्भगैः",
+      "iast": "yūpo lagnāccaturbhasthaiḥ śarasturyāccaturbhagaiḥ|\nśaktirmadāccaturbhasthairdaṇḍo madhyāccaturbhagaiḥ",
+      "workingTranslation": {
+        "ru": "Если [грахи] занимают четыре раши подряд от лагны, возникает Юпа, от четвёртого дома — Шара, от Мады — Шакти, от середины неба — Данда.",
+        "en": "If [the grahas] occupy four successive rāśis starting with the lagna, Yūpa arises. Starting with the fourth house it is Śara, with Mada, Śakti, and with midheaven, Daṇḍa."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
-      "devanagari": "केन्द्रेशत्वेन पापानां या प्रोक्ता शुभकारिता।\nसा त्रिकोणाधिपत्येऽपि न केन्द्रेशत्वमात्रतः",
-      "iast": "kendreśatvena pāpānāṃ yā proktā śubhakāritā|\nsā trikoṇādhipatye'pi na kendreśatvamātrataḥ"
+      "devanagari": "लग्नात् सप्तभगैर्नौका कूटस्तुर्याच्च सप्तभैः।\nछत्राख्यः सप्तमादेवं चापं मध्याद् भसप्तगैः",
+      "iast": "lagnāt saptabhagairnaukā kūṭasturyācca saptabhaiḥ|\nchatrākhyaḥ saptamādevaṃ cāpaṃ madhyād bhasaptagaiḥ",
+      "workingTranslation": {
+        "ru": "Семь [раши] подряд от лагны дают йогу Наука, от четвёртого — Кута, от седьмого — Чхатра. Семь раши от середины неба дают йогу Чапа.",
+        "en": "Seven successive [rāśis] from the lagna give Naukā, from the fourth house Kūṭa, and from the seventh Chatra. Seven rāśis from midheaven give Cāpa."
+      },
+      "commentary": {
+        "ru": "Начало строки допускает буквальное «в седьмом», но тогда нарушается параллель четырёх рядов.",
+        "en": "The opening allows “in the seventh”, which disrupts the parallel between the four series."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
-      "devanagari": "केन्द्रकोणाधिपावेव पापस्थानाधिपौ यदा।\nतयोः सम्बन्धमात्रेण न योगं लभते नरः",
-      "iast": "kendrakoṇādhipāveva pāpasthānādhipau yadā|\ntayoḥ sambandhamātreṇa na yogaṃ labhate naraḥ"
+      "devanagari": "लग्नादेकान्तरस्थैश्च षड्भगैश्चक्रमुच्यते।\nधनादेकान्तरस्थैस्तु समुद्रः षड्गृहाश्रितैः",
+      "iast": "lagnādekāntarasthaiśca ṣaḍbhagaiścakramucyate|\ndhanādekāntarasthaistu samudraḥ ṣaḍgṛhāśritaiḥ",
+      "workingTranslation": {
+        "ru": "Шесть раши, занятых через один начиная с лагны, образуют Чакру. Шесть домов, занятых через один начиная с Дханы, образуют Самудру.",
+        "en": "Six rāśis occupied alternately, beginning with the lagna, form Cakra. Six houses occupied alternately, beginning with Dhana, form Samudra."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
-      "devanagari": "यद्भावेशयुतौ वापि यद्यद्भावसमागतौ।\nतत्तत्फलानि प्रबलौ प्रदिशेतां तमोप्रहौ",
-      "iast": "yadbhāveśayutau vāpi yadyadbhāvasamāgatau|\ntattatphalāni prabalau pradiśetāṃ tamoprahau"
+      "devanagari": "एकराशिस्थितैर्गोलो युगाख्यो द्विभसंस्थितैः।\nशूलस्तु त्रिभगैः प्रोक्तः केदारस्तु चतुर्भगैः",
+      "iast": "ekarāśisthitairgolo yugākhyo dvibhasaṃsthitaiḥ|\nśūlastu tribhagaiḥ proktaḥ kedārastu caturbhagaiḥ",
+      "workingTranslation": {
+        "ru": "Если [все грахи] в одном раши, это Гола, в двух — Юга, в трёх — Шула, в четырёх — Кедара.",
+        "en": "When all [the grahas] are in a single rāśi, the yoga is Gola. Two rāśis give Yuga, three give Śūla and four give Kedāra."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
-      "devanagari": "यदि केन्द्रे त्रिकोणे वा निवसेतां तमोग्रहौ।\nनाथेनात्यतरेणाढ्यौ दृष्टौ वा योगकारकौ",
-      "iast": "yadi kendre trikoṇe vā nivasetāṃ tamograhau|\nnāthenātyatareṇāḍhyau dṛṣṭau vā yogakārakau"
+      "devanagari": "पञ्चराशिस्थितैः पाशो दामाख्यः षड्गृहाश्रितैः।\nवीणा सप्तभगैः सर्वैर्विहायान्यानुदीरितान्",
+      "iast": "pañcarāśisthitaiḥ pāśo dāmākhyaḥ ṣaḍgṛhāśritaiḥ|\nvīṇā saptabhagaiḥ sarvairvihāyānyānudīritān",
+      "workingTranslation": {
+        "ru": "Если все занимают пять раши, это Паша, шесть домов — Дама, семь раши — Вина. [Так судят], исключив другие, уже названные йоги.",
+        "en": "Five occupied rāśis give Pāśa, six houses give Dāma, and all [the grahas] in seven rāśis give Vīṇā. [Judge thus] after excluding the other yogas already mentioned."
+      },
+      "commentary": {
+        "ru": "Оговорка vihāyānyān отнесена ко всей группе Санкхья в 35.16–17. Её точный охват не указан.",
+        "en": "vihāyānyān is applied to the entire Saṃkhyā group in 35.16–17. Its exact scope is unspecified."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
-      "devanagari": "कस्मिल्लग्ने प्रजातस्य के ग्रहा योगकारकाः।\nके चाऽशुभप्रदाः खेटाः कृपया वदे मे मुने",
-      "iast": "kasmillagne prajātasya ke grahā yogakārakāḥ|\nke cā'śubhapradāḥ kheṭāḥ kṛpayā vade me mune"
+      "devanagari": "अटनप्रियाः सुरूपाः परदेशस्वास्थ्यभागिनो मनुजाः।\nक्रूराः खलस्वभावा रज्जुप्रभवाः सदा कथिताः",
+      "iast": "aṭanapriyāḥ surūpāḥ paradeśasvāsthyabhāgino manujāḥ|\nkrūrāḥ khalasvabhāvā rajjuprabhavāḥ sadā kathitāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при Раджджу любят странствовать, хороши собой и хорошо себя чувствуют на чужбине. Их всегда называют жестокими и дурными нравом.",
+        "en": "Those born under Rajju love to roam, are handsome and fare well in foreign lands. They are always described as cruel and ill-natured."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
-      "devanagari": "यथा पृष्टं त्वया विप्र तथोदाहरणं ब्रुवे।\nरन्ध्रेशत्वेऽपि भूपुत्रो भवेच्छूभसहायवान्",
-      "iast": "yathā pṛṣṭaṃ tvayā vipra tathodāharaṇaṃ bruve|\nrandhreśatve'pi bhūputro bhavecchūbhasahāyavān"
+      "devanagari": "मानज्ञानधनाढ्या युक्ता भूपप्रियाः ख्याताः।\nबहुपुत्राः स्थिरचित्ता मुसलसमुत्था भवन्ति नराः",
+      "iast": "mānajñānadhanāḍhyā yuktā bhūpapriyāḥ khyātāḥ|\nbahuputrāḥ sthiracittā musalasamutthā bhavanti narāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Мусала пользуются большим почётом, обладают обширными знаниями и богатством. Они дороги царю, славны, имеют много сыновей и тверды духом.",
+        "en": "Those born under Musala enjoy great honour and possess abundant knowledge and wealth. They are dear to the king, renowned, blessed with many sons and steadfast in mind."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
-      "devanagari": "मन्दसौम्यसिताः पापाः शुभौ गुरुदिवाकरौ।\nन शुभं योगमत्रेण प्रभवेच्छनिजीवयोः",
-      "iast": "mandasaumyasitāḥ pāpāḥ śubhau gurudivākarau|\nna śubhaṃ yogamatreṇa prabhavecchanijīvayoḥ"
+      "devanagari": "न्यूनातिरिक्तदेहा धनसञ्चयभागिनोऽतिनिपुणाश्च।\nबन्धुहिताश्च सुरूपा नलयोगे सम्भूयन्ते",
+      "iast": "nyūnātiriktadehā dhanasañcayabhāgino'tinipuṇāśca|\nbandhuhitāśca surūpā nalayoge sambhūyante",
+      "workingTranslation": {
+        "ru": "При йоге Нала рождаются люди, у которых чего-либо недостаёт в теле или есть что-то лишнее. Они умеют копить богатство, очень искусны, заботятся о родных и хороши собой.",
+        "en": "Those born under Nala yoga have something lacking or in excess in their bodies. They accumulate wealth, are highly skilled, care for their kin and are good-looking."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
-      "devanagari": "पारतन्त्र्येण जीवस्य पापकर्मापि निश्चितम्।\nशुक्रः साक्षान्निहन्ता स्यान्मारकत्वेन लक्षितः",
-      "iast": "pāratantryeṇa jīvasya pāpakarmāpi niścitam|\nśukraḥ sākṣānnihantā syānmārakatvena lakṣitaḥ"
+      "devanagari": "नित्यं सुखप्रधाना वाहनवस्त्रान्नभोगसम्पन्नाः।\nकान्ताः सुबहुस्त्रीका मालायां सम्प्रसूताः स्युः",
+      "iast": "nityaṃ sukhapradhānā vāhanavastrānnabhogasampannāḥ|\nkāntāḥ subahustrīkā mālāyāṃ samprasūtāḥ syuḥ",
+      "workingTranslation": {
+        "ru": "У рождённых при йоге Мала в жизни преобладает счастье. У них вдоволь средств передвижения, одежд, еды и удовольствий. Они привлекательны и имеют множество жён.",
+        "en": "Happiness prevails in the lives of those born under Mālā. They have ample conveyances, clothes, food and pleasures. They are attractive and have many wives."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
-      "devanagari": "मन्दादयोऽपि हन्तारो भवेयुः पापिनो ग्रहाः।\nमेषलग्नोद्भवस्यैवं फलं ज्ञेयं द्विजोत्तम",
-      "iast": "mandādayo'pi hantāro bhaveyuḥ pāpino grahāḥ|\nmeṣalagnodbhavasyaivaṃ phalaṃ jñeyaṃ dvijottama"
+      "devanagari": "विषमाः क्रूरा निःस्वा नित्यं दुःखार्दिताः सुदीनाश्च।\nपरभक्षपाननिरताः सर्पप्रभवा भवन्ति नराः",
+      "iast": "viṣamāḥ krūrā niḥsvā nityaṃ duḥkhārditāḥ sudīnāśca|\nparabhakṣapānaniratāḥ sarpaprabhavā bhavanti narāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Сарпа суровы, жестоки, неимущи, вечно терзаемы горем и глубоко несчастны. Они любят есть и пить за чужой счёт.",
+        "en": "Those born under Sarpa are harsh, cruel, penniless, perpetually tormented by sorrow and utterly wretched. They delight in eating and drinking at others’ expense."
+      },
+      "commentary": {
+        "ru": "Возможен также смысл «неровного нрава».",
+        "en": "Possibly “of uneven temper”."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
-      "devanagari": "जीवशुक्रेन्दवः पापाः शुभौ शनिदिवाकरौ।\nराजयोगकरः सौरिर्बुधस्त्वल्पशुभप्रदः",
-      "iast": "jīvaśukrendavaḥ pāpāḥ śubhau śanidivākarau|\nrājayogakaraḥ saurirbudhastvalpaśubhapradaḥ"
+      "devanagari": "सततोद्युक्तार्थवशा यज्वानः शास्त्रगेयकुशलाश्च।\nधनकनकरत्नसम्पत्संयुक्ता मानवा गदायां तु",
+      "iast": "satatodyuktārthavaśā yajvānaḥ śāstrageyakuśalāśca|\ndhanakanakaratnasampatsaṃyuktā mānavā gadāyāṃ tu",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Гада неустанно трудятся ради достатка, совершают жертвоприношения, сведущи в шастрах и искусны в пении. Они богаты деньгами, золотом и драгоценными камнями.",
+        "en": "Those born under Gadā work tirelessly for material gain, perform sacrifices, know the śāstras and are skilled in singing. They abound in wealth, gold and precious stones."
+      },
+      "commentary": {
+        "ru": "satatodyuktārthavaśāḥ допускает и чтение «всегда деятельны и во власти корысти».",
+        "en": "satatodyuktārthavaśāḥ could mean “always active and ruled by self-interest”."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
-      "devanagari": "जीवादयो कुजश्चापि सन्ति मारकलक्षणाः।\nवृषलग्नोद्भवस्यैवं फलान्यूह्यानि सूरिभिः",
-      "iast": "jīvādayo kujaścāpi santi mārakalakṣaṇāḥ|\nvṛṣalagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+      "devanagari": "रोगार्ताः कुनखा मूर्खाः शकटानुजीविनो निःस्वाः।\nमित्रस्वजनविहीनाः शकटे जाता भवन्ति नराः",
+      "iast": "rogārtāḥ kunakhā mūrkhāḥ śakaṭānujīvino niḥsvāḥ|\nmitrasvajanavihīnāḥ śakaṭe jātā bhavanti narāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Шаката страдают от болезней, ногти у них дурные, сами они неразумны и бедны. Они кормятся извозом, лишены друзей и родных.",
+        "en": "Those born under Śakaṭa suffer from illness, have poor nails and are foolish and destitute. They make their living by carting and have neither friends nor kin."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
-      "devanagari": "भौमजीवारुणाः पापाः एक एव कविः सुभः।\nशनैश्चरणे जीवस्य योगो मेषभवो यथा",
-      "iast": "bhaumajīvāruṇāḥ pāpāḥ eka eva kaviḥ subhaḥ|\nśanaiścaraṇe jīvasya yogo meṣabhavo yathā"
+      "devanagari": "भ्रमणरुचयो विकृष्टा दूताः सुरतानुजीविनो धृष्टाः।\nकलहप्रियाश्च नित्यं विहगे योगे सदा जाताः",
+      "iast": "bhramaṇarucayo vikṛṣṭā dūtāḥ suratānujīvino dhṛṣṭāḥ|\nkalahapriyāśca nityaṃ vihage yoge sadā jātāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Вихага любят скитаться, живут вдали [от дома], служат посыльными, зарабатывают на жизнь любовными утехами, дерзки и вечно ищут ссоры.",
+        "en": "Those born under Vihaga yoga love to wander, live far [from home], serve as messengers, earn their living by sexual favours, are brazen and always seek quarrels."
+      },
+      "commentary": {
+        "ru": "vikṛṣṭāḥ может указывать как на удалённость, так и на низкое положение.",
+        "en": "vikṛṣṭāḥ may refer to distance or low status."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
-      "devanagari": "शशी मुखनिहन्ताऽसौ साहचर्याच्च पाकदः।\nद्वन्द्वलग्नोद्भवस्यैवं फलान्यूह्यानि पंडितैः",
-      "iast": "śaśī mukhanihantā'sau sāhacaryācca pākadaḥ|\ndvandvalagnodbhavasyaivaṃ phalānyūhyāni paṃḍitaiḥ"
+      "devanagari": "प्रियकलहाः समरसहाः सुखिनो नृपतेः प्रियाः शुभकलत्राः।\nआढ्या युवतिद्वेष्याः शृङ्गाटकसम्भवा मनुजाः",
+      "iast": "priyakalahāḥ samarasahāḥ sukhino nṛpateḥ priyāḥ śubhakalatrāḥ|\nāḍhyā yuvatidveṣyāḥ śṛṅgāṭakasambhavā manujāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Шрингатака любят ссоры и стойки в бою. Они счастливы и дороги царю, у них хорошие жёны и достаток, но молодые женщины их не любят.",
+        "en": "Those born under Śṛṅgāṭaka love quarrels and endure battle well. They are happy and dear to the king, have good wives and are prosperous, but young women dislike them."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
-      "devanagari": "भार्गवेन्दुसुतौ पापौ भूसुतेज्येन्दवः शुभाः।\nपूर्णयोगकरः साक्षान्मंगलो मंगलप्रदः",
-      "iast": "bhārgavendusutau pāpau bhūsutejyendavaḥ śubhāḥ|\npūrṇayogakaraḥ sākṣānmaṃgalo maṃgalapradaḥ"
+      "devanagari": "बह्वाशिनो दरिद्राः कृषीवला दुःखिताश्च सोद्वेगाः।\nबन्धुसुहृद्भिः सक्ताः प्रेष्या हलसंज्ञके सदा पुरुषाः",
+      "iast": "bahvāśino daridrāḥ kṛṣīvalā duḥkhitāśca sodvegāḥ|\nbandhusuhṛdbhiḥ saktāḥ preṣyā halasaṃjñake sadā puruṣāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Хала много едят, бедны, обрабатывают землю, живут в горе и тревоге. Они привязаны к родным и друзьям и всегда служат другим.",
+        "en": "Those born under Hala eat much, are poor, till the soil and live in sorrow and anxiety. Attached to relatives and friends, they are forever in the service of others."
+      },
+      "commentary": {
+        "ru": "На оттиске Джха слово читается неясно. Принято saktāḥ («привязаны») с опорой на его пояснение о связи с родными и друзьями.",
+        "en": "The print in Jhā is unclear. We read saktāḥ (“attached”), following his explanation of the bond with relatives and friends."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
-      "devanagari": "निहन्ताऽर्कसुतोऽर्कस्तु साहचर्यात् फलप्रदः।\nकर्कलग्नोद्भवस्यैवं फलं प्रोक्तं मनीषिभिः",
-      "iast": "nihantā'rkasuto'rkastu sāhacaryāt phalapradaḥ|\nkarkalagnodbhavasyaivaṃ phalaṃ proktaṃ manīṣibhiḥ"
+      "devanagari": "आद्यन्तवयःसुखिनः शूराः सुभगा निरीहाश्च।\nभाग्यविहीना वज्रे जाताः खला विरुद्धाश्च",
+      "iast": "ādyantavayaḥsukhinaḥ śūrāḥ subhagā nirīhāśca|\nbhāgyavihīnā vajre jātāḥ khalā viruddhāśca",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Ваджра счастливы в начале и конце жизни. Они отважны, привлекательны, лишены стремлений и удачи, злонравны и несговорчивы.",
+        "en": "Those born under Vajra are happy at the beginning and end of life. They are brave, attractive, without ambition or good fortune, ill-natured and quarrelsome."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
-      "devanagari": "सौम्यशुक्रार्कजाः पापाः कुजेज्यार्काः शुभावहाः।\nप्रभवेद्योगमात्रेण न शुभं गुरुशुक्रयोः",
-      "iast": "saumyaśukrārkajāḥ pāpāḥ kujejyārkāḥ śubhāvahāḥ|\nprabhavedyogamātreṇa na śubhaṃ guruśukrayoḥ"
+      "devanagari": "व्रतनियममङ्गलपरा वयसो मध्ये सुखार्थपुत्रयुताः।\nदातारः स्थिरचित्ता यवयोगभवाः सदा पुरुषाः",
+      "iast": "vrataniyamamaṅgalaparā vayaso madhye sukhārthaputrayutāḥ|\ndātāraḥ sthiracittā yavayogabhavāḥ sadā puruṣāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Ява преданы обетам, соблюдают предписания и совершают благие обряды. В середине жизни у них есть счастье, богатство и сыновья. Они щедры и тверды духом.",
+        "en": "Those born under Yava yoga devote themselves to vows, observances and auspicious rites. In the middle of life they enjoy happiness, wealth and sons. They are generous and steadfast in mind."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
-      "devanagari": "मारकस्तु शनिश्चन्द्रः साहचर्यात् फलप्रदः।\nसिंहलग्ने प्रजातस्य फलं ज्ञेयं विपश्चिता",
-      "iast": "mārakastu śaniścandraḥ sāhacaryāt phalapradaḥ|\nsiṃhalagne prajātasya phalaṃ jñeyaṃ vipaścitā"
+      "devanagari": "विभवगुणाढ्याः पुरुषाः स्थिरायुषो विपुलकीर्तयः शुद्धाः।\nशुभशतकाः पृथ्वीशाः कमलभवा मानवा नित्यम्",
+      "iast": "vibhavaguṇāḍhyāḥ puruṣāḥ sthirāyuṣo vipulakīrtayaḥ śuddhāḥ|\nśubhaśatakāḥ pṛthvīśāḥ kamalabhavā mānavā nityam",
+      "workingTranslation": {
+        "ru": "У рождённых при йоге Камала в избытке и богатства, и достоинств. Им дан долгий век, они широко прославлены и чисты. На их долю выпадают сотни благ, они владыки земли.",
+        "en": "Those born under Kamala abound in wealth and virtues, are long-lived, widely renowned and pure. Hundreds of blessings fall to their lot, and they are lords of the earth."
+      },
+      "commentary": {
+        "ru": "Возможна реконструкция vibhavaguṇāgryāḥ «первые по богатству и достоинствам».",
+        "en": "One possible restoration is vibhavaguṇāgryāḥ, “foremost in wealth and virtues”."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
-      "devanagari": "कुजजीवेन्दवः पापाः बुधशुक्रौ शुभावहौ।\nभार्गवेन्दुसुतावेव भवेतां योगकारकौ",
-      "iast": "kujajīvendavaḥ pāpāḥ budhaśukrau śubhāvahau|\nbhārgavendusutāveva bhavetāṃ yogakārakau"
+      "devanagari": "निधिकरणे निपुणधियः स्थिरार्थसुखसंयुताः सुतयुताश्च।\nनयनसुखसम्प्रहृष्टा वापीयोगेन राजानः",
+      "iast": "nidhikaraṇe nipuṇadhiyaḥ sthirārthasukhasaṃyutāḥ sutayutāśca|\nnayanasukhasamprahṛṣṭā vāpīyogena rājānaḥ",
+      "workingTranslation": {
+        "ru": "При йоге Вапи рождаются цари, искусные в накоплении сокровищ. Их богатство и счастье прочны, у них есть сыновья, и они радуются тому, что услаждает взор.",
+        "en": "Vāpī yoga gives rise to kings skilled in laying up treasure. Their wealth and happiness endure, they have sons and they rejoice in sights that please the eye."
+      },
+      "commentary": {
+        "ru": "nayanasukha принято как «отрада для глаз». Возможно также толкование через nayana «ведение, управление».",
+        "en": "nayanasukha is read as “a delight to the eyes”. nayana could instead mean “guidance, governance”."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
-      "devanagari": "मारकोऽपि कविः सूर्यः साहचर्यफलप्रदः।\nकन्यालग्नोद्भवस्यैवं फलान्यूह्यानि सूरिभिः",
-      "iast": "mārako'pi kaviḥ sūryaḥ sāhacaryaphalapradaḥ|\nkanyālagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+      "devanagari": "आत्मविदिज्यानिरतः स्त्रिया युतः सत्त्वसम्पन्नः।\nव्रतनियमरतमनुष्यो यूपे जातो विशिष्टश्च",
+      "iast": "ātmavidijyānirataḥ striyā yutaḥ sattvasampannaḥ|\nvrataniyamaratamanuṣyo yūpe jāto viśiṣṭaśca",
+      "workingTranslation": {
+        "ru": "Рождённый при йоге Юпа познал своё Я, предан жертвоприношениям, имеет жену и наделён саттвой. Он любит соблюдать обеты и предписания и выделяется среди людей.",
+        "en": "One born under Yūpa knows the Self, is devoted to sacrifice, has a wife and is endowed with sattva. He delights in vows and observances and stands out among men."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
-      "devanagari": "जीवार्कभूसुताः पापाः शनैश्चरबुधौ शुभौ।\nभवेतां राजयोगस्य कारकौ चन्द्रतत्सुतौ",
-      "iast": "jīvārkabhūsutāḥ pāpāḥ śanaiścarabudhau śubhau|\nbhavetāṃ rājayogasya kārakau candratatsutau"
+      "devanagari": "इषुकारा बन्धनपाः मृगयाधनसेविताश्च मांसादाः।\nहिंस्राः कुशिल्पकाराः शरयोगे मानवाः प्रसूयन्ते",
+      "iast": "iṣukārā bandhanapāḥ mṛgayādhanasevitāśca māṃsādāḥ|\nhiṃsrāḥ kuśilpakārāḥ śarayoge mānavāḥ prasūyante",
+      "workingTranslation": {
+        "ru": "При йоге Шара рождаются изготовители стрел, тюремные стражи и те, кому охота приносит достаток. Они едят мясо, склонны к насилию и занимаются дурными ремёслами.",
+        "en": "Those born under Śara yoga make arrows, guard prisoners and gain wealth from hunting. They eat meat, are violent and practise disreputable crafts."
+      },
+      "commentary": {
+        "ru": "Связь слов в mṛgayādhanasevitāḥ не вполне ясна.",
+        "en": "The relation of the elements in mṛgayādhanasevitāḥ is uncertain."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
-      "devanagari": "कुजो निहन्ति जीवाद्याः पापा मारकलक्षणाः।\nशुक्रः समः फलान्येवं विज्ञेयानि तुलोद्भवे",
-      "iast": "kujo nihanti jīvādyāḥ pāpā mārakalakṣaṇāḥ|\nśukraḥ samaḥ phalānyevaṃ vijñeyāni tulodbhave"
+      "devanagari": "धनरहितविफलदुःखितनीचालसाश्चिरायुषः पुरुषाः।\nसंग्रामबुद्धिनिपुणाः शक्त्यां जाताः स्थिराः शुभगाः",
+      "iast": "dhanarahitaviphaladuḥkhitanīcālasāścirāyuṣaḥ puruṣāḥ|\nsaṃgrāmabuddhinipuṇāḥ śaktyāṃ jātāḥ sthirāḥ śubhagāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при Шакти бедны, не имеют успеха, несчастны, низки и ленивы, но живут долго. Они искусны в военных расчётах, стойки и привлекательны.",
+        "en": "Those born under Śakti are penniless, unsuccessful, unhappy, lowly and idle, yet long-lived. They are skilled in the art of planning battles, steadfast and attractive."
+      },
+      "commentary": {
+        "ru": "Возможны иные границы слов и иное значение последнего определения.",
+        "en": "Other word divisions and another sense of the final attribute are possible."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
-      "devanagari": "सितज्ञशनयः पापाः शुभौ गुरुनिशाकरौ।\nसूर्याचन्द्रमसावेव भवेतां योगकारकौ",
-      "iast": "sitajñaśanayaḥ pāpāḥ śubhau guruniśākarau|\nsūryācandramasāveva bhavetāṃ yogakārakau"
+      "devanagari": "हतपुत्रदारनिःस्वाः सर्वत्र च निर्घृणाः स्वजनबाह्याः।\nदुःखितनीचप्रेष्या दण्डप्रभवा भवन्ति नराः",
+      "iast": "hataputradāraniḥsvāḥ sarvatra ca nirghṛṇāḥ svajanabāhyāḥ|\nduḥkhitanīcapreṣyā daṇḍaprabhavā bhavanti narāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Данда теряют сыновей и жён, остаются без средств, повсюду проявляют жестокость и отчуждены от родни. Они несчастны и служат низким людям.",
+        "en": "Those born under Daṇḍa lose their sons and wives, are destitute, show cruelty everywhere and are estranged from their kin. They are unhappy and serve people of low standing."
+      },
+      "commentary": {
+        "ru": "nīcapreṣyāḥ допускает и чтение «низкие слуги».",
+        "en": "nīcapreṣyāḥ could also mean “lowly servants”."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
-      "devanagari": "कुजः समः सिताद्याश्च पापा मारकलक्षणाः।\nएवं फलं च विज्ञेयं वृश्चिकोदयजन्मनः",
-      "iast": "kujaḥ samaḥ sitādyāśca pāpā mārakalakṣaṇāḥ|\nevaṃ phalaṃ ca vijñeyaṃ vṛścikodayajanmanaḥ"
+      "devanagari": "सलिलोपजीविविभवाः बह्वाशाः ख्यातकीर्तयो दुष्टाः।\nकृपणा मलिना लुब्धा नौसंजाताः खलाः पुरुषाः",
+      "iast": "salilopajīvivibhavāḥ bahvāśāḥ khyātakīrtayo duṣṭāḥ|\nkṛpaṇā malinā lubdhā nausaṃjātāḥ khalāḥ puruṣāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Наука добывают средства к жизни и богатство на воде. У них много желаний, слава их широко известна. Они порочны, скупы, нечисты, алчны и злонравны.",
+        "en": "Those born under Naukā earn their living and wealth on the water. They have many desires and are widely renowned. They are wicked, miserly, unclean, greedy and malicious."
+      },
+      "commentary": {
+        "ru": "salilopajīvivibhavāḥ можно также понять как «обладающие богатством тех, кто живёт водным промыслом».",
+        "en": "salilopajīvivibhavāḥ could also mean “possessing the wealth of those who make their living from water”."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
-      "devanagari": "एक एव कविः पापः शुभौ भौमदिवाकरौ।\nयोगो भास्करसौम्याभ्यां निहन्ता भास्करात्मजः",
-      "iast": "eka eva kaviḥ pāpaḥ śubhau bhaumadivākarau|\nyogo bhāskarasaumyābhyāṃ nihantā bhāskarātmajaḥ"
+      "devanagari": "अनृतकथनबन्धनपा निष्किञ्चनाः शठाः क्रूराः।\nकूटसमुत्था नित्यं भवन्ति गिरिदुर्गवासिनो मनुजाः",
+      "iast": "anṛtakathanabandhanapā niṣkiñcanāḥ śaṭhāḥ krūrāḥ|\nkūṭasamutthā nityaṃ bhavanti giridurgavāsino manujāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Кута говорят неправду, стерегут узников, ничего не имеют, лукавы и жестоки. Они постоянно живут в горных крепостях.",
+        "en": "Those born under Kūṭa tell lies, guard prisoners, own nothing and are deceitful and cruel. They live continually in mountain strongholds."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
-      "devanagari": "गुरुः समफलः ख्यातः शुक्रो मारकलक्षणः।\nधनुर्लग्नोद्भवस्यैवं फलं ज्ञेयं विपश्चिता",
-      "iast": "guruḥ samaphalaḥ khyātaḥ śukro mārakalakṣaṇaḥ|\ndhanurlagnodbhavasyaivaṃ phalaṃ jñeyaṃ vipaścitā"
+      "devanagari": "स्वजनाश्रयो दयावान्नानानृपवल्लभः प्रकृष्टमतिः।\nप्रथमेऽन्त्ये वयसि नरः सुखवान् दीर्घायुरातपत्री स्यात्",
+      "iast": "svajanāśrayo dayāvānnānānṛpavallabhaḥ prakṛṣṭamatiḥ|\nprathame'ntye vayasi naraḥ sukhavān dīrghāyurātapatrī syāt",
+      "workingTranslation": {
+        "ru": "Рождённый при йоге Чхатра («Зонт») служит опорой родным, сострадателен, любим многими царями и наделён выдающимся умом. Он счастлив в начале и конце жизни и живёт долго.",
+        "en": "One born under Chatra yoga (“the Parasol”) supports his kin, is compassionate, is loved by many kings and has exceptional intelligence. He is happy early and late in life and lives long."
+      },
+      "commentary": {
+        "ru": "У Ситарамы Джха ātapatrī («осенённый зонтом») согласуется с naraḥ. В переводе это указание на йогу Чхатра из 35.5 и 35.14. Вариант ātapatre означает «при [йоге] Атапатра». Возможно, ātapatrī также указывает на отдельный плод йоги. Падманабха Шарма понимает svajanāśraya в обратном смысле — человек сам опирается на родных.",
+        "en": "In Sītārāma Jhā’s text, ātapatrī (“shaded by a parasol”) agrees with naraḥ. We take it as a reference to Chatra yoga in 35.5 and 35.14. The variant ātapatre means “under [the yoga] Ātapatra”. ātapatrī may also indicate a distinct result of the yoga. Padmanābha Śarmā reads svajanāśraya in the opposite sense, with the native relying on his family."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
-      "devanagari": "कुजजीवेन्दवः पापाः शुभौ भार्गवचन्द्रजौ।\nमन्दः स्वयं न हन्ता स्याद् हन्ति पापाः कुजादयः",
-      "iast": "kujajīvendavaḥ pāpāḥ śubhau bhārgavacandrajau|\nmandaḥ svayaṃ na hantā syād hanti pāpāḥ kujādayaḥ"
+      "devanagari": "आनृतिकगुप्तपालाश्चोराः कितवाश्च कानने निरताः।\nकार्मुकयोगे जाता भाग्यविहीनाः शुभा वयोमध्ये",
+      "iast": "ānṛtikaguptapālāścorāḥ kitavāśca kānane niratāḥ|\nkārmukayoge jātā bhāgyavihīnāḥ śubhā vayomadhye",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Кармука лгут, несут тайную стражу, воруют, играют в кости и любят бывать в лесу. Удача им не сопутствует, но середина жизни для них благоприятна.",
+        "en": "Those born under Kārmuka tell lies, keep secret watch, steal, gamble at dice and delight in the forest. They lack good fortune, but the middle of life is favourable to them."
+      },
+      "commentary": {
+        "ru": "ānṛtikaguptapālāḥ разделено предположительно. В guptapāla возможен смысл «хранитель скрытого».",
+        "en": "The division of ānṛtikaguptapālāḥ is tentative. guptapāla could mean “keeper of secrets”."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
-      "devanagari": "सूर्यः समफलः प्रोक्तः कविरेकः सुयोगकृत्।\nमृगलग्नोद्भवस्यैवं फलान्यूह्यानि सूरिभिः",
-      "iast": "sūryaḥ samaphalaḥ proktaḥ kavirekaḥ suyogakṛt|\nmṛgalagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+      "devanagari": "सेनापतयः सर्वे कान्तशरीरा नृपप्रिया बलिनः।\nमणिकनकभूषणयुता भवन्ति योगेऽर्धचन्द्राख्ये",
+      "iast": "senāpatayaḥ sarve kāntaśarīrā nṛpapriyā balinaḥ|\nmaṇikanakabhūṣaṇayutā bhavanti yoge'rdhacandrākhye",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Ардхачандра становятся военачальниками. Все они красивы телом, дороги царю, сильны и носят украшения из самоцветов и золота.",
+        "en": "Those born under Ardhacandra yoga become commanders of armies. All are handsome in form, dear to the king, strong and adorned with gems and gold."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
-      "devanagari": "जीवचन्द्रकुजाः पापाः शुक्रसूर्यात्मजौ शुभौ।\nराजयोगकरो ज्ञेजः कविरेव बृहस्पतिः",
-      "iast": "jīvacandrakujāḥ pāpāḥ śukrasūryātmajau śubhau|\nrājayogakaro jñejaḥ kavireva bṛhaspatiḥ"
+      "devanagari": "प्रणताऽऽशेषनराधिपकिरीटरत्नप्रभास्फुरितपादः।\nभवति नरेन्द्रो मनुजश्चक्रे यो जायते योगे",
+      "iast": "praṇatā''śeṣanarādhipakirīṭaratnaprabhāsphuritapādaḥ|\nbhavati narendro manujaścakre yo jāyate yoge",
+      "workingTranslation": {
+        "ru": "Кто родился при йоге Чакра, тот становится царём. Стопы его сияют в отблесках самоцветов на венцах всех склонившихся перед ним владык.",
+        "en": "One born under Cakra yoga becomes a king. His feet gleam with the light of the jewels in the crowns of all the rulers who bow before him."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
-      "devanagari": "सूर्यो भौमश्च हन्तारो बुधो मध्यफलः स्मृतः।\nकुम्भलग्नोद् भवस्यैवं फलान्यूह्यानि सूरिभिः",
-      "iast": "sūryo bhaumaśca hantāro budho madhyaphalaḥ smṛtaḥ|\nkumbhalagnod bhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+      "devanagari": "बहुरत्नधनसमृद्धा भोगयुता धनजनप्रियाः ससुताः।\nउदधिसमुत्थाः पुरुषाः स्थिरविभवाः साधुशीलाश्च",
+      "iast": "bahuratnadhanasamṛddhā bhogayutā dhanajanapriyāḥ sasutāḥ|\nudadhisamutthāḥ puruṣāḥ sthiravibhavāḥ sādhuśīlāśca",
+      "workingTranslation": {
+        "ru": "Рождённые при Удадхи изобилуют самоцветами и богатством, наслаждаются жизнью, любят достаток и людей, имеют сыновей. Их благосостояние прочно, а нрав добродетелен.",
+        "en": "Those born under Udadhi abound in jewels and wealth, enjoy pleasures, are fond of riches and people, and have sons. Their prosperity endures and their conduct is good."
+      },
+      "commentary": {
+        "ru": "dhanajanapriyāḥ допускает также смысл «любимые богатыми людьми».",
+        "en": "dhanajanapriyāḥ could also mean “loved by wealthy people”."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
-      "devanagari": "मन्दशुक्रांशुमत्सौम्याः पापा भौमविधू शुभौ।\nमहीसुतगुरू योगकारकौ च महीसुतः",
-      "iast": "mandaśukrāṃśumatsaumyāḥ pāpā bhaumavidhū śubhau|\nmahīsutagurū yogakārakau ca mahīsutaḥ"
+      "devanagari": "प्रियगीतनृत्यवाद्या निपुणाः सुखिनश्च धनवन्तः।\nनेतारो बहुभृत्या वीणायां कीर्तिताः पुरुषाः",
+      "iast": "priyagītanṛtyavādyā nipuṇāḥ sukhinaśca dhanavantaḥ|\nnetāro bahubhṛtyā vīṇāyāṃ kīrtitāḥ puruṣāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Вина, как говорят, любят пение, танец и игру на музыкальных инструментах. Они искусны, счастливы и богаты, ведут за собой других и имеют много слуг.",
+        "en": "Those born under Vīṇā are said to love singing, dancing and instrumental music. They are skilful, happy and wealthy, lead others and have many servants."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
-      "devanagari": "मारकोऽपि न हन्ताऽसौ मन्दज्ञौ मारकौ स्मृतौ।\nमीनलग्नोद् भवस्यैवं फलानि परिचिन्तयेत्",
-      "iast": "mārako'pi na hantā'sau mandajñau mārakau smṛtau|\nmīnalagnod bhavasyaivaṃ phalāni paricintayet"
+      "devanagari": "दाम्नि सुजनोपकारी नयधनयुक्तो महेश्वरः ख्यातः।\nबहुसुतरत्नसमृद्धो धीरो जायेत विद्वांश्च",
+      "iast": "dāmni sujanopakārī nayadhanayukto maheśvaraḥ khyātaḥ|\nbahusutaratnasamṛddho dhīro jāyeta vidvāṃśca",
+      "workingTranslation": {
+        "ru": "При йоге Дама рождается благодетель добрых людей, сведущий в управлении и наделённый богатством. Он могущественный и прославленный владыка, богат сыновьями и драгоценностями, стоек и учён.",
+        "en": "One born under Dāma helps good people and possesses statecraft and wealth. He is a mighty and renowned lord, rich in sons and jewels, steadfast and learned."
+      },
+      "commentary": {
+        "ru": "bahusutaratna может обозначать и многочисленных сыновей, подобных драгоценностям.",
+        "en": "bahusutaratna may denote many sons who are like jewels."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
-      "devanagari": "एवं भावाधिपत्येन जन्मलग्नवशादिह।\nशुभत्वमशुभत्व च ग्रहाणां प्रतिपादितम्",
-      "iast": "evaṃ bhāvādhipatyena janmalagnavaśādiha|\nśubhatvamaśubhatva ca grahāṇāṃ pratipāditam"
+      "devanagari": "पाशे बन्धनभाजः कार्ये दक्षाः प्रपञ्चकाराश्च।\nबहुभाषिणो विशीला बहुभृत्याः सम्प्रतानाश्च",
+      "iast": "pāśe bandhanabhājaḥ kārye dakṣāḥ prapañcakārāśca|\nbahubhāṣiṇo viśīlā bahubhṛtyāḥ sampratānāśca",
+      "workingTranslation": {
+        "ru": "Рождённым при йоге Паша суждено побывать в оковах. Они умелы в делах, плетут интриги, говорливы и беспутны. У них много слуг и обширное потомство.",
+        "en": "Those born under Pāśa are destined to suffer bondage. They are able in their work, given to intrigue, talkative and ill-behaved. They have many servants and numerous descendants."
+      },
+      "commentary": {
+        "ru": "sampratānāḥ понято как указание на разросшийся род. Значение не вполне ясно.",
+        "en": "sampratānāḥ is tentatively taken to describe an extensive family."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
-      "devanagari": "अत्यानपि पुनर्योगान् नाभसादीन् विचिन्त्य वै।\nदेहिना च फलं वाच्यं प्रवक्ष्यामि च तानहम्",
-      "iast": "atyānapi punaryogān nābhasādīn vicintya vai|\ndehinā ca phalaṃ vācyaṃ pravakṣyāmi ca tānaham"
+      "devanagari": "सुबहूनामुपयोज्याः कृषीवलाः सत्यवादिनः सुखिनः।\nकेदारे सम्भूताश्चलस्वभावा धनैर्युक्ताः",
+      "iast": "subahūnāmupayojyāḥ kṛṣīvalāḥ satyavādinaḥ sukhinaḥ|\nkedāre sambhūtāścalasvabhāvā dhanairyuktāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Кедара полезны очень многим. Они возделывают землю, говорят правду, счастливы, переменчивы нравом и наделены богатством.",
+        "en": "Those born under Kedāra are of use to a great many people. They till the soil, speak the truth, are happy, changeable by nature and possessed of wealth."
+      }
+    },
+    {
+      "id": "v47",
+      "number": "47",
+      "kind": "shloka",
+      "devanagari": "तीक्ष्णालसधनहीना हिंस्राः सुबहिष्कृता महाशूराः।\nसंग्रामे लब्धयशा शूले योगे भवन्ति नराः",
+      "iast": "tīkṣṇālasadhanahīnā hiṃsrāḥ subahiṣkṛtā mahāśūrāḥ|\nsaṃgrāme labdhayaśā śūle yoge bhavanti narāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Шула резки, ленивы, бедны и жестоки. Они отвержены всеми, но необычайно отважны и стяжают славу в бою.",
+        "en": "Those born under Śūla yoga are harsh, lazy, poor and violent. They are utter outcasts, yet exceedingly brave and renowned in battle."
+      }
+    },
+    {
+      "id": "v48",
+      "number": "48",
+      "kind": "shloka",
+      "devanagari": "पाखण्डवादिनो वा धनरहिता वा बहिष्कृता लोके।\nसुतमातृधर्मरहिता युगयोगे ये नरा जाताः",
+      "iast": "pākhaṇḍavādino vā dhanarahitā vā bahiṣkṛtā loke|\nsutamātṛdharmarahitā yugayoge ye narā jātāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Юга проповедуют неортодоксальные учения, или лишены богатства, или отвергнуты людьми. Они лишены сыновей, матери и дхармы.",
+        "en": "Those born under Yuga yoga preach heterodox doctrines, or lack wealth, or are cast out by society. They are without sons, mother or dharma."
+      }
+    },
+    {
+      "id": "v49",
+      "number": "49",
+      "kind": "shloka",
+      "devanagari": "बलसंयुक्ता विधना विद्याविज्ञानवर्जिता मलिनाः।\nनित्यं दुःखितदीना गोले योगे भवन्ति नराः",
+      "iast": "balasaṃyuktā vidhanā vidyāvijñānavarjitā malināḥ|\nnityaṃ duḥkhitadīnā gole yoge bhavanti narāḥ",
+      "workingTranslation": {
+        "ru": "Рождённые при йоге Гола наделены силой, но бедны, лишены учёности и понимания, нечисты, вечно несчастны и жалки.",
+        "en": "Those born under Gola yoga have strength but no wealth. They lack learning and understanding, are unclean, and live in perpetual sorrow and misery."
+      }
+    },
+    {
+      "id": "v50",
+      "number": "50",
+      "kind": "shloka",
+      "devanagari": "सर्वास्वपि दशास्वेते भवेयुः फलदायिनः।\nप्राणिनामिति विज्ञेयाः प्रवदन्ति तवाग्रजाः",
+      "iast": "sarvāsvapi daśāsvete bhaveyuḥ phaladāyinaḥ|\nprāṇināmiti vijñeyāḥ pravadanti tavāgrajāḥ",
+      "workingTranslation": {
+        "ru": "Знай, что во всех без исключения дашах эти [йоги] приносят живым существам свои плоды. Так говорят твои старшие.",
+        "en": "Know that these [yogas] bear fruit for living beings in every daśā without exception. So say your elders."
+      },
+      "commentary": {
+        "ru": "agrajāḥ может указывать как на старших по рождению, так и на предшественников в традиции.",
+        "en": "agrajāḥ may refer to elders by birth or to predecessors in the tradition."
+      }
     }
   ]
 }

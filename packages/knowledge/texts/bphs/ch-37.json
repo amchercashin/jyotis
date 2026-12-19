@@ -20,28 +20,52 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "सहस्ररश्मितचन्द्रे कण्टकादिगते क्रमात्।\nधनधीनैपुणादीनि न्यूनमध्योत्तमानि हि",
-      "iast": "sahasraraśmitacandre kaṇṭakādigate kramāt|\ndhanadhīnaipuṇādīni nyūnamadhyottamāni hi"
+      "iast": "sahasraraśmitacandre kaṇṭakādigate kramāt|\ndhanadhīnaipuṇādīni nyūnamadhyottamāni hi",
+      "workingTranslation": {
+        "ru": "Когда Чандра, считая от Тысячелучевого, занимает кантаку и следующие [за ней места], богатство, ум, искусность и прочие [достоинства] бывают соответственно малыми, средними и наивысшими.",
+        "en": "When Candra, reckoned from the Thousand-rayed One, occupies a kaṇṭaka and the [positions] that follow, wealth, intelligence, skill and other [qualities] are respectively slight, moderate and outstanding."
+      },
+      "commentary": {
+        "ru": "Вероятно, подразумеваются три группы домов, начиная с кендр. Следующие две группы в самом стихе не названы.",
+        "en": "Three groups of houses beginning with kendras are likely. The verse does not name the other two."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "स्वांशे वा स्वाधिमित्रांशे स्थितश्च दिवसे शशी।\nगुरुणा दृश्यते तत्र जातो धनसुखान्वितः",
-      "iast": "svāṃśe vā svādhimitrāṃśe sthitaśca divase śaśī|\nguruṇā dṛśyate tatra jāto dhanasukhānvitaḥ"
+      "iast": "svāṃśe vā svādhimitrāṃśe sthitaśca divase śaśī|\nguruṇā dṛśyate tatra jāto dhanasukhānvitaḥ",
+      "workingTranslation": {
+        "ru": "Если днём Шашин находится в своей амше или в амше своего большого друга и там на него смотрит Гуру, рождённый наделён богатством и счастьем.",
+        "en": "If by day Śaśin is in his own aṃśa or that of a great friend of his and Guru aspects him there, the person born is endowed with wealth and happiness."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "स्वांशे वा स्वाधिमित्रांशे स्थितश्च शशभृन्निशि।\nशुक्रेण दृश्यते तत्र जातो धनसुखान्वितः",
-      "iast": "svāṃśe vā svādhimitrāṃśe sthitaśca śaśabhṛnniśi|\nśukreṇa dṛśyate tatra jāto dhanasukhānvitaḥ"
+      "iast": "svāṃśe vā svādhimitrāṃśe sthitaśca śaśabhṛnniśi|\nśukreṇa dṛśyate tatra jāto dhanasukhānvitaḥ",
+      "workingTranslation": {
+        "ru": "Если ночью Шашабхрит находится в своей амше или в амше своего большого друга и там на него смотрит Шукра, рождённый наделён богатством и счастьем.",
+        "en": "If by night Śaśabhṛt is in his own aṃśa or that of a great friend of his and Śukra aspects him there, the person born is endowed with wealth and happiness."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "एतद्विपर्ययस्थे च शुक्रेज्यानवलोकिते।\nजायतेऽल्पधनो बालो योगेऽस्मिन्निर्धनोऽथवा",
-      "iast": "etadviparyayasthe ca śukrejyānavalokite|\njāyate'lpadhano bālo yoge'sminnirdhano'thavā"
+      "iast": "etadviparyayasthe ca śukrejyānavalokite|\njāyate'lpadhano bālo yoge'sminnirdhano'thavā",
+      "workingTranslation": {
+        "ru": "Если же [Чандра] занимает противоположное положение и на него не смотрят ни Шукра, ни Иджья, при этой йоге у ребёнка будет мало богатства или вовсе не будет его.",
+        "en": "If [Candra] is in the opposite situation and neither Śukra nor Ijya aspects him, the child born under this yoga will have little wealth or none at all."
+      },
+      "commentary": {
+        "ru": "Охват слова viparyaya «обратное» не уточнён. Возможно, имеются в виду и положения в амшах, и различие дня и ночи.",
+        "en": "The scope of viparyaya, “reverse”, is unclear. It may include both aṃśa positions and the day/night distinction."
+      }
     },
     {
       "id": "v5",
@@ -52,6 +76,14 @@
       "synopses": {
         "ru": "Адхи-йогу от Луны связывают с благоприятными грахами в шестом, седьмом и восьмом знаках от неё.",
         "en": "Adhi yoga from the Moon is linked to benefics in the sixth, seventh and eighth signs from it."
+      },
+      "workingTranslation": {
+        "ru": "Благие [грахи] в Рандхре, Ари и Каме от Чандры образуют Адхи-йогу. При ней, сообразно степени силы, [человек будет] царём, советником или военачальником.",
+        "en": "Benefics in Randhra, Ari and Kāma from Candra form Adhi yoga. In this yoga, according to the degree of strength, [a person will be] a king, a minister or a commander of the army."
+      },
+      "commentary": {
+        "ru": "Не указано, чья сила сопоставляется и как определяются её степени.",
+        "en": "Whose strength is compared and how it is graded are unspecified."
       }
     },
     {
@@ -59,7 +91,11 @@
       "number": "6",
       "kind": "shloka",
       "devanagari": "चन्द्राद् वृद्धिगतैः सर्वैः शुभैर्जातो महाधनी।\nद्वाभ्यां मध्यधनो जात एकेनाऽल्पधनो भवेत्",
-      "iast": "candrād vṛddhigataiḥ sarvaiḥ śubhairjāto mahādhanī|\ndvābhyāṃ madhyadhano jāta ekenā'lpadhano bhavet"
+      "iast": "candrād vṛddhigataiḥ sarvaiḥ śubhairjāto mahādhanī|\ndvābhyāṃ madhyadhano jāta ekenā'lpadhano bhavet",
+      "workingTranslation": {
+        "ru": "Если все благие [грахи] стоят в домах роста от Чандры, рождённый будет очень богат. При двух у него средний достаток, при одной — малый.",
+        "en": "If all the benefics occupy houses of growth from Candra, the person born will be very wealthy. With two he will have moderate wealth, with one little."
+      }
     },
     {
       "id": "v7",
@@ -70,6 +106,10 @@
       "synopses": {
         "ru": "Грахи, кроме Солнца, во втором знаке от Луны образуют Сунапху, в двенадцатом — Анапху, с обеих сторон — Дурундхару.",
         "en": "Planets other than the Sun in the second sign from the Moon give Sunapha, in the twelfth Anapha, and on both sides Durudhara."
+      },
+      "workingTranslation": {
+        "ru": "Йогу, при которой в Све от Чандры стоит граха, кроме Сурьи, называют Сунапхой, в последнем [доме] — Анапхой, в обоих [домах] — Дурадхарой.",
+        "en": "When a graha other than Sūrya occupies Sva from Candra or the last [house], or [such grahas occupy] both, the yoga is called Sunaphā, Anaphā or Duradharā, respectively."
       }
     },
     {
@@ -77,42 +117,78 @@
       "number": "8",
       "kind": "shloka",
       "devanagari": "राजा वा राजतुल्यो वा धीधनख्यातिमाञ्जनः।\nस्वभुजार्जितवित्तश्च सुनफायोगसम्भवः",
-      "iast": "rājā vā rājatulyo vā dhīdhanakhyātimāñjanaḥ|\nsvabhujārjitavittaśca sunaphāyogasambhavaḥ"
+      "iast": "rājā vā rājatulyo vā dhīdhanakhyātimāñjanaḥ|\nsvabhujārjitavittaśca sunaphāyogasambhavaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый при йоге Сунапха — царь или равен царю. Он умён, богат, известен и приобрёл своё состояние силой собственных рук.",
+        "en": "One born under Sunaphā yoga is a king or the equal of a king. He has intelligence, wealth and renown, and has won his fortune by the strength of his own arms."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "भूपोऽगदशरीरश्च शीलवान् ख्यातकीर्तिमान्।\nसुरूपश्चाऽनफाजातो सुखैः सर्वैः समन्वितः",
-      "iast": "bhūpo'gadaśarīraśca śīlavān khyātakīrtimān|\nsurūpaścā'naphājāto sukhaiḥ sarvaiḥ samanvitaḥ"
+      "iast": "bhūpo'gadaśarīraśca śīlavān khyātakīrtimān|\nsurūpaścā'naphājāto sukhaiḥ sarvaiḥ samanvitaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый при Анапхе — царь. Он здоров телом, добронравен, славится повсюду, красив и наделён всеми радостями жизни.",
+        "en": "One born under Anaphā is a king. He is sound in body, of good conduct, widely renowned, handsome and endowed with every happiness."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "उत्पन्नसुखभुग् दाता धनवाहनसंयुतः।\nसद्भृत्यो जायते नूनं जनो दुरधराभवः",
-      "iast": "utpannasukhabhug dātā dhanavāhanasaṃyutaḥ|\nsadbhṛtyo jāyate nūnaṃ jano duradharābhavaḥ"
+      "iast": "utpannasukhabhug dātā dhanavāhanasaṃyutaḥ|\nsadbhṛtyo jāyate nūnaṃ jano duradharābhavaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый при Дурадхаре непременно вкусит радости, которые выпадут ему на долю. Он щедр, у него богатство, средства передвижения и хорошие слуги.",
+        "en": "One born under Duradharā will certainly enjoy the pleasures that come his way. He is generous and has wealth, conveyances and good servants."
+      },
+      "commentary": {
+        "ru": "Возможен и смысл «сам хороший слуга».",
+        "en": "Possibly “himself a good servant”."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः।\nकश्चित् स्याद्वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा",
-      "iast": "candrādādyadhanā'ntyastho vinā bhānuṃ na cedgrahaḥ|\nkaścit syādvā vinā candraṃ lagnāt kendragato'tha vā"
+      "iast": "candrādādyadhanā'ntyastho vinā bhānuṃ na cedgrahaḥ|\nkaścit syādvā vinā candraṃ lagnāt kendragato'tha vā",
+      "workingTranslation": {
+        "ru": "Если ни одна граха, помимо Бхану, не стоит в первом [доме], Дхане или последнем [доме] от Чандры либо если, кроме Чандры, ни одна [граха] не стоит в кендре от лагны…",
+        "en": "If no graha apart from Bhānu occupies the first [house], Dhana or the last [house] from Candra, or if no [graha] apart from Candra occupies a kendra from the lagna…"
+      },
+      "commentary": {
+        "ru": "Из-за повтора vā и оборота kaścit syāt неясно, соединены ли два условия или указаны альтернативы.",
+        "en": "Repeated vā and the phrase kaścit syāt leave unclear whether the conditions are joint or alternative."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "योगः केमद्रुमो नाम तत्र जातोऽतिगर्हितः।\nबुद्धिविद्याविहीनश्च दरिद्रापत्तिसंयुतः",
-      "iast": "yogaḥ kemadrumo nāma tatra jāto'tigarhitaḥ|\nbuddhividyāvihīnaśca daridrāpattisaṃyutaḥ"
+      "iast": "yogaḥ kemadrumo nāma tatra jāto'tigarhitaḥ|\nbuddhividyāvihīnaśca daridrāpattisaṃyutaḥ",
+      "workingTranslation": {
+        "ru": "…йога носит имя Кемадрума. Родившийся при ней глубоко презираем, лишён ума и знаний, терпит бедность и бедствия.",
+        "en": "…the yoga is called Kemadruma. One born under it is held in great contempt, lacks intelligence and learning, and suffers poverty and misfortune."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "अन्ययोगफलं हन्ति चन्द्रयोगो विशेषतः।\nस्वफलं प्रददातीति बुधो यत्नाद् विचिन्तयेत्",
-      "iast": "anyayogaphalaṃ hanti candrayogo viśeṣataḥ|\nsvaphalaṃ pradadātīti budho yatnād vicintayet"
+      "iast": "anyayogaphalaṃ hanti candrayogo viśeṣataḥ|\nsvaphalaṃ pradadātīti budho yatnād vicintayet",
+      "workingTranslation": {
+        "ru": "Лунная йога в особенности уничтожает плод другой йоги и даёт собственный плод. Поэтому знающему следует тщательно её рассмотреть.",
+        "en": "A lunar yoga in particular cancels the result of another yoga and gives its own result. Knowing this, the discerning should examine it with care."
+      },
+      "commentary": {
+        "ru": "Возможно, candrayoga относится именно к последней из названных йог.",
+        "en": "candrayoga might refer specifically to the last yoga named."
+      }
     }
   ]
 }

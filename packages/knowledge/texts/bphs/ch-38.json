@@ -20,28 +20,52 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "सूर्यात् स्वन्त्योभयस्थैश्च विना चन्द्रं कुजादिभिः।\nवेशिवोशिसमाख्यौ च तथोभयचरः क्रमात्",
-      "iast": "sūryāt svantyobhayasthaiśca vinā candraṃ kujādibhiḥ|\nveśivośisamākhyau ca tathobhayacaraḥ kramāt"
+      "iast": "sūryāt svantyobhayasthaiśca vinā candraṃ kujādibhiḥ|\nveśivośisamākhyau ca tathobhayacaraḥ kramāt",
+      "workingTranslation": {
+        "ru": "Если [грахи], начиная с Куджи и исключая Чандру, стоят в Све от Сурьи, в последнем [доме] или в обоих, возникают соответственно йоги Веши, Воши и Убхаячара.",
+        "en": "When [grahas] beginning with Kuja, excluding Candra, occupy Sva from Sūrya, the last [house] or both, the yogas are respectively Veśi, Vośi and Ubhayacara."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "समदृक् सत्यवाङ् मर्त्यो दीर्घकायोऽलसस्तथा।\nसुखभागल्पवित्तोऽपि वेशियोगसमुद्भवः",
-      "iast": "samadṛk satyavāṅ martyo dīrghakāyo'lasastathā|\nsukhabhāgalpavitto'pi veśiyogasamudbhavaḥ"
+      "iast": "samadṛk satyavāṅ martyo dīrghakāyo'lasastathā|\nsukhabhāgalpavitto'pi veśiyogasamudbhavaḥ",
+      "workingTranslation": {
+        "ru": "Рождённый при йоге Веши на всех смотрит ровно, говорит правду, высок ростом и ленив. Хотя достаток его мал, ему выпадает счастье.",
+        "en": "One born under Veśi yoga looks on all alike, speaks the truth, is tall and is given to idleness. Though his wealth is small, happiness is his lot."
+      },
+      "commentary": {
+        "ru": "samadṛk может также описывать ровный взгляд как черту внешности.",
+        "en": "samadṛk may describe a steady gaze as a physical trait."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "वोशौ च निपुणो दाता यशोविद्याबलावन्तिः।\nतथोभयचरे जातो भूपो वा तत्समः सुखी",
-      "iast": "vośau ca nipuṇo dātā yaśovidyābalāvantiḥ|\ntathobhayacare jāto bhūpo vā tatsamaḥ sukhī"
+      "iast": "vośau ca nipuṇo dātā yaśovidyābalāvantiḥ|\ntathobhayacare jāto bhūpo vā tatsamaḥ sukhī",
+      "workingTranslation": {
+        "ru": "При Воши человек искусен и щедр, наделён славой, знанием и силой. Родившийся при Убхаячаре счастлив, он царь или равен царю.",
+        "en": "Under Vośi the person is skilful and generous, endowed with fame, learning and strength. One born under Ubhayacara is happy, a king or the equal of a king."
+      },
+      "commentary": {
+        "ru": "Окончание сложного слова повреждено.",
+        "en": "The end of the compound is corrupt."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "शुभग्रहभवे योगे फलमेवं विचिन्तयेत्।\nपापग्रहसमुत्पन्ने योगे तु फलमन्यथा",
-      "iast": "śubhagrahabhave yoge phalamevaṃ vicintayet|\npāpagrahasamutpanne yoge tu phalamanyathā"
+      "iast": "śubhagrahabhave yoge phalamevaṃ vicintayet|\npāpagrahasamutpanne yoge tu phalamanyathā",
+      "workingTranslation": {
+        "ru": "Так следует судить о плоде йоги, порождённой благими грахами. У йоги же, возникшей от пагубных грах, плод иной.",
+        "en": "Judge the result in this way when benefic grahas give rise to the yoga. When malefic grahas produce it, the result is different."
+      }
     }
   ]
 }

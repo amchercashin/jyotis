@@ -1,124 +1,419 @@
 {
   "schemaVersion": 1,
   "treatiseId": "bphs",
-  "edition": "Saṃskṛta Wikisource · CC BY-SA 4.0",
+  "edition": "Bṛhatpārāśarahorāśāstram · ed. Sītārāma Jhā · 2nd ed. · Banaras, Master Kheladilal and Sons, 1952 · pp. 104–108",
   "chapter": "20",
   "title": {
     "ru": "Девятый дом",
     "en": "Ninth house"
   },
   "attribution": {
-    "sanskritSource": "https://sa.wikisource.org/w/index.php?oldid=74397",
+    "sanskritSource": "https://archive.org/details/hpyq-brihat-parashara-hora-shastram-by-parashara-praudh/page/n115/mode/1up",
     "translationNote": {
-      "ru": "Участники Викитеки на санскрите. Выделены нумерованные строфы, нормализованы пробелы и разделители. IAST получена автоматически. Краткие пояснения и заголовки подготовлены для Jyotish Workbench.",
-      "en": "Sanskrit Wikisource contributors. Numbered stanzas extracted, spacing and punctuation normalized. Automated IAST. Headings and short explanations prepared for Jyotish Workbench."
+      "ru": "Ситарама Джха, 2-е изд., Бенарес, 1952, с. 104–108. Санскритские строфы набраны по скану eGangotri. Деванагари восстановлена из IAST. Рабочие переводы на русский и английский сверены с этим текстом в ходе внутренней ИИ-проверки.",
+      "en": "Sītārāma Jhā, 2nd ed., Banaras, 1952, pp. 104–108. Sanskrit stanzas transcribed from the eGangotri scan. Devanagari generated from IAST. The Russian and English working translations were checked against this text in an internal AI review."
     }
+  },
+  "intro": {
+    "ru": "В Викитеке здесь повторяется текст главы 19. Глава 20 приведена по изданию Ситарамы Джха 1952 года.",
+    "en": "Wikisource repeats chapter 19 here. Chapter 20 follows Sītārāma Jhā’s 1952 edition."
   },
   "passages": [
     {
       "id": "v1",
       "number": "1",
       "kind": "shloka",
-      "devanagari": "आयुर्भावफलं चाऽथ कथयामि द्विजोत्तम।\nआयुःस्थानाधिपः केन्द्रे दीर्घमायुः प्रयच्छति",
-      "iast": "āyurbhāvaphalaṃ cā'tha kathayāmi dvijottama|\nāyuḥsthānādhipaḥ kendre dīrghamāyuḥ prayacchati"
+      "devanagari": "अथ भाग्यभवं विप्र फलं वक्ष्ये तवाग्रतः।\nसबलो भाग्यपे भाग्ये जातो भाग्ययुतो भवेत्",
+      "iast": "atha bhāgyabhavaṃ vipra phalaṃ vakṣye tavāgrataḥ|\nsabalo bhāgyape bhāgye jāto bhāgyayuto bhavet",
+      "workingTranslation": {
+        "ru": "Теперь, брахман, расскажу тебе о плодах Бхагья-бхавы. Если сильный владыка Бхагьи занимает саму Бхагью, рождённому будет сопутствовать удача.",
+        "en": "Now, Brahmin, I shall tell you the results of Bhāgya-bhāva. If the powerful lord of Bhāgya is in Bhāgya itself, the person born will enjoy good fortune."
+      },
+      "commentary": {
+        "ru": "По форме sabalo может характеризовать и самого рождённого.",
+        "en": "Grammatically, sabalo could also describe the native."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
-      "devanagari": "आयुस्थानाधिपः पापैः सह तत्रैव संस्थितः।\nकरोत्यल्पायुषं जातं लग्नेशोऽप्यत्र संस्थितः",
-      "iast": "āyusthānādhipaḥ pāpaiḥ saha tatraiva saṃsthitaḥ|\nkarotyalpāyuṣaṃ jātaṃ lagneśo'pyatra saṃsthitaḥ"
+      "devanagari": "भाग्यस्थानगते जीवे तदीशे केन्द्रसंस्थिते।\nलग्नेशे बलसंयुक्ते बहुभाग्ययुतो भवेत्",
+      "iast": "bhāgyasthānagate jīve tadīśe kendrasaṃsthite|\nlagneśe balasaṃyukte bahubhāgyayuto bhavet",
+      "workingTranslation": {
+        "ru": "Если Джива в доме Бхагьи, его владыка в кендре, а владыка лагны наделён силой, человеку выпадет большая удача.",
+        "en": "If Jīva is in the house of Bhāgya, its lord in a kendra and the lord of the lagna strong, the person will enjoy great good fortune."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
-      "devanagari": "एवं हि शनिना चिन्ता कार्या तर्कैर्विचक्षणैः।\nकर्माधिपेन च तथा चिन्तनं कार्यमायुषः",
-      "iast": "evaṃ hi śaninā cintā kāryā tarkairvicakṣaṇaiḥ|\nkarmādhipena ca tathā cintanaṃ kāryamāyuṣaḥ"
+      "devanagari": "भाग्येशे बलसंयुक्ते भाग्ये भृगुसमन्विते।\nलग्नात् केन्द्रगते जीवे पिता भाग्यसमन्वितः",
+      "iast": "bhāgyeśe balasaṃyukte bhāgye bhṛgusamanvite|\nlagnāt kendragate jīve pitā bhāgyasamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи силён, Бхригу в Бхагье, а Джива в кендре от лагны, удача будет сопутствовать отцу.",
+        "en": "If the lord of Bhāgya is strong, Bhṛgu occupies Bhāgya and Jīva is in a kendra from the lagna, the father will enjoy good fortune."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
-      "devanagari": "षष्ठे व्ययेऽपि षष्ठेशो व्ययाधीशो रिपौ व्यये।\nलग्नेऽष्टमे स्थितो वाऽपि दीर्घमायुः प्रयच्छति",
-      "iast": "ṣaṣṭhe vyaye'pi ṣaṣṭheśo vyayādhīśo ripau vyaye|\nlagne'ṣṭame sthito vā'pi dīrghamāyuḥ prayacchati"
+      "devanagari": "भाग्यस्थानाद् द्वितीये वा सुखे भौमसमन्विते।\nभाग्येशे नीचराशिस्थे पिता निर्धन एव हि",
+      "iast": "bhāgyasthānād dvitīye vā sukhe bhaumasamanvite|\nbhāgyeśe nīcarāśisthe pitā nirdhana eva hi",
+      "workingTranslation": {
+        "ru": "Если Бхаума во втором от дома Бхагьи или в Сукхе, а владыка Бхагьи в раши своей ничи, отец и впрямь будет беден.",
+        "en": "If Bhauma occupies the second from the house of Bhāgya or is in Sukha, and the lord of Bhāgya is in the rāśi of his nīca, the father will indeed be poor."
+      },
+      "commentary": {
+        "ru": "Неясно, отсчитывается ли Сукха тоже от Бхагьи.",
+        "en": "It is unclear whether Sukha is also counted from Bhāgya."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
-      "devanagari": "स्वस्थाने स्वांशके वाऽपि मित्रेशे मित्रमन्दिरे।\nदीर्घायुषं करोत्येव लग्नेशोऽष्टमपः पुनः",
-      "iast": "svasthāne svāṃśake vā'pi mitreśe mitramandire|\ndīrghāyuṣaṃ karotyeva lagneśo'ṣṭamapaḥ punaḥ"
+      "devanagari": "भाग्येशे परमोच्चस्थे भाग्यांशे जीवसंयुते।\nलग्नाच्चतुष्टये शुक्रे तत्पिता दीर्घजीवनः",
+      "iast": "bhāgyeśe paramoccasthe bhāgyāṃśe jīvasaṃyute|\nlagnāccatuṣṭaye śukre tatpitā dīrghajīvanaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в точке высшей уччи, Джива в амше Бхагьи, а Шукра в одной из четырёх кендр от лагны, отец рождённого проживёт долго.",
+        "en": "If the lord of Bhāgya is at the point of highest ucca, Jīva in the aṃśa of Bhāgya and Śukra in one of the four kendras from the lagna, the father of the person born will live long."
+      },
+      "commentary": {
+        "ru": "Вид деления в bhāgyāṃśe не назван.",
+        "en": "The division in bhāgyāṃśe is unspecified."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
-      "devanagari": "लग्नाष्टमपकर्मेशमन्दाः केन्द्रत्रिकोणयोः।\nलाभे वा संस्थितास्तद्वद् दिशेयुर्दीर्घमायुषम्",
-      "iast": "lagnāṣṭamapakarmeśamandāḥ kendratrikoṇayoḥ|\nlābhe vā saṃsthitāstadvad diśeyurdīrghamāyuṣam"
+      "devanagari": "भाग्येशे केन्द्रभावस्थे गुरुणा च निरीक्षिते।\nतत्पिता वाहनैर्युक्तो राजा वा तत्समो भवेत्",
+      "iast": "bhāgyeśe kendrabhāvasthe guruṇā ca nirīkṣite|\ntatpitā vāhanairyukto rājā vā tatsamo bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в кендре под взглядом Гуру, у отца будут средства передвижения и он станет царём или будет равен царю.",
+        "en": "If the lord of Bhāgya occupies a kendra and receives Guru’s aspect, the father will possess conveyances and be a king or the equal of a king."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
-      "devanagari": "एवं बहुविधा विद्वन्नायुर्योगाः प्रकीर्तिताः।\nएषु यो बलवांस्तस्याऽनुसारादायुरादिशेत्",
-      "iast": "evaṃ bahuvidhā vidvannāyuryogāḥ prakīrtitāḥ|\neṣu yo balavāṃstasyā'nusārādāyurādiśet"
+      "devanagari": "भाग्येशे कर्मभावस्थे कर्मेशे भाग्यराशिगे।\nशुभदृष्टे धनाढ्यश्च कीर्तिमांस्तत्पिता भवेत्",
+      "iast": "bhāgyeśe karmabhāvasthe karmeśe bhāgyarāśige|\nśubhadṛṣṭe dhanāḍhyaśca kīrtimāṃstatpitā bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Карма-бхаве, а владыка Кармы в раши Бхагьи под благим взглядом, отец будет очень богат и славен.",
+        "en": "If the lord of Bhāgya is in Karma-bhāva and the lord of Karma in the rāśi of Bhāgya under a benefic aspect, the father will be very wealthy and renowned."
+      },
+      "commentary": {
+        "ru": "śubhadṛṣṭe отнесено к владыке Кармы. Не исключено, что благой взгляд относится ко всему сочетанию.",
+        "en": "śubhadṛṣṭe is taken with the lord of Karma. The benefic aspect may concern the whole combination."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
-      "devanagari": "अष्टमाधिपतौ केन्द्रे लग्नेशे बलवर्जते।\nविंशद्वर्षाण्यसौ जीवेद् द्वात्रिंशत्परमायुषम्",
-      "iast": "aṣṭamādhipatau kendre lagneśe balavarjate|\nviṃśadvarṣāṇyasau jīved dvātriṃśatparamāyuṣam"
+      "devanagari": "परमोच्चांशगे सूर्ये भाग्येशे लाभसंस्थिते।\nधर्मिष्ठो नृपवात्सल्यः पितृभक्तो भवेन्नरः",
+      "iast": "paramoccāṃśage sūrye bhāgyeśe lābhasaṃsthite|\ndharmiṣṭho nṛpavātsalyaḥ pitṛbhakto bhavennaraḥ",
+      "workingTranslation": {
+        "ru": "Если Сурья в амше высшей уччи, а владыка Бхагьи в Лабхе, человек будет ревностно следовать дхарме, пользоваться любовью царя и почитать отца.",
+        "en": "If Sūrya is in the aṃśa of highest ucca and the lord of Bhāgya in Lābha, the man will be devoted to dharma, beloved of the king and dutiful towards his father."
+      },
+      "commentary": {
+        "ru": "В nṛpavātsalyaḥ возможно и значение «питающий любовь к царю».",
+        "en": "nṛpavātsalyaḥ can also mean “fond of the king”."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
-      "devanagari": "रन्ध्रेशे नीचराशिस्थे रन्ध्रे पापग्रहैर्युते।\nलग्नेशे दुर्बले जन्तुरल्पायुर्भवति ध्रुवम्",
-      "iast": "randhreśe nīcarāśisthe randhre pāpagrahairyute|\nlagneśe durbale janturalpāyurbhavati dhruvam"
+      "devanagari": "लग्नात्त्रिकोणगे सूर्ये भाग्येशे सप्तमस्थिते।\nगुरुणा सहिते दृष्टे पितृभक्तिसमन्वितः",
+      "iast": "lagnāttrikoṇage sūrye bhāgyeśe saptamasthite|\nguruṇā sahite dṛṣṭe pitṛbhaktisamanvitaḥ",
+      "workingTranslation": {
+        "ru": "Если Сурья в триконе от лагны, а владыка Бхагьи в седьмом доме, в соединении с Гуру или под его взглядом, человек будет предан отцу.",
+        "en": "If Sūrya is in a trikoṇa from the lagna and the lord of Bhāgya in the seventh house, joined or aspected by Guru, the man will be devoted to his father."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
-      "devanagari": "रन्ध्रेशे पापसंयुक्ते रन्ध्रे पापग्रहैर्युते।\nव्यये क्रूरग्रहाक्रान्ते जातमात्रं मृतिर्भवेत्",
-      "iast": "randhreśe pāpasaṃyukte randhre pāpagrahairyute|\nvyaye krūragrahākrānte jātamātraṃ mṛtirbhavet"
+      "devanagari": "भाग्येशे धनभावस्थे धनेशे भाग्यराशिगे।\nद्वात्रिंशात्परतो भाग्यं वाहनं कीर्तिसम्भवः",
+      "iast": "bhāgyeśe dhanabhāvasthe dhaneśe bhāgyarāśige|\ndvātriṃśātparato bhāgyaṃ vāhanaṃ kīrtisambhavaḥ",
+      "workingTranslation": {
+        "ru": "Если владыка Бхагьи в Дхана-бхаве, а владыка Дханы в раши Бхагьи, после тридцать второго [года] придёт удача, появятся средство передвижения и слава.",
+        "en": "If the lord of Bhāgya is in Dhana-bhāva and the lord of Dhana in the rāśi of Bhāgya, good fortune, a conveyance and fame will come after the thirty-second [year]."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
-      "devanagari": "केन्द्रत्रिकोणगाः पापाः शुभाः षष्ठाष्टगा यदि।\nलग्ने नीचस्थरन्ध्रेशो जातः सद्यो मृतो भवेत्",
-      "iast": "kendratrikoṇagāḥ pāpāḥ śubhāḥ ṣaṣṭhāṣṭagā yadi|\nlagne nīcastharandhreśo jātaḥ sadyo mṛto bhavet"
+      "devanagari": "लग्नेशे भाग्यराशिस्थे षष्ठेशेन समन्विते।\nअन्योन्यवैरं ब्रुवते जनकः कुत्सितो भवेत्",
+      "iast": "lagneśe bhāgyarāśisthe ṣaṣṭheśena samanvite|\nanyonyavairaṃ bruvate janakaḥ kutsito bhavet",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в раши Бхагьи в соединении с владыкой шестого дома, говорят о взаимной вражде [отца и сына]. Отец будет в презрении.",
+        "en": "If the lord of the lagna occupies the rāśi of Bhāgya with the lord of the sixth house, they speak of mutual enmity [between father and son]. The father will be held in contempt."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
-      "devanagari": "पञ्चमे पापसंयुक्ते रन्ध्रेशे पापसंयुते।\nरन्ध्रे पापग्रहैर्युक्ते स्वल्पमायुः प्रजायते",
-      "iast": "pañcame pāpasaṃyukte randhreśe pāpasaṃyute|\nrandhre pāpagrahairyukte svalpamāyuḥ prajāyate"
+      "devanagari": "कर्माधिपेन सहितो विक्रमेशोऽपि निर्बलः।\nभाग्यपो नीचमूढस्थो योगो भिक्षाशनप्रदः",
+      "iast": "karmādhipena sahito vikrameśo'pi nirbalaḥ|\nbhāgyapo nīcamūḍhastho yogo bhikṣāśanapradaḥ",
+      "workingTranslation": {
+        "ru": "Слабый владыка Викрамы соединён с владыкой Кармы, а владыка Бхагьи в ниче и сожжён. Эта йога заставляет питаться подаянием.",
+        "en": "The weak lord of Vikrama joins the lord of Karma, and the lord of Bhāgya is in nīca and combust. This yoga makes one live on alms."
+      },
+      "commentary": {
+        "ru": "nīcamūḍha может перечислять и два отдельных состояния.",
+        "en": "nīcamūḍha may list two separate conditions."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
-      "devanagari": "रन्ध्रेशे रन्ध्रराशिस्थे चन्द्रे पापसमन्विते।\nशुभदृष्टिविहीने च मासान्ते च मृतिर्भवेत्",
-      "iast": "randhreśe randhrarāśisthe candre pāpasamanvite|\nśubhadṛṣṭivihīne ca māsānte ca mṛtirbhavet"
+      "devanagari": "षष्ठाष्टमव्यये भानू रन्ध्रेशे भाग्यसंयुते।\nव्ययेशे लग्नराशिस्थे षष्ठेशे पञ्चमे स्थिते",
+      "iast": "ṣaṣṭhāṣṭamavyaye bhānū randhreśe bhāgyasaṃyute|\nvyayeśe lagnarāśisthe ṣaṣṭheśe pañcame sthite",
+      "workingTranslation": {
+        "ru": "Если Бхану в шестом, восьмом или двенадцатом доме, владыка Рандхры в Бхагье, владыка Вьяи в раши лагны, а владыка шестого дома в пятом…",
+        "en": "If Bhānu is in the sixth, eighth or twelfth house, the lord of Randhra in Bhāgya, the lord of Vyaya in the rāśi of the lagna and the lord of the sixth in the fifth…"
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
-      "devanagari": "लग्नेशे स्वोच्चराशिस्थे चन्द्रे लाभसमन्विते।\nरन्ध्रस्थानगते जीवे दीर्घमायुर्न संशयः",
-      "iast": "lagneśe svoccarāśisthe candre lābhasamanvite|\nrandhrasthānagate jīve dīrghamāyurna saṃśayaḥ"
+      "devanagari": "जातस्य जननात्पूर्वं जनकस्य मृतिर्भवेत्।\nरन्ध्रस्थानगते सूर्ये रन्ध्रेशे भाग्यभावगे",
+      "iast": "jātasya jananātpūrvaṃ janakasya mṛtirbhavet|\nrandhrasthānagate sūrye randhreśe bhāgyabhāvage",
+      "workingTranslation": {
+        "ru": "…отец умрёт ещё до рождения ребёнка. Если Сурья в доме Рандхры, а владыка Рандхры в Бхагья-бхаве…",
+        "en": "…the father will die before the child is born. If Sūrya occupies the house of Randhra and the lord of Randhra is in Bhāgya-bhāva…"
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
-      "devanagari": "लग्नेशोऽतिबली दृष्टः केन्द्रसंस्थैः शुभग्रहैः।\nधनैः सर्वगुणैः सार्धं दीर्घमायुः प्रयच्छति",
-      "iast": "lagneśo'tibalī dṛṣṭaḥ kendrasaṃsthaiḥ śubhagrahaiḥ|\ndhanaiḥ sarvaguṇaiḥ sārdhaṃ dīrghamāyuḥ prayacchati"
+      "devanagari": "जातस्य प्रथमाब्दे तु पितुर्मरणमादिशेत्।\nव्ययेशे भाग्यराशिस्थे नीचांशे भाग्यनायके",
+      "iast": "jātasya prathamābde tu piturmaraṇamādiśet|\nvyayeśe bhāgyarāśisthe nīcāṃśe bhāgyanāyake",
+      "workingTranslation": {
+        "ru": "…предскажи смерть отца в первый год жизни ребёнка. Если владыка Вьяи в раши Бхагьи, а владыка Бхагьи в амше своей ничи…",
+        "en": "…predict the father’s death in the child’s first year of life. If the lord of Vyaya is in the rāśi of Bhāgya and the lord of Bhāgya in the aṃśa of his nīca…"
+      }
+    },
+    {
+      "id": "v16",
+      "number": "16",
+      "kind": "shloka",
+      "devanagari": "तृतीये षोडशे वर्षे जनकस्य मृतिर्भवेत्।\nलग्नेशे नाशराशिस्थे रन्ध्रेशे भानुसंयुते",
+      "iast": "tṛtīye ṣoḍaśe varṣe janakasya mṛtirbhavet|\nlagneśe nāśarāśisthe randhreśe bhānusaṃyute",
+      "workingTranslation": {
+        "ru": "…отец умрёт на третьем или шестнадцатом году. Если владыка лагны в раши Наши, а владыка Рандхры соединён с Бхану…",
+        "en": "…the father will die in the third or sixteenth year. If the lord of the lagna is in the rāśi of Nāśa and the lord of Randhra joins Bhānu…"
+      }
+    },
+    {
+      "id": "v17",
+      "number": "17",
+      "kind": "shloka",
+      "devanagari": "द्वितीये द्वादशे वर्षे पितुर्मरणमादिशेत्।\nभाग्याद्रन्ध्रगते राहौ भाग्याद्भाग्यगते रवौ",
+      "iast": "dvitīye dvādaśe varṣe piturmaraṇamādiśet|\nbhāgyādrandhragate rāhau bhāgyādbhāgyagate ravau",
+      "workingTranslation": {
+        "ru": "…предскажи смерть отца на втором или двенадцатом году. Если Раху в восьмом от Бхагьи, а Рави в девятом от Бхагьи…",
+        "en": "…predict the father’s death in the second or twelfth year. If Rāhu is eighth from Bhāgya and Ravi ninth from Bhāgya…"
+      }
+    },
+    {
+      "id": "v18",
+      "number": "18",
+      "kind": "shloka",
+      "devanagari": "षोडशेऽष्टादशे वर्षे जनकस्य मृतिर्भवेत्।\nराहुणा सहिते सूर्ये चन्द्राद्भाग्यगते शनौ",
+      "iast": "ṣoḍaśe'ṣṭādaśe varṣe janakasya mṛtirbhavet|\nrāhuṇā sahite sūrye candrādbhāgyagate śanau",
+      "workingTranslation": {
+        "ru": "…отец умрёт на шестнадцатом или восемнадцатом году. Если Сурья соединён с Раху, а Шани в девятом от Чандры…",
+        "en": "…the father will die in the sixteenth or eighteenth year. If Sūrya joins Rāhu and Śani is ninth from Candra…"
+      }
+    },
+    {
+      "id": "v19",
+      "number": "19",
+      "kind": "shloka",
+      "devanagari": "सप्तमैकोनविंशाब्दे तातस्य मरणं ध्रुवम्।\nभाग्येशे व्ययराशिस्थे व्ययेशे भाग्यराशिगे",
+      "iast": "saptamaikonaviṃśābde tātasya maraṇaṃ dhruvam|\nbhāgyeśe vyayarāśisthe vyayeśe bhāgyarāśige",
+      "workingTranslation": {
+        "ru": "…отец непременно умрёт на седьмом или девятнадцатом году. Если владыка Бхагьи в раши Вьяи, а владыка Вьяи в раши Бхагьи…",
+        "en": "…the father will certainly die in the seventh or nineteenth year. If the lord of Bhāgya is in the rāśi of Vyaya and the lord of Vyaya in the rāśi of Bhāgya…"
+      }
+    },
+    {
+      "id": "v20",
+      "number": "20",
+      "kind": "shloka",
+      "devanagari": "वेदाब्धिमितवर्षाच्च पितुर्मरणमादिशेत्।\nरव्यंशे च स्थिते चन्द्रे लग्नेशे रन्ध्रसंयुते",
+      "iast": "vedābdhimitavarṣācca piturmaraṇamādiśet|\nravyaṃśe ca sthite candre lagneśe randhrasaṃyute",
+      "workingTranslation": {
+        "ru": "…предскажи смерть отца начиная с года, обозначенного Ведами и океанами [44-го]. Если Чандра в амше Рави, а владыка лагны в Рандхре…",
+        "en": "…predict the father’s death from the year denoted by the Vedas and the oceans [the 44th]. If Candra is in the aṃśa of Ravi and the lord of the lagna in Randhra…"
+      },
+      "commentary": {
+        "ru": "Веды и океаны обозначают по четыре. Джха понимает это как 44-й год. Форма varṣāt допускает также отсчёт с этого года.",
+        "en": "The Vedas and the oceans each stand for four. Jhā takes the number to mean the 44th year. The form varṣāt also allows the reckoning to start from that year."
+      }
+    },
+    {
+      "id": "v21",
+      "number": "21",
+      "kind": "shloka",
+      "devanagari": "पञ्चत्रिंशैकचत्वारिंशद्वर्षे मरणं पितुः।\nपितृस्थानाधिपे सूर्ये मन्दभौमसमन्विते",
+      "iast": "pañcatriṃśaikacatvāriṃśadvarṣe maraṇaṃ pituḥ|\npitṛsthānādhipe sūrye mandabhaumasamanvite",
+      "workingTranslation": {
+        "ru": "…отец умрёт на тридцать пятом или сорок первом году. Если Сурья, владыка дома отца, соединён с Мандой и Бхаумой…",
+        "en": "…the father will die in the thirty-fifth or forty-first year. If Sūrya, as lord of the father’s house, joins Manda and Bhauma…"
+      },
+      "commentary": {
+        "ru": "Возможен и перечень, в котором владыка дома отца и Сурья названы отдельно.",
+        "en": "The lord of the father’s house and Sūrya might be listed separately."
+      }
+    },
+    {
+      "id": "v22",
+      "number": "22",
+      "kind": "shloka",
+      "devanagari": "पञ्चाशद्वत्सरे प्राप्ते जनकस्य मृतिर्भवेत्।\nभाग्यात् सप्तमगे सूर्ये भ्रातृसप्तमगस्तमः",
+      "iast": "pañcāśadvatsare prāpte janakasya mṛtirbhavet|\nbhāgyāt saptamage sūrye bhrātṛsaptamagastamaḥ",
+      "workingTranslation": {
+        "ru": "…отец умрёт с наступлением пятидесятого года. Если Сурья в седьмом от Бхагьи, а Тамас в седьмом от Бхратри…",
+        "en": "…the father will die when the fiftieth year begins. If Sūrya is seventh from Bhāgya and Tamas seventh from Bhrātṛ…"
+      }
+    },
+    {
+      "id": "v23",
+      "number": "23",
+      "kind": "shloka",
+      "devanagari": "षष्ठेऽब्दे पञ्चविंशाब्दे पितुर्मरणमादिशेत्।\nरन्ध्रजामित्रगे मन्दे मन्दाज्जामित्रगे रवौ",
+      "iast": "ṣaṣṭhe'bde pañcaviṃśābde piturmaraṇamādiśet|\nrandhrajāmitrage mande mandājjāmitrage ravau",
+      "workingTranslation": {
+        "ru": "…предскажи смерть отца на шестом или двадцать пятом году. Если Манда в седьмом от Рандхры, а Рави в седьмом от Манды…",
+        "en": "…predict the father’s death in the sixth or twenty-fifth year. If Manda is seventh from Randhra and Ravi seventh from Manda…"
+      }
+    },
+    {
+      "id": "v24",
+      "number": "24",
+      "kind": "shloka",
+      "devanagari": "त्रिंशैकविंशे षड्विंशे जनकस्य मृतिर्भवेत्।\nभाग्येशे नीचराशिस्थे तदीशे भाग्यराशिगे",
+      "iast": "triṃśaikaviṃśe ṣaḍviṃśe janakasya mṛtirbhavet|\nbhāgyeśe nīcarāśisthe tadīśe bhāgyarāśige",
+      "workingTranslation": {
+        "ru": "…отец умрёт на тридцатом, двадцать первом или двадцать шестом году. Если владыка Бхагьи в раши своей ничи, а владыка этого раши в раши Бхагьи…",
+        "en": "…the father will die in the thirtieth, twenty-first or twenty-sixth year. If the lord of Bhāgya is in the rāśi of his nīca and the lord of that rāśi in the rāśi of Bhāgya…"
+      },
+      "commentary": {
+        "ru": "Первое числительное передано предположительно. В соседних стихах обычно названы два срока.",
+        "en": "The first numeral is tentative. Nearby verses usually give two timings."
+      }
+    },
+    {
+      "id": "v25",
+      "number": "25",
+      "kind": "shloka",
+      "devanagari": "षड्विंशेऽब्दे त्रयस्त्रिंशे पितुर्मरणमादिशेत्।\nएवं जातस्य दैवज्ञो फलं ज्ञात्वा विनिर्दिशेत्",
+      "iast": "ṣaḍviṃśe'bde trayastriṃśe piturmaraṇamādiśet|\nevaṃ jātasya daivajño phalaṃ jñātvā vinirdiśet",
+      "workingTranslation": {
+        "ru": "…предскажи смерть отца на двадцать шестом или тридцать третьем году. Так знаток судеб, распознав плоды [сочетаний], пусть возвестит их рождённому.",
+        "en": "…predict the father’s death in the twenty-sixth or thirty-third year. In this way, having discerned the results [of the combinations], let the reader of destinies declare them to the person born."
+      }
+    },
+    {
+      "id": "v26",
+      "number": "26",
+      "kind": "shloka",
+      "devanagari": "परमोच्चांशगे शुक्रे भाग्येशेन समन्विते।\nभ्रातृस्थाने शनियुते बहुभाग्याधिपो भवेत्",
+      "iast": "paramoccāṃśage śukre bhāgyeśena samanvite|\nbhrātṛsthāne śaniyute bahubhāgyādhipo bhavet",
+      "workingTranslation": {
+        "ru": "Если Шукра в амше высшей уччи в соединении с владыкой Бхагьи, а Шани в доме Бхратри, человеку выпадет большая удача.",
+        "en": "If Śukra occupies the aṃśa of highest ucca together with the lord of Bhāgya and Śani is in the house of Bhrātṛ, the person will enjoy great good fortune."
+      }
+    },
+    {
+      "id": "v27",
+      "number": "27",
+      "kind": "shloka",
+      "devanagari": "गुरुणा संयुते भाग्ये तदीशे केन्द्रराशिगे।\nविंशद्वर्षात् परं चैव बहुभाग्यं विनिर्दिशेत्",
+      "iast": "guruṇā saṃyute bhāgye tadīśe kendrarāśige|\nviṃśadvarṣāt paraṃ caiva bahubhāgyaṃ vinirdiśet",
+      "workingTranslation": {
+        "ru": "Если Гуру в Бхагье, а её владыка в раши кендры, предскажи большую удачу после двадцатого года.",
+        "en": "If Guru is in Bhāgya and its lord in a kendra rāśi, predict great good fortune after the twentieth year."
+      }
+    },
+    {
+      "id": "v28",
+      "number": "28",
+      "kind": "shloka",
+      "devanagari": "परमोच्चांशगे सौम्ये भाग्येशे भाग्यराशिगे।\nषट्त्रिंशाच्च परं चैव बहुभाग्यं विनिर्दिशेत्",
+      "iast": "paramoccāṃśage saumye bhāgyeśe bhāgyarāśige|\nṣaṭtriṃśācca paraṃ caiva bahubhāgyaṃ vinirdiśet",
+      "workingTranslation": {
+        "ru": "Если Саумья в амше высшей уччи, а владыка Бхагьи в раши Бхагьи, предскажи большую удачу после тридцать шестого [года].",
+        "en": "If Saumya is in the aṃśa of highest ucca and the lord of Bhāgya in the rāśi of Bhāgya, predict great good fortune after the thirty-sixth [year]."
+      },
+      "commentary": {
+        "ru": "Возможно и общее значение «благая граха».",
+        "en": "The general sense “a benefic graha” is also possible."
+      }
+    },
+    {
+      "id": "v29",
+      "number": "29",
+      "kind": "shloka",
+      "devanagari": "लग्नेशे भाग्यराशिस्थे भाग्येशे लग्नसंयुते।\nगुरुणा संयुते द्यूने धनवाहनलाभकृत्",
+      "iast": "lagneśe bhāgyarāśisthe bhāgyeśe lagnasaṃyute|\nguruṇā saṃyute dyūne dhanavāhanalābhakṛt",
+      "workingTranslation": {
+        "ru": "Если владыка лагны в раши Бхагьи, владыка Бхагьи в лагне, а Гуру в Дьюне, [это сочетание] приносит богатство и средства передвижения.",
+        "en": "If the lord of the lagna is in the rāśi of Bhāgya, the lord of Bhāgya is in the lagna and Guru occupies Dyūna, [this combination] brings wealth and conveyances."
+      }
+    },
+    {
+      "id": "v30",
+      "number": "30",
+      "kind": "shloka",
+      "devanagari": "भाग्याद्भाग्यगतो राहुस्तदीशे निधनं गते।\nभाग्येशे नीचराशिस्थे भाग्यहीनो भवेन्नरः",
+      "iast": "bhāgyādbhāgyagato rāhustadīśe nidhanaṃ gate|\nbhāgyeśe nīcarāśisthe bhāgyahīno bhavennaraḥ",
+      "workingTranslation": {
+        "ru": "Если Раху в девятом от Бхагьи, владыка того дома в Нидхане, а владыка Бхагьи в раши своей ничи, человек будет лишён удачи.",
+        "en": "If Rāhu is ninth from Bhāgya, the lord of that house in Nidhana and the lord of Bhāgya in the rāśi of his nīca, the man will have no good fortune."
+      },
+      "commentary": {
+        "ru": "Отнесение tadīśe к девятому от Бхагьи зависит от этого чтения.",
+        "en": "Taking tadīśe to mean the ninth from Bhāgya depends on this reading."
+      }
+    },
+    {
+      "id": "v31",
+      "number": "31",
+      "kind": "shloka",
+      "devanagari": "भाग्यस्थानगते मन्दे शशिना च समन्विते।\nलग्नेशे नीचराशिस्थे भिक्षाशी च नरो भवेत्",
+      "iast": "bhāgyasthānagate mande śaśinā ca samanvite|\nlagneśe nīcarāśisthe bhikṣāśī ca naro bhavet",
+      "workingTranslation": {
+        "ru": "Если в доме Бхагьи Манда соединён с Шашином, а владыка лагны в раши своей ничи, человек будет питаться подаянием.",
+        "en": "If Manda joins Śaśin in the house of Bhāgya and the lord of the lagna occupies the rāśi of his nīca, the man will live on alms."
+      }
+    },
+    {
+      "id": "v32",
+      "number": "32",
+      "kind": "shloka",
+      "devanagari": "एवं भाग्यफलं विप्र संक्षेपात् कथितं मया।\nलग्नेशभाग्यभावेशस्थित्यान्यदपि निर्दिशेत्",
+      "iast": "evaṃ bhāgyaphalaṃ vipra saṃkṣepāt kathitaṃ mayā|\nlagneśabhāgyabhāveśasthityānyadapi nirdiśet",
+      "workingTranslation": {
+        "ru": "Так, брахман, я вкратце изложил плоды Бхагьи. Об остальном суди по положению владыки лагны и владыки Бхагья-бхавы.",
+        "en": "Thus, Brahmin, I have briefly set out the results of Bhāgya. Judge the rest from the positions of the lord of the lagna and the lord of Bhāgya-bhāva."
+      }
     }
   ]
 }

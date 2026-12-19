@@ -20,35 +20,63 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथाऽहं संप्रवक्ष्यामि भद्रायामवमे तथा ।\nव्यातूपातादिदुर्योगे यमघण्टादिके च यत्",
-      "iast": "athā'haṃ saṃpravakṣyāmi bhadrāyāmavame tathā |\nvyātūpātādiduryoge yamaghaṇṭādike ca yat"
+      "iast": "athā'haṃ saṃpravakṣyāmi bhadrāyāmavame tathā |\nvyātūpātādiduryoge yamaghaṇṭādike ca yat",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу, как умиротворить тот дурной плод, который приписывают рождению при Бхадре, при Аваме, при Вьятипате и подобных дурных йогах, при Ямагханте и тому подобном…",
+        "en": "Now I shall explain how to appease the ill result ascribed to birth during Bhadrā, Avama, an adverse yoga such as Vyatīpāta, Yamaghaṇṭa or the like…"
+      },
+      "commentary": {
+        "ru": "Точный смысл avama не пояснён.",
+        "en": "The exact meaning of avama is unexplained."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "जन्माशुभफलं प्रोक्तं तस्य शान्तिविधिं द्विज ।\nप्राप्ते प्रसूतिदुर्योगे शान्तिं कुर्याद् विचक्षणः",
-      "iast": "janmāśubhaphalaṃ proktaṃ tasya śāntividhiṃ dvija |\nprāpte prasūtiduryoge śāntiṃ kuryād vicakṣaṇaḥ"
+      "iast": "janmāśubhaphalaṃ proktaṃ tasya śāntividhiṃ dvija |\nprāpte prasūtiduryoge śāntiṃ kuryād vicakṣaṇaḥ",
+      "workingTranslation": {
+        "ru": "…о дваждырождённый, и каков порядок обряда. Знатоку следует совершить умиротворение при наступлении той дурной йоги, в которую произошли роды…",
+        "en": "…O twice-born one, and give the order of the rite. The discerning should perform the appeasement when the adverse yoga of the birth occurs…"
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду повторное наступление той же йоги.",
+        "en": "A recurrence of the same yoga may be intended."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "दैवज्ञैर्दर्शिते वाऽपि सुलग्ने सुदिने गृही ।\nपूजनं देवतानां च ग्रहाणां यजनं तथा",
-      "iast": "daivajñairdarśite vā'pi sulagne sudine gṛhī |\npūjanaṃ devatānāṃ ca grahāṇāṃ yajanaṃ tathā"
+      "iast": "daivajñairdarśite vā'pi sulagne sudine gṛhī |\npūjanaṃ devatānāṃ ca grahāṇāṃ yajanaṃ tathā",
+      "workingTranslation": {
+        "ru": "…либо в благоприятный день при доброй лагне, указанной знатоками судьбы. Домохозяин пусть почтит божеств, принесёт жертву грахам…",
+        "en": "…or on a favourable day at an auspicious lagna indicated by the readers of destiny. The householder should worship the deities, offer sacrifice to the grahas…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "शङ्करस्याऽभिषेकं च घृतदीपं शिवालये ।\nआयुर्वृद्धिकरं कुर्यादश्वत्थस्य प्रदक्षिणम्",
-      "iast": "śaṅkarasyā'bhiṣekaṃ ca ghṛtadīpaṃ śivālaye |\nāyurvṛddhikaraṃ kuryādaśvatthasya pradakṣiṇam"
+      "iast": "śaṅkarasyā'bhiṣekaṃ ca ghṛtadīpaṃ śivālaye |\nāyurvṛddhikaraṃ kuryādaśvatthasya pradakṣiṇam",
+      "workingTranslation": {
+        "ru": "…совершит омовение Шанкары, зажжёт в храме Шивы светильник на топлёном масле и ради продления жизни обойдёт ашваттху, держа её справа.",
+        "en": "…bathe Śaṅkara, light a lamp of clarified butter in Śiva’s temple and walk around the aśvattha tree, keeping it on his right, to prolong life."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "हवनं विष्णुमन्त्रेण स/तमष्टोत्तरं सुधीः ।\nब्राह्मणान् भोजयेत् शक्त्या ततः कल्याणमाप्नुयात्",
-      "iast": "havanaṃ viṣṇumantreṇa sa/tamaṣṭottaraṃ sudhīḥ |\nbrāhmaṇān bhojayet śaktyā tataḥ kalyāṇamāpnuyāt"
+      "iast": "havanaṃ viṣṇumantreṇa sa/tamaṣṭottaraṃ sudhīḥ |\nbrāhmaṇān bhojayet śaktyā tataḥ kalyāṇamāpnuyāt",
+      "workingTranslation": {
+        "ru": "Пусть сведущий совершит сто восемь приношений в огонь с мантрой Вишну и по мере сил накормит брахманов. Тогда он обретёт благо.",
+        "en": "Let the learned man make a hundred and eight fire offerings with the mantra of Viṣṇu and feed Brahmins according to his means. Then he will attain good fortune."
+      }
     }
   ]
 }

@@ -20,595 +20,1019 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "बहुधा भव्ता प्रोक्तं जन्मकालात् शुभाशुभम् ।\nश्रोतुमिच्छामि नारोणामङ्गचिह्नैः फल मुने",
-      "iast": "bahudhā bhavtā proktaṃ janmakālāt śubhāśubham |\nśrotumicchāmi nāroṇāmaṅgacihnaiḥ phala mune"
+      "iast": "bahudhā bhavtā proktaṃ janmakālāt śubhāśubham |\nśrotumicchāmi nāroṇāmaṅgacihnaiḥ phala mune",
+      "workingTranslation": {
+        "ru": "О мудрец, ты подробно рассказал о благом и дурном, что определяют по времени рождения. Теперь я хочу услышать о плодах, которые узнают по знакам на теле женщин.",
+        "en": "O sage, you have spoken at length about the good and ill determined from the time of birth. I now wish to hear about the results known from marks on women’s bodies."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "शृणु विप्र प्रवक्ष्यामि नारीणामङ्गलक्षणम् ।\nफलं यथाऽह पार्वत्यै भगवान् शङ्करस्तथा",
-      "iast": "śṛṇu vipra pravakṣyāmi nārīṇāmaṅgalakṣaṇam |\nphalaṃ yathā'ha pārvatyai bhagavān śaṅkarastathā"
+      "iast": "śṛṇu vipra pravakṣyāmi nārīṇāmaṅgalakṣaṇam |\nphalaṃ yathā'ha pārvatyai bhagavān śaṅkarastathā",
+      "workingTranslation": {
+        "ru": "Слушай, о брахман. Я расскажу о признаках женского тела и их плодах так, как поведал Парвати владыка Шанкара.",
+        "en": "Listen, O Brahmin. I shall tell you of the marks on a woman’s body and their results as Lord Śaṅkara told them to Pārvatī."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "स्निग्धं पादतलं स्त्रीणां मृदुलं मांसलं समम् ।\nरक्तमस्वेदमुष्णं च बहुभोगप्रदायकम्",
-      "iast": "snigdhaṃ pādatalaṃ strīṇāṃ mṛdulaṃ māṃsalaṃ samam |\nraktamasvedamuṣṇaṃ ca bahubhogapradāyakam"
+      "iast": "snigdhaṃ pādatalaṃ strīṇāṃ mṛdulaṃ māṃsalaṃ samam |\nraktamasvedamuṣṇaṃ ca bahubhogapradāyakam",
+      "workingTranslation": {
+        "ru": "Если подошва стопы у женщины гладкая, мягкая, мясистая, ровная, красная, тёплая и не потеет, она сулит множество наслаждений.",
+        "en": "A woman’s sole that is smooth, soft, fleshy, even, red, warm and free of sweat promises many pleasures."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "विवर्णं पुरुषं रूक्षं खण्डितं विषमं तथा ।\nसूर्पाकारञ्च शुष्कं च दुःखदौर्भाग्यदायकम्",
-      "iast": "vivarṇaṃ puruṣaṃ rūkṣaṃ khaṇḍitaṃ viṣamaṃ tathā |\nsūrpākārañca śuṣkaṃ ca duḥkhadaurbhāgyadāyakam"
+      "iast": "vivarṇaṃ puruṣaṃ rūkṣaṃ khaṇḍitaṃ viṣamaṃ tathā |\nsūrpākārañca śuṣkaṃ ca duḥkhadaurbhāgyadāyakam",
+      "workingTranslation": {
+        "ru": "Блёклая, грубая, шершавая, в трещинах, неровная, похожая на веялку и иссохшая подошва приносит горе и несчастье.",
+        "en": "A sole that is discoloured, coarse, rough, cracked, uneven, shaped like a winnowing basket or withered brings sorrow and ill fortune."
+      },
+      "commentary": {
+        "ru": "Возможно, puruṣa означает подобие мужской стопе.",
+        "en": "puruṣa may indicate resemblance to a man’s foot."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "शङ्खस्वस्तिकचक्राऽब्जध्वजमीनाऽतपत्रवत् ।\nयस्याः पादतले चिह्नं सा ज्ञेया क्षितिपाङ्गना",
-      "iast": "śaṅkhasvastikacakrā'bjadhvajamīnā'tapatravat |\nyasyāḥ pādatale cihnaṃ sā jñeyā kṣitipāṅganā"
+      "iast": "śaṅkhasvastikacakrā'bjadhvajamīnā'tapatravat |\nyasyāḥ pādatale cihnaṃ sā jñeyā kṣitipāṅganā",
+      "workingTranslation": {
+        "ru": "Если на подошве виден знак раковины, свастики, колеса, лотоса, знамени, рыбы или зонта, знай, что эта женщина будет женой правителя земли.",
+        "en": "Know that a woman whose sole bears the mark of a conch, a svastika, a wheel, a lotus, a banner, a fish or a parasol will be the wife of a ruler."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "भवेत् समस्तभोगाय तथा दीर्घोर्ध्वरेखिका ।\nरेखाः सर्पाऽखुकाकाभा दुःखदारिद्र्यसूचिकाः",
-      "iast": "bhavet samastabhogāya tathā dīrghordhvarekhikā |\nrekhāḥ sarpā'khukākābhā duḥkhadāridryasūcikāḥ"
+      "iast": "bhavet samastabhogāya tathā dīrghordhvarekhikā |\nrekhāḥ sarpā'khukākābhā duḥkhadāridryasūcikāḥ",
+      "workingTranslation": {
+        "ru": "Длинная линия, идущая вверх, сулит всевозможные наслаждения. Линии в виде змеи, мыши или вороны предвещают горе и бедность.",
+        "en": "A long ascending line promises every pleasure. Lines resembling a snake, a mouse or a crow foretell sorrow and poverty."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "रक्ताः समुन्नताः स्निग्धा वृत्ताः पादनखाः शुभाः ।\nस्फुटिताअः कृष्णवर्णाश्च ज्ञेया अशुभसूचकाः",
-      "iast": "raktāḥ samunnatāḥ snigdhā vṛttāḥ pādanakhāḥ śubhāḥ |\nsphuṭitāaḥ kṛṣṇavarṇāśca jñeyā aśubhasūcakāḥ"
+      "iast": "raktāḥ samunnatāḥ snigdhā vṛttāḥ pādanakhāḥ śubhāḥ |\nsphuṭitāaḥ kṛṣṇavarṇāśca jñeyā aśubhasūcakāḥ",
+      "workingTranslation": {
+        "ru": "Красные, выпуклые, блестящие и округлые ногти на ногах благоприятны. Потрескавшиеся и чёрные считай предвестниками дурного.",
+        "en": "Red, convex, lustrous, rounded toenails are auspicious. Know that cracked and black nails portend ill."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "उन्नतो मांसलोऽङ्गुष्ठो वर्तुलोऽतुलभोगदः ।\nवक्रो ह्रस्वश्च चिपिटो दुःखदारिद्र्यसूचकः",
-      "iast": "unnato māṃsalo'ṅguṣṭho vartulo'tulabhogadaḥ |\nvakro hrasvaśca cipiṭo duḥkhadāridryasūcakaḥ"
+      "iast": "unnato māṃsalo'ṅguṣṭho vartulo'tulabhogadaḥ |\nvakro hrasvaśca cipiṭo duḥkhadāridryasūcakaḥ",
+      "workingTranslation": {
+        "ru": "Высокий, мясистый и округлый большой палец ноги сулит несравненные наслаждения. Кривой, короткий и плоский предвещает горе и бедность.",
+        "en": "A raised, fleshy, rounded big toe promises unequalled pleasures. A crooked, short, flat one foretells sorrow and poverty."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "मृदवोऽङ्गुलयः शस्ता घना वृत्ताश्च मांसलाः ।\nदीर्घाङ्गुलीभिः कुलटा कृशाभिर्धनवर्जिता",
-      "iast": "mṛdavo'ṅgulayaḥ śastā ghanā vṛttāśca māṃsalāḥ |\ndīrghāṅgulībhiḥ kulaṭā kṛśābhirdhanavarjitā"
+      "iast": "mṛdavo'ṅgulayaḥ śastā ghanā vṛttāśca māṃsalāḥ |\ndīrghāṅgulībhiḥ kulaṭā kṛśābhirdhanavarjitā",
+      "workingTranslation": {
+        "ru": "Хороши мягкие, плотно прилегающие друг к другу, округлые и мясистые пальцы ног. С длинными пальцами женщина распутна, с худыми — лишена богатства.",
+        "en": "Soft, close-set, rounded and fleshy toes are favourable. A woman with long toes is promiscuous, one with thin toes lacks wealth."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "भवेद्ध्रस्वाभिरल्पायुर्विषमाभिश्च कुट्टनी ।\nचिपटाभिर्भवेद्दासी विरलाभश्च निर्धना",
-      "iast": "bhaveddhrasvābhiralpāyurviṣamābhiśca kuṭṭanī |\ncipaṭābhirbhaveddāsī viralābhaśca nirdhanā"
+      "iast": "bhaveddhrasvābhiralpāyurviṣamābhiśca kuṭṭanī |\ncipaṭābhirbhaveddāsī viralābhaśca nirdhanā",
+      "workingTranslation": {
+        "ru": "С короткими пальцами она недолговечна, с неровными — сводня, с плоскими — служанка, с широко расставленными — бедна.",
+        "en": "With short toes she is short-lived, with uneven ones a procuress, with flat ones a maidservant and with widely spaced ones poor."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "यस्य मिथः समारूढाः पादाङ्गुल्यो भवन्ति हि ।\nबहुनपि पतीन् हित्वा परप्रेष्या च सा भवेत्",
-      "iast": "yasya mithaḥ samārūḍhāḥ pādāṅgulyo bhavanti hi |\nbahunapi patīn hitvā parapreṣyā ca sā bhavet"
+      "iast": "yasya mithaḥ samārūḍhāḥ pādāṅgulyo bhavanti hi |\nbahunapi patīn hitvā parapreṣyā ca sā bhavet",
+      "workingTranslation": {
+        "ru": "Та, у которой пальцы ног заходят один на другой, оставит многих мужей и будет прислуживать чужим людям.",
+        "en": "A woman whose toes overlap will leave many husbands and serve others."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "यस्या पथि चलन्त्याश्च रजो भूमेः समुच्छलेत् ।\nसा पांसुली बह्वेन्नारी कुलत्रयविघातिनी",
-      "iast": "yasyā pathi calantyāśca rajo bhūmeḥ samucchalet |\nsā pāṃsulī bahvennārī kulatrayavighātinī"
+      "iast": "yasyā pathi calantyāśca rajo bhūmeḥ samucchalet |\nsā pāṃsulī bahvennārī kulatrayavighātinī",
+      "workingTranslation": {
+        "ru": "Если при ходьбе по дороге из-под её ног поднимается пыль, женщина будет распутна и погубит три рода.",
+        "en": "If dust rises from the ground as she walks along the road, the woman will be unchaste and bring ruin to three families."
+      },
+      "commentary": {
+        "ru": "Какие три рода имеются в виду, не указано.",
+        "en": "The three lineages are unspecified."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "यस्याः कनिष्ठिका भूमिं गच्छन्त्या न परिस्पृशेत् ।\nसा हि पूर्वपतिं हत्वा द्वितीयं कुरुते पतिम्",
-      "iast": "yasyāḥ kaniṣṭhikā bhūmiṃ gacchantyā na parispṛśet |\nsā hi pūrvapatiṃ hatvā dvitīyaṃ kurute patim"
+      "iast": "yasyāḥ kaniṣṭhikā bhūmiṃ gacchantyā na parispṛśet |\nsā hi pūrvapatiṃ hatvā dvitīyaṃ kurute patim",
+      "workingTranslation": {
+        "ru": "Если при ходьбе мизинец ноги не касается земли, она, погубив первого мужа, возьмёт себе второго.",
+        "en": "If her little toe does not touch the ground as she walks, she will bring about her first husband’s death and take a second."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "मध्यमाऽनामिका चापि यस्या भूमिं न संस्पृशेत् ।\nपतिहीना च सा नारी विज्ञेया द्विजसत्तम",
-      "iast": "madhyamā'nāmikā cāpi yasyā bhūmiṃ na saṃspṛśet |\npatihīnā ca sā nārī vijñeyā dvijasattama"
+      "iast": "madhyamā'nāmikā cāpi yasyā bhūmiṃ na saṃspṛśet |\npatihīnā ca sā nārī vijñeyā dvijasattama",
+      "workingTranslation": {
+        "ru": "Если средний и безымянный пальцы её ноги не касаются земли, знай, о лучший из дваждырождённых, что женщина останется без мужа.",
+        "en": "If her middle and fourth toes do not touch the ground, know, O best of the twice-born, that the woman will be without a husband."
+      },
+      "commentary": {
+        "ru": "При единственном числе saṃspṛśet возможно «средний или безымянный».",
+        "en": "Singular saṃspṛśet allows “the middle or ring finger”."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "प्रदेशिनी भवेद्यस्या अंगुष्ठाद्व्यतिरेकिणी ।\nकन्यैव दूषिता सा स्यात् कुलटा च तदग्रतः",
-      "iast": "pradeśinī bhavedyasyā aṃguṣṭhādvyatirekiṇī |\nkanyaiva dūṣitā sā syāt kulaṭā ca tadagrataḥ"
+      "iast": "pradeśinī bhavedyasyā aṃguṣṭhādvyatirekiṇī |\nkanyaiva dūṣitā sā syāt kulaṭā ca tadagrataḥ",
+      "workingTranslation": {
+        "ru": "Если второй палец ноги длиннее большого, она будет обесчещена ещё в девичестве, а впоследствии станет распутной.",
+        "en": "If her second toe is longer than her big toe, she will be dishonoured while still a maiden and later become unchaste."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "उन्नतं पादपृष्ठं चेत् तदा राज्ञी भवेद्ध्रुवम् ।\nअस्वेदमशिराढ्यञ्च मांसलं मसृणं मृदु",
-      "iast": "unnataṃ pādapṛṣṭhaṃ cet tadā rājñī bhaveddhruvam |\nasvedamaśirāḍhyañca māṃsalaṃ masṛṇaṃ mṛdu"
+      "iast": "unnataṃ pādapṛṣṭhaṃ cet tadā rājñī bhaveddhruvam |\nasvedamaśirāḍhyañca māṃsalaṃ masṛṇaṃ mṛdu",
+      "workingTranslation": {
+        "ru": "Если подъём стопы высокий, не потеет, без выступающих жил, мясистый, гладкий и мягкий, она непременно станет царицей.",
+        "en": "If the instep is high, free of sweat and prominent veins, fleshy, smooth and soft, she will certainly become a queen."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "अन्यथा धनहीना च शिरालं चेत्तदाऽध्वगा ।\nरोमाढ्यं चेद् भवेद्दासी निर्मासं यदि दुर्भगा",
-      "iast": "anyathā dhanahīnā ca śirālaṃ cettadā'dhvagā |\nromāḍhyaṃ ced bhaveddāsī nirmāsaṃ yadi durbhagā"
+      "iast": "anyathā dhanahīnā ca śirālaṃ cettadā'dhvagā |\nromāḍhyaṃ ced bhaveddāsī nirmāsaṃ yadi durbhagā",
+      "workingTranslation": {
+        "ru": "В противном случае она бедна. Если проступают жилы, она странница, если много волос — служанка, если на подъёме нет плоти — несчастна.",
+        "en": "Otherwise she is poor. With prominent veins she is a wanderer, with abundant hair a maidservant, and with a fleshless instep unfortunate."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "सुभगा समपार्ष्णिः स्त्री पृथुपार्ष्णिश्च दुर्भगा ।\nकुलटोन्नतपार्ष्णिश्च दीर्घपार्ष्णिश्च दुःखिता",
-      "iast": "subhagā samapārṣṇiḥ strī pṛthupārṣṇiśca durbhagā |\nkulaṭonnatapārṣṇiśca dīrghapārṣṇiśca duḥkhitā"
+      "iast": "subhagā samapārṣṇiḥ strī pṛthupārṣṇiśca durbhagā |\nkulaṭonnatapārṣṇiśca dīrghapārṣṇiśca duḥkhitā",
+      "workingTranslation": {
+        "ru": "Женщина с ровными пятками счастлива, с широкими — несчастна, с высокими — распутна, с длинными — печальна.",
+        "en": "A woman with even heels is fortunate, with broad heels unfortunate, with high heels unchaste and with long heels sorrowful."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "अरोमे च समे स्निग्धे यस्या जंघ सुवर्तुले ।\nविसिरे च सुरम्ये सा राजपत्नी भवेद्ध्रुवम्",
-      "iast": "arome ca same snigdhe yasyā jaṃgha suvartule |\nvisire ca suramye sā rājapatnī bhaveddhruvam"
+      "iast": "arome ca same snigdhe yasyā jaṃgha suvartule |\nvisire ca suramye sā rājapatnī bhaveddhruvam",
+      "workingTranslation": {
+        "ru": "Если голени у женщины без волос, ровные, гладкие, красиво округлены, без выступающих жил и очень хороши собой, она непременно станет женой царя.",
+        "en": "If a woman’s calves are hairless, even, smooth, well rounded, free of prominent veins and very lovely, she will certainly become a king’s wife."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "वर्तुलं मांसलं स्निग्धं जानुयुग्मं शुभप्रदम् ।\nनिर्मासं स्वैरचारिण्या निर्धनायाश्च विश्लथम्",
-      "iast": "vartulaṃ māṃsalaṃ snigdhaṃ jānuyugmaṃ śubhapradam |\nnirmāsaṃ svairacāriṇyā nirdhanāyāśca viślatham"
+      "iast": "vartulaṃ māṃsalaṃ snigdhaṃ jānuyugmaṃ śubhapradam |\nnirmāsaṃ svairacāriṇyā nirdhanāyāśca viślatham",
+      "workingTranslation": {
+        "ru": "Округлые, мясистые, гладкие колени приносят благо. Худые колени у женщины, живущей по своей воле, дряблые — у бедной.",
+        "en": "Rounded, fleshy, smooth knees bring good. A woman who follows her own desires has lean knees, a poor woman flabby ones."
+      },
+      "commentary": {
+        "ru": "svairacāriṇī может подразумевать вольность в любовных связях.",
+        "en": "svairacāriṇī may imply freedom in love affairs."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "घनौ करिकराकारौ वर्तुलौ मृदुलौ शुभौ ।\nयस्या ऊरू शिराहीनौ सा राज्ञी भवति ध्रुवम्",
-      "iast": "ghanau karikarākārau vartulau mṛdulau śubhau |\nyasyā ūrū śirāhīnau sā rājñī bhavati dhruvam"
+      "iast": "ghanau karikarākārau vartulau mṛdulau śubhau |\nyasyā ūrū śirāhīnau sā rājñī bhavati dhruvam",
+      "workingTranslation": {
+        "ru": "Если бёдра у женщины плотные, подобны слоновьему хоботу, округлы, мягки, красивы и без выступающих жил, она непременно станет царицей.",
+        "en": "If her thighs are firm, shaped like an elephant’s trunk, rounded, soft, beautiful and free of prominent veins, she will certainly become a queen."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "चिपिटौ रोमशौ यस्या विधवा दुर्भगा च सा ।\nचतुर्भिर्विशतियुतैरंगुलैश्च समा कटिः ।\nसमुन्नतनितम्बाढ्या प्रशस्ता स्यात् मृगीदृशाम्",
-      "iast": "cipiṭau romaśau yasyā vidhavā durbhagā ca sā |\ncaturbhirviśatiyutairaṃgulaiśca samā kaṭiḥ |\nsamunnatanitambāḍhyā praśastā syāt mṛgīdṛśām"
+      "iast": "cipiṭau romaśau yasyā vidhavā durbhagā ca sā |\ncaturbhirviśatiyutairaṃgulaiśca samā kaṭiḥ |\nsamunnatanitambāḍhyā praśastā syāt mṛgīdṛśām",
+      "workingTranslation": {
+        "ru": "Если они плоские и волосатые, она будет вдовой и несчастной. У женщин с глазами лани хороша талия мерой в двадцать четыре ангулы при высоких округлых ягодицах.",
+        "en": "If they are flat and hairy, she will be a widow and unfortunate. In doe-eyed women a waist measuring twenty-four aṅgulas with high, full buttocks is praised."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "विनता चिपटा दीर्घा निर्मांसा संकटा कटिः ।\nह्रस्वा रोमैः समायुक्ता दुःखवैधव्यसूचिका",
-      "iast": "vinatā cipaṭā dīrghā nirmāṃsā saṃkaṭā kaṭiḥ |\nhrasvā romaiḥ samāyuktā duḥkhavaidhavyasūcikā"
+      "iast": "vinatā cipaṭā dīrghā nirmāṃsā saṃkaṭā kaṭiḥ |\nhrasvā romaiḥ samāyuktā duḥkhavaidhavyasūcikā",
+      "workingTranslation": {
+        "ru": "Поясница покатая, плоская, длинная, худая, узкая, короткая или покрытая волосами предвещает горе и вдовство.",
+        "en": "A sloping, flat, long, fleshless, narrow, short or hairy waist portends sorrow and widowhood."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "नतिम्बः शुभदः स्त्रीणामुन्नतो मांसलः पृथुः ।\nसुखसौभाग्यदः प्रोक्तो ज्ञेयो दुःखप्रदोऽन्यथा",
-      "iast": "natimbaḥ śubhadaḥ strīṇāmunnato māṃsalaḥ pṛthuḥ |\nsukhasaubhāgyadaḥ prokto jñeyo duḥkhaprado'nyathā"
+      "iast": "natimbaḥ śubhadaḥ strīṇāmunnato māṃsalaḥ pṛthuḥ |\nsukhasaubhāgyadaḥ prokto jñeyo duḥkhaprado'nyathā",
+      "workingTranslation": {
+        "ru": "Высокие, мясистые, широкие ягодицы у женщин благоприятны и, как сказано, приносят счастье и удачу. В противном случае они сулят горе.",
+        "en": "High, fleshy, broad buttocks in women are auspicious and are said to bring happiness and good fortune. Otherwise, know that they bring sorrow."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "स्त्रीणां गूढमणिस्तुङ्गो रक्ताभो मृदुरोमकः ।\nभगः कमठपृष्ठाभः शुभोऽश्वत्थगलाकृतिः",
-      "iast": "strīṇāṃ gūḍhamaṇistuṅgo raktābho mṛduromakaḥ |\nbhagaḥ kamaṭhapṛṣṭhābhaḥ śubho'śvatthagalākṛtiḥ"
+      "iast": "strīṇāṃ gūḍhamaṇistuṅgo raktābho mṛduromakaḥ |\nbhagaḥ kamaṭhapṛṣṭhābhaḥ śubho'śvatthagalākṛtiḥ",
+      "workingTranslation": {
+        "ru": "Благоприятна у женщины выпуклая, красноватая вульва со скрытой головкой клитора и мягкими волосами, подобная спине черепахи, очертаниями напоминающая шейку [плода] ашваттхи.",
+        "en": "A prominent, reddish vulva with the clitoral glans concealed and soft hair is auspicious, resembling a tortoise’s back and shaped like the neck of [the fruit of] the aśvattha."
+      },
+      "commentary": {
+        "ru": "Не исключено искажение gala «шея», возможно сравнение с листом ашваттхи.",
+        "en": "A corruption of gala, “neck”, and a comparison with an aśvattha leaf are possible."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "कुरङ्गखुररूपो यश्चुल्लिकोदरसंनिभिः ।\nरोमशो दृश्यनासश्च विवृत्तास्योऽशुभप्रदः",
-      "iast": "kuraṅgakhurarūpo yaścullikodarasaṃnibhiḥ |\nromaśo dṛśyanāsaśca vivṛttāsyo'śubhapradaḥ"
+      "iast": "kuraṅgakhurarūpo yaścullikodarasaṃnibhiḥ |\nromaśo dṛśyanāsaśca vivṛttāsyo'śubhapradaḥ",
+      "workingTranslation": {
+        "ru": "Неблагоприятна та, которая похожа на копыто антилопы или на углубление очага, волосата, с заметным выступом и зияющим отверстием.",
+        "en": "One shaped like an antelope’s hoof or the hollow of a hearth, hairy, with a visible projection and a gaping opening, brings ill."
+      },
+      "commentary": {
+        "ru": "Точная анатомическая отсылка dṛśyanāsa неясна.",
+        "en": "The exact anatomical reference of dṛśyanāsa is unclear."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "वामोन्नतस्तु कन्याजः पुत्रोजो दक्षिणोन्नतः ।\nशङ्खावर्तो भगो यस्याः सा विगर्भाऽङ्गना मता",
-      "iast": "vāmonnatastu kanyājaḥ putrojo dakṣiṇonnataḥ |\nśaṅkhāvarto bhago yasyāḥ sā vigarbhā'ṅganā matā"
+      "iast": "vāmonnatastu kanyājaḥ putrojo dakṣiṇonnataḥ |\nśaṅkhāvarto bhago yasyāḥ sā vigarbhā'ṅganā matā",
+      "workingTranslation": {
+        "ru": "Если левая сторона выше, рождаются дочери, если правая — сыновья. Женщина, у которой вульва закручена подобно раковине, считается неспособной выносить плод.",
+        "en": "If the left side is higher, daughters are born, if the right, sons. A woman whose vulva has a whorl like a conch is said to be unable to carry a pregnancy to term."
+      },
+      "commentary": {
+        "ru": "vigarbhā может означать и отсутствие беременности.",
+        "en": "vigarbhā can also mean absence of pregnancy."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "मृद्वी वस्तिः प्रशस्ता स्याद् विपुलाल्पसमुन्नता ।\nरोमाढ्या च शिराला च रेखाङ्का न शुभप्रदा",
-      "iast": "mṛdvī vastiḥ praśastā syād vipulālpasamunnatā |\nromāḍhyā ca śirālā ca rekhāṅkā na śubhapradā"
+      "iast": "mṛdvī vastiḥ praśastā syād vipulālpasamunnatā |\nromāḍhyā ca śirālā ca rekhāṅkā na śubhapradā",
+      "workingTranslation": {
+        "ru": "Хорош мягкий, широкий, слегка выпуклый низ живота. Если он покрыт волосами, с проступающими жилами и отмечен линиями, это не сулит блага.",
+        "en": "A soft, broad, slightly raised lower abdomen is praised. A hairy one with prominent veins and lines brings no good."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "गम्भीरा दक्षिणावर्ता नाभिः सर्वसुखप्रदा ।\nव्यक्तग्रन्थिः समुत्ताना वामावर्ता न शोभना",
-      "iast": "gambhīrā dakṣiṇāvartā nābhiḥ sarvasukhapradā |\nvyaktagranthiḥ samuttānā vāmāvartā na śobhanā"
+      "iast": "gambhīrā dakṣiṇāvartā nābhiḥ sarvasukhapradā |\nvyaktagranthiḥ samuttānā vāmāvartā na śobhanā",
+      "workingTranslation": {
+        "ru": "Глубокий пупок с завитком вправо сулит всяческое счастье. Пупок с заметным узелком, выпуклый или с завитком влево неблагоприятен.",
+        "en": "A deep navel turning to the right promises every happiness. A navel with a distinct knot, one that protrudes or one that turns to the left is unfavourable."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "पृथुकुक्षिः शुभा नारी सूते सा च बहून् सुतान् ।\nभूपतिं जनयेत् पुत्रं मण्डूकाभेन कुक्षिणा",
-      "iast": "pṛthukukṣiḥ śubhā nārī sūte sā ca bahūn sutān |\nbhūpatiṃ janayet putraṃ maṇḍūkābhena kukṣiṇā"
+      "iast": "pṛthukukṣiḥ śubhā nārī sūte sā ca bahūn sutān |\nbhūpatiṃ janayet putraṃ maṇḍūkābhena kukṣiṇā",
+      "workingTranslation": {
+        "ru": "Женщина с широким животом счастлива и рождает много сыновей. Та, у которой живот подобен лягушачьему, родит сына, который станет правителем земли.",
+        "en": "A woman with a broad abdomen is fortunate and bears many sons. One with a belly like a frog’s will bear a son who will rule the land."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "उन्नतेन वलीभाजा सावर्तेन च कुक्षिणा ।\nवन्ध्या संन्यासिनी दासी जायते क्रमदोऽबला",
-      "iast": "unnatena valībhājā sāvartena ca kukṣiṇā |\nvandhyā saṃnyāsinī dāsī jāyate kramado'balā"
+      "iast": "unnatena valībhājā sāvartena ca kukṣiṇā |\nvandhyā saṃnyāsinī dāsī jāyate kramado'balā",
+      "workingTranslation": {
+        "ru": "При выпуклом животе, животе со складками и животе с завитком женщина бывает соответственно бесплодной, отшельницей и служанкой.",
+        "en": "A woman with a protruding belly, one with folds and one with a whorl will respectively be barren, a renunciant and a maidservant."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "समे समांशे मृदुले पार्श्वे स्त्रीणां शुभप्रदे ।\nउन्नते रोमसंयुक्ते शिराले चाऽशुभप्रदे",
-      "iast": "same samāṃśe mṛdule pārśve strīṇāṃ śubhaprade |\nunnate romasaṃyukte śirāle cā'śubhaprade"
+      "iast": "same samāṃśe mṛdule pārśve strīṇāṃ śubhaprade |\nunnate romasaṃyukte śirāle cā'śubhaprade",
+      "workingTranslation": {
+        "ru": "Ровные, соразмерные, мягкие бока у женщин приносят благо, выпуклые, волосатые и с выступающими жилами — дурное.",
+        "en": "Even, well-proportioned, soft flanks bring a woman good fortune. Bulging, hairy flanks with prominent veins bring ill."
+      },
+      "commentary": {
+        "ru": "Возможно samāṃse «мясистые».",
+        "en": "Possibly samāṃse, “fleshy”."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "निर्लोभं हृदयं स्त्रीणां समे सर्वसुखप्रदम् ।\nविस्तीर्णं च सलोमं च विज्ञेयमशुभप्रदम्",
-      "iast": "nirlobhaṃ hṛdayaṃ strīṇāṃ same sarvasukhapradam |\nvistīrṇaṃ ca salomaṃ ca vijñeyamaśubhapradam"
+      "iast": "nirlobhaṃ hṛdayaṃ strīṇāṃ same sarvasukhapradam |\nvistīrṇaṃ ca salomaṃ ca vijñeyamaśubhapradam",
+      "workingTranslation": {
+        "ru": "Ровная, безволосая грудь у женщины приносит всяческое счастье. Широкая и покрытая волосами, знай, приносит дурное.",
+        "en": "An even, hairless chest brings a woman every happiness. Know that a broad, hairy chest brings ill."
+      },
+      "commentary": {
+        "ru": "Буквальное nirlobhaṃ hṛdayam — «сердце без алчности».",
+        "en": "nirlobhaṃ hṛdayam literally means “a heart free of greed”."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "समौ पीनौ घनौ वृत्तौ दृढौ शस्तौ पयोध्रौ ।\nस्थूलाग्रौ विरलौ शुष्कौ स्त्रीणां नैव शुभप्रदौ",
-      "iast": "samau pīnau ghanau vṛttau dṛḍhau śastau payodhrau |\nsthūlāgrau viralau śuṣkau strīṇāṃ naiva śubhapradau"
+      "iast": "samau pīnau ghanau vṛttau dṛḍhau śastau payodhrau |\nsthūlāgrau viralau śuṣkau strīṇāṃ naiva śubhapradau",
+      "workingTranslation": {
+        "ru": "Хороши одинаковые, полные, плотные, круглые, упругие груди. С крупными сосками, далеко отстоящие одна от другой или иссохшие груди не сулят женщинам блага.",
+        "en": "Breasts that are equal, full, firm, round and resilient are praised. Those with large tips, widely separated or withered, bring women no good."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "दक्षिणोन्नतवक्षोजा नारी पुत्रवती मता ।\nवामोन्नतस्तनी कन्याप्रजा प्रोक्ता पुरातनैः",
-      "iast": "dakṣiṇonnatavakṣojā nārī putravatī matā |\nvāmonnatastanī kanyāprajā proktā purātanaiḥ"
+      "iast": "dakṣiṇonnatavakṣojā nārī putravatī matā |\nvāmonnatastanī kanyāprajā proktā purātanaiḥ",
+      "workingTranslation": {
+        "ru": "Считалось, что если у женщины выше правая грудь, у неё будут сыновья. Если выше левая, у неё, по словам древних, родятся дочери.",
+        "en": "A woman whose right breast is higher is said to have sons. If the left is higher, the ancients say she will have daughters."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "नारीणां चूचुके शस्ते श्यामवर्णे सुवर्तुले ।\nअन्तर्भग्ने च दीर्घे च कृशे चापि न शोभने",
-      "iast": "nārīṇāṃ cūcuke śaste śyāmavarṇe suvartule |\nantarbhagne ca dīrghe ca kṛśe cāpi na śobhane"
+      "iast": "nārīṇāṃ cūcuke śaste śyāmavarṇe suvartule |\nantarbhagne ca dīrghe ca kṛśe cāpi na śobhane",
+      "workingTranslation": {
+        "ru": "У женщин хороши тёмные и правильно округлённые соски. Втянутые, длинные или тонкие неблагоприятны.",
+        "en": "Dark, well-rounded nipples are favourable in women. Inverted, long or thin ones are unfavourable."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "स्त्रीणां स्कन्धौ समौ पुष्टौ गूढसन्धी शुभप्रदौ ।\nरोमाढ्यावुन्नतौ वक्रौ निर्मासावशुभौ स्मृतौ",
-      "iast": "strīṇāṃ skandhau samau puṣṭau gūḍhasandhī śubhapradau |\nromāḍhyāvunnatau vakrau nirmāsāvaśubhau smṛtau"
+      "iast": "strīṇāṃ skandhau samau puṣṭau gūḍhasandhī śubhapradau |\nromāḍhyāvunnatau vakrau nirmāsāvaśubhau smṛtau",
+      "workingTranslation": {
+        "ru": "Ровные, полные плечи, на которых не выступают суставы, приносят женщине благо. Волосатые, приподнятые, кривые или худые считаются неблагоприятными.",
+        "en": "Even, well-fleshed shoulders with no conspicuous joints bring a woman good fortune. Hairy, raised, crooked or fleshless ones are considered inauspicious."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "सुसूक्ष्मरोमे नारीणां पुष्टे स्निग्धे शुभप्रदे ।\nकक्षे शिराले गम्भीरे न शुभे स्वेदमेदुरे",
-      "iast": "susūkṣmarome nārīṇāṃ puṣṭe snigdhe śubhaprade |\nkakṣe śirāle gambhīre na śubhe svedamedure"
+      "iast": "susūkṣmarome nārīṇāṃ puṣṭe snigdhe śubhaprade |\nkakṣe śirāle gambhīre na śubhe svedamedure",
+      "workingTranslation": {
+        "ru": "Полные, гладкие подмышки с очень тонкими волосками приносят женщине благо. С выступающими жилами, глубокие и покрытые обильным потом неблагоприятны.",
+        "en": "Full, smooth armpits with very fine hair bring a woman good fortune. Deep ones with prominent veins and heavy perspiration are unfavourable."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "गूढास्थी कोमलग्रन्थी विशिरौ च बिरोमकौ ।\nसरलौ सुवर्तुलौ चैव भुजौ शस्तौ मृगीदृशाम्",
-      "iast": "gūḍhāsthī komalagranthī viśirau ca biromakau |\nsaralau suvartulau caiva bhujau śastau mṛgīdṛśām"
+      "iast": "gūḍhāsthī komalagranthī viśirau ca biromakau |\nsaralau suvartulau caiva bhujau śastau mṛgīdṛśām",
+      "workingTranslation": {
+        "ru": "У женщин с глазами лани хороши прямые, красиво округлые руки со скрытыми костями, мягкими суставами, без выступающих жил и без волос.",
+        "en": "In doe-eyed women straight, well-rounded arms with concealed bones, soft joints, no prominent veins and no hair are praised."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "निर्मांसौ स्थूलरोमाणौ ह्रस्वौ चैव शिराततौ ।\nवक्रौ भुजौ च नारीणां क्लेशाय परिकीर्तितौ",
-      "iast": "nirmāṃsau sthūlaromāṇau hrasvau caiva śirātatau |\nvakrau bhujau ca nārīṇāṃ kleśāya parikīrtitau"
+      "iast": "nirmāṃsau sthūlaromāṇau hrasvau caiva śirātatau |\nvakrau bhujau ca nārīṇāṃ kleśāya parikīrtitau",
+      "workingTranslation": {
+        "ru": "Худые, с грубыми волосами, короткие, покрытые сетью жил или искривлённые руки у женщин, как сказано, сулят невзгоды.",
+        "en": "Fleshless arms, arms with coarse hair, short ones, those crossed by a network of veins or those that are crooked are said to bring women hardship."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "सरोजमुकुलाकारो करांगुष्ठौ मृगीदृशाम् ।\nसर्वसौख्यप्रदौ प्रोक्तौ कृशौ वक्रौ च दुःखदौ",
-      "iast": "sarojamukulākāro karāṃguṣṭhau mṛgīdṛśām |\nsarvasaukhyapradau proktau kṛśau vakrau ca duḥkhadau"
+      "iast": "sarojamukulākāro karāṃguṣṭhau mṛgīdṛśām |\nsarvasaukhyapradau proktau kṛśau vakrau ca duḥkhadau",
+      "workingTranslation": {
+        "ru": "Большие пальцы рук, похожие на бутоны лотоса, сулят женщинам с глазами лани всяческое счастье. Худые и кривые приносят горе.",
+        "en": "Thumbs resembling lotus buds are said to bring doe-eyed women every happiness. Thin, crooked thumbs bring sorrow."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "स्त्रीणां करतलं रक्तं मध्योन्नतमरन्ध्रकम् ।\nमृदुलं चाल्परेखाढ्यं ज्ञेयं सर्वसुखप्रदम्",
-      "iast": "strīṇāṃ karatalaṃ raktaṃ madhyonnatamarandhrakam |\nmṛdulaṃ cālparekhāḍhyaṃ jñeyaṃ sarvasukhapradam"
+      "iast": "strīṇāṃ karatalaṃ raktaṃ madhyonnatamarandhrakam |\nmṛdulaṃ cālparekhāḍhyaṃ jñeyaṃ sarvasukhapradam",
+      "workingTranslation": {
+        "ru": "Красная ладонь, выпуклая посередине, без просветов, мягкая, с немногими линиями, знай, приносит женщине всевозможные радости.",
+        "en": "Know that a red palm, raised in the middle, without gaps, soft and marked with few lines, brings a woman every joy."
+      },
+      "commentary": {
+        "ru": "arandhrakam может означать отсутствие углублений на ладони либо просветов между пальцами.",
+        "en": "arandhrakam may mean no hollows in the palm or no gaps between the fingers."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "विधवा बहुरेखेण रेखाहीनेन निर्धने ।\nभिक्षुका च शिरोढ्येन नारी करतलेन हि",
-      "iast": "vidhavā bahurekheṇa rekhāhīnena nirdhane |\nbhikṣukā ca śiroḍhyena nārī karatalena hi"
+      "iast": "vidhavā bahurekheṇa rekhāhīnena nirdhane |\nbhikṣukā ca śiroḍhyena nārī karatalena hi",
+      "workingTranslation": {
+        "ru": "Если на ладони много линий, женщина будет вдовой, если линий нет — бедной, если много жил — нищенкой.",
+        "en": "Many lines on the palm indicate that a woman will be widowed, no lines that she will be poor, and many veins that she will be a beggar."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "पाणिपृष्ठं शुभं स्त्रीणां पुष्टं मृदुविरोमकम् ।\nशिरालं रोमशं निम्नां दुखदारिद्र्यसूचकम्",
-      "iast": "pāṇipṛṣṭhaṃ śubhaṃ strīṇāṃ puṣṭaṃ mṛduviromakam |\nśirālaṃ romaśaṃ nimnāṃ dukhadāridryasūcakam"
+      "iast": "pāṇipṛṣṭhaṃ śubhaṃ strīṇāṃ puṣṭaṃ mṛduviromakam |\nśirālaṃ romaśaṃ nimnāṃ dukhadāridryasūcakam",
+      "workingTranslation": {
+        "ru": "У женщины благоприятна полная, мягкая, безволосая тыльная сторона кисти. Если она жилистая, волосатая и впалая, это предвещает горе и бедность.",
+        "en": "A full, soft, hairless back of the hand is auspicious in a woman. If it is veiny, hairy and hollow, it foretells sorrow and poverty."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "यस्याः करतले रेखा व्यक्ता रक्ता च वर्तुला ।\nस्निग्धा पूर्णा च गम्भीरा सा सर्वसुखभागिनी",
-      "iast": "yasyāḥ karatale rekhā vyaktā raktā ca vartulā |\nsnigdhā pūrṇā ca gambhīrā sā sarvasukhabhāginī"
+      "iast": "yasyāḥ karatale rekhā vyaktā raktā ca vartulā |\nsnigdhā pūrṇā ca gambhīrā sā sarvasukhabhāginī",
+      "workingTranslation": {
+        "ru": "Если линия на ладони женщины отчётливая, красная, округлая, гладкая, непрерывная и глубокая, ей достанутся все радости.",
+        "en": "A woman whose palm has a distinct, red, rounded, smooth, unbroken and deep line will enjoy every happiness."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "मत्स्येन सुभगा ज्ञेया स्वस्तिकेन धनान्विता ।\nराजपत्नी सरोजेन जननी पृथिवीपतेः",
-      "iast": "matsyena subhagā jñeyā svastikena dhanānvitā |\nrājapatnī sarojena jananī pṛthivīpateḥ"
+      "iast": "matsyena subhagā jñeyā svastikena dhanānvitā |\nrājapatnī sarojena jananī pṛthivīpateḥ",
+      "workingTranslation": {
+        "ru": "По [знаку] рыбы узнают счастливую женщину, по свастике — богатую, по лотосу — жену царя и мать правителя земли.",
+        "en": "A fish [mark] indicates a fortunate woman, a svastika a wealthy one, and a lotus a king’s wife and the mother of a ruler."
+      },
+      "commentary": {
+        "ru": "Неясно, относится ли «мать правителя земли» к тому же знаку лотоса.",
+        "en": "It is unclear whether “mother of a ruler of the land” concerns the same lotus mark."
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "सार्वभौमप्रिया पाणौ नद्यावर्ते प्रदक्षिणे ।\nशङ्खातपत्रकमठैर्भूपस्य जननी भवेत्",
-      "iast": "sārvabhaumapriyā pāṇau nadyāvarte pradakṣiṇe |\nśaṅkhātapatrakamaṭhairbhūpasya jananī bhavet"
+      "iast": "sārvabhaumapriyā pāṇau nadyāvarte pradakṣiṇe |\nśaṅkhātapatrakamaṭhairbhūpasya jananī bhavet",
+      "workingTranslation": {
+        "ru": "Если на руке речной водоворот, закрученный вправо, она любима владыкой всей земли. Раковина, зонт и черепаха сулят ей стать матерью царя.",
+        "en": "With a river whirlpool turning to the right on her hand, she is loved by a universal sovereign. A conch, a parasol and a tortoise indicate that she will be a king’s mother."
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "रेखा तुलाकृतिः पाणौ यस्याः सा हि बणिग्वधूः ।\nगजवाजिवृषाभा वा करे वामे मृगीदृशः",
-      "iast": "rekhā tulākṛtiḥ pāṇau yasyāḥ sā hi baṇigvadhūḥ |\ngajavājivṛṣābhā vā kare vāme mṛgīdṛśaḥ"
+      "iast": "rekhā tulākṛtiḥ pāṇau yasyāḥ sā hi baṇigvadhūḥ |\ngajavājivṛṣābhā vā kare vāme mṛgīdṛśaḥ",
+      "workingTranslation": {
+        "ru": "Если линия на руке женщины образует весы, она будет женой купца. Если же у женщины с глазами лани на левой руке линия в виде слона, коня или быка…",
+        "en": "A woman with a line shaped like scales on her hand will be a merchant’s wife. If on a doe-eyed woman’s left hand a line resembles an elephant, a horse or a bull…"
+      },
+      "commentary": {
+        "ru": "Возможно, эти три знака также указывают на жену купца.",
+        "en": "These three marks may also indicate a merchant’s wife."
+      }
     },
     {
       "id": "v49",
       "number": "49",
       "kind": "shloka",
       "devanagari": "रेखा प्रसादवज्राभा सूते तीर्थकरं सुतम् ।\nकृषीवलस्य पत्नी स्याच्छकटेन युगेन वा",
-      "iast": "rekhā prasādavajrābhā sūte tīrthakaraṃ sutam |\nkṛṣīvalasya patnī syācchakaṭena yugena vā"
+      "iast": "rekhā prasādavajrābhā sūte tīrthakaraṃ sutam |\nkṛṣīvalasya patnī syācchakaṭena yugena vā",
+      "workingTranslation": {
+        "ru": "…или в виде дворца либо ваджры, она родит сына, который устроит святое место. При знаке повозки или ярма станет женой земледельца.",
+        "en": "…or a palace or a vajra, she will bear a son who will establish a place of pilgrimage. A cart or a yoke indicates that she will be a farmer’s wife."
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду основатель религиозной традиции.",
+        "en": "The founder of a religious tradition may be meant."
+      }
     },
     {
       "id": "v50",
       "number": "50",
       "kind": "shloka",
       "devanagari": "चामराङ्कुशचापैश्च राजपत्नी पतिव्रता ।\nत्रिशूलाऽसिगदाशक्तिदुन्दुभ्याकृतिरेखया",
-      "iast": "cāmarāṅkuśacāpaiśca rājapatnī pativratā |\ntriśūlā'sigadāśaktidundubhyākṛtirekhayā"
+      "iast": "cāmarāṅkuśacāpaiśca rājapatnī pativratā |\ntriśūlā'sigadāśaktidundubhyākṛtirekhayā",
+      "workingTranslation": {
+        "ru": "Знаки опахала, стрекала для слона и лука указывают на жену царя, преданную мужу. То же [предвещает] линия в виде трезубца, меча, палицы, копья или барабана.",
+        "en": "A fly whisk, an elephant goad and a bow indicate a king’s wife devoted to her husband. The same [is foretold] by a line shaped like a trident, a sword, a mace, a spear or a drum."
+      },
+      "commentary": {
+        "ru": "Возможен пропуск отдельного результата для второго перечня.",
+        "en": "A separate result for the second list may be missing."
+      }
     },
     {
       "id": "v51",
       "number": "51",
       "kind": "shloka",
       "devanagari": "अङ्गुष्ठमूलान्निर्गत्या रेखा याति कनिष्ठिकाम् ।\nसा नारि पतिहन्त्री स्याद् दूरतस्तां परित्यजेत्",
-      "iast": "aṅguṣṭhamūlānnirgatyā rekhā yāti kaniṣṭhikām |\nsā nāri patihantrī syād dūratastāṃ parityajet"
+      "iast": "aṅguṣṭhamūlānnirgatyā rekhā yāti kaniṣṭhikām |\nsā nāri patihantrī syād dūratastāṃ parityajet",
+      "workingTranslation": {
+        "ru": "Женщина, у которой линия идёт от основания большого пальца к мизинцу, несёт гибель мужу. Следует держаться от неё подальше.",
+        "en": "A woman with a line running from the base of the thumb to the little finger brings death to her husband. One should keep well away from her."
+      }
     },
     {
       "id": "v52",
       "number": "52",
       "kind": "shloka",
       "devanagari": "काकमण्डूकजम्बूकवृकवृश्चिकभोगिनः ।\nरासभोष्ट्रविडालाभा रेखा दुःखप्रदाः स्त्रियाः",
-      "iast": "kākamaṇḍūkajambūkavṛkavṛścikabhoginaḥ |\nrāsabhoṣṭraviḍālābhā rekhā duḥkhapradāḥ striyāḥ"
+      "iast": "kākamaṇḍūkajambūkavṛkavṛścikabhoginaḥ |\nrāsabhoṣṭraviḍālābhā rekhā duḥkhapradāḥ striyāḥ",
+      "workingTranslation": {
+        "ru": "Линии в виде вороны, лягушки, шакала, волка, скорпиона, змеи, осла, верблюда или кошки сулят женщине горе.",
+        "en": "Lines resembling a crow, a frog, a jackal, a wolf, a scorpion, a snake, a donkey, a camel or a cat bring a woman sorrow."
+      }
     },
     {
       "id": "v53",
       "number": "53",
       "kind": "shloka",
       "devanagari": "मृदुलाश्च सुपर्वाणो दीर्घा वृत्ताः क्रमात् कृशाः ।\nअरोमकाः शुभाः स्त्रीणामङ्गुल्यः परिकीर्तिताः",
-      "iast": "mṛdulāśca suparvāṇo dīrghā vṛttāḥ kramāt kṛśāḥ |\naromakāḥ śubhāḥ strīṇāmaṅgulyaḥ parikīrtitāḥ"
+      "iast": "mṛdulāśca suparvāṇo dīrghā vṛttāḥ kramāt kṛśāḥ |\naromakāḥ śubhāḥ strīṇāmaṅgulyaḥ parikīrtitāḥ",
+      "workingTranslation": {
+        "ru": "Благоприятными у женщин названы мягкие пальцы с хорошо сложенными суставами, длинные, округлые, постепенно сужающиеся к концам и без волос.",
+        "en": "Soft fingers with well-formed joints, long, rounded, tapering gradually and free of hair, are said to be auspicious in women."
+      }
     },
     {
       "id": "v54",
       "number": "54",
       "kind": "shloka",
       "devanagari": "अतिह्रस्वाः कृशा वक्रा विरला रोमसंयुताः ।\nबहुपर्वयुता वाऽपि पर्वहीनाश्च दुःखदाः",
-      "iast": "atihrasvāḥ kṛśā vakrā viralā romasaṃyutāḥ |\nbahuparvayutā vā'pi parvahīnāśca duḥkhadāḥ"
+      "iast": "atihrasvāḥ kṛśā vakrā viralā romasaṃyutāḥ |\nbahuparvayutā vā'pi parvahīnāśca duḥkhadāḥ",
+      "workingTranslation": {
+        "ru": "Слишком короткие, тонкие, кривые, широко расставленные, волосатые пальцы, а также пальцы со множеством суставов или вовсе без них приносят горе.",
+        "en": "Fingers that are too short, thin, crooked, widely spaced or hairy, or that have many joints or none at all, bring sorrow."
+      }
     },
     {
       "id": "v55",
       "number": "55",
       "kind": "shloka",
       "devanagari": "रक्तवर्णा नखास्तुङ्गा सशिखाश्च शुभप्रदाः ।\nनिम्ना विवर्णा पीता वा पुष्पिता दुःखदायकाः",
-      "iast": "raktavarṇā nakhāstuṅgā saśikhāśca śubhapradāḥ |\nnimnā vivarṇā pītā vā puṣpitā duḥkhadāyakāḥ"
+      "iast": "raktavarṇā nakhāstuṅgā saśikhāśca śubhapradāḥ |\nnimnā vivarṇā pītā vā puṣpitā duḥkhadāyakāḥ",
+      "workingTranslation": {
+        "ru": "Красные выпуклые ногти с заострёнными кончиками приносят благо. Впалые, блёклые, жёлтые или пятнистые — горе.",
+        "en": "Red, convex nails with pointed tips bring good fortune. Hollow, discoloured, yellow or spotted nails bring sorrow."
+      },
+      "commentary": {
+        "ru": "saśikha может означать и наличие гребня на ногте. puṣpita буквально «цветущий».",
+        "en": "saśikha may indicate a ridge on the nail. puṣpita literally means “flowering”."
+      }
     },
     {
       "id": "v56",
       "number": "56",
       "kind": "shloka",
       "devanagari": "अन्तर्निमग्नवंशास्थि पृष्ठं स्यान्मांसलं शुभम् ।\nसशिरं रोमयुक्तं वा वक्रं चाऽशुभदायकम्",
-      "iast": "antarnimagnavaṃśāsthi pṛṣṭhaṃ syānmāṃsalaṃ śubham |\nsaśiraṃ romayuktaṃ vā vakraṃ cā'śubhadāyakam"
+      "iast": "antarnimagnavaṃśāsthi pṛṣṭhaṃ syānmāṃsalaṃ śubham |\nsaśiraṃ romayuktaṃ vā vakraṃ cā'śubhadāyakam",
+      "workingTranslation": {
+        "ru": "Мясистая спина с глубоко скрытым позвоночником благоприятна. Спина с выступающими жилами, покрытая волосами или искривлённая, приносит дурное.",
+        "en": "A fleshy back with a deeply set spine is auspicious. A back with prominent veins, covered in hair or crooked, brings ill."
+      }
     },
     {
       "id": "v57",
       "number": "57",
       "kind": "shloka",
       "devanagari": "स्त्रीणां कण्थस्त्रिरेखाङ्कस्त्वव्यक्तास्थिश्च वर्तुलः ।\nमांसलो मृदुलैश्चैव प्रशस्तफलदायकाः",
-      "iast": "strīṇāṃ kaṇthastrirekhāṅkastvavyaktāsthiśca vartulaḥ |\nmāṃsalo mṛdulaiścaiva praśastaphaladāyakāḥ"
+      "iast": "strīṇāṃ kaṇthastrirekhāṅkastvavyaktāsthiśca vartulaḥ |\nmāṃsalo mṛdulaiścaiva praśastaphaladāyakāḥ",
+      "workingTranslation": {
+        "ru": "Шея женщины, отмеченная тремя линиями, без выступающих костей, округлая, полная и мягкая, приносит благоприятный плод.",
+        "en": "A woman’s neck marked with three lines, with no protruding bones, round, full and soft, yields a favourable result."
+      }
     },
     {
       "id": "v58",
       "number": "58",
       "kind": "shloka",
       "devanagari": "स्थूलग्रीवः च विधवा वक्रग्रीव च किङ्करी ।\nबन्ध्या च चिपिटग्रीवा लघुग्रीवा च निःसुता",
-      "iast": "sthūlagrīvaḥ ca vidhavā vakragrīva ca kiṅkarī |\nbandhyā ca cipiṭagrīvā laghugrīvā ca niḥsutā"
+      "iast": "sthūlagrīvaḥ ca vidhavā vakragrīva ca kiṅkarī |\nbandhyā ca cipiṭagrīvā laghugrīvā ca niḥsutā",
+      "workingTranslation": {
+        "ru": "С толстой шеей женщина будет вдовой, с кривой — прислужницей, с плоской — бесплодной, с короткой — без сыновей.",
+        "en": "A woman with a thick neck will be a widow, one with a crooked neck a servant, one with a flat neck barren and one with a short neck without sons."
+      }
     },
     {
       "id": "v59",
       "number": "59",
       "kind": "shloka",
       "devanagari": "श्रेष्ठा कृकाटिका ऋज्वी समांसा च समुन्नता ।\nशुष्का शिराला रोमाढ्या विशाला कुटिलाऽसुभा",
-      "iast": "śreṣṭhā kṛkāṭikā ṛjvī samāṃsā ca samunnatā |\nśuṣkā śirālā romāḍhyā viśālā kuṭilā'subhā"
+      "iast": "śreṣṭhā kṛkāṭikā ṛjvī samāṃsā ca samunnatā |\nśuṣkā śirālā romāḍhyā viśālā kuṭilā'subhā",
+      "workingTranslation": {
+        "ru": "Лучше всего прямая, мясистая и высокая задняя сторона шеи. Иссохшая, жилистая, волосатая, широкая или кривая неблагоприятна.",
+        "en": "A straight, fleshy, raised nape is best. A wasted, veiny, hairy, broad or crooked one is unfavourable."
+      }
     },
     {
       "id": "v60",
       "number": "60",
       "kind": "shloka",
       "devanagari": "अरुणं मृदुलं पुष्टं प्रशस्तं चिबुकं स्त्रियाः ।\nआयतं रोमशं स्थूलं द्विधाभक्तमशोभनम्",
-      "iast": "aruṇaṃ mṛdulaṃ puṣṭaṃ praśastaṃ cibukaṃ striyāḥ |\nāyataṃ romaśaṃ sthūlaṃ dvidhābhaktamaśobhanam"
+      "iast": "aruṇaṃ mṛdulaṃ puṣṭaṃ praśastaṃ cibukaṃ striyāḥ |\nāyataṃ romaśaṃ sthūlaṃ dvidhābhaktamaśobhanam",
+      "workingTranslation": {
+        "ru": "У женщины хорош румяный, мягкий, полный подбородок. Вытянутый, волосатый, массивный или раздвоенный неблагоприятен.",
+        "en": "A rosy, soft, full chin is praised in a woman. An elongated, hairy, heavy or cleft chin is unfavourable."
+      }
     },
     {
       "id": "v61",
       "number": "61",
       "kind": "shloka",
       "devanagari": "कपोलावुन्नतौ स्त्रीणां पीनौ वृत्तौ शुभप्रदौ ।\nरोमशौ पुरुषौ निम्नौ निर्मांसौ चाऽशुभप्रदौ",
-      "iast": "kapolāvunnatau strīṇāṃ pīnau vṛttau śubhapradau |\nromaśau puruṣau nimnau nirmāṃsau cā'śubhapradau"
+      "iast": "kapolāvunnatau strīṇāṃ pīnau vṛttau śubhapradau |\nromaśau puruṣau nimnau nirmāṃsau cā'śubhapradau",
+      "workingTranslation": {
+        "ru": "Высокие, полные, круглые щёки приносят женщине благо. Волосатые, грубые, впалые, лишённые плоти — дурное.",
+        "en": "High, full, round cheeks bring a woman good fortune. Hairy, coarse, sunken, fleshless cheeks bring ill."
+      },
+      "commentary": {
+        "ru": "Возможен смысл «мужеподобные».",
+        "en": "Possibly “masculine in appearance”."
+      }
     },
     {
       "id": "v62",
       "number": "62",
       "kind": "shloka",
       "devanagari": "स्त्रीणां मुखं समं पृष्ठं वर्तुलं च सुगन्धिमत् ।\nसुस्निग्धं च मनोहारि सुखसौभाग्यसूचकम्",
-      "iast": "strīṇāṃ mukhaṃ samaṃ pṛṣṭhaṃ vartulaṃ ca sugandhimat |\nsusnigdhaṃ ca manohāri sukhasaubhāgyasūcakam"
+      "iast": "strīṇāṃ mukhaṃ samaṃ pṛṣṭhaṃ vartulaṃ ca sugandhimat |\nsusnigdhaṃ ca manohāri sukhasaubhāgyasūcakam",
+      "workingTranslation": {
+        "ru": "Правильное, полное, круглое лицо женщины, благоухающее, очень гладкое и привлекательное, предвещает счастье и удачу.",
+        "en": "A woman’s well-proportioned, full, round face, fragrant, very smooth and attractive, foretells happiness and good fortune."
+      },
+      "commentary": {
+        "ru": "Восстановление признака предположительно.",
+        "en": "The trait is tentatively restored."
+      }
     },
     {
       "id": "v63",
       "number": "63",
       "kind": "shloka",
       "devanagari": "वर्तुलः पाटलः स्निग्धारेखाभूषितमध्यभूः ।\nमनोहरोऽधरो यस्याः सा भवेद् राजवल्लभा",
-      "iast": "vartulaḥ pāṭalaḥ snigdhārekhābhūṣitamadhyabhūḥ |\nmanoharo'dharo yasyāḥ sā bhaved rājavallabhā"
+      "iast": "vartulaḥ pāṭalaḥ snigdhārekhābhūṣitamadhyabhūḥ |\nmanoharo'dharo yasyāḥ sā bhaved rājavallabhā",
+      "workingTranslation": {
+        "ru": "Если нижняя губа женщины округла, розова, посередине украшена гладкой линией и пленяет взгляд, она будет любима царём.",
+        "en": "A woman whose lower lip is rounded, pink, graced with a smooth line down the middle and pleasing to the eye will be loved by a king."
+      },
+      "commentary": {
+        "ru": "Возможно, «гладкая» относится к самой губе.",
+        "en": "“Smooth” may describe the lip itself."
+      }
     },
     {
       "id": "v64",
       "number": "64",
       "kind": "shloka",
       "devanagari": "निर्मांसः स्फुटितो लम्बो रूक्षो वा श्यामवर्णकः ।\nस्थूलोऽधरश्च नारीणां वैधव्यक्लेशसूचकः",
-      "iast": "nirmāṃsaḥ sphuṭito lambo rūkṣo vā śyāmavarṇakaḥ |\nsthūlo'dharaśca nārīṇāṃ vaidhavyakleśasūcakaḥ"
+      "iast": "nirmāṃsaḥ sphuṭito lambo rūkṣo vā śyāmavarṇakaḥ |\nsthūlo'dharaśca nārīṇāṃ vaidhavyakleśasūcakaḥ",
+      "workingTranslation": {
+        "ru": "Если нижняя губа у женщины тощая, потрескавшаяся, отвислая, шершавая, тёмная или толстая, она предвещает вдовство и невзгоды.",
+        "en": "A thin, cracked, drooping, rough, dark or thick lower lip in a woman portends widowhood and hardship."
+      }
     },
     {
       "id": "v65",
       "number": "65",
       "kind": "shloka",
       "devanagari": "रक्तोत्पलनिभः स्निग्ध उत्तरोष्ठो मृगीदृशाम् ।\nकिञ्चिन्मध्यौन्नतोऽरोमा सुखसौभाग्यगो भवेत्",
-      "iast": "raktotpalanibhaḥ snigdha uttaroṣṭho mṛgīdṛśām |\nkiñcinmadhyaunnato'romā sukhasaubhāgyago bhavet"
+      "iast": "raktotpalanibhaḥ snigdha uttaroṣṭho mṛgīdṛśām |\nkiñcinmadhyaunnato'romā sukhasaubhāgyago bhavet",
+      "workingTranslation": {
+        "ru": "Верхняя губа у женщины с глазами лани, подобная красному лотосу, гладкая, слегка приподнятая посередине и без волос, сулит счастье и удачу.",
+        "en": "An upper lip like a red lotus, smooth, slightly raised in the middle and free of hair, promises a doe-eyed woman happiness and good fortune."
+      }
     },
     {
       "id": "v66",
       "number": "66",
       "kind": "shloka",
       "devanagari": "स्निग्धागुग्धनिभाः स्त्रीणां द्वात्रिंशद्दशनाः शुभाः ।\nअधस्तादुपरिष्ठाच्च समाः स्तोकसमुन्नताः",
-      "iast": "snigdhāgugdhanibhāḥ strīṇāṃ dvātriṃśaddaśanāḥ śubhāḥ |\nadhastādupariṣṭhācca samāḥ stokasamunnatāḥ"
+      "iast": "snigdhāgugdhanibhāḥ strīṇāṃ dvātriṃśaddaśanāḥ śubhāḥ |\nadhastādupariṣṭhācca samāḥ stokasamunnatāḥ",
+      "workingTranslation": {
+        "ru": "У женщины благоприятны тридцать два блестящих зуба цвета молока, ровные и внизу, и вверху, слегка выступающие.",
+        "en": "Thirty-two lustrous, milk-white teeth, even above and below and projecting slightly, are auspicious in a woman."
+      },
+      "commentary": {
+        "ru": "Начало сравнения с молоком повреждено.",
+        "en": "The start of the comparison with milk is corrupt."
+      }
     },
     {
       "id": "v67",
       "number": "67",
       "kind": "shloka",
       "devanagari": "अधस्तादधिकाः पीताः श्यामा दीर्घा द्विपङ्क्तयः ।\nविकटा विरलाश्चापि दशना न शुभाः स्मृताः",
-      "iast": "adhastādadhikāḥ pītāḥ śyāmā dīrghā dvipaṅktayaḥ |\nvikaṭā viralāścāpi daśanā na śubhāḥ smṛtāḥ"
+      "iast": "adhastādadhikāḥ pītāḥ śyāmā dīrghā dvipaṅktayaḥ |\nvikaṭā viralāścāpi daśanā na śubhāḥ smṛtāḥ",
+      "workingTranslation": {
+        "ru": "Если нижних зубов больше, если зубы жёлтые, тёмные, длинные, растут в два ряда, неровные или редкие, это считают неблагоприятным.",
+        "en": "More teeth below than above, or teeth that are yellow, dark, long, double-rowed, irregular or widely spaced, are considered unfavourable."
+      }
     },
     {
       "id": "v68",
       "number": "68",
       "kind": "shloka",
       "devanagari": "शोणा मृद्वी शुभा जिह्वा स्त्रीणामतुलभोगदा ।\nदुःखदा मध्यसङ्कीर्णा पुरोभागेऽतिविस्तरा",
-      "iast": "śoṇā mṛdvī śubhā jihvā strīṇāmatulabhogadā |\nduḥkhadā madhyasaṅkīrṇā purobhāge'tivistarā"
+      "iast": "śoṇā mṛdvī śubhā jihvā strīṇāmatulabhogadā |\nduḥkhadā madhyasaṅkīrṇā purobhāge'tivistarā",
+      "workingTranslation": {
+        "ru": "Красный мягкий язык у женщины благоприятен и сулит несравненные наслаждения. Узкий посередине и слишком широкий спереди приносит горе.",
+        "en": "A red, soft tongue in a woman is auspicious and promises unequalled pleasures. One narrow in the middle and excessively broad at the front brings sorrow."
+      }
     },
     {
       "id": "v69",
       "number": "69",
       "kind": "shloka",
       "devanagari": "सितया मरणं तोये श्यामया कलहप्रिया ।\nमांसलया धनैर्हीना लम्बयाऽभक्ष्यभक्षिणी",
-      "iast": "sitayā maraṇaṃ toye śyāmayā kalahapriyā |\nmāṃsalayā dhanairhīnā lambayā'bhakṣyabhakṣiṇī"
+      "iast": "sitayā maraṇaṃ toye śyāmayā kalahapriyā |\nmāṃsalayā dhanairhīnā lambayā'bhakṣyabhakṣiṇī",
+      "workingTranslation": {
+        "ru": "Белый язык предвещает смерть в воде. С тёмным языком женщина любит ссоры, с мясистым лишена богатства, с длинным ест недозволенное.",
+        "en": "A white tongue foretells death in water. A woman with a dark tongue loves quarrels, one with a fleshy tongue lacks wealth and one with a long tongue eats forbidden food."
+      }
     },
     {
       "id": "v70",
       "number": "70",
       "kind": "shloka",
       "devanagari": "प्रमादसहिता नारी जिह्वया च विशालया ।\nसुस्निग्धं पाटलं स्त्रीणां कोमलं तालुशोभनम्",
-      "iast": "pramādasahitā nārī jihvayā ca viśālayā |\nsusnigdhaṃ pāṭalaṃ strīṇāṃ komalaṃ tāluśobhanam"
+      "iast": "pramādasahitā nārī jihvayā ca viśālayā |\nsusnigdhaṃ pāṭalaṃ strīṇāṃ komalaṃ tāluśobhanam",
+      "workingTranslation": {
+        "ru": "Женщина с широким языком беспечна. Красиво у женщин гладкое, розовое и нежное нёбо.",
+        "en": "A woman with a broad tongue is careless. A smooth, pink, delicate palate is favourable in women."
+      }
     },
     {
       "id": "v71",
       "number": "71",
       "kind": "shloka",
       "devanagari": "श्वेते तालुनि वैधव्यं पीते प्रव्रजिता भवेत् ।\nकृष्णे सन्ततिहीना स्याद्रूक्षे भूरिकुटुम्बिनी",
-      "iast": "śvete tāluni vaidhavyaṃ pīte pravrajitā bhavet |\nkṛṣṇe santatihīnā syādrūkṣe bhūrikuṭumbinī"
+      "iast": "śvete tāluni vaidhavyaṃ pīte pravrajitā bhavet |\nkṛṣṇe santatihīnā syādrūkṣe bhūrikuṭumbinī",
+      "workingTranslation": {
+        "ru": "Белое нёбо предвещает вдовство. При жёлтом она уйдёт из мира, при чёрном останется без потомства, при шершавом будет иметь большую семью.",
+        "en": "A white palate foretells widowhood. With a yellow one she will renounce the world, with a black one she will have no offspring, and with a rough one she will have a large family."
+      }
     },
     {
       "id": "v72",
       "number": "72",
       "kind": "shloka",
       "devanagari": "अलक्षितरदं स्त्रीणां किञ्चित्फुल्लकपोलकम् ।\nस्मितं शुभप्रदं ज्ञेयमन्यथा त्वशुभप्रदम्",
-      "iast": "alakṣitaradaṃ strīṇāṃ kiñcitphullakapolakam |\nsmitaṃ śubhapradaṃ jñeyamanyathā tvaśubhapradam"
+      "iast": "alakṣitaradaṃ strīṇāṃ kiñcitphullakapolakam |\nsmitaṃ śubhapradaṃ jñeyamanyathā tvaśubhapradam",
+      "workingTranslation": {
+        "ru": "Знай, что улыбка женщины, при которой не видны зубы и щёки слегка округляются, приносит благо. Иная улыбка приносит дурное.",
+        "en": "Know that a woman’s smile that conceals the teeth and rounds the cheeks a little brings good. A smile otherwise brings ill."
+      }
     },
     {
       "id": "v73",
       "number": "73",
       "kind": "shloka",
       "devanagari": "समवृत्तपुटा नासा लघुच्छिद्रा शुभप्रदा ।\nस्थूलाग्रा मध्यनिम्ना वा न प्रशस्ता मृगीदृशाम्",
-      "iast": "samavṛttapuṭā nāsā laghucchidrā śubhapradā |\nsthūlāgrā madhyanimnā vā na praśastā mṛgīdṛśām"
+      "iast": "samavṛttapuṭā nāsā laghucchidrā śubhapradā |\nsthūlāgrā madhyanimnā vā na praśastā mṛgīdṛśām",
+      "workingTranslation": {
+        "ru": "Нос с ровными округлыми крыльями и небольшими ноздрями приносит благо. У женщин с глазами лани не хвалят нос с толстым кончиком или впалый посередине.",
+        "en": "A nose with even, rounded wings and small nostrils brings good. A thick tip or a hollow in the middle of the nose is not praised in doe-eyed women."
+      }
     },
     {
       "id": "v74",
       "number": "74",
       "kind": "shloka",
       "devanagari": "रक्ताग्राऽकुञ्चिताग्रा वा नासा वैधव्यकारिणी ।\nदासी सा चिपिटा यस्या ह्रस्वा दीर्घा कलिप्रिया",
-      "iast": "raktāgrā'kuñcitāgrā vā nāsā vaidhavyakāriṇī |\ndāsī sā cipiṭā yasyā hrasvā dīrghā kalipriyā"
+      "iast": "raktāgrā'kuñcitāgrā vā nāsā vaidhavyakāriṇī |\ndāsī sā cipiṭā yasyā hrasvā dīrghā kalipriyā",
+      "workingTranslation": {
+        "ru": "Нос с красным или загнутым кончиком ведёт к вдовству. С плоским коротким носом женщина бывает служанкой, с длинным любит ссоры.",
+        "en": "A nose with a red or curved tip leads to widowhood. A woman with a short, flat nose will be a maidservant, one with a long nose loves quarrels."
+      },
+      "commentary": {
+        "ru": "Неясно, короткий нос и плоский — два признака или один.",
+        "en": "A short and a flat nose might be separate traits or a single one."
+      }
     },
     {
       "id": "v75",
       "number": "75",
       "kind": "shloka",
       "devanagari": "शुभे विलोचने स्त्रीणां रक्तान्ते कृष्णतारके ।\nगोक्षीरवर्णे विशदे सुस्निग्धे कृष्णपक्ष्मिणी",
-      "iast": "śubhe vilocane strīṇāṃ raktānte kṛṣṇatārake |\ngokṣīravarṇe viśade susnigdhe kṛṣṇapakṣmiṇī"
+      "iast": "śubhe vilocane strīṇāṃ raktānte kṛṣṇatārake |\ngokṣīravarṇe viśade susnigdhe kṛṣṇapakṣmiṇī",
+      "workingTranslation": {
+        "ru": "Благоприятны у женщин ясные, блестящие глаза, красноватые в уголках, с чёрными зрачками, белками цвета коровьего молока и чёрными ресницами.",
+        "en": "Clear, lustrous eyes with red corners, black pupils, whites the colour of cow’s milk and black lashes are auspicious in women."
+      }
     },
     {
       "id": "v76",
       "number": "76",
       "kind": "shloka",
       "devanagari": "उन्नताक्षी न दीर्घायुर्वृत्ताक्षी कुलटा भवेत् ।\nरमणी मधुपिङ्गाक्षी सुखसौभाग्यभागिनी",
-      "iast": "unnatākṣī na dīrghāyurvṛttākṣī kulaṭā bhavet |\nramaṇī madhupiṅgākṣī sukhasaubhāgyabhāginī"
+      "iast": "unnatākṣī na dīrghāyurvṛttākṣī kulaṭā bhavet |\nramaṇī madhupiṅgākṣī sukhasaubhāgyabhāginī",
+      "workingTranslation": {
+        "ru": "Женщина с выпуклыми глазами недолговечна, с круглыми — распутна. Женщине с золотисто-карими, как мёд, глазами достаются счастье и удача.",
+        "en": "A woman with protruding eyes is short-lived, one with round eyes unchaste. A woman with eyes tawny like honey enjoys happiness and good fortune."
+      }
     },
     {
       "id": "v77",
       "number": "77",
       "kind": "shloka",
       "devanagari": "पुंश्चली वामकाणाक्षी वन्ध्या दक्षिणकाणिका ।\nपारावताक्षी दुःशीला गजाक्षी नैव शोभना",
-      "iast": "puṃścalī vāmakāṇākṣī vandhyā dakṣiṇakāṇikā |\npārāvatākṣī duḥśīlā gajākṣī naiva śobhanā"
+      "iast": "puṃścalī vāmakāṇākṣī vandhyā dakṣiṇakāṇikā |\npārāvatākṣī duḥśīlā gajākṣī naiva śobhanā",
+      "workingTranslation": {
+        "ru": "Слепая на левый глаз распутна, на правый — бесплодна. С голубиными глазами женщина дурного нрава, со слоновьими — вовсе неблагополучна.",
+        "en": "One blind in the left eye is promiscuous, one blind in the right is barren. A woman with eyes like a pigeon’s is ill-behaved, and one with eyes like an elephant’s is most inauspicious."
+      }
     },
     {
       "id": "v78",
       "number": "78",
       "kind": "shloka",
       "devanagari": "मृदुभिः पक्ष्मभिः कृष्णैर्घनैः सूक्ष्मैः सुभाग्ययुक् ।\nविरलैः कपिलैः स्थूलैर्भामिनी दुखभागिनी",
-      "iast": "mṛdubhiḥ pakṣmabhiḥ kṛṣṇairghanaiḥ sūkṣmaiḥ subhāgyayuk |\nviralaiḥ kapilaiḥ sthūlairbhāminī dukhabhāginī"
+      "iast": "mṛdubhiḥ pakṣmabhiḥ kṛṣṇairghanaiḥ sūkṣmaiḥ subhāgyayuk |\nviralaiḥ kapilaiḥ sthūlairbhāminī dukhabhāginī",
+      "workingTranslation": {
+        "ru": "С мягкими, чёрными, густыми и тонкими ресницами женщина счастлива. С редкими, рыжеватыми и грубыми ей выпадает горе.",
+        "en": "Soft, black, thickly set, fine lashes bring a woman good fortune. Sparse, tawny, coarse lashes bring her sorrow."
+      }
     },
     {
       "id": "v79",
       "number": "79",
       "kind": "shloka",
       "devanagari": "वर्तुलौ कार्मुकाकारौ स्निग्धे कृष्णे असंहते ।\nसुभ्रुवौ मृदुरोमाणौ सुभ्रुवां सुखकीर्तिदौ",
-      "iast": "vartulau kārmukākārau snigdhe kṛṣṇe asaṃhate |\nsubhruvau mṛduromāṇau subhruvāṃ sukhakīrtidau"
+      "iast": "vartulau kārmukākārau snigdhe kṛṣṇe asaṃhate |\nsubhruvau mṛduromāṇau subhruvāṃ sukhakīrtidau",
+      "workingTranslation": {
+        "ru": "Красивые, плавно изогнутые, как лук, гладкие, чёрные, не сросшиеся брови с мягкими волосками сулят прекраснобровым счастье и славу.",
+        "en": "Beautiful brows, rounded like a bow, smooth, black, separate and soft-haired, bring happiness and fame to women of lovely brows."
+      }
     },
     {
       "id": "v80",
       "number": "80",
       "kind": "shloka",
       "devanagari": "कर्णौ दीर्घौ शुभावर्तौ सुतसौभाग्यदायकौ ।\nशष्कुलीरहितौ निन्द्यौ शिरालौ कुटिलौ कृशौ",
-      "iast": "karṇau dīrghau śubhāvartau sutasaubhāgyadāyakau |\nśaṣkulīrahitau nindyau śirālau kuṭilau kṛśau"
+      "iast": "karṇau dīrghau śubhāvartau sutasaubhāgyadāyakau |\nśaṣkulīrahitau nindyau śirālau kuṭilau kṛśau",
+      "workingTranslation": {
+        "ru": "Длинные уши с красивым завитком сулят сыновей и удачу. Порицают уши без ободка, жилистые, кривые и тонкие.",
+        "en": "Long ears with a fine whorl promise sons and good fortune. Ears without a rim, veiny, crooked or thin, are disapproved of."
+      },
+      "commentary": {
+        "ru": "śaṣkulī предположительно ободок ушной раковины.",
+        "en": "śaṣkulī probably denotes the rim of the outer ear."
+      }
     },
     {
       "id": "v81",
       "number": "81",
       "kind": "shloka",
       "devanagari": "शिराविरहितो भालः निर्लोमाऽर्धशशिप्रभः ।\nअनिम्नस्त्र्यङ्गुलस्त्रोणां सुतसौभाग्यसौख्यदः",
-      "iast": "śirāvirahito bhālaḥ nirlomā'rdhaśaśiprabhaḥ |\nanimnastryaṅgulastroṇāṃ sutasaubhāgyasaukhyadaḥ"
+      "iast": "śirāvirahito bhālaḥ nirlomā'rdhaśaśiprabhaḥ |\nanimnastryaṅgulastroṇāṃ sutasaubhāgyasaukhyadaḥ",
+      "workingTranslation": {
+        "ru": "Лоб без выступающих жил и волос, сияющий, как половина луны, не впалый, мерой в три ангулы, сулит женщинам сыновей, удачу и счастье.",
+        "en": "A forehead free of prominent veins and hair, shining like a half-moon, not hollow and measuring three aṅgulas, promises women sons, good fortune and happiness."
+      }
     },
     {
       "id": "v82",
       "number": "82",
       "kind": "shloka",
       "devanagari": "स्पष्टस्वस्तिकचिह्नश्च भालो राज्यप्रदः स्त्रियाः ।\nप्रलम्बो रोमशश्चैव प्रांशुश्च दुःखदः स्मृतः",
-      "iast": "spaṣṭasvastikacihnaśca bhālo rājyapradaḥ striyāḥ |\npralambo romaśaścaiva prāṃśuśca duḥkhadaḥ smṛtaḥ"
+      "iast": "spaṣṭasvastikacihnaśca bhālo rājyapradaḥ striyāḥ |\npralambo romaśaścaiva prāṃśuśca duḥkhadaḥ smṛtaḥ",
+      "workingTranslation": {
+        "ru": "Лоб с ясным знаком свастики сулит женщине царство. Слишком длинный, волосатый или высокий лоб, как считают, приносит горе.",
+        "en": "A forehead with a clear svastika mark promises a woman a kingdom. A long, hairy or high forehead is said to bring sorrow."
+      }
     },
     {
       "id": "v83",
       "number": "83",
       "kind": "shloka",
       "devanagari": "उन्नतो गजकुम्भाभो वृत्तो मूर्धा शुभः स्त्रियाः ।\nस्थूलो गीर्घोऽथवा वक्रो दुःखदौर्भाग्यसूचकः",
-      "iast": "unnato gajakumbhābho vṛtto mūrdhā śubhaḥ striyāḥ |\nsthūlo gīrgho'thavā vakro duḥkhadaurbhāgyasūcakaḥ"
+      "iast": "unnato gajakumbhābho vṛtto mūrdhā śubhaḥ striyāḥ |\nsthūlo gīrgho'thavā vakro duḥkhadaurbhāgyasūcakaḥ",
+      "workingTranslation": {
+        "ru": "Высокая, округлая голова, напоминающая выпуклость на лбу слона, у женщины благоприятна. Массивная, продолговатая или кривая предвещает горе и неудачу.",
+        "en": "A high, round head resembling the frontal swelling of an elephant is auspicious in a woman. A massive, elongated or crooked head portends sorrow and misfortune."
+      }
     },
     {
       "id": "v84",
       "number": "84",
       "kind": "shloka",
       "devanagari": "कुन्तलाः कोमलाः कृष्णाः सूक्ष्मा दीर्घश्च शोभना ।\nपिङ्गलाः पुरुषा रूक्षा विरला लघवोऽशुभाः",
-      "iast": "kuntalāḥ komalāḥ kṛṣṇāḥ sūkṣmā dīrghaśca śobhanā |\npiṅgalāḥ puruṣā rūkṣā viralā laghavo'śubhāḥ"
+      "iast": "kuntalāḥ komalāḥ kṛṣṇāḥ sūkṣmā dīrghaśca śobhanā |\npiṅgalāḥ puruṣā rūkṣā viralā laghavo'śubhāḥ",
+      "workingTranslation": {
+        "ru": "Хороши мягкие, чёрные, тонкие, длинные волосы. Рыжеватые, грубые, сухие, редкие и короткие неблагоприятны.",
+        "en": "Soft, black, fine, long hair is favourable. Tawny, coarse, dry, sparse, short hair is unfavourable."
+      }
     },
     {
       "id": "v85",
       "number": "85",
       "kind": "shloka",
       "devanagari": "पिङ्गला गौरवर्णाया श्यामायाः श्यामलाः शुभाः ।\nनारीलक्षणतश्चैवं नराणामपि चिन्तयेत्",
-      "iast": "piṅgalā gauravarṇāyā śyāmāyāḥ śyāmalāḥ śubhāḥ |\nnārīlakṣaṇataścaivaṃ narāṇāmapi cintayet"
+      "iast": "piṅgalā gauravarṇāyā śyāmāyāḥ śyāmalāḥ śubhāḥ |\nnārīlakṣaṇataścaivaṃ narāṇāmapi cintayet",
+      "workingTranslation": {
+        "ru": "У светлокожей хороши рыжеватые волосы, у смуглой — тёмные. Так по признакам, [описанным] для женщин, следует судить и о мужчинах.",
+        "en": "Tawny hair is favourable in a fair woman, dark hair in a dark-complexioned woman. Judge men too in this way by the marks [described] for women."
+      }
     }
   ]
 }

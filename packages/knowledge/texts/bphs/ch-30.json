@@ -20,301 +20,541 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथोपपदमाश्रित्य कथयामि फलं द्विज।\nयुच्छुभत्वे भवेन्नृणां पुत्रदारादिजं सुखम्",
-      "iast": "athopapadamāśritya kathayāmi phalaṃ dvija|\nyucchubhatve bhavennṛṇāṃ putradārādijaṃ sukham"
+      "iast": "athopapadamāśritya kathayāmi phalaṃ dvija|\nyucchubhatve bhavennṛṇāṃ putradārādijaṃ sukham",
+      "workingTranslation": {
+        "ru": "Теперь, о дваждырождённый, расскажу о плодах, судя по упападе. Когда она благоприятна, людям приносят счастье сыновья, жена и прочие [близкие].",
+        "en": "Now, twice-born one, I shall describe the results judged from the upapada. When it is auspicious, men find happiness in their sons, wife and other [loved ones]."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "तनुभावपदं विप्र प्रधानं पदमुच्यते।\nतनोरनुचराद्यत् स्यादुपारूढं तदुच्यते",
-      "iast": "tanubhāvapadaṃ vipra pradhānaṃ padamucyate|\ntanoranucarādyat syādupārūḍhaṃ taducyate"
+      "iast": "tanubhāvapadaṃ vipra pradhānaṃ padamucyate|\ntanoranucarādyat syādupārūḍhaṃ taducyate",
+      "workingTranslation": {
+        "ru": "Паду Тану-бхавы, о брахман, называют главной падой. Ту же, что получают от спутника Тану, называют упарудхой.",
+        "en": "The pada of Tanu-bhāva, Brahmin, is called the principal pada. The one derived from the attendant of Tanu is called the upārūḍha."
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду двенадцатый дом, идущий позади Тану. Номер дома здесь не указан.",
+        "en": "The twelfth house behind Tanu may be intended. The house is unnumbered here."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "तदेवोपपदं नाम तथा गौणपदं स्मृतम्।\nशुभखेटगृहे तस्मिन् शुभग्रहयुतेक्षिते",
-      "iast": "tadevopapadaṃ nāma tathā gauṇapadaṃ smṛtam|\nśubhakheṭagṛhe tasmin śubhagrahayutekṣite"
+      "iast": "tadevopapadaṃ nāma tathā gauṇapadaṃ smṛtam|\nśubhakheṭagṛhe tasmin śubhagrahayutekṣite",
+      "workingTranslation": {
+        "ru": "Она же носит имя упапады и известна также как второстепенная пада. Если она в доме благой кхеты, в соединении с благой грахой и под её взглядом…",
+        "en": "This very one is called the upapada and is also known as the secondary pada. If it is in the house of a benefic kheṭa, joined to and aspected by a benefic graha…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "पुत्रदारसुखं पूर्णं जायते द्विजसत्तम।\nपापग्रहयुते तत्र पापभे पापवीक्षिते",
-      "iast": "putradārasukhaṃ pūrṇaṃ jāyate dvijasattama|\npāpagrahayute tatra pāpabhe pāpavīkṣite"
+      "iast": "putradārasukhaṃ pūrṇaṃ jāyate dvijasattama|\npāpagrahayute tatra pāpabhe pāpavīkṣite",
+      "workingTranslation": {
+        "ru": "…сыновья и жена приносят полное счастье, о лучший из дваждырождённых. Если же там соединение с пагубной грахой, знак пагубной [грахи] и взгляд пагубной [грахи]…",
+        "en": "…sons and wife bring complete happiness, best of the twice-born. But if there is a conjunction with a malefic graha there, the sign of a malefic and the aspect of a malefic…"
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "प्रव्राजको भवेज्जतो दारहीनोऽथ वा नरः।\nशुभदृग्योगतो नैव योगोऽयं दारनाशकः",
-      "iast": "pravrājako bhavejjato dārahīno'tha vā naraḥ|\nśubhadṛgyogato naiva yogo'yaṃ dāranāśakaḥ"
+      "iast": "pravrājako bhavejjato dārahīno'tha vā naraḥ|\nśubhadṛgyogato naiva yogo'yaṃ dāranāśakaḥ",
+      "workingTranslation": {
+        "ru": "…рождённый станет странствующим отшельником либо останется без жены. При взгляде благой [грахи] или соединении с ней эта йога вовсе не влечёт за собой потерю жены.",
+        "en": "…the person born will become a wandering ascetic or be without a wife. With the aspect or conjunction of a benefic [graha], this yoga does not bring about the loss of the wife."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "रविर्नैवात्र पापः स्यात् स्वोच्चमित्रस्वभस्थितः।\nनीचशत्रुगृहस्थश्चेत्तदाऽसौ पाप एव हि",
-      "iast": "ravirnaivātra pāpaḥ syāt svoccamitrasvabhasthitaḥ|\nnīcaśatrugṛhasthaścettadā'sau pāpa eva hi"
+      "iast": "ravirnaivātra pāpaḥ syāt svoccamitrasvabhasthitaḥ|\nnīcaśatrugṛhasthaścettadā'sau pāpa eva hi",
+      "workingTranslation": {
+        "ru": "Рави здесь вовсе не пагубен, когда стоит в своей учче, в знаке друга или в собственном знаке. Если же он в ниче или в доме врага, тогда он и впрямь пагубен.",
+        "en": "Here Ravi is by no means malefic when in his ucca, in a friend’s sign or in his own sign. But when in nīca or in an enemy’s house, he is indeed malefic."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "शुभग्रहाणां दृष्टिश्चेदुपारूढाद् द्वितीयके।\nशुभर्क्षे शुभयुक्ते च पूर्वोक्तं हि फलं स्मृतम्",
-      "iast": "śubhagrahāṇāṃ dṛṣṭiścedupārūḍhād dvitīyake|\nśubharkṣe śubhayukte ca pūrvoktaṃ hi phalaṃ smṛtam"
+      "iast": "śubhagrahāṇāṃ dṛṣṭiścedupārūḍhād dvitīyake|\nśubharkṣe śubhayukte ca pūrvoktaṃ hi phalaṃ smṛtam",
+      "workingTranslation": {
+        "ru": "Если на второе [место] от упарудхи смотрят благие грахи, знак там благой и в нём стоят благие [грахи], плод, по преданию, тот же, что назван выше.",
+        "en": "If benefic grahas aspect the second [place] from the upārūḍha, the sign there is benefic and benefics occupy it, the result is said to be the one given above."
+      },
+      "commentary": {
+        "ru": "Ссылка, вероятно, ведёт к счастью от сыновей и жены в ст. 4.",
+        "en": "This probably refers to happiness from sons and wife in verse 4."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "उपारूढाद् द्वितीयं च नीचांशे नीचखेटयुक्।\nक्रूरग्रहसमायुक्तं जातको दारहा भवेत्",
-      "iast": "upārūḍhād dvitīyaṃ ca nīcāṃśe nīcakheṭayuk|\nkrūragrahasamāyuktaṃ jātako dārahā bhavet"
+      "iast": "upārūḍhād dvitīyaṃ ca nīcāṃśe nīcakheṭayuk|\nkrūragrahasamāyuktaṃ jātako dārahā bhavet",
+      "workingTranslation": {
+        "ru": "Если второе [место] от упарудхи приходится на амшу падения, занято кхетой в падении и соединено с жестокой грахой, рождённый погубит жену.",
+        "en": "If the second [place] from the upārūḍha falls in an aṃśa of debilitation, is occupied by a debilitated kheṭa and is joined to a cruel graha, the person born will bring ruin upon his wife."
+      },
+      "commentary": {
+        "ru": "Возможен и менее буквальный смысл «лишится жены».",
+        "en": "Less literally, “he will lose his wife”."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "स्वोच्चांशे स्वोच्चसंस्थे वा तुङ्गदृष्टिवशात् तथा।\nभवन्ति बहवो दारा रूपलक्षणसंयुताः",
-      "iast": "svoccāṃśe svoccasaṃsthe vā tuṅgadṛṣṭivaśāt tathā|\nbhavanti bahavo dārā rūpalakṣaṇasaṃyutāḥ"
+      "iast": "svoccāṃśe svoccasaṃsthe vā tuṅgadṛṣṭivaśāt tathā|\nbhavanti bahavo dārā rūpalakṣaṇasaṃyutāḥ",
+      "workingTranslation": {
+        "ru": "Если же [кхета] в амше своего возвышения или в самом знаке своего возвышения, а также благодаря взгляду возвышенной [грахи], жён будет много, и все они будут красивы и наделены добрыми признаками.",
+        "en": "If [the kheṭa] is in the aṃśa of its exaltation or in its very sign of exaltation, or through the aspect of an exalted [graha], there will be many wives endowed with beauty and auspicious marks."
+      },
+      "commentary": {
+        "ru": "При двух указаниях на возвышение подлежащее не выражено. Возможна связь со вторым местом из ст. 8.",
+        "en": "Neither reference to exaltation names a subject. Both may relate to the second place in verse 8."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "उपारूढे द्वितीये वा मिथुने संस्थिते सति।\nतत्र जातनरो विप्र बहुदारयुतो भवेत्",
-      "iast": "upārūḍhe dvitīye vā mithune saṃsthite sati|\ntatra jātanaro vipra bahudārayuto bhavet"
+      "iast": "upārūḍhe dvitīye vā mithune saṃsthite sati|\ntatra jātanaro vipra bahudārayuto bhavet",
+      "workingTranslation": {
+        "ru": "Когда упарудха или второе [место от неё] приходится на Митхуну, о брахман, у родившегося при этом человека будет много жён.",
+        "en": "When the upārūḍha or the second [place from it] falls in Mithuna, Brahmin, the man born under this condition will have many wives."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "उपारूढे द्वितीयेऽपि स्वस्वामिग्रहसंयुते।\nस्वर्क्षगे तत्पतौ वापि यत्र कुत्रापि भूसुर",
-      "iast": "upārūḍhe dvitīye'pi svasvāmigrahasaṃyute|\nsvarkṣage tatpatau vāpi yatra kutrāpi bhūsura"
+      "iast": "upārūḍhe dvitīye'pi svasvāmigrahasaṃyute|\nsvarkṣage tatpatau vāpi yatra kutrāpi bhūsura",
+      "workingTranslation": {
+        "ru": "Если упарудха или же второе [место от неё] соединено с грахой, которая им владеет, либо если его владыка в своём знаке, где бы то ни было, о бог на земле…",
+        "en": "If the upārūḍha or the second [place from it] is joined to its own ruling graha, or if its lord is in a sign of its own, wherever that may be, god on earth…"
+      },
+      "commentary": {
+        "ru": "Принят разбор upārūḍhe dvitīye как двух положений по аналогии со ст. 10. Возможен смысл «во втором [месте] от упарудхи».",
+        "en": "Following verse 10, upārūḍhe dvitīye is read as two positions. Another reading is “in the second [place] from the upārūḍha”."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "यस्य जन्मनि योगोऽयं स नरो द्विजसत्तम।\nउत्तरायुषि निर्दारो भवत्येव न संशयः",
-      "iast": "yasya janmani yogo'yaṃ sa naro dvijasattama|\nuttarāyuṣi nirdāro bhavatyeva na saṃśayaḥ"
+      "iast": "yasya janmani yogo'yaṃ sa naro dvijasattama|\nuttarāyuṣi nirdāro bhavatyeva na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "…то человек, при рождении которого сложилась эта йога, о лучший из дваждырождённых, в поздние годы жизни непременно останется без жены. В этом нет сомнения.",
+        "en": "…then the man at whose birth this yoga occurs, best of the twice-born, will certainly be without a wife in the latter part of his life. There is no doubt of this."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "स्वराशौ संस्थितेऽप्येवं नित्याख्ये दारकारके।\nउत्तरायुषि निर्दारो भवत्येव न संशयः",
-      "iast": "svarāśau saṃsthite'pyevaṃ nityākhye dārakārake|\nuttarāyuṣi nirdāro bhavatyeva na saṃśayaḥ"
+      "iast": "svarāśau saṃsthite'pyevaṃ nityākhye dārakārake|\nuttarāyuṣi nirdāro bhavatyeva na saṃśayaḥ",
+      "workingTranslation": {
+        "ru": "Так же и тогда, когда карака жены, именуемый постоянным, стоит в собственном раши. В поздние годы жизни человек непременно останется без жены. В этом нет сомнения.",
+        "en": "The same applies when the kāraka of the wife known as the permanent one occupies its own rāśi. In the latter part of his life the man will certainly be without a wife. There is no doubt of this."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "उपारूढपतिः स्वोच्चे स्थिरस्त्रीकारकोऽथ वा।\nसुकुलाद् दारलाभः स्यान्नीचस्थे तु विपर्ययात्",
-      "iast": "upārūḍhapatiḥ svocce sthirastrīkārako'tha vā|\nsukulād dāralābhaḥ syānnīcasthe tu viparyayāt"
+      "iast": "upārūḍhapatiḥ svocce sthirastrīkārako'tha vā|\nsukulād dāralābhaḥ syānnīcasthe tu viparyayāt",
+      "workingTranslation": {
+        "ru": "Если владыка упарудхи или неподвижный карака жены в своей учче, человек получит жену из хорошего рода. При положении в ниче — наоборот.",
+        "en": "If the lord of the upārūḍha or the fixed kāraka of the wife is in its ucca, the man will obtain a wife from a good family. In nīca the reverse holds."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "उपारूढे द्वितीये वा शुभसम्बधतो द्विज।\nजातस्य सुन्दरी भार्या भव्या रूपगुणान्विता",
-      "iast": "upārūḍhe dvitīye vā śubhasambadhato dvija|\njātasya sundarī bhāryā bhavyā rūpaguṇānvitā"
+      "iast": "upārūḍhe dvitīye vā śubhasambadhato dvija|\njātasya sundarī bhāryā bhavyā rūpaguṇānvitā",
+      "workingTranslation": {
+        "ru": "Если упарудха или второе [место от неё] связано с благой [грахой], о дваждырождённый, жена рождённого будет прекрасна и благородна, наделена красотой и добродетелями.",
+        "en": "If the upārūḍha or the second [place from it] is connected with a benefic [graha], twice-born one, the wife of the person born will be lovely and noble, endowed with beauty and virtue."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "उपारूढाद् द्वितीये च शनिराहू स्थितौ यदि।\nउपवादात् स्त्रियस्त्यागो नाशो वा जायते द्विज",
-      "iast": "upārūḍhād dvitīye ca śanirāhū sthitau yadi|\nupavādāt striyastyāgo nāśo vā jāyate dvija"
+      "iast": "upārūḍhād dvitīye ca śanirāhū sthitau yadi|\nupavādāt striyastyāgo nāśo vā jāyate dvija",
+      "workingTranslation": {
+        "ru": "Если во втором [месте] от упарудхи стоят Шани и Раху, из-за дурной молвы, о дваждырождённый, человек оставит жену или потеряет её.",
+        "en": "If Śani and Rāhu occupy the second [place] from the upārūḍha, twice-born one, scandal will cause the man to abandon his wife or lose her."
+      },
+      "commentary": {
+        "ru": "Неясно, относится ли upavādāt также к утрате жены или лишь к отказу от неё.",
+        "en": "It is unclear whether upavādāt concerns losing one’s wife as well as renouncing her."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "उपारूढे द्वितीये वा शिखिशुक्रौ यदा स्थितौ।\nरक्तप्रदररोगार्ता जायते तस्य भामिनी",
-      "iast": "upārūḍhe dvitīye vā śikhiśukrau yadā sthitau|\nraktapradararogārtā jāyate tasya bhāminī"
+      "iast": "upārūḍhe dvitīye vā śikhiśukrau yadā sthitau|\nraktapradararogārtā jāyate tasya bhāminī",
+      "workingTranslation": {
+        "ru": "Когда в упарудхе или во втором [месте от неё] стоят Шикхин и Шукра, его супруга страдает от кровотечения.",
+        "en": "When Śikhin and Śukra occupy the upārūḍha or the second [place from it], his wife suffers from excessive bleeding."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "बुधकेतू स्थितौ तत्र तदाऽस्थिस्रावसंयुता।\nतत्रस्थाः शनिराह्वर्कास्तदाऽस्थिज्वरसंयुता",
-      "iast": "budhaketū sthitau tatra tadā'sthisrāvasaṃyutā|\ntatrasthāḥ śanirāhvarkāstadā'sthijvarasaṃyutā"
+      "iast": "budhaketū sthitau tatra tadā'sthisrāvasaṃyutā|\ntatrasthāḥ śanirāhvarkāstadā'sthijvarasaṃyutā",
+      "workingTranslation": {
+        "ru": "Если там стоят Будха и Кету, у неё бывают истечения из костей. Если там Шани, Раху и Арка, её мучит костная лихорадка.",
+        "en": "If Budha and Ketu are there, she suffers from a discharge from the bones. If Śani, Rāhu and Arka are there, she suffers from a fever in the bones."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "स्थूलाङ्गी बुधराहूभ्यां तत्रस्थाभ्यां द्विजोत्तम।\nबुधक्षेत्रे कुजार्की चेन्नसिकारोगसंयुता",
-      "iast": "sthūlāṅgī budharāhūbhyāṃ tatrasthābhyāṃ dvijottama|\nbudhakṣetre kujārkī cennasikārogasaṃyutā"
+      "iast": "sthūlāṅgī budharāhūbhyāṃ tatrasthābhyāṃ dvijottama|\nbudhakṣetre kujārkī cennasikārogasaṃyutā",
+      "workingTranslation": {
+        "ru": "Когда там стоят Будха и Раху, она тучна, о лучший из дваждырождённых. Если Куджа и Арки в кшетре Будхи, у неё болезнь носа.",
+        "en": "When Budha and Rāhu are there, she is stout, best of the twice-born. If Kuja and Ārki are in Budha’s kṣetra, she has an ailment of the nose."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "कुजक्षेत्रेऽप्येवमेव फलं ज्ञेयं द्विजोत्तम।\nबृहस्पतिशनी तत्र कर्णनेत्ररुजान्विता",
-      "iast": "kujakṣetre'pyevameva phalaṃ jñeyaṃ dvijottama|\nbṛhaspatiśanī tatra karṇanetrarujānvitā"
+      "iast": "kujakṣetre'pyevameva phalaṃ jñeyaṃ dvijottama|\nbṛhaspatiśanī tatra karṇanetrarujānvitā",
+      "workingTranslation": {
+        "ru": "Такого же плода ожидай и в кшетре Куджи, о лучший из дваждырождённых. Если там Брихаспати и Шани, у неё болят уши и глаза.",
+        "en": "Expect just the same result in Kuja’s kṣetra, best of the twice-born. If Bṛhaspati and Śani are there, she suffers from pain in the ears and eyes."
+      },
+      "commentary": {
+        "ru": "tatra может указывать как на кшетру Куджи, так и на одно из мест, названных в ст. 17.",
+        "en": "tatra may indicate Kuja’s kṣetra or a place named in verse 17."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "तत्रान्यगेहगौ विप्र बुद्धभौमौ स्थितौ यदा।\nयदा स्वर्भानुदेवेज्यौ भार्या दन्तरुजान्विता",
-      "iast": "tatrānyagehagau vipra buddhabhaumau sthitau yadā|\nyadā svarbhānudevejyau bhāryā dantarujānvitā"
+      "iast": "tatrānyagehagau vipra buddhabhaumau sthitau yadā|\nyadā svarbhānudevejyau bhāryā dantarujānvitā",
+      "workingTranslation": {
+        "ru": "Когда там, о брахман, Будха и Бхаума стоят в чужом доме или когда там Сварбхану и Деведжья, у жены болят зубы.",
+        "en": "When Budha and Bhauma occupy another’s house there, Brahmin, or when Svarbhānu and Devejya are there, the wife suffers from toothache."
+      },
+      "commentary": {
+        "ru": "Возможно, первая пара относится ещё к недугам из ст. 20.",
+        "en": "The first pair may still concern the illnesses in verse 20."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "शनिराहू शनिक्षेत्रे पङ्गुर्वातरुजान्विता।\nशुभदृग्योगतो नेति फलं ज्ञेयं विपश्चिता",
-      "iast": "śanirāhū śanikṣetre paṅgurvātarujānvitā|\nśubhadṛgyogato neti phalaṃ jñeyaṃ vipaścitā"
+      "iast": "śanirāhū śanikṣetre paṅgurvātarujānvitā|\nśubhadṛgyogato neti phalaṃ jñeyaṃ vipaścitā",
+      "workingTranslation": {
+        "ru": "Если Шани и Раху в кшетре Шани, она хромает и страдает от болей, вызванных ватой. Знатоку следует понимать, что при взгляде благой [грахи] или соединении с ней такого плода не будет.",
+        "en": "If Śani and Rāhu are in Śani’s kṣetra, she is lame and suffers from pain caused by vāta. The discerning should understand that the aspect or conjunction of a benefic [graha] averts this result."
+      },
+      "commentary": {
+        "ru": "Неясно, охватывает ли оговорка все предшествующие болезни.",
+        "en": "The qualification may or may not cover all preceding diseases."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "लग्नात् पदादुपारूढाद् यो राशिः सप्तमो द्विज।\nतस्मात् तत्स्वामिनः खेटात् तदंशाच्च द्विजोत्तम",
-      "iast": "lagnāt padādupārūḍhād yo rāśiḥ saptamo dvija|\ntasmāt tatsvāminaḥ kheṭāt tadaṃśācca dvijottama"
+      "iast": "lagnāt padādupārūḍhād yo rāśiḥ saptamo dvija|\ntasmāt tatsvāminaḥ kheṭāt tadaṃśācca dvijottama",
+      "workingTranslation": {
+        "ru": "От раши, который будет седьмым от лагны, пады или упарудхи, о дваждырождённый, от кхеты, владеющей им, и от её амши, о лучший из дваждырождённых…",
+        "en": "From the rāśi that is seventh from the lagna, the pada or the upārūḍha, twice-born one, from the kheṭa ruling that rāśi and from its aṃśa, best of the twice-born…"
+      },
+      "commentary": {
+        "ru": "tadaṃśa может относиться и к самому седьмому раши. Вид деления не указан.",
+        "en": "tadaṃśa may refer to the seventh rāśi itself. The division is unspecified."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "एवमेव फलं ज्ञेयमित्याहुर्नारदादयः।\nउक्तेभ्यो नवमे विप्र शनिचन्द्रबुधा यदि",
-      "iast": "evameva phalaṃ jñeyamityāhurnāradādayaḥ|\nuktebhyo navame vipra śanicandrabudhā yadi"
+      "iast": "evameva phalaṃ jñeyamityāhurnāradādayaḥ|\nuktebhyo navame vipra śanicandrabudhā yadi",
+      "workingTranslation": {
+        "ru": "…нужно точно так же судить о плоде — так говорят Нарада и другие [мудрецы]. Если в девятом [месте] от названных [точек] стоят Шани, Чандра и Будха, о брахман…",
+        "en": "…the result should be judged in just this way, say Nārada and the other [sages]. If Śani, Candra and Budha occupy the ninth [place] from the [points] just named, Brahmin…"
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "अपुत्रता तथाऽर्केज्यराहुभिर्बहुपुत्रता।\nचन्द्रेणैकसुतस्तत्र मिश्रैः पुत्रो विलम्बतः",
-      "iast": "aputratā tathā'rkejyarāhubhirbahuputratā|\ncandreṇaikasutastatra miśraiḥ putro vilambataḥ"
+      "iast": "aputratā tathā'rkejyarāhubhirbahuputratā|\ncandreṇaikasutastatra miśraiḥ putro vilambataḥ",
+      "workingTranslation": {
+        "ru": "…сыновей не будет. Арка, Иджья и Раху дают много сыновей. Чандра там даёт одного сына. При смешанном [составе грах] сын родится с опозданием.",
+        "en": "…there will be no sons. Arka, Ijya and Rāhu give many sons. Candra there gives one son. With a mixture [of grahas] a son will be born after a delay."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "रवीय्जराहुयोगेन पुत्रो वीर्यप्रतापवान्।\nप्रचण्डविजयी विप्र रिपुनिग्रहकारकः",
-      "iast": "ravīyjarāhuyogena putro vīryapratāpavān|\npracaṇḍavijayī vipra ripunigrahakārakaḥ"
+      "iast": "ravīyjarāhuyogena putro vīryapratāpavān|\npracaṇḍavijayī vipra ripunigrahakārakaḥ",
+      "workingTranslation": {
+        "ru": "Благодаря соединению Рави, Иджьи и Раху сын будет доблестен и могуч, о брахман, грозен в победах и будет усмирять врагов.",
+        "en": "Through the conjunction of Ravi, Ijya and Rāhu, the son will be valiant and mighty, Brahmin, formidable in victory and a subduer of enemies."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "उक्तस्थाने कुजार्किभ्यां पुत्रहीनः प्रजायते।\nदत्त पुत्रयुतो वापि सहोत्थसुतवान् भवेत्",
-      "iast": "uktasthāne kujārkibhyāṃ putrahīnaḥ prajāyate|\ndatta putrayuto vāpi sahotthasutavān bhavet"
+      "iast": "uktasthāne kujārkibhyāṃ putrahīnaḥ prajāyate|\ndatta putrayuto vāpi sahotthasutavān bhavet",
+      "workingTranslation": {
+        "ru": "При Кудже и Арки в названном месте человек останется без сына, либо у него будет приёмный сын, либо сын брата или сестры.",
+        "en": "With Kuja and Ārki in the place just named, the man will have no son, or he will have an adopted son or the son of a sibling."
+      },
+      "commentary": {
+        "ru": "Неясно, подразумевается ли усыновление и в последнем случае.",
+        "en": "It is unclear whether the last case also implies adoption."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "तत्रस्थे विषमे राशौ बहुपुत्र्युतो नरः।\nस्वल्पापत्यः समे राशौ जायते द्विजसत्तम १",
-      "iast": "tatrasthe viṣame rāśau bahuputryuto naraḥ|\nsvalpāpatyaḥ same rāśau jāyate dvijasattama 1"
+      "iast": "tatrasthe viṣame rāśau bahuputryuto naraḥ|\nsvalpāpatyaḥ same rāśau jāyate dvijasattama 1",
+      "workingTranslation": {
+        "ru": "Если там нечётный раши, у человека будет много сыновей. При чётном раши, о лучший из дваждырождённых, детей у него будет мало.",
+        "en": "If the rāśi there is odd, the man will have many sons. If the rāśi is even, best of the twice-born, he will have few children."
+      },
+      "commentary": {
+        "ru": "Возможно и чтение bahuputrīyuto «со многими дочерьми».",
+        "en": "Possibly bahuputrīyuto, “with many daughters”."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "सिंहे चोपपदे विप्र निशानाथयुतेक्षिते।\nअल्पप्रजोऽथ कन्यायां जातः कन्याप्रजो भवेत्",
-      "iast": "siṃhe copapade vipra niśānāthayutekṣite|\nalpaprajo'tha kanyāyāṃ jātaḥ kanyāprajo bhavet"
+      "iast": "siṃhe copapade vipra niśānāthayutekṣite|\nalpaprajo'tha kanyāyāṃ jātaḥ kanyāprajo bhavet",
+      "workingTranslation": {
+        "ru": "Если упапада в Симхе, о брахман, в соединении с Нишанатхой и под его взглядом, потомство будет малочисленным. В Канье у рождённого будут дочери.",
+        "en": "If the upapada is in Siṃha, Brahmin, joined to and aspected by Niśānātha, offspring will be few. In Kanyā the person born will have daughters."
+      },
+      "commentary": {
+        "ru": "Не указано, требуется ли связь с Нишанатхой и в Канье.",
+        "en": "It is unclear whether association with Niśānātha is also required in Kanyā."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "सुतभावनवांशाच्च स्थिरसन्ततिकारकात्।\nएवं त्रिशांशकुण्डल्यामपि योगं विचिन्तयेत्",
-      "iast": "sutabhāvanavāṃśācca sthirasantatikārakāt|\nevaṃ triśāṃśakuṇḍalyāmapi yogaṃ vicintayet"
+      "iast": "sutabhāvanavāṃśācca sthirasantatikārakāt|\nevaṃ triśāṃśakuṇḍalyāmapi yogaṃ vicintayet",
+      "workingTranslation": {
+        "ru": "Так же следует рассмотреть йогу, считая от навамши Сута-бхавы и от неподвижного караки потомства, а также в карте тримшамши.",
+        "en": "Consider the yoga in the same way from the navāṃśa of Suta-bhāva and from the fixed kāraka of offspring, and also in the triṃśāṃśa chart."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "शनिराहू त्रिलाभस्थौ पदाद् भ्रातुर्विनाशकौ।\nज्येष्ठस्यैकादशे तत्र कनिष्ठस्य तृतीयके",
-      "iast": "śanirāhū trilābhasthau padād bhrāturvināśakau|\njyeṣṭhasyaikādaśe tatra kaniṣṭhasya tṛtīyake"
+      "iast": "śanirāhū trilābhasthau padād bhrāturvināśakau|\njyeṣṭhasyaikādaśe tatra kaniṣṭhasya tṛtīyake",
+      "workingTranslation": {
+        "ru": "Шани и Раху в третьем [доме] или в Лабхе от пады губят брата. В одиннадцатом — старшего, в третьем — младшего.",
+        "en": "Śani and Rāhu in the third [house] or in Lābha from the pada bring about a brother’s death. In the eleventh it is the elder brother, in the third the younger."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "दैतेज्ये तत्र गर्भस्य नाशो व्यवहितस्य च।\nलग्ने वापि पदे रन्ध्रे दैत्याचार्ययुतेक्षिते",
-      "iast": "daitejye tatra garbhasya nāśo vyavahitasya ca|\nlagne vāpi pade randhre daityācāryayutekṣite"
+      "iast": "daitejye tatra garbhasya nāśo vyavahitasya ca|\nlagne vāpi pade randhre daityācāryayutekṣite",
+      "workingTranslation": {
+        "ru": "Когда там Дайтеджья, погибает плод, зачатый в промежутке [между рождениями]. Если же лагна, пада или Рандхра в соединении с Дайтьячарьей и под его взглядом…",
+        "en": "When Daitejya is there, a fetus conceived in the interval [between births] is lost. If the lagna, the pada or Randhra is joined to and aspected by Daityācārya…"
+      },
+      "commentary": {
+        "ru": "Возможно, ca связывает две отдельные утраты, а при vyavahitasya опущено «брата».",
+        "en": "ca may link two separate losses, with “brother” implicit after vyavahitasya."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "तथैव फलमित्याहुर्निर्विशंकं मुनीश्चराः।\nतृतीयलाभयोर्विप्र चन्द्रेज्यबुधमङ्गलाः",
-      "iast": "tathaiva phalamityāhurnirviśaṃkaṃ munīścarāḥ|\ntṛtīyalābhayorvipra candrejyabudhamaṅgalāḥ"
+      "iast": "tathaiva phalamityāhurnirviśaṃkaṃ munīścarāḥ|\ntṛtīyalābhayorvipra candrejyabudhamaṅgalāḥ",
+      "workingTranslation": {
+        "ru": "…плод точно такой же, без тени сомнения говорят владыки мудрецов. Если в третьем [доме] и в Лабхе, о брахман, стоят Чандра, Иджья, Будха и Мангала…",
+        "en": "…the result is just the same, say the foremost sages without a trace of doubt. If Candra, Ijya, Budha and Maṅgala occupy the third [house] and Lābha, Brahmin…"
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "बहवो भ्रातरस्तस्य बलवन्तः प्रतापिनः।\nशन्यारसंयुते दृष्टे तृतीयैकादशे द्विज",
-      "iast": "bahavo bhrātarastasya balavantaḥ pratāpinaḥ|\nśanyārasaṃyute dṛṣṭe tṛtīyaikādaśe dvija"
+      "iast": "bahavo bhrātarastasya balavantaḥ pratāpinaḥ|\nśanyārasaṃyute dṛṣṭe tṛtīyaikādaśe dvija",
+      "workingTranslation": {
+        "ru": "…у него будет много братьев, сильных и могучих. Если третье и одиннадцатое [места], о дваждырождённый, заняты Шани и Арой и находятся под их взглядом…",
+        "en": "…he will have many brothers, strong and mighty. If the third and eleventh [places], twice-born one, are occupied and aspected by Śani and Āra…"
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "कनिष्ठज्येष्ठयोर्नाशो दिवज्ञेयो द्विजसत्तम।\nशनिरेको यदा विप्र लाभगो वा तृतीयगः",
-      "iast": "kaniṣṭhajyeṣṭhayornāśo divajñeyo dvijasattama|\nśanireko yadā vipra lābhago vā tṛtīyagaḥ"
+      "iast": "kaniṣṭhajyeṣṭhayornāśo divajñeyo dvijasattama|\nśanireko yadā vipra lābhago vā tṛtīyagaḥ",
+      "workingTranslation": {
+        "ru": "…знай, о лучший из дваждырождённых, что младший и старший [братья] погибнут. Когда один лишь Шани, о брахман, стоит в Лабхе или в третьем [доме]…",
+        "en": "…know, best of the twice-born, that the younger and the elder [brothers] will perish. When Śani alone, Brahmin, occupies Lābha or the third [house]…"
+      },
+      "commentary": {
+        "ru": "Начало слова испорчено, возможна и частица hi перед jñeyo.",
+        "en": "The beginning is corrupt. The particle hi may precede jñeyo."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "तदा स्वमात्रशेषः स्यादन्ये नश्यन्ति सोदराः।\nतृतीये लाभगे केतौ बहुलं भगिनीसुखम्",
-      "iast": "tadā svamātraśeṣaḥ syādanye naśyanti sodarāḥ|\ntṛtīye lābhage ketau bahulaṃ bhaginīsukham"
+      "iast": "tadā svamātraśeṣaḥ syādanye naśyanti sodarāḥ|\ntṛtīye lābhage ketau bahulaṃ bhaginīsukham",
+      "workingTranslation": {
+        "ru": "…тогда останется лишь он сам, остальные братья и сёстры погибнут. Когда Кету в третьем [доме] или в Лабхе, сёстры принесут много счастья.",
+        "en": "…then he alone will remain, and the other siblings will perish. When Ketu is in the third [house] or in Lābha, his sisters will bring him much happiness."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "आरूढात् षष्ठभावस्थे पापाख्ये शुभवर्जिते।\nशुभसम्बन्धरहिते चौरो भवति जातकः",
-      "iast": "ārūḍhāt ṣaṣṭhabhāvasthe pāpākhye śubhavarjite|\nśubhasambandharahite cauro bhavati jātakaḥ"
+      "iast": "ārūḍhāt ṣaṣṭhabhāvasthe pāpākhye śubhavarjite|\nśubhasambandharahite cauro bhavati jātakaḥ",
+      "workingTranslation": {
+        "ru": "Если в шестой бхаве от арудхи стоит [граха], именуемая пагубной, без благой [грахи] и без всякой связи с благой, рождённый будет вором.",
+        "en": "If a [graha] called malefic occupies the sixth bhāva from the ārūḍha without a benefic [graha] present and without any connection to a benefic, the person born will be a thief."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "सप्तमे द्वादशे स्थाने सैहिकेययुतेक्षिते।\nज्ञानवांश्च भवेद् बालो बहुभाग्ययुतो द्विज",
-      "iast": "saptame dvādaśe sthāne saihikeyayutekṣite|\njñānavāṃśca bhaved bālo bahubhāgyayuto dvija"
+      "iast": "saptame dvādaśe sthāne saihikeyayutekṣite|\njñānavāṃśca bhaved bālo bahubhāgyayuto dvija",
+      "workingTranslation": {
+        "ru": "Если седьмое или двенадцатое место соединено с Саймхикеей и находится под его взглядом, о дваждырождённый, ребёнок будет сведущ и весьма удачлив.",
+        "en": "If the seventh or twelfth place is joined to and aspected by Saiṃhikeya, twice-born one, the child will be knowledgeable and highly fortunate."
+      },
+      "commentary": {
+        "ru": "Возможен также счёт двенадцатого места от седьмого.",
+        "en": "The twelfth place could also be counted from the seventh."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "आरूढे संस्थिते सौम्ये सर्वदेशाधिपो भवेत्।\nसर्वज्ञस्तत्र देवेज्ये कविर्वादी च भार्गवे",
-      "iast": "ārūḍhe saṃsthite saumye sarvadeśādhipo bhavet|\nsarvajñastatra devejye kavirvādī ca bhārgave"
+      "iast": "ārūḍhe saṃsthite saumye sarvadeśādhipo bhavet|\nsarvajñastatra devejye kavirvādī ca bhārgave",
+      "workingTranslation": {
+        "ru": "Когда Саумья стоит в арудхе, человек станет владыкой всех земель. При Деведжье там он будет всеведущ, при Бхаргаве — поэтом и мастером спора.",
+        "en": "When Saumya occupies the ārūḍha, the person will become lord of all lands. With Devejya there he will be all-knowing, with Bhārgava a poet and a skilled debater."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "उपारूढात् पदाद् वापि धनस्थे शुभखेचरे।\nसर्वद्रव्याधिपो धीमाञ्जायते द्विजसत्तम",
-      "iast": "upārūḍhāt padād vāpi dhanasthe śubhakhecare|\nsarvadravyādhipo dhīmāñjāyate dvijasattama"
+      "iast": "upārūḍhāt padād vāpi dhanasthe śubhakhecare|\nsarvadravyādhipo dhīmāñjāyate dvijasattama",
+      "workingTranslation": {
+        "ru": "Когда благой кхечара в Дхане от упарудхи или от пады, о лучший из дваждырождённых, человек будет умён и станет обладателем всевозможных богатств.",
+        "en": "When a benefic khecara is in Dhana from the upārūḍha or from the pada, best of the twice-born, the person will be wise and possess wealth of every kind."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "उपारूढाद्धनाधीशे द्वितियभवनस्थिते।\nपापखेचरसंयुक्ते चौरो भवति निश्चितम्",
-      "iast": "upārūḍhāddhanādhīśe dvitiyabhavanasthite|\npāpakhecarasaṃyukte cauro bhavati niścitam"
+      "iast": "upārūḍhāddhanādhīśe dvitiyabhavanasthite|\npāpakhecarasaṃyukte cauro bhavati niścitam",
+      "workingTranslation": {
+        "ru": "Если владыка Дханы от упарудхи стоит во втором доме в соединении с пагубным кхечарой, человек непременно будет вором.",
+        "en": "If the lord of Dhana from the upārūḍha occupies the second house in conjunction with a malefic khecara, the person will certainly be a thief."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "तत्सप्तमगृहाधीशाद् राहौ धनगते द्विज।\nदंष्ट्रावान् जायते बालः स्तब्धवाक् केतुखेचरे",
-      "iast": "tatsaptamagṛhādhīśād rāhau dhanagate dvija|\ndaṃṣṭrāvān jāyate bālaḥ stabdhavāk ketukhecare"
+      "iast": "tatsaptamagṛhādhīśād rāhau dhanagate dvija|\ndaṃṣṭrāvān jāyate bālaḥ stabdhavāk ketukhecare",
+      "workingTranslation": {
+        "ru": "Если Раху в Дхане от владыки седьмого дома от [упарудхи], о дваждырождённый, у ребёнка будут выдающиеся клыки. Если [там] кхечара Кету, речь ребёнка будет скованной.",
+        "en": "If Rāhu is in Dhana from the lord of the seventh house from [the upārūḍha], twice-born one, the child will have prominent canine teeth. With the khecara Ketu [there], the child’s speech will be halting."
+      },
+      "commentary": {
+        "ru": "Точка отсчёта для самого седьмого дома не вполне ясна.",
+        "en": "The starting point for the seventh house itself is uncertain."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "शनैश्चरे कुरूपः स्यात्सप्तमेशाद् द्वितीयगे।\nमिश्रग्रहसमायुक्ते फलं मिश्रं समादिशेत्",
-      "iast": "śanaiścare kurūpaḥ syātsaptameśād dvitīyage|\nmiśragrahasamāyukte phalaṃ miśraṃ samādiśet"
+      "iast": "śanaiścare kurūpaḥ syātsaptameśād dvitīyage|\nmiśragrahasamāyukte phalaṃ miśraṃ samādiśet",
+      "workingTranslation": {
+        "ru": "Если Шанайшчара во втором [месте] от владыки седьмого, человек будет некрасив. При соединении разных [по свойствам] грах предскажи смешанный плод.",
+        "en": "If Śanaiścara is in the second [place] from the lord of the seventh, the person will be ill-favoured. With a conjunction of grahas of mixed [nature], predict a mixed result."
+      }
     }
   ]
 }

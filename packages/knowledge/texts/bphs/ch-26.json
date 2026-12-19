@@ -24,6 +24,10 @@
       "synopses": {
         "ru": "Ученик спрашивает о видах аспекта и силы.",
         "en": "The student asks about forms of aspect and strength."
+      },
+      "workingTranslation": {
+        "ru": "О досточтимый, сколько существует видов дришти и сколько видов силы? Вот в чём у меня возникло сомнение. Благоволи его разрешить.",
+        "en": "Venerable one, how many kinds of dṛṣṭi are there, and how many kinds of strength? This is the doubt that has arisen in my mind. Please resolve it for me."
       }
     },
     {
@@ -35,6 +39,10 @@
       "synopses": {
         "ru": "Различают аспекты знаков и аспекты, зависящие от природы самих грах.",
         "en": "Aspects of signs are distinguished from those arising from the nature of the grahas."
+      },
+      "workingTranslation": {
+        "ru": "Один вид дришти, о дваждырождённый, зависит от раши. О нём уже говорилось. Другой возникает из самой природы кхеты. Об этой точной дришти я и расскажу.",
+        "en": "One kind of dṛṣṭi, twice-born one, depends on the rāśi. It has already been explained. The other arises from the very nature of the kheṭa. It is this exact dṛṣṭi that I shall describe."
       }
     },
     {
@@ -46,6 +54,10 @@
       "synopses": {
         "ru": "Сила обычных аспектов возрастает по четвертям от третьего и десятого до седьмого.",
         "en": "Ordinary aspect strength increases in quarters from the third and tenth up to the seventh."
+      },
+      "workingTranslation": {
+        "ru": "На третье и десятое [места], на трикону, на чатурасру и на седьмое [место] они смотрят, каждый раз усиливая взгляд на четверть. Соответственно дают и плод.",
+        "en": "They look at the third and tenth [places], at the trikoṇa, at the caturasra and at the seventh [place], increasing the aspect by a quarter at each step. They give results accordingly."
       }
     },
     {
@@ -57,6 +69,10 @@
       "synopses": {
         "ru": "Все грахи имеют полный седьмой аспект. Особые полные аспекты Сатурна — третий и десятый, Юпитера — пятый и девятый, Марса — четвёртый и восьмой.",
         "en": "All grahas have a full seventh aspect. Saturn also fully aspects the third and tenth, Jupiter the fifth and ninth, and Mars the fourth and eighth."
+      },
+      "workingTranslation": {
+        "ru": "На седьмое [место] все смотрят в полную силу. Кроме того, особый [полный взгляд] Шани обращён на третье и десятое, Дживы — на трикону, Куджи — на четвёртое и восьмое.",
+        "en": "All cast a full aspect on the seventh [place]. In addition, Śani casts a special [full aspect] on the third and tenth, Jīva on the trikoṇa, and Kuja on the fourth and eighth."
       }
     },
     {
@@ -68,6 +84,10 @@
       "synopses": {
         "ru": "От общих правил автор переходит к точной величине аспекта по разности долгот.",
         "en": "The author moves from general rules to precise aspect strength based on separation in longitude."
+      },
+      "workingTranslation": {
+        "ru": "Так в общих чертах изложили [дришти] прежние учителя. Дришти же, которую определяют по разности точных положений, особенно точна. Вот как её находят…",
+        "en": "So the teachers of old set out [dṛṣṭi] in general terms. The dṛṣṭi determined from the difference between exact positions is more precise still. It is found as follows…"
       }
     },
     {
@@ -75,56 +95,100 @@
       "number": "6",
       "kind": "shloka",
       "devanagari": "दृश्याद् विशोध्य द्रष्टारं षड्राशिभ्योऽधिकान्तरम्।\nदिगभ्यः संशोध्य तद्भागा द्विभक्ता दृक् स्फुटा भवेत्",
-      "iast": "dṛśyād viśodhya draṣṭāraṃ ṣaḍrāśibhyo'dhikāntaram|\ndigabhyaḥ saṃśodhya tadbhāgā dvibhaktā dṛk sphuṭā bhavet"
+      "iast": "dṛśyād viśodhya draṣṭāraṃ ṣaḍrāśibhyo'dhikāntaram|\ndigabhyaḥ saṃśodhya tadbhāgā dvibhaktā dṛk sphuṭā bhavet",
+      "workingTranslation": {
+        "ru": "…из [положения] того, на кого смотрят, вычти [положение] смотрящего. Если разность больше шести раши, вычти её из числа направлений. Полученные градусы раздели на два — такова точная величина взгляда.",
+        "en": "…subtract the [position] of the one casting the aspect from that of the one receiving it. If the difference exceeds six rāśis, subtract it from the number of directions. Divide the resulting degrees by two to obtain the exact aspect."
+      },
+      "commentary": {
+        "ru": "Для разности свыше числа направлений отдельное действие здесь не указано.",
+        "en": "No separate operation is given for a difference exceeding the number of directions."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "पञ्चाधिके विना राशिं भागाद्विघ्नाश्च दृक् स्फुटा।\nवेदाधिके त्यजेद् भूताद् भागा दृष्टिः त्रिभाधिके",
-      "iast": "pañcādhike vinā rāśiṃ bhāgādvighnāśca dṛk sphuṭā|\nvedādhike tyajed bhūtād bhāgā dṛṣṭiḥ tribhādhike"
+      "iast": "pañcādhike vinā rāśiṃ bhāgādvighnāśca dṛk sphuṭā|\nvedādhike tyajed bhūtād bhāgā dṛṣṭiḥ tribhādhike",
+      "workingTranslation": {
+        "ru": "Если больше пяти, отбрось целые раши и удвой градусы — это точный взгляд. Если больше числа Вед, вычти [разность] из числа стихий. Полученные градусы и есть дришти. Если больше трёх раши…",
+        "en": "If it exceeds five, discard the whole rāśis and double the degrees to obtain the exact aspect. If it exceeds the number of the Vedas, subtract [the difference] from the number of the elements. The resulting degrees give the dṛṣṭi. If it exceeds three rāśis…"
+      },
+      "commentary": {
+        "ru": "Способ обращения с точным равенством порогу отдельно не назван.",
+        "en": "The procedure for exact equality with the threshold is unspecified."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "विशोध्यार्णवतो द्वाभ्यां लब्धं त्रिंशद्युतं च दृक्।\nद्व्यधिके तु विना राशिं भागास्तिथियुतास्तथा",
-      "iast": "viśodhyārṇavato dvābhyāṃ labdhaṃ triṃśadyutaṃ ca dṛk|\ndvyadhike tu vinā rāśiṃ bhāgāstithiyutāstathā"
+      "iast": "viśodhyārṇavato dvābhyāṃ labdhaṃ triṃśadyutaṃ ca dṛk|\ndvyadhike tu vinā rāśiṃ bhāgāstithiyutāstathā",
+      "workingTranslation": {
+        "ru": "…вычти [разность] из числа океанов, раздели на два и к частному прибавь тридцать — это величина взгляда. Если больше двух, отбрось целые раши и к градусам прибавь число титхи.",
+        "en": "…subtract [the difference] from the number of oceans, divide by two and add thirty to the quotient to obtain the aspect. If it exceeds two, discard the whole rāśis and add the number of tithis to the degrees."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "रूपाधिके विना राशिं भागा द्वयाप्ताश्च दृग् भवेत्।\nएवं राश्यादिके शेषे शनौ द्रष्टरि भो द्विज",
-      "iast": "rūpādhike vinā rāśiṃ bhāgā dvayāptāśca dṛg bhavet|\nevaṃ rāśyādike śeṣe śanau draṣṭari bho dvija"
+      "iast": "rūpādhike vinā rāśiṃ bhāgā dvayāptāśca dṛg bhavet|\nevaṃ rāśyādike śeṣe śanau draṣṭari bho dvija",
+      "workingTranslation": {
+        "ru": "Если больше числа «рупа», отбрось целые раши и раздели градусы на два — получишь величину взгляда. Когда остаток таким образом выражен в раши и их долях, а смотрит Шани, о дваждырождённый…",
+        "en": "If it exceeds the number “rūpa”, discard the whole rāśis and divide the degrees by two to obtain the aspect. When the remainder is thus expressed in rāśis and their subdivisions and Śani casts the aspect, twice-born one…"
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "एकभे नवभे भागा भुक्ता भोग्या द्विसंगुणाः।\nद्विभेंऽशार्धोनिताः षष्टिरष्टभे खाग्नियुग् लवाः",
-      "iast": "ekabhe navabhe bhāgā bhuktā bhogyā dvisaṃguṇāḥ|\ndvibheṃ'śārdhonitāḥ ṣaṣṭiraṣṭabhe khāgniyug lavāḥ"
+      "iast": "ekabhe navabhe bhāgā bhuktā bhogyā dvisaṃguṇāḥ|\ndvibheṃ'śārdhonitāḥ ṣaṣṭiraṣṭabhe khāgniyug lavāḥ",
+      "workingTranslation": {
+        "ru": "…при одном раши удвой пройденные градусы, при девяти — те, что осталось пройти. При двух раши вычти половину числа градусов из шестидесяти. При восьми раши к градусам прибавь «пространство и огонь».",
+        "en": "…at one rāśi double the degrees traversed, at nine double those still to be traversed. At two rāśis subtract half the number of degrees from sixty. At eight rāśis add “space and fire” to the degrees."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "त्रिसप्तभे तु भौमस्य षष्टिरत्र लवोनिता।\nसार्धांशास्तिथिसंयुक्ता द्विभे रूपं सदाऽङ्गभे",
-      "iast": "trisaptabhe tu bhaumasya ṣaṣṭiratra lavonitā|\nsārdhāṃśāstithisaṃyuktā dvibhe rūpaṃ sadā'ṅgabhe"
+      "iast": "trisaptabhe tu bhaumasya ṣaṣṭiratra lavonitā|\nsārdhāṃśāstithisaṃyuktā dvibhe rūpaṃ sadā'ṅgabhe",
+      "workingTranslation": {
+        "ru": "Для Бхаумы при трёх и семи раши из шестидесяти вычти число градусов. При двух раши к числу градусов с его половиной прибавь число титхи. При числе раши «члены тела» — всегда одна рупа.",
+        "en": "For Bhauma at three and seven rāśis, subtract the number of degrees from sixty. At two rāśis add the number of tithis to the degrees increased by half their value. At as many rāśis as there are “limbs”, the aspect is always one rūpa."
+      },
+      "commentary": {
+        "ru": "Числовое чтение aṅga зависит от понимания сложного слова aṅgabhe.",
+        "en": "The numerical value of aṅga depends on the analysis of aṅgabhe."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "त्रिसप्तभे तु जीवस्य भागार्धं शरवेदयुक्।\nद्विगुणैस्तु लवैश्चोनाः खरसाश्चतुरष्टभे",
-      "iast": "trisaptabhe tu jīvasya bhāgārdhaṃ śaravedayuk|\ndviguṇaistu lavaiśconāḥ kharasāścaturaṣṭabhe"
+      "iast": "trisaptabhe tu jīvasya bhāgārdhaṃ śaravedayuk|\ndviguṇaistu lavaiśconāḥ kharasāścaturaṣṭabhe",
+      "workingTranslation": {
+        "ru": "Для Дживы при трёх и семи раши к половине числа градусов прибавь «стрелы и Веды». При четырёх и восьми раши из числа «пространство и вкусы» вычти удвоенное число градусов.",
+        "en": "For Jīva at three and seven rāśis, add “arrows and Vedas” to half the number of degrees. At four and eight rāśis subtract twice the number of degrees from “space and tastes”."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "एवं रव्यादिखेटानां स्फुटा दृष्टिः प्रजायते।\nतद्वशादेव भावानां जातकस्य फलं वदेत्",
-      "iast": "evaṃ ravyādikheṭānāṃ sphuṭā dṛṣṭiḥ prajāyate|\ntadvaśādeva bhāvānāṃ jātakasya phalaṃ vadet"
+      "iast": "evaṃ ravyādikheṭānāṃ sphuṭā dṛṣṭiḥ prajāyate|\ntadvaśādeva bhāvānāṃ jātakasya phalaṃ vadet",
+      "workingTranslation": {
+        "ru": "Так получают точную дришти кхет, начиная с Рави. Именно по ней следует предсказывать рождённому плоды бхав.",
+        "en": "This gives the exact dṛṣṭi of the kheṭas beginning with Ravi. It is precisely on this basis that one should predict the results of the bhāvas for the person born."
+      }
     }
   ]
 }

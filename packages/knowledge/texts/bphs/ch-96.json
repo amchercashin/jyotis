@@ -20,70 +20,118 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "अथाऽहं सम्प्रवक्ष्यामि विकारं प्रसवोद्भवम् ।\nयेनाऽरिष्टं समस्तस्य ग्रामस्य च कुलस्य च",
-      "iast": "athā'haṃ sampravakṣyāmi vikāraṃ prasavodbhavam |\nyenā'riṣṭaṃ samastasya grāmasya ca kulasya ca"
+      "iast": "athā'haṃ sampravakṣyāmi vikāraṃ prasavodbhavam |\nyenā'riṣṭaṃ samastasya grāmasya ca kulasya ca",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу об отклонениях при родах, из-за которых несчастье грозит всему селению и всему роду.",
+        "en": "Now I shall describe abnormalities at birth that portend misfortune for the entire village and family."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "अत्यल्पे वाऽधिके काले प्रसवो यदि जायते ।\nहीनाङ्गोवाऽधिकाङ्गो वा विशिरा द्विशिरास्तथा",
-      "iast": "atyalpe vā'dhike kāle prasavo yadi jāyate |\nhīnāṅgovā'dhikāṅgo vā viśirā dviśirāstathā"
+      "iast": "atyalpe vā'dhike kāle prasavo yadi jāyate |\nhīnāṅgovā'dhikāṅgo vā viśirā dviśirāstathā",
+      "workingTranslation": {
+        "ru": "Если роды наступают слишком рано или слишком поздно, если ребёнок рождается без какой-либо части тела или с лишней, без головы или с двумя головами…",
+        "en": "If delivery occurs too early or too late, if a child is born with a missing or an extra limb, without a head or with two heads…"
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "नार्या पश्वाकृतिर्वापि पशुष्वपि नराकृतिः ।\nप्रसवस्य विकारोऽयं विनाशायोपजायते",
-      "iast": "nāryā paśvākṛtirvāpi paśuṣvapi narākṛtiḥ |\nprasavasya vikāro'yaṃ vināśāyopajāyate"
+      "iast": "nāryā paśvākṛtirvāpi paśuṣvapi narākṛtiḥ |\nprasavasya vikāro'yaṃ vināśāyopajāyate",
+      "workingTranslation": {
+        "ru": "…если у женщины рождается существо в облике животного, а у животных — в облике человека, такое отклонение при родах предвещает гибель.",
+        "en": "…if a woman gives birth to a creature in the form of an animal, or an animal to one in human form, such an abnormal birth portends destruction."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "यस्य स्त्रियाः पशुनां वा विकाराः प्रसवोद्भवः ।\nअनिष्टं भवने तस्य कुलेऽपि च महद् भवेत्",
-      "iast": "yasya striyāḥ paśunāṃ vā vikārāḥ prasavodbhavaḥ |\naniṣṭaṃ bhavane tasya kule'pi ca mahad bhavet"
+      "iast": "yasya striyāḥ paśunāṃ vā vikārāḥ prasavodbhavaḥ |\naniṣṭaṃ bhavane tasya kule'pi ca mahad bhavet",
+      "workingTranslation": {
+        "ru": "Если у кого-либо жена или скот рождают с такими отклонениями, великое несчастье грозит его дому и роду.",
+        "en": "If a man’s wife or livestock give birth with such abnormalities, great misfortune threatens his household and lineage."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "तद्दोषपरिहारार्थं शान्तिः कार्या प्रयत्नतः ।\nस्त्री वा गौवंडवा वापि परित्याज्या हितार्थिना",
-      "iast": "taddoṣaparihārārthaṃ śāntiḥ kāryā prayatnataḥ |\nstrī vā gauvaṃḍavā vāpi parityājyā hitārthinā"
+      "iast": "taddoṣaparihārārthaṃ śāntiḥ kāryā prayatnataḥ |\nstrī vā gauvaṃḍavā vāpi parityājyā hitārthinā",
+      "workingTranslation": {
+        "ru": "Чтобы устранить этот изъян, надлежит тщательно совершить умиротворение. Желающий блага должен расстаться с [такой] женщиной, коровой или кобылой.",
+        "en": "To remove this affliction the rite of appeasement is to be performed with care. One seeking well-being should part with the woman, cow or mare [concerned]."
+      },
+      "commentary": {
+        "ru": "Разделение названий животных не вполне надёжно.",
+        "en": "The division of the animal names is uncertain."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "नार्याः पञ्चदशे वर्षे जन्मतः षोडशोऽपि वा ।\nगर्भो वा प्रसवो वाऽपि न शुभाय प्रजायते",
-      "iast": "nāryāḥ pañcadaśe varṣe janmataḥ ṣoḍaśo'pi vā |\ngarbho vā prasavo vā'pi na śubhāya prajāyate"
+      "iast": "nāryāḥ pañcadaśe varṣe janmataḥ ṣoḍaśo'pi vā |\ngarbho vā prasavo vā'pi na śubhāya prajāyate",
+      "workingTranslation": {
+        "ru": "Если на пятнадцатом или шестнадцатом году от рождения женщины наступает беременность или происходят роды, это не сулит блага.",
+        "en": "If a woman becomes pregnant or gives birth in the fifteenth or sixteenth year of her life, it does not bode well."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "सिंहराशिस्थितेऽर्क गौनक्रस्थे महिषी तथा ।\nप्रसूता स्वामिनं हन्ति स्वयं चापि विनश्यति",
-      "iast": "siṃharāśisthite'rka gaunakrasthe mahiṣī tathā |\nprasūtā svāminaṃ hanti svayaṃ cāpi vinaśyati"
+      "iast": "siṃharāśisthite'rka gaunakrasthe mahiṣī tathā |\nprasūtā svāminaṃ hanti svayaṃ cāpi vinaśyati",
+      "workingTranslation": {
+        "ru": "Корова, отелившаяся, когда Арка в раши Симхи, и буйволица, отелившаяся, когда он в Накре, несут гибель хозяину и сами погибают.",
+        "en": "A cow that calves when Arka is in the rāśi of Siṃha and a buffalo cow that calves when he is in Nakra bring death to their owner and perish themselves."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "ब्राह्मणाय प्रदद्यात् तां शान्तिं वापि समाचरेत् ।\nब्रह्मविष्णुमहेशानां ग्रहाणां चैव पूजनम्",
-      "iast": "brāhmaṇāya pradadyāt tāṃ śāntiṃ vāpi samācaret |\nbrahmaviṣṇumaheśānāṃ grahāṇāṃ caiva pūjanam"
+      "iast": "brāhmaṇāya pradadyāt tāṃ śāntiṃ vāpi samācaret |\nbrahmaviṣṇumaheśānāṃ grahāṇāṃ caiva pūjanam",
+      "workingTranslation": {
+        "ru": "Следует отдать её брахману либо совершить умиротворение. Почитание Брахмы, Вишну, Махеши и грах…",
+        "en": "One should give her to a Brahmin or perform the rite of appeasement. The worship of Brahmā, Viṣṇu, Maheśa and the grahas…"
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "सर्वं होमादिकं कर्म कुर्यात् त्रितरशान्तिवत् ।\nततो गृहो सुखी भूत्वा सर्वपापैः प्रमुच्यते",
-      "iast": "sarvaṃ homādikaṃ karma kuryāt tritaraśāntivat |\ntato gṛho sukhī bhūtvā sarvapāpaiḥ pramucyate"
+      "iast": "sarvaṃ homādikaṃ karma kuryāt tritaraśāntivat |\ntato gṛho sukhī bhūtvā sarvapāpaiḥ pramucyate",
+      "workingTranslation": {
+        "ru": "…и все обряды начиная с хомы соверши так же, как при умиротворении тритары. Тогда домохозяин обретёт счастье и освободится от всех грехов.",
+        "en": "…and all rites beginning with the homa should be performed as in the appeasement for tritara. The householder will then be happy and freed from every sin."
+      },
+      "commentary": {
+        "ru": "Возможно, gṛha означает домочадцев в целом.",
+        "en": "gṛha may mean the entire household."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "एवं त्वरिष्टे सम्प्राप्ते नरः शान्तिं करोति यः ।\nसर्वान् कामानवाप्नोति चिरजीवी सुखी च सः",
-      "iast": "evaṃ tvariṣṭe samprāpte naraḥ śāntiṃ karoti yaḥ |\nsarvān kāmānavāpnoti cirajīvī sukhī ca saḥ"
+      "iast": "evaṃ tvariṣṭe samprāpte naraḥ śāntiṃ karoti yaḥ |\nsarvān kāmānavāpnoti cirajīvī sukhī ca saḥ",
+      "workingTranslation": {
+        "ru": "Кто при наступлении несчастья так совершает умиротворение, тот достигает всего желаемого, живёт долго и счастливо.",
+        "en": "A man who performs the rite of appeasement in this way when misfortune comes obtains all he desires and lives a long and happy life."
+      }
     }
   ]
 }

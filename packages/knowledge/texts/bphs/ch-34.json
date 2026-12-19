@@ -24,6 +24,10 @@
       "synopses": {
         "ru": "Далее автор разбирает роль грах как управителей домов.",
         "en": "The discussion turns to the roles of grahas as house lords."
+      },
+      "workingTranslation": {
+        "ru": "Так, о дваждырождённый, я изложил плод, зависящий от каракамши. Теперь выслушай, каков плод йог грах в зависимости от того, какими бхавами они владеют.",
+        "en": "Thus, twice-born one, I have set forth the result depending on the kārakāṃśa. Now hear the results of the yogas of the grahas according to the bhāvas they rule."
       }
     },
     {
@@ -35,6 +39,10 @@
       "synopses": {
         "ru": "Управление угловым домом меняет оценку природных свойств грахи. Управление триконой считается благоприятным.",
         "en": "Ruling an angular house modifies the reading of a graha’s natural qualities. Trine lordship is considered favorable."
+      },
+      "workingTranslation": {
+        "ru": "Благие [грахи], владея кендрами, не дают благого плода. Жестокие [владыки кендр] не причиняют зла. Владыки трикон даруют благо.",
+        "en": "Benefic [grahas] ruling kendras do not give good results. Cruel [lords of kendras] do no harm. Lords of trikoṇas bestow good."
       }
     },
     {
@@ -46,6 +54,10 @@
       "synopses": {
         "ru": "Первый дом одновременно угловой и трикона. Отдельно выделены пятый и девятый дома.",
         "en": "The first house is both angular and trinal. The fifth and ninth houses are singled out."
+      },
+      "workingTranslation": {
+        "ru": "Лагна особенно благотворна, поскольку она и кендра, и трикона. Пятое и девятое [места], как говорят, приносят особое богатство.",
+        "en": "The lagna is especially auspicious because it is both a kendra and a trikoṇa. The fifth and ninth [places] are said to bring exceptional wealth."
       }
     },
     {
@@ -57,6 +69,10 @@
       "synopses": {
         "ru": "Выделены седьмой и десятый дома. К управителям третьего, шестого и одиннадцатого автор относится с осторожностью.",
         "en": "The seventh and tenth houses are noted. The text treats lords of the third, sixth and eleventh with caution."
+      },
+      "workingTranslation": {
+        "ru": "Седьмое и десятое [места], как говорят, приносят особое счастье. Все грахи, владеющие третьим, шестым [домами] и Аей, считаются приносящими дурные плоды.",
+        "en": "The seventh and tenth [places] are said to bring exceptional happiness. All grahas ruling the third, the sixth and Āya are held to give bad results."
       }
     },
     {
@@ -64,42 +80,74 @@
       "number": "5",
       "kind": "shloka",
       "devanagari": "व्ययद्वितीयरन्ध्रेशाः साहचर्यात् फलप्रदाः।\nस्थानान्तरानुरोधात्ते प्रबलाश्चोत्तरोत्तरम्",
-      "iast": "vyayadvitīyarandhreśāḥ sāhacaryāt phalapradāḥ|\nsthānāntarānurodhātte prabalāścottarottaram"
+      "iast": "vyayadvitīyarandhreśāḥ sāhacaryāt phalapradāḥ|\nsthānāntarānurodhātte prabalāścottarottaram",
+      "workingTranslation": {
+        "ru": "Владыки Вьяи, второго [дома] и Рандхры приносят плод в зависимости от того, с кем они связаны, и сообразно другому своему месту. Каждый следующий из них сильнее предыдущего.",
+        "en": "The lords of Vyaya, the second [house] and Randhra give results according to their associations and in keeping with their other place. Each in succession is stronger than the last."
+      },
+      "commentary": {
+        "ru": "Возможно, имеется в виду место, занимаемое самой грахой.",
+        "en": "The place occupied by the graha itself may be meant."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "तत्र भाग्यव्ययेशत्वाद्रन्ध्रेशो न शुभप्रदः।\nत्रिमदायाधिपत्वेऽथो कोणपत्वे तु सत्फलः",
-      "iast": "tatra bhāgyavyayeśatvādrandhreśo na śubhapradaḥ|\ntrimadāyādhipatve'tho koṇapatve tu satphalaḥ"
+      "iast": "tatra bhāgyavyayeśatvādrandhreśo na śubhapradaḥ|\ntrimadāyādhipatve'tho koṇapatve tu satphalaḥ",
+      "workingTranslation": {
+        "ru": "Из них владыка Рандхры не приносит блага, поскольку владеет Вьяей от Бхагьи. [Так же обстоит дело], если он владеет третьим [домом], Мадой или Аей. Если же он владеет коной, плод добрый.",
+        "en": "Of these, the lord of Randhra gives no good because he rules Vyaya from Bhāgya. [The same holds] if he rules the third [house], Mada or Āya. But if he rules a koṇa, the result is good."
+      },
+      "commentary": {
+        "ru": "Возможно чтение triṣaḍāya «третий, шестой и одиннадцатый», как в ст. 4. Сказуемое при trimadāyādhipatve не выражено.",
+        "en": "Possibly triṣaḍāya, “third, sixth and eleventh”, as in verse 4. The predicate of trimadāyādhipatve is implicit."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "उक्तेष्वेषु बली योगो निर्बलस्य प्रबाधकः।\nन रन्ध्रेशत्वदोषोऽत्र सूर्याचन्द्रमसोर्भवेत्",
-      "iast": "ukteṣveṣu balī yogo nirbalasya prabādhakaḥ|\nna randhreśatvadoṣo'tra sūryācandramasorbhavet"
+      "iast": "ukteṣveṣu balī yogo nirbalasya prabādhakaḥ|\nna randhreśatvadoṣo'tra sūryācandramasorbhavet",
+      "workingTranslation": {
+        "ru": "Из этих йог сильная подавляет слабую. На Сурью и Чандрамаса здесь не распространяется изъян владения Рандхрой.",
+        "en": "Of the yogas just mentioned, a strong one overrides a weak one. Here Sūrya and Candramas incur no blemish from ruling Randhra."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "गुरुशुक्रौ शुभौ प्रोक्तौ चन्द्रो मध्यम उच्यते।\nउदासीनो बुधः ख्यातः पापा रव्यार्किभूमिजाः",
-      "iast": "guruśukrau śubhau proktau candro madhyama ucyate|\nudāsīno budhaḥ khyātaḥ pāpā ravyārkibhūmijāḥ"
+      "iast": "guruśukrau śubhau proktau candro madhyama ucyate|\nudāsīno budhaḥ khyātaḥ pāpā ravyārkibhūmijāḥ",
+      "workingTranslation": {
+        "ru": "Гуру и Шукра названы благими, Чандру называют средним, Будха слывёт нейтральным. Пагубны Рави, Арки и Бхумиджа.",
+        "en": "Guru and Śukra are called benefic, Candra is said to be intermediate, and Budha is regarded as neutral. Ravi, Ārki and Bhūmija are malefic."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "पूर्णेन्दुज्ञेज्यशुक्राश्च प्रबला उत्तरोत्तरम्।\nक्षीणेन्द्वर्कार्किभूपुत्राः प्रबलाश्च यथोत्तरम्",
-      "iast": "pūrṇendujñejyaśukrāśca prabalā uttarottaram|\nkṣīṇendvarkārkibhūputrāḥ prabalāśca yathottaram"
+      "iast": "pūrṇendujñejyaśukrāśca prabalā uttarottaram|\nkṣīṇendvarkārkibhūputrāḥ prabalāśca yathottaram",
+      "workingTranslation": {
+        "ru": "Полный Инду, Джня, Иджья, Шукра — каждый следующий сильнее предыдущего. Убывающий Инду, Арка, Арки, Бхупутра — и здесь каждый следующий сильнее предыдущего.",
+        "en": "Full Indu, Jña, Ijya, Śukra — each is stronger than the one before. Waning Indu, Arka, Ārki, Bhūputra — here too each is stronger than the one before."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "केन्द्राधिपत्यदोषोयः शुभानां कथितो हि सः।\nचन्द्रज्ञगुरुशुक्राणां प्रबलाश्चोत्तरोत्तरम्",
-      "iast": "kendrādhipatyadoṣoyaḥ śubhānāṃ kathito hi saḥ|\ncandrajñaguruśukrāṇāṃ prabalāścottarottaram"
+      "iast": "kendrādhipatyadoṣoyaḥ śubhānāṃ kathito hi saḥ|\ncandrajñaguruśukrāṇāṃ prabalāścottarottaram",
+      "workingTranslation": {
+        "ru": "У благих [грах] названный выше изъян владения кендрой всё сильнее проявляется у каждой следующей из них — Чандры, Джни, Гуру и Шукры.",
+        "en": "For benefic [grahas], the blemish of ruling a kendra mentioned above grows stronger in each successive member of the sequence Candra, Jña, Guru and Śukra."
+      }
     },
     {
       "id": "v11",
@@ -110,6 +158,14 @@
       "synopses": {
         "ru": "Рассматривается связь управителей кендры и триконы, в том числе обмен знаками и соединение.",
         "en": "Relationships between angular and trinal lords include sign exchange and conjunction."
+      },
+      "workingTranslation": {
+        "ru": "Если владыка кендры и владыка коны занимают дома друг друга, либо оба стоят в одном знаке, либо один из них стоит в знаке [другого]…",
+        "en": "If the lord of a kendra and the lord of a koṇa occupy each other’s houses, or if both stand in one sign, or if one stands in the sign [of the other]…"
+      },
+      "commentary": {
+        "ru": "Принадлежность знака другому владыке восполнена предположительно. Возможна связь с условием о взгляде в ст. 12.",
+        "en": "Ownership of the sign by another lord is tentatively supplied. The aspect in verse 12 may be relevant."
       }
     },
     {
@@ -121,6 +177,10 @@
       "synopses": {
         "ru": "К таким связям отнесён также взаимный полный аспект.",
         "en": "A mutual full aspect is also counted as such a connection."
+      },
+      "workingTranslation": {
+        "ru": "…либо если они смотрят друг на друга полным взглядом, тогда эти двое образуют йогу. При этой йоге человек становится царём или обретает славу.",
+        "en": "…or if they cast a full aspect on each other, the two then form a yoga. With this yoga the person becomes a king or wins renown."
       }
     },
     {
@@ -132,6 +192,14 @@
       "synopses": {
         "ru": "Особое значение придаётся одной грахе, которая управляет и кендрой, и триконой, особенно при её положении в этих домах.",
         "en": "Special weight is given to a single graha ruling both an angle and a trine, especially when placed in one of them."
+      },
+      "workingTranslation": {
+        "ru": "Когда одна [граха], владея коной, вместе с тем владеет и кендрой, она особенно сильна как йогакарака, если к тому же стоит в кендре или коне.",
+        "en": "When a single [graha] rules both a koṇa and a kendra, it is an especially potent yogakāraka if it also occupies a kendra or koṇa."
+      },
+      "commentary": {
+        "ru": "Частица vā допускает и отдельную альтернативу «либо если она стоит в кендре или коне».",
+        "en": "vā may introduce a separate alternative, “or if it is in a kendra or koṇa”."
       }
     },
     {
@@ -143,6 +211,10 @@
       "synopses": {
         "ru": "Для природно неблагоприятной грахи одного управления кендрой недостаточно. Важно и управление триконой.",
         "en": "For a natural malefic, angular lordship alone is insufficient. Trinal lordship matters too."
+      },
+      "workingTranslation": {
+        "ru": "То благотворное действие пагубных [грах], о котором говорилось в связи с владением кендрой, проявляется, когда они владеют также триконой. Одного владения кендрой недостаточно.",
+        "en": "The good attributed to malefics as lords of kendras comes when they also rule a trikoṇa. Ruling a kendra alone does not suffice."
       }
     },
     {
@@ -150,224 +222,376 @@
       "number": "15",
       "kind": "shloka",
       "devanagari": "केन्द्रकोणाधिपावेव पापस्थानाधिपौ यदा।\nतयोः सम्बन्धमात्रेण न योगं लभते नरः",
-      "iast": "kendrakoṇādhipāveva pāpasthānādhipau yadā|\ntayoḥ sambandhamātreṇa na yogaṃ labhate naraḥ"
+      "iast": "kendrakoṇādhipāveva pāpasthānādhipau yadā|\ntayoḥ sambandhamātreṇa na yogaṃ labhate naraḥ",
+      "workingTranslation": {
+        "ru": "Когда сами владыки кендры и коны владеют также пагубными местами, от одной лишь связи между ними человек йоги не получает.",
+        "en": "When the very lords of a kendra and a koṇa also rule malefic places, their connection alone does not give the person a yoga."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "यद्भावेशयुतौ वापि यद्यद्भावसमागतौ।\nतत्तत्फलानि प्रबलौ प्रदिशेतां तमोप्रहौ",
-      "iast": "yadbhāveśayutau vāpi yadyadbhāvasamāgatau|\ntattatphalāni prabalau pradiśetāṃ tamoprahau"
+      "iast": "yadbhāveśayutau vāpi yadyadbhāvasamāgatau|\ntattatphalāni prabalau pradiśetāṃ tamoprahau",
+      "workingTranslation": {
+        "ru": "Две сильные грахи тьмы дают плоды тех бхав, с владыками которых они соединены, или тех, в которых сами находятся.",
+        "en": "The two powerful grahas of darkness give the results of the bhāvas whose lords they join or of the bhāvas they themselves occupy."
+      },
+      "commentary": {
+        "ru": "prabalau допускает и условный смысл «если обе сильны».",
+        "en": "prabalau could be conditional, “if both are strong”."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "यदि केन्द्रे त्रिकोणे वा निवसेतां तमोग्रहौ।\nनाथेनात्यतरेणाढ्यौ दृष्टौ वा योगकारकौ",
-      "iast": "yadi kendre trikoṇe vā nivasetāṃ tamograhau|\nnāthenātyatareṇāḍhyau dṛṣṭau vā yogakārakau"
+      "iast": "yadi kendre trikoṇe vā nivasetāṃ tamograhau|\nnāthenātyatareṇāḍhyau dṛṣṭau vā yogakārakau",
+      "workingTranslation": {
+        "ru": "Если обе грахи тьмы пребывают в кендре или триконе и соединены с одним из двух владык либо находятся под его взглядом, они становятся йогакараками.",
+        "en": "If the two grahas of darkness dwell in a kendra or trikoṇa and are joined to or aspected by either lord, they become yogakārakas."
+      },
+      "commentary": {
+        "ru": "Неясно, требуется ли именно связь с владыкой триконы для кендры и наоборот.",
+        "en": "It is unclear whether a kendra specifically requires a link to a trikoṇa lord and vice versa."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "कस्मिल्लग्ने प्रजातस्य के ग्रहा योगकारकाः।\nके चाऽशुभप्रदाः खेटाः कृपया वदे मे मुने",
-      "iast": "kasmillagne prajātasya ke grahā yogakārakāḥ|\nke cā'śubhapradāḥ kheṭāḥ kṛpayā vade me mune"
+      "iast": "kasmillagne prajātasya ke grahā yogakārakāḥ|\nke cā'śubhapradāḥ kheṭāḥ kṛpayā vade me mune",
+      "workingTranslation": {
+        "ru": "О мудрец, поведай мне, прошу тебя, какие грахи служат йогакараками и какие кхеты приносят зло рождённому при той или иной лагне?",
+        "en": "Sage, please tell me, for a person born under each lagna, which grahas are yogakārakas and which kheṭas bring harm?"
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "यथा पृष्टं त्वया विप्र तथोदाहरणं ब्रुवे।\nरन्ध्रेशत्वेऽपि भूपुत्रो भवेच्छूभसहायवान्",
-      "iast": "yathā pṛṣṭaṃ tvayā vipra tathodāharaṇaṃ bruve|\nrandhreśatve'pi bhūputro bhavecchūbhasahāyavān"
+      "iast": "yathā pṛṣṭaṃ tvayā vipra tathodāharaṇaṃ bruve|\nrandhreśatve'pi bhūputro bhavecchūbhasahāyavān",
+      "workingTranslation": {
+        "ru": "О брахман, приведу пример в ответ на твой вопрос. Бхупутра, хотя и владеет Рандхрой, обретает благую поддержку.",
+        "en": "Brahmin, I shall give an example in answer to your question. Though Bhūputra rules Randhra, he has auspicious support."
+      },
+      "commentary": {
+        "ru": "Возможно также «имеет благого помощника».",
+        "en": "Possibly “has a benefic helper”."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "मन्दसौम्यसिताः पापाः शुभौ गुरुदिवाकरौ।\nन शुभं योगमत्रेण प्रभवेच्छनिजीवयोः",
-      "iast": "mandasaumyasitāḥ pāpāḥ śubhau gurudivākarau|\nna śubhaṃ yogamatreṇa prabhavecchanijīvayoḥ"
+      "iast": "mandasaumyasitāḥ pāpāḥ śubhau gurudivākarau|\nna śubhaṃ yogamatreṇa prabhavecchanijīvayoḥ",
+      "workingTranslation": {
+        "ru": "Манда, Саумья и Сита пагубны, Гуру и Дивакара благотворны. От одного лишь соединения Шани и Дживы блага не произойдёт.",
+        "en": "Manda, Saumya and Sita are malefic, Guru and Divākara benefic. The conjunction of Śani and Jīva alone will bring no good."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "पारतन्त्र्येण जीवस्य पापकर्मापि निश्चितम्।\nशुक्रः साक्षान्निहन्ता स्यान्मारकत्वेन लक्षितः",
-      "iast": "pāratantryeṇa jīvasya pāpakarmāpi niścitam|\nśukraḥ sākṣānnihantā syānmārakatvena lakṣitaḥ"
+      "iast": "pāratantryeṇa jīvasya pāpakarmāpi niścitam|\nśukraḥ sākṣānnihantā syānmārakatvena lakṣitaḥ",
+      "workingTranslation": {
+        "ru": "В силу своей зависимости Джива непременно совершит и дурное деяние. Шукра, отмеченный свойством мараки, сам непосредственно несёт смерть.",
+        "en": "Through his dependence Jīva will certainly do harm as well. Śukra, marked as a māraka, brings death directly."
+      },
+      "commentary": {
+        "ru": "Не указано, от кого зависит Джива. По ст. 20 это может быть Шани.",
+        "en": "On whom Jīva depends is unstated. Verse 20 suggests Śani."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "मन्दादयोऽपि हन्तारो भवेयुः पापिनो ग्रहाः।\nमेषलग्नोद्भवस्यैवं फलं ज्ञेयं द्विजोत्तम",
-      "iast": "mandādayo'pi hantāro bhaveyuḥ pāpino grahāḥ|\nmeṣalagnodbhavasyaivaṃ phalaṃ jñeyaṃ dvijottama"
+      "iast": "mandādayo'pi hantāro bhaveyuḥ pāpino grahāḥ|\nmeṣalagnodbhavasyaivaṃ phalaṃ jñeyaṃ dvijottama",
+      "workingTranslation": {
+        "ru": "Манда и прочие пагубные грахи тоже могут принести смерть. Так, о лучший из дваждырождённых, суди о плоде для родившегося при лагне Меши.",
+        "en": "Manda and the other malefic grahas may also bring death. Thus, best of the twice-born, judge the result for one born with Meṣa as the lagna."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "जीवशुक्रेन्दवः पापाः शुभौ शनिदिवाकरौ।\nराजयोगकरः सौरिर्बुधस्त्वल्पशुभप्रदः",
-      "iast": "jīvaśukrendavaḥ pāpāḥ śubhau śanidivākarau|\nrājayogakaraḥ saurirbudhastvalpaśubhapradaḥ"
+      "iast": "jīvaśukrendavaḥ pāpāḥ śubhau śanidivākarau|\nrājayogakaraḥ saurirbudhastvalpaśubhapradaḥ",
+      "workingTranslation": {
+        "ru": "Джива, Шукра и Инду пагубны, Шани и Дивакара благотворны. Саури создаёт раджа-йогу, а Будха приносит немного блага.",
+        "en": "Jīva, Śukra and Indu are malefic, Śani and Divākara benefic. Sauri forms a rāja-yoga, while Budha brings a little good."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "जीवादयो कुजश्चापि सन्ति मारकलक्षणाः।\nवृषलग्नोद्भवस्यैवं फलान्यूह्यानि सूरिभिः",
-      "iast": "jīvādayo kujaścāpi santi mārakalakṣaṇāḥ|\nvṛṣalagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+      "iast": "jīvādayo kujaścāpi santi mārakalakṣaṇāḥ|\nvṛṣalagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ",
+      "workingTranslation": {
+        "ru": "Джива и прочие [из названных пагубных грах], а также Куджа обладают признаками марак. Так мудрым следует судить о плодах для родившегося при лагне Вриши.",
+        "en": "Jīva and the others [named as malefics], as well as Kuja, bear the marks of mārakas. This is how the wise should infer the results for one born with Vṛṣa as the lagna."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "भौमजीवारुणाः पापाः एक एव कविः सुभः।\nशनैश्चरणे जीवस्य योगो मेषभवो यथा",
-      "iast": "bhaumajīvāruṇāḥ pāpāḥ eka eva kaviḥ subhaḥ|\nśanaiścaraṇe jīvasya yogo meṣabhavo yathā"
+      "iast": "bhaumajīvāruṇāḥ pāpāḥ eka eva kaviḥ subhaḥ|\nśanaiścaraṇe jīvasya yogo meṣabhavo yathā",
+      "workingTranslation": {
+        "ru": "Бхаума, Джива и Аруна пагубны. Благотворен один лишь Кави. Йога Дживы с Шанайшчарой такая же, как при рождении в Меше.",
+        "en": "Bhauma, Jīva and Aruṇa are malefic. Kavi alone is benefic. The yoga of Jīva with Śanaiścara is as it is for a birth in Meṣa."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "शशी मुखनिहन्ताऽसौ साहचर्याच्च पाकदः।\nद्वन्द्वलग्नोद्भवस्यैवं फलान्यूह्यानि पंडितैः",
-      "iast": "śaśī mukhanihantā'sau sāhacaryācca pākadaḥ|\ndvandvalagnodbhavasyaivaṃ phalānyūhyāni paṃḍitaiḥ"
+      "iast": "śaśī mukhanihantā'sau sāhacaryācca pākadaḥ|\ndvandvalagnodbhavasyaivaṃ phalānyūhyāni paṃḍitaiḥ",
+      "workingTranslation": {
+        "ru": "Шашин — главный из несущих смерть. Он даёт созреть плоду в зависимости от того, с кем связан. Так учёным следует судить о плодах для родившегося при лагне Двандвы.",
+        "en": "Śaśin is the chief bringer of death. He brings the result to maturity according to his associations. Thus should the learned infer the results for one born with Dvandva as the lagna."
+      },
+      "commentary": {
+        "ru": "Возможно и наречное понимание mukha «прежде всего».",
+        "en": "mukha could also be adverbial, “above all”."
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "भार्गवेन्दुसुतौ पापौ भूसुतेज्येन्दवः शुभाः।\nपूर्णयोगकरः साक्षान्मंगलो मंगलप्रदः",
-      "iast": "bhārgavendusutau pāpau bhūsutejyendavaḥ śubhāḥ|\npūrṇayogakaraḥ sākṣānmaṃgalo maṃgalapradaḥ"
+      "iast": "bhārgavendusutau pāpau bhūsutejyendavaḥ śubhāḥ|\npūrṇayogakaraḥ sākṣānmaṃgalo maṃgalapradaḥ",
+      "workingTranslation": {
+        "ru": "Бхаргава и Индусута пагубны, Бхусута, Иджья и Инду благотворны. Сам Мангала образует полную йогу и приносит благо.",
+        "en": "Bhārgava and Indusuta are malefic, Bhūsuta, Ijya and Indu benefic. Maṅgala himself forms a complete yoga and brings good fortune."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "निहन्ताऽर्कसुतोऽर्कस्तु साहचर्यात् फलप्रदः।\nकर्कलग्नोद्भवस्यैवं फलं प्रोक्तं मनीषिभिः",
-      "iast": "nihantā'rkasuto'rkastu sāhacaryāt phalapradaḥ|\nkarkalagnodbhavasyaivaṃ phalaṃ proktaṃ manīṣibhiḥ"
+      "iast": "nihantā'rkasuto'rkastu sāhacaryāt phalapradaḥ|\nkarkalagnodbhavasyaivaṃ phalaṃ proktaṃ manīṣibhiḥ",
+      "workingTranslation": {
+        "ru": "Аркасута несёт смерть, Арка же приносит плод в зависимости от того, с кем связан. Так мудрецы описали плод для родившегося при лагне Карки.",
+        "en": "Arkasuta brings death, while Arka gives results according to his associations. Thus have the wise described the result for one born with Karka as the lagna."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "सौम्यशुक्रार्कजाः पापाः कुजेज्यार्काः शुभावहाः।\nप्रभवेद्योगमात्रेण न शुभं गुरुशुक्रयोः",
-      "iast": "saumyaśukrārkajāḥ pāpāḥ kujejyārkāḥ śubhāvahāḥ|\nprabhavedyogamātreṇa na śubhaṃ guruśukrayoḥ"
+      "iast": "saumyaśukrārkajāḥ pāpāḥ kujejyārkāḥ śubhāvahāḥ|\nprabhavedyogamātreṇa na śubhaṃ guruśukrayoḥ",
+      "workingTranslation": {
+        "ru": "Саумья, Шукра и Аркаджа пагубны, Куджа, Иджья и Арка несут благо. От одного лишь соединения Гуру и Шукры блага не произойдёт.",
+        "en": "Saumya, Śukra and Arkaja are malefic, Kuja, Ijya and Arka bring good. The conjunction of Guru and Śukra alone will bring no good."
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "मारकस्तु शनिश्चन्द्रः साहचर्यात् फलप्रदः।\nसिंहलग्ने प्रजातस्य फलं ज्ञेयं विपश्चिता",
-      "iast": "mārakastu śaniścandraḥ sāhacaryāt phalapradaḥ|\nsiṃhalagne prajātasya phalaṃ jñeyaṃ vipaścitā"
+      "iast": "mārakastu śaniścandraḥ sāhacaryāt phalapradaḥ|\nsiṃhalagne prajātasya phalaṃ jñeyaṃ vipaścitā",
+      "workingTranslation": {
+        "ru": "Марака — Шани. Чандра приносит плод в зависимости от того, с кем связан. Так знатоку следует судить о плоде для родившегося при лагне Симхи.",
+        "en": "Śani is the māraka. Candra gives results according to his associations. Thus should the discerning judge the result for one born with Siṃha as the lagna."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "कुजजीवेन्दवः पापाः बुधशुक्रौ शुभावहौ।\nभार्गवेन्दुसुतावेव भवेतां योगकारकौ",
-      "iast": "kujajīvendavaḥ pāpāḥ budhaśukrau śubhāvahau|\nbhārgavendusutāveva bhavetāṃ yogakārakau"
+      "iast": "kujajīvendavaḥ pāpāḥ budhaśukrau śubhāvahau|\nbhārgavendusutāveva bhavetāṃ yogakārakau",
+      "workingTranslation": {
+        "ru": "Куджа, Джива и Инду пагубны, Будха и Шукра несут благо. Именно Бхаргава и Индусута становятся йогакараками.",
+        "en": "Kuja, Jīva and Indu are malefic, Budha and Śukra bring good. It is Bhārgava and Indusuta who become yogakārakas."
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "मारकोऽपि कविः सूर्यः साहचर्यफलप्रदः।\nकन्यालग्नोद्भवस्यैवं फलान्यूह्यानि सूरिभिः",
-      "iast": "mārako'pi kaviḥ sūryaḥ sāhacaryaphalapradaḥ|\nkanyālagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+      "iast": "mārako'pi kaviḥ sūryaḥ sāhacaryaphalapradaḥ|\nkanyālagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ",
+      "workingTranslation": {
+        "ru": "Кави также и марака. Сурья приносит плод в зависимости от того, с кем связан. Так мудрым следует судить о плодах для родившегося при лагне Каньи.",
+        "en": "Kavi is also a māraka. Sūrya gives results according to his associations. Thus should the wise infer the results for one born with Kanyā as the lagna."
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "जीवार्कभूसुताः पापाः शनैश्चरबुधौ शुभौ।\nभवेतां राजयोगस्य कारकौ चन्द्रतत्सुतौ",
-      "iast": "jīvārkabhūsutāḥ pāpāḥ śanaiścarabudhau śubhau|\nbhavetāṃ rājayogasya kārakau candratatsutau"
+      "iast": "jīvārkabhūsutāḥ pāpāḥ śanaiścarabudhau śubhau|\nbhavetāṃ rājayogasya kārakau candratatsutau",
+      "workingTranslation": {
+        "ru": "Джива, Арка и Бхусута пагубны, Шанайшчара и Будха благотворны. Чандра и его сын становятся караками раджа-йоги.",
+        "en": "Jīva, Arka and Bhūsuta are malefic, Śanaiścara and Budha benefic. Candra and his son become the kārakas of a rāja-yoga."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "कुजो निहन्ति जीवाद्याः पापा मारकलक्षणाः।\nशुक्रः समः फलान्येवं विज्ञेयानि तुलोद्भवे",
-      "iast": "kujo nihanti jīvādyāḥ pāpā mārakalakṣaṇāḥ|\nśukraḥ samaḥ phalānyevaṃ vijñeyāni tulodbhave"
+      "iast": "kujo nihanti jīvādyāḥ pāpā mārakalakṣaṇāḥ|\nśukraḥ samaḥ phalānyevaṃ vijñeyāni tulodbhave",
+      "workingTranslation": {
+        "ru": "Куджа несёт смерть. Пагубные [грахи], начиная с Дживы, обладают признаками марак. Шукра нейтрален. Так суди о плодах для родившегося при восходе Тулы.",
+        "en": "Kuja brings death. The malefics beginning with Jīva bear the marks of mārakas. Śukra is neutral. Thus judge the results for one born with Tulā rising."
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "सितज्ञशनयः पापाः शुभौ गुरुनिशाकरौ।\nसूर्याचन्द्रमसावेव भवेतां योगकारकौ",
-      "iast": "sitajñaśanayaḥ pāpāḥ śubhau guruniśākarau|\nsūryācandramasāveva bhavetāṃ yogakārakau"
+      "iast": "sitajñaśanayaḥ pāpāḥ śubhau guruniśākarau|\nsūryācandramasāveva bhavetāṃ yogakārakau",
+      "workingTranslation": {
+        "ru": "Сита, Джня и Шани пагубны, Гуру и Нишакара благотворны. Именно Сурья и Чандрамас становятся йогакараками.",
+        "en": "Sita, Jña and Śani are malefic, Guru and Niśākara benefic. It is Sūrya and Candramas who become yogakārakas."
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "कुजः समः सिताद्याश्च पापा मारकलक्षणाः।\nएवं फलं च विज्ञेयं वृश्चिकोदयजन्मनः",
-      "iast": "kujaḥ samaḥ sitādyāśca pāpā mārakalakṣaṇāḥ|\nevaṃ phalaṃ ca vijñeyaṃ vṛścikodayajanmanaḥ"
+      "iast": "kujaḥ samaḥ sitādyāśca pāpā mārakalakṣaṇāḥ|\nevaṃ phalaṃ ca vijñeyaṃ vṛścikodayajanmanaḥ",
+      "workingTranslation": {
+        "ru": "Куджа нейтрален. Пагубные [грахи], начиная с Ситы, обладают признаками марак. Так суди о плоде для родившегося при восходе Вришчики.",
+        "en": "Kuja is neutral. The malefics beginning with Sita bear the marks of mārakas. Thus judge the result for one born with Vṛścika rising."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "एक एव कविः पापः शुभौ भौमदिवाकरौ।\nयोगो भास्करसौम्याभ्यां निहन्ता भास्करात्मजः",
-      "iast": "eka eva kaviḥ pāpaḥ śubhau bhaumadivākarau|\nyogo bhāskarasaumyābhyāṃ nihantā bhāskarātmajaḥ"
+      "iast": "eka eva kaviḥ pāpaḥ śubhau bhaumadivākarau|\nyogo bhāskarasaumyābhyāṃ nihantā bhāskarātmajaḥ",
+      "workingTranslation": {
+        "ru": "Пагубен один лишь Кави, благотворны Бхаума и Дивакара. Йогу образуют Бхаскара и Саумья, смерть несёт Бхаскаратмаджа.",
+        "en": "Kavi alone is malefic, Bhauma and Divākara benefic. Bhāskara and Saumya form a yoga, and Bhāskarātmaja brings death."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "गुरुः समफलः ख्यातः शुक्रो मारकलक्षणः।\nधनुर्लग्नोद्भवस्यैवं फलं ज्ञेयं विपश्चिता",
-      "iast": "guruḥ samaphalaḥ khyātaḥ śukro mārakalakṣaṇaḥ|\ndhanurlagnodbhavasyaivaṃ phalaṃ jñeyaṃ vipaścitā"
+      "iast": "guruḥ samaphalaḥ khyātaḥ śukro mārakalakṣaṇaḥ|\ndhanurlagnodbhavasyaivaṃ phalaṃ jñeyaṃ vipaścitā",
+      "workingTranslation": {
+        "ru": "Считается, что Гуру даёт нейтральный плод. Шукра обладает признаками мараки. Так знатоку следует судить о плоде для родившегося при лагне Дхануса.",
+        "en": "Guru is said to give a neutral result. Śukra bears the marks of a māraka. Thus should the discerning judge the result for one born with Dhanus as the lagna."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "कुजजीवेन्दवः पापाः शुभौ भार्गवचन्द्रजौ।\nमन्दः स्वयं न हन्ता स्याद् हन्ति पापाः कुजादयः",
-      "iast": "kujajīvendavaḥ pāpāḥ śubhau bhārgavacandrajau|\nmandaḥ svayaṃ na hantā syād hanti pāpāḥ kujādayaḥ"
+      "iast": "kujajīvendavaḥ pāpāḥ śubhau bhārgavacandrajau|\nmandaḥ svayaṃ na hantā syād hanti pāpāḥ kujādayaḥ",
+      "workingTranslation": {
+        "ru": "Куджа, Джива и Инду пагубны, Бхаргава и Чандраджа благотворны. Сам Манда не несёт смерти, её несут пагубные [грахи], начиная с Куджи.",
+        "en": "Kuja, Jīva and Indu are malefic, Bhārgava and Candraja benefic. Manda himself does not bring death. The malefics beginning with Kuja do so."
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "सूर्यः समफलः प्रोक्तः कविरेकः सुयोगकृत्।\nमृगलग्नोद्भवस्यैवं फलान्यूह्यानि सूरिभिः",
-      "iast": "sūryaḥ samaphalaḥ proktaḥ kavirekaḥ suyogakṛt|\nmṛgalagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+      "iast": "sūryaḥ samaphalaḥ proktaḥ kavirekaḥ suyogakṛt|\nmṛgalagnodbhavasyaivaṃ phalānyūhyāni sūribhiḥ",
+      "workingTranslation": {
+        "ru": "Сурья, как сказано, даёт нейтральный плод. Один Кави создаёт благую йогу. Так мудрым следует судить о плодах для родившегося при лагне Мриги.",
+        "en": "Sūrya is said to give a neutral result. Kavi alone forms an auspicious yoga. Thus should the wise infer the results for one born with Mṛga as the lagna."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "जीवचन्द्रकुजाः पापाः शुक्रसूर्यात्मजौ शुभौ।\nराजयोगकरो ज्ञेजः कविरेव बृहस्पतिः",
-      "iast": "jīvacandrakujāḥ pāpāḥ śukrasūryātmajau śubhau|\nrājayogakaro jñejaḥ kavireva bṛhaspatiḥ"
+      "iast": "jīvacandrakujāḥ pāpāḥ śukrasūryātmajau śubhau|\nrājayogakaro jñejaḥ kavireva bṛhaspatiḥ",
+      "workingTranslation": {
+        "ru": "Джива, Чандра и Куджа пагубны, Шукра и Сурьятмаджа благотворны. Знай, что один лишь Кави создаёт раджа-йогу. Брихаспати…",
+        "en": "Jīva, Candra and Kuja are malefic, Śukra and Sūryātmaja benefic. Know that Kavi alone forms a rāja-yoga. Bṛhaspati…"
+      },
+      "commentary": {
+        "ru": "Граница предложений после kavir eva предположительна.",
+        "en": "The sentence break after kavir eva is tentative."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "सूर्यो भौमश्च हन्तारो बुधो मध्यफलः स्मृतः।\nकुम्भलग्नोद् भवस्यैवं फलान्यूह्यानि सूरिभिः",
-      "iast": "sūryo bhaumaśca hantāro budho madhyaphalaḥ smṛtaḥ|\nkumbhalagnod bhavasyaivaṃ phalānyūhyāni sūribhiḥ"
+      "iast": "sūryo bhaumaśca hantāro budho madhyaphalaḥ smṛtaḥ|\nkumbhalagnod bhavasyaivaṃ phalānyūhyāni sūribhiḥ",
+      "workingTranslation": {
+        "ru": "…Сурья и Бхаума несут смерть. Будха, как считается, приносит средний плод. Так мудрым следует судить о плодах для родившегося при лагне Кумбхи.",
+        "en": "…Sūrya and Bhauma bring death. Budha is held to give a middling result. Thus should the wise infer the results for one born with Kumbha as the lagna."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "मन्दशुक्रांशुमत्सौम्याः पापा भौमविधू शुभौ।\nमहीसुतगुरू योगकारकौ च महीसुतः",
-      "iast": "mandaśukrāṃśumatsaumyāḥ pāpā bhaumavidhū śubhau|\nmahīsutagurū yogakārakau ca mahīsutaḥ"
+      "iast": "mandaśukrāṃśumatsaumyāḥ pāpā bhaumavidhū śubhau|\nmahīsutagurū yogakārakau ca mahīsutaḥ",
+      "workingTranslation": {
+        "ru": "Манда, Шукра, Амшумат и Саумья пагубны, Бхаума и Видху благотворны. Махисута и Гуру — йогакараки. Махисута же…",
+        "en": "Manda, Śukra, Aṃśumat and Saumya are malefic, Bhauma and Vidhu benefic. Mahīsuta and Guru are yogakārakas. As for Mahīsuta…"
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "मारकोऽपि न हन्ताऽसौ मन्दज्ञौ मारकौ स्मृतौ।\nमीनलग्नोद् भवस्यैवं फलानि परिचिन्तयेत्",
-      "iast": "mārako'pi na hantā'sau mandajñau mārakau smṛtau|\nmīnalagnod bhavasyaivaṃ phalāni paricintayet"
+      "iast": "mārako'pi na hantā'sau mandajñau mārakau smṛtau|\nmīnalagnod bhavasyaivaṃ phalāni paricintayet",
+      "workingTranslation": {
+        "ru": "…хотя и марака, сам смерти не несёт. Манду и Джню считают мараками. Так следует рассмотреть плоды для родившегося при лагне Мины.",
+        "en": "…although a māraka, he does not himself bring death. Manda and Jña are considered mārakas. Thus should one consider the results for one born with Mīna as the lagna."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "एवं भावाधिपत्येन जन्मलग्नवशादिह।\nशुभत्वमशुभत्व च ग्रहाणां प्रतिपादितम्",
-      "iast": "evaṃ bhāvādhipatyena janmalagnavaśādiha|\nśubhatvamaśubhatva ca grahāṇāṃ pratipāditam"
+      "iast": "evaṃ bhāvādhipatyena janmalagnavaśādiha|\nśubhatvamaśubhatva ca grahāṇāṃ pratipāditam",
+      "workingTranslation": {
+        "ru": "Так здесь изложено, когда грахи благотворны и когда неблаготворны, в зависимости от владения бхавами и от джанма-лагны.",
+        "en": "Thus it has been explained here when the grahas are benefic and when they are malefic, according to their rulership of the bhāvas and the janma-lagna."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "अत्यानपि पुनर्योगान् नाभसादीन् विचिन्त्य वै।\nदेहिना च फलं वाच्यं प्रवक्ष्यामि च तानहम्",
-      "iast": "atyānapi punaryogān nābhasādīn vicintya vai|\ndehinā ca phalaṃ vācyaṃ pravakṣyāmi ca tānaham"
+      "iast": "atyānapi punaryogān nābhasādīn vicintya vai|\ndehinā ca phalaṃ vācyaṃ pravakṣyāmi ca tānaham",
+      "workingTranslation": {
+        "ru": "Прежде чем предсказать воплощённому плод, следует рассмотреть ещё и другие йоги, начиная с набхаса-йог. О них я и расскажу.",
+        "en": "Before declaring the result for the embodied being, one should also consider the other yogas, beginning with the nābhasa yogas. I shall now describe them."
+      }
     }
   ]
 }

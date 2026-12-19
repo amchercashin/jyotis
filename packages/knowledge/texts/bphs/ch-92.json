@@ -24,6 +24,10 @@
       "synopses": {
         "ru": "Различают три вида ганданты — по титхи, накшатре и лагне; их учитывают при рождении, отправлении в путь и браке.",
         "en": "Three kinds of gandanta are distinguished — of tithi, nakshatra and lagna — considered critical for birth, travel and marriage."
+      },
+      "workingTranslation": {
+        "ru": "Ганданта бывает трёх видов — по титхи, накшатре и лагне. При рождении, отправлении в путь, свадьбе и прочих [начинаниях] она может принести гибель.",
+        "en": "There are three kinds of gaṇḍānta, those of tithi, nakṣatra and lagna. At birth, the start of a journey, marriage and other [undertakings], it can bring death."
       }
     },
     {
@@ -35,6 +39,14 @@
       "synopses": {
         "ru": "Титхи-ганданта охватывает четыре нади вокруг стыка титхи Пурна и Нанда.",
         "en": "Tithi gandanta spans four nadis around the junction of Purna and Nanda tithis."
+      },
+      "workingTranslation": {
+        "ru": "Четыре нади на стыке титхи, называемых Пурна и Нанда, до и после границы, о Майтрея, именуются гандантой титхи.",
+        "en": "The four nāḍīs at the junction of the tithis called Pūrṇā and Nandā, before and after the boundary, O Maitreya, are called the gaṇḍānta of tithi."
+      },
+      "commentary": {
+        "ru": "Не сказано однозначно, четыре нади в сумме или по четыре с каждой стороны.",
+        "en": "Four nāḍīs in total or four on either side may be intended."
       }
     },
     {
@@ -46,6 +58,14 @@
       "synopses": {
         "ru": "Накшатра-ганданта приходится на стыки Ревати и Ашвини, Ашлеши и Магхи, Джйештхи и Мулы.",
         "en": "Nakshatra gandanta falls at the junctions of Revati–Ashwini, Ashlesha–Magha and Jyeshtha–Mula."
+      },
+      "workingTranslation": {
+        "ru": "Так же четыре нади на стыках Ревати и Дасры, [Сарпы] и Магхи, Шакры и Мулы — ганданта накшатр.",
+        "en": "Likewise the four nāḍīs at the junctions of Revatī and Dāsra, [Sārpa] and Maghā, and Śākra and Mūla are the gaṇḍānta of the nakṣatras."
+      },
+      "commentary": {
+        "ru": "Как и в ст. 2, распределение четырёх нади не уточнено.",
+        "en": "As in verse 2, the distribution of four nāḍīs is unspecified."
       }
     },
     {
@@ -57,6 +77,14 @@
       "synopses": {
         "ru": "Лагна-ганданта (раши-ганданта) приходится на стыки Рыб и Овна, Рака и Льва, Скорпиона и Стрельца.",
         "en": "Lagna (rashi) gandanta falls at the junctions of Pisces–Aries, Cancer–Leo and Scorpio–Sagittarius."
+      },
+      "workingTranslation": {
+        "ru": "На стыках лагн Мины и Аджи, Карки и Хари, Али и Чапы ганданта лагны измеряется одной гхати до и после границы.",
+        "en": "At the junctions of the lagnas Mīna and Aja, Karki and Hari, and Ali and Cāpa, the gaṇḍānta of the lagna measures one ghaṭī before and after the boundary."
+      },
+      "commentary": {
+        "ru": "Возможно, одна гхати дана на обе части вместе.",
+        "en": "One ghaṭī may cover both parts together."
       }
     },
     {
@@ -64,49 +92,85 @@
       "number": "5",
       "kind": "shloka",
       "devanagari": "एषु चाभुक्तमूलाख्यं महाविघ्नपदं स्मृतम् ।\nइन्द्रराक्षसयोः सन्धौ पञ्चाष्टघटिकाः क्रमात्",
-      "iast": "eṣu cābhuktamūlākhyaṃ mahāvighnapadaṃ smṛtam |\nindrarākṣasayoḥ sandhau pañcāṣṭaghaṭikāḥ kramāt"
+      "iast": "eṣu cābhuktamūlākhyaṃ mahāvighnapadaṃ smṛtam |\nindrarākṣasayoḥ sandhau pañcāṣṭaghaṭikāḥ kramāt",
+      "workingTranslation": {
+        "ru": "Среди них великие препятствия сулит та, что зовётся Абхукта-мула. Это пять и восемь гхатик соответственно на стыке [накшатр] Индры и Ракшасы.",
+        "en": "Among these, the one called Abhukta Mūla is held to be a source of great obstacles. It covers five and eight ghaṭikās respectively at the junction of [the nakṣatras of] Indra and the Rākṣasa."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "अथ गण्डान्तजातस्य शिशोः शान्तिविधिं ब्रुवे ।\nगण्डान्तकालजातस्य सूतकान्त्यदिने पिता",
-      "iast": "atha gaṇḍāntajātasya śiśoḥ śāntividhiṃ bruve |\ngaṇḍāntakālajātasya sūtakāntyadine pitā"
+      "iast": "atha gaṇḍāntajātasya śiśoḥ śāntividhiṃ bruve |\ngaṇḍāntakālajātasya sūtakāntyadine pitā",
+      "workingTranslation": {
+        "ru": "Теперь я расскажу об обряде умиротворения для младенца, родившегося в ганданту. В последний день послеродовой нечистоты отец родившегося в ганданту…",
+        "en": "Now I shall describe the rite of appeasement for an infant born during a gaṇḍānta. On the last day of the period of impurity after childbirth, the father of one born during a gaṇḍānta…"
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "शान्तिंशुभेऽह्नि वा कुर्यात् पश्येत् तावन्न तं शिशुम् ।\nवृषभं तिथिगण्डान्ते नक्षत्रे धनुमेव च",
-      "iast": "śāntiṃśubhe'hni vā kuryāt paśyet tāvanna taṃ śiśum |\nvṛṣabhaṃ tithigaṇḍānte nakṣatre dhanumeva ca"
+      "iast": "śāntiṃśubhe'hni vā kuryāt paśyet tāvanna taṃ śiśum |\nvṛṣabhaṃ tithigaṇḍānte nakṣatre dhanumeva ca",
+      "workingTranslation": {
+        "ru": "…пусть совершит умиротворение или сделает это в благоприятный день. До тех пор ему не следует видеть ребёнка. При ганданте титхи [пусть подарит] быка, при ганданте накшатры — [корову]…",
+        "en": "…should perform the appeasement, or do so on an auspicious day. Until then he should not see the child. For a gaṇḍānta of tithi [let him give] a bull, for one of nakṣatra [a cow]…"
+      },
+      "commentary": {
+        "ru": "В обеих записях передано dhanum, возможно «лук».",
+        "en": "Both scripts have dhanum, possibly “bow”."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "काञ्चनं लग्नगण्डान्ते दद्यात्तद्दोषप्रशान्तये ।\nआद्यभागे प्रजातस्य पितुश्चाप्यभिषेचनम्",
-      "iast": "kāñcanaṃ lagnagaṇḍānte dadyāttaddoṣapraśāntaye |\nādyabhāge prajātasya pituścāpyabhiṣecanam"
+      "iast": "kāñcanaṃ lagnagaṇḍānte dadyāttaddoṣapraśāntaye |\nādyabhāge prajātasya pituścāpyabhiṣecanam",
+      "workingTranslation": {
+        "ru": "…при ганданте лагны пусть подарит золото для умиротворения этого изъяна. При рождении в первой части надо устроить окропление также и отца…",
+        "en": "…for one of lagna let him give gold to appease this affliction. For a birth in the first part, arrange for the sprinkling of the father as well…"
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "द्वितीये तु शिशोर्मातुरभिषेकं च कारयेत् ।\nसुवर्णेन तदर्धेण यथावित्तं द्विजोत्तम ।\nतिथिभेषादिरूपं च कृत्वा वस्त्रसमन्वितम्",
-      "iast": "dvitīye tu śiśormāturabhiṣekaṃ ca kārayet |\nsuvarṇena tadardheṇa yathāvittaṃ dvijottama |\ntithibheṣādirūpaṃ ca kṛtvā vastrasamanvitam"
+      "iast": "dvitīye tu śiśormāturabhiṣekaṃ ca kārayet |\nsuvarṇena tadardheṇa yathāvittaṃ dvijottama |\ntithibheṣādirūpaṃ ca kṛtvā vastrasamanvitam",
+      "workingTranslation": {
+        "ru": "…а во второй — окропление матери ребёнка. О лучший из дваждырождённых, из суварны [золота] или половины её, по достатку, изготовь изображение владыки титхи, накшатры или иного [владыки], облачи его в ткань…",
+        "en": "…and in the second, the sprinkling of the child’s mother. O best of the twice-born, according to your means make an image of the lord of the tithi, nakṣatra or other [division] from a suvarṇa [of gold] or half of one, clothe it…"
+      },
+      "commentary": {
+        "ru": "Возможно, śiśor mātuḥ означает окропление и ребёнка, и матери.",
+        "en": "śiśor mātuḥ may indicate sprinkling both child and mother."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "उपचारैर्यथाशक्ति कलहोपरि पूजयेत् ।\nपूजान्ते समिदन्नज्यैर्होम।\nकुर्याद्यथाविधि",
-      "iast": "upacārairyathāśakti kalahopari pūjayet |\npūjānte samidannajyairhoma|\nkuryādyathāvidhi"
+      "iast": "upacārairyathāśakti kalahopari pūjayet |\npūjānte samidannajyairhoma|\nkuryādyathāvidhi",
+      "workingTranslation": {
+        "ru": "…и почти на [кувшине] подношениями по мере сил. После поклонения соверши по правилам хому с поленьями, пищей и топлёным маслом.",
+        "en": "…and worship it atop a [jar] with offerings according to your means. After worship perform the prescribed homa with fuel sticks, food and clarified butter."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "ब्राह्मणान् भोजयेत् पश्चादेवं दोषात्प्रमुच्यते ।\nआयुरारोग्यमैश्वर्यं सम्प्राप्नोति दिने दिने",
-      "iast": "brāhmaṇān bhojayet paścādevaṃ doṣātpramucyate |\nāyurārogyamaiśvaryaṃ samprāpnoti dine dine"
+      "iast": "brāhmaṇān bhojayet paścādevaṃ doṣātpramucyate |\nāyurārogyamaiśvaryaṃ samprāpnoti dine dine",
+      "workingTranslation": {
+        "ru": "Затем накорми брахманов. Так человек избавляется от изъяна и день ото дня обретает долголетие, здоровье и благополучие.",
+        "en": "Then feed Brahmins. In this way a man is freed of the affliction and day by day gains long life, health and prosperity."
+      }
     }
   ]
 }

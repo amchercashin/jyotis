@@ -20,189 +20,329 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "ग्रहाणां दोषशान्त्यर्थं तेषां पूजाविधिं वद ।\nमानवानां हितार्थाय संक्षेपात् कृपया मुने",
-      "iast": "grahāṇāṃ doṣaśāntyarthaṃ teṣāṃ pūjāvidhiṃ vada |\nmānavānāṃ hitārthāya saṃkṣepāt kṛpayā mune"
+      "iast": "grahāṇāṃ doṣaśāntyarthaṃ teṣāṃ pūjāvidhiṃ vada |\nmānavānāṃ hitārthāya saṃkṣepāt kṛpayā mune",
+      "workingTranslation": {
+        "ru": "О мудрец, ради блага людей милостиво расскажи вкратце о порядке почитания грах для умиротворения исходящих от них бед.",
+        "en": "O sage, for the good of all, kindly describe in brief the rite of worshipping the grahas to appease the afflictions they cause."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "ग्रहा सूर्यादयः पूर्वं मया प्रोक्ता द्विजोत्तम ।\nजगत्यां सर्वजन्तूनां तदधीनं सुखाऽसुखम्",
-      "iast": "grahā sūryādayaḥ pūrvaṃ mayā proktā dvijottama |\njagatyāṃ sarvajantūnāṃ tadadhīnaṃ sukhā'sukham"
+      "iast": "grahā sūryādayaḥ pūrvaṃ mayā proktā dvijottama |\njagatyāṃ sarvajantūnāṃ tadadhīnaṃ sukhā'sukham",
+      "workingTranslation": {
+        "ru": "О лучший из дваждырождённых, прежде я назвал грахи начиная с Сурьи. От них зависят счастье и несчастье всех живых существ на земле.",
+        "en": "O best of the twice-born, I have already named the grahas beginning with Sūrya. The happiness and unhappiness of every living being on earth depend on them."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "तस्मात् सुशान्तिकामो वा श्रीकामो वा सुचेतसा ।\nवृष्टायायुः पुष्टिकामो वा तेषां यज्ञं समाचरेत्",
-      "iast": "tasmāt suśāntikāmo vā śrīkāmo vā sucetasā |\nvṛṣṭāyāyuḥ puṣṭikāmo vā teṣāṃ yajñaṃ samācaret"
+      "iast": "tasmāt suśāntikāmo vā śrīkāmo vā sucetasā |\nvṛṣṭāyāyuḥ puṣṭikāmo vā teṣāṃ yajñaṃ samācaret",
+      "workingTranslation": {
+        "ru": "Поэтому желающий полного покоя, процветания, дождя, долголетия или телесной крепости пусть с чистым сердцем совершит жертвоприношение этим грахам.",
+        "en": "Therefore let one who desires lasting peace, prosperity, rain, long life or vigour offer sacrifice to these grahas with a pure heart."
+      },
+      "commentary": {
+        "ru": "Возможно, между ними назван также доход, āya.",
+        "en": "Income, āya, may also occur between them."
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "ताभ्राच्च स्फटिकाद्रक्तचन्दनात् स्वर्णकादुभौ ।\nरजतादयसः सीसात् कांस्यात् कार्याः क्रामद् ग्रहाः",
-      "iast": "tābhrācca sphaṭikādraktacandanāt svarṇakādubhau |\nrajatādayasaḥ sīsāt kāṃsyāt kāryāḥ krāmad grahāḥ"
+      "iast": "tābhrācca sphaṭikādraktacandanāt svarṇakādubhau |\nrajatādayasaḥ sīsāt kāṃsyāt kāryāḥ krāmad grahāḥ",
+      "workingTranslation": {
+        "ru": "Изображения грах следует изготовить по порядку из меди, горного хрусталя, красного сандала, два следующих из золота, затем из серебра, железа, свинца и бронзы.",
+        "en": "Make the images of the grahas in order from copper, rock crystal and red sandalwood, the next two from gold, then from silver, iron, lead and bronze."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "पूर्वोक्तैः स्वस्ववर्णैर्वा पटे लेख्या द्विजोत्तमैः ।\nस्वस्वोक्तदिग्विभागेषु गन्द्याद्यैर्मण्डनेषु वा",
-      "iast": "pūrvoktaiḥ svasvavarṇairvā paṭe lekhyā dvijottamaiḥ |\nsvasvoktadigvibhāgeṣu gandyādyairmaṇḍaneṣu vā"
+      "iast": "pūrvoktaiḥ svasvavarṇairvā paṭe lekhyā dvijottamaiḥ |\nsvasvoktadigvibhāgeṣu gandyādyairmaṇḍaneṣu vā",
+      "workingTranslation": {
+        "ru": "Либо пусть лучшие из дваждырождённых изобразят их на ткани, каждую в названном прежде цвете и в отведённой ей стороне света, или [начертят] в узорах душистой пастой и другими благовониями.",
+        "en": "Alternatively, let the best of the twice-born paint them on cloth, each in the colour previously given and in the quarter assigned to it, or [draw them] in decorative designs with fragrant pastes and the like."
+      },
+      "commentary": {
+        "ru": "Возможно maṇḍaleṣu «в мандалах».",
+        "en": "Possibly maṇḍaleṣu, “in the maṇḍalas”."
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "पद्मासनः पद्महस्तः पद्मपत्रसमद्युतिः ।\nसप्ताश्वरथसंस्थश्च द्विभुजश्च दिवाकरः",
-      "iast": "padmāsanaḥ padmahastaḥ padmapatrasamadyutiḥ |\nsaptāśvarathasaṃsthaśca dvibhujaśca divākaraḥ"
+      "iast": "padmāsanaḥ padmahastaḥ padmapatrasamadyutiḥ |\nsaptāśvarathasaṃsthaśca dvibhujaśca divākaraḥ",
+      "workingTranslation": {
+        "ru": "Дивакара восседает на лотосе, в руке у него лотос, сиянием он подобен лепестку лотоса. Он двурукий, на колеснице, запряжённой семью конями.",
+        "en": "Divākara sits on a lotus, holds a lotus in his hand and shines like a lotus petal. He has two arms and rides in a chariot drawn by seven horses."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "श्वेतः श्वेताम्बरो देवो दशाश्वः श्वेतभूषणः ।\nगदाहस्तो द्विबाहुश्च विधातव्यो विधुर्द्विज",
-      "iast": "śvetaḥ śvetāmbaro devo daśāśvaḥ śvetabhūṣaṇaḥ |\ngadāhasto dvibāhuśca vidhātavyo vidhurdvija"
+      "iast": "śvetaḥ śvetāmbaro devo daśāśvaḥ śvetabhūṣaṇaḥ |\ngadāhasto dvibāhuśca vidhātavyo vidhurdvija",
+      "workingTranslation": {
+        "ru": "О дваждырождённый, бога Видху следует изобразить белым, в белых одеждах и белых украшениях, с десятью конями, двуруким, с палицей в руке.",
+        "en": "O twice-born one, portray the god Vidhu as white, dressed in white with white ornaments, with ten horses, two arms and a mace in his hand."
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "रक्तमाल्याम्बरधरो शक्तिशूलगदाधरः ।\nवरदस्तु चतुर्बाहुर्मङ्गलो मेषवाहनः",
-      "iast": "raktamālyāmbaradharo śaktiśūlagadādharaḥ |\nvaradastu caturbāhurmaṅgalo meṣavāhanaḥ"
+      "iast": "raktamālyāmbaradharo śaktiśūlagadādharaḥ |\nvaradastu caturbāhurmaṅgalo meṣavāhanaḥ",
+      "workingTranslation": {
+        "ru": "Мангала в красной гирлянде и красных одеждах, четырёхрукий, держит копьё, трезубец и палицу и дарует блага. Ездит он на баране.",
+        "en": "Maṅgala wears a red garland and red clothes. He has four arms, holds a spear, a trident and a mace, and grants boons. His mount is a ram."
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "पीतमाल्याम्बरधरः कर्णिकारसमद्युतिः ।\nखड्गचर्मगदापाणिः सिंहस्थो वरदो बुधः",
-      "iast": "pītamālyāmbaradharaḥ karṇikārasamadyutiḥ |\nkhaḍgacarmagadāpāṇiḥ siṃhastho varado budhaḥ"
+      "iast": "pītamālyāmbaradharaḥ karṇikārasamadyutiḥ |\nkhaḍgacarmagadāpāṇiḥ siṃhastho varado budhaḥ",
+      "workingTranslation": {
+        "ru": "Будха в жёлтой гирлянде и жёлтых одеждах сияет, как цветок карникары. Он держит меч, щит и палицу, восседает на льве и дарует блага.",
+        "en": "Budha wears a yellow garland and yellow clothes and shines like a karṇikāra blossom. He holds a sword, a shield and a mace, sits on a lion and grants boons."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "गुरुशुक्रौ क्रमात् पीतश्वेतवर्णौ चतुर्भुजौ ।\nदण्डिनौ वरदौ कार्यौ साक्षसूत्रकमण्डलू",
-      "iast": "guruśukrau kramāt pītaśvetavarṇau caturbhujau |\ndaṇḍinau varadau kāryau sākṣasūtrakamaṇḍalū"
+      "iast": "guruśukrau kramāt pītaśvetavarṇau caturbhujau |\ndaṇḍinau varadau kāryau sākṣasūtrakamaṇḍalū",
+      "workingTranslation": {
+        "ru": "Гуру и Шукру следует изобразить соответственно жёлтым и белым, обоих четырёхрукими, с посохами, чётками и сосудами для воды, дарующими блага.",
+        "en": "Portray Guru and Śukra as yellow and white respectively, both with four arms, bearing staffs, rosaries and water pots and granting boons."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "इन्द्रनीलद्युतिः शूली वरदो गृध्रवाहनः ।\nवाणवाणासनधरो विज्ञेयोऽर्कसुतो द्विज",
-      "iast": "indranīladyutiḥ śūlī varado gṛdhravāhanaḥ |\nvāṇavāṇāsanadharo vijñeyo'rkasuto dvija"
+      "iast": "indranīladyutiḥ śūlī varado gṛdhravāhanaḥ |\nvāṇavāṇāsanadharo vijñeyo'rkasuto dvija",
+      "workingTranslation": {
+        "ru": "Знай, о дваждырождённый, что сын Арки сияет, как сапфир, несёт трезубец, стрелу и лук, дарует блага и ездит на грифе.",
+        "en": "Know, O twice-born one, that the son of Arka shines like a sapphire, carries a trident, an arrow and a bow, grants boons and rides a vulture."
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "करालवदनः खड्गचर्मशूली वरप्रदः ।\nसिंहस्थो नीलवर्णश्च राहुरेवं प्रकल्प्यते",
-      "iast": "karālavadanaḥ khaḍgacarmaśūlī varapradaḥ |\nsiṃhastho nīlavarṇaśca rāhurevaṃ prakalpyate"
+      "iast": "karālavadanaḥ khaḍgacarmaśūlī varapradaḥ |\nsiṃhastho nīlavarṇaśca rāhurevaṃ prakalpyate",
+      "workingTranslation": {
+        "ru": "Раху изображают с грозным лицом, тёмно-синим, восседающим на льве, с мечом, щитом и трезубцем, дарующим блага.",
+        "en": "Rāhu is portrayed with a fearsome face, dark blue, seated on a lion, holding a sword, a shield and a trident and granting boons."
+      }
     },
     {
       "id": "v13",
       "number": "13",
       "kind": "shloka",
       "devanagari": "धूम्रा द्विबाहवः सर्वे गदिनो विकृताननाः ।\nगृध्रासना नित्यं केतवः स्युर्वरप्रदा",
-      "iast": "dhūmrā dvibāhavaḥ sarve gadino vikṛtānanāḥ |\ngṛdhrāsanā nityaṃ ketavaḥ syurvarapradā"
+      "iast": "dhūmrā dvibāhavaḥ sarve gadino vikṛtānanāḥ |\ngṛdhrāsanā nityaṃ ketavaḥ syurvarapradā",
+      "workingTranslation": {
+        "ru": "Все Кету дымчатого цвета, двурукие, с палицами, с искажёнными лицами, восседают на грифах и всегда даруют блага.",
+        "en": "All the Ketus are smoke-coloured, two-armed, with maces and distorted faces, seated on vultures and ever granting boons."
+      }
     },
     {
       "id": "v14",
       "number": "14",
       "kind": "shloka",
       "devanagari": "सर्वे किरीटिनः कार्या ग्रहा लोकहितप्रदाः ।\nस्वांगुलेनोच्छ्रिता विज्ञैः शतमष्टोत्तरं सदा",
-      "iast": "sarve kirīṭinaḥ kāryā grahā lokahitapradāḥ |\nsvāṃgulenocchritā vijñaiḥ śatamaṣṭottaraṃ sadā"
+      "iast": "sarve kirīṭinaḥ kāryā grahā lokahitapradāḥ |\nsvāṃgulenocchritā vijñaiḥ śatamaṣṭottaraṃ sadā",
+      "workingTranslation": {
+        "ru": "Все грахи, несущие благо миру, должны быть в венцах. Знатоки всегда делают их высотой в сто восемь собственных ангул.",
+        "en": "All the grahas who bring good to the world should wear crowns. The learned should always make them a hundred and eight of their own aṅgulas tall."
+      },
+      "commentary": {
+        "ru": "svāṅgulena может обозначать меру по собственному пальцу изображения или изготовителя.",
+        "en": "svāṅgulena may refer to a measure based on the finger of the image or its maker."
+      }
     },
     {
       "id": "v15",
       "number": "15",
       "kind": "shloka",
       "devanagari": "यथावर्णं प्रदेयानि सुद्ष्पाणि वसनानि च ।\nगन्धो दीपो बलिश्चैव धूपो देयश्च गुग्गुलुः",
-      "iast": "yathāvarṇaṃ pradeyāni sudṣpāṇi vasanāni ca |\ngandho dīpo baliścaiva dhūpo deyaśca gugguluḥ"
+      "iast": "yathāvarṇaṃ pradeyāni sudṣpāṇi vasanāni ca |\ngandho dīpo baliścaiva dhūpo deyaśca gugguluḥ",
+      "workingTranslation": {
+        "ru": "Каждой по её цвету надо поднести прекрасные цветы и одежды. Следует поднести также благовоние, светильник, жертву бали и курение из смолы гуггулу.",
+        "en": "Offer fine flowers and clothes to each according to its colour. Offer fragrant paste, a lamp, a bali offering and incense of guggulu resin as well."
+      },
+      "commentary": {
+        "ru": "Восстановление названия цветов предположительно.",
+        "en": "The flower name is tentatively restored."
+      }
     },
     {
       "id": "v16",
       "number": "16",
       "kind": "shloka",
       "devanagari": "यस्य ग्रहस्य यद्द्रव्यमन्नं यस्य च यत् प्रियम् ।\nतच्च तस्यै प्रदातव्यं भक्तियुक्तेन चेतसा",
-      "iast": "yasya grahasya yaddravyamannaṃ yasya ca yat priyam |\ntacca tasyai pradātavyaṃ bhaktiyuktena cetasā"
+      "iast": "yasya grahasya yaddravyamannaṃ yasya ca yat priyam |\ntacca tasyai pradātavyaṃ bhaktiyuktena cetasā",
+      "workingTranslation": {
+        "ru": "Какое вещество и какая пища милы каждой грахе, то и следует подносить ей с сердцем, полным преданности.",
+        "en": "Whatever substance and food each graha loves, offer these to it with a heart full of devotion."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "आकृष्णेन इमं देवा अग्निर्मूर्धा दिवः ककुत् ।\nउद्बुध्यस्वेति मन्त्रांश्च जपेदथ बृहस्पते",
-      "iast": "ākṛṣṇena imaṃ devā agnirmūrdhā divaḥ kakut |\nudbudhyasveti mantrāṃśca japedatha bṛhaspate"
+      "iast": "ākṛṣṇena imaṃ devā agnirmūrdhā divaḥ kakut |\nudbudhyasveti mantrāṃśca japedatha bṛhaspate",
+      "workingTranslation": {
+        "ru": "Следует повторять мантры «А Кришнена», «Имам дева», «Агнир мурдха дивах какут», «Удбудхьясва», затем «Брихаспате»…",
+        "en": "One should recite the mantras “Ā kṛṣṇena”, “Imaṃ devā”, “Agnir mūrdhā divaḥ kakut”, “Udbudhyasva”, then “Bṛhaspate”…"
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "अन्नात् परिश्रुतश्चेति शन्नो देवीरभीष्टये ।\nकया नश्चित्र इत्येवं केतु कृण्वन्निमांस्तथा",
-      "iast": "annāt pariśrutaśceti śanno devīrabhīṣṭaye |\nkayā naścitra ityevaṃ ketu kṛṇvannimāṃstathā"
+      "iast": "annāt pariśrutaśceti śanno devīrabhīṣṭaye |\nkayā naścitra ityevaṃ ketu kṛṇvannimāṃstathā",
+      "workingTranslation": {
+        "ru": "…«Аннат паришрутах», «Шам но девир абхиштае», «Кая наш читра» и также «Кету кринван».",
+        "en": "…“Annāt pariśrutaḥ”, “Śaṃ no devīr abhīṣṭaye”, “Kayā naś citra” and likewise “Ketu kṛṇvan”."
+      },
+      "commentary": {
+        "ru": "Возможны иные окончания при отделении вводных слов.",
+        "en": "Separating the introductory words may give different endings."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "सप्त रुद्रा दिशो नन्दा नवचन्द्रा नृपास्तथा ।\nत्रिपक्षा अष्टचन्द्राश्च सप्तचन्द्रास्तथैव च",
-      "iast": "sapta rudrā diśo nandā navacandrā nṛpāstathā |\ntripakṣā aṣṭacandrāśca saptacandrāstathaiva ca"
+      "iast": "sapta rudrā diśo nandā navacandrā nṛpāstathā |\ntripakṣā aṣṭacandrāśca saptacandrāstathaiva ca",
+      "workingTranslation": {
+        "ru": "Семь, «Рудры», «стороны света», «Нанды», «девять, Луна», «цари», «три, половины месяца», «восемь, Луна» и «семь, Луна»…",
+        "en": "Seven, “Rudras”, “directions”, “Nandas”, “nine, moon”, “kings”, “three, fortnights”, “eight, moon” and “seven, moon”…"
+      },
+      "commentary": {
+        "ru": "Наименее явно значение nṛpa «цари», принято 16.",
+        "en": "The least certain value is that of nṛpa, “kings”, taken as 16."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "इमाः संख्याः सहस्रघ्ना जपसंख्याः प्रकीर्तिताः ।\nक्रमादर्कादिखेटानां प्रीत्यर्थं द्विजपुङ्गव",
-      "iast": "imāḥ saṃkhyāḥ sahasraghnā japasaṃkhyāḥ prakīrtitāḥ |\nkramādarkādikheṭānāṃ prītyarthaṃ dvijapuṅgava"
+      "iast": "imāḥ saṃkhyāḥ sahasraghnā japasaṃkhyāḥ prakīrtitāḥ |\nkramādarkādikheṭānāṃ prītyarthaṃ dvijapuṅgava",
+      "workingTranslation": {
+        "ru": "…эти числа, умноженные на тысячу, о лучший из дваждырождённых, и называют числами повторений для умилостивления кхет по порядку начиная с Арки.",
+        "en": "…these numbers multiplied by a thousand, O foremost of the twice-born, are the prescribed counts of recitations to please the kheṭas in order beginning with Arka."
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "अर्कः पलाशः खदिरस्त्वपामार्गस्तु पिप्पलः ।\nउदुम्बरः शमी दुर्वा कुशाश्च समिधः क्रमात्",
-      "iast": "arkaḥ palāśaḥ khadirastvapāmārgastu pippalaḥ |\nudumbaraḥ śamī durvā kuśāśca samidhaḥ kramāt"
+      "iast": "arkaḥ palāśaḥ khadirastvapāmārgastu pippalaḥ |\nudumbaraḥ śamī durvā kuśāśca samidhaḥ kramāt",
+      "workingTranslation": {
+        "ru": "Для огненных приношений по порядку служат арка, палаша, кхадира, апамарга, пиппала, удумбара, шами, дурва и куша.",
+        "en": "The fuel for the fire offerings is, in order, arka, palāśa, khadira, apāmārga, pippala, udumbara, śamī, dūrvā and kuśa."
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "होतव्या मधुसर्पिभ्यां दध्ना क्षीरेण वा युताः ।\nएकैकस्य त्वष्ट शतमष्टाविंशतिरेव वा",
-      "iast": "hotavyā madhusarpibhyāṃ dadhnā kṣīreṇa vā yutāḥ |\nekaikasya tvaṣṭa śatamaṣṭāviṃśatireva vā"
+      "iast": "hotavyā madhusarpibhyāṃ dadhnā kṣīreṇa vā yutāḥ |\nekaikasya tvaṣṭa śatamaṣṭāviṃśatireva vā",
+      "workingTranslation": {
+        "ru": "Их следует приносить в огонь с мёдом и топлёным маслом, с простоквашей или с молоком, для каждой [грахи] по сто восемь или по двадцать восемь.",
+        "en": "Offer them in the fire with honey and clarified butter, with curds or with milk, a hundred and eight or twenty-eight for each [graha]."
+      },
+      "commentary": {
+        "ru": "Возможен разбор «восемьсот».",
+        "en": "Possibly “eight hundred”."
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "गुडैदनं पायसं च हविष्यं क्षीरषाष्टिकम् ।\nदध्योदनं हविश्चूर्णं मांसं चित्रान्नमेव च",
-      "iast": "guḍaidanaṃ pāyasaṃ ca haviṣyaṃ kṣīraṣāṣṭikam |\ndadhyodanaṃ haviścūrṇaṃ māṃsaṃ citrānnameva ca"
+      "iast": "guḍaidanaṃ pāyasaṃ ca haviṣyaṃ kṣīraṣāṣṭikam |\ndadhyodanaṃ haviścūrṇaṃ māṃsaṃ citrānnameva ca",
+      "workingTranslation": {
+        "ru": "Рис с неочищенным сахаром, молочная каша, жертвенная пища, шестидесятидневный рис в молоке, рис с простоквашей, хавис, мука, мясо и пёстрый рис…",
+        "en": "Rice with unrefined sugar, milk pudding, sacrificial food, sixty-day rice cooked in milk, rice with curds, havis, flour, meat and variegated rice…"
+      },
+      "commentary": {
+        "ru": "Возможно, это одно блюдо из размолотого приношения.",
+        "en": "This may be a single dish made from the ground offering."
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "दद्याद् ग्रहक्रमादेवं विप्रेभ्यो भोजनं द्विज ।\nशक्तितो वा यथालाभं देयं सत्कारपूर्वकम्",
-      "iast": "dadyād grahakramādevaṃ viprebhyo bhojanaṃ dvija |\nśaktito vā yathālābhaṃ deyaṃ satkārapūrvakam"
+      "iast": "dadyād grahakramādevaṃ viprebhyo bhojanaṃ dvija |\nśaktito vā yathālābhaṃ deyaṃ satkārapūrvakam",
+      "workingTranslation": {
+        "ru": "…в таком порядке грах, о дваждырождённый, следует подать брахманам в пищу. Или же пусть с почтением подадут то, что есть, сообразно возможностям.",
+        "en": "…should be served to Brahmins in this order of the grahas, O twice-born one. Or let one respectfully serve what is available, according to one’s means."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "धेनुः शङ्खस्तथाऽनड्वान् हेम वासो हयः क्रमात् ।\nकृष्णा गौरायसं छाग एता रव्यादिदक्षिणाः",
-      "iast": "dhenuḥ śaṅkhastathā'naḍvān hema vāso hayaḥ kramāt |\nkṛṣṇā gaurāyasaṃ chāga etā ravyādidakṣiṇāḥ"
+      "iast": "dhenuḥ śaṅkhastathā'naḍvān hema vāso hayaḥ kramāt |\nkṛṣṇā gaurāyasaṃ chāga etā ravyādidakṣiṇāḥ",
+      "workingTranslation": {
+        "ru": "Дойная корова, раковина, вол, золото, одежда, конь, чёрная корова, железо и козёл — таковы по порядку дакшины для Рави и следующих за ним грах.",
+        "en": "A milch cow, a conch, an ox, gold, cloth, a horse, a black cow, iron and a goat are the dakṣiṇās in order for Ravi and the grahas that follow him."
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "यस्य यश्च यदा दुःस्थः स तं यत्नेन पूजयेत् ।\nएषां धात्रा वरो दत्तः पूजिताः पूजयिष्यथ",
-      "iast": "yasya yaśca yadā duḥsthaḥ sa taṃ yatnena pūjayet |\neṣāṃ dhātrā varo dattaḥ pūjitāḥ pūjayiṣyatha"
+      "iast": "yasya yaśca yadā duḥsthaḥ sa taṃ yatnena pūjayet |\neṣāṃ dhātrā varo dattaḥ pūjitāḥ pūjayiṣyatha",
+      "workingTranslation": {
+        "ru": "Когда какая-либо граха расположена у человека неблагоприятно, пусть он усердно чтит её. Творец даровал им такой дар — «Когда вас почтут, вы почтите [в ответ]».",
+        "en": "Whenever a graha is ill placed for a person, let that person worship it diligently. The Creator granted them this boon, “When honoured, you shall honour [in return].”"
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "मानवानां ग्रहाधीना उञ्छ्रायाः पतनानि च ।\nभावाऽभावौ च जगतां तस्मात् पूज्यतमा ग्रहाः",
-      "iast": "mānavānāṃ grahādhīnā uñchrāyāḥ patanāni ca |\nbhāvā'bhāvau ca jagatāṃ tasmāt pūjyatamā grahāḥ"
+      "iast": "mānavānāṃ grahādhīnā uñchrāyāḥ patanāni ca |\nbhāvā'bhāvau ca jagatāṃ tasmāt pūjyatamā grahāḥ",
+      "workingTranslation": {
+        "ru": "От грах зависят взлёты и падения людей, возникновение и исчезновение миров. Поэтому грахи более всего достойны почитания.",
+        "en": "The rise and fall of men and the coming into being and passing away of worlds depend on the grahas. The grahas are therefore most worthy of worship."
+      }
     }
   ]
 }

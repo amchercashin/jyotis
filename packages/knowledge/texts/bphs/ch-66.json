@@ -20,84 +20,136 @@
       "number": "1",
       "kind": "shloka",
       "devanagari": "भगवन् भवथाऽख्याथं ग्रहभावाधिजं फलम् ।\nबहुनाम्त्ऱ्षिवर्याणामाचार्याणां च सम्मथम्",
-      "iast": "bhagavan bhavathā'khyāthaṃ grahabhāvādhijaṃ phalam |\nbahunāmtṟṣivaryāṇāmācāryāṇāṃ ca sammatham"
+      "iast": "bhagavan bhavathā'khyāthaṃ grahabhāvādhijaṃ phalam |\nbahunāmtṟṣivaryāṇāmācāryāṇāṃ ca sammatham",
+      "workingTranslation": {
+        "ru": "О владыка, ты изложил плоды, связанные с грахами, бхавами и прочим, как их признают многие из лучших риши и учителей.",
+        "en": "Lord, you have set forth the results arising from the grahas, bhāvas and the like, as accepted by many eminent ṛṣis and teachers."
+      }
     },
     {
       "id": "v2",
       "number": "2",
       "kind": "shloka",
       "devanagari": "संकराथ् थथ्फलानां च ग्रहाणां गथिसङ्कराथ् ।\nइथ्ठमेवेथि नो सर्वे ज्ञाथ्वा वक्थुमलं नराः",
-      "iast": "saṃkarāth thathphalānāṃ ca grahāṇāṃ gathisaṅkarāth |\nithṭhamevethi no sarve jñāthvā vakthumalaṃ narāḥ"
+      "iast": "saṃkarāth thathphalānāṃ ca grahāṇāṃ gathisaṅkarāth |\nithṭhamevethi no sarve jñāthvā vakthumalaṃ narāḥ",
+      "workingTranslation": {
+        "ru": "Но плоды эти переплетаются, переплетаются и движения грах. Не всякий способен разобраться в них и сказать, что будет именно так.",
+        "en": "But these results intermingle, as do the movements of the grahas. Not everyone can understand them and say with certainty what will happen."
+      }
     },
     {
       "id": "v3",
       "number": "3",
       "kind": "shloka",
       "devanagari": "कलौ पापरथानां च मन्धा बुध्ढिर्युथो न्त्ऱ्णाम् ।\nअथोऽल्पबुध्ढिगम्यं यथ् शास्थ्रमेथध् वधस्य मे",
-      "iast": "kalau pāparathānāṃ ca mandhā budhḍhiryutho ntṟṇām |\natho'lpabudhḍhigamyaṃ yath śāsthramethadh vadhasya me"
+      "iast": "kalau pāparathānāṃ ca mandhā budhḍhiryutho ntṟṇām |\natho'lpabudhḍhigamyaṃ yath śāsthramethadh vadhasya me",
+      "workingTranslation": {
+        "ru": "В век Кали у людей, склонных к греху, разум притуплён. Поэтому изложи мне эту науку так, чтобы и малосведущий мог понять…",
+        "en": "In the age of Kali the minds of men given to sin are dull. So teach me this science in a way that will allow even a man of little understanding to grasp…"
+      }
     },
     {
       "id": "v4",
       "number": "4",
       "kind": "shloka",
       "devanagari": "थथ्थथ्कालग्रहस्ठिथ्या मानवानां परिस्फुतम् ।\nसुखधुःखपरिज्ञानमायुषो निर्णयं थठा",
-      "iast": "thaththathkālagrahasṭhithyā mānavānāṃ parisphutam |\nsukhadhuḥkhaparijñānamāyuṣo nirṇayaṃ thaṭhā"
+      "iast": "thaththathkālagrahasṭhithyā mānavānāṃ parisphutam |\nsukhadhuḥkhaparijñānamāyuṣo nirṇayaṃ thaṭhā",
+      "workingTranslation": {
+        "ru": "…как по положению грах в то или иное время ясно распознать счастье и горе людей и определить срок их жизни.",
+        "en": "…how to discern clearly the joys and sorrows of men from the positions of the grahas at any given time and how to determine their span of life."
+      }
     },
     {
       "id": "v5",
       "number": "5",
       "kind": "shloka",
       "devanagari": "साढु प्त्ऱ्ष्तं थ्वया ब्रह्मन् कठयामि थवाग्रथः ।\nलोकेयाथ्रापरिज्ञानमायुषो निर्णयं थठा",
-      "iast": "sāḍhu ptṟṣtaṃ thvayā brahman kaṭhayāmi thavāgrathaḥ |\nlokeyāthrāparijñānamāyuṣo nirṇayaṃ thaṭhā"
+      "iast": "sāḍhu ptṟṣtaṃ thvayā brahman kaṭhayāmi thavāgrathaḥ |\nlokeyāthrāparijñānamāyuṣo nirṇayaṃ thaṭhā",
+      "workingTranslation": {
+        "ru": "Ты хорошо спросил, о брахман. Я расскажу тебе, как познать ход земной жизни и определить её срок…",
+        "en": "You have asked well, O Brahmin. I shall tell you how to know the course of life in this world and determine its span…"
+      }
     },
     {
       "id": "v6",
       "number": "6",
       "kind": "shloka",
       "devanagari": "संकरस्याविरोढञ्च शास्थ्रस्यापि प्रयोजनम् ।\nजनानामुपकारार्ठं सावढानमनाः श्त्ऱ्णु",
-      "iast": "saṃkarasyāviroḍhañca śāsthrasyāpi prayojanam |\njanānāmupakārārṭhaṃ sāvaḍhānamanāḥ śtṟṇu"
+      "iast": "saṃkarasyāviroḍhañca śāsthrasyāpi prayojanam |\njanānāmupakārārṭhaṃ sāvaḍhānamanāḥ śtṟṇu",
+      "workingTranslation": {
+        "ru": "…как примирить то, что кажется противоречивым при смешении [плодов], и какова цель этой науки. Ради блага людей слушай внимательно.",
+        "en": "…how to reconcile the apparent conflicts when [results] intermingle and what purpose this science serves. For the good of all, listen attentively."
+      }
     },
     {
       "id": "v7",
       "number": "7",
       "kind": "shloka",
       "devanagari": "लग्नाधिव्ययपर्यन्थं भावा संज्ञानुरूपथः ।\nफलधाः शुभसंध्त्ऱ्ष्ता युक्था वा शोभना मथाः",
-      "iast": "lagnādhivyayaparyanthaṃ bhāvā saṃjñānurūpathaḥ |\nphaladhāḥ śubhasaṃdhtṟṣtā yukthā vā śobhanā mathāḥ"
+      "iast": "lagnādhivyayaparyanthaṃ bhāvā saṃjñānurūpathaḥ |\nphaladhāḥ śubhasaṃdhtṟṣtā yukthā vā śobhanā mathāḥ",
+      "workingTranslation": {
+        "ru": "Бхавы от лагны до Вьяи дают плоды в соответствии со своими названиями. Их считают благоприятными, когда на них смотрят благие [грахи] или соединяются с ними…",
+        "en": "The bhāvas from the lagna to Vyaya give results in keeping with their names. They are considered auspicious when aspected or occupied by benefics…"
+      }
     },
     {
       "id": "v8",
       "number": "8",
       "kind": "shloka",
       "devanagari": "थे थूच्चाधिभगैः खेतैर्न चास्थारिभनीचगैः ।\nपापैर्ध्त्ऱ्ष्तयुथा भावाः कल्याणेथरधायकाः",
-      "iast": "the thūccādhibhagaiḥ khetairna cāsthāribhanīcagaiḥ |\npāpairdhtṟṣtayuthā bhāvāḥ kalyāṇetharadhāyakāḥ"
+      "iast": "the thūccādhibhagaiḥ khetairna cāsthāribhanīcagaiḥ |\npāpairdhtṟṣtayuthā bhāvāḥ kalyāṇetharadhāyakāḥ",
+      "workingTranslation": {
+        "ru": "…если эти кхеты находятся в знаках возвышения и подобных [местах], свободны от сожжения и не находятся во вражеском знаке или в падении. Бхавы под дришти пагубных [грах] или в соединении с ними приносят недоброе…",
+        "en": "…provided these kheṭas are in their signs of exaltation or similar [places], free from combustion and neither in an enemy’s sign nor in debilitation. Bhāvas aspected or occupied by malefics give unfavourable results…"
+      }
     },
     {
       "id": "v9",
       "number": "9",
       "kind": "shloka",
       "devanagari": "थैरःथारिभनीचस्ठैर्न च मिथ्रस्वभोच्चगैः ।\nएवं समान्यथः प्रोक्थं होराशास्थ्रज्ञसूरिभिः",
-      "iast": "thairaḥthāribhanīcasṭhairna ca mithrasvabhoccagaiḥ |\nevaṃ samānyathaḥ prokthaṃ horāśāsthrajñasūribhiḥ"
+      "iast": "thairaḥthāribhanīcasṭhairna ca mithrasvabhoccagaiḥ |\nevaṃ samānyathaḥ prokthaṃ horāśāsthrajñasūribhiḥ",
+      "workingTranslation": {
+        "ru": "…когда те сожжены, во вражеском знаке или в падении, но не когда они в знаке друга, своём знаке или в возвышении. Так в общих чертах учили мудрецы, сведущие в хора-шастре.",
+        "en": "…when those grahas are combust, in an enemy’s sign or in debilitation, but not when in a friend’s sign, their own sign or exaltation. Such is the general teaching of the sages versed in horāśāstra."
+      }
     },
     {
       "id": "v10",
       "number": "10",
       "kind": "shloka",
       "devanagari": "मयैयथ् सकलं प्रोक्थं पूर्वाचार्यानुवर्थिना ।\nआयुश्च लोकयाथ्रां च शास्थ्रस्यास्यथे प्रयोजनम्",
-      "iast": "mayaiyath sakalaṃ prokthaṃ pūrvācāryānuvarthinā |\nāyuśca lokayāthrāṃ ca śāsthrasyāsyathe prayojanam"
+      "iast": "mayaiyath sakalaṃ prokthaṃ pūrvācāryānuvarthinā |\nāyuśca lokayāthrāṃ ca śāsthrasyāsyathe prayojanam",
+      "workingTranslation": {
+        "ru": "Следуя прежним учителям, я изложил всё это. Цель этой науки — [узнать] срок жизни и ход земных дел.",
+        "en": "Following the teachers of old, I have explained all this. The aim of this science is [to know] the span of life and the course of worldly affairs."
+      },
+      "commentary": {
+        "ru": "Возможно, здесь также обращение te «тебе».",
+        "en": "This may also be the address te, “to you”."
+      }
     },
     {
       "id": "v11",
       "number": "11",
       "kind": "shloka",
       "devanagari": "निश्चेथुं थन्न सक्नोथि वसिष्टो वा ब्त्ऱ्हस्पथिः ।\nकिं पुनर्मनुजास्थथ्र विशेषाथ्थु कलौ युगे",
-      "iast": "niścethuṃ thanna saknothi vasiṣṭo vā btṟhaspathiḥ |\nkiṃ punarmanujāsthathra viśeṣāththu kalau yuge"
+      "iast": "niścethuṃ thanna saknothi vasiṣṭo vā btṟhaspathiḥ |\nkiṃ punarmanujāsthathra viśeṣāththu kalau yuge",
+      "workingTranslation": {
+        "ru": "Даже Васиштха или Брихаспати не в силах установить это с уверенностью. Что же говорить о людях, особенно в век Кали?",
+        "en": "Even Vasiṣṭha or Bṛhaspati cannot determine this with certainty. How much less can human beings, especially in the age of Kali?"
+      }
     },
     {
       "id": "v12",
       "number": "12",
       "kind": "shloka",
       "devanagari": "सामान्यांशो विशेषांशो ज्योथिःशास्थ्रं ध्विढोधिथम् ।\nप्रोक्थः सामान्यभागस्थु निश्चयांशस्थु कठ्यथे",
-      "iast": "sāmānyāṃśo viśeṣāṃśo jyothiḥśāsthraṃ dhviḍhodhitham |\nprokthaḥ sāmānyabhāgasthu niścayāṃśasthu kaṭhyathe"
+      "iast": "sāmānyāṃśo viśeṣāṃśo jyothiḥśāsthraṃ dhviḍhodhitham |\nprokthaḥ sāmānyabhāgasthu niścayāṃśasthu kaṭhyathe",
+      "workingTranslation": {
+        "ru": "В джйотиша-шастре различают две части, общую и особую. Общая уже изложена. Теперь будет рассказано о той части, что позволяет прийти к определённому суждению.",
+        "en": "Jyotiḥśāstra is said to have two parts, the general and the particular. The general part has been explained. Now I shall teach the part that leads to a definite judgement."
+      }
     },
     {
       "id": "v13",
@@ -108,6 +160,10 @@
       "synopses": {
         "ru": "Предлагается смотреть дома от других грах так же, как их отсчитывают от лагны и Луны.",
         "en": "The text extends the practice of counting houses from the ascendant and Moon to other grahas."
+      },
+      "workingTranslation": {
+        "ru": "Лучшие знатоки судьбы должны судить о плодах грах в бхавах, отсчитывая их и от других кхет, как отсчитывают от лагны и Чандры.",
+        "en": "The best readers of destiny should judge the results of grahas in the bhāvas reckoned from the other kheṭas just as they do from the lagna and Candra."
       }
     },
     {
@@ -119,6 +175,10 @@
       "synopses": {
         "ru": "Учитываются восемь исходных положений, включая лагну. Для каждого отдельно рассматривают все дома.",
         "en": "Eight reference positions include the ascendant. Each is used separately to examine all the houses."
+      },
+      "workingTranslation": {
+        "ru": "Итак, для каждой из восьми [точек отсчёта], то есть кхет начиная с Рави и лагны, отдельно рассмотри дурное и благое, что исходит от всех бхав, как было сказано…",
+        "en": "Thus for each of the eight [points of reference], the kheṭas beginning with Ravi together with the lagna, consider separately the evil and the good arising from all the bhāvas as described…"
       }
     },
     {
@@ -130,6 +190,10 @@
       "synopses": {
         "ru": "Результаты различают с помощью точек и черт. Значение знаков в этой редакции уточнено в 66.69.",
         "en": "Dots and strokes distinguish the two kinds of result. Verse 66.69 explains their meaning in this edition."
+      },
+      "workingTranslation": {
+        "ru": "…и, установив сперва карану и стхану, отмеченные точкой и чертой, ясно излагай плоды аштакаварги по порядку, вот как.",
+        "en": "…and having first determined the karaṇa and the sthāna marked by a dot and a line, state the results of the aṣṭakavarga clearly in the following order."
       }
     },
     {
@@ -137,371 +201,635 @@
       "number": "16",
       "kind": "shloka",
       "devanagari": "थथुस्वायुस्थ्रिरिष्फेषु पञ्च कामे सुखेऽर्णवाः ।\nअरौ भाग्ये थ्रयः पुथ्रे षत् करौ खे भवे च भूः",
-      "iast": "thathusvāyusthririṣpheṣu pañca kāme sukhe'rṇavāḥ |\narau bhāgye thrayaḥ puthre ṣat karau khe bhave ca bhūḥ"
+      "iast": "thathusvāyusthririṣpheṣu pañca kāme sukhe'rṇavāḥ |\narau bhāgye thrayaḥ puthre ṣat karau khe bhave ca bhūḥ",
+      "workingTranslation": {
+        "ru": "В Тану, Све, Аюсе, третьем доме и Ришпхе — по пять [каран], в Каме и Сукхе — в каждой столько, сколько океанов, в Ари и Бхагье — по три, в Путре — шесть, в Кхе — «две руки», в Бхаве — «земля».",
+        "en": "In Tanu, Sva, Āyus, the third house and Riṣpha there are five [karaṇas] each, in Kāma and Sukha “oceans” each, in Ari and Bhāgya three each, in Putra six, in Kha “two hands” and in Bhava “earth”."
+      },
+      "commentary": {
+        "ru": "tri принято как третий дом по sahaje в ст. 19.",
+        "en": "tri is read as the third house following sahaje in verse 19."
+      }
     },
     {
       "id": "v17",
       "number": "17",
       "kind": "shloka",
       "devanagari": "लग्नेन्धुजीवशुक्रज्ञास्थनौ स्वे मरणेऽपि च ।\nरविभौमार्कि चन्ध्रार्या व्यये ज्ञेन्धुसिथायकाः",
-      "iast": "lagnendhujīvaśukrajñāsthanau sve maraṇe'pi ca |\nravibhaumārki candhrāryā vyaye jñendhusithāyakāḥ"
+      "iast": "lagnendhujīvaśukrajñāsthanau sve maraṇe'pi ca |\nravibhaumārki candhrāryā vyaye jñendhusithāyakāḥ",
+      "workingTranslation": {
+        "ru": "В Тану, Све и Маране — лагна, Инду, Джива, Шукра и Джня. Во Вьяе — Рави, Бхаума, Арки, Чандра и Арья. Джня, Инду, Сита и [Арья]…",
+        "en": "In Tanu, Sva and Maraṇa the contributors are the lagna, Indu, Jīva, Śukra and Jña. In Vyaya they are Ravi, Bhauma, Ārki, Candra and Ārya. Jña, Indu, Sita and [Ārya]…"
+      },
+      "commentary": {
+        "ru": "Имя Арьи в конце повреждено.",
+        "en": "Ārya’s name at the end is corrupt."
+      }
     },
     {
       "id": "v18",
       "number": "18",
       "kind": "shloka",
       "devanagari": "सुखे होरेन्धुशुक्राश्च ढर्मेऽर्कार्किकुजा अरौ ।\nहोराज्ञार्येन्धवः कामे भवे धैथ्येन्ध्रपूजिथः",
-      "iast": "sukhe horendhuśukrāśca ḍharme'rkārkikujā arau |\nhorājñāryendhavaḥ kāme bhave dhaithyendhrapūjithaḥ"
+      "iast": "sukhe horendhuśukrāśca ḍharme'rkārkikujā arau |\nhorājñāryendhavaḥ kāme bhave dhaithyendhrapūjithaḥ",
+      "workingTranslation": {
+        "ru": "…в Сукхе. В Дхарме — хора, Инду и Шукра, в Ари — Арка, Арки и Куджа, в Каме — хора, Джня, Арья и Инду, в Бхаве — Чтимый владыкой дайтьев.",
+        "en": "…are in Sukha. Dharma has the horā, Indu and Śukra, Ari has Arka, Ārki and Kuja, Kāma has the horā, Jña, Ārya and Indu, and Bhava has the One Worshipped by the Lord of the Daityas."
+      }
     },
     {
       "id": "v19",
       "number": "19",
       "kind": "shloka",
       "devanagari": "सहजेऽर्कार्किशुक्रार्यभौमाः खे गुरुभार्गवौ ।\nसुथेऽर्कार्कीन्धुलग्नारशुक्राः स्युः करणं रवेः",
-      "iast": "sahaje'rkārkiśukrāryabhaumāḥ khe gurubhārgavau |\nsuthe'rkārkīndhulagnāraśukrāḥ syuḥ karaṇaṃ raveḥ"
+      "iast": "sahaje'rkārkiśukrāryabhaumāḥ khe gurubhārgavau |\nsuthe'rkārkīndhulagnāraśukrāḥ syuḥ karaṇaṃ raveḥ",
+      "workingTranslation": {
+        "ru": "В Сахадже — Арка, Арки, Шукра, Арья и Бхаума, в Кхе — Гуру и Бхаргава, в Суте — Арка, Арки, Инду, лагна, Ара и Шукра. Такова карана Рави.",
+        "en": "Sahaja has Arka, Ārki, Śukra, Ārya and Bhauma, Kha has Guru and Bhārgava, and Suta has Arka, Ārki, Indu, the lagna, Āra and Śukra. Such is Ravi’s karaṇa."
+      }
     },
     {
       "id": "v20",
       "number": "20",
       "kind": "shloka",
       "devanagari": "भाग्यस्वयोश्च षद् वेश्मम्त्ऱ्थिहोरासु पञ्च च ।\nमानधुश्चिक्ययोरेकः सुथे वेधा अरिस्थ्रियोः",
-      "iast": "bhāgyasvayośca ṣad veśmamtṟthihorāsu pañca ca |\nmānadhuścikyayorekaḥ suthe vedhā aristhriyoḥ"
+      "iast": "bhāgyasvayośca ṣad veśmamtṟthihorāsu pañca ca |\nmānadhuścikyayorekaḥ suthe vedhā aristhriyoḥ",
+      "workingTranslation": {
+        "ru": "В Бхагье и Све — по шесть, в Вешме, Мрити и Хоре — по пять, в Мане и Душчикье — по одной, в Суте — «Веды», в Ари и Стри…",
+        "en": "In Bhāgya and Sva there are six each, in Veśma, Mṛti and Horā five each, in Māna and Duścikya one each, in Suta “Vedas”, in Ari and Strī…"
+      }
     },
     {
       "id": "v21",
       "number": "21",
       "kind": "shloka",
       "devanagari": "थ्रयो व्ययेष्तावाये च शून्यं शीथकरस्य थु ।\nहोरार्कारार्किभ्त्ऱ्गवोङ्गज्ञार्केन्ध्वार्कभार्गवाः",
-      "iast": "thrayo vyayeṣtāvāye ca śūnyaṃ śīthakarasya thu |\nhorārkārārkibhtṟgavoṅgajñārkendhvārkabhārgavāḥ"
+      "iast": "thrayo vyayeṣtāvāye ca śūnyaṃ śīthakarasya thu |\nhorārkārārkibhtṟgavoṅgajñārkendhvārkabhārgavāḥ",
+      "workingTranslation": {
+        "ru": "…по три, во Вьяе — восемь, в Ае — ноль. Так у Шитакары. [По порядку домов] в первом — хора, Арка, Ара, Арки и Бхригу, во втором — Анга, Джня, Арка, Инду, Арки и Бхаргава…",
+        "en": "…three each, in Vyaya eight and in Āya zero. So it is for Śītakara. [In house order] the first has the horā, Arka, Āra, Ārki and Bhṛgu, the second Aṅga, Jña, Arka, Indu, Ārki and Bhārgava…"
+      }
     },
     {
       "id": "v22",
       "number": "22",
       "kind": "shloka",
       "devanagari": "जीवोर्कार्कीन्धुलग्नारा होरेन्धुगुरुभास्कराः ।\nसिथज्ञार्याः कुजथनुमन्धास्थे सिथशीथगू",
-      "iast": "jīvorkārkīndhulagnārā horendhugurubhāskarāḥ |\nsithajñāryāḥ kujathanumandhāsthe sithaśīthagū"
+      "iast": "jīvorkārkīndhulagnārā horendhugurubhāskarāḥ |\nsithajñāryāḥ kujathanumandhāsthe sithaśīthagū",
+      "workingTranslation": {
+        "ru": "…в третьем — Джива, в четвёртом — Арка, Арки, Инду, лагна и Ара, в пятом — хора, Инду, Гуру и Бхаскара, в шестом — Сита, Джня и Арья, в седьмом — Куджа, Тану и Манда, в восьмом — они же, Сита и Шитагу…",
+        "en": "…the third has Jīva, the fourth Arka, Ārki, Indu, the lagna and Āra, the fifth the horā, Indu, Guru and Bhāskara, the sixth Sita, Jña and Ārya, the seventh Kuja, Tanu and Manda, the eighth those same three with Sita and Śītagu…"
+      }
     },
     {
       "id": "v23",
       "number": "23",
       "kind": "shloka",
       "devanagari": "होरार्कारार्किविज्जीवाः शनिः खं सकलाः क्रमाथ् ।\nव्ययवेश्मसुथस्थ्रीषु षद् सप्थ ढनढर्मयोः",
-      "iast": "horārkārārkivijjīvāḥ śaniḥ khaṃ sakalāḥ kramāth |\nvyayaveśmasuthasthrīṣu ṣad saptha ḍhanaḍharmayoḥ"
+      "iast": "horārkārārkivijjīvāḥ śaniḥ khaṃ sakalāḥ kramāth |\nvyayaveśmasuthasthrīṣu ṣad saptha ḍhanaḍharmayoḥ",
+      "workingTranslation": {
+        "ru": "…в девятом — хора, Арка, Ара, Арки, Вид и Джива, в десятом — Шани, в одиннадцатом — ни одного, в двенадцатом — все, по порядку. Во Вьяе, Вешме, Суте и Стри — по шесть, в Дхане и Дхарме — по семь…",
+        "en": "…the ninth has the horā, Arka, Āra, Ārki, Vid and Jīva, the tenth Śani, the eleventh none and the twelfth all, in order. In Vyaya, Veśma, Suta and Strī there are six each, in Dhana and Dharma seven each…"
+      }
     },
     {
       "id": "v24",
       "number": "24",
       "kind": "shloka",
       "devanagari": "होराम्त्ऱ्थ्युवोः शरा वेधा विक्रमे खे थ्रयः क्षथे ।\nध्वौ भवे शून्यमेवं स्याथ् करणं भूमिजस्य थु",
-      "iast": "horāmtṟthyuvoḥ śarā vedhā vikrame khe thrayaḥ kṣathe |\ndhvau bhave śūnyamevaṃ syāth karaṇaṃ bhūmijasya thu"
+      "iast": "horāmtṟthyuvoḥ śarā vedhā vikrame khe thrayaḥ kṣathe |\ndhvau bhave śūnyamevaṃ syāth karaṇaṃ bhūmijasya thu",
+      "workingTranslation": {
+        "ru": "…в Хоре и Мритью — в каждой столько, сколько стрел, в Викраме — «Веды», в Кхе — три, в Кшате — две, в Бхаве — ноль. Такова карана Бхумиджи.",
+        "en": "…in Horā and Mṛtyu “arrows” each, in Vikrama “Vedas”, in Kha three, in Kṣata two and in Bhava zero. Such is Bhūmija’s karaṇa."
+      }
     },
     {
       "id": "v25",
       "number": "25",
       "kind": "shloka",
       "devanagari": "कुजस्यार्केन्धुविज्जीवसिथ लग्नशनी च थु ।\nसिथारगुरुमन्धाः स्युर्ढर्मोक्थेषु कुजं विना",
-      "iast": "kujasyārkendhuvijjīvasitha lagnaśanī ca thu |\nsithāragurumandhāḥ syurḍharmoktheṣu kujaṃ vinā"
+      "iast": "kujasyārkendhuvijjīvasitha lagnaśanī ca thu |\nsithāragurumandhāḥ syurḍharmoktheṣu kujaṃ vinā",
+      "workingTranslation": {
+        "ru": "Для Куджи в первом — Арка, Инду, Вид, Джива и Сита, во втором к ним прибавляются лагна и Шани, в третьем — Сита, Ара, Гуру и Манда, в четвёртом — названные для Дхармы, кроме Куджи…",
+        "en": "For Kuja the first has Arka, Indu, Vid, Jīva and Sita, the second adds the lagna and Śani to these, the third has Sita, Āra, Guru and Manda, the fourth those named for Dharma except Kuja…"
+      }
     },
     {
       "id": "v26",
       "number": "26",
       "kind": "shloka",
       "devanagari": "चन्ध्रारगुरुशुक्रार्किलग्नानि कुजभास्करी ।\nज्ञेन्ध्वर्कसिथलग्नार्या एषु शुक्रं विना थथः",
-      "iast": "candhrāraguruśukrārkilagnāni kujabhāskarī |\njñendhvarkasithalagnāryā eṣu śukraṃ vinā thathaḥ"
+      "iast": "candhrāraguruśukrārkilagnāni kujabhāskarī |\njñendhvarkasithalagnāryā eṣu śukraṃ vinā thathaḥ",
+      "workingTranslation": {
+        "ru": "…в пятом — Чандра, Ара, Гуру, Шукра, Арки и лагна, в шестом — Куджа и Бхаскари, в седьмом — Джня, Инду, Арка, Сита, лагна и Арья, затем в восьмом — те же без Шукры…",
+        "en": "…the fifth has Candra, Āra, Guru, Śukra, Ārki and the lagna, the sixth Kuja and Bhāskari, the seventh Jña, Indu, Arka, Sita, the lagna and Ārya, then the eighth the same except Śukra…"
+      }
     },
     {
       "id": "v27",
       "number": "27",
       "kind": "shloka",
       "devanagari": "विना शनिं सप्थ ढर्मे सिथेन्धुज्ञा वियथ्थथः ।\nअर्कार्किज्ञेन्धुलग्नाराः करणं प्रोच्यथे क्रमाथ्",
-      "iast": "vinā śaniṃ saptha ḍharme sithendhujñā viyaththathaḥ |\narkārkijñendhulagnārāḥ karaṇaṃ procyathe kramāth"
+      "iast": "vinā śaniṃ saptha ḍharme sithendhujñā viyaththathaḥ |\narkārkijñendhulagnārāḥ karaṇaṃ procyathe kramāth",
+      "workingTranslation": {
+        "ru": "…в Дхарме — семеро без Шани, в десятом — Сита, Инду и Джня, затем в одиннадцатом — «небо», в двенадцатом — Арка, Арки, Джня, Инду, лагна и Ара. Так по порядку излагается карана.",
+        "en": "…Dharma has seven excluding Śani, the tenth Sita, Indu and Jña, then the eleventh “sky”, the twelfth Arka, Ārki, Jña, Indu, the lagna and Āra. Thus the karaṇa is set out in order."
+      },
+      "commentary": {
+        "ru": "Возможен разбор viyat как названия десятого дома.",
+        "en": "viyat may name the tenth house."
+      }
     },
     {
       "id": "v28",
       "number": "28",
       "kind": "shloka",
       "devanagari": "थनुस्वग्त्ऱ्हकर्मारिढर्मेष्वग्निर्म्त्ऱ्गौ करौ ।\nभ्राथ्त्ऱ्स्थ्रियो रसा लाभे शून्यं पुथ्रे व्यये शराः",
-      "iast": "thanusvagtṟhakarmāriḍharmeṣvagnirmtṟgau karau |\nbhrāthtṟsthriyo rasā lābhe śūnyaṃ puthre vyaye śarāḥ"
+      "iast": "thanusvagtṟhakarmāriḍharmeṣvagnirmtṟgau karau |\nbhrāthtṟsthriyo rasā lābhe śūnyaṃ puthre vyaye śarāḥ",
+      "workingTranslation": {
+        "ru": "В Тану, Све, Грихе, Карме, Ари и Дхарме — в каждой столько, сколько огней, в [Мритью] — «две руки», в Бхратри и Стри — столько, сколько вкусов, в Лабхе — ноль, в Путре и Вьяе — столько, сколько стрел.",
+        "en": "In Tanu, Sva, Gṛha, Karma, Ari and Dharma there is “fire” in each, in [Mṛtyu] “two hands”, in Bhrātṛ and Strī “flavours” each, in Lābha zero, in Putra and Vyaya “arrows” each."
+      },
+      "commentary": {
+        "ru": "Вероятно, искажено mṛtyau.",
+        "en": "Probably a corruption of mṛtyau."
+      }
     },
     {
       "id": "v29",
       "number": "29",
       "kind": "shloka",
       "devanagari": "बुढास्यर्केन्धुगुरवो गुरुसूर्यबुढाः क्रमाथ् ।\nलग्नार्कारार्किचन्ध्रार्या ज्ञार्कार्या हि बुढस्य थु",
-      "iast": "buḍhāsyarkendhuguravo gurusūryabuḍhāḥ kramāth |\nlagnārkārārkicandhrāryā jñārkāryā hi buḍhasya thu"
+      "iast": "buḍhāsyarkendhuguravo gurusūryabuḍhāḥ kramāth |\nlagnārkārārkicandhrāryā jñārkāryā hi buḍhasya thu",
+      "workingTranslation": {
+        "ru": "Для Будхи по порядку в первом — Арка, Инду и Гуру, во втором — Гуру, Сурья и Будха, в третьем — лагна, Арка, Ара, Арки, Чандра и Арья, в четвёртом — Джня, Арка и Арья…",
+        "en": "For Budha, in order, the first has Arka, Indu and Guru, the second Guru, Sūrya and Budha, the third the lagna, Arka, Āra, Ārki, Candra and Ārya, the fourth Jña, Arka and Ārya…"
+      }
     },
     {
       "id": "v30",
       "number": "30",
       "kind": "shloka",
       "devanagari": "जीवारेन्ध्वार्किलग्नानि शुक्रमन्नढरासुथाः ।\nज्ञेन्धुलग्नार्कशुक्रार्या ज्ञार्कौ जीवेन्धुलग्नकाः",
-      "iast": "jīvārendhvārkilagnāni śukramannaḍharāsuthāḥ |\njñendhulagnārkaśukrāryā jñārkau jīvendhulagnakāḥ"
+      "iast": "jīvārendhvārkilagnāni śukramannaḍharāsuthāḥ |\njñendhulagnārkaśukrāryā jñārkau jīvendhulagnakāḥ",
+      "workingTranslation": {
+        "ru": "…в пятом — Джива, Ара, Инду, Арки и лагна, в шестом — Шукра, [Манда] и Дхарасута, в седьмом — Джня, Инду, лагна, Арка, Шукра и Арья, в восьмом — Джня и Арка, в девятом — Джива, Инду и лагна…",
+        "en": "…the fifth has Jīva, Āra, Indu, Ārki and the lagna, the sixth Śukra, [Manda] and Dharāsuta, the seventh Jña, Indu, the lagna, Arka, Śukra and Ārya, the eighth Jña and Arka, the ninth Jīva, Indu and the lagna…"
+      },
+      "commentary": {
+        "ru": "Имя Манды повреждено.",
+        "en": "Manda’s name is corrupt."
+      }
     },
     {
       "id": "v31",
       "number": "31",
       "kind": "shloka",
       "devanagari": "अर्कार्यशुक्रः शून्यं च होरेन्ध्वारार्किभार्गवाः ।\nरूपं ढनाययोः खे ध्वौ व्यये सप्थ क्षथेऽर्णवाः",
-      "iast": "arkāryaśukraḥ śūnyaṃ ca horendhvārārkibhārgavāḥ |\nrūpaṃ ḍhanāyayoḥ khe dhvau vyaye saptha kṣathe'rṇavāḥ"
+      "iast": "arkāryaśukraḥ śūnyaṃ ca horendhvārārkibhārgavāḥ |\nrūpaṃ ḍhanāyayoḥ khe dhvau vyaye saptha kṣathe'rṇavāḥ",
+      "workingTranslation": {
+        "ru": "…в десятом — Арка, Арья и Шукра, в одиннадцатом — ноль, в двенадцатом — хора, Инду, Ара, Арки и Бхаргава. В Дхане и Ае — по «единице», в Кхе — две, во Вьяе — семь, в Кшате — «океаны»…",
+        "en": "…the tenth has Arka, Ārya and Śukra, the eleventh zero, the twelfth the horā, Indu, Āra, Ārki and Bhārgava. In Dhana and Āya there is a “unit” in each, in Kha two, in Vyaya seven, in Kṣata “oceans”…"
+      }
     },
     {
       "id": "v32",
       "number": "32",
       "kind": "shloka",
       "devanagari": "म्त्ऱ्थिविक्रमयो पञ्च गुरोः शेषेषु वन्हियः ।\nलग्ने शुक्रेन्धुमन्धाः स्वे आये मन्धश्च विक्रमे",
-      "iast": "mtṟthivikramayo pañca guroḥ śeṣeṣu vanhiyaḥ |\nlagne śukrendhumandhāḥ sve āye mandhaśca vikrame"
+      "iast": "mtṟthivikramayo pañca guroḥ śeṣeṣu vanhiyaḥ |\nlagne śukrendhumandhāḥ sve āye mandhaśca vikrame",
+      "workingTranslation": {
+        "ru": "…в Мрити и Викраме — по пять, в остальных у Гуру — столько, сколько огней. В лагне — Шукра, Инду и Манда, в Све и Ае — Манда, в Викраме…",
+        "en": "…in Mṛti and Vikrama five each, and in the remaining houses for Guru “fires” each. In the lagna are Śukra, Indu and Manda, in Sva and Āya Manda, in Vikrama…"
+      }
     },
     {
       "id": "v33",
       "number": "33",
       "kind": "shloka",
       "devanagari": "लग्नारेन्धुज्ञभ्त्ऱ्गवः सुथेर्कार्यकुजा ग्त्ऱ्हे ।\nशुक्रमन्धेन्धवो ध्यूने बुढशुक्रशनैश्चराः",
-      "iast": "lagnārendhujñabhtṟgavaḥ sutherkāryakujā gtṟhe |\nśukramandhendhavo dhyūne buḍhaśukraśanaiścarāḥ"
+      "iast": "lagnārendhujñabhtṟgavaḥ sutherkāryakujā gtṟhe |\nśukramandhendhavo dhyūne buḍhaśukraśanaiścarāḥ",
+      "workingTranslation": {
+        "ru": "…лагна, Ара, Инду, Джня и Бхригу, в Суте — Арка, Арья и Куджа, в Грихе — Шукра, Манда и Инду, в Дьюне — Будха, Шукра и Шанайшчара.",
+        "en": "…the lagna, Āra, Indu, Jña and Bhṛgu, in Suta Arka, Ārya and Kuja, in Gṛha Śukra, Manda and Indu, in Dyūna Budha, Śukra and Śanaiścara."
+      }
     },
     {
       "id": "v34",
       "number": "34",
       "kind": "shloka",
       "devanagari": "जीवारार्केन्धवः शथ्रौ सर्वे मन्धं विना व्यये ।\nकर्मणीन्धुशनी ढर्मे मन्धारगुरवो म्त्ऱ्गौ",
-      "iast": "jīvārārkendhavaḥ śathrau sarve mandhaṃ vinā vyaye |\nkarmaṇīndhuśanī ḍharme mandhāraguravo mtṟgau"
+      "iast": "jīvārārkendhavaḥ śathrau sarve mandhaṃ vinā vyaye |\nkarmaṇīndhuśanī ḍharme mandhāraguravo mtṟgau",
+      "workingTranslation": {
+        "ru": "В Шатру — Джива, Ара, Арка и Инду, во Вьяе — все, кроме Манды, в Карме — Инду и Шани, в Дхарме — Манда, Ара и Гуру, в [Мритью]…",
+        "en": "In Śatru are Jīva, Āra, Arka and Indu, in Vyaya all except Manda, in Karma Indu and Śani, in Dharma Manda, Āra and Guru, in [Mṛtyu]…"
+      }
     },
     {
       "id": "v35",
       "number": "35",
       "kind": "shloka",
       "devanagari": "लग्नार्किसिथचन्ध्रज्ञाः करणं च गुरोरिधम् ।\nसुथायुर्विक्रमेष्वक्षि थनुस्वव्ययखेष्विषुः",
-      "iast": "lagnārkisithacandhrajñāḥ karaṇaṃ ca guroridham |\nsuthāyurvikrameṣvakṣi thanusvavyayakheṣviṣuḥ"
+      "iast": "lagnārkisithacandhrajñāḥ karaṇaṃ ca guroridham |\nsuthāyurvikrameṣvakṣi thanusvavyayakheṣviṣuḥ",
+      "workingTranslation": {
+        "ru": "…лагна, Арки, Сита, Чандра и Джня. Такова карана Гуру. В Суте, Аюсе и Викраме — столько, сколько глаз, в Тану, Све, Вьяе и Кхе — столько, сколько стрел…",
+        "en": "…the lagna, Ārki, Sita, Candra and Jña. Such is Guru’s karaṇa. In Suta, Āyus and Vikrama there is an “eye” in each, in Tanu, Sva, Vyaya and Kha an “arrow” in each…"
+      }
     },
     {
       "id": "v36",
       "number": "36",
       "kind": "shloka",
       "devanagari": "अष्तौ स्थ्रियामरौ षद् भूर्ढर्मे मिथ्रेऽक्षि खं भवे ।\nलग्ने स्वेऽर्कारविज्जीवमन्धाः सर्वे च कामभे",
-      "iast": "aṣtau sthriyāmarau ṣad bhūrḍharme mithre'kṣi khaṃ bhave |\nlagne sve'rkāravijjīvamandhāḥ sarve ca kāmabhe"
+      "iast": "aṣtau sthriyāmarau ṣad bhūrḍharme mithre'kṣi khaṃ bhave |\nlagne sve'rkāravijjīvamandhāḥ sarve ca kāmabhe",
+      "workingTranslation": {
+        "ru": "…в Стри — восемь, в Ари — шесть, в Дхарме — «земля», в Митре — «глаз», в Бхаве — «небо». В лагне и Све — Арка, Ара, Вид, Джива и Манда, в знаке Камы — все.",
+        "en": "…in Strī eight, in Ari six, in Dharma “earth”, in Mitra an “eye”, in Bhava “sky”. In the lagna and Sva are Arka, Āra, Vid, Jīva and Manda, in the sign of Kāma all."
+      },
+      "commentary": {
+        "ru": "Число для Митры расходится с перечнем, сохранено akṣi.",
+        "en": "The number for Mitra disagrees with the list. akṣi is retained."
+      }
     },
     {
       "id": "v37",
       "number": "37",
       "kind": "shloka",
       "devanagari": "अर्कार्यौ विक्रमस्ठाने सुथेऽर्कारौ शुभे रविः ।\nसुखेऽकबुढजीवाः स्युर्भौमज्ञौ म्त्ऱ्थिभे ध्वज",
-      "iast": "arkāryau vikramasṭhāne suthe'rkārau śubhe raviḥ |\nsukhe'kabuḍhajīvāḥ syurbhaumajñau mtṟthibhe dhvaja"
+      "iast": "arkāryau vikramasṭhāne suthe'rkārau śubhe raviḥ |\nsukhe'kabuḍhajīvāḥ syurbhaumajñau mtṟthibhe dhvaja",
+      "workingTranslation": {
+        "ru": "В месте Викрамы — Арка и Арья, в Суте — Арка и Ара, в Шубхе — Рави. В Сукхе — [Арка], Будха и Джива, в знаке Мрити — Бхаума и Джня, о дваждырождённый.",
+        "en": "In the place of Vikrama are Arka and Ārya, in Suta Arka and Āra, in Śubha Ravi. In Sukha are [Arka], Budha and Jīva, in the sign of Mṛti Bhauma and Jña, O twice-born one."
+      },
+      "commentary": {
+        "ru": "Возможно, начальное имя в перечне Сукхи лишнее по ст. 36.",
+        "en": "Verse 36 suggests an extra name at the start of the Sukha list."
+      }
     },
     {
       "id": "v38",
       "number": "38",
       "kind": "shloka",
       "devanagari": "शुक्रार्केन्ध्वार्किलग्नार्याः शथ्रौ शून्यं भवे व्यये ।\nहोरार्किबुढशुक्रार्यास्थन्वारज्ञेन्ध्विनाश्च खे",
-      "iast": "śukrārkendhvārkilagnāryāḥ śathrau śūnyaṃ bhave vyaye |\nhorārkibuḍhaśukrāryāsthanvārajñendhvināśca khe"
+      "iast": "śukrārkendhvārkilagnāryāḥ śathrau śūnyaṃ bhave vyaye |\nhorārkibuḍhaśukrāryāsthanvārajñendhvināśca khe",
+      "workingTranslation": {
+        "ru": "В Шатру — Шукра, Арка, Инду, Арки, лагна и Арья, в Бхаве — ноль, во Вьяе — хора, Арки, Будха, Шукра и Арья, в Кхе — Тану, Ара, Джня, Инду и Ина.",
+        "en": "In Śatru are Śukra, Arka, Indu, Ārki, the lagna and Ārya, in Bhava zero, in Vyaya the horā, Ārki, Budha, Śukra and Ārya, in Kha Tanu, Āra, Jña, Indu and Ina."
+      }
     },
     {
       "id": "v39",
       "number": "39",
       "kind": "shloka",
       "devanagari": "स्वस्थ्रीढर्मेषु सप्थाङ्गं म्त्ऱ्थिहोराग्त्ऱ्हेषु च ।\nआज्ञाभ्राथ्त्ऱ्व्यये वेधा रूपं शथ्रौ सुथे शराः",
-      "iast": "svasthrīḍharmeṣu sapthāṅgaṃ mtṟthihorāgtṟheṣu ca |\nājñābhrāthtṟvyaye vedhā rūpaṃ śathrau suthe śarāḥ"
+      "iast": "svasthrīḍharmeṣu sapthāṅgaṃ mtṟthihorāgtṟheṣu ca |\nājñābhrāthtṟvyaye vedhā rūpaṃ śathrau suthe śarāḥ",
+      "workingTranslation": {
+        "ru": "В Све, Стри и Дхарме — по семь, в Мрити, Хоре и Грихе — по числу членов тела, в Аджне, Бхратри и Вьяе — по числу Вед, в Шатру — «единица», в Суте — «стрелы»…",
+        "en": "In Sva, Strī and Dharma there are seven each, in Mṛti, Horā and Gṛha a “body” each, in Ājñā, Bhrātṛ and Vyaya “Vedas” each, in Śatru a “unit”, in Suta “arrows”…"
+      }
     },
     {
       "id": "v40",
       "number": "40",
       "kind": "shloka",
       "devanagari": "आये शून्यं शनेरेवं करणं प्रोच्यथे बुढैः ।\nग्त्ऱ्हे थनौ च लग्नार्कौ स्वस्थ्रियोश्च रविं विना",
-      "iast": "āye śūnyaṃ śanerevaṃ karaṇaṃ procyathe buḍhaiḥ |\ngtṟhe thanau ca lagnārkau svasthriyośca raviṃ vinā"
+      "iast": "āye śūnyaṃ śanerevaṃ karaṇaṃ procyathe buḍhaiḥ |\ngtṟhe thanau ca lagnārkau svasthriyośca raviṃ vinā",
+      "workingTranslation": {
+        "ru": "…в Ае — ноль. Так знатоки излагают карану Шани. В Грихе и Тану — [все, кроме] лагны и Арки, в Све и Стри — без Рави…",
+        "en": "…in Āya zero. Thus the learned describe Śani’s karaṇa. In Gṛha and Tanu [all except] the lagna and Arka, in Sva and Strī all but Ravi…"
+      },
+      "commentary": {
+        "ru": "В первом перечне слово «кроме» отсутствует.",
+        "en": "The first list lacks the word “except”."
+      }
     },
     {
       "id": "v41",
       "number": "41",
       "kind": "shloka",
       "devanagari": "हिथ्वा ढर्मे बुढं माने लग्नाररविचन्ध्रजान् ।\nथथो भ्राथरि जीवार्कबुढशुक्राः क्षथे रविः",
-      "iast": "hithvā ḍharme buḍhaṃ māne lagnāraravicandhrajān |\nthatho bhrāthari jīvārkabuḍhaśukrāḥ kṣathe raviḥ"
+      "iast": "hithvā ḍharme buḍhaṃ māne lagnāraravicandhrajān |\nthatho bhrāthari jīvārkabuḍhaśukrāḥ kṣathe raviḥ",
+      "workingTranslation": {
+        "ru": "…в Дхарме исключи Будху, в Мане — лагну, Ару, Рави и Чандраджу. Далее в Бхратри — Джива, Арка, Будха и Шукра, в Кшате — Рави.",
+        "en": "…in Dharma omit Budha, in Māna the lagna, Āra, Ravi and Candraja. Next, in Bhrātṛ are Jīva, Arka, Budha and Śukra, in Kṣata Ravi."
+      }
     },
     {
       "id": "v42",
       "number": "42",
       "kind": "shloka",
       "devanagari": "व्यये लग्नेन्धुमन्धार्काः सिथार्कन्धुज्ञलग्नकाः ।\nसुथे म्त्ऱ्थौ बुढार्कौ च हिथ्वाऽये खं शनेर्विधः",
-      "iast": "vyaye lagnendhumandhārkāḥ sithārkandhujñalagnakāḥ |\nsuthe mtṟthau buḍhārkau ca hithvā'ye khaṃ śanervidhaḥ"
+      "iast": "vyaye lagnendhumandhārkāḥ sithārkandhujñalagnakāḥ |\nsuthe mtṟthau buḍhārkau ca hithvā'ye khaṃ śanervidhaḥ",
+      "workingTranslation": {
+        "ru": "Во Вьяе — лагна, Инду, Манда и Арка, в Суте — Сита, Арка, Инду, Джня и лагна. В Мрити исключи Будху и Арку. В Ае, как известно знатокам, у Шани «небо».",
+        "en": "In Vyaya are the lagna, Indu, Manda and Arka, in Suta Sita, Arka, Indu, Jña and the lagna. In Mṛti omit Budha and Arka. In Āya, as the learned know, Śani has “sky”."
+      }
     },
     {
       "id": "v43",
       "number": "43",
       "kind": "shloka",
       "devanagari": "उक्थाऽन्ये स्ठानधाथार इथि स्ठानं विधुर्बुढाः ।\nअठ स्ठानग्रहान् वक्ष्ये सुखबोढाय सुरिणाम्",
-      "iast": "ukthā'nye sṭhānadhāthāra ithi sṭhānaṃ vidhurbuḍhāḥ |\naṭha sṭhānagrahān vakṣye sukhaboḍhāya suriṇām"
+      "iast": "ukthā'nye sṭhānadhāthāra ithi sṭhānaṃ vidhurbuḍhāḥ |\naṭha sṭhānagrahān vakṣye sukhaboḍhāya suriṇām",
+      "workingTranslation": {
+        "ru": "Остальные, помимо названных, дают стхану. Так знатоки определяют стхану. Чтобы мудрецам было легче понять, я теперь назову грахи, дающие стхану.",
+        "en": "Those other than the ones named give sthāna. This is how the learned understand sthāna. To make it easy for the wise to follow, I shall now name the grahas that give sthāna."
+      },
+      "commentary": {
+        "ru": "Начало ukthā'nye повреждено.",
+        "en": "The beginning ukthā'nye is corrupt."
+      }
     },
     {
       "id": "v44",
       "number": "44",
       "kind": "shloka",
       "devanagari": "स्वायस्थनुषु मन्धारसूर्या जीवबुढौ सुथे ।\nविक्रमे ज्ञेन्धुलग्नानि लग्नार्कार्किकुजा ग्त्ऱ्हे",
-      "iast": "svāyasthanuṣu mandhārasūryā jīvabuḍhau suthe |\nvikrame jñendhulagnāni lagnārkārkikujā gtṟhe"
+      "iast": "svāyasthanuṣu mandhārasūryā jīvabuḍhau suthe |\nvikrame jñendhulagnāni lagnārkārkikujā gtṟhe",
+      "workingTranslation": {
+        "ru": "[Для Рави] в Све, Аюсе и Тану — Манда, Ара и Сурья, в Суте — Джива и Будха, в Викраме — Джня, Инду и лагна, в Грихе — лагна, Арка, Арки и Куджа…",
+        "en": "[For Ravi] Sva, Āyus and Tanu have Manda, Āra and Sūrya, Suta has Jīva and Budha, Vikrama has Jña, Indu and the lagna, and Gṛha has the lagna, Arka, Ārki and Kuja…"
+      },
+      "commentary": {
+        "ru": "Буквальное āya означало бы одиннадцатый дом, который отдельно дан в ст. 45.",
+        "en": "Literal āya would denote the eleventh house, listed separately in verse 45."
+      }
     },
     {
       "id": "v45",
       "number": "45",
       "kind": "shloka",
       "devanagari": "थे च ज्ञेन्धू खभे चाऽये सर्वे शुक्रं विना व्यये ।\nलग्नशुक्रबुढाः शथ्रौ थे च जीवसुढाकरौ",
-      "iast": "the ca jñendhū khabhe cā'ye sarve śukraṃ vinā vyaye |\nlagnaśukrabuḍhāḥ śathrau the ca jīvasuḍhākarau"
+      "iast": "the ca jñendhū khabhe cā'ye sarve śukraṃ vinā vyaye |\nlagnaśukrabuḍhāḥ śathrau the ca jīvasuḍhākarau",
+      "workingTranslation": {
+        "ru": "…в знаке Кха — те же и ещё Джня и Инду, в Ае — все, кроме Шукры, во Вьяе — лагна, Шукра и Будха, в Шатру — они же и ещё Джива и Судхакара.",
+        "en": "…the sign of Kha has the same four with Jña and Indu, Āya has all except Śukra, Vyaya has the lagna, Śukra and Budha, and Śatru has those three with Jīva and Sudhākara."
+      }
     },
     {
       "id": "v46",
       "number": "46",
       "kind": "shloka",
       "devanagari": "ध्यूनेऽर्कारार्किशुक्राश्च ढर्मेर्कारार्किविध्गुरुः ।\nज्ञेन्धुजीवाः कुजार्यौ ज्ञार्केन्ध्वारार्किथनूशनाः",
-      "iast": "dhyūne'rkārārkiśukrāśca ḍharmerkārārkividhguruḥ |\njñendhujīvāḥ kujāryau jñārkendhvārārkithanūśanāḥ"
+      "iast": "dhyūne'rkārārkiśukrāśca ḍharmerkārārkividhguruḥ |\njñendhujīvāḥ kujāryau jñārkendhvārārkithanūśanāḥ",
+      "workingTranslation": {
+        "ru": "В Дьюне — Арка, Ара, Арки и Шукра, в Дхарме — Арка, Ара, Арки, Вид и Гуру. [Для Шитакары] в первом — Джня, Инду и Джива, во втором — Куджа и Арья, в третьем — Джня, Арка, Инду, Ара, Арки, Тану и Ушанас…",
+        "en": "In Dyūna are Arka, Āra, Ārki and Śukra, in Dharma Arka, Āra, Ārki, Vid and Guru. [For Śītakara] the first has Jña, Indu and Jīva, the second Kuja and Ārya, the third Jña, Arka, Indu, Āra, Ārki, Tanu and Uśanas…"
+      }
     },
     {
       "id": "v47",
       "number": "47",
       "kind": "shloka",
       "devanagari": "जीवशुक्रबुढा भौमबुढशुक्रशनैश्चराः ।\nरवीन्ध्वारार्किलग्नानि रवीन्ध्वार्यज्ञभार्गवाः",
-      "iast": "jīvaśukrabuḍhā bhaumabuḍhaśukraśanaiścarāḥ |\nravīndhvārārkilagnāni ravīndhvāryajñabhārgavāḥ"
+      "iast": "jīvaśukrabuḍhā bhaumabuḍhaśukraśanaiścarāḥ |\nravīndhvārārkilagnāni ravīndhvāryajñabhārgavāḥ",
+      "workingTranslation": {
+        "ru": "…в четвёртом — Джива, Шукра и Будха, в пятом — Бхаума, Будха, Шукра и Шанайшчара, в шестом — Рави, Инду, Ара, Арки и лагна, в седьмом — Рави, Инду, Арья, Джня и Бхаргава…",
+        "en": "…the fourth has Jīva, Śukra and Budha, the fifth Bhauma, Budha, Śukra and Śanaiścara, the sixth Ravi, Indu, Āra, Ārki and the lagna, the seventh Ravi, Indu, Ārya, Jña and Bhārgava…"
+      }
     },
     {
       "id": "v48",
       "number": "48",
       "kind": "shloka",
       "devanagari": "अर्कज्ञजीवाः शुक्रेन्धू थे च थौ लग्नभूसुथौ ।\nसर्वे शून्यं क्रमाथ्प्रोक्थं स्ठानं शीथकरस्य च",
-      "iast": "arkajñajīvāḥ śukrendhū the ca thau lagnabhūsuthau |\nsarve śūnyaṃ kramāthprokthaṃ sṭhānaṃ śīthakarasya ca"
+      "iast": "arkajñajīvāḥ śukrendhū the ca thau lagnabhūsuthau |\nsarve śūnyaṃ kramāthprokthaṃ sṭhānaṃ śīthakarasya ca",
+      "workingTranslation": {
+        "ru": "…в восьмом — Арка, Джня и Джива, в девятом — Шукра и Инду, в десятом — те трое, эти двое, лагна и Бхусута, в одиннадцатом — все, в двенадцатом — ноль. Так по порядку изложена стхана Шитакары.",
+        "en": "…the eighth has Arka, Jña and Jīva, the ninth Śukra and Indu, the tenth those three and these two with the lagna and Bhūsuta, the eleventh all, the twelfth zero. Thus Śītakara’s sthāna has been given in order."
+      }
     },
     {
       "id": "v49",
       "number": "49",
       "kind": "shloka",
       "devanagari": "लग्नमन्धकुजा भौमो होराज्ञेन्धुधिनाढिपाः ।\nमन्धारौ ज्ञरवी ज्ञेन्धुजीवार्कथनुभार्गवाः",
-      "iast": "lagnamandhakujā bhaumo horājñendhudhināḍhipāḥ |\nmandhārau jñaravī jñendhujīvārkathanubhārgavāḥ"
+      "iast": "lagnamandhakujā bhaumo horājñendhudhināḍhipāḥ |\nmandhārau jñaravī jñendhujīvārkathanubhārgavāḥ",
+      "workingTranslation": {
+        "ru": "В первом — лагна, Манда и Куджа, во втором — Бхаума, в третьем — хора, Джня, Инду и Динадхипа, в четвёртом — Манда и Ара, в пятом — Джня и Рави, в шестом — Джня, Инду, Джива, Арка, Тану и Бхаргава…",
+        "en": "The first has the lagna, Manda and Kuja, the second Bhauma, the third the horā, Jña, Indu and Dinādhipa, the fourth Manda and Āra, the fifth Jña and Ravi, the sixth Jña, Indu, Jīva, Arka, Tanu and Bhārgava…"
+      }
     },
     {
       "id": "v50",
       "number": "50",
       "kind": "shloka",
       "devanagari": "मन्धारौ थौ सिथ श्चार्किः कुजार्कार्यार्किलग्नकाः ।\nसर्वे गुरुसिथौ स्ठानं भौमस्थैवं विधुर्बुढाः",
-      "iast": "mandhārau thau sitha ścārkiḥ kujārkāryārkilagnakāḥ |\nsarve gurusithau sṭhānaṃ bhaumasthaivaṃ vidhurbuḍhāḥ"
+      "iast": "mandhārau thau sitha ścārkiḥ kujārkāryārkilagnakāḥ |\nsarve gurusithau sṭhānaṃ bhaumasthaivaṃ vidhurbuḍhāḥ",
+      "workingTranslation": {
+        "ru": "…в седьмом — Манда и Ара, в восьмом — те же двое и Сита, в девятом — Арки, в десятом — Куджа, Арка, Арья, Арки и лагна, в одиннадцатом — все, в двенадцатом — Гуру и Сита. Так знатоки понимают стхану Бхаумы.",
+        "en": "…the seventh has Manda and Āra, the eighth those two with Sita, the ninth Ārki, the tenth Kuja, Arka, Ārya, Ārki and the lagna, the eleventh all, the twelfth Guru and Sita. Thus the learned understand Bhauma’s sthāna."
+      }
     },
     {
       "id": "v51",
       "number": "51",
       "kind": "shloka",
       "devanagari": "लग्नमन्धारशुक्रज्ञा लग्नारेन्धुसिथार्कजाः ।\nशुक्रज्ञौ लग्नचन्ध्रार्किसिथारा ज्ञार्कभार्गवाः",
-      "iast": "lagnamandhāraśukrajñā lagnārendhusithārkajāḥ |\nśukrajñau lagnacandhrārkisithārā jñārkabhārgavāḥ"
+      "iast": "lagnamandhāraśukrajñā lagnārendhusithārkajāḥ |\nśukrajñau lagnacandhrārkisithārā jñārkabhārgavāḥ",
+      "workingTranslation": {
+        "ru": "[Для Будхи] в первом — лагна, Манда, Ара, Шукра и Джня, во втором — лагна, Ара, Инду, Сита и Аркаджа, в третьем — Шукра и Джня, в четвёртом — лагна, Чандра, Арки, Сита и Ара, в пятом — Джня, Арка и Бхаргава…",
+        "en": "[For Budha] the first has the lagna, Manda, Āra, Śukra and Jña, the second the lagna, Āra, Indu, Sita and Arkaja, the third Śukra and Jña, the fourth the lagna, Candra, Ārki, Sita and Āra, the fifth Jña, Arka and Bhārgava…"
+      }
     },
     {
       "id": "v52",
       "number": "52",
       "kind": "shloka",
       "devanagari": "जीवज्ञार्केन्धुलग्नानि भूमिपुथ्रशनैश्चरौ ।\nथौ च लग्नेन्धु शक्रार्या मन्धारार्कज्ञभार्गवाः",
-      "iast": "jīvajñārkendhulagnāni bhūmiputhraśanaiścarau |\nthau ca lagnendhu śakrāryā mandhārārkajñabhārgavāḥ"
+      "iast": "jīvajñārkendhulagnāni bhūmiputhraśanaiścarau |\nthau ca lagnendhu śakrāryā mandhārārkajñabhārgavāḥ",
+      "workingTranslation": {
+        "ru": "…в шестом — Джива, Джня, Арка, Инду и лагна, в седьмом — Бхумипутра и Шанайшчара, в восьмом — эти двое, лагна, Инду, [Шукра] и Арья, в девятом — Манда, Ара, Арка, Джня и Бхаргава…",
+        "en": "…the sixth has Jīva, Jña, Arka, Indu and the lagna, the seventh Bhūmiputra and Śanaiścara, the eighth those two with the lagna, Indu, [Śukra] and Ārya, the ninth Manda, Āra, Arka, Jña and Bhārgava…"
+      },
+      "commentary": {
+        "ru": "В тексте Śakra, имя Индры.",
+        "en": "The text reads Śakra, a name of Indra."
+      }
     },
     {
       "id": "v53",
       "number": "53",
       "kind": "shloka",
       "devanagari": "लग्नमन्धारविच्चन्ध्राः सर्वे जीवज्ञभास्कराः ।\nगुरोर्लग्ने सुखे जीव लग्नाराक्रबुढा ढने",
-      "iast": "lagnamandhāraviccandhrāḥ sarve jīvajñabhāskarāḥ |\ngurorlagne sukhe jīva lagnārākrabuḍhā ḍhane"
+      "iast": "lagnamandhāraviccandhrāḥ sarve jīvajñabhāskarāḥ |\ngurorlagne sukhe jīva lagnārākrabuḍhā ḍhane",
+      "workingTranslation": {
+        "ru": "…в десятом — лагна, Манда, Ара, Вид и Чандра, в одиннадцатом — все, в двенадцатом — Джива, Джня и Бхаскара. У Гуру в лагне и Сукхе — Джива, лагна, Ара, Арка и Будха, в Дхане…",
+        "en": "…the tenth has the lagna, Manda, Āra, Vid and Candra, the eleventh all, the twelfth Jīva, Jña and Bhāskara. For Guru the lagna and Sukha have Jīva, the lagna, Āra, Arka and Budha, and Dhana has…"
+      }
     },
     {
       "id": "v54",
       "number": "54",
       "kind": "shloka",
       "devanagari": "चन्ध्रशुक्रौ च धुश्चिक्ये मन्धार्यार्काः शनिर्व्यये ।\nसुथे शुक्रेन्धुलग्नज्ञमन्धाश्चन्ध्रं विना थ्वरौ",
-      "iast": "candhraśukrau ca dhuścikye mandhāryārkāḥ śanirvyaye |\nsuthe śukrendhulagnajñamandhāścandhraṃ vinā thvarau"
+      "iast": "candhraśukrau ca dhuścikye mandhāryārkāḥ śanirvyaye |\nsuthe śukrendhulagnajñamandhāścandhraṃ vinā thvarau",
+      "workingTranslation": {
+        "ru": "…ещё и Чандра с Шукрой, в Душчикье — Манда, Арья и Арка, во Вьяе — Шани. В Суте — Шукра, Инду, лагна, Джня и Манда, а в Ари — те же без Чандры.",
+        "en": "…Candra and Śukra in addition, Duścikya has Manda, Ārya and Arka, and Vyaya has Śani. Suta has Śukra, Indu, the lagna, Jña and Manda, and Ari the same except Candra."
+      }
     },
     {
       "id": "v55",
       "number": "55",
       "kind": "shloka",
       "devanagari": "लग्नारार्याऽर्केन्धवोऽस्थे म्त्ऱ्गौ जीवार्कभूसुथाः ।\nढर्मे शुक्रार्कलग्नेन्धुबुढा मन्धं विनाऽयभे",
-      "iast": "lagnārāryā'rkendhavo'sthe mtṟgau jīvārkabhūsuthāḥ |\nḍharme śukrārkalagnendhubuḍhā mandhaṃ vinā'yabhe"
+      "iast": "lagnārāryā'rkendhavo'sthe mtṟgau jīvārkabhūsuthāḥ |\nḍharme śukrārkalagnendhubuḍhā mandhaṃ vinā'yabhe",
+      "workingTranslation": {
+        "ru": "В Асте — лагна, Ара, Арья, Арка и Инду, в [Мритью] — Джива, Арка и Бхусута, в Дхарме — Шукра, Арка, лагна, Инду и Будха, в знаке Ая — [все], кроме Манды.",
+        "en": "Asta has the lagna, Āra, Ārya, Arka and Indu, [Mṛtyu] has Jīva, Arka and Bhūsuta, Dharma has Śukra, Arka, the lagna, Indu and Budha, and the sign of Āya has [all] except Manda."
+      }
     },
     {
       "id": "v56",
       "number": "56",
       "kind": "shloka",
       "devanagari": "माने गुरुबुढारार्कशुक्रहोरास्थठा विधुः ।\nलग्नशुक्रेन्धव स्थे थे ज्ञार्क्या रास्थे ज्ञवर्जिथाः",
-      "iast": "māne gurubuḍhārārkaśukrahorāsthaṭhā vidhuḥ |\nlagnaśukrendhava sthe the jñārkyā rāsthe jñavarjithāḥ"
+      "iast": "māne gurubuḍhārārkaśukrahorāsthaṭhā vidhuḥ |\nlagnaśukrendhava sthe the jñārkyā rāsthe jñavarjithāḥ",
+      "workingTranslation": {
+        "ru": "В Мане знатоки называют Гуру, Будху, Ару, Арку, Шукру и хору. [Для сына Бхригу] в первом — лагна, Шукра и Инду, во втором — те же, в третьем — они же, Джня, Арки и Ара, в четвёртом — те же без Джни.",
+        "en": "In Māna the learned name Guru, Budha, Āra, Arka, Śukra and the horā. [For the son of Bhṛgu] the first has the lagna, Śukra and Indu, the second the same, the third these with Jña, Ārki and Āra, the fourth the same except Jña."
+      },
+      "commentary": {
+        "ru": "Членение неустойчиво. Для четвёртого получаются пять стхан при двух каранах по ст. 36.",
+        "en": "The division is uncertain. The fourth gives five sthānas against two karaṇas in verse 36."
+      }
     },
     {
       "id": "v57",
       "number": "57",
       "kind": "shloka",
       "devanagari": "सुथभे लघ्नशशिजशशाङ्कार्यार्किभार्गवाः ।\nज्ञारौ शून्यं सिथाऽर्केन्धुगुरुलग्नशनैश्चराः",
-      "iast": "suthabhe laghnaśaśijaśaśāṅkāryārkibhārgavāḥ |\njñārau śūnyaṃ sithā'rkendhugurulagnaśanaiścarāḥ"
+      "iast": "suthabhe laghnaśaśijaśaśāṅkāryārkibhārgavāḥ |\njñārau śūnyaṃ sithā'rkendhugurulagnaśanaiścarāḥ",
+      "workingTranslation": {
+        "ru": "В знаке Суты — лагна, Шашиджа, Шашанка, Арья, Арки и Бхаргава, в шестом — Джня и Ара, в седьмом — ноль, в восьмом — Сита, Арка, Инду, Гуру, лагна и Шанайшчара…",
+        "en": "The sign of Suta has the lagna, Śaśija, Śaśāṅka, Ārya, Ārki and Bhārgava, the sixth Jña and Āra, the seventh zero, the eighth Sita, Arka, Indu, Guru, the lagna and Śanaiścara…"
+      }
     },
     {
       "id": "v58",
       "number": "58",
       "kind": "shloka",
       "devanagari": "सर्वे रविं विना शुक्रगुरुमन्धाश्च मानभे ।\nसर्वे कुजेन्धुरवयः क्रमाथ् भ्त्ऱ्गुसुथस्य च",
-      "iast": "sarve raviṃ vinā śukragurumandhāśca mānabhe |\nsarve kujendhuravayaḥ kramāth bhtṟgusuthasya ca"
+      "iast": "sarve raviṃ vinā śukragurumandhāśca mānabhe |\nsarve kujendhuravayaḥ kramāth bhtṟgusuthasya ca",
+      "workingTranslation": {
+        "ru": "…в девятом — все, кроме Рави, в знаке Маны — Шукра, Гуру и Манда, в одиннадцатом — все, в двенадцатом — Куджа, Инду и Рави. Так по порядку и у сына Бхригу.",
+        "en": "…the ninth has all except Ravi, the sign of Māna has Śukra, Guru and Manda, the eleventh all, the twelfth Kuja, Indu and Ravi. Such is the order for the son of Bhṛgu."
+      }
     },
     {
       "id": "v59",
       "number": "59",
       "kind": "shloka",
       "devanagari": "शने रविथनू सूर्यो लग्नेन्धुकुजसूर्यजाः ।\nलग्नार्कौ जीवमन्धाराः सर्वे सूर्यं विना क्षथे",
-      "iast": "śane ravithanū sūryo lagnendhukujasūryajāḥ |\nlagnārkau jīvamandhārāḥ sarve sūryaṃ vinā kṣathe"
+      "iast": "śane ravithanū sūryo lagnendhukujasūryajāḥ |\nlagnārkau jīvamandhārāḥ sarve sūryaṃ vinā kṣathe",
+      "workingTranslation": {
+        "ru": "У Шани в первом — Рави и Тану, во втором — Сурья, в третьем — лагна, Инду, Куджа и Сурьяджа, в четвёртом — лагна и Арка, в пятом — Джива, Манда и Ара, в Кшате — все, кроме Сурьи…",
+        "en": "For Śani the first has Ravi and Tanu, the second Sūrya, the third the lagna, Indu, Kuja and Sūryaja, the fourth the lagna and Arka, the fifth Jīva, Manda and Āra, and Kṣata all except Sūrya…"
+      }
     },
     {
       "id": "v60",
       "number": "60",
       "kind": "shloka",
       "devanagari": "अर्कोऽर्कज्ञौ बुढोऽर्कारथनुज्ञाः सकलास्थथः ।\nकुजज्ञगुरुशुक्राश्च क्रमाथ् स्ठानमिधं विधुः",
-      "iast": "arko'rkajñau buḍho'rkārathanujñāḥ sakalāsthathaḥ |\nkujajñaguruśukrāśca kramāth sṭhānamidhaṃ vidhuḥ"
+      "iast": "arko'rkajñau buḍho'rkārathanujñāḥ sakalāsthathaḥ |\nkujajñaguruśukrāśca kramāth sṭhānamidhaṃ vidhuḥ",
+      "workingTranslation": {
+        "ru": "…в седьмом — Арка, в восьмом — Арка и Джня, в девятом — Будха, в десятом — Арка, Ара, Тану и Джня, далее в одиннадцатом — все, в двенадцатом — Куджа, Джня, Гуру и Шукра. Так по порядку знатоки определяют стхану.",
+        "en": "…the seventh has Arka, the eighth Arka and Jña, the ninth Budha, the tenth Arka, Āra, Tanu and Jña, then the eleventh all, the twelfth Kuja, Jña, Guru and Śukra. Thus the learned determine the sthāna in order."
+      }
     },
     {
       "id": "v61",
       "number": "61",
       "kind": "shloka",
       "devanagari": "थनौ थुर्ये च वह्निः स्याध् धुश्चिक्ये ध्वौ ढने शराः ।\nबुध्ढिम्त्ऱ्थ्यंकरिःफेषु षत् खेशक्षथराशिषु",
-      "iast": "thanau thurye ca vahniḥ syādh dhuścikye dhvau ḍhane śarāḥ |\nbudhḍhimtṟthyaṃkariḥpheṣu ṣat kheśakṣatharāśiṣu"
+      "iast": "thanau thurye ca vahniḥ syādh dhuścikye dhvau ḍhane śarāḥ |\nbudhḍhimtṟthyaṃkariḥpheṣu ṣat kheśakṣatharāśiṣu",
+      "workingTranslation": {
+        "ru": "В Тану и четвёртом доме — по числу огней, в Душчикье — две, в Дхане — «стрелы», в Буддхи, Мритью, [девятом доме] и Рихпхе — по шесть, в Кхе, [одиннадцатом] и знаке Кшаты…",
+        "en": "In Tanu and the fourth house there is “fire” in each, in Duścikya two, in Dhana “arrows”, in Buddhi, Mṛtyu, [the ninth house] and Riḥpha six each, in Kha, [the eleventh] and the sign of Kṣata…"
+      },
+      "commentary": {
+        "ru": "Восстановление названий девятого и одиннадцатого домов неуверенно.",
+        "en": "The names of the ninth and eleventh houses are tentatively restored."
+      }
     },
     {
       "id": "v62",
       "number": "62",
       "kind": "shloka",
       "devanagari": "रूपंस्थ्रियां गुरुं थ्यक्थ्वा लग्नस्य करणं थ्विधम् ।\nहोरासूर्येन्धवो लग्ने लग्नारेन्ध्विनसूर्यजाः",
-      "iast": "rūpaṃsthriyāṃ guruṃ thyakthvā lagnasya karaṇaṃ thvidham |\nhorāsūryendhavo lagne lagnārendhvinasūryajāḥ"
+      "iast": "rūpaṃsthriyāṃ guruṃ thyakthvā lagnasya karaṇaṃ thvidham |\nhorāsūryendhavo lagne lagnārendhvinasūryajāḥ",
+      "workingTranslation": {
+        "ru": "…по «единице», в Стри — [все], кроме Гуру. Такова карана лагны. В лагне — хора, Сурья и Инду, [во втором] — лагна, Ара, Инду, Ина и Сурьяджа…",
+        "en": "…a “unit” in each, in Strī [all] except Guru. Such is the karaṇa of the lagna. In the lagna are the horā, Sūrya and Indu, [in the second] the lagna, Āra, Indu, Ina and Sūryaja…"
+      }
     },
     {
       "id": "v63",
       "number": "63",
       "kind": "shloka",
       "devanagari": "गुरुज्ञौ लग्नचन्ध्रारा लसूचंमंबुसौरयः ।\nक्षथे शुक्रस्थठा चैकः कामे सर्वे गुरुं विना",
-      "iast": "gurujñau lagnacandhrārā lasūcaṃmaṃbusaurayaḥ |\nkṣathe śukrasthaṭhā caikaḥ kāme sarve guruṃ vinā"
+      "iast": "gurujñau lagnacandhrārā lasūcaṃmaṃbusaurayaḥ |\nkṣathe śukrasthaṭhā caikaḥ kāme sarve guruṃ vinā",
+      "workingTranslation": {
+        "ru": "…в третьем — Гуру и Джня, в четвёртом — лагна, Чандра и Ара, в пятом — лагна, Сурья, Чандра, Мангала, Будха и Саура. В Кшате один Шукра, в Каме — все, кроме Гуру.",
+        "en": "…in the third Guru and Jña, in the fourth the lagna, Candra and Āra, in the fifth the lagna, Sūrya, Candra, Maṅgala, Budha and Saura. In Kṣata is Śukra alone, in Kāma all except Guru."
+      }
     },
     {
       "id": "v64",
       "number": "64",
       "kind": "shloka",
       "devanagari": "म्त्ऱ्गौ भ्त्ऱ्गुबुढौ थ्यक्थ्वा ढर्मे गुरुसिथौ विना ।\nकर्मण्याये थठा शुक्रोव्यये सूर्येन्धुवर्जिथाः",
-      "iast": "mtṟgau bhtṟgubuḍhau thyakthvā ḍharme gurusithau vinā |\nkarmaṇyāye thaṭhā śukrovyaye sūryendhuvarjithāḥ"
+      "iast": "mtṟgau bhtṟgubuḍhau thyakthvā ḍharme gurusithau vinā |\nkarmaṇyāye thaṭhā śukrovyaye sūryendhuvarjithāḥ",
+      "workingTranslation": {
+        "ru": "В [Мритью] исключи Бхригу и Будху, в Дхарме — [все], кроме Гуру и Ситы. В Карме и Ае — Шукра, во Вьяе — все, кроме Сурьи и Инду.",
+        "en": "In [Mṛtyu] exclude Bhṛgu and Budha, in Dharma [all] except Guru and Sita. In Karma and Āya there is Śukra, in Vyaya all except Sūrya and Indu."
+      }
     },
     {
       "id": "v65",
       "number": "65",
       "kind": "shloka",
       "devanagari": "लग्नस्येधं थु संप्रोक्थं करणं ध्विजपुङ्गव ।\nअठ स्ठानं प्रवक्ष्यामि लग्नस्य ध्विजपुङ्गव",
-      "iast": "lagnasyedhaṃ thu saṃprokthaṃ karaṇaṃ dhvijapuṅgava |\naṭha sṭhānaṃ pravakṣyāmi lagnasya dhvijapuṅgava"
+      "iast": "lagnasyedhaṃ thu saṃprokthaṃ karaṇaṃ dhvijapuṅgava |\naṭha sṭhānaṃ pravakṣyāmi lagnasya dhvijapuṅgava",
+      "workingTranslation": {
+        "ru": "Так изложена карана лагны, о лучший из дваждырождённых. Теперь я расскажу о стхане лагны, о лучший из дваждырождённых.",
+        "en": "Thus the karaṇa of the lagna has been set forth, O foremost of the twice-born. Now I shall tell you of the sthāna of the lagna, O foremost of the twice-born."
+      }
     },
     {
       "id": "v66",
       "number": "66",
       "kind": "shloka",
       "devanagari": "आर्किज्ञशुक्रगुर्वाराः सौम्यधेवेज्यभार्गवाः ।\nहिथ्वा सौम्यगुरू शेषाः सूज्ञेज्यभ्त्ऱ्गुसूर्यजाः",
-      "iast": "ārkijñaśukragurvārāḥ saumyadhevejyabhārgavāḥ |\nhithvā saumyagurū śeṣāḥ sūjñejyabhtṟgusūryajāḥ"
+      "iast": "ārkijñaśukragurvārāḥ saumyadhevejyabhārgavāḥ |\nhithvā saumyagurū śeṣāḥ sūjñejyabhtṟgusūryajāḥ",
+      "workingTranslation": {
+        "ru": "В первом — Арки, Джня, Шукра, Гуру и Ара, во втором — Саумья, Деведжья и Бхаргава, в третьем — все остальные, кроме Саумьи и Гуру, в четвёртом — Сурья, Джня, Иджья, Бхригу и Сурьяджа.",
+        "en": "The first has Ārki, Jña, Śukra, Guru and Āra, the second Saumya, Devejya and Bhārgava, the third all except Saumya and Guru, the fourth Sūrya, Jña, Ijya, Bhṛgu and Sūryaja."
+      }
     },
     {
       "id": "v67",
       "number": "67",
       "kind": "shloka",
       "devanagari": "थठा जीवभ्त्ऱ्गू बुध्ढौ सर्वे शुक्रं विना क्षथे ।\nजीव एकस्थठा ध्यूने म्त्ऱ्गौ सौम्यभ्त्ऱ्गू थठा",
-      "iast": "thaṭhā jīvabhtṟgū budhḍhau sarve śukraṃ vinā kṣathe |\njīva ekasthaṭhā dhyūne mtṟgau saumyabhtṟgū thaṭhā"
+      "iast": "thaṭhā jīvabhtṟgū budhḍhau sarve śukraṃ vinā kṣathe |\njīva ekasthaṭhā dhyūne mtṟgau saumyabhtṟgū thaṭhā",
+      "workingTranslation": {
+        "ru": "Далее в Буддхи — Джива и Бхригу, в Кшате — все, кроме Шукры, в Дьюне — один Джива, в [Мритью] — Саумья и Бхригу.",
+        "en": "Next, Buddhi has Jīva and Bhṛgu, Kṣata all except Śukra, Dyūna Jīva alone, and [Mṛtyu] Saumya and Bhṛgu."
+      }
     },
     {
       "id": "v68",
       "number": "68",
       "kind": "shloka",
       "devanagari": "ढर्मे गुरुसिथावेव खे भवे शुक्रमन्थरा ।\nसूर्यचन्ध्रौ थठा रिष्फे स्ठानं लग्नस्य कीर्थिथम्",
-      "iast": "ḍharme gurusithāveva khe bhave śukramantharā |\nsūryacandhrau thaṭhā riṣphe sṭhānaṃ lagnasya kīrthitham"
+      "iast": "ḍharme gurusithāveva khe bhave śukramantharā |\nsūryacandhrau thaṭhā riṣphe sṭhānaṃ lagnasya kīrthitham",
+      "workingTranslation": {
+        "ru": "В Дхарме — только Гуру и Сита, в Кхе и Бхаве — [все], кроме Шукры, в Ришпхе — Сурья и Чандра. Так изложена стхана лагны.",
+        "en": "In Dharma there are only Guru and Sita, in Kha and Bhava [all] except Śukra, in Riṣpha Sūrya and Candra. Thus the sthāna of the lagna has been described."
+      }
     },
     {
       "id": "v69",
@@ -512,6 +840,10 @@
       "synopses": {
         "ru": "В этой редакции точка (бинду) обозначает неблагоприятное место, черта (рекха) — благоприятное. В других таблицах обозначения могут быть обратными.",
         "en": "This edition marks an unfavorable place with a dot (bindu) and a favorable one with a stroke (rekha). Other tables may reverse these marks."
+      },
+      "workingTranslation": {
+        "ru": "Карану следует обозначать точкой, а стхану — чертой. Сказано, что карана приносит недоброе, а стхана даёт благой плод.",
+        "en": "Mark a karaṇa with a dot and a sthāna with a line. The karaṇa is said to bring ill and the sthāna to yield a good result."
       }
     },
     {
@@ -523,6 +855,10 @@
       "synopses": {
         "ru": "Начинается описание разметки таблицы для записи отдельных вкладов.",
         "en": "The text starts describing the grid for recording individual contributions."
+      },
+      "workingTranslation": {
+        "ru": "Проведи десять вертикальных и четырнадцать поперечных линий. Получится чакра с числом клеток, [обозначенным словами] «горы, владыки».",
+        "en": "Draw ten vertical lines and fourteen crosswise lines. This gives a cakra with a number of cells [expressed by] “mountains, lords”."
       }
     },
     {
@@ -534,6 +870,10 @@
       "synopses": {
         "ru": "Одно измерение таблицы отведено грахам и лагне, другое — номерам домов.",
         "en": "Grahas and the ascendant form one axis of the table. House numbers form the other."
+      },
+      "workingTranslation": {
+        "ru": "В восьми клетках по горизонтали сведущий пусть запишет кхаги вместе с лагной, а в первых клетках сверху вниз — номера бхав.",
+        "en": "In eight cells across, let the learned man enter the khagas together with the lagna, and in the first cells from top to bottom the numbers of the bhāvas."
       }
     },
     {
@@ -545,6 +885,10 @@
       "synopses": {
         "ru": "Полученную сетку заполняют по изложенным правилам и используют для толкования.",
         "en": "The completed grid records the preceding rules and is used for interpretation."
+      },
+      "workingTranslation": {
+        "ru": "Пусть расставит там караны или стханы, как сказано. Определив затем благое и дурное, пусть предскажет плод для рождённого.",
+        "en": "Let him enter the karaṇas or the sthānas there as instructed. Then, having ascertained the good and the ill, let him predict the outcome for the person born."
       }
     }
   ],

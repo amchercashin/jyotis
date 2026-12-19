@@ -242,7 +242,8 @@ export async function loadTreatiseChapter(
     if (
       doc.chapter !== normChapter ||
       doc.treatiseId !== treatiseId ||
-      doc.edition !== trManifest?.edition
+      doc.edition !== (chapterMeta.edition ?? trManifest?.edition) ||
+      doc.passages.length !== chapterMeta.verseCount
     )
       return null;
     corpusChapterCache.set(key, doc);

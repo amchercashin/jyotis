@@ -3,7 +3,7 @@
   "treatiseId": "bphs",
   "description": "Clean source-only inputs for a blind Codex pass; no working translations or synopses.",
   "totalChapters": 97,
-  "totalVerses": 3904,
+  "totalVerses": 3938,
   "chapters": [
     {
       "chapter": "1",
@@ -173,12 +173,12 @@
     {
       "chapter": "16",
       "file": "input/ch-016.json",
-      "verseCount": 14,
+      "verseCount": 32,
       "title": {
         "ru": "Пятый дом",
         "en": "Fifth house"
       },
-      "sha256": "dddd0e8af284d743b7b3a8f260a04dc07fc102e119151ec9dd8fccff5b030951",
+      "sha256": "8b34a7d6ba846262b6874c7a15218aec5682e840623c3d0940a18fb6a64c5f0f",
       "numberingNote": null
     },
     {
@@ -195,12 +195,12 @@
     {
       "chapter": "18",
       "file": "input/ch-018.json",
-      "verseCount": 28,
+      "verseCount": 42,
       "title": {
         "ru": "Седьмой дом",
         "en": "Seventh house"
       },
-      "sha256": "9503b560d809a54a978bd7f9683fe64e87fb0f7d4c750a2543fd03c7a34234e2",
+      "sha256": "027d4a53f890b00e022c050e32002af73675ab3397e037d42e7728f957135c61",
       "numberingNote": null
     },
     {
@@ -217,12 +217,12 @@
     {
       "chapter": "20",
       "file": "input/ch-020.json",
-      "verseCount": 15,
+      "verseCount": 32,
       "title": {
         "ru": "Девятый дом",
         "en": "Ninth house"
       },
-      "sha256": "f2a849de5a393a63d8c5c3c64d0a25dacbb1cd8400692ad5c7a3541dd58e8226",
+      "sha256": "61574816adcc735ef258c5e9ccd94c376546e25f15cc0ee97cd3018b5b6c8d21",
       "numberingNote": null
     },
     {
@@ -239,23 +239,23 @@
     {
       "chapter": "22",
       "file": "input/ch-022.json",
-      "verseCount": 22,
+      "verseCount": 11,
       "title": {
         "ru": "Одиннадцатый дом",
         "en": "Eleventh house"
       },
-      "sha256": "3ecaf46315cf82af7e8b96a63f3b0608ba1aa10f5a0efb58ebd0ed00d7fe45fd",
+      "sha256": "9412ebf7ae1b9705762a2dfcbd5fdb7dce099eeecad9fc7741ef986a92daea6f",
       "numberingNote": null
     },
     {
       "chapter": "23",
       "file": "input/ch-023.json",
-      "verseCount": 22,
+      "verseCount": 14,
       "title": {
         "ru": "Двенадцатый дом",
         "en": "Twelfth house"
       },
-      "sha256": "834ee5f9d97af51a423e12eb6aba3b264fcca075fb4bd6cc0053669fdbec0264",
+      "sha256": "19838767eec698a4c3a7b5b1f4adadc0c9c3c1cc710981f2aebe42f86442a342",
       "numberingNote": null
     },
     {
@@ -382,12 +382,12 @@
     {
       "chapter": "35",
       "file": "input/ch-035.json",
-      "verseCount": 46,
+      "verseCount": 50,
       "title": {
         "ru": "Набхаса-йоги",
         "en": "Nabhasa yogas"
       },
-      "sha256": "4abbb7a0bff0c3599fb7ffaf3e1c64c0f950e9185cdd0fd4c20bad5547d0f042",
+      "sha256": "eb4cff1d69adda51e141ecbd849e7a983cf4247a62d4adbfde930d903a84925e",
       "numberingNote": null
     },
     {
@@ -475,7 +475,7 @@
         "ru": "Расчёты долголетия",
         "en": "Longevity calculations"
       },
-      "sha256": "48ddb6bf18f9a065548d811baf5f4f7fbef3af30b1e1014013750c19e6463162",
+      "sha256": "681cdff7651104d9cb2a596a316140ada5d165afe34ac99f6846f31c687ac6ea",
       "numberingNote": null
     },
     {
@@ -1075,6 +1075,8 @@
   ],
   "notes": [
     "Chapter 60 has the number 12 twice; treat the input number sequence as authoritative and do not renumber.",
-    "Chapter 3 was translated in the pilot and is excluded from job-order.txt. input/ch-003.json stays in place only for an optional independent cross-check; the default book pass covers the other 96 chapters."
+    "Chapter 3 was translated in the pilot and is excluded from job-order.txt. input/ch-003.json stays in place only for an optional independent cross-check; the default book pass covers the other 96 chapters.",
+    "Chapters 16, 18, 20, 22, 23 and 35 follow Jhā (1952). See review/jha-1952.sources.md for page references, review/duplicate-chapters.sources.md for the first restoration and review/SUMMARY-2.md for the subsequent review.",
+    "43.18 removes a stray virāma after anusvāra in Wikisource oldid=85821."
   ]
 }
