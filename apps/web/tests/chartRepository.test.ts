@@ -1,7 +1,13 @@
 import 'fake-indexeddb/auto';
 import type { SavedChartRecord } from '@jyotish/core';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { ChartSaveConflictError, chartRepository, DEMO_CHARTS } from '../src/services/chartDb.ts';
+import { FAMOUS_CHARTS_BY_ID, famousChartToSavedRecord } from '../src/data/famousCharts.ts';
+import {
+  ChartSaveConflictError,
+  chartRepository,
+  DEMO_CHARTS,
+  stampStarterChartRecord,
+} from '../src/services/chartDb.ts';
 import { db } from '../src/services/dbSchema.ts';
 
 const { seedFingerprint: _seed, ...demoBase } = DEMO_CHARTS[0]!;
@@ -29,6 +35,37 @@ beforeEach(async () => {
 afterAll(async () => {
   db.close();
   await db.delete();
+});
+
+describe('starter upgrade in IndexedDB', () => {
+  const timestamp = '2026-12-06T12:00:01.000Z';
+  const original = stampStarterChartRecord(
+    famousChartToSavedRecord(FAMOUS_CHARTS_BY_ID.get('famous-musk-1971')!, 'ru', {
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    }),
+  );
+
+  it('updates v3 once, keeps personal charts first and lets users add Musk back', async () => {
+    await db.charts.bulkPut([DEMO_CHARTS[0]!, DEMO_CHARTS[2]!, original, BASE_RECORD]);
+    const expected = [BASE_RECORD, ...DEMO_CHARTS];
+    const lists = await Promise.all([chartRepository.list(), chartRepository.list()]);
+    expect(lists).toEqual([expected, expected]);
+    expect(await db.meta.get('seeded_v4')).toEqual({ key: 'seeded_v4', value: 'true' });
+    const restored = await chartRepository.save(original, { expectedUpdatedAt: null });
+    expect(await chartRepository.list()).toContainEqual(restored);
+  });
+
+  it('keeps the original base of a draft or bookmark even after another refresh', async () => {
+    await db.charts.put(original);
+    expect(await chartRepository.list([original.id])).toEqual([original]);
+    expect(await chartRepository.list()).toEqual([original]);
+    const saved = await chartRepository.save(
+      { ...original, notes: 'Правки из черновика' },
+      { expectedUpdatedAt: original.updatedAt },
+    );
+    expect(await chartRepository.list()).toEqual([saved]);
+  });
 });
 
 describe('chart repository optimistic concurrency', () => {

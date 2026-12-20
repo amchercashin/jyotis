@@ -11,7 +11,7 @@ import {
   Save,
   Scale,
 } from 'lucide-react';
-import type { Locale } from '../i18n/terms.ts';
+import { type Locale, UI_TEXT } from '../i18n/terms.ts';
 import { APP_BUILD_INFO } from '../services/buildInfo.ts';
 import type { AppUpdateSnapshot } from '../services/appUpdater.ts';
 
@@ -100,8 +100,8 @@ export function AppVersionCard({
     if (hasUpdate) {
       const remoteSha = snapshot.remoteVersion?.gitSha;
       return ru
-        ? `Доступна новая версия${remoteSha ? ` (${remoteSha})` : ''} — код, Джйотишпедия и библиотека карт обновятся вместе`
-        : `New version available${remoteSha ? ` (${remoteSha})` : ''} — code, Jyotishpedia & chart library update together`;
+        ? `Доступна новая версия${remoteSha ? ` (${remoteSha})` : ''} — приложение, «Знания» и «Известные карты» обновятся вместе`
+        : `New version available${remoteSha ? ` (${remoteSha})` : ''} — the app, Library and Famous Charts update together`;
     }
     if (snapshot.status === 'up_to_date') {
       return ru ? 'Установлена последняя версия' : 'You are on the latest version';
@@ -117,8 +117,8 @@ export function AppVersionCard({
         : 'Could not check for updates. Please try again later.';
     }
     return ru
-      ? 'Обновления кода, Джйотишпедии и библиотеки проверяются автоматически; ваши сохранённые карты и заметки не затрагиваются.'
-      : 'Code, Jyotishpedia & library updates are checked automatically; your saved charts and notes remain untouched.';
+      ? 'Приложение проверяет обновления автоматически. Ваши карты и заметки сохраняются.'
+      : 'The app checks for updates automatically. Your charts and notes are preserved.';
   })();
 
   const StatusIcon =
@@ -158,7 +158,7 @@ export function AppVersionCard({
             : `Jyotishpedia: ${knowledgeTermsCount} terms / ${treatisesCount} treatises`}
         </span>
         <span>
-          {ru ? `Библиотека: ${famousChartsCount} карт` : `Library: ${famousChartsCount} charts`}
+          {UI_TEXT[locale].libraryTab} · {famousChartsCount}
         </span>
       </div>
 

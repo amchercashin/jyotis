@@ -194,7 +194,12 @@ export function BirthDataDrawer({
           <button
             type="button"
             className="btn"
-            style={{ padding: '2px 7px', fontSize: 11.2 }}
+            style={{
+              padding: '2px 7px',
+              fontSize: 12,
+              minHeight: isMobileViewport ? 40 : undefined,
+            }}
+            aria-label={t.newChart}
             onClick={onNewChart}
           >
             + {t.newChart}

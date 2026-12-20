@@ -143,6 +143,7 @@ export function App() {
   const showDay = () => {
     setMobileMenuOpen(false);
     if (pediaOpen) closePedia();
+    if (!effectiveDrawerPinned) setActiveDrawer(null);
     setDayOpen(true);
   };
 
@@ -278,6 +279,7 @@ export function App() {
 
   // IndexedDB hydration, Famous Library lazy load, cross-tab sync, beforeunload & deferred boot
   const hydration = useChartHydration({
+    pinnedCharts: prefs.pinnedCharts,
     locale,
     editor,
     activeDrawer,
@@ -825,9 +827,9 @@ export function App() {
   );
 
   const openNewChartFlow = useCallback(() => {
+    if (!canLeaveChart()) return;
     setDayOpen(false);
     if (pediaOpen && pediaPresentation === 'workspace') closePedia();
-    if (!canLeaveChart()) return;
     editor.handleNewChart();
     if (isMobileViewport) {
       setMobileDbTab('data');
@@ -847,6 +849,7 @@ export function App() {
 
   const demoWelcomeBanner =
     isDemoChart &&
+    !(isMobileViewport && mobileSection === 'db') &&
     storageHealth.ownCount === 0 &&
     !prefs.dismissedHints.demoWelcome &&
     !anonymize ? (
@@ -1083,13 +1086,6 @@ export function App() {
             }}
             savedChartsCount={savedCharts.length}
             hasDbAttentionDot={Boolean(storageHealth.showReminder || storageError)}
-            onNewChart={() => {
-              setDayOpen(false);
-              if (isPediaFullscreen) closePedia();
-              if (!canLeaveChart()) return;
-              editor.handleNewChart();
-              setActiveDrawer('input');
-            }}
             hasChart={canExport}
             onOpenAi={openAiModal}
             anonymize={anonymize}
@@ -1101,11 +1097,6 @@ export function App() {
             onToggleDesktopLayout={() =>
               prefs.setDesktopLayout((m) => (m === 'studio' ? 'panorama' : 'studio'))
             }
-            onChart={() => {
-              setDayOpen(false);
-              closePedia();
-              setActiveDrawer(null);
-            }}
             pediaOpen={pediaOpen}
             onOpenPedia={togglePediaFromRail}
             isCustomPreset={editor.calcConfig.presetId === 'custom'}
@@ -1138,7 +1129,7 @@ export function App() {
             onDateValidity={setDateValid}
             onTimeValidity={setTimeValid}
             onToggleIdentity={toggleIdentity}
-            canLeaveChart={canLeaveChart}
+            onNewChart={openNewChartFlow}
             onSaveChart={() => void handleSaveChart()}
             onExportJhd={handleExportJhd}
             onRequestStorageProtection={() => void handleRequestStorageProtection()}

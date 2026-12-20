@@ -605,6 +605,7 @@ export function JyotishpediaWorkspace({
   const isDocked = presentation === 'docked';
   const isMobile = presentation === 'mobile-screen';
   const isStandalone = presentation === 'standalone';
+  const closeLabel = ru ? 'Закрыть «Знания»' : 'Close library';
   const shellRef = useRef<HTMLElement>(null);
   const backToChartRef = useRef<HTMLButtonElement>(null);
   useFocusTrap(shellRef, isMobile);
@@ -640,7 +641,7 @@ export function JyotishpediaWorkspace({
       {/* TOP HEADER BAR */}
       <header className="pedia-header">
         <div className="pedia-header-left">
-          {!isStandalone && onClose && (
+          {!isStandalone && (!isDocked || returnToDay) && onClose && (
             <button
               ref={backToChartRef}
               type="button"
@@ -653,28 +654,14 @@ export function JyotishpediaWorkspace({
                   ? ru
                     ? 'Вернуться к панчанге на день'
                     : 'Return to the daily panchanga'
-                  : isDocked
-                    ? ru
-                      ? 'Скрыть панель Джйотишпедии'
-                      : 'Close Jyotishpedia panel'
-                    : ru
-                      ? 'Вернуться к карте (Esc)'
-                      : 'Return to chart (Esc)'
+                  : ru
+                    ? 'Вернуться к карте (Esc)'
+                    : 'Return to chart (Esc)'
               }
             >
-              {isDocked && !returnToDay ? <X size={14} /> : <ArrowLeft size={14} />}
+              <ArrowLeft size={14} />
               <span className="pedia-btn-label">
-                {returnToDay
-                  ? ru
-                    ? 'Ко дню'
-                    : 'Back to day'
-                  : isDocked
-                    ? ru
-                      ? 'Скрыть'
-                      : 'Close'
-                    : ru
-                      ? 'К карте'
-                      : 'Back to chart'}
+                {returnToDay ? (ru ? 'Ко дню' : 'Back to day') : ru ? 'К карте' : 'Back to chart'}
               </span>
             </button>
           )}
@@ -811,6 +798,18 @@ export function JyotishpediaWorkspace({
             >
               <ExternalLink size={13.5} />
               <span className="pedia-btn-label">{ru ? 'Окно' : 'Window'}</span>
+            </button>
+          )}
+
+          {!isStandalone && onClose && (
+            <button
+              type="button"
+              className="btn btn-icon pedia-header-btn"
+              onClick={onClose}
+              title={closeLabel}
+              aria-label={closeLabel}
+            >
+              <X size={15} />
             </button>
           )}
 

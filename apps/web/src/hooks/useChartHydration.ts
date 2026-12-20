@@ -28,6 +28,7 @@ function loadFamousChartsModule(): Promise<typeof import('../data/famousCharts.t
 }
 
 interface UseChartHydrationParams {
+  pinnedCharts: readonly string[];
   locale: Locale;
   editor: ReturnType<typeof useChartEditor>;
   activeDrawer: DrawerTab;
@@ -49,6 +50,7 @@ interface UseChartHydrationParams {
  * sync, beforeunload dirty protection, and post-paint deferred boot tasks.
  */
 export function useChartHydration({
+  pinnedCharts,
   locale,
   editor,
   activeDrawer,
@@ -81,6 +83,7 @@ export function useChartHydration({
   const [famousById, setFamousById] =
     useState<ReadonlyMap<string, FamousChartEntry>>(STARTER_CHARTS_BY_ID);
 
+  const initialPins = useRef(pinnedCharts);
   const deferredTasksStartedRef = useRef(false);
   const localeRef = useRef(locale);
   localeRef.current = locale;
@@ -142,7 +145,7 @@ export function useChartHydration({
     markDraftHydratedRef.current();
     const initialId = activeIdRef.current;
     chartRepository
-      .list()
+      .list(draft ? [...initialPins.current, draft.record.id] : initialPins.current)
       .then((list) => {
         if (cancelled) return;
         setStorageError(null);

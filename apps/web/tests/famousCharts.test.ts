@@ -82,11 +82,11 @@ describe('FAMOUS_CHARTS dataset integrity & astronomical verification', () => {
     }
   });
 
-  it('seeds compact starter DEMO_CHARTS in Einstein → Trump → Musk order with descending updatedAt', () => {
+  it('seeds compact starter DEMO_CHARTS in Einstein → Putin → Trump order with descending updatedAt', () => {
     expect(DEMO_CHARTS.map((c) => c.id)).toEqual([
       'famous-einstein-1879',
+      'famous-putin-1952',
       'famous-trump-1946',
-      'famous-musk-1971',
     ]);
     expect(DEMO_CHARTS[0]!.updatedAt > DEMO_CHARTS[1]!.updatedAt).toBe(true);
     expect(DEMO_CHARTS[1]!.updatedAt > DEMO_CHARTS[2]!.updatedAt).toBe(true);
@@ -94,19 +94,25 @@ describe('FAMOUS_CHARTS dataset integrity & astronomical verification', () => {
       expect(isUntouchedDemoChart(demo)).toBe(true);
     }
     expect(FAMOUS_CHARTS_BY_ID.get('famous-einstein-1879')?.isStarter).toBe(true);
-    expect(FAMOUS_CHARTS_BY_ID.get('famous-putin-1952')?.isStarter).toBeUndefined();
+    expect(DEMO_CHARTS.map((c) => c.name)).toEqual([
+      'Альберт Эйнштейн',
+      'Владимир Владимирович Путин',
+      'Дональд Трамп',
+    ]);
   });
 
-  it('keeps the AA Einstein chart as the first starter and the DD Putin chart in the library only', () => {
+  it('keeps the original Rodden ratings and retains Musk in Famous Charts only', () => {
     const starters = FAMOUS_CHARTS.filter((c) => c.isStarter).map((c) => c.id);
-    expect(starters).toEqual(['famous-einstein-1879', 'famous-trump-1946', 'famous-musk-1971']);
+    expect(starters).toEqual(['famous-einstein-1879', 'famous-putin-1952', 'famous-trump-1946']);
     const einstein = FAMOUS_CHARTS[0]!;
     expect(einstein.id).toBe('famous-einstein-1879');
     expect(einstein.rodden).toBe('AA');
     const putin = FAMOUS_CHARTS_BY_ID.get('famous-putin-1952');
     expect(putin).toBeDefined();
     expect(putin?.rodden).toBe('DD');
-    expect(putin?.isStarter).toBeUndefined();
+    expect(putin?.reliability).toBe('rectified');
+    expect(FAMOUS_CHARTS_BY_ID.get('famous-musk-1971')?.nameRu).toBe('Илон Маск');
+    expect(FAMOUS_CHARTS_BY_ID.get('famous-musk-1971')?.isStarter).toBeUndefined();
   });
 
   it('still recognizes untouched legacy v1 demo charts without triggering false own-chart counts', () => {

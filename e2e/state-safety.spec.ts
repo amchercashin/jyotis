@@ -6,7 +6,7 @@ async function waitForApp(page: Page) {
   const mobile = (page.viewportSize()?.width ?? 1440) <= 820;
   await page.goto(APP, { waitUntil: 'domcontentloaded' });
   await expect(
-    page.getByRole('button', { name: mobile ? 'Ввод / База' : 'Новая карта' }),
+    page.getByRole('button', { name: mobile ? 'Ввод / База' : 'Ввод — данные карты' }),
   ).toBeVisible();
   // Wait for the first real calculation (not a fixed delay) so Save/AI/share
   // are enabled and the chart is rendered before interacting with it.
@@ -16,6 +16,11 @@ async function waitForApp(page: Page) {
     await expect(page.getByRole('button', { name: 'Ссылка' })).toBeEnabled();
   }
   await page.waitForTimeout(250);
+}
+
+async function startNewChart(page: Page) {
+  await page.getByRole('button', { name: 'Ввод — данные карты' }).click();
+  await page.locator('.sidebar-col').getByRole('button', { name: 'Новая карта' }).click();
 }
 
 async function savedCharts(page: Page) {
@@ -90,11 +95,116 @@ async function copyShareLink(page: Page, browserName: string): Promise<string> {
   return page.evaluate(() => navigator.clipboard.readText());
 }
 
+test('chart workspace returns from drawers, day and knowledge without losing the current chart', async ({
+  page,
+}) => {
+  await waitForApp(page);
+  const rail = page.locator('.activity-rail');
+  await expect(rail.getByRole('button', { name: /^(Карта|Новая карта)$/ })).toHaveCount(0);
+  const openDb = rail.getByRole('button', { name: 'База карт' });
+  await openDb.click();
+  const db = page.locator('.drawer-db-panel');
+  await expect(db.locator('.saved-list > :first-child')).toHaveText('Новая карта');
+  await expect(db.locator('.saved-item-name')).toHaveText([
+    'Альберт Эйнштейн',
+    'Владимир Владимирович Путин',
+    'Дональд Трамп',
+  ]);
+  await expect(db.locator('.saved-item').nth(1).locator('.rodden-badge')).toContainText('DD');
+  await db.getByRole('button', { name: 'Известные карты (36)' }).click();
+  await expect(db.locator('.saved-new')).toHaveCount(0);
+  await expect(db.locator('.lib-item')).toHaveCount(36);
+  await db.getByRole('button', { name: 'Мои карты (3)' }).click();
+  await db.locator('.saved-item-name').last().click();
+  const title = page.locator('.right-meta-who strong');
+  await expect(title).toHaveText('Дональд Трамп');
+  await rail.getByRole('button', { name: 'Ввод — данные карты' }).click();
+  await expect(page.getByLabel('Имя / название')).toHaveValue('Дональд Трамп');
+  await page.locator('.drawer-backdrop').click({ position: { x: 820, y: 260 } });
+  await expect(page.getByLabel('Имя / название')).toBeHidden();
+  await openDb.click();
+  await db.getByRole('button', { name: 'Закрыть', exact: true }).click();
+  await expect(db).toBeHidden();
+  await rail.getByRole('button', { name: 'День' }).click();
+  await page.locator('.day-overlay').click({ position: { x: 4, y: 4 } });
+  await expect(page.locator('.day-overlay')).toBeHidden();
+  const knowledge = rail.getByRole('button', { name: /^Знания/ });
+  for (const name of ['Закрыть «Знания»', 'К карте']) {
+    await knowledge.click();
+    await expect(page.locator('.pedia-shell')).toBeVisible();
+    await page.locator('.pedia-header').getByRole('button', { name }).click();
+    await expect(page.locator('.pedia-shell')).toBeHidden();
+    await expect(title).toHaveText('Дональд Трамп');
+  }
+});
+
+test('creating from My Charts respects cancelled edits and only adds a row after Save', async ({
+  page,
+}) => {
+  await waitForApp(page);
+  const field = page.getByLabel('Имя / название');
+  await page.getByRole('button', { name: 'Ввод — данные карты' }).click();
+  await field.fill('Мой черновик');
+  await page.getByRole('button', { name: 'База карт' }).click();
+  const create = page.locator('.saved-new');
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await create.click();
+  await expect(create).toBeVisible();
+  await expect(page.locator('.right-meta-who strong')).toHaveText('Мой черновик');
+  page.once('dialog', (dialog) => dialog.accept());
+  await create.click();
+  await expect(field).toHaveValue('Новая карта');
+  expect(await savedCharts(page)).toHaveLength(3);
+  await field.fill('Тестовая карта из базы');
+  await page.getByRole('button', { name: 'Сохранить карту' }).first().click();
+  await expect.poll(() => savedCharts(page)).toHaveLength(4);
+  await page.getByRole('button', { name: 'База карт' }).click();
+  await expect(page.locator('.saved-item-name').first()).toHaveText('Тестовая карта из базы');
+});
+
+test('Knowledge stays closable beside the chart and on a narrow phone', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'jyotish_ui_prefs_v1',
+      JSON.stringify({
+        locale: 'en',
+        pediaDockMode: 'docked',
+        theme: 'graphite',
+      }),
+    );
+  });
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto(APP, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.charts-panel svg').first()).toBeVisible();
+  await page.getByRole('button', { name: /^Library/ }).click();
+  await expect(page.locator('.presentation-docked')).toBeVisible();
+  const close = page.getByRole('button', { name: 'Close library' });
+  await close.click();
+  await expect(page.locator('.pedia-shell')).toBeHidden();
+
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.locator('.overflow-anchor [aria-controls="mobile-overflow-menu"]').click();
+  await page.getByRole('button', { name: 'Library', exact: true }).click();
+  const toggle = page.locator('.pedia-toc-toggle');
+  for (const label of ['Read', 'Index']) {
+    await expect(toggle).toHaveText(label);
+    const gap = await page.locator('.pedia-header').evaluate((header) => {
+      const left = header.querySelector('.pedia-toc-toggle')!.getBoundingClientRect();
+      const right = header.querySelector('.pedia-header-actions')!.getBoundingClientRect();
+      return right.left - left.right;
+    });
+    expect(gap).toBeGreaterThan(0);
+    await toggle.click();
+  }
+  await close.click();
+  await expect(page.locator('.mobile-nav-btn.active')).toHaveText('Charts');
+});
+
 test('S1: a new chart keeps the previous city visible and warns instead of inheriting silently', async ({
   page,
 }) => {
   await waitForApp(page);
-  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await startNewChart(page);
   await expect(page.locator('.toast')).toContainText('Локация «');
   await expect(page.locator('input[placeholder*="Город"]')).toHaveValue(/Ульм/);
   // Coordinates/zone belong to that visibly carried city, not to an empty label.
@@ -106,7 +216,7 @@ test('S2: edits autosave as a draft, survive reload with a toast, and are cleare
   page,
 }) => {
   await waitForApp(page);
-  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await startNewChart(page);
   await page.getByLabel('Имя / название').fill('E2E Draft Chart');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: /^Заметки/ }).click();
@@ -119,7 +229,7 @@ test('S2: edits autosave as a draft, survive reload with a toast, and are cleare
   // The beforeunload prompt must allow the reload, then the draft is restored.
   page.once('dialog', (dialog) => dialog.accept());
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('button', { name: 'Новая карта' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Ввод — данные карты' })).toBeVisible();
   await expect(page.locator('.toast')).toContainText('Восстановлен несохранённый черновик');
   await page.getByRole('button', { name: /^Заметки/ }).click();
   await expect(page.locator('textarea[aria-label="Заметки"]')).toHaveValue(
@@ -149,7 +259,7 @@ test('S2b: discarding the restored draft via toast clears it and returns to the 
   page,
 }) => {
   await waitForApp(page);
-  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await startNewChart(page);
   await page.getByLabel('Имя / название').fill('E2E Draft To Discard');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: /^Заметки/ }).click();
@@ -173,7 +283,7 @@ test('S3: #chart is consumed, loads the snapshot, and Save+reload does not fork 
   browserName,
 }) => {
   await waitForApp(page);
-  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await startNewChart(page);
   await page.getByLabel('Имя / название').fill('E2E Shared Link');
   await page.getByRole('button', { name: 'Сохранить карту' }).first().click();
   await expect(page.locator('.toast')).toContainText('сохранена локально');
@@ -219,7 +329,7 @@ test('S3b: a chart hash pasted into an open dirty tab asks first and consumes th
   await waitForApp(page);
   const target = await context.newPage();
   await waitForApp(target);
-  await target.getByRole('button', { name: 'Новая карта' }).click();
+  await startNewChart(target);
   await target.getByLabel('Имя / название').fill('E2E Hash Target');
   await target.getByRole('button', { name: 'Сохранить карту' }).first().click();
   await expect(target.locator('.toast')).toContainText('сохранена локально');
@@ -316,7 +426,7 @@ test('S3c: an unsaved shared-link snapshot survives a reload without Save', asyn
   browserName,
 }) => {
   await waitForApp(page);
-  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await startNewChart(page);
   await page.getByLabel('Имя / название').fill('E2E Shared Reload');
   await page.getByRole('button', { name: 'Сохранить карту' }).first().click();
   await expect(page.locator('.toast')).toContainText('сохранена локально');
@@ -349,7 +459,7 @@ test('S3c: an unsaved shared-link snapshot survives a reload without Save', asyn
 
 test('S1b: holding a city option for 500 ms still selects it', async ({ page }) => {
   await waitForApp(page);
-  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await startNewChart(page);
   await expect(page.locator('.toast')).toContainText('Локация «');
   await expect(page.getByText(/Локация перенесена из предыдущей карты/)).toBeVisible();
   const cityInput = page.getByRole('textbox', { name: 'Город рождения (офлайн 42k)' });
@@ -377,7 +487,7 @@ test('boot: missing timezone data dismisses the splash and exposes recovery', as
   // The starter Einstein chart is a documented manual LMT record and therefore
   // does not need the tz database. A new chart switches to automatic lookup,
   // which is the path that must recover when the timezone dataset is missing.
-  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await startNewChart(page);
   await expect(page.getByRole('alert')).toContainText(
     'Не удалось проверить часовой пояс. Проверьте смещение UTC.',
     { timeout: 20_000 },
@@ -395,7 +505,7 @@ test('boot: missing timezone data also dismisses the splash when the top chart u
   // First boot normally and save a chart with automatic UTC lookup (isManualOffset: false)
   // so it becomes list[0] on the next load.
   await waitForApp(page);
-  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await startNewChart(page);
   await page.getByLabel('Имя / название').fill('Auto-UTC Boot Chart');
   await page.getByRole('button', { name: 'Сохранить карту' }).click();
   await expect(page.locator('.toast')).toContainText('сохранена');
@@ -415,7 +525,7 @@ test('S2c: closing a tab leaves a recoverable draft for the next tab', async ({
   context,
 }) => {
   await waitForApp(page);
-  await page.getByRole('button', { name: 'Новая карта' }).click();
+  await startNewChart(page);
   await page.getByLabel('Имя / название').fill('E2E Closed Tab Draft');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: /^Заметки/ }).click();
@@ -436,6 +546,23 @@ test('S2c: closing a tab leaves a recoverable draft for the next tab', async ({
 
 test.describe('mobile dirty badge', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  test('new chart opens the data tab and closing Knowledge restores charts', async ({ page }) => {
+    await waitForApp(page);
+    await page.getByRole('button', { name: 'Ввод / База' }).tap();
+    await page.getByRole('button', { name: 'Мои карты' }).tap();
+    await expect(page.locator('.saved-item-name')).toHaveCount(3);
+    await expect(page.locator('.saved-item-name').last()).toBeInViewport();
+    await page.locator('.saved-new').tap();
+    await expect(page.locator('.mobile-db-tab.active')).toHaveText('Данные');
+    await expect(page.getByLabel('Имя / название')).toHaveValue('Новая карта');
+    await page.locator('.overflow-anchor [aria-controls="mobile-overflow-menu"]').tap();
+    await page.getByRole('button', { name: 'Знания' }).tap();
+    await page.getByRole('button', { name: 'Закрыть «Знания»' }).tap();
+    await expect(page.locator('.mobile-nav-btn.active')).toHaveText('Карты');
+    await expect(page.locator('.charts-panel svg').first()).toBeVisible();
+    expect(await savedCharts(page)).toHaveLength(3);
+  });
+
   test('appears after an edit and opens the data section', async ({ page }) => {
     await waitForApp(page);
     const bottomNav = page.getByRole('button', { name: 'Ввод / База' });

@@ -343,7 +343,7 @@ export function MobileTopbar({
                 }}
               >
                 <BookOpen size={14} />
-                <span>{t.pediaTitle}</span>
+                <span>{t.railPedia}</span>
               </button>
 
               <button

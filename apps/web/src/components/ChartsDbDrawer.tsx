@@ -1,6 +1,6 @@
 import type { SavedChartRecord } from '@jyotish/core';
 import './chartsDbDrawer.css';
-import { BookmarkPlus, Check, FileUp, Folder, Pin, PinOff, Trash2, X } from 'lucide-react';
+import { BookmarkPlus, Check, FileUp, Folder, Pin, PinOff, Plus, Trash2, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   FAMOUS_CHART_CATEGORIES,
@@ -64,11 +64,12 @@ interface ChartsDbDrawerProps {
   onImportJhdClick: () => void;
   onExportJson: () => void;
   onImportJsonClick: () => void;
+  onNewChart: () => void;
   onSelectSavedChart: (rec: SavedChartRecord) => void;
   onDeleteChart: (rec: SavedChartRecord) => void;
   onOpenFamousChart: (entry: FamousChartEntry) => void;
   onSaveFamousToMyCharts: (entry: FamousChartEntry) => void;
-  /** Mobile parent already provides «Данные / Сохранённые / Библиотека». */
+  /** The mobile parent renders the tabs alongside the birth data form. */
   hideViewTabs?: boolean;
 }
 
@@ -113,6 +114,7 @@ export function ChartsDbDrawer({
   onImportJhdClick,
   onExportJson,
   onImportJsonClick,
+  onNewChart,
   onSelectSavedChart,
   onDeleteChart,
   onOpenFamousChart,
@@ -300,6 +302,10 @@ export function ChartsDbDrawer({
           )}
 
           <div className="saved-list">
+            <button type="button" className="saved-new" onClick={onNewChart}>
+              <Plus size={15} aria-hidden="true" />
+              {t.newChart}
+            </button>
             {!visibleSaved.length && (
               <div className="lib-empty">
                 {savedCharts.length
@@ -477,7 +483,7 @@ export function ChartsDbDrawer({
           <div className="saved-list lib-list">
             {!famousLibrary ? (
               <div className="lib-empty">
-                {locale === 'ru' ? 'Загрузка библиотеки…' : 'Loading library…'}
+                {locale === 'ru' ? 'Загрузка карт…' : 'Loading charts…'}
               </div>
             ) : filteredLibrary.length === 0 ? (
               <div className="lib-empty">{t.libraryEmpty}</div>

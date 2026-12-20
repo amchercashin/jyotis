@@ -7,6 +7,7 @@ import type { useChartHydration } from '../hooks/useChartHydration.ts';
 import type { PwaInstallState } from '../hooks/usePwaInstall.ts';
 import type { StorageHealthState } from '../hooks/useStorageHealth.ts';
 import type { useUiPreferences } from '../hooks/useUiPreferences.ts';
+import { UI_TEXT } from '../i18n/terms.ts';
 import type { DrawerTab, MobileSection } from '../utils/chartHelpers.ts';
 import { ChunkErrorBoundary } from './ChunkErrorBoundary.tsx';
 
@@ -41,7 +42,7 @@ export interface AppSidebarProps {
   onDateValidity: (valid: boolean) => void;
   onTimeValidity: (valid: boolean) => void;
   onToggleIdentity: () => void;
-  canLeaveChart: () => boolean;
+  onNewChart: () => void;
   onSaveChart: () => void;
   onExportJhd: () => void;
   onRequestStorageProtection: () => void;
@@ -79,7 +80,7 @@ export function AppSidebar({
   onDateValidity,
   onTimeValidity,
   onToggleIdentity,
-  canLeaveChart,
+  onNewChart,
   onSaveChart,
   onExportJhd,
   onRequestStorageProtection,
@@ -121,13 +122,13 @@ export function AppSidebar({
           <div
             className="mobile-db-tabs"
             role="group"
-            aria-label={locale === 'ru' ? 'Данные и база карт' : 'Birth data and chart library'}
+            aria-label={locale === 'ru' ? 'Данные и база карт' : 'Birth data and chart database'}
           >
             {(
               [
                 ['data', locale === 'ru' ? 'Данные' : 'Birth data'],
-                ['saved', locale === 'ru' ? 'Сохранённые' : 'Saved'],
-                ['library', locale === 'ru' ? 'Библиотека' : 'Library'],
+                ['saved', UI_TEXT[locale].myChartsTab],
+                ['library', UI_TEXT[locale].libraryTab],
               ] as const
             ).map(([tab, label]) => (
               <button
@@ -162,9 +163,7 @@ export function AppSidebar({
                 drawerPinned={prefs.drawerPinned}
                 onTogglePinDrawer={() => prefs.setDrawerPinned((p) => !p)}
                 onCloseDrawer={onCloseDrawer}
-                onNewChart={() => {
-                  if (canLeaveChart()) editor.handleNewChart();
-                }}
+                onNewChart={onNewChart}
                 anonymize={anonymize}
                 onShowIdentity={onToggleIdentity}
                 displayChartTitle={displayChartTitle}
@@ -245,7 +244,7 @@ export function AppSidebar({
             <Suspense
               fallback={
                 <div className="panel" style={{ padding: 12 }} role="status">
-                  {locale === 'ru' ? 'Загрузка базы карт…' : 'Loading chart library…'}
+                  {locale === 'ru' ? 'Загрузка базы карт…' : 'Loading chart database…'}
                 </div>
               }
             >
@@ -291,6 +290,7 @@ export function AppSidebar({
                 onImportJsonClick={onImportJsonClick}
                 pinnedCharts={prefs.pinnedCharts}
                 onToggleChartPin={prefs.toggleChartPin}
+                onNewChart={onNewChart}
                 onSelectSavedChart={onSelectSavedChart}
                 onDeleteChart={onDeleteChart}
                 onOpenFamousChart={onOpenFamousChart}

@@ -4,11 +4,9 @@ import {
   Database,
   Eye,
   EyeOff,
-  Layers,
   LayoutGrid,
   Link2,
   PenLine,
-  Plus,
   Printer,
   SlidersHorizontal,
   Sparkles,
@@ -30,7 +28,6 @@ interface ActivityRailProps {
   onToggleDrawer: (tab: Exclude<DrawerTab, null>) => void;
   savedChartsCount: number;
   hasDbAttentionDot: boolean;
-  onNewChart: () => void;
   hasChart: boolean;
   onOpenAi: () => void;
   anonymize: boolean;
@@ -42,7 +39,6 @@ interface ActivityRailProps {
   onToggleDesktopLayout: () => void;
   pediaOpen: boolean;
   onDay: () => void;
-  onChart: () => void;
   onOpenPedia: () => void;
   isCustomPreset: boolean;
   updateSnapshot: AppUpdateSnapshot;
@@ -60,7 +56,6 @@ export function ActivityRail({
   onToggleDrawer,
   savedChartsCount,
   hasDbAttentionDot,
-  onNewChart,
   hasChart,
   onOpenAi,
   anonymize,
@@ -72,7 +67,6 @@ export function ActivityRail({
   onToggleDesktopLayout,
   pediaOpen,
   onDay,
-  onChart,
   onOpenPedia,
   isCustomPreset,
   updateSnapshot,
@@ -104,19 +98,13 @@ export function ActivityRail({
 
       <button
         type="button"
-        className={`rail-btn ${!pediaOpen && !activeDrawer ? 'active' : ''}`}
-        onClick={onChart}
-        aria-current={!pediaOpen && !activeDrawer ? 'page' : undefined}
-        title={locale === 'ru' ? 'Вернуться к текущей карте' : 'Return to current chart'}
-      >
-        <Layers size={16.5} />
-        <span>{locale === 'ru' ? 'Карта' : 'Chart'}</span>
-      </button>
-
-      <button
-        type="button"
         className={`rail-btn ${activeDrawer === 'input' ? 'active' : ''}`}
         onClick={() => onToggleDrawer('input')}
+        title={
+          locale === 'ru'
+            ? 'Изменить текущую карту или создать новую'
+            : 'Edit the current chart or create a new one'
+        }
         aria-label={locale === 'ru' ? 'Ввод — данные карты' : 'Input — birth data'}
         aria-pressed={activeDrawer === 'input'}
       >
@@ -130,6 +118,7 @@ export function ActivityRail({
           hasDbAttentionDot ? 'has-dot' : ''
         }`}
         onClick={() => onToggleDrawer('db')}
+        title={`${t.myChartsTab} · ${t.libraryTab}`}
         aria-label={t.chartsDb}
         aria-pressed={activeDrawer === 'db'}
       >
@@ -141,11 +130,6 @@ export function ActivityRail({
             {locale === 'ru' ? 'Есть напоминание о резервной копии' : 'Backup reminder'}
           </span>
         )}
-      </button>
-
-      <button type="button" className="rail-btn" onClick={onNewChart} aria-label={t.newChart}>
-        <Plus size={16.5} />
-        <span>{t.railNew}</span>
       </button>
 
       <button
