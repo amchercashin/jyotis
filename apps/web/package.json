@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.worker.json --noEmit && tsc -p tsconfig.test.json --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/roboto": "5.3.1",
     "@jyotish/core": "workspace:*",
     "@jyotish/ephemeris-interface": "workspace:*",
     "@jyotish/ephemeris-swisseph-wasm": "workspace:*",

@@ -1,4 +1,4 @@
-import { type MutableRefObject, useEffect, useRef, useState } from 'react';
+import { type MutableRefObject, useEffect, useState } from 'react';
 import type { FamousChartEntry } from '../data/roddenMeta.ts';
 import { type Locale, UI_TEXT } from '../i18n/terms.ts';
 import { type AppUpdateSnapshot, sharedAppUpdater } from '../services/appUpdater.ts';
@@ -49,20 +49,16 @@ export function useAppWindowEffects({
     sharedAppUpdater.getSnapshot(),
   );
 
-  // Document lang/title & re-localize active untouched Famous Library chart on locale toggle
-  const reLocalizeRef = useRef(reLocalizeFamousIfUntouched);
-  reLocalizeRef.current = reLocalizeFamousIfUntouched;
-  const famousByIdRef = useRef(famousById);
-  famousByIdRef.current = famousById;
-  const prevLocaleRef = useRef(locale);
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = channelTitle(UI_TEXT[locale].pageTitle, locale);
-    if (prevLocaleRef.current !== locale) {
-      prevLocaleRef.current = locale;
-      reLocalizeRef.current(famousByIdRef.current.get(activeIdRef.current), locale);
-    }
-  }, [locale, activeIdRef]);
+  }, [locale]);
+
+  // The initial database seed is Russian even on an English first launch.
+  // Also check after hydration and when the lazy library becomes available.
+  useEffect(() => {
+    reLocalizeFamousIfUntouched(famousById.get(activeIdRef.current), locale);
+  }, [locale, activeIdRef, famousById, reLocalizeFamousIfUntouched]);
 
   // Keep PDF filename clean and privacy-safe even when invoked directly via Cmd+P / Ctrl+P
   useEffect(() => {

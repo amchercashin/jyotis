@@ -598,11 +598,10 @@ export function useChartEditor({ locale, showToast, onChartSwitched }: UseChartE
       if (
         entry &&
         !hasUnsavedEdits &&
-        (['ru', 'en'] as const).some(
-          (language) =>
-            currentDraftSignature ===
-            makeRecordDraftSignature(famousChartToSavedRecord(entry, language)),
-        )
+        currentDraftSignature ===
+          makeRecordDraftSignature(
+            famousChartToSavedRecord(entry, nextLocale === 'en' ? 'ru' : 'en'),
+          )
       ) {
         const nextRec = famousChartToSavedRecord(entry, nextLocale);
         setChartName(nextRec.name);

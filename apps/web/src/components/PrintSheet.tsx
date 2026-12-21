@@ -1,4 +1,4 @@
-import { memo, useMemo } from 'react';
+import { memo, type ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './printSheet.css';
 import {
   ALL_GRAHAS,
@@ -21,34 +21,38 @@ import {
   type RashiIndex,
   type TzUncertaintyContext,
 } from '@jyotish/core';
+import { buildSimpleReading, makeCitation } from '@jyotish/rules/simple-reading';
 import { formatSourceRef } from '@jyotish/knowledge/sources';
-import type { ChartYogaReport, DetectedYoga, YogaCategory, YogaLens } from '@jyotish/rules';
+import {
+  evaluateChartYogas,
+  type DetectedYoga,
+  type YogaCategory,
+  type YogaLens,
+} from '@jyotish/rules';
 import {
   UI_TEXT,
   formatAyanamshaName,
   formatDignity,
   formatGrahaName,
+  formatGrahaShort,
   formatOrdinalEn,
   formatRashiName,
   formatRetroTableBadge,
   formatVaraCounterpart,
   formatVaraName,
   type Locale,
-  type RetrogradeStyle,
-  type TerminologyStyle,
 } from '../i18n/terms.ts';
-import { formatSlotRefCaption, type ChartSlotsTuple } from '../utils/chartHelpers.ts';
+import { formatSlotRefCaption } from '../utils/chartHelpers.ts';
 import {
-  planPrintContinuationPages,
-  resolvePrintExtraVarga,
+  buildPrintBlocks,
+  measurePrintBody,
+  PRINT_HEIGHT,
+  PRINT_WIDTH,
+  PRINT_VIEWS,
+  type PrintPage,
   type PrintBlock,
 } from '../utils/printLayout.ts';
-import {
-  VedicChartSvg,
-  getChartViewMeta,
-  type ChartLayers,
-  type ChartStyle,
-} from './VedicChartSvg.tsx';
+import { VedicChartSvg, getChartViewMeta, type ChartLayers } from './VedicChartSvg.tsx';
 
 export interface PrintSheetProps {
   chart: FullChartResult;
@@ -59,21 +63,12 @@ export interface PrintSheetProps {
   offsetStr: string;
   placeStr: string;
   anonymize: boolean;
-  chartSlots: ChartSlotsTuple;
-  chartStyle: ChartStyle;
-  retroStyle: RetrogradeStyle;
-  layers: ChartLayers;
   locale: Locale;
-  terminology: TerminologyStyle;
   nowJdUt: number;
   sunriseStr: string;
   sunsetStr: string;
-  yogaReport?: ChartYogaReport | null;
-  yogaCountByLensSign?: Record<YogaLens, ReadonlyMap<RashiIndex, number>>;
   notes?: string;
-  timeCorridorMin?: number;
   tzUncertainty?: TzUncertaintyContext | undefined;
-  showChalitCusps?: boolean;
 }
 
 const NOOP_SELECT_GRAHA = () => {};
@@ -112,39 +107,67 @@ function formatCompactDeg(degInSign: number): string {
   return `${String(d).padStart(2, '0')}°${String(m).padStart(2, '0')}'`;
 }
 
-/**
- * Выделенный многостраничный A4-комплект для печати / сохранения в PDF.
- * - Лист 1 (фиксированная геометрия): шапка паспорта + все 4 карты (2×2) + Панчанга + таблица грах + микро-легенда.
- * - Лист 2+ (детерминированная упаковка в целое число листов): Вимшоттари (Махадаши + активные Антардаши),
- *   функциональная природа + устойчивость ко времени, куспиды Шрипати (при сдвигах), классические йоги и заметки.
- * Всегда смонтирован с классом .print-only, поэтому печатается чётко из светлой и тёмной темы, с любой вкладки и с телефона.
- */
+// A consultation uses the same profile regardless of the visible workspace.
+const terminology = 'localized';
+const retroStyle = 'parentheses';
+const timeCorridorMin = 5;
+const layers: ChartLayers = {
+  degrees: true,
+  statuses: true,
+  upagrahas: false,
+  chalitShift: true,
+  moonHouses: false,
+};
+
+// One replaced element per sheet. WebKit can scale it for printer margins,
+// but cannot paginate a flex item, table or footer inside the viewBox.
+function Sheet({
+  number,
+  label,
+  children,
+}: {
+  number: number;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      className={`print-page ${number === 1 ? 'print-page-charts' : 'print-page-analytics'}`}
+      data-print-page={number}
+    >
+      <svg
+        className="print-viewport"
+        viewBox={`0 0 ${PRINT_WIDTH} ${PRINT_HEIGHT}`}
+        role="img"
+        aria-label={label}
+      >
+        <title>{label}</title>
+        <foreignObject width={PRINT_WIDTH} height={PRINT_HEIGHT}>
+          <div className="print-paper">{children}</div>
+        </foreignObject>
+      </svg>
+    </section>
+  );
+}
+
 export const PrintSheet = memo(function PrintSheet({
   chart,
-  title,
+  title: name,
   birthDate,
   birthTime,
   calendar = 'auto',
   offsetStr,
   placeStr,
   anonymize,
-  chartSlots,
-  chartStyle,
-  retroStyle,
-  layers,
   locale,
-  terminology,
   nowJdUt,
   sunriseStr,
   sunsetStr,
-  yogaReport = null,
-  yogaCountByLensSign,
   notes = '',
-  timeCorridorMin = 5,
   tzUncertainty,
-  showChalitCusps = false,
 }: PrintSheetProps) {
   const t = UI_TEXT[locale];
+  const title = anonymize ? t.nativeAnon : name.trim() || t.unnamed;
   const ru = locale === 'ru';
 
   const mahadashas = chart.vimshottari?.mahadashas ?? [];
@@ -204,34 +227,47 @@ export const PrintSheet = memo(function PrintSheet({
   );
 
   const hasChalitData = !chart.chalit.hasDegenerateHouses && chart.chalit.houses.length === 12;
-  const includeChalitCusps = hasChalitData && (showChalitCusps || chartSlots.includes('CHALIT'));
-
-  const extraVarga = useMemo(() => resolvePrintExtraVarga(chartSlots), [chartSlots]);
-  const extraVargaLabel = extraVarga.replace(/^D/, 'D-');
-
   const hasSensitivity = Boolean(chart.sensitivity?.d1Lagna);
   const sensitivityAssessment = useMemo(
     () =>
       hasSensitivity
         ? assessChartSensitivity(chart.sensitivity, timeCorridorMin, tzUncertainty)
         : null,
-    [hasSensitivity, chart.sensitivity, timeCorridorMin, tzUncertainty],
+    [hasSensitivity, chart.sensitivity, tzUncertainty],
   );
 
-  const continuationPages = useMemo(
+  const yogaReport = useMemo(() => evaluateChartYogas(chart, terminology), [chart]);
+  const reading = useMemo(
     () =>
-      planPrintContinuationPages({
-        hasActiveAntardashas: activeAntardashas.length > 0,
-        includeChalitCusps,
-        yogaReport,
-        notes,
-        anonymize,
+      buildSimpleReading({
+        chart,
+        yogas: yogaReport,
+        assessment: sensitivityAssessment,
         locale,
+        terminology,
       }),
-    [activeAntardashas.length, includeChalitCusps, yogaReport, notes, anonymize, locale],
+    [chart, yogaReport, sensitivityAssessment, locale],
   );
 
-  const totalPages = 1 + continuationPages.length;
+  const content = useMemo(
+    () => ({
+      blocks: buildPrintBlocks(yogaReport, hasChalitData, notes, anonymize),
+      reading,
+      strength,
+    }),
+    [yogaReport, hasChalitData, notes, anonymize, reading, strength],
+  );
+  const measureRef = useRef<HTMLDivElement>(null);
+  const [layout, setLayout] = useState<{ content: typeof content; pages: PrintPage[] }>();
+  const continuationPages = layout?.content === content ? layout.pages : null;
+  useLayoutEffect(() => {
+    const body = measureRef.current;
+    if (body && !continuationPages) {
+      setLayout({ content, pages: measurePrintBody(body, content.blocks) });
+    }
+  }, [content, continuationPages]);
+
+  const totalPages = 1 + (continuationPages?.length ?? 1);
 
   const balYears = chart.vimshottari ? Math.floor(chart.vimshottari.balanceYears) : 0;
   const balMonths = chart.vimshottari
@@ -243,33 +279,27 @@ export const PrintSheet = memo(function PrintSheet({
 
   const calendarBadge = calendar === 'julian' ? (ru ? ' · юлиан.' : ' · Julian') : '';
 
-  const retroLegendToken = retroStyle === 'rx' ? '℞' : retroStyle === 'index_r' ? 'ᴿ' : '(R)';
-
   const legendItems = [
-    ru ? '↑ экз.' : '↑ exalt',
-    ru ? '↓ пад.' : '↓ debil',
+    ru ? '↑ экзальтация' : '↑ exaltation',
+    ru ? '↓ падение' : '↓ debilitation',
     ru ? '▫ варготтама' : '▫ vargottama',
-    ru ? '^ сожж.' : '^ combust',
-    ru ? 'S стац.' : 'S stat.',
+    ru ? '^ сожжение' : '^ combust',
+    ru ? 'S стационарность' : 'S stationary',
     ru ? '* сдвиг Чалит' : '* Chalit shift',
-    `${retroLegendToken} ${ru ? 'ретро' : 'retro'}`,
+    ru ? '(R) ретроградность' : '(R) retrograde',
+    ru ? 'Gk / Md — Гулика и Манди' : 'Gk / Md — Gulika and Mandi',
   ];
-  if (layers.moonHouses) {
-    legendItems.push(ru ? '☾ от Луны' : '☾ from Moon');
-  }
-  if (layers.upagrahas) {
-    legendItems.push(ru ? 'Gk/Md упаграхи' : 'Gk/Md upagrahas');
-  }
-  if (layers.yogaMarkers) {
-    legendItems.push(ru ? '✦ йога' : '✦ yoga');
-  }
 
   const pageLabel = (n: number) => `${ru ? 'Стр.' : 'Page'} ${n} / ${totalPages}`;
 
   const renderYogaCard = (yoga: DetectedYoga) => {
     const name = ru ? yoga.nameRu : yoga.nameEn;
     const explanation = ru ? yoga.explanationRu : yoga.explanationEn;
-    const sourceText = yoga.sources.map((s) => formatSourceRef(s, locale)).join(' · ');
+    const sourceText = yoga.sources
+      .map((s) =>
+        s.edition && !s.contextOnly ? makeCitation(s, locale).label : formatSourceRef(s, locale),
+      )
+      .join(' · ');
     return (
       <article key={yoga.id} className="print-yoga-card">
         <div className="print-yoga-head">
@@ -287,28 +317,67 @@ export const PrintSheet = memo(function PrintSheet({
             )}
           </div>
         </div>
-        <div className="print-yoga-formula">{explanation}</div>
-        {(yoga.modifiers.length > 0 || sourceText) && (
-          <div className="print-yoga-foot">
-            {yoga.modifiers.length > 0 && (
-              <span>
-                {yoga.modifiers
-                  .map(
-                    (m) =>
-                      `${m.impact === 'boost' ? '↑ ' : m.impact === 'cancel' ? '✓ ' : '↓ '}${ru ? m.labelRu : m.labelEn}`,
-                  )
-                  .join(' · ')}
-              </span>
-            )}
-            {sourceText && <span className="print-yoga-src">{sourceText}</span>}
-          </div>
-        )}
+        <div className="print-yoga-detail">
+          <div className="print-yoga-formula">{explanation}</div>
+          {(yoga.modifiers.length > 0 || sourceText) && (
+            <div className="print-yoga-foot">
+              {yoga.modifiers.length > 0 && (
+                <span>
+                  {yoga.modifiers
+                    .map(
+                      (m) =>
+                        `${m.impact === 'boost' ? '↑ ' : m.impact === 'cancel' ? '✓ ' : '↓ '}${ru ? m.labelRu : m.labelEn}`,
+                    )
+                    .join(' · ')}
+                </span>
+              )}
+              {sourceText && <span className="print-yoga-src">{sourceText}</span>}
+            </div>
+          )}
+        </div>
       </article>
     );
   };
 
   const renderBlock = (block: PrintBlock, key: string) => {
     switch (block.kind) {
+      case 'overview': {
+        const { triad, d1Unstable } = content.reading;
+        const points = [
+          { label: ru ? 'Лагна' : 'Lagna', point: triad.lagna },
+          { label: formatGrahaName('Moon', locale, terminology), point: triad.moon },
+          { label: formatGrahaName('Sun', locale, terminology), point: triad.sun },
+        ];
+        return (
+          <section key={key} className="print-section print-overview">
+            <div className="print-section-head">
+              <strong className="print-section-title">
+                {ru ? 'Карта простыми словами' : 'Chart in plain language'}
+              </strong>
+              <span className="print-section-meta">
+                {d1Unstable
+                  ? ru
+                    ? 'Время рождения требует уточнения. Трактовки домов предварительны.'
+                    : 'Check the birth time. House interpretations are tentative.'
+                  : ru
+                    ? 'Автоматическое пояснение'
+                    : 'Automated reading'}
+              </span>
+            </div>
+            <div className="print-triad">
+              {points.map(({ label, point }) => (
+                <div key={label}>
+                  <strong>
+                    {label} · {point.title}
+                  </strong>
+                  <div>{point.meaning}</div>
+                  <small>{point.citations.map((c) => c.label).join(' · ')}</small>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      }
       case 'dasha': {
         const yearRule =
           chart.vimshottari?.yearLength === 'solar_360_deg'
@@ -618,7 +687,7 @@ export const PrintSheet = memo(function PrintSheet({
               </span>
             </div>
             <div className="print-subbox print-strength-box">
-              <div className="print-strength-grahas tabular">
+              <div className="print-strength-grahas">
                 {shadbala.orderedGrahas.map((g) => (
                   <div key={g.body} className="print-strength-graha">
                     <span className="print-strength-rank">#{g.rank}</span>{' '}
@@ -630,7 +699,7 @@ export const PrintSheet = memo(function PrintSheet({
                   </div>
                 ))}
               </div>
-              <div className="print-strength-line tabular">
+              <div className="print-strength-line">
                 <span className="print-k">
                   {ru ? 'Бхавабала (рупы / вирупы):' : 'Bhavabala (rupas / virupas):'}
                 </span>{' '}
@@ -645,7 +714,7 @@ export const PrintSheet = memo(function PrintSheet({
                 {weakestBhava.totalRupas.toFixed(2)} / {weakestBhava.totalVirupas.toFixed(1)}{' '}
                 {ru ? '(слабейший)' : '(weakest)'}
               </div>
-              <div className="print-strength-line tabular">
+              <div className="print-strength-line">
                 <span className="print-k">{ru ? 'Джаймини:' : 'Jaimini:'}</span> AK{' '}
                 {ak ? formatGrahaName(ak, locale, terminology) : '—'} · AmK{' '}
                 {amk ? formatGrahaName(amk, locale, terminology) : '—'} · DK{' '}
@@ -663,7 +732,7 @@ export const PrintSheet = memo(function PrintSheet({
                 {formatRashiName(jaimini.upapadaLagna.signIndex, locale, terminology)}
                 {arudhaStar(jaimini.upapadaLagna.exceptionApplied)}
               </div>
-              <div className="print-strength-line tabular">
+              <div className="print-strength-line">
                 <span className="print-k">
                   {ru
                     ? `Чара-даша (К.Н. Рао, на ${asOfDate}):`
@@ -671,7 +740,7 @@ export const PrintSheet = memo(function PrintSheet({
                 </span>{' '}
                 {charaText}
               </div>
-              <div className="print-strength-line tabular">
+              <div className="print-strength-line">
                 <span className="print-k">
                   {ru ? `Йогини-даша (на ${asOfDate}):` : `Yogini Dasha (as of ${asOfDate}):`}
                 </span>{' '}
@@ -680,8 +749,8 @@ export const PrintSheet = memo(function PrintSheet({
             </div>
             <div className="print-strength-note">
               {ru
-                ? `Допущения: Натонната — от местн. полуночи; Дриг — ±0.25 + полный Мерк./Юп.; Аяна — sin δ; Чара-АД — 9-й от МД (К.Н. Рао, не БПХШ 51); ${strictArudha ? 'арудхи без искл. 1/7.' : '* — искл. 1/7→10/4.'}`
-                : `Conventions: Natonnata from local midnight; Drig = ±0.25 + full Merc./Jup.; Ayana via sin δ; Chara AD = 9th from MD (K.N. Rao, not BPHS 51); ${strictArudha ? 'arudhas without 1/7 exception.' : '* = 1/7→10/4 exception.'}`}
+                ? `Натонната по видимому времени от местной полуночи и солнечного полудня. Дриг и Бхава-дришти для неблагоприятного Меркурия −0.25d + 0.75d. Аяна приближённо по sin δ. Чара-АД от 9-го знака от МД (К.Н. Рао). ${strictArudha ? 'Арудхи без искл. 1/7.' : '* — искл. 1/7→10/4.'}`
+                : `Natonnata from local apparent midnight and solar noon. Drig and Bhava Drishti for malefic Mercury −0.25d + 0.75d. Ayana approximated via sin δ. Chara AD from the 9th sign from MD (K.N. Rao). ${strictArudha ? 'Arudhas without 1/7 exception.' : '* = 1/7→10/4 exception.'}`}
             </div>
           </section>
         );
@@ -692,7 +761,7 @@ export const PrintSheet = memo(function PrintSheet({
           <table className="print-mini-table">
             <thead>
               <tr>
-                <th>{ru ? 'Дом' : 'H'}</th>
+                <th>{ru ? 'Дом' : 'House'}</th>
                 <th>{ru ? 'Сандхи (нач.)' : 'Sandhi (start)'}</th>
                 <th>{ru ? 'Мадхья (центр)' : 'Madhya (mid)'}</th>
                 <th style={{ textAlign: 'right' }}>{ru ? 'Шир.' : 'Span'}</th>
@@ -757,27 +826,28 @@ export const PrintSheet = memo(function PrintSheet({
           <section key={key} className="print-section print-yogas-section">
             <div className="print-section-head">
               <strong className="print-section-title">✦ {headingText}</strong>
-              {!block.continued && !block.emptyNotice && (
+              {!block.continued && block.rows.length > 0 && (
                 <span className="print-section-meta">
                   {ru ? 'D-1 · Чандра (☾) · Навамша D-9' : 'D-1 · Chandra (☾) · Navamsha D-9'}
                 </span>
               )}
             </div>
-            {block.emptyNotice ? (
+            {!block.rows.length ? (
               <div className="print-muted-box">
                 {ru
                   ? 'Классические йоги из базового корпуса не обнаружены.'
                   : 'No classical yogas from the core corpus were detected.'}
               </div>
             ) : (
-              <div className={`print-yogas-rows ${block.dense ? 'is-dense' : ''}`}>
+              <div
+                className={`print-yogas-rows print-yogas-${block.format}${block.totalMajorCount >= 18 ? ' is-dense' : ''}`}
+              >
                 {block.rows.map((row, rowIdx) => (
                   <div
-                    key={`${row[0].id}-${rowIdx}`}
+                    key={`${row[0]!.id}-${rowIdx}`}
                     className={`print-yoga-row ${row.length === 1 ? 'is-single' : ''}`}
                   >
-                    {renderYogaCard(row[0])}
-                    {row[1] && renderYogaCard(row[1])}
+                    {row.map(renderYogaCard)}
                   </div>
                 ))}
               </div>
@@ -789,7 +859,7 @@ export const PrintSheet = memo(function PrintSheet({
       case 'sambandha': {
         return (
           <section key={key} className="print-section print-sambandha-box">
-            <div className="print-subbox-title" style={{ marginBottom: '2pt' }}>
+            <div className="print-subbox-title">
               {ru
                 ? `Связи планет · Самбандха (${block.items.length})`
                 : `Planetary Links · Sambandha (${block.items.length})`}
@@ -837,30 +907,51 @@ export const PrintSheet = memo(function PrintSheet({
           </section>
         );
       }
-
-      case 'blankNotes': {
-        return (
-          <section key={key} className="print-section print-blank-notes">
-            <div className="print-section-head">
-              <strong className="print-section-title">
-                {ru ? 'Заметки консультации' : 'Consultation Notes'}
-              </strong>
-            </div>
-            <div className="print-ruled-lines" aria-hidden="true">
-              {Array.from({ length: block.lineCount }, (_, idx) => (
-                <div key={idx} className="print-ruled-line" />
-              ))}
-            </div>
-          </section>
-        );
-      }
     }
   };
 
+  const runningHeader = (
+    <header className="print-running-header">
+      <strong className="print-running-left">{title}</strong>
+      <span>
+        {birthDate} {birthTime.slice(0, 5)} ({offsetStr}){calendarBadge}
+      </span>
+      <strong className="print-running-right">
+        {t.lagna} · {formatRashiName(chart.lagna.signIndex, locale, terminology)}{' '}
+        {formatDms(chart.lagna.degreeInSign)}
+      </strong>
+    </header>
+  );
+  const footer = (n: number) => (
+    <footer className="print-footer">
+      <span>
+        {t.appTitle} · {ru ? 'Карта на ' : 'Chart as of '}
+        {content.strength.asOfDate}
+      </span>
+      <span className="print-page-num">{pageLabel(n)}</span>
+    </footer>
+  );
+
+  // One synchronous layout pass at the actual page width, independent of
+  // window size. The temporary, inert copy never reaches the print dialog.
+  if (!continuationPages) {
+    return (
+      <div className="print-measure print-sheet" aria-hidden="true" inert>
+        <div className="print-paper" style={{ width: PRINT_WIDTH, height: PRINT_HEIGHT }}>
+          {runningHeader}
+          <div className="print-page-body" ref={measureRef}>
+            {content.blocks.map((block) => renderBlock(block, block.kind))}
+          </div>
+          {footer(2)}
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="print-only print-sheet tabular">
-      {/* ==================== PAGE 1: NATAL FOLIO (FIXED 1-PAGE A4 GEOMETRY) ==================== */}
-      <section className="print-page print-page-charts" data-print-page="1">
+    <div className="print-only print-sheet" data-print-ready="">
+      {/* Sheet 1 always contains the same four charts and graha table. */}
+      <Sheet number={1} label={pageLabel(1)}>
         {/* Header */}
         <header className="print-header">
           <div className="print-header-left">
@@ -874,7 +965,7 @@ export const PrintSheet = memo(function PrintSheet({
                 {formatDms(chart.lagna.degreeInSign)}
               </strong>{' '}
               ({chart.lagna.nakshatra[locale]}, {chart.lagna.pada})
-              {chart.ephemerisSource === 'moshier' && <span> · {ru ? 'Moshier' : 'Moshier'}</span>}
+              {chart.ephemerisSource === 'moshier' && <span> · Moshier</span>}
             </div>
           </div>
           <div className="print-header-right">
@@ -887,20 +978,13 @@ export const PrintSheet = memo(function PrintSheet({
 
         {/* All 4 Charts in 2×2 Grid */}
         <div className="print-charts-grid">
-          {([0, 1, 2, 3] as const).map((slotIdx) => {
-            const viewId = chartSlots[slotIdx];
+          {PRINT_VIEWS.map((viewId) => {
             const meta = getChartViewMeta(viewId, locale);
-            const isYogaLens = viewId === 'D1' || viewId === 'CHANDRA' || viewId === 'D9';
-            const yogaCounts =
-              layers.yogaMarkers && isYogaLens && yogaCountByLensSign
-                ? yogaCountByLensSign[viewId]
-                : undefined;
-
             return (
-              <div key={`${slotIdx}-${viewId}`} className="print-chart-box">
+              <div key={viewId} className="print-chart-box">
                 <div className="print-chart-caption">
                   <strong className="print-chart-caption-title">
-                    {meta.id} · {ru ? meta.ru : meta.en}
+                    {meta.id.replace(/^D(\d)/, 'D-$1')} · {ru ? meta.ru : meta.en}
                   </strong>
                   <span className="print-chart-caption-ref">
                     {formatSlotRefCaption(chart, viewId, locale, terminology)}
@@ -910,14 +994,13 @@ export const PrintSheet = memo(function PrintSheet({
                   <VedicChartSvg
                     chart={chart}
                     varga={viewId}
-                    style={chartStyle}
+                    style="north"
                     retroStyle={retroStyle}
                     layers={layers}
                     locale={locale}
                     terminology={terminology}
                     selectedGraha={null}
                     onSelectGraha={NOOP_SELECT_GRAHA}
-                    {...(yogaCounts ? { yogaCountBySign: yogaCounts } : {})}
                   />
                 </div>
               </div>
@@ -996,10 +1079,10 @@ export const PrintSheet = memo(function PrintSheet({
               <th>{ru ? 'Граха' : 'Graha'}</th>
               <th>D-1</th>
               <th>{ru ? 'Градусы' : 'Deg'}</th>
-              <th>{ru ? 'Дом' : 'H'}</th>
-              <th>{ru ? 'Чалит' : 'Ch'}</th>
+              <th>{ru ? 'Дом' : 'House'}</th>
+              <th>{ru ? 'Чалит' : 'Chalit'}</th>
               <th>D-9</th>
-              <th>{extraVargaLabel}</th>
+              <th>D-10</th>
               <th>{t.nakshatra}</th>
               <th>{ru ? 'Статус' : 'Status'}</th>
             </tr>
@@ -1017,13 +1100,14 @@ export const PrintSheet = memo(function PrintSheet({
                   : '',
                 g.isStationary ? 'S' : '',
                 g.isCombust ? '^' : '',
-                g.isGandanta ? t.badgeGandantaShort : '',
+                g.isGandanta ? t.badgeGandanta : '',
               ]
                 .filter(Boolean)
                 .join(' ');
               return (
                 <tr key={body}>
                   <td>
+                    <span className="print-code">{formatGrahaShort(body)}</span>{' '}
                     <strong>{formatGrahaName(body, locale, terminology)}</strong>
                   </td>
                   <td>{formatRashiName(g.signIndex, locale, terminology)}</td>
@@ -1037,11 +1121,7 @@ export const PrintSheet = memo(function PrintSheet({
                     {formatRashiName(chart.vargas.D9.grahas[body].signIndex, locale, terminology)}
                   </td>
                   <td>
-                    {formatRashiName(
-                      chart.vargas[extraVarga].grahas[body].signIndex,
-                      locale,
-                      terminology,
-                    )}
+                    {formatRashiName(chart.vargas.D10.grahas[body].signIndex, locale, terminology)}
                   </td>
                   <td>
                     {g.nakshatra[locale]} ({g.pada})
@@ -1053,51 +1133,35 @@ export const PrintSheet = memo(function PrintSheet({
           </tbody>
         </table>
 
-        {/* Page 1 Footer with self-explanatory symbol legend */}
-        <footer className="print-footer">
-          <span className="print-legend-line">{legendItems.join(' · ')}</span>
-          <span className="print-page-num">
-            {t.appTitle} · {pageLabel(1)}
-          </span>
-        </footer>
-      </section>
+        <div className="print-legend-line">{legendItems.join(' · ')}</div>
+        {footer(1)}
+      </Sheet>
 
-      {/* ==================== PAGE 2+: ANALYTICAL CONTINUATION SHEETS ==================== */}
-      {continuationPages.map((page) => (
-        <section
-          key={page.pageNumber}
-          className="print-page print-page-analytics"
-          data-print-page={page.pageNumber}
-        >
-          <header className="print-running-header">
-            <div className="print-running-left">
-              <strong>{title}</strong>
-              <span>
-                {' '}
-                · {birthDate} {birthTime.slice(0, 5)} ({offsetStr}){calendarBadge}
-                {!anonymize && placeStr ? ` · ${placeStr}` : ''}
-              </span>
+      {continuationPages.map((page, index) => {
+        const number = index + 2;
+        const lineCount = Math.floor((page.freeHeight - 28) / 26);
+        return (
+          <Sheet key={number} number={number} label={pageLabel(number)}>
+            {runningHeader}
+            <div className="print-page-body">
+              {page.blocks.map((block) => renderBlock(block, block.kind))}
+              {lineCount >= 1 && (
+                <section className="print-blank-notes">
+                  <strong className="print-section-title">
+                    {ru ? 'Для записей' : 'Working notes'}
+                  </strong>
+                  <div className="print-ruled-lines" aria-hidden="true">
+                    {Array.from({ length: lineCount }, (_, idx) => (
+                      <div key={idx} />
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
-            <div className="print-running-right">
-              {t.lagna}: {formatRashiName(chart.lagna.signIndex, locale, terminology)}{' '}
-              {formatDms(chart.lagna.degreeInSign)}
-            </div>
-          </header>
-
-          <div className="print-page-body">
-            {page.blocks.map((block, bIdx) =>
-              renderBlock(block, `${page.pageNumber}-${block.kind}-${bIdx}`),
-            )}
-          </div>
-
-          <footer className="print-footer">
-            <span>
-              {t.appTitle} · {title}
-            </span>
-            <span className="print-page-num">{pageLabel(page.pageNumber)}</span>
-          </footer>
-        </section>
-      ))}
+            {footer(number)}
+          </Sheet>
+        );
+      })}
     </div>
   );
 });

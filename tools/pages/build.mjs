@@ -110,6 +110,7 @@ function build(cwd, basePath, target) {
       'LICENSES/CC-BY-SA-4.0.txt',
       'LICENSES/CC-BY-4.0.txt',
       'LICENSES/MIT.txt',
+      'LICENSES/OFL-1.1-Roboto.txt',
     ]) {
       assert(existsSync(join(target, rel)), `Missing license/notice file in built pages: ${rel}`);
     }

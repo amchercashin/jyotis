@@ -30,11 +30,11 @@ import {
 import { evaluateChartYogas, type ChartYogaReport, type DetectedYoga } from '@jyotish/rules';
 import { PrintSheet } from '../src/components/PrintSheet.tsx';
 import { formatGrahaName, formatRashiName } from '../src/i18n/terms.ts';
+import { buildPrintDocumentTitle } from '../src/utils/chartHelpers.ts';
 import {
-  A4_GEOMETRY,
-  buildPrintDocumentTitle,
-  planPrintContinuationPages,
-  resolvePrintExtraVarga,
+  PRINT_VIEWS,
+  buildPrintBlocks,
+  paginatePrintBlocks,
   splitNotesIntoPrintableParagraphs,
 } from '../src/utils/printLayout.ts';
 
@@ -316,12 +316,8 @@ function makeSyntheticYoga(
 }
 
 describe('A4 Print Layout Planner (printLayout.ts)', () => {
-  it('resolvePrintExtraVarga mirrors the user 4th varga slot and defaults to D10', () => {
-    expect(resolvePrintExtraVarga(['D1', 'D9', 'CHANDRA', 'D10'])).toBe('D10');
-    expect(resolvePrintExtraVarga(['D1', 'D9', 'CHANDRA', 'D7'])).toBe('D7');
-    expect(resolvePrintExtraVarga(['D1', 'D12', 'D9', 'CHALIT'])).toBe('D12');
-    expect(resolvePrintExtraVarga(['D1', 'D9', 'CHANDRA', 'CHALIT'])).toBe('D10');
-    expect(resolvePrintExtraVarga(['D1', 'D9', 'SURYA', 'CHANDRA'])).toBe('D10');
+  it('keeps the consultation set in a fixed order', () => {
+    expect(PRINT_VIEWS).toEqual(['D1', 'D9', 'CHANDRA', 'D10']);
   });
 
   it('buildPrintDocumentTitle formats clean PDF filenames and respects anonymize', () => {
@@ -336,71 +332,78 @@ describe('A4 Print Layout Planner (printLayout.ts)', () => {
     );
   });
 
-  it('packs a typical chart with the v2.2 strength block within the A4 budget (2 continuation sheets)', () => {
-    const yogas = Array.from({ length: 8 }, (_, i) => makeSyntheticYoga(i, 'raja'));
-    const sambandha = Array.from({ length: 3 }, (_, i) => makeSyntheticYoga(100 + i, 'sambandha'));
-    const report: ChartYogaReport = {
-      all: [...yogas, ...sambandha],
-      byLens: { D1: yogas, CHANDRA: [], D9: [] },
-    };
-
-    const pages = planPrintContinuationPages({
-      hasActiveAntardashas: true,
-      includeChalitCusps: true,
-      yogaReport: report,
-      notes: '',
-      anonymize: false,
-      locale: 'ru',
-    });
-
+  it('balances a one-line spill and budgets the repeated heading and row gaps', () => {
+    const paragraphs = Array.from({ length: 7 }, (_, i) => String(i));
+    const pages = paginatePrintBlocks(
+      [
+        {
+          block: { kind: 'notes', paragraphs, continued: false },
+          overhead: 8,
+          heights: paragraphs.map(() => 13),
+          gap: 2,
+        },
+      ],
+      96,
+      10,
+    );
+    // Six lines would fit on the first page, leaving just one on the last.
     expect(pages).toHaveLength(2);
-    expect(pages[0]!.pageNumber).toBe(2);
-    for (const page of pages) {
-      expect(page.estimatedUsedMm).toBeLessThanOrEqual(A4_GEOMETRY.continuationBudgetMm);
-    }
-    const allBlocks = pages.flatMap((p) => p.blocks.map((b) => b.kind));
-    expect(allBlocks).toContain('dasha');
-    expect(allBlocks).toContain('structure');
-    expect(allBlocks).toContain('strength');
-    expect(allBlocks).toContain('chalitCusps');
-    expect(allBlocks).toContain('yogas');
-    expect(allBlocks).toContain('sambandha');
+    expect(pages.map((p) => p.freeHeight).sort((a, b) => a - b)).toEqual([30, 45]);
+    expect(pages.map((p) => p.blocks[0])).toEqual([
+      { kind: 'notes', paragraphs: paragraphs.slice(0, 3), continued: false },
+      { kind: 'notes', paragraphs: paragraphs.slice(3), continued: true },
+    ]);
   });
 
-  it('splits yoga-heavy charts cleanly across whole A4 pages without exceeding budget or dropping yogas', () => {
-    const yogas = Array.from({ length: 28 }, (_, i) => makeSyntheticYoga(i, 'raja'));
+  it.each([5, 11, 28])('keeps all %i yogas in complete rows, including odd pairs', (count) => {
+    const yogas = Array.from({ length: count }, (_, i) => makeSyntheticYoga(i));
     const report: ChartYogaReport = {
       all: yogas,
       byLens: { D1: yogas, CHANDRA: [], D9: [] },
     };
+    const blocks = buildPrintBlocks(report, false, '', false);
+    const block = blocks.find((b) => b.kind === 'yogas')!;
+    expect(block.rows).toHaveLength(count > 12 ? count : Math.ceil(count / 2));
+    const pages = paginatePrintBlocks(
+      [
+        {
+          block,
+          overhead: 20,
+          heights: block.rows.map((_, i) => 32 + (i % 2)),
+          gap: 6,
+        },
+      ],
+      100,
+      10,
+    );
+    expect(pages.length).toBeGreaterThan(1);
+    expect(pages.every((p) => p.freeHeight >= 0)).toBe(true);
+    const sections = pages.flatMap((p) => p.blocks).filter((b) => b.kind === 'yogas');
+    expect(sections.every((s, i) => s.continued === i > 0)).toBe(true);
+    expect(sections.flatMap((s) => s.rows)).toEqual(block.rows);
+    expect(sections.flatMap((s) => s.rows.flat())).toEqual(yogas);
+  });
 
-    const pages = planPrintContinuationPages({
-      hasActiveAntardashas: true,
-      includeChalitCusps: true,
-      yogaReport: report,
-      notes: '',
-      anonymize: false,
-      locale: 'ru',
-    });
-
-    expect(pages.length).toBeGreaterThanOrEqual(2);
-    const collectedIds: string[] = [];
-    let sawContinued = false;
-
-    for (const p of pages) {
-      expect(p.estimatedUsedMm).toBeLessThanOrEqual(A4_GEOMETRY.continuationBudgetMm);
-      for (const b of p.blocks) {
-        if (b.kind === 'yogas') {
-          if (b.continued) sawContinued = true;
-          for (const row of b.rows) {
-            for (const item of row) collectedIds.push(item.id);
-          }
-        }
-      }
-    }
-
-    expect(sawContinued).toBe(true);
-    expect(collectedIds).toEqual(yogas.map((y) => y.id));
+  it('keeps the core tables together while allowing genuinely oversized content to continue', () => {
+    const pages = paginatePrintBlocks(
+      [
+        { block: { kind: 'strength' }, overhead: 0, heights: [50], gap: 0 },
+        { block: { kind: 'chalitCusps' }, overhead: 0, heights: [40], gap: 0 },
+        {
+          block: { kind: 'notes', continued: false, paragraphs: ['a', 'b'] },
+          overhead: 10,
+          heights: [12, 12],
+          gap: 2,
+        },
+      ],
+      100,
+      10,
+    );
+    expect(pages.map((p) => p.blocks.map((b) => b.kind))).toEqual([
+      ['strength', 'chalitCusps'],
+      ['notes'],
+    ]);
+    expect(pages.map((p) => p.freeHeight)).toEqual([0, 64]);
   });
 
   it('splits oversized single-line walls of notes and strips notes when anonymized', () => {
@@ -412,41 +415,28 @@ describe('A4 Print Layout Planner (printLayout.ts)', () => {
     const mediumNote = Array.from({ length: 70 }, (_, i) => `заметка${i}`).join(' ');
     expect(splitNotesIntoPrintableParagraphs(mediumNote)).toHaveLength(1);
 
-    const longNotes = Array.from(
-      { length: 45 },
-      (_, i) =>
-        `Пункт консультации ${i + 1}: проверка ректификации по событиям карьеры и переезда.`,
-    ).join('\n');
+    const unbroken = '𐍈Ж'.repeat(1300);
+    const parts = splitNotesIntoPrintableParagraphs(unbroken);
+    expect(parts.join('')).toBe(unbroken);
+    expect(parts.every((part) => !part.includes('�') && Array.from(part).length <= 720)).toBe(true);
 
-    const pages = planPrintContinuationPages({
-      hasActiveAntardashas: true,
-      includeChalitCusps: false,
-      yogaReport: { all: [], byLens: { D1: [], CHANDRA: [], D9: [] } },
-      notes: longNotes,
-      anonymize: false,
-      locale: 'ru',
+    const empty = { all: [], byLens: { D1: [], CHANDRA: [], D9: [] } };
+    expect(buildPrintBlocks(empty, false, giantLine, false).at(-1)).toMatchObject({
+      kind: 'notes',
+      paragraphs: chunks,
     });
-
-    expect(pages.length).toBeGreaterThanOrEqual(2);
-    for (const p of pages) {
-      expect(p.estimatedUsedMm).toBeLessThanOrEqual(A4_GEOMETRY.continuationBudgetMm);
-    }
-
-    const anonPages = planPrintContinuationPages({
-      hasActiveAntardashas: true,
-      includeChalitCusps: false,
-      yogaReport: { all: [], byLens: { D1: [], CHANDRA: [], D9: [] } },
-      notes: longNotes,
-      anonymize: true,
-      locale: 'ru',
-    });
-    expect(anonPages).toHaveLength(1);
-    expect(anonPages[0]!.blocks.some((b) => b.kind === 'notes')).toBe(false);
+    expect(buildPrintBlocks(empty, false, giantLine, true).map((b) => b.kind)).toEqual([
+      'overview',
+      'dasha',
+      'structure',
+      'strength',
+      'yogas',
+    ]);
   });
 });
 
 describe('PrintSheet React DOM & CSS Print Contract', () => {
-  it('renders all 4 selected chart slots on Page 1, dynamic 4th varga column, and paginated Page 2', () => {
+  it('renders the standard charts and graha table on page 1 and complete analysis after it', () => {
     const chart = makeFullTestChart({ withShiftedChalit: true, withPlanetaryWar: true });
     const yogaReport = evaluateChartYogas(chart, 'localized');
     const nowJd = chart.jdUt + 40 * 365.2425; // ~2026 (within active Mahadasha)
@@ -460,26 +450,11 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
         offsetStr="UTC+03:00"
         placeStr="Москва, Россия"
         anonymize={false}
-        chartSlots={['D1', 'D9', 'CHANDRA', 'D7']}
-        chartStyle="north"
-        retroStyle="parentheses"
-        layers={{
-          degrees: true,
-          statuses: true,
-          upagrahas: true,
-          chalitShift: true,
-          moonHouses: true,
-          yogaMarkers: false,
-        }}
         locale="ru"
-        terminology="localized"
         nowJdUt={nowJd}
         sunriseStr="04:08:12"
         sunsetStr="21:05:44"
-        yogaReport={yogaReport}
         notes="Важная заметка по ректификации."
-        timeCorridorMin={5}
-        showChalitCusps={true}
       />,
     );
 
@@ -493,17 +468,17 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
     expect(chartBoxes).toHaveLength(4);
     expect(svgs).toHaveLength(4);
 
-    // Grahas table mirrors D-7 in column 7 and shows all 9 grahas
+    // Grahas table includes D-10 in column 7 and shows all 9 grahas
     const headerCells = Array.from(page1.querySelectorAll('.print-table thead th')).map((th) =>
       th.textContent?.trim(),
     );
-    expect(headerCells).toContain('D-7');
+    expect(headerCells).toContain('D-10');
     expect(page1.querySelectorAll('.print-table tbody tr')).toHaveLength(9);
 
-    // Planetary war & dynamic symbol legend (AGENTS.md Rule 1) present on Page 1
+    // Planetary war & printed symbol legend (AGENTS.md Rule 1) present on Page 1
     expect(page1.textContent).toContain('Граха-юддха');
-    expect(page1.textContent).toContain('☾ от Луны');
-    expect(page1.textContent).toContain('Gk/Md упаграхи');
+    expect(page1.textContent).toContain('(R) ретроградность');
+    expect(page1.textContent).toContain('Gk / Md — Гулика и Манди');
     expect(page1.textContent).toContain(`Стр. 1 / ${pages.length}`);
 
     // Page 2+ contains Vimshottari Mahadashas + Active Antardashas, Functional Nature, Yogas & Notes
@@ -511,6 +486,11 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
       .slice(1)
       .map((p) => p.textContent ?? '')
       .join('\n');
+    expect(page1.querySelector('.print-viewport > foreignObject .print-paper')).toBeTruthy();
+    expect(container.querySelectorAll('.print-yoga-card')).toHaveLength(
+      yogaReport.all.filter((y) => y.category !== 'sambandha').length,
+    );
+    expect(restText).toContain('Карта простыми словами');
     expect(restText).toContain('Вимшоттари-даша');
     expect(restText).toContain('Антардаши');
     expect(restText).toContain('Функциональная природа');
@@ -560,43 +540,32 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
     expect(restText).toMatch(/Пратьянтардаша .+ \(\d{4}-\d{2}-\d{2} — \d{4}-\d{2}-\d{2}\)/);
   });
 
-  it('handles anonymized historical charts cleanly (no active dasha, hides place & notes, South EN style)', () => {
+  it('handles anonymized historical charts cleanly (no active dasha, hides place & notes, English output)', () => {
     const chart = makeFullTestChart({ birthJdUt: 2407422.5 }); // 1879-03-14 (Einstein era)
     const nowJd = 2461380.5; // 2026 — outside 120-year span
 
     const { container } = render(
       <PrintSheet
         chart={chart}
-        title="Native (Anonymized)"
+        title="Private name"
         birthDate="1879-03-14"
         birthTime="11:30:00"
         calendar="gregorian"
         offsetStr="UTC+00:40"
         placeStr="Ulm, Germany"
         anonymize={true}
-        chartSlots={['D1', 'D9', 'CHANDRA', 'D10']}
-        chartStyle="south"
-        retroStyle="rx"
-        layers={{
-          degrees: true,
-          statuses: true,
-          upagrahas: false,
-          chalitShift: true,
-          moonHouses: false,
-          yogaMarkers: false,
-        }}
         locale="en"
-        terminology="sanskrit"
         nowJdUt={nowJd}
         sunriseStr="06:32:00"
         sunsetStr="18:24:00"
-        yogaReport={{ all: [], byLens: { D1: [], CHANDRA: [], D9: [] } }}
         notes="Private client note that must never print when anonymized"
       />,
     );
 
     const text = container.textContent ?? '';
     expect(container.querySelectorAll('.print-chart-box svg')).toHaveLength(4);
+    expect(text).not.toContain('Private name');
+    expect(text).toContain('Native (Anonymized)');
     expect(text).not.toContain('Ulm, Germany');
     expect(text).not.toContain('Private client note');
     const strengthText = container.querySelector('.print-strength-section')?.textContent ?? '';
@@ -609,8 +578,9 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
     expect(strengthText).not.toMatch(/[А-Яа-яЁё]/);
     expect(text).toContain('Mahadashas (1–5)');
     expect(text).toContain('Mahadashas (6–10)');
-    expect(text).toContain('℞ retro');
-    expect(container.querySelector('.print-ruled-lines')).toBeTruthy();
+    expect(text).toContain('(R) retrograde');
+    expect(text).toContain('Chart in plain language');
+    expect(text).not.toMatch(/[А-Яа-яЁё]/);
   });
 
   it('enforces strict A4 portrait pagination and dark-theme light-ink overrides in print CSS', () => {
@@ -624,6 +594,7 @@ describe('PrintSheet React DOM & CSS Print Contract', () => {
     expect(PRINT_SHEET_CSS).toMatch(
       /\.print-charts-grid\s*\{[\s\S]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/,
     );
-    expect(PRINT_SHEET_CSS).toMatch(/\.print-sheet\s*\{[\s\S]*display:\s*block;/);
+    expect(PRINT_SHEET_CSS).toMatch(/\.print-viewport\s*\{[\s\S]*height:\s*100%;/);
+    expect(PRINT_SHEET_CSS).not.toMatch(/\dvh\b/);
   });
 });

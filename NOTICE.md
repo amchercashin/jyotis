@@ -91,6 +91,9 @@ ISO 3166-2, сжатие и упаковка. GeoNames не проверял и 
 
 ## 5. Прочие материалы
 
+- Печатные листы используют Roboto, © 2011 The Roboto Project Authors.
+  Латиница и кириллица поставляются локально из `@fontsource-variable/roboto`
+  под [SIL Open Font License 1.1](LICENSES/OFL-1.1-Roboto.txt).
 - Подборка известных карт (36 карт) основана на публично доступных данных и
   источниках, описанных в [docs/05-famous-charts-research.md](docs/05-famous-charts-research.md);
   рейтинг Родден приведён как учебная/справочная оценка, а не как endorsement

@@ -12,7 +12,6 @@ import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
 import { type FamousChartEntry, famousChartToSavedRecord } from '../data/roddenMeta.ts';
 import { type Locale, UI_TEXT } from '../i18n/terms.ts';
 import { sharedAppUpdater } from '../services/appUpdater.ts';
-import { channelTitle } from '../services/channel.ts';
 import {
   ChartSaveConflictError,
   chartRepository,
@@ -23,7 +22,6 @@ import { clearChartDraft } from '../services/chartDraft.ts';
 import { safeCopyText } from '../services/clipboard.ts';
 import { lookupTimezoneByCoords } from '../services/geoService.ts';
 import {
-  buildPrintDocumentTitle,
   type DrawerTab,
   downloadTextFile,
   getLocalTodayDateStr,
@@ -46,7 +44,6 @@ export type ShowToastFn = (
 export interface UseChartPersistenceParams {
   locale: Locale;
   anonymize: boolean;
-  displayChartTitle: string;
   editor: EditorApi;
   tzResolution: TimezoneResolution | null;
   saveBlocked: boolean;
@@ -66,16 +63,12 @@ export interface UseChartPersistenceParams {
   effectiveDrawerPinned: boolean;
   setActiveDrawer: Dispatch<SetStateAction<DrawerTab>>;
   switchMobileSection: (sec: MobileSection) => void;
-  printReady: boolean;
-  setPrintReady: Dispatch<SetStateAction<boolean>>;
-  loadPrintSheet: () => Promise<unknown>;
   showToast: ShowToastFn;
 }
 
 export function useChartPersistence({
   locale,
   anonymize,
-  displayChartTitle,
   editor,
   tzResolution,
   saveBlocked,
@@ -95,9 +88,6 @@ export function useChartPersistence({
   effectiveDrawerPinned,
   setActiveDrawer,
   switchMobileSection,
-  printReady,
-  setPrintReady,
-  loadPrintSheet,
   showToast,
 }: UseChartPersistenceParams) {
   const t = UI_TEXT[locale];
@@ -554,45 +544,6 @@ export function useChartPersistence({
     showToast(ok ? t.copiedLinkToast : t.clipboardErrorToast);
   };
 
-  const handlePrint = () => {
-    if (!canExport) return;
-    const triggerPrint = () => {
-      const prevTitle = document.title;
-      document.title = buildPrintDocumentTitle(
-        displayChartTitle,
-        editor.birthDate,
-        anonymize,
-        locale,
-      );
-      window.print();
-      window.setTimeout(() => {
-        if (document.title !== prevTitle) {
-          document.title = channelTitle(UI_TEXT[locale].pageTitle, locale);
-        }
-      }, 300);
-    };
-
-    if (printReady) {
-      triggerPrint();
-      return;
-    }
-    void loadPrintSheet()
-      .then(() => {
-        setPrintReady(true);
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => triggerPrint());
-        });
-      })
-      .catch(() => {
-        showToast(
-          locale === 'ru'
-            ? 'Не удалось загрузить модуль печати — возможно, вышло обновление приложения'
-            : 'Failed to load print module — try refreshing the app',
-          { ms: 5000 },
-        );
-      });
-  };
-
   return {
     canLeaveChart,
     handleSaveChart,
@@ -609,6 +560,5 @@ export function useChartPersistence({
     handleRequestStorageProtection,
     handleOpenInstall,
     handleShareLink,
-    handlePrint,
   };
 }

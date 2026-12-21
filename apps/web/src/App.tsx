@@ -13,13 +13,7 @@ import {
 } from 'react';
 import { ActivityRail } from './components/ActivityRail.tsx';
 import { AnalyticsWorkspace } from './components/AnalyticsWorkspace.tsx';
-import {
-  AppOverlays,
-  DayOverlay,
-  loadPrintSheet,
-  PediaHost,
-  PrintOverlay,
-} from './components/AppOverlays.tsx';
+import { AppOverlays, DayOverlay, PediaHost, PrintOverlay } from './components/AppOverlays.tsx';
 import { AppSidebar, loadBirthDataDrawer } from './components/AppSidebar.tsx';
 import { ChartsStage } from './components/ChartsStage.tsx';
 import { ChunkErrorBoundary } from './components/ChunkErrorBoundary.tsx';
@@ -32,6 +26,7 @@ import { useAppWindowEffects } from './hooks/useAppWindowEffects.ts';
 import { useChartCalculation } from './hooks/useChartCalculation.ts';
 import { useChartEditor } from './hooks/useChartEditor.ts';
 import { useChartHydration, useSharedChartHashListener } from './hooks/useChartHydration.ts';
+import { useChartPrint } from './hooks/useChartPrint.ts';
 import { useChartPersistence } from './hooks/useChartPersistence.ts';
 import { useFocusTrap } from './hooks/useFocusTrap.ts';
 import { getInitialPediaRoute, usePediaNavigation } from './hooks/usePediaNavigation.ts';
@@ -97,7 +92,6 @@ export function App() {
   const [pediaOpen, setPediaOpen] = useState(() => Boolean(getInitialPediaRoute()));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileDbTab, setMobileDbTab] = useState<'data' | 'saved' | 'library'>('data');
-  const [printReady, setPrintReady] = useState(false);
 
   const { toast, showToast, clearToast } = useToast();
   const jhdInputRef = useRef<HTMLInputElement>(null);
@@ -258,15 +252,18 @@ export function App() {
           ? 'При переводе часов такого местного времени не было. Проверьте время или укажите UTC вручную.'
           : 'This time was skipped when clocks moved forward. Check the time or set a fixed UTC offset.'
         : null;
-  const saveBlocked = Boolean(
-    incomplete ||
-      zoneProblem ||
-      timeShiftActive ||
-      calcState.loading ||
-      editor.lookingUpZone ||
-      editor.osmSearching,
+  const inputBlocked = Boolean(
+    incomplete || zoneProblem || timeShiftActive || editor.lookingUpZone || editor.osmSearching,
   );
+  const saveBlocked = inputBlocked || calcState.loading;
   const canExport = Boolean(res && !saveBlocked);
+  const { printModule, handlePrint, loadPrintSheet } = useChartPrint(
+    editor,
+    locale,
+    anonymize,
+    !res || inputBlocked ? 'blocked' : calcState.loading ? 'calculating' : 'ready',
+    showToast,
+  );
 
   const draftRef = useRef(editor.currentDraftSignature);
   draftRef.current = editor.currentDraftSignature;
@@ -291,7 +288,6 @@ export function App() {
     chartReady: Boolean(res),
     epheStatus: epheStatus.status,
     loadPrintSheet,
-    setPrintReady,
     showToast,
   });
   const { savedCharts, setSavedCharts, storageError, setStorageError, famousById } = hydration;
@@ -521,11 +517,9 @@ export function App() {
     handleRequestStorageProtection,
     handleOpenInstall,
     handleShareLink,
-    handlePrint,
   } = useChartPersistence({
     locale,
     anonymize,
-    displayChartTitle,
     editor,
     tzResolution,
     saveBlocked,
@@ -545,9 +539,6 @@ export function App() {
     effectiveDrawerPinned,
     setActiveDrawer,
     switchMobileSection,
-    printReady,
-    setPrintReady,
-    loadPrintSheet,
     showToast,
   });
 
@@ -1035,9 +1026,9 @@ export function App() {
         <PrintOverlay
           res={res}
           canExport={canExport}
-          printReady={printReady}
+          printModule={printModule}
           onReloadApp={handleSafeReloadApp}
-          prefs={prefs}
+          locale={locale}
           editor={editor}
           displayChartTitle={displayChartTitle}
           displayPlace={displayPlace}
@@ -1045,11 +1036,7 @@ export function App() {
           nowJd={nowJd}
           sunriseStr={sunriseStr}
           sunsetStr={sunsetStr}
-          yogaReport={yogaReport}
-          yogaCountByLensSign={yogaCountByLensSign}
-          timeCorridorMin={timeCorridorMin}
           tzUncertainty={tzUncertainty}
-          showChalitCusps={showChalitCusps}
         />
 
         {/* MAIN ADAPTIVE WORKSPACE */}

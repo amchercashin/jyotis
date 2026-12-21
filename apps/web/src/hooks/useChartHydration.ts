@@ -40,7 +40,6 @@ interface UseChartHydrationParams {
   chartReady: boolean;
   epheStatus: string;
   loadPrintSheet: () => Promise<unknown>;
-  setPrintReady: (ready: boolean) => void;
   showToast: ShowToastFn;
 }
 
@@ -62,7 +61,6 @@ export function useChartHydration({
   chartReady,
   epheStatus,
   loadPrintSheet,
-  setPrintReady,
   showToast,
 }: UseChartHydrationParams) {
   // Capture the one-shot chart hash during the first render. StrictMode runs
@@ -223,9 +221,7 @@ export function useChartHydration({
       deferredTasksStartedRef.current = true;
 
       registerServiceWorkerDeferred();
-      void loadPrintSheet()
-        .then(() => setPrintReady(true))
-        .catch(() => {});
+      void loadPrintSheet().catch(() => {});
 
       const startCities = () => {
         ensureOfflineCitiesIndexed()
@@ -260,7 +256,7 @@ export function useChartHydration({
 
     const fallbackId = window.setTimeout(runDeferred, 4500);
     return () => window.clearTimeout(fallbackId);
-  }, [chartReady, epheStatus, loadPrintSheet, setPrintReady]);
+  }, [chartReady, epheStatus, loadPrintSheet]);
 
   // Cross-tab synchronization: refresh the saved list when another tab writes.
   // If the active chart changed/deleted elsewhere, converge when clean or keep

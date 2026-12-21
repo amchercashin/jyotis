@@ -3842,7 +3842,7 @@ input[type="time"] {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 9mm 10mm;
+    margin: 12mm 11mm;
   }
 
   /* Force crisp black-on-white tokens even when app is in dark Graphite theme */
@@ -3898,12 +3898,23 @@ input[type="time"] {
     display: none !important;
   }
 
-  /* Only hide the app chrome when the dedicated print sheet is actually
-     mounted. A native Cmd/Ctrl+P before printReady keeps the workspace
-     printable instead of producing a blank sheet. */
-  html:has(.print-sheet) .topbar,
+  /* In WebKit vh can be the window height even in a print job. Carry the
+     actual printable page height down to each sheet through the root boxes. */
+  html:has([data-print-ready]),
+  html:has([data-print-ready]) :is(body, #root, .app-shell, .print-sheet) {
+    height: 100%;
+  }
+
+  /* A flex app shell lets WebKit fragment otherwise indivisible sheets. */
+  html:has(.print-sheet) .app-shell {
+    display: block;
+  }
+
+  html:has(.print-sheet) body > :not(#root),
+  html:has(.print-sheet) .app-shell > :not(.print-sheet),
   html:has(.print-sheet) .workspace {
-    display: none;
+    /* biome-ignore lint/complexity/noImportantStyles: isolate the printable document from overlays */
+    display: none !important;
   }
 
   html:not(:has(.print-sheet)) .workspace,

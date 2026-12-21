@@ -61,7 +61,7 @@ interface MobileTopbarProps {
   onOpenSettings: () => void;
   onShareLink: () => void;
   onOpenInstall: () => void;
-  onPrint: () => void;
+  onPrint: (() => void) | undefined;
 }
 
 export function MobileTopbar({
@@ -419,14 +419,14 @@ export function MobileTopbar({
                 type="button"
                 className="btn"
                 style={{ width: '100%', justifyContent: 'flex-start' }}
-                disabled={!hasChart}
+                disabled={!onPrint}
                 onClick={() => {
                   onCloseMobileMenu();
-                  onPrint();
+                  onPrint?.();
                 }}
               >
                 <Printer size={14} />
-                <span>{t.printA4}</span>
+                <span>{t.printA4} · A4</span>
               </button>
             </div>
           )}

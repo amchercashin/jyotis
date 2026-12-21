@@ -40,6 +40,8 @@ legal opinion.
   https://creativecommons.org/licenses/by-sa/4.0/.
 - GeoNames data is CC BY 4.0; OpenStreetMap / Nominatim data is ODbL 1.0.
   See NOTICE.md for attribution and LICENSES/CC-BY-4.0.txt.
+- Roboto for printed charts is licensed under the SIL Open Font License 1.1.
+  See LICENSES/OFL-1.1-Roboto.txt.
 - The built static distribution contains the AGPL-3.0-only Swiss Ephemeris
   adapter and is distributed with AGPLv3 obligations. Whether a future paid
   layer is compatible with AGPLv3 has not been reviewed by a lawyer.

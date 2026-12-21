@@ -33,7 +33,7 @@ interface ActivityRailProps {
   anonymize: boolean;
   onToggleAnonymize: () => void;
   onShareLink: () => void;
-  onPrint: () => void;
+  onPrint: (() => void) | undefined;
   canToggleDesktopLayout: boolean;
   desktopLayout: DesktopLayoutPreference;
   onToggleDesktopLayout: () => void;
@@ -185,8 +185,12 @@ export function ActivityRail({
         type="button"
         className="rail-btn"
         onClick={onPrint}
-        disabled={!hasChart}
-        title={t.printA4}
+        disabled={!onPrint}
+        title={
+          locale === 'ru'
+            ? 'Печать / PDF · A4 · D-1, D-9, Чандра, D-10 и разбор карты'
+            : 'Print / PDF · A4 · D-1, D-9, Chandra, D-10 and chart analysis'
+        }
         aria-label={t.printA4}
       >
         <Printer size={16.5} />

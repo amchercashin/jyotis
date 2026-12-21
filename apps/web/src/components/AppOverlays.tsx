@@ -1,16 +1,12 @@
-import type {
-  CelestialBody,
-  FullChartResult,
-  RashiIndex,
-  TzUncertaintyContext,
-} from '@jyotish/core';
+import type { CelestialBody, FullChartResult, TzUncertaintyContext } from '@jyotish/core';
 import type { EpheUpgradeStatus } from '../services/computeService.ts';
 import type { DayCity } from '../services/uiPrefs.ts';
 import { KNOWLEDGE_COUNTS } from '@jyotish/knowledge/meta';
 import type { PediaRoute } from '@jyotish/knowledge/routing';
-import type { ChartYogaReport, YogaLens } from '@jyotish/rules';
+import type { ChartYogaReport } from '@jyotish/rules';
 import { lazy, type RefObject, Suspense } from 'react';
 import { FAMOUS_CHARTS_COUNT } from '../data/roddenMeta.ts';
+import type { PrintModule } from '../hooks/useChartPrint.ts';
 import type { useChartEditor } from '../hooks/useChartEditor.ts';
 import type { EventSelection, EventTime } from '../hooks/useEventTime.ts';
 import type { PwaInstallState } from '../hooks/usePwaInstall.ts';
@@ -24,8 +20,6 @@ import { GrahaInspector, type InspectorYogaChip } from './GrahaInspector.tsx';
 import { PwaUpdateBanner } from './PwaUpdateBanner.tsx';
 import type { ChartLayers } from './VedicChartSvg.tsx';
 
-export const loadPrintSheet = () =>
-  import('./PrintSheet.tsx').then((m) => ({ default: m.PrintSheet }));
 const loadAskAiModal = () => import('./AskAiModal.tsx').then((m) => ({ default: m.AskAiModal }));
 const loadCalcSettingsModal = () =>
   import('./CalcSettingsModal.tsx').then((m) => ({ default: m.CalcSettingsModal }));
@@ -43,7 +37,6 @@ const loadAppVersionCard = () =>
 const DayPanel = lazy(() => import('./DayPanel.tsx'));
 const AskAiModal = lazy(loadAskAiModal);
 const CalcSettingsModal = lazy(loadCalcSettingsModal);
-const PrintSheet = lazy(loadPrintSheet);
 const JyotishpediaWorkspace = lazy(loadJyotishpediaWorkspace);
 const PwaInstallModal = lazy(loadPwaInstallModal);
 const StorageStatusCard = lazy(loadStorageStatusCard);
@@ -198,9 +191,9 @@ export function DayOverlay({
 interface PrintOverlayProps {
   res: FullChartResult | undefined;
   canExport: boolean;
-  printReady: boolean;
+  printModule: PrintModule | undefined;
   onReloadApp: () => void;
-  prefs: ReturnType<typeof useUiPreferences>;
+  locale: ReturnType<typeof useUiPreferences>['locale'];
   editor: ReturnType<typeof useChartEditor>;
   displayChartTitle: string;
   displayPlace: string;
@@ -208,19 +201,15 @@ interface PrintOverlayProps {
   nowJd: number;
   sunriseStr: string;
   sunsetStr: string;
-  yogaReport: ChartYogaReport | null;
-  yogaCountByLensSign: Record<YogaLens, Map<RashiIndex, number>>;
-  timeCorridorMin: number;
   tzUncertainty: TzUncertaintyContext | undefined;
-  showChalitCusps: boolean;
 }
 
 export function PrintOverlay({
   res,
   canExport,
-  printReady,
+  printModule,
   onReloadApp,
-  prefs,
+  locale,
   editor,
   displayChartTitle,
   displayPlace,
@@ -228,42 +217,28 @@ export function PrintOverlay({
   nowJd,
   sunriseStr,
   sunsetStr,
-  yogaReport,
-  yogaCountByLensSign,
-  timeCorridorMin,
   tzUncertainty,
-  showChalitCusps,
 }: PrintOverlayProps) {
-  if (!res || !canExport || !printReady) return null;
+  if (!res || !canExport || !printModule) return null;
+  const { PrintSheet } = printModule;
   return (
-    <ChunkErrorBoundary locale={prefs.locale} onReloadApp={onReloadApp}>
-      <Suspense fallback={null}>
-        <PrintSheet
-          chart={res}
-          title={displayChartTitle}
-          birthDate={editor.birthDate}
-          birthTime={editor.birthTime}
-          calendar={editor.calendar}
-          offsetStr={formatOffsetStr(editor.utcOffsetMinutes)}
-          placeStr={displayPlace}
-          anonymize={anonymize}
-          chartSlots={prefs.chartSlots}
-          chartStyle={prefs.chartStyle}
-          retroStyle={prefs.retroStyle}
-          layers={prefs.layers}
-          locale={prefs.locale}
-          terminology={prefs.terminology}
-          nowJdUt={nowJd}
-          sunriseStr={sunriseStr}
-          sunsetStr={sunsetStr}
-          yogaReport={yogaReport}
-          yogaCountByLensSign={yogaCountByLensSign}
-          notes={editor.notes}
-          timeCorridorMin={timeCorridorMin}
-          tzUncertainty={tzUncertainty}
-          showChalitCusps={showChalitCusps}
-        />
-      </Suspense>
+    <ChunkErrorBoundary locale={locale} onReloadApp={onReloadApp}>
+      <PrintSheet
+        chart={res}
+        title={displayChartTitle}
+        birthDate={editor.birthDate}
+        birthTime={editor.birthTime}
+        calendar={editor.calendar}
+        offsetStr={formatOffsetStr(editor.utcOffsetMinutes)}
+        placeStr={displayPlace}
+        anonymize={anonymize}
+        locale={locale}
+        nowJdUt={nowJd}
+        sunriseStr={sunriseStr}
+        sunsetStr={sunsetStr}
+        notes={editor.notes}
+        tzUncertainty={tzUncertainty}
+      />
     </ChunkErrorBoundary>
   );
 }
