@@ -19,6 +19,7 @@ import { ChartsStage } from './components/ChartsStage.tsx';
 import { ChunkErrorBoundary } from './components/ChunkErrorBoundary.tsx';
 import type { InspectorYogaChip } from './components/GrahaInspector.tsx';
 import { MobileTopbar } from './components/MobileTopbar.tsx';
+import { PrintDialog } from './components/PrintDialog.tsx';
 import { SensitivityPopover } from './components/SensitivityPopover.tsx';
 import { TermContextProvider } from './components/TermContext.tsx';
 import type { ChartLayers, ChartViewId } from './components/VedicChartSvg.tsx';
@@ -257,7 +258,7 @@ export function App() {
   );
   const saveBlocked = inputBlocked || calcState.loading;
   const canExport = Boolean(res && !saveBlocked);
-  const { printModule, handlePrint, loadPrintSheet } = useChartPrint(
+  const { printModule, handlePrint, loadPrintSheet, printFallback } = useChartPrint(
     editor,
     locale,
     anonymize,
@@ -1038,6 +1039,7 @@ export function App() {
           sunsetStr={sunsetStr}
           tzUncertainty={tzUncertainty}
         />
+        {printFallback && <PrintDialog {...printFallback} />}
 
         {/* MAIN ADAPTIVE WORKSPACE */}
         <main

@@ -426,7 +426,7 @@ export function MobileTopbar({
                 }}
               >
                 <Printer size={14} />
-                <span>{t.printA4} · A4</span>
+                <span>{t.railPrint}</span>
               </button>
             </div>
           )}

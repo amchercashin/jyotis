@@ -188,10 +188,9 @@ export function ActivityRail({
         disabled={!onPrint}
         title={
           locale === 'ru'
-            ? 'Печать / PDF · A4 · D-1, D-9, Чандра, D-10 и разбор карты'
-            : 'Print / PDF · A4 · D-1, D-9, Chandra, D-10 and chart analysis'
+            ? 'Печать на A4 · D-1, D-9, Чандра, D-10 и разбор карты'
+            : 'Print on A4 · D-1, D-9, Chandra, D-10 and chart analysis'
         }
-        aria-label={t.printA4}
       >
         <Printer size={16.5} />
         <span>{t.railPrint}</span>

@@ -178,6 +178,11 @@ textarea {
 }
 
 /* Mobile overflow menu popover */
+/* Don't let a privacy tip or update prompt intercept a tap on Print. */
+.app-shell:has(#mobile-overflow-menu, .print-dialog[open]) > :is(.toast, .pwa-update-banner) {
+  visibility: hidden;
+}
+
 .overflow-anchor {
   position: relative;
 }

@@ -407,7 +407,7 @@ test('S5: a preview time shift blocks Save, Share, Print and AI', async ({ page 
   await expect(page.locator('.time-shift-pill')).toHaveText('+5м');
 
   await expect(page.getByRole('button', { name: 'Ссылка' })).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'Печать / PDF' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Печать', exact: true })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Подготовить вопрос для ИИ' })).toBeDisabled();
   await page.getByRole('button', { name: 'Данные карты' }).click();
   await expect(page.getByRole('button', { name: 'Сохранить карту' }).first()).toBeDisabled();

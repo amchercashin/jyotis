@@ -1,11 +1,32 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { type Locale, UI_TEXT } from '../i18n/terms.ts';
 import { channelTitle } from '../services/channel.ts';
+import { getIsStandalone, getPlatform } from '../services/storageProtection.ts';
 import { buildPrintDocumentTitle } from '../utils/chartHelpers.ts';
 import type { useChartEditor } from './useChartEditor.ts';
 import type { ShowToastFn } from './useToast.ts';
 
 export type PrintModule = typeof import('../components/PrintSheet.tsx');
+
+// On some iOS Home Screen builds print() returns without showing anything
+// or firing print events (WebKit 327504). Listen before the synchronous call.
+function watchForPrint(onSilent: () => void) {
+  const media = window.matchMedia('print');
+  const stop = () => {
+    window.clearTimeout(timer);
+    window.removeEventListener('beforeprint', stop);
+    window.removeEventListener('afterprint', stop);
+    media.removeEventListener('change', stop);
+  };
+  const timer = window.setTimeout(() => {
+    stop();
+    onSilent();
+  }, 600);
+  window.addEventListener('beforeprint', stop);
+  window.addEventListener('afterprint', stop);
+  media.addEventListener('change', stop);
+  return stop;
+}
 
 export function useChartPrint(
   editor: Pick<
@@ -38,6 +59,8 @@ export function useChartPrint(
     [activeId, currentDraftSignature, locale, anonymize, chartName, birthDate],
   );
   const pending = useRef<typeof target | null>(null);
+  const stopWatching = useRef<(() => void) | undefined>(undefined);
+  const [pdfTarget, setPdfTarget] = useState<typeof target | null>(null);
   const fail = useCallback(() => {
     showToast(
       locale === 'ru'
@@ -52,9 +75,16 @@ export function useChartPrint(
       fail();
       return;
     }
+    stopWatching.current?.();
+    if (getPlatform() === 'ios' && getIsStandalone()) {
+      stopWatching.current = watchForPrint(() => setPdfTarget(target));
+    }
     document.title = target.title;
     try {
       window.print();
+    } catch {
+      stopWatching.current?.();
+      setPdfTarget(target);
     } finally {
       if (document.title === target.title)
         document.title = channelTitle(UI_TEXT[locale].pageTitle, locale);
@@ -64,9 +94,15 @@ export function useChartPrint(
   // Loading ephemeris data can trigger a second calculation during a cold
   // print. Wait for that result, but never carry the job to a different
   // chart, privacy setting or draft. Cancel any scheduled frame on commit.
+  const blocked = status === 'blocked';
   useLayoutEffect(() => {
-    if (pending.current !== target || status === 'blocked') pending.current = null;
-    if (!printModule || !pending.current || status !== 'ready') return;
+    if (pending.current !== target || blocked) pending.current = null;
+    setPdfTarget(null);
+    return () => stopWatching.current?.();
+  }, [target, blocked]);
+
+  useLayoutEffect(() => {
+    if (!printModule || pending.current !== target || status !== 'ready') return;
     const frame = window.requestAnimationFrame(() => {
       pending.current = null;
       print();
@@ -75,7 +111,7 @@ export function useChartPrint(
   }, [target, status, printModule, print]);
 
   const handlePrint = () => {
-    if (status === 'blocked' || pending.current) return;
+    if (blocked || pending.current) return;
     if (printModule && status === 'ready') return print();
     pending.current = target;
     if (printModule) return;
@@ -88,7 +124,11 @@ export function useChartPrint(
 
   return {
     printModule,
-    handlePrint: status === 'blocked' ? undefined : handlePrint,
+    printFallback:
+      pdfTarget === target && status === 'ready'
+        ? { title: target.title, locale, onClose: () => setPdfTarget(null) }
+        : null,
+    handlePrint: blocked ? undefined : handlePrint,
     loadPrintSheet,
   };
 }

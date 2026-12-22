@@ -10,6 +10,7 @@ afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
   Reflect.deleteProperty(document, 'fonts');
+  Reflect.deleteProperty(navigator, 'standalone');
   document.body.removeAttribute('data-print-ready');
 });
 
@@ -85,4 +86,41 @@ it('accepts a click during a background refresh but never prints the previous re
   });
   expect(print).toHaveBeenCalledTimes(1);
   expect(toast).not.toHaveBeenCalled();
+});
+
+it.each([
+  {
+    change: 'calculation finishing for the same chart',
+    during: { status: 'calculating' as const },
+    offer: true,
+  },
+  { change: 'privacy switch', during: { anonymize: true }, offer: false },
+  { change: 'another chart', during: { activeId: 'other' }, offer: false },
+  { change: 'changed notes', during: { currentDraftSignature: 'changed' }, offer: false },
+  { change: 'blocked export', during: { status: 'blocked' as const }, offer: false },
+])('iOS silent print handles $change before opening the PDF', async ({ during, offer }) => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone)');
+  Object.defineProperty(navigator, 'standalone', { value: true, configurable: true });
+  vi.spyOn(window, 'print').mockImplementation(() => {});
+  Object.defineProperty(document, 'fonts', { value: { load: async () => [] }, configurable: true });
+  const toast = vi.fn();
+  const { result, rerender } = renderHook(
+    (state) => useChartPrint(state, 'en', state.anonymize, state.status, toast),
+    { initialProps: initial },
+  );
+  document.body.setAttribute('data-print-ready', '');
+  await act(async () => result.current.loadPrintSheet());
+  act(() => result.current.handlePrint?.());
+  rerender({ ...initial, ...during });
+  act(() => {
+    vi.advanceTimersByTime(1500);
+  });
+  expect(result.current.printFallback).toBeNull();
+  rerender(initial);
+  if (offer) {
+    expect(result.current.printFallback).toMatchObject({ title: expect.stringContaining('Test') });
+    act(() => result.current.printFallback?.onClose());
+  }
+  expect(result.current.printFallback).toBeNull();
 });

@@ -94,6 +94,9 @@ ISO 3166-2, сжатие и упаковка. GeoNames не проверял и 
 - Печатные листы используют Roboto, © 2011 The Roboto Project Authors.
   Латиница и кириллица поставляются локально из `@fontsource-variable/roboto`
   под [SIL Open Font License 1.1](LICENSES/OFL-1.1-Roboto.txt).
+- Подсказки печати из приложения на iPhone и iPad на русском и английском
+  написаны для Jyotish Workbench. Названия системных команд приведены по
+  [руководству Apple по AirPrint](https://support.apple.com/ru-ru/109349).
 - Подборка известных карт (36 карт) основана на публично доступных данных и
   источниках, описанных в [docs/05-famous-charts-research.md](docs/05-famous-charts-research.md);
   рейтинг Родден приведён как учебная/справочная оценка, а не как endorsement
