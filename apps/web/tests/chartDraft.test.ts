@@ -53,8 +53,10 @@ describe('chart draft store', () => {
     const local = memoryStorage();
     vi.stubGlobal('localStorage', local);
     const record = makeDraftRecord();
+    // Keep this draft within its TTL but distinguish it from a freshly generated timestamp.
+    const savedAt = new Date(Date.now() - 60_000).toISOString();
     const ok = writeChartDraft({
-      savedAt: '2026-12-14T13:00:00.000Z',
+      savedAt,
       record,
       baseSignature: 'base-sig',
       baseUpdatedAt: '2026-12-14T12:00:00.000Z',
@@ -68,7 +70,7 @@ describe('chart draft store', () => {
     expect(draft?.record.notes).toBe('Заметка из черновика');
     expect(draft?.baseSignature).toBe('base-sig');
     expect(draft?.baseUpdatedAt).toBe('2026-12-14T12:00:00.000Z');
-    expect(draft?.savedAt).toBe('2026-12-14T13:00:00.000Z');
+    expect(draft?.savedAt).toBe(savedAt);
   });
 
   it('clears the draft from both storages', () => {
